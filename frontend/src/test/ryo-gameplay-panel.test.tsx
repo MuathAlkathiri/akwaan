@@ -357,7 +357,7 @@ describe("اقرأ خصمك after a question, on the room's screen", () => {
     const chips = screen.getAllByTestId("point-chip");
     expect(chips.map((chip) => chip.getAttribute("data-delta"))).toEqual(["1"]);
     expect(screen.getByTestId("ryo-tv-navigator")).toHaveTextContent(
-      "الانتقال عند كابتن أسود الشمال",
+      "الانتقال عند قائد أسود الشمال",
     );
     const next = screen.getByTestId("ryo-tv-next");
     expect(next.tagName).toBe("BUTTON");
@@ -498,7 +498,7 @@ describe("اقرأ خصمك's confrontation on the room's screen", () => {
     );
     // No names in this session's snapshot: the captain stands in for the person.
     expect(screen.getByTestId("ryo-tv-call")).toHaveTextContent(
-      "قدها يا كابتن أسود الشمال!",
+      "قدها يا قائد أسود الشمال!",
     );
     expect(screen.getByTestId("ryo-tv-confront")).toHaveTextContent(
       "تثبت ولا تغيّر؟",
@@ -507,7 +507,7 @@ describe("اقرأ خصمك's confrontation on the room's screen", () => {
     expect(seconds()).toContain("7");
     rerender(<RyoGameplayPanel runtime={confronting("trust")} />);
     expect(screen.getByTestId("ryo-tv-call")).toHaveTextContent(
-      "مالك فيها يا كابتن أسود الشمال!",
+      "مالك فيها يا قائد أسود الشمال!",
     );
     expect(seconds()).toContain("7");
     expect(screen.queryByRole("button")).toBeNull();

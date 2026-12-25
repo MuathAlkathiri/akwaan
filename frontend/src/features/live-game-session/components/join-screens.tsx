@@ -527,7 +527,7 @@ export function JoinCodeScreen({
             onChange={(event) => setCode(event.target.value.toUpperCase())}
             className={cn(
               FIELD,
-              "mt-[min(3.335cqh,26px)] h-[clamp(48px,10.002cqh,78px)] text-center text-[34px] uppercase tracking-[7px] [font-family:var(--look-number-font)]",
+              "mt-[min(3.335cqh,26px)] h-[clamp(48px,10.002cqh,78px)] font-question text-center text-[30px] uppercase tracking-[7px]",
             )}
           />
         </div>

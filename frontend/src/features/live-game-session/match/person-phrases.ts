@@ -54,12 +54,12 @@ export function personPhrase(kind: PersonPhraseKind, name: string): string {
 
 /**
  * Who a line names: the player, whoever they are in the team. The room looks
- * for a person, not for a role, so «كابتن الفريق الأول» is only for a captain
+ * for a person, not for a role, so «قائد الفريق الأول» is only for a captain
  * whose name this screen does not have.
  */
 export function personNameOf(input: {
   displayName: string | undefined;
   teamName: string;
 }): string {
-  return input.displayName || `كابتن ${input.teamName}`;
+  return input.displayName || `قائد ${input.teamName}`;
 }

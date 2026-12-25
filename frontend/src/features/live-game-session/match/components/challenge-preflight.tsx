@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Crown, QrCode, Users } from "lucide-react";
+import { ArrowRight, QrCode, Users } from "lucide-react";
 import { useContext, useEffect, useState } from "react";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
 import { getMediaUrl } from "@/lib/api/media-url";
@@ -12,6 +12,11 @@ import { cn } from "@/lib/utils";
 import { worldColour } from "@/lib/world-colour";
 import { LiveSessionContext } from "../../hooks/live-session-context";
 import type { PreflightTeam, UnifiedPreflight } from "../types";
+import {
+  CaptainControlContext,
+  CaptainPicker,
+  useChooseCaptain,
+} from "./captain-control";
 import { ChallengeCard } from "./challenge-card";
 import { KeyWordTitle } from "./key-word-title";
 import {
@@ -42,6 +47,8 @@ export function ChallengePreflight({
   const live = useContext(LiveSessionContext);
   const snapshot = live?.snapshot;
   const match = snapshot?.match;
+  const mayChooseCaptain = useContext(CaptainControlContext);
+  const { pending: captainPending, choose: chooseCaptain } = useChooseCaptain();
   // The teams card shows the players; the join QR shows only when the host
   // asks for it, and folds back once everyone is ready.
   const [qrOpen, setQrOpen] = useState(false);
@@ -209,15 +216,20 @@ export function ChallengePreflight({
                 1,
               );
               const readyCount = players.filter((player) => player.ready).length;
-              const captain = players.find((player) => player.isCaptain);
               const missing = Math.max(
                 0,
                 Math.max(team.minimum, players.length) - readyCount,
               );
               return (
+                <div
+                  key={team.teamId}
+                  className={cn(
+                    "flex min-w-0 flex-col gap-1.5",
+                    qr && "max-md:hidden md:invisible",
+                  )}
+                >
                 <button
                   type="button"
-                  key={team.teamId}
                   aria-label={`تفاصيل ${team.teamName}`}
                   aria-expanded={openTeamId === team.teamId}
                   data-testid={`preflight-team-status-${team.teamId}`}
@@ -228,7 +240,7 @@ export function ChallengePreflight({
                   }
                   className={cn(
                     look.light,
-                    "flex min-h-[58px] min-w-0 items-center gap-2.5 rounded-2xl bg-[var(--look-cream)] px-3 py-2 text-[color:var(--look-ink)] transition-transform hover:-translate-y-0.5",
+                    "flex min-h-[52px] min-w-0 items-center gap-2.5 rounded-2xl bg-[var(--look-cream)] px-3 py-2 text-[color:var(--look-ink)] transition-transform hover:-translate-y-0.5",
                     qr && "max-md:hidden md:invisible",
                   )}
                 >
@@ -243,19 +255,6 @@ export function ChallengePreflight({
                   <span className="flex min-w-0 flex-1 flex-col items-start">
                     <span className="w-full truncate text-start text-body font-extrabold">
                       {team.teamName}
-                    </span>
-                    {/* Who decides for the team. Changed from the team's panel. */}
-                    <span
-                      data-testid={`preflight-team-captain-${team.teamId}`}
-                      className="inline-flex max-w-full items-center gap-1 text-small font-bold text-[color:var(--look-on-soft)]"
-                    >
-                      <Crown
-                        className="size-3.5 shrink-0 fill-[var(--look-gold-deep)] text-[color:var(--look-gold-deep)]"
-                        aria-hidden
-                      />
-                      <span className="truncate">
-                        {captain ? <bdi>{captain.displayName}</bdi> : "بالتناوب"}
-                      </span>
                     </span>
                   </span>
                   <span className="flex shrink-0 flex-col items-end gap-1">
@@ -295,6 +294,30 @@ export function ChallengePreflight({
                     </span>
                   </span>
                 </button>
+                {/* Who decides for the team, and the way to change them. */}
+                {players.length > 0 && (
+                  <CaptainPicker
+                    teamId={team.teamId}
+                    teamName={team.teamName}
+                    players={players}
+                    captainId={players.find((player) => player.isCaptain)?.id}
+                    disabled={captainPending}
+                    {...(mayChooseCaptain
+                      ? {
+                          onChoose: (id: string | null) =>
+                            void chooseCaptain(team.teamId, id),
+                        }
+                      : {})}
+                    buttonClassName="min-h-[36px] text-small"
+                    // Inside the slide on a screen, scrolling if it must: a
+                    // list past its edge would make FitStage shrink it all.
+                    listClassName={cn(
+                      "end-auto start-0 w-full md:max-h-[280px] md:overflow-y-auto",
+                      i > 0 && "md:bottom-[calc(100%+8px)] md:top-auto",
+                    )}
+                  />
+                )}
+                </div>
               );
             })}
 

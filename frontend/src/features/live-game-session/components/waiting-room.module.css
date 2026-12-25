@@ -30,10 +30,17 @@
   }
 }
 
-/* The big screen: the code above the two sides, and a QR inside each. */
+/* The big screen: the title above the two sides, and a QR inside each. The
+   sides give up height before the stage zooms out, so whatever stands under
+   them does not make their QRs small. */
 @media (min-width: 1000px) {
   .room {
     min-width: 1080px;
+    /* The sides take all the height that is left, and never less than their
+       players need. */
+    grid-template-rows: max-content auto;
+    align-content: stretch;
+    align-items: stretch;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .join {
@@ -42,6 +49,7 @@
   .first,
   .second {
     grid-row-start: 2;
+    min-height: 420px;
   }
   .second {
     grid-column-start: 2;

@@ -194,7 +194,7 @@ export function ryoNavigatorOf(
   return undefined;
 }
 
-/** «كابتن {team}» or the player's own name. */
+/** «قائد {team}» or the player's own name. */
 export function ryoNavigatorName(
   navigator: RyoNavigator,
   names: { team: (id: string) => string; person: (id: string) => string },

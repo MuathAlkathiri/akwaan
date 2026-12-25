@@ -148,10 +148,10 @@ describe("مين أقرب reveal copy", () => {
     expect(
       navigatorName(captain, { teamName: "أسود الشمال", displayName: "محمد" }),
     ).toBe("محمد");
-    // «كابتن» only where this screen does not have the captain's name.
+    // «قائد» only where this screen does not have the captain's name.
     expect(
       navigatorName(captain, { teamName: "أسود الشمال", displayName: undefined }),
-    ).toBe("كابتن أسود الشمال");
+    ).toBe("قائد أسود الشمال");
     expect(
       navigatorName(player, { teamName: "أسود الشمال", displayName: "سارة" }),
     ).toBe("سارة");

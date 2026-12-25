@@ -15,6 +15,12 @@ import {
 } from "../challenge-card.presentation";
 import type { PreflightTeam, UnifiedPreflight } from "../types";
 import { challengeMotion, useChallengeMotion } from "./challenge-card-motion";
+import {
+  CaptainControlContext,
+  CaptainPicker,
+  useChooseCaptain,
+} from "./captain-control";
+import { CaptainCrown } from "./captain-crown";
 import { KeyWordTitle } from "./key-word-title";
 import {
   PreflightTeamPanel,
@@ -198,7 +204,8 @@ export function ChallengeLobby({
               <strong
                 dir="ltr"
                 data-testid="challenge-lobby-join-code"
-                className="akwaan-numeral min-h-[40px] text-[32px] leading-[40px] tracking-[5px] text-[color:var(--look-gold)] [font-family:var(--look-number-font)]"
+                // One face for letters and digits, as in the room.
+                className="font-question min-h-[40px] text-[30px] leading-[40px] tracking-[5px] text-[color:var(--look-gold)]"
               >
                 {preflight.join?.joinCode}
               </strong>
@@ -418,10 +425,10 @@ const PLAYER_SIZE = (count: number) =>
           : "h-[78px]";
 
 /**
- * One team at its side of the lobby: its name, its players whole and named (a
- * «؟» while it is short of players), and how many of its phones are connected.
- * A button, so the host can open the team's players — the captain is changed
- * there.
+ * One team at its side of the lobby: its name, who its captain is (and the way
+ * to change them), its players whole and named (a «؟» while it is short of
+ * players), and how many of its phones are connected. The players are a button,
+ * so the host can open the team's details.
  */
 function LobbyTeam({
   team,
@@ -435,17 +442,12 @@ function LobbyTeam({
   const snapshot = useContext(LiveSessionContext)?.snapshot;
   const slot = index % 2 === 0 ? "1" : "2";
   const players = resolvePreflightTeamPlayers(snapshot, team).slice(0, 6);
+  const mayChoose = useContext(CaptainControlContext);
+  const { pending, choose } = useChooseCaptain();
   const avatarOf = (id: string) =>
     snapshot?.participants.find((person) => person.id === id)?.avatarKey;
   return (
-    <button
-      type="button"
-      aria-label={`تفاصيل ${team.teamName}`}
-      data-testid={`challenge-lobby-team-${team.teamId}`}
-      data-ready={team.ready ? "true" : "false"}
-      onClick={onOpen}
-      className="flex min-w-0 flex-col items-center gap-3 rounded-[24px] pt-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)]"
-    >
+    <div className="flex min-w-0 flex-col items-center gap-3 pt-2">
       <span
         title={team.teamName}
         className={cn(
@@ -456,85 +458,118 @@ function LobbyTeam({
       >
         {team.teamName}
       </span>
-      {/* One height whatever the team's size, so a player who joins moves
-          nothing on the page. */}
-      <span className="flex h-[400px] w-full flex-col items-center justify-center gap-1">
-        {players.length > 0 ? (
-          <span
-            className={cn(
-              "grid w-full gap-x-2 gap-y-2.5",
-              players.length > 1 && "grid-cols-2",
-            )}
-          >
-            {players.map((player) => {
-              const avatarKey = avatarOf(player.id);
-              const size = PLAYER_SIZE(
-                // The «؟» of a short team needs a row of its own.
-                players.length > 4 && !team.ready ? 7 : players.length,
-              );
-              return (
-                <span
-                  key={player.id}
-                  data-testid="challenge-lobby-player"
-                  className={cn(
-                    "flex min-w-0 flex-col items-center",
-                    // An odd last player stands in the middle.
-                    "last:odd:col-span-full",
-                    !player.connected && "opacity-40",
-                  )}
-                >
-                  {avatarKey ? (
-                    <LookCharacter
-                      characterKey={avatarKey}
-                      pose={team.ready ? "cheer" : "stand"}
-                      className={cn("block w-auto", size)}
-                    />
-                  ) : (
-                    <TeamMascot
-                      slot={slot}
-                      className={cn("block w-auto", size)}
-                    />
-                  )}
-                  <span className="max-w-full truncate px-1 text-[18px] font-bold leading-[27px]">
-                    <bdi>{player.displayName}</bdi>
-                  </span>
-                </span>
-              );
-            })}
-          </span>
-        ) : (
-          team.ready && (
-            <TeamMascot slot={slot} className="block h-[250px] w-auto" />
-          )
+      {/* Its place is kept while the team is empty, so nothing moves. */}
+      <div className="flex h-[42px] w-full justify-center">
+        {players.length > 0 && (
+          <CaptainPicker
+            teamId={team.teamId}
+            teamName={team.teamName}
+            players={players}
+            captainId={players.find((player) => player.isCaptain)?.id}
+            disabled={pending}
+            {...(mayChoose
+              ? {
+                  onChoose: (id: string | null) => void choose(team.teamId, id),
+                }
+              : {})}
+            className="w-full justify-center"
+            listClassName="end-auto start-0 w-full"
+          />
         )}
-        {!team.ready && (
-          <span
-            aria-hidden
-            className={cn(
-              "grid flex-none place-items-center rounded-full leading-none text-white [font-family:var(--look-title-font)] motion-safe:animate-lobby-pulse",
-              players.length > 0
-                ? "size-12 text-[30px]"
-                : "size-[150px] text-[92px]",
-              slot === "1"
-                ? "bg-team-1-base"
-                : "bg-team-2-base [--lobby-pulse:var(--team-b)]",
-            )}
-          >
-            ؟
-          </span>
-        )}
-      </span>
-      <span
-        role="img"
-        aria-label={`عدد المتصلين في ${team.teamName}: ${team.connectedCount}`}
-        data-testid={`challenge-lobby-count-${team.teamId}`}
-        className={cn(
-          "min-w-[56px] rounded-full bg-[color-mix(in_srgb,var(--look-page)_72%,transparent)] px-4 text-center text-[26px] font-extrabold leading-[42px] [font-family:var(--look-number-font)]",
-          team.ready ? "text-white" : "text-[color:var(--look-gold)]",
-        )}
+      </div>
+      <button
+        type="button"
+        aria-label={`تفاصيل ${team.teamName}`}
+        data-testid={`challenge-lobby-team-${team.teamId}`}
+        data-ready={team.ready ? "true" : "false"}
+        onClick={onOpen}
+        className="flex w-full min-w-0 flex-col items-center gap-3 rounded-[24px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)]"
       >
-        <span className="akwaan-numeral">{team.connectedCount}</span>
-      </span>
-    </button>
+        {/* One height whatever the team's size, so a player who joins moves
+          nothing on the page. */}
+        <span className="flex h-[400px] w-full flex-col items-center justify-center gap-1">
+          {players.length > 0 ? (
+            <span
+              className={cn(
+                "grid w-full gap-x-2 gap-y-2.5",
+                players.length > 1 && "grid-cols-2",
+              )}
+            >
+              {players.map((player) => {
+                const avatarKey = avatarOf(player.id);
+                const size = PLAYER_SIZE(
+                  // The «؟» of a short team needs a row of its own.
+                  players.length > 4 && !team.ready ? 7 : players.length,
+                );
+                return (
+                  <span
+                    key={player.id}
+                    data-testid="challenge-lobby-player"
+                    className={cn(
+                      "flex min-w-0 flex-col items-center",
+                      // An odd last player stands in the middle.
+                      "last:odd:col-span-full",
+                      !player.connected && "opacity-40",
+                    )}
+                  >
+                    <span className="relative block max-w-full flex-none">
+                      {avatarKey ? (
+                        <LookCharacter
+                          characterKey={avatarKey}
+                          pose={team.ready ? "cheer" : "stand"}
+                          className={cn("block w-auto", size)}
+                        />
+                      ) : (
+                        <TeamMascot
+                          slot={slot}
+                          className={cn("block w-auto", size)}
+                        />
+                      )}
+                      {player.isCaptain && (
+                        <CaptainCrown wearer={avatarKey ?? slot} />
+                      )}
+                    </span>
+                    <span className="max-w-full truncate px-1 text-[18px] font-bold leading-[27px]">
+                      <bdi>{player.displayName}</bdi>
+                    </span>
+                  </span>
+                );
+              })}
+            </span>
+          ) : (
+            team.ready && (
+              <TeamMascot slot={slot} className="block h-[250px] w-auto" />
+            )
+          )}
+          {!team.ready && (
+            <span
+              aria-hidden
+              className={cn(
+                "grid flex-none place-items-center rounded-full leading-none text-white [font-family:var(--look-title-font)] motion-safe:animate-lobby-pulse",
+                players.length > 0
+                  ? "size-12 text-[30px]"
+                  : "size-[150px] text-[92px]",
+                slot === "1"
+                  ? "bg-team-1-base"
+                  : "bg-team-2-base [--lobby-pulse:var(--team-b)]",
+              )}
+            >
+              ؟
+            </span>
+          )}
+        </span>
+        <span
+          role="img"
+          aria-label={`عدد المتصلين في ${team.teamName}: ${team.connectedCount}`}
+          data-testid={`challenge-lobby-count-${team.teamId}`}
+          className={cn(
+            "min-w-[56px] rounded-full bg-[color-mix(in_srgb,var(--look-page)_72%,transparent)] px-4 text-center text-[26px] font-extrabold leading-[42px] [font-family:var(--look-number-font)]",
+            team.ready ? "text-white" : "text-[color:var(--look-gold)]",
+          )}
+        >
+          <span className="akwaan-numeral">{team.connectedCount}</span>
+        </span>
+      </button>
+    </div>
   );
 }
