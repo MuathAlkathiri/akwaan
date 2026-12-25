@@ -1,19 +1,45 @@
 /* «رسالة من المسافر»: what the map is painted with, and its phones sideways.
    Only paint: every line drawn on the map comes from the released files. */
 .map {
+  /* The released paint, which the review inbox keeps. */
+  --map-sea: #cdebf0;
+  --map-far: #e3dff0;
+  --map-far-edge: #b9b2d9;
+  --map-land: #fefdfb;
+  --map-coast: #1d173b;
+  --map-border: #8c86b0;
+  --map-lit: hsl(var(--brand-gold));
+  --map-disc: white;
+  --map-star: hsl(var(--brand-gold));
+  --map-said: hsl(var(--brand-navy));
+  --map-corner: 17px;
+}
+/* The game's: a dark sea under cream land. */
+.map[data-paint="night"] {
   --map-sea: #15303d;
   --map-far: #33474f;
   --map-far-edge: #4d646e;
   --map-land: #f1ead9;
+  --map-coast: var(--map-land);
   --map-border: #8f8778;
   --map-lit: #f0b73c;
+  --map-disc: var(--look-gold);
+  --map-star: var(--look-ink);
+  --map-said: white;
+  --map-corner: 20px;
+}
+/* Once the place is out, the land steps back so the answer stands out. */
+.map[data-paint="night"][data-lit="true"] {
+  --map-land: #cfc9bb;
 }
 .sea {
   background: var(--map-sea);
 }
-/* Once the place is out, the land steps back so the answer stands out. */
-.map[data-lit="true"] {
-  --map-land: #cfc9bb;
+.surface {
+  border-radius: var(--map-corner);
+}
+.said {
+  color: var(--map-said);
 }
 
 /* The finger's map keeps its size on a short phone. */

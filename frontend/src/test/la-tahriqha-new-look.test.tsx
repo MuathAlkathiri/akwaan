@@ -130,6 +130,8 @@ describe("a wrong ingredient burns the dish", () => {
     const wrong = screen.getByTestId("la-tahriqha-outside-0");
     expect(wrong).toHaveTextContent("زيتون");
     expect(wrong.className).toContain("--look-wrong");
+    // Whose pick it was: the dot stands on white, never on the red.
+    expect(wrong.querySelector("[aria-hidden].bg-white > .bg-team-2-base")).not.toBeNull();
     expect(screen.getByLabelText("طبق محروق")).toBeInTheDocument();
   });
 

@@ -18,7 +18,10 @@ vi.mock("next/navigation", () => ({
   useParams: () => ({}),
 }));
 import { HostScreensBench } from "@/app/dev/host-screens/bench";
-import { forgetTravelCallMaps } from "@/features/live-game-session/components/travel-call-map";
+import {
+  forgetTravelCallMaps,
+  TravelCallMap,
+} from "@/features/live-game-session/components/travel-call-map";
 
 const realNow = Date.now;
 const realFetch = globalThis.fetch;
@@ -194,4 +197,41 @@ describe("the traveller's phone", () => {
       hit.querySelector("[data-testid='travel-call-cross']"),
     ).not.toBeNull();
   });
+});
+
+describe("the map's paint", () => {
+  it("is the dark one in the game", async () => {
+    tv("play");
+    expect(await screen.findByTestId("travel-call-map")).toHaveAttribute(
+      "data-paint",
+      "night",
+    );
+  });
+
+  // The review inbox shows this map too, and Admin keeps its look.
+  it("stays the released one for whoever does not ask", () => {
+    render(<TravelCallMap mapKey="western-europe" view="tv" pins={[]} />);
+    expect(screen.getByTestId("travel-call-map")).toHaveAttribute(
+      "data-paint",
+      "paper",
+    );
+    const css = readFileSync(
+      resolve(
+        process.cwd(),
+        "src/features/live-game-session/components/travel-call.module.css",
+      ),
+      "utf8",
+    );
+    const paper = css.slice(css.indexOf(".map {"), css.indexOf("}"));
+    for (const paint of ["#cdebf0", "#e3dff0", "#fefdfb", "#1d173b"])
+      expect(paper).toContain(paint);
+  });
+});
+
+it("a message not sent yet is a lined envelope the room can count", () => {
+  tv("traveller");
+  const waiting = [...document.querySelectorAll("svg[data-sent='false'] rect")];
+  expect(waiting.length).toBeGreaterThan(0);
+  for (const envelope of waiting)
+    expect(envelope.getAttribute("stroke")).toContain("-base");
 });

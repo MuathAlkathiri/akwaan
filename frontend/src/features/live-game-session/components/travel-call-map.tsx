@@ -51,7 +51,7 @@ const PHOTO_LEAST = 0.64;
 /** How far a pin turns about its tip from another beside it: 24°. */
 const LEAN = 0.42;
 
-const INK = "var(--look-ink)";
+const INK = "hsl(var(--brand-navy))"; // look-allow: the drawing's own ink
 const GOLD = "var(--map-lit)";
 const TEAM_NAME: Record<TeamSlot, string> = {
   "1": "الفريق الأول",
@@ -189,6 +189,7 @@ export function TravelCallMap({
   photo,
   onPin,
   slot = "1",
+  night = false,
   className,
 }: {
   mapKey: string;
@@ -201,6 +202,8 @@ export function TravelCallMap({
   onPin?: (at: LatLng) => void;
   /** Whose pin `onPin` moves; only read with it. */
   slot?: TeamSlot;
+  /** The game's dark paint; the review inbox keeps the released one. */
+  night?: boolean;
   className?: string;
 }) {
   const { map, failed, retry } = useTravelCallMap(mapKey);
@@ -416,6 +419,7 @@ export function TravelCallMap({
       dir="ltr"
       data-testid="travel-call-map"
       data-lit={result}
+      data-paint={night ? "night" : "paper"}
       className={cn("relative h-full w-full", styles.map, className)}
     >
       <div
@@ -433,8 +437,9 @@ export function TravelCallMap({
         onPointerCancel={onPointerCancel}
         onKeyDown={onKeyDown}
         className={cn(
-          "absolute inset-0 select-none overflow-hidden rounded-[20px] outline-none",
+          "absolute inset-0 select-none overflow-hidden outline-none",
           styles.sea,
+          styles.surface,
           onPin &&
             "cursor-crosshair focus-visible:ring-4 focus-visible:ring-[color:var(--look-gold)]",
         )}
@@ -518,7 +523,10 @@ export function TravelCallMap({
       )}
       {!map && (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center gap-3 font-play text-[18px] font-bold text-white"
+          className={cn(
+            "absolute inset-0 flex flex-col items-center justify-center gap-3 font-play text-[18px] font-bold",
+            styles.said,
+          )}
           style={{ bottom: photoArea?.height }}
         >
           {failed ? (
@@ -566,7 +574,7 @@ function MapDrawing({
           data-testid="travel-call-map-land"
           d={map.land}
           fill="var(--map-land)"
-          stroke="var(--map-land)"
+          stroke="var(--map-coast)"
           strokeWidth={big ? 2.2 : 1.4}
           vectorEffect="non-scaling-stroke"
         />
@@ -849,13 +857,13 @@ function AnswerStar({ x, y, size }: { x: number; y: number; size: number }) {
           cx="24"
           cy="24"
           r="21"
-          fill="var(--look-gold)"
+          fill="var(--map-disc)"
           stroke={INK}
           strokeWidth="3"
         />
         <path
           d="M24 9.5l4.4 9 9.9 1.4-7.2 7 1.7 9.8L24 32l-8.8 4.7 1.7-9.8-7.2-7 9.9-1.4z"
-          fill={INK}
+          fill="var(--map-star)"
           stroke={INK}
           strokeWidth="2.6"
           strokeLinejoin="round"

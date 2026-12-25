@@ -544,6 +544,7 @@ export function TravelCallGameplayPanel({
             : { under: reveal.country })}
           map={
             <TravelCallMap
+              night
               mapKey={reveal.mapKey}
               view="result"
               answer={answer}
@@ -673,6 +674,7 @@ export function TravelCallGameplayPanel({
         empty="ننتظر أول رسالة"
         map={
           <TravelCallMap
+            night
             mapKey={mapKey}
             view="phone"
             slot={ownSlot}
@@ -744,6 +746,7 @@ export function TravelCallGameplayPanel({
       <TravelCallTvMap
         map={
           <TravelCallMap
+            night
             mapKey={reveal.mapKey}
             view="result"
             answer={answer}
@@ -937,14 +940,16 @@ export function TravelCallGameplayPanel({
         center={
           writing || awaited ? (
             <TravelCallTvMap
-              map={<TravelCallMap mapKey={mapKey} view="tv" pins={[]} />}
+              map={<TravelCallMap night mapKey={mapKey} view="tv" pins={[]} />}
             />
           ) : (
             <TravelCallTvMessages
               sender={SENDER}
               messages={view.clues}
               total={view.clueCount}
-              map={<TravelCallMap mapKey={mapKey} view="phone" pins={[]} />}
+              map={
+                <TravelCallMap night mapKey={mapKey} view="phone" pins={[]} />
+              }
             />
           )
         }

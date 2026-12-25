@@ -441,7 +441,9 @@ export function RevealSlots({
                   index * LA_TAHRIQHA_FLIP_STAGGER_MS,
               )}
             >
-              <TeamDot slot={slotOf(pick.teamId)} size={18} />
+              <span aria-hidden className="flex rounded-full bg-white p-[3px]">
+                <TeamDot slot={slotOf(pick.teamId)} size={18} />
+              </span>
               <BidiText>{pick.label}</BidiText>
               <svg
                 width="20"

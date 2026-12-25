@@ -67,6 +67,8 @@ export function TravelCallEnvelope({
           height="28"
           rx="6"
           fill={`hsl(var(--team-${slot}-base) / 0.16)`}
+          stroke={`hsl(var(--team-${slot}-base) / 0.75)`}
+          strokeWidth="2"
         />
       )}
     </svg>
