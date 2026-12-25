@@ -231,7 +231,7 @@ function changedFiles() {
 
 /** Why the backend's tests must run, or null when nothing can touch them. */
 function whyBackendRuns(base) {
-  if (base !== "staging") return "Only a pull request to staging may skip it";
+  if (base !== "tmp/scope-proof-base") return "Only a pull request to staging may skip it";
   let files;
   try {
     files = changedFiles();

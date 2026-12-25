@@ -714,7 +714,7 @@ test("a test job that is missing fails the report, whatever results are there", 
  * Asks for the scope of a pull request: `change` edits a branch of a repository
  * that has both workspaces, and GitHub's merge of it is checked out.
  */
-function scopeOf(t, change, { base = "staging", merge = true, depth } = {}) {
+function scopeOf(t, change, { base = "tmp/scope-proof-base", merge = true, depth } = {}) {
   const root = temporaryFolder();
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const origin = path.join(root, "origin");

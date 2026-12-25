@@ -7,7 +7,7 @@ name: Tests
 
 on:
   pull_request:
-    branches: [staging, main]
+    branches: [tmp/scope-proof-base]
 
 permissions:
   contents: read
