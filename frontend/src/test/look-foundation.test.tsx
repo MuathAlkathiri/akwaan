@@ -9,6 +9,7 @@ import { LookCharacter } from "@/components/look/look-character";
 import { LookStage } from "@/components/look/look-stage";
 import { LookTitle } from "@/components/look/look-title";
 import { worldColour } from "@/lib/world-colour";
+import { HowToPlayPage } from "@/features/how-to-play/components/how-to-play-page";
 import { PLAYER_CHARACTER_KEYS } from "@/features/live-game-session/components/player-characters";
 import { MatchScoreHud } from "@/features/live-game-session/match/components/match-score-hud";
 import * as recap from "@/features/live-game-session/match/components/ryo-result-recap";
@@ -81,6 +82,19 @@ describe("one light for every page", () => {
     const home = read("features/worlds/components/home/home-worlds.module.css");
     expect(home).toContain("background: var(--look-light)");
     expect(home).not.toContain("radial-gradient");
+  });
+
+  it("meets the site's header and footer without a line", () => {
+    render(<PageBanner title="الأسعار" lead="سطر" />);
+    expect(screen.getByTestId("page-banner")).toHaveClass(look.underHeader!);
+    const { container } = render(<HowToPlayPage />);
+    expect(container.querySelector("[data-look-stage]")).toHaveClass(
+      look.betweenBars!,
+    );
+    // The same greys the header is, and the footer starts with.
+    const join = CSS_LOOK.match(/\n\.betweenBars \{[^}]*\}/)![0];
+    expect(join).toMatch(/linear-gradient\(var\(--look-page\), transparent/);
+    expect(join).toMatch(/to top, var\(--look-edge\), transparent/);
   });
 
   it("stays behind the top of a long page instead of stretching down it", () => {

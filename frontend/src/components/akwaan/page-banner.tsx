@@ -1,4 +1,5 @@
 import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import { LookTitle } from "@/components/look/look-title";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +35,7 @@ export function PageBanner({
         data-testid="page-banner"
         glow="#4a2a9e"
         className={cn(
+          look.underHeader,
           "box-border flex flex-col items-center gap-[18px] overflow-x-clip px-[18px] py-7 text-center sm:px-6 sm:pb-10 sm:pt-11",
           className,
         )}

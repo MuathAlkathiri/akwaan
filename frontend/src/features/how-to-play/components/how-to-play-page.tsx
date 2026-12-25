@@ -1,4 +1,6 @@
 import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
+import { cn } from "@/lib/utils";
 import { HowToPlayCta } from "./how-to-play-cta";
 import { HowToPlayHero } from "./how-to-play-hero";
 import { HowToPlaySteps } from "./how-to-play-steps";
@@ -13,7 +15,10 @@ import { HowToPlayWays } from "./how-to-play-ways";
  */
 export function HowToPlayPage() {
   return (
-    <LookStage glow="transparent" className="flex-1">
+    <LookStage
+      glow="transparent"
+      className={cn(look.betweenBars, "flex-1")}
+    >
       <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-14 px-4 pb-20 pt-7 sm:px-8 lg:gap-20 lg:pb-24 lg:pt-12">
         <HowToPlayHero />
         <HowToPlaySteps />

@@ -28,10 +28,24 @@
   background-color: var(--look-ground);
   background-image:
     var(--look-light),
-    radial-gradient(rgb(255 255 255 / 0.055) 1.5px, transparent 1.7px);
+    radial-gradient(rgb(255 255 255 / 0.055) 1.5px, transparent 1.7px),
+    var(--look-join, none);
   background-size:
     auto,
-    22px 22px;
+    22px 22px,
+    auto,
+    auto;
+}
+
+/* A page of the site starts in its header's grey, and ends in the grey its
+   footer starts with, so no line shows where they meet. */
+.underHeader {
+  --look-join: linear-gradient(var(--look-page), transparent min(240px, 60%));
+}
+.betweenBars {
+  --look-join:
+    linear-gradient(var(--look-page), transparent 240px),
+    linear-gradient(to top, var(--look-edge), transparent 240px);
 }
 
 /* A cream or lavender surface: text laid on it is ink again, whatever page the
