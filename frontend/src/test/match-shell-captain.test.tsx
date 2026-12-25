@@ -16,6 +16,10 @@ vi.mock("@/features/match-setup", () => ({
   armUnifiedMatchDouble: vi.fn(),
   switchUnifiedMatchTurn: vi.fn(),
 }));
+// The page's glow asks the catalog for the World; there is no server here.
+vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
+  usePlayableWorlds: () => ({ data: [] }),
+}));
 import { setTeamCaptain } from "@/features/live-game-session/api/live-session-api";
 
 const snapshot = (stage: string = "board") =>

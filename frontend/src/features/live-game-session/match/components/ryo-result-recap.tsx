@@ -157,7 +157,7 @@ export function RyoResultRecap({
         </p>
       </header>
 
-      <div className="mx-auto box-border grid w-full max-w-[1312px] flex-1 grid-cols-[minmax(300px,1fr)_auto_auto] items-end gap-7 px-8 pb-0 pt-5 max-[1199px]:gap-4 max-[1199px]:px-5">
+      <div className="mx-auto box-border grid w-full max-w-[1312px] flex-1 grid-cols-[minmax(300px,1fr)_auto_auto] items-end gap-7 px-8 pb-0 pt-5 max-[1199px]:gap-4 max-[1199px]:px-5 max-[1023px]:grid-cols-[minmax(0,1fr)_auto]">
         <section aria-label="مين أخذها؟" className="self-center pb-8">
           <h2 className="m-0 mb-3 text-[27px] font-normal leading-9 [font-family:var(--look-title-font)]">
             مين أخذها؟
@@ -368,7 +368,8 @@ export function RyoResultRecap({
           })}
         </div>
 
-        <div className="flex flex-col items-center gap-3 self-center pb-8 text-center">
+        {/* A tablet held upright has no third column: the way on goes above. */}
+        <div className="flex flex-col items-center gap-3 self-center pb-8 text-center max-[1023px]:order-first max-[1023px]:col-span-2">
           <span className="text-[20px] font-medium leading-[26px] text-[color:var(--look-on-soft)]">
             اللي بعده
           </span>

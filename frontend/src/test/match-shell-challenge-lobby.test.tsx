@@ -94,20 +94,20 @@ function show({
 
 function expectNavy(navy: boolean) {
   const header = screen.getByTestId("match-header");
+  // «VS» takes the page's own text colour: ink on white, light on charcoal.
+  expect(screen.getByTestId("hud-vs").className).toContain(
+    "text-[color:var(--look-on-soft)]",
+  );
   if (navy) {
     expect(header).toHaveAttribute("data-on-navy", "true");
     expect(header.className).toContain("bg-transparent");
     expect(header.className).not.toContain("bg-white");
     expect(screen.getByTestId("challenge-lobby-backdrop")).toBeInTheDocument();
-    expect(screen.getByTestId("hud-vs").className).toContain("text-[#7A5E1E]");
   } else {
     expect(header).not.toHaveAttribute("data-on-navy");
     expect(header.className).toContain("bg-white");
     expect(header.className).not.toContain("bg-transparent");
     expect(screen.queryByTestId("challenge-lobby-backdrop")).toBeNull();
-    expect(screen.getByTestId("hud-vs").className).not.toContain(
-      "text-[#7A5E1E]",
-    );
   }
 }
 
