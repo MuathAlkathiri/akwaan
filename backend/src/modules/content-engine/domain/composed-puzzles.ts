@@ -1650,6 +1650,7 @@ export function composePuzzle(
       familyKey as NumbersFamily,
       seed,
       variant,
+      place,
     ) as ComposedPuzzle;
   }
   if (familyKey in PATHS_VARIANTS) {

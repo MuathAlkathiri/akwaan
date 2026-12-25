@@ -16,6 +16,7 @@ import {
   seededRandom,
   shuffled,
 } from './composed-kit';
+import { DrawPlace, nextOf } from './composed-fun-kit';
 
 /**
  * Drawn visual puzzles for `puzzles.numbers-estimation` (Moving XO).
@@ -807,9 +808,26 @@ function drawPipCard(
   );
 }
 
+/** [groups, dots in each, dots left over]: 8 to 20 dots in all. */
+export const dotGroups = (
+  variantKey: string,
+): Array<readonly [number, number, number]> =>
+  [2, 3, 4, 5, 6].flatMap((groups) =>
+    [2, 3, 4, 5, 6].flatMap((each) =>
+      (variantKey === 'groups-plus-extra' ? [1, 2, 3] : [0])
+        .filter((extra) => extra < each)
+        .map((extra) => [groups, each, extra] as const)
+        .filter(([many, dots, more]) => {
+          const total = many * dots + more;
+          return total >= 8 && total <= 20;
+        }),
+    ),
+  );
+
 function composeSubitizing(
   seed: string,
   variantKey: string,
+  place?: DrawPlace,
 ): ComposedPuzzleDrawing {
   const random = seededRandom(`numbers:subitizing:${variantKey}:${seed}`);
   const colour = pick(NAMED_COLOURS, random);
@@ -867,12 +885,14 @@ function composeSubitizing(
     };
   }
 
-  const groups = pick([3, 4] as const, random);
-  const perGroup = pick([3, 4, 5] as const, random);
-  const extra =
-    variantKey === 'groups-plus-extra'
-      ? pick([1, 2, 3] as const, random)
-      : 0;
+  const [groups, perGroup, extra] = nextOf(
+    dotGroups(variantKey),
+    `dot-groups:${variantKey}`,
+    seed,
+    place,
+    undefined,
+    ([many, each, more]) => String(many * each + more),
+  );
   const total = groups * perGroup + extra;
   const { options, correctOptionId } = numericChoices(
     total,
@@ -1101,6 +1121,7 @@ export function composeNumbers(
   familyKey: NumbersFamily,
   seed: string,
   variantKey: string,
+  place?: DrawPlace,
 ): ComposedPuzzleDrawing {
   switch (familyKey) {
     case 'colour-pattern-position':
@@ -1112,7 +1133,7 @@ export function composeNumbers(
     case 'time-angle-intuition':
       return composeTimeAngle(seed, variantKey);
     case 'structured-subitizing-count':
-      return composeSubitizing(seed, variantKey);
+      return composeSubitizing(seed, variantKey, place);
     case 'visual-quantity-estimate':
       return composeQuantityEstimate(seed, variantKey);
   }

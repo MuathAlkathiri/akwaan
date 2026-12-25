@@ -136,6 +136,7 @@ const EASED_WALKED = new Set([
   'length-illusion-ratio',
   'thread-length',
   'bomb-number-puzzles',
+  'structured-subitizing-count',
 ]);
 
 /** A family whose templates each walk a list, once a batch (`nextOf`). */

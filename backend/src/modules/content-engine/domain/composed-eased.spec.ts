@@ -13,6 +13,7 @@ import {
   pilesOf,
 } from './composed-closest';
 import { threadValues } from './composed-closest-paths';
+import { dotGroups } from './composed-numbers';
 import { MIRROR_TIMES } from './composed-observation';
 import { composePuzzle } from './composed-puzzles';
 import { isWalkedFamily } from './composed-visuals';
@@ -107,6 +108,28 @@ describe('the eased families', () => {
         }).variant,
     );
     expect(new Set(shown).size).toBe(10);
+  });
+
+  it('groups of dots stay between 8 and 20, and repeat nothing in ten', () => {
+    for (const variant of ['equal-groups', 'groups-plus-extra']) {
+      expect(dotGroups(variant).length).toBeGreaterThan(14);
+      const shown = SEEDS.slice(0, 10).map((_, ordinal) => {
+        const item = composePuzzle(
+          'structured-subitizing-count',
+          `s:${ordinal}`,
+          variant,
+          { seed: 's', ordinal },
+        );
+        const [, many, each, more, total] = /(\d+)x(\d+)\+(\d+)=(\d+)/
+          .exec(item.variant)!
+          .map(Number);
+        expect(many * each + more).toBe(total);
+        expect(total).toBeGreaterThanOrEqual(8);
+        expect(total).toBeLessThanOrEqual(20);
+        return item.variant;
+      });
+      expect(new Set(shown).size).toBe(10);
+    }
   });
 
   it('a close-up has enough hand-picked things for many batches', () => {

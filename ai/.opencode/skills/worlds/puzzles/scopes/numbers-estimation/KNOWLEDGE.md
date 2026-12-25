@@ -926,7 +926,7 @@ out of generation; `pausedReason` says why.
           "brief": "Four to six drawn dice faces to sum quickly."
         }
       ],
-      "capacity": 200
+      "capacity": 120
     },
     {
       "familyKey": "ratio-intuition",
