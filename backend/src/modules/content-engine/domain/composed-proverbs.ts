@@ -166,17 +166,6 @@ const basket = (cx: number, top: number) =>
   );
 
 const ground = (y = 600) => line(`M 80 ${y} H 1120`, 7);
-const row = (keys: readonly string[], height: number, bottom: number) =>
-  keys
-    .map((key, index) =>
-      standing(
-        key,
-        1200 - (1200 / keys.length) * (index + 0.5),
-        bottom,
-        height,
-      ),
-    )
-    .join('');
 
 // ── The proverbs ──────────────────────────────────────────────────────────
 

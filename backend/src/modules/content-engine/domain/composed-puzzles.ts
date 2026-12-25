@@ -124,7 +124,11 @@ import {
   composeFunRyo,
   isFunRyoFamily,
 } from './composed-ryo-fun';
-import { FUN_XO_VARIANTS, composeFunXo, isFunXoFamily } from './composed-xo-fun';
+import {
+  FUN_XO_VARIANTS,
+  composeFunXo,
+  isFunXoFamily,
+} from './composed-xo-fun';
 import {
   NUMBERS_VARIANTS,
   NumbersFamily,

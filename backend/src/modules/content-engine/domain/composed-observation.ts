@@ -8,7 +8,6 @@ import {
   asOptions,
   frame,
   letterBadge,
-  pick,
   round,
   sameReason,
   seededRandom,
