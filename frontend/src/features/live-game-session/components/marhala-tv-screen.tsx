@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookStage } from "@/components/look/look-stage";
 import { cn } from "@/lib/utils";
 import {
   PlayField,
@@ -10,10 +11,13 @@ import {
 } from "../match/components/stage/play-field";
 import { OPTION_LETTERS } from "../match/components/stage/drawn-phone";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
+import { useStageGlow } from "../match/components/stage/stage-context";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import type { TeamSlot } from "@/lib/team-identity";
 import { MARHALA_CHALLENGE_NAME } from "../match/marhala.presentation";
 import { DeciderHighlight } from "../match/components/stage/decider-highlight";
+import marhalaStyles from "../match/components/marhala-stage.module.css";
+import { MarhalaDie } from "./marhala-die";
 import { personPhrase, type PersonPhraseKind } from "../match/person-phrases";
 
 /**
@@ -49,10 +53,10 @@ export function MarhalaTvScreen({
   testId: string;
 }) {
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={useStageGlow(rayColor)}
       data-testid={testId}
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       <PlayTopRow
         {...(scope ? { scope } : {})}
@@ -66,40 +70,113 @@ export function MarhalaTvScreen({
       />
       {options}
       <PlayField columns teams={teams} rayColor={rayColor} center={center} />
-    </section>
+    </LookStage>
   );
 }
 
-/** The three levels under «وش تختارون؟», each with the die it rolls. */
-export function MarhalaLevelChips({
-  levels,
-}: {
-  levels: ReadonlyArray<{ label: string; dice: string; available: boolean }>;
-}) {
+export interface MarhalaLevelChip {
+  label: string;
+  dice: string;
+  available: boolean;
+  /** The stations this level could reach, with what each one does. */
+  stations: ReadonlyArray<{
+    position: number;
+    kind: "plain" | "up" | "down" | "finish";
+  }>;
+}
+
+/** A station a level could reach: green up, red down, gold at the finish. */
+export function MarhalaStationChip({
+  position,
+  kind,
+  size = "tv",
+}: MarhalaLevelChip["stations"][number] & { size?: "tv" | "phone" }) {
   return (
     <span
-      data-testid="marhala-level-chips"
-      className="mt-2 flex flex-wrap items-center justify-center gap-3"
+      data-kind={kind}
+      className={cn(
+        "box-border flex items-center justify-center gap-1 font-extrabold [font-family:var(--look-number-font)]",
+        size === "tv"
+          ? "h-[38px] min-w-[38px] rounded-[11px] px-1.5 text-[21px]"
+          : "h-[clamp(34px,5.2dvh,42px)] min-w-[40px] rounded-xl px-1.5 text-[20px]",
+        kind === "up"
+          ? "bg-[var(--look-right)] text-white"
+          : kind === "down"
+            ? "bg-[var(--look-wrong)] text-white"
+            : kind === "finish"
+              ? "bg-[var(--look-gold-deep)] text-[color:var(--look-ink)]"
+              : "bg-white text-[color:var(--look-ink)]",
+      )}
     >
-      {levels.map((level) => (
-        <span
-          key={level.label}
-          className={cn(
-            "box-border whitespace-nowrap rounded-[14px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-5 font-play text-[22px] font-bold leading-[42px] text-[hsl(var(--brand-navy))]",
-            !level.available && "opacity-45 line-through",
-          )}
-        >
-          {level.label}{" "}
-          <span className="font-medium text-brand-slate">{level.dice}</span>
-        </span>
-      ))}
+      {position}
+      {(kind === "up" || kind === "down") && (
+        <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden>
+          <path
+            d={
+              kind === "down"
+                ? "M6 1v12M1.5 8.5 6 13l4.5-4.5"
+                : "M6 13V1M1.5 5.5 6 1l4.5 4.5"
+            }
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.6}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
     </span>
   );
 }
 
 /**
+ * The three levels under «وش تختارون؟», each with the die it rolls and the
+ * stations it could reach.
+ */
+export function MarhalaLevelChips({
+  levels,
+}: {
+  levels: readonly MarhalaLevelChip[];
+}) {
+  return (
+    <ul
+      data-testid="marhala-level-chips"
+      className="mx-auto box-border grid w-full max-w-[1120px] list-none grid-cols-3 gap-3.5 px-8 pb-2 pt-0"
+    >
+      {levels.map((level) => (
+        <li
+          key={level.label}
+          className={cn(
+            "box-border flex min-w-0 items-center justify-between gap-3 rounded-[20px] bg-[var(--look-surface-3)] px-5 py-1.5 text-white",
+            !level.available && "line-through opacity-45",
+          )}
+        >
+          <span className="min-w-0 text-start">
+            <strong
+              className={cn(
+                "block text-[30px] font-normal leading-[38px] [font-family:var(--look-title-font)]",
+              )}
+            >
+              {level.label}
+            </strong>{" "}
+            <span className="block whitespace-nowrap text-[17px] font-medium leading-6 text-[color:var(--look-lavender)]">
+              {level.dice}
+            </span>
+          </span>
+          <span className="flex flex-none gap-1.5">
+            {level.stations.map((station) => (
+              <MarhalaStationChip key={station.position} {...station} />
+            ))}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
  * The question's choices in one row across the screen. On a reveal the right
- * one is green and the one the team chose, when wrong, coral.
+ * one is green and the one the team chose, when wrong, red.
  */
 export function MarhalaOptionsRow({
   options,
@@ -128,15 +205,17 @@ export function MarhalaOptionsRow({
             data-testid={`marhala-option-${option.id}`}
             data-state={right ? "right" : chosen ? "wrong" : "plain"}
             className={cn(
-              "box-border flex h-[58px] min-w-0 items-center gap-3 rounded-2xl border-[2.5px] px-3.5 font-question text-[24px] font-bold",
+              "box-border flex h-[58px] min-w-0 items-center gap-3 rounded-[18px] px-3 font-question text-[24px] font-bold",
               right
-                ? "border-[hsl(var(--brand-navy))] bg-brand-mint"
+                ? "bg-[var(--look-right)] text-white"
                 : chosen
-                  ? "border-[hsl(var(--brand-navy))] bg-brand-coral"
-                  : "border-[#CFC5F0] bg-[#F9F7FE]",
+                  ? "bg-[var(--look-wrong)] text-white"
+                  : "bg-[var(--look-cream)] text-[color:var(--look-ink)]",
+              // On a reveal the other choices step back.
+              correctId && !right && !chosen && "opacity-50",
             )}
           >
-            <span className="size-9 flex-none rounded-[10px] bg-[#57429F] text-center text-[21px] leading-[34px] text-white">
+            <span className="grid size-9 flex-none place-items-center rounded-[11px] bg-[var(--look-glow)] text-[21px] font-normal leading-none text-white [font-family:var(--look-title-font)]">
               {OPTION_LETTERS[index]}
             </span>
             <span className="line-clamp-2 min-w-0 text-[clamp(17px,1.6vw,24px)] leading-tight">
@@ -197,16 +276,25 @@ export function MarhalaPlayerStatus({
   );
 }
 
-/** The middle of the field: the board, and the question's picture beside it. */
+/**
+ * The middle of the field: the board, the question's picture beside it, and
+ * the die that has just come up over it.
+ */
 export function MarhalaBoardCenter({
   board,
   media,
+  die,
 }: {
   board: ReactNode;
   media?: ReactNode;
+  /** The number the die shows while it lies over the board. */
+  die?: number;
 }) {
   return (
-    <div className="flex size-full min-w-0 gap-3.5" data-testid="marhala-center">
+    <div
+      className="flex size-full min-w-0 gap-3.5"
+      data-testid="marhala-center"
+    >
       {media && (
         <div
           data-testid="marhala-media"
@@ -215,7 +303,28 @@ export function MarhalaBoardCenter({
           <div className="w-full">{media}</div>
         </div>
       )}
-      <div className="relative my-2 min-w-0 flex-1 self-stretch">{board}</div>
+      <div className="relative my-2 min-w-0 flex-1 self-stretch">
+        <div
+          className={cn(
+            "absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none",
+            die !== undefined && "opacity-40",
+          )}
+        >
+          {board}
+        </div>
+        {die !== undefined && (
+          <div
+            data-testid="marhala-tv-die"
+            className="absolute inset-0 grid place-items-center"
+          >
+            <MarhalaDie
+              key={die}
+              value={die}
+              className={cn("size-[168px]", marhalaStyles.dieLand)}
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

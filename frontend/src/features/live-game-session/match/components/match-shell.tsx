@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { TurnSlotContext } from "./turn-slot";
+import { BoardLateJoin } from "./board-late-join";
 import { DeciderSlotContext } from "./stage/decider-highlight";
 import { ArrowLeftRight } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import stageStyles from "./stage/stage.module.css";
-import endStyles from "./match-end.module.css";
+import shellStyles from "./match-shell.module.css";
+import { EndScoreHud } from "./match-end-pieces";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { Header } from "@/components/layout/header";
 import { CaptainControl, CaptainControlContext } from "./captain-control";
@@ -23,12 +24,32 @@ import { FitStage } from "./fit-stage";
 import { useLaptopBoard } from "./use-laptop-board";
 import { SELF_FRAMED_MODES } from "./unified-challenge-stage";
 import { useChallengeLobby } from "../lobby-challenges";
-import { ChallengeLobbyBackdrop } from "./challenge-lobby-backdrop";
+import { ChallengeLobbyBackdrop, LookPageBackdrop } from "./challenge-lobby-backdrop";
 import { BoardBackdropSlotContext } from "./unified-board";
 import {
   OpenOnSecondScreen,
   RoomWorlds,
 } from "../../components/room-header";
+
+/**
+ * Challenges in the new look from their count to their result: their page stays
+ * charcoal through every wait in between. Add a challenge once it is converted;
+ * until then `match-shell.module.css` goes by the screen inside.
+ */
+const LOOK_CHALLENGE_KEYS: ReadonlySet<string> = new Set([
+  "read-your-opponent",
+  "first-note",
+  "marhala",
+  "laqatha",
+  "bomb",
+  "closest",
+  "moving-xo",
+  "combo",
+  "top-5",
+  "qassa-athar",
+  "travel-call",
+  "la-tahriqha",
+]);
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */
 export function MatchShell({
@@ -44,7 +65,7 @@ export function MatchShell({
   const [turnSlot, setTurnSlot] = useState<HTMLElement | null>(null);
   // The strip under the header that names whoever the Match is waiting on.
   const [deciderSlot, setDeciderSlot] = useState<HTMLElement | null>(null);
-  // A layer behind the board, where it draws its World panels.
+  // A layer behind the board, where it lights the page in a World's colour.
   const [boardBackdrop, setBoardBackdrop] = useState<HTMLElement | null>(null);
   const match = snapshot?.match;
   const teams: HudTeam[] = (
@@ -95,15 +116,34 @@ export function MatchShell({
       match?.stage.key === "challenge_result" ||
       match?.stage.key === "preflight");
   // The room before the first challenge, on the big screen: its header carries
-  // the Match's Worlds and «افتحها على شاشة ثانية», and the lavender rays sit
-  // under everything below it (RoomEmpty).
+  // the Match's Worlds and «افتحها على شاشة ثانية».
   const inRoom =
     Boolean(snapshot) && !started && actor !== "participant";
-  // The end of the Match: dark purple rays under everything below the header
-  // (batch 7), on this screen only.
+  // The end of the Match stands on the same charcoal page, and lights it in the
+  // colour of whatever it is showing, as the board does.
   const atEnd =
     started && actor !== "participant" && match?.stage.key === "match_complete";
   const laptopBoard = useLaptopBoard() && onBoard;
+  // The stages a charcoal page can stand under; the stylesheet decides.
+  // The room and the board are converted from end to end; the rest go by the
+  // screen inside.
+  const lookBoard = onBoard && actor !== "participant";
+  // Nothing has arrived yet, or it could not: the wait and the error.
+  const beforeSnapshot = !snapshot && actor !== "participant";
+  const mayBeDark =
+    namesDecider || inRoom || lookBoard || atEnd || beforeSnapshot;
+  const lookChallengeKey =
+    match?.stage.key === "challenge"
+      ? snapshot?.gameplay?.mode.key
+      : match?.stage.key === "challenge_result"
+        ? match.challengeResult?.challengeKey
+        : undefined;
+  const lookPage =
+    inRoom ||
+    lookBoard ||
+    atEnd ||
+    beforeSnapshot ||
+    (mayBeDark && LOOK_CHALLENGE_KEYS.has(lookChallengeKey ?? ""));
   const boardControlsAvailable =
     actor === "controller" && match?.stage.key === "board";
   const canScore =
@@ -157,10 +197,11 @@ export function MatchShell({
     }
   };
 
+  const ScoreHud = atEnd ? EndScoreHud : MatchScoreHud;
   const hud = inRoom ? (
     <RoomWorlds />
   ) : teams.length === 2 ? (
-      <MatchScoreHud
+      <ScoreHud
         teams={teams}
         activeTeamId={activeTeamId}
         doubles={match?.doubles}
@@ -177,7 +218,6 @@ export function MatchShell({
             }),
           )
         }
-        onNavy={showsLobby}
         onArmDouble={(teamId) =>
           void runControl("double", () =>
             armUnifiedMatchDouble({
@@ -195,54 +235,49 @@ export function MatchShell({
       dir="rtl"
       className={cn(
         "relative flex min-h-dvh flex-col",
+        mayBeDark && shellStyles.page,
         fixedScreen && "md:h-dvh md:overflow-hidden",
-        // Plain paper over the site's stars and discs: the laptop board is
-        // dense enough without them. From 1024px the board's World panels
-        // cover it, edge to edge, under the header.
-        laptopBoard && "bg-white",
-        onBoard && "lg:isolate",
+        lookBoard && "isolate",
         showsLobby && "isolate",
-        inRoom && "isolate bg-white",
-        atEnd && "isolate bg-white",
+        inRoom && "isolate",
+        atEnd && "isolate",
       )}
       data-testid="match-shell"
       data-challenge-lobby={showsLobby || undefined}
+      data-look-page={showsLobby || lookPage || undefined}
     >
-      {showsLobby && <ChallengeLobbyBackdrop />}
-      {inRoom && (
-        <div
-          aria-hidden
-          data-testid="room-backdrop"
-          className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-0 top-16 -z-10 min-[820px]:top-[4.5rem]",
-            stageStyles.roomRays,
-          )}
-        />
+      {showsLobby ? (
+        <ChallengeLobbyBackdrop />
+      ) : (
+        mayBeDark &&
+        !lookBoard &&
+        !atEnd && (
+          <LookPageBackdrop
+            className={shellStyles.backdrop}
+            {...(inRoom ? { testId: "room-backdrop" } : {})}
+          />
+        )
       )}
-      {atEnd && (
-        <div
-          aria-hidden
-          data-testid="match-end-backdrop"
-          className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-0 top-16 -z-10 min-[820px]:top-[4.5rem]",
-            endStyles.rays,
-          )}
-        />
-      )}
-      {onBoard && (
+      {(lookBoard || atEnd) && (
         <div
           ref={setBoardBackdrop}
           aria-hidden
           data-testid="board-backdrop"
-          className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden bg-white lg:block"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         />
+      )}
+      {/* Here and not in the board: the fitted stage would cut it, and it
+          belongs beside the turn's title. */}
+      {lookBoard && actor === "controller" && snapshot && (
+        <BoardLateJoin sessionId={snapshot.sessionId} />
       )}
       <CaptainControlContext.Provider value={canChangeCaptain}>
         <Header
           variant="match"
           merged
-          onNavy={showsLobby}
-          boardRule={onBoard}
+          onNavy={
+            showsLobby || inRoom || lookBoard || atEnd || beforeSnapshot
+          }
           hud={hud}
           {...(inRoom
             ? { end: <OpenOnSecondScreen /> }
@@ -256,8 +291,8 @@ export function MatchShell({
                         data-testid="board-progress-pill"
                         className={
                           laptopBoard
-                            ? "shrink-0 whitespace-nowrap text-body text-brand-slate"
-                            : "inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 text-small font-bold text-[hsl(var(--brand-navy))] sm:min-h-10 sm:px-4 sm:text-body"
+                            ? "shrink-0 whitespace-nowrap text-body text-[color:var(--look-on-soft)]"
+                            : "inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--look-surface-3)] px-3 text-small font-bold text-white sm:min-h-10 sm:px-4 sm:text-body"
                         }
                       >
                         {/* A phone's bar has no room for the sentence: there it is a
@@ -297,14 +332,14 @@ export function MatchShell({
               data-testid="active-team-band"
               data-team-id={activeTeam.id}
               className={cn(
-                "font-display inline-flex min-h-12 -rotate-1 items-center gap-3 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-lead font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:text-h3",
+                "inline-flex min-h-12 items-center gap-3 rounded-full bg-[var(--look-gold)] px-6 text-lead font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)] sm:text-h3",
                 match?.stage.key === "board" && "sr-only",
               )}
             >
               <span
                 aria-hidden
                 className={cn(
-                  "size-5 shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))]",
+                  "size-4 shrink-0 rounded-full border-2 border-white/80",
                   activeIdentity.dot,
                 )}
               />
@@ -315,7 +350,7 @@ export function MatchShell({
                 type="button"
                 aria-label="تبديل دور اختيار التحدي"
                 disabled={Boolean(pendingControl)}
-                className="grid size-14 shrink-0 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40"
+                className="grid size-14 shrink-0 place-items-center rounded-full bg-[var(--look-surface-3)] text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)] disabled:opacity-40 motion-reduce:transition-none"
                 onClick={() =>
                   void runControl("turn", () =>
                     switchUnifiedMatchTurn({
@@ -335,7 +370,7 @@ export function MatchShell({
           <div
             ref={setDeciderSlot}
             data-testid="decider-slot"
-            className="relative z-10 mx-auto flex w-full max-w-[92rem] flex-none items-center justify-center gap-5 px-3 pt-3 empty:pt-0 sm:px-5 md:h-[72px] md:empty:pt-3"
+            className="relative z-10 mx-auto flex w-full max-w-[92rem] flex-none items-center justify-center gap-5 px-3 pt-3 empty:pt-0 sm:px-5 md:h-[72px] md:empty:pt-3 md:has-[[data-testid=reveal-audio-locked]]:px-[210px]"
           />
         )}
 
@@ -346,6 +381,7 @@ export function MatchShell({
         <div
           className={cn(
             "mx-auto flex w-full max-w-[92rem] flex-1 flex-col px-3 pb-10 pt-3 sm:px-5",
+            mayBeDark && shellStyles.region,
             fixedScreen && "md:min-h-0 md:pb-4",
             // The end's podiums stand on the foot of the screen.
             atEnd && "md:pb-0",

@@ -4,6 +4,7 @@ import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
 import { teamName } from "../presentation";
 import { ChallengeResultCanvas, ResultQuiet } from "./challenge-result-canvas";
+import { BoomMark } from "./stage/bomb-dial";
 import { TickIcon } from "./stage/drawn-phone";
 import { TeamDot } from "./stage/play-field";
 
@@ -40,12 +41,28 @@ export function BombResultRecap({
       ).length,
     ]),
   );
+  // The team whose clock ran out: why the other one won, even with fewer right
+  // answers.
+  const boomTeamId = result.tie
+    ? null
+    : items.find((item) => item.outcome === "timeout")?.teamId;
+  const boomLine = boomTeamId
+    ? `انفجرت عند ${teamName(snapshot, boomTeamId)}`
+    : null;
+  const question = "وين راحت القنبلة؟";
   return (
     <ChallengeResultCanvas
       result={result}
       snapshot={snapshot}
       testId="bomb-terminal-summary"
-      listTitle="وين راحت القنبلة؟"
+      listTitle={
+        // One line over the list: a long name takes the question's place.
+        !boomLine
+          ? question
+          : boomLine.length > 26
+            ? boomLine
+            : `${question} ${boomLine}`
+      }
       totals={right}
       unit="إجابات صحيحة"
       {...(sound === undefined ? {} : { sound })}
@@ -66,10 +83,19 @@ export function BombResultRecap({
             <span className="flex flex-none items-center gap-2">
               {item.outcome === "correct" ? (
                 <TickIcon size={30} />
+              ) : item.outcome === "skipped" ? (
+                <ResultQuiet>تخطي</ResultQuiet>
               ) : (
-                <ResultQuiet>
-                  {item.outcome === "skipped" ? "تخطي" : "خلص الوقت"}
-                </ResultQuiet>
+                <>
+                  <BoomMark />
+                  {/* A long list has room for the answer or the words, not
+                      both: the drawing says it there. */}
+                  {items.length > 5 ? (
+                    <span className="sr-only">خلص الوقت</span>
+                  ) : (
+                    <ResultQuiet>خلص الوقت</ResultQuiet>
+                  )}
+                </>
               )}
               {slot && <TeamDot slot={slot} size={20} />}
             </span>

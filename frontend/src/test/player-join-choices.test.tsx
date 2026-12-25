@@ -17,6 +17,8 @@ import {
   type MockInstance,
 } from "vitest";
 import { PlayerJoinPage } from "@/features/live-game-session/components/player-join-page";
+import JoinLiveSessionRoute from "@/app/join/live-session/[joinCode]/page";
+import { buildJoinInvite } from "@/lib/share";
 import { participantCredentialStorage } from "@/features/live-game-session/storage/participant-credential-storage";
 
 const api = vi.hoisted(() => ({
@@ -30,6 +32,32 @@ vi.mock("@/features/live-game-session/api/live-session-api", async (load) => ({
     typeof import("@/features/live-game-session/api/live-session-api")
   >()),
   ...api,
+}));
+
+/** Whose seat the room opened on, once the player is in. */
+const seat = vi.hoisted(() => ({ shown: vi.fn() }));
+vi.mock(
+  "@/features/live-game-session/components/player-lobby",
+  async (load) => {
+    const real =
+      await load<
+        typeof import("@/features/live-game-session/components/player-lobby")
+      >();
+    return {
+      ...real,
+      PlayerLobby: (props: { participantId: string }) => {
+        seat.shown(props.participantId);
+        return <real.PlayerLobby {...props} />;
+      },
+    };
+  },
+);
+
+const address = vi.hoisted(() => ({ query: "" }));
+vi.mock("next/navigation", async (load) => ({
+  ...(await load<typeof import("next/navigation")>()),
+  useParams: () => ({ joinCode: "YQ6WBTN" }),
+  useSearchParams: () => new URLSearchParams(address.query),
 }));
 
 /**
@@ -77,13 +105,16 @@ const JOINED = {
   snapshot: { participants: [], teams: [] },
 };
 
-function mount() {
+function mount(teamMark?: string) {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
   render(
     <QueryClientProvider client={client}>
-      <PlayerJoinPage joinCode="YQ6WBTN" />
+      <PlayerJoinPage
+        joinCode="YQ6WBTN"
+        {...(teamMark === undefined ? {} : { teamMark })}
+      />
     </QueryClientProvider>,
   );
   return { client };
@@ -146,7 +177,7 @@ describe("the player's phone", () => {
     const input = await screen.findByLabelText("اسمك");
     expect(input).toHaveValue("");
     expect(input).toHaveAttribute("placeholder", "اسمك هنا");
-    expect(screen.getByText("وش اسمك؟")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "وش اسمك؟" })).toBeInTheDocument();
   });
 
   it("asks for a name before the sides, in gold, not red", async () => {
@@ -273,10 +304,221 @@ describe("the player's phone", () => {
   it("offers the code again when it opens nothing (JoinCode)", async () => {
     api.resolveJoinCode.mockRejectedValue({ response: { status: 404 } });
     mount();
-    expect(await screen.findByText("الكود ما ضبط")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "الكود ما ضبط" })).toBeInTheDocument();
     expect(screen.getByText("يمكن انتهى، أو فيه حرف غلط")).toBeInTheDocument();
     expect(screen.getByLabelText("كود الغرفة")).toHaveAttribute("maxLength", "7");
     expect(screen.getByRole("button", { name: "ادخل" })).toBeInTheDocument();
+  });
+
+  describe("after scanning a team's own code", () => {
+    const BLUE = "team-b";
+    const refuse = (code: string) =>
+      api.joinLiveSession.mockRejectedValue({ response: { data: { code } } });
+    const linked = () => screen.findByTestId("join-linked-team");
+    const enter = async (name = "ريم") => {
+      await userEvent.type(await screen.findByLabelText("اسمك"), name);
+      await userEvent.click(screen.getByTestId("join-next"));
+    };
+
+    it("says the team and joins it, with no team question", async () => {
+      api.joinLiveSession.mockResolvedValue(JOINED);
+      mount(BLUE);
+      expect(await linked()).toHaveTextContent("بتدخل مع الأزرق");
+      expect(screen.getByTestId("join-next")).toHaveTextContent("ادخل");
+      await enter();
+      await waitFor(() =>
+        expect(api.joinLiveSession.mock.calls[0][1]).toMatchObject({
+          displayName: "ريم",
+          requestedTeamId: "team-blue",
+        }),
+      );
+      expect(screen.queryByTestId("join-team")).toBeNull();
+    });
+
+    it("reads the team from the very link the QR draws", async () => {
+      const id = "3f2a91bc-0c57-4c9e-8a53-0f6f6f0a1b2c";
+      api.resolveJoinCode.mockResolvedValue(
+        room({
+          teams: [
+            { id: "b70d44e1-93aa-4f0e-b1f7-5a0f3f8f9e10", name: "الأزرق", playerCount: 0 },
+            { id, name: "الأحمر", playerCount: 0 },
+          ],
+        }),
+      );
+      address.query = new URL(buildJoinInvite("YQ6WBTN", id).url).search;
+      render(
+        <QueryClientProvider client={new QueryClient()}>
+          <JoinLiveSessionRoute />
+        </QueryClientProvider>,
+      );
+      expect(await linked()).toHaveTextContent("بتدخل مع الأحمر");
+    });
+
+    it("still asks for the name first", async () => {
+      mount(BLUE);
+      await linked();
+      await userEvent.click(screen.getByTestId("join-next"));
+      expect(screen.getByText("اسمك أول، عشان يعرفونك")).toBeInTheDocument();
+      expect(api.joinLiveSession).not.toHaveBeenCalled();
+    });
+
+    it("does not join from the keyboard, which hides the team", async () => {
+      mount(BLUE);
+      await linked();
+      const input = screen.getByLabelText("اسمك");
+      await userEvent.type(input, "ريم{Enter}");
+      expect(input).not.toHaveFocus();
+      expect(api.joinLiveSession).not.toHaveBeenCalled();
+    });
+
+    it("goes back for a taken character and still joins the same team", async () => {
+      refuse("AVATAR_TAKEN");
+      mount(BLUE);
+      await linked();
+      await enter();
+      expect(await screen.findByTestId("join-character-taken")).toBeInTheDocument();
+      expect(await linked()).toHaveTextContent("بتدخل مع الأزرق");
+      refuse("SOMETHING_ELSE");
+      await userEvent.click(screen.getByTestId("join-next"));
+      // Only the newest reason is on the screen.
+      expect(await screen.findByTestId("join-notice")).toBeInTheDocument();
+      expect(screen.queryByTestId("join-character-taken")).toBeNull();
+      expect(api.joinLiveSession.mock.calls[1][1]).toMatchObject({
+        requestedTeamId: "team-blue",
+      });
+      await userEvent.type(screen.getByLabelText("اسمك"), "ا");
+      expect(screen.queryByTestId("join-notice")).toBeNull();
+    });
+
+    it("keeps the team the player tapped when the character is refused", async () => {
+      api.resolveJoinCode.mockResolvedValue(counts(6, 2));
+      mount(BLUE);
+      await toTeams();
+      refuse("AVATAR_TAKEN");
+      await userEvent.click(team("team-red"));
+      expect(await linked()).toHaveTextContent("بتدخل مع الأحمر");
+    });
+
+    it("says the room is full, not the team, once both are", async () => {
+      refuse("TEAM_FULL");
+      mount(BLUE);
+      await linked();
+      api.resolveJoinCode.mockResolvedValue(counts(6, 6));
+      await enter();
+      await screen.findByTestId("join-team");
+      await waitFor(() =>
+        expect(screen.getByTestId("join-notice")).toHaveTextContent(
+          "الغرفة مليانة: 12 لاعب بالكثير",
+        ),
+      );
+    });
+
+    it("lets the player change it to the other team", async () => {
+      api.joinLiveSession.mockResolvedValue(JOINED);
+      mount(BLUE);
+      await linked();
+      await userEvent.click(screen.getByRole("button", { name: "غيّر الفريق" }));
+      expect(await linked()).toHaveTextContent("بتدخل مع الأحمر");
+      await enter();
+      await waitFor(() =>
+        expect(api.joinLiveSession.mock.calls[0][1]).toMatchObject({
+          requestedTeamId: "team-red",
+        }),
+      );
+    });
+
+    it("offers no change to a team that is full", async () => {
+      api.resolveJoinCode.mockResolvedValue(counts(2, 6));
+      mount(BLUE);
+      await linked();
+      expect(screen.queryByRole("button", { name: "غيّر الفريق" })).toBeNull();
+    });
+
+    it.each([
+      ["no team", undefined],
+      ["an unknown team", "nobody"],
+    ])("asks for the team when the link has %s", async (_name, mark) => {
+      mount(mark);
+      await toTeams();
+      expect(team("team-blue")).toBeEnabled();
+      expect(team("team-red")).toBeEnabled();
+      expect(screen.queryByTestId("join-notice")).toBeNull();
+    });
+
+    it("says the team is full and offers the other", async () => {
+      api.resolveJoinCode.mockResolvedValue(counts(6, 2));
+      mount(BLUE);
+      expect(await screen.findByTestId("join-notice")).toHaveTextContent(
+        "الأزرق مليان، تقدر تدخل مع الأحمر",
+      );
+      expect(screen.queryByTestId("join-linked-team")).toBeNull();
+      await toTeams();
+      expect(team("team-blue")).toBeDisabled();
+      expect(team("team-red")).toBeEnabled();
+    });
+
+    it("keeps the full room's own message", async () => {
+      api.resolveJoinCode.mockResolvedValue(counts(6, 6));
+      mount(BLUE);
+      expect(await screen.findByTestId("join-notice")).toHaveTextContent(
+        "الغرفة مليانة: 12 لاعب بالكثير",
+      );
+      expect(screen.queryByTestId("join-linked-team")).toBeNull();
+      expect(screen.getByTestId("join-next")).toBeDisabled();
+    });
+
+    it("goes on to the teams when the last place went meanwhile", async () => {
+      refuse("TEAM_FULL");
+      mount(BLUE);
+      await linked();
+      await enter();
+      expect(await screen.findByTestId("join-team")).toBeInTheDocument();
+      expect(screen.getByTestId("join-notice")).toHaveTextContent(
+        "هالفريق مليان، اختر الثاني",
+      );
+    });
+
+    it("shows any other refusal where the player stands", async () => {
+      refuse("SOMETHING_ELSE");
+      mount(BLUE);
+      await linked();
+      await enter();
+      expect(await screen.findByTestId("join-notice")).toHaveTextContent(
+        "ما قدرنا ندخلك. جرّب مرة ثانية",
+      );
+      expect(screen.getByTestId("join-name")).toBeInTheDocument();
+    });
+
+    it("returns a seated player to their place, whatever team the link names", async () => {
+      participantCredentialStorage.set("YQ6WBTN", {
+        ...JOINED,
+        credentialExpiresAt: "2999-01-01T00:00:00.000Z",
+      } as never);
+      api.reconnectLiveParticipant.mockResolvedValue(JOINED);
+      mount("team-r");
+      await waitFor(() =>
+        expect(api.reconnectLiveParticipant.mock.calls[0]?.[0]).toBe("c"),
+      );
+      await waitFor(() => expect(seat.shown).toHaveBeenCalledWith("p1"));
+      expect(screen.queryByTestId("join-name")).toBeNull();
+      expect(api.joinLiveSession).not.toHaveBeenCalled();
+    });
+
+    it("leaves the placing to the host in a room that works that way", async () => {
+      api.resolveJoinCode.mockResolvedValue(
+        room({ assignmentPolicy: "host-assigned" }),
+      );
+      api.joinLiveSession.mockResolvedValue(JOINED);
+      mount(BLUE);
+      await screen.findByLabelText("اسمك");
+      expect(screen.queryByTestId("join-linked-team")).toBeNull();
+      await enter();
+      await waitFor(() =>
+        expect(
+          api.joinLiveSession.mock.calls[0][1].requestedTeamId,
+        ).toBeUndefined(),
+      );
+    });
   });
 
   describe("while the player is choosing", () => {

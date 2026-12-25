@@ -9,7 +9,7 @@ import { FacePlanet } from "./state-card";
  * show (initial Match hydration, Resume, the Match-creation orchestration).
  *
  * A lavender planet with a happy face, a dashed orbit and one gold star going
- * round it, inside the same lavender sticker card as the error states — so
+ * round it, inside the same cream card as the error states — so
  * waiting and failing are visibly one family. The line under it is the
  * caller's, in the first person plural: «نجهّز مباراتكم».
  *
@@ -40,7 +40,7 @@ export function AkwaanLoader({
         className,
       )}
     >
-      <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-[26px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-8 py-9 text-center text-[hsl(var(--brand-navy))] shadow-[6px_7px_0_hsl(var(--brand-navy))]">
+      <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-[26px] border border-[color:var(--look-line)] bg-[var(--look-cream)] px-8 py-9 text-center text-[color:var(--look-ink)] shadow-[0_6px_24px_rgb(27_23_59/0.14)]">
         <div className="relative grid size-36 place-items-center">
           <span
             aria-hidden
@@ -69,7 +69,7 @@ export function AkwaanLoader({
           />
         </div>
         {label && (
-          <p className="font-display text-h3 font-black leading-heading">
+          <p className="text-h3 font-normal leading-heading [font-family:var(--look-title-font)]">
             {label}
           </p>
         )}

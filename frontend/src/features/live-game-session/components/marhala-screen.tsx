@@ -36,13 +36,16 @@ import {
   marhalaBeatAt,
   marhalaBeatPosition,
   marhalaPositionOf,
+  marhalaPossibleLandings,
   marhalaPromptText,
   marhalaSteps,
+  marhalaTileKind,
   readMarhalaView,
   type MarhalaBeat,
   type MarhalaView,
 } from "../match/marhala.presentation";
 import type { GameplayRuntimeSnapshot } from "../model";
+import { UnderlinedTitle } from "../match/components/underlined-title";
 import {
   MarhalaBoardCenter,
   MarhalaLevelChips,
@@ -63,6 +66,27 @@ export function marhalaDiceLine(range: { min: number; max: number }): string {
   if (range.max - range.min === 1) return `النرد ${range.min} أو ${range.max}`;
   if (range.max === range.min) return `النرد ${range.min}`;
   return `النرد ${range.min} إلى ${range.max}`;
+}
+
+/** The stations a level could reach from here, and what each one does. */
+export function marhalaLevelStations(
+  position: number,
+  range: { min: number; max: number },
+) {
+  return marhalaPossibleLandings(position, range).map((station) => {
+    const kind = marhalaTileKind(station);
+    return {
+      position: station,
+      kind:
+        kind === "boost"
+          ? "up"
+          : kind === "trap"
+            ? "down"
+            : kind === "finish"
+              ? "finish"
+              : "plain",
+    } as const;
+  });
 }
 
 /**
@@ -301,7 +325,7 @@ function MarhalaScreenBody({
         options || !answer ? undefined : (
           <>
             الجواب{" "}
-            <strong className="text-[hsl(var(--brand-navy))]">
+            <strong className="text-white">
               <bdi>{answer}</bdi>
             </strong>
           </>
@@ -336,7 +360,7 @@ function MarhalaScreenBody({
         subtitle = answer ? (
           <>
             الجواب{" "}
-            <strong className="text-[hsl(var(--brand-navy))]">
+            <strong className="text-white">
               <bdi>{answer}</bdi>
             </strong>
           </>
@@ -375,7 +399,7 @@ function MarhalaScreenBody({
       <MarhalaTvScreen
         testId={beat.kind === "miss" ? "marhala-tv-wrong" : "marhala-tv-move"}
         {...(scope ? { scope } : {})}
-        title={title}
+        title={question ? title : <UnderlinedTitle text={title} />}
         question={question}
         titleSize={beat.kind === "miss" ? (title.length > 40 ? "sm" : "md") : "xl"}
         {...(subtitle ? { subtitle } : {})}
@@ -395,6 +419,7 @@ function MarhalaScreenBody({
         center={
           <MarhalaBoardCenter
             media={media}
+            {...(beat.kind === "dice" ? { die: movement } : {})}
             board={
               <MarhalaBoard
                 teams={boardTeams}
@@ -523,16 +548,18 @@ function MarhalaScreenBody({
       <MarhalaTvScreen
         testId="marhala-tv-level"
         {...(scope ? { scope } : {})}
-        title="وش تختارون؟"
-        subtitle={
+        title={<UnderlinedTitle text="وش تختارون؟" tone="gold" />}
+        options={
           <MarhalaLevelChips
-            levels={MARHALA_BANDS.map((band) => ({
-              label: band.label,
-              dice: marhalaDiceLine(
-                view.movementRanges[band.difficulty] ?? band,
-              ),
-              available: view.availableDifficulties.includes(band.difficulty),
-            }))}
+            levels={MARHALA_BANDS.map((band) => {
+              const range = view.movementRanges[band.difficulty] ?? band;
+              return {
+                label: band.label,
+                dice: marhalaDiceLine(range),
+                available: view.availableDifficulties.includes(band.difficulty),
+                stations: marhalaLevelStations(ownPosition, range),
+              };
+            })}
           />
         }
         {...(timer ? { end: timer } : {})}
@@ -548,14 +575,14 @@ function MarhalaScreenBody({
       <MarhalaTvScreen
         testId="marhala-tv-roll"
         {...(scope ? { scope } : {})}
-        title="صح عليهم!"
+        title={<UnderlinedTitle text="صح عليهم!" />}
         titleSize="xl"
         {...(pending?.correctAnswer
           ? {
               subtitle: (
                 <>
                   الجواب{" "}
-                  <strong className="text-[hsl(var(--brand-navy))]">
+                  <strong className="text-white">
                     <bdi>{pending.correctAnswer}</bdi>
                   </strong>
                 </>
@@ -574,7 +601,11 @@ function MarhalaScreenBody({
       <MarhalaTvScreen
         testId={waitingForNext ? "marhala-next-question" : "marhala-tv-pending"}
         {...(scope ? { scope } : {})}
-        title={waitingForNext ? "السؤال الجاي بعد لحظة…" : "نجهّز السؤال…"}
+        title={
+          <UnderlinedTitle
+            text={waitingForNext ? "السؤال الجاي بعد لحظة…" : "نجهّز السؤال…"}
+          />
+        }
         subtitle={`${teamName(active)} على ${ownPosition}`}
         teams={teams}
         rayColor={rayColor}

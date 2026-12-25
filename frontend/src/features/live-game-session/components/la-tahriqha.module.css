@@ -59,9 +59,13 @@
   animation: no 0.35s ease-out both;
 }
 
-@keyframes caret {
-  50% {
-    opacity: 0;
+/* A phone held sideways: the dish on the right, what to press on the left. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .play {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 18px;
   }
 }
 

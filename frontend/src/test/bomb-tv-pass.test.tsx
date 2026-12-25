@@ -49,7 +49,8 @@ describe("a right answer on the Bomb's screen", () => {
     const title = screen.getByTestId("play-title");
     const size = title.className.match(/text-\[\d+px\] leading-\[\d+px\]/)?.[0];
     expect(size).toBeTruthy();
-    expect(title).toHaveClass("font-play");
+    // The call is in the titles' face; the space it holds is in the question's.
+    expect(title).toHaveClass("[font-family:var(--look-title-font)]");
     expect(title.querySelector("[aria-hidden]")).toHaveClass("font-question");
     cleanup();
     show({ kind: "play", hurry: false });

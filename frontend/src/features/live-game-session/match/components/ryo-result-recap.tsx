@@ -1,9 +1,10 @@
 "use client";
 
-import { useContext, useEffect } from "react";
+import { useContext, type CSSProperties } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import { WorldRays } from "@/components/akwaan/world-rays";
-import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
+import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { teamName } from "../presentation";
 import { ChallengeResultActionContext } from "./challenge-result-action";
@@ -14,14 +15,19 @@ import {
   ryoNoPoints,
   ryoPointsOf,
 } from "../../components/ryo-view-model";
-import { useRyoRayColor } from "../../components/ryo-tv-screen";
 import { CrossIcon, NextArrow, TickIcon } from "./stage/drawn-phone";
-import { usePlaySound } from "./stage/play-sound";
+import { Confetti, Crown, WinSound } from "./stage/celebration";
+import { UnderlinedWord } from "./key-word-title";
+import { TeamDot } from "./stage/play-field";
+import { useStageGlow } from "./stage/stage-context";
 import { TeamMascot } from "./stage/team-mascot";
 import { signedPoint } from "./stage/teams-stage";
 import styles from "./stage/stage.module.css";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
+
+// Moved to the stage folder; the recaps that import them from here still do.
+export { Confetti, Crown, WinSound };
 
 /**
  * One RYO item, as the server recorded it.
@@ -62,32 +68,6 @@ export interface RyoResultDetails {
   tie?: boolean;
 }
 
-/** Results already cheered on this screen, so a re-render never cheers twice. */
-const cheered = new Set<string>();
-
-export function WinSound({ resultId }: { resultId: string }) {
-  const play = usePlaySound();
-  useEffect(() => {
-    if (cheered.has(resultId)) return;
-    cheered.add(resultId);
-    play("win");
-  }, [play, resultId]);
-  return null;
-}
-
-function Dot({ slot, size = 14 }: { slot: TeamSlot; size?: number }) {
-  return (
-    <span
-      aria-hidden
-      style={{ width: size, height: size }}
-      className={cn(
-        "box-border inline-block flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
-        slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
-      )}
-    />
-  );
-}
-
 /**
  * The finished «اقرأ خصمك», on its own full canvas: who took it, each
  * question's answer with what both teams did and what it earned them, the two
@@ -106,7 +86,7 @@ export function RyoResultRecap({
   /** Cheer for a winner; off for a preview. */
   sound?: boolean;
 }) {
-  const rayColor = useRyoRayColor();
+  const glow = useStageGlow();
   const continueAction = useContext(ChallengeResultActionContext);
   const details = result.details as RyoResultDetails | undefined;
   const items = details?.items ?? [];
@@ -133,35 +113,43 @@ export function RyoResultRecap({
   }));
 
   return (
-    <div
+    <LookStage
+      glow={glow}
       data-testid="ryo-result-recap"
       data-outcome={winnerId ? "win" : "tie"}
-      className="relative isolate flex min-h-[640px] flex-1 flex-col overflow-hidden rounded-[28px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[640px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       {sound && winnerId && (
         <CountdownSurfaceProvider surface="stage">
           <WinSound resultId={result.id} />
         </CountdownSurfaceProvider>
       )}
-      <WorldRays color={rayColor} centerY="64%" className="-z-10" />
       {winnerId && <Confetti />}
 
       <header
         data-testid="ryo-result-winner"
-        className={cn("px-8 pt-6 text-center", styles.fadeUp)}
+        className={cn("px-8 pt-[18px] text-center", styles.fadeUp)}
       >
-        <h1 className="akwaan-logo-title m-0 break-words text-[clamp(44px,4.4vw,62px)] leading-[1.35]">
+        <h1
+          className={cn(
+            look.call,
+            "m-0 break-words text-[66px] leading-[88px]",
+          )}
+        >
           {winnerName ? (
             <>
-              كفو يا <bdi>{winnerName}</bdi>!
+              كفو يا{" "}
+              <UnderlinedWord tone="inherit">
+                <bdi>{winnerName}</bdi>!
+              </UnderlinedWord>
             </>
           ) : (
-            "تعادل!"
+            <UnderlinedWord tone="inherit">تعادل!</UnderlinedWord>
           )}
         </h1>
         <p
           data-testid="ryo-match-point"
-          className="m-0 mt-1 text-[22px] font-medium leading-[34px] text-brand-slate"
+          className="m-0 mt-2.5 text-[22px] font-medium leading-[32px] text-[color:var(--look-on-soft)]"
         >
           {winnerName
             ? "التحدي لكم، ومعه نقطة في المباراة"
@@ -169,9 +157,9 @@ export function RyoResultRecap({
         </p>
       </header>
 
-      <div className="mx-auto box-border grid w-full max-w-[1312px] flex-1 grid-cols-[minmax(0,1fr)_auto_220px] items-end gap-8 px-8 pb-0 pt-5">
+      <div className="mx-auto box-border grid w-full max-w-[1312px] flex-1 grid-cols-[minmax(300px,1fr)_auto_auto] items-end gap-7 px-8 pb-0 pt-5 max-[1199px]:gap-4 max-[1199px]:px-5 max-[1023px]:grid-cols-[minmax(0,1fr)_auto]">
         <section aria-label="مين أخذها؟" className="self-center pb-8">
-          <h2 className="m-0 mb-3 text-[21px] font-bold leading-8">
+          <h2 className="m-0 mb-3 text-[27px] font-normal leading-9 [font-family:var(--look-title-font)]">
             مين أخذها؟
           </h2>
           <ol
@@ -204,12 +192,12 @@ export function RyoResultRecap({
                   key={item.itemIndex ?? index}
                   data-testid={`ryo-result-item-${index}`}
                   className={cn(
-                    "box-border flex items-center gap-4 rounded-[18px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-4 py-2.5",
+                    "box-border flex items-center gap-4 rounded-[20px] bg-[var(--look-cream)] px-4 py-2.5 text-[color:var(--look-ink)]",
                     styles.resultRise,
                   )}
                   style={{ animationDelay: `${180 + index * 120}ms` }}
                 >
-                  <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-lobby-card-2 text-[22px] font-bold text-white">
+                  <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-[var(--look-glow)] text-[22px] font-extrabold text-white [font-family:var(--look-number-font)]">
                     {index + 1}
                   </span>
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -221,7 +209,7 @@ export function RyoResultRecap({
                         className="inline-flex items-center gap-1.5 whitespace-nowrap"
                         data-testid={`ryo-result-answer-${index}`}
                       >
-                        <Dot slot={answeringSlot} />
+                        <TeamDot slot={answeringSlot} size={14} />
                         <span className="sr-only">
                           {teamName(snapshot, item.answeringTeamId)}
                         </span>
@@ -230,7 +218,7 @@ export function RyoResultRecap({
                             {item.correct ? "جاوبوا صح" : "جاوبوا غلط"}
                             <span
                               className={cn(
-                                "inline-flex size-5 items-center justify-center rounded-full border-2 border-[hsl(var(--brand-navy))]",
+                                "inline-flex size-5 items-center justify-center rounded-full text-[color:var(--look-ink)]",
                                 item.correct ? "bg-sem-success" : "bg-sem-error",
                               )}
                             >
@@ -249,7 +237,7 @@ export function RyoResultRecap({
                         className="inline-flex items-center gap-1.5 whitespace-nowrap"
                         data-testid={`ryo-result-read-${index}`}
                       >
-                        <Dot slot={opposingSlot} />
+                        <TeamDot slot={opposingSlot} size={14} />
                         <span className="sr-only">
                           {teamName(snapshot, item.opposingTeamId)}
                         </span>
@@ -263,7 +251,7 @@ export function RyoResultRecap({
                     data-testid={`ryo-result-points-${index}`}
                   >
                     {ryoNoPoints(points) || earned.length === 0 ? (
-                      <span className="rounded-[10px] border-[2.5px] border-lobby-line bg-brand-lavender px-3 text-[17px] font-bold leading-[30px] text-brand-slate">
+                      <span className="rounded-[10px] bg-[var(--look-lavender-soft)] px-3 text-[17px] font-bold leading-[30px] text-brand-slate">
                         محد
                       </span>
                     ) : (
@@ -272,11 +260,16 @@ export function RyoResultRecap({
                           key={teamId}
                           data-delta={delta}
                           className={cn(
-                            "inline-flex items-center gap-1.5 rounded-[10px] border-[2.5px] border-[hsl(var(--brand-navy))] px-2.5 text-[18px] font-bold leading-[30px]",
-                            delta > 0 ? "bg-brand-mint" : "bg-brand-coral",
+                            "inline-flex items-center gap-1.5 rounded-[10px] px-2.5 text-[18px] font-extrabold leading-[30px] text-white [font-family:var(--look-number-font)]",
+                            delta > 0
+                              ? "bg-[var(--look-right)]"
+                              : "bg-[var(--look-wrong)]",
                           )}
                         >
-                          <Dot slot={teamIdentityOf(teamId, teams).slot} size={12} />
+                          <TeamDot
+                            slot={teamIdentityOf(teamId, teams).slot}
+                            size={12}
+                          />
                           <span className="sr-only">
                             {teamName(snapshot, teamId)}
                           </span>
@@ -299,7 +292,7 @@ export function RyoResultRecap({
             return (
               <div
                 key={team.id}
-                className="flex w-[236px] flex-col items-center"
+                className="flex w-[clamp(190px,17vw,236px)] max-[1199px]:w-[168px] flex-col items-center"
                 data-testid={`ryo-podium-${team.slot}`}
                 data-winner={won ? "true" : "false"}
               >
@@ -318,16 +311,23 @@ export function RyoResultRecap({
                       won ? "size-[184px]" : winnerId ? "size-[136px]" : "size-[160px]",
                     )}
                   >
-                    <TeamMascot slot={team.slot} className="size-full" />
+                    <TeamMascot
+                      slot={team.slot}
+                      pose={won ? "cheer" : winnerId ? "sad" : "stand"}
+                      className="size-full"
+                    />
                   </span>
                 </div>
                 <div
                   className={cn(
-                    "box-border flex w-full flex-col items-center gap-1.5 border-[2.5px] border-[hsl(var(--brand-navy))] px-3 pb-3 pt-4",
-                    won ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
-                    index === 0
-                      ? "rounded-tr-[22px]"
-                      : "rounded-tl-[22px] border-r-0",
+                    "box-border flex w-full flex-col items-center gap-1.5 px-3 pb-3 pt-4",
+                    won
+                      ? "rounded-t-[22px] bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+                      : team.slot === "1"
+                        ? "bg-team-1-fill text-team-1-fill-foreground"
+                        : "bg-team-2-fill text-team-2-fill-foreground",
+                    !won &&
+                      (index === 0 ? "rounded-tr-[22px]" : "rounded-tl-[22px]"),
                     styles.podiumRise,
                   )}
                   style={{ minHeight: height, animationDelay: `${index * 120}ms` }}
@@ -338,7 +338,7 @@ export function RyoResultRecap({
                     <strong
                       data-testid={`ryo-mechanic-total-${team.slot}`}
                       className={cn(
-                        "font-bold",
+                        "font-extrabold [font-family:var(--look-number-font)]",
                         won
                           ? "text-[104px] leading-[116px]"
                           : "text-[76px] leading-[88px]",
@@ -349,8 +349,15 @@ export function RyoResultRecap({
                       </bdi>
                     </strong>
                   )}
-                  <strong className="flex max-w-full items-center gap-2 text-center text-[22px] font-bold leading-[30px]">
-                    <Dot slot={team.slot} size={16} />
+                  <strong
+                    className={cn(
+                      "flex max-w-full items-center gap-2 text-center font-normal [font-family:var(--look-title-font)]",
+                      team.name.length > 14
+                        ? "text-[22px] leading-[28px]"
+                        : "text-[26px] leading-[32px]",
+                    )}
+                  >
+                    <TeamDot slot={team.slot} size={18} />
                     <bdi className="line-clamp-2 min-w-0 break-words">
                       {team.name}
                     </bdi>
@@ -361,10 +368,13 @@ export function RyoResultRecap({
           })}
         </div>
 
-        <div className="flex flex-col items-center gap-3 self-center pb-8 text-center">
-          <span className="text-[20px] font-medium leading-[26px] text-brand-slate">
-            اللي بعده
-          </span>
+        {/* A tablet held upright has no third column: the way on goes above. */}
+        <div className="flex flex-col items-center gap-3 self-center pb-8 text-center empty:pb-0 max-[1023px]:order-first max-[1023px]:col-span-2">
+          {continueAction && (
+            <span className="text-[20px] font-medium leading-[26px] text-[color:var(--look-on-soft)]">
+              اللي بعده
+            </span>
+          )}
           {continueAction ? (
             <button
               type="button"
@@ -375,8 +385,14 @@ export function RyoResultRecap({
                   ? "challenge-result-continue-preview"
                   : "challenge-result-continue"
               }
+              style={
+                {
+                  "--lit-ring": "hsl(var(--brand-gold) / 0.45)",
+                } as CSSProperties
+              }
               className={cn(
-                "box-border flex h-[72px] items-center gap-3 whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 text-[27px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-60",
+                "box-border flex h-[72px] items-center gap-3 whitespace-nowrap rounded-full bg-[var(--look-gold)] px-7 text-[31px] font-normal text-[color:var(--look-ink)] transition-transform max-[1199px]:px-5 max-[1199px]:text-[25px] [font-family:var(--look-title-font)] hover:-translate-y-0.5 disabled:opacity-60",
+                styles.lit,
               )}
             >
               {continueAction.label}
@@ -385,61 +401,6 @@ export function RyoResultRecap({
           ) : null}
         </div>
       </div>
-    </div>
-  );
-}
-
-export function Crown() {
-  return (
-    <svg
-      width="76"
-      height="56"
-      viewBox="0 0 76 56"
-      aria-hidden
-      stroke="hsl(var(--brand-navy))"
-      strokeWidth="3.5"
-      strokeLinejoin="round"
-      fill="hsl(var(--brand-gold))"
-    >
-      <path d="M6 18l16 14L38 6l16 26 16-14-6 34H12z" />
-    </svg>
-  );
-}
-
-const CONFETTI = [
-  { left: 8, delay: 0, slot: "gold" },
-  { left: 17, delay: 380, slot: "1" },
-  { left: 26, delay: 120, slot: "mint" },
-  { left: 38, delay: 620, slot: "2" },
-  { left: 49, delay: 240, slot: "gold" },
-  { left: 61, delay: 500, slot: "coral" },
-  { left: 72, delay: 60, slot: "1" },
-  { left: 83, delay: 440, slot: "mint" },
-  { left: 92, delay: 200, slot: "2" },
-] as const;
-
-export function Confetti() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-[5]">
-      {CONFETTI.map((piece, index) => (
-        <i
-          key={index}
-          className={cn(
-            "absolute top-0 block h-[18px] w-[10px] rounded-[3px] border-2 border-[hsl(var(--brand-navy))]",
-            piece.slot === "gold"
-              ? "bg-[hsl(var(--brand-gold))]"
-              : piece.slot === "mint"
-                ? "bg-brand-mint"
-                : piece.slot === "coral"
-                  ? "bg-brand-coral"
-                  : piece.slot === "1"
-                    ? "bg-team-1-base"
-                    : "bg-team-2-base",
-            styles.confetti,
-          )}
-          style={{ left: `${piece.left}%`, animationDelay: `${piece.delay}ms` }}
-        />
-      ))}
-    </div>
+    </LookStage>
   );
 }

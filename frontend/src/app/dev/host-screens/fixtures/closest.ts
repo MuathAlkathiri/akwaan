@@ -343,6 +343,18 @@ export const closest: MechanicBenchFixture = {
         } as BenchRuntime;
       })(),
     },
+    // The clip plays first: the microphone opens after it.
+    "voice-hear": {
+      participantId: "p-a1",
+      runtime: (() => {
+        const turn = voiceTurn(true);
+        return {
+          ...turn,
+          availableActions: ["mode:submit-voice-mimic"],
+          modeState: { ...turn.modeState, isAssignedActor: true, actorTeamId: "team-a" },
+        } as BenchRuntime;
+      })(),
+    },
     // The first team's take is in; the other team records.
     "voice-sent": {
       participantId: "p-a1",

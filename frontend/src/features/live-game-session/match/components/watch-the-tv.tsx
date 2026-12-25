@@ -34,14 +34,14 @@ export function WatchTheTv({
       data-testid={testId}
       data-watch-the-tv
       className={cn(
-        "flex min-h-0 flex-1 flex-col items-center justify-center gap-4 rounded-[22px] p-6 text-center text-[hsl(var(--brand-navy))]",
+        "flex min-h-0 flex-1 flex-col items-center justify-center gap-4 rounded-[22px] p-6 text-center text-[color:var(--look-ink)]",
         teamId && snapshot
           ? teamIdentityOf(teamId, snapshot.teams).surface
           : "bg-brand-wash",
       )}
     >
       <FacePlanet mood="happy" className="size-24" />
-      <p className="inline-flex items-center gap-2 font-display text-h3 font-extrabold">
+      <p className="inline-flex items-center gap-2 text-h3 font-normal [font-family:var(--look-title-font)]">
         عيونكم على التلفزيون
         <Tv className="size-7 shrink-0" aria-hidden />
       </p>

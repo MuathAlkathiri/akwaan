@@ -126,7 +126,7 @@ describe("the worlds page reads availability from the catalog", () => {
   it("announces an upcoming World without making it selectable", () => {
     renderHome();
     const card = screen.getByTestId("upcoming-world-movies");
-    // A plain name pill under «عوالم جاية»: nothing to press, nothing to pick.
+    // A sleeping planet and its name: nothing to press, nothing to pick.
     expect(card.tagName).toBe("LI");
     expect(card).toHaveTextContent("الأفلام");
     expect(within(card).queryByRole("button")).toBeNull();
@@ -148,14 +148,29 @@ describe("the worlds page reads availability from the catalog", () => {
     expect(within(upcomingList()!).queryByText("الأغاني")).toBeNull();
   });
 
-  it("invites a World suggestion as a sticker with a real link out", () => {
+  it.each([
+    ["food", "عالم الأكل", "الأكل"],
+    ["countries", "عالم الدول", "الدول"],
+  ])("takes %s out of what is coming once it opens", (slug, name, short) => {
+    setCatalog([world("anime", "أنمي", 1), MOVIES, world(slug, name, 3, "upcoming")]);
+    const before = renderHome();
+    expect(within(upcomingList()!).getByText(short)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name })).toBeNull();
+    before.unmount();
+
+    setCatalog([world("anime", "أنمي", 1), MOVIES, world(slug, name, 3)]);
+    renderHome();
+    expect(within(upcomingList()!).queryByText(short)).toBeNull();
+    expect(screen.getByRole("button", { name })).toBeInTheDocument();
+  });
+
+  it("invites a World suggestion with a real link out", () => {
     renderHome();
     const box = screen.getByTestId("suggest-world");
-    expect(box).toHaveTextContent("في بالك عالم تبينا نضيفه؟ قول لنا");
+    expect(box).toHaveTextContent("تبي عالم ثاني؟ قل لنا");
     const link = within(box).getByRole("link", { name: /اقترحه علينا في تيك توك/ });
     expect(link).toHaveAttribute("href", "https://www.tiktok.com/@playakwaan");
     expect(link).toHaveAttribute("target", "_blank");
-    expect(link.className).toContain("shadow-[3px_4px_0");
     expect(
       within(box).getByRole("link", { name: "اقترحه علينا في إنستقرام @playakwaan" }),
     ).toHaveAttribute("href", "https://www.instagram.com/playakwaan/");

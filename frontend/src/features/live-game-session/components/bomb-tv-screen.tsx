@@ -2,8 +2,12 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
+import { UnderlinedWord } from "../match/components/key-word-title";
+import { UnderlinedTitle } from "../match/components/underlined-title";
 import {
   AnswerChip,
   BombDial,
@@ -11,11 +15,13 @@ import {
 } from "../match/components/stage/bomb-dial";
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
 import {
+  FieldMascot,
   FieldTurnStatus,
   PlayField,
   PlayTopRow,
   type FieldTeam,
 } from "../match/components/stage/play-field";
+import { useStageGlow } from "../match/components/stage/stage-context";
 import styles from "../match/components/stage/stage.module.css";
 import {
   BOMB_COPY,
@@ -68,9 +74,10 @@ export function BombTvScreen({
   moment: BombMoment;
   rayColor: string;
 }) {
+  const glow = useStageGlow(rayColor);
   const indexOf = (id: string | undefined) =>
     teams.findIndex((team) => team.id === id);
-  let title: ReactNode = prompt;
+  let title: ReactNode = <UnderlinedTitle text={prompt} />;
   let side: ReactNode = BOMB_COPY.rule;
   let fieldTeams: [FieldTeam, FieldTeam];
   let overlay: ReactNode = null;
@@ -81,7 +88,7 @@ export function BombTvScreen({
     const loserIndex = Math.max(0, indexOf(moment.loserTeamId ?? activeTeamId));
     const loser = teams[loserIndex]!;
     const winner = teams[1 - loserIndex]!;
-    title = bombBoomTitle(loser.name);
+    title = <BoomTitle name={loser.name} />;
     side = bombWinnerLine(winner.name);
     answer = moment.answer;
     shake = true;
@@ -90,14 +97,25 @@ export function BombTvScreen({
         ? field(team, {
             status: BOMB_COPY.timeUp,
             phone: <DrawnPhone slot={team.slot} state="cracked" tilt={9} />,
+            pose: "sad",
             raised: true,
-            above: <BoomBurst className="-mt-10" />,
+            // Drawn towards the picture, clear of the team's own name.
+            above: (
+              <BoomBurst
+                size={290}
+                className={cn(
+                  "-mt-6",
+                  index === 0 ? "-translate-x-9" : "translate-x-9",
+                )}
+              />
+            ),
           })
         : field(team, {
             status: bombSurvivedLine(team.seconds),
             phone: (
               <DrawnPhone slot={team.slot} state="right" tilt={tiltOf(index)} />
             ),
+            pose: "cheer",
             raised: true,
           }),
     ) as [FieldTeam, FieldTeam];
@@ -123,6 +141,7 @@ export function BombTvScreen({
             phone: (
               <DrawnPhone slot={team.slot} state="right" tilt={tiltOf(index)} />
             ),
+            pose: "cheer",
             raised: true,
           })
         : field(team, {
@@ -181,26 +200,24 @@ export function BombTvScreen({
   }
 
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={glow}
       data-testid="bomb-stage"
       data-moment={moment.kind}
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       <PlayTopRow
         {...(scope ? { scope } : {})}
         challengeName="القنبلة"
         {...(progress ? { progress } : {})}
         title={title}
-        question={title === prompt}
-        titleSize={
-          (typeof title === "string" ? title : prompt).length > 48 ? "sm" : "lg"
-        }
+        question={moment.kind === "play" || moment.kind === "count"}
+        titleSize={moment.kind !== "boom" && prompt.length > 48 ? "sm" : "lg"}
         sideWidth={250}
         end={
           <span
             data-testid="bomb-stage-side"
-            className="text-end font-play text-[18px] font-medium leading-[27px] text-brand-slate [text-wrap:balance]"
+            className="text-end font-play text-[18px] font-medium leading-[27px] text-[color:var(--look-on-soft)] [text-wrap:balance]"
           >
             {side}
           </span>
@@ -231,7 +248,7 @@ export function BombTvScreen({
           </div>
         }
       />
-    </section>
+    </LookStage>
   );
 }
 
@@ -276,20 +293,47 @@ function Holding({
 /** An answer the title's line can hold at the chip's full size. */
 const SHORT_ANSWER = 26;
 
+/** «انفجرت عند معذه!», called out, with the line under the team's name. */
+function BoomTitle({ name }: { name: string }) {
+  const title = bombBoomTitle(name);
+  return (
+    <span
+      className={cn(
+        look.call,
+        "block",
+        name.length > 14
+          ? "text-[42px] leading-[60px]"
+          : "text-[56px] leading-[74px]",
+      )}
+    >
+      {title.slice(0, title.lastIndexOf(name))}
+      <UnderlinedWord>
+        <bdi>{name}</bdi>!
+      </UnderlinedWord>
+    </span>
+  );
+}
+
 /** «جاوبوا صح!» and the answer they gave, on one line. */
 function PassTitle({ answer }: { answer: string | undefined }) {
   return (
     <span className="flex max-w-full items-center justify-center gap-5">
-      <span className="flex-none whitespace-nowrap text-[44px] leading-[60px]">
-        {BOMB_COPY.passTitle}
+      <span
+        className={cn(
+          look.call,
+          "flex-none whitespace-nowrap text-[50px] leading-[60px]",
+        )}
+      >
+        <UnderlinedTitle text={BOMB_COPY.passTitle} tone="gold" />
       </span>
       {answer && (
         <AnswerChip
           size="md"
           className={cn(
-            "min-w-0",
+            // Green: it was the right one. The boom's own answer stays gold.
+            "min-w-0 bg-[var(--look-right)] text-white",
             answer.length > SHORT_ANSWER &&
-              "line-clamp-2 px-5 pb-0.5 text-[21px] leading-[29px]",
+              "line-clamp-2 px-5 pb-1.5 pt-1 text-[21px] leading-[31px]",
           )}
         >
           <bdi>{answer}</bdi>
@@ -324,6 +368,8 @@ function field(
     raised?: boolean;
     lit?: boolean;
     above?: ReactNode;
+    /** How the team's character takes it; standing by default. */
+    pose?: "cheer" | "sad";
   },
 ): FieldTeam {
   return {
@@ -338,8 +384,8 @@ function field(
           {
             "--lit-ring":
               team.slot === "1"
-                ? "rgba(47,91,234,.28)"
-                : "rgba(212,42,107,.25)",
+                ? "hsl(var(--team-1-base) / 0.45)"
+                : "hsl(var(--team-2-base) / 0.45)",
             borderRadius: 30,
           } as CSSProperties
         }
@@ -351,6 +397,11 @@ function field(
     ),
     ...(rest.raised ? { raised: true } : {}),
     ...(rest.above ? { above: rest.above } : {}),
+    ...(rest.pose
+      ? {
+          mascot: <FieldMascot slot={team.slot} pose={rest.pose} />,
+        }
+      : {}),
   };
 }
 
@@ -379,8 +430,8 @@ function BombFlight({
         <path
           d="M1130 190C1010 40 430 40 310 200"
           fill="none"
-          stroke="hsl(var(--brand-navy))"
-          strokeWidth="5"
+          stroke="var(--look-gold)"
+          strokeWidth="6"
           strokeLinecap="round"
           strokeDasharray="2 20"
         />

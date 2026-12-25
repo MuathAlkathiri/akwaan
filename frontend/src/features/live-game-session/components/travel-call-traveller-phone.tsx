@@ -25,6 +25,7 @@ import {
   TravelCallEnvelope,
 } from "./travel-call-parts";
 import { TravelCallStill } from "./travel-call-phone-screen";
+import styles from "./travel-call.module.css";
 
 /** How long a command that did not arrive waits before it is sent again. */
 const AGAIN_MS = 800;
@@ -260,7 +261,7 @@ export function TravelCallTravellerPhone({
       data-testid="travel-call-traveller-phone"
       data-keyboard={keyboardUp}
       className={cn(
-        "flex flex-col bg-white",
+        "flex flex-col bg-[var(--look-cream)]",
         keyboardUp ? "fixed inset-x-0 z-50" : "min-h-0 flex-1",
       )}
       style={
@@ -274,12 +275,14 @@ export function TravelCallTravellerPhone({
           className={cn(
             "box-border flex min-h-0 flex-1 flex-col px-[18px]",
             short ? "gap-1.5 pb-1.5 pt-1.5" : "gap-2.5 pb-3",
+            styles.traveller,
           )}
         >
           <div
             data-testid="travel-call-photo"
             className={cn(
-              "relative box-border min-h-[72px] overflow-hidden rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender",
+              "relative box-border min-h-[72px] overflow-hidden rounded-[20px] bg-[var(--look-lavender-soft)]",
+              styles.photo,
               keyboardUp || short
                 ? "h-[96px] flex-[0_1_96px]"
                 : "max-h-[calc((100vw-36px)*0.75)] min-h-[150px] flex-[1_1_180px]",
@@ -308,7 +311,7 @@ export function TravelCallTravellerPhone({
                   setPhotoState("loading");
                   setSlow(false);
                 }}
-                className="absolute inset-0 flex size-full items-center justify-center bg-white px-6 text-center font-play text-[19px] font-bold leading-7 text-[hsl(var(--brand-navy))] underline decoration-2 underline-offset-4"
+                className="absolute inset-0 flex size-full items-center justify-center bg-[var(--look-lavender-soft)] px-6 text-center font-play text-[19px] font-bold leading-7 text-[color:var(--look-ink)] underline decoration-2 underline-offset-4"
               >
                 {photo ? "الصورة ما فتحت، حاول مرة ثانية" : "ما فيه صورة"}
               </button>
@@ -316,8 +319,8 @@ export function TravelCallTravellerPhone({
             {/* On the photo, so it costs the messages and the box no height. */}
             <h1
               className={cn(
-                "pointer-events-none absolute right-2 top-2 m-0 rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-2.5 font-bold",
-                short ? "text-[15px] leading-6" : "text-[18px] leading-[30px]",
+                "pointer-events-none absolute right-2 top-2 m-0 rounded-xl bg-[var(--look-cream)] px-3 font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)]",
+                short ? "text-[17px] leading-7" : "text-[21px] leading-[36px]",
               )}
             >
               {question}
@@ -337,174 +340,178 @@ export function TravelCallTravellerPhone({
               </span>
             )}
           </div>
-          <div
-            className={cn(
-              "flex flex-none flex-wrap items-center gap-x-[7px] font-bold",
-              short
-                ? "gap-y-1 text-[15px] leading-[22px]"
-                : "gap-y-[7px] text-[16px] leading-6",
-            )}
-          >
-            <span id="travel-call-forbidden">لا تكتب</span>
-            <ul aria-label="كلمات ممنوعة" className="contents">
-              {forbidden.map((word) => {
-                const hit = lines !== undefined && word === blocked?.word;
-                return (
-                  <li
-                    key={word}
-                    data-hit={hit}
-                    className={cn(
-                      "flex list-none items-center gap-1 rounded-[11px] border-[2.5px] border-[hsl(var(--brand-navy))] px-2",
-                      hit ? TRAVEL_CALL_BLOCKED : "bg-white",
-                    )}
-                  >
-                    {hit && <TravelCallCross size={16} />}
-                    <BidiText>{word}</BidiText>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <ul
-            ref={list}
-            aria-label="رسائلك"
-            className="m-0 flex min-h-0 flex-[1_1_auto] list-none flex-col gap-[7px] overflow-y-auto p-0"
-          >
-            {messages.map((message, index) => (
-              <TravelCallBubble
-                key={index}
-                className={cn(
-                  "px-[13px] text-[17px] leading-[25px]",
-                  short ? "py-0.5" : "py-[5px]",
-                  index === 0 && "mt-auto",
-                )}
-              >
-                {message}
-              </TravelCallBubble>
-            ))}
-          </ul>
-          {lines && (
+          <div className={styles.rest}>
             <div
-              role="alert"
               className={cn(
-                "flex flex-none items-center gap-[11px] rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] px-3 font-bold",
-                TRAVEL_CALL_BLOCKED,
-                short ? "py-1" : "py-[7px]",
+                "flex flex-none flex-wrap items-center gap-x-[7px] font-bold",
+                short
+                  ? "gap-y-1 text-[15px] leading-[22px]"
+                  : "gap-y-[7px] text-[16px] leading-6",
               )}
             >
-              <TravelCallCross size={short ? 26 : 32} />
-              <span className="min-w-0">
-                <span
+              <span id="travel-call-forbidden">لا تكتب</span>
+              <ul aria-label="كلمات ممنوعة" className="contents">
+                {forbidden.map((word) => {
+                  const hit = lines !== undefined && word === blocked?.word;
+                  return (
+                    <li
+                      key={word}
+                      data-hit={hit}
+                      className={cn(
+                        "flex list-none items-center gap-1 rounded-full px-2.5 py-0.5",
+                        hit
+                          ? TRAVEL_CALL_BLOCKED
+                          : "bg-[color-mix(in_srgb,var(--look-wrong)_14%,white)] text-[color:var(--look-wrong)]",
+                      )}
+                    >
+                      {hit && <TravelCallCross size={16} />}
+                      <BidiText>{word}</BidiText>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <ul
+              ref={list}
+              aria-label="رسائلك"
+              className="m-0 flex min-h-0 flex-[1_1_auto] list-none flex-col gap-[7px] overflow-y-auto p-0"
+            >
+              {messages.map((message, index) => (
+                <TravelCallBubble
+                  key={index}
                   className={cn(
-                    "block",
-                    short ? "text-[16px] leading-6" : "text-[18px] leading-7",
+                    "px-[13px] text-[17px] leading-[25px]",
+                    short ? "py-0.5" : "py-[5px]",
+                    index === 0 && "mt-auto",
                   )}
                 >
-                  {lines[0]}
+                  {message}
+                </TravelCallBubble>
+              ))}
+            </ul>
+            {lines && (
+              <div
+                role="alert"
+                className={cn(
+                  "flex flex-none items-center gap-[11px] rounded-2xl px-3 font-bold",
+                  TRAVEL_CALL_BLOCKED,
+                  short ? "py-1" : "py-[7px]",
+                )}
+              >
+                <TravelCallCross size={short ? 26 : 32} />
+                <span className="min-w-0">
+                  <span
+                    className={cn(
+                      "block",
+                      short ? "text-[16px] leading-6" : "text-[18px] leading-7",
+                    )}
+                  >
+                    {lines[0]}
+                  </span>
+                  <span
+                    className={cn(
+                      "block",
+                      short
+                        ? "text-[15px] leading-[22px]"
+                        : "text-[16px] leading-6",
+                    )}
+                  >
+                    {lines[1]}
+                  </span>
                 </span>
-                <span
+              </div>
+            )}
+            {writes ? (
+              <>
+                <form
+                  className="m-0 flex flex-none gap-[9px]"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    submit();
+                  }}
+                >
+                  <input
+                    type="text"
+                    inputMode="text"
+                    enterKeyHint="send"
+                    autoComplete="off"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    aria-label="رسالتك لفريقك"
+                    aria-describedby="travel-call-forbidden"
+                    placeholder="اكتب لفريقك"
+                    value={text}
+                    onChange={(event) =>
+                      setText(travelCallMessageDraft(event.target.value))
+                    }
+                    onFocus={() => setFocused(true)}
+                    onBlur={() => setFocused(false)}
+                    className={cn(
+                      "box-border min-w-0 flex-1 rounded-[18px] border-2 border-[color:var(--look-line)] bg-white px-[15px] font-play text-[19px] font-bold text-[color:var(--look-ink)] outline-none placeholder:font-medium placeholder:text-[color:var(--look-on-soft)] focus:border-[color:var(--look-gold-deep)]",
+                      short ? "h-[50px]" : "h-[54px]",
+                    )}
+                  />
+                  <button
+                    type="submit"
+                    aria-label="أرسل"
+                    disabled={!canSend}
+                    // The box keeps its focus, so the keyboard stays up for the
+                    // next message.
+                    onPointerDown={(event) => event.preventDefault()}
+                    onMouseDown={(event) => event.preventDefault()}
+                    className={cn(
+                      "flex w-[58px] flex-none items-center justify-center rounded-[18px] bg-[var(--look-gold)] p-0 disabled:opacity-50",
+                      short ? "h-[50px]" : "h-[54px]",
+                    )}
+                  >
+                    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
+                      <path
+                        d="M21 4L3 11.5l6.5 2.5L12 21z"
+                        fill="none"
+                        stroke="var(--look-ink)"
+                        strokeWidth="2.4"
+                        strokeLinejoin="round"
+                        transform="rotate(-8 12 12)"
+                      />
+                    </svg>
+                  </button>
+                </form>
+                <div
                   className={cn(
-                    "block",
+                    "flex flex-none items-center justify-between font-medium text-[color:var(--look-on-soft)]",
                     short
                       ? "text-[15px] leading-[22px]"
                       : "text-[16px] leading-6",
                   )}
                 >
-                  {lines[1]}
-                </span>
-              </span>
-            </div>
-          )}
-          {writes ? (
-            <>
-              <form
-                className="m-0 flex flex-none gap-[9px]"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  submit();
-                }}
-              >
-                <input
-                  type="text"
-                  inputMode="text"
-                  enterKeyHint="send"
-                  autoComplete="off"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  aria-label="رسالتك لفريقك"
-                  aria-describedby="travel-call-forbidden"
-                  placeholder="اكتب لفريقك"
-                  value={text}
-                  onChange={(event) =>
-                    setText(travelCallMessageDraft(event.target.value))
-                  }
-                  onFocus={() => setFocused(true)}
-                  onBlur={() => setFocused(false)}
-                  className={cn(
-                    "box-border min-w-0 flex-1 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-[15px] font-play text-[19px] font-bold text-[hsl(var(--brand-navy))] outline-none placeholder:font-medium placeholder:text-brand-slate focus:shadow-[0_0_0_4px_hsl(var(--brand-gold))]",
-                    short ? "h-[50px]" : "h-[54px]",
-                  )}
-                />
-                <button
-                  type="submit"
-                  aria-label="أرسل"
-                  disabled={!canSend}
-                  // The box keeps its focus, so the keyboard stays up for the
-                  // next message.
-                  onPointerDown={(event) => event.preventDefault()}
-                  onMouseDown={(event) => event.preventDefault()}
-                  className={cn(
-                    "flex w-[58px] flex-none items-center justify-center rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] p-0 disabled:border-brand-dash disabled:bg-white",
-                    short ? "h-[50px]" : "h-[54px]",
-                  )}
-                >
-                  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
-                    <path
-                      d="M21 4L3 11.5l6.5 2.5L12 21z"
-                      fill="#fff"
-                      stroke="hsl(var(--brand-navy))"
-                      strokeWidth="2.4"
-                      strokeLinejoin="round"
-                      transform="rotate(-8 12 12)"
-                    />
-                  </svg>
-                </button>
-              </form>
-              <div
-                className={cn(
-                  "flex flex-none items-center justify-between font-medium text-brand-slate",
-                  short
-                    ? "text-[15px] leading-[22px]"
-                    : "text-[16px] leading-6",
-                )}
-              >
-                <span role="status">
-                  {sending?.status === "unknown"
-                    ? "ما وصلت، أرسلها مرة ثانية"
-                    : phase === "briefing"
-                      ? "ثواني ويبدأ الوقت"
-                      : travelCallMessagesLeftLine(messagesLeft)}
-                </span>
-                <span className="flex gap-1" aria-hidden>
-                  {Array.from(
-                    { length: TRAVEL_CALL_MAX_MESSAGES },
-                    (_unused, index) => (
-                      <TravelCallEnvelope
-                        key={index}
-                        slot={slot}
-                        sent={index < count}
-                        width={28}
-                      />
-                    ),
-                  )}
-                </span>
-              </div>
-            </>
-          ) : (
-            <TravelCallStill>
-              {locked ? "ثبّتوا المكان" : travelCallMessagesLeftLine(0)}
-            </TravelCallStill>
-          )}
+                  <span role="status">
+                    {sending?.status === "unknown"
+                      ? "ما وصلت، أرسلها مرة ثانية"
+                      : phase === "briefing"
+                        ? "ثواني ويبدأ الوقت"
+                        : travelCallMessagesLeftLine(messagesLeft)}
+                  </span>
+                  <span className="flex gap-1" aria-hidden>
+                    {Array.from(
+                      { length: TRAVEL_CALL_MAX_MESSAGES },
+                      (_unused, index) => (
+                        <TravelCallEnvelope
+                          key={index}
+                          slot={slot}
+                          sent={index < count}
+                          width={28}
+                        />
+                      ),
+                    )}
+                  </span>
+                </div>
+              </>
+            ) : (
+              <TravelCallStill>
+                {locked ? "ثبّتوا المكان" : travelCallMessagesLeftLine(0)}
+              </TravelCallStill>
+            )}
+          </div>
         </main>
       </PhoneFrameBody>
     </div>

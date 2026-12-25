@@ -2,7 +2,6 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Volume2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { getMediaUrl } from "@/lib/api/media-url";
 import {
   useLiveSession,
@@ -72,7 +71,7 @@ function BombItemImage({ url, altText }: { url: string; altText: string }) {
   return (
     <div
       data-testid="bomb-stage-picture"
-      className="relative flex min-h-[200px] w-full items-center justify-center overflow-hidden rounded-[26px] border-[3px] border-[hsl(var(--brand-navy))] bg-white shadow-[6px_7px_0_hsl(var(--brand-navy))]"
+      className="relative flex min-h-[200px] w-full items-center justify-center overflow-hidden rounded-[26px] bg-[var(--look-cream)] text-[color:var(--look-ink)]"
     >
       {state === "loading" && (
         <div
@@ -192,7 +191,7 @@ function BombItemAudio({ url }: { url: string }) {
   };
 
   return (
-    <div className="relative flex w-full flex-col items-center justify-center gap-4 rounded-[26px] border-[3px] border-[hsl(var(--brand-navy))] bg-white p-8 text-center shadow-[6px_7px_0_hsl(var(--brand-navy))]">
+    <div className="relative flex w-full flex-col items-center justify-center gap-4 rounded-[26px] bg-[var(--look-cream)] p-8 text-center text-[color:var(--look-ink)]">
       <audio
         ref={audioRef}
         src={url}
@@ -204,38 +203,34 @@ function BombItemAudio({ url }: { url: string }) {
       />
 
       <div className="flex items-center justify-center gap-4">
-        <Button
+        <button
           type="button"
-          size="lg"
-          variant={isPlaying ? "default" : "outline"}
-          className="size-20 rounded-full shadow-md"
+          className="grid size-[88px] place-items-center rounded-full bg-[var(--look-gold)] transition-transform hover:-translate-y-0.5 disabled:opacity-50 motion-reduce:transition-none"
           onClick={togglePlay}
           disabled={hasError || !url}
           aria-label={isPlaying ? "إيقاف الصوت" : "تشغيل الصوت"}
         >
           {isPlaying ? (
-            <Pause className="size-8" aria-hidden />
+            <Pause className="size-9 fill-current" aria-hidden />
           ) : (
-            <Play className="size-8 fill-current" aria-hidden />
+            <Play className="size-9 fill-current" aria-hidden />
           )}
-        </Button>
+        </button>
 
-        <Button
+        <button
           type="button"
-          size="icon"
-          variant="ghost"
-          className="size-12 rounded-full"
+          className="grid size-14 place-items-center rounded-full bg-[var(--look-lavender-soft)] transition-transform hover:-translate-y-0.5 disabled:opacity-50 motion-reduce:transition-none"
           onClick={restartAudio}
           disabled={hasError || !url}
           aria-label="إعادة تشغيل الصوت"
         >
-          <RotateCcw className="size-5" aria-hidden />
-        </Button>
+          <RotateCcw className="size-6" aria-hidden />
+        </button>
       </div>
 
-      <div className="flex items-center gap-2 text-small font-medium text-muted-foreground">
+      <div className="flex items-center gap-2 text-[19px] font-medium">
         <Volume2
-          className={`size-5 ${isPlaying ? "animate-pulse text-primary" : ""}`}
+          className={`size-5 ${isPlaying ? "animate-pulse text-[color:var(--look-purple)]" : ""}`}
           aria-hidden
         />
         <span>
@@ -971,7 +966,7 @@ export function BombGameplayPanel({
               status: (
                 <p
                   role="status"
-                  className="mt-auto flex flex-1 items-center justify-center text-center font-play text-[20px] font-bold text-brand-plum"
+                  className="m-0 flex min-h-[clamp(120px,24dvh,190px)] items-center justify-center text-center font-play text-[20px] font-bold text-[color:var(--look-ink)]"
                 >
                   انتهى وقتكم. نحسب النتيجة…
                 </p>

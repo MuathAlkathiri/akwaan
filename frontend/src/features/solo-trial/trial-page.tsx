@@ -69,9 +69,10 @@ const CHALLENGES: {
   },
 };
 
-// Below the shortest phone it is drawn for, the page scrolls instead of cutting.
+// The cream of the shared phone screens inside it, so no seam shows under the
+// header. Below the shortest phone it is drawn for, the page scrolls instead of cutting.
 export const TRIAL_FRAME =
-  "relative isolate mx-auto flex h-[100dvh] min-h-[600px] w-full max-w-[430px] flex-col overflow-hidden bg-white";
+  "relative isolate mx-auto flex h-[100dvh] min-h-[600px] w-full max-w-[430px] flex-col overflow-hidden bg-[var(--look-cream)]";
 
 /**
  * The solo trial: one person, one phone, no account. Everything happens here in

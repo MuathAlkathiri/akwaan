@@ -250,7 +250,7 @@ describe("«العب الحين»", () => {
     ).toEqual(worlds.map((world) => `تعديل ${world}`));
     expect(screen.getByTestId("worlds-home-start")).toBeEnabled();
     expect(scrolledTo).toEqual(["worlds"]);
-    expect(screen.getByText("اختر عوالمك")).toHaveFocus();
+    expect(document.getElementById("worlds-title")).toHaveFocus();
     expect(mocks.createMatch).not.toHaveBeenCalled();
   });
 

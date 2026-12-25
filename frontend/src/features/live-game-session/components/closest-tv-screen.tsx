@@ -2,10 +2,13 @@
 
 import type { ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import { WorldRays } from "@/components/akwaan/world-rays";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { hueColour, HUE_TRACK } from "../closest-colour";
+import { UnderlinedWord } from "../match/components/key-word-title";
+import { UnderlinedTitle } from "../match/components/underlined-title";
 import { AnswerChip } from "../match/components/stage/bomb-dial";
 import type { Decider } from "../match/components/stage/decider-highlight";
 import { DrawnPhone, SoundBars } from "../match/components/stage/drawn-phone";
@@ -17,17 +20,70 @@ import {
   type FieldTeam,
 } from "../match/components/stage/play-field";
 import { RingTimer } from "../match/components/stage/ring-timer";
+import { useStageGlow } from "../match/components/stage/stage-context";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import styles from "../match/components/stage/stage.module.css";
 import {
   CLOSEST_COPY,
   closestGapLine,
+  closestNearerTitle,
   closestVoiceNextChip,
   closestVoiceNowChip,
   closestVoiceStartsLine,
   type ClosestForm,
   type ClosestMarker,
 } from "./closest-view-model";
+
+const STAGE =
+  "relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play";
+
+/** «معذه أقرب!», called out, with the line under the closer team's name. */
+function WinnerCall({ text, name }: { text: string; name: string }) {
+  const at = text.indexOf(name);
+  return (
+    <span
+      data-testid="closest-winner-call"
+      className={cn(
+        look.call,
+        "block",
+        text.length > 24
+          ? "text-[42px] leading-[60px]"
+          : "text-[56px] leading-[72px]",
+      )}
+    >
+      {text.slice(0, at)}
+      <UnderlinedWord>
+        <bdi>{name}</bdi>
+      </UnderlinedWord>
+      {text.slice(at + name.length)}
+    </span>
+  );
+}
+
+/** A team's name on a plate of its own colour. */
+function TeamPlate({ team }: { team: ClosestTvTeam }) {
+  return (
+    <span
+      className={cn(
+        "block max-w-[240px] truncate rounded-full px-5 pb-0.5 text-[22px] font-normal leading-[36px] [font-family:var(--look-title-font)]",
+        team.slot === "1"
+          ? "bg-team-1-fill text-team-1-fill-foreground"
+          : "bg-team-2-fill text-team-2-fill-foreground",
+      )}
+    >
+      <bdi>{team.name}</bdi>
+    </span>
+  );
+}
+
+/** «+1»: the closer team's point, in the colour of a right answer. */
+function PointChip() {
+  return (
+    <strong className="flex-none rounded-full bg-[var(--look-right)] px-3.5 text-[22px] font-extrabold leading-[36px] text-white [font-family:var(--look-number-font)]">
+      <bdi dir="ltr">+1</bdi>
+    </strong>
+  );
+}
 
 /** One team on the question's field. */
 export interface ClosestTvTeam {
@@ -136,6 +192,7 @@ export function ClosestTvQuestion({
   voiceTurn?: { now: ClosestTvTeam; next?: ClosestTvTeam; hearing: boolean };
   rayColor: string;
 }) {
+  const glow = useStageGlow(rayColor);
   const fieldTeams = teams.map((team, index) => {
     const what = doing[index]!;
     return {
@@ -182,7 +239,7 @@ export function ClosestTvQuestion({
           {[anchors.right, anchors.left].map((label) => (
             <span
               key={label}
-              className="rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 font-question text-[24px] font-bold leading-[52px] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+              className="rounded-[18px] bg-[var(--look-cream)] px-5 font-question text-[24px] font-bold leading-[52px] text-[color:var(--look-ink)]"
             >
               <bdi>{label}</bdi>
             </span>
@@ -209,11 +266,11 @@ export function ClosestTvQuestion({
           />
         )}
         <div className="w-full">
-          <span className="block h-[30px] w-full rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white shadow-[4px_5px_0_hsl(var(--brand-navy))]" />
+          <span className="block h-[28px] w-full rounded-full bg-[var(--look-cream)]" />
           {anchors && (
             <span
               dir="ltr"
-              className="mt-2.5 flex justify-between gap-4 font-play text-[25px] font-bold text-brand-slate"
+              className="mt-2.5 flex justify-between gap-4 font-play text-[25px] font-bold text-[color:var(--look-on-soft)]"
             >
               <bdi>{anchors.left}</bdi>
               <bdi>{anchors.right}</bdi>
@@ -231,7 +288,12 @@ export function ClosestTvQuestion({
   } else if (form === "voice") {
     center = (
       <div className="flex w-full max-w-[556px] flex-col items-center gap-4">
-        <div className="box-border flex w-full flex-col items-center gap-4 rounded-[26px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-7 py-6 shadow-[6px_7px_0_hsl(var(--brand-navy))]">
+        <div
+          className={cn(
+            look.light,
+            "box-border flex w-full flex-col items-center gap-4 rounded-[26px] bg-[var(--look-cream)] px-7 py-6 text-[color:var(--look-ink)]",
+          )}
+        >
           <SoundBars
             heights={[22, 38, 56, 30, 64, 44, 26, 52, 34, 60, 28, 46, 20]}
             tone={voiceTurn?.hearing ? "purple" : "dim"}
@@ -246,25 +308,25 @@ export function ClosestTvQuestion({
         {voiceTurn &&
           (voiceTurn.hearing ? (
             voiceTurn.now && (
-              <span className="font-play text-[20px] font-medium text-brand-slate">
+              <span className="font-play text-[20px] font-medium text-[color:var(--look-on-soft)]">
                 {closestVoiceStartsLine(voiceTurn.now.name)}
               </span>
             )
           ) : (
             <div className="flex flex-col items-center gap-3">
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <span className="flex items-center gap-2 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-4 font-play text-[19px] font-bold leading-10">
+                <span className="flex items-center gap-2 rounded-full bg-[var(--look-gold)] px-4 font-play text-[19px] font-bold leading-10 text-[color:var(--look-ink)]">
                   <TeamDot slot={voiceTurn.now.slot} size={14} />
                   <bdi>{closestVoiceNowChip(voiceTurn.now.name)}</bdi>
                 </span>
                 {voiceTurn.next && (
-                  <span className="flex items-center gap-2 rounded-full border-[2.5px] border-dashed border-brand-dash bg-white px-4 font-play text-[19px] font-medium leading-10">
+                  <span className="flex items-center gap-2 rounded-full bg-[var(--look-surface-3)] px-4 font-play text-[19px] font-medium leading-10 text-white">
                     <TeamDot slot={voiceTurn.next.slot} size={14} />
                     <bdi>{closestVoiceNextChip(voiceTurn.next.name)}</bdi>
                   </span>
                 )}
               </div>
-              <span className="font-play text-[18px] font-medium text-brand-slate">
+              <span className="font-play text-[18px] font-medium text-[color:var(--look-on-soft)]">
                 {CLOSEST_COPY.bothCount}
               </span>
             </div>
@@ -274,17 +336,17 @@ export function ClosestTvQuestion({
   }
 
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={glow}
       data-testid="closest-tv-question"
       data-form={form}
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className={STAGE}
     >
       <PlayTopRow
         {...(scope ? { scope } : {})}
         challengeName={CLOSEST_COPY.challenge}
         progress={progress}
-        title={title}
+        title={<UnderlinedTitle text={title} />}
         question={question}
         titleSize={title.length > 48 ? "sm" : "lg"}
         {...(!timerInCentre && timer
@@ -300,7 +362,7 @@ export function ClosestTvQuestion({
           : {})}
       />
       <PlayField teams={fieldTeams} rayColor={rayColor} center={center} />
-    </section>
+    </LookStage>
   );
 }
 
@@ -353,65 +415,79 @@ export function ClosestTvReveal({
   nav?: ClosestNav;
   rayColor: string;
 }) {
+  const glow = useStageGlow(rayColor);
   const WIDTH = 1120;
+  const winnerId = markers.find((marker) => marker.winner)?.teamId;
+  const winner = teams.find((team) => team.id === winnerId);
   // Two labels that would sit on top of each other are pushed apart; their
   // dots stay where the teams put them.
   const xs = markers.map((marker) => marker.at * WIDTH);
-  if (xs.length === 2 && Math.abs(xs[0]! - xs[1]!) < 250) {
+  const apart = teams.some((team) => team.name.length > 14) ? 290 : 250;
+  if (xs.length === 2 && Math.abs(xs[0]! - xs[1]!) < apart) {
     const mid = (xs[0]! + xs[1]!) / 2;
     const leftFirst = xs[0]! <= xs[1]!;
-    xs[0] = mid + (leftFirst ? -125 : 125);
-    xs[1] = mid + (leftFirst ? 125 : -125);
+    xs[0] = mid + ((leftFirst ? -1 : 1) * apart) / 2;
+    xs[1] = mid + ((leftFirst ? 1 : -1) * apart) / 2;
   }
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={glow}
       data-testid="closest-tv-reveal"
       data-form={form}
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className={STAGE}
     >
       <PlayTopRow
         {...(scope ? { scope } : {})}
         challengeName={CLOSEST_COPY.challenge}
         progress={progress}
-        title={title}
-        question={question}
+        title={
+          winner ? (
+            <WinnerCall
+              text={closestNearerTitle(winner.name)}
+              name={winner.name}
+            />
+          ) : (
+            <UnderlinedTitle text={title} />
+          )
+        }
+        // The question stays under the call: the answer below needs it.
+        {...(winner ? { subtitle: <BidiText>{title}</BidiText> } : {})}
+        question={question && !winner}
         titleSize={title.length > 48 ? "sm" : "md"}
         {...(nav ? { end: <NavigatorCta {...nav} /> } : {})}
       />
       <section
         aria-label="الكشف"
-        className="relative isolate min-h-[470px] flex-1 overflow-hidden border-t-[2.5px] border-[hsl(var(--brand-navy))]"
+        className="relative isolate min-h-[486px] flex-1 overflow-hidden"
       >
-        <WorldRays color={rayColor} centerY="44%" className="-z-10" />
         {tieLine && (
           <p
             data-testid="closest-tie"
-            className="absolute left-1/2 top-5 z-[5] m-0 -translate-x-1/2 whitespace-nowrap rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-6 font-play text-[24px] font-bold leading-[48px] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+            className="absolute left-1/2 top-2 z-[5] m-0 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--look-cream)] px-6 font-play text-[22px] font-bold leading-[42px] text-[color:var(--look-ink)]"
           >
             <bdi>{tieLine}</bdi>
           </p>
         )}
         <div
           dir="ltr"
-          className="absolute left-1/2 top-0 h-[470px]"
+          className="absolute left-1/2 top-0 h-[486px]"
           style={{ width: WIDTH, marginLeft: -WIDTH / 2 }}
         >
           <div
-            className="absolute inset-x-0 top-[304px] box-border h-[30px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
-            style={{ background: form === "hue" ? HUE_TRACK : "white" }}
+            className="absolute inset-x-0 top-[322px] h-[28px] rounded-full bg-[var(--look-cream)]"
+            style={form === "hue" ? { background: HUE_TRACK } : undefined}
           />
           {ends && (
             <>
               <span
                 dir="rtl"
-                className="absolute left-0 top-[264px] text-[21px] font-bold leading-[30px] text-brand-slate"
+                className="absolute left-0 top-[356px] text-[21px] font-bold leading-[30px] text-[color:var(--look-on-soft)]"
               >
                 <bdi>{ends.left}</bdi>
               </span>
               <span
                 dir="rtl"
-                className="absolute right-0 top-[264px] text-[21px] font-bold leading-[30px] text-brand-slate"
+                className="absolute right-0 top-[356px] text-[21px] font-bold leading-[30px] text-[color:var(--look-on-soft)]"
               >
                 <bdi>{ends.right}</bdi>
               </span>
@@ -431,37 +507,38 @@ export function ClosestTvReveal({
                 data-winner={marker.winner}
               >
                 <div
-                  className="absolute bottom-[184px] flex -translate-x-1/2 flex-col items-center"
+                  className={cn(
+                    "absolute bottom-[164px] flex -translate-x-1/2 flex-col items-center",
+                    // The one further away steps back once there is a winner.
+                    winner && !marker.winner && "opacity-60",
+                  )}
                   style={{ left: x }}
                 >
                   <div
                     dir="rtl"
-                    className="mb-2 flex flex-col items-center gap-1"
+                    className="mb-1 flex flex-col items-center whitespace-nowrap"
                   >
-                    <span
-                      className={cn(
-                        "flex items-center gap-2.5 whitespace-nowrap rounded-[14px] border-[2.5px] border-[hsl(var(--brand-navy))] px-4 text-[22px] font-bold leading-[44px]",
-                        marker.winner
-                          ? "bg-[hsl(var(--brand-gold))]"
-                          : "bg-white",
-                      )}
-                    >
-                      <TeamDot slot={team.slot} size={15} />
-                      <bdi className="max-w-[230px] truncate">{team.name}</bdi>
-                      {form === "hue" ? (
-                        <span
-                          aria-label="لونهم"
-                          role="img"
-                          className="box-border block size-[26px] rounded-full border-[2.5px] border-[hsl(var(--brand-navy))]"
-                          style={{ background: hueColour(marker.value) }}
-                        />
-                      ) : form === "number" ? (
-                        <span className="akwaan-numeral ps-1 text-[28px]">
-                          {formatValue(marker.value)}
+                    <span className="relative">
+                      <TeamPlate team={team} />
+                      {marker.winner && (
+                        <span className="absolute -end-5 -top-5 z-[1]">
+                          <PointChip />
                         </span>
-                      ) : null}
+                      )}
                     </span>
-                    <span className="flex items-center gap-2.5 whitespace-nowrap text-[19px] font-medium leading-[34px]">
+                    {form === "hue" ? (
+                      <span
+                        aria-label="لونهم"
+                        role="img"
+                        className="my-1.5 box-border block size-[46px] rounded-full border-4 border-[color:var(--look-cream)]"
+                        style={{ background: hueColour(marker.value) }}
+                      />
+                    ) : form === "number" ? (
+                      <bdi className="text-[34px] font-extrabold leading-[46px] [font-family:var(--look-number-font)]">
+                        {formatValue(marker.value)}
+                      </bdi>
+                    ) : null}
+                    <span className="text-[18px] font-medium leading-[26px] text-[color:var(--look-on-soft)]">
                       {form === "number"
                         ? marker.distance !== null
                           ? closestGapLine(formatValue(marker.distance))
@@ -471,11 +548,6 @@ export function ClosestTvReveal({
                             ? CLOSEST_COPY.nearestColour
                             : CLOSEST_COPY.nearest
                           : CLOSEST_COPY.further}
-                      {marker.winner && (
-                        <strong className="rounded-[10px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-brand-mint px-3 text-[20px] leading-[29px]">
-                          <bdi dir="ltr">+1</bdi>
-                        </strong>
-                      )}
                     </span>
                   </div>
                   <span
@@ -484,25 +556,29 @@ export function ClosestTvReveal({
                       marker.winner && styles.hop,
                     )}
                   >
-                    <TeamMascot slot={team.slot} className="size-full" />
+                    <TeamMascot
+                      slot={team.slot}
+                      {...(marker.winner ? { pose: "cheer" as const } : {})}
+                      className="size-full"
+                    />
                   </span>
                 </div>
                 <svg
                   aria-hidden
                   width={WIDTH}
-                  height={470}
+                  height={486}
                   className="pointer-events-none absolute left-0 top-0 overflow-visible"
                 >
                   <path
-                    d={`M${x} 288L${dotX} 308`}
-                    stroke="hsl(var(--brand-navy))"
+                    d={`M${x} 318L${dotX} 334`}
+                    stroke="var(--look-cream)"
                     strokeWidth="4"
                     strokeLinecap="round"
                   />
                 </svg>
                 <span
                   className={cn(
-                    "absolute top-[302px] z-[2] -ml-[17px] box-border block size-[34px] rounded-full border-[3px] border-[hsl(var(--brand-navy))]",
+                    "absolute top-[316px] z-[2] -ml-5 box-border block size-10 rounded-full border-4 border-[color:var(--look-page)]",
                     team.slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
                   )}
                   style={{ left: dotX }}
@@ -512,21 +588,16 @@ export function ClosestTvReveal({
           })}
           {answer && (
             <>
-              <svg
+              {/* The gold pin: where the answer is, and its plate under it. */}
+              <span
                 aria-hidden
-                width={WIDTH}
-                height={470}
-                className="pointer-events-none absolute left-0 top-0 overflow-visible"
-              >
-                <path
-                  d={`M${answerAt * WIDTH} 340L${answerAt * WIDTH - 12} 358L${answerAt * WIDTH + 12} 358Z`}
-                  fill="hsl(var(--brand-navy))"
-                />
-              </svg>
+                className="absolute top-[312px] z-[3] -ml-[9px] box-border block h-[76px] w-[18px] rounded-full border-4 border-[color:var(--look-page)] bg-[var(--look-gold)]"
+                style={{ left: answerAt * WIDTH }}
+              />
               <div
                 dir="rtl"
                 data-testid="closest-answer"
-                className="absolute top-[362px] z-[4] -translate-x-1/2"
+                className="absolute top-[384px] z-[4] -translate-x-1/2"
                 style={{
                   left: Math.max(120, Math.min(WIDTH - 120, answerAt * WIDTH)),
                 }}
@@ -537,7 +608,7 @@ export function ClosestTvReveal({
           )}
         </div>
       </section>
-    </section>
+    </LookStage>
   );
 }
 
@@ -546,14 +617,14 @@ export function ClosestAnswerChip({ children }: { children: ReactNode }) {
   return (
     <AnswerChip
       size="md"
-      className="whitespace-nowrap text-[40px] leading-[64px]"
+      className="whitespace-nowrap text-[40px] leading-[60px]"
     >
       <BidiText>{String(children)}</BidiText>
     </AnswerChip>
   );
 }
 
-/** The colour's answer: a white chip holding the picture in its true colour. */
+/** The colour's answer: a gold plate holding the picture in its true colour. */
 export function ClosestColourChip({
   colour,
   picture,
@@ -564,11 +635,11 @@ export function ClosestColourChip({
   return (
     <span
       data-testid="closest-correct-colour"
-      className="box-border flex items-center gap-3 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white p-2 shadow-[5px_6px_0_hsl(var(--brand-purple)),10px_12px_0_hsl(var(--lobby-shadow-2))]"
+      className="box-border flex items-center gap-3 rounded-[20px] bg-[var(--look-gold)] p-2"
     >
       {picture ?? (
         <span
-          className="block size-16 rounded-full border-[3px] border-[hsl(var(--brand-navy))]"
+          className="box-border block size-16 rounded-full border-4 border-white"
           style={{ background: hueColour(colour) }}
         />
       )}
@@ -612,28 +683,35 @@ export function ClosestTvVoiceReveal({
   /** The hidden player the takes play through. */
   audio?: ReactNode;
 }) {
+  const glow = useStageGlow(rayColor);
+  const winner = takes.find((take) => take.winner)?.team;
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={glow}
       data-testid="closest-tv-reveal"
       data-form="voice"
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className={STAGE}
     >
       {audio}
       <PlayTopRow
         {...(scope ? { scope } : {})}
         challengeName={CLOSEST_COPY.challenge}
         progress={progress}
-        title={title}
+        title={
+          winner && title.includes(winner.name) ? (
+            <WinnerCall text={title} name={winner.name} />
+          ) : (
+            <UnderlinedTitle text={title} />
+          )
+        }
         question={question}
         titleSize="md"
         {...(nav ? { end: <NavigatorCta {...nav} /> } : {})}
       />
       <section
         aria-label="الكشف"
-        className="relative isolate flex min-h-[470px] flex-1 items-end justify-center gap-10 overflow-hidden border-t-[2.5px] border-[hsl(var(--brand-navy))] px-8"
+        className="relative isolate flex min-h-[470px] flex-1 items-end justify-center gap-2.5 overflow-hidden px-8"
       >
-        <WorldRays color={rayColor} centerY="44%" className="-z-10" />
         {takes.map((take, index) => (
           <div
             key={take.team.id}
@@ -645,27 +723,26 @@ export function ClosestTvVoiceReveal({
             )}
           >
             {take.comment && (
-              <p className="mb-40 w-[300px] rounded-[22px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-5 py-3.5 text-[19px] font-medium leading-[30px] shadow-[4px_5px_0_hsl(var(--brand-navy))]">
+              <p className="mb-24 w-[320px] rounded-[22px] bg-[var(--look-cream)] px-6 py-4 text-center text-[20px] font-bold leading-[31px] text-[color:var(--look-ink)] [text-wrap:balance]">
                 <BidiText>{take.comment}</BidiText>
               </p>
             )}
             <div className="flex flex-col items-center">
-              <span className="flex items-center gap-2 text-[22px] font-bold leading-[34px]">
-                <TeamDot slot={take.team.slot} size={15} />
-                <bdi className="max-w-[230px] truncate">{take.team.name}</bdi>
+              <span className="mb-2 flex items-center gap-2">
+                <TeamPlate team={take.team} />
+                {take.winner && <PointChip />}
               </span>
-              {take.winner && (
-                <strong className="my-1 rounded-[10px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-brand-mint px-3 text-[20px] leading-[29px]">
-                  <bdi dir="ltr">+1</bdi>
-                </strong>
-              )}
               <span
                 className={cn(
                   "relative block h-[116px] w-[112px]",
                   take.winner && styles.hop,
                 )}
               >
-                <TeamMascot slot={take.team.slot} className="size-full" />
+                <TeamMascot
+                  slot={take.team.slot}
+                  {...(take.winner ? { pose: "cheer" as const } : {})}
+                  className="size-full"
+                />
               </span>
               <button
                 type="button"
@@ -674,13 +751,18 @@ export function ClosestTvVoiceReveal({
                 aria-pressed={take.playing}
                 data-testid={`closest-voice-play-${take.team.id}`}
                 className={cn(
-                  "box-border flex w-[230px] flex-col items-center justify-start rounded-t-[22px] border-[3px] border-b-0 border-[hsl(var(--brand-navy))] pt-4 disabled:cursor-default",
+                  "box-border flex w-[230px] flex-col items-center justify-start rounded-t-[26px] pt-4 disabled:cursor-default",
                   take.winner
-                    ? "h-[183px] bg-[hsl(var(--brand-gold))]"
-                    : "h-[150px] bg-white",
+                    ? "h-[210px] bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+                    : cn(
+                        "h-[158px]",
+                        take.team.slot === "1"
+                          ? "bg-team-1-fill text-team-1-fill-foreground"
+                          : "bg-team-2-fill text-team-2-fill-foreground",
+                      ),
                 )}
               >
-                <strong className="akwaan-numeral text-[52px] font-bold leading-none">
+                <strong className="akwaan-numeral text-[56px] font-extrabold leading-none [font-family:var(--look-number-font)]">
                   {take.score === null ? (
                     "—"
                   ) : (
@@ -701,6 +783,6 @@ export function ClosestTvVoiceReveal({
           </div>
         ))}
       </section>
-    </section>
+    </LookStage>
   );
 }

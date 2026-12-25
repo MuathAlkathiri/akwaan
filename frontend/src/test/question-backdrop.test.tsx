@@ -169,7 +169,7 @@ describe("question backdrop", () => {
     expect(screen.queryByTestId("question-backdrop")).not.toBeInTheDocument();
   });
 
-  it.each(["read-your-opponent", "bomb", "closest"])(
+  it.each(["read-your-opponent", "bomb", "closest", "first-note"])(
     "leaves %s to its own rays, with no wallpaper behind them",
     (modeKey) => {
       renderStage(match(BACKDROP), "controller", modeKey);
@@ -178,6 +178,9 @@ describe("question backdrop", () => {
       expect(
         screen.queryByTestId("question-backdrop"),
       ).not.toBeInTheDocument();
+      // Nor a row of its own under the stage: the way back to the board is
+      // drawn in the challenge's top row, so the stage reaches the screen's foot.
+      expect(screen.queryByTestId("challenge-abort")).not.toBeInTheDocument();
     },
   );
 

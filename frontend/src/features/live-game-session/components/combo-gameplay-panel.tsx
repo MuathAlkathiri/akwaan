@@ -10,6 +10,7 @@ import {
 } from "react";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
+import { cn } from "@/lib/utils";
 import type { AnswerChoice } from "@/features/answer-autocomplete";
 import { authoredText } from "../authored-text";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
@@ -40,7 +41,6 @@ import { NextArrow } from "../match/components/stage/drawn-phone";
 import { PlayerLine } from "../match/components/stage/player-badge";
 import { useStageRayColor } from "../match/components/stage/stage-context";
 import { useResolutionReveal } from "../match/use-resolution-reveal";
-import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
 import { navigatorName, readNavigator } from "./closest-view-model";
 import {
   ComboAnswerPicker,
@@ -60,6 +60,7 @@ import {
   type ComboTvTeam,
 } from "./combo-tv-screen";
 import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
+import { PHONE_GOLD, PHONE_SOFT } from "./phone-look";
 import { useComboTvSounds } from "./use-combo-tv-sounds";
 import { personPhrase } from "../match/person-phrases";
 
@@ -391,6 +392,9 @@ export function ComboGameplayPanel({
         questionsPerRun={view.questionsPerRun}
         cleared={cleared}
         stake={stake}
+        {...(revealing && view.lastQuestionReveal?.correct === false
+          ? { floors: cleared }
+          : {})}
         {...(timer && view.phase !== "break-reveal" ? { timer } : {})}
         {...(pictureUrl && view.phase === "question"
           ? { picture: <ComboPicture url={pictureUrl} alt={pictureAlt} /> }
@@ -405,15 +409,15 @@ export function ComboGameplayPanel({
         rayColor={rayColor}
       />
     );
-    return revealing ? (
+    // One wrapper through the beat and after it, so the tower the room saw
+    // standing is the one that comes down.
+    return (
       <div
-        data-testid="combo-reveal-hold"
+        {...(revealing ? { "data-testid": "combo-reveal-hold" } : {})}
         className="flex min-h-0 flex-1 flex-col"
       >
         {screen}
       </div>
-    ) : (
-      screen
     );
   }
 
@@ -642,7 +646,7 @@ export function ComboGameplayPanel({
               data-testid="combo-advance-run"
               disabled={advancing}
               onClick={advance}
-              className={PHONE_GOLD_BUTTON}
+              className={cn(PHONE_GOLD, "h-[clamp(48px,9.7dvh,76px)] text-[28px]")}
             >
               الجولة الثانية
               <NextArrow size={26} />
@@ -650,7 +654,10 @@ export function ComboGameplayPanel({
           ) : navLine ? (
             <p
               data-testid="combo-phone-navigator"
-              className="m-0 flex min-h-[clamp(48px,9.2dvh,72px)] items-center justify-center font-play text-[18px] font-medium text-brand-slate"
+              className={cn(
+                PHONE_SOFT,
+                "m-0 flex min-h-[clamp(48px,9.2dvh,72px)] items-center justify-center font-play text-[18px] font-medium",
+              )}
             >
               <PlayerLine
                 avatarKey={navPerson?.avatarKey}

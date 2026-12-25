@@ -68,7 +68,7 @@ export function FirstNotePlayer({
         onClick={toggle}
         aria-label={playing ? "إيقاف المقطع" : "تشغيل المقطع"}
         data-testid="first-note-play"
-        className="grid size-12 flex-none place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))]"
+        className="grid size-12 flex-none place-items-center rounded-full bg-[var(--look-gold)] text-[color:var(--look-ink)]"
       >
         {playing ? (
           <Pause className="size-5" aria-hidden />
@@ -90,11 +90,11 @@ export function FirstNotePlayer({
         }}
         aria-label="تقدّم المقطع"
         data-testid="first-note-progress"
-        className="h-4 min-w-0 flex-1 accent-[hsl(var(--brand-gold))]"
+        className="h-4 min-w-0 flex-1 accent-[var(--look-gold)]"
       />
       <span
         data-testid="first-note-clock"
-        className="akwaan-numeral flex-none text-body font-bold"
+        className="akwaan-numeral flex-none text-[16px] font-bold text-[color:var(--look-on)]"
       >
         <bdi dir="ltr">
           {clockLabel(shown)} / {clockLabel(seconds)}

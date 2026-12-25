@@ -12,6 +12,22 @@ const holders = (startedAt?: string) =>
     ...(startedAt ? { startedAt } : {}),
   });
 
+/** Team one's captain has not chosen yet; the other team is ready. */
+const choosing = JSON.stringify({
+  teams: [
+    { teamId: "team-a", captainParticipantId: "p-a1", holderParticipantId: null, autoAssigned: false },
+    { teamId: "team-b", captainParticipantId: null, holderParticipantId: "p-b1", autoAssigned: true },
+  ],
+});
+const settingUp = (holderSetupJson: string) => ({
+  status: "round-active" as const,
+  modeState: {
+    awaitingPresentation: true,
+    phase: "holder-setup",
+    holderSetupJson,
+  },
+});
+
 /** The bench's instant, as `bench.tsx` sets it. */
 const NOW_MS = Date.parse("2026-12-15T18:00:00.000Z");
 const at = (offsetMs: number) => new Date(NOW_MS + offsetMs).toISOString();
@@ -227,8 +243,20 @@ export const bomb: MechanicBenchFixture = {
         holderSetupJson: holders(),
       },
     },
+    // The same, with one team still choosing.
+    "holder-choosing": settingUp(choosing),
   },
   phone: {
+    // The captain's own list of teammates.
+    "holder-pick": { participantId: "p-a1", runtime: settingUp(choosing) },
+    // A question with no picture, and a long one.
+    "holder-text": {
+      participantId: "p-a2",
+      runtime: {
+        ...presenting(LONG_PROMPT, 9),
+        availableActions: HOLDER_ACTIONS,
+      },
+    },
     // Sarah holds the bomb for «أسود الشمال».
     holder: {
       participantId: "p-a2",
@@ -262,6 +290,16 @@ export const bomb: MechanicBenchFixture = {
         },
       },
     },
+    // The start on a phone that does not choose, and a phone that only waits.
+    "holder-ready": {
+      participantId: "p-a2",
+      runtime: {
+        ...settingUp(holders()),
+        availableActions: ["mode:start-bomb-challenge"],
+        navigator: { teamId: "team-a", participantId: "p-a2", isCaptain: false },
+      },
+    },
+    "holder-watch": { participantId: "p-a2", runtime: settingUp(choosing) },
     // Everyone else: who starts it, by name.
     "holder-wait": {
       participantId: "p-b1",

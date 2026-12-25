@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useIsMutating, useMutation, useQuery } from "@tanstack/react-query";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
-import { extractJoinCode } from "@/lib/share";
-import { Skeleton } from "@/components/ui/skeleton";
+import { extractJoinCode, teamInLink } from "@/lib/share";
+import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
+import { LookStage } from "@/components/look/look-stage";
 import {
   joinLiveSession,
   reconnectLiveParticipant,
@@ -71,12 +72,25 @@ const ROOM_POLL_AFTER_ERROR_MS = 10_000;
  * A phone's way into a room (batch 3): your name and character, then your
  * team — a tap on a side is the join. A code that opens nothing gets a box to
  * type it again.
+ *
+ * A team's own QR (`teamMark`) already answers the second question: the first
+ * screen says which team it is, and joins it. Once that team is full, or the
+ * link names none of this room's, the team is asked for as usual. A player who
+ * already has a seat here goes back to it, whatever the link says.
  */
-export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
+export function PlayerJoinPage({
+  joinCode,
+  teamMark,
+}: {
+  joinCode: string;
+  teamMark?: string;
+}) {
   const [participant, setParticipant] = useState<ParticipantCredential>();
   /** Set when a character we were holding was taken by somebody else first. */
   const [characterTakenFromUs, setCharacterTakenFromUs] = useState(false);
   const [step, setStep] = useState<1 | 2>(1);
+  /** The team the player changed the link's to. */
+  const [changedTeamId, setChangedTeamId] = useState<string>();
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState<string>();
   const [avatarKey, setAvatarKey] = useState<string>();
@@ -152,6 +166,10 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
         return;
       }
       setNotice(refusal(code));
+      // The link's team was right a moment ago: now the player has to choose.
+      if (code === "TEAM_FULL" || code === "TEAM_SELECTION_REQUIRED") {
+        setStep(2);
+      }
     },
   });
 
@@ -229,10 +247,9 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
   }
   if (metadata.isLoading || reconnect.isPending) {
     return (
-      <div dir="rtl" className="mx-auto max-w-md space-y-4 px-4 py-10">
-        <Skeleton className="h-16 w-full rounded-[var(--radius)]" />
-        <Skeleton className="h-72 w-full rounded-[var(--radius)]" />
-      </div>
+      <LookStage className="grid h-dvh place-items-center">
+        <AkwaanLoader />
+      </LookStage>
     );
   }
   // Not `metadata.error`: one failed re-read keeps the last room we saw, and
@@ -279,8 +296,22 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
   }));
   const fullNotice = roomFull ? refusal("SESSION_FULL") : undefined;
 
+  // The team a team's own QR brought them to, or the one they changed it to.
+  const linkedId = requiresTeam
+    ? (changedTeamId ?? teamInLink(teamMark, room.teams)?.id)
+    : undefined;
+  const linked = teamOptions.find((team) => team.id === linkedId);
+  const otherOpen = teamOptions.find(
+    (team) => team.id !== linkedId && !team.full,
+  );
+  const joinsLinked = Boolean(linked && !linked.full && !roomFull);
+  const linkedFull =
+    linked?.full && otherOpen
+      ? `${linked.name} مليان، تقدر تدخل مع ${otherOpen.name}`
+      : undefined;
+
   if (step === 2 || teamOnlyJoin) {
-    const teamNotice = notice ?? fullNotice;
+    const teamNotice = fullNotice ?? notice;
     return (
       <JoinTeamStep
         name={teamOnlyJoin ? "" : name.trim()}
@@ -290,6 +321,8 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
         {...(teamNotice ? { notice: teamNotice } : {})}
         onTeam={(teamId) => {
           setNotice(undefined);
+          // Back at the first screen (a taken character), it is still theirs.
+          if (linked) setChangedTeamId(teamId);
           join.mutate(teamId);
         }}
         onBack={() => {
@@ -300,13 +333,14 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
     );
   }
 
-  const nameNotice = fullNotice ?? (!requiresTeam ? notice : undefined);
+  const nameNotice = fullNotice ?? linkedFull ?? notice;
   return (
     <JoinNameStep
       name={name}
       onName={(value) => {
         setName(value);
         setNameError(undefined);
+        setNotice(undefined);
       }}
       {...(nameError ? { nameError } : {})}
       character={avatarKey}
@@ -318,7 +352,20 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
       }}
       characterLost={characterTakenFromUs}
       {...(nameNotice ? { notice: nameNotice } : {})}
-      nextLabel={requiresTeam ? "التالي" : "ادخل"}
+      {...(linked && joinsLinked
+        ? {
+            team: linked,
+            ...(otherOpen
+              ? {
+                  onChangeTeam: () => {
+                    setNotice(undefined);
+                    setChangedTeamId(otherOpen.id);
+                  },
+                }
+              : {}),
+          }
+        : {})}
+      nextLabel={requiresTeam && !joinsLinked ? "التالي" : "ادخل"}
       busy={join.isPending || roomFull}
       onNext={() => {
         const problem = nameProblem(name);
@@ -326,12 +373,12 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
           setNameError(problem);
           return;
         }
-        if (requiresTeam) {
-          setNotice(undefined);
-          setCharacterTakenFromUs(false);
+        setNotice(undefined);
+        setCharacterTakenFromUs(false);
+        if (requiresTeam && !joinsLinked) {
           setStep(2);
         } else {
-          join.mutate(undefined);
+          join.mutate(linked?.id);
         }
       }}
     />

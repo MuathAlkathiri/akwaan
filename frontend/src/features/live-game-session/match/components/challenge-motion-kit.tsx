@@ -5,7 +5,7 @@ import { PLAYER_CHARACTERS } from "../../components/player-characters";
 /**
  * The pieces every «كيف تنلعب» picture is drawn from: a stage, a team's face,
  * a phone, a button, a tick and a cross, a number, a finger. Each is plain SVG
- * in the sticker style — navy outline, flat brand fill — on a 200×120 stage.
+ * with an inked outline and a flat fill, on a 200×120 stage.
  *
  * Anything a timeline moves carries `data-a`, which the timeline targets as
  * `[data-a="…"]` inside the card. Every picture's resting frame (what it shows
@@ -151,9 +151,6 @@ export function Face({
         strokeLinejoin="round"
         strokeLinecap="round"
       >
-        <g transform="translate(5 5)" className={cn(FILL.navy, NAVY)}>
-          {character.body}
-        </g>
         <g className={cn(FILL[team === 1 ? "t1" : "t2"], NAVY)}>{character.body}</g>
         <g data-a={name ? `${name}-face` : undefined}>{character.face}</g>
       </g>

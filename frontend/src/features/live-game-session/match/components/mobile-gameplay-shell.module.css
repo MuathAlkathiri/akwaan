@@ -1,0 +1,34 @@
+/*
+ * The phone's two grounds, as `match-shell.module.css` has them for the big
+ * screen: the strips and the page turn charcoal while the screen inside holds a
+ * `LookStage`, and every other screen keeps the light page. It is CSS, not
+ * state, so it lands in the same paint as the screen and never flashes.
+ *
+ * The loader between a challenge's lobby and its count stays charcoal too: it
+ * stands between two dark screens.
+ *
+ * A browser without `:has()` keeps the light strips, with their dark text.
+ */
+.shell {
+  --shell-strip: var(--look-cream);
+  --shell-team: var(--look-lavender-soft);
+  --shell-line: var(--look-line);
+  --shell-chip: #fff;
+}
+.shell:has([data-look-stage], [data-preparing="initial"]) {
+  --look-on: #ffffff;
+  --look-on-soft: var(--look-lavender-soft);
+  --shell-strip: var(--look-page);
+  --shell-team: var(--look-surface);
+  --shell-line: transparent;
+  --shell-chip: var(--look-surface-3);
+  background: var(--look-ground);
+}
+
+/* Under the strips the stage is the page itself, not a card laid on it. */
+.main:has([data-look-stage]) {
+  padding: 0;
+}
+.main [data-look-stage] {
+  border-radius: 0;
+}

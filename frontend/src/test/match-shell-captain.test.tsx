@@ -16,6 +16,15 @@ vi.mock("@/features/match-setup", () => ({
   armUnifiedMatchDouble: vi.fn(),
   switchUnifiedMatchTurn: vi.fn(),
 }));
+// The page's glow asks the catalog for the World; there is no server here.
+// The board's QR asks the server for the room's code; not what this file tests.
+vi.mock(
+  "@/features/live-game-session/match/components/board-late-join",
+  () => ({ BoardLateJoin: () => null }),
+);
+vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
+  usePlayableWorlds: () => ({ data: [] }),
+}));
 import { setTeamCaptain } from "@/features/live-game-session/api/live-session-api";
 
 const snapshot = (stage: string = "board") =>

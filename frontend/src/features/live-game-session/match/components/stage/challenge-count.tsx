@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import look from "@/components/look/look.module.css";
 import { cn } from "@/lib/utils";
 import styles from "./stage.module.css";
 
 /**
  * The count shared by every challenge that opens with one. Three numbers of
- * 650 ms, then «يلا!» for 700 ms — after a quiet lead of 1200 ms in which the
- * gold disc shows empty. The server opens the first question at `activation +
+ * 650 ms, then «يلا!» for 700 ms — after a quiet lead of 1200 ms in which only
+ * the challenge's name and the two teams show. The server opens the first question at `activation +
  * CHALLENGE_COUNT_LEAD_MS + CHALLENGE_COUNT_MS` (backend `challenge-count.ts`,
  * same names), so a screen that receives the state late still sees «3».
  */
@@ -23,7 +24,7 @@ const FACES = ["3", "2", "1", "يلا!"] as const;
 
 /**
  * Which face of the count shows `elapsedMs` into it: 0–2 the numbers, 3 «يلا!»,
- * and `undefined` before it starts (the lead: the disc shows empty).
+ * and `undefined` before it starts (the lead: no number yet).
  */
 export function countStepAt(elapsedMs: number): CountStep | undefined {
   if (elapsedMs < 0) return undefined;
@@ -39,7 +40,7 @@ export interface ChallengeCountWindow {
   startServerMs: number;
   /** Negative during the lead. */
   elapsedMs: number;
-  /** In the lead: the empty disc, never «3» early. */
+  /** In the lead: no number, never «3» early. */
   before: boolean;
   step: CountStep | undefined;
 }
@@ -87,27 +88,20 @@ export function countStartOnDevice(
 }
 
 /**
- * «3، 2، 1، يلا!» in the gold disc.
+ * The face of the count that shows now, or nothing during the lead.
  *
  * Derived, never counted: the caller says when the count started on this
  * device's clock (`startAt`, from the server's time), and the face is read from
  * how long ago that was. A screen that reloads halfway through therefore joins
- * the count where the room is, rather than starting it again. Before `startAt`
- * (the lead) the disc is empty: no «3» before its time, and no sound. It redraws on its
- * own short timer so each face lands on its beat, not on the session's
+ * the count where the room is, rather than starting it again. It re-reads on
+ * its own short timer so each face lands on its beat, not on the session's
  * quarter-second tick.
  */
-export function ChallengeCount({
-  startAt,
-  size,
-  onStep,
-}: {
-  /** The count's first instant, in this device's `Date.now()` terms. */
-  startAt: number;
-  size: "tv" | "phone";
+export function useCountStep(
+  startAt: number,
   /** Called once per face as it appears (for the room's sounds). */
-  onStep?: (step: CountStep) => void;
-}) {
+  onStep?: (step: CountStep) => void,
+): CountStep | undefined {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 40);
@@ -125,39 +119,72 @@ export function ChallengeCount({
     reached.current = derived;
   }
   const step = reached.current;
-  // Each face sounds once, as it appears; the empty lead sounds nothing.
+  // Each face sounds once, as it appears; the lead sounds nothing.
   const announced = useRef<number | undefined>(undefined);
   useEffect(() => {
     if (step === undefined || announced.current === step) return;
     announced.current = step;
     onStep?.(step);
   }, [step, onStep]);
+  return step;
+}
 
-  const tv = size === "tv";
+/** The count's face for a step: the number, large and outlined, or «يلا!». */
+export function CountFace({
+  step,
+  className,
+}: {
+  step: CountStep | undefined;
+  className?: string;
+}) {
   return (
     <div
       role="timer"
       aria-label={step === undefined ? "جهزوا نفسكم" : FACES[step]}
       data-testid="challenge-count"
       data-step={step ?? "before"}
-      className={cn(
-        "relative box-border rounded-full border-4 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play font-bold leading-none text-[hsl(var(--brand-navy))]",
-        "shadow-[8px_10px_0_hsl(var(--brand-purple)),16px_20px_0_hsl(var(--lobby-shadow-2))]",
-        tv ? "size-[300px] text-[210px]" : "size-[240px] text-[165px]",
-      )}
+      className={cn(look.call, "leading-none", className)}
     >
       {step !== undefined && (
         <span
           key={step}
           className={cn(
-            "absolute inset-0 flex items-center justify-center",
-            step === 3 ? styles.countGo : styles.countNumber,
-            step === 3 && (tv ? "text-[118px]" : "text-[92px]"),
+            "flex items-center justify-center whitespace-nowrap",
+            step === 3
+              ? cn(styles.countGo, "text-[color:var(--look-gold)]")
+              : cn(styles.countNumber, look.number),
           )}
         >
           {FACES[step]}
         </span>
       )}
     </div>
+  );
+}
+
+/**
+ * «3، 2، 1، يلا!» on its own, for a page that wants only the number. Before
+ * `startAt` (the lead) it is empty: no «3» before its time, and no sound.
+ */
+export function ChallengeCount({
+  startAt,
+  size,
+  onStep,
+}: {
+  /** The count's first instant, in this device's `Date.now()` terms. */
+  startAt: number;
+  size: "tv" | "phone";
+  /** Called once per face as it appears (for the room's sounds). */
+  onStep?: (step: CountStep) => void;
+}) {
+  const step = useCountStep(startAt, onStep);
+  return (
+    <CountFace
+      step={step}
+      className={cn(
+        "grid place-items-center",
+        size === "tv" ? "size-[300px] text-[210px]" : "size-[240px] text-[165px]",
+      )}
+    />
   );
 }

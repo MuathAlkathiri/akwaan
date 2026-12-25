@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { LookButton } from "@/components/look/look-button";
 import { PendingButtonContent } from "@/components/ui/pending-button-content";
 import { cn } from "@/lib/utils";
 import {
   ScopeOrbit,
   ScopeTray,
 } from "@/features/worlds/components/scope-orbit";
-import { JourneySection } from "@/features/worlds/components/journey-shell";
 import { JourneyError } from "@/features/worlds/components/journey-error";
 import {
   usePlayableScopes,
@@ -20,10 +19,13 @@ import {
   occurrenceLabel,
 } from "../state/match-setup-draft";
 import { StepFooter } from "./occurrence-world-step";
+import { SetupEmpty, SetupLoading, SetupSection } from "./setup-section";
 import {
   useScopeAvailability,
   useScopeCheck,
 } from "../api/setup-content-check";
+
+const SMALL = "min-h-11 px-5 py-1 text-[17px]";
 
 /**
  * The four Scopes of one occurrence.
@@ -97,52 +99,34 @@ export function OccurrenceScopesStep({
   const canContinue = complete && !checking && !shortfall;
 
   return (
-    <JourneySection
-      id="occurrence-scopes"
+    <SetupSection
       title={`اختر 4 نطاقات لهذا العالم`}
-      description={`${occurrenceLabel(occurrenceIndex)} — ${world.data?.name ?? "العالم"}. كل تحديات هذه المحطة تُسحب من هذه النطاقات وحدها.`}
+      description={`${occurrenceLabel(occurrenceIndex)} — ${world.data?.name ?? "العالم"}`}
       action={
         <div className="flex flex-wrap items-center gap-2">
           <span
             data-testid="scope-count"
             className={cn(
-              "rounded-full border px-3 py-1.5 text-small font-black akwaan-numeral",
+              "akwaan-numeral rounded-full px-4 py-1.5 text-body font-extrabold [font-family:var(--look-number-font)]",
               complete
-                ? "border-brand-navy bg-success-subtle text-foreground"
-                : "border-primary/15 bg-primary/[0.07] text-primary",
+                ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+                : "bg-[var(--look-surface-3)] text-white",
             )}
           >
             {selectedScopeIds.length}/{SCOPES_PER_OCCURRENCE}
           </span>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onChangeWorld}
-            className="rounded-[var(--radius)] font-black"
-          >
+          <LookButton tone="quiet" onClick={onChangeWorld} className={SMALL}>
             تغيير العالم
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={onClear}
-            className="rounded-[var(--radius)] font-black text-muted-foreground"
-          >
+          </LookButton>
+          <LookButton tone="quiet" onClick={onClear} className={SMALL}>
             إفراغ هذه المحطة
-          </Button>
+          </LookButton>
         </div>
       }
     >
       <div className="space-y-5">
         {query.isLoading ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }, (_, index) => (
-              <div
-                key={index}
-                className="h-56 animate-pulse rounded-3xl border border-border bg-card"
-              />
-            ))}
-          </div>
+          <SetupLoading />
         ) : query.isError ? (
           <JourneyError
             title="ما قدرنا نحمّل النطاقات"
@@ -154,6 +138,7 @@ export function OccurrenceScopesStep({
           <>
             <ScopeOrbit
               world={world.data}
+              tone="dark"
               scopes={scopes}
               selectedScopeIds={selectedScopeIds}
               complete={complete}
@@ -166,29 +151,29 @@ export function OccurrenceScopesStep({
             />
           </>
         ) : (
-          <p className="rounded-3xl border border-border bg-card p-10 text-center text-small leading-ui text-muted-foreground">
+          <SetupEmpty>
             لا توجد نطاقات جاهزة في هذا العالم بعد. اختر عالماً آخر لهذه المحطة.
-          </p>
+          </SetupEmpty>
         )}
 
         {shortfall && (
           <p
             role="alert"
             data-testid="scope-shortfall"
-            className="text-small font-bold text-foreground"
+            className="m-0 text-body font-bold text-[color:var(--look-gold)]"
           >
             {shortfall.message}
           </p>
         )}
 
         {issue && (
-          <p role="alert" className="text-small font-bold text-foreground">
+          <p role="alert" className="m-0 text-body font-bold text-[color:var(--look-gold)]">
             {issue}
           </p>
         )}
 
         <StepFooter onBack={onBack}>
-          <p className="text-small leading-ui text-muted-foreground">
+          <p className="m-0 text-body leading-ui text-[color:var(--look-on-soft)]">
             {!complete
               ? `اختر ${SCOPES_PER_OCCURRENCE - selectedScopeIds.length} نطاقات إضافية.`
               : checking
@@ -201,12 +186,10 @@ export function OccurrenceScopesStep({
                       : "كل شي جاهز — نفتح الغرفة ونستنى اللاعبين."
                     : "هذي المحطة جاهزة."}
           </p>
-          <Button
-            type="button"
-            size="lg"
+          <LookButton
             disabled={!canContinue || submitting}
             onClick={onConfirm}
-            className="akwaan-primary-action min-w-40 rounded-[var(--radius)] font-black"
+            className="min-w-40"
           >
             {isFinalOccurrence ? (
               <PendingButtonContent pending={submitting} pendingLabel="نجهز الغرفة...">
@@ -215,9 +198,9 @@ export function OccurrenceScopesStep({
             ) : (
               "متابعة"
             )}
-          </Button>
+          </LookButton>
         </StepFooter>
       </div>
-    </JourneySection>
+    </SetupSection>
   );
 }

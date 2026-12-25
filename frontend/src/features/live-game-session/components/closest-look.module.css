@@ -1,0 +1,27 @@
+/* «مين أقرب» on a phone held sideways: about 330px of height. The clock stands
+   beside the question, and what is read keeps a column of its own. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .read {
+    align-self: stretch;
+    height: 100%;
+  }
+  .head {
+    max-width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+  }
+  .head h1 {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-top: 0;
+    font-size: 22px;
+  }
+  /* The recorder: the words to say, and beside them the microphone. */
+  .recorder {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 18px;
+  }
+}

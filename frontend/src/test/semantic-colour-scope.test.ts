@@ -28,7 +28,7 @@ const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8"
 
 /** Utilities built on the semantic colours, in every form Tailwind writes them. */
 const SEMANTIC_UTILITY =
-  /\b(?:bg|text|border|ring|from|to|via)-(?:sem-success|sem-error|success|destructive)\b/;
+  /\b(?:bg|text|border|ring|from|to|via)-(?:sem-success|sem-error|success|destructive|\[var\(--look-(?:right|wrong)\))\b/;
 /** Utilities built on a team's identity tokens. */
 const TEAM_UTILITY = /\bteam-[12](?:-[a-z-]+)?\b/;
 
@@ -110,8 +110,8 @@ describe("team colour never means correct or wrong", () => {
       phone.indexOf("export function TickIcon"),
     );
     expect(verdictBlock).not.toMatch(TEAM_UTILITY);
-    expect(verdictBlock).toContain("bg-sem-success");
-    expect(verdictBlock).toContain("bg-sem-error");
+    expect(verdictBlock).toContain("--look-right");
+    expect(verdictBlock).toContain("--look-wrong");
   });
 
   it("keeps the lock indicators out of the verdict colours, since locking in is not a verdict", () => {
@@ -125,7 +125,7 @@ describe("team colour never means correct or wrong", () => {
       phone.indexOf('state === "result" && result'),
     );
     expect(locked).not.toMatch(SEMANTIC_UTILITY);
-    expect(locked).toContain("brand-gold");
+    expect(locked).toContain("--look-gold");
     // The stage names a team with a dot beside its name, never a filled
     // surface: the project's colour rule since 2026-11-19.
     const stage = read(
@@ -142,7 +142,7 @@ describe("team colour never means correct or wrong", () => {
     );
     expect(option).not.toMatch(SEMANTIC_UTILITY);
     // Gold is the identity's "this one" — a choice, not a verdict.
-    expect(option).toContain("brand-gold");
+    expect(option).toContain("--look-gold");
   });
 });
 
@@ -179,7 +179,7 @@ describe("a persistent status may still be legible", () => {
     );
     // Critical takes the error red; warning takes the warning token. The
     // thresholds themselves live in countdown-urgency.ts.
-    expect(countdown).toMatch(/critical:\s*"[^"]*bg-sem-error/);
+    expect(countdown).toMatch(/critical:\s*"[^"]*bg-\[var\(--look-wrong\)\]/);
     expect(countdown).not.toMatch(/text-sem-error/);
     expect(countdown).toMatch(/warning:\s*"[^"]*text-warning/);
     // Brand gold cannot reach legible contrast on the cream room, so the digits

@@ -1,0 +1,26 @@
+/* «أفضل 5» on a phone held sideways: about 330px of height. What to read
+   stands on the right, what to press (or the team's cards) on the left. An
+   upright phone is untouched. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: 20px;
+    padding-block: 4px 12px;
+  }
+  .page > .press {
+    align-self: center;
+    margin: 0;
+    padding: 0;
+  }
+  .page .button {
+    min-height: 76px;
+  }
+  .page .row {
+    height: 38px;
+  }
+  .page .rows {
+    gap: 6px;
+  }
+}

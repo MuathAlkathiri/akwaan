@@ -8,10 +8,10 @@ const toCss = (value: Length) =>
   typeof value === "number" ? `${value}px` : value;
 
 /**
- * A World's rays: twelve of them, each 15° wide with a 15° gap after it,
- * turning around one point. The ray is the World's colour (`--world-ray`, from
- * `lobby-world-rays.ts`); the gap is that colour mixed with white, never plain
- * white.
+ * A World's light on a screen that is still on the white page: its colour
+ * (`--world-ray`, from `lobby-world-rays.ts`) as one soft glow around a point.
+ * It was twelve rays until the new look; the name stays with its callers. A
+ * screen inside a `LookStage` has the page's own glow, so this one hides.
  *
  * A background and nothing else: hidden from screen readers, never in the way
  * of a click, and still. It fills its positioned parent (`absolute inset-0`),
@@ -45,7 +45,7 @@ export function WorldRays({
       style={
         {
           "--world-ray": color,
-          backgroundImage: `repeating-conic-gradient(from 0deg at ${toCss(centerX)} ${toCss(centerY)}, color-mix(in srgb, var(--world-ray) 62%, white) 0deg 15deg, var(--world-ray) 15deg 30deg)`,
+          backgroundImage: `radial-gradient(75% 85% at ${toCss(centerX)} ${toCss(centerY)}, var(--world-ray), color-mix(in srgb, var(--world-ray) 45%, white) 100%)`,
         } as CSSProperties
       }
     />

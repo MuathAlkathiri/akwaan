@@ -5,7 +5,10 @@ import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import { useMobileParticipantId } from "../match/components/mobile-gameplay-shell";
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
-import { NavigatorCta, type FieldTeam } from "../match/components/stage/play-field";
+import {
+  NavigatorCta,
+  type FieldTeam,
+} from "../match/components/stage/play-field";
 import {
   usePlaySound,
   type PlaySoundName,
@@ -35,6 +38,7 @@ import {
 import { navigatorName, readNavigator } from "./closest-view-model";
 import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
 import {
+  LaqathaCinema,
   LaqathaClueLadder,
   LaqathaGrabCenter,
   LaqathaPlayerStatus,
@@ -267,8 +271,7 @@ export function LaqathaGameplayPanel({
   const scope = runtimeScopeName(runtime);
   const subtitle = `الفيلم ${view.questionIndex + 1} من ${view.questionCount}`;
   const claimant = person(view.claimOwnerParticipantId);
-  const claimantName =
-    claimant?.displayName ?? teamName(view.claimOwnerTeamId);
+  const claimantName = claimant?.displayName ?? teamName(view.claimOwnerTeamId);
   const timerFraction =
     remainingMs !== undefined
       ? Math.min(
@@ -287,8 +290,7 @@ export function LaqathaGameplayPanel({
         displayName: navigatorPerson?.displayName,
       })
     : undefined;
-  const canAdvance =
-    can(LAQATHA_ADVANCE_COMMAND) && view.phase === "resolved";
+  const canAdvance = can(LAQATHA_ADVANCE_COMMAND) && view.phase === "resolved";
   const isLast = view.questionIndex + 1 >= view.questionCount;
   const nextLabel = isLast
     ? "شوفوا النتيجة"
@@ -333,9 +335,7 @@ export function LaqathaGameplayPanel({
           slot={ownSlot}
           delta={delta}
           title={
-            won
-              ? `عرفوه من الدليل ${reveal.solvedAtClue ?? ""}!`
-              : "محد عرفه!"
+            won ? `عرفوه من الدليل ${reveal.solvedAtClue ?? ""}!` : "محد عرفه!"
           }
           line={reveal.title}
           nav={
@@ -538,19 +538,21 @@ export function LaqathaGameplayPanel({
         teams={teams}
         rayColor={rayColor}
         center={
-          <LaqathaRevealCenter
-            title={reveal.title}
-            {...(winnerId
-              ? {
-                  winner: {
-                    name: teamName(winnerId),
-                    slot: slotOf(winnerId),
-                    points: reveal.points[winnerId] ?? 0,
-                  },
-                }
-              : {})}
-            lines={unseen}
-          />
+          <LaqathaCinema>
+            <LaqathaRevealCenter
+              title={reveal.title}
+              {...(winnerId
+                ? {
+                    winner: {
+                      name: teamName(winnerId),
+                      slot: slotOf(winnerId),
+                      points: reveal.points[winnerId] ?? 0,
+                    },
+                  }
+                : {})}
+              lines={unseen}
+            />
+          </LaqathaCinema>
         }
       />
     );
@@ -610,12 +612,14 @@ export function LaqathaGameplayPanel({
         rayColor={rayColor}
         center={
           // No clue on this screen while a team types: the server sends none.
-          <LaqathaGrabCenter
-            line={personPhrase("grab", claimantName)}
-            avatarKey={claimant?.avatarKey}
-            slot={ownerSlot}
-            reward={view.currentReward}
-          />
+          <LaqathaCinema closed>
+            <LaqathaGrabCenter
+              line={personPhrase("grab", claimantName)}
+              avatarKey={claimant?.avatarKey}
+              slot={ownerSlot}
+              reward={view.currentReward}
+            />
+          </LaqathaCinema>
         }
       />
     );
@@ -658,7 +662,11 @@ export function LaqathaGameplayPanel({
       {...(timer ? { end: timer } : {})}
       teams={teams}
       rayColor={rayColor}
-      center={<LaqathaClueLadder clues={view.clues} />}
+      center={
+        <LaqathaCinema>
+          <LaqathaClueLadder clues={view.clues} />
+        </LaqathaCinema>
+      }
     />
   );
 }

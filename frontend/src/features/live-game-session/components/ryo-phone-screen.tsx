@@ -6,6 +6,7 @@ import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { ChallengePhoneCount } from "../match/components/stage/challenge-count-screens";
 import { NextArrow } from "../match/components/stage/drawn-phone";
+import sideways from "../match/components/phone-sideways.module.css";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import { signedPoint } from "../match/components/stage/teams-stage";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
@@ -43,7 +44,10 @@ export function RyoPhoneAfter({
       <main
         data-testid="ryo-phone-after"
         data-delta={delta}
-        className="box-border flex flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-3.5 text-center"
+        className={cn(
+          "box-border flex flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-3.5 text-center",
+          sideways.after,
+        )}
       >
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2">
           <span className="block h-[clamp(60px,16dvh,130px)] w-[clamp(56px,15dvh,120px)]">
@@ -52,17 +56,21 @@ export function RyoPhoneAfter({
           <strong
             data-testid="ryo-phone-after-points"
             className={cn(
-              "-rotate-2 rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] px-[22px] text-[clamp(32px,6dvh,44px)] font-bold leading-[1.4] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-              delta > 0 ? "bg-brand-mint" : delta < 0 ? "bg-brand-coral" : "bg-white",
+              "-rotate-2 rounded-2xl px-[22px] text-[clamp(32px,6dvh,44px)] font-extrabold leading-[1.4] [font-family:var(--look-number-font)]",
+              delta > 0
+                ? "bg-[var(--look-right)] text-white"
+                : delta < 0
+                  ? "bg-[var(--look-wrong)] text-white"
+                  : "bg-white text-[color:var(--look-ink)]",
             )}
           >
             <bdi dir="ltr">{signedPoint(delta)}</bdi>
           </strong>
-          <h1 className="m-0 mt-[clamp(6px,2dvh,18px)] break-words font-play text-[clamp(22px,3.8dvh,28px)] font-bold leading-[1.5]">
+          <h1 className="m-0 mt-[clamp(6px,2dvh,18px)] break-words text-[clamp(25px,4.4dvh,34px)] font-normal leading-[1.45] [font-family:var(--look-title-font)]">
             <BidiText>{title}</BidiText>
           </h1>
           {line && (
-            <p className="m-0 break-words text-[18px] leading-7 text-brand-slate">
+            <p className="m-0 break-words text-[18px] leading-7 text-[color:var(--look-on-soft)]">
               <BidiText>{line}</BidiText>
             </p>
           )}
@@ -74,7 +82,7 @@ export function RyoPhoneAfter({
             data-testid="ryo-phone-next"
             disabled={nav.busy}
             onClick={nav.onClick}
-            className="box-border flex h-[clamp(58px,9.5dvh,72px)] w-full items-center justify-center gap-3.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[25px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:opacity-60"
+            className="box-border flex h-[clamp(58px,9.5dvh,72px)] w-full items-center justify-center gap-3.5 rounded-full bg-[var(--look-gold)] text-[28px] font-normal text-[color:var(--look-ink)] transition-transform [font-family:var(--look-title-font)] active:scale-[0.98] disabled:opacity-60"
           >
             {nav.label}
             <NextArrow size={26} />
@@ -82,7 +90,7 @@ export function RyoPhoneAfter({
         ) : nav.kind === "line" ? (
           <span
             data-testid="ryo-phone-navigator"
-            className="flex min-h-[clamp(58px,9.5dvh,72px)] items-center justify-center gap-2.5 text-[18px] font-medium text-brand-slate"
+            className="flex min-h-[clamp(58px,9.5dvh,72px)] items-center justify-center gap-2.5 text-[18px] font-medium text-[color:var(--look-on-soft)]"
           >
             {nav.avatarKey ? (
               <PlayerAvatar avatarKey={nav.avatarKey} slot={nav.slot} size={36} />
@@ -90,7 +98,7 @@ export function RyoPhoneAfter({
               <span
                 aria-hidden
                 className={cn(
-                  "box-border size-3.5 flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
+                  "size-3.5 flex-none rounded-full",
                   nav.slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
                 )}
               />
@@ -115,7 +123,7 @@ export function RyoPhoneWaiting({
     <PhoneFrameBody>
       <p
         data-testid={testId}
-        className="m-0 flex flex-1 items-center justify-center px-6 text-center font-play text-[20px] font-bold leading-8 text-brand-slate"
+        className="m-0 flex flex-1 items-center justify-center px-6 text-center font-play text-[20px] font-bold leading-8 text-[color:var(--look-on-soft)]"
       >
         {children}
       </p>

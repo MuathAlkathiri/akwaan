@@ -166,7 +166,7 @@ describe("the cosmic background covers the player-facing Akwaan surfaces", () =>
       resolve(SRC, "components/layout/index.tsx"),
       "utf8",
     );
-    expect(header).toContain('"sticky top-0 z-20 w-full shrink-0 bg-white"');
+    expect(header).toContain('"sticky top-0 z-20 w-full shrink-0 bg-[var(--look-page)]"');
     expect(header).not.toContain('"fixed top-0');
     expect(header).not.toContain("backdrop-blur");
     expect(header).not.toContain("bg-white/95");

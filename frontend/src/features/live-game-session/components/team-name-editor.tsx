@@ -18,6 +18,7 @@ export function TeamNameEditor({
   disabled,
   onRename,
   wrap = false,
+  onEditing,
 }: {
   teamId: string;
   name: string;
@@ -25,8 +26,14 @@ export function TeamNameEditor({
   onRename: (name: string) => void;
   /** Break a long name onto a second line instead of cutting it. */
   wrap?: boolean;
+  /** Told when the field opens and closes. */
+  onEditing?: (editing: boolean) => void;
 }) {
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditingState] = useState(false);
+  const setEditing = (next: boolean) => {
+    setEditingState(next);
+    onEditing?.(next);
+  };
   const [draft, setDraft] = useState(name);
   const input = useRef<HTMLInputElement>(null);
 
@@ -62,7 +69,7 @@ export function TeamNameEditor({
           aria-label={`غيّر اسم ${name}`}
           disabled={disabled}
           onClick={() => setEditing(true)}
-          className="grid size-11 shrink-0 place-items-center rounded-full text-brand-slate hover:bg-brand-mist hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40"
+          className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)] disabled:opacity-40"
         >
           <Pencil className="size-5" aria-hidden />
         </button>
@@ -89,10 +96,10 @@ export function TeamNameEditor({
           if (event.key === "Escape") setEditing(false);
         }}
         className={cn(
-          "min-h-[48px] w-full min-w-0 max-w-[14rem] rounded-[14px] border-[3px] bg-white px-3 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]",
+          "min-h-[48px] w-full min-w-0 max-w-[14rem] rounded-[14px] border-0 bg-[var(--look-cream)] px-3 text-[22px] font-bold text-[color:var(--look-ink)] ring-4 focus-visible:outline-none",
           valid
-            ? "border-[hsl(var(--brand-navy))]"
-            : "border-[hsl(var(--destructive))]",
+            ? "ring-transparent focus-visible:ring-[var(--look-gold)]"
+            : "ring-[var(--look-low)]",
         )}
       />
       <button
@@ -100,7 +107,7 @@ export function TeamNameEditor({
         data-testid={`team-name-save-${teamId}`}
         aria-label="احفظ الاسم"
         disabled={!valid}
-        className="grid size-11 shrink-0 place-items-center rounded-full bg-[hsl(var(--brand-navy))] text-white disabled:opacity-40"
+        className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--look-gold)] text-[color:var(--look-ink)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white disabled:opacity-40"
       >
         <Check className="size-5" aria-hidden />
       </button>
@@ -108,7 +115,7 @@ export function TeamNameEditor({
         type="button"
         aria-label="إلغاء"
         onClick={() => setEditing(false)}
-        className="grid size-11 shrink-0 place-items-center rounded-full text-brand-slate hover:bg-brand-mist"
+        className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)]"
       >
         <X className="size-5" aria-hidden />
       </button>

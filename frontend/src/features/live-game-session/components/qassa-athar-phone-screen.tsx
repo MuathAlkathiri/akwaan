@@ -1,23 +1,27 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
+import sideways from "../match/components/phone-sideways.module.css";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
+import { ChallengeTeamSlotContext } from "../match/components/stage/stage-context";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import type {
   QassaAtharAnimalView,
   QassaAtharChip,
 } from "../match/qassa-athar.presentation";
-import { QassaAtharToneIcon } from "./qassa-athar-tv-screen";
+import { PHONE_FIELD, PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
+import styles from "./qassa-athar.module.css";
+import { QASSA_ATHAR_TONE, QassaAtharToneIcon } from "./qassa-athar-tv-screen";
 
-const CHIP_FILL = {
-  match: "bg-[#5FD6A0]",
-  miss: "bg-[#FFE4DF]",
-  hint: "bg-[#F3DFB4]",
-} as const;
+/** The animal picked: the team's own fill, as in every challenge. */
+const PICKED: Record<TeamSlot, string> = {
+  "1": "bg-team-1-fill text-team-1-fill-foreground",
+  "2": "bg-team-2-fill text-team-2-fill-foreground",
+};
 
 /** «اللي عرفناه»: every clue so far, as chips. */
 export function QassaAtharChips({
@@ -39,9 +43,11 @@ export function QassaAtharChips({
           key={chip.key}
           data-tone={chip.tone}
           className={cn(
-            "flex items-center gap-1.5 whitespace-nowrap rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] px-3 font-bold leading-[34px]",
-            size === "md" ? "text-[18px]" : "text-[16px]",
-            CHIP_FILL[chip.tone],
+            "flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 font-bold",
+            size === "md"
+              ? "text-[18px] leading-[36px]"
+              : "text-[16px] leading-[32px]",
+            QASSA_ATHAR_TONE[chip.tone],
           )}
         >
           <bdi>{chip.text}</bdi>
@@ -59,7 +65,7 @@ function SearchIcon() {
       height="24"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="hsl(var(--brand-navy))"
+      stroke="var(--look-ink)"
       strokeWidth="3"
       strokeLinecap="round"
       aria-hidden
@@ -102,11 +108,16 @@ export function QassaAtharPhoneGuess({
   /** A teammate reads the list but cannot pick. */
   readOnly?: boolean;
 }) {
+  const slot = useContext(ChallengeTeamSlotContext);
+  const pickedLook = PICKED[slot ?? "1"];
   return (
     <PhoneFrameBody>
       <main
         data-testid="qassa-athar-phone-guess"
-        className="box-border flex min-h-0 flex-1 flex-col gap-[min(1.4dvh,11px)] px-[18px] pb-[min(3.3dvh,26px)] pt-1"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col gap-[min(1.4dvh,11px)] px-[18px] pb-[min(3.3dvh,26px)] pt-1",
+          styles.guess,
+        )}
       >
         <div className="flex flex-none items-center gap-3">
           <div className="min-w-0 flex-1">
@@ -121,7 +132,12 @@ export function QassaAtharPhoneGuess({
             />
           )}
         </div>
-        <label className="box-border flex h-[min(6.7dvh,52px)] min-h-[44px] flex-none items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 focus-within:shadow-[0_0_0_4px_hsl(var(--brand-gold))]">
+        <label
+          className={cn(
+            PHONE_FIELD,
+            "flex h-[min(6.7dvh,52px)] min-h-[44px] flex-none items-center gap-2.5 px-4 focus-within:border-[color:var(--look-gold-deep)]",
+          )}
+        >
           <SearchIcon />
           <input
             type="search"
@@ -131,7 +147,7 @@ export function QassaAtharPhoneGuess({
             placeholder="اسم الحيوان"
             autoComplete="off"
             data-testid="qassa-athar-search"
-            className="min-w-0 flex-1 border-0 bg-transparent font-play text-[19px] font-medium text-[hsl(var(--brand-navy))] outline-none placeholder:text-brand-slate"
+            className="min-w-0 flex-1 border-0 bg-transparent font-play text-[19px] font-bold text-[color:var(--look-ink)] outline-none placeholder:font-medium placeholder:text-[color:var(--look-on-soft)]"
           />
         </label>
         <ul
@@ -151,18 +167,19 @@ export function QassaAtharPhoneGuess({
                   onClick={() => onSelect(animal.id)}
                   data-testid={`qassa-athar-animal-${animal.id}`}
                   className={cn(
-                    "box-border flex h-[50px] w-full items-center justify-between rounded-[15px] px-4 font-play text-[20px] font-bold",
+                    "box-border flex h-[50px] w-full items-center justify-between rounded-[15px] px-4 text-[21px] font-normal transition-colors [font-family:var(--look-title-font)] motion-reduce:transition-none",
                     guessed
-                      ? "border-[2.5px] border-dashed border-[#B9AEDD] bg-white text-brand-slate"
-                      : cn(
-                          "border-[2.5px] border-[hsl(var(--brand-navy))] text-[hsl(var(--brand-navy))]",
-                          picked ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
-                        ),
+                      ? cn("bg-[var(--look-lavender-soft)]", PHONE_SOFT)
+                      : picked
+                        ? pickedLook
+                        : "bg-white text-[color:var(--look-ink)]",
                   )}
                 >
                   <bdi>{animal.nameAr}</bdi>
                   {guessed ? (
-                    <span className="text-[16px] font-medium">اتخمّن قبل</span>
+                    <span className="font-play text-[16px] font-medium">
+                      اتخمّن قبل
+                    </span>
                   ) : (
                     picked && <QassaAtharToneIcon tone="match" size={22} />
                   )}
@@ -171,12 +188,17 @@ export function QassaAtharPhoneGuess({
             );
           })}
           {!animals.length && (
-            <li className="py-3 text-center text-[17px] font-medium text-brand-slate">
+            <li
+              className={cn(
+                "py-3 text-center text-[17px] font-medium",
+                PHONE_SOFT,
+              )}
+            >
               ما لقينا حيوان بهالاسم
             </li>
           )}
         </ul>
-        <div className="flex-none">{footer}</div>
+        <div className={cn("flex-none", styles.send)}>{footer}</div>
       </main>
     </PhoneFrameBody>
   );
@@ -200,7 +222,10 @@ export function QassaAtharGuessButton({
         type="button"
         disabled
         data-testid="qassa-athar-submit"
-        className="box-border h-[clamp(48px,8dvh,62px)] w-full rounded-[18px] border-[2.5px] border-dashed border-[#B9AEDD] bg-[#F5F2FD] font-play text-[21px] font-bold text-brand-slate"
+        className={cn(
+          PHONE_GOLD,
+          "h-[clamp(52px,9.7dvh,72px)] text-[24px]",
+        )}
       >
         اختاروا حيوان
       </button>
@@ -212,9 +237,13 @@ export function QassaAtharGuessButton({
       onClick={onSubmit}
       disabled={disabled}
       data-testid="qassa-athar-submit"
-      className="box-border h-[clamp(52px,9.7dvh,76px)] w-full rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[26px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:opacity-60"
+      className={cn(PHONE_GOLD, "h-[clamp(52px,9.7dvh,72px)] text-[27px]")}
     >
-      {sending ? "نرسل…" : <bdi>خمّنوا {name}</bdi>}
+      {sending ? (
+        "نرسل…"
+      ) : (
+        <bdi className="min-w-0 truncate">خمّنوا {name}</bdi>
+      )}
     </button>
   );
 }
@@ -232,7 +261,7 @@ export function QassaAtharDecider({
   return (
     <p
       data-testid="qassa-athar-decider"
-      className="m-0 flex h-[clamp(48px,8dvh,62px)] items-center justify-center gap-2.5 rounded-[18px] bg-[#F5F2FD] font-play text-[20px] font-bold"
+      className="m-0 flex h-[clamp(48px,8dvh,62px)] items-center justify-center gap-2.5 rounded-[18px] bg-[var(--look-lavender-soft)] px-3 font-play text-[20px] font-bold"
     >
       <PlayerAvatar avatarKey={avatarKey} slot={slot} size={38} />
       <bdi className="min-w-0 truncate">القرار عند {name}</bdi>
@@ -260,26 +289,29 @@ export function QassaAtharPhoneWait({
     <PhoneFrameBody tone="lavender">
       <main
         data-testid="qassa-athar-phone-wait"
-        className="box-border flex min-h-0 flex-1 flex-col bg-[#F5F2FD] px-[18px] pb-[min(4.4dvh,34px)] pt-[min(2.6dvh,20px)]"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(4.4dvh,34px)] pt-[min(2.6dvh,20px)]",
+          chips.length > 0 && sideways.page,
+        )}
       >
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.5dvh,12px)] text-center">
           <span className="block h-[min(16.7dvh,130px)] w-[120px]">
             <TeamMascot slot={slot} className="size-full" />
           </span>
-          <h1 className="m-0 break-words font-play text-[30px] font-bold leading-[44px]">
+          <h1 className={cn(PHONE_TITLE, "text-[32px] leading-[44px]")}>
             {title}
           </h1>
-          <span className="text-[20px] leading-[31px] text-brand-slate">
+          <span className={cn("text-[20px] leading-[31px]", PHONE_SOFT)}>
             {line}
           </span>
         </div>
         {chips.length > 0 && (
-          <>
-            <strong className="mb-[min(1.3dvh,10px)] text-[19px] leading-7">
+          <div className={sideways.press}>
+            <strong className="mb-[min(1.3dvh,10px)] block text-[21px] font-normal leading-7 [font-family:var(--look-title-font)]">
               اللي عرفناه لين الحين
             </strong>
             <QassaAtharChips chips={chips} size="md" />
-          </>
+          </div>
         )}
       </main>
     </PhoneFrameBody>

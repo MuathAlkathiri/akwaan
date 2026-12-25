@@ -3,7 +3,9 @@
 import { useCallback, useRef, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { LookStage } from "@/components/look/look-stage";
 import { teamIdentityOf, type TeamIdentity } from "@/lib/team-identity";
+import { worldColour } from "@/lib/world-colour";
 import {
   cancelUnifiedPreflight,
   launchUnifiedChallenge,
@@ -12,6 +14,9 @@ import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { ChallengePreflight } from "./challenge-preflight";
 import { ChallengeLobby } from "./challenge-lobby";
+import { KeyWordTitle } from "./key-word-title";
+import sideways from "./phone-sideways.module.css";
+import { TeamMascot } from "./stage/team-mascot";
 import { useChallengeLobby } from "../lobby-challenges";
 import { NextPickerHighlight } from "./next-picker-highlight";
 import { MATCH_DOUBLE_VISIBLE } from "../double-visibility";
@@ -111,6 +116,7 @@ export function UnifiedPreflightStage({
     return (
       <ParticipantPreflight
         challengeName={preflight.challengeName}
+        glow={worldColour(preflight.worldName ?? "")}
         readyToLaunch={preflight.readyToLaunch}
         doubleControl={preflight.doubleControl}
         onDoubleChange={setMatchDouble}
@@ -172,24 +178,22 @@ function PreflightWaiting({
 }) {
   if (!preflight) return null;
   return (
-    <div
-      dir="rtl"
+    <LookStage
+      glow={worldColour(preflight.worldName ?? "")}
       data-testid="preflight-waiting"
-      className="surface-card space-y-3 p-6 text-center"
+      className="flex flex-1 flex-col items-center justify-center gap-4 rounded-[28px] p-6 text-center font-play"
     >
-      <h1 className="text-h3 font-black text-foreground sm:text-h2">
-        {preflight.challengeName}
-      </h1>
+      <KeyWordTitle text={preflight.challengeName} />
       {preflight.requiresPhones && (
-        <p className="text-small font-bold text-warning">
+        <p className="m-0 text-body font-bold text-[color:var(--look-gold)]">
           هذا التحدي يحتاج جوالات اللاعبين
         </p>
       )}
-      <ul className="flex list-none flex-wrap justify-center gap-4">
+      <ul className="m-0 flex list-none flex-wrap justify-center gap-3 p-0">
         {preflight.teams.map((team) => (
           <li
             key={team.teamId}
-            className="text-small font-bold text-muted-foreground"
+            className="rounded-full bg-[var(--look-surface-3)] px-4 py-1.5 text-body font-bold"
           >
             {team.teamName}:{" "}
             <span className="akwaan-numeral">
@@ -199,12 +203,12 @@ function PreflightWaiting({
           </li>
         ))}
       </ul>
-      <p className="text-small text-muted-foreground">
+      <p className="m-0 text-body text-[color:var(--look-on-soft)]">
         {preflight.readyToLaunch
           ? "جاهزين، والبداية من الشاشة."
           : "ننتظر اللاعبين ينضمون."}
       </p>
-    </div>
+    </LookStage>
   );
 }
 
@@ -218,6 +222,7 @@ function PreflightWaiting({
  */
 function ParticipantPreflight({
   challengeName,
+  glow,
   playerName,
   teamName,
   identity,
@@ -226,6 +231,8 @@ function ParticipantPreflight({
   onDoubleChange,
 }: {
   challengeName: string;
+  /** The World's colour, so the phone and the screen are lit alike. */
+  glow: string;
   playerName?: string;
   teamName?: string;
   identity?: TeamIdentity;
@@ -238,19 +245,29 @@ function ParticipantPreflight({
 }) {
   const [changingDouble, setChangingDouble] = useState(false);
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={glow}
       data-testid="participant-preflight"
       data-ready={readyToLaunch ? "true" : "false"}
-      className="surface-card space-y-5 p-6 text-center"
+      className={cn(
+        "flex min-h-0 flex-1 flex-col items-center justify-center gap-[clamp(8px,2.4dvh,20px)] rounded-[24px] px-[18px] py-2.5 text-center font-play",
+        sideways.lobby,
+      )}
     >
-      <div className="space-y-1">
-        <p className="inline-flex items-center gap-1.5 text-small font-black text-foreground">
+      {identity && (
+        <TeamMascot
+          slot={identity.slot}
+          pose={readyToLaunch ? "cheer" : "stand"}
+          className="block h-[clamp(72px,26dvh,220px)] w-auto flex-none"
+        />
+      )}
+      <div className="w-full">
+        <p className="m-0 inline-flex items-center gap-1.5 text-body font-bold text-[color:var(--look-gold)]">
           <CheckCircle2 className="size-4" aria-hidden />
           أنت في المباراة
         </p>
         {playerName && (
-          <p className="truncate text-h2 font-black text-foreground">
+          <p className="m-0 truncate text-[32px] leading-[46px] [font-family:var(--look-title-font)]">
             {playerName}
           </p>
         )}
@@ -260,25 +277,27 @@ function ParticipantPreflight({
         <p
           data-testid="participant-team-badge"
           className={cn(
-            "mx-auto inline-flex items-center gap-2 rounded-full border px-4 py-2 text-body font-black",
-            identity.surface,
-            identity.border,
-            identity.text,
+            "m-0 inline-flex max-w-full items-center gap-2 rounded-full px-5 py-1.5 text-body font-bold",
+            identity.solid,
           )}
         >
           <span
             aria-hidden
-            className={cn("size-2.5 rounded-full", identity.dot)}
+            className="size-2.5 flex-none rounded-full bg-current"
           />
-          {teamName}
+          <span className="truncate">{teamName}</span>
         </p>
       )}
 
-      <div className="space-y-1 border-t border-border/70 pt-4">
-        <p className="text-small font-black text-muted-foreground">
+      <div className="w-full">
+        <p className="m-0 text-body font-bold text-[color:var(--look-on-soft)]">
           التحدي القادم
         </p>
-        <p className="text-h3 font-black text-foreground">{challengeName}</p>
+        <KeyWordTitle
+          as="h2"
+          text={challengeName}
+          className="text-[34px] leading-[48px]"
+        />
       </div>
 
       {MATCH_DOUBLE_VISIBLE && doubleControl && (
@@ -294,10 +313,10 @@ function ParticipantPreflight({
             ).finally(() => setChangingDouble(false));
           }}
           className={cn(
-            "w-full rounded-2xl border px-4 py-3 text-body font-black transition",
+            "w-full rounded-full border-0 px-4 py-3 text-body font-black transition",
             doubleControl.status === "armed"
-              ? "border-warning bg-warning/15 text-foreground"
-              : "border-border bg-background text-foreground hover:border-warning/60",
+              ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+              : "bg-[var(--look-surface-3)] text-white hover:bg-[var(--look-edge)]",
           )}
         >
           {doubleControl.status === "armed"
@@ -306,11 +325,11 @@ function ParticipantPreflight({
         </button>
       )}
 
-      <p className="text-small font-bold text-muted-foreground">
+      <p className="m-0 text-body font-bold text-[color:var(--look-on-soft)]">
         {readyToLaunch
           ? "جاهزين — التحدي بيبدأ الحين."
           : "ننتظر بقية اللاعبين. خلّ جوالك مفتوح."}
       </p>
-    </section>
+    </LookStage>
   );
 }

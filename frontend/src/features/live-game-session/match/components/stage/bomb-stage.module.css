@@ -1,0 +1,38 @@
+/* «بوووم!»: the fireball's layers open one after another, the smoke first and
+   the light last, and the sparks fly out from its middle. */
+.puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: puff 420ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes puff {
+  from {
+    transform: scale(0.05);
+    opacity: 0;
+  }
+}
+.fly {
+  animation: fly 520ms cubic-bezier(0.1, 0.8, 0.3, 1) both;
+}
+@keyframes fly {
+  from {
+    transform: translateX(-110px);
+    opacity: 0;
+  }
+}
+.word {
+  animation: word 380ms cubic-bezier(0.3, 1.5, 0.5, 1) 160ms both;
+}
+@keyframes word {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .puff,
+  .fly,
+  .word {
+    animation: none;
+  }
+}

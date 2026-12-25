@@ -162,7 +162,11 @@ function match(
     status: overrides.status ?? "active",
     stage: {
       key: overrides.stage ?? "board",
-      enteredAt: "2026-08-06T00:00:00.000Z",
+      // An ended Match is looked at a minute on, past the build-up to its crown.
+      enteredAt:
+        overrides.stage === "match_complete"
+          ? "2026-08-05T23:59:00.000Z"
+          : "2026-08-06T00:00:00.000Z",
       minimumDisplayDurationMs: 0,
       audioCue: null,
       animationCue: null,
@@ -432,6 +436,22 @@ describe("a running challenge is routed by its runtime mode key", () => {
     });
     expect(mocks.adoptSnapshot).toHaveBeenCalledWith(boardSnapshot);
   });
+
+  it.each(["read-your-opponent", "first-note"])(
+    "says a refused pause in the page's own ink, light or charcoal: %s",
+    async (runtimeModeKey) => {
+      mocks.pauseActiveChallenge.mockRejectedValue(new Error("offline"));
+      renderRouter(match({ stage: "challenge", currentChallenge: running }), {
+        runtimeModeKey,
+      });
+      await userEvent.click(
+        screen.getByRole("button", { name: "العودة إلى اللوحة" }),
+      );
+      const alert = await screen.findByRole("alert");
+      expect(alert).toHaveClass("text-[color:var(--look-on)]");
+      expect(alert).not.toHaveClass("text-foreground");
+    },
+  );
 });
 
 describe("reconciliation returns to the board", () => {

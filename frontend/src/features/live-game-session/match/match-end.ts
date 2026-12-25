@@ -145,6 +145,30 @@ export function ownTitleOf(
   return title ? { kind: "title", title } : undefined;
 }
 
+/**
+ * The title this phone may show `sinceTitles` ms after the titles began: its
+ * own, no earlier than the big screen says it.
+ */
+export function titleNowOf(
+  titles: MatchTitles | null | undefined,
+  participantId: string | undefined,
+  teamId: string | undefined,
+  sinceTitles: number,
+): OwnTitle | undefined {
+  if (!titles) return undefined;
+  const beats = titlesTimeline(titles.awarded.length);
+  return ownTitleOf(
+    {
+      awarded: titles.awarded.filter(
+        (_, index) => sinceTitles >= beats.titleAt(index),
+      ),
+      mvp: titles.mvp && sinceTitles >= beats.mvpAt ? titles.mvp : null,
+    },
+    participantId,
+    teamId,
+  );
+}
+
 /** Whether a Match has any title to show. */
 export function hasTitles(titles: MatchTitles | null | undefined): boolean {
   return Boolean(titles && (titles.awarded.length > 0 || titles.mvp));
