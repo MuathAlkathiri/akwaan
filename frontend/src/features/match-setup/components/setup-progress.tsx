@@ -27,7 +27,7 @@ export function SetupProgress({
   return (
     <ol
       aria-label="محطات الإعداد"
-      className="flex list-none flex-wrap gap-2"
+      className="m-0 flex list-none flex-wrap gap-2 p-0"
       data-testid="setup-progress"
     >
       {draft.occurrences.map((occurrence) => {
@@ -44,12 +44,12 @@ export function SetupProgress({
               aria-current={active ? "step" : undefined}
               onClick={() => onEditWorld(occurrence.occurrenceIndex)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-[var(--radius)] border px-4 py-2 text-small font-black transition disabled:cursor-not-allowed",
+                "inline-flex items-center gap-2 min-h-11 rounded-full px-5 py-2 text-small font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)] disabled:cursor-not-allowed",
                 active
-                  ? "border-primary/40 bg-primary/[0.08] text-primary"
+                  ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
                   : complete
-                    ? "border-brand-navy bg-success-subtle text-foreground hover:border-brand-navy"
-                    : "border-black/[0.08] bg-card text-disabled-foreground",
+                    ? "bg-[var(--look-surface-3)] text-white hover:bg-[var(--look-edge)]"
+                    : "bg-[var(--look-surface)] text-[color:var(--look-lavender)]",
               )}
             >
               {complete && <Check className="h-4 w-4" aria-hidden />}

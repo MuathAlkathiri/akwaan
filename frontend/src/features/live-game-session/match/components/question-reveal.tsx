@@ -12,8 +12,8 @@ const VERDICT_WORD: Record<RevealVerdict, string> = {
 
 // Gold, red and slate: the stamp is the one place the verdict is colour-coded.
 const STAMP_TONE: Record<RevealVerdict, string> = {
-  correct: "bg-brand-gold text-brand-navy",
-  wrong: "bg-brand-coral text-brand-navy",
+  correct: "bg-[var(--look-gold)] text-[color:var(--look-ink)]",
+  wrong: "bg-[var(--look-wrong)] text-white",
   nobody: "bg-brand-slate text-white",
 };
 
@@ -29,7 +29,7 @@ const BURST_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
 /**
  * The verdict card for one resolved question.
  *
- * It reuses the sticker look of the resolution card, with the verdict as a
+ * It reuses the flat look of the resolution card, with the verdict as a
  * stamp and the correct answer as the largest text after it. It is presentation
  * only: the moment is already authorized server result material.
  */
@@ -56,7 +56,7 @@ export function QuestionReveal({
       data-testid="question-reveal"
       data-verdict={moment.verdict}
       className={cn(
-        "relative flex min-w-0 flex-col rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+        "relative flex min-w-0 flex-col rounded-[20px] border border-[color:var(--look-line)] bg-[var(--look-cream)] text-[color:var(--look-ink)]",
         CARD_MOTION[moment.verdict],
         stage ? "gap-4 p-6" : "gap-3 p-4",
       )}
@@ -69,7 +69,7 @@ export function QuestionReveal({
           {BURST_ANGLES.map((angle) => (
             <span
               key={angle}
-              className="animate-reveal-burst absolute left-1/2 top-1/2 h-2.5 w-2.5 rounded-full bg-brand-gold"
+              className="animate-reveal-burst absolute left-1/2 top-1/2 h-2.5 w-2.5 rounded-full bg-[var(--look-gold)]"
               style={{ "--burst-angle": `${angle}deg` } as React.CSSProperties}
             />
           ))}
@@ -77,7 +77,7 @@ export function QuestionReveal({
       )}
       <p
         className={cn(
-          "inline-flex -rotate-3 items-center self-start rounded-[10px] border-[3px] border-brand-navy px-3.5 font-display font-extrabold",
+          "inline-flex items-center self-start rounded-[10px] px-3.5 font-normal [font-family:var(--look-title-font)]",
           STAMP_TONE[moment.verdict],
           stage ? "min-h-12 text-h3" : "min-h-9 text-body",
         )}
@@ -92,7 +92,7 @@ export function QuestionReveal({
               <span
                 data-testid="question-reveal-swatch"
                 aria-hidden="true"
-                className="h-8 w-8 shrink-0 rounded-full border-2 border-brand-navy"
+                className="h-8 w-8 shrink-0 rounded-full border border-[color:var(--look-line)]"
                 style={{ backgroundColor: moment.correctMedia.value }}
               />
             )}
@@ -101,13 +101,13 @@ export function QuestionReveal({
               <img
                 src={getMediaUrl(moment.correctMedia.value)}
                 alt=""
-                className="h-14 w-14 shrink-0 rounded-[10px] border-2 border-brand-navy object-cover"
+                className="h-14 w-14 shrink-0 rounded-[10px] border border-[color:var(--look-line)] object-cover"
               />
             )}
             <p
               data-testid="question-reveal-answer"
               className={cn(
-                "min-w-0 break-words font-display font-extrabold [overflow-wrap:anywhere]",
+                "min-w-0 break-words font-normal [font-family:var(--look-title-font)] [overflow-wrap:anywhere]",
                 stage ? "text-h2" : "text-h3",
               )}
             >
@@ -122,7 +122,7 @@ export function QuestionReveal({
       {moment.verdict === "wrong" && moment.submittedAnswer && (
         <p
           data-testid="question-reveal-submitted"
-          className="flex min-w-0 items-center gap-2 self-start rounded-[12px] border-2 border-brand-navy bg-brand-coral px-3 py-1.5 text-body font-bold text-brand-navy"
+          className="flex min-w-0 items-center gap-2 self-start rounded-[12px] border border-[color:var(--look-line)] bg-[var(--look-wrong)] px-3 py-1.5 text-body font-bold text-white"
         >
           <span className="shrink-0 text-small">إجابتكم</span>
           <span className="min-w-0 break-words [overflow-wrap:anywhere]">

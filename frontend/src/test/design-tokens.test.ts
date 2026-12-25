@@ -62,14 +62,12 @@ describe("Tailwind can see every file that writes utility classes", () => {
     }
   });
 
-  it("draws the «ملصق» outline and shadow from the brand navy, not a team hue", () => {
-    // Both teams share the outline: the colour inside it is what says whose
-    // surface this is. A team-coloured outline would say it twice and read as
-    // two different treatments side by side.
-    expect(TEAM_STICKER).toContain("border-[3px]");
-    expect(TEAM_STICKER).toContain("border-[hsl(var(--brand-navy))]");
-    // Hard, unblurred: a sticker pressed onto the page, not a soft lift.
-    expect(TEAM_STICKER).toContain("shadow-[0_6px_0_hsl(var(--brand-navy))]");
+  it("draws a team's strong surface flat, with no outline and no hard shadow", () => {
+    // The team's colour alone says whose surface it is.
+    for (const slot of TEAM_SLOT_ORDER) {
+      expect(teamIdentity(slot).solid).not.toMatch(/brand-navy|border-\[|shadow-\[/);
+    }
+    expect(TEAM_STICKER).toBe("border-0 shadow-none");
   });
 });
 
@@ -108,9 +106,10 @@ describe("the semantic typography experiment", () => {
     expect(read("tailwind.config.ts")).toContain('question: ["var(--font-question)"');
   });
 
-  it("gives Lalezar to the logo-style title and to nothing else", () => {
+  it("gives Lalezar to the logo-style title and the new look's titles only", () => {
     const css = read("src/app/globals.css");
-    expect(css.match(/var\(--font-lalezar\)/g)).toHaveLength(1);
+    expect(css.match(/var\(--font-lalezar\)/g)).toHaveLength(2);
+    expect(css).toContain("--look-title-font: var(--font-lalezar),");
     expect(css).toMatch(
       /\.akwaan-logo-title \{[^}]*font-family: var\(--font-lalezar\)/,
     );
@@ -147,7 +146,7 @@ describe("the canonical Akwaan brand asset", () => {
       const source = read(path);
       // The 2026 identity's header mark. The guard's real job is that the
       // Lammah logo never comes back; the path it allows moves with the brand.
-      expect(source).toMatch(/\/brand\/(logo-header\.svg|akwaan-logo\.png)/);
+      expect(source).toMatch(/\/brand\/(logo-header(-dark)?\.svg|akwaan-logo\.png)/);
       expect(source).not.toContain('/brand/lammah-logo.png');
     }
   });

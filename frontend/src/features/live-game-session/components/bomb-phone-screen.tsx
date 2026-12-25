@@ -1,9 +1,10 @@
 "use client";
 
 import type { FormEvent, ReactNode, RefObject } from "react";
-import { Loader2, MicOff } from "lucide-react";
+import { FastForward, Loader2, MicOff } from "lucide-react";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
+import sideways from "../match/components/phone-sideways.module.css";
 import {
   AnswerChip,
   BombDial,
@@ -13,10 +14,13 @@ import { MicIcon } from "../match/components/stage/drawn-phone";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { BOMB_COPY } from "./bomb-view-model";
+import { PHONE_FIELD, PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 
 /** The gold button every play phone presses, sized by the phone's height. */
-export const PHONE_GOLD_BUTTON =
-  "box-border flex h-[clamp(48px,9.2dvh,72px)] w-full flex-none items-center justify-center gap-3 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[25px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none";
+export const PHONE_GOLD_BUTTON = `${PHONE_GOLD} h-[clamp(48px,9.2dvh,72px)] text-[25px]`;
+
+/** «تخطي السؤال» and what it costs, in the one line the copy keeps. */
+const [SKIP_WORDS, SKIP_COST] = BOMB_COPY.skip.split("، ") as [string, string];
 
 export type BombMicState =
   "idle" | "listening" | "processing" | "muted" | "unsupported";
@@ -78,112 +82,151 @@ export function BombPhoneHolder({
       <main
         data-testid="bomb-phone"
         data-hurry={hurry ? "true" : "false"}
-        className="box-border flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[clamp(12px,2.8dvh,22px)]"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[clamp(12px,2.8dvh,22px)]",
+          sideways.page,
+        )}
       >
-        <div className="flex flex-none items-center justify-center gap-3.5 pb-[clamp(4px,1.5dvh,12px)] pt-0.5">
-          <span
-            data-testid="bomb-phone-clock"
-            data-urgency={
-              seconds <= 5 ? "critical" : hurry ? "warning" : "calm"
-            }
-            className="block size-[clamp(84px,16dvh,126px)] flex-none"
-          >
-            <BombDial
-              seconds={seconds}
-              share={share}
-              size="fill"
-              hurry={hurry}
-            />
-          </span>
-          <div className="min-w-0">
-            <strong
-              data-testid="bomb-phone-title"
-              className="block font-play text-[27px] font-bold leading-[38px]"
+        <div className="flex min-h-0 w-full flex-1 flex-col">
+          <div className="flex flex-none items-center justify-center gap-3.5 pb-[clamp(4px,1.5dvh,12px)] pt-0.5">
+            <span
+              data-testid="bomb-phone-clock"
+              data-urgency={
+                seconds <= 5 ? "critical" : hurry ? "warning" : "calm"
+              }
+              className="block size-[clamp(80px,15dvh,122px)] flex-none"
             >
-              {hurry ? BOMB_COPY.hurry : BOMB_COPY.holder}
-            </strong>
-            {otherLine && (
-              <span
-                data-testid="bomb-phone-other"
-                className="block break-words text-[17px] leading-[26px] text-brand-slate"
+              <BombDial
+                seconds={seconds}
+                share={share}
+                size="fill"
+                hurry={hurry}
+              />
+            </span>
+            <div className="min-w-0">
+              <strong
+                data-testid="bomb-phone-title"
+                className={cn(PHONE_TITLE, "block text-[28px] leading-[38px]")}
               >
-                {otherLine}
-              </span>
-            )}
+                {hurry ? BOMB_COPY.hurry : BOMB_COPY.holder}
+              </strong>
+              {otherLine && (
+                <span
+                  data-testid="bomb-phone-other"
+                  className={cn(
+                    "block break-words text-[17px] leading-[26px]",
+                    PHONE_SOFT,
+                  )}
+                >
+                  {otherLine}
+                </span>
+              )}
+            </div>
           </div>
-        </div>
-        {picture}
-        <h1
-          data-testid="bomb-phone-prompt"
-          className="m-0 my-[clamp(6px,1.8dvh,14px)] flex-none text-center font-question text-[clamp(21px,3.4dvh,25px)] font-bold leading-[1.42] [overflow-wrap:anywhere] [text-wrap:balance]"
-        >
-          {prompt}
-        </h1>
-        {notes && <div className="flex flex-none flex-col gap-2">{notes}</div>}
-        {status ?? (
-          <form
-            onSubmit={onSubmit}
-            data-testid="bomb-phone-controls"
-            className="mt-auto flex flex-none flex-col"
+          {picture}
+          <h1
+            data-testid="bomb-phone-prompt"
+            className={cn(
+              "m-0 flex-none text-center font-question font-bold leading-[1.42] [overflow-wrap:anywhere] [text-wrap:balance]",
+              // Alone on the page, the question takes the picture's place.
+              picture
+                ? "my-[clamp(6px,1.8dvh,14px)] text-[clamp(21px,3.4dvh,25px)]"
+                : "my-auto rounded-[20px] bg-[var(--look-lavender-soft)] px-4 py-[clamp(10px,3dvh,26px)] text-[clamp(21px,3.6dvh,28px)]",
+            )}
           >
-            <div className="flex gap-3">
-              <label className="min-w-0 flex-1">
-                <span className="sr-only">{BOMB_COPY.answerLabel}</span>
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={answer}
-                  onChange={(event) => onAnswer(event.target.value)}
-                  placeholder={BOMB_COPY.placeholder}
-                  autoComplete="off"
-                  enterKeyHint="send"
-                  disabled={inputDisabled}
-                  data-testid="bomb-phone-answer"
-                  className="box-border h-[clamp(48px,8.2dvh,64px)] w-full rounded-[18px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-[18px] font-play text-[20px] font-medium text-[hsl(var(--brand-navy))] placeholder:text-brand-slate disabled:opacity-60"
-                />
-              </label>
+            {prompt}
+          </h1>
+        </div>
+        <div
+          className={cn(
+            "flex w-full flex-none flex-col gap-[clamp(6px,1.4dvh,11px)]",
+            sideways.press,
+          )}
+        >
+          {notes && <div className="flex flex-col gap-2">{notes}</div>}
+          {status ?? (
+            <form
+              onSubmit={onSubmit}
+              data-testid="bomb-phone-controls"
+              className="flex flex-col gap-[clamp(6px,1.4dvh,11px)]"
+            >
+              <div className="flex gap-3">
+                <label className="min-w-0 flex-1">
+                  <span className="sr-only">{BOMB_COPY.answerLabel}</span>
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    value={answer}
+                    onChange={(event) => onAnswer(event.target.value)}
+                    placeholder={BOMB_COPY.placeholder}
+                    autoComplete="off"
+                    enterKeyHint="send"
+                    disabled={inputDisabled}
+                    data-testid="bomb-phone-answer"
+                    className={cn(
+                      PHONE_FIELD,
+                      "h-[clamp(48px,8.2dvh,64px)] text-[20px] disabled:opacity-60",
+                    )}
+                  />
+                </label>
+                <button
+                  type="button"
+                  aria-label={BOMB_COPY.mic}
+                  aria-pressed={mic === "listening"}
+                  data-testid="bomb-phone-voice"
+                  data-mic={mic}
+                  disabled={micDisabled || mic === "unsupported"}
+                  onClick={onMic}
+                  className={cn(
+                    "box-border flex size-[clamp(48px,8.2dvh,64px)] flex-none items-center justify-center rounded-full transition-colors disabled:opacity-50",
+                    mic === "listening"
+                      ? "bg-brand-coral"
+                      : "bg-[var(--look-lavender-soft)]",
+                  )}
+                >
+                  {mic === "processing" ? (
+                    <Loader2 className="size-7 animate-spin" aria-hidden />
+                  ) : mic === "muted" || mic === "unsupported" ? (
+                    <MicOff className="size-7" aria-hidden />
+                  ) : (
+                    <MicIcon size={28} />
+                  )}
+                </button>
+              </div>
+              <button
+                type="submit"
+                disabled={submitDisabled}
+                aria-busy={sending}
+                data-testid="bomb-phone-submit"
+                className={PHONE_GOLD_BUTTON}
+              >
+                {BOMB_COPY.throw}
+              </button>
               <button
                 type="button"
-                aria-label={BOMB_COPY.mic}
-                aria-pressed={mic === "listening"}
-                data-testid="bomb-phone-voice"
-                data-mic={mic}
-                disabled={micDisabled || mic === "unsupported"}
-                onClick={onMic}
-                className={cn(
-                  "box-border flex size-[clamp(48px,8.2dvh,64px)] flex-none items-center justify-center rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] disabled:opacity-50",
-                  mic === "listening" ? "bg-brand-coral" : "bg-lobby-panel",
-                )}
+                disabled={skipDisabled}
+                onClick={onSkip}
+                data-testid="bomb-phone-skip"
+                className="box-border flex min-h-[clamp(46px,7.4dvh,58px)] w-full flex-none items-center justify-center gap-2.5 whitespace-nowrap rounded-[20px] bg-[var(--look-lavender-soft)] px-3 text-[19px] font-normal text-[color:var(--look-ink)] transition-transform [font-family:var(--look-title-font)] active:scale-[0.98] disabled:opacity-60 motion-reduce:transition-none"
               >
-                {mic === "processing" ? (
-                  <Loader2 className="size-7 animate-spin" aria-hidden />
-                ) : mic === "muted" || mic === "unsupported" ? (
-                  <MicOff className="size-7" aria-hidden />
-                ) : (
-                  <MicIcon size={28} />
-                )}
+                <FastForward
+                  className="size-5 flex-none -scale-x-100 fill-current"
+                  aria-hidden
+                />
+                <span>
+                  {SKIP_WORDS}
+                  <span className="sr-only">، </span>
+                </span>
+                <span
+                  data-testid="bomb-phone-skip-cost"
+                  className="rounded-full bg-white px-3 text-[15px] leading-[30px] text-[color:var(--look-wrong)]"
+                >
+                  {SKIP_COST}
+                </span>
               </button>
-            </div>
-            <button
-              type="submit"
-              disabled={submitDisabled}
-              aria-busy={sending}
-              data-testid="bomb-phone-submit"
-              className={cn(PHONE_GOLD_BUTTON, "mt-[clamp(8px,1.8dvh,14px)]")}
-            >
-              {BOMB_COPY.throw}
-            </button>
-            <button
-              type="button"
-              disabled={skipDisabled}
-              onClick={onSkip}
-              data-testid="bomb-phone-skip"
-              className="mt-[clamp(8px,2dvh,16px)] min-h-11 self-center rounded-full border-2 border-[hsl(var(--lobby-line))] bg-white px-[18px] font-play text-[17px] font-medium text-[hsl(var(--brand-navy))] disabled:opacity-60"
-            >
-              {BOMB_COPY.skip}
-            </button>
-          </form>
-        )}
+            </form>
+          )}
+        </div>
       </main>
     </PhoneFrameBody>
   );
@@ -197,7 +240,7 @@ export function BombPhonePicture({ url, alt }: { url: string; alt: string }) {
       src={url}
       alt={alt}
       data-testid="bomb-phone-image"
-      className="box-border block max-h-[clamp(110px,calc(276px-(780px-100dvh)*0.6),276px)] min-h-0 w-full flex-shrink object-contain rounded-[20px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-brand-lavender"
+      className="box-border block max-h-[clamp(110px,calc(276px-(780px-100dvh)*0.6),276px)] min-h-0 w-full flex-shrink object-contain rounded-[20px] bg-[var(--look-lavender-soft)]"
     />
   );
 }
@@ -228,10 +271,12 @@ export function BombPhoneWait({
   stoppedSeconds?: number;
 }) {
   return (
-    <PhoneFrameBody tone="lavender">
+    <PhoneFrameBody>
       <main
         data-testid="bomb-phone-wait"
-        className="box-border flex min-h-0 flex-1 flex-col items-center overflow-hidden px-[18px] pb-[clamp(14px,3.3dvh,26px)] text-center"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col items-center overflow-hidden px-[18px] pb-[clamp(14px,3.3dvh,26px)] text-center",
+        )}
       >
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
           <span className="block size-[clamp(120px,27dvh,210px)] flex-none">
@@ -244,7 +289,10 @@ export function BombPhoneWait({
           </span>
           <strong
             data-testid="bomb-phone-wait-title"
-            className="mt-[clamp(8px,2.3dvh,18px)] flex items-center justify-center gap-2 font-play text-[30px] font-bold leading-[44px]"
+            className={cn(
+              PHONE_TITLE,
+              "mt-[clamp(8px,2.3dvh,18px)] flex items-center justify-center gap-2 text-[30px] leading-[44px]",
+            )}
           >
             {holder && (
               <PlayerAvatar
@@ -256,7 +304,7 @@ export function BombPhoneWait({
             <bdi className="break-words">{title}</bdi>
           </strong>
           {line && (
-            <span className="font-play text-[19px] leading-[30px] text-brand-slate">
+            <span className={cn("text-[19px] leading-[30px]", PHONE_SOFT)}>
               {line}
             </span>
           )}
@@ -264,12 +312,12 @@ export function BombPhoneWait({
         {stoppedSeconds !== undefined && (
           <div
             data-testid="bomb-phone-stopped"
-            className="box-border flex w-full flex-none items-center justify-between rounded-[20px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-5 py-[clamp(8px,1.8dvh,14px)]"
+            className="box-border flex w-full flex-none items-center justify-between rounded-[20px] bg-white px-5 py-[clamp(8px,1.8dvh,14px)]"
           >
             <span className="font-play text-[19px] font-medium">
               {BOMB_COPY.stoppedAt}
             </span>
-            <strong className="akwaan-numeral text-[34px] font-bold leading-[44px]">
+            <strong className="akwaan-numeral text-[34px] font-extrabold leading-[44px] [font-family:var(--look-number-font)]">
               {stoppedSeconds}
             </strong>
           </div>
@@ -296,23 +344,23 @@ export function BombPhoneBoom({
   answer?: string;
 }) {
   return (
-    <PhoneFrameBody tone="lavender">
+    <PhoneFrameBody>
       <main
         data-testid="bomb-phone-boom"
         className="box-border flex min-h-0 flex-1 flex-col items-center justify-center gap-[clamp(6px,1.8dvh,14px)] overflow-hidden px-[18px] pb-[clamp(14px,3.3dvh,26px)] text-center"
       >
         <BoomBurst
           size={220}
-          className="!size-[clamp(150px,30dvh,230px)] flex-none [&>strong]:!text-[clamp(30px,5.8dvh,44px)]"
+          className="!size-[clamp(140px,34dvh,250px)] flex-none"
         />
         <strong
           data-testid="bomb-phone-boom-title"
-          className="font-play text-[28px] font-bold leading-[40px]"
+          className={cn(PHONE_TITLE, "text-[30px] leading-[42px]")}
         >
           <bdi className="break-words">{title}</bdi>
         </strong>
         {line && (
-          <span className="font-play text-[19px] leading-[28px] text-brand-slate">
+          <span className={cn("text-[19px] leading-[28px]", PHONE_SOFT)}>
             <bdi>{line}</bdi>
           </span>
         )}

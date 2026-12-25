@@ -1,0 +1,38 @@
+/* The setup stands inside the site's padded page: the charcoal goes over that
+   padding, up to the header, down to the footer and out to both edges. */
+.page {
+  margin: -2rem;
+  position: relative;
+  isolation: isolate;
+  box-shadow: 0 0 0 100vmax var(--look-ground);
+  clip-path: inset(0 -100vmax);
+}
+
+/* As on the site's other dark pages, it starts in the header's grey and ends in
+   the footer's, below the bar of buttons. A border image reaches both edges without widening the page. */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-image: linear-gradient(
+      var(--look-page),
+      transparent 240px,
+      transparent calc(100% - 72px),
+      var(--look-edge)
+    )
+    0 fill / 0 / 0 100vmax;
+}
+@media (min-width: 768px) {
+  .page {
+    margin-block: -3rem;
+  }
+}
+
+/* The trail above the wizard is every journey page's own, drawn for a light
+   page. Here it stands on the charcoal. */
+.page nav {
+  --foreground: 0 0% 100%;
+  --muted-foreground: 254 56% 92%;
+}

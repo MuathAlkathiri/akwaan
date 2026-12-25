@@ -1,7 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { getMediaUrl } from "@/lib/api/media-url";
@@ -13,13 +15,16 @@ import {
 } from "../match/components/stage/play-field";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
-import { signedPoint } from "../match/components/stage/teams-stage";
-import styles from "../match/components/stage/stage.module.css";
+import { useStageGlow } from "../match/components/stage/stage-context";
+import { TeamMascot } from "../match/components/stage/team-mascot";
+import { PointChip } from "../match/components/stage/teams-stage";
+import { UnderlinedTitle } from "../match/components/underlined-title";
 import {
   LAQATHA_CHALLENGE_NAME,
   type LaqathaClueView,
 } from "../match/laqatha.presentation";
 import { MarhalaQuestionImage } from "./marhala-screen";
+import cinema from "./laqatha-stage.module.css";
 import { DeciderHighlight } from "../match/components/stage/decider-highlight";
 import { personPhrase, type PersonPhraseKind } from "../match/person-phrases";
 
@@ -44,7 +49,7 @@ export function LaqathaTvScreen({
   testId,
 }: {
   scope?: string;
-  title: ReactNode;
+  title: string;
   /** The title is the question itself, so it wears the question face. */
   question?: boolean;
   subtitle?: ReactNode;
@@ -56,15 +61,15 @@ export function LaqathaTvScreen({
   testId: string;
 }) {
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={useStageGlow(rayColor)}
       data-testid={testId}
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       <PlayTopRow
         {...(scope ? { scope } : {})}
         challengeName={LAQATHA_CHALLENGE_NAME}
-        title={title}
+        title={<UnderlinedTitle text={title} />}
         question={question}
         titleSize={titleSize}
         {...(subtitle ? { subtitle } : {})}
@@ -72,7 +77,7 @@ export function LaqathaTvScreen({
         {...(end ? { end } : {})}
       />
       <PlayField columns teams={teams} rayColor={rayColor} center={center} />
-    </section>
+    </LookStage>
   );
 }
 
@@ -101,7 +106,7 @@ export function LaqathaTimer({
       />
       <span
         data-testid="laqatha-timer-label"
-        className="whitespace-nowrap font-play text-[17px] font-medium leading-6 text-brand-slate"
+        className="whitespace-nowrap font-play text-[17px] font-medium leading-6 text-[color:var(--look-on-soft)]"
       >
         {label}
       </span>
@@ -109,26 +114,75 @@ export function LaqathaTimer({
   );
 }
 
-function ClueBadge({
-  value,
-  size,
+/**
+ * The cinema every moment of a movie happens in. Its curtains are open on the
+ * clues and on the movie's name, and closed while a team types.
+ */
+export function LaqathaCinema({
+  closed = false,
+  children,
 }: {
-  value: number;
-  size: "sm" | "lg" | "future";
+  closed?: boolean;
+  children: ReactNode;
 }) {
   return (
-    <span
+    <div
+      data-testid="laqatha-cinema"
+      data-curtain={closed ? "closed" : "open"}
       className={cn(
-        "box-border flex-none border-[3px] text-center font-play font-bold",
-        size === "lg"
-          ? "size-[92px] rounded-[26px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[60px] leading-[84px] text-[hsl(var(--brand-navy))]"
-          : size === "sm"
-            ? "size-11 rounded-xl border-[hsl(var(--brand-navy))] bg-[#EAE4FA] text-[25px] leading-9 text-[hsl(var(--brand-navy))]"
-            : "size-[42px] rounded-xl border-[#A79BCB] bg-transparent text-[24px] leading-[34px] text-[#7F74A6]",
+        "relative mx-2 mb-4 mt-1 flex min-w-0 flex-1 self-stretch",
+        cinema.cinema,
+        closed && cinema.closed,
+      )}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-x-7 bottom-[46px] top-5 rounded-2xl bg-[var(--look-cream)]"
+      />
+      {/* The curtains: these two are always the only spans here. */}
+      <span aria-hidden className={cinema.curtain} />
+      <span aria-hidden className={cinema.curtain} />
+      <div aria-hidden className={cinema.rail} />
+      <div aria-hidden className={cinema.seats}>
+        {Array.from({ length: 9 }, (_unused, index) => (
+          <i key={index} />
+        ))}
+      </div>
+      <div
+        className={cn(
+          "relative flex min-w-0 flex-1 flex-col justify-center pb-[52px] pt-12",
+          closed
+            ? "z-[5] px-10 text-white"
+            : cn(look.light, "px-[84px] text-[color:var(--look-ink)]"),
+        )}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** What a grab is worth, as a coin. */
+export function LaqathaCoin({
+  value,
+  className,
+  testId,
+}: {
+  value: number;
+  className?: string;
+  testId?: string;
+}) {
+  return (
+    <strong
+      {...(testId ? { "data-testid": testId } : {})}
+      className={cn(
+        "grid flex-none place-items-center rounded-full leading-none",
+        cinema.coin,
+        className,
       )}
     >
       {value}
-    </span>
+    </strong>
   );
 }
 
@@ -142,11 +196,18 @@ function ClueBody({
   const asset = clue.media?.assets[0];
   if (clue.modality === "image" && asset) {
     return (
-      <span className="flex min-w-0 flex-1 items-center justify-center gap-4">
+      <span
+        className={cn(
+          "flex min-w-0 flex-1 items-center gap-4",
+          current && "justify-center",
+        )}
+      >
         <span
           className={cn(
             "block flex-none [&>[data-testid=marhala-question-image]]:max-w-none",
-            current ? "w-[338px]" : "w-[96px]",
+            current
+              ? "w-[356px]"
+              : "w-[78px] [&>[data-testid=marhala-question-image]]:rounded-lg",
           )}
         >
           <MarhalaQuestionImage
@@ -157,8 +218,10 @@ function ClueBody({
         {clue.text?.ar && (
           <span
             className={cn(
-              "min-w-0 font-question font-medium",
-              current ? "text-[24px] leading-[34px]" : "text-[19px] leading-[26px]",
+              "min-w-0 font-question",
+              current
+                ? "text-[24px] font-bold leading-[34px]"
+                : "text-[19px] font-medium leading-[26px]",
             )}
           >
             <BidiText>{clue.text.ar}</BidiText>
@@ -170,10 +233,10 @@ function ClueBody({
   return (
     <span
       className={cn(
-        "min-w-0 flex-1 font-question",
+        "min-w-0 flex-1 text-start font-question",
         current
-          ? "text-[36px] font-bold leading-[52px] [text-wrap:balance]"
-          : "text-[23px] font-medium leading-8",
+          ? "text-[38px] font-bold leading-[52px] [text-wrap:balance]"
+          : "text-[23px] font-medium leading-[30px] text-[color:var(--look-on-soft)]",
       )}
     >
       {clue.text?.ar ? <BidiText>{clue.text.ar}</BidiText> : null}
@@ -190,9 +253,10 @@ function ClueBody({
 }
 
 /**
- * The clues fallen so far as numbered cards, the newest large, and the ones
- * still to come as dashed places. A picture clue takes the room it needs: the
- * cards around it go two by two.
+ * The clues on the cinema's screen: the ones that passed small above, each
+ * with what it was worth, the newest large beside its coin, and a dot for
+ * every one still to come. A picture clue takes the room it needs: the small
+ * ones go two by two.
  */
 export function LaqathaClueLadder({
   clues,
@@ -206,24 +270,29 @@ export function LaqathaClueLadder({
     (_unused, index) => clues.length + index + 1,
   );
   const pairs = current?.modality === "image";
-  const list = pairs
-    ? "grid grid-cols-2 gap-2.5"
-    : "flex flex-col gap-2.5";
   return (
     <div
-      className="flex w-full flex-col justify-center gap-2.5 px-1.5 pb-4 pt-3.5"
+      className="flex w-full flex-col justify-center gap-3.5"
       data-testid="laqatha-clues"
       data-layout={pairs ? "pairs" : "ladder"}
     >
       {earlier.length > 0 && (
-        <ol aria-label="الأدلة اللي راحت" className={cn("m-0 list-none p-0", list)}>
+        <ol
+          aria-label="الأدلة اللي راحت"
+          className={cn(
+            "m-0 list-none gap-x-6 gap-y-1.5 p-0",
+            pairs ? "grid grid-cols-2" : "flex flex-col",
+          )}
+        >
           {earlier.map((clue) => (
             <li
               key={clue.order}
               data-testid={`laqatha-clue-${clue.order}`}
-              className="box-border flex min-h-[62px] items-center gap-4 rounded-[18px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-3.5 py-1"
+              className="flex min-h-9 items-center gap-3.5"
             >
-              <ClueBadge value={clue.value} size="sm" />
+              <strong className="grid size-9 flex-none place-items-center rounded-full bg-[var(--look-lavender-soft)] text-[20px] font-extrabold leading-none [font-family:var(--look-number-font)]">
+                {clue.value}
+              </strong>
               <ClueBody clue={clue} current={false} />
             </li>
           ))}
@@ -234,26 +303,26 @@ export function LaqathaClueLadder({
           key={current.order}
           data-testid={`laqatha-clue-${current.order}`}
           data-current="true"
-          className={cn(
-            "box-border flex min-h-32 items-center gap-[22px] rounded-3xl border-[3.5px] border-[hsl(var(--brand-navy))] bg-white px-5 py-3.5 shadow-[6px_7px_0_hsl(var(--brand-navy))]",
-            styles.inn,
-          )}
+          className={cn("flex min-h-[118px] items-center gap-6", cinema.clueIn)}
         >
-          <ClueBadge value={current.value} size="lg" />
+          <LaqathaCoin
+            value={current.value}
+            className={cn("size-[112px] text-[68px]", cinema.flip)}
+          />
           <ClueBody clue={current} current />
         </div>
       )}
       {future.length > 0 && (
-        <ol aria-label="الأدلة الباقية" className={cn("m-0 list-none p-0", list)}>
+        <ol
+          aria-label="الأدلة الباقية"
+          className="m-0 flex list-none justify-center gap-2.5 p-0"
+        >
           {future.map((order) => (
             <li
               key={order}
-              className="box-border flex h-14 items-center gap-4 rounded-[18px] border-[2.5px] border-dashed border-[#A79BCB] bg-white/50 px-3.5 py-1"
+              className="size-3.5 rounded-full bg-[var(--look-lavender)]"
             >
-              <ClueBadge value={CLUE_COUNT + 1 - order} size="future" />
-              <span className="font-play text-[20px] text-[#6F6596]">
-                الدليل {order}
-              </span>
+              <span className="sr-only">الدليل {order}</span>
             </li>
           ))}
         </ol>
@@ -291,9 +360,10 @@ export function LaqathaPlayerStatus({
 }
 
 /**
- * A player has grabbed: their character and «اللقطة عند سارة» stamped across the
- * middle, and what the grab is worth — the clues are gone from the screen
- * while they type, so the other team gets no extra reading.
+ * A player has grabbed: the curtain is closed, the team's character holds the
+ * coin up, and beside it «اللقطة عند سارة» with what is at stake. The clues are
+ * gone from the screen while they type, so the other team gets no extra
+ * reading.
  */
 export function LaqathaGrabCenter({
   line,
@@ -308,35 +378,42 @@ export function LaqathaGrabCenter({
 }) {
   return (
     <div
-      className="flex flex-col items-center justify-center gap-[30px]"
+      className="flex w-full items-center justify-center gap-10"
       data-testid="laqatha-grabbed"
     >
-      <span className="flex items-center gap-[22px]">
-        <PlayerAvatar avatarKey={avatarKey} slot={slot} size={112} ring={5} />
-        <strong
-          className={cn(
-            "inline-block -rotate-[4deg] whitespace-nowrap rounded-2xl border-[3.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-[26px] pb-2 pt-0.5 font-play text-[54px] font-bold leading-[84px] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-            styles.stamp,
-          )}
-        >
-          <BidiText>{line}</BidiText>
-        </strong>
+      <span
+        className={cn("flex flex-none flex-col items-center", cinema.jump)}
+        style={{ "--from": slot === "1" ? 1 : -1 } as CSSProperties}
+      >
+        <LaqathaCoin
+          value={reward}
+          testId="laqatha-reward"
+          className={cn("z-[1] -mb-4 size-[138px] text-[86px]", cinema.hold)}
+        />
+        <TeamMascot slot={slot} pose="cheer" className="size-[196px]" />
       </span>
-      <div className="mt-1.5 flex items-center gap-[22px]">
-        <span
-          data-testid="laqatha-reward"
-          className="akwaan-numeral box-border h-[150px] min-w-[150px] rounded-[40px] border-4 border-[hsl(var(--brand-navy))] bg-white text-center text-[104px] font-bold leading-[132px] shadow-[7px_8px_0_hsl(var(--brand-navy))]"
-        >
-          {reward}
+      <span className="flex min-w-0 flex-col items-start gap-3 text-start">
+        <span className={cn("flex max-w-full items-center gap-4", cinema.pop)}>
+          <PlayerAvatar avatarKey={avatarKey} slot={slot} size={76} ring={4} />
+          <strong
+            className={cn(
+              look.call,
+              "min-w-0 [overflow-wrap:anywhere]",
+              line.length > 22
+                ? "text-[36px] leading-[50px]"
+                : "text-[48px] leading-[66px]",
+            )}
+          >
+            <UnderlinedTitle text={line} />
+          </strong>
         </span>
-        <span className="font-play text-[28px] font-bold leading-[42px]">
+        <span className="text-[40px] font-normal leading-[52px] [font-family:var(--look-title-font)]">
           نقاط لو صح
-          <br />
-          <span className="font-medium text-brand-slate">
-            لو غلط يطلعون من هالفيلم
-          </span>
         </span>
-      </div>
+        <span className="text-[23px] font-bold leading-[34px]">
+          لو غلط يطلعون من هالفيلم
+        </span>
+      </span>
     </div>
   );
 }
@@ -354,8 +431,8 @@ export function revealTitleSize(title: string): string {
 }
 
 /**
- * The movie, out: its name stamped (gold when a team caught it), who took
- * how much, and the clues nobody needed to see.
+ * The movie, out: its name on the cinema's screen (in gold when a team caught
+ * it), who took how much, and the clues nobody needed to see.
  */
 export function LaqathaRevealCenter({
   title,
@@ -368,37 +445,35 @@ export function LaqathaRevealCenter({
 }) {
   return (
     <div
-      className="flex flex-col items-center justify-center gap-6 text-center"
+      className="flex flex-col items-center justify-center gap-5 text-center"
       data-testid="laqatha-reveal"
     >
       <strong
         data-testid="laqatha-reveal-title"
         className={cn(
-          "max-w-[640px] -rotate-[4deg] break-words rounded-[28px] border-4 border-[hsl(var(--brand-navy))] px-11 pb-3.5 pt-1 font-play font-bold shadow-[7px_8px_0_hsl(var(--brand-navy))] [text-wrap:balance]",
+          "max-w-full break-words rounded-[26px] px-10 pb-1.5 pt-3.5 font-normal [font-family:var(--look-title-font)] [text-wrap:balance]",
           revealTitleSize(title),
-          winner ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
-          styles.stamp,
+          winner ? "bg-[var(--look-gold)]" : "bg-[var(--look-lavender-soft)]",
+          cinema.pop,
         )}
       >
         <BidiText>{title}</BidiText>
       </strong>
       {winner ? (
-        <span className="flex items-center gap-3.5 font-play text-[30px] font-bold leading-[44px]">
+        <span className="flex max-w-full items-center gap-3.5 text-[29px] font-normal leading-[42px] [font-family:var(--look-title-font)]">
           <TeamDot slot={winner.slot} size={18} />
-          <bdi>{winner.name}</bdi>
-          <span className="rounded-[14px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-mint px-[18px]">
-            <bdi dir="ltr">{signedPoint(winner.points)}</bdi>
-          </span>
+          <bdi className="min-w-0 truncate">{winner.name}</bdi>
+          <PointChip delta={winner.points} size="lg" />
         </span>
       ) : (
-        <strong className="font-play text-[30px] font-bold leading-[44px]">
+        <strong className="text-[28px] font-normal leading-[42px] text-[color:var(--look-on-soft)] [font-family:var(--look-title-font)]">
           محد أخذ نقاط
         </strong>
       )}
       {lines.length > 0 && (
         <ul
           aria-label="الأدلة"
-          className="m-0 mt-1 flex list-none flex-col gap-1 p-0 font-play text-[20px] font-medium leading-[30px]"
+          className="m-0 flex list-none flex-col gap-1 p-0 text-[20px] font-medium leading-[30px] text-[color:var(--look-on-soft)]"
         >
           {lines.map((line) => (
             <li key={line}>

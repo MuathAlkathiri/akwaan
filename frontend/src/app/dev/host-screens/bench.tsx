@@ -197,7 +197,7 @@ const PEOPLE = [
 ] as const;
 
 /** How many are in the room, by `?room=`. */
-const ROOM_SIZE: Record<string, number> = { empty: 0, one: 1, four: 4, full: 12 };
+const ROOM_SIZE: Record<string, number> = { empty: 0, one: 1, four: 4, six: 6, full: 12 };
 
 const PARTICIPANTS = PEOPLE.map(([id, displayName, teamId, avatarKey]) => ({
   id: id!,
@@ -572,7 +572,8 @@ function buildSnapshot(
     },
     ...(gameplay ? { gameplay } : {}),
     match,
-    availableActions: ["session:start"],
+    // The room's own start, so its button is drawn ready.
+    availableActions: [screen === "waiting" ? "begin" : "session:start"],
     createdAt: NOW,
     startedAt: NOW,
     lastTransitionAt: NOW,
@@ -669,7 +670,23 @@ function JoinBench({ step }: { step: string | null }) {
       character={character}
       taken={["astronaut", "star", "rocket", "moon", "planet"]}
       onCharacter={setCharacter}
-      characterLost={step === "taken"}
+      characterLost={step === "taken" || step === "linked-taken"}
+      {...(step === "linked-taken"
+        ? { notice: "ما قدرنا ندخلك. جرّب مرة ثانية" }
+        : {})}
+      {...(step?.startsWith("linked") && step !== "linked-full"
+        ? {
+            team:
+              step === "linked-second"
+                ? { name: "صقور الرياض", slot: "2" as const }
+                : { name: TWENTY_A, slot: "1" as const },
+            onChangeTeam: noop,
+            nextLabel: "ادخل",
+          }
+        : {})}
+      {...(step === "linked-full"
+        ? { notice: `${TWENTY_A} مليان، تقدر تدخل مع صقور الرياض` }
+        : {})}
       busy={false}
       onNext={noop}
     />
@@ -726,7 +743,8 @@ function MatchBench({ screen }: { screen: string }) {
       maximumParticipantCount: 12,
       teamCapacity: 6,
       createdAt: NOW,
-      expiresAt: "2026-12-16T18:00:00.000Z",
+      // Read against the real clock: a code that has run out draws no QR.
+      expiresAt: "2099-12-16T18:00:00.000Z",
       enabled: true,
     });
     return null;

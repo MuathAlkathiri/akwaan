@@ -1,0 +1,86 @@
+/*
+ * The Match page's two grounds. A converted screen (it holds a `LookStage`)
+ * turns the whole page charcoal: the header, the strip under it and the room
+ * around the stage, lit by one World glow. Every other screen keeps the light
+ * page.
+ *
+ * The choice is CSS, not state, so it lands in the same paint as the screen
+ * inside and never flashes the other ground. Two gaps between dark screens stay
+ * dark too: the loader between any challenge's lobby and its count
+ * (`data-preparing`), and every wait of a challenge converted from end to end
+ * (`data-look-page`).
+ *
+ * Every rule carries the whole condition: a browser without `:has()` drops them
+ * all together and keeps a dark card on the light page, never light text on it.
+ */
+
+.backdrop {
+  display: none;
+}
+.page[data-look-page] > .backdrop {
+  display: block;
+}
+
+.page[data-look-page] {
+  --look-on: #ffffff;
+  --look-on-soft: var(--look-lavender-soft);
+  isolation: isolate;
+  background: var(--look-ground);
+}
+
+.page[data-look-page] > header {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* The stage stands on the page's own ground: no second glow, no card edge. */
+.page[data-look-page] [data-testid="fit-stage"] [data-look-stage] {
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+}
+
+/* What stands on the foot of the stage (the podiums, the drawn phones) stands on
+   the foot of the screen, not on a line above it. */
+@media (min-width: 768px) {
+  .page[data-look-page] .region,
+  .page[data-look-page] .region > [data-testid="fit-stage"] {
+    padding-bottom: 0;
+  }
+}
+
+/* The same page for a converted screen the shell does not know by name. In rules
+   of its own: a browser without :has() drops every rule that mentions it. */
+.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) > .backdrop {
+  display: block;
+}
+
+.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) {
+  --look-on: #ffffff;
+  --look-on-soft: var(--look-lavender-soft);
+  isolation: isolate;
+  background: var(--look-ground);
+}
+
+.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) > header {
+  border-color: transparent;
+  background: transparent;
+}
+
+.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) [data-testid="fit-stage"] [data-look-stage] {
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+}
+
+@media (min-width: 768px) {
+  .page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) .region,
+  .page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) .region > [data-testid="fit-stage"] {
+    padding-bottom: 0;
+  }
+}
+
+/* «السؤال التالي بعد لحظة…», said straight on the charcoal. */
+.page[data-look-page] [data-testid="challenge-preparing"] {
+  color: var(--look-on-soft);
+}

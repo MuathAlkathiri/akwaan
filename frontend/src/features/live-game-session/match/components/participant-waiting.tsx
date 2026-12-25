@@ -84,36 +84,26 @@ export function ParticipantWaiting({
               board draws it. Calm on purpose: a player can sit here for minutes
               between challenges, so nothing loops or pulses. */}
           <div className="relative">
-            <Spark
-              outlined
-              fill="hsl(var(--brand-purple))"
-              className="absolute -top-2.5 end-[-30px] size-[34px] rotate-12"
-            />
-            <Spark
-              outlined
-              fill="hsl(var(--brand-purple))"
-              className="absolute bottom-0 start-[-24px] size-[22px] -rotate-12"
-            />
             <span
               aria-hidden
-              className="grid size-24 place-items-center rounded-full border-[3px] border-brand-navy bg-brand-gold shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+              className="grid size-24 place-items-center rounded-full border-0 bg-[var(--look-gold)]"
             >
               <Spark className="size-12" />
             </span>
           </div>
-          <h1 className="font-display text-display font-black text-brand-navy">
+          <h1 className="text-display font-normal text-[color:var(--look-on)] [font-family:var(--look-title-font)]">
             انتهى التحدي
           </h1>
           {winnerName && (
             <p
               data-testid="participant-challenge-winner"
               // Gold: a point moved. Whose it is, is the dot.
-              className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border-[3px] border-brand-navy bg-brand-gold px-[22px] text-lead font-extrabold text-brand-navy"
+              className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border-0 bg-[var(--look-gold)] px-[22px] text-lead font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)]"
             >
               <span
                 aria-hidden
                 className={cn(
-                  "size-4 rounded-full border-2 border-brand-navy",
+                  "size-4 rounded-full border-2 border-white/70",
                   winnerIdentity?.dot,
                 )}
               />
@@ -132,8 +122,8 @@ export function ParticipantWaiting({
           )}
           {/* The hand-off: the result settles above, and the wait for the next
               challenge sits quietly under it behind a hairline. */}
-          <span aria-hidden className="h-0.5 w-[70%] bg-brand-mist" />
-          <p className="max-w-xs text-body text-brand-slate">
+          <span aria-hidden className="h-0.5 w-[70%] bg-[color-mix(in_srgb,var(--look-on)_16%,transparent)]" />
+          <p className="max-w-xs text-body text-[color:var(--look-on-soft)]">
             بانتظار التحدي الجاي… بنفتحه لك هنا، خلّ جوالك معك.
           </p>
         </>
@@ -145,9 +135,9 @@ export function ParticipantWaiting({
           <span
             aria-hidden
             className={cn(
-              "grid place-items-center rounded-full border-[3px] border-brand-navy",
+              "grid place-items-center rounded-full border-0",
               matchComplete
-                ? "size-20 bg-brand-gold shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+                ? "size-20 bg-[var(--look-gold)]"
                 : "size-16 bg-brand-lavender",
             )}
           >
@@ -159,7 +149,7 @@ export function ParticipantWaiting({
           </span>
           <h1
             className={cn(
-              "font-display font-black text-brand-navy",
+              "font-normal text-[color:var(--look-on)] [font-family:var(--look-title-font)]",
               matchComplete ? "text-h2" : "text-h3",
             )}
           >
@@ -167,7 +157,7 @@ export function ParticipantWaiting({
               ? "انتهت المباراة"
               : "ما فيه تحدي يحتاج الجوال الحين"}
           </h1>
-          <p className="max-w-xs text-small leading-ui text-brand-slate">
+          <p className="max-w-xs text-small leading-ui text-[color:var(--look-on-soft)]">
             {matchComplete
               ? "تمام، ما تحتاجون تخلون الجوال مفتوح."
               : "بنفتح التحدي الجاي هنا. خلّ جوالك معك."}
@@ -175,7 +165,7 @@ export function ParticipantWaiting({
         </>
       )}
       {joinedTeamName && (
-        <p className="text-body font-bold text-brand-navy">
+        <p className="text-body font-bold text-[color:var(--look-on)]">
           أنت مع {joinedTeamName}
         </p>
       )}

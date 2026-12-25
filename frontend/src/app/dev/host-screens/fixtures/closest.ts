@@ -98,6 +98,14 @@ const HUE_ITEM = {
   media: { type: "image", url: "http://localhost:3477/tutorial-media/bomb/football/anfield.jpg", altText: "صورة" },
   slider: { mode: "colour-hue", min: 0, max: 359, step: 1 },
 };
+/** The same, with the asked part ready to paint. The bench has no server: serve the two layers to see it. */
+const HUE_PAINT_ITEM = {
+  ...HUE_ITEM,
+  colourPart: {
+    picture: "/colour-parts/bench/v1/picture.webp",
+    cover: "/colour-parts/bench/v1/cover.webp",
+  },
+};
 const LINE_ITEM = {
   id: "closest-line",
   prompt: "وين يوم التأسيس في السنة؟",
@@ -302,6 +310,10 @@ export const closest: MechanicBenchFixture = {
       participantId: "p-a1",
       runtime: state(HUE_ITEM, { mediaGreyAt: at(-3_000), isAssignedActor: true, actorTeamId: "team-a" }, { availableActions: ["mode:submit-estimate"] }),
     },
+    "hue-paint": {
+      participantId: "p-a1",
+      runtime: state(HUE_PAINT_ITEM, { mediaGreyAt: at(-3_000), isAssignedActor: true, actorTeamId: "team-a" }, { availableActions: ["mode:submit-estimate"] }),
+    },
     line: {
       participantId: "p-a1",
       runtime: state(LINE_ITEM, { isAssignedActor: true, actorTeamId: "team-a" }, { availableActions: ["mode:submit-estimate"] }),
@@ -324,6 +336,18 @@ export const closest: MechanicBenchFixture = {
       participantId: "p-a1",
       runtime: (() => {
         const turn = voiceTurn(false);
+        return {
+          ...turn,
+          availableActions: ["mode:submit-voice-mimic"],
+          modeState: { ...turn.modeState, isAssignedActor: true, actorTeamId: "team-a" },
+        } as BenchRuntime;
+      })(),
+    },
+    // The clip plays first: the microphone opens after it.
+    "voice-hear": {
+      participantId: "p-a1",
+      runtime: (() => {
+        const turn = voiceTurn(true);
         return {
           ...turn,
           availableActions: ["mode:submit-voice-mimic"],

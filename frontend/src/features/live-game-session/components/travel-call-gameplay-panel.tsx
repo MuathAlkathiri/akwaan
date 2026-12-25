@@ -2,8 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import look from "@/components/look/look.module.css";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
+import { UnderlinedWord } from "../match/components/key-word-title";
+import { UnderlinedTitle } from "../match/components/underlined-title";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import {
   useMobileParticipantId,
@@ -69,6 +72,7 @@ import {
 import { TravelCallTravellerPhone } from "./travel-call-traveller-phone";
 import {
   SearchingPhone,
+  StandingPhone,
   TravelCallTvMap,
   TravelCallTvMessages,
   TravelCallTvScreen,
@@ -104,7 +108,7 @@ function WaitingLines({
 }) {
   return (
     <span className="flex flex-col gap-1.5">
-      <strong className="text-[25px] leading-[37px] text-[hsl(var(--brand-navy))]">
+      <strong className="text-[29px] font-normal leading-[40px] text-[color:var(--look-on)] [font-family:var(--look-title-font)]">
         {question}
       </strong>
       <span>{children}</span>
@@ -540,6 +544,7 @@ export function TravelCallGameplayPanel({
             : { under: reveal.country })}
           map={
             <TravelCallMap
+              night
               mapKey={reveal.mapKey}
               view="result"
               answer={answer}
@@ -669,6 +674,7 @@ export function TravelCallGameplayPanel({
         empty="ننتظر أول رسالة"
         map={
           <TravelCallMap
+            night
             mapKey={mapKey}
             view="phone"
             slot={ownSlot}
@@ -740,6 +746,7 @@ export function TravelCallGameplayPanel({
       <TravelCallTvMap
         map={
           <TravelCallMap
+            night
             mapKey={reveal.mapKey}
             view="result"
             answer={answer}
@@ -763,9 +770,16 @@ export function TravelCallGameplayPanel({
     return (
       <TravelCallTvScreen
         testId="travel-call-tv-reveal"
+        rayColor={rayColor}
         {...(scope ? { scope } : {})}
         round={round}
-        title={<BidiText>{reveal.placeName}</BidiText>}
+        title={
+          <span className={look.call}>
+            <UnderlinedWord>
+              <BidiText>{reveal.placeName}</BidiText>
+            </UnderlinedWord>
+          </span>
+        }
         {...(country
           ? {}
           : { subtitle: <BidiText>{reveal.country}</BidiText> })}
@@ -790,7 +804,6 @@ export function TravelCallGameplayPanel({
       >
         {reveal.form === "traveller" ? (
           <TravelCallTvStories
-            rayColor={rayColor}
             center={place}
             stories={stageTeamIds.map((teamId) => {
               const team = reveal.teams.find(
@@ -827,13 +840,18 @@ export function TravelCallGameplayPanel({
                   ? travelCallScoreLine(team, "لهم", view.answer)
                   : "ما حطّوا الدبوس",
                 phone: (
-                  <DrawnPhone
+                  <StandingPhone
                     slot={slotOf(teamId)}
-                    state="points"
-                    tilt={tilt(index)}
-                    figure={points > 0 ? `+${points}` : "0"}
-                    chipTone={points > 0 ? "mint" : "white"}
-                  />
+                    pose={points > 0 ? "cheer" : "sad"}
+                  >
+                    <DrawnPhone
+                      slot={slotOf(teamId)}
+                      state="points"
+                      tilt={tilt(index)}
+                      figure={points > 0 ? `+${points}` : "0"}
+                      chipTone={points > 0 ? "mint" : "white"}
+                    />
+                  </StandingPhone>
                 ),
               };
             })}
@@ -851,9 +869,10 @@ export function TravelCallGameplayPanel({
   return (
     <TravelCallTvScreen
       testId={awaited ? "travel-call-tv-awaited" : "travel-call-tv-play"}
+      rayColor={rayColor}
       {...(scope ? { scope } : {})}
       round={round}
-      title={awaited ? "ننتظر لاعب يرجع" : question}
+      title={<UnderlinedTitle text={awaited ? "ننتظر لاعب يرجع" : question} />}
       subtitle={
         awaited
           ? "ثواني ونكمل"
@@ -886,7 +905,9 @@ export function TravelCallGameplayPanel({
             return {
               status: "ثبّتوا المكان",
               phone: (
-                <DrawnPhone slot={slot} state="locked" tilt={tilt(index)} />
+                <StandingPhone slot={slot}>
+                  <DrawnPhone slot={slot} state="locked" tilt={tilt(index)} />
+                </StandingPhone>
               ),
             };
           }
@@ -901,26 +922,34 @@ export function TravelCallGameplayPanel({
                       travellerName(teamId) ?? teamName(teamId),
                     ),
               phone: (
-                <WritingPhone slot={slot} tilt={tilt(index)} sent={sent} />
+                <StandingPhone slot={slot}>
+                  <WritingPhone slot={slot} tilt={tilt(index)} sent={sent} />
+                </StandingPhone>
               ),
             };
           }
           return {
             status: awaited ? "ينتظرون" : "يدوّرون على الخريطة",
-            phone: <SearchingPhone slot={slot} tilt={tilt(index)} />,
+            phone: (
+              <StandingPhone slot={slot}>
+                <SearchingPhone slot={slot} tilt={tilt(index)} />
+              </StandingPhone>
+            ),
           };
         })}
         center={
           writing || awaited ? (
             <TravelCallTvMap
-              map={<TravelCallMap mapKey={mapKey} view="tv" pins={[]} />}
+              map={<TravelCallMap night mapKey={mapKey} view="tv" pins={[]} />}
             />
           ) : (
             <TravelCallTvMessages
               sender={SENDER}
               messages={view.clues}
               total={view.clueCount}
-              map={<TravelCallMap mapKey={mapKey} view="phone" pins={[]} />}
+              map={
+                <TravelCallMap night mapKey={mapKey} view="phone" pins={[]} />
+              }
             />
           )
         }

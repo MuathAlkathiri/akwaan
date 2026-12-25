@@ -1,7 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import look from "@/components/look/look.module.css";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
+import { UnderlinedWord } from "../match/components/key-word-title";
+import { UnderlinedTitle } from "../match/components/underlined-title";
+import { TeamMascot } from "../match/components/stage/team-mascot";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import {
   useMobileParticipantId,
@@ -123,6 +127,24 @@ function useQassaAtharTvSounds(input: {
     [sound],
   );
   return { onCountStep };
+}
+
+/** A big outlined call, the animal's name in gold with the line under it. */
+function CallTitle({
+  mark,
+  children,
+}: {
+  mark: string;
+  children?: string;
+}) {
+  return (
+    <span className={look.call}>
+      {children}
+      <UnderlinedWord>
+        <bdi>{mark}</bdi>
+      </UnderlinedWord>
+    </span>
+  );
 }
 
 export function QassaAtharGameplayPanel({
@@ -409,9 +431,19 @@ export function QassaAtharGameplayPanel({
     slot: slotOf(teamId),
     status,
     phone: (
-      <div style={{ zoom: 0.8 }}>
-        <DrawnPhone slot={slotOf(teamId)} state={state} tilt={tilt(index)} />
-      </div>
+      <>
+        {/* Small beside the board, and standing on its own phone. */}
+        <TeamMascot
+          slot={slotOf(teamId)}
+          pose={
+            state === "right" ? "cheer" : state === "wrong" ? "sad" : "stand"
+          }
+          className="mx-auto -mb-1 size-[84px]"
+        />
+        <div style={{ zoom: 0.8 }}>
+          <DrawnPhone slot={slotOf(teamId)} state={state} tilt={tilt(index)} />
+        </div>
+      </>
     ),
   });
   const lastOf = (teamId: string) =>
@@ -445,13 +477,19 @@ export function QassaAtharGameplayPanel({
       <QassaAtharTvScreen
         testId={winnerId ? "qassa-athar-tv-won" : "qassa-athar-tv-none"}
         {...(scope ? { scope } : {})}
-        title={winnerId ? `${reveal.nameAr}!` : `محد عرفه! ${reveal.nameAr}`}
+        title={
+          winnerId ? (
+            <CallTitle mark={`${reveal.nameAr}!`} />
+          ) : (
+            <CallTitle mark={reveal.nameAr}>محد عرفه! </CallTitle>
+          )
+        }
         subtitle={
           winnerId ? (
             <>
               <bdi>{teamName(winnerId)}</bdi> عرفوه من التخمين{" "}
               {reveal.guessesUsed}، ولهم{" "}
-              <strong className="font-bold text-[hsl(var(--brand-navy))]">
+              <strong className="font-bold text-[color:var(--look-gold)]">
                 {qassaAtharPointsLabel(reveal.points)}
               </strong>
             </>
@@ -529,7 +567,11 @@ export function QassaAtharGameplayPanel({
       {...(scope ? { scope } : {})}
       question={!freshGuess}
       title={
-        freshGuess ? `خمّنوا ${freshGuess.nameAr}!` : "وش الحيوان المخفي؟"
+        freshGuess ? (
+          <CallTitle mark={`${freshGuess.nameAr}!`}>خمّنوا </CallTitle>
+        ) : (
+          <UnderlinedTitle text="وش الحيوان المخفي؟" />
+        )
       }
       subtitle={
         freshGuess

@@ -20,6 +20,8 @@ import {
 } from "../closest-value";
 import { useBoundedAudio } from "../hooks/use-bounded-audio";
 import { MobileActionArea } from "../match/components/mobile-action-area";
+import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
+import own from "./closest-look.module.css";
 import { takeToWav } from "./voice-mimic-wav";
 
 export interface VoiceMimicSubmissionPayload {
@@ -603,15 +605,15 @@ export function VoiceMimicRecorder({
     <div
       dir="rtl"
       data-testid="voice-mimic-recorder"
-      className="flex min-h-0 flex-1 flex-col gap-2"
+      className={cn("flex min-h-0 flex-1 flex-col gap-2", own.recorder)}
     >
-      <div className="flex flex-1 flex-col items-center justify-center gap-2.5">
+      <div className="flex flex-none flex-col items-center gap-2.5 pt-1">
         {/* One line: what is judged, which take, and the clip again. */}
         <div className="flex flex-wrap items-center justify-center gap-1.5">
           {!briefShown && (
           <span
             data-testid="voice-mimic-clip-kind"
-            className="inline-flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-2.5 py-0.5 text-xs font-extrabold text-[hsl(var(--brand-navy))]"
+            className="inline-flex items-center gap-1 rounded-full bg-[var(--look-lavender-soft)] px-3 py-1 text-xs font-extrabold text-[color:var(--look-ink)]"
           >
             <Mic className="size-3" aria-hidden />
             {clipKindHint}
@@ -619,7 +621,7 @@ export function VoiceMimicRecorder({
           )}
           <span
             data-testid="voice-mimic-attempt-counter"
-            className="inline-flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 py-0.5 text-xs font-extrabold text-[hsl(var(--brand-navy))]"
+            className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[color:var(--look-ink)]"
           >
             <span>محاولة</span>
             <span className="akwaan-numeral">{displayAttempt}</span>
@@ -643,7 +645,7 @@ export function VoiceMimicRecorder({
                 disabled={isRecording || busy}
                 onClick={toggleReferenceAudio}
                 data-testid="voice-mimic-reference-replay"
-                className="inline-flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 py-0.5 text-xs font-extrabold text-[hsl(var(--brand-navy))] transition-colors active:bg-brand-lavender disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[color:var(--look-ink)] transition-colors active:bg-[var(--look-lavender-soft)] disabled:opacity-50"
               >
                 {isPlayingReference ? (
                   <>
@@ -665,29 +667,33 @@ export function VoiceMimicRecorder({
         {targetTranscript && !briefShown && (
           <div
             data-testid="voice-mimic-transcript"
-            className="w-full rounded-[14px] border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center"
+            className="w-full rounded-[20px] bg-[var(--look-lavender-soft)] px-4 py-3 text-center"
           >
-            <p className="text-xs font-bold text-brand-slate">
+            <p className="text-xs font-bold text-[color:var(--look-on-soft)]">
               الجملة المطلوبة
             </p>
-            <p className="font-question text-body font-extrabold text-[hsl(var(--brand-navy))]">
+            <p className="font-question text-[22px] font-bold leading-[33px] [text-wrap:balance] text-[color:var(--look-ink)]">
               «<bdi>{targetTranscript}</bdi>»
             </p>
           </div>
         )}
 
+      </div>
+
+      <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3">
         {/* Submitting status */}
         {busy ? (
           <div
             role="status"
             data-testid="voice-mimic-submitting"
-            className="flex flex-col items-center gap-2.5 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))]/25 px-6 py-5 text-center"
+            className="flex flex-col items-center gap-2.5 rounded-[20px] bg-white px-8 py-6 text-center"
           >
             <Loader2
-              className="size-8 animate-spin text-[hsl(var(--brand-navy))]"
+              className="size-8 animate-spin text-[color:var(--look-ink)]"
               aria-hidden
             />
-            <p className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
+            <p className="text-lead font-extrabold text-[color:var(--look-ink)]">
               نرسل صوتك…
             </p>
           </div>
@@ -695,15 +701,15 @@ export function VoiceMimicRecorder({
           <div
             role="alert"
             data-testid="voice-mimic-mic-unavailable"
-            className="flex w-full flex-col items-center gap-3 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 py-4 text-center"
+            className="flex w-full flex-col items-center gap-3 rounded-[20px] bg-white px-5 py-4 text-center"
           >
-            <span className="grid size-12 place-items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender">
+            <span className="grid size-12 place-items-center rounded-full bg-[var(--look-lavender-soft)]">
               <MicOff
-                className="size-6 text-[hsl(var(--brand-navy))]"
+                className="size-6 text-[color:var(--look-ink)]"
                 aria-hidden
               />
             </span>
-            <p className="text-body font-bold text-[hsl(var(--brand-navy))]">
+            <p className="text-body font-bold text-[color:var(--look-ink)]">
               {micStatus === "unsupported"
                 ? "المتصفح ما يدعم تسجيل الصوت على هالجهاز."
                 : "ما سمحت للمايكروفون — فعّل إذن المايك أو تخطّ الجولة."}
@@ -715,7 +721,7 @@ export function VoiceMimicRecorder({
                   disabled={disabled}
                   onClick={() => void startRecording()}
                   data-testid="voice-mimic-retry-mic"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-small font-extrabold text-[hsl(var(--brand-navy))]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--look-lavender-soft)] px-4 text-small font-extrabold text-[color:var(--look-ink)]"
                 >
                   <RotateCcw className="size-4" aria-hidden />
                   حاول مرة ثانية
@@ -726,7 +732,7 @@ export function VoiceMimicRecorder({
                 disabled={disabled}
                 onClick={handleSkipClick}
                 data-testid="voice-mimic-skip"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-small font-extrabold text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--look-gold)] px-5 text-small font-extrabold text-[color:var(--look-ink)]"
               >
                 تخطي (0%)
               </button>
@@ -735,30 +741,30 @@ export function VoiceMimicRecorder({
         ) : isRecording ? (
           <div
             data-testid="voice-mimic-recording-active"
-            className="flex w-full flex-col items-center gap-3 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 py-4 text-center shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+            className="flex w-full flex-col items-center gap-3 rounded-[22px] bg-white px-5 py-4 text-center"
           >
             <button
               type="button"
               onClick={stopRecording}
               data-testid="voice-mimic-stop-button"
               aria-label="إيقاف التسجيل"
-              className="grid size-20 animate-pulse place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-red-500 text-white shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+              className="grid size-20 animate-pulse place-items-center rounded-full bg-[var(--look-wrong)] text-white motion-reduce:animate-none"
             >
               <Square className="size-7 fill-current" aria-hidden />
             </button>
-            <p className="font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+            <p className="text-body font-extrabold text-[color:var(--look-ink)]">
               جاري التسجيل… اضغط للإيقاف
             </p>
             <div className="w-full space-y-1">
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-brand-lavender">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--look-lavender-soft)]">
                 <div
-                  className="h-full rounded-full bg-red-500 transition-[width] duration-100"
+                  className="h-full rounded-full bg-[var(--look-wrong)] transition-[width] duration-100"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
               <p
                 dir="ltr"
-                className="akwaan-numeral text-small font-bold text-brand-slate"
+                className="akwaan-numeral text-small font-bold text-[color:var(--look-on-soft)]"
               >
                 {elapsedSeconds}s / {maxSeconds}s
               </p>
@@ -767,7 +773,7 @@ export function VoiceMimicRecorder({
         ) : take ? (
           <div
             data-testid="voice-mimic-preview"
-            className="flex w-full flex-col items-center gap-3 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 py-4 text-center"
+            className="flex w-full flex-col items-center gap-3 rounded-[22px] bg-white px-5 py-4 text-center"
           >
             <audio
               ref={previewAudioRef}
@@ -777,7 +783,7 @@ export function VoiceMimicRecorder({
               onPause={() => setIsPlayingPreview(false)}
               onEnded={() => setIsPlayingPreview(false)}
             />
-            <p className="text-small font-bold text-brand-slate">
+            <p className="text-small font-bold text-[color:var(--look-on-soft)]">
               تسجيلك جاهز (
               <span className="akwaan-numeral">
                 {(take.durationMs / 1000).toFixed(1)}
@@ -789,7 +795,7 @@ export function VoiceMimicRecorder({
                 type="button"
                 onClick={togglePreviewAudio}
                 data-testid="voice-mimic-preview-play"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-4 text-small font-extrabold text-[hsl(var(--brand-navy))]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--look-lavender-soft)] px-4 text-small font-extrabold text-[color:var(--look-ink)]"
               >
                 {isPlayingPreview ? (
                   <>
@@ -808,7 +814,7 @@ export function VoiceMimicRecorder({
                   type="button"
                   onClick={() => void startRecording()}
                   data-testid="voice-mimic-rerecord-button"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-small font-extrabold text-[hsl(var(--brand-navy))] active:bg-brand-lavender"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--look-lavender-soft)] px-4 text-small font-extrabold text-[color:var(--look-ink)] active:bg-[var(--look-lavender-soft)]"
                 >
                   <RotateCcw className="size-4" aria-hidden />
                   إعادة التسجيل
@@ -820,16 +826,16 @@ export function VoiceMimicRecorder({
           <div
             role="status"
             data-testid="voice-mimic-listening"
-            className="flex w-full flex-col items-center gap-2 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-4 text-center"
+            className="flex w-full flex-col items-center gap-2 rounded-[20px] bg-white px-5 py-4 text-center"
           >
             <Volume2
-              className="size-8 animate-pulse text-[hsl(var(--brand-navy))]"
+              className="size-8 animate-pulse text-[color:var(--look-ink)]"
               aria-hidden
             />
-            <p className="font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+            <p className="text-body font-extrabold text-[color:var(--look-ink)]">
               اسمع المقطع زين…
             </p>
-            <p className="text-small font-bold text-brand-slate">
+            <p className="text-small font-bold text-[color:var(--look-on-soft)]">
               التسجيل يفتح بعد{" "}
               <span className="akwaan-numeral">
                 {Math.max(1, Math.ceil((listeningMs ?? 0) / 1000))}
@@ -841,7 +847,7 @@ export function VoiceMimicRecorder({
               disabled={disabled}
               onClick={handleSkipClick}
               data-testid="voice-mimic-skip"
-              className="text-xs font-bold text-brand-slate underline underline-offset-4 disabled:opacity-50"
+              className="min-h-11 rounded-full bg-[var(--look-lavender-soft)] px-5 text-small font-bold text-[color:var(--look-ink)] disabled:opacity-50"
             >
               تخطي (0%)
             </button>
@@ -854,11 +860,11 @@ export function VoiceMimicRecorder({
               onClick={() => void startRecording()}
               data-testid="voice-mimic-record-button"
               aria-label="ابدأ التسجيل"
-              className="grid size-20 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55"
+              className="grid size-[clamp(80px,13dvh,112px)] place-items-center rounded-full bg-[var(--look-gold)] text-[color:var(--look-ink)] transition-transform active:scale-95 motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-55"
             >
               <Mic className="size-9" aria-hidden />
             </button>
-            <p className="font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+            <p className="text-body font-extrabold text-[color:var(--look-ink)]">
               اضغط وسجّل تقليدك (حتى{" "}
               <span className="akwaan-numeral">{maxSeconds}</span> ثوانٍ)
             </p>
@@ -867,7 +873,7 @@ export function VoiceMimicRecorder({
               disabled={disabled}
               onClick={handleSkipClick}
               data-testid="voice-mimic-skip"
-              className="text-small font-bold text-brand-slate underline underline-offset-4 hover:text-[hsl(var(--brand-navy))] disabled:opacity-50"
+              className="min-h-11 rounded-full bg-[var(--look-lavender-soft)] px-5 text-small font-bold text-[color:var(--look-ink)] disabled:opacity-50"
             >
               تخطي (0%)
             </button>
@@ -878,7 +884,7 @@ export function VoiceMimicRecorder({
           <p
             role="alert"
             data-testid="voice-mimic-error"
-            className="text-center text-small font-bold text-red-600"
+            className="text-center text-small font-bold text-[color:var(--look-wrong)]"
           >
             {combinedError}
           </p>
@@ -893,15 +899,14 @@ export function VoiceMimicRecorder({
             disabled={disabled || busy}
             onClick={handleSubmitClick}
             data-testid="voice-mimic-submit"
-            className={cn(
-              "inline-flex min-h-[62px] w-full items-center justify-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none",
-            )}
+            className={PHONE_GOLD_BUTTON}
           >
             <Send className="size-5" aria-hidden />
             {busy ? "نرسل صوتك…" : "إرسال التقليد"}
           </button>
         </MobileActionArea>
       )}
+      </div>
     </div>
   );
 }

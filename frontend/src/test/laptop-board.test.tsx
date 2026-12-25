@@ -164,12 +164,13 @@ describe("the Scopes card", () => {
 });
 
 describe("the laptop tiles", () => {
-  it("fills a finished one with the winner's colour, and a draw with navy", () => {
+  it("fills a finished one with the winner's colour, and a draw with both", () => {
     render(board({ "0#slot_1": won(0, 2), "0#slot_2": won(1, 1) }));
     expect(disc("0#slot_1")).toContain("bg-team-2-base");
     expect(disc("0#slot_1")).not.toContain("shadow");
     expect(tile("0#slot_1").getAttribute("aria-label")).toContain("بيتا");
-    expect(disc("0#slot_2")).toContain("bg-[hsl(var(--brand-navy))]");
+    expect(disc("0#slot_2")).toContain("--team-1-base");
+    expect(disc("0#slot_2")).toContain("--team-2-base");
     expect(disc("0#slot_2")).not.toMatch(/bg-team-/);
     expect(tile("0#slot_2").getAttribute("aria-label")).toContain("تعادل");
   });

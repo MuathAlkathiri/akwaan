@@ -63,7 +63,7 @@ export function TokenChip() {
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={`عندك ${arabicCount(balance, ARABIC_NOUNS.match)} — زد مبارياتك`}
-        className="box-border inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full border-[2.5px] border-[#1B173B] bg-white px-3 font-body text-[15px] font-bold text-[#1B173B] transition-transform duration-150 hover:-translate-y-0.5 min-[380px]:px-4"
+        className="box-border inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--look-surface-3)] px-3 font-body text-[15px] font-bold text-white outline-none transition-colors duration-150 hover:bg-[var(--look-edge)] focus-visible:ring-[3px] focus-visible:ring-[var(--look-gold)] min-[380px]:px-4"
       >
         <TokenCoins />
         {/* The narrowest phones: the number alone, so the chip fits beside

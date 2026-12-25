@@ -8,7 +8,7 @@ const teams = [
 ] as never;
 
 describe("MatchScoreHud team names", () => {
-  it("shows each name whole, never cut to «الفريق الـ…»", () => {
+  it("gives the usual names room and trims only a longer one", () => {
     render(
       <MatchScoreHud
         teams={teams}
@@ -20,9 +20,10 @@ describe("MatchScoreHud team names", () => {
     );
     for (const name of ["الفريق الأول", "الفريق الثاني"]) {
       const label = screen.getByText(name);
-      expect(label.className).not.toMatch(/\btruncate\b|max-w-/);
-      expect(label.className).toMatch(/\bshrink-0\b/);
-      expect(label.className).toMatch(/\bwhitespace-nowrap\b/);
+      expect(label.className).toMatch(/\btruncate\b/);
+      // «الفريق الثاني» is thirteen letters: the narrowest cap holds it.
+      expect(label.className).toMatch(/max-w-\[13ch\]/);
+      expect(label).toHaveAttribute("title", name);
     }
   });
 });

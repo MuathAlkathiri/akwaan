@@ -801,7 +801,10 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
             />,
           );
         });
-        const screenText = screen.getByTestId("closest-tv-question").textContent;
+        // The headline's last word is drawn apart, over its gold line.
+        const screenText = screen
+          .getByTestId("closest-tv-question")
+          .textContent!.replace(/\s+/g, " ");
         expect(screenText).toContain("نحكم بين الصوتين…");
         expect(screenText).not.toContain("ثبّتوا رقمهم");
         expect(screenText).not.toContain("الحين الفريق");
@@ -841,7 +844,7 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
               />,
             );
           });
-          expect(view.container.textContent).toContain(
+          expect(view.container).toHaveTextContent(
             "ما قدرنا نحكم هالمرة، ولا نقطة لأحد",
           );
           expect(view.container.textContent).not.toContain("تعادل");

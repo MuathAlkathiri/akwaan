@@ -78,10 +78,10 @@ function AnchorPlace({
           : `${percent}%`
       }
       dir="ltr"
-      className="relative inline-block h-3.5 w-24 rounded-full border-2 border-brand-navy bg-white align-middle"
+      className="relative inline-block h-3.5 w-24 rounded-full bg-[var(--look-lavender)] align-middle"
     >
       <i
-        className="absolute -top-[5px] block size-5 -translate-x-1/2 rounded-full border-2 border-brand-navy bg-[hsl(var(--brand-gold))]"
+        className="absolute -top-[4px] box-border block size-[22px] -translate-x-1/2 rounded-full border-[3px] border-white bg-[var(--look-purple)]"
         style={{ left: `${percent}%` }}
       />
     </span>
@@ -105,7 +105,7 @@ function renderValue(
         role="img"
         aria-label={label}
         data-testid={testId}
-        className="inline-block size-8 rounded-full border-2 border-brand-navy align-middle"
+        className="inline-block box-border size-9 rounded-full border-[3px] border-white align-middle"
         style={{ background: hueColour(value) }}
       />
     );
@@ -209,7 +209,7 @@ export function ClosestResultRecap({
                     className={cn(
                       "flex items-center gap-2 text-[20px]",
                       item.winnerTeamId === team.id &&
-                        "font-bold text-[hsl(var(--brand-navy))]",
+                        "font-bold text-[color:var(--look-ink)]",
                     )}
                   >
                     <TeamDot slot={teamIdentityOf(team.id, snapshot.teams).slot} />

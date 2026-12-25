@@ -542,6 +542,11 @@ describe("challenge preflight", () => {
     );
     expect(mocks.resync).toHaveBeenCalled();
 
+    // The panel takes one change at a time: a tap while the first is being
+    // saved is ignored, so wait for the button to open again.
+    await waitFor(() =>
+      expect(screen.getByTestId("preflight-captain-rotate")).toBeEnabled(),
+    );
     fireEvent.click(screen.getByTestId("preflight-captain-rotate"));
     await waitFor(() =>
       expect(mocks.setCaptain).toHaveBeenLastCalledWith(

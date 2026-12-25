@@ -21,7 +21,7 @@ export type DoubleStatus = "available" | "armed" | "consumed";
  * It is the *only* scoreboard on the Match screen: two team blocks with the live
  * score between subtle ±1 controls, a `VS` divider, and the current team's Double
  * folded into its own name area. Identity colour marks whose block is whose; the
- * selecting team is distinguished by a restrained ring rather than a second
+ * selecting team is distinguished by a gold ring rather than a second
  * banner. Everything here is presentational — the authoritative commands are the
  * caller's `onScore`/`onArmDouble`, gated by `canScore`/`canArmDouble`.
  */
@@ -34,15 +34,8 @@ export function MatchScoreHud({
   pending,
   onScore,
   onArmDouble,
-  onNavy = false,
 }: {
   teams: HudTeam[];
-  /**
-   * The bar lies over the challenge lobby's page (white with rays): the side
-   * on turn keeps its white box and is lifted by the lobby's purple, and VS is
-   * a dark gold that reads on the white.
-   */
-  onNavy?: boolean;
   activeTeamId?: string;
   doubles?: ReadonlyArray<{ teamId: string; status: DoubleStatus }>;
   canScore: boolean;
@@ -73,20 +66,19 @@ export function MatchScoreHud({
         const token = doubles?.find((d) => d.teamId === team.id);
         const scoreOpen = !tucked || openTeamId === team.id;
         const nameTag = (
-          <span className="flex items-center gap-1 sm:contents">
+          <span className="flex min-w-0 max-w-full items-center gap-1 sm:contents">
             <span
               aria-hidden
               className={cn(
-                "size-3 shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))] sm:size-[18px]",
+                "size-3 shrink-0 rounded-full sm:size-[18px]",
                 identity.dot,
               )}
             />
             <span
-              // Whole, never cut: the names are short and fixed («الفريق
-              // الأول» / «الفريق الثاني»), and "الفريق الـ…" on the shared
-              // screen hid which side was which. The type steps down with
-              // the width instead.
-              className="shrink-0 whitespace-nowrap font-display text-small font-extrabold text-[hsl(var(--brand-navy))] sm:text-body lg:text-lead xl:text-h3"
+              // The usual names («الفريق الأول») show whole at every width: the
+              // type steps down with it. Only a name longer than that ends in
+              // «…», and never over the score, which keeps its own box.
+              className="min-w-0 truncate text-body font-normal leading-[1.5] text-white [font-family:var(--look-title-font)] sm:max-w-[13ch] sm:text-lead xl:max-w-[16ch] xl:text-h3"
               title={team.name}
             >
               {team.name}
@@ -94,7 +86,7 @@ export function MatchScoreHud({
           </span>
         );
         const numeral = (
-          <strong className="akwaan-numeral min-w-6 text-center text-h3 font-bold leading-none tabular-nums sm:min-w-8 sm:text-h2 xl:min-w-9">
+          <strong className="akwaan-numeral min-w-6 shrink-0 text-center text-h3 font-extrabold text-[color:var(--look-gold)] [font-family:var(--look-number-font)] leading-none tabular-nums sm:min-w-8 sm:text-h2 xl:min-w-9">
             {team.score}
           </strong>
         );
@@ -103,7 +95,7 @@ export function MatchScoreHud({
             type="button"
             aria-label={`إنقاص نقطة من ${team.name}`}
             disabled={isPending}
-            className="relative grid size-10 place-items-center after:absolute after:-inset-0.5 rounded-full border-2 border-brand-dash bg-white text-[hsl(var(--brand-navy))] transition hover:border-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40 sm:size-9"
+            className="relative grid size-10 place-items-center after:absolute after:-inset-0.5 rounded-full bg-[var(--look-edge)] text-white transition hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--look-gold-deep)] disabled:opacity-40 sm:size-9"
             onClick={() => onScore(team.id, -1)}
           >
             <Minus className="size-3.5" aria-hidden />
@@ -114,7 +106,7 @@ export function MatchScoreHud({
             type="button"
             aria-label={`إضافة نقطة إلى ${team.name}`}
             disabled={isPending}
-            className="relative grid size-10 place-items-center after:absolute after:-inset-0.5 rounded-full border-2 border-brand-dash bg-white text-[hsl(var(--brand-navy))] transition hover:border-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40 sm:size-9"
+            className="relative grid size-10 place-items-center after:absolute after:-inset-0.5 rounded-full bg-[var(--look-edge)] text-white transition hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--look-gold-deep)] disabled:opacity-40 sm:size-9"
             onClick={() => onScore(team.id, 1)}
           >
             <Plus className="size-3.5" aria-hidden />
@@ -135,12 +127,10 @@ export function MatchScoreHud({
               data-team-id={team.id}
               data-active={isActive || undefined}
               className={cn(
-                "flex min-h-11 min-w-0 items-center gap-1 rounded-full max-sm:flex-1 max-sm:flex-col max-sm:gap-0 max-sm:rounded-2xl max-sm:py-1 border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2 sm:min-h-[3.25rem] sm:gap-2 sm:px-3 xl:gap-3 xl:px-4",
-                // The side on turn is lifted off the page; the other lies flat.
-                isActive &&
-                  (onNavy
-                    ? "shadow-[4px_5px_0_hsl(var(--lobby-shadow-1))]"
-                    : "bg-brand-lavender shadow-[4px_5px_0_hsl(var(--brand-navy))]"),
+                "flex min-h-11 min-w-0 items-center gap-1 rounded-full max-sm:flex-1 max-sm:flex-col max-sm:gap-0 max-sm:rounded-2xl max-sm:py-1 border-[3px] bg-[var(--look-surface-2)] px-2 sm:min-h-[3.25rem] sm:gap-2 sm:px-3 xl:gap-3 xl:px-4",
+                identity.border,
+                // The side on turn glows; the other lies flat.
+                isActive && "shadow-[0_0_0_4px_rgb(217_164_65/0.45)]",
               )}
             >
               {tucked ? (
@@ -153,7 +143,7 @@ export function MatchScoreHud({
                     onClick={() =>
                       setOpenTeamId(scoreOpen ? undefined : team.id)
                     }
-                    className="flex min-h-11 items-center gap-2 rounded-full px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] xl:gap-3"
+                    className="flex min-h-11 min-w-0 items-center gap-2 rounded-full px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--look-gold-deep)] xl:gap-3"
                   >
                     {nameTag}
                     {numeral}
@@ -190,10 +180,7 @@ export function MatchScoreHud({
         aria-hidden
         dir="ltr"
         // On a phone the two pills fill the row; VS would push them over each other.
-        className={cn(
-          "order-2 shrink-0 px-0.5 font-display text-small font-extrabold max-sm:hidden sm:text-lead",
-          onNavy ? "text-[#7A5E1E]" : "text-brand-bronze",
-        )}
+        className="order-2 shrink-0 px-0.5 text-small font-extrabold text-[color:var(--look-on-soft)] max-sm:hidden sm:text-lead"
       >
         VS
       </span>
@@ -232,7 +219,7 @@ function DoubleAffordance({
       <span
         data-testid="hud-double-armed"
         aria-label={`الدبل مفعّل لفريق ${teamName}`}
-        className="shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-small font-extrabold leading-none text-[hsl(var(--brand-navy))]"
+        className="shrink-0 rounded-full bg-[var(--look-gold)] px-2 py-0.5 text-small font-extrabold leading-none text-[hsl(var(--brand-navy))]"
         dir="ltr"
       >
         2×
@@ -246,7 +233,7 @@ function DoubleAffordance({
       <span
         data-testid="hud-double-idle"
         aria-hidden
-        className="shrink-0 rounded-full border border-border px-1.5 py-0.5 text-small font-black leading-none text-muted-foreground/70"
+        className="shrink-0 rounded-full border border-white/30 px-1.5 py-0.5 text-small font-black leading-none text-white/60"
         dir="ltr"
       >
         2×
@@ -262,7 +249,7 @@ function DoubleAffordance({
         title="استخدام الدبل"
         disabled={pending}
         onClick={onArm}
-        className="rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2 py-0.5 text-small font-extrabold leading-none text-[hsl(var(--brand-navy))] transition hover:bg-[hsl(var(--brand-gold))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40"
+        className="rounded-full bg-[var(--look-cream)] px-2 py-0.5 text-small font-extrabold leading-none text-[hsl(var(--brand-navy))] transition hover:bg-[hsl(var(--brand-gold))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--look-gold-deep)] disabled:opacity-40"
         dir="ltr"
       >
         2×

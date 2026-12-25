@@ -4,7 +4,8 @@ import { useEffect, useRef, type CSSProperties, type KeyboardEvent } from "react
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { FacePlanet } from "@/components/akwaan/state-card";
-import { GoldPill, Spark, STICKER } from "@/components/akwaan/sticker";
+import { LookButton } from "@/components/look/look-button";
+import { LookStage } from "@/components/look/look-stage";
 import {
   OCCURRENCE_COUNT,
   type DraftOccurrence,
@@ -14,7 +15,7 @@ import { usePlayableScopes } from "../hooks/use-player-catalog";
 import type { PlayNowLayer as PlayNowLayerState } from "../hooks/use-play-now";
 import type { PlayableWorld } from "../types";
 import { motionAllowed } from "../utils/motion";
-import { WorldDisc } from "./world-disc";
+import { WorldPlanet } from "./home/world-planet";
 
 /** The beat between one card turning over and the next. */
 const TURN_STAGGER_MS = 260;
@@ -32,12 +33,6 @@ const TITLES: Record<PlayNowLayerState["stage"], string> = {
   "nothing-playable": "ما لقينا عوالم جاهزة لكم الحين، اختاروا بأنفسكم",
   failed: "ما ضبطت معنا",
 };
-
-/** The white sticker pill, as the hero wears it. */
-const WHITE_PILL =
-  "inline-flex min-h-14 items-center justify-center rounded-full bg-white px-8 font-display text-h3 font-extrabold text-brand-navy transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-gold))] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transform-none";
-const PILL_FOCUS =
-  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white";
 
 /**
  * «هذي عوالمكم»: what «العب الحين» drew, shown before anything is created.
@@ -127,10 +122,9 @@ export function PlayNowLayer({
       className="fixed inset-0 z-[100] flex flex-col outline-none"
       onKeyDown={onKeyDown}
     >
-      <div
-        aria-hidden="true"
-        className="akwaan-orbit-fade-in absolute inset-0 bg-[hsl(var(--brand-navy)/.82)] backdrop-blur-[4px]"
-      />
+      <LookStage className="akwaan-orbit-fade-in absolute inset-0">
+        {null}
+      </LookStage>
 
       <div className="relative flex shrink-0 justify-end px-4 pt-4 sm:px-8 sm:pt-5">
         <button
@@ -139,11 +133,7 @@ export function PlayNowLayer({
           data-testid="play-now-close"
           disabled={creating}
           onClick={onClose}
-          className={cn(
-            "grid size-11 place-items-center rounded-full bg-white text-brand-navy disabled:opacity-50",
-            STICKER.small,
-            PILL_FOCUS,
-          )}
+          className="grid size-11 place-items-center rounded-full bg-white/15 text-white outline-none transition-colors hover:bg-white/25 focus-visible:ring-4 focus-visible:ring-[var(--look-gold)] disabled:opacity-50"
         >
           <X className="size-5" aria-hidden />
         </button>
@@ -158,7 +148,7 @@ export function PlayNowLayer({
               id="play-now-title"
               aria-live="polite"
               className={cn(
-                "font-display font-black text-white",
+                "font-normal text-white [font-family:var(--look-title-font)]",
                 stage === "nothing-playable" ? "text-h2" : "text-display",
               )}
             >
@@ -175,7 +165,7 @@ export function PlayNowLayer({
                 {state.redrawn && (
                   <p
                     role="status"
-                    className="text-body font-bold text-[hsl(var(--brand-gold))]"
+                    className="text-body font-bold text-[color:var(--look-gold)]"
                   >
                     بدّلنا لكم العوالم، الأولى ما عاد فيها أسئلة تكفي.
                   </p>
@@ -197,10 +187,7 @@ export function PlayNowLayer({
             <p
               role="alert"
               data-testid="play-now-failed"
-              className={cn(
-                "max-w-md rounded-[22px] bg-brand-lavender px-6 py-5 text-center text-lead font-bold text-brand-navy",
-                STICKER.base,
-              )}
+              className="max-w-md rounded-[22px] bg-[var(--look-cream)] px-6 py-5 text-center text-lead font-bold text-[color:var(--look-ink)]"
             >
               {state.message}
             </p>
@@ -214,48 +201,44 @@ export function PlayNowLayer({
             <p
               role="alert"
               data-testid="play-now-error"
-              className="rounded-2xl bg-brand-lavender px-4 py-2.5 text-center text-body font-bold text-brand-navy"
+              className="rounded-2xl bg-[var(--look-cream)] px-4 py-2.5 text-center text-body font-bold text-[color:var(--look-ink)]"
             >
               {state.error}
             </p>
           )}
-          <div className="flex w-full flex-col gap-4 pe-1.5 md:w-auto md:flex-row md:gap-5">
+          <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:gap-4">
             {stage === "cards" ? (
               <>
-                <GoldPill
+                <LookButton
                   data-testid="play-now-start"
                   disabled={creating}
                   onClick={onStart}
-                  className={cn("sm:min-h-14", PILL_FOCUS)}
                 >
                   {creating ? "نجهّز الغرفة…" : "يلا نجمع اللاعبين"}
-                </GoldPill>
-                <button
-                  type="button"
+                </LookButton>
+                <LookButton
+                  tone="cream"
                   data-testid="play-now-customise"
                   disabled={creating}
                   onClick={() => onCustomise(state.occurrences)}
-                  className={cn(WHITE_PILL, STICKER.base)}
                 >
                   غيّر
-                </button>
+                </LookButton>
               </>
             ) : stage === "nothing-playable" ? (
-              <GoldPill
+              <LookButton
                 data-testid="play-now-choose"
                 onClick={onChooseYourself}
-                className={PILL_FOCUS}
               >
                 اختاروا بأنفسكم
-              </GoldPill>
+              </LookButton>
             ) : (
-              <GoldPill
+              <LookButton
                 data-testid="play-now-retry"
                 onClick={onRetry}
-                className={PILL_FOCUS}
               >
                 جرّب مرة ثانية
-              </GoldPill>
+              </LookButton>
             )}
           </div>
         </div>
@@ -283,7 +266,7 @@ function WorldCards({
       data-motion={animated ? "animated" : "reduced"}
       aria-hidden={occurrences ? undefined : true}
       className={cn(
-        "grid w-full list-none grid-cols-1 gap-4 p-0 pe-1.5 md:grid-cols-3 md:gap-7",
+        "grid w-full list-none grid-cols-1 gap-4 p-0 md:grid-cols-3 md:gap-7",
         "[--shuffle-x:0px] [--shuffle-y:calc(100%_+_1rem)]",
         "md:[--shuffle-x:calc(-100%_-_1.75rem)] md:[--shuffle-y:0px]",
       )}
@@ -331,21 +314,12 @@ function CardBack({ turning }: { turning: boolean }) {
       aria-hidden="true"
       data-testid="play-now-card-back"
       className={cn(
-        "absolute inset-0 block rounded-[22px] bg-brand-purple p-2.5",
-        STICKER.base,
+        "absolute inset-0 block rounded-[22px] bg-[var(--look-purple)] p-2.5",
         turning && "akwaan-card-turn-away pointer-events-none",
       )}
     >
-      <span className="relative grid size-full place-items-center rounded-[14px] border-2 border-dashed border-brand-dash">
+      <span className="grid size-full place-items-center rounded-[14px] bg-white/10">
         <FacePlanet mood="happy" className="size-20 md:size-32" />
-        <Spark
-          className="absolute right-3 top-3 size-5"
-          fill="hsl(var(--brand-gold))"
-        />
-        <Spark
-          className="absolute bottom-3 left-3 size-5"
-          fill="hsl(var(--brand-gold))"
-        />
       </span>
     </span>
   );
@@ -365,24 +339,22 @@ function WorldCard({
     <article
       data-testid="play-now-world"
       className={cn(
-        "akwaan-card-turn-in relative flex min-w-0 items-center gap-4 rounded-[22px] bg-brand-paper px-4 py-3",
+        "akwaan-card-turn-in relative flex min-w-0 items-center gap-4 rounded-[22px] bg-[var(--look-surface-3)] px-4 py-3 text-white",
         "md:flex-col md:gap-4 md:px-5 md:pb-6 md:pt-7 md:text-center",
-        STICKER.base,
       )}
     >
-      <span className="absolute -right-2 -top-2.5 z-10 grid size-9 place-items-center rounded-full border-[3px] border-brand-navy bg-[hsl(var(--brand-gold))] font-display text-body font-extrabold text-brand-navy md:-right-3 md:-top-3">
+      <span className="absolute -right-2 -top-2.5 z-10 grid size-9 place-items-center rounded-full bg-[var(--look-gold)] text-lead font-extrabold leading-none text-[color:var(--look-ink)] [font-family:var(--look-number-font)] md:-right-3 md:-top-3">
         {order}
       </span>
-      {/* The margin is the orbit's reach past the disc on both sides. */}
-      <WorldDisc
+      <WorldPlanet
         world={world}
-        className="mx-2 size-[4.75rem] shrink-0 md:size-[9.5rem]"
+        className="size-[5.75rem] shrink-0 md:size-[11.5rem]"
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1 md:w-full md:gap-2.5">
-        <h2 className="font-display text-h3 font-extrabold text-brand-navy">
+        <h2 className="text-h3 font-extrabold">
           {world.name}
         </h2>
-        <ul className="m-0 flex list-none flex-wrap gap-x-2 gap-y-0.5 p-0 text-small font-semibold text-brand-slate md:flex-col md:items-center md:gap-y-1 md:text-body">
+        <ul className="m-0 flex list-none flex-wrap gap-x-2 gap-y-0.5 p-0 text-small font-semibold text-[color:var(--look-lavender-soft)] md:flex-col md:items-center md:gap-y-1 md:text-body">
           {scopeIds.map((id) => {
             const name = scopes.find((scope) => scope.id === id)?.name;
             return name ? (

@@ -74,7 +74,7 @@ export function ScopeAccordion({
   return (
     <div
       data-testid={`world-scopes-card-${occurrenceIndex}`}
-      className="mt-1.5 w-[calc(100%-24px)] max-w-[390px] text-[hsl(var(--brand-navy))]"
+      className="mt-1.5 w-[calc(100%-24px)] max-w-[390px]"
     >
       <h2>
         <button
@@ -83,19 +83,19 @@ export function ScopeAccordion({
           aria-controls={listId}
           onClick={toggle}
           className={cn(
-            "flex min-h-[52px] w-full items-center justify-between gap-2.5 rounded-t-[18px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-lobby-card-2 px-4 py-1 text-white shadow-[5px_6px_0_hsl(var(--lobby-shadow-1))] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]",
-            !open && "rounded-b-[18px]",
+            "flex min-h-[52px] w-full items-center justify-between gap-2.5 rounded-t-[20px] bg-[var(--look-edge)] px-4 py-1 text-white focus-visible:relative focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)]",
+            !open && "rounded-b-[20px]",
           )}
         >
-          <span className="font-display text-start text-lead font-extrabold">
+          <span className="text-start text-[23px] font-normal leading-[34px] [font-family:var(--look-title-font)]">
             {worldName}
           </span>
-          <span className="flex shrink-0 items-center gap-2.5 font-body text-body font-medium">
+          <span className="flex shrink-0 items-center gap-2.5 text-body font-medium">
             {scopes.length} نطاقات
             <span
               aria-hidden
               className={cn(
-                "grid size-[30px] place-items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))] transition-transform motion-reduce:transition-none",
+                "grid size-[30px] place-items-center rounded-full bg-[var(--look-track)] text-[color:var(--look-gold)] transition-transform motion-reduce:transition-none",
                 open && "rotate-180",
               )}
             >
@@ -109,14 +109,14 @@ export function ScopeAccordion({
         data-testid={`world-scopes-${occurrenceIndex}`}
         aria-label="النطاقات"
         className={cn(
-          "relative grid grid-cols-2 gap-[1.5px] overflow-hidden rounded-b-[18px] border-[2.5px] border-t-0 border-[hsl(var(--brand-navy))] bg-lobby-line shadow-[5px_6px_0_hsl(var(--lobby-shadow-1))]",
+          "relative grid grid-cols-2 gap-[1.5px] overflow-hidden rounded-b-[20px] bg-[var(--look-track)]",
           !open && "invisible",
         )}
       >
         {scopes.map((scope) => (
           <li
             key={scope.scopeId}
-            className="grid min-w-0 place-items-center bg-white px-2.5 py-1.5 text-center text-body font-medium leading-5 [overflow-wrap:anywhere]"
+            className="grid min-w-0 place-items-center bg-[var(--look-surface-3)] px-2.5 py-1.5 text-center text-body font-medium leading-5 [overflow-wrap:anywhere]"
           >
             <bdi>{scope.name || scope.scopeId}</bdi>
           </li>

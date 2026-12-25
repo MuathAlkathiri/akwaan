@@ -16,6 +16,7 @@ import {
   ChallengeAbortSlotContext,
   CurrentChallengeRayColor,
 } from "../../components/ryo-tv-screen";
+import { ChallengeWorldNameContext } from "./stage/stage-context";
 
 /**
  * Challenges that draw the approved context strip themselves, each with its own
@@ -56,6 +57,7 @@ const ABORT_IN_TOP_ROW_MODES: ReadonlySet<string> = new Set([
   "moving-xo",
   "la-tahriqha",
   "travel-call",
+  "first-note",
 ]);
 
 /**
@@ -139,8 +141,8 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
       data-testid="challenge-abort"
       className={
         compact
-          ? "h-10 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-4 text-small font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
-          : "min-h-[46px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-body font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
+          ? "h-10 rounded-full border-0 bg-[var(--look-surface-3)] px-4 text-small font-bold text-white shadow-none hover:bg-[var(--look-edge)] hover:text-white"
+          : "min-h-[46px] rounded-full border-0 bg-[var(--look-surface-3)] px-5 text-body font-bold text-white shadow-none hover:bg-[var(--look-edge)] hover:text-white"
       }
     >
       {aborting ? (
@@ -193,7 +195,7 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
                     {abortError && (
                       <p
                         role="alert"
-                        className="max-w-[220px] text-small font-bold text-foreground"
+                        className="max-w-[220px] text-small font-bold text-[color:var(--look-on)]"
                       >
                         {abortError}
                       </p>
@@ -202,7 +204,9 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
                 ) : null
               }
             >
-              <MatchGameplayRenderer actor={actor} />
+              <ChallengeWorldNameContext.Provider value={position?.worldName}>
+                <MatchGameplayRenderer actor={actor} />
+              </ChallengeWorldNameContext.Provider>
             </ChallengeAbortSlotContext.Provider>
           </RayColor>
         </ChallengeStripSlotContext.Provider>
@@ -230,7 +234,7 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
         <div className="flex flex-col items-end gap-2">
           {abortButton(false)}
           {abortError && (
-            <p role="alert" className="text-small font-bold text-foreground">
+            <p role="alert" className="text-small font-bold text-[color:var(--look-on)]">
               {abortError}
             </p>
           )}

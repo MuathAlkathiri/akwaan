@@ -1,21 +1,13 @@
 "use client";
 
-import { useContext } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import { WorldRays } from "@/components/akwaan/world-rays";
-import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
+import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
-import { teamName } from "../presentation";
-import { ChallengeResultActionContext } from "./challenge-result-action";
-import { CountdownSurfaceProvider } from "./countdown-presentation";
-import { Confetti, Crown, WinSound } from "./ryo-result-recap";
-import { NextArrow } from "./stage/drawn-phone";
-import { useStageRayColor } from "./stage/stage-context";
-import { TeamMascot } from "./stage/team-mascot";
-import { signedPoint } from "./stage/teams-stage";
+import { PodiumResult, podiumTeams } from "./podium-result";
 import styles from "./stage/stage.module.css";
+import { signedPoint } from "./stage/teams-stage";
 
 interface TravelCallDetails {
   mechanicTotals?: Record<string, number>;
@@ -26,23 +18,22 @@ interface TravelCallDetails {
   }>;
 }
 
-function Dot({ slot, size = 14 }: { slot: TeamSlot; size?: number }) {
-  return (
-    <span
-      aria-hidden
-      style={{ width: size, height: size }}
-      className={cn(
-        "box-border inline-block flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
-        slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
-      )}
-    />
-  );
-}
+/** What a team took from a place: its colour, pale when it took nothing. */
+const CHIP = {
+  "1": {
+    paid: "bg-team-1-fill text-team-1-fill-foreground",
+    none: "bg-[color-mix(in_srgb,hsl(var(--team-1-base))_15%,white)]",
+  },
+  "2": {
+    paid: "bg-team-2-fill text-team-2-fill-foreground",
+    none: "bg-[color-mix(in_srgb,hsl(var(--team-2-base))_16%,white)]",
+  },
+} as const;
 
 /**
- * The finished «رسالة من المسافر», on its own full canvas: who took it, the way
- * on, the two teams on a podium whose height says who won, and each place with
- * what each team took from it.
+ * The finished «رسالة من المسافر», on its own full canvas: who took it, each
+ * place with what either team took from it («وين وصلتوا؟»), the two teams on a
+ * podium whose height says who won, and the way on.
  *
  * Read-only and entirely server-sourced.
  */
@@ -55,213 +46,64 @@ export function TravelCallResultRecap({
   snapshot: LiveSessionSnapshot;
   sound?: boolean;
 }) {
-  const rayColor = useStageRayColor();
-  const continueAction = useContext(ChallengeResultActionContext);
   const details = (result.details ?? {}) as TravelCallDetails;
-  const rounds = details.rounds ?? [];
-  const teams = snapshot.teams;
-  const winnerId = result.tie ? null : result.winnerTeamId;
-  const winnerName = winnerId ? teamName(snapshot, winnerId) : undefined;
-  const podium = teams.slice(0, 2).map((team) => ({
-    id: team.id,
-    name: team.name,
-    slot: teamIdentityOf(team.id, teams).slot,
-  }));
-  const order = podium.map((team) => team.id);
-  const totals = details.mechanicTotals ?? {};
-
+  const order = podiumTeams(snapshot).map((team) => team.id);
   return (
-    <div
-      data-testid="travel-call-challenge-result"
-      data-outcome={winnerId ? "win" : "tie"}
-      className="relative isolate flex min-h-[640px] flex-1 flex-col overflow-hidden rounded-[28px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white font-play text-[hsl(var(--brand-navy))]"
+    <PodiumResult
+      result={result}
+      snapshot={snapshot}
+      sound={sound}
+      testId="travel-call-challenge-result"
+      podiumTestId="travel-call-podium"
+      outcome={!result.tie && result.winnerTeamId ? "win" : "tie"}
+      listLabel="الأماكن"
+      listTitle="وين وصلتوا؟"
+      total={(team) => details.mechanicTotals?.[team.id] ?? 0}
+      totalTestId={(team) => `travel-call-total-${team.slot}`}
     >
-      {sound && winnerId && (
-        <CountdownSurfaceProvider surface="stage">
-          <WinSound resultId={result.id} />
-        </CountdownSurfaceProvider>
-      )}
-      <WorldRays color={rayColor} centerY="62%" className="-z-10" />
-      {winnerId && <Confetti />}
-
-      <header className={cn("px-6 pt-[18px] text-center", styles.fadeUp)}>
-        <h1 className="akwaan-logo-title m-0 break-words text-[62px] leading-[84px]">
-          {winnerName ? (
-            <>
-              كفو يا <bdi>{winnerName}</bdi>!
-            </>
-          ) : (
-            "تعادل!"
-          )}
-        </h1>
-        <p className="m-0 text-[21px] font-medium leading-[30px] text-brand-slate">
-          {winnerName
-            ? "التحدي لكم، ومعه نقطة في المباراة"
-            : "محد قدر على الثاني، وما فيه نقطة هالمرة"}
-        </p>
-      </header>
-
-      <div className="mx-auto box-border flex w-full max-w-[1340px] flex-1 gap-8 px-8">
-        <section
-          aria-label="الأماكن"
-          className="min-w-0 flex-[1.35] basis-0 self-center"
-        >
-          <h2 className="m-0 mb-3 text-[22px] font-bold leading-8">
-            وين وصلتوا؟
-          </h2>
-          <ol
-            className="m-0 flex max-w-[380px] list-none flex-col gap-3 p-0"
-            data-testid="travel-call-result-places"
-          >
-            {rounds.map((round, index) => {
-              const rows = (round.teams ?? [])
-                .slice()
-                .sort(
-                  (a, b) => order.indexOf(a.teamId) - order.indexOf(b.teamId),
-                );
-              return (
-                <li
-                  key={`${index}:${round.placeName}`}
-                  data-testid={`travel-call-result-place-${index}`}
-                  className={cn(
-                    "box-border rounded-[20px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-[18px] pb-3.5 pt-2.5",
-                    styles.resultRise,
-                  )}
-                  style={{ animationDelay: `${180 + index * 120}ms` }}
-                >
-                  <strong className="block truncate text-[22px] font-bold leading-[34px]">
-                    <BidiText>{round.placeName}</BidiText>
-                  </strong>
-                  <span className="mt-1.5 grid grid-cols-2 gap-2.5">
-                    {rows.map((team) => (
-                      <span
-                        key={team.teamId}
-                        data-testid={`travel-call-result-chip-${index}-${teamIdentityOf(team.teamId, teams).slot}`}
-                        className={cn(
-                          "box-border flex h-10 items-center justify-between gap-2 rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] px-3 text-[19px] font-bold",
-                          team.points >= 3
-                            ? "bg-[hsl(var(--brand-gold))]"
-                            : team.points > 0
-                              ? "bg-[#DDF7EA]"
-                              : "bg-white",
-                        )}
-                      >
-                        <Dot slot={teamIdentityOf(team.teamId, teams).slot} />
-                        <bdi dir="ltr">{signedPoint(team.points)}</bdi>
-                      </span>
-                    ))}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        <div
-          className="flex flex-none items-end self-end"
-          data-testid="travel-call-podium"
-        >
-          {podium.map((team, index) => {
-            const won = team.id === winnerId;
-            const height = winnerId ? (won ? 236 : 158) : 190;
-            const total = totals[team.id] ?? 0;
-            return (
-              <div
-                key={team.id}
-                className="flex w-[clamp(180px,15.5vw,236px)] flex-none flex-col items-center justify-end"
-                data-winner={won ? "true" : "false"}
-              >
-                <span
-                  className={cn(
-                    "relative -mb-2.5 block",
-                    won
-                      ? "size-[184px]"
-                      : winnerId
-                        ? "size-[136px]"
-                        : "size-[160px]",
-                  )}
-                >
-                  {won && (
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "absolute -top-11 left-1/2 -translate-x-1/2",
-                        styles.crownDrop,
-                      )}
-                    >
-                      <Crown />
-                    </span>
-                  )}
-                  <TeamMascot slot={team.slot} className="size-full" />
-                </span>
-                <div
-                  className={cn(
-                    "relative box-border flex w-full flex-col items-center border-[3px] border-b-0 border-[hsl(var(--brand-navy))] pt-2.5",
-                    won ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
-                    index === 0
-                      ? "rounded-t-[22px]"
-                      : "rounded-tl-[22px] border-r-0",
-                    styles.podiumRise,
-                  )}
-                  style={{ height, animationDelay: `${index * 120}ms` }}
-                >
+      <ol
+        className="m-0 flex list-none flex-col gap-3 p-0"
+        data-testid="travel-call-result-places"
+      >
+        {(details.rounds ?? []).map((round, index) => {
+          const rows = (round.teams ?? [])
+            .slice()
+            .sort((a, b) => order.indexOf(a.teamId) - order.indexOf(b.teamId));
+          return (
+            <li
+              key={`${index}:${round.placeName}`}
+              data-testid={`travel-call-result-place-${index}`}
+              className={cn(
+                "box-border flex max-w-[460px] items-center gap-3 rounded-[20px] bg-[var(--look-cream)] px-4 py-3 text-[color:var(--look-ink)]",
+                styles.resultRise,
+              )}
+              style={{ animationDelay: `${180 + index * 120}ms` }}
+            >
+              <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-[var(--look-glow)] text-[22px] font-extrabold text-white [font-family:var(--look-number-font)]">
+                {index + 1}
+              </span>
+              <strong className="line-clamp-2 min-w-0 flex-1 text-[20px] font-bold leading-7">
+                <BidiText>{round.placeName}</BidiText>
+              </strong>
+              {rows.map((team) => {
+                const { slot } = teamIdentityOf(team.teamId, snapshot.teams);
+                return (
                   <strong
-                    data-testid={`travel-call-total-${team.slot}`}
+                    key={team.teamId}
+                    data-testid={`travel-call-result-chip-${index}-${slot}`}
                     className={cn(
-                      "akwaan-numeral font-bold",
-                      won
-                        ? "text-[104px] leading-[116px]"
-                        : "text-[76px] leading-[88px]",
+                      "min-w-[58px] flex-none rounded-full px-3 text-center text-[20px] font-extrabold leading-[34px] [font-family:var(--look-number-font)]",
+                      team.points > 0 ? CHIP[slot].paid : CHIP[slot].none,
                     )}
                   >
-                    {total}
+                    <bdi dir="ltr">{signedPoint(team.points)}</bdi>
                   </strong>
-                  <span className="flex max-w-full items-center gap-2.5 text-[25px] font-bold leading-9">
-                    <Dot slot={team.slot} size={18} />
-                    <bdi className="line-clamp-2 min-w-0 break-words text-center">
-                      {team.name}
-                    </bdi>
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <section className="flex min-w-0 flex-1 basis-0 flex-col items-end self-center">
-          <div className="flex flex-col items-center gap-3">
-            <span className="text-[21px] font-medium leading-7 text-brand-slate">
-              اللي بعده
-            </span>
-            {continueAction ? (
-              <button
-                type="button"
-                disabled={continueAction.disabled}
-                onClick={
-                  continueAction.inert ? undefined : continueAction.onClick
-                }
-                data-testid={
-                  continueAction.inert
-                    ? "challenge-result-continue-preview"
-                    : "challenge-result-continue"
-                }
-                className={cn(
-                  "box-border flex h-[72px] items-center gap-3.5 whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 text-[28px] font-bold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-60",
-                  styles.lit,
-                )}
-                style={
-                  {
-                    "--lit-ring": "hsl(var(--brand-gold) / 0.45)",
-                  } as React.CSSProperties
-                }
-              >
-                {continueAction.label}
-                <NextArrow size={28} />
-              </button>
-            ) : null}
-          </div>
-        </section>
-      </div>
-    </div>
+                );
+              })}
+            </li>
+          );
+        })}
+      </ol>
+    </PodiumResult>
   );
 }

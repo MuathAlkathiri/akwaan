@@ -191,6 +191,7 @@ export type ClosestSliderConfig =
       max: 360;
       step?: number;
       revealSeconds?: number;
+      paint?: ClosestColourPaint;
     }
   | {
       /**
@@ -250,6 +251,24 @@ export function closestVoiceMimicListenSeconds(clipSeconds?: number): number {
 }
 export const CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS = 2;
 export const CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE = 1;
+
+/**
+ * «تذكّر اللون»: somebody has looked at this picture and its asked part can be
+ * painted on the phone. Its absence is the ordinary state and means the phone
+ * shows a coloured circle instead. Where the part is can be guessed from the
+ * answer's hue, but whether the guess is right cannot, so nothing sets this
+ * without a person having seen the result.
+ */
+export interface ClosestColourPaint {
+  /** The picture that was looked at; another picture is not approved. */
+  picture: string;
+  /** Polygons, in fractions of the picture, when the hue is elsewhere too. */
+  outline?: [number, number][][];
+  /** Degrees the part's paler and darker shades may stray from the hue. */
+  spread?: number;
+  /** The outline follows the part itself: paint all of it. */
+  whole?: boolean;
+}
 
 export interface ClosestMechanicPayload extends Record<string, unknown> {
   closestSlider?: ClosestSliderConfig;

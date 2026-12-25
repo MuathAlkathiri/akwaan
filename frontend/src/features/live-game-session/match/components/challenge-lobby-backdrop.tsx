@@ -1,99 +1,74 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
-import { getMediaUrl } from "@/lib/api/media-url";
-import { WorldRays } from "@/components/akwaan/world-rays";
+import { LookStage } from "@/components/look/look-stage";
 import { cn } from "@/lib/utils";
+import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
+import { knownWorldColour, worldColour } from "@/lib/world-colour";
 import { useLiveSession } from "../../hooks/live-session-context";
-import { worldRayColor } from "../lobby-world-rays";
 
 /**
- * The challenge lobby's background, behind the whole page: white with the
- * shared `WorldRays` in the World's colour (`--world-ray`, from
- * `lobby-world-rays.ts`), the current
- * World's planet and a few stars. The Match shell draws it, under
- * its header and the stage, only while `useChallengeLobby` says the lobby is
- * showing.
+ * The charcoal page behind the whole Match screen, header included, lit by the
+ * colour of the World on screen. The Match shell draws it.
  *
  * It belongs to the viewport, not to the stage, so it fills the screen however
- * small `FitStage` zooms the lobby. Its sizes are the reference's at 1440×703,
- * written as parts of the viewport's height: on a wide screen the stage's zoom
- * follows the height, so the planet stays behind the cards at every size.
- * Viewport units are divided by `--host-zoom` (see `host-scale.ts`), which the
- * page's own zoom would otherwise multiply.
+ * small `FitStage` zooms what stands on it.
  */
-export function ChallengeLobbyBackdrop() {
+export function LookPageBackdrop({
+  className,
+  testId = "look-page-backdrop",
+}: {
+  className?: string;
+  testId?: string;
+}) {
   const { snapshot } = useLiveSession();
-  const worldId = snapshot?.match?.unified?.preflight?.worldId;
-  // Only the host's screen draws the lobby, and it has a user session.
+  const { worldId, worldName } = worldOnScreen(snapshot);
+  // Only the room's screens draw it, and they have a user session.
   const worlds = usePlayableWorlds(true);
   const world = worlds.data?.find((entry) => entry.id === worldId);
-  const bannerUrl = world?.banner?.url;
-  const ray = worldRayColor(world?.slug);
-  const planetUrl = bannerUrl ? getMediaUrl(bannerUrl) : "";
+  // The slug first; the name lights the page before the catalog arrives.
+  const glow =
+    knownWorldColour(world?.slug ?? "") ?? worldColour(worldName ?? "");
 
   return (
     <div
       aria-hidden
-      data-testid="challenge-lobby-backdrop"
-      data-world-ray={ray}
-      style={{ "--world-ray": ray } as CSSProperties}
+      data-testid={testId}
+      data-glow={glow}
       className={cn(
-        "pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-lobby-bg",
+        "pointer-events-none absolute inset-0 -z-10 overflow-hidden",
+        className,
       )}
     >
-      {/* The rays: the shared World rays, turning around a point behind the
-          ticket. */}
-      <WorldRays
-        color={ray}
-        centerX="59%"
-        centerY="62%"
-        data-testid="challenge-lobby-rays"
-      />
-      {planetUrl && (
-        // The planet behind the cards, under a dot screen kept inside its
-        // circle. No rings, no transparency.
-        <div
-          data-testid="challenge-lobby-planet"
-          className="absolute left-1/2 top-[calc(21.3dvh/var(--host-zoom,1))] ml-[calc(-32.7dvh/var(--host-zoom,1))] size-[calc(99.6dvh/var(--host-zoom,1))]"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={planetUrl}
-            alt=""
-            className="w-full contrast-[1.1] saturate-[1.15]"
-          />
-          <span
-            data-testid="challenge-lobby-planet-dots"
-            className="absolute inset-[14.5%] rounded-full bg-[radial-gradient(hsl(var(--lobby-ink)/0.5)_1.5px,transparent_2px)] bg-[length:7px_7px]"
-          />
-        </div>
-      )}
-      <Sparkles />
+      <LookStage glow={glow} className="absolute inset-0">
+        {null}
+      </LookStage>
     </div>
   );
 }
 
-/** A few stars on the white, where the reference puts them. */
-function Sparkles() {
-  const stars = [
-    { className: "left-[66px] top-[16%] size-[26px] fill-lobby-gold" },
-    { className: "left-[560px] top-[18%] size-[15px] fill-lobby-shadow-1" },
-    { className: "left-[46px] top-[91%] size-[17px] fill-lobby-shadow-1" },
-    { className: "right-[54px] top-[15.4%] size-[22px] fill-lobby-gold" },
-  ];
+/** The same page under the challenge lobby, while `useChallengeLobby` says so. */
+export function ChallengeLobbyBackdrop() {
+  return <LookPageBackdrop testId="challenge-lobby-backdrop" />;
+}
+
+/** The World of the challenge being gathered, played or just finished. */
+function worldOnScreen(
+  snapshot: ReturnType<typeof useLiveSession>["snapshot"],
+): { worldId?: string; worldName?: string } {
+  const match = snapshot?.match;
+  if (!match) return {};
+  const positions = match.unified?.board?.positions ?? [];
+  if (match.stage.key === "preflight") return match.unified?.preflight ?? {};
+  if (match.stage.key === "challenge_result") {
+    const worldId = match.challengeResult?.worldId;
+    return positions.find((entry) => entry.worldId === worldId) ?? { worldId };
+  }
+  const current = match.currentChallenge;
   return (
-    <>
-      {stars.map((star, index) => (
-        <svg
-          key={index}
-          viewBox="0 0 24 24"
-          className={cn("absolute", star.className)}
-        >
-          <path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" />
-        </svg>
-      ))}
-    </>
+    positions.find(
+      (entry) =>
+        entry.occurrenceIndex === current?.occurrenceIndex &&
+        entry.slotKey === current?.slotKey,
+    ) ?? {}
   );
 }

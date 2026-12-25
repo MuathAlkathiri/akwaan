@@ -9,19 +9,19 @@ export const RING_TIMER_URGENT_SECONDS = 10;
 
 const SIZES = {
   // The shared screen's face, between the two teams.
-  tv: { box: 148, hole: 57, digits: "text-[62px]", border: 3, shadow: "5px 6px" },
+  tv: { box: 148, hole: 61, digits: "text-[62px]" },
   // A phone's, under its header.
-  phone: { box: 96, hole: 35, digits: "text-[40px]", border: 3, shadow: "4px 5px" },
+  phone: { box: 96, hole: 37, digits: "text-[40px]" },
   // The play field's centre, large («مين أقرب» numbers).
-  "tv-lg": { box: 190, hole: 68, digits: "text-[80px]", border: 3, shadow: "4px 5px" },
+  "tv-lg": { box: 190, hole: 72, digits: "text-[80px]" },
   // The play field's centre, above a track («بين مرساتين»).
-  "tv-md": { box: 150, hole: 54, digits: "text-[63px]", border: 3, shadow: "4px 5px" },
+  "tv-md": { box: 150, hole: 58, digits: "text-[63px]" },
   // The top row's end, when the centre holds a picture or a clip.
-  "tv-sm": { box: 92, hole: 33, digits: "text-[39px]", border: 3, shadow: "4px 5px" },
+  "tv-sm": { box: 92, hole: 35, digits: "text-[39px]" },
   // The top row's end beside a count («أفضل 5»).
-  "tv-xs": { box: 74, hole: 27, digits: "text-[31px]", border: 3, shadow: "4px 5px" },
+  "tv-xs": { box: 74, hole: 29, digits: "text-[31px]" },
   // A phone's, beside a line («أفضل 5»).
-  "phone-sm": { box: 72, hole: 26, digits: "text-[30px]", border: 3, shadow: "4px 5px" },
+  "phone-sm": { box: 72, hole: 28, digits: "text-[30px]" },
 } as const;
 
 export type RingTimerSize = keyof typeof SIZES;
@@ -30,7 +30,7 @@ export type RingTimerSize = keyof typeof SIZES;
  * The round timer every play screen shares: the seconds in the middle and the
  * time left as a gold arc around them. In the last ten seconds the arc turns
  * red; on a phone a wave also leaves it every second, on the shared screen it
- * beats once a second. The background around it never changes.
+ * beats once a second. Its own dark face reads on a light screen and a dark one.
  *
  * Presentation only — `seconds` and `fraction` come from the server's deadline.
  */
@@ -55,13 +55,11 @@ export function RingTimer({
   const spec = SIZES[size];
   const urgent = seconds > 0 && seconds <= urgentFrom;
   const share = Math.round(Math.max(0, Math.min(1, fraction)) * 100);
-  const arc = urgent ? "hsl(var(--sem-error))" : "hsl(var(--brand-gold))";
+  const arc = urgent ? "var(--look-low)" : "var(--look-gold)";
   const style: CSSProperties = {
     width: spec.box,
     height: spec.box,
-    borderWidth: spec.border,
-    boxShadow: `${spec.shadow} 0 hsl(var(--brand-navy))`,
-    background: `radial-gradient(circle, white 0 ${spec.hole}px, transparent ${spec.hole + 0.5}px), conic-gradient(${arc} ${share}%, white 0)`,
+    background: `radial-gradient(circle, var(--look-surface) 0 ${spec.hole}px, transparent ${spec.hole + 0.5}px), conic-gradient(${arc} ${share}%, var(--look-track) 0)`,
   };
   return (
     <div
@@ -77,7 +75,7 @@ export function RingTimer({
         key={urgent ? seconds : "calm"}
         style={style}
         className={cn(
-          "flex items-center justify-center rounded-full border-solid border-[hsl(var(--brand-navy))]",
+          "flex items-center justify-center rounded-full",
           urgent &&
             (size === "phone" || size === "phone-sm"
               ? styles.tick
@@ -86,7 +84,7 @@ export function RingTimer({
       >
         <strong
           className={cn(
-            "akwaan-numeral font-bold leading-none text-[hsl(var(--brand-navy))]",
+            "akwaan-numeral font-extrabold leading-none text-white [font-family:var(--look-number-font)]",
             spec.digits,
           )}
         >

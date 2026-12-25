@@ -6,6 +6,9 @@ import { toast } from "sonner";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
 import { buildJoinInvite, copyToClipboard } from "@/lib/share";
 import { teamIdentities, type TeamSlot } from "@/lib/team-identity";
+import { LookButton } from "@/components/look/look-button";
+import { LookCharacter } from "@/components/look/look-character";
+import look from "@/components/look/look.module.css";
 import { cn, getApiErrorMessage } from "@/lib/utils";
 import { planSplit } from "../plan-split";
 import { playersInRoom } from "../participants";
@@ -21,19 +24,25 @@ import {
   useLiveSession,
   useLiveSessionCommands,
 } from "../hooks/live-session-context";
-import { PlayerAvatar } from "../match/components/stage/player-badge";
+import { KeyWordTitle } from "../match/components/key-word-title";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import { usePlaySound } from "../match/components/stage/play-sound";
+import layout from "./waiting-room.module.css";
 import stageStyles from "../match/components/stage/stage.module.css";
 import { TeamNameEditor } from "./team-name-editor";
 
 /**
- * The room everybody sits in before the first challenge (batch 3: RoomEmpty,
- * RoomFill, RoomReady, RoomPlayer).
+ * The room everybody sits in before the first challenge, on the charcoal page
+ * the Match shell draws.
  *
- * The two teams stand either side of the way in — the QR and the code in the
- * middle, because every phone in the room is pointed there. A tap on a player
- * opens what the host can do with them; a tap on the code copies it. There is
+ * Each side holds its players and nobody else: a seat appears with its player
+ * and goes with them, so the room never says how many a team should be.
+ *
+ * On the big screen each team's side has its own QR, which joins that team; the
+ * address and the code stand above the two for whoever cannot scan. On the
+ * host's phone there is one QR between the sides, and it asks for the team. A
+ * tap on a player opens what the host can do with them; a tap on the code
+ * copies it. There is
  * no invite link or WhatsApp button here: each phone waiting in the room has
  * its own «نادِ أصحابك».
  *
@@ -52,19 +61,33 @@ const JOIN_ACCESS_DEFAULTS = {
   expiresInMinutes: 120,
 };
 
-/** A side's most players: the slots the panel can show. */
-const TEAM_SEATS = 6;
+/** The most players the server lets a side have. */
+const TEAM_FULL = JOIN_ACCESS_DEFAULTS.teamCapacity;
 
 const PANEL: Record<TeamSlot, string> = {
-  "1": "bg-[color-mix(in_srgb,hsl(var(--team-1-base))_15%,white)]",
-  "2": "bg-[color-mix(in_srgb,hsl(var(--team-2-base))_16%,white)]",
+  "1": "ring-team-1-base",
+  "2": "ring-team-2-base",
 };
+const NAME: Record<TeamSlot, string> = {
+  "1": "bg-team-1-fill text-team-1-fill-foreground",
+  "2": "bg-team-2-fill text-team-2-fill-foreground",
+};
+
+/** «لاعب واحد», «لاعبين اثنين», «3 لاعبين», and «الفريق مليان» at the last. */
+function sideCount(count: number): string {
+  if (count >= TEAM_FULL) return "الفريق مليان";
+  if (count === 1) return "لاعب واحد";
+  if (count === 2) return "لاعبين اثنين";
+  return `${count} لاعبين`;
+}
 
 export function WaitingRoom() {
   const { snapshot, connection } = useLiveSession();
   const command = useLiveSessionCommands();
   const play = usePlaySound();
   const [splitting, setSplitting] = useState(false);
+  /** The team whose name is being typed: the field takes the whole line. */
+  const [renaming, setRenaming] = useState<string>();
   const [openPlayerId, setOpenPlayerId] = useState<string>();
   // The server's own reason, not a shrug: a refused move and a stale revision
   // are different problems with different fixes.
@@ -266,63 +289,134 @@ export function WaitingRoom() {
     <section
       dir="rtl"
       data-testid="waiting-room"
-      className="flex flex-1 flex-col font-play text-[hsl(var(--brand-navy))]"
+      className="flex flex-1 flex-col font-play text-[color:var(--look-on)]"
     >
-      <div className="mx-auto box-border flex w-full max-w-[1400px] flex-1 items-center justify-center gap-[34px] px-[34px] pt-[22px]">
+      <div className={cn(
+          "mx-auto box-border grid w-full max-w-[1360px] flex-1 content-center items-center gap-x-7 gap-y-5 px-1 pt-2 sm:px-6",
+          layout.room,
+        )}>
+        <JoinCard
+          someoneJoined={players.length > 0}
+          joinCode={joinCode}
+          inviteUrl={invite?.url}
+        />
         {[first, second].map((team, index) => {
           const side = sideOf(team.id);
           const captainId = captainOf(team.id);
           const slot = team.identity.slot;
-          const panel = (
+          // Four stand two by two; everyone else at most three to a line.
+          const perLine = side.length === 4 ? 2 : 3;
+          const lastLineOf = (each: number) =>
+            side.length > each
+              ? Math.floor((side.length - 1) / each) * each
+              : Number.POSITIVE_INFINITY;
+          const lastLine = lastLineOf(perLine);
+          // Beside their QR, on the big screen, they stand two to a line.
+          const lastWideLine = lastLineOf(2);
+          return (
             <section
               key={team.id}
               data-testid={`waiting-room-side-${team.id}`}
               className={cn(
-                "relative box-border min-w-0 max-w-[440px] flex-1 basis-0 self-center rounded-[32px] min-[900px]:w-[400px] min-[900px]:flex-none min-[900px]:basis-auto border-[3.5px] border-[hsl(var(--brand-navy))] px-5 pb-[22px] shadow-[6px_7px_0_hsl(var(--brand-navy))]",
+                "relative box-border flex min-w-0 flex-col self-stretch rounded-[28px] bg-[var(--look-surface-2)] p-4 ring-[3px] ring-inset",
+                index === 0 ? layout.first : layout.second,
                 PANEL[slot],
+                // And over the other side, which is drawn after this one.
+                side.some((person) => person.id === openPlayerId) && "z-10",
               )}
             >
-              <span className="mx-auto -mt-[62px] mb-1 block h-[117px] w-[108px]">
-                <TeamMascot slot={slot} className="size-full" />
-              </span>
-              <h2
+              <div className="flex items-center justify-between gap-3">
+                <h2
+                  className={cn(
+                    "m-0 flex min-w-0 rounded-[24px] py-0.5 pe-1.5 ps-5 font-normal [font-family:var(--look-title-font)]",
+                    // A twenty-character name stays whole beside its pencil.
+                    team.name.length > 12
+                      ? "text-[21px] leading-[28px]"
+                      : "text-[26px] leading-[38px]",
+                    NAME[slot],
+                  )}
+                >
+                  <TeamNameEditor
+                    teamId={team.id}
+                    name={team.name}
+                    disabled={busy}
+                    wrap
+                    onEditing={(editing) =>
+                      setRenaming(editing ? team.id : undefined)
+                    }
+                    onRename={(name) =>
+                      act(() => rename.mutate({ teamId: team.id, name }))
+                    }
+                  />
+                </h2>
+                {side.length > 0 && renaming !== team.id && (
+                  <span
+                    data-testid="waiting-room-count"
+                    className="flex-none text-[18px] font-bold text-[color:var(--look-on-soft)]"
+                  >
+                    {sideCount(side.length)}
+                  </span>
+                )}
+              </div>
+              <div
                 className={cn(
-                  "mb-3.5 flex justify-center text-center font-bold leading-[42px]",
-                  // A twenty-character name stays whole beside its pencil.
-                  team.name.length > 12
-                    ? "text-[26px] leading-[34px]"
-                    : "text-[30px]",
+                  "flex min-h-0 flex-1",
+                  // The QRs stand at the outer edges, as far apart as can be.
+                  index === 1 && "flex-row-reverse",
                 )}
               >
-                <TeamNameEditor
-                  teamId={team.id}
-                  name={team.name}
-                  disabled={busy}
-                  wrap
-                  onRename={(name) => act(() => rename.mutate({ teamId: team.id, name }))}
-                />
-              </h2>
+              <TeamQr
+                teamName={team.name}
+                {...(joinCode && typeof window !== "undefined"
+                  ? { url: buildJoinInvite(joinCode, team.id).url }
+                  : {})}
+              />
               {side.length === 0 ? (
-                <p
-                  data-testid="waiting-room-empty-side"
-                  className="m-0 rounded-[20px] border-[2.5px] border-dashed border-[#B9AEDD] py-[30px] text-center text-[21px] leading-[32px] text-[#4A5468]"
-                >
-                  ننتظر أول لاعب
-                </p>
+                <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-3 py-5">
+                  <TeamMascot
+                    slot={slot}
+                    pose="phone"
+                    className="block h-[210px] w-auto max-md:h-[130px]"
+                  />
+                  <p
+                    data-testid="waiting-room-empty-side"
+                    className="m-0 text-center text-[22px] leading-[34px] text-[color:var(--look-on-soft)]"
+                  >
+                    ننتظر أول لاعب
+                  </p>
+                </div>
               ) : (
                 <ul
                   aria-label={`لاعبين ${team.name}`}
-                  className="m-0 grid list-none grid-cols-2 gap-[11px] p-0"
+                  className={cn(
+                    "m-0 flex min-w-0 flex-1 list-none flex-wrap content-center items-start justify-center gap-y-3 p-0 pt-3",
+                    // Three lines of two, without making the page any taller:
+                    // a taller page is a smaller QR.
+                    side.length > 4 && "min-[1000px]:gap-y-0",
+                  )}
                 >
-                  {side.map((person) => {
+                  {side.map((person, seat) => {
                     const open = openPlayerId === person.id;
                     const isCaptain = person.id === captainId;
+                    const inLine = Math.min(
+                      perLine,
+                      side.length - Math.floor(seat / perLine) * perLine,
+                    );
                     return (
                       <li
                         key={person.id}
                         data-testid="waiting-room-player"
                         data-room-player-options={open || undefined}
-                        className={cn("relative", stageStyles.inn)}
+                        className={cn(
+                          "relative min-w-0",
+                          perLine === 2 ? "w-1/2" : "w-1/3",
+                          side.length === 1 && "w-2/3",
+                          side.length === 2 && "w-1/2",
+                          side.length > 1 && "min-[1000px]:w-1/2",
+                          stageStyles.inn,
+                          // Its options stand over the players beside it.
+                          open && "z-30",
+                        )}
                       >
                         <button
                           type="button"
@@ -334,26 +428,44 @@ export function WaitingRoom() {
                             setOpenPlayerId(open ? undefined : person.id)
                           }
                           className={cn(
-                            "box-border flex h-16 w-full items-center gap-2 rounded-[20px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white pe-2 ps-2.5 text-start text-[hsl(var(--brand-navy))] disabled:cursor-default",
-                            open && "border-[3px] bg-[hsl(var(--brand-gold))]",
+                            "box-border flex w-full flex-col items-center gap-1 rounded-[20px] px-1 pb-1.5 pt-4 transition-colors hover:bg-[var(--look-surface-3)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)] disabled:cursor-default",
+                            open && "bg-[var(--look-surface-3)]",
+                            side.length > 4 && "min-[1000px]:pt-2.5",
                             !person.connected && "opacity-60",
                           )}
                         >
-                          {/* The crown sits on the avatar, so it never
-                              takes room from the name. */}
-                          <span className="relative flex-none">
-                            <PlayerAvatar
+                          <span className="relative block max-w-full flex-none">
+                            <SeatCharacter
                               avatarKey={person.avatarKey}
                               slot={slot}
-                              size={46}
+                              className={cn(
+                                "block w-auto max-w-full max-md:h-[84px]",
+                                side.length <= 2
+                                  ? "h-[196px]"
+                                  : side.length === 3
+                                    ? "h-[156px]"
+                                    : "h-[118px]",
+                                side.length === 2 && "min-[1000px]:h-[150px]",
+                                side.length === 3 && "min-[1000px]:h-[132px]",
+                                side.length > 4 && "min-[1000px]:h-[72px]",
+                              )}
                             />
+                            {/* Over the head, so it never takes room from the
+                                name. */}
                             {isCaptain && (
-                              <span className="absolute -top-[15px] left-1/2 -translate-x-1/2">
-                                <CaptainCrown />
-                              </span>
+                              <CaptainCrown
+                                wearer={person.avatarKey ?? slot}
+                              />
                             )}
                           </span>
-                          <strong className="min-w-0 flex-1 truncate text-[20px]">
+                          <strong
+                            className={cn(
+                              "line-clamp-2 w-full text-center font-bold [overflow-wrap:anywhere]",
+                              person.displayName.length > 12
+                                ? "text-[17px] leading-[22px]"
+                                : "text-[21px] leading-[28px]",
+                            )}
+                          >
                             {person.displayName}
                           </strong>
                         </button>
@@ -362,14 +474,27 @@ export function WaitingRoom() {
                             role="dialog"
                             aria-label={`خيارات ${person.displayName}`}
                             data-testid="waiting-room-player-options"
-                            className="absolute left-1/2 top-[calc(100%+14px)] z-30 box-border flex w-[250px] -translate-x-1/2 flex-col gap-2.5 rounded-[24px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#F5F2FD] p-3 shadow-[5px_6px_0_hsl(var(--brand-navy))]"
+                            className={cn(
+                              look.light,
+                              "absolute left-1/2 z-30 box-border flex w-[250px] -translate-x-1/2 flex-col gap-2 rounded-[24px] bg-[var(--look-cream)] p-3",
+                              // On a phone the outer seats' open inwards.
+                              inLine > 1 &&
+                                seat % perLine === 0 &&
+                                "max-md:left-auto max-md:right-0 max-md:translate-x-0",
+                              inLine > 1 &&
+                                seat % perLine === inLine - 1 &&
+                                "max-md:left-0 max-md:translate-x-0",
+                              // The bottom line's opens upwards: the screen
+                              // ends right under it.
+                              seat >= lastLine
+                                ? "max-[999px]:bottom-[calc(100%-46px)]"
+                                : "max-[999px]:top-[calc(100%-46px)]",
+                              seat >= lastWideLine
+                                ? "min-[1000px]:bottom-[calc(100%-46px)]"
+                                : "min-[1000px]:top-[calc(100%-46px)]",
+                            )}
                           >
-                            <i
-                              aria-hidden
-                              className="absolute -top-[13px] left-1/2 size-5 -translate-x-1/2 rotate-45 border-[3px] border-b-0 border-r-0 border-[hsl(var(--brand-navy))] bg-[#F5F2FD]"
-                            />
-                            <button
-                              type="button"
+                            <LookButton
                               disabled={busy || isCaptain}
                               aria-pressed={isCaptain}
                               onClick={() =>
@@ -381,12 +506,11 @@ export function WaitingRoom() {
                                 )
                               }
                               className={ROOM_OPTION}
-                              style={{ background: "hsl(var(--brand-gold))" }}
                             >
                               خلّه الكابتن
-                            </button>
-                            <button
-                              type="button"
+                            </LookButton>
+                            <LookButton
+                              tone="cream"
                               disabled={busy}
                               onClick={() =>
                                 act(() =>
@@ -396,49 +520,29 @@ export function WaitingRoom() {
                                   }),
                                 )
                               }
-                              className={ROOM_OPTION}
+                              className={cn(ROOM_OPTION, "bg-white")}
                             >
                               انقله للفريق الثاني
-                            </button>
-                            <button
-                              type="button"
+                            </LookButton>
+                            <LookButton
+                              tone="cream"
                               disabled={busy}
                               onClick={() =>
                                 act(() => remove.mutate(person.id))
                               }
-                              className={ROOM_OPTION}
+                              className={cn(ROOM_OPTION, "bg-white")}
                             >
                               طلّعه من الغرفة
-                            </button>
+                            </LookButton>
                           </div>
                         )}
                       </li>
                     );
                   })}
-                  {side.length % 2 === 1 && side.length < TEAM_SEATS && (
-                    <li
-                      aria-hidden
-                      className="box-border h-16 rounded-[20px] border-[2.5px] border-dashed border-[#B9AEDD]"
-                    />
-                  )}
                 </ul>
               )}
+              </div>
             </section>
-          );
-          return index === 0 ? (
-            <FragmentWithJoin
-              key={team.id}
-              panel={panel}
-              join={
-                <JoinCard
-                  someoneJoined={players.length > 0}
-                  joinCode={joinCode}
-                  inviteUrl={invite?.url}
-                />
-              }
-            />
-          ) : (
-            panel
           );
         })}
       </div>
@@ -451,7 +555,7 @@ export function WaitingRoom() {
           {unplaced.map((person) => (
             <span
               key={person.id}
-              className="flex items-center gap-2 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white py-1 pe-1 ps-3 text-[18px] font-bold"
+              className="flex flex-wrap items-center gap-2 rounded-[24px] bg-[var(--look-surface-3)] py-1.5 pe-1.5 ps-4 text-[18px] font-bold"
             >
               {person.displayName}
               {teams.map((team) => (
@@ -465,8 +569,12 @@ export function WaitingRoom() {
                       move.mutate({ participantId: person.id, teamId: team.id }),
                     )
                   }
-                  className="rounded-full border-2 border-[hsl(var(--brand-navy))] px-3 text-small font-bold"
+                  className="inline-flex min-h-9 items-center gap-2 rounded-full bg-[var(--look-cream)] px-3.5 text-small font-bold text-[color:var(--look-ink)] hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)] disabled:opacity-50"
                 >
+                  <span
+                    aria-hidden
+                    className={cn("size-3 rounded-full", team.identity.dot)}
+                  />
                   {team.name}
                 </button>
               ))}
@@ -475,10 +583,10 @@ export function WaitingRoom() {
         </div>
       )}
 
-      <div className="flex items-center justify-center gap-[18px] pb-[22px] pt-3.5">
-        <button
-          type="button"
+      <div className="flex flex-wrap items-center justify-center gap-x-[18px] gap-y-3 pb-5 pt-4">
+        <LookButton
           data-testid="waiting-room-start"
+          tone={canStart ? "gold" : "quiet"}
           disabled={!canStart}
           onClick={() => startAction && command(startAction, {})}
           style={
@@ -487,13 +595,11 @@ export function WaitingRoom() {
               : undefined
           }
           className={cn(
-            "box-border h-[68px] min-w-[340px] whitespace-nowrap rounded-full px-[34px] font-bold",
+            "min-h-[66px] min-w-[min(340px,86vw)] px-8",
             canStart
-              ? cn(
-                  "border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[27px] text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                  stageStyles.lit,
-                )
-              : "cursor-default border-[3px] border-dashed border-[#9C92C4] bg-white/70 text-[23px] text-[#4A5468]",
+              ? cn("text-[29px]", stageStyles.lit)
+              : // Waiting, not broken: the line is read from across the room.
+                "text-[23px] disabled:opacity-100",
           )}
         >
           {players.length === 0
@@ -501,17 +607,17 @@ export function WaitingRoom() {
             : emptyTeam
               ? `ننتظر لاعب من ${emptyTeam.name}`
               : "ابدأ المباراة"}
-        </button>
+        </LookButton>
         {players.length >= 2 && (
-          <button
-            type="button"
+          <LookButton
+            tone="quiet"
             data-testid="waiting-room-split"
             disabled={busy}
             onClick={() => void splitThem()}
-            className="h-14 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-[26px] text-[20px] font-bold text-[hsl(var(--brand-navy))] disabled:opacity-40"
+            className="min-h-[56px]"
           >
             قسّمونا عشوائي
-          </button>
+          </LookButton>
         )}
       </div>
 
@@ -519,7 +625,7 @@ export function WaitingRoom() {
         <p
           role="alert"
           data-testid="waiting-room-failure"
-          className="mx-auto mb-3 rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-4 py-2 text-[18px] font-bold"
+          className="mx-auto mb-3 rounded-2xl bg-[var(--look-cream)] px-4 py-2 text-[18px] font-bold text-[color:var(--look-ink)]"
         >
           {failure}
         </p>
@@ -529,40 +635,66 @@ export function WaitingRoom() {
 }
 
 const ROOM_OPTION =
-  "box-border h-12 w-full rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] bg-white text-[19px] font-bold text-[hsl(var(--brand-navy))] disabled:cursor-default disabled:opacity-60";
+  "min-h-12 w-full px-4 py-1 text-[19px] font-bold [font-family:inherit]";
 
-/** The first team, then the way in, in reading order (right to left). */
-function FragmentWithJoin({
-  panel,
-  join,
+/** A player's own character, whole; without one, their team's. */
+function SeatCharacter({
+  avatarKey,
+  slot,
+  className,
 }: {
-  panel: React.ReactNode;
-  join: React.ReactNode;
+  avatarKey: string | undefined;
+  slot: TeamSlot;
+  className: string;
 }) {
-  return (
-    <>
-      {panel}
-      {join}
-    </>
+  return avatarKey ? (
+    <LookCharacter characterKey={avatarKey} pose="stand" className={className} />
+  ) : (
+    <TeamMascot slot={slot} className={className} />
   );
 }
 
-/** The crown beside a team's captain. */
-function CaptainCrown() {
+/**
+ * Where a crown sits on each head, in the characters' own drawing units: the
+ * middle of its foot. A team's character goes by its slot.
+ */
+const CROWN_PERCH: Record<string, readonly [number, number]> = {
+  astronaut: [0, -244],
+  alien: [0, -256],
+  robot: [0, -230],
+  planet: [0, -203],
+  star: [0, -231],
+  moon: [14, -262],
+  rocket: [0, -224],
+  ufo: [0, -232],
+  comet: [0, -204],
+  sun: [0, -198],
+  satellite: [0, -213],
+  nebula: [0, -193],
+  "1": [0, -230],
+  "2": [0, -256],
+};
+
+/**
+ * The captain's crown, on the head. Drawn on the same board as the character
+ * under it, so it stays there at every size the seat gives them.
+ */
+function CaptainCrown({ wearer }: { wearer: string }) {
+  const [x, y] = CROWN_PERCH[wearer] ?? CROWN_PERCH["1"];
   return (
     <svg
-      width="30"
-      height="22"
-      viewBox="0 0 92 66"
+      viewBox="-140 -306 280 310"
+      data-perch={`${x},${y}`}
       role="img"
       aria-label="الكابتن"
       data-testid="waiting-room-captain-badge"
-      className="flex-none"
+      className="pointer-events-none absolute inset-0 size-full overflow-visible"
     >
       <path
+        transform={`translate(${x} ${y}) scale(0.8) translate(-46 -58)`}
         d="M8 58L4 16l22 17L46 5l20 28 22-17-4 42z"
-        fill="hsl(var(--brand-gold))"
-        stroke="hsl(var(--brand-navy))"
+        fill="var(--look-gold)"
+        stroke="var(--look-ink)"
         strokeWidth="8"
         strokeLinejoin="round"
       />
@@ -570,7 +702,33 @@ function CaptainCrown() {
   );
 }
 
-/** The way in: the QR, and under it the code, which a tap copies. */
+/** A team's own way in, on the big screen: whoever scans it joins this team. */
+function TeamQr({ teamName, url }: { teamName: string; url?: string }) {
+  return (
+    <div
+      data-testid="waiting-room-team-qr"
+      data-join-url={url}
+      className="hidden aspect-square w-[min(300px,54%)] flex-none place-items-center self-center rounded-[28px] bg-white p-4 text-[color:var(--look-ink)] min-[1000px]:grid"
+    >
+      {url ? (
+        <ScannableQr
+          value={url}
+          fluid
+          enlargedTitle={`كبّر رمز ${teamName}`}
+          dialogTitle={teamName}
+          className="rounded-none border-0 p-0 hover:shadow-none"
+        />
+      ) : (
+        <span className="text-[18px] font-bold">نجهّز الرمز…</span>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The room's code, which a tap copies, and on the host's phone the one QR that
+ * asks for a team.
+ */
 function JoinCard({
   someoneJoined,
   joinCode,
@@ -583,38 +741,50 @@ function JoinCard({
   return (
     <section
       aria-label="الانضمام"
-      className="box-border flex w-[340px] flex-none flex-col items-center self-center rounded-[28px] border-[9px] border-[hsl(var(--brand-gold))] bg-white pb-3.5 shadow-[0_0_0_3px_hsl(var(--brand-navy)),8px_10px_0_2px_hsl(var(--brand-navy))]"
+      className={cn(
+        "flex min-w-0 flex-col items-center gap-4 text-center min-[1000px]:gap-0",
+        layout.join,
+      )}
     >
-      <h1 className="m-0 mb-4 self-stretch bg-[hsl(var(--brand-gold))] px-2.5 pb-3 pt-0.5 text-center text-[28px] font-bold leading-[42px]">
-        {someoneJoined ? "باقي أحد؟ امسحوا" : "امسحوا وادخلوا"}
-      </h1>
+      <KeyWordTitle
+        text={someoneJoined ? "باقي أحد؟ امسحوا" : "امسحوا وادخلوا"}
+        className="text-[34px] leading-[46px] min-[1000px]:text-[38px] min-[1000px]:leading-[52px]"
+      />
       <div
         data-testid="waiting-room-qr"
         data-join-code={joinCode ?? ""}
-        className="grid size-[252px] place-items-center"
+        data-join-url={inviteUrl}
+        className="mt-1 grid aspect-square w-full max-w-[300px] place-items-center rounded-[28px] bg-white p-4 text-[color:var(--look-ink)] max-md:max-w-[200px] min-[1000px]:hidden"
       >
         {inviteUrl ? (
-          <ScannableQr value={inviteUrl} fluid />
+          <ScannableQr
+            value={inviteUrl}
+            fluid
+            className="rounded-none border-0 p-0 hover:shadow-none"
+          />
         ) : (
-          <span className="text-[18px] font-bold text-[#4A5468]">
-            نجهّز الرمز…
-          </span>
+          <span className="text-[18px] font-bold">نجهّز الرمز…</span>
         )}
       </div>
       {joinCode && (
-        <button
-          type="button"
-          data-testid="waiting-room-code"
-          aria-label={`انسخ كود الغرفة ${joinCode}`}
-          onClick={async () => {
-            const copied = await copyToClipboard(joinCode);
-            if (copied) toast.success("نسخنا كود الغرفة!");
-          }}
-          dir="ltr"
-          className="mt-2.5 bg-transparent text-[34px] font-bold leading-[46px] tracking-[6px] text-[hsl(var(--brand-navy))]"
-        >
-          {joinCode}
-        </button>
+        <p className="m-0 flex flex-col items-center gap-x-3 text-[18px] font-bold leading-[28px] text-[color:var(--look-on-soft)] min-[1000px]:flex-row min-[1000px]:text-[21px]">
+          <span>
+            أو افتحوا <bdi className="text-white">playakwaan.com</bdi> واكتبوا
+          </span>
+          <button
+            type="button"
+            data-testid="waiting-room-code"
+            aria-label={`انسخ كود الغرفة ${joinCode}`}
+            onClick={async () => {
+              const copied = await copyToClipboard(joinCode);
+              if (copied) toast.success("نسخنا كود الغرفة!");
+            }}
+            dir="ltr"
+            className="rounded-xl bg-transparent px-2 text-[38px] font-extrabold leading-[48px] tracking-[5px] text-[color:var(--look-gold)] [font-family:var(--look-number-font)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)]"
+          >
+            {joinCode}
+          </button>
+        </p>
       )}
     </section>
   );

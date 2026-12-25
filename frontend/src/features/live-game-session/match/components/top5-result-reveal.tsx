@@ -2,27 +2,30 @@
 
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import { WorldRays } from "@/components/akwaan/world-rays";
+import { LookStage } from "@/components/look/look-stage";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import { useStageRayColor } from "./stage/stage-context";
+import { useStageGlow, useStageRayColor } from "./stage/stage-context";
 import { ChallengeResultActionContext } from "./challenge-result-action";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
+import { DrawnPhone } from "./stage/drawn-phone";
 import {
-  CrossIcon,
-  NextArrow,
-  TickIcon,
-} from "./stage/drawn-phone";
-import { PlayTopRow, TeamDot } from "./stage/play-field";
+  PlayField,
+  PlayTopRow,
+  TeamDot,
+  type FieldTeam,
+} from "./stage/play-field";
 import { usePlaySound } from "./stage/play-sound";
-import { TeamMascot } from "./stage/team-mascot";
 import stageStyles from "./stage/stage.module.css";
-import { Confetti, Crown } from "./ryo-result-recap";
+import { PodiumResult } from "./podium-result";
 import { teamName } from "../presentation";
 import { NextPickerHighlight } from "./next-picker-highlight";
 import {
   SlippedTag,
+  TOP5_ROW,
+  TOP5_ROW_FILLED,
   Top5BigCard,
+  Top5Holder,
 } from "../../components/top5-tv-screen";
 import {
   TOP5_COPY,
@@ -132,6 +135,7 @@ export function Top5ResultReveal({
   sound?: boolean;
 }) {
   const rayColor = useStageRayColor();
+  const glow = useStageGlow(rayColor);
   const continueAction = useContext(ChallengeResultActionContext);
   const details = useMemo(
     () => parseTop5Details(result.details),
@@ -191,7 +195,7 @@ export function Top5ResultReveal({
       <p
         role="alert"
         data-testid="top5-result-unreadable"
-        className="rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral-tint p-4 text-body font-bold text-[hsl(var(--brand-navy))]"
+        className="rounded-[18px] bg-[var(--look-cream)] p-4 text-body font-bold text-[color:var(--look-ink)]"
       >
         ما قدرنا نعرض تفاصيل نتيجة أفضل 5.
       </p>
@@ -226,11 +230,11 @@ export function Top5ResultReveal({
       <>
         {sounds}
         <Top5ResultPodium
+          result={result}
           details={details}
           dealt={dealt}
           snapshot={snapshot}
           winnerId={winnerId}
-          rayColor={rayColor}
         />
       </>
     );
@@ -238,32 +242,88 @@ export function Top5ResultReveal({
 
   const scope = snapshot.gameplay?.scope?.name?.trim();
   const title = details.title || TOP5_COPY.name;
-  const columns = teams.map((team) => {
+  // Whose card is up; before the first turns, whose it will be.
+  const holding = turned ?? dealt[0];
+  const holderSlot = holding
+    ? teamIdentityOf(holding.ownerTeamId, snapshot.teams).slot
+    : undefined;
+  const fieldTeams = teams.map((team, index): FieldTeam => {
+    const slot = teamIdentityOf(team.id, snapshot.teams).slot;
     const cards = dealt.filter((card) => card.ownerTeamId === team.id);
     const points = cards.filter(
       (card) => card.rank !== null && card.cardNumber <= revealedCount,
     ).length;
-    return { team, cards, points };
+    return {
+      id: team.id,
+      name: team.name,
+      slot,
+      status: (
+        <strong
+          role="img"
+          aria-label={String(points)}
+          data-testid={`top5-live-count-${team.id}`}
+          data-count={points}
+          className="mt-1 block h-[54px] min-w-[62px] rounded-[16px] bg-[var(--look-gold)] px-3.5 text-center text-[36px] font-extrabold leading-[54px] text-[color:var(--look-ink)] [font-family:var(--look-number-font)]"
+        >
+          {points}
+        </strong>
+      ),
+      phone: (
+        <DrawnPhone slot={slot} state="watching" tilt={index === 0 ? 4 : -4} />
+      ),
+      top: (
+        <TeamCards
+          team={team}
+          slot={slot}
+          cards={cards}
+          revealedCount={revealedCount}
+          paced={paced}
+        />
+      ),
+      ...(slot === holderSlot
+        ? { mascot: <span aria-hidden className="block h-[34px]" /> }
+        : {}),
+    };
   });
 
   return (
-    <div
+    <LookStage
+      glow={glow}
       data-testid="top5-result-reveal"
       data-phase="reveal"
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       {sounds}
       <PlayTopRow
         {...(scope ? { scope } : {})}
         challengeName={TOP5_COPY.name}
         title={title}
+        question
         titleSize={title.length > 48 ? "sm" : "md"}
         sideWidth={256}
+        subtitle={
+          turned ? (
+            <span data-testid="top5-reveal-sentence">
+              <BidiText>
+                {top5RevealSentence({
+                  actingTeamName: teamName(snapshot, turned.actingTeamId),
+                  ownerTeamName: teamName(snapshot, turned.ownerTeamId),
+                  given: turned.given,
+                  inTop5: turned.rank !== null,
+                  autoPlaced: turned.autoPlaced,
+                })}
+              </BidiText>
+            </span>
+          ) : (
+            // The row keeps its height, so the field does not jump.
+            <span aria-hidden>&nbsp;</span>
+          )
+        }
         end={
           <span className="flex flex-col items-end gap-2">
             <span
               data-testid="top5-reveal-step"
-              className="whitespace-nowrap text-[20px] font-bold leading-7"
+              className="whitespace-nowrap text-[20px] font-bold leading-7 text-[color:var(--look-on)]"
             >
               {top5RevealLine(Math.max(1, Math.min(revealedCount, total)), total)}
             </span>
@@ -279,7 +339,7 @@ export function Top5ResultReveal({
                     ? "challenge-result-continue-preview"
                     : "challenge-result-continue"
                 }
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-4 text-[16px] font-bold transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--look-surface-3)] px-4 text-[16px] font-bold text-[color:var(--look-on)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
               >
                 {continueAction.label}
               </button>
@@ -287,183 +347,150 @@ export function Top5ResultReveal({
           </span>
         }
       />
-      <section
-        aria-label="الكشف"
-        className="relative isolate min-h-0 flex-1 overflow-hidden border-t-[2.5px] border-[hsl(var(--brand-navy))]"
-      >
-        <WorldRays color={rayColor} centerY="44%" className="-z-10" />
-        <div className="absolute inset-0 mx-auto box-border flex max-w-[1400px] gap-5 px-7">
-          {columns[0] && (
-            <TeamColumn
-              {...columns[0]}
-              slot={teamIdentityOf(columns[0].team.id, snapshot.teams).slot}
-              revealedCount={revealedCount}
-              paced={paced}
-            />
-          )}
-          <div className="flex min-w-0 flex-1 flex-col items-center justify-center">
-            <div className="relative box-border flex w-full flex-col items-center pl-2.5 pr-[26px] [perspective:900px]">
-              {turned ? (
-                <Top5BigCard
-                  key={turned.id}
-                  label={turned.label}
-                  size="reveal"
-                  {...(turned.valueLabel ? { value: turned.valueLabel } : {})}
-                  testId="top5-reveal-card"
-                  className={paced ? styles.flip : undefined}
-                />
-              ) : (
-                <Top5BigCard label="؟" size="reveal" />
-              )}
-              {turned && (
-                <span className="relative z-[2] -mt-6">
-                  <strong
+      {fieldTeams.length === 2 && (
+        <PlayField
+          label="الكشف"
+          rayColor={rayColor}
+          teams={fieldTeams as [FieldTeam, FieldTeam]}
+          center={
+            <div className="flex size-full min-h-0 flex-col items-center justify-end px-3">
+              <div className="relative z-[1] -mb-5 flex w-full flex-none flex-col items-center [perspective:900px]">
+                {turned ? (
+                  <Top5BigCard
                     key={turned.id}
-                    data-testid="top5-reveal-verdict"
-                    data-in-top5={turned.rank !== null ? "true" : "false"}
-                    className={cn(
-                      "inline-block -rotate-[5deg] whitespace-nowrap rounded-2xl border-[3.5px] border-[hsl(var(--brand-navy))] px-[26px] pb-2 pt-0.5 font-play text-[28px] font-bold leading-[50px] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                      turned.rank !== null ? "bg-sem-success" : "bg-sem-error",
-                      paced && styles.stamp,
-                    )}
-                  >
-                    {turned.rank !== null
-                      ? TOP5_COPY.inTop5(turned.rank)
-                      : TOP5_COPY.outTop5}
-                  </strong>
-                </span>
+                    label={turned.label}
+                    size="reveal"
+                    {...(turned.valueLabel ? { value: turned.valueLabel } : {})}
+                    testId="top5-reveal-card"
+                    className={cn("pb-10", paced && styles.flip)}
+                  />
+                ) : (
+                  <Top5BigCard label="؟" size="reveal" className="pb-10" />
+                )}
+                {turned && (
+                  <span className="relative -mt-7">
+                    <strong
+                      key={turned.id}
+                      data-testid="top5-reveal-verdict"
+                      data-in-top5={turned.rank !== null ? "true" : "false"}
+                      className={cn(
+                        "inline-block -rotate-[5deg] whitespace-nowrap rounded-[18px] px-7 pb-1 pt-2 text-[32px] font-normal leading-[46px] text-white [font-family:var(--look-title-font)]",
+                        turned.rank !== null
+                          ? "bg-[var(--look-right)]"
+                          : "bg-[var(--look-wrong)]",
+                        paced && styles.stamp,
+                      )}
+                    >
+                      {turned.rank !== null
+                        ? TOP5_COPY.inTop5(turned.rank)
+                        : TOP5_COPY.outTop5}
+                    </strong>
+                  </span>
+                )}
+              </div>
+              {holderSlot && (
+                <Top5Holder
+                  slot={holderSlot}
+                  pose={turned && turned.rank === null ? "sad" : "cheer"}
+                />
               )}
             </div>
-            {turned && (
-              <span
-                data-testid="top5-reveal-sentence"
-                className="mt-[26px] text-center text-[24px] font-bold leading-9 [text-wrap:balance]"
-              >
-                <BidiText>
-                  {top5RevealSentence({
-                    actingTeamName: teamName(snapshot, turned.actingTeamId),
-                    ownerTeamName: teamName(snapshot, turned.ownerTeamId),
-                    given: turned.given,
-                    inTop5: turned.rank !== null,
-                    autoPlaced: turned.autoPlaced,
-                  })}
-                </BidiText>
-              </span>
-            )}
-          </div>
-          {columns[1] && (
-            <TeamColumn
-              {...columns[1]}
-              slot={teamIdentityOf(columns[1].team.id, snapshot.teams).slot}
-              revealedCount={revealedCount}
-              paced={paced}
-            />
-          )}
-        </div>
-      </section>
-    </div>
+          }
+        />
+      )}
+    </LookStage>
   );
 }
 
-/** One team's side of the reveal: its character, name, running count, cards. */
-function TeamColumn({
+/** Right or wrong, at the head of a turned card's row. */
+function RowMark({ right }: { right: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={22}
+      height={22}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d={right ? "M5 12.5l4.5 4.5L19 7.5" : "M6 6l12 12M18 6L6 18"} />
+    </svg>
+  );
+}
+
+/** One team's cards down its side, each coloured as it is turned. */
+function TeamCards({
   team,
   slot,
   cards,
-  points,
   revealedCount,
   paced,
 }: {
   team: { id: string; name: string };
   slot: TeamSlot;
   cards: DealtCard[];
-  points: number;
   revealedCount: number;
   paced: boolean;
 }) {
+  // A challenge without the five places can leave ten with one team.
   const twoAbreast = cards.length > 5;
   return (
-    <section
+    <ul
+      aria-label={`بطاقات ${team.name}`}
       data-testid={`top5-team-column-${team.id}`}
-      className="w-[350px] flex-none self-center"
+      className={cn(
+        "absolute inset-x-0 top-3.5 z-[1] m-0 grid list-none gap-1.5 p-0",
+        twoAbreast ? "grid-cols-2" : "grid-cols-1",
+      )}
     >
-      <div className="mb-3 flex items-end gap-3">
-        <span className="block h-20 w-[78px] flex-none">
-          <TeamMascot slot={slot} className="size-full" />
-        </span>
-        <strong className="min-w-0 flex-1 truncate pb-2 text-[23px] font-bold leading-8">
-          <bdi>{team.name}</bdi>
-        </strong>
-        <strong
-          role="img"
-          aria-label={String(points)}
-          data-testid={`top5-live-count-${team.id}`}
-          data-count={points}
-          className="box-border h-[62px] min-w-[66px] flex-none rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-center font-play text-[38px] font-bold leading-[56px] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
-        >
-          {points}
-        </strong>
-      </div>
-      <ul
-        className={cn(
-          "m-0 grid list-none gap-2 p-0",
-          twoAbreast ? "grid-cols-2" : "grid-cols-1",
-        )}
-      >
-        {cards.map((card) => {
-          const revealed = card.cardNumber <= revealedCount;
-          const latest = paced && card.cardNumber === revealedCount;
-          const inTop5 = card.rank !== null;
-          return (
-            <li
-              key={card.id}
-              data-testid={`top5-field-${card.id}`}
-              data-revealed={revealed ? "true" : "false"}
-              data-in-top5={revealed ? String(inTop5) : ""}
-              data-owner-team={card.ownerTeamId}
-              data-given={card.given ? "true" : "false"}
-              className={cn(
-                "box-border flex h-[46px] min-w-0 items-center gap-2 rounded-[13px] px-2.5",
-                revealed
-                  ? cn(
-                      "border-[3px] border-[hsl(var(--brand-navy))]",
-                      inTop5 ? "bg-sem-success" : "bg-sem-error",
-                    )
-                  : "border-2 border-dashed border-[#B9B2D9] bg-white",
-                latest && "shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                latest &&
-                  (inTop5
-                    ? stageStyles.resultRise
-                    : "animate-reveal-shake"),
+      {cards.map((card) => {
+        const revealed = card.cardNumber <= revealedCount;
+        const latest = paced && card.cardNumber === revealedCount;
+        const inTop5 = card.rank !== null;
+        return (
+          <li
+            key={card.id}
+            data-testid={`top5-field-${card.id}`}
+            data-revealed={revealed ? "true" : "false"}
+            data-in-top5={revealed ? String(inTop5) : ""}
+            data-owner-team={card.ownerTeamId}
+            data-given={card.given ? "true" : "false"}
+            className={cn(
+              TOP5_ROW,
+              twoAbreast && "gap-1.5 px-2.5 text-[19px]",
+              !revealed
+                ? TOP5_ROW_FILLED
+                : inTop5
+                  ? "bg-[var(--look-right)] text-white"
+                  : "bg-[var(--look-wrong)] text-white",
+              latest && "ring-[3px] ring-[color:var(--look-gold)]",
+              latest &&
+                (inTop5 ? stageStyles.resultRise : "animate-reveal-shake"),
+            )}
+          >
+            <span className="flex w-[22px] flex-none justify-center">
+              {revealed ? (
+                <RowMark right={inTop5} />
+              ) : (
+                <span className="text-brand-slate">؟</span>
               )}
-            >
-              <span className="flex flex-none">
-                {!revealed ? (
-                  <span className="w-5 text-center font-bold text-[#B9B2D9]">
-                    ؟
-                  </span>
-                ) : inTop5 ? (
-                  <TickIcon size={22} />
-                ) : (
-                  <CrossIcon size={20} />
-                )}
-              </span>
-              <strong className="min-w-0 flex-1 truncate text-[18px] font-bold leading-[30px]">
-                <bdi>{card.label}</bdi>
-              </strong>
-              {card.given && (
-                <SlippedTag
-                  className={cn(
-                    "px-2 text-[14px] leading-[22px]",
-                    twoAbreast && "hidden",
-                  )}
-                />
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+            </span>
+            <strong className="min-w-0 flex-1 truncate font-normal">
+              <bdi>{card.label}</bdi>
+            </strong>
+            {card.given && (
+              <SlippedTag
+                from={slot === "1" ? "2" : "1"}
+                size={twoAbreast ? 20 : 27}
+              />
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -508,210 +535,80 @@ function Top5RevealSounds({
  * five each holds), and the way on.
  */
 function Top5ResultPodium({
+  result,
   details,
   dealt,
   snapshot,
   winnerId,
-  rayColor,
 }: {
+  result: MatchChallengeResult;
   details: Top5ResultDetails;
   dealt: DealtCard[];
   snapshot: LiveSessionSnapshot;
   winnerId: string | null | undefined;
-  rayColor: string;
 }) {
-  const continueAction = useContext(ChallengeResultActionContext);
-  const teams = snapshot.teams.filter((team) => team.active !== false).slice(0, 2);
-  const winnerName = winnerId ? teamName(snapshot, winnerId) : undefined;
   const ranked = dealt
     .filter((card) => card.rank !== null)
     .sort((left, right) => (left.rank ?? 0) - (right.rank ?? 0));
-  const match = snapshot.match;
-  const board = match?.unified?.board;
-  const isFinal = board
-    ? board.completedPositionCount >= board.totalPositionCount
-    : false;
-  const nextLabel = continueAction?.label ?? (isFinal ? "إنهاء المباراة" : "التحدي الجاي");
-  const pill =
-    "box-border flex h-[72px] items-center gap-3.5 whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-play text-[28px] font-bold text-[hsl(var(--brand-navy))]";
-
   return (
     <div
       data-testid="top5-result-reveal"
       data-phase="result"
-      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="flex min-h-0 flex-1 flex-col"
     >
-      <WorldRays color={rayColor} centerY="62%" className="-z-10" />
-      {winnerId && <Confetti />}
-      <header
-        data-testid="top5-winner"
-        className={cn("px-6 pt-[18px] text-center", stageStyles.fadeUp)}
+      <NextPickerHighlight snapshot={snapshot} />
+      {/* The cheer is the reveal's own, once for the whole result. */}
+      <PodiumResult
+        result={{ ...result, winnerTeamId: winnerId ?? null }}
+        snapshot={snapshot}
+        sound={false}
+        testId="top5-winner"
+        podiumTestId="top5-podium"
+        outcome={winnerId ? "win" : "tie"}
+        listTitle={TOP5_COPY.resultList}
+        listLabel={TOP5_COPY.resultList}
+        total={(team) => details.top5Counts[team.id] ?? 0}
+        totalTestId={(team) => `top5-podium-count-${team.slot}`}
       >
-        <h1 className="akwaan-logo-title m-0 break-words text-[clamp(44px,4.4vw,62px)] leading-[1.35]">
-          {winnerName ? (
-            <>
-              كفو يا <bdi>{winnerName}</bdi>!
-            </>
-          ) : (
-            "تعادل!"
-          )}
-        </h1>
-        <p className="m-0 text-[21px] font-medium leading-[30px] text-brand-slate">
-          {winnerName
-            ? "التحدي لكم، ومعه نقطة في المباراة"
-            : "محد قدر على الثاني، وما فيه نقطة هالمرة"}
-        </p>
-      </header>
-
-      <div className="relative mx-auto box-border flex w-full max-w-[1340px] flex-1 gap-8 px-8">
-        <section aria-label={TOP5_COPY.resultList} className="min-w-0 flex-1 basis-0 self-center">
-          <h2 className="m-0 mb-3 text-[22px] font-bold leading-8">
-            {TOP5_COPY.resultList}
-          </h2>
-          <ol
-            data-testid="top5-result-list"
-            className="m-0 flex max-w-[380px] list-none flex-col gap-[9px] p-0"
-          >
-            {ranked.map((card, index) => (
-              <li
-                key={card.id}
-                data-testid={`top5-result-rank-${card.rank}`}
-                className={cn(
-                  "box-border flex h-[50px] items-center gap-3 rounded-[15px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white pl-3.5 pr-3",
-                  stageStyles.resultRise,
-                )}
-                style={{ animationDelay: `${180 + index * 120}ms` }}
-              >
-                <span className="h-8 w-8 flex-none rounded-[9px] bg-lobby-card-2 text-center text-[19px] font-bold leading-[31px] text-white">
-                  {card.rank}
-                </span>
-                <strong className="min-w-0 flex-1 truncate text-[19px] font-bold leading-7">
-                  <bdi>{card.label}</bdi>
-                </strong>
-                <span
-                  role="img"
-                  aria-label={`عند ${teamName(snapshot, card.ownerTeamId)}`}
-                  className="flex flex-none"
-                >
-                  <TeamDot
-                    slot={teamIdentityOf(card.ownerTeamId, snapshot.teams).slot}
-                    size={20}
-                  />
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <div className="flex flex-none items-end self-end" data-testid="top5-podium">
-          {teams.map((team, index) => {
-            const slot = teamIdentityOf(team.id, snapshot.teams).slot;
-            const won = team.id === winnerId;
-            const count = details.top5Counts[team.id] ?? 0;
-            return (
-              <div
-                key={team.id}
-                className="flex w-[236px] flex-col items-center justify-end"
-                data-testid={`top5-podium-${slot}`}
-                data-winner={won ? "true" : "false"}
-              >
-                <span
-                  className={cn(
-                    "relative -mb-2.5 block",
-                    won ? "size-[184px]" : winnerId ? "size-[136px]" : "size-[160px]",
-                  )}
-                >
-                  <TeamMascot slot={slot} className="size-full" />
-                  {won && (
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "absolute left-1/2 top-[-34px] -ml-[38px]",
-                        stageStyles.crownDrop,
-                      )}
-                    >
-                      <Crown />
-                    </span>
-                  )}
-                </span>
-                <div
-                  className={cn(
-                    "relative box-border flex w-full flex-col items-center border-[3px] border-b-0 border-[hsl(var(--brand-navy))] pt-2.5",
-                    won ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
-                    won
-                      ? "rounded-t-[22px]"
-                      : index === 0
-                        ? "rounded-tr-[22px] border-l-0"
-                        : "rounded-tl-[22px] border-r-0",
-                    stageStyles.podiumRise,
-                  )}
-                  style={{
-                    height: winnerId ? (won ? 236 : 158) : 190,
-                    animationDelay: `${index * 120}ms`,
-                  }}
-                >
-                  <strong
-                    data-testid={`top5-podium-count-${slot}`}
-                    className={cn(
-                      "font-bold",
-                      won
-                        ? "text-[104px] leading-[116px]"
-                        : "text-[76px] leading-[88px]",
-                    )}
-                  >
-                    {count}
-                  </strong>
-                  <span className="flex max-w-full items-center gap-2.5 px-2 text-[25px] font-bold leading-9">
-                    <TeamDot slot={slot} size={18} />
-                    <bdi className="truncate">{team.name}</bdi>
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <section className="flex min-w-0 flex-1 basis-0 flex-col items-end self-center">
-          <div className="flex flex-col items-center gap-3">
-            <span className="text-[21px] font-medium leading-7 text-brand-slate">
-              اللي بعده
-            </span>
-            {continueAction ? (
-              <button
-                type="button"
-                disabled={continueAction.disabled}
-                onClick={
-                  continueAction.inert ? undefined : continueAction.onClick
-                }
-                data-testid={
-                  continueAction.inert
-                    ? "challenge-result-continue-preview"
-                    : "challenge-result-continue"
-                }
-                className={cn(
-                  pill,
-                  stageStyles.lit,
-                  "transition-transform hover:-translate-y-0.5 disabled:opacity-60",
-                )}
-                style={{ "--lit-ring": "hsl(var(--brand-gold) / 0.45)" } as React.CSSProperties}
-              >
-                {nextLabel}
-                <NextArrow size={28} />
-              </button>
-            ) : (
-              <strong
-                data-testid="challenge-result-next"
-                className={cn(pill, stageStyles.lit)}
-                style={{ "--lit-ring": "hsl(var(--brand-gold) / 0.45)" } as React.CSSProperties}
-              >
-                {nextLabel}
-                <NextArrow size={28} />
+        <ol
+          data-testid="top5-result-list"
+          className="m-0 flex max-w-[440px] list-none flex-col gap-2.5 p-0"
+        >
+          {ranked.map((card, index) => (
+            <li
+              key={card.id}
+              data-testid={`top5-result-rank-${card.rank}`}
+              className={cn(
+                "box-border flex h-[54px] items-center gap-3 rounded-[16px] bg-[var(--look-cream)] pl-4 pr-2.5 text-[color:var(--look-ink)]",
+                stageStyles.resultRise,
+              )}
+              style={{ animationDelay: `${180 + index * 120}ms` }}
+            >
+              <span className="flex size-9 flex-none items-center justify-center rounded-[11px] bg-[var(--look-glow)] text-[20px] font-extrabold text-white [font-family:var(--look-number-font)]">
+                {card.rank}
+              </span>
+              <strong className="min-w-0 flex-1 truncate text-[23px] font-normal leading-8 [font-family:var(--look-title-font)]">
+                <bdi>{card.label}</bdi>
               </strong>
-            )}
-            <NextPickerHighlight snapshot={snapshot} />
-          </div>
-        </section>
-      </div>
+              {card.valueLabel && (
+                <span className="flex-none text-[16px] font-medium leading-6 text-brand-slate">
+                  <BidiText>{card.valueLabel}</BidiText>
+                </span>
+              )}
+              <span
+                role="img"
+                aria-label={`عند ${teamName(snapshot, card.ownerTeamId)}`}
+                className="flex flex-none"
+              >
+                <TeamDot
+                  slot={teamIdentityOf(card.ownerTeamId, snapshot.teams).slot}
+                  size={22}
+                />
+              </span>
+            </li>
+          ))}
+        </ol>
+      </PodiumResult>
     </div>
   );
 }

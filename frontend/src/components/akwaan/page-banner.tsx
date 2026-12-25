@@ -1,16 +1,19 @@
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
+import { LookTitle } from "@/components/look/look-title";
 import { cn } from "@/lib/utils";
 
 /**
- * The rays the public pages stand on: twelve lavender rays turning around a
- * point, the website's quiet version of a World's rays. A background only.
+ * The light the public pages stand on: one soft lavender glow around a point.
+ * A background only. The name is from the rays it used to be.
  */
 export const PAGE_RAYS = (at = "50% 100%") =>
-  `repeating-conic-gradient(from 0deg at ${at}, #F5F2FD 0deg 15deg, #EBE5FB 15deg 30deg)`;
+  `radial-gradient(75% 95% at ${at}, #E4DDF7, #F5F2FD 100%)`;
 
 /**
- * The head of a public page (مبارياتي, الأسعار): its name on a tilted purple
- * sticker over the rays, a line under it, and a navy rule where the page
- * starts. `children` stand above the name (the shop's «قريب» notice).
+ * The head of a public page (مبارياتي, الأسعار): its name underlined
+ * in gold on the charcoal page, and a line under it. `children` (the shop's
+ * notices) stand above it on the page's own light ground, not on the dark one.
  */
 export function PageBanner({
   title,
@@ -24,28 +27,31 @@ export function PageBanner({
   className?: string;
 }) {
   return (
-    <div
-      data-testid="page-banner"
-      style={{ backgroundImage: PAGE_RAYS() }}
-      className={cn(
-        "box-border flex flex-col items-center gap-[18px] overflow-x-clip border-b-[2.5px] border-[#1B173B] bg-[#F5F2FD] px-[18px] py-7 text-center sm:px-6 sm:pb-10 sm:pt-11",
-        className,
-      )}
-    >
-      {children}
-      <h1 className="m-0 -rotate-2 rounded-2xl border-[3px] border-[#1B173B] bg-[#7C62D5] px-7 pb-2 pt-[5px] font-display text-[27px] font-extrabold leading-[1.5] text-white shadow-[6px_7px_0_#1B173B] sm:px-9 sm:pb-2.5 sm:pt-1.5 sm:text-[34px]">
-        {title}
-      </h1>
-      <p className="m-0 text-balance text-[17px] leading-[1.7] text-[#4A5468] sm:text-[19px]">
-        {lead}
-      </p>
-    </div>
+    <>
+      <div className="flex flex-col items-center px-[18px] pb-4 pt-5 text-center empty:hidden sm:px-6">
+        {children}
+      </div>
+      <LookStage
+        data-testid="page-banner"
+        glow="#4a2a9e"
+        className={cn(
+          look.underHeader,
+          "box-border flex flex-col items-center gap-[18px] overflow-x-clip px-[18px] py-7 text-center sm:px-6 sm:pb-10 sm:pt-11",
+          className,
+        )}
+      >
+        <LookTitle mark={title} className="text-[34px] sm:text-[44px]" />
+        <p className="m-0 text-balance text-[17px] leading-[1.7] text-[color:var(--look-on-soft)] sm:text-[19px]">
+          {lead}
+        </p>
+      </LookStage>
+    </>
   );
 }
 
-/** The button shape of the public pages: a navy-outlined pill, hard shadow. */
+/** The button shape of the public pages: a flat pill. */
 export const PAGE_PILL =
-  "box-border inline-flex items-center justify-center whitespace-nowrap rounded-full border-[3px] border-[#1B173B] px-[26px] font-display font-extrabold leading-none text-[#1B173B] shadow-[4px_5px_0_#1B173B] transition-transform duration-150 hover:-translate-y-0.5 no-underline";
+  "box-border inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[color:var(--look-line)] px-[26px] font-normal [font-family:var(--look-title-font)] leading-none text-[#1B173B] transition-transform duration-150 hover:-translate-y-0.5 no-underline";
 
 /** The Match coin: gold, navy rim, navy spark. */
 export function MatchCoin({ size = 44 }: { size?: number }) {

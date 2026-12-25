@@ -229,7 +229,7 @@ describe("picking the next challenge from a phone", () => {
         onPick={onPick}
       />,
     );
-    expect(screen.getByText("اختاروا التحدي الجاي")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "اختاروا التحدي الجاي" })).toBeInTheDocument();
     const buttons = screen.getAllByTestId("next-pick-option");
     expect(
       buttons.map((button) => (button as HTMLButtonElement).disabled),

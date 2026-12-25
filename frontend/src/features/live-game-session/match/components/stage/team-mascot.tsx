@@ -1,22 +1,26 @@
 "use client";
 
+import { TeamCharacter, type LookPose } from "@/components/look/look-character";
 import type { TeamSlot } from "@/lib/team-identity";
-import { LobbyMonster, LobbyRobot } from "../lobby-team-characters";
 
 /**
- * A team's character on the play screens: the lobby's robot for the first team
- * and its monster for the second, the same drawings the challenge lobby uses.
+ * A team's character on the play screens, whole: the blue robot for the first
+ * team and the pink alien for the second.
  */
 export function TeamMascot({
   slot,
   className,
+  pose = "stand",
 }: {
   slot: TeamSlot;
   className?: string;
+  pose?: LookPose;
 }) {
-  return slot === "1" ? (
-    <LobbyRobot className={className} />
-  ) : (
-    <LobbyMonster className={className} />
+  return (
+    <TeamCharacter
+      slot={slot}
+      pose={pose}
+      {...(className ? { className } : {})}
+    />
   );
 }

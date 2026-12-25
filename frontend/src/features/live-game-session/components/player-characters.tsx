@@ -17,14 +17,13 @@ import type { ReactNode } from "react";
  * pins the two lists together.
  */
 const OUTLINE = "#1A1B3D";
-/** One outline weight and one shadow offset for the whole set. */
+/** One outline weight for the whole set. */
 const STROKE = 4.5;
-const SHADOW = 5;
 
 export interface PlayerCharacter {
   label: string;
   fill: string;
-  /** The silhouette, drawn twice: once as the shadow, once in its colour. */
+  /** The silhouette, in its colour. */
   body: ReactNode;
   /** Eyes and features, drawn once on top so they stay crisp when small. */
   face: ReactNode;
@@ -381,16 +380,6 @@ export function PlayerCharacterIcon({
       data-character={characterKey}
       className="flex-none"
     >
-      <g
-        transform={`translate(${SHADOW},${SHADOW})`}
-        fill={OUTLINE}
-        stroke={OUTLINE}
-        strokeWidth={STROKE}
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      >
-        {character.body}
-      </g>
       <g
         fill={character.fill}
         stroke={OUTLINE}

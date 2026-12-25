@@ -5,16 +5,19 @@ import { BidiText } from "@/components/akwaan/bidi-text";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { HUE_TRACK, hueColour } from "../closest-colour";
+import sideways from "../match/components/phone-sideways.module.css";
 import { TickIcon } from "../match/components/stage/drawn-phone";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { TeamDot } from "../match/components/stage/play-field";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import styles from "../match/components/stage/stage.module.css";
 import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
+import own from "./closest-look.module.css";
 import { CLOSEST_COPY, type ClosestForm } from "./closest-view-model";
+import { PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 
 const STEP =
-  "box-border flex size-[clamp(48px,6.9dvh,54px)] flex-none items-center justify-center rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white font-play text-[30px] font-bold leading-none text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))] active:translate-x-px active:translate-y-px active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:opacity-50";
+  "box-border flex size-[clamp(48px,6.9dvh,54px)] flex-none items-center justify-center rounded-full bg-[var(--look-lavender-soft)] text-[30px] font-extrabold leading-none text-[color:var(--look-ink)] transition-transform [font-family:var(--look-number-font)] active:scale-95 disabled:opacity-50 motion-reduce:transition-none";
 
 /** Keys that adjust a range input; any of them counts as choosing. */
 const SLIDER_KEYS = new Set([
@@ -40,6 +43,7 @@ export function ClosestPhonePointer({
   prompt,
   chosen,
   display,
+  picture,
   unit,
   hint,
   slider,
@@ -59,6 +63,8 @@ export function ClosestPhonePointer({
   chosen: boolean;
   /** The number as written, or the hue for a colour. */
   display: string;
+  /** The asked picture taking the colour; the circle stands in without it. */
+  picture?: ReactNode;
   unit?: string;
   /** «حرّك المؤشر ولوّنها», «حطوا المؤشر في مكانه بين … و…». */
   hint?: string;
@@ -97,61 +103,79 @@ export function ClosestPhonePointer({
         data-testid="closest-phone-pointer"
         data-form={form}
         data-watch-only={readOnly ? "true" : "false"}
-        className="box-border flex min-h-0 flex-1 flex-col items-center overflow-hidden px-[18px] pb-[clamp(12px,2.8dvh,22px)] text-center"
-      >
-        {timer && (
-          <RingTimer
-            seconds={timer.seconds}
-            fraction={timer.fraction}
-            size="phone"
-            className="mt-1 flex-none scale-[0.92]"
-            {...(urgentFrom !== undefined ? { urgentFrom } : {})}
-          />
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col items-center overflow-hidden px-[18px] pb-[clamp(12px,2.8dvh,22px)] text-center",
+          sideways.page,
         )}
-        <h1 className="m-0 mt-[clamp(6px,1.6dvh,12px)] flex-none font-question text-[24px] font-bold leading-[36px] [overflow-wrap:anywhere] [text-wrap:balance]">
-          <BidiText>{prompt}</BidiText>
-        </h1>
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2">
-          {form === "number" && (
-            <p
-              className="m-0 flex items-baseline justify-center gap-2"
-              aria-live="polite"
-            >
-              <strong
-                data-testid="closest-value"
-                className="akwaan-numeral text-[clamp(64px,14dvh,116px)] font-bold leading-none"
+      >
+        <div
+          className={cn(
+            "flex min-h-0 w-full flex-1 flex-col items-center",
+            own.read,
+          )}
+        >
+          <div className={cn("flex flex-none flex-col items-center", own.head)}>
+            {timer && (
+              <RingTimer
+                seconds={timer.seconds}
+                fraction={timer.fraction}
+                size="phone"
+                className="mt-1 flex-none scale-[0.92]"
+                {...(urgentFrom !== undefined ? { urgentFrom } : {})}
+              />
+            )}
+            <h1 className="m-0 mt-[clamp(6px,1.6dvh,12px)] flex-none font-question text-[24px] font-bold leading-[36px] [overflow-wrap:anywhere] [text-wrap:balance]">
+              <BidiText>{prompt}</BidiText>
+            </h1>
+          </div>
+          <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2">
+            {form === "number" && (
+              <p
+                className="m-0 flex items-baseline justify-center gap-2"
+                aria-live="polite"
               >
-                {chosen ? display : "؟"}
-              </strong>
-              {chosen && unit && (
-                <span className="font-play text-[22px] font-medium text-brand-slate">
-                  {unit}
-                </span>
-              )}
-            </p>
-          )}
-          {form === "hue" && (
-            <span
-              data-testid="closest-colour-swatch"
-              className={cn(
-                "box-border flex size-[clamp(88px,17dvh,140px)] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] font-play text-[48px] font-bold",
-                !chosen && "border-dashed bg-white",
-              )}
-              style={chosen ? { background: hueColour(value) } : undefined}
-            >
-              {chosen ? null : "؟"}
-            </span>
-          )}
-          {hint && (
-            <p
-              data-testid="closest-hint"
-              className="m-0 font-play text-[19px] font-medium leading-[30px] text-brand-slate [text-wrap:balance]"
-            >
-              <BidiText>{hint}</BidiText>
-            </p>
-          )}
+                <strong
+                  data-testid="closest-value"
+                  className="akwaan-numeral text-[clamp(64px,14dvh,116px)] font-extrabold leading-none [font-family:var(--look-number-font)]"
+                >
+                  {chosen ? display : "؟"}
+                </strong>
+                {chosen && unit && (
+                  <span className="font-play text-[22px] font-medium text-[color:var(--look-on-soft)]">
+                    {unit}
+                  </span>
+                )}
+              </p>
+            )}
+            {form === "hue" && picture && (
+              <div className="flex min-h-0 w-full flex-1 items-center justify-center pt-2">
+                {picture}
+              </div>
+            )}
+            {form === "hue" && !picture && (
+              <span
+                data-testid="closest-colour-swatch"
+                className={cn(
+                  "box-border flex size-[clamp(88px,17dvh,140px)] items-center justify-center rounded-full border-4 border-white font-play text-[48px] font-bold",
+                  !chosen &&
+                    "border-dashed border-[color:var(--look-lavender)] bg-white",
+                )}
+                style={chosen ? { background: hueColour(value) } : undefined}
+              >
+                {chosen ? null : "؟"}
+              </span>
+            )}
+            {hint && (
+              <p
+                data-testid="closest-hint"
+                className="m-0 flex-none font-play text-[19px] font-medium leading-[30px] text-[color:var(--look-on-soft)] [text-wrap:balance]"
+              >
+                <BidiText>{hint}</BidiText>
+              </p>
+            )}
+          </div>
         </div>
-        <div className="w-full flex-none">
+        <div className={cn("w-full flex-none", sideways.press)}>
           <PointerSlider
             slider={slider}
             readOnly={readOnly}
@@ -167,13 +191,16 @@ export function ClosestPhonePointer({
                 ...(form === "hue" && chosen
                   ? { "--pointer-knob": hueColour(value) }
                   : {}),
+                ...(form !== "hue" && chosen
+                  ? { "--pointer-knob": "var(--look-purple)" }
+                  : {}),
                 ...(!chosen ? { "--pointer-knob": "white" } : {}),
               } as CSSProperties
             }
             {...(ends ? { ends } : {})}
           />
           {readOnly ? (
-            <p className="m-0 mt-[clamp(10px,2.3dvh,18px)] flex min-h-[clamp(48px,9.2dvh,72px)] items-center justify-center font-play text-[19px] font-medium text-brand-slate">
+            <p className="m-0 mt-[clamp(10px,2.3dvh,18px)] flex min-h-[clamp(48px,9.2dvh,72px)] items-center justify-center font-play text-[19px] font-medium text-[color:var(--look-on-soft)]">
               <bdi>{readOnlyLine}</bdi>
             </p>
           ) : (
@@ -278,7 +305,7 @@ export function PointerSlider({
         <div
           dir="ltr"
           className={cn(
-            "flex justify-between px-[clamp(48px,6.9dvh,54px)] font-play font-bold text-brand-slate",
+            "flex justify-between px-[clamp(48px,6.9dvh,54px)] font-play font-bold text-[color:var(--look-on-soft)]",
             endsClassName,
           )}
         >
@@ -302,13 +329,13 @@ export function ClosestPhoneLocked({
   otherTeam?: { name: string; slot: TeamSlot; verb: string };
 }) {
   return (
-    <PhoneFrameBody tone="lavender">
+    <PhoneFrameBody>
       <main
         data-testid="closest-phone-locked"
         className="box-border flex flex-1 flex-col items-center justify-between px-[18px] pb-[clamp(16px,3.6dvh,30px)] pt-5 text-center"
       >
-        <div className="box-border flex w-full items-center justify-center gap-3 rounded-[20px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-[18px] py-3.5">
-          <span className="flex size-[38px] flex-none items-center justify-center rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-brand-mint">
+        <div className="box-border flex w-full items-center justify-center gap-3 rounded-[20px] bg-white px-[18px] py-3.5">
+          <span className="flex size-[38px] flex-none items-center justify-center rounded-full bg-[var(--look-right)] text-white">
             <TickIcon size={24} />
           </span>
           <strong
@@ -318,11 +345,21 @@ export function ClosestPhoneLocked({
             {pick}
           </strong>
         </div>
-        <h1 className="m-0 font-play text-[clamp(26px,5dvh,34px)] font-bold leading-[1.4]">
+        <h1
+          className={cn(
+            PHONE_TITLE,
+            "text-[clamp(28px,5dvh,36px)] leading-[1.4]",
+          )}
+        >
           عيونكم على الشاشة
         </h1>
         {otherTeam ? (
-          <span className="flex items-center gap-[9px] font-play text-[18px] font-medium leading-7 text-brand-slate">
+          <span
+            className={cn(
+              "flex items-center gap-[9px] font-play text-[18px] font-medium leading-7",
+              PHONE_SOFT,
+            )}
+          >
             <TeamDot slot={otherTeam.slot} size={14} />
             <span>
               <bdi>{otherTeam.name}</bdi> {otherTeam.verb}

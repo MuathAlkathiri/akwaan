@@ -22,3 +22,29 @@
     animation: none;
   }
 }
+
+/* The guessing phone held sideways: the clues, the search and the button on
+   the right, and the whole list beside them. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .guess {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    column-gap: 18px;
+    padding-bottom: 12px;
+  }
+  .guess > * {
+    grid-column: 1;
+  }
+  .guess > :first-child {
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .guess > ul {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+  .guess > .send {
+    grid-row: 3;
+  }
+}

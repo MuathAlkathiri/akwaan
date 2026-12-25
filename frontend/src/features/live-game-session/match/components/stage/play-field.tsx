@@ -3,6 +3,7 @@
 import { useContext, type CSSProperties, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { WorldRays } from "@/components/akwaan/world-rays";
+import type { LookPose } from "@/components/look/look-character";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { NextArrow } from "./drawn-phone";
@@ -11,6 +12,7 @@ import {
   useHasDeciderSlot,
   type Decider,
 } from "./decider-highlight";
+import { TitleText } from "../key-word-title";
 import { personPhrase, type PersonPhraseKind } from "../../person-phrases";
 import { PlayerAvatar } from "./player-badge";
 import { ChallengeAbortSlotContext } from "./stage-context";
@@ -65,12 +67,12 @@ export function PlayTopRow({
         {scope && (
           <span
             data-testid="play-scope"
-            className="max-w-full truncate rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-lobby-card-1 px-[18px] font-play text-[18px] font-bold leading-9 text-white shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+            className="max-w-full truncate rounded-full bg-[var(--look-purple)] px-[18px] text-[20px] font-normal leading-9 text-white [font-family:var(--look-title-font)]"
           >
             <BidiText>{scope}</BidiText>
           </span>
         )}
-        <span className="flex items-center gap-3 whitespace-nowrap font-play text-[18px] font-medium leading-[26px] text-brand-slate">
+        <span className="flex items-center gap-3 whitespace-nowrap font-play text-[18px] font-medium leading-[26px] text-[color:var(--look-on-soft)]">
           {challengeName}
           {progress && (
             <span
@@ -83,10 +85,10 @@ export function PlayTopRow({
                 <i
                   key={index}
                   className={cn(
-                    "block h-2 w-[30px] rounded-[9px] border-2 border-[hsl(var(--brand-navy))]",
+                    "block h-2 w-[30px] rounded-[9px]",
                     index < progress.current
-                      ? "bg-[hsl(var(--brand-gold))]"
-                      : "bg-white",
+                      ? "bg-[var(--look-gold-deep)]"
+                      : "bg-[color-mix(in_srgb,var(--look-on)_18%,transparent)]",
                   )}
                 />
               ))}
@@ -98,8 +100,8 @@ export function PlayTopRow({
         <h1
           data-testid="play-title"
           className={cn(
-            "m-0 text-center font-bold text-[hsl(var(--brand-navy))] [overflow-wrap:anywhere] [text-wrap:balance]",
-            question ? "font-question" : "font-play",
+            "m-0 text-center text-[color:var(--look-on)] [overflow-wrap:anywhere] [text-wrap:balance]",
+            question ? "font-question font-bold" : "font-normal [font-family:var(--look-title-font)]",
             titleSize === "xl"
               ? "text-[50px] leading-[71px]"
               : titleSize === "lg"
@@ -109,12 +111,12 @@ export function PlayTopRow({
                   : "text-[32px] leading-[46px]",
           )}
         >
-          {typeof title === "string" ? <BidiText>{title}</BidiText> : title}
+          {typeof title === "string" ? <TitleText>{title}</TitleText> : title}
         </h1>
         {subtitle && (
           <span
             data-testid="play-subtitle"
-            className="mt-0.5 block font-play text-[22px] font-medium leading-[34px] text-brand-slate"
+            className="mt-0.5 block font-play text-[22px] font-medium leading-[34px] text-[color:var(--look-on-soft)]"
           >
             {subtitle}
           </span>
@@ -156,8 +158,7 @@ export interface FieldTeam {
 }
 
 /**
- * The field a play screen stands on: the World's rays from the top row's
- * line to the foot of the screen, each team's name and character at its own
+ * The field a play screen stands on: the World's light from the top row to the foot of the screen, each team's name and character at its own
  * edge with its drawn phone rising out of the foot beside it, and the moment
  * itself in the middle. The first team is on the right, the second on the
  * left. Built for every challenge played on phones.
@@ -195,7 +196,7 @@ export function PlayField({
         data-testid="play-field"
         data-layout="columns"
         className={cn(
-          "relative isolate min-h-0 flex-1 overflow-hidden border-t-[2.5px] border-[hsl(var(--brand-navy))]",
+          "relative isolate min-h-0 flex-1 overflow-hidden",
           className,
         )}
       >
@@ -216,7 +217,7 @@ export function PlayField({
       aria-label={label}
       data-testid="play-field"
       className={cn(
-        "relative isolate min-h-0 flex-1 overflow-hidden border-t-[2.5px] border-[hsl(var(--brand-navy))]",
+        "relative isolate min-h-0 flex-1 overflow-hidden",
         className,
       )}
     >
@@ -274,14 +275,14 @@ function FieldColumn({ team, width }: { team: FieldTeam; width?: number }) {
     >
       <strong
         className={cn(
-          "flex max-w-full items-center justify-center gap-[9px] text-center font-play font-bold text-[hsl(var(--brand-navy))]",
+          "flex max-w-full items-center justify-center gap-[9px] text-center font-normal text-[color:var(--look-on)] [font-family:var(--look-title-font)]",
           long ? "text-[19px] leading-[25px]" : "text-[25px] leading-[35px]",
         )}
       >
         {team.badge ?? <TeamDot slot={team.slot} size={17} />}
         <bdi className="line-clamp-2 min-w-0 break-words">{team.name}</bdi>
       </strong>
-      <span className="mb-3.5 mt-0.5 flex max-w-full items-center justify-center text-center font-play text-[19px] font-medium leading-[28px] text-brand-slate">
+      <span className="mb-3.5 mt-0.5 flex max-w-full items-center justify-center text-center font-play text-[19px] font-medium leading-[28px] text-[color:var(--look-on-soft)]">
         {team.status}
       </span>
       <div
@@ -306,28 +307,53 @@ function FieldPlate({ team }: { team: FieldTeam }) {
     >
       <strong
         className={cn(
-          "flex max-w-full items-center justify-center gap-[9px] text-center font-play font-bold text-[hsl(var(--brand-navy))]",
+          "flex max-w-full items-center justify-center gap-[9px] text-center font-normal text-[color:var(--look-on)] [font-family:var(--look-title-font)]",
           long ? "text-[19px] leading-[25px]" : "text-[24px] leading-[34px]",
         )}
       >
         <TeamDot slot={team.slot} size={16} />
         <bdi className="line-clamp-2 min-w-0 break-words">{team.name}</bdi>
       </strong>
-      <span className="mb-2 mt-0.5 flex max-w-[190px] items-center justify-center text-center font-play text-[18px] font-medium leading-[27px] text-brand-slate">
+      <span className="mb-2 mt-0.5 flex max-w-[190px] items-center justify-center text-center font-play text-[18px] font-medium leading-[27px] text-[color:var(--look-on-soft)]">
         {team.status}
       </span>
       {team.mascot !== undefined ? (
         team.mascot
       ) : (
-        <span className="-mb-2 block size-[116px]">
-          <TeamMascot slot={team.slot} className="size-full" />
-        </span>
+        <FieldMascot slot={team.slot} />
       )}
     </div>
   );
 }
 
-/** A team's dot: its colour, in a navy ring. */
+/**
+ * A team's character under its name, standing on the foot of the screen. A
+ * screen that draws it in another pose hands this as the team's `mascot`.
+ */
+export function FieldMascot({
+  slot,
+  pose,
+  className,
+}: {
+  slot: TeamSlot;
+  pose?: LookPose;
+  className?: string;
+}) {
+  return (
+    <span
+      data-testid="field-mascot"
+      className={cn("mb-1 block size-[116px]", className)}
+    >
+      <TeamMascot
+        slot={slot}
+        {...(pose ? { pose } : {})}
+        className="size-full"
+      />
+    </span>
+  );
+}
+
+/** A team's dot: its colour, in a faint ring. */
 export function TeamDot({
   slot,
   size = 14,
@@ -340,7 +366,7 @@ export function TeamDot({
       aria-hidden
       style={{ width: size, height: size }}
       className={cn(
-        "box-border flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
+        "box-border flex-none rounded-full border-2 border-white/70",
         slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
       )}
     />
@@ -363,7 +389,7 @@ export function FieldTurnStatus({
   slot: TeamSlot;
 }) {
   return (
-    <span className="flex min-w-0 items-center justify-center gap-1.5 text-[17px] text-[hsl(var(--brand-navy))]">
+    <span className="flex min-w-0 items-center justify-center gap-1.5 text-[17px] text-[color:var(--look-on)]">
       <PlayerAvatar avatarKey={avatarKey} slot={slot} size={36} />
       <bdi className="line-clamp-2 min-w-0">{personPhrase(kind, name)}</bdi>
       <DeciderHighlight
@@ -396,7 +422,7 @@ export function NavigatorCta({
 }) {
   const said = useHasDeciderSlot();
   const pill =
-    "box-border flex h-[62px] items-center gap-3 whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-play text-[26px] font-bold text-[hsl(var(--brand-navy))]";
+    "box-border flex h-[62px] items-center gap-3 whitespace-nowrap rounded-full bg-[var(--look-gold)] px-6 text-[26px] font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)]";
   const ring = {
     "--lit-ring": "hsl(var(--brand-gold) / 0.45)",
   } as CSSProperties;
@@ -435,7 +461,7 @@ export function NavigatorCta({
       {person && !said && (
         <span
           data-testid="navigator-line"
-          className="flex max-w-[260px] items-center gap-1.5 font-play text-[18px] font-medium leading-[26px] text-[hsl(var(--brand-navy))]"
+          className="flex max-w-[260px] items-center gap-1.5 font-play text-[18px] font-medium leading-[26px] text-[color:var(--look-on)]"
         >
           <PlayerAvatar
             avatarKey={person.avatarKey}

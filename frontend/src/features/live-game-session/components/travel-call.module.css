@@ -1,0 +1,96 @@
+/* «رسالة من المسافر»: what the map is painted with, and its phones sideways.
+   Only paint: every line drawn on the map comes from the released files. */
+.map {
+  /* The released paint, which the review inbox keeps. */
+  --map-sea: #cdebf0;
+  --map-far: #e3dff0;
+  --map-far-edge: #b9b2d9;
+  --map-land: #fefdfb;
+  --map-coast: #1d173b;
+  --map-border: #8c86b0;
+  --map-lit: hsl(var(--brand-gold));
+  --map-disc: white;
+  --map-star: hsl(var(--brand-gold));
+  --map-said: hsl(var(--brand-navy));
+  --map-corner: 17px;
+}
+/* The game's: a dark sea under cream land. */
+.map[data-paint="night"] {
+  --map-sea: #15303d;
+  --map-far: #33474f;
+  --map-far-edge: #4d646e;
+  --map-land: #f1ead9;
+  --map-coast: var(--map-land);
+  --map-border: #8f8778;
+  --map-lit: #f0b73c;
+  --map-disc: var(--look-gold);
+  --map-star: var(--look-ink);
+  --map-said: white;
+  --map-corner: 20px;
+}
+/* Once the place is out, the land steps back so the answer stands out. */
+.map[data-paint="night"][data-lit="true"] {
+  --map-land: #cfc9bb;
+}
+.sea {
+  background: var(--map-sea);
+}
+.surface {
+  border-radius: var(--map-corner);
+}
+.said {
+  color: var(--map-said);
+}
+
+/* The finger's map keeps its size on a short phone. */
+.finger {
+  height: min(calc((100vw - 36px) * 1.107), 57dvh);
+}
+/* The traveller's words, under the photo on an upright phone. */
+.rest {
+  display: contents;
+}
+
+/* Sideways: the map or the photo on the left, the words and buttons beside. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .play,
+  .reveal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    column-gap: 18px;
+  }
+  .play > *,
+  .reveal > * {
+    grid-column: 1;
+  }
+  .play > .picture,
+  .reveal > .picture {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+  }
+  .play > .foot {
+    grid-row: 3;
+  }
+  .traveller {
+    flex-direction: row-reverse;
+    gap: 18px;
+  }
+  .traveller > .photo {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .rest {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex: 1.15 1 0;
+    flex-direction: column;
+    gap: 6px;
+  }
+}

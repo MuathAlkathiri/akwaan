@@ -1,8 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import look from "@/components/look/look.module.css";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
+import { UnderlinedWord } from "../match/components/key-word-title";
+import { UnderlinedTitle } from "../match/components/underlined-title";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import {
   useMobileParticipantId,
@@ -79,6 +89,7 @@ import {
   type LatChosen,
 } from "./la-tahriqha-phone-screen";
 import { personPhrase } from "../match/person-phrases";
+import { StandingPhone } from "./travel-call-tv-screen";
 
 /** The longest the suggestion list grows; the screen shows what fits. */
 const SUGGESTION_LIMIT = 6;
@@ -628,7 +639,7 @@ export function LaTahriqhaGameplayPanel({
     return (
       <div
         data-testid="la-tahriqha-phone-keyboard"
-        className="fixed inset-x-0 z-50 flex flex-col bg-white"
+        className="fixed inset-x-0 z-50 flex flex-col bg-[var(--look-cream)]"
         style={{ top: viewport.offsetTop, height: viewport.height }}
       >
         {screen}
@@ -651,12 +662,21 @@ export function LaTahriqhaGameplayPanel({
       Parameters<typeof DrawnPhone>[0],
       "state" | "figure" | "chipTone"
     >,
+    pose: "stand" | "cheer" | "sad" = "stand",
   ): FieldTeam => ({
     id: teamId,
     name: teamName(teamId),
     slot: slotOf(teamId),
     status,
-    phone: <DrawnPhone slot={slotOf(teamId)} tilt={tilt(index)} {...phoneProps} />,
+    phone: (
+      <StandingPhone slot={slotOf(teamId)} pose={pose}>
+        <DrawnPhone
+          slot={slotOf(teamId)}
+          tilt={tilt(index)}
+          {...phoneProps}
+        />
+      </StandingPhone>
+    ),
   });
 
   if (view.phase === "revealed" && view.reveal) {
@@ -671,6 +691,7 @@ export function LaTahriqhaGameplayPanel({
           index,
           <bdi>{`${view.inputMode === "typed" ? "كتبوا" : "اختاروا"} «${firstWrong(team)}»`}</bdi>,
           { state: "burnt" },
+          "sad",
         );
       }
       if (team.understaffed) {
@@ -687,11 +708,17 @@ export function LaTahriqhaGameplayPanel({
           { state: "points", figure: "0", chipTone: "white" },
         );
       }
-      return fieldTeam(teamId, index, `${team.correctIds.length} صح`, {
-        state: "points",
-        figure: `+${team.points}`,
-        chipTone: team.perfect ? "gold" : "mint",
-      });
+      return fieldTeam(
+        teamId,
+        index,
+        `${team.correctIds.length} صح`,
+        {
+          state: "points",
+          figure: `+${team.points}`,
+          chipTone: team.perfect ? "gold" : "mint",
+        },
+        "cheer",
+      );
     }) as [FieldTeam, FieldTeam];
     const perfect = stageTeamIds.find((id) => teamResult(id)?.perfect);
     const burned = stageTeamIds.filter((id) => teamResult(id)?.burned);
@@ -700,13 +727,20 @@ export function LaTahriqhaGameplayPanel({
         .map((id) => `«${firstWrong(teamResult(id)!)}»`)
         .join(" و") + " مو من الخمسة";
     const [first, second] = stageTeamIds.map((id) => teamResult(id));
-    const title = perfect
-      ? `${teamName(perfect)} جابوا الطبق كامل!`
+    // What stands before the gold line, and what stands over it: a team's
+    // name is never split.
+    const [said, mark] = perfect
+      ? [<bdi key="team">{teamName(perfect)}</bdi>, "الطبق كامل!"]
       : burned.length === 2
-        ? "انحرق الطبقين!"
+        ? ["انحرق", "الطبقين!"]
         : burned.length === 1
-          ? `انحرق طبق ${teamName(burned[0])}!`
-          : dish.dishName;
+          ? [
+              "انحرق طبق",
+              <Fragment key="team">
+                <bdi>{teamName(burned[0])}</bdi>!
+              </Fragment>,
+            ]
+          : [undefined, <BidiText key="dish">{dish.dishName}</BidiText>];
     const subtitle = perfect
       ? "5 من 5، و7 نقاط"
       : burned.length
@@ -722,7 +756,13 @@ export function LaTahriqhaGameplayPanel({
               : "la-tahriqha-tv-reveal"
         }
         {...(scope ? { scope } : {})}
-        title={<BidiText>{title}</BidiText>}
+        title={
+          <span className={look.call}>
+            {said}
+            {perfect ? " جابوا " : said ? " " : null}
+            <UnderlinedWord>{mark}</UnderlinedWord>
+          </span>
+        }
         titleSize="lg"
         subtitle={<BidiText>{subtitle}</BidiText>}
         end={
@@ -800,14 +840,13 @@ export function LaTahriqhaGameplayPanel({
     <LaTahriqhaTvScreen
       testId={typed ? "la-tahriqha-tv-pick" : "la-tahriqha-tv-cards"}
       {...(scope ? { scope } : {})}
-      question
       title={
         <span data-testid="la-tahriqha-dish-name">
-          <BidiText>{dish.dishName}</BidiText>
+          <UnderlinedTitle text={dish.dishName} />
         </span>
       }
       subtitle={
-        <span className="font-question">
+        <span className="block pt-2 font-question">
           {typed ? laTahriqhaQuestion(slotCount) : LA_TAHRIQHA_QUESTION}
         </span>
       }

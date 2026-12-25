@@ -18,6 +18,7 @@ import {
   ChallengeResultActionContext,
   type ChallengeResultContinueAction,
 } from "./challenge-result-action";
+import { ChallengeWorldNameContext } from "./stage/stage-context";
 import { RyoResultRecap } from "./ryo-result-recap";
 import { ClosestResultRecap } from "./closest-result-recap";
 import { Top5ResultReveal } from "./top5-result-reveal";
@@ -49,16 +50,7 @@ import type { MatchActor, MatchChallengeResult } from "../types";
  */
 /** Results with a canvas of their own, drawn at this width. */
 const DRAWN_AT_READING_WIDTH: ReadonlySet<string> = new Set([
-  "read-your-opponent",
-  "marhala",
-  "combo",
-  "laqatha",
-  "qassa-athar",
   "odd-piece",
-  "first-note",
-  "moving-xo",
-  "la-tahriqha",
-  "travel-call",
 ]);
 
 export function UnifiedChallengeResultStage({
@@ -173,7 +165,9 @@ export function UnifiedChallengeResultStage({
           <ChallengeRayColorContext.Provider
             value={worldRayColor(resultWorld?.slug)}
           >
-            <ChallengeResultBody result={result} previewOnly={previewOnly} />
+            <ChallengeWorldNameContext.Provider value={resultWorld?.name}>
+              <ChallengeResultBody result={result} previewOnly={previewOnly} />
+            </ChallengeWorldNameContext.Provider>
           </ChallengeRayColorContext.Provider>
         </div>
       </ChallengeResultActionContext.Provider>
@@ -185,7 +179,7 @@ export function UnifiedChallengeResultStage({
       )}
 
       {waitingOnHost && (
-        <p className="text-center text-small font-bold text-muted-foreground">
+        <p className="text-center text-small font-bold text-[color:var(--look-on-soft)]">
           بانتظار المضيف للمتابعة…
         </p>
       )}

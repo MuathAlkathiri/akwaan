@@ -1,32 +1,25 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The shapes the whole identity is made of.
+ * The shapes the public pages and the game share: cards, tags and pills.
  *
- * Akwaan's look is one idea repeated: a navy outline with a hard, unblurred
- * shadow offset down and to the left, as if a sticker were lying on the page.
- * Every card, tag, pill and button on every screen is that idea at a different
- * size.
+ * The new look is flat: a hairline and a soft shadow that lifts a card off a
+ * light page, and no thick outline or hard offset shadow anywhere.
  *
- * They live here rather than in the home page because the next five screens
- * are the same shapes. A second implementation of "the sticker look" is how a
- * border lands at 2px on one page and 3px on another, and nobody can say which
- * is right.
- *
- * The shadow is deliberately not a Tailwind `shadow-*`: those blur, and the
- * blur is exactly what this identity does not have.
+ * They live here rather than in the home page because every screen uses the
+ * same shapes, and a second copy is how two pages end up with two borders.
  */
 
-/** The outline and hard shadow, at the three sizes the design uses. */
+/** The edge of a card, at the three sizes the pages use. */
 export const STICKER = {
   /** Cards and section tags. */
-  base: "border-[3px] border-[hsl(var(--brand-navy))] shadow-[6px_7px_0_hsl(var(--brand-navy))]",
+  base: "border border-[color:var(--look-line)] shadow-[0_4px_18px_rgb(27_23_59/0.12)]",
   /** How-to-play cards, which sit slightly prouder of the page. */
   raised:
-    "border-[3px] border-[hsl(var(--brand-navy))] shadow-[8px_9px_0_hsl(var(--brand-navy))]",
-  /** Small stickers: the question count, the join button, vote buttons. */
+    "border border-[color:var(--look-line)] shadow-[0_8px_26px_rgb(27_23_59/0.16)]",
+  /** Small ones: the question count, the join button, vote buttons. */
   small:
-    "border-[3px] border-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]",
+    "border border-[color:var(--look-line)] shadow-[0_2px_8px_rgb(27_23_59/0.12)]",
 } as const;
 
 /**
@@ -49,7 +42,7 @@ export function SectionTag({
   className?: string;
 }) {
   const tones = {
-    purple: "bg-[hsl(var(--brand-purple))] text-white",
+    purple: "bg-[var(--look-purple)] text-white",
     gold: "bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))]",
     white: "bg-white text-[hsl(var(--brand-navy))]",
   };
@@ -59,7 +52,7 @@ export function SectionTag({
       style={{ transform: `rotate(${tilt}deg)` }}
       className={cn(
         "inline-flex min-h-16 items-center rounded-[14px] px-7",
-        "font-display text-h2 font-extrabold",
+        "text-h2 font-normal [font-family:var(--look-title-font)]",
         STICKER.base,
         tones[tone],
         className,
@@ -88,11 +81,10 @@ export function GoldPill({
       {...props}
       className={cn(
         "inline-flex min-h-[3.5rem] items-center justify-center rounded-full px-10",
-        "font-display text-h3 font-extrabold sm:min-h-[4.25rem]",
-        "bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))]",
-        STICKER.base,
+        "text-h3 font-normal [font-family:var(--look-title-font)] sm:min-h-[4.25rem]",
+        "border-0 bg-[var(--look-gold)] text-[color:var(--look-ink)]",
         "transition-transform duration-150 hover:-translate-y-0.5",
-        // A disabled primary keeps the outline and loses the gold: the shape
+        // A disabled primary keeps its shape and loses the gold: it
         // still reads as the main action, so the player looks for what unlocks
         // it rather than for a different button.
         "disabled:translate-y-0 disabled:bg-[#E9E6F2] disabled:text-brand-plum disabled:shadow-none",

@@ -166,7 +166,7 @@ describe("Bomb Multimodal Presentation", () => {
     });
 
     const room = render(<BombGameplayPanel runtime={runtime} />);
-    expect(screen.getByText("بيلينغهام... وش اسمه الأول؟")).toBeDefined();
+    expect(screen.getByTestId("play-title")).toHaveTextContent("بيلينغهام... وش اسمه الأول؟");
     expect(screen.queryByText(/The image for this Bomb item is unavailable/i)).toBeNull();
     expect(screen.queryByRole("textbox")).toBeNull();
     room.unmount();
@@ -197,7 +197,7 @@ describe("Bomb Multimodal Presentation", () => {
 
     render(<BombGameplayPanel runtime={runtime} />);
 
-    expect(screen.getByText("ما هذا الشعار؟")).toBeDefined();
+    expect(screen.getByTestId("play-title")).toHaveTextContent("ما هذا الشعار؟");
     const img = screen.getByRole("img", { name: "شعار النادي" });
     expect(img).toBeDefined();
     expect(img.getAttribute("src")).toContain("crest.webp");
@@ -220,7 +220,7 @@ describe("Bomb Multimodal Presentation", () => {
 
     render(<BombGameplayPanel runtime={runtime} />);
 
-    expect(screen.getByText("من صاحب هذه الأغنية؟")).toBeDefined();
+    expect(screen.getByTestId("play-title")).toHaveTextContent("من صاحب هذه الأغنية؟");
     expect(screen.getByRole("button", { name: /^تشغيل الصوت$/i })).toBeDefined();
     expect(screen.getByRole("button", { name: /^إعادة تشغيل الصوت$/i })).toBeDefined();
   });

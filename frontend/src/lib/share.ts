@@ -52,8 +52,14 @@ export async function shareOrCopy(input: {
  * The one source for both, whoever sends it — the host's screen or a player's
  * phone. Always the join link, never the room's own address: whoever opens it
  * sits down as a player. Client only, since the link carries this origin.
+ *
+ * With a `teamId` it is that team's own link: whoever opens it is not asked
+ * for a team (`teamInLink` reads it back).
  */
-export function buildJoinInvite(joinCode: string): {
+export function buildJoinInvite(
+  joinCode: string,
+  teamId?: string,
+): {
   title: string;
   text: string;
   url: string;
@@ -61,8 +67,33 @@ export function buildJoinInvite(joinCode: string): {
   return {
     title: "انضم لمباراتنا في أكوان",
     text: `يلا ادخلوا غرفة أكوان — المنافسة بتبدأ الحين! (كود الغرفة: ${joinCode})`,
-    url: `${window.location.origin}/join/live-session/${joinCode}`,
+    url: `${window.location.origin}/join/live-session/${joinCode}${
+      teamId ? `?${TEAM_PARAM}=${encodeURIComponent(teamMark(teamId))}` : ""
+    }`,
   };
+}
+
+/** Where a join link carries its team. */
+export const TEAM_PARAM = "t";
+const TEAM_MARK_LENGTH = 6;
+
+/**
+ * The start of the team's id: a rename leaves it alone, and it is short enough
+ * that the QR keeps the large squares a sofa needs.
+ */
+const teamMark = (teamId: string) => teamId.slice(0, TEAM_MARK_LENGTH);
+
+/**
+ * The team a join link names. Nothing when it names none, one this room does
+ * not have, or cannot tell two apart: the player is then asked.
+ */
+export function teamInLink<T extends { id: string }>(
+  mark: string | null | undefined,
+  teams: readonly T[],
+): T | undefined {
+  if (!mark) return undefined;
+  const named = teams.filter((team) => teamMark(team.id) === mark);
+  return named.length === 1 ? named[0] : undefined;
 }
 
 /** Builds a direct WhatsApp share URL that works on both mobile and desktop. */

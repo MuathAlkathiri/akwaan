@@ -4,6 +4,7 @@ import { Crown, X } from "lucide-react";
 import { useContext, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
+import look from "@/components/look/look.module.css";
 import { cn } from "@/lib/utils";
 import type { LiveSessionSnapshot } from "../../model";
 import { LiveSessionContext } from "../../hooks/live-session-context";
@@ -124,7 +125,7 @@ export function PreflightTeamPanel({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[hsl(var(--brand-navy)/0.35)]"
+      className="fixed inset-0 z-50 flex justify-end bg-black/55"
       onClick={onClose}
     >
       <aside
@@ -133,19 +134,19 @@ export function PreflightTeamPanel({
         aria-label={`لاعبو ${team.teamName}`}
         data-testid="preflight-team-panel"
         dir="rtl"
-        className="flex h-full w-full max-w-sm flex-col gap-4 border-s-[3px] border-brand-navy bg-brand-paper p-5 text-brand-navy shadow-2xl"
+        className="flex h-full w-full max-w-sm flex-col gap-4 bg-[var(--look-surface)] p-5 font-play text-white shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b-2 border-brand-navy/15 pb-3">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-3 border-b border-[color:var(--look-edge)] pb-3">
+          <div className="flex min-w-0 items-center gap-2">
             <i
               aria-hidden
-              className={`size-3.5 rounded-full border border-brand-navy ${teamIdentity(TEAM_SLOT_ORDER[teamIndex % TEAM_SLOT_ORDER.length]).dot}`}
+              className={`size-3.5 flex-none rounded-full ${teamIdentity(TEAM_SLOT_ORDER[teamIndex % TEAM_SLOT_ORDER.length]).dot}`}
             />
-            <h2 className="font-display text-h3 font-extrabold">
+            <h2 className="m-0 min-w-0 break-words text-h3 font-normal leading-tight [font-family:var(--look-title-font)]">
               {team.teamName}
             </h2>
-            <span className="rounded-full border-2 border-brand-navy bg-white px-2.5 py-0.5 text-small font-bold">
+            <span className="flex-none rounded-full bg-[var(--look-surface-3)] px-2.5 py-0.5 text-small font-bold">
               <bdi dir="ltr" className="akwaan-numeral">
                 {team.connectedCount}/{team.maximum ?? team.minimum}
               </bdi>
@@ -155,14 +156,14 @@ export function PreflightTeamPanel({
             type="button"
             aria-label="إغلاق"
             onClick={onClose}
-            className="grid size-9 place-items-center rounded-full border-2 border-brand-navy bg-white"
+            className="grid size-9 flex-none place-items-center rounded-full bg-[var(--look-surface-3)] hover:bg-[var(--look-edge)]"
           >
             <X className="size-4" aria-hidden />
           </button>
         </div>
 
         {players.length === 0 ? (
-          <p className="rounded-2xl border-2 border-dashed border-brand-dash bg-white p-4 text-center text-small font-bold text-brand-slate">
+          <p className="rounded-2xl bg-[var(--look-surface-3)] p-4 text-center text-small font-bold text-[color:var(--look-lavender)]">
             ما انضم أحد لهالفريق للحين.
           </p>
         ) : (
@@ -171,14 +172,17 @@ export function PreflightTeamPanel({
               <li
                 key={player.id}
                 data-testid={`preflight-player-${player.id}`}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-brand-navy bg-white px-3.5 py-3"
+                className={cn(
+                  look.light,
+                  "flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[var(--look-cream)] px-3.5 py-3 text-[color:var(--look-ink)]",
+                )}
               >
                 <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <span className="truncate font-bold">
                     <bdi>{player.displayName}</bdi>
                   </span>
                   {player.isCaptain && (
-                    <span className="inline-flex items-center gap-1 rounded-full border-2 border-brand-navy bg-brand-gold px-2.5 py-0.5 text-small font-extrabold text-brand-navy">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--look-gold)] px-2.5 py-0.5 text-small font-extrabold">
                       <Crown className="size-3.5" aria-hidden />
                       قائد الفريق
                     </span>
@@ -191,7 +195,7 @@ export function PreflightTeamPanel({
                       disabled={captainPending}
                       data-testid={`preflight-make-captain-${player.id}`}
                       onClick={() => void chooseCaptain(team.teamId, player.id)}
-                      className="inline-flex items-center gap-1 rounded-full border-2 border-brand-navy bg-white px-2.5 py-0.5 text-small font-bold text-brand-navy disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-full bg-[var(--look-lavender-soft)] px-2.5 py-0.5 text-small font-bold disabled:opacity-50"
                     >
                       <Crown className="size-3.5" aria-hidden />
                       خلّه القائد
@@ -199,7 +203,7 @@ export function PreflightTeamPanel({
                   )}
                   <span
                     className={cn(
-                      "rounded-full border-2 border-brand-navy px-2.5 py-0.5 text-small font-extrabold text-brand-navy",
+                      "rounded-full px-2.5 py-0.5 text-small font-extrabold",
                       player.ready ? "bg-brand-mint" : "bg-brand-coral",
                     )}
                   >
@@ -221,13 +225,13 @@ export function PreflightTeamPanel({
             disabled={captainPending}
             data-testid="preflight-captain-rotate"
             onClick={() => void chooseCaptain(team.teamId, null)}
-            className="self-start text-small font-bold text-brand-slate underline underline-offset-4 disabled:opacity-50"
+            className="self-start text-small font-bold text-[color:var(--look-lavender)] underline underline-offset-4 disabled:opacity-50"
           >
             بدون قائد، خلّها بالتناوب
           </button>
         )}
 
-        <p className="mt-auto rounded-2xl border-2 border-brand-navy bg-brand-lavender p-3.5 text-small font-bold leading-prose text-brand-navy">
+        <p className="mt-auto rounded-2xl bg-[var(--look-surface-3)] p-3.5 text-small font-bold leading-prose text-[color:var(--look-lavender-soft)]">
           التحدي يبدأ بالضغط على «ابدأ التحدي» من الشاشة الرئيسية، مو من الجوال.
         </p>
       </aside>

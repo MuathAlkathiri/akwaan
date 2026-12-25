@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { toast } from "sonner";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookButton } from "@/components/look/look-button";
+import look from "@/components/look/look.module.css";
 import { StandaloneHomeLink } from "@/components/install/standalone-home";
 import { shareImageOrDownload } from "@/lib/share";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
@@ -10,35 +12,35 @@ import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import {
   challengesWon,
-  hasTitles,
   matchWinnerHeadline,
   outcomeFor,
-  ownTitleOf,
   resultTimeline,
+  titleNowOf,
   worldTallies,
   type EndOutcome,
   type OwnTitle,
 } from "../match-end";
-import { renderMatchResultCardPng } from "../result-card-image";
+import { prepareResultCard, renderMatchResultCardPng } from "../result-card-image";
 import type { MatchTitleHolder } from "../types";
 import {
   WorldPlanet,
   CrownedMascot,
   EndDot,
-  HolderAvatar,
-  TitleBadge,
+  HolderCharacter,
+  TitleDrawing,
   endStyles,
   useStageElapsed,
   useWorldLooks,
 } from "./match-end-pieces";
 
 /**
- * The end of the Match on a player's phone (batch 7, «EndPhoneWin»,
- * «EndPhoneLose», «EndPhoneTie», «EndPhoneTitle», «EndPhoneMvp»).
+ * The end of the Match on a player's phone.
  *
- * The result from this phone's side, then — when the room's screen moves on
- * to the titles — the title this player (or their team) holds. One button on
- * every screen shares the result as a picture.
+ * Until the crown lands on the room's screen the phone only says to look up:
+ * nobody learns who won from their hand. Then the result from this phone's
+ * side, then — at the moment the room's screen says it — the title this player
+ * (or their team) holds. From the crown on, one button shares the result as a
+ * picture.
  */
 export function MatchEndPhone({
   participantId,
@@ -50,6 +52,10 @@ export function MatchEndPhone({
   const { snapshot } = useLiveSession();
   const elapsed = useStageElapsed() ?? Number.POSITIVE_INFINITY;
   const looks = useWorldLooks(false);
+  useEffect(() => {
+    // Ready before the tap. If it fails, the tap tries again.
+    prepareResultCard().catch(() => undefined);
+  }, []);
   const match = snapshot?.match;
   if (!snapshot || !match?.result) return null;
 
@@ -60,15 +66,19 @@ export function MatchEndPhone({
   const slotOf = (id: string) => teamIdentityOf(id, snapshot.teams).slot;
   const nameOf = (id: string) =>
     snapshot.teams.find((team) => team.id === id)?.name ?? "الفريق";
-  const outcome = outcomeFor(match, teamId);
   const ownSlot = slotOf(teamId);
-  const titles = match.titles ?? null;
-  const title = ownTitleOf(titles, participantId, teamId);
-  // The phone follows the screen's own beat: the titles come with it.
-  const showTitle =
-    title !== undefined &&
-    hasTitles(titles) &&
-    elapsed >= resultTimeline(match.unified.occurrences.length).titlesAt;
+  const timeline = resultTimeline(match.unified.occurrences.length);
+  if (elapsed < timeline.crownAt) {
+    return <PhoneWait slot={ownSlot} rolling={elapsed >= timeline.rollAt} />;
+  }
+  const outcome = outcomeFor(match, teamId);
+  // The phone follows the screen's own beats, title by title.
+  const title = titleNowOf(
+    match.titles,
+    participantId,
+    teamId,
+    elapsed - timeline.titlesAt,
+  );
 
   // The two teams, the first on the right.
   const teams = [own, other]
@@ -88,7 +98,7 @@ export function MatchEndPhone({
     teams.map((team) => team.teamId),
   ).map((tally) => ({
     ...tally,
-    look: looks(tally.worldId),
+    look: looks(tally.worldId, tally.worldName),
     bySlot: Object.fromEntries(
       teams.map((team) => [team.slot, tally.wins[team.teamId] ?? 0]),
     ) as Record<TeamSlot, number>,
@@ -111,7 +121,7 @@ export function MatchEndPhone({
         ...(tally.look.planet ? { planetUrl: tally.look.planet } : {}),
         wins: tally.bySlot,
       })),
-      ...(showTitle && title ? { title: cardTitle(title, slotOf) } : {}),
+      ...(title ? { title: cardTitle(title, slotOf) } : {}),
       siteLabel: "playakwaan.com",
     });
     if (!blob) {
@@ -130,7 +140,7 @@ export function MatchEndPhone({
     else if (result === "failed") toast.error("ما قدرنا نشارك الصورة الحين.");
   };
 
-  if (showTitle && title) {
+  if (title) {
     return (
       <PhoneTitle
         title={title}
@@ -157,80 +167,125 @@ export function MatchEndPhone({
             line: "ردوها لهم المباراة الجاية",
           }
         : { title: "تعادل!", line: "الحسم المباراة الجاية" };
-  const dark = outcome === "win";
-
   return (
     <PhoneEndFrame
       testId="participant-waiting"
       outcome={outcome}
-      tone={dark ? "rays" : "lavender"}
       onShare={share}
-    >
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
-        <CrownedMascot
-          slot={ownSlot}
-          crowned={outcome === "win"}
+      above={
+        <div
           className={cn(
-            "h-[clamp(67px,calc(142px-(724px-100cqh)*0.5),142px)] w-[clamp(62px,calc(132px-(724px-100cqh)*0.46),132px)]",
-            outcome === "win" && "mt-[min(3.848cqh,30px)]",
-          )}
-        />
-        <h1 className="akwaan-logo-title m-0 mt-[min(1.028cqh,8px)] text-[40px] leading-[56px]">
-          {copy.title}
-        </h1>
-        <p
-          className={cn(
-            "m-0 text-[19px] leading-[29px]",
-            dark ? "text-[#D9D3F2]" : "text-[#4A5468]",
+            "flex flex-col items-center",
+            elapsed - timeline.crownAt < 1500 && endStyles.stamp,
           )}
         >
-          {copy.line}
-        </p>
-      </div>
+          <CrownedMascot
+            slot={ownSlot}
+            pose={
+              outcome === "win" ? "cheer" : outcome === "lose" ? "sad" : "stand"
+            }
+            crowned={outcome === "win"}
+            className={cn(
+              endStyles.phoneHero,
+              outcome === "win" && "mt-[min(3cqh,26px)]",
+            )}
+          />
+          <PhoneHeadline>{copy.title}</PhoneHeadline>
+          <PhoneLine>{copy.line}</PhoneLine>
+        </div>
+      }
+    >
       <div className="flex gap-3" data-testid="match-end-totals">
         {teams.map((team) => (
           <div
             key={team.teamId}
             className={cn(
-              "box-border min-w-0 flex-1 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] px-1.5 pb-[min(1.54cqh,12px)] pt-[min(1.028cqh,8px)] text-center text-[hsl(var(--brand-navy))]",
-              !winnerId || team.teamId === winnerId
-                ? "bg-[hsl(var(--brand-gold))]"
-                : "bg-white",
+              "box-border min-w-0 flex-1 rounded-[20px] px-2 pb-[min(1.4cqh,11px)] pt-[min(1cqh,8px)] text-center",
+              team.teamId === winnerId ? "bg-[var(--look-gold)]" : "bg-white",
             )}
           >
-            <strong className="akwaan-numeral block text-[64px] leading-[clamp(60px,10cqh,78px)]">
+            <strong className="block text-[min(7.6cqh,54px)] font-extrabold leading-[1.15] [font-family:var(--look-number-font)]">
               {team.total}
             </strong>
-            <span className="flex min-w-0 items-center justify-center gap-2 text-[18px] font-bold leading-[27px]">
+            <span className="flex min-w-0 items-center justify-center gap-2 text-[17px] font-bold leading-[25px]">
               <EndDot slot={team.slot} />
-              <bdi className="min-w-0 truncate">{team.name}</bdi>
+              <bdi
+                className={cn(
+                  "line-clamp-2 min-w-0 break-words",
+                  team.name.length > 12 && "text-[14px] leading-[17px]",
+                )}
+              >
+                {team.name}
+              </bdi>
             </span>
           </div>
         ))}
       </div>
-      <ul aria-label="العوالم" className="m-0 flex list-none gap-2.5 p-0">
+      <ul aria-label="العوالم" className="m-0 flex list-none gap-2 p-0">
         {tallies.map((tally) => (
           <li
             key={tally.occurrenceIndex}
-            className="box-border min-w-0 flex-1 rounded-[18px] border-[2.5px] border-[hsl(var(--brand-navy))] px-1 pb-[min(1.284cqh,10px)] pt-[min(1.028cqh,8px)] text-center text-[hsl(var(--brand-navy))]"
-            style={{ background: tally.look.color }}
+            className="box-border min-w-0 flex-1 rounded-[18px] bg-[var(--end-world)] px-1 pb-[min(1.2cqh,9px)] pt-[min(1cqh,8px)] text-center text-white"
+            style={{ "--end-world": tally.look.color } as CSSProperties}
           >
-            <WorldPlanet url={tally.look.planet} className="mx-auto block size-[min(5.899cqh,46px)] object-contain" />
-            <span className="block truncate text-[17px] font-medium leading-[25px]">
+            <WorldPlanet
+              {...(tally.look.planet ? { url: tally.look.planet } : {})}
+              className={cn("mx-auto size-[min(6cqh,46px)]", endStyles.planet)}
+            />
+            <span className="block truncate text-[14px] font-normal leading-[25px] min-[380px]:text-[17px] [font-family:var(--look-title-font)]">
               {tally.worldName}
             </span>
             <strong
               dir="ltr"
-              className="inline-flex items-center gap-[7px] text-[20px] leading-7"
+              className="inline-flex items-center gap-[6px] text-[18px] font-extrabold leading-6 [font-family:var(--look-number-font)]"
             >
-              <EndDot slot="2" size={13} />
+              <EndDot slot="2" size={14} className="ring-[1.5px] ring-white" />
               {tally.bySlot["2"]} : {tally.bySlot["1"]}
-              <EndDot slot="1" size={13} />
+              <EndDot slot="1" size={14} className="ring-[1.5px] ring-white" />
             </strong>
           </li>
         ))}
       </ul>
     </PhoneEndFrame>
+  );
+}
+
+function PhoneHeadline({ children }: { children: ReactNode }) {
+  return (
+    <h1 className="m-0 mt-[min(1.2cqh,10px)] text-[33px] font-normal leading-[1.4] [font-family:var(--look-title-font)] min-[380px]:text-[36px]">
+      {children}
+    </h1>
+  );
+}
+
+function PhoneLine({ children }: { children: ReactNode }) {
+  return (
+    <p className="m-0 text-[19px] font-medium leading-[29px] text-[color:var(--look-on-soft)]">
+      {children}
+    </p>
+  );
+}
+
+/** Before the crown: the same page in both hands. */
+function PhoneWait({ slot, rolling }: { slot: TeamSlot; rolling: boolean }) {
+  return (
+    <section
+      dir="rtl"
+      data-testid="participant-waiting"
+      data-match-complete="true"
+      className="flex min-h-0 flex-1 flex-col items-center justify-center bg-[var(--look-cream)] px-[18px] pb-[8vh] text-center font-play text-[color:var(--look-ink)]"
+    >
+      <CrownedMascot
+        slot={slot}
+        pose="stand"
+        crowned={false}
+        className={cn("h-[min(30vh,210px)]", rolling && endStyles.wob)}
+      />
+      <PhoneHeadline>
+        {rolling ? "الحين يطلع الفائز!" : "مين أخذ المباراة؟"}
+      </PhoneHeadline>
+      <PhoneLine>عيونكم على الشاشة</PhoneLine>
+    </section>
   );
 }
 
@@ -254,24 +309,26 @@ function cardTitle(title: OwnTitle, slotOf: (teamId: string) => TeamSlot) {
   };
 }
 
-/** The phone's end screen: its body, then «شاركوا النتيجة» and the note. */
+/** The phone's end screen: what happened, then «شاركوا النتيجة» and the note. */
 function PhoneEndFrame({
   testId,
   outcome,
-  tone,
   title,
+  gold = false,
   onShare,
+  above,
   children,
 }: {
   testId: string;
   outcome?: EndOutcome;
-  tone: "rays" | "rays-title" | "lavender";
   title?: string;
+  /** The best player's own page. */
+  gold?: boolean;
   onShare: () => Promise<void>;
-  children: ReactNode;
+  above: ReactNode;
+  children?: ReactNode;
 }) {
   const [sharing, setSharing] = useState(false);
-  const dark = tone !== "lavender";
   return (
     <section
       dir="rtl"
@@ -280,54 +337,53 @@ function PhoneEndFrame({
       {...(outcome ? { "data-match-outcome": outcome } : {})}
       {...(title ? { "data-title": title } : {})}
       className={cn(
-        "box-border flex min-h-0 flex-1 flex-col gap-[min(2.053cqh,16px)] px-[18px] pb-[min(3.079cqh,24px)] pt-[min(1.797cqh,14px)] text-center font-play [container-type:size]",
-        tone === "rays"
-          ? cn(endStyles.raysPhone, "text-white")
-          : tone === "rays-title"
-            ? cn(endStyles.raysPhoneTitle, "text-white")
-            : "bg-[#F5F2FD] text-[hsl(var(--brand-navy))]",
+        look.light,
+        "box-border min-h-0 flex-1 px-[18px] pb-[min(2.4cqh,18px)] pt-2 text-center font-play text-[color:var(--look-ink)]",
+        endStyles.phone,
+        gold ? "bg-[var(--look-gold)]" : "bg-[var(--look-cream)]",
       )}
     >
-      {children}
-      <button
-        type="button"
-        data-testid="match-share"
-        disabled={sharing}
-        onClick={() => {
-          setSharing(true);
-          void onShare().finally(() => setSharing(false));
-        }}
-        className="box-border flex h-[clamp(48px,8.976cqh,70px)] w-full flex-none items-center justify-center gap-2.5 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[25px] font-bold text-[hsl(var(--brand-navy))] shadow-[0_0_0_4px_rgba(255,255,255,.16)] disabled:opacity-70"
-      >
-        <svg
-          width="26"
-          height="26"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden
+      <div className={endStyles.phoneSide}>{above}</div>
+      <div className={cn("mt-2", endStyles.phoneSide)}>
+        {children}
+        <LookButton
+          data-testid="match-share"
+          disabled={sharing}
+          onClick={() => {
+            setSharing(true);
+            void onShare().finally(() => setSharing(false));
+          }}
+          className={cn(
+            "h-[clamp(52px,8.6cqh,66px)] w-full flex-none rounded-[20px] text-[25px] [&_svg]:size-[26px]",
+            gold &&
+              "bg-[var(--look-ink)] text-[color:var(--look-cream)] hover:bg-[var(--look-ink)]",
+          )}
         >
-          <path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
-        </svg>
-        شاركوا النتيجة
-      </button>
-      {/* Staying on this page is what lets the phone follow the host into
-          the next game. */}
-      <p
-        data-testid="match-end-stay-for-next"
-        className={cn(
-          "m-0 flex-none text-[17px] leading-[25px]",
-          dark ? "text-[#D9D3F2]" : "text-[#4A5468]",
-        )}
-      >
-        خلوا الصفحة مفتوحة، والمباراة الجاية تدخلكم لحالها
-      </p>
-      <StandaloneHomeLink
-        className={dark ? "text-white" : "text-[hsl(var(--brand-navy))]"}
-      />
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
+            <path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+          </svg>
+          شاركوا النتيجة
+        </LookButton>
+        {/* Staying on this page is what lets the phone follow the host into
+            the next game. */}
+        <p
+          data-testid="match-end-stay-for-next"
+          className="m-0 flex-none text-[16px] leading-[23px] text-[color:var(--look-on-soft)]"
+        >
+          خلوا الصفحة مفتوحة، والمباراة الجاية تدخلكم لحالها
+        </p>
+        <StandaloneHomeLink className="text-[color:var(--look-ink)]" />
+      </div>
     </section>
   );
 }
@@ -354,43 +410,42 @@ function PhoneTitle({
   return (
     <PhoneEndFrame
       testId="match-end-phone-title"
-      tone="rays-title"
       title={mvp ? "mvp" : title.title.key}
+      gold={mvp}
       onShare={onShare}
-    >
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
-        <span className="flex max-w-full items-center gap-3 text-[24px] font-medium leading-9">
-          <HolderAvatar
-            holder={holder}
-            slot={slot}
-            className="size-[min(7.694cqh,60px)] p-1"
-          />
-          <span className="min-w-0">
-            <bdi>{holder.name}</bdi>، {lead}
+      above={
+        <div className="flex max-w-full flex-col items-center">
+          <span className="flex max-w-full items-center gap-2 text-[22px] font-normal leading-9 [font-family:var(--look-title-font)]">
+            <HolderCharacter
+              holder={holder}
+              slot={slot}
+              pose="cheer"
+              className="h-[min(9cqh,64px)]"
+            />
+            <span className="min-w-0 break-words">
+              <bdi>{holder.name}</bdi>، {lead}
+            </span>
           </span>
-        </span>
-        <span className="mb-[min(2.053cqh,16px)] mt-[min(2.31cqh,18px)] block">
-          <TitleBadge
+          <TitleDrawing
             mvp={mvp}
             {...(title.kind === "title"
               ? { titleKey: title.title.key, modeKey: title.title.modeKey }
               : {})}
-            className="size-[min(29.489cqh,230px)] px-[30px] py-[min(3.848cqh,30px)]"
+            className={cn("my-[min(2.4cqh,20px)] aspect-square", endStyles.phoneArt)}
           />
-        </span>
-        <h1
-          className={cn(
-            "m-0 font-bold",
-            mvp ? "text-[64px] leading-[86px]" : "text-[46px] leading-[66px]",
-          )}
-        >
-          <bdi>{mvp ? "MVP" : title.title.titleAr}</bdi>
-        </h1>
-        <p className="m-0 mt-1 text-[21px] leading-8 text-[#D9D3F2]">
-          <BidiText>{mvp ? title.statAr : title.title.statAr}</BidiText>
-        </p>
-      </div>
-    </PhoneEndFrame>
+          <h1
+            className={cn(
+              "m-0 font-normal [font-family:var(--look-title-font)]",
+              mvp ? "text-[66px] leading-[76px]" : "text-[44px] leading-[62px]",
+            )}
+          >
+            <bdi>{mvp ? "MVP" : title.title.titleAr}</bdi>
+          </h1>
+          <PhoneLine>
+            <BidiText>{mvp ? title.statAr : title.title.statAr}</BidiText>
+          </PhoneLine>
+        </div>
+      }
+    />
   );
 }
-

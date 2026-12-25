@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
@@ -9,19 +9,31 @@ import {
   RYO_DECISION_PRESENTATION,
   type RyoDecision,
 } from "../match/ryo-decision.presentation";
+import { ChallengeTeamSlotContext } from "../match/components/stage/stage-context";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import styles from "../match/components/stage/stage.module.css";
+import sideways from "../match/components/phone-sideways.module.css";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import { personPhrase } from "../match/person-phrases";
 import { RYO_SECRETS, type RyoSecret } from "./ryo-round-copy";
 import type { RyoItem } from "./ryo-view-model";
 
 const PRESS =
-  "transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))]";
+  "transition-[transform,background-color] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100";
 const CARD =
-  "box-border w-full rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] font-play font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]";
-const GOLD = "bg-[hsl(var(--brand-gold))]";
+  "box-border w-full rounded-[20px] font-normal [font-family:var(--look-title-font)]";
+const QUIET = "bg-white text-[color:var(--look-ink)]";
+const GOLD = "bg-[var(--look-gold)] text-[color:var(--look-ink)]";
+/** What this phone picked, in its own team's colour. */
+const PICKED: Record<TeamSlot, string> = {
+  "1": "bg-team-1-fill text-team-1-fill-foreground",
+  "2": "bg-team-2-fill text-team-2-fill-foreground",
+};
+function usePickedLook(): string {
+  const slot = useContext(ChallengeTeamSlotContext);
+  return slot ? PICKED[slot] : GOLD;
+}
 /** Two columns while every option fits half a narrow phone on one line. */
 const SHORT_OPTION = 11;
 
@@ -30,7 +42,7 @@ function TurnLine({ name }: { name: string }) {
   return (
     <p
       data-testid="ryo-phone-turn-line"
-      className="m-0 shrink-0 text-center text-[17px] font-bold leading-7 text-brand-slate"
+      className="m-0 shrink-0 text-center text-[17px] font-bold leading-7 text-[color:var(--look-on-soft)]"
     >
       <bdi>{personPhrase("turn", name)}</bdi>
     </p>
@@ -100,6 +112,7 @@ export function RyoAnswerPhone({
   onSend: (secret: RyoSecret) => void;
   replay?: ReactNode;
 }) {
+  const pickedLook = usePickedLook();
   const options = item.options ?? [];
   const labels = options.map((option) => authoredText(option.label));
   const columns = labels.every((label) => label.length <= SHORT_OPTION) ? 2 : 1;
@@ -109,15 +122,18 @@ export function RyoAnswerPhone({
       <main
         data-testid="ryo-phone-choose"
         data-columns={columns}
-        className="box-border flex min-h-0 flex-1 flex-col justify-between gap-[clamp(8px,1.8dvh,18px)] px-[18px] pb-[clamp(10px,2.2dvh,22px)] pt-1"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col justify-between gap-[clamp(8px,1.8dvh,18px)] px-[18px] pb-[clamp(10px,2.2dvh,22px)] pt-1",
+          sideways.page,
+        )}
       >
         <div className="flex min-h-0 flex-1 items-center gap-3">
           <h1
             className={cn(
-              "m-0 min-w-0 flex-1 text-center font-question font-bold [text-wrap:balance]",
+              "m-0 min-w-0 flex-1 text-center font-normal [font-family:var(--look-title-font)] [text-wrap:balance]",
               prompt.length > 80
-                ? "text-[clamp(16px,2.6dvh,21px)] leading-[1.4]"
-                : "text-[clamp(19px,3.2dvh,25px)] leading-[1.5]",
+                ? "text-[clamp(18px,2.9dvh,24px)] leading-[1.4]"
+                : "text-[clamp(22px,3.8dvh,30px)] leading-[1.45]",
             )}
           >
             <BidiText>{prompt}</BidiText>
@@ -133,6 +149,7 @@ export function RyoAnswerPhone({
           }
           className={cn(
             "grid shrink-0",
+            sideways.press,
             columns === 2
               ? "grid-cols-2 gap-[clamp(9px,1.8dvh,14px)]"
               : "gap-[clamp(7px,1.4dvh,12px)]",
@@ -143,11 +160,11 @@ export function RyoAnswerPhone({
             const chosen = canAct && picked === option.id;
             const shape = cn(
               CARD,
-              "flex items-center justify-center px-3 py-1 text-center font-question",
+              "flex items-center justify-center px-3 py-1 text-center",
               columns === 2
                 ? "min-h-[clamp(56px,11dvh,84px)] text-[clamp(20px,3.2dvh,26px)] leading-tight"
                 : "min-h-[clamp(44px,8dvh,64px)] text-[clamp(17px,2.7dvh,21px)] leading-tight",
-              chosen ? GOLD : "bg-white",
+              chosen ? pickedLook : QUIET,
             );
             const face = (
               <span className="min-w-0 [overflow-wrap:anywhere]">
@@ -183,7 +200,7 @@ export function RyoAnswerPhone({
               data-testid="ryo-phone-secret-hint"
               className={cn(
                 "m-0 mb-[clamp(5px,1.2dvh,10px)] text-[17px] leading-7",
-                !picked && "text-brand-slate",
+                !picked && "text-[color:var(--look-on-soft)]",
               )}
             >
               {sending
@@ -203,15 +220,18 @@ export function RyoAnswerPhone({
                   className={cn(
                     CARD,
                     PRESS,
-                    "bg-white py-[clamp(4px,1.2dvh,12px)] text-[clamp(20px,3.3dvh,25px)] leading-[1.35] active:bg-[hsl(var(--brand-gold))] disabled:opacity-40",
+                    QUIET,
+                    "py-[clamp(4px,1.2dvh,12px)] text-[clamp(22px,3.6dvh,28px)] leading-[1.35] active:bg-[var(--look-gold)] disabled:opacity-40",
                   )}
                 >
                   {label}
-                  <span className="block text-[14px] leading-5">أرسل</span>
+                  <span className="block font-play text-[14px] font-bold leading-5">
+                    أرسل
+                  </span>
                 </button>
               ))}
             </div>
-            <p className="m-0 mt-[clamp(6px,1.4dvh,12px)] text-[14px] leading-5 text-brand-slate">
+            <p className="m-0 mt-[clamp(6px,1.4dvh,12px)] text-[14px] leading-5 text-[color:var(--look-on-soft)]">
               سرك ما ينكشف إلا في النهاية
             </p>
           </div>
@@ -240,7 +260,7 @@ export function RyoActPhone({
   return (
     <CenteredPage testId="ryo-phone-act">
       <Mascot slot={slot} large />
-      <h1 className="m-0 text-[clamp(26px,4.6dvh,32px)] font-bold leading-[1.45] [overflow-wrap:anywhere]">
+      <h1 className="m-0 text-[clamp(28px,5dvh,36px)] font-normal leading-[1.45] [font-family:var(--look-title-font)] [overflow-wrap:anywhere]">
         {mine ? (
           <>
             مثّل على <bdi>{readerName}</bdi>!
@@ -252,7 +272,7 @@ export function RyoActPhone({
       {mine && line && (
         <p
           data-testid="ryo-phone-act-line"
-          className="m-0 text-[18px] leading-[1.6] text-brand-slate"
+          className="m-0 text-[18px] leading-[1.6] text-[color:var(--look-on-soft)]"
         >
           {line}
         </p>
@@ -283,8 +303,9 @@ export function RyoReadPhone({
   onChoose: (read: RyoDecision) => void;
   replay?: ReactNode;
 }) {
+  const pickedLook = usePickedLook();
   return (
-    <PhoneFrameBody>
+    <PhoneFrameBody className={sideways.frame}>
       {seconds !== undefined && (
         <div className="flex shrink-0 justify-center pt-1">
           <RingTimer size="phone-sm" seconds={seconds} fraction={fraction} />
@@ -292,17 +313,20 @@ export function RyoReadPhone({
       )}
       <main
         data-testid="ryo-phone-read"
-        className="box-border flex min-h-0 flex-1 flex-col justify-center gap-[clamp(12px,3dvh,28px)] px-[22px] pb-[clamp(14px,3dvh,26px)] pt-2 text-center"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col justify-center gap-[clamp(12px,3dvh,28px)] px-[22px] pb-[clamp(14px,3dvh,26px)] pt-2 text-center",
+          sideways.page,
+        )}
       >
         <div className="flex min-h-0 flex-col items-center">
           <Mascot slot={answererSlot} />
-          <h1 className="m-0 mt-1 text-[clamp(23px,4dvh,30px)] font-bold leading-[1.5] [overflow-wrap:anywhere]">
+          <h1 className="m-0 mt-1 text-[clamp(25px,4.4dvh,34px)] font-normal leading-[1.45] [font-family:var(--look-title-font)] [overflow-wrap:anywhere]">
             جواب <bdi>{answererName}</bdi> <br />
             بيطلع صح؟
           </h1>
           <p
             data-testid="ryo-phone-read-line"
-            className="m-0 text-[17px] leading-7 text-brand-slate"
+            className="m-0 text-[17px] leading-7 text-[color:var(--look-on-soft)]"
           >
             {canAct && picked
               ? "تقدر تغيّر لين ينتهي الوقت"
@@ -316,14 +340,17 @@ export function RyoReadPhone({
               ? "ryo-phone-decision-controls"
               : "ryo-phone-decision-preview"
           }
-          className="flex shrink-0 flex-col gap-[clamp(12px,2.6dvh,18px)]"
+          className={cn(
+            "flex shrink-0 flex-col gap-[clamp(12px,2.6dvh,18px)]",
+            sideways.press,
+          )}
         >
           {(["steal", "trust"] as const).map((read) => {
             const chosen = canAct && picked === read;
             const shape = cn(
               CARD,
               "h-[clamp(70px,14dvh,104px)] text-[clamp(32px,5.6dvh,42px)] leading-none",
-              chosen ? GOLD : "bg-white",
+              chosen ? pickedLook : QUIET,
             );
             const label = RYO_DECISION_PRESENTATION[read].title;
             return canAct ? (
@@ -383,7 +410,7 @@ export function RyoConfrontPhone({
   onChange: () => void;
 }) {
   return (
-    <PhoneFrameBody>
+    <PhoneFrameBody className={sideways.frame}>
       <div className="flex shrink-0 justify-center pt-1">
         <RingTimer
           size="phone-sm"
@@ -394,18 +421,21 @@ export function RyoConfrontPhone({
       </div>
       <main
         data-testid="ryo-phone-confront"
-        className="box-border flex min-h-0 flex-1 flex-col justify-center gap-[clamp(12px,3dvh,28px)] px-[22px] pb-[clamp(14px,3dvh,26px)] pt-2 text-center"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col justify-center gap-[clamp(12px,3dvh,28px)] px-[22px] pb-[clamp(14px,3dvh,26px)] pt-2 text-center",
+          sideways.page,
+        )}
       >
         <div className="flex flex-col items-center">
           <Mascot slot={answererSlot} />
-          <p className="m-0 mt-1 text-[19px] leading-[1.6] text-brand-slate [overflow-wrap:anywhere]">
+          <p className="m-0 mt-1 text-[19px] leading-[1.6] text-[color:var(--look-on-soft)] [overflow-wrap:anywhere]">
             جواب <bdi>{answererName}</bdi>؟ قلت
           </p>
           <h1
             key={read}
             data-testid="ryo-phone-confront-read"
             className={cn(
-              "m-0 text-[clamp(24px,4.2dvh,30px)] font-bold leading-[1.6]",
+              "m-0 text-[clamp(26px,4.6dvh,34px)] font-normal leading-[1.5] [font-family:var(--look-title-font)]",
               styles.pop,
             )}
           >
@@ -415,7 +445,10 @@ export function RyoConfrontPhone({
         {canAct ? (
           <div
             data-testid="ryo-phone-confront-controls"
-            className="flex shrink-0 flex-col gap-[clamp(12px,2.6dvh,18px)]"
+            className={cn(
+              "flex shrink-0 flex-col gap-[clamp(12px,2.6dvh,18px)]",
+              sideways.press,
+            )}
           >
             <button
               type="button"
@@ -430,7 +463,7 @@ export function RyoConfrontPhone({
               )}
             >
               ثابت
-              <span className="block text-[15px] leading-[22px]">
+              <span className="block font-play text-[15px] font-bold leading-[22px]">
                 اكشفها الحين
               </span>
             </button>
@@ -442,7 +475,8 @@ export function RyoConfrontPhone({
               className={cn(
                 CARD,
                 PRESS,
-                "min-h-[clamp(60px,11.5dvh,86px)] bg-white text-[clamp(21px,3.6dvh,26px)] disabled:opacity-60",
+                QUIET,
+                "min-h-[clamp(60px,11.5dvh,86px)] text-[clamp(21px,3.6dvh,26px)] disabled:opacity-60",
               )}
             >
               غيّرت رأيي
@@ -461,7 +495,7 @@ export function RyoRevealWaitPhone({ slot }: { slot: TeamSlot }) {
   return (
     <CenteredPage testId="ryo-phone-reveal-wait">
       <Mascot slot={slot} large />
-      <h1 className="m-0 text-[clamp(26px,4.6dvh,32px)] font-bold leading-[1.45]">
+      <h1 className="m-0 text-[clamp(28px,5dvh,36px)] font-normal leading-[1.45] [font-family:var(--look-title-font)]">
         لحظة الكشف...
       </h1>
     </CenteredPage>

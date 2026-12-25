@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import { Gift, X } from "lucide-react";
-import { STICKER } from "@/components/akwaan/sticker";
 import { useAuth } from "@/components/auth/auth-provider";
 import { rememberPostAuthDestination } from "@/features/auth/navigation/post-auth-destination";
 import {
@@ -181,21 +180,21 @@ function playerAllowance(account: TokenAccount): Allowance | null {
     : { state: "out", title: "خلصت مبارياتك", contact: "تبي أكثر؟ كلمنا" };
 }
 
-/** «مباراتين», in the purple the page uses for the word that matters. */
+/** «مباراتين», in the gold the dark page keeps for the word that matters. */
 function Count({ of }: { of: number }) {
-  return <b className="text-lobby-card-2">{spokenMatches(of)}</b>;
+  return <b className="text-[color:var(--look-gold)]">{spokenMatches(of)}</b>;
 }
 
 const FOCUS_RING =
-  "outline-none focus-visible:ring-[3px] focus-visible:ring-brand-purple";
+  "outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--look-gold)]";
 /**
- * The small outlined button on the ticket. The outline is drawn on the span
+ * The small button on the ticket. Its shape is drawn on the span
  * inside, so the ticket stays slim and the button is still a full-size target.
  */
 const CHIP_TARGET =
   "group flex min-h-11 shrink-0 items-center px-1.5 outline-none";
 const CHIP =
-  "flex h-9 items-center justify-center whitespace-nowrap rounded-[10px] border-2 border-brand-navy px-3 text-small font-bold leading-none text-brand-navy transition-colors group-focus-visible:ring-[3px] group-focus-visible:ring-brand-purple";
+  "flex h-9 items-center justify-center whitespace-nowrap rounded-[10px] px-3 text-small font-bold leading-none transition-colors group-focus-visible:ring-[3px] group-focus-visible:ring-[var(--look-gold)]";
 
 /**
  * A ticket stuck under the header: what the player holds, and a button that
@@ -301,7 +300,7 @@ function Ticket({
       data-testid="launch-allowance"
       data-state={state}
       className={cn(
-        "relative z-10 -mb-2 flex justify-center bg-brand-lavender px-4 pt-5 sm:-mb-[1.0625rem] sm:pt-3",
+        "relative z-10 -mb-2 flex justify-center px-4 pt-5 sm:-mb-[1.0625rem] sm:pt-3",
         className,
       )}
     >
@@ -310,9 +309,8 @@ function Ticket({
         tabIndex={-1}
         data-testid="launch-ticket"
         className={cn(
-          "max-w-full overflow-hidden rounded-[14px] bg-white text-brand-navy outline-none",
+          "max-w-full overflow-hidden rounded-[14px] bg-[var(--look-surface-2)] text-white outline-none",
           typing && "min-w-[min(21rem,100%)]",
-          STICKER.small,
         )}
       >
         <div className="grid *:col-start-1 *:row-start-1">
@@ -324,7 +322,10 @@ function Ticket({
             )}
           >
             <div className="relative flex min-h-11 items-center justify-center gap-2 py-1 pe-2 ps-3.5 sm:pe-3 sm:ps-5">
-              {gift ? <Gift className="size-5 shrink-0" aria-hidden /> : null}
+              {gift ? <Gift
+                  className="size-5 shrink-0 text-[color:var(--look-gold)]"
+                  aria-hidden
+                /> : null}
               <div className="flex flex-col text-small leading-ui sm:flex-row sm:items-baseline sm:gap-x-2.5">
                 <p className="text-base font-bold leading-ui">{title}</p>
                 {detail ? <p>{detail}</p> : null}
@@ -334,8 +335,8 @@ function Ticket({
                   <ContactLink
                     email={email}
                     className={cn(
-                      "font-bold text-lobby-card-2 underline underline-offset-4 after:absolute after:inset-0 after:rounded-[10px]",
-                      "outline-none focus-visible:after:ring-[3px] focus-visible:after:ring-inset focus-visible:after:ring-brand-purple",
+                      "font-bold text-[color:var(--look-gold)] underline underline-offset-4 after:absolute after:inset-0 after:rounded-[10px]",
+                      "outline-none focus-visible:after:ring-[3px] focus-visible:after:ring-inset focus-visible:after:ring-[var(--look-gold)]",
                     )}
                   >
                     {contact}
@@ -351,7 +352,10 @@ function Ticket({
               className={CHIP_TARGET}
             >
               <span
-                className={cn(CHIP, "bg-lobby-panel group-hover:bg-lobby-line")}
+                className={cn(
+                  CHIP,
+                  "bg-[var(--look-edge)] text-white group-hover:brightness-125",
+                )}
               >
                 عندك كود؟
               </span>
@@ -379,7 +383,7 @@ function Ticket({
                 data-testid="launch-code-close"
                 onClick={closeField}
                 className={cn(
-                  "grid size-11 shrink-0 place-items-center rounded-xl transition-colors hover:bg-brand-wash focus-visible:ring-inset",
+                  "grid size-11 shrink-0 place-items-center rounded-xl transition-colors hover:bg-[var(--look-edge)] focus-visible:ring-inset",
                   FOCUS_RING,
                 )}
               >
@@ -404,7 +408,7 @@ function Ticket({
                   maxLength={GIFT_CODE_MAX_LENGTH}
                   placeholder="اكتب الكود"
                   className={cn(
-                    "h-9 w-full min-w-0 rounded-[10px] border-2 border-brand-navy bg-white px-2.5 text-right text-base font-bold uppercase tracking-wider placeholder:font-semibold placeholder:tracking-normal placeholder:text-brand-plum",
+                    "h-9 w-full min-w-0 rounded-[10px] bg-white px-2.5 text-right text-base font-bold uppercase tracking-wider text-[color:var(--look-ink)] placeholder:font-semibold placeholder:tracking-normal placeholder:text-brand-plum",
                     FOCUS_RING,
                   )}
                 />
@@ -417,7 +421,7 @@ function Ticket({
                 <span
                   className={cn(
                     CHIP,
-                    "min-w-[4.25rem] bg-brand-gold group-disabled:border-brand-dash group-disabled:bg-brand-wash group-disabled:text-brand-plum",
+                    "min-w-[4.25rem] bg-[var(--look-gold)] text-[color:var(--look-ink)] group-disabled:bg-[var(--look-edge)] group-disabled:text-[color:var(--look-lavender)]",
                   )}
                 >
                   {isPending ? "لحظة…" : "فعّل"}
@@ -432,7 +436,7 @@ function Ticket({
             data-testid="launch-code-status"
             className={
               succeeded
-                ? "flex items-center justify-center bg-brand-gold px-4 text-center text-base font-bold leading-ui"
+                ? "flex items-center justify-center bg-[var(--look-gold)] px-4 text-center text-base font-bold leading-ui text-[color:var(--look-ink)]"
                 : "sr-only"
             }
           >
@@ -446,7 +450,7 @@ function Ticket({
             id={errorId}
             role="alert"
             data-testid="launch-code-error"
-            className="w-0 min-w-full border-t-2 border-brand-navy bg-brand-lavender px-3.5 py-2 text-center text-small font-bold leading-ui"
+            className="w-0 min-w-full bg-[var(--look-surface-3)] px-3.5 py-2 text-center text-small font-bold leading-ui"
           >
             {error}
           </p>

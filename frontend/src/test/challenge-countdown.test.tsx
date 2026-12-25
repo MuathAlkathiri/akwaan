@@ -58,22 +58,22 @@ describe("ChallengeCountdown urgency presentation", () => {
     }
   });
 
-  it("uses the warning token on the large numeral, navy digits on the small chip", () => {
+  it("uses the warning token on the large numeral, gold digits on the small chip's dark face", () => {
     const prominent = at(8, "prominent");
     expect(prominent.timer.className).toMatch(/\btext-warning\b/);
     prominent.view.unmount();
 
     const chip = at(8, "chip");
-    expect(chip.timer.className).toMatch(/\btext-foreground\b/);
-    expect(chip.timer.className).toMatch(/\bborder-warning\b/);
+    expect(chip.timer.className).toContain("text-[color:var(--look-gold)]");
+    expect(chip.timer.className).toContain("border-[color:var(--look-gold-deep)]");
     expect(chip.timer.className).not.toMatch(/\btext-warning\b/);
     chip.view.unmount();
   });
 
-  it("fills the round chip with coral for the last three seconds, and never colours text", () => {
+  it("fills the round chip with red for the last three seconds, and never colours text", () => {
     const chip = at(2, "chip");
-    expect(chip.timer.className).toMatch(/\bbg-sem-error\b/);
-    expect(chip.timer.className).toMatch(/\btext-sem-reveal-foreground\b/);
+    expect(chip.timer.className).toContain("bg-[var(--look-wrong)]");
+    expect(chip.timer.className).toMatch(/\btext-white\b/);
     chip.view.unmount();
     // The plain numeral has no fill to wear, so it stays navy: red is never a
     // text colour. Its beat and its icon carry the urgency.

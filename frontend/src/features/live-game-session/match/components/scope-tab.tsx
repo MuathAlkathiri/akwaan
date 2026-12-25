@@ -32,7 +32,7 @@ export function scopeHostClass(
  *
  * Context for the question, not a footnote to it: the same sentence has
  * different right answers in different Scopes, so it has to be caught at a
- * glance before the question is read. It is a sticker on the card's border,
+ * glance before the question is read. It sits on the card's border,
  * not a row of its own, so it costs the page no height — the approved design
  * («بادج السكوب أ — التبويب»).
  *
@@ -58,10 +58,10 @@ export function ScopeTab({
       data-testid="scope-tab"
       aria-label={`السكوب: ${name}`}
       className={cn(
-        "absolute z-10 m-0 inline-flex max-w-[calc(100%-2rem)] items-center whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[#6A4FC9] font-display font-extrabold text-white",
+        "absolute z-10 m-0 inline-flex max-w-[calc(100%-2rem)] items-center whitespace-nowrap rounded-full bg-[var(--look-purple)] font-normal [font-family:var(--look-title-font)] text-white",
         compact
-          ? "-top-5 right-4 h-10 gap-2 px-4 text-body shadow-[3px_4px_0_hsl(var(--brand-navy))]"
-          : "-top-[30px] right-11 h-[60px] gap-3 px-[26px] text-h3 shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+          ? "-top-5 right-4 h-10 gap-2 px-4 text-body"
+          : "-top-[30px] right-11 h-[60px] gap-3 px-[26px] text-h3",
       )}
     >
       <OrbitMark className={compact ? "size-[19px]" : "size-7"} />

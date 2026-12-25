@@ -102,7 +102,7 @@ describe("a challenge paused on the board", () => {
   it("reopening its circle resumes it — never prepares a new one", async () => {
     mocks.resumePausedChallenge.mockResolvedValue({});
     render(board());
-    expect(screen.getByText("كمّلوا التحدي اللي وقفتوه")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "كمّلوا التحدي اللي وقفتوه" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId(`unified-position-${PAUSED_KEY}`));
 

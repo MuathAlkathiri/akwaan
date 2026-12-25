@@ -175,7 +175,9 @@ describe("الكومبو phone controller", () => {
       ),
     );
     const decision = screen.getByTestId("combo-phone-decision");
-    expect(decision).toHaveTextContent("نوقف ولا نكمّل؟");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "نوقف ولا نكمّل؟",
+    );
     expect(decision).toHaveTextContent("3");
     expect(screen.getByTestId("combo-phone-cash-out")).toHaveTextContent(
       "ثبّتوا",

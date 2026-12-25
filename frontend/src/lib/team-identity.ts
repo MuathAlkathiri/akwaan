@@ -32,13 +32,8 @@ export interface TeamIdentity {
   /** Text on a tinted or plain surface, resolved for the active theme. */
   text: string;
   /**
-   * Solid fill plus its contrasting text, for the strongest emphasis.
-   *
-   * Carries the «ملصق» treatment with it: a thick navy outline and a hard,
-   * unblurred shadow, so a team's strong surfaces read as one sticker pressed
-   * onto the page rather than as a flat colour patch. It lives on the token
-   * rather than at the call sites, which is the only way thirty-odd surfaces
-   * stay identical.
+   * Solid fill plus its contrasting text, for the strongest emphasis. Flat:
+   * the team's colour alone says whose surface it is.
    */
   solid: string;
   /** A small dot, for legends and inline markers. */
@@ -48,13 +43,11 @@ export interface TeamIdentity {
 }
 
 /**
- * The «ملصق» treatment: a thick navy outline and a hard shadow with no blur.
- *
- * Both teams share it — the outline is the brand navy, never the team's own
- * hue, so the colour inside the outline is what says whose it is.
+ * The edge of a team's strong surface: none. It lives on the token rather than
+ * at the call sites, so a surface built on a bordered or raised shape comes out
+ * flat too, everywhere.
  */
-export const TEAM_STICKER =
-  "border-[3px] border-[hsl(var(--brand-navy))] shadow-[0_6px_0_hsl(var(--brand-navy))]";
+export const TEAM_STICKER = "border-0 shadow-none";
 
 const IDENTITIES: Record<TeamSlot, TeamIdentity> = {
   "1": {

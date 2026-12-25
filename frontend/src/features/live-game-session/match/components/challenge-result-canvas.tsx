@@ -1,7 +1,8 @@
 "use client";
 
 import { useContext, type CSSProperties, type ReactNode } from "react";
-import { WorldRays } from "@/components/akwaan/world-rays";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import type { LiveSessionSnapshot } from "../../model";
@@ -9,10 +10,11 @@ import { teamName } from "../presentation";
 import type { MatchChallengeResult } from "../types";
 import { ChallengeResultActionContext } from "./challenge-result-action";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
-import { Confetti, Crown, WinSound } from "./ryo-result-recap";
+import { UnderlinedWord } from "./key-word-title";
+import { Confetti, Crown, WinSound } from "./stage/celebration";
 import { NextArrow } from "./stage/drawn-phone";
 import { TeamDot } from "./stage/play-field";
-import { useStageRayColor } from "./stage/stage-context";
+import { useStageGlow } from "./stage/stage-context";
 import { TeamMascot } from "./stage/team-mascot";
 import { signedPoint } from "./stage/teams-stage";
 import styles from "./stage/stage.module.css";
@@ -39,8 +41,8 @@ export function ResultPoints({ slot, points }: { slot: TeamSlot; points: number 
   return (
     <strong
       className={cn(
-        "flex flex-none items-center gap-2 rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] px-3 text-[22px] font-bold leading-[34px]",
-        points > 0 ? "bg-brand-mint" : "bg-brand-coral",
+        "flex flex-none items-center gap-2 rounded-xl px-3 text-[22px] font-extrabold leading-[34px] text-white [font-family:var(--look-number-font)]",
+        points > 0 ? "bg-[var(--look-right)]" : "bg-[var(--look-wrong)]",
       )}
     >
       <TeamDot slot={slot} size={14} />
@@ -52,7 +54,7 @@ export function ResultPoints({ slot, points }: { slot: TeamSlot; points: number 
 /** A round nobody gained from, said calmly: «محد», «تخطي». */
 export function ResultQuiet({ children }: { children: ReactNode }) {
   return (
-    <span className="flex-none whitespace-nowrap rounded-xl border-[2.5px] border-lobby-line bg-brand-lavender px-3 text-[18px] font-bold leading-[34px] text-brand-slate">
+    <span className="flex-none whitespace-nowrap rounded-xl bg-[var(--look-lavender-soft)] px-3 text-[18px] font-bold leading-[34px] text-brand-slate">
       {children}
     </span>
   );
@@ -90,7 +92,7 @@ export function ChallengeResultCanvas({
   unit?: string;
   sound?: boolean;
 }) {
-  const rayColor = useStageRayColor();
+  const glow = useStageGlow();
   const continueAction = useContext(ChallengeResultActionContext);
   const teams = snapshot.teams;
   const winnerId = result.tie ? null : result.winnerTeamId;
@@ -110,35 +112,41 @@ export function ChallengeResultCanvas({
   const shown = rows.slice(hidden);
 
   return (
-    <div
+    <LookStage
+      glow={glow}
       data-testid={testId}
       data-outcome={winnerId ? "win" : "tie"}
-      className="relative isolate flex min-h-[640px] flex-1 flex-col overflow-hidden rounded-[28px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[640px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       {sound && winnerId && (
         <CountdownSurfaceProvider surface="stage">
           <WinSound resultId={result.id} />
         </CountdownSurfaceProvider>
       )}
-      <WorldRays color={rayColor} centerY="62%" className="-z-10" />
       {winnerId && <Confetti />}
 
       <header className={cn("px-6 pt-[18px] text-center", styles.fadeUp)}>
         <h1
           data-testid="challenge-result-winner"
-          className="akwaan-logo-title m-0 break-words text-[62px] leading-[84px]"
+          className={cn(
+            look.call,
+            "m-0 break-words text-[66px] leading-[88px]",
+          )}
         >
           {winnerName ? (
             <>
-              كفو يا <bdi>{winnerName}</bdi>!
+              كفو يا{" "}
+              <UnderlinedWord tone="inherit">
+                <bdi>{winnerName}</bdi>!
+              </UnderlinedWord>
             </>
           ) : (
-            "تعادل!"
+            <UnderlinedWord tone="inherit">تعادل!</UnderlinedWord>
           )}
         </h1>
         <p
           data-testid="challenge-match-point"
-          className="m-0 text-[21px] font-medium leading-[30px] text-brand-slate"
+          className="m-0 mt-2.5 text-[21px] font-medium leading-[30px] text-[color:var(--look-on-soft)]"
         >
           {!winnerName
             ? "محد قدر على الثاني، وما فيه نقطة هالمرة"
@@ -150,7 +158,9 @@ export function ChallengeResultCanvas({
 
       <div
         className={cn(
-          "mx-auto box-border flex w-full max-w-[1340px] flex-1 px-8",
+          // An upright tablet has no room for three columns: the rounds take the
+          // whole width, with the podium and the way on under them.
+          "mx-auto box-border flex w-full max-w-[1340px] flex-1 px-8 max-[1023px]:flex-wrap max-[1023px]:justify-center max-[1023px]:gap-y-0 max-[1023px]:px-5",
           long ? "gap-6" : "gap-8",
           rows.length === 0 && "justify-center",
         )}
@@ -159,16 +169,16 @@ export function ChallengeResultCanvas({
           <section
             aria-label={listTitle}
             className={cn(
-              "min-w-0 basis-0 self-center py-4",
+              "min-w-0 basis-0 self-center py-4 max-[1023px]:flex-none max-[1023px]:basis-full",
               long ? "flex-[2.1]" : "flex-[1.6]",
             )}
           >
-            <h2 className="m-0 mb-3 flex items-baseline gap-3 text-[22px] font-bold leading-8">
+            <h2 className="m-0 mb-3 flex items-baseline gap-3 text-[27px] font-normal leading-9 [font-family:var(--look-title-font)]">
               {listTitle}
               {hidden > 0 && (
                 <span
                   data-testid="challenge-result-earlier"
-                  className="text-[18px] font-medium text-brand-slate"
+                  className="text-[18px] font-medium text-[color:var(--look-on-soft)] [font-family:var(--font-play)]"
                 >
                   وقبلها {hidden}
                 </span>
@@ -181,7 +191,7 @@ export function ChallengeResultCanvas({
                 "m-0 list-none p-0",
                 long
                   ? "grid grid-flow-col grid-cols-2 gap-x-3 gap-y-2"
-                  : "flex max-w-[540px] flex-col gap-2.5",
+                  : "flex max-w-[540px] flex-col gap-2.5 max-[1023px]:max-w-none",
               )}
               style={
                 long
@@ -194,7 +204,7 @@ export function ChallengeResultCanvas({
                   key={row.key}
                   {...(row.testId ? { "data-testid": row.testId } : {})}
                   className={cn(
-                    "box-border flex min-w-0 items-center border-[2.5px] border-[hsl(var(--brand-navy))] bg-white",
+                    "box-border flex min-w-0 items-center bg-[var(--look-cream)] text-[color:var(--look-ink)]",
                     long
                       ? "h-12 gap-2.5 rounded-[14px] pe-2 ps-1.5"
                       : "gap-3.5 rounded-[20px] py-2.5 pe-4 ps-3.5",
@@ -205,7 +215,7 @@ export function ChallengeResultCanvas({
                   <span
                     aria-hidden
                     className={cn(
-                      "grid flex-none place-items-center bg-[hsl(var(--brand-purple))] font-bold text-white",
+                      "grid flex-none place-items-center bg-[var(--look-glow)] font-extrabold text-white [font-family:var(--look-number-font)]",
                       long
                         ? "size-8 rounded-[10px] text-[18px]"
                         : "size-10 rounded-xl text-[22px]",
@@ -235,7 +245,11 @@ export function ChallengeResultCanvas({
           </section>
         )}
 
-        <div className="flex flex-none items-end self-end" data-testid="challenge-podium">
+        {/* Under the rounds, the crown needs its own room above the podium. */}
+        <div
+          className="flex flex-none items-end self-end max-[1023px]:pt-14"
+          data-testid="challenge-podium"
+        >
           {podium.map((team, index) => {
             const won = team.id === winnerId;
             return (
@@ -272,19 +286,25 @@ export function ChallengeResultCanvas({
                       <Crown />
                     </span>
                   )}
-                  <TeamMascot slot={team.slot} className="size-full" />
+                  <TeamMascot
+                    slot={team.slot}
+                    pose={won ? "cheer" : winnerId ? "sad" : "stand"}
+                    className="size-full"
+                  />
                 </span>
                 <div
                   className={cn(
-                    "relative box-border flex w-full flex-col items-center border-[3px] border-b-0 border-[hsl(var(--brand-navy))] px-2 pt-2",
-                    won ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
+                    "relative box-border flex w-full flex-col items-center px-2 pt-2",
+                    won
+                      ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+                      : team.slot === "1"
+                        ? "bg-team-1-fill text-team-1-fill-foreground"
+                        : "bg-team-2-fill text-team-2-fill-foreground",
                     won
                       ? "rounded-t-[22px]"
                       : index === 0
-                        ? "rounded-tr-[22px] border-l-0"
-                        : "rounded-tl-[22px] border-r-0",
-                    // Level ground keeps both its corners and its middle line.
-                    !winnerId && index === 0 && "border-l-[3px]",
+                        ? "rounded-tr-[22px]"
+                        : "rounded-tl-[22px]",
                     styles.podiumRise,
                   )}
                   style={{
@@ -297,7 +317,7 @@ export function ChallengeResultCanvas({
                       <strong
                         data-testid={`challenge-total-${team.slot}`}
                         className={cn(
-                          "akwaan-numeral font-bold",
+                          "akwaan-numeral font-extrabold [font-family:var(--look-number-font)]",
                           won
                             ? "text-[92px] leading-[100px]"
                             : "text-[68px] leading-[76px]",
@@ -314,8 +334,8 @@ export function ChallengeResultCanvas({
                   )}
                   <span
                     className={cn(
-                      "mt-1 flex max-w-full items-center gap-2 font-bold",
-                      long ? "text-[20px] leading-[26px]" : "text-[23px] leading-[30px]",
+                      "mt-1 flex max-w-full items-center gap-2 font-normal [font-family:var(--look-title-font)]",
+                      long ? "text-[21px] leading-[26px]" : "text-[26px] leading-[31px]",
                     )}
                   >
                     <TeamDot slot={team.slot} size={18} />
@@ -329,24 +349,24 @@ export function ChallengeResultCanvas({
           })}
         </div>
 
-        <section className="flex min-w-0 flex-1 basis-0 flex-col items-end self-center">
+        <section className="flex min-w-0 flex-1 basis-0 flex-col items-end self-center max-[1023px]:items-center">
           <div className="flex flex-col items-center gap-7">
             {podium.length === 2 && podium.every((team) => team.score !== undefined) && (
               <div
                 data-testid="challenge-result-match-score"
                 className={cn(
-                  "box-border flex flex-col items-center gap-1 rounded-[22px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-6 pb-3 pt-2",
+                  "box-border flex flex-col items-center gap-1 rounded-[22px] bg-[var(--look-surface-3)] px-6 pb-3 pt-2",
                   styles.resultRise,
                 )}
                 style={{ animationDelay: "420ms" }}
               >
-                <span className="whitespace-nowrap text-[19px] font-medium leading-7 text-brand-slate">
+                <span className="whitespace-nowrap text-[19px] font-medium leading-7 text-[color:var(--look-on-soft)]">
                   المباراة الحين
                 </span>
-                <span className="flex items-center gap-3.5 text-[44px] font-bold leading-[52px]">
+                <span className="flex items-center gap-3.5 text-[44px] font-extrabold leading-[52px] text-[color:var(--look-gold)] [font-family:var(--look-number-font)]">
                   <TeamDot slot={podium[0]!.slot} size={20} />
                   <span className="akwaan-numeral">{podium[0]!.score}</span>
-                  <span aria-hidden className="text-[28px] text-brand-slate">
+                  <span aria-hidden className="text-[28px] text-[color:var(--look-on-soft)]">
                     –
                   </span>
                   <span className="akwaan-numeral">{podium[1]!.score}</span>
@@ -356,7 +376,7 @@ export function ChallengeResultCanvas({
             )}
             {continueAction && (
               <div className="flex flex-col items-center gap-3">
-                <span className="text-[21px] font-medium leading-7 text-brand-slate">
+                <span className="text-[21px] font-medium leading-7 text-[color:var(--look-on-soft)]">
                   اللي بعده
                 </span>
                 <button
@@ -369,7 +389,7 @@ export function ChallengeResultCanvas({
                       : "challenge-result-continue"
                   }
                   className={cn(
-                    "box-border flex h-[72px] items-center gap-3.5 whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 text-[28px] font-bold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-60",
+                    "box-border flex h-[72px] items-center gap-3.5 whitespace-nowrap rounded-full bg-[var(--look-gold)] px-7 text-[28px] font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)] transition-transform hover:-translate-y-0.5 disabled:opacity-60",
                     styles.lit,
                   )}
                   style={
@@ -384,6 +404,6 @@ export function ChallengeResultCanvas({
           </div>
         </section>
       </div>
-    </div>
+    </LookStage>
   );
 }

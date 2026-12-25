@@ -31,10 +31,14 @@ describe("the active-team accent lives on the turn heading only", () => {
     const orbit = read(
       "src/features/live-game-session/match/components/world-orbit.tsx",
     );
-    // The only identity a circle may carry is the winner's, and only as a
-    // dot on its corner — never as the circle's own fill. (The laptop board,
-    // `laptop-orbit.tsx`, fills the circle instead: same winner, same rule.)
-    expect(orbit).toContain("completed && owner && owner.dot");
+    // The only identity a circle may carry is the winner's, as its fill, and
+    // `PositionDisc` paints it on a finished challenge alone.
+    expect(orbit).toContain("ownerFill: owner.dot");
+    expect(
+      read(
+        "src/features/live-game-session/match/components/position-disc.tsx",
+      ),
+    ).toMatch(/completed\s*\? cn\("text-white", ownerFill \?\? DRAW\)/);
     expect(orbit).not.toContain("owner.solid");
     expect(orbit).not.toContain("activeIdentity");
     expect(orbit).not.toContain("selectingTeamId");

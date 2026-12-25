@@ -180,6 +180,20 @@ beforeEach(() => {
   );
 });
 
+const planet = (name: string) => screen.getByRole("button", { name });
+
+/** The World in the middle of the wheel is the one the panel describes. */
+function centreWorld(name: string) {
+  if (planet(name).getAttribute("aria-current") !== "true")
+    fireEvent.click(planet(name));
+}
+
+/** A side World comes to the middle on the first press and opens on the next. */
+function openWorld(name: string) {
+  centreWorld(name);
+  fireEvent.click(planet(name));
+}
+
 function chooseFourScopes() {
   for (let index = 1; index <= 4; index += 1) {
     fireEvent.click(screen.getByRole("button", { name: `نطاق ${index}` }));
@@ -190,19 +204,8 @@ describe("home is a dashboard of Worlds", () => {
   it("leads with the approved product explanation and real World controls", () => {
     renderHome();
 
-    const headline = screen.getByRole("heading", { level: 1 });
-    // The approved identity breaks the promise over two lines and colours the
-    // second, so the comma that used to join them is gone. Asserted as two
-    // phrases rather than one string: the guard is that the headline still
-    // makes the product's claim, not that it is punctuated a particular way.
-    expect(headline).toHaveTextContent("3 عوالم مختلفة");
-    expect(headline).toHaveTextContent("منافسة واحدة");
-    // The name has to be in the hero itself, not only the footer: it is what
-    // lets a search result show «أكوان» rather than the bare domain.
-    const lead = headline.nextElementSibling;
-    expect(lead?.tagName).toBe("P");
-    expect(lead).toHaveTextContent(
-      /^أكوان لعبة تحديات جماعية للمّة، وكل عالم له تحديه الخاص\. شاشة وحدة للكل، جوال لكل لاعب، وفريق ضد فريق\.$/,
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "كل جولة لعبة ثانية",
     );
     // Each active World is a circular portal button keyed by its name.
     expect(
@@ -211,18 +214,13 @@ describe("home is a dashboard of Worlds", () => {
     // The ordered selection surface and the action that finishes the plan.
     expect(screen.getByTestId("world-selection-sidebar")).toBeInTheDocument();
     expect(screen.getByTestId("worlds-home-start")).toBeInTheDocument();
-    // With nothing chosen the bar sits in the page, not pinned over it.
-    expect(screen.getByTestId("world-selection-sidebar")).toHaveAttribute(
-      "data-pinned",
-      "false",
-    );
     // A World's signature label still renders (anime → الكومبو).
     expect(screen.getAllByText("الكومبو").length).toBeGreaterThan(0);
   });
 
-  it("gives every World its own challenge, read from its Scopes, in a caption of one shape", () => {
+  it("gives every World its own challenge, read from its Scopes", () => {
     renderHome();
-    // The chip comes from the signature slot, not from the World's name, so
+    // The label comes from the signature slot, not from the World's name, so
     // «تاريخ» (no name alias anywhere) still shows the challenge its Scopes carry.
     for (const [name, label] of [
       ["كرة القدم", "أفضل 5"],
@@ -230,23 +228,12 @@ describe("home is a dashboard of Worlds", () => {
       ["ألعاب الفيديو", "المرحلة"],
       ["تاريخ", "من أول نغمة"],
     ] as const) {
-      const card = screen.getByRole("button", { name }).closest<HTMLElement>("[data-testid=world-card]")!;
-      expect(within(card).getByTestId("world-signature")).toHaveTextContent(label);
+      centreWorld(name);
+      expect(screen.getByTestId("world-name")).toHaveTextContent(name);
+      expect(screen.getByTestId("world-signature")).toHaveTextContent(label);
     }
-    // Every caption reserves the same rows, so none is taller than another.
-    const captions = screen.getAllByTestId("world-caption");
-    expect(captions).toHaveLength(4);
-    for (const caption of captions) {
-      // Two rows only: the name and the challenge pill. No Scope slots.
-      expect(caption.children).toHaveLength(2);
-      // The name: one line, never wrapped, never cut with an ellipsis.
-      expect(caption.children[0]).toHaveClass("h-8");
-      expect(within(caption).getByTestId("world-name").firstElementChild).toHaveClass(
-        "whitespace-nowrap",
-      );
-      expect(caption.children[1]).toHaveClass("min-h-[1.625rem]");
-      expect(within(caption).queryAllByRole("listitem")).toHaveLength(0);
-    }
+    // One line, never wrapped: a long name shrinks to fit.
+    expect(screen.getByTestId("world-name")).toHaveClass("whitespace-nowrap");
   });
 
   it("celebrates a World whose questions are all played and nudges to another", () => {
@@ -256,40 +243,35 @@ describe("home is a dashboard of Worlds", () => {
     ]);
     renderHome();
 
-    const finished = screen.getByRole("button", { name: "كرة القدم" })
-      .closest<HTMLElement>("[data-testid=world-card]")!;
+    centreWorld("كرة القدم");
     // «ختمته! (كأس) عالم جديد بانتظارك»: an achievement, not an empty count.
-    const badge = within(finished).getByTestId("world-finished");
+    const badge = screen.getByTestId("world-finished");
     expect(badge).toHaveTextContent("ختمته!");
     expect(within(badge).getByLabelText("كأس")).toBeTruthy();
-    expect(
-      within(finished).getByTestId("world-finished-nudge"),
-    ).toHaveTextContent("عالم جديد بانتظارك");
-    expect(within(finished).queryByText("0")).toBeNull();
+    expect(screen.getByTestId("world-finished-nudge")).toHaveTextContent(
+      "عالم جديد بانتظارك",
+    );
+    expect(screen.queryByTestId("world-remaining")).toBeNull();
 
-    const open = screen.getByRole("button", { name: "أنمي" }).closest<HTMLElement>("[data-testid=world-card]")!;
-    expect(within(open).getByTestId("world-remaining")).toHaveTextContent(
-      "12سؤال",
-    );
-    expect(within(open).queryByTestId("world-finished")).toBeNull();
-    expect(within(open).getByTestId("world-signature")).toHaveTextContent(
-      "الكومبو",
-    );
+    centreWorld("أنمي");
+    expect(screen.getByTestId("world-remaining")).toHaveTextContent("12 سؤال");
+    expect(screen.queryByTestId("world-finished")).toBeNull();
+    expect(screen.getByTestId("world-signature")).toHaveTextContent("الكومبو");
   });
 
-  it("shows no chip, but keeps the row, for a World whose Scopes carry no signature", () => {
+  it("names no challenge for a World whose Scopes carry no signature", () => {
     mocks.scopes = mocks.scopes.map((entry) => ({
       ...entry,
       usableSlots: entry.usableSlots.filter((slot) => slot.family !== "signature"),
     }));
     renderHome();
-    const card = screen.getByRole("button", { name: "تاريخ" }).closest<HTMLElement>("[data-testid=world-card]")!;
-    expect(within(card).getByTestId("world-signature")).toBeEmptyDOMElement();
+    centreWorld("تاريخ");
+    expect(screen.queryByTestId("world-signature")).toBeNull();
   });
 
   it("opens a World over the home page, which stays behind out of reach", () => {
     renderHome();
-    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    openWorld("كرة القدم");
 
     const overlay = screen.getByRole("dialog");
     expect(overlay).toBe(screen.getByTestId("scope-focus-mode"));
@@ -318,7 +300,7 @@ describe("home is a dashboard of Worlds", () => {
 
   it("goes back on a press anywhere that is not a Scope or a control", () => {
     renderHome();
-    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    openWorld("كرة القدم");
     fireEvent.click(screen.getByRole("button", { name: "نطاق 1" }));
     // A Scope is a pick, not a way out.
     expect(screen.getByRole("dialog")).toBeInTheDocument();
@@ -338,14 +320,14 @@ describe("home is a dashboard of Worlds", () => {
 
   it("goes back on Escape", () => {
     renderHome();
-    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    openWorld("كرة القدم");
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("builds a guest selection locally and updates the selected Worlds rail", () => {
     renderHome();
-    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    openWorld("كرة القدم");
     const confirm = screen.getAllByRole("button", {
       name: /تأكيد النطاقات/,
     })[0];
@@ -376,18 +358,13 @@ describe("home is a dashboard of Worlds", () => {
     const picks = within(bar).getByTestId("selected-scope-names");
     expect(picks).toHaveClass("truncate");
     expect(picks).toHaveAttribute("title", "نطاق 1 · نطاق 2 · نطاق 3 · نطاق 4");
-    // The bar is one row from a laptop up, its button at the far end.
-    expect(bar).toHaveClass("lg:flex-nowrap");
-    expect(bar.lastElementChild).toContainElement(
-      screen.getByTestId("worlds-home-start"),
-    );
     expect(screen.queryByTestId("world-scope-chips")).toBeNull();
     expect(mocks.push).not.toHaveBeenCalled();
   });
 
   it("discards unconfirmed Scope changes when returning to Worlds", () => {
     renderHome();
-    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    openWorld("كرة القدم");
     fireEvent.click(screen.getByRole("button", { name: "نطاق 1" }));
     fireEvent.click(screen.getByRole("button", { name: "نطاق 2" }));
     fireEvent.click(screen.getAllByRole("button", { name: "رجوع للعوالم" })[0]);
@@ -402,7 +379,7 @@ describe("home is a dashboard of Worlds", () => {
         { name: "تعديل كرة القدم" },
       ),
     ).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    openWorld("كرة القدم");
     expect(screen.getByTestId("scope-count")).toHaveTextContent(
       "0 من 4 مختارة",
     );
@@ -410,13 +387,13 @@ describe("home is a dashboard of Worlds", () => {
 
   it("hydrates confirmed Scopes when editing without reordering the World", () => {
     renderHome();
-    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    openWorld("كرة القدم");
     chooseFourScopes();
     fireEvent.click(
       screen.getAllByRole("button", { name: /تأكيد النطاقات/ })[0],
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    openWorld("كرة القدم");
     expect(screen.getByTestId("scope-count")).toHaveTextContent(
       "4 من 4 مختارة",
     );
@@ -443,7 +420,7 @@ describe("home is a dashboard of Worlds", () => {
   it("keeps the exactly-three World limit after confirmed Scope selections", () => {
     renderHome();
     for (const worldName of ["كرة القدم", "أنمي", "ألعاب الفيديو"]) {
-      fireEvent.click(screen.getByRole("button", { name: worldName }));
+      openWorld(worldName);
       chooseFourScopes();
       fireEvent.click(
         screen.getAllByRole("button", { name: /تأكيد النطاقات/ })[0],
@@ -457,6 +434,92 @@ describe("home is a dashboard of Worlds", () => {
     expect(
       screen.getByRole("button", { name: "كرة القدم" }),
     ).not.toBeDisabled();
+  });
+
+  const pick = (name: string) => {
+    openWorld(name);
+    chooseFourScopes();
+    fireEvent.click(
+      screen.getAllByRole("button", { name: /تأكيد النطاقات/ })[0],
+    );
+  };
+
+  it("keeps the count in sight once a World is picked", () => {
+    renderHome();
+    const bar = screen.getByTestId("world-selection-sidebar");
+    expect(bar).toHaveAttribute("data-pinned", "false");
+    pick("أنمي");
+    expect(bar).toHaveAttribute("data-pinned", "true");
+  });
+
+  it("follows the player over «اختره» only once all three are in", () => {
+    renderHome();
+    const bar = screen.getByTestId("world-selection-sidebar");
+    pick("كرة القدم");
+    pick("أنمي");
+    expect(bar).toHaveAttribute("data-ready", "false");
+    pick("ألعاب الفيديو");
+    expect(bar).toHaveAttribute("data-ready", "true");
+  });
+
+  it("finds a World picked earlier in its place, with the wheel at rest", () => {
+    const { unmount } = renderHome();
+    pick("أنمي");
+    unmount();
+    renderHome();
+    expect(screen.getByText("1/3")).toBeInTheDocument();
+    expect(planet("أنمي")).toHaveAttribute("aria-current", "true");
+  });
+
+  it("stays on the third pick, since no other can follow it", () => {
+    renderHome();
+    ["كرة القدم", "أنمي", "ألعاب الفيديو"].forEach(pick);
+    expect(planet("ألعاب الفيديو")).toHaveAttribute("aria-current", "true");
+    expect(screen.getByTestId("world-pick")).toBeEnabled();
+  });
+
+  it("names the World on the pick button", () => {
+    renderHome();
+    centreWorld("أنمي");
+    expect(screen.getByTestId("world-pick")).toHaveAccessibleName(
+      "اختره: عالم أنمي",
+    );
+  });
+
+  it("opens a World from the keyboard right after a swipe", () => {
+    renderHome();
+    const wheel = screen.getByTestId("world-wheel");
+    // jsdom's PointerEvent carries no position, so a MouseEvent stands in.
+    for (const [type, clientX] of [
+      ["pointerdown", 100],
+      ["pointerup", 200],
+    ] as const)
+      fireEvent(wheel, new MouseEvent(type, { bubbles: true, clientX }));
+    const middle = within(wheel)
+      .getAllByRole("button")
+      .find((button) => button.getAttribute("aria-current") === "true")!;
+    fireEvent.keyDown(middle, { key: "Enter" });
+    fireEvent.click(middle);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("takes a World back out from the middle of the wheel", () => {
+    renderHome();
+    openWorld("أنمي");
+    chooseFourScopes();
+    fireEvent.click(
+      screen.getAllByRole("button", { name: /تأكيد النطاقات/ })[0],
+    );
+    // The wheel has moved on to the next World to pick.
+    expect(planet("أنمي")).not.toHaveAttribute("aria-current");
+    centreWorld("أنمي");
+    const remove = screen.getByRole("button", { name: "إزالة أنمي" });
+    expect(remove).toHaveTextContent("شيله");
+    fireEvent.click(remove);
+    expect(planet("أنمي")).toHaveAttribute("aria-pressed", "false");
+    expect(
+      within(screen.getByTestId("world-selection-sidebar")).getByText("0/3"),
+    ).toBeInTheDocument();
   });
 
   it("communicates every ordered selection step and enables the start only at 3/3", () => {
@@ -475,7 +538,7 @@ describe("home is a dashboard of Worlds", () => {
       "أنمي",
       "ألعاب الفيديو",
     ].entries()) {
-      fireEvent.click(screen.getByRole("button", { name: worldName }));
+      openWorld(worldName);
       chooseFourScopes();
       fireEvent.click(
         screen.getAllByRole("button", { name: /تأكيد النطاقات/ })[0],
@@ -499,7 +562,7 @@ describe("home is a dashboard of Worlds", () => {
   it("creates the Match from here and opens its room", async () => {
     renderHome();
     for (const worldName of ["كرة القدم", "أنمي", "ألعاب الفيديو"]) {
-      fireEvent.click(screen.getByRole("button", { name: worldName }));
+      openWorld(worldName);
       chooseFourScopes();
       fireEvent.click(
         screen.getAllByRole("button", { name: /تأكيد النطاقات/ })[0],
@@ -550,7 +613,7 @@ describe("the hero's solo trial link", () => {
     const link = trialLink();
     expect(link).toHaveAttribute("href", "/try");
     expect(link).toHaveTextContent("العب ضد مقمق");
-    expect(link).toHaveTextContent("تجربة لحالك، بدون تسجيل");
+    expect(link).toHaveAttribute("title", "تجربة لحالك، بدون تسجيل");
   });
 
   it.each([

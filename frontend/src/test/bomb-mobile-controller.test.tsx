@@ -971,7 +971,7 @@ describe("ownership follows the server, never a team comparison", () => {
 describe("the shared screen keeps the room's Bomb", () => {
   it("keeps the question, the image and the dramatic clock", () => {
     renderHost(withImage([]));
-    expect(document.body.textContent).toContain(PROMPT);
+    expect(screen.getByTestId("play-title")).toHaveTextContent(PROMPT);
     expect(document.querySelector("img")).not.toBeNull();
     expect(screen.getAllByTestId("bomb-dial")[0]).toHaveTextContent("18");
   });

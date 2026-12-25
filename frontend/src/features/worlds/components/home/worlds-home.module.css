@@ -1,0 +1,162 @@
+/*
+ * The home page's own ground: charcoal that lightens section by section, with
+ * the look's dots over it.
+ */
+.page {
+  /* One screen, with the host zoom of a television taken back out. */
+  --vw: calc(100vw / var(--host-zoom, 1));
+  --vh: calc(100svh / var(--host-zoom, 1));
+  --dots: radial-gradient(rgb(255 255 255 / 0.055) 1.5px, transparent 1.7px);
+  /* The page starts darker than the lit ground, and lightens on the way down. */
+  --look-ground: var(--look-page);
+  overflow-x: clip;
+}
+.heading {
+  font-size: 34px;
+}
+.textLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--look-lavender-soft);
+  font-size: 17px;
+  font-weight: 700;
+  text-underline-offset: 6px;
+}
+.textLink:hover {
+  color: var(--look-gold);
+  text-decoration: underline;
+}
+
+.how,
+.worlds,
+.coming {
+  position: relative;
+  background-size:
+    22px 22px,
+    auto;
+}
+.how {
+  scroll-margin-top: 66px;
+  padding: 36px 14px 44px;
+  background-image:
+    var(--dots), linear-gradient(var(--look-page), var(--look-surface) 240px);
+  text-align: center;
+}
+.how .video {
+  max-width: 860px;
+  margin: 22px auto 10px;
+}
+.worlds {
+  isolation: isolate;
+  scroll-margin-top: 54px;
+  padding: 34px 0 56px;
+  background-image:
+    var(--dots),
+    linear-gradient(var(--look-surface), var(--look-surface-2) 240px);
+}
+.notice {
+  width: min(560px, 100% - 32px);
+  margin: 40px auto;
+}
+
+.coming {
+  scroll-margin-top: 66px;
+  padding: 44px 14px 48px;
+  background-image:
+    var(--dots), linear-gradient(var(--look-surface-3), var(--look-edge) 240px);
+  text-align: center;
+}
+.asleep {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 12px;
+  max-width: 1180px;
+  margin: 20px auto 30px;
+  padding: 0;
+  list-style: none;
+}
+.asleep li {
+  width: min(104px, 30%);
+}
+.asleep svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.asleep b {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+}
+.suggest strong {
+  display: block;
+  margin-bottom: 14px;
+  color: #fff;
+  font: 400 22px/1.5 var(--look-title-font);
+}
+.suggest div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.suggest a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--look-cream);
+  color: var(--look-ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.suggest a:hover {
+  background: #fff;
+}
+.page a:focus-visible,
+.page [tabindex="-1"]:focus-visible {
+  outline: 3px solid var(--look-gold);
+  outline-offset: 3px;
+}
+.page #worlds-title:focus-visible {
+  outline: none;
+}
+
+@media (min-width: 901px) {
+  .heading {
+    font-size: 44px;
+  }
+  .how {
+    scroll-margin-top: 76px;
+    padding: 64px 32px 72px;
+  }
+  .worlds {
+    scroll-margin-top: 76px;
+    padding-bottom: 72px;
+  }
+  .coming {
+    padding: 70px 32px 64px;
+  }
+  .asleep {
+    gap: 24px 18px;
+  }
+  .asleep li {
+    width: 170px;
+  }
+  .asleep b {
+    font-size: 22px;
+  }
+  .suggest strong {
+    font-size: 28px;
+  }
+}
+@media (min-width: 1341px) {
+  .heading {
+    font-size: 56px;
+  }
+}
