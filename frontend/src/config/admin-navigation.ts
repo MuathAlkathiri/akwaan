@@ -8,6 +8,7 @@ import {
   Gift,
   MessageSquareIcon,
   Mic,
+  Music,
   SpellCheck,
   Receipt,
   History,
@@ -54,6 +55,14 @@ export const adminNavigation: AdminNavigationItem[] = [
     dashboardDescription: "مراجعة المرشحات واعتمادها كمسودات فقط.",
   },
   { label: "صندوق المراجعة", href: REVIEW_INBOX_HREF, icon: Inbox },
+  {
+    label: "مكتبة الأغاني",
+    href: "/admin/song-library",
+    icon: Music,
+    showOnDashboard: true,
+    dashboardTitle: "مكتبة الأغاني",
+    dashboardDescription: "اسمع الأغاني المقترحة واختر الحلوة منها.",
+  },
   {
     label: "ملاحظات اللاعبين",
     href: "/admin/player-feedback",
