@@ -1,3 +1,4 @@
+import { colourPartUrls } from './colour-part';
 import { idsFrom } from './gameplay-content-ids';
 import {
   GameplayCommandPayload,
@@ -74,6 +75,8 @@ export interface ClosestRuntimeItem {
   prompt: unknown;
   media?: unknown;
   correctValue: number;
+  /** `colour-hue` only: the approved layers the phone may paint, by version. */
+  colourPart?: string;
   slider?: {
     mode: 'numeric-range' | 'between-anchors' | 'colour-hue' | 'voice-mimic';
     min: number;
@@ -1253,6 +1256,9 @@ function publicState(
         item.media as ContentItemMedia | null | undefined,
       ),
       ...(item.slider ? { slider: publicSlider(item.slider) } : {}),
+      ...(item.colourPart
+        ? { colourPart: colourPartUrls(item.id, item.colourPart) }
+        : {}),
     }),
     // The answer window only. While a reveal holds, `deadlineAt` is when the
     // room moves on, which is `advanceAt` — never a timer to draw.

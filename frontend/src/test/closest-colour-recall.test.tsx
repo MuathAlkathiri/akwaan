@@ -50,6 +50,23 @@ vi.mock(
   }),
 );
 
+const part = vi.hoisted(() => ({
+  asked: [] as unknown[],
+  ready: false,
+}));
+vi.mock(
+  "@/features/live-game-session/components/closest-colour-part",
+  () => ({
+    useColourPart: (urls: unknown) => {
+      part.asked.push(urls);
+      return urls && part.ready ? { width: 1, height: 1 } : null;
+    },
+    ColourPartPicture: ({ hue }: { hue: number | null }) => (
+      <div data-testid="closest-colour-part" data-hue={String(hue)} />
+    ),
+  }),
+);
+
 import { ClosestGameplayPanel } from "@/features/live-game-session/components/closest-gameplay-panel";
 
 const DEADLINE = "2026-01-01T00:00:45.000Z";
@@ -106,6 +123,8 @@ describe("مين أقرب — تذكّر اللون", () => {
     mocks.gameplayCommand.mockReset();
     mocks.remaining = { [DEADLINE]: 45_000 };
     mocks.phone = false;
+    part.asked = [];
+    part.ready = false;
   });
 
   describe("the colour helpers", () => {
@@ -241,6 +260,58 @@ describe("مين أقرب — تذكّر اللون", () => {
       expect(screen.getByTestId("closest-submit")).toBeDisabled();
       fireEvent.click(screen.getByTestId("closest-submit"));
       expect(mocks.gameplayCommand).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("the asked part, painted on the phone", () => {
+    const colourPart = {
+      picture: "/colour-parts/item-1/v1/picture.webp",
+      cover: "/colour-parts/item-1/v1/cover.webp",
+    };
+    const painted = (modeState: Record<string, unknown> = {}) =>
+      runtime({
+        currentItemJson: JSON.stringify({ ...colourItem, colourPart }),
+        ...modeState,
+      });
+
+    it("follows the slider in place of the circle, grey until the first move", () => {
+      mocks.phone = true;
+      mocks.remaining[GREY_AT] = 0;
+      part.ready = true;
+      render(<ClosestGameplayPanel runtime={painted()} />);
+      const picture = () => screen.getByTestId("closest-colour-part");
+      expect(picture().dataset.hue).toBe("null");
+      expect(screen.queryByTestId("closest-colour-swatch")).toBeNull();
+      fireEvent.change(screen.getByTestId("closest-estimate-slider"), {
+        target: { value: "210" },
+      });
+      expect(picture().dataset.hue).toBe("210");
+      expect(mocks.gameplayCommand).not.toHaveBeenCalled();
+    });
+
+    it("keeps the circle until the part is ready", () => {
+      mocks.phone = true;
+      mocks.remaining[GREY_AT] = 0;
+      render(<ClosestGameplayPanel runtime={painted()} />);
+      expect(screen.getByTestId("closest-colour-swatch")).toBeTruthy();
+    });
+
+    it("starts loading while the room is still looking at the colour", () => {
+      mocks.phone = true;
+      mocks.remaining[GREY_AT] = 3_000;
+      part.ready = true;
+      render(<ClosestGameplayPanel runtime={painted()} />);
+      expect(part.asked.at(-1)).toEqual(colourPart);
+      expect(screen.queryByTestId("closest-colour-part")).toBeNull();
+    });
+
+    it("never reaches the shared screen", () => {
+      mocks.remaining[GREY_AT] = 0;
+      part.ready = true;
+      render(<ClosestGameplayPanel runtime={painted()} />);
+      expect(part.asked.every((urls) => !urls)).toBe(true);
+      expect(screen.queryByTestId("closest-colour-part")).toBeNull();
+      expect(picture().dataset.colour).toBe("grey");
     });
   });
 

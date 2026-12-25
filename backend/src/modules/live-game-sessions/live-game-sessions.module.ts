@@ -174,6 +174,10 @@ import { VoiceMimicJudgeService } from './application/voice-mimic-judge.service'
 import { VoiceMimicJudgingService } from './application/voice-mimic-judging.service';
 import { ClosestVoiceMimicController } from './presentation/closest-voice-mimic.controller';
 
+import { LocalImageStorageService } from '../../common/uploads/local-image-storage.service';
+import { ColourPartService } from './application/colour-part.service';
+import { ColourPartController } from './presentation/colour-part.controller';
+
 const applicationProviders = [
   StartFirstNoteGameplay,
   CreateLiveGameSession,
@@ -255,6 +259,8 @@ const applicationProviders = [
   VoiceMimicJudgingService,
   SavedVoiceClipRepository,
   SavedVoiceClipService,
+  LocalImageStorageService,
+  ColourPartService,
 ];
 
 @Module({
@@ -296,6 +302,7 @@ const applicationProviders = [
     GameplayParticipantInteractionController,
     ClosestVoiceMimicController,
     SavedVoiceClipsAdminController,
+    ColourPartController,
   ],
   providers: [
     StartMarhalaGameplay,
