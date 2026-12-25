@@ -1,0 +1,81 @@
+.row {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1360px;
+  margin: 14px auto 0;
+  padding: 0 4px;
+}
+.row h2 {
+  margin: 0 0 8px;
+  color: var(--look-on-soft);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+.row ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 22px;
+  background: var(--look-surface);
+}
+.row li > div {
+  min-width: 0;
+  flex: 1;
+}
+.row .planet {
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+.row h3,
+.row p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row h3 {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 28px;
+}
+.row p {
+  color: var(--look-on-soft);
+  font-size: 15px;
+  line-height: 24px;
+}
+.row .change {
+  min-height: 44px;
+  flex: none;
+  padding: 0 20px;
+  font-size: 18px;
+}
+.note {
+  flex: none;
+  color: var(--look-on-soft);
+  font-size: 15px;
+  font-weight: 700;
+}
+@media (min-width: 640px) {
+  .row {
+    padding: 0 24px;
+  }
+}
+@media (min-width: 768px) {
+  .row ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}

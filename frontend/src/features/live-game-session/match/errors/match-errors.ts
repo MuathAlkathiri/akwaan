@@ -30,6 +30,12 @@ const messages: Record<string, string> = {
   MATCH_CONCURRENT_MODIFICATION: "سبقكم جهاز ثاني. نجيب آخر حالة الحين.",
   MATCH_PICK_FORBIDDEN: "الاختيار لغيرك هالمرة.",
 
+  // Changing a World's Scopes in the waiting room.
+  MATCH_SCOPES_LOCKED: "بدأت المباراة، وما عاد تتغيّر النطاقات.",
+  MATCH_REPLAY_SCOPES_FIXED:
+    "هذي إعادة لنفس الأسئلة، فنطاقاتها ما تتغيّر.",
+  MATCH_SCOPE_CONTENT_SHORT: "أحد النطاقات ما فيه أسئلة كافية، اختر نطاق ثاني.",
+
   // The mechanic itself cannot be launched.
   CHALLENGE_NOT_LAUNCHABLE: "هذا التحدي غير متاح للعب حاليًا.",
   CHALLENGE_LAUNCHER_NOT_FOUND: "هذا التحدي غير متاح للعب حاليًا.",
@@ -130,7 +136,13 @@ export interface LocalizedMatchError {
 export function localizeMatchError(error: unknown): LocalizedMatchError {
   if (axios.isAxiosError(error)) {
     const data = error.response?.data as
-      | { code?: string; message?: string | string[]; error?: string }
+      | {
+          code?: string;
+          message?: string | string[];
+          error?: string;
+          /** The server's own Arabic, when it names what to change. */
+          details?: { userMessage?: string };
+        }
       | undefined;
     const code = data?.code ?? (error.code || "NETWORK_ERROR");
     const raw = Array.isArray(data?.message)
@@ -139,6 +151,7 @@ export function localizeMatchError(error: unknown): LocalizedMatchError {
     return {
       code,
       message:
+        data?.details?.userMessage ??
         messages[code] ??
         (error.response
           ? "ما ضبط. تأكد من الحالة وجرّب مرة ثانية."
