@@ -22,6 +22,7 @@ import {
   type FirstNoteSongRegistry,
   type FirstNoteSongScope,
 } from '../domain/first-note-songs';
+import { showsLatinSingers } from '../domain/first-note-latin-singers';
 import { FIRST_NOTE_SONG_REGISTRY } from '../domain/first-note-songs.data';
 import type {
   ArtistSong,
@@ -40,6 +41,8 @@ export interface FirstNoteCatalogSong {
   tier: FirstNoteFameTier;
   artist: FirstNoteArtist;
   track: ArtistSong;
+  /** The singer hint in a Scope that shows Latin names; absent, `nameAr`. */
+  latinSinger?: string;
   /** A song a person pinned (song-level registry), with its fame. */
   pinned?: FirstNotePinnedSong;
 }
@@ -244,6 +247,7 @@ export class FirstNoteSongCatalogService {
           tier,
           artist,
           track,
+          ...latinSingerOf(input.scopeKey, artist),
         });
       }
     }
@@ -307,6 +311,7 @@ export class FirstNoteSongCatalogService {
         tier: 'classic',
         artist: pin.artist,
         track,
+        ...latinSingerOf(input.scopeKey, pin.artist),
         pinned: pin,
       });
     }
@@ -453,6 +458,12 @@ export class FirstNoteSongCatalogService {
     return copy;
   }
 }
+
+const latinSingerOf = (
+  scopeKey: string,
+  artist: FirstNoteArtist,
+): Pick<FirstNoteCatalogSong, 'latinSinger'> =>
+  showsLatinSingers(scopeKey) ? { latinSinger: artist.name } : {};
 
 /**
  * Pins in the order a batch spends them (owner, 2026-12-15): one song of each

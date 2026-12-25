@@ -646,6 +646,29 @@ describe('ComposedVisualService — drawn puzzles answered by choosing', () => {
     expect(screen('combo')).toContain('COMBO_STAGE_REQUIRED');
   });
 
+  it('gives a drawn proverb its key words, and إكس أو accepts it', async () => {
+    const candidate = await contentAddressed().compose(
+      'picture-proverb',
+      'job-9:4',
+      { mechanicKey: 'moving-xo', scopeKey: 'wordplay-letters' },
+      'animals',
+    );
+    const payload = candidate.draft.answerPayload as Record<string, unknown>;
+    expect(payload.mode).toBe('match');
+    expect(payload.keyWords).toEqual(expect.any(Array));
+    expect(payload.options).toBeUndefined();
+    expect(
+      new DeterministicScreenService({
+        get: () => undefined,
+      } as unknown as ConfigService)
+        .screen(candidate.draft, candidate.authoring, {
+          worldKey: 'puzzles',
+          mechanicKey: 'moving-xo',
+        })
+        .findings.filter((finding) => finding.severity === 'blocking'),
+    ).toEqual([]);
+  });
+
   it('draws the template the slot was given', async () => {
     for (const variantKey of COMPOSED_PUZZLE_VARIANTS['wire-trace-terminal']) {
       const expected = composePuzzle(

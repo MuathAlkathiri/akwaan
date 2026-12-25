@@ -381,6 +381,9 @@ All puzzles in this Scope must be self-contained in the visible diagram. The pla
 | 21 | `meeting-point` | وين يلتقون؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 22 | `robot-stop` | وين يوقف الروبوت؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 23 | `ball-drop-floor` | وين تطيح الكورة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 24 | `hidden-line-exit` | وين بيطلع الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 25 | `cup-game` | لعبة الكاسات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 26 | `odd-mover` | مين يتحرك غير؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -532,7 +535,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: فيزياء مو لعب."
     },
     {
       "familyKey": "pulley-rope-system",
@@ -605,7 +610,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: درس علوم."
     },
     {
       "familyKey": "maze-exit-route",
@@ -745,7 +752,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: تتبّع طويل."
     },
     {
       "familyKey": "cam-linkage-motion",
@@ -832,7 +841,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         {
           "key": "count-crossings",
           "name": "عدّ التقاطعات",
-          "brief": "How many times one named thread crosses the others; three threads only."
+          "brief": "How many times one named thread crosses the others; three threads only.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep where the thread ends, no counting of crossings."
         },
         {
           "key": "broken-thread",
@@ -874,7 +885,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "The walk must pass the star."
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: عدّ طويل."
     },
     {
       "familyKey": "mirror-beam",
@@ -904,7 +917,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Five mirrors, at least three touched."
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: تتبّع صعب."
     },
     {
       "familyKey": "bomb-thread-end",
@@ -1009,7 +1024,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Sides with no common factor: the longest path."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: عدّ طويل."
     },
     {
       "familyKey": "travel-seconds",
@@ -1059,7 +1076,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "4 squares a second."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: قسمة مو لعبة."
     },
     {
       "familyKey": "gear-turns",
@@ -1109,7 +1128,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "A ratio that is not a whole number of turns either way."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: فيزياء."
     },
     {
       "familyKey": "pipe-flow-litres",
@@ -1159,7 +1180,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "The tank splits three ways."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: حساب."
     },
     {
       "familyKey": "thread-length",
@@ -1209,7 +1232,7 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Many medium segments."
         }
       ],
-      "capacity": 120
+      "capacity": 49
     },
     {
       "familyKey": "meeting-point",
@@ -1259,7 +1282,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Four to one from the right."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: مسألة مدرسة."
     },
     {
       "familyKey": "robot-stop",
@@ -1309,7 +1334,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Four orders that double back."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: جمع أرقام."
     },
     {
       "familyKey": "ball-drop-floor",
@@ -1359,7 +1386,99 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Narrow boards: short hops."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: تتخيلها وتراهن عليها."
+    },
+    {
+      "familyKey": "hidden-line-exit",
+      "name": "وين بيطلع الخط؟",
+      "description": "خط مستقيم يدخل ورا جدار، والجواب وين يطلع على المسطرة من 0 إلى 20.",
+      "playerSolve": "كمّل ميلان الخط بعينك من ورا الجدار.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "rising",
+          "name": "طالع",
+          "brief": "The line climbs behind the wall."
+        },
+        {
+          "key": "falling",
+          "name": "نازل",
+          "brief": "The line drops behind the wall."
+        },
+        {
+          "key": "wide-wall",
+          "name": "جدار عريض",
+          "brief": "A wider wall hides more of the line."
+        }
+      ],
+      "capacity": 90
+    },
+    {
+      "familyKey": "cup-game",
+      "name": "لعبة الكاسات",
+      "description": "أربع كاسات وكورة تحت وحدة، وأسهم مرقّمة تبدّل أماكنها. وين صارت الكورة؟",
+      "playerSolve": "امش مع الكورة سهم سهم.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "three-swaps",
+          "name": "ثلاث تبديلات",
+          "brief": "Three numbered swaps."
+        },
+        {
+          "key": "four-swaps",
+          "name": "أربع تبديلات",
+          "brief": "Four numbered swaps."
+        }
+      ],
+      "capacity": 90
+    },
+    {
+      "familyKey": "odd-mover",
+      "name": "مين يتحرك غير؟",
+      "description": "أربع رسمات، ثلاث منها تتحرك بنفس الطريقة ووحدة لا.",
+      "playerSolve": "تخيّل كل وحدة وهي تتحرك.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "how-they-move",
+          "name": "كيف تتحرك",
+          "brief": "Three that fly, jump or roll, and one that does not."
+        }
+      ],
+      "capacity": 26
     }
   ]
 }

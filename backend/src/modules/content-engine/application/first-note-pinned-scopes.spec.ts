@@ -1,3 +1,6 @@
+import { ConfigService } from '@nestjs/config';
+import { CandidateGeneratorService } from './candidate-generator.service';
+import { DeterministicScreenService } from './deterministic-screen.service';
 import { FirstNoteSongCatalogService } from './first-note-song-catalog.service';
 import { FIRST_NOTE_SONG_REGISTRY } from '../domain/first-note-songs.data';
 import {
@@ -5,13 +8,15 @@ import {
   validateFirstNoteSongRegistry,
 } from '../domain/first-note-songs';
 import {
+  openSongEntityId,
   openSongSlotFames,
   pinnedSlotsCovered,
   pinsCoverBatch,
 } from '../domain/first-note-open-songs';
 
 /**
- * من أول نغمة in the seven country Music Scopes pinned on 2026-12-14: each
+ * من أول نغمة in the Music Scopes pinned on 2026-12-14, and maghreb-music
+ * (2026-12-25): each
  * batch's catalog comes from the Scope's own verified recordings, and a batch
  * the unused pins cannot cover goes to open songs (the model names the song,
  * the reviewer picks the recording), as زمن الطيبين already did.
@@ -24,6 +29,7 @@ const SCOPES = [
   'levantine-music',
   'sheilat',
   'international-music',
+  'maghreb-music',
 ];
 /** The Music Scopes' own من أول نغمة templates: none of them sets a fame. */
 const MUSIC_TEMPLATES = ['trend', 'big-hit', 'mid-fame', 'classic'];
@@ -57,7 +63,7 @@ const storeFor = () => {
 };
 
 describe('the pinned من أول نغمة registry', () => {
-  it('holds the eight pinned Scopes, valid, with no era cut on the seven new ones', () => {
+  it('holds the nine pinned Scopes, valid, with no era cut but on زمن الطيبين', () => {
     expect(validateFirstNoteSongRegistry(FIRST_NOTE_SONG_REGISTRY)).toEqual([]);
     expect(Object.keys(FIRST_NOTE_SONG_REGISTRY).sort()).toEqual(
       ['zaman-al-tayyibin', ...SCOPES].sort(),
@@ -72,7 +78,7 @@ describe('the pinned من أول نغمة registry', () => {
         (sum, scope) => sum + FIRST_NOTE_SONG_REGISTRY[scope].songs.length,
         0,
       ),
-    ).toBe(204);
+    ).toBe(232);
   });
 
   it('keeps an English title English in international-music, and Arabic elsewhere', () => {
@@ -199,5 +205,137 @@ describe.each(SCOPES)('من أول نغمة in %s', (scope) => {
       // The first `distinct` songs of a fame are each a different singer.
       expect(new Set(artists.slice(0, distinct)).size).toBe(distinct);
     }
+  });
+});
+
+describe('«أغاني مغربية»: سعد لمجرد holds the most pins, never the batch', () => {
+  const scope = 'maghreb-music';
+  const pins = firstNoteSongsOf(scope)!.songs;
+  const SAAD = 544406111;
+  const isSaad = (id: string) =>
+    pins.some(
+      (song) => entityId(song.trackId) === id && song.artist.artistId === SAAD,
+    );
+
+  /** One batch of ten whose model picks سعد لمجرد wherever it can. */
+  const batch = async (usedEntityIds: string[]) => {
+    const catalog = (await new FirstNoteSongCatalogService(storeFor(), {
+      sleep: async () => undefined,
+    }).build({ scopeKey: scope, count: 10, variantKeys: [], usedEntityIds }))!;
+    const greedy = [...catalog.songs]
+      .sort(
+        (a, b) =>
+          Number(b.artist.artistId === SAAD) -
+          Number(a.artist.artistId === SAAD),
+      )
+      .slice(0, 10);
+    return new CandidateGeneratorService(
+      {} as never,
+      {} as never,
+      {} as never,
+      { get: () => undefined } as unknown as ConfigService,
+    )
+      .parse(
+        JSON.stringify({
+          candidates: greedy.map((song) => ({
+            songId: song.id,
+            clueKind: 'artist',
+            acceptedAnswers: [song.pinned!.titleAr],
+            factualClaims: ['claim'],
+          })),
+        }),
+        10,
+        'match',
+        { mechanicKey: 'first-note', songCatalog: catalog },
+      )
+      .map(
+        (candidate) =>
+          (candidate.draft.metadata as { entityId: string }).entityId,
+      );
+  };
+
+  it('gives him one song of the first ten, and at most half of the next ten', async () => {
+    const first = await batch([]);
+    expect(new Set(first).size).toBe(10);
+    expect(first.filter(isSaad)).toHaveLength(1);
+    const second = await batch(first);
+    expect(new Set([...first, ...second]).size).toBe(20);
+    expect(second.filter(isSaad).length).toBeLessThanOrEqual(5);
+  });
+
+  it('counts his duets as his, whoever the store files them under', () => {
+    const duet = pins.find((song) => song.trackId === 1622348360)!;
+    expect(duet.artist.artistId).toBe(SAAD);
+    expect(duet.artist.nameAr).toBe('سعد لمجرد وإليسا');
+  });
+
+  it('accepts a foreign title in Arabic and in Latin letters', () => {
+    const accepted = (key: string) => {
+      const song = pins.find((entry) => entry.key === key)!;
+      return [song.titleAr, song.titleStore, ...(song.alternates ?? [])];
+    };
+    expect(accepted('zouhair-bahaoui/decapotable')).toEqual(
+      expect.arrayContaining(['ديكابوطابل', 'ديكابوتابل', 'Décapotable']),
+    );
+    expect(accepted('cheba-maria/celibataire')).toEqual(
+      expect.arrayContaining(['سيليباتير', 'سليباتير', 'Célibataire']),
+    );
+    expect(accepted('cheb-khaled/cest-la-vie')).toContain("C'est la vie");
+  });
+});
+
+describe('«غزالي»: two songs of one title by two singers', () => {
+  const scope = firstNoteSongsOf('maghreb-music')!;
+  const pin = (key: string) => scope.songs.find((song) => song.key === key)!;
+  const saad = pin('saad-lamjarred/ghazali');
+  const dystinct = pin('dystinct/ghazali');
+  const draft = (song: typeof saad, trackId = song.trackId) => ({
+    prompt: { ar: 'وش اسم الأغنية؟' },
+    answerPayload: { mode: 'match', acceptedAnswers: [song.titleAr] },
+    mechanicPayload: {
+      variant: 'first-note',
+      contextualClue: { ar: song.artist.nameAr },
+      clueLabel: { ar: 'الفنان' },
+    },
+    metadata: { entityId: entityId(trackId) },
+  });
+  const repeats = (next: unknown, published: unknown) =>
+    new DeterministicScreenService({
+      get: () => undefined,
+    } as unknown as ConfigService)
+      .screen(next as never, null, {
+        candidateId: 'new',
+        scopeKey: 'maghreb-music',
+        worldKey: 'music',
+        mechanicKey: 'first-note',
+        historicalRecords: [
+          {
+            id: 'published-1',
+            sourceType: 'CANONICAL_READY',
+            scopeKey: 'maghreb-music',
+            worldKey: 'music',
+            draft: published as never,
+            mechanicKeys: ['first-note'],
+          },
+        ],
+      })
+      .findings.filter((finding) =>
+        /DUPLICATE|OVERLAP|REPEAT/.test(finding.code),
+      );
+
+  it('asks the second one after the first is in the library', () => {
+    expect(repeats(draft(dystinct), draft(saad))).toEqual([]);
+  });
+
+  it('still stops one of them asked twice, or from another recording', () => {
+    expect(repeats(draft(saad), draft(saad))).not.toEqual([]);
+    expect(repeats(draft(saad), draft(saad, 999))).not.toEqual([]);
+  });
+
+  it('ties a song the model names to the pin of its singer', () => {
+    const id = (singers: string[]) =>
+      openSongEntityId('maghreb-music', scope, { titles: ['غزالي'], singers });
+    expect(id(['ديستينكت', 'DYSTINCT'])).toBe(entityId(dystinct.trackId));
+    expect(id(['سعد لمجرد'])).toBe(entityId(saad.trackId));
   });
 });

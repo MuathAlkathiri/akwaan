@@ -117,6 +117,11 @@ Avoid breaking the core experience of puzzles.
     know-it-or-not items, medium leaning easy, never a trap. Riddles, proverbs
     and everyday word knowledge are allowed for it. It has its own families
     and shares none with Moving XO.
+  - **Easy and funny first (owner, 2026-12-25).** The owner reviewed every
+    family: a question is one direct sentence of 9 words or fewer, understood
+    from the picture at a glance, with small numbers. 55 families were paused as
+    too hard (each says so in its `pausedReason`), 11 were eased and 18 new ones
+    were added. Do not reopen a paused family without the owner.
 
 This file supplies presentation context only. It does not own mechanic behavior
 or Content Patterns.

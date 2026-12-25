@@ -60,6 +60,17 @@ export const COMPOSED_PUZZLE_FAMILIES = [
   'time-angle-intuition',
   'structured-subitizing-count',
   'visual-quantity-estimate',
+  'what-joins-them',
+  'one-word-fits',
+  'who-did-it',
+  'cup-game',
+  'picture-proverb',
+  // اقرأ خصمك, funny ones (owner, 2026-12-25)
+  'odd-one-among',
+  'odd-mover',
+  'count-the-legs',
+  'symbol-arithmetic',
+  'word-completion',
 ] as const;
 
 export type ComposedPuzzleFamily = (typeof COMPOSED_PUZZLE_FAMILIES)[number];
@@ -109,10 +120,22 @@ import {
 } from './composed-observation';
 import { PATHS_VARIANTS, PathsFamily, composePaths } from './composed-paths';
 import {
+  FUN_RYO_VARIANTS,
+  composeFunRyo,
+  isFunRyoFamily,
+} from './composed-ryo-fun';
+import {
+  FUN_XO_VARIANTS,
+  composeFunXo,
+  isFunXoFamily,
+} from './composed-xo-fun';
+import {
   NUMBERS_VARIANTS,
   NumbersFamily,
   composeNumbers,
 } from './composed-numbers';
+import { CLOSE_UPS, CLOSE_UP_SIZE } from './close-ups';
+import { DrawPlace, nextOf } from './composed-fun-kit';
 import { CUBE_NETS, Cell, cubeNetNormals, cubeNetOpposites } from './cube-nets';
 
 export { CUBE_NETS, cubeNetNormals, cubeNetOpposites };
@@ -151,6 +174,8 @@ export const COMPOSED_PUZZLE_VARIANTS = {
   ...LETTERS_VARIANTS,
   ...WORDLE_VARIANTS,
   ...NUMBERS_VARIANTS,
+  ...FUN_XO_VARIANTS,
+  ...FUN_RYO_VARIANTS,
 } as const satisfies Record<ComposedPuzzleFamily, readonly string[]>;
 
 export interface ComposedPuzzle extends ComposedPuzzleDrawing {
@@ -1225,18 +1250,10 @@ export function fragmentSvg(
     );
   }
   if (variantKey === 'close-up') {
-    // A window half the drawing wide, somewhere around its middle.
-    const windows = [
-      [8, 8],
-      [5, 7],
-      [11, 7],
-      [7, 11],
-      [10, 10],
-    ];
-    const [left, top] = windows[detail % windows.length];
+    const [left, top] = CLOSE_UPS[thing.key];
     return frame(
       card(
-        `<svg data-thing="${thing.key}" x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${left} ${top} 16 16" fill="none">${thing.body}</svg>`,
+        `<svg data-thing="${thing.key}" x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${left} ${top} ${CLOSE_UP_SIZE} ${CLOSE_UP_SIZE}" fill="none">${thing.body}</svg>`,
       ),
     );
   }
@@ -1289,18 +1306,25 @@ export function fragmentSvg(
   );
 }
 
-function composeFragment(seed: string, variantKey: string): ComposedPuzzle {
+function composeFragment(
+  seed: string,
+  variantKey: string,
+  place?: DrawPlace,
+): ComposedPuzzle {
   const random = seededRandom(`visual-closure-fragment:${variantKey}:${seed}`);
-  const thing = pick(
+  const thing = nextOf(
     drawnThings().filter(
       (entry) =>
         entry.category !== 'place' &&
+        (variantKey !== 'close-up' || entry.key in CLOSE_UPS) &&
         (variantKey !== 'shadow' || entry.twins.length <= SHADOW_MAX_TWINS) &&
         // Cut into tiles, a thin drawing leaves tiles with nothing on them:
         // only well-filled drawings are cut up.
         (variantKey !== 'shattered' || entry.twins.length >= 1),
     ),
-    random,
+    `fragment:${variantKey}`,
+    seed,
+    place,
   );
   const detail = Math.floor(random() * 20);
   const { options, correctOptionId } = thingAmongItsKind(thing, random);
@@ -1314,10 +1338,10 @@ function composeFragment(seed: string, variantKey: string): ComposedPuzzle {
         : variantKey === 'close-up'
           ? 'هذي صورة مقرّبة من وش؟'
           : variantKey === 'upside-down'
-            ? 'الرسمة مقلوبة فوق تحت. وش هي؟'
+            ? 'وش الرسمة المقلوبة؟'
             : variantKey === 'shattered'
-              ? 'الرسمة مقطّعة ومتلخبطة. وش هي؟'
-              : 'نصّه مغطّى. وش هو؟',
+              ? 'وش الرسمة المقطّعة؟'
+              : 'وش اللي نصّه مغطّى؟',
     options,
     correctOptionId,
     distractorRationale: options
@@ -1611,13 +1635,22 @@ export function composePuzzle(
   familyKey: ComposedPuzzleFamily,
   seed: string,
   variantKey?: string,
+  /** Where it sits in its batch, for a family walked through a list. */
+  place?: DrawPlace,
 ): ComposedPuzzle {
   const variant = chooseVariant(familyKey, seed, variantKey);
+  if (isFunXoFamily(familyKey)) {
+    return composeFunXo(familyKey, seed, variant, place) as ComposedPuzzle;
+  }
+  if (isFunRyoFamily(familyKey)) {
+    return composeFunRyo(familyKey, seed, variant, place) as ComposedPuzzle;
+  }
   if (familyKey in NUMBERS_VARIANTS) {
     return composeNumbers(
       familyKey as NumbersFamily,
       seed,
       variant,
+      place,
     ) as ComposedPuzzle;
   }
   if (familyKey in PATHS_VARIANTS) {
@@ -1656,6 +1689,7 @@ export function composePuzzle(
       familyKey as ObservationFamily,
       seed,
       variant,
+      place,
     ) as ComposedPuzzle;
   }
   if (familyKey in ASSEMBLY_VARIANTS) {
@@ -1669,7 +1703,7 @@ export function composePuzzle(
   if (familyKey === 'opposite-cube-faces') return composeCubeNet(seed, variant);
   if (familyKey === 'fold-and-punch') return composeFold(seed, variant);
   if (familyKey === 'visual-closure-fragment') {
-    return composeFragment(seed, variant);
+    return composeFragment(seed, variant, place);
   }
   if (familyKey === 'spot-the-difference') {
     return composeDifference(seed, variant);

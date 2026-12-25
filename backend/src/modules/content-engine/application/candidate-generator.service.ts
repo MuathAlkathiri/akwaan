@@ -147,7 +147,7 @@ import {
   matchCatalogAnswer,
 } from '../domain/catalog-answers';
 import { isFcCardFamily } from '../domain/fc-card-angles';
-import { isComposedFamily } from '../domain/composed-visuals';
+import { isComposedFamily, isWalkedFamily } from '../domain/composed-visuals';
 import {
   formatVehiclePhotoLibrary,
   VehiclePhotoHostSummary,
@@ -166,6 +166,11 @@ import {
   pinnedSlotsCovered,
   usedSongLabels,
 } from '../domain/first-note-open-songs';
+import {
+  clueNamesSinger,
+  latinSingerName,
+  showsLatinSingers,
+} from '../domain/first-note-latin-singers';
 import { EngineBudgetService } from './engine-budget.service';
 import {
   FirstNoteSongCatalogService,
@@ -2056,6 +2061,7 @@ function taskGuidanceOf(
               options.openSongs.scope,
               options.openSongs.usedEntityIds,
             ),
+            latinSingers: showsLatinSingers(options.openSongs.scopeKey),
             spares: OPEN_SONG_SPARES,
             pinned: (options.openSongs.pins ?? []).map((song) => song.pinned!),
           }),
@@ -2905,8 +2911,9 @@ export class CandidateGeneratorService {
           familyBankSliderMode(banked.entry.slider!)
         );
       });
-    // «اقرأ خصمك» Bank-Direct: every slot of a text batch is a bank entry that
-    // fixes the whole question, its options and why each wrong one is wrong.
+    // «اقرأ خصمك» Bank-Direct: every slot of the batch is a picture the engine
+    // draws or a bank entry that fixes the whole question, its options and why
+    // each wrong one is wrong.
     // Its wording was approved, so nobody is asked to word it again.
     const bankDirectRyo =
       !fullyComposed &&
@@ -2914,8 +2921,10 @@ export class CandidateGeneratorService {
       count > 0 &&
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
+        // Drawn by the engine: it needs no writer either.
+        if (isComposedFamily(slot?.familyKey))
+          return Boolean(this.composedVisuals);
         if (slot?.evidenceType !== 'none') return false;
-        if (isComposedFamily(slot.familyKey)) return false;
         const banked = bank.plans.get(ordinal);
         return Boolean(banked && isRyoBankDirectEntry(banked.entry));
       });
@@ -3466,7 +3475,10 @@ export class CandidateGeneratorService {
             factualClaims: [],
           }))
         : bankDirectClosest || bankDirectRyo
-          ? fcSlots.map((_slot, ordinal) => {
+          ? fcSlots.map((slot, ordinal) => {
+              // Drawn below, with its own options.
+              if (isComposedFamily(slot.familyKey))
+                return { draft: {}, factualClaims: [] };
               const { entry } = bank.plans.get(ordinal)!;
               return bankDirectRyo
                 ? this.bankDirectRyoCandidate(entry, `${seedId}:${ordinal}`)
@@ -3567,7 +3579,7 @@ export class CandidateGeneratorService {
       throw new LeaseLostError(input.jobId, input.leaseEpoch);
     }
     if (songCatalog && this.songCatalogs) {
-      await this.withArabicSongNames(parsed, this.songCatalogs);
+      await this.withArabicSongNames(parsed, this.songCatalogs, songCatalog);
     }
     if (input.context.mechanicKey === MARHALA_SLUG) {
       // A replacement round fills the bands the dropped questions left, not a
@@ -3672,7 +3684,16 @@ export class CandidateGeneratorService {
                     .slice(0, ordinal)
                     .filter((slot) => slot.familyKey === COUNTRY_FLAG_FAMILY)
                     .length
-                : ordinal,
+                : isWalkedFamily(assignedSlot.familyKey)
+                  ? // Each of its templates walks a list of its own.
+                    (input.generationPlan?.slots ?? [])
+                      .slice(0, ordinal)
+                      .filter(
+                        (slot) =>
+                          slot.familyKey === assignedSlot.familyKey &&
+                          slot.variantKey === assignedSlot.variantKey,
+                      ).length
+                  : ordinal,
             // A dish or a flag already in the library is not drawn again.
             usedEntityIds: input.existingEntityIds,
           },
@@ -4570,7 +4591,10 @@ export class CandidateGeneratorService {
     const artists = [text(value.artistAr), text(value.artist)].filter(
       (artist): artist is string => Boolean(artist),
     );
-    const entityId = openSongEntityId(open.scopeKey, open.scope, { titles });
+    const entityId = openSongEntityId(open.scopeKey, open.scope, {
+      titles,
+      singers: artists,
+    });
     // One of the batch's unused pins, named by its title: it keeps its
     // verified recording and is written as the pinned path writes it. A
     // singer may give two pins; the singers of the pins are closed to the
@@ -4598,6 +4622,12 @@ export class CandidateGeneratorService {
     };
     const year = authoring.releaseYear;
     const ceiling = open.scope.maxOriginalYear;
+    const registryPin = openSongPin(open.scope, entityId);
+    const latin = showsLatinSingers(open.scopeKey);
+    const latinSinger = latin
+      ? (registryPin?.artist.name ??
+        latinSingerName(open.scopeKey, open.scope, artists))
+      : undefined;
     const miss = open.usedEntityIds.includes(entityId)
       ? `${titles[0]} (already asked)`
       : picked.has(entityId)
@@ -4606,7 +4636,9 @@ export class CandidateGeneratorService {
           ? `${titles[0]} (singer twice)`
           : ceiling && typeof year === 'number' && year > ceiling
             ? `${titles[0]} (${year}, after ${ceiling})`
-            : '';
+            : latin && !latinSinger
+              ? `${titles[0]} (no Latin singer name)`
+              : '';
     if (!miss) {
       picked.add(entityId);
       picked.add(singer);
@@ -4617,10 +4649,11 @@ export class CandidateGeneratorService {
     // The model's year is a claim, not a source: it guards the ceiling above
     // and is never shown as an era or kept as the original year.
     const shown = openSongClue({
-      pin: openSongPin(open.scope, entityId),
+      pin: registryPin,
       asked: text(value.clueKind),
       modelClue: withoutClueLabel(text(value.contextualClue)),
       artistAr: artists[0] ?? '',
+      latinSinger,
     });
     const mechanicPayload = (parsed.draft.mechanicPayload ?? {}) as Record<
       string,
@@ -5201,9 +5234,15 @@ export class CandidateGeneratorService {
       !modelClue
     )
       clueKind = 'artist';
+    if (
+      clueKind === 'other' &&
+      song.latinSinger &&
+      clueNamesSinger(modelClue!, artist.nameAr)
+    )
+      clueKind = 'artist';
     const clue =
       clueKind === 'artist'
-        ? artist.nameAr
+        ? (song.latinSinger ?? artist.nameAr)
         : clueKind === 'year'
           ? String(track.releaseYear)
           : modelClue!;
@@ -5287,7 +5326,9 @@ export class CandidateGeneratorService {
     const clueKind: FirstNoteClueKind =
       asked === 'era' && decade
         ? 'era'
-        : asked === 'other' && modelClue
+        : asked === 'other' &&
+            modelClue &&
+            !(song.latinSinger && clueNamesSinger(modelClue, artist.nameAr))
           ? 'other'
           : 'artist';
     const clue =
@@ -5295,7 +5336,7 @@ export class CandidateGeneratorService {
         ? decade!
         : clueKind === 'other'
           ? modelClue!
-          : artist.nameAr;
+          : (song.latinSinger ?? artist.nameAr);
     // Everything the question states is then the registry's own; only a clue
     // the model wrote («other») still has a fact to look up.
     const factsFromBank = clueKind !== 'other';
@@ -5368,6 +5409,7 @@ export class CandidateGeneratorService {
   private async withArabicSongNames(
     parsed: ParsedCandidate[],
     catalogs: FirstNoteSongCatalogService,
+    songCatalog: FirstNoteSongCatalog,
   ): Promise<void> {
     for (const candidate of parsed) {
       const intent = candidate.authoring?.audioIntent;
@@ -5402,18 +5444,18 @@ export class CandidateGeneratorService {
           }
         | undefined;
       if (mechanicPayload?.clueLabel?.ar === FIRST_NOTE_CLUE_LABELS.album) {
-        const artistAr = (intent.subjectAr ?? '')
-          .split(' - ')
-          .slice(1)
-          .join(' - ');
+        const singer =
+          songCatalog.songs.find((song) => song.track.trackId === track.trackId)
+            ?.latinSinger ??
+          (intent.subjectAr ?? '').split(' - ').slice(1).join(' - ');
         const isSingle =
           album &&
           (/-\s*(single|ep)\s*$/i.test(album) ||
             (title && normalizeAnswer(album) === normalizeAnswer(title)));
         if (album && !isSingle) {
           mechanicPayload.contextualClue = { ar: album };
-        } else if (artistAr) {
-          mechanicPayload.contextualClue = { ar: artistAr };
+        } else if (singer) {
+          mechanicPayload.contextualClue = { ar: singer };
           mechanicPayload.clueLabel = { ar: FIRST_NOTE_CLUE_LABELS.artist };
         }
       }

@@ -394,6 +394,7 @@
 | 19 | `cut-pieces` | كم قطعة تطلع؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (قطعة) |
 | 20 | `fold-line` | وين الطية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 21 | `balance-point` | وين يتزن؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 22 | `whose-head` | راس مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 
 ---
 
@@ -536,7 +537,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: اختبار ذكاء."
     },
     {
       "familyKey": "cube-net-fold",
@@ -570,7 +573,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: اختبار ذكاء."
     },
     {
       "familyKey": "opposite-cube-faces",
@@ -609,7 +614,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: اختبار ذكاء."
     },
     {
       "familyKey": "orthographic-projection",
@@ -643,7 +650,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: اختبار ذكاء."
     },
     {
       "familyKey": "spatial-cube-count",
@@ -679,7 +688,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         "bomb",
         "read-your-opponent",
         "closest"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: سؤالها مو واضح."
     },
     {
       "familyKey": "missing-puzzle-piece",
@@ -706,7 +717,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         {
           "key": "fits-turned",
           "name": "تسدّ الفراغ بعد التدوير",
-          "brief": "Every piece is shown turned; the right one fits once turned back, never flipped."
+          "brief": "Every piece is shown turned; the right one fits once turned back, never flipped.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: no turning."
         }
       ],
       "capacity": 300,
@@ -766,7 +779,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: اختبار ذكاء."
     },
     {
       "familyKey": "tangram-silhouette-fit",
@@ -838,7 +853,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: صياغتها ما تنفهم."
     },
     {
       "familyKey": "unfolded-surface-net",
@@ -1026,7 +1043,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "A T tetromino."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: اختبار ذكاء."
     },
     {
       "familyKey": "rotation-degrees",
@@ -1176,7 +1195,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "The fold falls right of centre."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: اختبار ذكاء."
     },
     {
       "familyKey": "balance-point",
@@ -1226,7 +1247,39 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Loads near the two ends."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: فيزياء."
+    },
+    {
+      "familyKey": "whose-head",
+      "name": "راس مين؟",
+      "description": "راس حيوان راكب على جسم حيوان ثاني. الجواب صاحب الراس.",
+      "playerSolve": "طالع الراس وانسَ الجسم.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "faces",
+          "name": "وجه من قدّام",
+          "brief": "A front-on face on another body."
+        },
+        {
+          "key": "necks",
+          "name": "راس ورقبة",
+          "brief": "A head and neck cut onto another body."
+        }
+      ],
+      "capacity": 90
     }
   ]
 }

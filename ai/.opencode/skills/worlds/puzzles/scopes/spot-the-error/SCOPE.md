@@ -48,7 +48,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 14 | `lying-guard` | الشاهد الكذاب | Composed picture | `multiple_choice` |
 | 15 | `false-scale` | الميزان الكذاب | Composed picture | `multiple_choice` |
 | 16 | `broken-rule-step` | أي خطوة كسرت القانون؟ | Composed picture | `multiple_choice` |
-| 17 | `broken-grid-pattern` | وين الخلل في النمط؟ | Composed picture | `multiple_choice` |
+| 17 | `broken-grid-pattern` | مين خرّب المراية؟ | Composed picture | `multiple_choice` |
 | 18 | `bomb-odd-one-out` | وين الغلط؟ | Composed picture | `match` |
 | 19 | `bomb-spot-difference` | وش الفرق؟ | Generated picture (image model) | `match` |
 | 20 | `mirrored-count` | كم شكل مقلوب؟ | Composed picture | `closest` |
@@ -56,6 +56,10 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 22 | `balance-missing` | كم ناقص عشان يتعادل؟ | Composed picture | `closest` |
 | 23 | `pattern-break` | وين انكسر النمط؟ | Composed picture | `closest` |
 | 24 | `shadow-break` | وين الظل الغلط؟ | Composed picture | `closest` |
+| 25 | `how-tilted` | كم مايل؟ | Composed picture | `closest` |
+| 26 | `what-is-missing` | وش الناقص؟ | Composed picture | `match` |
+| 27 | `who-did-it` | مين الحرامي؟ | Composed picture | `multiple_choice` |
+| 28 | `odd-one-among` | مين الغريب؟ | Composed picture | `multiple_choice` |
 
 ---
 

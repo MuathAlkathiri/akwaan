@@ -37,6 +37,27 @@ describe('Moving XO runtime content policy', () => {
     },
   );
 
+  it('carries a proverb its key words, and drops unusable ones', () => {
+    const read = (keyWords?: unknown) =>
+      readMovingXoQuestion(
+        candidate({
+          answerPayload: {
+            mode: 'match',
+            acceptedAnswers: ['القرد في عين أمه غزال'],
+            ...(keyWords === undefined ? {} : { keyWords }),
+          },
+        }),
+      );
+    expect(read(['قرد', 'غزال'])).toMatchObject({
+      ok: true,
+      question: { keyWords: ['قرد', 'غزال'] },
+    });
+    for (const unusable of [undefined, null, [], ['قرد'], ['قرد', '']]) {
+      const result = read(unusable);
+      expect(result.ok && 'keyWords' in result.question).toBe(false);
+    }
+  });
+
   it('accepts match and multiple_choice only', () => {
     expect(readMovingXoQuestion(candidate()).ok).toBe(true);
     expect(

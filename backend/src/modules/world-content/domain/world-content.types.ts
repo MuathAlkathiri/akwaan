@@ -288,6 +288,8 @@ export type ContentAnswerPayload =
   | {
       mode: ChallengeAnswerMode.MATCH;
       acceptedAnswers: string[];
+      /** إكس أو's «وش المثل؟»: the words a typed proverb must hold. */
+      keyWords?: string[];
     }
   | {
       mode: ChallengeAnswerMode.VOTE;

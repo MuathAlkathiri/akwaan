@@ -1,5 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import {
+  areKeyWordsValid,
+  holdsKeyWords,
+} from '../../../common/utils/key-word-matching.util';
 import { readMultipleChoicePayload } from './multiple-choice-payload';
 import { ScopeCompatibilityPolicy } from './scope-compatibility.policy';
 import {
@@ -1025,7 +1029,10 @@ export class ContentItemCompatibilityPolicy {
           payload.acceptedTolerance,
         );
       case ChallengeAnswerMode.MATCH:
-        return this.validateAcceptedAnswers(payload.acceptedAnswers);
+        return [
+          ...this.validateAcceptedAnswers(payload.acceptedAnswers),
+          ...this.validateKeyWords(payload.keyWords, payload.acceptedAnswers),
+        ];
       case ChallengeAnswerMode.VOTE:
         return [
           ...(payload.options ? this.validateOptions(payload.options, 2) : []),
@@ -1562,6 +1569,26 @@ export class ContentItemCompatibilityPolicy {
       normalized.add(value);
     }
     return issues;
+  }
+
+  /** Key words that the item's own answer does not hold would judge it wrong. */
+  private validateKeyWords(
+    keyWords: string[] | undefined,
+    acceptedAnswers: string[] | undefined,
+  ): WorldContentIssue[] {
+    // Null is how Mongoose may hand back a list that was never written.
+    if (keyWords === undefined || keyWords === null) return [];
+    const answers = Array.isArray(acceptedAnswers) ? acceptedAnswers : [];
+    return areKeyWordsValid(keyWords) &&
+      answers.every((answer) => holdsKeyWords(answer, keyWords, answers))
+      ? []
+      : [
+          issue(
+            'KEY_WORDS_INVALID',
+            'Key words need 2 to 5 single words, all of them in every accepted answer',
+            { keyWords },
+          ),
+        ];
   }
 
   private validateSplitPayload(splitPayload: unknown): WorldContentIssue[] {

@@ -589,9 +589,10 @@ describe('من أول نغمة Arabic names from Apple Music', () => {
         withArabicSongNames: (
           parsed: unknown[],
           catalogs: unknown,
+          songCatalog: FirstNoteSongCatalog,
         ) => Promise<void>;
       }
-    ).withArabicSongNames([candidate], catalogs);
+    ).withArabicSongNames([candidate], catalogs, CATALOG);
     return candidate;
   };
 

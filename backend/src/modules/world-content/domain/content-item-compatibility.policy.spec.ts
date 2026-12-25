@@ -166,6 +166,30 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
     ).toContain('ACCEPTED_ANSWERS_REQUIRED');
   });
 
+  it('refuses key words the accepted answer does not hold', () => {
+    const found = (keyWords?: string[]) =>
+      codes({
+        item: contentItem({
+          answerPayload: {
+            mode: ChallengeAnswerMode.MATCH,
+            acceptedAnswers: ['القرد في عين أمه غزال'],
+            keyWords,
+          },
+        }),
+        challengeTypes: typeMap(
+          challengeType({
+            id: 'challenge-ryo',
+            family: ChallengeFamily.COOP,
+            answerMode: ChallengeAnswerMode.MATCH,
+          }),
+        ),
+      });
+    expect(found()).not.toContain('KEY_WORDS_INVALID');
+    expect(found(['قرد', 'غزال'])).not.toContain('KEY_WORDS_INVALID');
+    expect(found(['قرد', 'فار'])).toContain('KEY_WORDS_INVALID');
+    expect(found(['قرد'])).toContain('KEY_WORDS_INVALID');
+  });
+
   it('enforces five ordered weighted clues for One Clue content', () => {
     const oneClue = challengeType({
       id: 'challenge-ryo',

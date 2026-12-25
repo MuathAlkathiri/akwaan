@@ -8,6 +8,7 @@ import {
   seededRandom,
 } from './composed-kit';
 import { shuffled } from './composed-kit';
+import { DrawPlace, nextOf } from './composed-fun-kit';
 import { DrawnThing, drawnThings, thingSvg } from './drawn-things';
 
 /**
@@ -612,77 +613,114 @@ function composePipes(seed: string, variantKey: string): PathReading {
 }
 
 // ---------------------------------------------------------------------------
-// «كم طول الخيط؟» — a thread measured against the squares under it
+// «كم عود بطول الخيط لو مدّيناه؟» — a wavy thread against a stick under it
 // ---------------------------------------------------------------------------
 
+/** Waves, how wide the thread lies, and the stick, all in pixels. */
 const THREAD_SETUPS: Record<
   string,
-  { segments: number; rise: number; run: [number, number] }
+  { waves: number; span: number; stick: number }
 > = {
-  gentle: { segments: 4, rise: 1.6, run: [2.0, 3.0] },
-  zigzag: { segments: 11, rise: 5.0, run: [0.6, 1.0] },
-  coiled: { segments: 18, rise: 4.0, run: [0.3, 0.6] },
-  wave: { segments: 7, rise: 2.2, run: [1.2, 1.9] },
-  steep: { segments: 8, rise: 6.0, run: [0.7, 1.2] },
-  long: { segments: 13, rise: 2.0, run: [0.8, 1.2] },
+  gentle: { waves: 3, span: 960, stick: 110 },
+  wave: { waves: 4, span: 960, stick: 120 },
+  long: { waves: 5, span: 1060, stick: 100 },
+  zigzag: { waves: 6, span: 900, stick: 130 },
+  steep: { waves: 5, span: 640, stick: 120 },
+  coiled: { waves: 7, span: 760, stick: 140 },
 };
 
-function composeThread(seed: string, variantKey: string): PathReading {
+const THREAD_TALL = 215;
+
+/** The thread's points when its waves stand `tall` high. */
+function threadPoints(
+  setup: { waves: number; span: number },
+  sway: readonly number[],
+  tall: number,
+): Array<[number, number]> {
+  const steps = setup.waves * 40;
+  return Array.from({ length: steps + 1 }, (_, at) => {
+    const wave = Math.min(setup.waves - 1, Math.floor(at / 40));
+    const share = Math.sin((Math.PI * at) / 40);
+    return [
+      (W - setup.span) / 2 + (setup.span * at) / steps,
+      270 - share * tall * sway[wave],
+    ];
+  });
+}
+
+const lengthOf = (points: ReadonlyArray<[number, number]>): number =>
+  points
+    .slice(1)
+    .reduce(
+      (sum, [x, y], at) =>
+        sum + Math.hypot(x - points[at][0], y - points[at][1]),
+      0,
+    );
+
+/** The whole numbers of sticks a template's thread can be drawn at. */
+export function threadValues(variantKey: string): number[] {
+  const setup = THREAD_SETUPS[variantKey] ?? THREAD_SETUPS.gentle;
+  const even = Array.from({ length: setup.waves }, () => 0.8);
+  const least = lengthOf(threadPoints(setup, even, 70)) / setup.stick;
+  const most = lengthOf(threadPoints(setup, even, THREAD_TALL)) / setup.stick;
+  return Array.from({ length: 24 }, (_, at) => at + 1).filter(
+    (value) => value >= least && value <= most && value >= 6 && value <= 22,
+  );
+}
+
+function composeThread(
+  seed: string,
+  variantKey: string,
+  place?: DrawPlace,
+): PathReading {
   const random = seededRandom(`thread-length:${variantKey}:${seed}`);
   const setup = THREAD_SETUPS[variantKey] ?? THREAD_SETUPS.gentle;
-  const cell = 74;
-  const cols = 14;
-  const rows = 7;
-  const ox = (W - cols * cell) / 2;
-  const oy = 150;
-  let grid = '';
-  for (let c = 0; c <= cols; c += 1)
-    grid += `<line x1="${round(ox + c * cell)}" y1="${round(oy)}" x2="${round(ox + c * cell)}" y2="${round(oy + rows * cell)}" stroke="${RULE}" stroke-width="2"/>`;
-  for (let r = 0; r <= rows; r += 1)
-    grid += `<line x1="${round(ox)}" y1="${round(oy + r * cell)}" x2="${round(ox + cols * cell)}" y2="${round(oy + r * cell)}" stroke="${RULE}" stroke-width="2"/>`;
-  let x = 0.8;
-  let y = rows / 2;
-  let length = 0;
-  const points: Array<[number, number]> = [[x, y]];
-  for (let i = 0; i < setup.segments; i += 1) {
-    const run = setup.run[0] + random() * (setup.run[1] - setup.run[0]);
-    const next = Math.min(cols - 0.8, x + run);
-    const rise = (random() - 0.5) * setup.rise;
-    const ny = Math.max(0.6, Math.min(rows - 0.6, y + rise));
-    length += Math.hypot(next - x, ny - y);
-    x = next;
-    y = ny;
-    points.push([x, y]);
+  const value = nextOf(
+    threadValues(variantKey),
+    `thread:${variantKey}`,
+    seed,
+    place,
+  );
+  // The waves differ in height, and are raised together until the thread is
+  // exactly `value` sticks long.
+  let sway: number[];
+  let low: number;
+  let high: number;
+  do {
+    sway = Array.from({ length: setup.waves }, () => 0.6 + random() * 0.4);
+    [low, high] = [0, THREAD_TALL];
+  } while (lengthOf(threadPoints(setup, sway, high)) < value * setup.stick);
+  for (let turn = 0; turn < 40; turn += 1) {
+    const middle = (low + high) / 2;
+    if (lengthOf(threadPoints(setup, sway, middle)) < value * setup.stick)
+      low = middle;
+    else high = middle;
   }
-  const value = Math.round(length);
+  const points = threadPoints(setup, sway, high);
   const path = points
-    .map(
-      (point, index) =>
-        `${index ? 'L' : 'M'}${round(ox + point[0] * cell)} ${round(oy + point[1] * cell)}`,
-    )
+    .map(([x, y], at) => `${at ? 'L' : 'M'}${round(x)} ${round(y)}`)
     .join(' ');
-  const pin = (point: [number, number], fill: string) =>
-    `<circle cx="${round(ox + point[0] * cell)}" cy="${round(oy + point[1] * cell)}" r="15" fill="${fill}" stroke="#FFFFFF" stroke-width="5"/>`;
+  const pin = ([x, y]: [number, number]) =>
+    `<circle cx="${round(x)}" cy="${round(y)}" r="17" fill="${RED}" stroke="${INK}" stroke-width="5"/>`;
+  const left = (W - setup.stick) / 2;
   return {
     familyKey: 'thread-length',
     variantKey,
-    variant: `${variantKey}:${value}`,
+    variant: `${variantKey}:${value}:${sway.map((one) => one.toFixed(2)).join(',')}`,
     value,
-    prompt: 'كم مربع يطلع طول الخيط لو مدّيناه؟',
-    slider: { mode: 'numeric-range', min: 0, max: 30, step: 1, unit: 'مربع' },
-    altText: 'خيط متعرّج فوق شبكة مربعات',
-    concept:
-      'Estimate the laid-out length of a bent thread against the squares it lies on.',
-    strategy:
-      'Take the thread piece by piece and add each piece’s length in squares.',
-    domainDescription: 'squares of thread laid straight, 0 to 30',
-    factualClaim: `The drawn thread measures ${value} squares laid straight.`,
+    prompt: 'كم عود بطول الخيط لو مدّيناه؟',
+    slider: { mode: 'numeric-range', min: 0, max: 25, step: 1, unit: 'عود' },
+    altText: 'خيط متموّج وتحته عود قصير يقيسه',
+    concept: 'Estimate how many sticks long a wavy thread is.',
+    strategy: 'Lay the stick along one wave, then count the waves.',
+    domainDescription: 'sticks as long as the thread laid straight, 0 to 25',
+    factualClaim: `The drawn thread is ${value} sticks long laid straight.`,
     svg: frame(
-      text('كم مربع يطلع طول الخيط لو مدّيناه؟', W / 2, 92, 44) +
-        grid +
-        `<path d="${path}" fill="none" stroke="${GREEN}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
-        pin(points[0], RED) +
-        pin(points[points.length - 1], INK),
+      `<path data-thread="${round(lengthOf(points))}" d="${path}" fill="none" stroke="${GREEN}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>` +
+        pin(points[0]) +
+        pin(points[points.length - 1]) +
+        `<rect data-stick="${setup.stick}" x="${left}" y="552" width="${setup.stick}" height="26" rx="6" fill="${GOLD}" stroke="${INK}" stroke-width="5"/>` +
+        text('عود', W / 2, 640, 48),
     ),
   };
 }
@@ -945,6 +983,7 @@ export function composePathClosest(
   familyKey: PathClosestFamily,
   seed: string,
   variantKey?: string,
+  place?: DrawPlace,
 ): PathReading {
   const variants = PATH_CLOSEST_VARIANTS[familyKey] as readonly string[];
   const chosen =
@@ -965,7 +1004,7 @@ export function composePathClosest(
     case 'pipe-flow-litres':
       return composePipes(seed, chosen);
     case 'thread-length':
-      return composeThread(seed, chosen);
+      return composeThread(seed, chosen, place);
     case 'meeting-point':
       return composeMeeting(seed, chosen);
     case 'robot-stop':
