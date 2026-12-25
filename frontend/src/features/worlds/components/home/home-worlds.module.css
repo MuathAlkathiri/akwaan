@@ -328,8 +328,7 @@
 .socket:enabled:hover {
   background: rgb(255 255 255 / 0.12);
 }
-.socket:focus-visible,
-.edits button:focus-visible {
+.socket:focus-visible {
   outline: 3px solid var(--look-gold);
   outline-offset: 3px;
 }
@@ -371,40 +370,6 @@
   font-size: 15px;
   font-weight: 700;
 }
-.edits {
-  display: grid;
-  gap: 6px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.edits li {
-  min-width: 0;
-}
-.edits button {
-  display: block;
-  width: 100%;
-  min-height: 48px;
-  padding: 5px 14px 7px;
-  border-radius: 12px;
-  background: rgb(255 255 255 / 0.08);
-  color: var(--look-lavender-soft);
-  font-size: 14px;
-  line-height: 1.6;
-  text-align: start;
-}
-.edits button:hover {
-  background: rgb(255 255 255 / 0.15);
-}
-.edits b {
-  display: block;
-  overflow: hidden;
-  color: #fff;
-  font-size: 15px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .loading {
   display: flex;
   min-height: 334px;
@@ -445,10 +410,6 @@
   .counter .start {
     z-index: 3;
     order: 2;
-  }
-  .edits {
-    order: 3;
-    margin-top: -6px;
   }
   .issue {
     z-index: 3;
@@ -581,9 +542,6 @@
   .socket {
     width: clamp(80px, calc(var(--vw) * 0.066), 92px);
     height: clamp(80px, calc(var(--vw) * 0.066), 92px);
-  }
-  .edits {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (min-width: 1421px) {

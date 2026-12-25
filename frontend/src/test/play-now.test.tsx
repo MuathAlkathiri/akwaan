@@ -243,11 +243,12 @@ describe("«العب الحين»", () => {
     noLayer();
     const bar = screen.getByTestId("world-selection-sidebar");
     expect(bar).toHaveTextContent("3/3");
+    // The Worlds are there to swap; their Scopes are changed in the room.
     expect(
       within(bar)
-        .getAllByRole("button", { name: /^تعديل/ })
+        .getAllByRole("button", { name: /^شيل/ })
         .map((button) => button.getAttribute("aria-label")),
-    ).toEqual(worlds.map((world) => `تعديل ${world}`));
+    ).toEqual(worlds.map((world) => `شيل ${world}`));
     expect(screen.getByTestId("worlds-home-start")).toBeEnabled();
     expect(scrolledTo).toEqual(["worlds"]);
     expect(document.getElementById("worlds-title")).toHaveFocus();

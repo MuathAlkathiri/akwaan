@@ -9,6 +9,8 @@ import {
 export const PICK_ATTEMPTS = 5;
 
 export interface PickPlayableMatchInput {
+  /** How many Worlds to draw: a whole Match unless the host picked one. */
+  count?: number;
   worldIds: readonly string[];
   /**
    * The Scopes of a World this account can still play: browsable, and not used
@@ -33,7 +35,7 @@ interface Drawn {
 }
 
 /**
- * Three different Worlds and four Scopes each that this account can play, or
+ * Different Worlds and four Scopes each that this account can play, or
  * `undefined` when none came up.
  *
  * One attempt is one full set put to the server. A World that comes back short
@@ -41,6 +43,7 @@ interface Drawn {
  * World; the ones that passed are kept and not asked about twice.
  */
 export async function pickPlayableMatch({
+  count = OCCURRENCE_COUNT,
   worldIds,
   openScopeIds,
   checkScopes,
@@ -64,7 +67,7 @@ export async function pickPlayableMatch({
   };
 
   const drawn: Drawn[] = [];
-  while (drawn.length < OCCURRENCE_COUNT) {
+  while (drawn.length < count) {
     const next = await nextWorld();
     if (!next) return undefined;
     drawn.push(next);
