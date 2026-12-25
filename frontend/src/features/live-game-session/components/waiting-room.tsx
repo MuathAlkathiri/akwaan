@@ -31,6 +31,7 @@ import { TeamMascot } from "../match/components/stage/team-mascot";
 import { usePlaySound } from "../match/components/stage/play-sound";
 import layout from "./waiting-room.module.css";
 import stageStyles from "../match/components/stage/stage.module.css";
+import { RoomScopes } from "./room-scopes";
 import { TeamNameEditor } from "./team-name-editor";
 
 /**
@@ -596,6 +597,8 @@ export function WaitingRoom() {
           ))}
         </div>
       )}
+
+      <RoomScopes />
 
       {/* On the big screen the code has its own third of the bar, so it never
           moves the start button or sits on it. */}

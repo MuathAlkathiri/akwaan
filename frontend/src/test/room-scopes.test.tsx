@@ -58,7 +58,7 @@ vi.mock("@/features/worlds/api/player-catalog.api", () => ({
     })),
 }));
 
-import { RoomWorlds } from "@/features/live-game-session/components/room-worlds";
+import { RoomScopes } from "@/features/live-game-session/components/room-scopes";
 
 const CHANGE = "match:change-scopes";
 const SCOPES_URL = "/live-game-sessions/s1/match/unified/occurrences/scopes";
@@ -107,7 +107,7 @@ function mount(actions = [CHANGE], value = snapshot(actions)) {
           } as unknown as React.ContextType<typeof LiveSessionContext>
         }
       >
-        <RoomWorlds />
+        <RoomScopes />
       </LiveSessionContext.Provider>
     </QueryClientProvider>,
   );

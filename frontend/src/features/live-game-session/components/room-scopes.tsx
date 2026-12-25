@@ -16,7 +16,7 @@ import { isSelectableScope } from "@/features/worlds/utils/scopes";
 import { useLiveSession } from "../hooks/live-session-context";
 import { localizeMatchError } from "../match/errors/match-errors";
 import type { LiveSessionMatchSnapshot } from "../match/types";
-import styles from "./room-worlds.module.css";
+import styles from "./room-scopes.module.css";
 
 /** Sent by the server only while this screen may change the Scopes. */
 const CHANGE_SCOPES = "match:change-scopes";
@@ -28,7 +28,7 @@ type Occurrence = LiveSessionMatchSnapshot["unified"]["occurrences"][number];
  * Scopes were drawn when each World was picked; here the host sees them and
  * changes them until the room begins (owner, 2026-12-25).
  */
-export function RoomWorlds() {
+export function RoomScopes() {
   const { snapshot } = useLiveSession();
   const occurrences = snapshot?.match?.unified.occurrences ?? [];
   const worlds = usePlayableWorlds().data;
@@ -40,11 +40,11 @@ export function RoomWorlds() {
   const canChange = snapshot!.match!.availableActions.includes(CHANGE_SCOPES);
   return (
     <section
-      aria-labelledby="room-worlds-title"
-      data-testid="room-worlds"
+      aria-labelledby="room-scopes-title"
+      data-testid="room-scopes"
       className={styles.row}
     >
-      <h2 id="room-worlds-title">عوالمكم ونطاقاتها</h2>
+      <h2 id="room-scopes-title">عوالمكم ونطاقاتها</h2>
       <ul>
         {occurrences.map((occurrence) => (
           <RoomWorld
