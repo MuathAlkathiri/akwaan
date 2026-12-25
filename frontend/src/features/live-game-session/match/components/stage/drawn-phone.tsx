@@ -769,7 +769,7 @@ const PIPS: Record<number, readonly number[]> = {
   6: [0, 2, 3, 5, 6, 8],
 };
 
-/** A die, white with navy pips, slightly turned, as the references draw it. */
+/** A die: flat lavender with ink pips, slightly turned. */
 export function DieFace({
   value,
   size = 112,
@@ -789,7 +789,7 @@ export function DieFace({
       data-testid="die-face"
       data-value={value}
       className={cn(
-        "box-border grid flex-none grid-cols-3 grid-rows-3 place-items-center bg-white",
+        "box-border grid flex-none grid-cols-3 grid-rows-3 place-items-center bg-[var(--look-lavender)]",
         className,
       )}
       style={{
@@ -797,10 +797,6 @@ export function DieFace({
         height: size,
         padding: size * 0.12,
         borderRadius: size * 0.2,
-        borderWidth: Math.max(3, size * 0.045),
-        borderStyle: "solid",
-        borderColor: "hsl(var(--brand-navy))",
-        boxShadow: `${size * 0.04}px ${size * 0.06}px 0 hsl(var(--brand-navy))`,
         transform: "rotate(-8deg)",
         ...style,
       }}
@@ -813,7 +809,7 @@ export function DieFace({
             width: pip,
             height: pip,
             background: pips.includes(index)
-              ? "hsl(var(--brand-navy))"
+              ? "var(--look-ink)"
               : "transparent",
           }}
         />

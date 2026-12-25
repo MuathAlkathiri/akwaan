@@ -38,6 +38,9 @@ import {
  */
 const LOOK_CHALLENGE_KEYS: ReadonlySet<string> = new Set([
   "read-your-opponent",
+  "first-note",
+  "marhala",
+  "laqatha",
 ]);
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */

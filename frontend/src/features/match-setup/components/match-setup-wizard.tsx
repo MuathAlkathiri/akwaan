@@ -14,11 +14,8 @@ import { SetupProgress } from "./setup-progress";
 import styles from "./match-setup.module.css";
 import { useMatchSetup } from "../state/use-match-setup";
 import {
-  OCCURRENCE_COUNT,
   isOccurrenceComplete,
-  occurrenceLabel,
 } from "../state/match-setup-draft";
-import { withLamPrefix } from "@/lib/arabic-plural";
 
 /**
  * The pre-match setup journey.
@@ -76,16 +73,10 @@ export function MatchSetupWizard({ initialWorldId }: { initialWorldId?: string }
           data-step={draft.activeStep}
         >
           <header>
-            <p className="m-0 text-body font-bold text-[color:var(--look-gold)]">إعداد المباراة</p>
             <KeyWordTitle
               text="جهّز المباراة كاملة"
-              className="!mt-1 text-[34px] sm:text-[48px]"
+              className="text-[34px] sm:text-[48px]"
             />
-            <p className="m-0 mt-4 max-w-2xl text-body leading-ui text-[color:var(--look-on-soft)]">
-              اختر {OCCURRENCE_COUNT} عوالم و4 نطاقات لكل عالم. تُنشأ المباراة
-              مرة واحدة في النهاية، وتفتح غرفة الانتظار ولوحتها كاملة بـ12
-              تحديًا.
-            </p>
             {/* Only while the first World is being set up, whether the host
                 opened on it here or arrived with it chosen from the home page.
                 A phone-sized screen is the one that needs telling, so the line
@@ -93,7 +84,7 @@ export function MatchSetupWizard({ initialWorldId }: { initialWorldId?: string }
             {draft.activeOccurrenceIndex === 0 && (
               <p
                 data-testid="big-screen-note"
-                className="mt-2 flex items-center gap-2 text-body font-bold leading-ui text-[color:var(--look-on)] sm:font-normal sm:text-[color:var(--look-on-soft)]"
+                className="m-0 mt-4 flex items-center gap-2 text-body font-bold leading-ui text-[color:var(--look-on)] sm:font-normal sm:text-[color:var(--look-on-soft)]"
               >
                 <MonitorPlay className="size-5 shrink-0" aria-hidden />
                 أكوان أحلى على شاشة كبيرة مشتركة أو لابتوب
@@ -152,11 +143,7 @@ export function MatchSetupWizard({ initialWorldId }: { initialWorldId?: string }
               <StepFooter
                 onBack={() => act({ type: "back" })}
                 backDisabled={active.occurrenceIndex === 0}
-              >
-                <p className="m-0 text-body leading-ui text-[color:var(--look-on-soft)]">
-                  اختر عالمًا {withLamPrefix(occurrenceLabel(active.occurrenceIndex))}.
-                </p>
-              </StepFooter>
+              />
             </div>
           )}
 

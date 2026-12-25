@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { WaitingRoom } from "@/features/live-game-session/components/waiting-room";
+import { PLAYER_CHARACTER_KEYS } from "@/features/live-game-session/components/player-characters";
+import { JoinWait } from "@/features/live-game-session/match/components/lobby-phone";
 import { MatchHostScreen } from "@/features/live-game-session/match/components/match-host-screen";
 import { MatchShell } from "@/features/live-game-session/match/components/match-shell";
 import { UnifiedBoard } from "@/features/live-game-session/match/components/unified-board";
@@ -416,6 +418,69 @@ describe("small and narrow screens", () => {
     await act(async () => {});
     expect(screen.queryByTestId("board-late-join")).toBeNull();
   });
+});
+
+describe("after the review", () => {
+  it("sits the captain's crown on the head of every character", () => {
+    const heights = new Set<string>();
+    for (const key of PLAYER_CHARACTER_KEYS) {
+      const snapshot = room(1, 1);
+      snapshot.participants[0].avatarKey = key;
+      (snapshot.teams[0] as { captainParticipantId?: string }).captainParticipantId =
+        snapshot.participants[0].id;
+      const { unmount } = render(wrap(<WaitingRoom />, snapshot));
+      const crown = screen.getByTestId("waiting-room-captain-badge");
+      const body = document.querySelector(`[data-character="${key}"]`);
+      // The same drawing board as the character's, so it follows every size.
+      expect(crown.getAttribute("viewBox")).toBe(body?.getAttribute("viewBox"));
+      expect(crown.dataset.perch, key).toBeTruthy();
+      heights.add(crown.dataset.perch ?? "");
+      unmount();
+    }
+    expect(heights.size).toBeGreaterThan(6);
+  });
+
+  it("makes the start gold as soon as the host can start", () => {
+    const start = () => screen.getByRole("button", { name: "ابدأ المباراة" });
+    const { unmount } = render(wrap(<WaitingRoom />, room(1, 1)));
+    expect(start()).toBeEnabled();
+    expect(start().className).toContain("--look-gold");
+    unmount();
+    render(
+      wrap(<WaitingRoom />, { ...room(1, 1), availableActions: [] }),
+    );
+    expect(start()).toBeDisabled();
+    expect(start().className).not.toContain("bg-[var(--look-gold)]");
+  });
+
+  it("waits for the match on a dark phone, lit by the player's team", () => {
+    const snapshot = { ...room(2, 1), match: undefined };
+    render(wrap(<JoinWait participantId="team-b-0" />, snapshot));
+    const page = screen.getByTestId("join-wait").closest("[data-look-stage]");
+    expect(page).not.toBeNull();
+    expect((page as HTMLElement).style.getPropertyValue("--look-glow")).toContain(
+      "--team-2",
+    );
+  });
+
+  it.each(["first-note", "marhala", "laqatha"])(
+    "keeps the page dark from the board into %s",
+    (key) => {
+      const snapshot = board() as unknown as Record<string, unknown> & {
+        match: Record<string, unknown>;
+      };
+      render(
+        wrap(<MatchShell actor="controller">{null}</MatchShell>, {
+          ...snapshot,
+          match: { ...snapshot.match, stage: { key: "challenge" } },
+          gameplay: { mode: { key } },
+        }),
+      );
+      expect(screen.getByTestId("match-shell")).toHaveAttribute(
+        "data-look-page",
+      );
+    },
+  );
 });
 
 describe("the list of converted screens", () => {

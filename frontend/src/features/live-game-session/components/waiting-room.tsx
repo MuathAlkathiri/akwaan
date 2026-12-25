@@ -421,9 +421,9 @@ export function WaitingRoom() {
                             {/* Over the head, so it never takes room from the
                                 name. */}
                             {isCaptain && (
-                              <span className="absolute -top-2 left-1/2 -translate-x-1/2">
-                                <CaptainCrown />
-                              </span>
+                              <CaptainCrown
+                                wearer={person.avatarKey ?? slot}
+                              />
                             )}
                           </span>
                           <strong
@@ -618,19 +618,44 @@ function SeatCharacter({
   );
 }
 
-/** The crown beside a team's captain. */
-function CaptainCrown() {
+/**
+ * Where a crown sits on each head, in the characters' own drawing units: the
+ * middle of its foot. A team's character goes by its slot.
+ */
+const CROWN_PERCH: Record<string, readonly [number, number]> = {
+  astronaut: [0, -244],
+  alien: [0, -256],
+  robot: [0, -230],
+  planet: [0, -203],
+  star: [0, -231],
+  moon: [14, -262],
+  rocket: [0, -224],
+  ufo: [0, -232],
+  comet: [0, -204],
+  sun: [0, -198],
+  satellite: [0, -213],
+  nebula: [0, -193],
+  "1": [0, -230],
+  "2": [0, -256],
+};
+
+/**
+ * The captain's crown, on the head. Drawn on the same board as the character
+ * under it, so it stays there at every size the seat gives them.
+ */
+function CaptainCrown({ wearer }: { wearer: string }) {
+  const [x, y] = CROWN_PERCH[wearer] ?? CROWN_PERCH["1"];
   return (
     <svg
-      width="30"
-      height="22"
-      viewBox="0 0 92 66"
+      viewBox="-140 -306 280 310"
+      data-perch={`${x},${y}`}
       role="img"
       aria-label="الكابتن"
       data-testid="waiting-room-captain-badge"
-      className="flex-none"
+      className="pointer-events-none absolute inset-0 size-full overflow-visible"
     >
       <path
+        transform={`translate(${x} ${y}) scale(0.8) translate(-46 -58)`}
         d="M8 58L4 16l22 17L46 5l20 28 22-17-4 42z"
         fill="var(--look-gold)"
         stroke="var(--look-ink)"

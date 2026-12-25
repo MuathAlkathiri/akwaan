@@ -55,7 +55,10 @@ export function OccurrenceWorldStep({
   return (
     <SetupSection
       title={`اختر ${occurrenceLabel(occurrenceIndex)}`}
-      description="بعد ما تختار العالم تختار نطاقاته الأربعة. تقدر تكرّر نفس العالم في محطة ثانية."
+      // From the second World on, when repeating one becomes possible.
+      {...(occurrenceIndex > 0
+        ? { description: "تقدر تكرّر نفس العالم في محطة ثانية." }
+        : {})}
     >
       {query.isLoading ? (
         <SetupLoading />

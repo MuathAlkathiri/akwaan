@@ -101,7 +101,7 @@ export function OccurrenceScopesStep({
   return (
     <SetupSection
       title={`اختر 4 نطاقات لهذا العالم`}
-      description={`${occurrenceLabel(occurrenceIndex)} — ${world.data?.name ?? "العالم"}. كل تحديات هذه المحطة تُسحب من هذه النطاقات وحدها.`}
+      description={`${occurrenceLabel(occurrenceIndex)} — ${world.data?.name ?? "العالم"}`}
       action={
         <div className="flex flex-wrap items-center gap-2">
           <span

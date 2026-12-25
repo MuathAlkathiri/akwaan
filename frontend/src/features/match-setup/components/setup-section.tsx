@@ -9,7 +9,7 @@ export function SetupSection({
   children,
 }: {
   title: string;
-  description: string;
+  description?: string;
   action?: ReactNode;
   children: ReactNode;
 }) {
@@ -22,9 +22,11 @@ export function SetupSection({
             text={title}
             className="text-[26px] sm:text-[34px]"
           />
-          <p className="m-0 mt-3 max-w-2xl text-body leading-ui text-[color:var(--look-on-soft)]">
-            {description}
-          </p>
+          {description && (
+            <p className="m-0 mt-3 max-w-2xl text-body leading-ui text-[color:var(--look-on-soft)]">
+              {description}
+            </p>
+          )}
         </div>
         {action}
       </div>

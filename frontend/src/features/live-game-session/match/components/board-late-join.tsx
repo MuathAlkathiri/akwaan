@@ -31,7 +31,8 @@ export function BoardLateJoin({ sessionId }: { sessionId: string }) {
     if (!expiresAt) return;
     const left = new Date(expiresAt).getTime() - Date.now();
     setExpired(left <= 0);
-    if (left <= 0) return;
+    // Past what a browser timer can count (24 days) it would fire at once.
+    if (left <= 0 || left > 2 ** 31 - 1) return;
     const timer = window.setTimeout(() => setExpired(true), left);
     return () => window.clearTimeout(timer);
   }, [expiresAt]);

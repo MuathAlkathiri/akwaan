@@ -572,7 +572,8 @@ function buildSnapshot(
     },
     ...(gameplay ? { gameplay } : {}),
     match,
-    availableActions: ["session:start"],
+    // The room's own start, so its button is drawn ready.
+    availableActions: [screen === "waiting" ? "begin" : "session:start"],
     createdAt: NOW,
     startedAt: NOW,
     lastTransitionAt: NOW,
@@ -726,7 +727,8 @@ function MatchBench({ screen }: { screen: string }) {
       maximumParticipantCount: 12,
       teamCapacity: 6,
       createdAt: NOW,
-      expiresAt: "2026-12-16T18:00:00.000Z",
+      // Read against the real clock: a code that has run out draws no QR.
+      expiresAt: "2099-12-16T18:00:00.000Z",
       enabled: true,
     });
     return null;
