@@ -151,6 +151,28 @@ export function reservedSongOwner(
   return null;
 }
 
+/**
+ * Two pinned songs of one title by two singers («غزالي»: سعد لمجرد, and
+ * DYSTINCT), by the entity ids of their items. The title is the answer of
+ * both, but each is its own song with its own singer hint. Only the registry
+ * can say so: another recording of a pinned song stays the same song.
+ */
+export function arePinnedNamesakes(
+  a: unknown,
+  b: unknown,
+  registry: FirstNoteSongRegistry = FIRST_NOTE_SONG_REGISTRY,
+): boolean {
+  if (a === b) return false;
+  const songs = Object.values(registry).flatMap((scope) => scope.songs);
+  const pinOf = (entityId: unknown) =>
+    songs.find((song) => `itunes:track:${song.trackId}` === entityId);
+  const left = pinOf(a);
+  const right = pinOf(b);
+  return Boolean(
+    left && right && left.artist.artistId !== right.artist.artistId,
+  );
+}
+
 const ARABIC = /[؀-ۿ]/;
 const KEY_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -165,7 +187,7 @@ const KEY_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * `titleAr` is still required, as the title players type; it need not be
  * written in Arabic letters.
  */
-const LATIN_TITLE_SCOPES: ReadonlySet<string> = new Set([
+export const LATIN_TITLE_SCOPES: ReadonlySet<string> = new Set([
   'international-music',
 ]);
 
