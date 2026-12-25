@@ -311,3 +311,18 @@ describe("the share picture's lines", () => {
     }
   });
 });
+
+describe("one title, and long Latin names", () => {
+  it("keeps a single card no wider than a card", () => {
+    openBench("screen=complete&variant=one");
+    const wall = screen.getByTestId("match-end-titles").querySelector("ul")!;
+    expect(wall.style.maxWidth).toBe("620px");
+  });
+
+  it("cuts a long name at its end, whichever way it is written", () => {
+    openBench("screen=complete&variant=one");
+    const name = screen.getByText("Abdulrahman Alshammari Junior");
+    expect(name.tagName).toBe("BDI");
+    expect(name.className).toContain("truncate");
+  });
+});

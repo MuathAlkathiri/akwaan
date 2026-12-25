@@ -192,6 +192,14 @@
   .climb {
     transition: none;
   }
+  /* Nothing falls, so a few pieces along the top, clear of the result. */
+  .fall {
+    display: none;
+  }
+  .fall:nth-child(6n + 1) {
+    display: block;
+    top: calc(var(--rest) * 0.08);
+  }
 }
 
 /* ── The phone ─────────────────────────────────────────────────────────── */

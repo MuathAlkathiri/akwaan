@@ -194,12 +194,30 @@ function lookFamily(variable: string): string {
   return value ? `${value}, ${playFamily()}` : playFamily();
 }
 
+let characterMarkup: Promise<typeof import("react-dom/server")> | undefined;
+
+/**
+ * Fetches what draws the characters. Called while the phone waits for the
+ * result: a tap on «شاركوا النتيجة» must not wait on the network, or an iPhone
+ * refuses to open the share sheet.
+ */
+export function prepareResultCard(): Promise<
+  typeof import("react-dom/server")
+> {
+  characterMarkup ??= import("react-dom/server").catch((error: unknown) => {
+    characterMarkup = undefined;
+    throw error;
+  });
+  return characterMarkup;
+}
+
 /** A character as a picture: its own size, and its colours spelled out. */
 async function characterImage(
   element: ReactElement,
+  slot: TeamSlot,
 ): Promise<HTMLImageElement | null> {
   try {
-    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { renderToStaticMarkup } = await prepareResultCard();
     const markup = renderToStaticMarkup(element)
       .replace(
         "<svg",
@@ -209,10 +227,14 @@ async function characterImage(
       .replace(/var\((--look-[a-z0-9-]+)\)/g, (_, name: string) =>
         getComputedStyle(document.documentElement).getPropertyValue(name).trim(),
       );
-    return await loadImage(svgUrl(markup));
+    const image = await loadImage(svgUrl(markup));
+    if (image) return image;
   } catch {
-    return null;
+    // Drawn from the plain mascot below.
   }
+  return loadImage(
+    svgUrl(artDocument(slot === "1" ? ROBOT : MONSTER, "3 -3 114 126")),
+  );
 }
 
 /** The charcoal page and its one glow, gone before the edges. */
@@ -398,6 +420,7 @@ export async function renderMatchResultCardPng(
                 slot: title.holderSlot,
                 pose: "cheer",
               }),
+          title.holderSlot,
         )
       : null,
     Promise.all(
@@ -407,6 +430,7 @@ export async function renderMatchResultCardPng(
             slot: team.slot,
             pose: !winner ? "stand" : team === winner ? "cheer" : "sad",
           }),
+          team.slot,
         ),
       ),
     ),

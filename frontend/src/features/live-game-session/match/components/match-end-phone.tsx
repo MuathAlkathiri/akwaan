@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { toast } from "sonner";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { LookButton } from "@/components/look/look-button";
@@ -20,7 +20,7 @@ import {
   type EndOutcome,
   type OwnTitle,
 } from "../match-end";
-import { renderMatchResultCardPng } from "../result-card-image";
+import { prepareResultCard, renderMatchResultCardPng } from "../result-card-image";
 import type { MatchTitleHolder } from "../types";
 import {
   WorldPlanet,
@@ -52,6 +52,10 @@ export function MatchEndPhone({
   const { snapshot } = useLiveSession();
   const elapsed = useStageElapsed() ?? Number.POSITIVE_INFINITY;
   const looks = useWorldLooks(false);
+  useEffect(() => {
+    // Ready before the tap. If it fails, the tap tries again.
+    prepareResultCard().catch(() => undefined);
+  }, []);
   const match = snapshot?.match;
   if (!snapshot || !match?.result) return null;
 

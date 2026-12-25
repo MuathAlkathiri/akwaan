@@ -13,7 +13,8 @@ import { MATCH_TITLE_DEFINITIONS } from "@/features/live-game-session/match/matc
  * TV: `reveal` (Worlds landing), `roll` (the drums), `win`, `win-b`, `tie`,
  * `no-titles` (an old Match), `titles`, `titles-team`, `titles-all` (every
  * title, for review). In the middle of a beat: `crown`, `title-now`,
- * `mvp-roll`, `mvp-now`. Other lists: `mvp-only`, `no-mvp`, `few`, `many`.
+ * `mvp-roll`, `mvp-now`. Other lists: `mvp-only`, `no-mvp`, `few`, `one`
+ * (one title, long Latin names), `one-now`, `many`.
  * Phones (`&surface=phone&as=<id>`): `win`, `lose`,
  * `lose1` (by one point), `tie`, `title`, `mvp`.
  */
@@ -121,6 +122,20 @@ export function matchEndBench(
       return onTitles(40_000, { awarded: all.awarded, mvp: null });
     case "few":
       return onTitles(40_000, { awarded: all.awarded.slice(0, 2), mvp: all.mvp });
+    case "one":
+    case "one-now":
+      return onTitles(variant === "one" ? 40_000 : 900, {
+        awarded: [
+          {
+            ...all.awarded[0]!,
+            holder: player("p-a1", "Abdulrahman Alshammari Junior", "astronaut", "team-a"),
+          },
+        ],
+        mvp: {
+          ...all.mvp!,
+          holder: player("p-a2", "Abdulrahman Alshammari", "star", "team-a"),
+        },
+      });
     case "many":
       return onTitles(40_000, {
         awarded: MATCH_TITLE_DEFINITIONS.map((definition, index) => ({

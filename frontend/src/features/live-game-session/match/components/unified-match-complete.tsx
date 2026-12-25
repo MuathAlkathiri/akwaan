@@ -726,7 +726,12 @@ function EndTitlesScreen({
               style={
                 {
                   // From the middle of the wall: half of what stands beside it.
-                  "--from-x": count > 0 ? "calc(-50% - 312px)" : "0px",
+                  "--from-x":
+                    count === 0
+                      ? "0px"
+                      : count === 1
+                        ? "calc(-50% - 173px)"
+                        : "calc(-50% - 312px)",
                 } as CSSProperties
               }
             >
@@ -752,6 +757,8 @@ function EndTitlesScreen({
                 mvpFresh && endStyles.stepBack,
               )}
               style={{
+                // One title is one card, not a whole wall.
+                ...(count === 1 ? { maxWidth: 620 } : {}),
                 gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
                 // A row or two of titles stay cards, not empty columns.
                 gridAutoRows: rows > 2 ? "minmax(0, 1fr)" : "190px",

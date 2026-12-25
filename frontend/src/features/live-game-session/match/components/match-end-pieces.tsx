@@ -279,14 +279,15 @@ export function TeamNamePill({
   return (
     <span
       className={cn(
-        "inline-block min-w-0 truncate rounded-full font-normal [font-family:var(--look-title-font)]",
+        "inline-block min-w-0 overflow-hidden rounded-full font-normal [font-family:var(--look-title-font)]",
         slot === "1"
           ? "bg-team-1-fill text-team-1-fill-foreground"
           : "bg-team-2-fill text-team-2-fill-foreground",
         className,
       )}
     >
-      <bdi>{name}</bdi>
+      {/* Cut here, so a Latin name also loses its end and not its start. */}
+      <bdi className="block truncate">{name}</bdi>
     </span>
   );
 }
