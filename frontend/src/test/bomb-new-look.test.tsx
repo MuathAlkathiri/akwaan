@@ -29,7 +29,9 @@ function open(query: string) {
   nav.query = `mechanic=bomb&${query}`;
   return render(
     <QueryClientProvider
-      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
     >
       <HostScreensBench />
     </QueryClientProvider>,
@@ -160,16 +162,16 @@ describe("the result explains itself", () => {
     open("screen=result&variant=five");
     const recap = screen.getByTestId("bomb-terminal-summary");
     expect(recap).toHaveAttribute("data-look-stage");
-    expect(screen.getByTestId("challenge-result-rows").parentElement).toHaveTextContent(
-      /وين راحت القنبلة؟ انفجرت عند/,
-    );
+    expect(
+      screen.getByTestId("challenge-result-rows").parentElement,
+    ).toHaveTextContent(/وين راحت القنبلة؟ انفجرت عند/);
     expect(within(recap).getAllByTestId("bomb-result-boom")).toHaveLength(1);
   });
 
   it("does not invent an explosion for a tie", () => {
     open("screen=result&variant=tie");
-    expect(screen.getByTestId("challenge-result-rows").parentElement).not.toHaveTextContent(
-      /انفجرت عند/,
-    );
+    expect(
+      screen.getByTestId("challenge-result-rows").parentElement,
+    ).not.toHaveTextContent(/انفجرت عند/);
   });
 });

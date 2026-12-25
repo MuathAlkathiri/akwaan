@@ -69,6 +69,7 @@ describe("the page a Match screen stands on", () => {
     `screen=result&${RYO}&variant=tie`,
     "screen=result&mechanic=bomb",
     "screen=challenge&mechanic=bomb",
+    "screen=challenge&mechanic=closest",
     "screen=challenge&mechanic=first-note",
     "screen=challenge&mechanic=marhala",
     "screen=challenge&mechanic=laqatha",
@@ -145,10 +146,13 @@ describe("the gap between two phases never flashes the other page", () => {
     },
   );
 
-  it("«القنبلة» stays charcoal between two questions", () => {
-    gap("bomb", "recurring");
-    expect(darkPage()).toBe(true);
-  });
+  it.each(["bomb", "closest"])(
+    "%s stays charcoal between two questions",
+    (key) => {
+      gap(key, "recurring");
+      expect(darkPage()).toBe(true);
+    },
+  );
 
   it("any challenge stays charcoal between its lobby and its count", () => {
     gap("rakkibha", "initial");
