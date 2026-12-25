@@ -1,0 +1,214 @@
+/*
+ * Words and sofa on the right, the television on the left; on a phone one
+ * under the other. `--vw` and `--vh` are one screen with the host zoom taken
+ * back out (`worlds-home.module.css`).
+ */
+.hero {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  width: min(560px, 100% - 28px);
+  margin-inline: auto;
+  padding-top: 22px;
+}
+.words {
+  text-align: center;
+}
+.title {
+  font-size: clamp(44px, 13vw, 62px);
+  line-height: 1.34;
+}
+.sub {
+  margin-top: 8px;
+  color: #c9c9d2;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.hero .play {
+  width: 100%;
+  min-height: 62px;
+  margin-top: 16px;
+  border-radius: 18px;
+  font-size: 28px;
+}
+/* The other ways in, one quiet line. On a phone it comes after the television,
+   so the first screen shows the game itself. */
+.more {
+  display: flex;
+  order: 3;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 22px;
+}
+.more > * {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--look-lavender-soft);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 6px;
+}
+.more > *:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.hero :focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+
+.tv {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+}
+.tv > img,
+.sofa {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.sofa {
+  order: 2;
+  margin-top: calc(-22px - 4%);
+}
+/* The glass and the console's front, measured on the drawing. */
+.screen {
+  position: absolute;
+  inset: 4.17% auto auto 3.63%;
+  width: 92.75%;
+  height: 61.07%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--look-purple);
+}
+.console {
+  position: absolute;
+  inset: 77.4% auto auto 4.6%;
+  display: flex;
+  width: 91.2%;
+  height: 11.4%;
+  align-items: center;
+  gap: 1.6cqw;
+  margin: 0;
+  padding: 0 1.4cqw;
+  color: var(--look-ink);
+  line-height: 1;
+  white-space: nowrap;
+}
+.console b {
+  padding: 0 0.28em 0.16em;
+  background: linear-gradient(
+    transparent 56%,
+    var(--look-gold) 56%,
+    var(--look-gold) 92%,
+    transparent 92%
+  );
+  font: 400 clamp(19px, 5.4cqw, 42px) / 1 var(--look-title-font);
+}
+.console small {
+  color: #6f6782;
+  font-size: clamp(11px, 2.1cqw, 16px);
+  font-weight: 800;
+}
+.console > span {
+  overflow: hidden;
+  margin-inline-start: auto;
+  padding: 0.3em 0.75em 0.4em;
+  border-radius: 99px;
+  background: var(--look-purple);
+  color: #fff;
+  font-size: clamp(12px, 3.1cqw, 23px);
+  font-weight: 800;
+  text-overflow: ellipsis;
+}
+.console .pictured {
+  overflow: visible;
+  display: inline-block;
+  width: 1.7em;
+  height: 1.7em;
+  margin: -0.4em 0 -0.45em 0.3em;
+  padding: 0;
+  background: none;
+  vertical-align: middle;
+}
+.next {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .console b {
+    animation: rise 0.3s ease-out;
+  }
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (min-width: 901px) {
+  .hero {
+    grid-template-areas: "t v" "m v" "s v";
+    grid-template-rows: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px clamp(28px, calc(var(--vw) * 0.04), 72px);
+    width: min(1320px, 100% - 64px);
+    height: min(var(--vh) - 140px, 780px);
+    min-height: 480px;
+    padding-top: 0;
+  }
+  .words {
+    grid-area: t;
+    align-self: end;
+  }
+  .more {
+    grid-area: m;
+    margin-block: 0;
+  }
+  .title {
+    font-size: clamp(46px, calc(var(--vw) * 0.052), 84px);
+    line-height: 1.3;
+  }
+  .sub {
+    margin-top: 0;
+    font-size: clamp(18px, calc(var(--vw) * 0.016), 23px);
+  }
+  .hero .play {
+    width: auto;
+    min-height: 72px;
+    margin-top: 12px;
+    padding-inline: 54px;
+    font-size: 30px;
+  }
+  .tv {
+    grid-area: v;
+    width: min(var(--vw) * 0.52, 1.083 * (min(var(--vh), 900px) - 170px));
+  }
+  .sofa {
+    grid-area: s;
+    place-self: start center;
+    width: min(100%, 600px, max(220px, 1.85 * (min(var(--vh), 900px) - 525px)));
+    margin-top: 0;
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .title {
+    font-size: 46px;
+  }
+  .hero .play {
+    min-height: 62px;
+  }
+  /* The smaller title leaves them the room. */
+  .sofa {
+    width: min(100%, max(220px, 1.85 * (var(--vh) - 485px)));
+  }
+}

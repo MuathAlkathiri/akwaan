@@ -55,8 +55,8 @@ export function ScopeCapsule({
       onClick={() => onToggle(scope.id)}
       onFocus={onFocus}
       className={cn(
-        "relative flex h-24 w-[11.75rem] flex-col items-center justify-center gap-1 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 enabled:hover:-translate-y-0.5 enabled:active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:transform-none",
-        selected ? "bg-[#F6E3B4]" : "bg-white",
+        "relative flex h-24 w-[11.75rem] flex-col items-center justify-center gap-1 rounded-[18px] text-[color:var(--look-ink)] transition-transform duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)] disabled:cursor-not-allowed disabled:opacity-45 enabled:hover:-translate-y-0.5 enabled:active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:transform-none",
+        selected ? "bg-[var(--look-gold)]" : "bg-[var(--look-cream)]",
         className,
       )}
       style={style}
