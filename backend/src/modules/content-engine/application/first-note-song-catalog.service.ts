@@ -64,9 +64,9 @@ export interface FirstNoteSongCatalogOptions {
   /**
    * The pinned songs to read; absent, the real registry. Every Scope with
    * chosen artists also pins its songs, so a test of the artist path alone
-   * states a Scope with no pins here.
+   * states a Scope with no pins here. A function is asked every batch.
    */
-  pinnedSongs?: FirstNoteSongRegistry;
+  pinnedSongs?: FirstNoteSongRegistry | (() => FirstNoteSongRegistry);
 }
 
 /** Songs offered per artist: the store ranks them, so the first are the known ones. */
@@ -108,7 +108,7 @@ export class FirstNoteSongCatalogService {
   private readonly sleep: (ms: number) => Promise<void>;
   private readonly now: () => number;
   private readonly random: () => number;
-  private readonly pinnedSongs: FirstNoteSongRegistry;
+  private readonly readPins: () => FirstNoteSongRegistry;
 
   constructor(
     private readonly store: Pick<
@@ -120,7 +120,8 @@ export class FirstNoteSongCatalogService {
       >,
     options: FirstNoteSongCatalogOptions = {},
   ) {
-    this.pinnedSongs = options.pinnedSongs ?? FIRST_NOTE_SONG_REGISTRY;
+    const pins = options.pinnedSongs ?? FIRST_NOTE_SONG_REGISTRY;
+    this.readPins = typeof pins === 'function' ? pins : () => pins;
     this.spacingMs = options.spacingMs ?? 3_200;
     this.cacheTtlMs = options.cacheTtlMs ?? 6 * 60 * 60 * 1000;
     this.sleep =
@@ -128,6 +129,10 @@ export class FirstNoteSongCatalogService {
       ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
     this.now = options.now ?? (() => Date.now());
     this.random = options.random ?? Math.random;
+  }
+
+  private get pinnedSongs(): FirstNoteSongRegistry {
+    return this.readPins();
   }
 
   /** Whether the Scope has chosen artists, or pinned songs, at all. */

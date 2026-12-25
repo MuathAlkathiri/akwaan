@@ -13,7 +13,7 @@ import {
 import { MatchDomainError } from '../domain/match.errors';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { isTextCardPayload } from '../../world-content/domain/bomb-content.policy';
-import { drawTagsOf } from '../../world-content/domain/draw-tags';
+import { drawTagsOf, songTagsOf } from '../../world-content/domain/draw-tags';
 import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
 import {
   MatchChallengeLaunchRequirements,
@@ -257,7 +257,17 @@ export class MatchContentSelector {
         maxMatchingItems: cap,
         subjectGuard: input.requirements.subjectGuard,
       });
-    const drawn = draw(playable);
+    // A song's opening beside its singer gives the answer away, whichever
+    // challenge asked first. A preference: with too little else left, the
+    // question is asked rather than the challenge refused.
+    const played = await this.playedSongs(playable, input.usedContentItemIds);
+    const apart = played.size
+      ? draw(
+          playable.filter((item) => !item.songTags?.some((t) => played.has(t))),
+        )
+      : [];
+    const drawn =
+      played.size && apart.length >= target ? apart : draw(playable);
     // The subject guard can leave a draw short with items enough: three places
     // left, all of them in one country.
     if (drawn.length < required) {
@@ -281,6 +291,17 @@ export class MatchContentSelector {
       counts.set(item.scopeId, (counts.get(item.scopeId) ?? 0) + 1);
     }
     return counts;
+  }
+
+  /** The songs this occurrence already asked about, when the pool has any. */
+  private async playedSongs(
+    pool: readonly MatchSelectableContentItem[],
+    usedContentItemIds: readonly string[],
+  ): Promise<Set<string>> {
+    if (!usedContentItemIds.length || !pool.some((item) => item.songTags))
+      return new Set();
+    const used = await this.items.findByIds(usedContentItemIds);
+    return new Set(used.flatMap((item) => songTagsOf(item)));
   }
 
   /** The candidate pool of one position, and which of it this account has seen. */
@@ -509,6 +530,7 @@ export function toMatchSelectable(
     answerPayload?: { mode?: string };
     media?: unknown;
     mechanicPayload?: Record<string, unknown>;
+    metadata?: { entityId?: string };
     isFallback?: boolean;
   },
   scopeSlug?: string,
@@ -568,6 +590,7 @@ export function toMatchSelectable(
       ? { subjectPresentation: subjectPresentationOf(payload) }
       : {}),
     ...(drawTagsOf(payload).length ? { drawTags: drawTagsOf(payload) } : {}),
+    ...(songTagsOf(document).length ? { songTags: songTagsOf(document) } : {}),
     ...(isTextCardPayload(payload) ? { textCard: true } : {}),
     ...(payload.variant === 'travel-call' &&
     typeof payload.countryIso3 === 'string'

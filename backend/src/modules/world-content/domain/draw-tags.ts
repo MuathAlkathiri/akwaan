@@ -13,6 +13,29 @@
 export const DRAW_TAGS_FIELD = 'drawTags';
 export const DRAW_TAGS_MAX = 12;
 export const DRAW_TAG_MAX_LENGTH = 80;
+/**
+ * A song (`song:<store track>`). Its opening, its singer and its year are
+ * asked by different challenges, and each answers another, so a match keeps
+ * items of one song apart across the whole World, not only in one challenge.
+ */
+export const SONG_DRAW_TAG_PREFIX = 'song:';
+
+/** How a «من أول نغمة» item names its song; it carries no tag of its own. */
+const STORE_TRACK = /^itunes:track:(\d+)$/;
+
+/** The song an item is about, as tags; none for any other item. */
+export function songTagsOf(item: {
+  mechanicPayload?: unknown;
+  metadata?: { entityId?: unknown } | null;
+}): string[] {
+  const track = STORE_TRACK.exec(String(item.metadata?.entityId ?? ''));
+  return [
+    ...drawTagsOf(item.mechanicPayload).filter((tag) =>
+      tag.startsWith(SONG_DRAW_TAG_PREFIX),
+    ),
+    ...(track ? [`${SONG_DRAW_TAG_PREFIX}${track[1]}`] : []),
+  ];
+}
 
 /** The tags of an item's mechanic payload; none when it has none. */
 export function drawTagsOf(mechanicPayload: unknown): string[] {

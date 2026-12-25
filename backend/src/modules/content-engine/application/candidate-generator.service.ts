@@ -4757,7 +4757,7 @@ export class CandidateGeneratorService {
     for (const answer of [
       pin.titleAr,
       ...(pin.alternates ?? []),
-      ...modelAnswers,
+      ...(pin.fromLibrary ? [] : modelAnswers),
       pin.titleStore,
     ]) {
       const key = normalizeAnswer(answer);
@@ -4773,6 +4773,7 @@ export class CandidateGeneratorService {
       asked === 'era' && decade
         ? 'era'
         : asked === 'other' &&
+            !pin.fromLibrary &&
             modelClue &&
             !(song.latinSinger && clueNamesSinger(modelClue, artist.nameAr))
           ? 'other'

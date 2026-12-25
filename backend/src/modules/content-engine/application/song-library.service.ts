@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model } from 'mongoose';
 import {
@@ -6,6 +6,7 @@ import {
   type SongLibraryRecord,
   type SongLibraryStatus,
 } from '../domain/song-library';
+import { SongLibraryFeed } from './song-library-feed.service';
 import { EngineSongLibraryDocument } from '../schemas/engine-song-library.schema';
 import { CANONICAL_SCOPE_ALIASES } from './authoring-target-aliases';
 
@@ -29,6 +30,7 @@ export class SongLibraryService {
   constructor(
     @InjectModel(EngineSongLibraryDocument.name)
     private readonly songs: Model<EngineSongLibraryDocument>,
+    @Optional() private readonly feed?: SongLibraryFeed,
   ) {}
 
   async list(filter: {
@@ -112,6 +114,7 @@ export class SongLibraryService {
           .exec()
       : null;
     if (!row) throw new NotFoundException('Song not found');
+    await this.feed?.refresh();
     return this.view(row);
   }
 

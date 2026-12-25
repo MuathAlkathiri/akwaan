@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
   EffectiveRuleSet,
@@ -8,6 +8,10 @@ import {
   CanonicalFamilyCatalog,
   resolveCanonicalFamilies,
 } from '../domain/canonical-families';
+import type { FirstNoteSongRegistry } from '../domain/first-note-songs';
+import { FIRST_NOTE_SONG_REGISTRY } from '../domain/first-note-songs.data';
+import { withLibraryBanks } from '../domain/song-library-bank';
+import { SongLibraryFeed } from './song-library-feed.service';
 import { createHash } from 'crypto';
 import { existsSync, readFileSync, statSync } from 'fs';
 import { dirname, join, resolve } from 'path';
@@ -169,7 +173,24 @@ export interface AuthoringManifestCatalog {
 export class AuthoringContextService {
   private readonly logger = new Logger(AuthoringContextService.name);
 
-  constructor(private readonly config: ConfigService) {}
+  constructor(
+    private readonly config: ConfigService,
+    @Optional() private readonly songs?: SongLibraryFeed,
+  ) {}
+
+  /** The «من أول نغمة» songs to count, the library's decisions included. */
+  firstNotePins(): FirstNoteSongRegistry {
+    return this.songs?.firstNotePins() ?? FIRST_NOTE_SONG_REGISTRY;
+  }
+
+  private withSongs(
+    catalog: CanonicalFamilyCatalog,
+    scopeKey: string,
+  ): CanonicalFamilyCatalog {
+    return this.songs
+      ? withLibraryBanks(catalog, scopeKey, this.songs.songsOf(scopeKey))
+      : catalog;
+  }
 
   /** Repository root. Configurable because the backend runs from `backend/`. */
   private root(): string {
@@ -320,12 +341,19 @@ export class AuthoringContextService {
       'REQUIRED_SCOPE_KNOWLEDGE_MISSING',
     );
 
-    return resolveCanonicalFamilies(
-      [
-        { slot: 'scope', source: scope.scopePath, text: scopeText },
-        { slot: 'knowledge', source: scope.knowledgePath, text: knowledgeText },
-      ],
-      { worldKey: input.worldKey, scopeKey: input.scopeKey },
+    return this.withSongs(
+      resolveCanonicalFamilies(
+        [
+          { slot: 'scope', source: scope.scopePath, text: scopeText },
+          {
+            slot: 'knowledge',
+            source: scope.knowledgePath,
+            text: knowledgeText,
+          },
+        ],
+        { worldKey: input.worldKey, scopeKey: input.scopeKey },
+      ),
+      input.scopeKey,
     );
   }
 
@@ -479,12 +507,15 @@ export class AuthoringContextService {
       { slot: 'exemplars', source: sources.exemplars, text: approvedExemplars },
     ]);
 
-    const canonicalFamilies = resolveCanonicalFamilies(
-      [
-        { slot: 'scope', source: sources.scope, text: scopeText },
-        { slot: 'knowledge', source: sources.knowledge, text: knowledgeText },
-      ],
-      { worldKey: input.worldKey, scopeKey: input.scopeKey },
+    const canonicalFamilies = this.withSongs(
+      resolveCanonicalFamilies(
+        [
+          { slot: 'scope', source: sources.scope, text: scopeText },
+          { slot: 'knowledge', source: sources.knowledge, text: knowledgeText },
+        ],
+        { worldKey: input.worldKey, scopeKey: input.scopeKey },
+      ),
+      input.scopeKey,
     );
 
     const contextHash = createHash('sha256')
