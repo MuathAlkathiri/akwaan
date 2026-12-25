@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SectionTag, Spark, STICKER } from "@/components/akwaan/sticker";
-import { cn } from "@/lib/utils";
+import { SitePage } from "@/components/akwaan/site-page";
+import { Spark } from "@/components/akwaan/sticker";
+import { LookButton } from "@/components/look/look-button";
+import { LookTitle } from "@/components/look/look-title";
 
 export const metadata: Metadata = {
   title: "العوالم",
@@ -44,148 +46,130 @@ const CONSTANTS = [
   "الحساب تلقائي بالكامل، ولا أحد يحكم على إجابة أحد.",
 ] as const;
 
-const TAG = "min-h-[60px] self-center px-[26px] text-h2";
-const BODY = "text-body text-brand-slate";
+const CARD = "rounded-[24px] bg-[var(--look-surface-3)] p-6 sm:p-8";
 
 export default function WorldsIndexPage() {
   return (
-    <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-col gap-14 px-4 pb-20 pt-8 sm:px-8 lg:gap-[72px] lg:pt-12">
-      <section className="flex max-w-[760px] flex-col items-start">
-        <h1 className="font-display text-display font-black text-brand-navy">
-          عوالم <span className="text-brand-purple">أكوان</span>
-        </h1>
-        <p className="mt-5 text-lead text-brand-slate">
-          أكوان مو قائمة تصنيفات تختار منها سؤال. «العالم» هو الموضوع الكبير
-          اللي تلعبون داخله — كرة قدم، أنمي، فيديو قيمز، ألغاز وغيرها — وكل
-          عالم يجي معه أسلوب لعب يميّزه، لا مجرد أسئلة بلون ثاني. تختارون 3
-          عوالم في كل مباراة، والترتيب اللي تختارونه هو ترتيب اللعب.
-        </p>
-      </section>
+    <SitePage>
+      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-14 px-4 pb-20 pt-8 text-body text-[#d9d9e0] sm:px-8 lg:gap-[72px] lg:pt-12">
+        <section className="mx-auto flex max-w-[760px] flex-col items-center text-center">
+          <LookTitle mark="أكوان">عوالم </LookTitle>
+          <p className="mt-5 text-lead text-[color:var(--look-on-soft)]">
+            أكوان مو قائمة تصنيفات تختار منها سؤال. «العالم» هو الموضوع الكبير
+            اللي تلعبون داخله — كرة قدم، أنمي، فيديو قيمز، ألغاز وغيرها — وكل
+            عالم يجي معه أسلوب لعب يميّزه، لا مجرد أسئلة بلون ثاني. تختارون 3
+            عوالم في كل مباراة، والترتيب اللي تختارونه هو ترتيب اللعب.
+          </p>
+        </section>
 
-      <section
-        aria-labelledby="worlds-what-title"
-        className="flex flex-col gap-[30px]"
-      >
-        <SectionTag tone="gold" tilt={-1.5} className={TAG}>
-          <h2 id="worlds-what-title">وش يعني «عالم» في أكوان؟</h2>
-        </SectionTag>
-        <div
-          className={cn(
-            "flex flex-col gap-4 rounded-3xl bg-brand-lavender p-6 sm:p-8",
-            STICKER.base,
-            BODY,
-          )}
+        <section
+          aria-labelledby="worlds-what-title"
+          className="flex flex-col gap-[30px]"
         >
-          <p className="text-brand-navy">
-            العالم عند أكوان وحدة كاملة: موضوع، ومجالات فرعية تحته، ولوحة
-            تحديات خاصة به. لما تختارون عالم، أنتم ما تختارون «نوع أسئلة»
-            بس — تختارون شكل الجولة نفسها، والتحدي اللي ما يتكرر في غيره،
-            والطريقة اللي بيتنافس بها فريقكم.
-          </p>
-          <p>
-            عشان كذا اختيار العوالم هو القرار الوحيد المهم قبل بداية
-            المباراة. كل شيء بعده — ترتيب التحديات ولوحة كل عالم — يرتّبه
-            أكوان لكم، فما تحتاجون تعرفون أسماء التحديات قبل ما تلعبونها
-            أول مرة.
-          </p>
-        </div>
-      </section>
+          <div id="worlds-what-title" className="text-center">
+            <LookTitle as="h2" mark="أكوان؟">
+              وش يعني «عالم» في{" "}
+            </LookTitle>
+          </div>
+          <div className={`${CARD} mx-auto flex max-w-[860px] flex-col gap-4`}>
+            <p className="text-white">
+              العالم عند أكوان وحدة كاملة: موضوع، ومجالات فرعية تحته، ولوحة
+              تحديات خاصة به. لما تختارون عالم، أنتم ما تختارون «نوع أسئلة» بس —
+              تختارون شكل الجولة نفسها، والتحدي اللي ما يتكرر في غيره، والطريقة
+              اللي بيتنافس بها فريقكم.
+            </p>
+            <p>
+              عشان كذا اختيار العوالم هو القرار الوحيد المهم قبل بداية المباراة.
+              كل شيء بعده — ترتيب التحديات ولوحة كل عالم — يرتّبه أكوان لكم، فما
+              تحتاجون تعرفون أسماء التحديات قبل ما تلعبونها أول مرة.
+            </p>
+          </div>
+        </section>
 
-      <section
-        aria-labelledby="worlds-changes-title"
-        className="flex flex-col gap-[30px]"
-      >
-        <SectionTag tone="purple" tilt={1} className={TAG}>
-          <h2 id="worlds-changes-title">وش يتغيّر لما يتغيّر العالم؟</h2>
-        </SectionTag>
-        <ul className="m-0 grid list-none gap-6 p-0 lg:grid-cols-3">
-          {CHANGES.map(({ title, copy }, index) => (
-            <li
-              key={title}
-              className={cn(
-                "flex flex-col gap-2.5 rounded-[20px] p-6",
-                STICKER.base,
-                index === 0 ? "bg-brand-gold" : "bg-brand-paper",
-              )}
-            >
-              <h3 className="font-display text-h3 font-extrabold text-brand-navy">
-                {title}
-              </h3>
-              <p
-                className={cn(
-                  "text-body",
-                  index === 0 ? "text-brand-navy" : "text-brand-slate",
-                )}
+        <section
+          aria-labelledby="worlds-changes-title"
+          className="flex flex-col gap-[30px]"
+        >
+          <div id="worlds-changes-title" className="text-center">
+            <LookTitle as="h2" mark="العالم؟">
+              وش يتغيّر لما يتغيّر{" "}
+            </LookTitle>
+          </div>
+          <ul className="m-0 grid list-none gap-6 p-0 lg:grid-cols-3">
+            {CHANGES.map(({ title, copy }) => (
+              <li
+                key={title}
+                className="flex flex-col gap-2.5 rounded-[24px] bg-[var(--look-surface-3)] p-6"
               >
-                {copy}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section
-        aria-labelledby="worlds-constant-title"
-        className="flex flex-col gap-[30px]"
-      >
-        <SectionTag tone="white" tilt={-1} className={TAG}>
-          <h2 id="worlds-constant-title">ووش ما يتغيّر؟</h2>
-        </SectionTag>
-        <div className="flex flex-col gap-4 rounded-3xl border-[3px] border-brand-navy bg-brand-paper px-6 py-7 shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:px-9 sm:py-8">
-          <p className={cn(BODY, "text-brand-navy")}>
-            هيكل المباراة ثابت، عشان ما تحتاجون تتعلمون اللعبة من جديد كل
-            مرة:
-          </p>
-          <ul className="m-0 flex list-none flex-col gap-3 p-0">
-            {CONSTANTS.map((line) => (
-              <li key={line} className={cn("flex items-start gap-3", BODY)}>
-                <Spark className="mt-2 size-3.5 shrink-0" />
-                <span>{line}</span>
+                <h3 className="text-h3 font-extrabold text-white">{title}</h3>
+                <p>{copy}</p>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </section>
 
-      <section
-        aria-labelledby="worlds-choose-title"
-        className="flex flex-col gap-[30px]"
-      >
-        <SectionTag tone="gold" tilt={1.5} className={TAG}>
-          <h2 id="worlds-choose-title">كيف تختارون عوالمكم؟</h2>
-        </SectionTag>
-        <div className={cn("mx-auto flex max-w-[860px] flex-col gap-4", BODY)}>
-          <p className="text-brand-navy">
-            من الصفحة الرئيسية تختارون 3 عوالم، وبعد كل عالم تختارون 4
-            مجالات منه. نصيحة من التجربة: نوّعوا بين عالم يعرفه فريقكم
-            زين وعالم محايد بينكم وبين خصومكم — المباراة اللي كل عوالمها
-            في اتجاه واحد تصير متوقعة.
-          </p>
-          <p>
-            قائمة العوالم المتاحة تكبر، وفيه عوالم تحت التجهيز تشوفونها في
-            الرئيسية تحت «العوالم القادمة». المتاح الآن والجديد
-            يظهران هناك أول بأول، فالرئيسية هي المرجع لوش تقدرون تلعبونه
-            اليوم.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-5">
-          <Link
-            href="/#worlds"
-            className={cn(
-              "inline-flex min-h-[3.5rem] items-center justify-center rounded-full bg-brand-gold px-10 font-display text-h3 font-extrabold text-brand-navy no-underline transition-transform duration-150 hover:-translate-y-0.5 sm:min-h-[4.25rem]",
-              STICKER.base,
-            )}
-          >
-            شوف العوالم واختر
-          </Link>
-          <Link
-            href="/how-to-play"
-            className="inline-flex min-h-11 items-center text-body font-bold text-brand-navy underline decoration-2 underline-offset-4 hover:text-brand-bronze"
-          >
-            كيف تلعب أكوان؟
-          </Link>
-        </div>
-      </section>
-    </div>
+        <section
+          aria-labelledby="worlds-constant-title"
+          className="flex flex-col gap-[30px]"
+        >
+          <div id="worlds-constant-title" className="text-center">
+            <LookTitle as="h2" mark="يتغيّر؟">
+              ووش ما{" "}
+            </LookTitle>
+          </div>
+          <div className={`${CARD} mx-auto flex max-w-[860px] flex-col gap-4`}>
+            <p className="text-white">
+              هيكل المباراة ثابت، عشان ما تحتاجون تتعلمون اللعبة من جديد كل مرة:
+            </p>
+            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+              {CONSTANTS.map((line) => (
+                <li key={line} className="flex items-start gap-3">
+                  <Spark
+                    className="mt-2 size-3.5 shrink-0"
+                    fill="var(--look-gold)"
+                  />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="worlds-choose-title"
+          className="flex flex-col gap-[30px]"
+        >
+          <div id="worlds-choose-title" className="text-center">
+            <LookTitle as="h2" mark="عوالمكم؟">
+              كيف تختارون{" "}
+            </LookTitle>
+          </div>
+          <div className="mx-auto flex max-w-[860px] flex-col gap-4">
+            <p className="text-white">
+              من الصفحة الرئيسية تختارون 3 عوالم، وبعد كل عالم تختارون 4 مجالات
+              منه. نصيحة من التجربة: نوّعوا بين عالم يعرفه فريقكم زين وعالم
+              محايد بينكم وبين خصومكم — المباراة اللي كل عوالمها في اتجاه واحد
+              تصير متوقعة.
+            </p>
+            <p>
+              قائمة العوالم المتاحة تكبر، وفيه عوالم تحت التجهيز تشوفونها في
+              الرئيسية تحت «العوالم القادمة». المتاح الآن والجديد يظهران هناك
+              أول بأول، فالرئيسية هي المرجع لوش تقدرون تلعبونه اليوم.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <LookButton asChild className="min-h-[60px] px-10 text-[24px]">
+              <Link href="/#worlds">شوف العوالم واختر</Link>
+            </LookButton>
+            <Link
+              href="/how-to-play"
+              className="inline-flex min-h-11 items-center font-bold text-[color:var(--look-gold)] underline decoration-2 underline-offset-4 hover:text-white"
+            >
+              كيف تلعب أكوان؟
+            </Link>
+          </div>
+        </section>
+      </div>
+    </SitePage>
   );
 }

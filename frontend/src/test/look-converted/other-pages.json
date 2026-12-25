@@ -1,0 +1,21 @@
+[
+  "components/akwaan/site-page.tsx",
+  "components/akwaan/legal-shell.tsx",
+  "components/auth/require-auth.tsx",
+  "features/payments/components/shop.tsx",
+  "features/payments/components/shop-banner.tsx",
+  "features/payments/components/pack-card.tsx",
+  "features/payments/components/buy-panel.tsx",
+  "features/entitlements/components/out-of-matches-dialog.tsx",
+  "features/entitlements/components/contact-link.tsx",
+  "features/entitlements/components/gift-code-form.tsx",
+  "features/entitlements/components/launch-allowance.tsx",
+  "features/entitlements/components/launch-badge.tsx",
+  "features/auth/components/auth-shell.tsx",
+  "features/auth/components/passwordless-login-form.tsx",
+  "features/auth/components/otp-code-input.tsx",
+  "features/my-matches/my-matches-page.tsx",
+  "app/worlds/page.tsx",
+  "app/faq/page.tsx",
+  "app/not-found.tsx"
+]

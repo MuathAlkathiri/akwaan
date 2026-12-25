@@ -62,7 +62,7 @@ describe("the cosmic background covers the player-facing Akwaan surfaces", () =>
   it("gives login its focused auth shell instead of the site background", () => {
     expect(hasCosmicBackground("/login")).toBe(false);
     // Login is a public page: it keeps the site header (so a visitor can
-    // leave), but trades the cosmic background for its own rays.
+    // leave), but trades the cosmic background for the look's lit page.
     const home = renderShellAt("/");
     expect(screen.getByTestId("site-header")).toBeTruthy();
     home.unmount();
@@ -73,7 +73,7 @@ describe("the cosmic background covers the player-facing Akwaan surfaces", () =>
       resolve(SRC, "features/auth/components/auth-shell.tsx"),
       "utf8",
     );
-    expect(authShell).toContain("PAGE_RAYS");
+    expect(authShell).toContain("<LookStage");
     expect(authShell).toContain("100dvh");
   });
 
