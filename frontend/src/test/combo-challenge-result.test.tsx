@@ -191,7 +191,7 @@ describe("completed الكومبو challenge", () => {
 
   it("declares the winner the server declared", () => {
     renderResult(comboResult());
-    expect(screen.getByTestId("combo-verdict")).toHaveTextContent(
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "كفو يا أسود الشمال!",
     );
   });
@@ -209,12 +209,12 @@ describe("completed الكومبو challenge", () => {
       }),
     );
 
-    expect(screen.getByTestId("combo-verdict")).toHaveTextContent("تعادل!");
-    expect(screen.getByTestId("combo-verdict").textContent).not.toContain(
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("تعادل!");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).not.toContain(
       "كفو",
     );
     // No Match point on a tie, and the screen says so.
-    expect(screen.getByTestId("combo-match-reward")).toHaveTextContent(
+    expect(screen.getByRole("heading", { level: 1 }).nextElementSibling!).toHaveTextContent(
       "وما فيه نقطة هالمرة",
     );
   });
@@ -222,7 +222,7 @@ describe("completed الكومبو challenge", () => {
   it("keeps the Match point separate from the Combo total", () => {
     renderResult(comboResult());
 
-    const reward = screen.getByTestId("combo-match-reward");
+    const reward = screen.getByRole("heading", { level: 1 }).nextElementSibling!;
     expect(reward).toHaveTextContent("ومعه نقطة في المباراة");
     // The run's 5 never reads as Match score.
     expect(reward.textContent).not.toContain("5");

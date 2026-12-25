@@ -4,5 +4,12 @@
   "features/live-game-session/components/moving-xo-phone.module.css",
   "features/live-game-session/components/moving-xo-phone-panel.tsx",
   "features/live-game-session/components/moving-xo-screen.tsx",
-  "features/live-game-session/match/components/moving-xo-result-recap.tsx"
+  "features/live-game-session/match/components/moving-xo-result-recap.tsx",
+  "features/live-game-session/components/combo-gameplay-panel.tsx",
+  "features/live-game-session/components/combo-phone-screen.tsx",
+  "features/live-game-session/components/combo-phone.module.css",
+  "features/live-game-session/components/combo-tower.tsx",
+  "features/live-game-session/components/combo-tv-screen.tsx",
+  "features/live-game-session/components/combo.module.css",
+  "features/live-game-session/match/components/combo-result-recap.tsx"
 ]

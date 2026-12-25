@@ -1,0 +1,49 @@
+/* «الكومبو»: the tower's own motion. */
+
+/* The more it holds, the wider and the quicker it sways. */
+@keyframes sway {
+  from {
+    transform: rotate(calc(var(--sway) * -1));
+  }
+  to {
+    transform: rotate(var(--sway));
+  }
+}
+.sway {
+  transform-origin: 50% 100%;
+  animation: sway var(--sway-time) ease-in-out infinite alternate;
+}
+
+/* A floor just won, dropping into its place. */
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-130px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06, 0.84);
+  }
+}
+.drop {
+  transform-origin: 50% 100%;
+  animation: drop 0.45s cubic-bezier(0.4, 0, 0.7, 1) backwards;
+}
+
+/* The tower coming down: from where a piece stood to where it lies. */
+@keyframes fall {
+  from {
+    transform: var(--from);
+  }
+}
+.fall {
+  animation: fall 0.7s cubic-bezier(0.5, -0.3, 0.8, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sway,
+  .drop,
+  .fall {
+    animation: none;
+  }
+}

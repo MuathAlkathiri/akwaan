@@ -14,9 +14,12 @@ import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerLine } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import { TeamMascot } from "../match/components/stage/team-mascot";
-import styles from "../match/components/stage/stage.module.css";
-import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
+import stage from "../match/components/stage/stage.module.css";
+import { UnderlinedTitle } from "../match/components/underlined-title";
+import styles from "./combo-phone.module.css";
+import { ComboCoin } from "./combo-tower";
 import { comboPointsLabel, type ComboPerson } from "./combo-tv-screen";
+import { PHONE_FIELD, PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 
 export interface ComboPhoneTimer {
   seconds: number;
@@ -30,14 +33,15 @@ export interface ComboTurnLine {
   slot: TeamSlot;
 }
 
-const FIELD =
-  "box-border w-full rounded-[20px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-5 font-play text-[21px] font-medium text-[hsl(var(--brand-navy))] placeholder:text-brand-slate focus-visible:outline-none focus-visible:border-[3px] focus-visible:shadow-[0_0_0_4px_hsl(var(--brand-gold))] disabled:opacity-60";
+const GOLD_BUTTON = cn(PHONE_GOLD, "h-[clamp(48px,9.7dvh,76px)] text-[28px]");
+const LINE =
+  "m-0 break-words font-play text-[18px] font-medium leading-[28px] [text-wrap:balance]";
 
 function TurnLine({ line }: { line: ComboTurnLine }) {
   return (
     <p
       data-testid="combo-phone-turn-line"
-      className="m-0 flex min-h-[clamp(48px,9.2dvh,72px)] flex-none items-center justify-center text-center font-play text-[18px] font-medium text-brand-slate"
+      className="m-0 flex min-h-[clamp(48px,9.2dvh,72px)] w-full flex-none items-center justify-center text-center font-play text-[18px] font-medium text-[color:var(--look-on-soft)]"
     >
       {line.person ? (
         <PlayerLine avatarKey={line.person.avatarKey} slot={line.slot}>
@@ -50,17 +54,56 @@ function TurnLine({ line }: { line: ComboTurnLine }) {
   );
 }
 
+/** The top of a phone: the clock, a line, and the run's coin at the end. */
+function Top({
+  timer,
+  children,
+  end,
+}: {
+  timer?: ComboPhoneTimer | undefined;
+  children?: ReactNode;
+  end?: ReactNode;
+}) {
+  return (
+    <div className="flex min-h-[clamp(56px,9.6dvh,76px)] flex-none items-center gap-3 px-[18px] pt-1.5">
+      {timer && (
+        <RingTimer
+          seconds={timer.seconds}
+          fraction={timer.fraction}
+          size="phone-sm"
+        />
+      )}
+      <div className="flex min-w-0 flex-1 items-center">{children}</div>
+      {end}
+    </div>
+  );
+}
+
+/** «رصيدكم على المحك» and the coin the room's screen shows too. */
 function Balance({ points }: { points: number }) {
   return (
     <div
       data-testid="combo-phone-balance"
-      className="flex flex-none items-center justify-between rounded-[18px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-[18px] py-[min(1dvh,8px)]"
+      className="flex w-full min-w-0 items-center gap-3"
     >
-      <span className="font-play text-[19px] font-bold">رصيدكم على المحك</span>
-      <strong className="akwaan-numeral text-[32px] font-bold leading-[44px]">
-        {points}
-      </strong>
+      <span className="min-w-0 flex-1 text-center font-play text-[19px] font-bold leading-[28px]">
+        رصيدكم على المحك
+      </span>
+      <ComboCoin points={points} size={60} />
     </div>
+  );
+}
+
+function PhoneStamp({ children }: { children: string }) {
+  return (
+    <strong
+      className={cn(
+        "inline-block -rotate-[4deg] whitespace-nowrap rounded-[18px] bg-[var(--look-wrong)] px-6 pb-1 pt-2 text-[clamp(34px,5.6dvh,44px)] font-normal leading-[1.4] text-white [font-family:var(--look-title-font)]",
+        stage.stamp,
+      )}
+    >
+      {children}
+    </strong>
   );
 }
 
@@ -117,7 +160,7 @@ export function ComboAnswerPicker({
       >
         <strong
           aria-live="polite"
-          className="box-border flex h-[clamp(48px,8.7dvh,68px)] min-w-0 flex-1 items-center rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 font-play text-[27px] font-bold"
+          className="box-border flex h-[clamp(48px,8.7dvh,68px)] min-w-0 flex-1 items-center rounded-[18px] bg-[var(--look-lavender)] px-5 font-play text-[26px] font-bold"
         >
           <bdi className="truncate">{selected.label}</bdi>
         </strong>
@@ -126,7 +169,7 @@ export function ComboAnswerPicker({
           disabled={disabled}
           onClick={() => onSelect(undefined)}
           data-testid="answer-autocomplete-change"
-          className="h-[clamp(48px,8.7dvh,68px)] flex-none rounded-[20px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-[22px] font-play text-[19px] font-bold text-[hsl(var(--brand-navy))] disabled:opacity-60"
+          className="h-[clamp(48px,8.7dvh,68px)] flex-none rounded-[18px] bg-white px-[22px] font-play text-[19px] font-bold text-[color:var(--look-ink)] disabled:opacity-60"
         >
           غيّر
         </button>
@@ -168,9 +211,9 @@ export function ComboAnswerPicker({
           }
         }}
         className={cn(
-          FIELD,
-          "h-[clamp(48px,8.7dvh,68px)]",
-          open && "border-[3px] font-bold shadow-[0_0_0_4px_hsl(var(--brand-gold))]",
+          PHONE_FIELD,
+          "h-[clamp(48px,8.7dvh,68px)] text-[21px] disabled:opacity-60",
+          open && "border-[color:var(--look-gold-deep)]",
         )}
       />
       <ul
@@ -190,8 +233,10 @@ export function ComboAnswerPicker({
             onPointerDown={(event) => event.preventDefault()}
             onClick={() => choose(choice)}
             className={cn(
-              "box-border flex h-[min(6.7dvh,52px)] min-h-[40px] cursor-pointer items-center rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] px-5 font-play text-[22px] font-bold",
-              index === active ? "bg-brand-lavender" : "bg-white",
+              "box-border flex h-[min(6.7dvh,52px)] min-h-[40px] cursor-pointer items-center rounded-2xl px-5 font-play text-[21px] font-bold",
+              index === active
+                ? "bg-[var(--look-lavender)]"
+                : "bg-[var(--look-lavender-soft)]",
             )}
             data-testid="answer-autocomplete-option"
           >
@@ -202,7 +247,10 @@ export function ComboAnswerPicker({
       {!open && !tooShort && !disabled && (
         <p
           role="status"
-          className="m-0 mt-2 text-center font-play text-[16px] font-medium text-brand-slate"
+          className={cn(
+            PHONE_SOFT,
+            "m-0 mt-2 text-center font-play text-[16px] font-medium",
+          )}
           data-testid="answer-autocomplete-empty"
         >
           ما لقينا اسم يطابق، جرّب كتابة ثانية
@@ -250,133 +298,133 @@ export function ComboPhoneAnswer({
   watch?: ComboTurnLine;
 }) {
   const compact = typing && !watch;
-  const ring = (size: "phone" | "phone-sm") =>
-    timer ? (
-      <RingTimer
-        seconds={timer.seconds}
-        fraction={timer.fraction}
-        size={size}
-        className={size === "phone" ? "scale-[0.92]" : undefined}
-      />
-    ) : null;
+  const question = (
+    <h1
+      data-testid="combo-prompt"
+      className={cn(
+        "m-0 font-question font-bold [overflow-wrap:anywhere] [text-wrap:balance]",
+        compact
+          ? "min-w-0 flex-1 text-[21px] leading-[31px]"
+          : "text-center text-[clamp(21px,3.3dvh,28px)] leading-[1.45]",
+      )}
+    >
+      <BidiText>{prompt}</BidiText>
+    </h1>
+  );
   return (
-    <PhoneFrameBody>
+    <PhoneFrameBody className={styles.frame}>
+      <Top timer={timer}>
+        {compact ? null : <Balance points={stake} />}
+      </Top>
       <main
         data-testid="combo-phone-answer"
         data-forced={forced ? "true" : "false"}
         data-watch-only={watch ? "true" : "false"}
-        className="box-border flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[min(3.3dvh,26px)] pt-1"
+        data-typing={compact ? "true" : "false"}
+        className={cn(
+          styles.page,
+          "box-border flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[min(3.3dvh,26px)] pt-1",
+        )}
       >
         {compact ? (
-          <div className="mb-[min(1.8dvh,14px)] flex min-h-[min(11.8dvh,92px)] flex-none items-center gap-3.5">
+          <div
+            className={cn(
+              styles.read,
+              "mb-[min(1.8dvh,14px)] flex min-h-[min(9dvh,72px)] flex-none items-center gap-3.5",
+            )}
+          >
             {picture && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={picture.src}
                 alt={picture.alt}
-                className="box-border h-[min(11.8dvh,92px)] w-[122px] flex-none rounded-[14px] border-[2.5px] border-[hsl(var(--brand-navy))] object-cover"
+                className="box-border h-[min(11.8dvh,92px)] w-[122px] flex-none rounded-[14px] bg-white object-cover"
               />
             )}
-            <h1
-              data-testid="combo-prompt"
-              className="m-0 min-w-0 flex-1 font-question text-[23px] font-bold leading-[34px] [overflow-wrap:anywhere] [text-wrap:balance]"
-            >
-              <BidiText>{prompt}</BidiText>
-            </h1>
-            {ring("phone-sm")}
+            {question}
           </div>
         ) : (
-          <>
-            {picture ? (
-              <div className="flex flex-none items-center gap-3.5">
-                {ring("phone-sm")}
-                <div className="min-w-0 flex-1">
-                  <Balance points={stake} />
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="flex flex-none justify-center">{ring("phone")}</div>
-                <div className="mt-[min(2dvh,16px)] flex-none">
-                  <Balance points={stake} />
-                </div>
-              </>
+          <div
+            className={cn(
+              styles.read,
+              "flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.6dvh,12px)] py-[min(1.6dvh,12px)]",
             )}
+          >
             {forced && (
               <p
                 data-testid="combo-phone-forced"
-                className="m-0 mt-2 flex-none text-center font-play text-[17px] font-bold text-brand-slate"
+                className="m-0 flex-none rounded-full bg-[var(--look-wrong)] px-4 py-1 text-center font-play text-[16px] font-bold leading-[25px] text-white"
               >
                 سؤال إجباري: <bdi dir="ltr">+2</bdi> لو صح، وكل شي يروح لو غلط
               </p>
             )}
-            <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.6dvh,12px)] py-[min(1.6dvh,12px)]">
-              {picture && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={picture.src}
-                  alt={picture.alt}
-                  data-testid="combo-phone-picture"
-                  className="box-border block min-h-0 max-w-full flex-shrink rounded-[18px] border-[2.5px] border-[hsl(var(--brand-navy))] object-contain"
-                  style={{ maxHeight: "min(30dvh, 240px)" }}
-                />
-              )}
-              <h1
-                data-testid="combo-prompt"
-                className="m-0 text-center font-question text-[clamp(22px,3.4dvh,30px)] font-bold leading-[1.5] [overflow-wrap:anywhere] [text-wrap:balance]"
-              >
-                <BidiText>{prompt}</BidiText>
-              </h1>
-            </div>
-          </>
-        )}
-        {watch ? (
-          <TurnLine line={watch} />
-        ) : (
-          <div
-            data-testid="combo-answer-controls"
-            className={cn("flex flex-none flex-col", compact && "min-h-0 flex-1")}
-          >
-            {picker ??
-              (textAnswer && (
-                <input
-                  type="text"
-                  aria-label="إجابتك"
-                  autoComplete="off"
-                  value={textAnswer.value}
-                  placeholder="الجواب هنا"
-                  data-testid="combo-answer-input"
-                  onChange={(event) => textAnswer.onChange(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" && ready && !sending) onSubmit();
-                  }}
-                  className={cn(FIELD, "h-[clamp(48px,8.7dvh,68px)]")}
-                />
-              ))}
-            {!compact && (
-              <button
-                type="button"
-                data-testid="combo-answer-submit"
-                disabled={!ready || sending}
-                onClick={onSubmit}
-                className={cn(PHONE_GOLD_BUTTON, "mt-[min(2dvh,16px)] text-[26px]")}
-              >
-                أرسلوا الجواب
-              </button>
+            {picture && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={picture.src}
+                alt={picture.alt}
+                data-testid="combo-phone-picture"
+                className="box-border block min-h-0 max-w-full flex-shrink rounded-[22px] bg-white object-contain p-2"
+                style={{ maxHeight: "min(34dvh, 280px)" }}
+              />
             )}
+            {question}
           </div>
         )}
+        <div className={cn(styles.press, "flex min-h-0 flex-none flex-col", compact && "flex-1")}>
+          {watch ? (
+            <TurnLine line={watch} />
+          ) : (
+            <div
+              data-testid="combo-answer-controls"
+              className={cn("flex flex-none flex-col", compact && "min-h-0 flex-1")}
+            >
+              {picker ??
+                (textAnswer && (
+                  <input
+                    type="text"
+                    aria-label="إجابتك"
+                    autoComplete="off"
+                    value={textAnswer.value}
+                    placeholder="الجواب هنا"
+                    data-testid="combo-answer-input"
+                    onChange={(event) => textAnswer.onChange(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" && ready && !sending) onSubmit();
+                    }}
+                    className={cn(
+                      PHONE_FIELD,
+                      "h-[clamp(48px,8.7dvh,68px)] text-[21px]",
+                    )}
+                  />
+                ))}
+              {!compact && (
+                <button
+                  type="button"
+                  data-testid="combo-answer-submit"
+                  disabled={!ready || sending}
+                  onClick={onSubmit}
+                  className={cn(GOLD_BUTTON, "mt-[min(1.6dvh,12px)]")}
+                >
+                  أرسلوا الجواب
+                </button>
+              )}
+            </div>
+          )}
+        </div>
       </main>
     </PhoneFrameBody>
   );
 }
 
 const CHOICE =
-  "box-border w-full min-h-[clamp(48px,15.9dvh,124px)] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] px-[18px] py-[min(1.5dvh,12px)] text-center font-play text-[18px] font-medium leading-[27px] text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] [text-wrap:balance] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:opacity-60";
+  "box-border w-full min-h-[clamp(48px,13.4dvh,108px)] rounded-[22px] px-[18px] py-[min(1.3dvh,10px)] text-center font-play text-[17px] font-bold leading-[26px] transition-transform [text-wrap:balance] active:scale-[0.98] disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100";
+const CHOICE_NAME =
+  "block text-[34px] font-normal leading-[44px] [font-family:var(--look-title-font)]";
 
 /**
  * Right answer: «صح عليكم! رصيدكم», the run's points, and the two ways on —
- * «ثبّتوا» (green) or «كمّلوا» (gold) — under a 20-second ring.
+ * «ثبّتوا» (green) or «كمّلوا» (gold) — with a 20-second ring.
  */
 export function ComboPhoneDecide({
   timer,
@@ -394,63 +442,62 @@ export function ComboPhoneDecide({
   watch?: ComboTurnLine;
 }) {
   return (
-    <PhoneFrameBody>
-      {timer && (
-        <div className="flex flex-none justify-center pt-1">
-          <RingTimer
-            seconds={timer.seconds}
-            fraction={timer.fraction}
-            size="phone"
-            className="scale-[0.92]"
-          />
-        </div>
-      )}
+    <PhoneFrameBody className={styles.frame}>
+      <Top timer={timer}>
+        <h1 className={cn(PHONE_TITLE, "text-[29px] leading-[42px]")}>
+          <UnderlinedTitle text="نوقف ولا نكمّل؟" />
+        </h1>
+      </Top>
       <main
         data-testid="combo-phone-decision"
         data-watch-only={watch ? "true" : "false"}
-        className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.3dvh,26px)] pt-[min(2dvh,16px)]"
+        className={cn(
+          styles.page,
+          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1dvh,8px)]",
+        )}
       >
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1dvh,8px)] text-center">
-          <span className="font-play text-[20px] leading-[30px] text-brand-slate">
+        <div
+          className={cn(
+            styles.read,
+            "flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.6dvh,12px)] text-center",
+          )}
+        >
+          <span className="font-play text-[20px] font-bold leading-[30px]">
             صح عليكم! رصيدكم
           </span>
-          <strong className="akwaan-numeral text-[clamp(64px,11.8dvh,92px)] font-bold leading-[1.13]">
-            {stake}
-          </strong>
-          <h1 className="m-0 mt-1.5 font-play text-[28px] font-bold leading-[42px]">
-            نوقف ولا نكمّل؟
-          </h1>
+          <ComboCoin points={stake} size={124} />
         </div>
-        {watch ? (
-          <TurnLine line={watch} />
-        ) : (
-          <div className="flex flex-none flex-col gap-[min(2.3dvh,18px)]">
-            <button
-              type="button"
-              data-testid="combo-phone-cash-out"
-              disabled={sending}
-              onClick={onCashOut}
-              className={cn(CHOICE, "bg-brand-mint")}
-            >
-              <strong className="block text-[32px] font-bold leading-[46px]">
-                ثبّتوا
-              </strong>
-              تاخذون {comboPointsLabel(stake)} وتخلص جولتكم
-            </button>
-            <button
-              type="button"
-              data-testid="combo-phone-continue"
-              disabled={sending}
-              onClick={onContinue}
-              className={cn(CHOICE, "bg-[hsl(var(--brand-gold))]")}
-            >
-              <strong className="block text-[32px] font-bold leading-[46px]">
-                كمّلوا
-              </strong>
-              صح تصير {stake + 1}، غلط تروح كلها
-            </button>
-          </div>
-        )}
+        <div className={cn(styles.press, "flex flex-none flex-col")}>
+          {watch ? (
+            <TurnLine line={watch} />
+          ) : (
+            <div className="flex flex-col gap-[min(1.6dvh,12px)]">
+              <button
+                type="button"
+                data-testid="combo-phone-cash-out"
+                disabled={sending}
+                onClick={onCashOut}
+                className={cn(CHOICE, "bg-[var(--look-right)] text-white")}
+              >
+                <strong className={CHOICE_NAME}>ثبّتوا</strong>
+                تاخذون {comboPointsLabel(stake)} وتخلص جولتكم
+              </button>
+              <button
+                type="button"
+                data-testid="combo-phone-continue"
+                disabled={sending}
+                onClick={onContinue}
+                className={cn(
+                  CHOICE,
+                  "bg-[var(--look-gold)] text-[color:var(--look-ink)]",
+                )}
+              >
+                <strong className={CHOICE_NAME}>كمّلوا</strong>
+                صح تصير {stake + 1}، غلط تروح كلها
+              </button>
+            </div>
+          )}
+        </div>
       </main>
     </PhoneFrameBody>
   );
@@ -482,63 +529,72 @@ export function ComboPhoneTrick({
   watch?: ComboTurnLine;
 }) {
   return (
-    <PhoneFrameBody>
-      {timer && (
-        <div className="flex flex-none justify-center pt-1">
-          <RingTimer
-            seconds={timer.seconds}
-            fraction={timer.fraction}
-            size="phone"
-            className="scale-[0.92]"
-          />
-        </div>
-      )}
+    <PhoneFrameBody className={styles.frame}>
+      <Top timer={timer} end={<ComboCoin points={stake} size={60} />}>
+        <h1 className="m-0 w-full text-center font-play text-[19px] font-bold leading-[28px]">
+          <bdi>{activeTeamName}</bdi> رصيدهم
+        </h1>
+      </Top>
       <main
         data-testid="combo-phone-opponent-run"
         data-trick={state}
-        className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.3dvh,26px)] pt-[min(2dvh,16px)]"
+        className={cn(
+          styles.page,
+          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1dvh,8px)]",
+        )}
       >
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.3dvh,10px)] text-center">
-          <span className="block h-[min(14.4dvh,112px)] w-[104px]">
-            <TeamMascot slot={slot} className="size-full" />
+        <div
+          className={cn(
+            styles.read,
+            "flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.6dvh,12px)] text-center",
+          )}
+        >
+          <span className="block size-[clamp(72px,20dvh,164px)]">
+            <TeamMascot
+              slot={slot}
+              pose={state === "armed" ? "cheer" : "stand"}
+              className="size-full"
+            />
           </span>
-          <h1 className="m-0 font-play text-[26px] font-bold leading-[38px]">
-            <bdi>{activeTeamName}</bdi> رصيدهم {stake}
-          </h1>
-          <p className="m-0 font-play text-[19px] leading-[31px] text-brand-slate [text-wrap:balance]">
+          {state === "armed" && (
+            <span data-testid="combo-armed-acknowledgement">
+              <PhoneStamp>ورّطتوهم!</PhoneStamp>
+            </span>
+          )}
+          <p className={cn(LINE, "text-[19px] leading-[31px]")}>
             {state === "ready"
               ? "ورّطوهم، ولو جاوبوا هالسؤال ما يقدرون يثبّتون، وينجبرون على سؤال زيادة"
               : state === "armed"
-                ? "ورّطتوهم! لو جاوبوا هالسؤال صح، ينجبرون على سؤال زيادة"
+                ? "لو جاوبوا هالسؤال صح، ينجبرون على سؤال زيادة"
                 : "استخدمتوا التوريطة، تفرّجوا عليهم"}
           </p>
         </div>
-        {state === "ready" &&
-          (watch ? (
-            <TurnLine line={watch} />
-          ) : (
-            <>
-              <button
-                type="button"
-                data-testid="combo-phone-force"
-                disabled={sending}
-                onClick={onArm}
-                className="box-border h-[clamp(48px,11.8dvh,92px)] w-full flex-none rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral font-play text-[32px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:opacity-60"
-              >
-                ورّطوهم!
-              </button>
-              <span className="mt-[min(2.3dvh,18px)] flex-none text-center font-play text-[18px] font-medium leading-[27px] text-brand-slate">
-                مرة وحدة في التحدي، وما يدرون عنها
-              </span>
-            </>
-          ))}
-        {state === "armed" && (
-          <span
-            data-testid="combo-armed-acknowledgement"
-            className="mx-auto flex-none -rotate-2 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral px-6 font-play text-[24px] font-bold leading-[52px] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
-          >
-            ورّطتوهم!
-          </span>
+        {state === "ready" && (
+          <div className={cn(styles.press, "flex flex-none flex-col")}>
+            {watch ? (
+              <TurnLine line={watch} />
+            ) : (
+              <>
+                <button
+                  type="button"
+                  data-testid="combo-phone-force"
+                  disabled={sending}
+                  onClick={onArm}
+                  className="box-border h-[clamp(52px,11.8dvh,92px)] w-full flex-none rounded-[22px] bg-[var(--look-wrong)] text-[36px] font-normal text-white transition-transform [font-family:var(--look-title-font)] active:scale-[0.98] disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100"
+                >
+                  ورّطوهم!
+                </button>
+                <span
+                  className={cn(
+                    PHONE_SOFT,
+                    "mt-[min(1.6dvh,12px)] flex-none text-center font-play text-[17px] font-medium leading-[26px]",
+                  )}
+                >
+                  مرة وحدة في التحدي، وما يدرون عنها
+                </span>
+              </>
+            )}
+          </div>
         )}
       </main>
     </PhoneFrameBody>
@@ -564,62 +620,61 @@ export function ComboPhoneForced({
   watch?: ComboTurnLine;
 }) {
   const box =
-    "akwaan-numeral box-border min-w-[118px] rounded-3xl border-[3.5px] border-[hsl(var(--brand-navy))] px-5 pb-1 text-[clamp(52px,9.2dvh,72px)] font-bold leading-[1.33] shadow-[5px_6px_0_hsl(var(--brand-navy))]";
+    "flex min-w-0 flex-1 flex-col items-center rounded-[22px] px-3 pb-3 pt-[min(1.8dvh,14px)] text-white";
+  const number =
+    "text-[clamp(44px,8dvh,64px)] font-extrabold leading-[1.1] [font-family:var(--look-number-font)]";
   return (
-    <PhoneFrameBody>
+    <PhoneFrameBody className={styles.frame}>
+      <Top timer={timer} />
       <main
         data-testid="combo-phone-break-reveal"
-        className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1.5dvh,12px)]"
+        className={cn(
+          styles.page,
+          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1dvh,8px)]",
+        )}
       >
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(2.8dvh,22px)] text-center">
-          <strong
-            className={cn(
-              "inline-block -rotate-[4deg] whitespace-nowrap rounded-2xl border-[3.5px] border-[hsl(var(--brand-navy))] bg-brand-coral px-[26px] pb-[min(1dvh,8px)] pt-0.5 font-play text-[clamp(34px,5.6dvh,44px)] font-bold leading-[1.55] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-              styles.stamp,
-            )}
-          >
-            تورّطتوا!
-          </strong>
-          <p className="m-0 font-play text-[21px] font-medium leading-[34px] [text-wrap:balance]">
+        <div
+          className={cn(
+            styles.read,
+            "flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(2.4dvh,18px)] text-center",
+          )}
+        >
+          <PhoneStamp>تورّطتوا!</PhoneStamp>
+          <p className={cn(LINE, "text-[21px] font-bold leading-[33px]")}>
             <bdi>{byName}</bdi> ورّطوكم، ما فيه تثبيت هالمرة
           </p>
+        </div>
+        <div className={cn(styles.press, "flex flex-none flex-col gap-[min(2.4dvh,18px)]")}>
           <div className="flex gap-3">
-            <div className="flex flex-col items-center text-center">
-              <strong className={cn(box, "bg-brand-mint")}>
+            <div className={cn(box, "bg-[var(--look-right)]")}>
+              <strong className={number}>
                 <bdi dir="ltr">+2</bdi>
               </strong>
-              <span className="mt-[min(1.8dvh,14px)] whitespace-nowrap font-play text-[21px] font-bold leading-[31px]">
+              <span className="font-play text-[19px] font-bold leading-[28px]">
                 لو صح
               </span>
             </div>
-            <div className="flex flex-col items-center text-center">
-              <strong className={cn(box, "bg-brand-coral")}>0</strong>
-              <span className="mt-[min(1.8dvh,14px)] whitespace-nowrap font-play text-[21px] font-bold leading-[31px]">
+            <div className={cn(box, "bg-[var(--look-wrong)]")}>
+              <strong className={number}>0</strong>
+              <span className="font-play text-[19px] font-bold leading-[28px]">
                 لو غلط
               </span>
             </div>
           </div>
-          {timer && (
-            <RingTimer
-              seconds={timer.seconds}
-              fraction={timer.fraction}
-              size="phone-sm"
-            />
+          {watch ? (
+            <TurnLine line={watch} />
+          ) : (
+            <button
+              type="button"
+              data-testid="combo-phone-forced-continue"
+              disabled={sending}
+              onClick={onOpen}
+              className={GOLD_BUTTON}
+            >
+              يلا السؤال الإجباري
+            </button>
           )}
         </div>
-        {watch ? (
-          <TurnLine line={watch} />
-        ) : (
-          <button
-            type="button"
-            data-testid="combo-phone-forced-continue"
-            disabled={sending}
-            onClick={onOpen}
-            className={cn(PHONE_GOLD_BUTTON, "text-[26px]")}
-          >
-            يلا السؤال الإجباري
-          </button>
-        )}
       </main>
     </PhoneFrameBody>
   );
@@ -639,52 +694,57 @@ export function ComboPhoneMoment({
   slot: TeamSlot;
   title: string;
   line?: string;
-  /** A coral stamp instead of the character («ورّطتوهم!»). */
+  /** A red stamp instead of the character («ورّطتوهم!»). */
   stamp?: string;
   timer?: ComboPhoneTimer;
   footer?: ReactNode;
 }) {
   return (
-    <PhoneFrameBody>
-      {timer && (
-        <div className="flex flex-none justify-center pt-1">
-          <RingTimer
-            seconds={timer.seconds}
-            fraction={timer.fraction}
-            size="phone"
-            className="scale-[0.92]"
-          />
-        </div>
-      )}
+    <PhoneFrameBody
+      tone="lavender"
+      {...(timer ? { className: styles.frame } : {})}
+    >
+      {timer && <Top timer={timer} />}
       <main
         data-testid={testId}
-        className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.3dvh,26px)] pt-3.5 text-center"
+        className={cn(
+          !footer && styles.wide,
+          styles.page,
+          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.3dvh,26px)] pt-3.5 text-center",
+        )}
       >
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.6dvh,12px)]">
+        <div
+          className={cn(
+            styles.read,
+            "flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.6dvh,12px)]",
+          )}
+        >
           {stamp ? (
-            <strong
-              className={cn(
-                "inline-block -rotate-[4deg] whitespace-nowrap rounded-2xl border-[3.5px] border-[hsl(var(--brand-navy))] bg-brand-coral px-[26px] pb-2 pt-0.5 font-play text-[36px] font-bold leading-[1.5] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                styles.stamp,
-              )}
-            >
-              {stamp}
-            </strong>
+            <PhoneStamp>{stamp}</PhoneStamp>
           ) : (
-            <span className="block h-[clamp(60px,16dvh,130px)] w-[clamp(56px,15dvh,120px)]">
+            <span className="block size-[clamp(72px,19dvh,156px)]">
               <TeamMascot slot={slot} className="size-full" />
             </span>
           )}
-          <h1 className="m-0 break-words font-play text-[clamp(22px,3.8dvh,28px)] font-bold leading-[1.5]">
+          <h1
+            className={cn(
+              PHONE_TITLE,
+              "max-w-full text-[clamp(27px,4.4dvh,36px)] leading-[1.35]",
+            )}
+          >
             <BidiText>{title}</BidiText>
           </h1>
           {line && (
-            <p className="m-0 break-words font-play text-[18px] leading-7 text-brand-slate [text-wrap:balance]">
+            <p className={cn(PHONE_SOFT, LINE)}>
               <BidiText>{line}</BidiText>
             </p>
           )}
         </div>
-        {footer}
+        {footer && (
+          <div className={cn(styles.press, "flex flex-none flex-col")}>
+            {footer}
+          </div>
+        )}
       </main>
     </PhoneFrameBody>
   );

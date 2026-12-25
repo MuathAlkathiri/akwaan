@@ -72,6 +72,7 @@ describe("the page a Match screen stands on", () => {
     "screen=challenge&mechanic=marhala",
     "screen=challenge&mechanic=laqatha",
     "screen=challenge&mechanic=moving-xo",
+    "screen=challenge&mechanic=combo",
   ])("is charcoal around a converted screen: %s", (query) => {
     open(query);
     expect(darkPage()).toBe(true);

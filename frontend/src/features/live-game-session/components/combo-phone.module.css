@@ -1,0 +1,40 @@
+/* «الكومبو» on a phone held sideways: about 330px of height. What to read
+   stands on the right under the clock, what to press on the left. An upright
+   phone is untouched. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .frame {
+    position: relative;
+  }
+  .frame > :first-child {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    width: 50%;
+  }
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: 20px;
+    padding-block: 8px 12px;
+  }
+  .page > .read {
+    grid-column: 1;
+    margin: 0;
+  }
+  .frame .read {
+    padding-top: 60px;
+  }
+  .page > .press {
+    grid-column: 2;
+    justify-content: center;
+    min-height: 0;
+  }
+  /* Nothing to press: the whole width reads. */
+  .wide {
+    display: flex;
+  }
+  .wide > .read {
+    padding-top: 0;
+  }
+}
