@@ -12,7 +12,8 @@ answers of every site are cached under `<out>/cache`; rerun after deleting
 `cache/chart.html` to pick up new hits.
 
 `--known` is a JSON list of songs not to offer again:
-`{"trackId": 1}` or `{"titles": ["…"], "singerAr": "…"}`.
+`{"trackId": 1}` or `{"titles": ["…"], "singerAr": "…"}`. `checkedTitles` in the
+singers file gives the Arabic title a person read on a page naming the singer.
 
 Writes `songs.json`: `kept`, and what was `dropped`, `notFound` in the store,
 or `notChecked` because a site refused. A refusal is never "not found". And
@@ -391,7 +392,7 @@ def deezer_year(web, singer, titles):
 # --- the run ----------------------------------------------------------------
 
 
-def run(singers, known, out, min_days):
+def run(singers, known, out, min_days, checked_titles):
     cache = out / "cache"
     apple, itunes, other = Web(cache, 3), Web(cache, 3.5), Web(cache, 0.4)
     rows = parse_chart(other.get(CHART_URL, name="chart.html"))
@@ -466,7 +467,11 @@ def run(singers, known, out, min_days):
         except Refused:
             listed = []
         titles = [t for t in (title_ar, track["trackName"], *chart) if t]
-        title_ar, source = arabic_title(chart, track["trackName"], title_ar, listed)
+        checked = checked_titles.get(str(track["trackId"]))
+        if checked:
+            title_ar, source = checked["titleAr"], checked["source"]
+        else:
+            title_ar, source = arabic_title(chart, track["trackName"], title_ar, listed)
         titles = list(dict.fromkeys([*([title_ar] if title_ar else []), *titles]))
         why = next((r for r in map(drop_reason, titles) if r), None)
         if why or is_known(track["trackId"], titles, singer["nameAr"], known):
@@ -512,7 +517,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     listed = json.loads(args.singers.read_text(encoding="utf-8"))
     known = json.loads(args.known.read_text(encoding="utf-8")) if args.known else []
-    result = run(listed["singers"], known, args.out, args.min_days)
+    result = run(listed["singers"], known, args.out, args.min_days, listed.get("checkedTitles", {}))
     (args.out / "songs.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     proposals = [proposal(song, listed["scope"]) for song in result["kept"]]
     (args.out / "proposals.json").write_text(json.dumps(proposals, ensure_ascii=False, indent=1), encoding="utf-8")

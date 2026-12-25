@@ -529,5 +529,35 @@
    "name": "M6 / SRAG FM / Mohamed Mahrous",
    "why": "sped-up or slowed uploads, not singers"
   }
- ]
+ ],
+ "checkedTitles": {
+  "1738095123": {
+   "titleAr": "حبيبي هو",
+   "source": "https://www.albumaty.com/n/song/57153.html"
+  },
+  "1810008275": {
+   "titleAr": "مشتاك موت",
+   "source": "https://www.albumaty.com/a/song/231520.html"
+  },
+  "1739566287": {
+   "titleAr": "اصبر روحي",
+   "source": "altkia.com, page «كلمات اغنية اصبر روحي – محمد عبدالجبار»"
+  },
+  "1566791971": {
+   "titleAr": "ماكو مني",
+   "source": "https://www.albumaty.com/song/20525.html"
+  },
+  "1738008550": {
+   "titleAr": "تدرون شقلي",
+   "source": "https://www.albumaty.com/song/22460.html"
+  },
+  "1738409886": {
+   "titleAr": "يعني ها هيه",
+   "source": "altkia.com, page «كلمات اغنية يعني ها هيه دموع تحسين»"
+  },
+  "1737879306": {
+   "titleAr": "بعد بعد",
+   "source": "https://www.albumaty.com/song/22924.html"
+  }
+ }
 }
