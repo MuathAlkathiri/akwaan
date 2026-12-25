@@ -32,50 +32,28 @@
   border-radius: 18px;
   font-size: 28px;
 }
-/* On a phone they come after the television, so the first screen shows the
-   game itself. */
+/* The other ways in, one quiet line. On a phone it comes after the television,
+   so the first screen shows the game itself. */
 .more {
   display: flex;
   order: 3;
   flex-wrap: wrap;
-  align-items: stretch;
   justify-content: center;
-  gap: 8px;
+  gap: 0 22px;
 }
-/* The other ways in: there for whoever looks, never louder than «العب الحين». */
-.quiet {
-  display: flex;
-  min-height: 48px;
-  flex-direction: column;
+.more > * {
+  display: inline-flex;
+  min-height: 44px;
   align-items: center;
-  justify-content: center;
-  padding: 4px 18px 6px;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.08);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.35;
-  text-decoration: none;
-  transition: background-color 0.15s;
-}
-.quiet:hover {
-  background: rgb(255 255 255 / 0.15);
-}
-.quiet small {
-  color: var(--look-lavender);
-  font-size: 13px;
-  font-weight: 600;
-}
-.bare {
-  background: none;
   color: var(--look-lavender-soft);
+  font-size: 16px;
   font-weight: 600;
-}
-.bare:hover {
-  background: none;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 6px;
+}
+.more > *:hover {
+  color: #fff;
+  text-decoration: underline;
 }
 .hero :focus-visible {
   outline: 4px solid #fff;
@@ -194,7 +172,7 @@
   }
   .more {
     grid-area: m;
-    margin-block: 6px 0;
+    margin-block: 0;
   }
   .title {
     font-size: clamp(46px, calc(var(--vw) * 0.052), 84px);
@@ -218,7 +196,7 @@
   .sofa {
     grid-area: s;
     place-self: start center;
-    width: min(100%, 600px, max(220px, 1.85 * (min(var(--vh), 900px) - 580px)));
+    width: min(100%, 600px, max(220px, 1.85 * (min(var(--vh), 900px) - 525px)));
     margin-top: 0;
   }
 }
@@ -228,5 +206,9 @@
   }
   .hero .play {
     min-height: 62px;
+  }
+  /* The smaller title leaves them the room. */
+  .sofa {
+    width: min(100%, max(220px, 1.85 * (var(--vh) - 485px)));
   }
 }

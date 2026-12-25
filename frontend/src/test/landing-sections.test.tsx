@@ -227,36 +227,34 @@ describe("site chrome", () => {
     ).toHaveAttribute("href", "/how-to-play");
   });
 
-  it("carries the brand, both link columns, and the notice", () => {
+  it("carries the brand, one quiet row of links, and the notice", () => {
     render(<Footer />);
 
     // The brand block is the canonical mark, not the word set in body type.
     expect(screen.getByAltText("أكوان")).toBeInTheDocument();
+    // What the header already offers, and the social accounts of «عوالم جاية»,
+    // are not repeated here.
+    const row = screen.getByRole("navigation", { name: "روابط" });
     expect(
-      screen.getByText(/لعبة جماعية تجمع المعرفة/),
+      within(row)
+        .getAllByRole("link")
+        .map((link) => [link.textContent, link.getAttribute("href")]),
+    ).toEqual([
+      ["الأسئلة الشائعة", "/faq"],
+      ["شروط الاستخدام", "/terms"],
+      ["سياسة الخصوصية", "/privacy"],
+      ["سياسة الاسترجاع", "/refund"],
+      ["مبارياتي", "/matches"],
+      ["support@playakwaan.com", "mailto:support@playakwaan.com"],
+    ]);
+    expect(screen.queryByRole("link", { name: /تابع أكوان/ })).toBeNull();
+    // The name opens the line on purpose: it is what ties «أكوان» to
+    // playakwaan.com in a search result, rather than the bare domain.
+    expect(
+      screen.getByText(
+        "أكوان لعبة تحديات جماعية للمّة، وكل عالم له تحديه الخاص. شاشة وحدة للكل، جوال لكل لاعب، وفريق ضد فريق.",
+      ),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("navigation", { name: "روابط سريعة" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("navigation", { name: "الدعم والقانونية" }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "مبارياتي" })).toHaveAttribute(
-      "href",
-      "/matches",
-    );
-    // The footer points to the dedicated Worlds explainer page.
-    expect(screen.getByRole("link", { name: "العوالم" })).toHaveAttribute(
-      "href",
-      "/worlds",
-    );
-    expect(screen.getByRole("link", { name: "كيف تلعب" })).toHaveAttribute(
-      "href",
-      "/how-to-play",
-    );
-    expect(
-      screen.getByRole("link", { name: "support@playakwaan.com" }),
-    ).toHaveAttribute("href", "mailto:support@playakwaan.com");
     expect(
       screen.getByText("© 2026 أكوان. جميع الحقوق محفوظة."),
     ).toBeInTheDocument();

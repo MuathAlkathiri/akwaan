@@ -603,7 +603,7 @@ describe("the hero's solo trial link", () => {
     const link = trialLink();
     expect(link).toHaveAttribute("href", "/try");
     expect(link).toHaveTextContent("العب ضد مقمق");
-    expect(link).toHaveTextContent("تجربة لحالك، بدون تسجيل");
+    expect(link).toHaveAttribute("title", "تجربة لحالك، بدون تسجيل");
   });
 
   it.each([

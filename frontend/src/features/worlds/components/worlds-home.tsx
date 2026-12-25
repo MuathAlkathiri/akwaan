@@ -252,6 +252,7 @@ export function WorldsHome() {
           challenges={challenges}
           disabled={setup.submitting}
           onPlayNow={playNow.play}
+          joinHere={isAuthenticated}
           onJoin={() => setJoinOpen(true)}
         />
         <HomeHow />

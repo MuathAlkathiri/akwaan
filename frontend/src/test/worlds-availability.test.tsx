@@ -148,10 +148,26 @@ describe("the worlds page reads availability from the catalog", () => {
     expect(within(upcomingList()!).queryByText("الأغاني")).toBeNull();
   });
 
+  it.each([
+    ["food", "عالم الأكل", "الأكل"],
+    ["countries", "عالم الدول", "الدول"],
+  ])("takes %s out of what is coming once it opens", (slug, name, short) => {
+    setCatalog([world("anime", "أنمي", 1), MOVIES, world(slug, name, 3, "upcoming")]);
+    const before = renderHome();
+    expect(within(upcomingList()!).getByText(short)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name })).toBeNull();
+    before.unmount();
+
+    setCatalog([world("anime", "أنمي", 1), MOVIES, world(slug, name, 3)]);
+    renderHome();
+    expect(within(upcomingList()!).queryByText(short)).toBeNull();
+    expect(screen.getByRole("button", { name })).toBeInTheDocument();
+  });
+
   it("invites a World suggestion with a real link out", () => {
     renderHome();
     const box = screen.getByTestId("suggest-world");
-    expect(box).toHaveTextContent("في بالك عالم تبينا نضيفه؟ قول لنا");
+    expect(box).toHaveTextContent("تبي عالم ثاني؟ قل لنا");
     const link = within(box).getByRole("link", { name: /اقترحه علينا في تيك توك/ });
     expect(link).toHaveAttribute("href", "https://www.tiktok.com/@playakwaan");
     expect(link).toHaveAttribute("target", "_blank");

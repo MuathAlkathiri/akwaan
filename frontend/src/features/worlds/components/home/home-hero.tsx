@@ -5,7 +5,6 @@ import Link from "next/link";
 import { LookButton } from "@/components/look/look-button";
 import { LookTitle } from "@/components/look/look-title";
 import { trackEvent } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
 import { motionAllowed } from "../../utils/motion";
 import { worldTitle, type HomeChallenge } from "./home-challenges";
 import { HERO_SCENES } from "./hero-scenes";
@@ -30,11 +29,17 @@ export function HomeHero({
   challenges,
   disabled,
   onPlayNow,
+  joinHere = false,
   onJoin,
 }: {
   challenges: readonly HomeChallenge[];
   disabled: boolean;
   onPlayNow: () => void;
+  /**
+   * Signed in on a small phone, the header keeps «ادخل بكود» in its menu, so
+   * the way to the code box stands here. Anywhere else it would say it twice.
+   */
+  joinHere?: boolean;
   /** Opens the room-code box. */
   onJoin?: () => void;
 }) {
@@ -56,34 +61,31 @@ export function HomeHero({
           العب الحين
         </LookButton>
       </div>
-      <div className={styles.more}>
-        <button
-          type="button"
-          data-testid="hero-join-code-trigger"
-          onClick={onJoin}
-          className={styles.quiet}
-        >
-          ادخل للغرفة
-        </button>
+      <div data-testid="hero-more" className={styles.more}>
+        {joinHere && (
+          <button
+            type="button"
+            data-testid="hero-join-code-trigger"
+            onClick={onJoin}
+            className="min-[520px]:hidden"
+          >
+            ادخل للغرفة
+          </button>
+        )}
         {/* One player against «مقمق», no account. */}
         <Link
           href="/try"
+          title="تجربة لحالك، بدون تسجيل"
           data-testid="hero-solo-trial"
           onClick={() => trackEvent("demo_cta_click")}
           // A middle click opens a new tab without firing `click`.
           onAuxClick={(event) => {
             if (event.button === 1) trackEvent("demo_cta_click");
           }}
-          className={styles.quiet}
         >
-          <span>العب ضد مقمق</span>
-          <small>تجربة لحالك، بدون تسجيل</small>
+          العب ضد مقمق
         </Link>
-        <a
-          href="#worlds"
-          data-testid="hero-customise"
-          className={cn(styles.quiet, styles.bare)}
-        >
+        <a href="#worlds" data-testid="hero-customise">
           أو اختر عوالمك بنفسك
         </a>
       </div>

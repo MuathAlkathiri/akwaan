@@ -15,6 +15,7 @@ import type { PlayableScope, PlayableWorld } from "@/features/worlds/types";
 const mocks = vi.hoisted(() => ({
   worlds: [] as PlayableWorld[],
   push: vi.fn(),
+  isAuthenticated: false,
   signatures: {} as Record<string, [slug: string, name: string]>,
 }));
 
@@ -46,7 +47,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/components/auth/auth-provider", () => ({
   useAuth: () => ({
     user: null,
-    isAuthenticated: false,
+    isAuthenticated: mocks.isAuthenticated,
     isAdmin: false,
     isLoading: false,
   }),
@@ -136,6 +137,7 @@ const setMotion = (reduced: boolean) =>
 
 beforeEach(() => {
   window.sessionStorage.clear();
+  mocks.isAuthenticated = false;
   mocks.worlds = NINE.map(([slug, name], index) => world(slug, name, index));
   mocks.signatures = Object.fromEntries(
     NINE.map(([slug, , challenge]) => [`id-${slug}`, challenge]),
@@ -337,11 +339,39 @@ describe("the list of challenges", () => {
   });
 });
 
-it("keeps the name «أكوان» in the page's own words for a search result", () => {
-  renderHome();
-  expect(document.getElementById("how")).toHaveTextContent(
-    "أكوان لعبة تحديات جماعية للمّة، وكل عالم له تحديه الخاص. شاشة وحدة للكل، جوال لكل لاعب، وفريق ضد فريق.",
-  );
+describe("«كيف تلعب» on the home", () => {
+  it("is the video and one quiet link, with the steps left to their page", () => {
+    renderHome();
+    const how = within(document.getElementById("how")!);
+    expect(how.getByTestId("how-to-play-stage")).toBeInTheDocument();
+    expect(how.queryByRole("list")).toBeNull();
+    expect(how.queryByText(/لعبة تحديات جماعية/)).toBeNull();
+    expect(how.getAllByRole("link")).toHaveLength(1);
+    expect(how.getByRole("link")).toHaveAttribute("href", "/how-to-play");
+  });
+});
+
+describe("the hero's other ways in", () => {
+  it("are two small links in one line", () => {
+    renderHome();
+    const more = within(screen.getByTestId("hero-more"));
+    expect(more.getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "العب ضد مقمق",
+      "أو اختر عوالمك بنفسك",
+    ]);
+    // The header's «ادخل بكود» is on every screen of a signed-out visitor.
+    expect(more.queryByRole("button")).toBeNull();
+  });
+
+  it("keep the code box only where the header's button is in its menu", () => {
+    mocks.isAuthenticated = true;
+    renderHome();
+    const join = screen.getByTestId("hero-join-code-trigger");
+    // The header hides its own under 520px once someone is signed in.
+    expect(join).toHaveClass("min-[520px]:hidden");
+    fireEvent.click(join);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
 });
 
 it("lists the converted files", () => {

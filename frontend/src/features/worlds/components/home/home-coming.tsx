@@ -167,7 +167,7 @@ export function HomeComing({
       </ul>
       {SOCIAL_LINKS.length > 0 && (
         <div data-testid="suggest-world" className={styles.suggest}>
-          <strong>في بالك عالم تبينا نضيفه؟ قول لنا</strong>
+          <strong>تبي عالم ثاني؟ قل لنا</strong>
           <div>
             {SOCIAL_LINKS.map((link) => (
               <a

@@ -3,7 +3,6 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { buildWhatsAppUrl, extractJoinCode, shareOrCopy } from "@/lib/share";
-import { Footer } from "@/components/layout/footer";
 import { HowToPlayHero } from "@/features/how-to-play/components/how-to-play-hero";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { UnifiedMatchComplete } from "@/features/live-game-session/match/components/unified-match-complete";
@@ -82,6 +81,7 @@ vi.mock("sonner", () => ({
   },
 }));
 
+import { JoinByCodeLink } from "@/features/worlds/components/home/join-by-code-link";
 import { WorldsHome } from "@/features/worlds/components/worlds-home";
 
 function makeClient() {
@@ -195,9 +195,10 @@ describe("staging growth CTAs", () => {
     );
   });
 
-  it("offers join-by-code and how-to-play in the Hero, and no random pick in the Worlds section", async () => {
+  it("offers join-by-code and how-to-play, and no random pick in the Worlds section", async () => {
     render(
       <QueryClientProvider client={makeClient()}>
+        <JoinByCodeLink />
         <WorldsHome />
       </QueryClientProvider>,
     );
@@ -207,11 +208,8 @@ describe("staging growth CTAs", () => {
       "/how-to-play",
     );
 
-    // Players join a room: the same word the QR, the invite and the dialog use.
-    expect(screen.getByTestId("hero-join-code-trigger")).toHaveTextContent(
-      "ادخل للغرفة",
-    );
-    await userEvent.click(screen.getByTestId("hero-join-code-trigger"));
+    // The site header is outside this page; its button asks for the box.
+    await userEvent.click(screen.getByRole("link", { name: "ادخل بكود" }));
     await userEvent.type(screen.getByTestId("hero-join-code-input"), "yq6wbtn");
     await userEvent.click(screen.getByTestId("hero-join-code-submit"));
     expect(nav.push).toHaveBeenCalledWith("/join/live-session/YQ6WBTN");
@@ -297,12 +295,9 @@ describe("staging growth CTAs", () => {
     expect(screen.getByTestId("match-complete-home")).toHaveAttribute("href", "/");
   });
 
-  it("renders the 16:9 how-to-play explainer stage and links every social channel in the footer", async () => {
+  it("renders the 16:9 how-to-play explainer stage", async () => {
     render(
-      <>
-        <HowToPlayHero />
-        <Footer />
-      </>,
+      <HowToPlayHero />,
     );
 
     expect(screen.getByTestId("how-to-play-stage")).toBeInTheDocument();
@@ -315,15 +310,5 @@ describe("staging growth CTAs", () => {
     const video = screen.getByTestId("how-to-play-video");
     expect(video).toBeInTheDocument();
     expect(video).toHaveAttribute("src", "/video/how-to-play.mp4");
-
-    for (const [name, href] of [
-      ["تابع أكوان على تيك توك @playakwaan", "https://www.tiktok.com/@playakwaan"],
-      ["تابع أكوان على إنستقرام @playakwaan", "https://www.instagram.com/playakwaan/"],
-      ["تابع أكوان على سناب شات playakwaan", "https://www.snapchat.com/add/playakwaan"],
-    ]) {
-      const link = screen.getByRole("link", { name });
-      expect(link).toHaveAttribute("href", href);
-      expect(link.querySelector("svg")).not.toBeNull();
-    }
   });
 });
