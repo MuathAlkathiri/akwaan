@@ -26,10 +26,10 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: SITE_THEME_COLOR,
     background_color: SITE_BACKGROUND_COLOR,
     icons: [
-      { src: "/brand/icon-192.png?v=3", sizes: "192x192", type: "image/png" },
-      { src: "/brand/icon-512.png?v=3", sizes: "512x512", type: "image/png" },
+      { src: "/brand/icon-192.png?v=4", sizes: "192x192", type: "image/png" },
+      { src: "/brand/icon-512.png?v=4", sizes: "512x512", type: "image/png" },
       {
-        src: "/brand/icon-maskable-512.png?v=3",
+        src: "/brand/icon-maskable-512.png?v=4",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",

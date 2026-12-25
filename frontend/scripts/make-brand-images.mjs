@@ -29,7 +29,7 @@ const option = (name, fallback) =>
   fallback;
 /** Somewhere else to write, for comparing directions without touching the site. */
 const OUT = option("out", ROOT);
-const ICON = option("icon", "planet");
+const ICON = option("icon", "noon");
 
 const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf8");
 const look = (name) => {
@@ -45,6 +45,9 @@ const team = (slot) => {
 const TILE = look("surface-2");
 const INK = look("ink");
 const GOLD = look("gold");
+const CREAM = look("cream");
+/** The planet's light side; its shade is the look's own purple. */
+const PLANET = "#9179f2";
 
 const dataUrl = (path, type) =>
   `data:${type};base64,${readFileSync(join(ROOT, path)).toString("base64")}`;
@@ -59,10 +62,57 @@ function save(path, bytes) {
 /* ── Icons ─────────────────────────────────────────────────────────────── */
 
 /**
+ * «ن» from the site's own font (Estedad), centred on 0,0 and 725 wide. `width`
+ * is how wide to draw it and `foot` where it ends, on a 512 grid.
+ */
+const noon = (width, foot, thicker) => {
+  const scale = width / 725;
+  return `<path transform="translate(256 ${foot - 327 * scale}) scale(${scale})" fill="${CREAM}" stroke="${CREAM}" stroke-width="${thicker / scale}" stroke-linejoin="round" d="M127.5 -242 287.5 -327Q316.5 -245 332.5 -191Q348.5 -137 355.5 -100Q362.5 -63 362.5 -32Q362.5 77 315 157.5Q267.5 238 181 282.5Q94.5 327 -22.5 327Q-182.5 327 -272.5 247Q-362.5 167 -362.5 25Q-362.5 -30 -349 -99.5Q-335.5 -169 -311.5 -241L-163.5 -195Q-180.5 -136 -190.5 -85.5Q-200.5 -35 -200.5 -3Q-200.5 67 -152.5 103Q-104.5 139 -12.5 139Q85.5 139 142 99.5Q198.5 60 198.5 -8Q198.5 -46 180.5 -106Q162.5 -166 127.5 -242Z"/>`;
+};
+
+/** The planet above the noon, with a clean gap where its ring passes. */
+function ringedPlanet(x, y, r) {
+  const turn = `rotate(-18 ${x} ${y})`;
+  const back = `rotate(18 ${x} ${y})`;
+  const all = `x="-200" y="-200" width="912" height="912"`;
+  /** Below the ring's long axis: the half that passes in front. */
+  const front = `<rect x="${x - 2 * r}" y="${y}" width="${4 * r}" height="${2 * r}"`;
+  const ring = (stroke, colour) =>
+    `<ellipse cx="${x}" cy="${y}" rx="${r * 1.5}" ry="${r * 0.42}" fill="none" stroke="${colour}" stroke-width="${stroke}"/>`;
+  const thick = r * 0.22;
+  return `<defs>
+      <clipPath id="front">${front}/></clipPath>
+      <clipPath id="ball"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>
+      <mask id="gap" maskUnits="userSpaceOnUse" ${all}><rect ${all} fill="#fff"/><g transform="${turn}" clip-path="url(#front)">${ring(thick * 2.1, "#000")}</g></mask>
+      <mask id="behind" maskUnits="userSpaceOnUse" ${all}><rect ${all} fill="#fff"/><g transform="${back}"><circle cx="${x}" cy="${y}" r="${r + thick * 0.55}" fill="#000"/></g>${front} fill="#fff"/></mask>
+    </defs>
+    <g mask="url(#gap)">
+      <circle cx="${x}" cy="${y}" r="${r}" fill="${PLANET}"/>
+      <path clip-path="url(#ball)" fill="${look("purple")}" fill-rule="evenodd" d="M${x - 2 * r} ${y - 2 * r}h${4 * r}v${4 * r}h${-4 * r}zM${x - r * 1.2} ${y - r * 0.22}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z"/>
+    </g>
+    <g transform="${turn}"><g mask="url(#behind)">${ring(thick, GOLD)}</g></g>`;
+}
+
+/** The noon's tile: charcoal lit from above, lighter where it is tiny. */
+const charcoal = (top, bottom) =>
+  `<defs><linearGradient id="${top.slice(1)}" x2="0" y2="1"><stop stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>`;
+
+/** The approved strength, .16, over a tile that already carries .2. */
+const GRAIN = `<defs><pattern id="grain" width="220" height="220" patternUnits="userSpaceOnUse"><image width="220" height="220" href="data:image/png;base64,${(
+  await sharp(join(ROOT, "src/components/look/grain.webp")).png().toBuffer()
+).toString("base64")}"/></pattern></defs>`;
+
+/**
  * Each direction is two drawings: `full` on a 64 grid, and `tiny` on a 16 grid
- * for the browser tab, with nothing thinner than two pixels.
+ * for anything under 40 pixels, with nothing thinner than two pixels. `noon`,
+ * the approved one, also brings its own tile and needs no extra room.
  */
 const ICONS = {
+  noon: {
+    lit: true,
+    full: `<g transform="scale(.125)">${noon(312, 446, 16)}${ringedPlanet(262, 114, 62)}</g>`,
+    tiny: `<g transform="scale(.03125)"><defs><mask id="around" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><circle cx="254" cy="138" r="116"/></mask></defs><g mask="url(#around)">${noon(404, 474, 20)}</g><circle cx="254" cy="138" r="92" fill="${PLANET}"/></g>`,
+  },
   planet: {
     full: `
       <g transform="rotate(-24 32 32)" fill="none" stroke="${GOLD}" stroke-width="4.6" stroke-linecap="round">
@@ -114,29 +164,36 @@ const ICONS = {
 
 const svg = (size, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">${body}</svg>`;
-const { tiny } = ICONS[ICON];
+const { lit, tiny } = ICONS[ICON];
 /** Room around the drawing, for the corners a phone rounds off. */
-const full = `<g transform="translate(32 32) scale(.92) translate(-32 -32)">${ICONS[ICON].full}</g>`;
+const full = lit
+  ? ICONS[ICON].full
+  : `<g transform="translate(32 32) scale(.92) translate(-32 -32)">${ICONS[ICON].full}</g>`;
+/** The tile behind the drawing, `size` wide with corners of `rx`. */
+const tile = (size, rx, { small = false, grain = false } = {}) => {
+  const box = `<rect width="${size}" height="${size}" rx="${rx}"`;
+  if (!lit) return `${box} fill="${TILE}"/>`;
+  const [top, bottom] = small ? ["#45454f", "#33333b"] : ["#3a3a43", "#232328"];
+  return `${charcoal(top, bottom)}${box} fill="url(#${top.slice(1)})"/>${
+    grain
+      ? `${GRAIN}<g transform="scale(${size / 512})" opacity=".8"><rect width="512" height="512" rx="${(rx * 512) / size}" fill="url(#grain)"/></g>`
+      : ""
+  }`;
+};
 /** A tab may take the SVG over the .ico, so it carries the tiny drawing too. */
 const iconSvg = svg(
   64,
-  `<style>.t{display:none}@media (max-width:24px){.f{display:none}.t{display:inline}}</style>` +
-    `<rect width="64" height="64" rx="15" fill="${TILE}"/>` +
-    `<g class="f">${full}</g><g class="t" transform="scale(4)">${tiny}</g>`,
+  `<style>.t{display:none}@media (max-width:39px){.f{display:none}.t{display:inline}}</style>` +
+    `<g class="f">${tile(64, 14.5)}${full}</g><g class="t">${tile(64, 14.5, { small: true })}<g transform="scale(4)">${tiny}</g></g>`,
 ).replace(/\s*\n\s*/g, "");
-const tinySvg = svg(
-  16,
-  `<rect width="16" height="16" rx="3.5" fill="${TILE}"/>${tiny}`,
-);
+const tinySvg = svg(16, `${tile(16, 3.6, { small: true })}${tiny}`);
+const rounded = svg(64, `${tile(64, 14.5, { grain: true })}${full}`);
 /** A square tile: the phone cuts its own corners. */
-const squareSvg = svg(
-  64,
-  `<rect width="64" height="64" fill="${TILE}"/>${full}`,
-);
+const squareSvg = svg(64, `${tile(64, 0, { grain: true })}${full}`);
 /** Android may cut to a circle 80% wide, so the drawing keeps inside it. */
 const maskableSvg = svg(
   64,
-  `<rect width="64" height="64" fill="${TILE}"/><g transform="translate(32 32) scale(.78) translate(-32 -32)">${full}</g>`,
+  `${tile(64, 0, { grain: true })}<g transform="translate(32 32) scale(${lit ? 0.92 : 0.78}) translate(-32 -32)">${full}</g>`,
 );
 const png = (drawing, size) =>
   sharp(Buffer.from(drawing), { density: 72 * (1024 / 64) })
@@ -163,16 +220,12 @@ function ico(images) {
   return Buffer.concat([head, ...images.map((image) => image.data)]);
 }
 
-const rounded = svg(
-  64,
-  `<rect width="64" height="64" rx="15" fill="${TILE}"/>${full}`,
-);
 save("public/icon.svg", Buffer.from(iconSvg));
 save(
   "public/favicon.ico",
   ico([
     { size: 16, data: await png(tinySvg, 16) },
-    { size: 32, data: await png(rounded, 32) },
+    { size: 32, data: await png(tinySvg, 32) },
     { size: 48, data: await png(rounded, 48) },
   ]),
 );

@@ -116,12 +116,12 @@ export const metadata: Metadata = {
   // would be emitted twice.
   icons: {
     icon: [
-      { url: "/favicon.ico?v=3", sizes: "48x48", type: "image/x-icon" },
-      { url: "/favicon-96.png?v=3", sizes: "96x96", type: "image/png" },
-      { url: "/icon.svg?v=3", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=4", sizes: "48x48", type: "image/x-icon" },
+      { url: "/favicon-96.png?v=4", sizes: "96x96", type: "image/png" },
+      { url: "/icon.svg?v=4", type: "image/svg+xml" },
     ],
     apple: [
-      { url: "/apple-icon.png?v=3", sizes: "180x180", type: "image/png" },
+      { url: "/apple-icon.png?v=4", sizes: "180x180", type: "image/png" },
     ],
   },
   // iPhone's «إضافة إلى الشاشة الرئيسية»: the name under the icon, and a

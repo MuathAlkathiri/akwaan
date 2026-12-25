@@ -25,6 +25,24 @@ describe("the pictures that carry the site elsewhere", () => {
     }
   });
 
+  it("draws the approved icon: the noon under its ringed planet", () => {
+    const icon = readFileSync(at("public/icon.svg"), "utf8");
+    // The noon, the planet and the ring; a tab's small drawing has no ring.
+    const [full, tiny] = icon.split('<g class="t"');
+    for (const colour of ["#f7f4ed", "#9179f2", "#efcf8e"])
+      expect(full).toContain(colour);
+    expect(tiny).toContain("#9179f2");
+    expect(tiny).not.toContain("#efcf8e");
+  });
+
+  it("asks for every icon under the one new version", () => {
+    const asked = ["src/app/layout.tsx", "src/app/manifest.ts"].flatMap(
+      (path) => readFileSync(at(path), "utf8").match(/\?v=\d+"/g) ?? [],
+    );
+    expect(asked).toHaveLength(7);
+    expect(new Set(asked)).toEqual(new Set(['?v=4"']));
+  });
+
   it("packs a tab-sized drawing first in the .ico, then 32 and 48", () => {
     const ico = readFileSync(at("public/favicon.ico"));
     expect(ico.readUInt16LE(4)).toBe(3);
