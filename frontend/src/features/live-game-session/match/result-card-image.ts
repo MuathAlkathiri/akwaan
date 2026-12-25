@@ -1,12 +1,13 @@
-import { createElement } from "react";
+import { createElement, type ReactElement } from "react";
+import { LookCharacter, TeamCharacter } from "@/components/look/look-character";
 import type { TeamSlot } from "@/lib/team-identity";
-import { PlayerCharacterIcon } from "../components/player-characters";
+import { PLAYER_CHARACTER_KEYS } from "../components/player-characters";
 import { artDocument, MVP_MEDAL_ART, titleArt } from "./match-end-titles";
 
 /**
- * The picture a phone shares at the end of a Match (batch 7, «EndShare» and
- * «EndShareTitle»): 1080×1350, drawn in the browser on a canvas — the dark
- * purple rays, the logo, «المباراة لـ…!», the two podiums with the winner
+ * The picture a phone shares at the end of a Match: 1080×1350, drawn in the
+ * browser on a canvas — the charcoal page lit in the winner's colour, the logo,
+ * «المباراة لـ…!», the two characters over their scores with the winner
  * crowned, and under them either how each World went or this player's title.
  */
 
@@ -14,13 +15,13 @@ export interface ResultCardTeam {
   name: string;
   score: number | string;
   slot: TeamSlot;
-  /** Crowned and gold; on a tie both are gold and neither is crowned. */
+  /** Crowned, cheering and bigger; on a tie the two stand the same. */
   isWinner: boolean;
 }
 
 export interface ResultCardWorld {
   name: string;
-  /** The World's own pastel. */
+  /** The World's own colour (`worldColour`). */
   color: string;
   planetUrl?: string;
   /** Challenges each team took in it. */
@@ -61,7 +62,6 @@ export const SLATE = "#4A5468";
 export const PURPLE = "#57429F";
 export const PANEL = "#F5F2FD";
 export const TEAM: Record<TeamSlot, string> = { "1": "#1F5BFF", "2": "#E00B6E" };
-const RING_TINT: Record<TeamSlot, string> = { "1": "#DDE5FC", "2": "#F9D8E4" };
 
 export const ROBOT = `<g stroke="#1B173B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 24V10" fill="none"/><circle cx="60" cy="9" r="6" fill="#1F5BFF"/><rect x="38" y="92" width="44" height="30" rx="12" fill="#1F5BFF"/><rect x="16" y="24" width="88" height="72" rx="32" fill="#1F5BFF"/><rect x="28" y="44" width="64" height="32" rx="16" fill="#DDE3F5"/><path d="M47 57v6M73 57v6" stroke-width="7" fill="none"/></g>`;
 export const MONSTER = `<g stroke="#1B173B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 38L26 16M82 38l12-22" fill="none"/><circle cx="25" cy="14" r="7" fill="#E00B6E"/><circle cx="95" cy="14" r="7" fill="#E00B6E"/><path d="M60 28c28 0 42 20 42 46 0 30-18 48-42 48S18 104 18 74c0-26 14-46 42-46z" fill="#E00B6E"/><ellipse cx="60" cy="68" rx="25" ry="21" fill="#FFFFFF"/><circle cx="64" cy="69" r="9" fill="#1B173B"/><path d="M46 101c8 8 20 8 28 0" fill="none"/></g>`;
@@ -148,33 +148,6 @@ export function fitFont(
   return current;
 }
 
-/** Text wrapped to a width, right-aligned lines (RTL), centred on `cy`. */
-function wrapped(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  right: number,
-  cy: number,
-  maxWidth: number,
-  lineHeight: number,
-) {
-  const words = text.split(/\s+/);
-  const lines: string[] = [];
-  let line = "";
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word;
-    if (line && ctx.measureText(next).width > maxWidth) {
-      lines.push(line);
-      line = word;
-    } else line = next;
-  }
-  if (line) lines.push(line);
-  const top = cy - ((lines.length - 1) * lineHeight) / 2;
-  ctx.textAlign = "right";
-  lines.forEach((entry, index) =>
-    ctx.fillText(entry, right, top + index * lineHeight, maxWidth),
-  );
-}
-
 export function drawRays(ctx: CanvasRenderingContext2D, height: number) {
   ctx.fillStyle = "#3B3278";
   ctx.fillRect(0, 0, WIDTH, height);
@@ -193,19 +166,174 @@ export function drawRays(ctx: CanvasRenderingContext2D, height: number) {
   }
 }
 
-async function avatarMarkup(avatarKey: string | null | undefined) {
-  if (!avatarKey) return undefined;
+/* This card's own colours: a canvas reads no CSS variables. */
+const LOOK = {
+  ground: "#2B2B31",
+  ink: "#1B173B",
+  outline: "#120F2B",
+  gold: "#EFCF8E",
+  cream: "#F7F4ED",
+  inkSoft: "#4A4668",
+};
+const GLOW: Record<TeamSlot | "tie", [number, number, number]> = {
+  "1": [35, 71, 181],
+  "2": [163, 36, 92],
+  tie: [74, 42, 158],
+};
+/** The width a drawing takes for its height: the characters' own frame. */
+const CHARACTER_RATIO = 280 / 310;
+
+/** One of the page's own faces, as it loaded; the play face when it has none. */
+function lookFamily(variable: string): string {
+  if (typeof getComputedStyle !== "function") return playFamily();
+  const value = [document.documentElement, document.body]
+    .map((element) =>
+      getComputedStyle(element).getPropertyValue(variable).trim(),
+    )
+    .find(Boolean);
+  return value ? `${value}, ${playFamily()}` : playFamily();
+}
+
+/** A character as a picture: its own size, and its colours spelled out. */
+async function characterImage(
+  element: ReactElement,
+): Promise<HTMLImageElement | null> {
   try {
     const { renderToStaticMarkup } = await import("react-dom/server");
-    const markup = renderToStaticMarkup(
-      createElement(PlayerCharacterIcon, { characterKey: avatarKey, size: 120 }),
-    );
-    return markup.includes("xmlns")
-      ? markup
-      : markup.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+    const markup = renderToStaticMarkup(element)
+      .replace(
+        "<svg",
+        '<svg xmlns="http://www.w3.org/2000/svg" width="560" height="620"',
+      )
+      .replace(/hsl\(var\(--team-([12])-base\)\)/g, (_, slot: TeamSlot) => TEAM[slot])
+      .replace(/var\((--look-[a-z0-9-]+)\)/g, (_, name: string) =>
+        getComputedStyle(document.documentElement).getPropertyValue(name).trim(),
+      );
+    return await loadImage(svgUrl(markup));
   } catch {
-    return undefined;
+    return null;
   }
+}
+
+/** The charcoal page and its one glow, gone before the edges. */
+function drawGround(
+  ctx: CanvasRenderingContext2D,
+  [r, g, b]: [number, number, number],
+) {
+  ctx.fillStyle = LOOK.ground;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.fillStyle = "rgba(255,255,255,0.055)";
+  for (let y = 22; y < HEIGHT; y += 44) {
+    for (let x = 22; x < WIDTH; x += 44) ctx.fillRect(x, y, 5, 5);
+  }
+  ctx.save();
+  ctx.translate(WIDTH / 2, 560);
+  ctx.scale(1, 1.05);
+  const light = ctx.createRadialGradient(0, 0, 0, 0, 0, 530);
+  light.addColorStop(0, `rgba(${r},${g},${b},0.85)`);
+  light.addColorStop(0.55, `rgba(${r},${g},${b},0.4)`);
+  light.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  ctx.fillStyle = light;
+  ctx.fillRect(-WIDTH / 2, -530, WIDTH, 1060);
+  ctx.restore();
+}
+
+/** Where the letters stand so that their middle is on `y`. */
+function standAt(ctx: CanvasRenderingContext2D, y: number) {
+  const size = Number(/([\d.]+)px/.exec(ctx.font)?.[1] ?? 0);
+  return y + size * 0.32;
+}
+
+/**
+ * Words and numbers, each drawn on its own from the right: Safari's canvas
+ * lifts a number that shares one string with Arabic words («14 جواب»). Text
+ * with Latin letters is left whole, for the browser to order.
+ */
+export function textRuns(text: string): string[] {
+  return /[\u0600-\u06ff]/.test(text) && !/[a-z]/i.test(text)
+    ? text.split(/(\d+(?:[.,:/]\d+)*)/).filter(Boolean)
+    : [text];
+}
+
+/** One line of text, by the canvas's own alignment, filled or outlined. */
+function putText(
+  ctx: CanvasRenderingContext2D,
+  how: "fillText" | "strokeText",
+  text: string,
+  x: number,
+  y: number,
+  maxWidth = Number.POSITIVE_INFINITY,
+) {
+  const line = standAt(ctx, y);
+  const runs = textRuns(text);
+  const widths = runs.map((run) => ctx.measureText(run).width);
+  const total = widths.reduce((sum, width) => sum + width, 0);
+  if (runs.length === 1 || total > maxWidth) {
+    if (Number.isFinite(maxWidth)) ctx[how](text, x, line, maxWidth);
+    else ctx[how](text, x, line);
+    return;
+  }
+  const align = ctx.textAlign;
+  let right = align === "center" ? x + total / 2 : x;
+  ctx.textAlign = "right";
+  runs.forEach((run, index) => {
+    ctx[how](run, right, line);
+    right -= widths[index] ?? 0;
+  });
+  ctx.textAlign = align;
+}
+
+/** Text at `x`, shrunk until it fits. The canvas's own alignment is kept. */
+function fitted(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  options: {
+    size: number;
+    family: string;
+    maxWidth: number;
+    fill: string;
+    weight?: number;
+    min?: number;
+  },
+) {
+  fitFont(
+    ctx,
+    text,
+    options.weight ?? 400,
+    options.size,
+    options.family,
+    options.maxWidth,
+    options.min,
+  );
+  ctx.fillStyle = options.fill;
+  putText(ctx, "fillText", text, x, y, options.maxWidth);
+}
+
+/** «المباراة» in cream and whose it is in gold, both in a thick outline. */
+function drawHeadline(
+  ctx: CanvasRenderingContext2D,
+  headline: string,
+  y: number,
+  family: string,
+) {
+  const size = fitFont(ctx, headline, 400, 96, family, 940, 44);
+  const cut = headline.indexOf(" ") + 1;
+  const lead = headline.slice(0, cut);
+  const mark = headline.slice(cut);
+  const leadWidth = lead ? ctx.measureText(lead).width : 0;
+  const right = (WIDTH + leadWidth + ctx.measureText(mark).width) / 2;
+  ctx.textAlign = "right";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = size * 0.17;
+  ctx.strokeStyle = LOOK.outline;
+  if (lead) putText(ctx, "strokeText", lead, right, y);
+  putText(ctx, "strokeText", mark, right - leadWidth, y);
+  ctx.fillStyle = LOOK.cream;
+  if (lead) putText(ctx, "fillText", lead, right, y);
+  ctx.fillStyle = LOOK.gold;
+  putText(ctx, "fillText", mark, right - leadWidth, y);
 }
 
 /**
@@ -222,175 +350,167 @@ export async function renderMatchResultCardPng(
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
-  const family = playFamily();
+  const body = playFamily();
+  const titles = lookFamily("--font-lalezar");
+  const numbers = lookFamily("--font-changa");
   try {
-    await Promise.all(
-      [400, 500, 700].map((weight) =>
-        document.fonts?.load(`${weight} 40px ${family}`, "أكوان 0123"),
-      ),
-    );
+    await Promise.all([
+      document.fonts?.load(`500 40px ${body}`, "أكوان 0123"),
+      document.fonts?.load(`700 40px ${body}`, "أكوان 0123"),
+      document.fonts?.load(`400 40px ${titles}`, "أكوان"),
+      document.fonts?.load(`800 40px ${numbers}`, "0123"),
+    ]);
   } catch {
     // Drawn in whatever face the browser has.
   }
 
-  const crowned = input.teams.find((team) => team.isWinner && !input.tie);
-  const [logo, robot, monster, crown, titleIcon, avatar, ...planets] =
-    await Promise.all([
-      loadImage("/brand/logo-header.svg"),
-      loadImage(svgUrl(artDocument(ROBOT, "0 0 120 130"))),
-      loadImage(svgUrl(artDocument(MONSTER, "0 0 120 130"))),
-      loadImage(svgUrl(artDocument(CROWN, "0 0 92 66"))),
-      input.title
-        ? loadImage(
-            svgUrl(
-              artDocument(
-                input.title.mvp
-                  ? MVP_MEDAL_ART
-                  : titleArt(input.title.titleKey ?? "", input.title.modeKey),
-              ),
+  const winner = input.tie
+    ? undefined
+    : input.teams.find((team) => team.isWinner);
+  const title = input.title;
+  // The first team on the right, as everywhere in the Match.
+  const teams = [...input.teams]
+    .sort((a, b) => a.slot.localeCompare(b.slot))
+    .slice(0, 2);
+  const [logo, titleIcon, holder, figures, planets] = await Promise.all([
+    loadImage("/brand/logo-header.svg"),
+    title
+      ? loadImage(
+          svgUrl(
+            artDocument(
+              title.mvp
+                ? MVP_MEDAL_ART
+                : titleArt(title.titleKey ?? "", title.modeKey),
             ),
-          )
-        : Promise.resolve(null),
-      input.title && !input.title.holderIsTeam
-        ? avatarMarkup(input.title.holderAvatarKey).then((markup) =>
-            markup ? loadImage(svgUrl(markup)) : null,
-          )
-        : Promise.resolve(null),
-      ...input.worlds.map((world) =>
-        world.planetUrl ? loadImage(world.planetUrl, true) : Promise.resolve(null),
+          ),
+        )
+      : null,
+    title
+      ? characterImage(
+          !title.holderIsTeam &&
+            title.holderAvatarKey &&
+            PLAYER_CHARACTER_KEYS.includes(title.holderAvatarKey)
+            ? createElement(LookCharacter, {
+                characterKey: title.holderAvatarKey,
+                pose: "cheer",
+              })
+            : createElement(TeamCharacter, {
+                slot: title.holderSlot,
+                pose: "cheer",
+              }),
+        )
+      : null,
+    Promise.all(
+      teams.map((team) =>
+        characterImage(
+          createElement(TeamCharacter, {
+            slot: team.slot,
+            pose: !winner ? "stand" : team === winner ? "cheer" : "sad",
+          }),
+        ),
       ),
-    ]);
-  const mascot = (slot: TeamSlot) => (slot === "1" ? robot : monster);
+    ),
+    Promise.all(
+      input.worlds.map((world) =>
+        world.planetUrl ? loadImage(world.planetUrl, true) : null,
+      ),
+    ),
+  ]);
+  const crown = winner
+    ? await loadImage(svgUrl(artDocument(CROWN.split(GOLD).join(LOOK.gold), "0 0 92 66")))
+    : null;
 
-  // The panel at the foot: the Worlds, or the title.
-  const rowHeight = input.title ? 226 : 244;
-  const panelTop = HEIGHT - (28 + rowHeight + 20 + 56 + 32) - 7;
-
-  drawRays(ctx, panelTop);
+  drawGround(ctx, GLOW[winner?.slot ?? "tie"]);
   ctx.direction = "rtl";
-  ctx.textBaseline = "middle";
+  ctx.textBaseline = "alphabetic";
+  if (logo) ctx.drawImage(logo, 452, 34, 176, 107);
+  drawHeadline(ctx, input.headline, 212, titles);
 
-  // The logo on its white tile.
-  roundedRect(ctx, 410, 36, 260, 132, 36);
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fill();
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = NAVY;
-  ctx.stroke();
-  if (logo) ctx.drawImage(logo, 448, 46, 184, 112);
-
-  // «المباراة لمعذه!»
-  ctx.fillStyle = "#FFFFFF";
-  ctx.textAlign = "center";
-  fitFont(ctx, input.headline, 700, 76, family, 980);
-  ctx.fillText(input.headline, WIDTH / 2, 230);
-
-  // The podiums: the first team on the right, as everywhere in the Match.
-  const ordered = [...input.teams].sort((a, b) => a.slot.localeCompare(b.slot));
-  ordered.slice(0, 2).forEach((team, index) => {
-    const left = index === 0 ? 540 : 160;
-    const width = 380;
-    const gold = input.tie || team.isWinner;
-    const barHeight = input.tie ? 312 : team.isWinner ? 344 : 280;
-    const top = panelTop - barHeight;
-    const art = mascot(team.slot);
-    const mascotWidth = input.tie ? 200 : team.isWinner ? 228 : 188;
-    const mascotHeight = (mascotWidth * 130) / 120;
-    const mascotTop = top + 8 - mascotHeight;
-    if (art) {
-      ctx.drawImage(
-        art,
-        left + (width - mascotWidth) / 2,
-        mascotTop,
-        mascotWidth,
-        mascotHeight,
-      );
-    }
-    if (crown && crowned === team) {
-      const crownWidth = mascotWidth * 0.54;
-      ctx.save();
-      ctx.translate(left + width / 2, mascotTop - mascotHeight * 0.185 + crownWidth * 0.36);
-      ctx.rotate((-6 * Math.PI) / 180);
-      ctx.drawImage(
-        crown,
-        -crownWidth / 2,
-        -crownWidth * 0.36,
-        crownWidth,
-        (crownWidth * 66) / 92,
-      );
-      ctx.restore();
-    }
-    roundedRect(ctx, left, top, width, barHeight + 10, [44, 44, 0, 0]);
-    ctx.fillStyle = gold ? GOLD : "#FFFFFF";
+  // The two characters over their scores, on one line.
+  const floor = 690;
+  teams.forEach((team, index) => {
+    const cx = index === 0 ? 768 : 312;
+    const height = !winner ? 340 : team === winner ? 372 : 292;
+    const width = height * CHARACTER_RATIO;
+    ctx.beginPath();
+    ctx.ellipse(cx, floor, width * 0.32, 12, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(0,0,0,0.3)";
     ctx.fill();
-    ctx.lineWidth = 7;
-    ctx.strokeStyle = NAVY;
+    const figure = figures[index];
+    if (figure) ctx.drawImage(figure, cx - width / 2, floor - height, width, height);
+    if (crown && team === winner) {
+      // On the head itself: over the robot's one antenna, between the alien's.
+      const lift = team.slot === "1" ? 6 : 34;
+      ctx.drawImage(crown, cx - 62, floor - height - lift, 124, 89);
+    }
+    ctx.textAlign = "center";
+    fitted(ctx, String(team.score), cx, 770, {
+      size: 132,
+      weight: 800,
+      family: numbers,
+      maxWidth: 380,
+      fill: team === winner ? LOOK.gold : LOOK.cream,
+    });
+    const nameSize = { size: 46, family: titles, maxWidth: 380, min: 26 };
+    fitFont(ctx, team.name, 400, nameSize.size, titles, nameSize.maxWidth, 26);
+    const nameWidth = Math.min(380, ctx.measureText(team.name).width);
+    ctx.textAlign = "right";
+    fitted(ctx, team.name, cx + nameWidth / 2 - 18, 868, {
+      ...nameSize,
+      fill: LOOK.cream,
+    });
+    ctx.beginPath();
+    ctx.arc(cx + nameWidth / 2 + 10, 868, 14, 0, Math.PI * 2);
+    ctx.fillStyle = TEAM[team.slot];
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#FFFFFF";
     ctx.stroke();
-    ctx.fillStyle = NAVY;
-    ctx.textAlign = "center";
-    ctx.font = `700 184px ${family}`;
-    ctx.fillText(String(team.score), left + width / 2, top + 112);
-    fitFont(ctx, team.name, 700, 40, family, width - 90, 24);
-    const nameWidth = ctx.measureText(team.name).width;
-    const nameY = top + 236;
-    ctx.textAlign = "center";
-    ctx.fillText(team.name, left + width / 2 - 23, nameY);
-    dot(ctx, left + width / 2 - 23 + nameWidth / 2 + 8 + 15, nameY, 30, TEAM[team.slot]);
   });
 
-  // The panel.
-  ctx.fillStyle = PANEL;
-  ctx.fillRect(0, panelTop, WIDTH, HEIGHT - panelTop);
-  ctx.fillStyle = NAVY;
-  ctx.fillRect(0, panelTop, WIDTH, 7);
-  const rowTop = panelTop + 7 + 28;
-
-  if (input.title) {
-    const title = input.title;
-    roundedRect(ctx, 48, rowTop, 984, rowHeight, 40);
-    ctx.fillStyle = "#FFFFFF";
+  const rowTop = 938;
+  const rowHeight = 268;
+  if (title) {
+    // This player's title on its own card: the drawing, who holds it, for what.
+    roundedRect(ctx, 48, rowTop, 984, rowHeight, 44);
+    ctx.fillStyle = title.mvp ? LOOK.gold : LOOK.cream;
     ctx.fill();
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = NAVY;
-    ctx.stroke();
-    // The drawing in its circle, at the start (the right).
-    const iconCx = 1032 - 36 - 92;
-    const iconCy = rowTop + rowHeight / 2;
-    ctx.beginPath();
-    ctx.arc(iconCx, iconCy, 89, 0, Math.PI * 2);
-    ctx.fillStyle = title.mvp ? GOLD : "#EAE4FA";
-    ctx.fill();
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = NAVY;
-    ctx.stroke();
-    if (titleIcon) ctx.drawImage(titleIcon, iconCx - 68, iconCy - 68, 136, 136);
-    // Who holds it, and the title.
-    const textRight = iconCx - 92 - 32;
-    const avatarCx = textRight - 38;
-    const nameY = iconCy - 40;
-    ctx.beginPath();
-    ctx.arc(avatarCx, nameY, 36, 0, Math.PI * 2);
-    ctx.fillStyle = RING_TINT[title.holderSlot];
-    ctx.fill();
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = TEAM[title.holderSlot];
-    ctx.stroke();
-    const holderArt = title.holderIsTeam ? mascot(title.holderSlot) : avatar;
-    if (holderArt) {
-      const h = title.holderIsTeam ? 56 : 60;
-      const w = title.holderIsTeam ? (h * 120) / 130 : h;
-      ctx.drawImage(holderArt, avatarCx - w / 2, nameY - h / 2, w, h);
-    }
-    ctx.fillStyle = NAVY;
+    if (titleIcon) ctx.drawImage(titleIcon, 1032 - 34 - 200, rowTop + 34, 200, 200);
+    const right = 1032 - 34 - 200 - 34;
+    const holderWidth = 176 * CHARACTER_RATIO;
+    const textWidth = right - 48 - 30 - holderWidth - 24;
     ctx.textAlign = "right";
-    fitFont(ctx, title.holderName, 700, 42, family, 300, 26);
-    ctx.fillText(title.holderName, avatarCx - 38 - 16, nameY);
-    fitFont(ctx, title.titleAr, 700, 64, family, 380, 36);
-    ctx.fillText(title.titleAr, textRight, iconCy + 40);
-    // The stat, at the far end.
-    ctx.fillStyle = SLATE;
-    ctx.font = `400 34px ${family}`;
-    wrapped(ctx, title.statAr, 48 + 36 + 300, iconCy, 300, 50);
+    fitted(ctx, title.titleAr, right, rowTop + 64, {
+      size: 74,
+      family: titles,
+      maxWidth: textWidth,
+      fill: LOOK.ink,
+      min: 38,
+    });
+    fitFont(ctx, title.holderName, 400, 42, titles, textWidth - 60, 24);
+    const pillWidth =
+      Math.min(textWidth - 60, ctx.measureText(title.holderName).width) + 60;
+    roundedRect(ctx, right - pillWidth, rowTop + 122, pillWidth, 62, 31);
+    ctx.fillStyle = TEAM[title.holderSlot];
+    ctx.fill();
+    fitted(ctx, title.holderName, right - 30, rowTop + 154, {
+      size: 42,
+      family: titles,
+      maxWidth: textWidth - 60,
+      fill: "#FFFFFF",
+      min: 24,
+    });
+    fitted(ctx, title.statAr, right, rowTop + 222, {
+      size: 34,
+      weight: 500,
+      family: body,
+      maxWidth: textWidth,
+      fill: LOOK.inkSoft,
+      min: 20,
+    });
+    if (holder) {
+      ctx.drawImage(holder, 48 + 30, rowTop + 46, holderWidth, 176);
+    }
   } else {
     const count = Math.max(1, input.worlds.length);
     const gap = 20;
@@ -401,43 +521,55 @@ export async function renderMatchResultCardPng(
       roundedRect(ctx, x, rowTop, cardWidth, rowHeight, 36);
       ctx.fillStyle = world.color;
       ctx.fill();
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = NAVY;
-      ctx.stroke();
+      // A little up from the page's own glow, as on the big screen.
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      ctx.fill();
       const cx = x + cardWidth / 2;
       const planet = planets[index];
-      if (planet) ctx.drawImage(planet, cx - 46, rowTop + 16, 92, 92);
-      ctx.fillStyle = NAVY;
+      if (planet) ctx.drawImage(planet, cx - 54, rowTop + 16, 108, 108);
       ctx.textAlign = "center";
-      fitFont(ctx, world.name, 500, 34, family, cardWidth - 24, 22);
-      ctx.fillText(world.name, cx, rowTop + 16 + 92 + 25);
+      fitted(ctx, world.name, cx, rowTop + 156, {
+        size: 42,
+        family: titles,
+        maxWidth: cardWidth - 28,
+        fill: "#FFFFFF",
+        min: 24,
+      });
       // «1 : 3», read left to right: the second team first.
-      ctx.font = `700 40px ${family}`;
+      ctx.font = `800 48px ${numbers}`;
       ctx.direction = "ltr";
       const score = `${world.wins["2"]} : ${world.wins["1"]}`;
-      const scoreWidth = ctx.measureText(score).width;
-      const scoreY = rowTop + 16 + 92 + 50 + 28;
-      ctx.fillText(score, cx, scoreY);
-      dot(ctx, cx - scoreWidth / 2 - 14 - 13, scoreY, 26, TEAM["2"]);
-      dot(ctx, cx + scoreWidth / 2 + 14 + 13, scoreY, 26, TEAM["1"]);
+      const side = ctx.measureText(score).width / 2 + 28;
+      const scoreY = rowTop + 220;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(score, cx, standAt(ctx, scoreY));
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#FFFFFF";
+      for (const [slot, at] of [["2", cx - side], ["1", cx + side]] as const) {
+        ctx.beginPath();
+        ctx.arc(at, scoreY, 14, 0, Math.PI * 2);
+        ctx.fillStyle = TEAM[slot];
+        ctx.fill();
+        ctx.stroke();
+      }
       ctx.direction = "rtl";
     });
   }
 
   // «تقدرون علينا؟ playakwaan.com»
-  const footY = rowTop + rowHeight + 20 + 28;
-  ctx.font = `700 40px ${family}`;
+  const footY = 1280;
+  ctx.font = `400 48px ${titles}`;
   const lead = "تقدرون علينا؟ ";
   const leadWidth = ctx.measureText(lead).width;
   const siteWidth = ctx.measureText(input.siteLabel).width;
   const start = (WIDTH + leadWidth + siteWidth) / 2;
   ctx.textAlign = "right";
-  ctx.fillStyle = NAVY;
-  ctx.fillText(lead, start, footY);
+  ctx.fillStyle = LOOK.cream;
+  ctx.fillText(lead, start, standAt(ctx, footY));
   ctx.direction = "ltr";
   ctx.textAlign = "left";
-  ctx.fillStyle = PURPLE;
-  ctx.fillText(input.siteLabel, start - leadWidth - siteWidth, footY);
+  ctx.fillStyle = LOOK.gold;
+  ctx.fillText(input.siteLabel, start - leadWidth - siteWidth, standAt(ctx, footY));
 
   return new Promise((resolve) => {
     try {

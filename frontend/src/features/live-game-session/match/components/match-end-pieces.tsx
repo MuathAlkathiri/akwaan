@@ -1,21 +1,34 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type CSSProperties } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  type ComponentProps,
+  type CSSProperties,
+} from "react";
+import { LookCharacter, type LookPose } from "@/components/look/look-character";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
+import { knownWorldColour, worldColour } from "@/lib/world-colour";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
-import { PlayerCharacterIcon } from "../../components/player-characters";
-import { DEFAULT_WORLD_RAY, worldRayColor } from "../lobby-world-rays";
+import {
+  PLAYER_CHARACTER_KEYS,
+  PlayerCharacterIcon,
+} from "../../components/player-characters";
+import { resultTimeline } from "../match-end";
 import { MVP_MEDAL_ART, titleArt } from "../match-end-titles";
 import type { MatchTitleHolder } from "../types";
+import { MatchScoreHud } from "./match-score-hud";
+import { Crown } from "./stage/celebration";
 import { usePlaySound, type PlaySoundName } from "./stage/play-sound";
 import { TeamMascot } from "./stage/team-mascot";
 import styles from "./match-end.module.css";
 
 /**
- * The pieces the end of the Match is drawn from (batch 7), shared by the
+ * The pieces the end of the Match is drawn from, shared by the
  * screen's result and titles and by the phones.
  */
 
@@ -66,16 +79,19 @@ export function useEndCues(cues: readonly EndCue[], elapsed: number) {
 export function useWorldLooks(enabled: boolean) {
   const worlds = usePlayableWorlds(enabled);
   return useMemo(() => {
-    const map = new Map<string, { color: string; planet?: string }>();
+    const map = new Map<string, { slug: string; planet?: string }>();
     for (const world of worlds.data ?? []) {
       const planet = world.banner?.url ?? world.icon?.url;
-      map.set(world.id, {
-        color: worldRayColor(world.slug),
-        ...(planet ? { planet } : {}),
-      });
+      map.set(world.id, { slug: world.slug, ...(planet ? { planet } : {}) });
     }
-    return (worldId: string) =>
-      map.get(worldId) ?? { color: DEFAULT_WORLD_RAY };
+    return (worldId: string, worldName: string) => {
+      const known = map.get(worldId);
+      return {
+        color:
+          (known && knownWorldColour(known.slug)) ?? worldColour(worldName),
+        ...(known?.planet ? { planet: known.planet } : {}),
+      };
+    };
   }, [worlds.data]);
 }
 
@@ -131,70 +147,46 @@ export function EndDot({
           : {}),
       }}
       className={cn(
-        "box-border flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
-        !split && (hollow || !slot ? "bg-white" : SLOT_FILL[slot]),
+        "box-border block flex-none rounded-full",
+        !split &&
+          (hollow || !slot ? "bg-[var(--look-lavender)]" : SLOT_FILL[slot]),
         className,
       )}
     />
   );
 }
 
-/** The winner's crown, as the reference draws it. */
-export function EndCrown({
-  className,
-  style,
-}: {
-  className?: string;
-  style?: CSSProperties;
-}) {
-  return (
-    <svg
-      viewBox="0 0 92 66"
-      aria-hidden
-      data-testid="match-end-crown"
-      className={className}
-      style={style}
-    >
-      <path
-        d="M8 58L4 16l22 17L46 5l20 28 22-17-4 42z"
-        fill="#D9B168"
-        stroke="#1B173B"
-        strokeWidth="5"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx="46"
-        cy="44"
-        r="5"
-        fill="#E00B6E"
-        stroke="#1B173B"
-        strokeWidth="3"
-      />
-    </svg>
-  );
-}
-
-/** A team's character, with the crown on it when it won. */
+/** A team's whole character, with the crown on it when it won. */
 export function CrownedMascot({
   slot,
+  pose,
   crowned,
   crownClassName,
   className,
 }: {
   slot: TeamSlot;
+  pose: LookPose;
   crowned: boolean;
   crownClassName?: string;
   className?: string;
 }) {
   return (
-    <span className={cn("relative block", className)}>
-      <TeamMascot slot={slot} className="size-full" />
+    <span className={cn("relative flex justify-center", className)}>
+      <TeamMascot slot={slot} pose={pose} className="h-full w-auto" />
       {crowned && (
         <span
-          className="absolute left-[15%] top-[-26%] w-[70%] -rotate-6"
           aria-hidden
+          data-testid="match-end-crown"
+          className={cn(
+            "absolute left-1/2 w-[34%] max-w-[76px] -translate-x-1/2 [&_svg]:h-auto [&_svg]:w-full",
+            // On the head itself: over the robot's one antenna, between the
+            // alien's two.
+            slot === "1" ? "top-[1%]" : "top-[-2%]",
+          )}
         >
-          <EndCrown className={cn("block w-full", crownClassName)} />
+          <span className={cn("block", crownClassName)}>
+            <Crown />
+          </span>
         </span>
       )}
     </span>
@@ -219,8 +211,8 @@ export function EndArt({
   );
 }
 
-/** A title's drawing in its lavender circle. */
-export function TitleBadge({
+/** A title's drawing, bare on its card. */
+export function TitleDrawing({
   titleKey,
   modeKey,
   mvp = false,
@@ -234,13 +226,67 @@ export function TitleBadge({
   return (
     <span
       data-testid="title-badge"
+      className={cn("block flex-none", className)}
+    >
+      <EndArt art={mvp ? MVP_MEDAL_ART : titleArt(titleKey ?? "", modeKey)} />
+    </span>
+  );
+}
+
+/**
+ * Who holds a title, whole: the player's own character, or the team's when the
+ * team held it under a captain.
+ */
+export function HolderCharacter({
+  holder,
+  slot,
+  pose,
+  className,
+}: {
+  holder: MatchTitleHolder;
+  slot: TeamSlot;
+  pose: LookPose;
+  className?: string;
+}) {
+  const key = holder.kind === "player" ? holder.avatarKey : null;
+  const known = key && PLAYER_CHARACTER_KEYS.includes(key) ? key : undefined;
+  return (
+    <span
+      aria-hidden
+      data-testid="title-holder"
+      data-holder-kind={holder.kind}
+      className={cn("flex flex-none justify-center", className)}
+    >
+      {known ? (
+        <LookCharacter characterKey={known} pose={pose} className="h-full w-auto" />
+      ) : (
+        <TeamMascot slot={slot} pose={pose} className="h-full w-auto" />
+      )}
+    </span>
+  );
+}
+
+/** A name on its team's colour. */
+export function TeamNamePill({
+  name,
+  slot,
+  className,
+}: {
+  name: string;
+  slot: TeamSlot;
+  className?: string;
+}) {
+  return (
+    <span
       className={cn(
-        "box-border block flex-none rounded-full border-[3px] border-[hsl(var(--brand-navy))]",
-        mvp ? "bg-[hsl(var(--brand-gold))]" : "bg-[#EAE4FA]",
+        "inline-block min-w-0 truncate rounded-full font-normal [font-family:var(--look-title-font)]",
+        slot === "1"
+          ? "bg-team-1-fill text-team-1-fill-foreground"
+          : "bg-team-2-fill text-team-2-fill-foreground",
         className,
       )}
     >
-      <EndArt art={mvp ? MVP_MEDAL_ART : titleArt(titleKey ?? "", modeKey)} />
+      <bdi>{name}</bdi>
     </span>
   );
 }
@@ -296,90 +342,74 @@ export function HolderAvatar({
   );
 }
 
-/** The stars over the end's rays. */
-const STARS: Array<[string, number, number, string, number]> = [
-  ["4%", 60, 7, "gold", 0],
-  ["9%", 190, 5, "white", 0.6],
-  ["16%", 40, 5, "white", 1.2],
-  ["24%", 120, 8, "gold", 0.3],
-  ["33%", 34, 5, "white", 1.7],
-  ["41%", 150, 6, "white", 0.9],
-  ["61%", 60, 6, "gold", 1.4],
-  ["66%", 170, 5, "white", 0.2],
-  ["73%", 40, 7, "white", 1],
-  ["96%", 44, 6, "gold", 0.5],
-  ["3%", 330, 5, "white", 1.1],
-  ["27%", 300, 5, "white", 0.8],
-];
+const CONFETTI = Array.from({ length: 48 }, (_, index) => {
+  // Scattered the same way every time, so a re-render moves nothing.
+  const pick = (salt: number) => ((index * 37 + salt * 53) % 101) / 101;
+  return {
+    left: `${(index * 2.08 + pick(1) * 2).toFixed(1)}%`,
+    style: {
+      "--rest": `${Math.round(4 + pick(2) * 88)}%`,
+      "--t": `${(2.2 + pick(3) * 1.6).toFixed(2)}s`,
+      "--d": `${(pick(4) * 1.1).toFixed(2)}s`,
+      "--x": `${Math.round(pick(5) * 120 - 60)}px`,
+      "--q": `${Math.round(pick(6) * 900 - 450)}deg`,
+    } as CSSProperties,
+    tone: ["gold", "team", "cream", "gold", "tint"][index % 5]!,
+  };
+});
 
-export function EndStars() {
+/** How long the last piece takes to leave the screen. */
+export const CONFETTI_MS = 5000;
+
+/** Confetti falling once, in the winner's colour, gold and cream. */
+export function EndConfetti({ slot }: { slot: TeamSlot }) {
   return (
-    <>
-      {STARS.map(([left, top, size, tone, delay], index) => (
+    <span
+      aria-hidden
+      data-testid="match-end-confetti"
+      className="pointer-events-none absolute inset-0 z-[4] overflow-hidden"
+    >
+      {CONFETTI.map((piece, index) => (
         <i
           key={index}
-          aria-hidden
           className={cn(
-            "pointer-events-none absolute rounded-full",
-            styles.tw,
-            tone === "gold" ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
+            "absolute block h-[18px] w-[11px] rounded-[3px]",
+            styles.fall,
+            piece.tone === "gold"
+              ? "bg-[var(--look-gold)]"
+              : piece.tone === "cream"
+                ? "bg-[var(--look-cream)]"
+                : piece.tone === "team"
+                  ? SLOT_FILL[slot]
+                  : "bg-[var(--look-lavender)]",
           )}
-          style={{
-            left,
-            top,
-            width: size,
-            height: size,
-            animationDelay: `-${delay}s`,
-          }}
+          style={{ left: piece.left, ...piece.style }}
         />
       ))}
-    </>
+    </span>
   );
 }
 
-const CONFETTI: Array<[string, number, number, string, number]> = [
-  ["7%", 120, 28, "gold", 0.1],
-  ["3%", 210, -30, "blue", 0.4],
-  ["21%", 70, 40, "white", 0.2],
-  ["30%", 210, -18, "gold", 0.5],
-  ["26%", 330, 15, "blue", 0],
-  ["57%", 110, -35, "gold", 0.3],
-  ["63%", 230, 22, "white", 0.6],
-  ["67%", 76, 50, "blue", 0.15],
-];
-
-/** Confetti falling once, in the winner's colour, gold and white. */
-export function EndConfetti({ slot }: { slot?: TeamSlot }) {
+/**
+ * The header's score bar at the end. The big screen says who won at the crown,
+ * so until then the bar carries the two names and no number.
+ */
+export function EndScoreHud(props: ComponentProps<typeof MatchScoreHud>) {
+  const { snapshot } = useLiveSession();
+  const elapsed = useStageElapsed() ?? Number.POSITIVE_INFINITY;
+  const worlds = snapshot?.match?.unified.occurrences.length ?? 0;
+  if (elapsed >= resultTimeline(worlds).crownAt) {
+    return <MatchScoreHud {...props} />;
+  }
   return (
-    <>
-      {CONFETTI.map(([left, top, turn, tone, delay], index) => (
-        <i
-          key={index}
-          aria-hidden
-          data-testid="match-end-confetti"
-          className={cn(
-            "pointer-events-none absolute h-[26px] w-[13px] rounded-[4px] border-2 border-[hsl(var(--brand-navy))]",
-            styles.fall,
-            tone === "gold"
-              ? "bg-[hsl(var(--brand-gold))]"
-              : tone === "white"
-                ? "bg-white"
-                : slot === "2"
-                  ? "bg-team-2-base"
-                  : "bg-team-1-base",
-          )}
-          style={
-            {
-              left,
-              top,
-              "--q": `${turn}deg`,
-              transform: `rotate(${turn}deg)`,
-              animationDelay: `${delay}s`,
-            } as CSSProperties
-          }
-        />
-      ))}
-    </>
+    <MatchScoreHud
+      {...props}
+      teams={props.teams.map((team) => ({
+        ...team,
+        // The bar only prints it; its type has no word for «not yet».
+        score: null as unknown as number,
+      }))}
+    />
   );
 }
 
