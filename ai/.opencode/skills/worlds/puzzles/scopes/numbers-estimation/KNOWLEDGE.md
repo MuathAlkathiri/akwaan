@@ -774,7 +774,9 @@ out of generation; `pausedReason` says why.
           "brief": "Two balanced scales with numbered kg weights."
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: معادلات متخفية."
     },
     {
       "familyKey": "number-relationship-grid",
@@ -828,7 +830,9 @@ out of generation; `pausedReason` says why.
           "brief": "Two pointers on a circular dial forming a multiple of 15 degrees."
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: درس هندسة."
     },
     {
       "familyKey": "between-two-anchors",
@@ -1011,7 +1015,9 @@ out of generation; `pausedReason` says why.
           "name": "تنتهي بـ",
           "brief": "How many numbers in a stated range end in one of two given digits, in an everyday setting: tickets, seats, room numbers."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: ما أحد يعرف يقدّرها."
     },
     {
       "familyKey": "everyday-quantities",
@@ -1060,7 +1066,9 @@ out of generation; `pausedReason` says why.
           "name": "نوم ووجبات",
           "brief": "Hours slept or meals eaten over a stated long stretch of days, from a stated nightly or daily figure."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: حساب ممل."
     },
     {
       "familyKey": "quick-total",
@@ -1109,7 +1117,9 @@ out of generation; `pausedReason` says why.
           "name": "تحويشة تزيد",
           "brief": "Saving one riyal the first day, two the second, and so on for a stated number of days. How much in all?"
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: حساب ممل."
     },
     {
       "familyKey": "gathering-pairs",
@@ -1163,7 +1173,9 @@ out of generation; `pausedReason` says why.
           "name": "مكالمات",
           "brief": "Everyone phones everyone else once; a call between two counts as one call. Say so plainly."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: مسألة مدرسة."
     },
     {
       "familyKey": "tournament-matches",
@@ -1212,7 +1224,9 @@ out of generation; `pausedReason` says why.
           "name": "إقصاء ذهاب وإياب",
           "brief": "A knockout where every tie is two matches, and the final is one. How many matches in all?"
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: مسألة مدرسة."
     },
     {
       "familyKey": "calendar-position",
@@ -1494,7 +1508,9 @@ out of generation; `pausedReason` says why.
           "brief": "A drawn repeating chain of colours; how many of one colour appear in the first N beads?"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: نسأل عن اللون الجاي، مو رقم 30."
     },
     {
       "familyKey": "mental-arithmetic",
@@ -1544,7 +1560,9 @@ out of generation; `pausedReason` says why.
           "brief": "Double, or half, of a two- or three-digit number."
         }
       ],
-      "capacity": 60
+      "capacity": 60,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: جدول ضرب."
     },
     {
       "familyKey": "sequence-next",
@@ -1594,7 +1612,9 @@ out of generation; `pausedReason` says why.
           "brief": "The gap grows by one each time: +1, +2, +3."
         }
       ],
-      "capacity": 40
+      "capacity": 40,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: نمط أسهل."
     },
     {
       "familyKey": "everyday-conversions",
@@ -1688,7 +1708,9 @@ out of generation; `pausedReason` says why.
           "name": "كم ربع في",
           "brief": "How many halves or quarters are in a small whole number."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: جدول ضرب."
     },
     {
       "familyKey": "number-riddle",

@@ -1674,7 +1674,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "The most squares."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: لغز قديم وحساب."
     },
     {
       "familyKey": "dots-estimate",
@@ -1774,7 +1776,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "One circle among squares."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: الفرق ما ينشاف على التلفزيون."
     },
     {
       "familyKey": "lines-meet",

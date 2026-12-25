@@ -465,30 +465,22 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           .sort();
       };
 
-      it('numbers-estimation: مين أقرب draws five number families, the year line and three composed pictures', () => {
+      it('numbers-estimation: مين أقرب draws composed pictures only (2026-12-25)', () => {
         expect(drawable('numbers-estimation', 'closest')).toEqual([
           'battery-level',
           'calendar-position',
           'colour-recall',
           'copy-the-mark',
-          'everyday-quantities',
-          'gathering-pairs',
           'how-many-fill',
           'how-much-left',
-          'occurrence-count',
-          'quick-total',
           'stack-height',
-          'tournament-matches',
         ]);
       });
 
-      it('numbers-estimation: إكس أو المتحرك draws the six composed visual families (2026-12-16)', () => {
+      it('numbers-estimation: إكس أو المتحرك draws three composed counts (2026-12-25)', () => {
         const expected = [
-          'balance-scale-weight',
-          'colour-pattern-position',
           'proportion-estimate',
           'structured-subitizing-count',
-          'time-angle-intuition',
           'visual-quantity-estimate',
         ];
         expect(drawable('numbers-estimation', 'moving-xo')).toEqual(expected);
@@ -520,22 +512,12 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
 
       it('the three visual Scopes draw only what the composer can draw', () => {
         expect(drawable('assembly-rotation', 'moving-xo')).toEqual([
-          'cube-net-fold',
-          'fold-and-punch',
-          'mental-rotation-2d',
-          'mirror-vs-rotation-discrim',
           'missing-puzzle-piece',
-          'opposite-cube-faces',
-          'orthographic-projection',
-          'spatial-cube-count',
         ]);
         expect(drawable('paths-motion', 'moving-xo')).toEqual([
           'cup-game',
           'domino-cascade-chain',
-          'electrical-switch-circuit',
-          'gear-train-direction',
           'maze-exit-route',
-          'one-way-traffic-flow',
           'shortest-path-grid',
           'wire-trace-terminal',
         ]);
@@ -555,28 +537,17 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
             'read-your-opponent': ['last-pipe-piece'],
             bomb: ['bomb-put-together', 'whose-head'],
             closest: [
-              'balance-point',
               'cube-pile-count',
               'cut-pieces',
-              'fold-line',
               'rotation-degrees',
-              'tiles-to-cover',
             ],
           },
           'paths-motion': {
-            'read-your-opponent': ['mirror-beam', 'odd-mover'],
+            'read-your-opponent': ['odd-mover'],
             bomb: ['bomb-thread-end'],
             closest: [
-              'ball-bounce-count',
-              'ball-drop-floor',
-              'gear-turns',
               'hidden-line-exit',
-              'key-door-route',
-              'meeting-point',
-              'pipe-flow-litres',
-              'robot-stop',
               'thread-length',
-              'travel-seconds',
             ],
           },
           'observation-illusions': {
@@ -585,25 +556,17 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
             closest: [
               'clutter-count',
               'dots-estimate',
-              'grid-squares',
               'length-illusion-ratio',
               'lines-meet',
-              'odd-one-place',
             ],
           },
         };
         others['spot-the-error'] = {
-          'moving-xo': ['broken-grid-pattern', 'broken-rule-step', 'who-did-it'],
-          'read-your-opponent': ['false-scale', 'lying-guard', 'odd-one-among'],
+          'moving-xo': ['broken-grid-pattern', 'who-did-it'],
+          'read-your-opponent': ['odd-one-among'],
           bomb: ['bomb-odd-one-out', 'what-is-missing'],
           closest: [
-            'balance-missing',
             'how-tilted',
-            'mirrored-count',
-            'pattern-break',
-            'shadow-break',
-            'total-off-by',
-            'wrong-clock-minutes',
           ],
         };
         for (const [scopeKey, byMechanic] of Object.entries(others)) {
@@ -618,11 +581,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         const ryoWords = drawable('wordplay-letters', 'read-your-opponent');
         expect(ryoNumbers).toEqual([
           'count-the-legs',
-          'direct-fraction',
           'everyday-conversions',
-          'mental-arithmetic',
           'number-riddle',
-          'sequence-next',
           'symbol-arithmetic',
         ]);
         expect(ryoWords).toEqual([
@@ -641,9 +601,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         }
       });
 
-      it('wordplay-letters: إكس أو المتحرك draws one written family and four drawn, the slider its own', () => {
+      it('wordplay-letters: إكس أو المتحرك draws four families, the slider its own (2026-12-25)', () => {
         const expected = [
-          'anagram-rearrange',
           'one-word-fits',
           'picture-initials',
           'picture-proverb',
@@ -651,12 +610,9 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         ];
         expect(drawable('wordplay-letters', 'moving-xo')).toEqual(expected);
         expect(drawable('wordplay-letters', 'closest')).toEqual([
-          'alphabet-counts',
           'alphabet-position',
           'letter-hunt-board',
           'odd-letter-spot',
-          'sentence-dots-count',
-          'sentence-dotted-ratio',
         ]);
       });
 

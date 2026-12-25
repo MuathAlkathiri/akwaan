@@ -746,7 +746,9 @@ The block below is the structured form of the 15 canonical families approved for
           "brief": "The hint is something seen on the road or a way of getting around. Name the kind in ONE word and stop («فاكهة», «حيوان», «مهنة»): never describe the answer — no colour, size, taste, use or place. Wording: «رتّبها وتطلع <الكلمة>: ح، ر، و، ف»."
         }
       ],
-      "capacity": 60
+      "capacity": 60,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: يعرفها الكل."
     },
     {
       "familyKey": "add-letter",
@@ -1077,7 +1079,9 @@ The block below is the structured form of the 15 canonical families approved for
           "name": "نقط فوق وتحت",
           "brief": "How many letters carry their dots above, or below."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: تحتاج ورقة وقلم."
     },
     {
       "familyKey": "alphabet-position",
@@ -6084,12 +6088,16 @@ The block below is the structured form of the 15 canonical families approved for
         {
           "key": "last-letter",
           "name": "آخر حرف",
-          "brief": "The last letter of each name, read right to left."
+          "brief": "The last letter of each name, read right to left.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: first letter only."
         },
         {
           "key": "cipher",
           "name": "الشفرة",
-          "brief": "A number under each picture says which letter of its name to take."
+          "brief": "A number under each picture says which letter of its name to take.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: first letter only."
         }
       ],
       "capacity": 300
@@ -6410,7 +6418,9 @@ The block below is the structured form of the 15 canonical families approved for
           "brief": "Estimate the total number of Arabic letters (excluding spaces) in a big-font proverb."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: جملة أقصر."
     },
     {
       "familyKey": "letter-hunt-board",
@@ -6470,7 +6480,9 @@ The block below is the structured form of the 15 canonical families approved for
           "brief": "Estimate what percentage of the sentence's letters have no dots."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: حساب ممل."
     },
     {
       "familyKey": "word-backwards",

@@ -744,7 +744,9 @@ form: with four choices it is too easy.
           "brief": "The right time is shown on a digital clock."
         }
       ],
-      "capacity": 300
+      "capacity": 300,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: حساب بساعتين."
     },
     {
       "familyKey": "lying-guard",
@@ -779,7 +781,9 @@ form: with four choices it is too easy.
           "brief": "Three guards, only one tells the truth."
         }
       ],
-      "capacity": 300
+      "capacity": 300,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: كلام صغير ومنطق طويل."
     },
     {
       "familyKey": "false-scale",
@@ -809,7 +813,9 @@ form: with four choices it is too easy.
           "brief": "At least one scale is level, and the false one may be drawn level."
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: معادلات متخفية."
     },
     {
       "familyKey": "broken-rule-step",
@@ -839,7 +845,9 @@ form: with four choices it is too easy.
           "brief": "Sides, colour and turn all change."
         }
       ],
-      "capacity": 300
+      "capacity": 300,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: القانون نفسه مو مفهوم."
     },
     {
       "familyKey": "broken-grid-pattern",
@@ -1000,7 +1008,9 @@ form: with four choices it is too easy.
           "brief": "Eight by four."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: الأشكال صغيرة مرة."
     },
     {
       "familyKey": "total-off-by",
@@ -1050,7 +1060,9 @@ form: with four choices it is too easy.
           "brief": "Larger prices, larger error."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: فاتورة مو لعبة."
     },
     {
       "familyKey": "balance-missing",
@@ -1100,7 +1112,9 @@ form: with four choices it is too easy.
           "brief": "A large difference."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: جمع وطرح."
     },
     {
       "familyKey": "pattern-break",
@@ -1150,7 +1164,9 @@ form: with four choices it is too easy.
           "brief": "The run counts down."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: أرقام صغيرة وحساب."
     },
     {
       "familyKey": "shadow-break",
@@ -1200,7 +1216,9 @@ form: with four choices it is too easy.
           "brief": "The wrong shadow falls late."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: ما ينشاف على التلفزيون."
     },
     {
       "familyKey": "how-tilted",

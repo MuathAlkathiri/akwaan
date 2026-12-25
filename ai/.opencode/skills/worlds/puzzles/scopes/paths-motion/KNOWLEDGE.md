@@ -535,7 +535,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: فيزياء مو لعب."
     },
     {
       "familyKey": "pulley-rope-system",
@@ -608,7 +610,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: درس علوم."
     },
     {
       "familyKey": "maze-exit-route",
@@ -748,7 +752,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: تتبّع طويل."
     },
     {
       "familyKey": "cam-linkage-motion",
@@ -835,7 +841,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         {
           "key": "count-crossings",
           "name": "عدّ التقاطعات",
-          "brief": "How many times one named thread crosses the others; three threads only."
+          "brief": "How many times one named thread crosses the others; three threads only.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep where the thread ends, no counting of crossings."
         },
         {
           "key": "broken-thread",
@@ -877,7 +885,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "The walk must pass the star."
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: عدّ طويل."
     },
     {
       "familyKey": "mirror-beam",
@@ -907,7 +917,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Five mirrors, at least three touched."
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: تتبّع صعب."
     },
     {
       "familyKey": "bomb-thread-end",
@@ -1012,7 +1024,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Sides with no common factor: the longest path."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: عدّ طويل."
     },
     {
       "familyKey": "travel-seconds",
@@ -1062,7 +1076,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "4 squares a second."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: قسمة مو لعبة."
     },
     {
       "familyKey": "gear-turns",
@@ -1112,7 +1128,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "A ratio that is not a whole number of turns either way."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: فيزياء."
     },
     {
       "familyKey": "pipe-flow-litres",
@@ -1162,7 +1180,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "The tank splits three ways."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: حساب."
     },
     {
       "familyKey": "thread-length",
@@ -1262,7 +1282,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Four to one from the right."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: مسألة مدرسة."
     },
     {
       "familyKey": "robot-stop",
@@ -1312,7 +1334,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Four orders that double back."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: جمع أرقام."
     },
     {
       "familyKey": "ball-drop-floor",
@@ -1362,7 +1386,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Narrow boards: short hops."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: تتخيلها وتراهن عليها."
     },
     {
       "familyKey": "hidden-line-exit",
