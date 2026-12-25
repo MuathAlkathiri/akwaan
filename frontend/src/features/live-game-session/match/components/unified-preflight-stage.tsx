@@ -12,6 +12,7 @@ import {
 } from "@/features/match-setup";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { CaptainBadge } from "./captain-crown";
 import { ChallengePreflight } from "./challenge-preflight";
 import { ChallengeLobby } from "./challenge-lobby";
 import { KeyWordTitle } from "./key-word-title";
@@ -121,6 +122,7 @@ export function UnifiedPreflightStage({
         doubleControl={preflight.doubleControl}
         onDoubleChange={setMatchDouble}
         {...(me?.displayName ? { playerName: me.displayName } : {})}
+        isCaptain={Boolean(me && myTeam?.captainParticipantId === me.id)}
         {...(myTeam
           ? {
               teamName: myTeam.name,
@@ -226,6 +228,7 @@ function ParticipantPreflight({
   playerName,
   teamName,
   identity,
+  isCaptain,
   readyToLaunch,
   doubleControl,
   onDoubleChange,
@@ -236,6 +239,7 @@ function ParticipantPreflight({
   playerName?: string;
   teamName?: string;
   identity?: TeamIdentity;
+  isCaptain: boolean;
   readyToLaunch: boolean;
   doubleControl?: UnifiedPreflight["doubleControl"];
   onDoubleChange?: (
@@ -258,7 +262,12 @@ function ParticipantPreflight({
         <TeamMascot
           slot={identity.slot}
           pose={readyToLaunch ? "cheer" : "stand"}
-          className="block h-[clamp(72px,26dvh,220px)] w-auto flex-none"
+          className={cn(
+            "block w-auto flex-none",
+            isCaptain
+              ? "h-[clamp(56px,18dvh,170px)]"
+              : "h-[clamp(72px,26dvh,220px)]",
+          )}
         />
       )}
       <div className="w-full">
@@ -288,6 +297,7 @@ function ParticipantPreflight({
           <span className="truncate">{teamName}</span>
         </p>
       )}
+      {isCaptain && <CaptainBadge />}
 
       <div className="w-full">
         <p className="m-0 text-body font-bold text-[color:var(--look-on-soft)]">

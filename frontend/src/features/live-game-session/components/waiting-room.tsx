@@ -24,6 +24,8 @@ import {
   useLiveSession,
   useLiveSessionCommands,
 } from "../hooks/live-session-context";
+import { CaptainPicker } from "../match/components/captain-control";
+import { CaptainCrown } from "../match/components/captain-crown";
 import { KeyWordTitle } from "../match/components/key-word-title";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import { usePlaySound } from "../match/components/stage/play-sound";
@@ -41,8 +43,8 @@ import { TeamNameEditor } from "./team-name-editor";
  * On the big screen each team's side has its own QR, which joins that team; the
  * address and the code stand above the two for whoever cannot scan. On the
  * host's phone there is one QR between the sides, and it asks for the team. A
- * tap on a player opens what the host can do with them; a tap on the code
- * copies it. There is
+ * tap on a player opens what the host can do with them, a tap on a team's crown
+ * chooses its captain, and a tap on the code copies it. There is
  * no invite link or WhatsApp button here: each phone waiting in the room has
  * its own «نادِ أصحابك».
  *
@@ -72,14 +74,6 @@ const NAME: Record<TeamSlot, string> = {
   "1": "bg-team-1-fill text-team-1-fill-foreground",
   "2": "bg-team-2-fill text-team-2-fill-foreground",
 };
-
-/** «لاعب واحد», «لاعبين اثنين», «3 لاعبين», and «الفريق مليان» at the last. */
-function sideCount(count: number): string {
-  if (count >= TEAM_FULL) return "الفريق مليان";
-  if (count === 1) return "لاعب واحد";
-  if (count === 2) return "لاعبين اثنين";
-  return `${count} لاعبين`;
-}
 
 export function WaitingRoom() {
   const { snapshot, connection } = useLiveSession();
@@ -148,7 +142,7 @@ export function WaitingRoom() {
         snapshot!.revision,
       ),
     onError: (error) =>
-      setFailure(getApiErrorMessage(error, "ما قدرنا نغيّر الكابتن.")),
+      setFailure(getApiErrorMessage(error, "ما قدرنا نغيّر القائد.")),
   });
   const rename = useMutation({
     mutationFn: (input: { teamId: string; name: string }) =>
@@ -325,10 +319,10 @@ export function WaitingRoom() {
                 side.some((person) => person.id === openPlayerId) && "z-10",
               )}
             >
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <h2
                   className={cn(
-                    "m-0 flex min-w-0 rounded-[24px] py-0.5 pe-1.5 ps-5 font-normal [font-family:var(--look-title-font)]",
+                    "m-0 flex min-w-0 max-w-full rounded-[24px] py-0.5 pe-1.5 ps-5 font-normal [font-family:var(--look-title-font)]",
                     // A twenty-character name stays whole beside its pencil.
                     team.name.length > 12
                       ? "text-[21px] leading-[28px]"
@@ -350,12 +344,19 @@ export function WaitingRoom() {
                   />
                 </h2>
                 {side.length > 0 && renaming !== team.id && (
-                  <span
-                    data-testid="waiting-room-count"
-                    className="flex-none text-[18px] font-bold text-[color:var(--look-on-soft)]"
-                  >
-                    {sideCount(side.length)}
-                  </span>
+                  <CaptainPicker
+                    teamId={team.id}
+                    teamName={team.name}
+                    players={side}
+                    captainId={captainId}
+                    disabled={busy}
+                    // Under a long name on a phone it keeps to the same edge,
+                    // so its list opens over the panel.
+                    className="ms-auto"
+                    onChoose={(participantId) =>
+                      act(() => captain.mutate({ teamId: team.id, participantId }))
+                    }
+                  />
                 )}
               </div>
               <div
@@ -455,6 +456,7 @@ export function WaitingRoom() {
                             {isCaptain && (
                               <CaptainCrown
                                 wearer={person.avatarKey ?? slot}
+                                testId="waiting-room-captain-badge"
                               />
                             )}
                           </span>
@@ -507,7 +509,7 @@ export function WaitingRoom() {
                               }
                               className={ROOM_OPTION}
                             >
-                              خلّه الكابتن
+                              خلّه القائد
                             </LookButton>
                             <LookButton
                               tone="cream"
@@ -542,6 +544,19 @@ export function WaitingRoom() {
                 </ul>
               )}
               </div>
+              {side.length >= TEAM_FULL && (
+                <p
+                  className={cn(
+                    "m-0 text-center text-[18px] font-bold leading-[26px] text-[color:var(--look-on-soft)]",
+                    // Under the team's QR on the big screen, where whoever is
+                    // about to scan is looking, and taking no height there.
+                    "min-[1000px]:absolute min-[1000px]:bottom-3 min-[1000px]:w-[min(300px,50%)]",
+                    index === 0 ? "min-[1000px]:start-4" : "min-[1000px]:end-4",
+                  )}
+                >
+                  الفريق مليان
+                </p>
+              )}
             </section>
           );
         })}
@@ -651,54 +666,6 @@ function SeatCharacter({
     <LookCharacter characterKey={avatarKey} pose="stand" className={className} />
   ) : (
     <TeamMascot slot={slot} className={className} />
-  );
-}
-
-/**
- * Where a crown sits on each head, in the characters' own drawing units: the
- * middle of its foot. A team's character goes by its slot.
- */
-const CROWN_PERCH: Record<string, readonly [number, number]> = {
-  astronaut: [0, -244],
-  alien: [0, -256],
-  robot: [0, -230],
-  planet: [0, -203],
-  star: [0, -231],
-  moon: [14, -262],
-  rocket: [0, -224],
-  ufo: [0, -232],
-  comet: [0, -204],
-  sun: [0, -198],
-  satellite: [0, -213],
-  nebula: [0, -193],
-  "1": [0, -230],
-  "2": [0, -256],
-};
-
-/**
- * The captain's crown, on the head. Drawn on the same board as the character
- * under it, so it stays there at every size the seat gives them.
- */
-function CaptainCrown({ wearer }: { wearer: string }) {
-  const [x, y] = CROWN_PERCH[wearer] ?? CROWN_PERCH["1"];
-  return (
-    <svg
-      viewBox="-140 -306 280 310"
-      data-perch={`${x},${y}`}
-      role="img"
-      aria-label="الكابتن"
-      data-testid="waiting-room-captain-badge"
-      className="pointer-events-none absolute inset-0 size-full overflow-visible"
-    >
-      <path
-        transform={`translate(${x} ${y}) scale(0.8) translate(-46 -58)`}
-        d="M8 58L4 16l22 17L46 5l20 28 22-17-4 42z"
-        fill="var(--look-gold)"
-        stroke="var(--look-ink)"
-        strokeWidth="8"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }
 

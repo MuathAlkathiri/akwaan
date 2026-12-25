@@ -89,12 +89,12 @@ describe("the lobby captain", () => {
   });
 
   // Batch 3: the captain is chosen from a player's own menu on the room
-  // screen («خلّه الكابتن»). Nobody chosen still means the side rotates.
+  // screen («خلّه القائد»). Nobody chosen still means the side rotates.
   it("makes a player captain from their menu", async () => {
     const user = userEvent.setup();
     mount();
     await user.click(screen.getByRole("button", { name: "خيارات خالد" }));
-    await user.click(screen.getByRole("button", { name: "خلّه الكابتن" }));
+    await user.click(screen.getByRole("button", { name: "خلّه القائد" }));
     await waitFor(() =>
       expect(api.setTeamCaptain).toHaveBeenCalledWith("s1", "team-blue", "p2", 7),
     );
@@ -104,7 +104,7 @@ describe("the lobby captain", () => {
     const user = userEvent.setup();
     mount({ "team-blue": "p1" });
     await user.click(screen.getByRole("button", { name: "خيارات سارة" }));
-    expect(screen.getByRole("button", { name: "خلّه الكابتن" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "خلّه القائد" })).toBeDisabled();
   });
 
   it("marks the captain on their row", () => {

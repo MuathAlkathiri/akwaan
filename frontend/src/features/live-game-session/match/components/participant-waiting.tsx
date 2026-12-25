@@ -9,6 +9,7 @@ import { MicAsk } from "../../components/mic-ask";
 import { InviteFriendsButton } from "../../components/invite-friends";
 import { teamName } from "../presentation";
 import type { MatchChallengeResult } from "../types";
+import { CaptainBadge } from "./captain-crown";
 import { MatchEndPhone } from "./match-end-phone";
 
 /**
@@ -54,6 +55,12 @@ export function ParticipantWaiting({
       : undefined;
 
   const match = snapshot?.match;
+  const me = snapshot?.participants.find((person) => person.id === participantId);
+  const isCaptain = Boolean(
+    me &&
+      snapshot?.teams.find((team) => team.id === me.teamId)
+        ?.captainParticipantId === me.id,
+  );
   // Told from this phone's side only when the Match published its result;
   // without one there is nothing to take a side on.
   if (matchComplete && snapshot && match?.result && teamId) {
@@ -170,6 +177,7 @@ export function ParticipantWaiting({
           أنت مع {joinedTeamName}
         </p>
       )}
+      {isCaptain && !matchComplete && <CaptainBadge />}
       {!matchComplete && <MicAsk />}
       <InviteFriendsButton />
     </section>
