@@ -4,12 +4,16 @@ import { ArrowRight, Crown, QrCode, Users } from "lucide-react";
 import { useContext, useEffect, useState } from "react";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
 import { getMediaUrl } from "@/lib/api/media-url";
-import { STICKER } from "@/components/akwaan/sticker";
+import { LookButton } from "@/components/look/look-button";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
+import { worldColour } from "@/lib/world-colour";
 import { LiveSessionContext } from "../../hooks/live-session-context";
 import type { PreflightTeam, UnifiedPreflight } from "../types";
 import { ChallengeCard } from "./challenge-card";
+import { KeyWordTitle } from "./key-word-title";
 import {
   PreflightTeamPanel,
   resolvePreflightTeamPlayers,
@@ -79,25 +83,25 @@ export function ChallengePreflight({
       : "اللاعبين";
 
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={worldColour(preflight.worldName ?? "")}
       // On a laptop or a television the preflight is one fixed slide, about
       // 1080×560, that FitStage zooms whole — down on a short laptop window, up
       // on a television — so it keeps its shape on every screen. It is wide
       // and short on purpose: a screen is landscape, and a tall column on one
       // is drawn small with empty sides. A phone keeps its natural flow.
-      className="mx-auto my-auto flex w-full max-w-[1080px] flex-col gap-4 py-2 text-brand-navy md:gap-3 md:py-1"
+      className="mx-auto my-auto flex w-full max-w-[1120px] flex-col gap-4 rounded-[28px] p-4 font-play md:gap-4 md:p-5"
       data-testid="challenge-preflight"
     >
       {/* The band: the World's picture on one side, the challenge's name and
           who starts on the other. */}
       <header
         data-testid="preflight-band"
-        className="relative min-h-[112px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:h-[120px] md:h-[118px] md:min-h-0"
+        className="relative min-h-[112px] flex-none overflow-hidden rounded-[22px] bg-[var(--look-surface)] text-white sm:h-[120px] md:h-[118px] md:min-h-0"
       >
         {bannerUrl && (
           // The World's planet, laid into the band's left end so
-          // its surface reads as a backdrop, fading into the navy before the
+          // its surface reads as a backdrop, fading into the band before the
           // title. The picture is a transparent square with the planet filling
           // about four fifths of it, so cropping it to the band with `cover`
           // showed a blurry slice and the transparent margin at the edge.
@@ -130,7 +134,7 @@ export function ChallengePreflight({
               // its width would show the whole planet as a small ball. There
               // the side comes from the band's height instead, and the layer
               // is kept to the band's far end, so the title and pills stay on
-              // plain navy.
+              // plain ground.
               className="absolute left-0 top-1/2 aspect-square w-[127%] max-w-none -translate-x-[16%] -translate-y-1/2 opacity-60 max-sm:h-[190%] max-sm:w-auto"
             />
           </span>
@@ -138,21 +142,22 @@ export function ChallengePreflight({
         {/* The title's top is a hamza («اقرأ»), which rises above the line box;
             the band leaves room for it and seats the title a little low. */}
         <div className="relative flex min-h-[112px] flex-col items-start justify-center gap-2.5 px-5 py-4 text-start sm:absolute sm:inset-0 sm:px-8 sm:pb-0 sm:pt-2 md:min-h-0 md:gap-2">
-          <h1 className="akwaan-logo-title text-display leading-tight">
-            {preflight.challengeName}
-          </h1>
+          <KeyWordTitle
+            text={preflight.challengeName}
+            className="text-display leading-tight"
+          />
           <div className="flex flex-wrap gap-2">
             {preflight.worldName && (
-              <span className="inline-flex min-h-[30px] items-center whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-3 text-small font-bold">
+              <span className="inline-flex min-h-[30px] items-center whitespace-nowrap rounded-full bg-[var(--look-surface-3)] px-3 text-small font-bold">
                 {preflight.worldName}
               </span>
             )}
             {starting >= 0 && (
-              <span className="inline-flex min-h-[30px] items-center gap-2 whitespace-nowrap rounded-full bg-white px-3 text-small font-bold text-brand-navy">
+              <span className="inline-flex min-h-[30px] items-center gap-2 whitespace-nowrap rounded-full bg-[var(--look-surface-3)] px-3 text-small font-bold">
                 <i
                   aria-hidden
                   className={cn(
-                    "size-2.5 shrink-0 rounded-full border-2 border-brand-navy",
+                    "size-2.5 shrink-0 rounded-full",
                     teamIdentity(
                       TEAM_SLOT_ORDER[starting % TEAM_SLOT_ORDER.length],
                     ).dot,
@@ -179,8 +184,7 @@ export function ChallengePreflight({
           aria-labelledby="preflight-teams-title"
           data-testid="preflight-bottom-bar"
           className={cn(
-            STICKER.base,
-            "flex flex-col gap-3 rounded-[22px] bg-brand-paper px-4 py-4 text-brand-navy max-lg:order-first",
+            "flex flex-col gap-3 rounded-[22px] bg-[var(--look-surface)] px-4 py-4 max-lg:order-first",
           )}
         >
           {/* On a screen the QR opens over the team list, in the same space,
@@ -191,7 +195,7 @@ export function ChallengePreflight({
             <h2
               id="preflight-teams-title"
               className={cn(
-                "font-display text-body font-extrabold",
+                "m-0 text-h3 font-normal [font-family:var(--look-title-font)]",
                 qr && "md:invisible",
               )}
             >
@@ -223,32 +227,30 @@ export function ChallengePreflight({
                     )
                   }
                   className={cn(
-                    "flex min-h-[58px] min-w-0 items-center gap-2.5 rounded-2xl border-[2.5px] border-brand-navy px-3 py-2 text-brand-navy transition-transform hover:-translate-y-0.5",
+                    look.light,
+                    "flex min-h-[58px] min-w-0 items-center gap-2.5 rounded-2xl bg-[var(--look-cream)] px-3 py-2 text-[color:var(--look-ink)] transition-transform hover:-translate-y-0.5",
                     qr && "max-md:hidden md:invisible",
-                    i % 2 === 0
-                      ? "bg-[hsl(var(--team-1-base)/0.08)] shadow-[3px_4px_0_hsl(var(--team-1-base))]"
-                      : "bg-[hsl(var(--team-2-base)/0.08)] shadow-[3px_4px_0_hsl(var(--team-2-base))]",
                   )}
                 >
                   <i
                     aria-hidden
                     className={cn(
-                      "size-3.5 shrink-0 rounded-full border-2 border-brand-navy",
+                      "size-3.5 shrink-0 rounded-full",
                       teamIdentity(TEAM_SLOT_ORDER[i % TEAM_SLOT_ORDER.length])
                         .dot,
                     )}
                   />
                   <span className="flex min-w-0 flex-1 flex-col items-start">
-                    <span className="w-full truncate text-start font-display text-body font-extrabold">
+                    <span className="w-full truncate text-start text-body font-extrabold">
                       {team.teamName}
                     </span>
                     {/* Who decides for the team. Changed from the team's panel. */}
                     <span
                       data-testid={`preflight-team-captain-${team.teamId}`}
-                      className="inline-flex max-w-full items-center gap-1 text-small font-bold text-brand-slate"
+                      className="inline-flex max-w-full items-center gap-1 text-small font-bold text-[color:var(--look-on-soft)]"
                     >
                       <Crown
-                        className="size-3.5 shrink-0 fill-brand-gold text-brand-navy"
+                        className="size-3.5 shrink-0 fill-[var(--look-gold-deep)] text-[color:var(--look-gold-deep)]"
                         aria-hidden
                       />
                       <span className="truncate">
@@ -267,8 +269,8 @@ export function ChallengePreflight({
                     )}
                     <span
                       className={cn(
-                        "inline-flex min-h-[24px] items-center whitespace-nowrap rounded-full border-2 border-brand-navy px-2 text-small font-bold",
-                        team.ready ? "bg-brand-mint" : "bg-brand-gold",
+                        "inline-flex min-h-[24px] items-center whitespace-nowrap rounded-full px-2.5 text-small font-bold",
+                        team.ready ? "bg-brand-mint" : "bg-[var(--look-gold)]",
                       )}
                     >
                       {team.ready ? (
@@ -299,12 +301,12 @@ export function ChallengePreflight({
             {qr && preflight.join && joinUrl && (
               <div
                 id="preflight-join-drawer"
-                className="grid place-items-center bg-brand-paper md:absolute md:inset-0"
+                className="grid place-items-center bg-[var(--look-surface)] md:absolute md:inset-0"
               >
                 <div
                   data-testid="preflight-join-qr"
                   data-join-code={preflight.join.joinCode}
-                  className="rounded-2xl border-[2.5px] border-brand-navy bg-white p-2"
+                  className="rounded-2xl bg-white p-2"
                 >
                   <ScannableQr value={joinUrl} size={160} />
                 </div>
@@ -322,7 +324,7 @@ export function ChallengePreflight({
                 disabled={!preflight.join}
                 data-testid="preflight-join-toggle"
                 onClick={() => setQrOpen(!qr)}
-                className="mt-auto inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-[2.5px] border-brand-navy bg-brand-lavender px-4 font-display text-small font-extrabold text-brand-navy shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-50"
+                className="mt-auto inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[var(--look-surface-3)] px-4 text-small font-extrabold text-white transition-colors hover:bg-[var(--look-edge)] disabled:opacity-50"
               >
                 {/* The button names where it takes you: to the QR, or back to
                     the players. */}
@@ -355,7 +357,7 @@ export function ChallengePreflight({
       {error && (
         <p
           role="alert"
-          className="rounded-2xl border-2 border-brand-navy bg-brand-coral px-4 py-3 text-center font-bold text-brand-navy"
+          className="m-0 rounded-2xl bg-[var(--look-wrong)] px-4 py-3 text-center font-bold text-white"
         >
           {error}
         </p>
@@ -371,16 +373,16 @@ export function ChallengePreflight({
             disabled={launching || cancelling}
             onClick={onCancel}
             data-testid="preflight-back-to-board"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-brand-navy bg-white px-4 text-small font-bold text-brand-navy disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--look-surface-3)] px-4 text-small font-bold text-white transition-colors hover:bg-[var(--look-edge)] disabled:opacity-50"
           >
             <ArrowRight className="size-4" aria-hidden />
             {cancelling ? "نرجع للوحة…" : "ارجع للوحة"}
           </button>
         </div>
-        <div className="flex flex-col items-center gap-1.5 max-sm:sticky max-sm:bottom-0 max-sm:z-10 max-sm:bg-[linear-gradient(transparent,white_24%)] max-sm:pb-3 max-sm:pt-6">
+        <div className="flex flex-col items-center gap-1.5 max-sm:sticky max-sm:bottom-0 max-sm:z-10 max-sm:bg-[linear-gradient(transparent,var(--look-page)_24%)] max-sm:pb-3 max-sm:pt-6">
           <span
             data-testid="preflight-start-status"
-            className="text-small font-bold text-brand-slate"
+            className="text-small font-bold text-[color:var(--look-on-soft)]"
           >
             {launching
               ? "نجهّز التحدي…"
@@ -388,23 +390,17 @@ export function ChallengePreflight({
                 ? `بانتظار ${waitingFor}`
                 : "الكل جاهز، يلا!"}
           </span>
-          <button
+          <LookButton
             type="button"
+            tone="gold"
             aria-busy={launching}
             data-testid="preflight-start"
-            className={cn(
-              "inline-flex min-h-[64px] shrink-0 items-center justify-center rounded-full border-[3px] px-10 max-sm:w-full",
-              preflight.readyToLaunch && !launching && !cancelling
-                ? "border-brand-navy bg-brand-gold text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
-                : "border-brand-dash bg-brand-mist text-brand-plum",
-            )}
+            className="min-h-[64px] shrink-0 px-10 text-[27px] max-sm:w-full"
             disabled={!preflight.readyToLaunch || launching || cancelling}
             onClick={onLaunch}
           >
-            <span className="font-display text-h3 font-extrabold">
-              {launching ? "نبدأ الحين…" : "ابدأ التحدي"}
-            </span>
-          </button>
+            {launching ? "نبدأ الحين…" : "ابدأ التحدي"}
+          </LookButton>
         </div>
         <div aria-hidden className="max-sm:hidden" />
       </div>
@@ -416,6 +412,6 @@ export function ChallengePreflight({
           onClose={() => setOpenTeamId(null)}
         />
       )}
-    </section>
+    </LookStage>
   );
 }

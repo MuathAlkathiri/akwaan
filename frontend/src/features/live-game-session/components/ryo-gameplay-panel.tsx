@@ -136,10 +136,10 @@ function RyoPresentationFailure({
       role="status"
       data-testid="ryo-presentation-failure"
     >
-      <p className="text-lead font-black text-foreground">
+      <p className="m-0 text-h3 font-normal text-[color:var(--look-on)] [font-family:var(--look-title-font)]">
         {blocked ? "الصوت متوقف في المتصفح" : "تعذّر تحميل المقطع الصوتي"}
       </p>
-      <p className="text-small font-bold text-muted-foreground">
+      <p className="m-0 text-body font-bold text-[color:var(--look-on-soft)]">
         {blocked
           ? "اضغط لتفعيل الصوت قبل بدء السؤال"
           : "لم يبدأ وقت السؤال — الفريقان لم يخسرا شيئاً"}

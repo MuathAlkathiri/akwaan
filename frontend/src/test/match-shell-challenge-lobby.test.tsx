@@ -117,28 +117,21 @@ describe("the Match shell around the challenge lobby", () => {
     expectNavy(true);
   });
 
-  it("draws the rays in the World's colour, found by its slug", () => {
+  it("lights the page in the World's colour, found by its slug", () => {
     catalog = [{ id: "world-games", slug: "music" }];
     show();
     const backdrop = screen.getByTestId("challenge-lobby-backdrop");
-    expect(backdrop).toHaveAttribute("data-world-ray", "#DAF1FF");
-    expect(backdrop.style.getPropertyValue("--world-ray")).toBe("#DAF1FF");
+    expect(backdrop).toHaveAttribute("data-glow", "#14496B");
+    const page = backdrop.querySelector<HTMLElement>("[data-look-stage]")!;
+    expect(page.style.getPropertyValue("--look-glow")).toBe("#14496B");
   });
 
-  it("draws the World's light, centred behind the ticket", () => {
-    catalog = [{ id: "world-games", slug: "music" }];
-    show();
-    const rays = screen.getByTestId("challenge-lobby-rays");
-    expect(rays).toHaveAttribute("data-world-ray", "#DAF1FF");
-    expect(rays.style.backgroundImage).toContain("at 59% 62%");
-  });
-
-  it("draws a World with no colour of its own in the lavender", () => {
-    catalog = [{ id: "world-games", slug: "test" }];
+  it("lights a World with no colour of its own in the games' purple", () => {
+    catalog = [{ id: "world-games", slug: "no-such-world" }];
     show();
     expect(screen.getByTestId("challenge-lobby-backdrop")).toHaveAttribute(
-      "data-world-ray",
-      "#EFEAFC",
+      "data-glow",
+      "#4A2A9E",
     );
   });
 

@@ -2,6 +2,8 @@
 
 import { useContext, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import { getMediaUrl } from "@/lib/api/media-url";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
@@ -12,8 +14,10 @@ import { worldRayColor } from "../match/lobby-world-rays";
 import {
   ChallengeAbortSlotContext,
   ChallengeRayColorContext,
+  useStageGlow,
   useStageRayColor,
 } from "../match/components/stage/stage-context";
+import { KeyWordTitle } from "../match/components/key-word-title";
 import { ChallengeTvCount } from "../match/components/stage/challenge-count-screens";
 import {
   DrawnPhone,
@@ -101,12 +105,12 @@ export function RyoTopRow({
         {scope && (
           <span
             data-testid="ryo-scope"
-            className="max-w-[420px] truncate rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-lobby-card-1 px-5 font-play text-[19px] font-bold leading-10 text-white shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+            className="max-w-[420px] truncate rounded-full bg-[color-mix(in_srgb,var(--look-page)_72%,transparent)] px-5 font-play text-[19px] font-bold leading-10 text-white"
           >
             <BidiText>{scope}</BidiText>
           </span>
         )}
-        <span className="whitespace-nowrap font-play text-[19px] font-medium text-brand-slate">
+        <span className="whitespace-nowrap font-play text-[19px] font-medium text-[color:var(--look-on-soft)]">
           اقرأ خصمك
         </span>
       </div>
@@ -121,8 +125,10 @@ export function RyoTopRow({
             <i
               key={index}
               className={cn(
-                "h-[9px] w-11 rounded-[9px] border-2 border-[hsl(var(--brand-navy))]",
-                index <= itemNumber ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
+                "h-[9px] w-11 rounded-[9px]",
+                index <= itemNumber
+                  ? "bg-[var(--look-gold)]"
+                  : "bg-[var(--look-track)]",
               )}
             />
           ))}
@@ -178,6 +184,7 @@ export function RyoTvQuestion({
   /** The audio question's player and replay, exactly as before. */
   audio?: ReactNode;
 }) {
+  const glow = useStageGlow(rayColor);
   const prompt = authoredText(item.prompt);
   const options = item.options ?? [];
   const image =
@@ -220,10 +227,11 @@ export function RyoTvQuestion({
   })) as unknown as readonly [StageTeam, StageTeam];
 
   return (
-    <div
+    <LookStage
+      glow={glow}
       data-testid="ryo-tv-question"
       data-layout={side ? "media" : "text"}
-      className="flex min-h-[635px] flex-1 flex-col"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px]"
     >
       <RyoTopRow {...(scope ? { scope } : {})} itemNumber={Math.min(3, itemIndex + 1)} />
       {side ? (
@@ -235,15 +243,16 @@ export function RyoTvQuestion({
           )}
         >
           <div className="flex flex-col gap-[18px]">
-            <h1
-              data-testid="ryo-tv-prompt"
-              className={cn(
-                "m-0 font-question font-bold text-[hsl(var(--brand-navy))] [text-wrap:balance]",
-                longPrompt ? "text-[32px] leading-[46px]" : "text-[38px] leading-[56px]",
-              )}
-            >
-              <BidiText>{prompt}</BidiText>
-            </h1>
+            <div data-testid="ryo-tv-prompt">
+              <KeyWordTitle
+                text={prompt}
+                className={
+                  longPrompt
+                    ? "text-[34px] leading-[48px]"
+                    : "text-[46px] leading-[64px]"
+                }
+              />
+            </div>
             {options.length > 0 && (
               <OptionsList options={options} columns={2} size="md" />
             )}
@@ -254,12 +263,15 @@ export function RyoTvQuestion({
               src={getMediaUrl(image.url)}
               alt={authoredText(image.altText, "صورة السؤال")}
               data-testid="ryo-tv-image"
-              className="box-border block h-[236px] w-auto max-w-[520px] rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-white object-contain shadow-[5px_6px_0_hsl(var(--brand-navy))]"
+              className="box-border block h-[236px] w-auto max-w-[520px] rounded-[22px] bg-[var(--look-cream)] object-contain p-1.5"
             />
           ) : (
             <div
               data-testid="ryo-tv-audio"
-              className="flex w-[440px] max-w-[520px] flex-col items-stretch gap-3"
+              className={cn(
+                look.light,
+                "box-border flex w-[440px] max-w-[520px] flex-col items-stretch gap-3 rounded-[22px] bg-[var(--look-cream)] p-4 text-[color:var(--look-ink)]",
+              )}
             >
               {audio}
             </div>
@@ -274,15 +286,18 @@ export function RyoTvQuestion({
               styles.fadeUp,
             )}
           >
-            <h1
-              data-testid="ryo-tv-prompt"
-              className={cn(
-                "m-0 text-center font-question font-bold text-[hsl(var(--brand-navy))] [text-wrap:balance]",
-                longPrompt ? "text-[36px] leading-[50px]" : "text-[44px] leading-[60px]",
-              )}
-            >
-              <BidiText>{prompt}</BidiText>
-            </h1>
+            <div data-testid="ryo-tv-prompt" className="text-center">
+              <KeyWordTitle
+                text={prompt}
+                className={
+                  longPrompt
+                    ? "text-[40px] leading-[56px]"
+                    : prompt.length > 45
+                      ? "text-[50px] leading-[68px]"
+                      : "text-[58px] leading-[78px]"
+                }
+              />
+            </div>
           </div>
           {options.length > 0 && (
             <div className="mx-auto mb-6 box-border w-full max-w-[1240px] px-8">
@@ -313,7 +328,7 @@ export function RyoTvQuestion({
           )
         }
       />
-    </div>
+    </LookStage>
   );
 }
 
@@ -341,7 +356,8 @@ function OptionsList({
         <li
           key={option.id}
           className={cn(
-            "box-border flex min-w-0 items-center rounded-2xl border-[2.5px] border-lobby-line bg-brand-lavender py-1.5 font-question font-bold text-[hsl(var(--brand-navy))]",
+            look.light,
+            "box-border flex min-w-0 items-center rounded-[20px] bg-[var(--look-cream)] py-1.5 font-question font-bold text-[color:var(--look-ink)]",
             size === "lg"
               ? "min-h-[68px] gap-4 pe-3 ps-5"
               : "min-h-[62px] gap-3.5 pe-3 ps-[18px]",
@@ -354,7 +370,7 @@ function OptionsList({
         >
           <span
             className={cn(
-              "flex-none rounded-[11px] bg-lobby-card-2 text-center text-white",
+              "flex-none rounded-[11px] bg-[var(--look-glow)] text-center text-white",
               size === "lg"
                 ? "size-[42px] text-[24px] leading-10"
                 : "size-10 text-[23px] leading-[38px]",

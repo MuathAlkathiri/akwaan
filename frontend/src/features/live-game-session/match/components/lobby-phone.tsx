@@ -8,37 +8,33 @@ import { cn, getApiErrorMessage } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { InviteCodeContext } from "../../components/invite-friends";
 import { playersInRoom } from "../../participants";
-import { PlayerCharacterIcon } from "../../components/player-characters";
+import { LookCharacter, type LookPose } from "@/components/look/look-character";
 import { PhoneFrameBody, PhoneFrameHeader } from "./stage/phone-frame";
+import sideways from "./phone-sideways.module.css";
+import { TeamMascot } from "./stage/team-mascot";
 import { useMobileParticipantId } from "./mobile-gameplay-shell";
 import stageStyles from "./stage/stage.module.css";
 
-const RING: Record<TeamSlot, string> = {
-  "1": "border-team-1-base bg-[color-mix(in_srgb,hsl(var(--team-1-base))_15%,white)]",
-  "2": "border-team-2-base bg-[color-mix(in_srgb,hsl(var(--team-2-base))_16%,white)]",
-};
-
-/** A character in a ring of the team's colour, sized by the phone's height. */
-function Ringed({
+/**
+ * A player's character, whole, sized by the phone's height. A player without
+ * one stands as the team's own character.
+ */
+function Player({
   avatarKey,
   slot,
+  pose,
   className,
 }: {
   avatarKey: string | undefined;
   slot: TeamSlot;
+  pose: LookPose;
   className: string;
 }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "box-border block flex-none rounded-full border-solid [&_svg]:size-full",
-        RING[slot],
-        className,
-      )}
-    >
-      <PlayerCharacterIcon characterKey={avatarKey} size={120} />
-    </span>
+  const shape = cn("block w-auto flex-none", className);
+  return avatarKey ? (
+    <LookCharacter characterKey={avatarKey} pose={pose} className={shape} />
+  ) : (
+    <TeamMascot slot={slot} pose={pose} className={shape} />
   );
 }
 
@@ -111,18 +107,22 @@ export function JoinWait({ participantId }: { participantId?: string }) {
     <PhoneFrameBody tone="lavender" className="[container-type:size]">
       <section
         data-testid="join-wait"
-        className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.592cqh,28px)] pt-[min(2.053cqh,16px)] text-center"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.592cqh,28px)] pt-[min(2.053cqh,16px)] text-center",
+          sideways.room,
+        )}
       >
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
-          <Ringed
+          <Player
             avatarKey={me.avatarKey}
             slot={slot}
-            className="size-[min(24.361cqh,190px)] border-[9px] p-[min(1.669cqh,13px)]"
+            pose="cheer"
+            className="h-[min(29cqh,226px)]"
           />
-          <h1 className="m-0 mt-[min(2.053cqh,16px)] text-[36px] font-bold leading-[52px]">
+          <h1 className="m-0 mt-[min(2.053cqh,16px)] text-[40px] font-normal leading-[56px] [font-family:var(--look-title-font)] [overflow-wrap:anywhere]">
             حيّاك يا <bdi>{me.displayName}</bdi>!
           </h1>
-          <p className="m-0 mb-[min(4.361cqh,34px)] mt-0.5 text-[20px] leading-[31px] text-[#4A5468]">
+          <p className="m-0 mb-[min(4.361cqh,34px)] mt-0.5 text-[20px] leading-[31px] text-[color:var(--look-on-soft)]">
             ننتظر الباقين، والمباراة تبدأ من الشاشة
           </p>
           {mates.length > 0 && (
@@ -142,10 +142,11 @@ export function JoinWait({ participantId }: { participantId?: string }) {
                       stageStyles.inn,
                     )}
                   >
-                    <Ringed
+                    <Player
                       avatarKey={mate.avatarKey}
                       slot={slot}
-                      className="size-[min(8.464cqh,66px)] border-[3px] p-[5px]"
+                      pose="stand"
+                      className="h-[min(10.5cqh,82px)]"
                     />
                     <span className="w-full truncate">{mate.displayName}</span>
                   </li>
@@ -159,7 +160,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
             type="button"
             data-testid="invite-friends"
             onClick={() => void invite()}
-            className="box-border h-[clamp(48px,9.746cqh,76px)] w-full flex-none rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[26px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]"
+            className="box-border h-[clamp(48px,9.746cqh,76px)] w-full flex-none rounded-full bg-[var(--look-gold)] text-[28px] font-normal text-[color:var(--look-ink)] transition-transform [font-family:var(--look-title-font)] active:scale-[0.98]"
           >
             نادِ أصحابك
           </button>
@@ -170,7 +171,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
             data-testid="join-wait-switch"
             disabled={switching}
             onClick={() => void switchTeam()}
-            className="mt-[min(1.797cqh,14px)] h-12 flex-none bg-transparent text-[19px] font-bold text-[#57429F] underline underline-offset-[5px] disabled:opacity-60"
+            className="mt-[min(1.797cqh,14px)] h-12 flex-none bg-transparent text-[19px] font-bold text-[color:var(--look-purple)] underline underline-offset-[5px] disabled:opacity-60"
           >
             بدّل فريقك
           </button>
@@ -193,7 +194,7 @@ export function PhoneOffline({ header }: { header?: ReactNode }) {
       aria-live="polite"
       data-testid="match-disconnect-strip"
       dir="rtl"
-      className="fixed inset-0 z-50 flex flex-col bg-white pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]"
+      className="fixed inset-0 z-50 flex flex-col bg-[var(--look-cream)] pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]"
     >
       {header ??
         (seat && (
@@ -207,23 +208,24 @@ export function PhoneOffline({ header }: { header?: ReactNode }) {
         <div className="box-border flex flex-1 flex-col items-center justify-center gap-[min(1.54cqh,12px)] px-[18px] pb-[min(4.361cqh,34px)] pt-[min(2.053cqh,16px)] text-center">
           {seat && (
             <span className="opacity-45">
-              <Ringed
+              <Player
                 avatarKey={seat.me.avatarKey}
                 slot={seat.slot}
-                className="size-[min(20.515cqh,160px)] border-[7px] p-[min(1.412cqh,11px)]"
+                pose="sad"
+                className="h-[min(25cqh,195px)]"
               />
             </span>
           )}
-          <h1 className="m-0 mt-[min(1.284cqh,10px)] text-[34px] font-bold leading-[50px]">
+          <h1 className="m-0 mt-[min(1.284cqh,10px)] text-[38px] font-normal leading-[54px] [font-family:var(--look-title-font)]">
             راح النت عنك
           </h1>
-          <p className="m-0 text-balance text-[20px] leading-8 text-[#4A5468]">
+          <p className="m-0 text-balance text-[20px] leading-8 text-[color:var(--look-on-soft)]">
             نحاول نرجّعك، ومكانك محفوظ
           </p>
           <span
             style={{ "--lit-ring": "rgba(124,98,213,.25)" } as React.CSSProperties}
             className={cn(
-              "mt-[min(2.31cqh,18px)] rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-[26px] pb-[7px] pt-1 text-[20px] font-bold leading-9",
+              "mt-[min(2.31cqh,18px)] rounded-full bg-white px-[26px] pb-[7px] pt-1 text-[20px] font-bold leading-9",
               stageStyles.lit,
             )}
           >

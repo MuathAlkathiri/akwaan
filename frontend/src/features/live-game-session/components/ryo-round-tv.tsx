@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import { WorldRays } from "@/components/akwaan/world-rays";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { authoredText } from "../authored-text";
@@ -11,7 +12,12 @@ import {
   useHasDeciderSlot,
   type Decider,
 } from "../match/components/stage/decider-highlight";
+import {
+  splitKeyWord,
+  UnderlinedWord,
+} from "../match/components/key-word-title";
 import { NextArrow } from "../match/components/stage/drawn-phone";
+import { useStageGlow } from "../match/components/stage/stage-context";
 import { PlayerLine } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import styles from "../match/components/stage/stage.module.css";
@@ -30,14 +36,17 @@ export interface RyoTvPlayer {
 
 /** A player's name in their team's colour. Long ones wrap, never cut. */
 function NamePill({ player }: { player: RyoTvPlayer }) {
+  const long = player.name.length > 14;
   return (
     <strong
+      data-testid="ryo-name-pill"
+      data-long={long ? "true" : "false"}
       className={cn(
-        "inline-block max-w-full rounded-[27px] border-[3px] border-[hsl(var(--brand-navy))] px-6 font-play font-bold text-white [overflow-wrap:anywhere]",
-        player.name.length > 14
-          ? "text-[21px] leading-[32px]"
-          : "text-[29px] leading-[46px]",
-        player.slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
+        "inline-block max-w-full rounded-[27px] px-6 text-center font-normal [font-family:var(--look-title-font)] [overflow-wrap:anywhere]",
+        long ? "text-[23px] leading-[34px]" : "text-[32px] leading-[50px]",
+        player.slot === "1"
+          ? "bg-team-1-fill text-team-1-fill-foreground"
+          : "bg-team-2-fill text-team-2-fill-foreground",
       )}
     >
       <bdi>{player.name}</bdi>
@@ -48,13 +57,14 @@ function NamePill({ player }: { player: RyoTvPlayer }) {
 function SmallPrompt({ item }: { item?: RyoItem }) {
   if (!item) return null;
   return (
-    <p className="m-0 line-clamp-2 text-center font-question text-[22px] font-medium leading-[32px] text-brand-slate">
+    <p className="m-0 line-clamp-2 text-center font-question text-[22px] font-medium leading-[32px] text-[color:var(--look-on-soft)]">
       <BidiText>{authoredText(item.prompt)}</BidiText>
     </p>
   );
 }
 
-function RayPage({
+/** The charcoal page of a round's moment, lit by the World's colour. */
+function RoundPage({
   rayColor,
   testId,
   children,
@@ -64,13 +74,13 @@ function RayPage({
   children: ReactNode;
 }) {
   return (
-    <div
+    <LookStage
+      glow={useStageGlow(rayColor)}
       data-testid={testId}
-      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
-      <WorldRays color={rayColor} centerY="50%" className="-z-10" />
       {children}
-    </div>
+    </LookStage>
   );
 }
 
@@ -129,7 +139,7 @@ export function RyoTvConfrontation({
     ryoTitleSize(ryoCall(read), 480, 88),
   );
   return (
-    <RayPage rayColor={rayColor} testId="ryo-tv-confront">
+    <RoundPage rayColor={rayColor} testId="ryo-tv-confront">
       <RyoTopRow
         {...(scope ? { scope } : {})}
         itemNumber={Math.min(3, itemIndex + 1)}
@@ -148,11 +158,12 @@ export function RyoTvConfrontation({
             data-testid="ryo-tv-call"
             style={{ fontSize: size }}
             className={cn(
-              "akwaan-logo-title m-0 max-w-full leading-[1.3] [overflow-wrap:anywhere]",
+              look.call,
+              "m-0 max-w-full leading-[1.35] [overflow-wrap:anywhere]",
               styles.ryoPop,
             )}
           >
-            {ryoCall(read)} <br />
+            <UnderlinedWord>{ryoCall(read)}</UnderlinedWord> <br />
             يا <bdi>{answerer.name}</bdi>!
           </h1>
           <RingTimer
@@ -168,7 +179,7 @@ export function RyoTvConfrontation({
         </div>
         <Leaning player={answerer} status="ما راح أقول!" side="left" />
       </div>
-    </RayPage>
+    </RoundPage>
   );
 }
 
@@ -213,13 +224,14 @@ function HeaderPlayer({
 
 function RevealCard({
   title,
-  shadow,
+  edge,
   shown,
   testId,
   children,
 }: {
   title: ReactNode;
-  shadow: string;
+  /** The card's edge: its player's team, or gold for the secret. */
+  edge: string;
   shown: boolean;
   testId: string;
   children: ReactNode;
@@ -228,8 +240,11 @@ function RevealCard({
     <section
       data-testid={testId}
       data-shown={shown ? "true" : "false"}
-      style={{ boxShadow: `6px 7px 0 ${shadow}` }}
-      className="box-border flex h-[226px] min-w-0 flex-1 basis-0 flex-col items-center rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 pb-4 pt-3 text-center"
+      style={{ borderColor: edge }}
+      className={cn(
+        look.light,
+        "box-border flex h-[226px] min-w-0 flex-1 basis-0 flex-col items-center rounded-[26px] border-[5px] border-solid bg-[var(--look-cream)] px-4 pb-4 pt-3 text-center text-[color:var(--look-ink)]",
+      )}
     >
       <h2 className="m-0 line-clamp-2 text-[22px] font-bold leading-[32px] [overflow-wrap:anywhere]">
         {title}
@@ -238,7 +253,7 @@ function RevealCard({
         {shown ? (
           children
         ) : (
-          <span className="block w-[190px] rounded-[22px] border-4 border-dashed border-[hsl(var(--brand-navy))] bg-brand-lavender text-[60px] font-bold leading-[108px]">
+          <span className="block w-[190px] rounded-[22px] bg-[var(--look-lavender-soft)] text-[60px] leading-[108px] text-[color:var(--look-purple)] [font-family:var(--look-title-font)]">
             ؟
           </span>
         )}
@@ -248,7 +263,7 @@ function RevealCard({
 }
 
 const STAMP =
-  "inline-block whitespace-nowrap rounded-[20px] border-4 border-[hsl(var(--brand-navy))] px-6 font-play text-[40px] font-bold leading-[80px]";
+  "inline-block whitespace-nowrap rounded-[20px] px-7 text-[46px] font-normal leading-[84px] [font-family:var(--look-title-font)]";
 const slotColor = (slot: TeamSlot) => `hsl(var(--team-${slot}-base))`;
 
 /** The reveal: the reader's word, the answer, the secret, then the last line. */
@@ -294,12 +309,13 @@ export function RyoTvReveal({
   advancing?: boolean;
 }) {
   const said = useHasDeciderSlot();
+  const [endingRest, endingWord] = splitKeyWord(ending);
   const answer = selectedAnswer ?? "ما فيه جواب";
   const next = lastItem ? "شوفوا النتيجة" : `السؤال ${itemIndex + 2}`;
   const nextClass =
-    "box-border flex h-[60px] flex-none items-center gap-3 whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 text-[24px] font-bold";
+    "box-border flex h-[60px] flex-none items-center gap-3 whitespace-nowrap rounded-full bg-[var(--look-gold)] px-7 text-[28px] font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)]";
   return (
-    <RayPage rayColor={rayColor} testId="ryo-tv-reveal">
+    <RoundPage rayColor={rayColor} testId="ryo-tv-reveal">
       <RyoTopRow
         {...(scope ? { scope } : {})}
         itemNumber={Math.min(3, itemIndex + 1)}
@@ -330,13 +346,13 @@ export function RyoTvReveal({
               كلمة <bdi>{reader.name}</bdi>
             </>
           }
-          shadow={slotColor(reader.slot)}
+          edge={slotColor(reader.slot)}
           shown={shown.call}
         >
           <span
             className={cn(
               STAMP,
-              "-rotate-[5deg] bg-brand-lavender",
+              "-rotate-[5deg] bg-white",
               styles.ryoStamp,
             )}
           >
@@ -350,20 +366,20 @@ export function RyoTvReveal({
               جواب <bdi>{answerer.name}</bdi>
             </>
           }
-          shadow={slotColor(answerer.slot)}
+          edge={slotColor(answerer.slot)}
           shown={shown.answer}
         >
           <span
             data-testid="ryo-tv-answer"
             data-correct={correct}
             className={cn(
-              "box-border flex min-h-[88px] min-w-[190px] max-w-full items-center justify-center rounded-[22px] border-4 border-[hsl(var(--brand-navy))] px-4 py-1 font-question font-bold [overflow-wrap:anywhere]",
+              "box-border flex min-h-[88px] min-w-[190px] max-w-full items-center justify-center rounded-[22px] px-5 py-1 font-question font-bold text-white [overflow-wrap:anywhere]",
               answer.length > 24
                 ? "text-[21px] leading-[28px]"
                 : answer.length > 11
                   ? "text-[28px] leading-[36px]"
                   : "pb-3 pt-0 text-[42px] leading-[60px]",
-              correct ? "bg-brand-mint" : "bg-brand-coral",
+              correct ? "bg-[var(--look-right)]" : "bg-[var(--look-wrong)]",
               styles.ryoFlip,
             )}
           >
@@ -386,13 +402,13 @@ export function RyoTvReveal({
         <RevealCard
           testId="ryo-tv-card-secret"
           title="والسر؟"
-          shadow="hsl(var(--brand-gold))"
+          edge="var(--look-gold)"
           shown={shown.secret}
         >
           <span
             className={cn(
               STAMP,
-              "rotate-[4deg] bg-[hsl(var(--brand-gold))]",
+              "rotate-[4deg] bg-[var(--look-gold)]",
               styles.ryoStamp,
             )}
           >
@@ -406,11 +422,13 @@ export function RyoTvReveal({
             data-testid="ryo-tv-ending"
             style={{ fontSize: ryoTitleSize(ending, 1180, 92) }}
             className={cn(
-              "akwaan-logo-title m-0 max-w-full text-center leading-[1.35] [overflow-wrap:anywhere]",
+              look.call,
+              "m-0 max-w-full text-center leading-[1.35] [overflow-wrap:anywhere]",
               styles.ryoEnding,
             )}
           >
-            {ending}
+            {endingRest}
+            <UnderlinedWord>{endingWord}</UnderlinedWord>
           </h1>
         )}
       </div>
@@ -453,6 +471,6 @@ export function RyoTvReveal({
           </>
         )}
       </footer>
-    </RayPage>
+    </RoundPage>
   );
 }
