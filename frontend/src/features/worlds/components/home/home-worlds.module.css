@@ -12,12 +12,7 @@
 .glow i {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse closest-side at 50% 44%,
-    color-mix(in srgb, var(--glow) 80%, transparent),
-    color-mix(in srgb, var(--glow) 34%, transparent) 55%,
-    transparent
-  );
+  background: var(--look-light);
   opacity: 0;
   transition: opacity 0.45s;
 }

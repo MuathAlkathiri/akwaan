@@ -4,6 +4,19 @@
  * and a call). Colours come from `--look-*` in globals.css.
  */
 
+/* The one light of every page, in `--look-glow`: even and calm, and gone before
+   the edges, so they stay plain charcoal. On a page longer than a screen it
+   stays behind the top instead of stretching into a column. */
+.stage,
+.glow {
+  --look-light: radial-gradient(
+    ellipse closest-side at 50% min(44%, 460px),
+    color-mix(in srgb, var(--look-glow) 80%, transparent),
+    color-mix(in srgb, var(--look-glow) 34%, transparent) 55%,
+    transparent
+  );
+}
+
 .stage {
   --look-glow: #4a2a9e;
   /* Text laid straight on the page turns light for everything inside. */
@@ -12,17 +25,27 @@
   color: var(--look-on);
   /* On its own line: a browser without color-mix() loses the glow, never the
      dark ground under light text. */
-  background-color: var(--look-page);
+  background-color: var(--look-ground);
   background-image:
-    radial-gradient(
-      75% 75% at 50% 48%,
-      color-mix(in srgb, var(--look-glow) 82%, transparent),
-      transparent 100%
-    ),
-    radial-gradient(rgb(255 255 255 / 0.055) 1.5px, transparent 1.7px);
+    var(--look-light),
+    radial-gradient(rgb(255 255 255 / 0.055) 1.5px, transparent 1.7px),
+    var(--look-join, none);
   background-size:
     auto,
-    22px 22px;
+    22px 22px,
+    auto,
+    auto;
+}
+
+/* A page of the site starts in its header's grey, and ends in the grey its
+   footer starts with, so no line shows where they meet. */
+.underHeader {
+  --look-join: linear-gradient(var(--look-page), transparent min(240px, 60%));
+}
+.betweenBars {
+  --look-join:
+    linear-gradient(var(--look-page), transparent 240px),
+    linear-gradient(to top, var(--look-edge), transparent 240px);
 }
 
 /* A cream or lavender surface: text laid on it is ink again, whatever page the
@@ -85,5 +108,5 @@
 .phoneShell:has([data-look-stage]) {
   --look-on: #ffffff;
   --look-on-soft: var(--look-lavender-soft);
-  background: var(--look-page);
+  background: var(--look-ground);
 }

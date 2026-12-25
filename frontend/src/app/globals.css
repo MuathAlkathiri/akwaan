@@ -199,6 +199,8 @@
     --look-surface-2: #2b2b31;
     --look-surface-3: #323239;
     --look-edge: #393941;
+    /* What a lit page stands on: the grey of the home page's «اختر 3 عوالم». */
+    --look-ground: var(--look-surface-2);
     --look-ink: #1b173b;
     --look-gold: #efcf8e;
     --look-gold-deep: #d9a441;

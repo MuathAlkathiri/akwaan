@@ -62,7 +62,7 @@ export function MatchConnectionBanner({ phone = false }: { phone?: boolean }) {
         role="status"
         aria-live="polite"
         data-testid="match-disconnect-strip"
-        className="fixed inset-x-3 top-3 z-50 mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 rounded-[18px] border border-[color:var(--look-edge)] bg-[var(--look-surface-2)] px-5 py-3 text-center text-white"
+        className="fixed inset-x-3 top-3 z-50 mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 rounded-[18px] border border-[color:var(--look-edge)] bg-[var(--look-surface-3)] px-5 py-3 text-center text-white"
       >
         <span className="text-body font-extrabold">
           {phone
@@ -95,7 +95,7 @@ export function MatchConnectionBanner({ phone = false }: { phone?: boolean }) {
       {...(error?.code ? { "data-error-code": error.code } : {})}
       // A strip, not a screen: the last screen stays where it was, and what is
       // safe is said before what to do.
-      className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-[var(--look-surface-2)] px-5 py-3 text-body font-bold text-white"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-[var(--look-surface-3)] px-5 py-3 text-body font-bold text-white"
     >
       <span className="flex items-center gap-2">
         <AlertTriangle className="size-5 text-warning" aria-hidden />

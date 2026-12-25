@@ -7,6 +7,8 @@
   --vw: calc(100vw / var(--host-zoom, 1));
   --vh: calc(100svh / var(--host-zoom, 1));
   --dots: radial-gradient(rgb(255 255 255 / 0.055) 1.5px, transparent 1.7px);
+  /* The page starts darker than the lit ground, and lightens on the way down. */
+  --look-ground: var(--look-page);
   overflow-x: clip;
 }
 .heading {

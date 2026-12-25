@@ -13,6 +13,7 @@ import { cssZoomOf } from "@/components/layout/host-scale";
 import { LookButton } from "@/components/look/look-button";
 import { LookCharacter } from "@/components/look/look-character";
 import { LookTitle } from "@/components/look/look-title";
+import look from "@/components/look/look.module.css";
 import {
   OCCURRENCE_COUNT,
   type MatchSetupDraft,
@@ -548,8 +549,9 @@ function Glow({ colour }: { colour: string }) {
       {lights.map((light, index) => (
         <i
           key={index}
+          className={look.glow}
           data-on={index === on || undefined}
-          style={{ "--glow": light } as React.CSSProperties}
+          style={{ "--look-glow": light } as React.CSSProperties}
         />
       ))}
     </span>
