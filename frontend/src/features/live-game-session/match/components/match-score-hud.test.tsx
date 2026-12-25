@@ -26,4 +26,23 @@ describe("MatchScoreHud team names", () => {
       expect(label).toHaveAttribute("title", name);
     }
   });
+
+  it("keeps an empty place for a score that may not be shown yet", () => {
+    render(
+      <MatchScoreHud
+        teams={[
+          { id: "t1", name: "أسود الشمال", score: null },
+          { id: "t2", name: "صقور الرياض", score: 0 },
+        ]}
+        canScore={false}
+        canArmDouble={false}
+        onScore={() => undefined}
+        onArmDouble={() => undefined}
+      />,
+    );
+    expect(screen.getByTestId("hud-team-1")).toHaveTextContent(/^أسود الشمال$/);
+    expect(screen.getByTestId("hud-team-1").querySelector("strong")).toBeEmptyDOMElement();
+    // Nought is a score.
+    expect(screen.getByTestId("hud-team-2")).toHaveTextContent("0");
+  });
 });
