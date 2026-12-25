@@ -58,6 +58,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 24 | `shadow-break` | وين الظل الغلط؟ | Composed picture | `closest` |
 | 25 | `how-tilted` | كم مايل؟ | Composed picture | `closest` |
 | 26 | `what-is-missing` | وش الناقص؟ | Composed picture | `match` |
+| 27 | `who-did-it` | مين الحرامي؟ | Composed picture | `multiple_choice` |
 
 ---
 

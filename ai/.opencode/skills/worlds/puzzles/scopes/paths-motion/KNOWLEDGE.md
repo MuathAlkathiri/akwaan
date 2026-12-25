@@ -382,6 +382,7 @@ All puzzles in this Scope must be self-contained in the visible diagram. The pla
 | 22 | `robot-stop` | وين يوقف الروبوت؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 23 | `ball-drop-floor` | وين تطيح الكورة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 24 | `hidden-line-exit` | وين بيطلع الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 25 | `cup-game` | لعبة الكاسات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1393,6 +1394,36 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "key": "wide-wall",
           "name": "جدار عريض",
           "brief": "A wider wall hides more of the line."
+        }
+      ],
+      "capacity": 90
+    },
+    {
+      "familyKey": "cup-game",
+      "name": "لعبة الكاسات",
+      "description": "أربع كاسات وكورة تحت وحدة، وأسهم مرقّمة تبدّل أماكنها. وين صارت الكورة؟",
+      "playerSolve": "امش مع الكورة سهم سهم.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "three-swaps",
+          "name": "ثلاث تبديلات",
+          "brief": "Three numbered swaps."
+        },
+        {
+          "key": "four-swaps",
+          "name": "أربع تبديلات",
+          "brief": "Four numbered swaps."
         }
       ],
       "capacity": 90

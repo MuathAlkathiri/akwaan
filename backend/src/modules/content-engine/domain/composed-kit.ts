@@ -42,6 +42,8 @@ export interface ComposedPuzzleDrawing {
    * Such a puzzle has no options and no correct option.
    */
   acceptedAnswers?: string[];
+  /** The words a typed proverb must hold, for «وش المثل؟» alone. */
+  keyWords?: string[];
   /** Why each wrong option is wrong, for the reviewer. */
   distractorRationale: Array<{ optionId: string; why: string }>;
   altText: string;

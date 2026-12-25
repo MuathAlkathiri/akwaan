@@ -66,6 +66,7 @@ For the Puzzles Signature mechanic (**Moving XO**), every family answers on a **
 | 22 | `lines-meet` | وين يتقاطعون؟ | Composed picture | `closest` |
 | 23 | `ink-colour` | لا تقرا الكلمة | Composed picture | `match` |
 | 24 | `who-is-hiding` | مين المتخبّي؟ | Composed picture | `match` |
+| 25 | `what-joins-them` | وش يجمعهم؟ | Composed picture | `multiple_choice` |
 
 ## Safety
 

@@ -2,6 +2,7 @@ import { createHash } from 'crypto';
 import { BombFamily, isComposedBombFamily } from './composed-bomb';
 import { ClosestFamily, isComposedClosestFamily } from './composed-closest';
 import { isFunBombFamily } from './composed-bomb-fun';
+import { isFunXoFamily } from './composed-xo-fun';
 import { isFunClosestFamily } from './composed-closest-fun';
 import {
   ComposedPuzzleFamily,
@@ -128,7 +129,9 @@ export const isComposedFamily = (
 
 /** A family whose templates each walk a list, once a batch (`nextOf`). */
 export const isWalkedFamily = (familyKey: string | null | undefined): boolean =>
-  isFunClosestFamily(familyKey) || isFunBombFamily(familyKey);
+  isFunClosestFamily(familyKey) ||
+  isFunBombFamily(familyKey) ||
+  isFunXoFamily(familyKey);
 
 export const COMPOSED_VISUAL_WIDTH = 1200;
 export const COMPOSED_VISUAL_HEIGHT = 675;

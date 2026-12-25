@@ -151,6 +151,59 @@ describe('Moving XO plugin — answering', () => {
     expect(next.phase).toBe('placement');
   });
 
+  describe('a proverb, judged by its key words', () => {
+    const PROVERB = {
+      ...QUESTION,
+      acceptedAnswers: ['القرد في عين أمه غزال'],
+      keyWords: ['قرد', 'غزال'],
+    };
+    const answered = (answer: string, question: object = PROVERB) =>
+      state(run(MOVING_XO_COMMANDS.answer, { answer }, runtime({ question })));
+
+    it('is right with the words in any order, and with one typo', () => {
+      for (const answer of [
+        'القرد في عين أمه غزال',
+        'غزال القرد بعين امه',
+        'القرد في عين امه غزل',
+      ])
+        expect(answered(answer).phase).toBe('placement');
+    });
+
+    it('is wrong with one of them, or with another proverb', () => {
+      for (const answer of ['القرد', 'غزال', 'إذا غاب القط العب يا فار'])
+        expect(answered(answer).activeTeamId).toBe(O);
+    });
+
+    it('shows the proverb as written, and never the key words', () => {
+      const next = answered('غزال القرد بعين امه');
+      expect(
+        JSON.parse(String((next as any).lastAnswerRevealJson)).correctAnswer,
+      ).toBe('القرد في عين أمه غزال');
+      for (const teamId of [X, O, undefined]) {
+        const seen = JSON.stringify([
+          PLUGIN.projectRuntimeState(runtime({ question: PROVERB })),
+          PLUGIN.projectRuntimeStateForActor?.(runtime({ question: PROVERB }), {
+            teamId,
+          } as never),
+          PLUGIN.projectRuntimeState(next as never),
+        ]);
+        expect(seen).not.toContain('keyWords');
+        expect(
+          JSON.stringify(
+            PLUGIN.projectRuntimeState(runtime({ question: PROVERB })),
+          ),
+        ).not.toContain('غزال');
+      }
+    });
+
+    it('leaves an item without key words judged whole, as before', () => {
+      const plain = { ...PROVERB, keyWords: undefined };
+      expect(answered('القرد في عين أمه غزال', plain).phase).toBe('placement');
+      expect(answered('غزال القرد بعين امه', plain).activeTeamId).toBe(O);
+      expect(answered('القرد في عين امه غزل', plain).activeTeamId).toBe(O);
+    });
+  });
+
   it('a wrong answer earns nothing and passes the turn', () => {
     const result = run(MOVING_XO_COMMANDS.answer, { answer: 'خطأ' }, runtime());
     const next = state(result);

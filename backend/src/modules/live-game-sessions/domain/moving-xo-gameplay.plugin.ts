@@ -1,4 +1,5 @@
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { holdsKeyWords } from '../../../common/utils/key-word-matching.util';
 import {
   GameplayCommandPayload,
   GameplayCommandResult,
@@ -113,6 +114,11 @@ export interface MovingXoQuestion {
   options?: ReadonlyArray<Record<string, unknown>>;
   /** `match` items. Never projected. */
   acceptedAnswers?: string[];
+  /**
+   * «وش المثل؟» only: the words that make a typed proverb right. Never
+   * projected. Without them a typed answer is compared whole, as ever.
+   */
+  keyWords?: string[];
   /** `multiple_choice` items. Never projected. */
   correctOptionId?: string;
 }
@@ -433,7 +439,8 @@ function assertRunning(runtime: MovingXoRuntime): void {
  * Whether this submission is correct, in the item's own answer contract.
  *
  * Two modes, each resolved the way the rest of the codebase already resolves it:
- * `match` through the single canonical Arabic normalizer, `multiple_choice` by
+ * `match` through the single canonical Arabic normalizer (an item that carries
+ * key words, a proverb, is right with those words in it),  `multiple_choice` by
  * option id exactly as اقرأ خصمك does. No second validator and no
  * mechanic-local normalizer — that is how two mechanics start disagreeing about
  * whether the same answer was right.
@@ -455,10 +462,13 @@ function isCorrect(
     );
   }
   if (question.answerMode === 'match') {
-    const normalized = normalizeAnswer(String(payload.answer ?? ''));
-    return (question.acceptedAnswers ?? [])
-      .map(normalizeAnswer)
-      .includes(normalized);
+    const typed = String(payload.answer ?? '');
+    const accepted = question.acceptedAnswers ?? [];
+    return (
+      accepted.map(normalizeAnswer).includes(normalizeAnswer(typed)) ||
+      (question.keyWords !== undefined &&
+        holdsKeyWords(typed, question.keyWords, accepted))
+    );
   }
   return fail(
     'MOVING_XO_UNSUPPORTED_ANSWER_MODE',

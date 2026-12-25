@@ -152,6 +152,8 @@ export function nextOf<T>(
   seed: string,
   place?: DrawPlace,
   entityOf?: (item: T) => string,
+  /** Entries of one group (one answer) are spread as far apart as they go. */
+  groupOf?: (item: T) => string,
 ): T {
   if (!items.length) throw new Error('nothing to draw from');
   const order = shuffled(items, seededRandom(`${place?.seed ?? seed}:${name}`));
@@ -159,10 +161,26 @@ export function nextOf<T>(
   const used = new Set(place.usedEntityIds);
   const stale = (item: T) => Boolean(entityOf && used.has(entityOf(item)));
   const line = [
-    ...order.filter((item) => !stale(item)),
-    ...order.filter(stale),
+    ...inRounds(
+      order.filter((item) => !stale(item)),
+      groupOf,
+    ),
+    ...inRounds(order.filter(stale), groupOf),
   ];
   return line[place.ordinal % line.length];
+}
+
+/** Every group's first entry, then every group's second, and so on. */
+function inRounds<T>(items: readonly T[], groupOf?: (item: T) => string): T[] {
+  if (!groupOf) return [...items];
+  const seen = new Map<string, number>();
+  const rounds: T[][] = [];
+  for (const item of items) {
+    const round = seen.get(groupOf(item)) ?? 0;
+    seen.set(groupOf(item), round + 1);
+    (rounds[round] ??= []).push(item);
+  }
+  return rounds.flat();
 }
 
 /**

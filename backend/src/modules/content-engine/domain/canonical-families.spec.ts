@@ -390,7 +390,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(resolved.canonicalFamilies.version).toBe(1);
       expect(resolved.canonicalFamilies.scopeKey).toBe('wordplay-letters');
       expect(resolved.canonicalFamilies.worldKey).toBe('puzzles');
-      expect(resolved.canonicalFamilies.families).toHaveLength(34);
+      expect(resolved.canonicalFamilies.families).toHaveLength(36);
 
       const keys = resolved.canonicalFamilies.families.map((f) => f.familyKey);
       expect(keys).toEqual([
@@ -411,8 +411,10 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         'letter-subtraction-math',
         'odd-letter-spot',
         'odd-word-place',
+        'one-word-fits',
         'palindrome-symmetry',
         'picture-initials',
+        'picture-proverb',
         'plural-form',
         'proverb-completion',
         'remove-letter',
@@ -528,6 +530,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'spatial-cube-count',
         ]);
         expect(drawable('paths-motion', 'moving-xo')).toEqual([
+          'cup-game',
           'domino-cascade-chain',
           'electrical-switch-circuit',
           'gear-train-direction',
@@ -544,6 +547,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'visual-asymmetry-detection',
           'visual-closure-fragment',
           'visual-match-scan',
+          'what-joins-them',
         ]);
         // The other challenges draw families of their own (2026-11-27).
         const others: Record<string, Record<string, string[]>> = {
@@ -589,7 +593,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           },
         };
         others['spot-the-error'] = {
-          'moving-xo': ['broken-grid-pattern', 'broken-rule-step'],
+          'moving-xo': ['broken-grid-pattern', 'broken-rule-step', 'who-did-it'],
           'read-your-opponent': ['false-scale', 'lying-guard'],
           bomb: ['bomb-odd-one-out', 'what-is-missing'],
           closest: [
@@ -635,10 +639,12 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         }
       });
 
-      it('wordplay-letters: إكس أو المتحرك draws one written family and two drawn, the slider two', () => {
+      it('wordplay-letters: إكس أو المتحرك draws one written family and four drawn, the slider its own', () => {
         const expected = [
           'anagram-rearrange',
+          'one-word-fits',
           'picture-initials',
+          'picture-proverb',
           'wordle-single-guess',
         ];
         expect(drawable('wordplay-letters', 'moving-xo')).toEqual(expected);
@@ -761,8 +767,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(report.valid).toBe(true);
       expect(report.driftCount).toBe(0);
       expect(report.tablesFound).toBe(2);
-      expect(report.authoritativeFamilyCount).toBe(34);
-      expect(report.catalogFamilyCount).toBe(34);
+      expect(report.authoritativeFamilyCount).toBe(36);
+      expect(report.catalogFamilyCount).toBe(36);
       expect(report.verifiedFields).toEqual([
         'familyKey',
         'membership',
@@ -779,8 +785,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         'KNOWLEDGE.md',
       );
 
-      expect(scopeExtracted).toHaveLength(34);
-      expect(knowledgeExtracted).toHaveLength(34);
+      expect(scopeExtracted).toHaveLength(36);
+      expect(knowledgeExtracted).toHaveLength(36);
       expect(scopeExtracted[0].familyKey).toBe('plural-form');
       expect(knowledgeExtracted[0].mechanicFit).toEqual({
         'moving-xo': 'DO_NOT_FORCE',

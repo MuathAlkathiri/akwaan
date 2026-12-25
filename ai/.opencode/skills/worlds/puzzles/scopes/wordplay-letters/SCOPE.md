@@ -64,6 +64,8 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 32 | `letter-hunt-board` | كم مرة ظهر الحرف؟ | Composed picture | `closest` |
 | 33 | `sentence-dotted-ratio` | نسبة الحروف المنقوطة | Composed picture | `closest` |
 | 34 | `word-backwards` | الكلمة المقلوبة | Composed picture | `match` |
+| 35 | `one-word-fits` | كلمة تركب على الثلاث | Composed picture | `multiple_choice` |
+| 36 | `picture-proverb` | المثل بالرسمات | Composed picture | `match` |
 
 > Rows 16–18 were approved by the owner on 2026-11-24. Which families the engine generates today — and which are paused — is recorded in KNOWLEDGE.md §10b–11. A row whose only answer mode is `closest` is answered on the مين أقرب slider and is not a Moving XO family.
 

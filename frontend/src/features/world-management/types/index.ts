@@ -226,6 +226,8 @@ export interface ContentAnswerPayload {
   correctValue?: number;
   acceptedTolerance?: number;
   acceptedAnswers?: string[];
+  /** «وش المثل؟» only: the words a typed proverb must hold. */
+  keyWords?: string[];
   consensusRule?: VoteConsensusRule;
   splitPayload?: { fragments: Array<{ seat: number; clue: LocalizedText }> };
 }

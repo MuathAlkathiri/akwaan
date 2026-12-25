@@ -925,6 +925,7 @@ Islamic geometric patterns, Persian tilework, butterfly wings, snowflake crystal
 | 22 | `lines-meet` | وين يتقاطعون؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 23 | `ink-colour` | لا تقرا الكلمة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 | 24 | `who-is-hiding` | مين المتخبّي؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 25 | `what-joins-them` | وش يجمعهم؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1892,6 +1893,41 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         }
       ],
       "capacity": 90
+    },
+    {
+      "familyKey": "what-joins-them",
+      "name": "وش يجمعهم؟",
+      "description": "ثلاث رسمات على بطاقات. اللاعب يختار الشي الوحيد اللي يجمعها.",
+      "playerSolve": "اسأل وش يصير فيها، وش فيها، وش هي.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "what-they-do",
+          "name": "وش تسوي",
+          "brief": "Three things that do the same thing: melt, fly, sting."
+        },
+        {
+          "key": "what-they-have",
+          "name": "وش فيها",
+          "brief": "Three things that have the same part: keys, wheels, teeth."
+        },
+        {
+          "key": "what-they-are",
+          "name": "وش هي",
+          "brief": "Three things that are alike: red, played, worn on the head."
+        }
+      ],
+      "capacity": 41
     }
   ]
 }

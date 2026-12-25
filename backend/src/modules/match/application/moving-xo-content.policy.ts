@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { areKeyWordsValid } from '../../../common/utils/key-word-matching.util';
 import { MovingXoQuestion } from '../../live-game-sessions/domain/moving-xo-gameplay.plugin';
 import {
   FORWARD_PUZZLE_SCOPE_SLUGS,
@@ -149,6 +150,10 @@ export function readMovingXoQuestion(
         ...base,
         answerMode: 'match',
         acceptedAnswers,
+        // Unusable key words are dropped: the item is then judged whole.
+        ...(areKeyWordsValid(payload.keyWords)
+          ? { keyWords: [...payload.keyWords] }
+          : {}),
       },
     };
   }

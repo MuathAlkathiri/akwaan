@@ -634,7 +634,11 @@ export class ComposedVisualService {
         draft: {
           prompt: { ar: puzzle.prompt },
           answerPayload: puzzle.acceptedAnswers
-            ? { mode: 'match', acceptedAnswers: puzzle.acceptedAnswers }
+            ? {
+                mode: 'match',
+                acceptedAnswers: puzzle.acceptedAnswers,
+                ...(puzzle.keyWords ? { keyWords: puzzle.keyWords } : {}),
+              }
             : {
                 mode: 'multiple_choice',
                 options: puzzle.options.map((option) => ({

@@ -474,6 +474,8 @@
 | 32 | `letter-hunt-board` | كم مرة ظهر الحرف؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—30) |
 | 33 | `sentence-dotted-ratio` | نسبة الحروف المنقوطة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0%—100%) |
 | 34 | `word-backwards` | الكلمة المقلوبة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 35 | `one-word-fits` | كلمة تركب على الثلاث | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 36 | `picture-proverb` | المثل بالرسمات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Match (typed) |
 
 ---
 
@@ -1781,6 +1783,66 @@ The block below is the structured form of the 15 canonical families approved for
         }
       ],
       "capacity": 66
+    },
+    {
+      "familyKey": "one-word-fits",
+      "name": "كلمة تركب على الثلاث",
+      "description": "ثلاث كلمات قبل كل وحدة فراغ، وكلمة وحدة تركب قبلها كلها.",
+      "playerSolve": "جرّب الكلمة على الثلاث، مو على وحدة.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "at-home",
+          "name": "في البيت",
+          "brief": "A word of the house before three others."
+        },
+        {
+          "key": "out-and-about",
+          "name": "برّا البيت",
+          "brief": "A word of names, places and sport before three others."
+        }
+      ],
+      "capacity": 51
+    },
+    {
+      "familyKey": "picture-proverb",
+      "name": "المثل بالرسمات",
+      "description": "مثل معروف مرسوم. اللاعب يكتبه بطريقته، ويكفي تكون كلماته المهمة موجودة.",
+      "playerSolve": "سمّ الرسمات وبيطلع المثل.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "animals",
+          "name": "أمثال الحيوانات",
+          "brief": "A proverb with animals in it."
+        },
+        {
+          "key": "things",
+          "name": "أمثال الأشياء",
+          "brief": "A proverb of things and people."
+        }
+      ],
+      "capacity": 41
     }
   ]
 }

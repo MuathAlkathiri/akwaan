@@ -386,6 +386,7 @@
 | 24 | `shadow-break` | وين الظل الغلط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 25 | `how-tilted` | كم مايل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 | 26 | `what-is-missing` | وش الناقص؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 27 | `who-did-it` | مين الحرامي؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1285,6 +1286,36 @@ form: with four choices it is too easy.
         }
       ],
       "capacity": 80
+    },
+    {
+      "familyKey": "who-did-it",
+      "name": "مين الحرامي؟",
+      "description": "أربعة حيوانات مشتبه فيها، وفوقها أدلة: قبعة، نظارة، شي ماسكه. واحد بس يطابق الأدلة كلها.",
+      "playerSolve": "استبعد مع كل دليل.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "two-clues",
+          "name": "دليلين",
+          "brief": "Two clues, one suspect fits both."
+        },
+        {
+          "key": "three-clues",
+          "name": "ثلاثة أدلة",
+          "brief": "Three clues, one suspect fits them all."
+        }
+      ],
+      "capacity": 90
     }
   ]
 }

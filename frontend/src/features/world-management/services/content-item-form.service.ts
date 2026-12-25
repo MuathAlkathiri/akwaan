@@ -865,6 +865,8 @@ export interface AnswerFormState {
   correctValue: string;
   acceptedTolerance: string;
   acceptedAnswers: string;
+  /** «وش المثل؟» only: the words a typed proverb must hold, one a line. */
+  keyWords?: string;
   consensusRule: VoteConsensusRule;
   fragments: Array<{ seat: number; clue: string }>;
   closestInteraction:
@@ -1080,6 +1082,9 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
         payload.acceptedTolerance === undefined
           ? ""
           : String(payload.acceptedTolerance),
+      ...(payload.keyWords?.length
+        ? { keyWords: payload.keyWords.join("\n") }
+        : {}),
       acceptedAnswers: acceptedAnswers
         .slice(isOneClue || isLaqatha || isFirstNote ? 1 : 0)
         .join("\n"),
@@ -1239,6 +1244,9 @@ export function buildAnswerPayload(
       return {
         mode: "match",
         acceptedAnswers: toLines(answer.acceptedAnswers),
+        ...(toLines(answer.keyWords ?? "").length
+          ? { keyWords: toLines(answer.keyWords ?? "") }
+          : {}),
       };
     case "vote":
       return {
