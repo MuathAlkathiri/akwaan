@@ -95,10 +95,10 @@ export function TrialRyoAnswer({
               onClick={() => onPick(option.id)}
               className={cn(
                 CARD,
-                "flex items-center justify-center px-3 py-1 text-center leading-tight [overflow-wrap:anywhere]",
+                "flex items-center justify-center px-3 py-1 text-center [overflow-wrap:anywhere]",
                 twoColumns
-                  ? "min-h-[clamp(64px,12dvh,92px)] text-[clamp(21px,3.3dvh,27px)]"
-                  : "min-h-[clamp(54px,9.2dvh,74px)] text-[clamp(19px,3dvh,24px)]",
+                  ? "min-h-[clamp(64px,12dvh,92px)] text-[clamp(21px,3.3dvh,27px)] leading-tight"
+                  : "min-h-[clamp(54px,9.2dvh,74px)] text-[clamp(19px,3dvh,24px)] leading-tight",
               )}
             >
               <span className="min-w-0">

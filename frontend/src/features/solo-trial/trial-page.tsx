@@ -306,7 +306,7 @@ export function Intro({
           أنت ضده في {pack.challenges.length} تحديات قصيرة، واللي يفوز بتحديات
           أكثر يكسب.
         </p>
-        <p className="m-0 rounded-full bg-[var(--look-surface-3)] px-5 text-[18px] font-bold leading-[36px]">
+        <p className="m-0 rounded-full bg-[var(--look-surface-3)] px-5 text-[18px] font-bold leading-[36px] text-white">
           بدون تسجيل
         </p>
       </div>

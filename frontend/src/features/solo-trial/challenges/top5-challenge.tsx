@@ -292,10 +292,10 @@ function TableScreen({
             // was right.
             <strong
               className={cn(
-                "whitespace-nowrap rounded-2xl font-normal leading-[50px] [font-family:var(--look-title-font)]",
+                "whitespace-nowrap rounded-2xl font-normal [font-family:var(--look-title-font)]",
                 beat === "auto"
-                  ? "bg-[var(--look-lavender-soft)] px-4 text-[20px]"
-                  : "px-5 text-[27px]",
+                  ? "bg-[var(--look-lavender-soft)] px-4 text-[20px] leading-[50px]"
+                  : "px-5 text-[27px] leading-[50px]",
                 beat !== "auto" &&
                   (card.action === "keep"
                     ? "bg-[var(--look-gold)]"

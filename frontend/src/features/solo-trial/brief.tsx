@@ -132,7 +132,7 @@ export function TrialBrief({
         {standing && (
           <p
             data-testid="trial-standing"
-            className="m-0 rounded-full bg-[var(--look-surface-3)] px-5 text-[19px] font-bold leading-[34px]"
+            className="m-0 rounded-full bg-[var(--look-surface-3)] px-5 text-[19px] font-bold leading-[34px] text-white"
           >
             أنت {standing.player} - <bdi>{opponentName}</bdi>{" "}
             {standing.opponent}
