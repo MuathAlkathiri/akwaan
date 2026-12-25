@@ -1,0 +1,563 @@
+{
+ "scope": "iraqi-music",
+ "checkedOn": "2026-12-26",
+ "singers": [
+  {
+   "nameAr": "أوس الصابر",
+   "chartNames": [
+    "Aws Al Saber"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)"
+  },
+  {
+   "nameAr": "سيف عامر",
+   "chartNames": [
+    "Saif Amer"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "songsPage": "https://www.albumaty.com/a/singer/39.html"
+  },
+  {
+   "nameAr": "أصيل هميم",
+   "chartNames": [
+    "Aseel Hameem",
+    "Aseel Hamim"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "storeNames": [
+    "Aseel Hamim"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/1477.html"
+  },
+  {
+   "nameAr": "محمود التركي",
+   "chartNames": [
+    "Mahmoud Al Turky"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "songsPage": "https://www.albumaty.com/a/singer/665.html"
+  },
+  {
+   "nameAr": "محمد عبد الجبار",
+   "chartNames": [
+    "Mohamad Abdel Jabar",
+    "Mohamed Abdul Jabbar",
+    "Muhammad Abdul Jabbar",
+    "محمد عبدالجبار&محمود الشاعري&علي البدر"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "storeNames": [
+    "Mohammed Abdul Jaber"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/255.html"
+  },
+  {
+   "nameAr": "رحمة رياض",
+   "chartNames": [
+    "Rahma Riad"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "songsPage": "https://www.albumaty.com/a/singer/1155.html"
+  },
+  {
+   "nameAr": "علي حاتم",
+   "chartNames": [
+    "Ali Hatem"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "songsPage": "https://www.albumaty.com/a/singer/1232.html"
+  },
+  {
+   "nameAr": "حسين غزال",
+   "chartNames": [
+    "Hussain Ghazal"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "storeNames": [
+    "Hussein Ghazal"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/277.html"
+  },
+  {
+   "nameAr": "علي صابر",
+   "chartNames": [
+    "Ali Saber"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "songsPage": "https://www.albumaty.com/a/singer/4342.html"
+  },
+  {
+   "nameAr": "سيف نبيل",
+   "chartNames": [
+    "Saif Nabeel"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "songsPage": "https://www.albumaty.com/a/singer/268.html"
+  },
+  {
+   "nameAr": "علي جاسم",
+   "chartNames": [
+    "علي جاسم ومحمود التركي ومصطفى العبدالله"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "storeNames": [
+    "Ali Jassim"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/3993.html"
+  },
+  {
+   "nameAr": "رعد وميثاق",
+   "chartNames": [
+    "Raad And Methaq"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "storeNames": [
+    "Ra'ad & Methaq"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/459.html"
+  },
+  {
+   "nameAr": "صباح محمود",
+   "chartNames": [
+    "Sabah Mahmod"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "songsPage": "https://www.albumaty.com/a/singer/4362.html"
+  },
+  {
+   "nameAr": "حسام الرسام",
+   "chartNames": [
+    "Husam Al Rassam"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "storeNames": [
+    "Hussam Alrassam"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/167.html"
+  },
+  {
+   "nameAr": "محمد السالم",
+   "chartNames": [
+    "Mohamed AlSalim"
+   ],
+   "source": "the engine's own list for iraqi-music, approved by the owner (first-note-artists.data.ts / first-note-songs.data.ts)",
+   "songsPage": "https://www.albumaty.com/a/singer/229.html"
+  },
+  {
+   "nameAr": "نصرت البدر",
+   "chartNames": [
+    "Nasrat Al Bader",
+    "Nasrat Al Badr",
+    "Nasrat Albader",
+    "Nussrat Al Bader"
+   ],
+   "source": "Arabic Wikipedia: Iraqi singer",
+   "songsPage": "https://www.albumaty.com/a/singer/233.html"
+  },
+  {
+   "nameAr": "جعفر الغزال",
+   "chartNames": [
+    "Jafar Al Ghazal"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/256.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/256.html"
+  },
+  {
+   "nameAr": "لؤي عدنان",
+   "chartNames": [
+    "Louay Adnan"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/480.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/480.html"
+  },
+  {
+   "nameAr": "حبيب علي",
+   "chartNames": [
+    "Habeeb Ali"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/1051.html, read 2026-12-26)",
+   "storeNames": [
+    "Habib Ali"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/1051.html"
+  },
+  {
+   "nameAr": "تيسير السفير",
+   "chartNames": [
+    "Tayseer Al Safeer"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/1102.html, read 2026-12-26)",
+   "storeNames": [
+    "Tyaseer Elsafer"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/1102.html"
+  },
+  {
+   "nameAr": "حسن الرسام",
+   "chartNames": [
+    "Hassan El Rassam"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/308.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/308.html"
+  },
+  {
+   "nameAr": "يوسف الصميدعي",
+   "chartNames": [
+    "Yousif Al Sumaidaie"
+   ],
+   "source": "play.anghami.com/song/1025052164: Pop - Iraqi"
+  },
+  {
+   "nameAr": "ياسر عبد الوهاب",
+   "chartNames": [
+    "Yasser Abd Alwahab"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/329.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/329.html"
+  },
+  {
+   "nameAr": "أحمد المصلاوي",
+   "chartNames": [
+    "Ahmed Al Maslawi",
+    "Ahmed El Maslawy"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/312.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/312.html"
+  },
+  {
+   "nameAr": "بسام مهدي",
+   "chartNames": [
+    "Bassam Mahdi"
+   ],
+   "source": "Arabic Wikipedia: Iraqi singer",
+   "songsPage": "https://www.albumaty.com/a/singer/4075.html"
+  },
+  {
+   "nameAr": "قاسم السلطان",
+   "chartNames": [
+    "Qassem Al Sultan",
+    "Qasim Alsultan"
+   ],
+   "source": "Arabic Wikipedia: Iraqi singer",
+   "songsPage": "https://www.albumaty.com/a/singer/505.html"
+  },
+  {
+   "nameAr": "إبراهيم البندكاري",
+   "chartNames": [
+    "Ibrahem Bandkare"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/3588.html, read 2026-12-26)",
+   "storeNames": [
+    "Ibrahim Albandkary",
+    "Ibrahim Al Bendekari",
+    "ابراهيم بندكاري"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/3588.html"
+  },
+  {
+   "nameAr": "نور الزين",
+   "chartNames": [
+    "Nour Al Zain"
+   ],
+   "source": "Arabic Wikipedia: Iraqi singer",
+   "storeNames": [
+    "Nour Elzein"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/264.html"
+  },
+  {
+   "nameAr": "خالد الحنين",
+   "chartNames": [
+    "Khaled AlHaneen",
+    "Khaled El Hanen",
+    "Khaled El Hanin"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/615.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/615.html"
+  },
+  {
+   "nameAr": "علي الفراتي",
+   "chartNames": [
+    "Ali Al Feraty",
+    "Ali Al Fourati"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/2752.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/2752.html"
+  },
+  {
+   "nameAr": "أحمد السلطان",
+   "chartNames": [
+    "Ahmad Alsultan"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/470.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/470.html"
+  },
+  {
+   "nameAr": "أحمد جواد",
+   "chartNames": [
+    "Ahmad Jawad"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/332.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/332.html"
+  },
+  {
+   "nameAr": "أحمد شاكر",
+   "chartNames": [
+    "Ahmed Shaker"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/989.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/989.html"
+  },
+  {
+   "nameAr": "نبيل الأديب",
+   "chartNames": [
+    "Nabeel Aladeeb"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/3540.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/3540.html"
+  },
+  {
+   "nameAr": "عمار أحمد",
+   "chartNames": [
+    "Amar Ahmed"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/2847.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/2847.html"
+  },
+  {
+   "nameAr": "أسامة ناجي",
+   "chartNames": [
+    "Osama Naji"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/293.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/293.html"
+  },
+  {
+   "nameAr": "همام إبراهيم",
+   "chartNames": [
+    "Humam Ibrahim"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/2823.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/2823.html"
+  },
+  {
+   "nameAr": "إيفان ناجي",
+   "chartNames": [
+    "Evan Naji"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/257.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/257.html"
+  },
+  {
+   "nameAr": "سيف خيون",
+   "chartNames": [
+    "Saif Khayoon"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/7594.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/7594.html"
+  },
+  {
+   "nameAr": "سيف جواد",
+   "chartNames": [
+    "Saif Jawad"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/2277.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/2277.html"
+  },
+  {
+   "nameAr": "ليث كمال",
+   "chartNames": [
+    "Laith Kamal"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/461.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/461.html"
+  },
+  {
+   "nameAr": "كرار صلاح",
+   "chartNames": [
+    "Karar Salah"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/460.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/460.html"
+  },
+  {
+   "nameAr": "دموع تحسين",
+   "chartNames": [
+    "Dumooa Tahseen"
+   ],
+   "source": "mawdoo3.com: Iraqi singer, born in Baghdad",
+   "songsPage": "https://www.albumaty.com/a/singer/3379.html"
+  },
+  {
+   "nameAr": "وسام المهندس",
+   "chartNames": [
+    "Wesam Almuhandes"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/1177.html, read 2026-12-26)",
+   "storeNames": [
+    "Wesam Almohandes"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/1177.html"
+  },
+  {
+   "nameAr": "مصطفى السومري",
+   "chartNames": [
+    "Mustafa Al Sumary"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/3254.html, read 2026-12-26)",
+   "storeNames": [
+    "Mostafa Al Soumari"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/3254.html"
+  },
+  {
+   "nameAr": "مصطفى العبد الله",
+   "chartNames": [
+    "Mustafa Al-Abdullah"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/4435.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/4435.html"
+  },
+  {
+   "nameAr": "زين العراقي",
+   "chartNames": [
+    "Zain Al Iraqi"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/475.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/475.html"
+  },
+  {
+   "nameAr": "مهند محسن",
+   "chartNames": [
+    "Mohaned Mohsen"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/2750.html, read 2026-12-26)",
+   "storeNames": [
+    "Mohanad Mohsen"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/2750.html"
+  },
+  {
+   "nameAr": "أسعد حسين",
+   "chartNames": [
+    "Asaad Hussain"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/466.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/466.html"
+  },
+  {
+   "nameAr": "بسام الأمير",
+   "chartNames": [
+    "بسام الأمير"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/612.html, read 2026-12-26)",
+   "storeNames": [
+    "Bassam Al Amir"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/612.html"
+  },
+  {
+   "nameAr": "حيدر العابدي",
+   "chartNames": [
+    "حيدر العابدي"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/1169.html, read 2026-12-26)",
+   "storeNames": [
+    "Haider Al Abedi"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/1169.html"
+  },
+  {
+   "nameAr": "قائد حلمي",
+   "chartNames": [
+    "Qaed Helmy",
+    "Kaeed Helmy"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/562.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/562.html"
+  },
+  {
+   "nameAr": "ماهر أحمد",
+   "chartNames": [
+    "Maher Ahmed"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/604.html, read 2026-12-26)",
+   "storeNames": [
+    "Maher Ahmad"
+   ],
+   "songsPage": "https://www.albumaty.com/a/singer/604.html"
+  },
+  {
+   "nameAr": "إسراء الأصيل",
+   "chartNames": [
+    "Esraa El Aseel"
+   ],
+   "source": "albumaty.com files the singer under Iraqi songs (/a/singer/276.html, read 2026-12-26)",
+   "songsPage": "https://www.albumaty.com/a/singer/276.html"
+  }
+ ],
+ "leftOut": [
+  {
+   "name": "ماجد المهندس",
+   "why": "in the Gulf Scope"
+  },
+  {
+   "name": "علي عرنوص",
+   "why": "says he is not Iraqi (alraimedia.com/article/1596378)"
+  },
+  {
+   "name": "حسن العطار",
+   "why": "described as Kuwaiti"
+  },
+  {
+   "name": "سلطان العماني",
+   "why": "nationality not confirmed"
+  },
+  {
+   "name": "صفاء سعد",
+   "why": "Safaa Saad: no source says Iraqi"
+  },
+  {
+   "name": "أصالة الماجدي",
+   "why": "nationality not confirmed"
+  },
+  {
+   "name": "سجاد حقي",
+   "why": "nationality not confirmed"
+  },
+  {
+   "name": "M6 / SRAG FM / Mohamed Mahrous",
+   "why": "sped-up or slowed uploads, not singers"
+  }
+ ],
+ "checkedTitles": {
+  "1738095123": {
+   "titleAr": "حبيبي هو",
+   "source": "https://www.albumaty.com/n/song/57153.html"
+  },
+  "1810008275": {
+   "titleAr": "مشتاك موت",
+   "source": "https://www.albumaty.com/a/song/231520.html"
+  },
+  "1739566287": {
+   "titleAr": "اصبر روحي",
+   "source": "altkia.com, page «كلمات اغنية اصبر روحي – محمد عبدالجبار»"
+  },
+  "1566791971": {
+   "titleAr": "ماكو مني",
+   "source": "https://www.albumaty.com/song/20525.html"
+  },
+  "1738008550": {
+   "titleAr": "تدرون شقلي",
+   "source": "https://www.albumaty.com/song/22460.html"
+  },
+  "1738409886": {
+   "titleAr": "يعني ها هيه",
+   "source": "altkia.com, page «كلمات اغنية يعني ها هيه دموع تحسين»"
+  },
+  "1737879306": {
+   "titleAr": "بعد بعد",
+   "source": "https://www.albumaty.com/song/22924.html"
+  }
+ }
+}
