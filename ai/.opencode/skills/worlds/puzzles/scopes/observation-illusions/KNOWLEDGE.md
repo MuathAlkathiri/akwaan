@@ -923,6 +923,8 @@ Islamic geometric patterns, Persian tilework, butterfly wings, snowflake crystal
 | 20 | `dots-estimate` | كم نقطة حمراء؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (نقطة) |
 | 21 | `odd-one-place` | وين الشكل المختلف؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 22 | `lines-meet` | وين يتقاطعون؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 23 | `ink-colour` | لا تقرا الكلمة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 24 | `who-is-hiding` | مين المتخبّي؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 
 ---
 
@@ -1820,6 +1822,76 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         }
       ],
       "capacity": 120
+    },
+    {
+      "familyKey": "ink-colour",
+      "name": "لا تقرا الكلمة",
+      "description": "كلمة مكتوبة بلون غير اللي تقوله. الجواب لون الحبر مو الكلمة.",
+      "playerSolve": "طالع اللون وانسَ القراية.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "colour-names",
+          "name": "اسم لون",
+          "brief": "A colour name in another colour."
+        },
+        {
+          "key": "fruit-names",
+          "name": "شي لونه معروف",
+          "brief": "A thing everyone knows the colour of, in another colour."
+        },
+        {
+          "key": "three-words",
+          "name": "ثلاث كلمات",
+          "brief": "Three colour names, and the colour of one is asked."
+        }
+      ],
+      "capacity": 90
+    },
+    {
+      "familyKey": "who-is-hiding",
+      "name": "مين المتخبّي؟",
+      "description": "حيوان ورا كرتون أو جدار أو سور، وباين جزء منه. الجواب اسمه.",
+      "playerSolve": "كمّل الحيوان من الجزء اللي باين.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "box",
+          "name": "ورا الكرتون",
+          "brief": "A box hides the bottom half."
+        },
+        {
+          "key": "wall",
+          "name": "ورا الجدار",
+          "brief": "A wall hides the back half."
+        },
+        {
+          "key": "fence",
+          "name": "ورا السور",
+          "brief": "A fence shows it in strips."
+        }
+      ],
+      "capacity": 90
     }
   ]
 }

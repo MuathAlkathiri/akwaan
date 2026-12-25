@@ -36,6 +36,11 @@ import {
   DifferenceRequest,
   composeDifference,
 } from './composed-difference';
+import {
+  FUN_BOMB_VARIANTS,
+  composeFunBomb,
+  isFunBombFamily,
+} from './composed-bomb-fun';
 import { LETTER_WORDS, lendersFor, lettersSvg } from './composed-letters';
 import {
   shatteredOrder,
@@ -95,6 +100,7 @@ export const BOMB_VARIANTS = {
     'wrong-sum',
   ],
   'bomb-spot-difference': DIFFERENCE_VARIANTS,
+  ...FUN_BOMB_VARIANTS,
   // Football's only composed family. Unlike every other entry here it draws
   // from recorded fact rather than from a seed alone, because a group table
   // cannot be invented — but the drawing and its answer still come from the
@@ -631,6 +637,12 @@ function drawBomb(
   chosen: string,
   context: BombDrawContext,
 ): ComposedBombItem {
+  if (isFunBombFamily(familyKey))
+    return fromMore(
+      familyKey,
+      chosen,
+      composeFunBomb(familyKey, seed, chosen, context.place),
+    );
   switch (familyKey) {
     case 'group-missing-side':
       return composeGroupMissing(seed, chosen) as unknown as ComposedBombItem;

@@ -473,6 +473,7 @@
 | 31 | `sentence-dots-count` | كم نقطة في الجملة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—55) |
 | 32 | `letter-hunt-board` | كم مرة ظهر الحرف؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—30) |
 | 33 | `sentence-dotted-ratio` | نسبة الحروف المنقوطة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0%—100%) |
+| 34 | `word-backwards` | الكلمة المقلوبة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 
 ---
 
@@ -1745,6 +1746,41 @@ The block below is the structured form of the 15 canonical families approved for
         }
       ],
       "capacity": 120
+    },
+    {
+      "familyKey": "word-backwards",
+      "name": "الكلمة المقلوبة",
+      "description": "حروف كلمة معروفة على مربعات مرصوصة بالعكس. اللاعب يقراها من الآخر ويقولها.",
+      "playerSolve": "اقرا المربعات من اليسار لليمين.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "animals",
+          "name": "حيوانات",
+          "brief": "An animal backwards."
+        },
+        {
+          "key": "food",
+          "name": "أكل",
+          "brief": "A food or a drink backwards."
+        },
+        {
+          "key": "things",
+          "name": "أشياء وأماكن",
+          "brief": "An everyday thing or place backwards."
+        }
+      ],
+      "capacity": 66
     }
   ]
 }

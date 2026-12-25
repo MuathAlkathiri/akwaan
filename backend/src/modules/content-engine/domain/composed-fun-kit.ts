@@ -29,9 +29,24 @@ export function thing(key: string): DrawnThing {
   return found;
 }
 
+/** Names for the drawings `bomb-names.txt` leaves out, used only here. */
+const MORE_NAMES: Record<string, readonly string[]> = {
+  flamingo: ['فلامنغو', 'فلامنقو', 'فلامينغو', 'فلامنجو', 'فلامينقو'],
+  koala: ['كوالا', 'كوال', 'دب كوالا'],
+  deer: ['غزال', 'غزالة', 'أيل', 'ريم', 'ظبي'],
+  goat: ['ماعز', 'عنز', 'عنزة', 'معزة', 'تيس', 'سخلة'],
+  kangaroo: ['كنغر', 'كنقر', 'كنجر', 'كانغر', 'كنغرو'],
+  gorilla: ['غوريلا', 'قوريلا', 'جوريلا'],
+  hippo: ['فرس النهر', 'فرس نهر', 'سيد قشطة'],
+  rhino: ['وحيد القرن', 'وحيد قرن', 'خرتيت', 'كركدن'],
+  bee: ['نحلة', 'نحل'],
+  crab: ['سرطان', 'سلطعون', 'كابوريا', 'قبقب', 'سرطان البحر'],
+};
+
 /** Every name a player may type for a drawing, the shown one first. */
-export const namesOf = (key: string): string[] =>
-  bombNames().get(key) ?? [thing(key).ar];
+export const namesOf = (key: string): string[] => [
+  ...(MORE_NAMES[key] ?? bombNames().get(key) ?? [thing(key).ar]),
+];
 
 export const label = (
   value: string | number,
@@ -148,4 +163,27 @@ export function nextOf<T>(
     ...order.filter(stale),
   ];
   return line[place.ordinal % line.length];
+}
+
+/**
+ * The same walk where several templates share one list: the job deals the
+ * list out between them, so two templates of a batch never land on one entry.
+ */
+export function dealtOf<T>(
+  items: readonly T[],
+  hand: number,
+  hands: number,
+  name: string,
+  seed: string,
+  place?: DrawPlace,
+  entityOf?: (item: T) => string,
+): T {
+  const deck = shuffled(items, seededRandom(`${place?.seed ?? seed}:${name}`));
+  return nextOf(
+    deck.filter((_, at) => at % hands === hand),
+    `${name}:${hand}`,
+    seed,
+    place,
+    entityOf,
+  );
 }

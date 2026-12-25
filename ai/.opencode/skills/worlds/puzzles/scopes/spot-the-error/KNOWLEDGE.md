@@ -385,6 +385,7 @@
 | 23 | `pattern-break` | وين انكسر النمط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 24 | `shadow-break` | وين الظل الغلط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 25 | `how-tilted` | كم مايل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 26 | `what-is-missing` | وش الناقص؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 
 ---
 
@@ -1229,6 +1230,61 @@ form: with four choices it is too easy.
         }
       ],
       "capacity": 90
+    },
+    {
+      "familyKey": "what-is-missing",
+      "name": "وش الناقص؟",
+      "description": "شي كلنا نحفظه وناقصه واحد: ساعة، قوس قزح، أرقام الجوال، حروف، أيام، فصول. الجواب كلمة أو رقم.",
+      "playerSolve": "مرّ على المجموعة اللي تحفظها ولاحظ الفراغ.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "clock",
+          "name": "ساعة",
+          "brief": "A clock face with one hour missing."
+        },
+        {
+          "key": "rainbow",
+          "name": "قوس قزح",
+          "brief": "A rainbow with one band grey."
+        },
+        {
+          "key": "keypad",
+          "name": "أرقام الجوال",
+          "brief": "A phone keypad with one digit missing."
+        },
+        {
+          "key": "letters",
+          "name": "حروف",
+          "brief": "Five letters in alphabet order, one missing."
+        },
+        {
+          "key": "weekdays",
+          "name": "أيام",
+          "brief": "Four days in order, one missing."
+        },
+        {
+          "key": "steps",
+          "name": "عدّ بخطوة",
+          "brief": "Counting by 2, 5, 10 or 100 with one missing."
+        },
+        {
+          "key": "known-four",
+          "name": "أربعة نعرفهم",
+          "brief": "The seasons or the directions, one missing."
+        }
+      ],
+      "capacity": 80
     }
   ]
 }

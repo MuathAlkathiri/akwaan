@@ -394,6 +394,7 @@
 | 19 | `cut-pieces` | كم قطعة تطلع؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (قطعة) |
 | 20 | `fold-line` | وين الطية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 21 | `balance-point` | وين يتزن؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 22 | `whose-head` | راس مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 
 ---
 
@@ -1227,6 +1228,36 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         }
       ],
       "capacity": 120
+    },
+    {
+      "familyKey": "whose-head",
+      "name": "راس مين؟",
+      "description": "راس حيوان راكب على جسم حيوان ثاني. الجواب صاحب الراس.",
+      "playerSolve": "طالع الراس وانسَ الجسم.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "faces",
+          "name": "وجه من قدّام",
+          "brief": "A front-on face on another body."
+        },
+        {
+          "key": "necks",
+          "name": "راس ورقبة",
+          "brief": "A head and neck cut onto another body."
+        }
+      ],
+      "capacity": 90
     }
   ]
 }
