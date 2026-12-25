@@ -1,0 +1,8 @@
+[
+  "features/live-game-session/components/moving-xo-board.tsx",
+  "features/live-game-session/components/moving-xo.module.css",
+  "features/live-game-session/components/moving-xo-phone.module.css",
+  "features/live-game-session/components/moving-xo-phone-panel.tsx",
+  "features/live-game-session/components/moving-xo-screen.tsx",
+  "features/live-game-session/match/components/moving-xo-result-recap.tsx"
+]

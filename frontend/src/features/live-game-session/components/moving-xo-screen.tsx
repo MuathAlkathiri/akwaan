@@ -4,11 +4,13 @@ import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookStage } from "@/components/look/look-stage";
 import { authoredText } from "../authored-text";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import { useWaitingForNextQuestion } from "../hooks/use-recurring-question-transition";
+import { UnderlinedWord } from "../match/components/key-word-title";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import {
   challengeCountWindow,
@@ -31,7 +33,11 @@ import {
   type PlaySoundName,
 } from "../match/components/stage/play-sound";
 import { RingTimer } from "../match/components/stage/ring-timer";
-import { useStageRayColor } from "../match/components/stage/stage-context";
+import {
+  useStageGlow,
+  useStageRayColor,
+} from "../match/components/stage/stage-context";
+import { UnderlinedTitle } from "../match/components/underlined-title";
 import {
   MOVING_XO_CHALLENGE_NAME,
   MOVING_XO_CONTENT_EXHAUSTED_COPY,
@@ -161,7 +167,7 @@ function useMovingXoTvSounds(input: {
 
 /**
  * «إكس أو المتحرك» on the room's screen (reference XoQuestion, XoPlace,
- * XoMove, XoWrong, XoFinal, XoWin): the top row (the Scope, the headline, the
+ * XoMove, XoWrong, XoFinal, XoWin), on the charcoal page: the top row (the Scope, the headline, the
  * clock), and the field with each team as a narrow column — its mark, its
  * line, its drawn phone — and the puzzle and the board in the middle.
  *
@@ -175,6 +181,7 @@ export function MovingXoScreen({
   const { snapshot, snapshotReceivedAtMs } = useLiveSession();
   const nowMs = useLiveSessionClock();
   const rayColor = useStageRayColor();
+  const glow = useStageGlow(rayColor);
   const view = readMovingXoView(
     runtime.modeState as unknown as Record<string, unknown>,
   );
@@ -202,6 +209,9 @@ export function MovingXoScreen({
     serverNowMs,
     counting: Boolean(countWindow),
   });
+
+  // A move already played when this screen opened: it is drawn landed.
+  const openedOn = useRef(view.lastMove?.resolvedAt);
 
   // Every puzzle this screen has shown, so a wrong answer's beat can keep
   // its picture up after the server has moved on to the next one.
@@ -306,7 +316,7 @@ export function MovingXoScreen({
     answer ? (
       <>
         الجواب{" "}
-        <strong className="text-[hsl(var(--brand-navy))]">
+        <strong className="text-[color:var(--look-gold)]">
           <BidiText>{answer}</BidiText>
         </strong>
       </>
@@ -314,7 +324,12 @@ export function MovingXoScreen({
 
   const ghost = movingMarkCell({ ...view, phase });
   const board = (extra: Partial<Parameters<typeof MovingXoBoard>[0]> = {}) => (
-    <MovingXoBoard board={view.board} teams={teams} {...extra} />
+    <MovingXoBoard
+      board={view.board}
+      teams={teams}
+      locked={view.decisivePhase}
+      {...extra}
+    />
   );
 
   let title: ReactNode;
@@ -336,7 +351,9 @@ export function MovingXoScreen({
       end = timer;
       center = (
         <XoCentre
-          media={<QuestionMedia question={question} />}
+          {...(question.media?.assets[0]
+            ? { media: <QuestionMedia question={question} /> }
+            : {})}
           board={board(ghost !== undefined ? { ghostCell: ghost } : {})}
         />
       );
@@ -353,11 +370,16 @@ export function MovingXoScreen({
         subtitle = (
           <span
             data-testid="moving-xo-public-options"
-            className="flex flex-wrap justify-center gap-x-5 gap-y-1 font-question"
+            className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-2 font-question"
           >
             {labels.map((label, index) => (
-              <span key={question.options[index]!.id}>
-                <b className="font-bold">{OPTION_LETTERS[index] ?? ""}</b>{" "}
+              <span
+                key={question.options[index]!.id}
+                className="inline-flex items-center gap-2.5 rounded-[14px] bg-[var(--look-cream)] py-1 pe-4 ps-1.5 font-bold text-[color:var(--look-ink)]"
+              >
+                <b className="size-8 flex-none rounded-[10px] bg-[var(--look-glow)] text-[20px] font-normal leading-8 text-white [font-family:var(--look-title-font)]">
+                  {OPTION_LETTERS[index] ?? ""}
+                </b>
                 <BidiText>{label}</BidiText>
               </span>
             ))}
@@ -391,7 +413,7 @@ export function MovingXoScreen({
         view.lastAnswer?.correct && view.lastAnswer.teamId === view.activeTeamId
           ? view.lastAnswer.correctAnswer
           : "";
-      title = "صح عليهم! وين يحطونها؟";
+      title = <UnderlinedTitle text="صح عليهم! وين يحطونها؟" />;
       titleSize = "lg";
       subtitle = answerLine(answer);
       end = timer;
@@ -427,11 +449,17 @@ export function MovingXoScreen({
     case "move": {
       const kept = keptInPlace(moment.move);
       const moved = moment.move.fromCell !== null;
-      title = kept
-        ? "ثبّتوا علامتهم!"
-        : moved
-          ? "نقلوا علامتهم!"
-          : "حطوا علامتهم!";
+      title = (
+        <UnderlinedTitle
+          text={
+            kept
+              ? "ثبّتوا علامتهم!"
+              : moved
+                ? "نقلوا علامتهم!"
+                : "حطوا علامتهم!"
+          }
+        />
+      );
       subtitle = view.decisivePhase
         ? "في الحسم العلامات تثبت وما تنتقل"
         : kept
@@ -440,7 +468,11 @@ export function MovingXoScreen({
       center = (
         <XoCentre
           board={board({
-            move: { to: moment.move.cell, from: moment.move.fromCell },
+            move: {
+              to: moment.move.cell,
+              from: moment.move.fromCell,
+              still: moment.move.resolvedAt === openedOn.current,
+            },
           })}
         />
       );
@@ -461,7 +493,7 @@ export function MovingXoScreen({
       break;
     }
     case "final": {
-      title = "الحسم!";
+      title = <UnderlinedTitle text="الحسم!" />;
       subtitle = keptInPlace(moment.move)
         ? "ثبّتوا علامتهم، ومن الحين العلامات ما تنتقل"
         : "من الحين العلامات تثبت وما تنتقل";
@@ -481,14 +513,22 @@ export function MovingXoScreen({
             ? view.question
             : undefined))
         : undefined;
-      title = timedOut
-        ? "خلص الوقت! راحت عليهم الحركة"
-        : "غلط! راحت عليهم الحركة";
+      title = (
+        <UnderlinedTitle
+          text={
+            timedOut
+              ? "خلص الوقت! راحت عليهم الحركة"
+              : "غلط! راحت عليهم الحركة"
+          }
+        />
+      );
       titleSize = "lg";
       subtitle = answerLine(answer.correctAnswer);
       center = (
         <XoCentre
-          {...(question ? { media: <QuestionMedia question={question} /> } : {})}
+          {...(question?.media?.assets[0]
+            ? { media: <QuestionMedia question={question} /> }
+            : {})}
           board={board()}
         />
       );
@@ -517,7 +557,7 @@ export function MovingXoScreen({
     }
     case "won": {
       const winner = view.winningTeamId;
-      title = "3 على خط واحد!";
+      title = <UnderlinedTitle text="3 على خط واحد!" />;
       subtitle = <BidiText>{`التحدي ${forTeam(nameOf(winner))}`}</BidiText>;
       center = (
         <XoCentre board={board({ winningLine: winningLineOf(view.board) })} />
@@ -540,7 +580,11 @@ export function MovingXoScreen({
     }
     case "draw":
     case "exhausted": {
-      title = moment.kind === "draw" ? "تعادل!" : "خلصت الألغاز";
+      title = (
+        <UnderlinedTitle
+          text={moment.kind === "draw" ? "تعادل!" : "خلصت الألغاز"}
+        />
+      );
       subtitle =
         moment.kind === "draw"
           ? "امتلت اللوحة وما أحد كمّلها"
@@ -556,7 +600,10 @@ export function MovingXoScreen({
     default: {
       title = (
         <>
-          الدور على <bdi>{nameOf(view.activeTeamId)}</bdi>
+          الدور على{" "}
+          <UnderlinedWord tone="inherit">
+            <bdi>{nameOf(view.activeTeamId)}</bdi>
+          </UnderlinedWord>
         </>
       );
       subtitle = "نجهّز اللغز الجاي…";
@@ -573,12 +620,12 @@ export function MovingXoScreen({
   }
 
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={glow}
       data-testid="moving-xo-screen"
       data-moving-xo-phase={phase}
       data-moment={moment.kind}
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       <PlayTopRow
         {...(scope ? { scope } : {})}
@@ -591,7 +638,7 @@ export function MovingXoScreen({
         {...(end ? { end } : {})}
       />
       <PlayField columns teams={field} rayColor={rayColor} center={center} />
-    </section>
+    </LookStage>
   );
 }
 
@@ -632,7 +679,7 @@ export function QuestionMedia({
         data-testid="moving-xo-question-image"
         className={
           className ??
-          "box-border block max-h-full max-w-full rounded-[24px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#FFFDF8] object-contain shadow-[5px_6px_0_hsl(var(--brand-navy))]"
+          "box-border block max-h-full max-w-full rounded-[28px] bg-[var(--look-cream)] object-contain p-3"
         }
       />
     );
@@ -646,7 +693,7 @@ export function QuestionMedia({
         controls
         playsInline
         src={src}
-        className="max-h-full max-w-full rounded-[24px] border-[3px] border-[hsl(var(--brand-navy))] bg-black"
+        className="max-h-full max-w-full rounded-[24px] bg-black"
         data-testid="moving-xo-question-video"
       />
     );

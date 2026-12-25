@@ -1,0 +1,98 @@
+/* «إكس أو» on a phone held sideways: about 330px of height. What to read
+   stands on the right and the board, or the buttons, on the left. An upright
+   phone is untouched. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .answer {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 68px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 20px;
+    padding-block: 4px 12px;
+  }
+  /* Words alone: they stand under the clock, the way to answer beside them. */
+  .answer > h1 {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    line-height: 1.4;
+  }
+  .answer > .press {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+  /* A picture takes the clock's side; the question goes over the buttons. */
+  .answer > .media {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .answer > .media ~ h1 {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    max-height: 50%;
+    padding-top: 8px;
+  }
+  .answer > .media ~ .press {
+    align-self: end;
+  }
+  .picture {
+    width: calc(100dvh - 156px);
+    height: calc(100dvh - 156px);
+  }
+
+  .frame {
+    position: relative;
+    padding-inline-start: 18px;
+  }
+  .frame > :first-child {
+    position: absolute;
+    inset-inline-start: 18px;
+    top: 4px;
+    width: calc(50% - 18px);
+  }
+  .place,
+  .wait {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 18px;
+    padding-block: 4px 12px;
+  }
+  .place > * {
+    grid-column: 1;
+    margin-block: 0;
+  }
+  .place {
+    grid-template-rows: 80px minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .place > h1 {
+    grid-row: 2;
+    align-self: end;
+  }
+  .place > :last-child {
+    grid-row: 3;
+    align-self: start;
+    justify-self: center;
+  }
+  .wait > * {
+    grid-column: 1;
+  }
+  .wait > h1 {
+    align-self: end;
+  }
+  .wait > span {
+    align-self: start;
+    margin-bottom: 0;
+  }
+  .place > .board,
+  .wait > .board {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    height: calc(100dvh - 84px);
+  }
+}

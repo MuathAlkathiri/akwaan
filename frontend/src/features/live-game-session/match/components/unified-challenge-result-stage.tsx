@@ -56,7 +56,6 @@ const DRAWN_AT_READING_WIDTH: ReadonlySet<string> = new Set([
   "qassa-athar",
   "odd-piece",
   "first-note",
-  "moving-xo",
   "la-tahriqha",
   "travel-call",
 ]);

@@ -31,12 +31,15 @@ import {
   type MovingXoLastAnswer,
   type MovingXoQuestionView,
 } from "../match/moving-xo.presentation";
+import { UnderlinedTitle } from "../match/components/underlined-title";
 import { movingXoMoment } from "../match/moving-xo-moment";
 import { personPhrase } from "../match/person-phrases";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { Stamp } from "./marhala-phone-screen";
 import { MovingXoBoard } from "./moving-xo-board";
 import { QuestionMedia } from "./moving-xo-screen";
+import styles from "./moving-xo-phone.module.css";
+import { PHONE_FIELD, PHONE_GOLD, PHONE_TITLE } from "./phone-look";
 
 const ANSWER_COMMAND = "submit-moving-xo-answer";
 const PLACE_COMMAND = "place-moving-xo-mark";
@@ -73,6 +76,8 @@ export function MovingXoPhonePanel({
       readMovingXoView(runtime.modeState as unknown as Record<string, unknown>),
     [runtime.modeState],
   );
+  // A move already played when this phone opened: it is drawn landed.
+  const openedOn = useRef(view.lastMove?.resolvedAt);
   const waitingForNext = useWaitingForNextQuestion();
   const phase = waitingForNext ? "question-pending" : view.phase;
   const terminal = phase === "completed";
@@ -250,6 +255,7 @@ export function MovingXoPhonePanel({
           <MovingXoBoard
             board={view.board}
             teams={teams}
+            locked={view.decisivePhase}
             winningLine={won ? winningLineOf(view.board) : []}
           />
         }
@@ -296,7 +302,12 @@ export function MovingXoPhonePanel({
           <MovingXoBoard
             board={view.board}
             teams={teams}
-            move={{ to: kept.cell, from: kept.fromCell }}
+            locked={view.decisivePhase}
+            move={{
+              to: kept.cell,
+              from: kept.fromCell,
+              still: kept.resolvedAt === openedOn.current,
+            }}
           />
         }
       />
@@ -325,7 +336,7 @@ export function MovingXoPhonePanel({
                       disabled={!live || Boolean(sending)}
                       onClick={() => submitOption(option.id)}
                       className={cn(
-                        "box-border h-[clamp(48px,10.8dvh,84px)] min-w-0 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-2 font-question font-bold leading-tight text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:opacity-60",
+                        "box-border h-[clamp(48px,10.8dvh,84px)] min-w-0 rounded-[22px] bg-[var(--look-lavender-soft)] px-2 font-question font-bold leading-tight text-[color:var(--look-ink)] transition-[transform,background-color] active:scale-[0.98] active:bg-[var(--look-gold)] disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100",
                         label.length <= 3
                           ? "text-[36px]"
                           : label.length <= 14
@@ -358,14 +369,14 @@ export function MovingXoPhonePanel({
                     enterKeyHint="send"
                     placeholder="اكتب جوابكم"
                     data-testid="moving-xo-answer-input"
-                    className="box-border h-[clamp(48px,9.2dvh,72px)] w-full rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 font-play text-[23px] font-medium text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))]"
+                    className={cn(PHONE_FIELD, "h-[clamp(48px,9.2dvh,72px)] text-[23px]")}
                   />
                 </label>
                 <button
                   type="submit"
                   data-testid="moving-xo-answer-submit"
                   disabled={!answer.trim() || !live || Boolean(sending)}
-                  className="box-border h-[clamp(48px,9.7dvh,76px)] w-full rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[26px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] disabled:opacity-60"
+                  className={cn(PHONE_GOLD, "h-[clamp(48px,9.7dvh,76px)] text-[28px]")}
                 >
                   {sending ? "نرسل…" : "أرسل الجواب"}
                 </button>
@@ -390,19 +401,29 @@ export function MovingXoPhonePanel({
     // The server decides whether the mark about to move may be kept.
     const mayKeep = ghost !== undefined && view.legalCells.includes(ghost);
     return (
-      <PhoneFrameBody>
+      <PhoneFrameBody className={styles.frame}>
         <XoPhoneTop timer={timer} title="صح عليكم!" big />
         <main
           data-testid="moving-xo-phone-place"
-          className="box-border flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1.8dvh,14px)] text-center"
+          className={cn(
+            styles.place,
+            "box-border flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1.8dvh,14px)] text-center",
+          )}
         >
-          <h1 className="my-auto font-play text-[30px] font-bold leading-[44px]">
-            وين تحطونها؟
+          <h1 className={cn(PHONE_TITLE, "my-auto text-[33px] leading-[46px]")}>
+            <UnderlinedTitle text="وين تحطونها؟" />
           </h1>
-          <div className="h-[min(47.3dvh,369px)] w-[366px] max-w-full">
+          <div
+            className={cn(
+              styles.board,
+              "h-[min(47.3dvh,354px)] w-[354px] max-w-full",
+            )}
+          >
             <MovingXoBoard
               board={view.board}
               teams={teams}
+              tile="lavender"
+              locked={view.decisivePhase}
               goldCells={view.legalCells.length ? view.legalCells : openCells(view.board.cells)}
               {...(ghost !== undefined ? { ghostCell: ghost } : {})}
               label={
@@ -416,7 +437,7 @@ export function MovingXoPhonePanel({
             />
           </div>
           {mayPlace ? (
-            <p className="m-0 mt-auto pt-[min(1.8dvh,14px)] font-play text-[19px] leading-[30px] text-brand-slate [text-wrap:balance]">
+            <p className="m-0 mt-auto pt-[min(1.8dvh,14px)] font-play text-[19px] leading-[30px] text-[color:var(--look-on-soft)] [text-wrap:balance]">
               {sending === "placement"
                 ? <span data-testid="moving-xo-placement-pending">نحط علامتكم…</span>
                 : view.decisivePhase
@@ -459,6 +480,7 @@ export function MovingXoPhonePanel({
         <MovingXoBoard
           board={view.board}
           teams={teams}
+          locked={view.decisivePhase}
           {...(ghost !== undefined ? { ghostCell: ghost } : {})}
         />
       }
@@ -485,8 +507,10 @@ function XoPhoneTop({
       {timer}
       <strong
         className={cn(
-          "min-w-0 flex-1 font-play font-bold",
-          big ? "text-[26px] leading-[38px]" : "text-[22px] leading-[33px]",
+          "min-w-0 flex-1",
+          big
+            ? cn(PHONE_TITLE, "text-[30px] leading-[42px]")
+            : "font-play text-[21px] font-bold leading-[32px]",
         )}
       >
         {title}
@@ -507,20 +531,26 @@ function XoPhoneAnswer({
 }) {
   const image = question.media?.type === "image" && question.media.assets[0];
   return (
-    <PhoneFrameBody>
+    <PhoneFrameBody className={styles.frame}>
       <XoPhoneTop timer={timer} title="جاوبوا صح والعبوا حركتكم" />
       <main
         data-testid="moving-xo-phone-answer"
-        className="box-border flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1.8dvh,14px)]"
+        className={cn(
+          styles.answer,
+          "box-border flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1.8dvh,14px)]",
+        )}
       >
         {question.media && question.media.type !== "none" && (
-          <div className="flex min-h-0 justify-center">
+          <div className={cn(styles.media, "flex min-h-0 justify-center")}>
             <QuestionMedia
               question={question}
               {...(image
                 ? {
                     className:
-                      "box-border block size-[min(40dvh,312px)] rounded-[24px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#FFFDF8] object-contain",
+                      cn(
+                      styles.picture,
+                      "box-border block size-[min(40dvh,312px)] rounded-[24px] bg-white object-contain p-2",
+                    ),
                   }
                 : {})}
             />
@@ -532,7 +562,9 @@ function XoPhoneAnswer({
         >
           <BidiText>{authoredText(question.prompt, "اللغز جاهز")}</BidiText>
         </h1>
-        {actions}
+        <div className={cn(styles.press, "flex w-full justify-center")}>
+          {actions}
+        </div>
       </main>
     </PhoneFrameBody>
   );
@@ -543,7 +575,7 @@ function RightAnswer({ answer }: { answer: string }) {
   return (
     <>
       الجواب{" "}
-      <strong className="text-[hsl(var(--brand-navy))]">
+      <strong className="text-[color:var(--look-ink)]">
         <BidiText>{answer}</BidiText>
       </strong>
     </>
@@ -573,7 +605,7 @@ function XoPhoneWrong({
         <Stamp tone="coral" size={44}>
           {timedOut ? "خلص الوقت!" : "غلط!"}
         </Stamp>
-        <h1 className="m-0 mt-[min(1.3dvh,10px)] max-w-full break-words font-play text-[32px] font-bold leading-[46px] [text-wrap:balance]">
+        <h1 className="m-0 mt-[min(1.3dvh,10px)] max-w-full break-words font-play text-[30px] font-bold leading-[44px] [text-wrap:balance]">
           {timedOut ? (
             "ما وصلنا جوابكم"
           ) : (
@@ -584,11 +616,11 @@ function XoPhoneWrong({
           )}
         </h1>
         {answer.correctAnswer && (
-          <p className="m-0 max-w-full break-words font-play text-[24px] leading-[36px] text-brand-slate">
+          <p className="m-0 max-w-full break-words font-play text-[24px] leading-[36px] text-[color:var(--look-on-soft)]">
             <RightAnswer answer={answer.correctAnswer} />
           </p>
         )}
-        <p className="m-0 font-play text-[20px] leading-[31px] text-brand-slate">
+        <p className="m-0 font-play text-[20px] leading-[31px] text-[color:var(--look-on-soft)]">
           <bdi>{personPhrase("turn", nextTeamName)}</bdi>
         </p>
       </main>
@@ -617,10 +649,10 @@ function XoPhoneHanded({
         <span className="block h-[min(16.7dvh,130px)] w-[120px]">
           <TeamMascot slot={slot} className="size-full" />
         </span>
-        <h1 className="m-0 max-w-full break-words font-play text-[32px] font-bold leading-[46px]">
+        <h1 className={cn(PHONE_TITLE, "max-w-full text-[36px] leading-[50px]")}>
           {title}
         </h1>
-        <p className="m-0 font-play text-[20px] leading-[31px] text-brand-slate">
+        <p className="m-0 font-play text-[20px] leading-[31px] text-[color:var(--look-on-soft)]">
           <bdi>
             {answer.submittedAnswer === ""
               ? `${teamName} خلص وقتهم`
@@ -628,7 +660,7 @@ function XoPhoneHanded({
           </bdi>
         </p>
         {answer.correctAnswer && (
-          <p className="m-0 max-w-full break-words font-play text-[20px] leading-[31px] text-brand-slate">
+          <p className="m-0 max-w-full break-words font-play text-[20px] leading-[31px] text-[color:var(--look-on-soft)]">
             <RightAnswer answer={answer.correctAnswer} />
           </p>
         )}
@@ -653,15 +685,23 @@ function XoPhoneWait({
     <PhoneFrameBody tone="lavender">
       <main
         data-testid={testId}
-        className="box-border flex flex-1 flex-col items-center justify-center px-[18px] pb-[min(3.8dvh,30px)] pt-[min(1.5dvh,12px)] text-center"
+        className={cn(
+          styles.wait,
+          "box-border flex flex-1 flex-col items-center justify-center px-[18px] pb-[min(3.8dvh,30px)] pt-[min(1.5dvh,12px)] text-center",
+        )}
       >
-        <h1 className="m-0 break-words font-play text-[32px] font-bold leading-[46px] [text-wrap:balance]">
+        <h1 className={cn(PHONE_TITLE, "text-[34px] leading-[47px]")}>
           {title}
         </h1>
-        <span className="mb-[min(3.3dvh,26px)] mt-1 font-play text-[20px] leading-[31px] text-brand-slate [text-wrap:balance]">
+        <span className="mb-[min(3.3dvh,26px)] mt-1 font-play text-[20px] leading-[31px] text-[color:var(--look-on-soft)] [text-wrap:balance]">
           {line}
         </span>
-        <div className="h-[min(38.7dvh,302px)] w-[300px] max-w-full">
+        <div
+          className={cn(
+            styles.board,
+            "h-[min(38.7dvh,300px)] w-[300px] max-w-full",
+          )}
+        >
           {board}
         </div>
       </main>
