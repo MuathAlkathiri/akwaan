@@ -6,9 +6,17 @@ from the repository root; do not create nested lockfiles.
 ## Tests on GitHub
 
 Every pull request to `staging` or `main` runs the test suites on GitHub's
-machines, in six to eight minutes: backend unit, backend integration with MongoDB,
+machines, in about seven minutes: backend unit, backend integration with MongoDB,
 frontend, and one job for types, frontend lint, the API contract and both builds
 (`.github/workflows/tests.yml`). A run tests the branch merged into its base.
+
+**A pull request to `staging` that changes only files under `frontend/` skips the
+backend's tests.** The first job, `Scope`, decides that and its log says why. Everything
+runs for any other file (also `package-lock.json`, `.github/` and documents outside
+`frontend/`), for every pull request to `main`, and whenever the changed files are not
+certain. The frontend's tests and the checks always run in full. `Report` then says
+`The backend was skipped because only the frontend changed`; a backend job that did not
+run for any other reason is red.
 
 **Push, and read the result there. Do not run a full suite on the laptop**, nor
 `npm run verify`, which runs several: on 2026-12-23 full runs froze it. Run only the
@@ -36,7 +44,9 @@ gh run view <run> --log-failed    # what made them red
   broke, or no suite looks for a test file with that name. No list excuses that.
 
 If there is no run at all, merge the base into the branch and push. Usually the two
-conflict, or the pull request got another base after its last push.
+conflict, or the pull request got another base after its last push. After a change of
+base from `staging` to `main` the old result does not count: it may have skipped the
+backend. Push again.
 
 If a failure has nothing to do with your change, run the failed jobs once more with
 `gh run rerun <run> --failed`. A test that then passes is unstable: say so in the pull
