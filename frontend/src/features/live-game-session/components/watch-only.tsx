@@ -53,7 +53,7 @@ export function WatchOnly({
     >
       <p
         role="status"
-        className="inline-flex items-center justify-center gap-2 self-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 py-1 text-small font-extrabold text-[hsl(var(--brand-navy))]"
+        className="inline-flex items-center justify-center gap-2 self-center rounded-full bg-[var(--look-gold)] px-4 py-1 text-small font-extrabold text-[color:var(--look-ink)]"
       >
         <Eye className="size-4 shrink-0" aria-hidden />
         <span>

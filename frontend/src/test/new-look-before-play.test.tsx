@@ -1,0 +1,360 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
+import { WaitingRoom } from "@/features/live-game-session/components/waiting-room";
+import { MatchShell } from "@/features/live-game-session/match/components/match-shell";
+import { UnifiedBoard } from "@/features/live-game-session/match/components/unified-board";
+import { LAPTOP_BOARD_QUERY } from "@/features/live-game-session/match/components/use-laptop-board";
+import type { UnifiedBoardPosition } from "@/features/live-game-session/match/types";
+import {
+  PHONE_NAME_PX,
+  phoneOrbit,
+} from "@/features/worlds/components/scope-orbit";
+
+/** The room before the match and the board, in the new look (Task 4). */
+
+const api = vi.hoisted(() => ({
+  getJoinAccess: vi.fn(),
+  createJoinAccess: vi.fn(),
+}));
+vi.mock("@/features/live-game-session/api/live-session-api", async (load) => ({
+  ...(await load<
+    typeof import("@/features/live-game-session/api/live-session-api")
+  >()),
+  ...api,
+}));
+vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
+  usePlayableWorlds: () => ({
+    data: [
+      { id: "world-0", slug: "music", name: "عالم الأغاني" },
+      { id: "world-1", slug: "animals", name: "عالم الحيوانات" },
+      { id: "world-2", slug: "music", name: "عالم الأغاني" },
+    ],
+  }),
+}));
+
+const NAMES = ["ريم", "سعد", "نورة", "فهد", "لولوة بنت عبدالعزيز الطويلة", "خالد"];
+const person = (teamId: string, name: string, index: number) => ({
+  id: `${teamId}-${index}`,
+  displayName: name,
+  teamId,
+  avatarKey: "robot",
+  role: "team-player",
+  ready: false,
+  connected: true,
+  presence: "connected",
+});
+
+function wrap(node: React.ReactNode, snapshot: unknown) {
+  return (
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <LiveSessionContext.Provider
+        value={{ snapshot, connection: "connected", command: vi.fn() } as never}
+      >
+        {node}
+      </LiveSessionContext.Provider>
+    </QueryClientProvider>
+  );
+}
+
+const room = (first: number, second: number) => ({
+  sessionId: "s1",
+  revision: 1,
+  status: "waiting",
+  availableActions: ["begin"],
+  teams: [
+    { id: "team-a", name: "الفريق الأول", active: true },
+    { id: "team-b", name: "الفريق الثاني", active: true },
+  ],
+  participants: [
+    ...NAMES.slice(0, first).map((name, i) => person("team-a", name, i)),
+    ...NAMES.slice(0, second).map((name, i) => person("team-b", name, i)),
+  ],
+});
+
+const SLOTS = ["slot_1", "slot_2", "slot_3", "slot_4"] as const;
+const scored = (a: number, b: number): Partial<UnifiedBoardPosition> => ({
+  status: "completed",
+  scoreSummary: [
+    { teamId: "team-a", signedTotal: a, displayTotal: a },
+    { teamId: "team-b", signedTotal: b, displayTotal: b },
+  ],
+});
+function board(overrides: Record<string, Partial<UnifiedBoardPosition>> = {}) {
+  const positions = [0, 1, 2].flatMap((occurrenceIndex) =>
+    SLOTS.map((slotKey) => ({
+      positionKey: `${occurrenceIndex}#${slotKey}`,
+      occurrenceIndex,
+      worldId: `world-${occurrenceIndex}`,
+      slotKey,
+      challengeKey: "bomb",
+      challengeName: "القنبلة",
+      launchability: "launchable",
+      status: "available",
+      ...overrides[`${occurrenceIndex}#${slotKey}`],
+    })),
+  );
+  const teams = [
+    { teamId: "team-a", name: "ألفا", signedTotal: 0, displayTotal: 0 },
+    { teamId: "team-b", name: "بيتا", signedTotal: 0, displayTotal: 0 },
+  ];
+  return {
+    ...room(1, 1),
+    status: "active",
+    match: {
+      id: "m1",
+      revision: 1,
+      stage: { key: "board" },
+      availableActions: ["match:launch-challenge", "match:switch-turn"],
+      standings: teams,
+      scoring: { matchTotals: teams },
+      unified: {
+        selectingTeamId: "team-a",
+        occurrences: [0, 1, 2].map((occurrenceIndex) => ({
+          occurrenceIndex,
+          worldId: `world-${occurrenceIndex}`,
+          worldName: `عالم ${occurrenceIndex}`,
+          selectedScopes: [],
+        })),
+        board: { positions, totalPositionCount: 12, completedPositionCount: 0 },
+      },
+    },
+  };
+}
+
+const JOIN = {
+  joinCode: "YQ6WBTN",
+  enabled: true,
+  assignmentPolicy: "explicit",
+  createdAt: "2026-01-01T00:00:00.000Z",
+  expiresAt: "2099-01-01T02:00:00.000Z",
+};
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  window.sessionStorage.clear();
+  api.getJoinAccess.mockResolvedValue(JOIN);
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+const screenIs = (laptop: boolean) =>
+  vi.stubGlobal("matchMedia", (media: string) => ({
+    media,
+    matches: laptop && media === LAPTOP_BOARD_QUERY,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+
+describe("seats grow with the team", () => {
+  it.each([
+    [1, 6],
+    [3, 1],
+    [6, 3],
+  ])("%i against %i: everyone by name, and no seat for anyone else", (a, b) => {
+    render(wrap(<WaitingRoom />, room(a, b)));
+    for (const [team, count] of [
+      ["team-a", a],
+      ["team-b", b],
+    ] as const) {
+      const side = screen.getByTestId(`waiting-room-side-${team}`);
+      const seats = within(side).getAllByTestId("waiting-room-player");
+      expect(seats).toHaveLength(count);
+      seats.forEach((seat, index) =>
+        expect(seat).toHaveTextContent(NAMES[index]!),
+      );
+      // Nothing in the list but the players: no box that hints at a number.
+      expect(within(side).getAllByRole("listitem", { hidden: true })).toHaveLength(
+        count,
+      );
+      expect(side).not.toHaveTextContent(/مكان فاضي|فاضي/);
+    }
+  });
+
+  it("keeps the room's one released way in: one QR, one code", async () => {
+    render(wrap(<WaitingRoom />, room(1, 1)));
+    await waitFor(() =>
+      expect(screen.getByTestId("waiting-room-code")).toHaveTextContent(
+        "YQ6WBTN",
+      ),
+    );
+    expect(screen.getAllByTestId("qr-enlarge-trigger")).toHaveLength(1);
+  });
+});
+
+describe("a colour on the board means finished", () => {
+  const finish = (key: string) =>
+    screen
+      .getByTestId(`unified-position-${key}`)
+      .querySelector<HTMLElement>("[data-testid=position-disc]")!;
+
+  it.each([
+    ["laptop", true],
+    ["television", false],
+  ])("on the %s", (_name, laptop) => {
+    screenIs(laptop);
+    render(
+      wrap(
+        <UnifiedBoard actor="controller" />,
+        board({
+          "0#slot_1": scored(0, 2),
+          "0#slot_2": scored(3, 1),
+          "0#slot_3": scored(1, 1),
+          "1#slot_1": { contentSpent: true },
+          "1#slot_2": { status: "unavailable", unavailableReason: "content_short" },
+          "1#slot_3": { pausedAt: "2026-01-01", status: "in_progress" } as never,
+        }),
+      ),
+    );
+    expect(finish("0#slot_1").className).toContain("bg-team-2-base");
+    expect(finish("0#slot_1").className).not.toContain("team-1-base");
+    expect(finish("0#slot_2").className).toContain("bg-team-1-base");
+    // A draw belongs to both.
+    expect(finish("0#slot_3").className).toContain("--team-1-base");
+    expect(finish("0#slot_3").className).toContain("--team-2-base");
+    for (const key of ["0#slot_4", "1#slot_1", "1#slot_2", "1#slot_3"]) {
+      expect(finish(key).className, key).not.toMatch(/team-[12]/);
+      expect(finish(key).className, key).not.toMatch(/bg-\[[^\]]*gold/);
+      // The tick is the mark of a finished one, too.
+      expect(finish(key).querySelector(".lucide-check"), key).toBeNull();
+    }
+    expect(finish("0#slot_1").querySelector(".lucide-check")).not.toBeNull();
+  });
+
+  it("lights the page with one World, never a panel each", () => {
+    screenIs(false);
+    render(
+      wrap(
+        <MatchShell actor="controller">
+          <UnifiedBoard actor="controller" />
+        </MatchShell>,
+        board(),
+      ),
+    );
+    expect(screen.queryByTestId("board-world-panels")).toBeNull();
+    const lit = screen
+      .getAllByTestId("board-glow")
+      .filter((glow) => glow.dataset.lit === "true");
+    expect(lit).toHaveLength(1);
+    expect(lit[0]).toHaveAttribute("data-glow", "#14496B");
+  });
+
+  it("keeps a small QR for whoever comes late, and only for the host", async () => {
+    screenIs(false);
+    const { unmount } = render(
+      wrap(<MatchShell actor="controller">{null}</MatchShell>, board()),
+    );
+    expect(await screen.findByTestId("board-late-join")).toBeInTheDocument();
+    expect(api.createJoinAccess).not.toHaveBeenCalled();
+    unmount();
+    api.getJoinAccess.mockClear();
+    render(
+      wrap(<MatchShell actor="shared-screen">{null}</MatchShell>, board()),
+    );
+    expect(screen.queryByTestId("board-late-join")).toBeNull();
+    expect(api.getJoinAccess).not.toHaveBeenCalled();
+  });
+});
+
+describe("the charcoal page", () => {
+  it.each([
+    ["the room", room(1, 1)],
+    ["the board", board()],
+  ])("is under %s, header included", (_name, snapshot) => {
+    screenIs(false);
+    render(wrap(<MatchShell actor="controller">{null}</MatchShell>, snapshot));
+    expect(screen.getByTestId("match-shell")).toHaveAttribute("data-look-page");
+    expect(screen.getByTestId("match-header").className).toContain(
+      "bg-transparent",
+    );
+  });
+});
+
+describe("the Scopes on a phone", () => {
+  const boxes = (count: number, width: number, height?: number) => {
+    const orbit = phoneOrbit(count, width, height);
+    const shown = Math.min(count, count > 12 ? 8 : 12);
+    // A turning window rests half a step off, like the big ring.
+    const rest = count > 12 ? 0.5 : 0;
+    return {
+      orbit,
+      points: Array.from({ length: shown }, (_, i) =>
+        orbit.place(((i + rest) * 360) / shown),
+      ),
+    };
+  };
+
+  it("names stay readable at 360px, with 4 to 12 Scopes and past them", () => {
+    for (const count of [4, 5, 6, 7, 8, 9, 10, 11, 12, 20]) {
+      // The setup page's column, then the home's layer with a short box.
+      for (const [width, height] of [
+        [328, undefined],
+        [336, 330],
+        [336, 520],
+      ] as const) {
+        const { orbit } = boxes(count, width, height);
+        expect(orbit.scale * PHONE_NAME_PX, `${count} in ${height}`).toBeGreaterThanOrEqual(13);
+        expect(orbit.width * orbit.scale).toBeLessThanOrEqual(width + 0.5);
+        if (height) expect(orbit.height * orbit.scale).toBeLessThanOrEqual(height + 0.5);
+      }
+    }
+  });
+
+  it("no capsule touches another, nor the World, nor leaves the screen", () => {
+    for (const count of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 20]) {
+      for (const [width, height] of [
+        [328, undefined],
+        [336, 330],
+        [366, 520],
+        [812, 180],
+      ] as const) {
+        const { orbit, points } = boxes(count, width, height);
+        const { capsuleWidth: w, capsuleHeight: h, disc } = orbit;
+        const at = `${count} at ${width}×${height}`;
+        points.forEach((a, i) => {
+          expect(Math.abs(a.x) + w / 2, at).toBeLessThanOrEqual(orbit.width / 2);
+          expect(Math.abs(a.y) + h / 2, at).toBeLessThanOrEqual(orbit.height / 2);
+          const nx = Math.max(Math.abs(a.x) - w / 2, 0);
+          const ny = Math.max(Math.abs(a.y) - h / 2, 0);
+          expect(Math.hypot(nx, ny), at).toBeGreaterThan(disc / 2);
+          for (const b of points.slice(i + 1)) {
+            expect(
+              Math.max(Math.abs(a.x - b.x) - w, Math.abs(a.y - b.y) - h),
+              at,
+            ).toBeGreaterThanOrEqual(4);
+          }
+        });
+      }
+    }
+  });
+});
+
+describe("the list of converted screens", () => {
+  it("names every screen this wave owns", () => {
+    const list = JSON.parse(
+      readFileSync(
+        resolve(process.cwd(), "src/test/look-converted/before-play.json"),
+        "utf8",
+      ),
+    ) as string[];
+    for (const file of [
+      "waiting-room.tsx",
+      "join-screens.tsx",
+      "unified-board.tsx",
+      "world-orbit.tsx",
+      "laptop-orbit.tsx",
+      "next-pick-phone.tsx",
+      "scope-orbit.tsx",
+      "match-shell.tsx",
+      "occurrence-scopes-step.tsx",
+    ]) {
+      expect(list.some((path) => path.endsWith(`/${file}`)), file).toBe(true);
+    }
+  });
+});

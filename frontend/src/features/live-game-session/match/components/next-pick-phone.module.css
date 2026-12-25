@@ -1,0 +1,12 @@
+/* The picker's phone held sideways: the three Worlds beside each other, each
+   with its four challenges one under the other. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .worlds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

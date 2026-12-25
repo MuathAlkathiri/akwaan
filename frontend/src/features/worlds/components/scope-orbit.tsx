@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -37,6 +38,9 @@ import { discTint } from "./world-disc";
  * a plain bob, from a side-by-side comparison (2026-12-05). A capsule stops
  * floating under the pointer or with focus. Past twelve, the ring turns only
  * when dragged or stepped with the arrows.
+ *
+ * On a phone the ring changes shape instead of shrinking (`phoneOrbit`), so a
+ * Scope's name stays readable at 360px.
  *
  * Focus order follows `sortOrder`, not where a capsule happens to be on the
  * ring. Tabbing to a capsule that has turned out of view brings it to the top.
@@ -85,10 +89,164 @@ export function orbitGeometry(count: number): {
     capsuleHeight: CAPSULE_H * capsuleScale,
   };
 }
+
+/** Under this width the orbit takes its phone shape. */
+const PHONE_WIDTH = 640;
+/** A Scope's name on a phone, before the stage is scaled to a short box. */
+export const PHONE_NAME_PX = 15;
+/** Between two capsules, and between one and the edge: room for the float. */
+const PHONE_GAP = 6;
+const PHONE_EDGE = 4;
+
+export interface PhoneOrbit {
+  /** The stage in its own px, and what fits it into the room it was given. */
+  width: number;
+  height: number;
+  scale: number;
+  capsuleWidth: number;
+  capsuleHeight: number;
+  /** A short box: names only, without the star. */
+  starless: boolean;
+  /** The World in the middle. */
+  disc: number;
+  /** The dashed track's half-axes. */
+  ringX: number;
+  ringY: number;
+  /** Where a capsule at `theta` (0 = first place, clockwise) has its centre. */
+  place: (theta: number) => { x: number; y: number };
+}
+
+/**
+ * The same orbit on a phone. Scaling the big ring down to 330px left names of
+ * 7px, so here the capsules keep their size and the ring takes the shape of
+ * the screen: an upright track round the World, or a flat one on a phone held
+ * sideways. Capsules still travel along it when it is turned.
+ */
+export function phoneOrbit(
+  count: number,
+  width: number,
+  height?: number,
+): PhoneOrbit {
+  const sideways = width >= 560;
+  const windowed = count > SHOW_ALL_UP_TO;
+  const places = windowed ? WINDOW : Math.max(1, count);
+  const room = height && height > 0 ? height : undefined;
+
+  const build = (capsuleHeight: number) => {
+    const capsuleWidth = sideways
+      ? 122
+      : Math.min(
+          124,
+          Math.floor((width - 2 * PHONE_EDGE - 2 * PHONE_GAP) / 3),
+        );
+    // `along` is the track's long way, `across` its short way.
+    const alongSize = sideways ? capsuleWidth : capsuleHeight;
+    const acrossSize = sideways ? capsuleHeight : capsuleWidth;
+    const pitch = alongSize + PHONE_GAP;
+    let disc: number;
+    let across: number;
+    if (sideways) {
+      const free = (room ?? 260) - 2 * capsuleHeight - 24;
+      disc = Math.max(48, Math.min(104, free));
+      across = Math.max(
+        disc / 2 + capsuleHeight / 2 + PHONE_GAP + 2,
+        capsuleHeight + PHONE_GAP,
+      );
+    } else {
+      across = width / 2 - PHONE_EDGE - capsuleWidth / 2;
+      disc = Math.min(124, 2 * (across - capsuleWidth / 2 - PHONE_GAP));
+    }
+    /** The nearest a capsule may stand to the World on the long way. */
+    const clear = disc / 2 + alongSize / 2 + 16;
+
+    const onSide = windowed ? places / 2 : Math.floor((places - 1) / 2);
+    const hasEnd = !windowed && places > 1 && places % 2 === 0;
+    const sidePitch = windowed ? Math.max(pitch, clear / 1.5) : pitch;
+    // With nobody at the far end, the sides lean that way to close the ring.
+    const lean = windowed || hasEnd || onSide === 0 ? 0 : onSide === 1 ? 34 : 14;
+    const sides = Array.from({ length: onSide }, (_, i) => ({
+      along: (i - (onSide - 1) / 2) * sidePitch + lean,
+      // The turning window has no capsule at the two ends, so its first and
+      // last pairs draw together there.
+      across:
+        windowed && (i === 0 || i === onSide - 1)
+          ? acrossSize / 2 + PHONE_GAP / 2
+          : across,
+    }));
+    let end = Math.max(clear, ((onSide - 1) / 2) * sidePitch);
+    const reach = () =>
+      Math.max(windowed ? 0 : end, ...sides.map((s) => Math.abs(s.along))) +
+      alongSize / 2 +
+      PHONE_EDGE;
+    if (!windowed) {
+      // Whatever height is left bows the two ends out, towards an oval.
+      const spare = sideways
+        ? 24
+        : room === undefined
+          ? 28
+          : (room - 2 * reach()) / 2;
+      end += Math.max(0, Math.min(36, spare));
+    }
+    const longWay = 2 * reach();
+    const shortWay = 2 * (across + acrossSize / 2 + PHONE_EDGE);
+    const track = windowed ? Math.max(...sides.map((s) => s.along)) : end;
+
+    const slots = [
+      ...(windowed ? [] : [{ x: 0, y: -end }]),
+      ...sides.map((s) => ({ x: s.across, y: s.along })),
+      ...(hasEnd ? [{ x: 0, y: end }] : []),
+      ...sides
+        .slice()
+        .reverse()
+        .map((s) => ({ x: -s.across, y: s.along })),
+      // On its side the track turns a quarter, so the first place is the right
+      // end: where a line of Arabic starts.
+    ].map((slot) => (sideways ? { x: -slot.y, y: slot.x } : slot));
+
+    return {
+      width: sideways ? longWay : shortWay,
+      height: sideways ? shortWay : longWay,
+      capsuleWidth,
+      capsuleHeight,
+      disc,
+      ringX: sideways ? track : across,
+      ringY: sideways ? across : track,
+      place: (theta: number) => {
+        const at = mod((theta / 360) * places - (windowed ? 0.5 : 0), places);
+        const from = Math.floor(at) % places;
+        const a = slots[from]!;
+        const b = slots[(from + 1) % places]!;
+        const part = at - Math.floor(at);
+        return { x: a.x + (b.x - a.x) * part, y: a.y + (b.y - a.y) * part };
+      },
+    };
+  };
+
+  const full = build(68);
+  const starless = room !== undefined && (sideways || full.height > room);
+  const shape = starless ? build(sideways ? 46 : 50) : full;
+  return {
+    ...shape,
+    starless,
+    scale: Math.max(
+      0.5,
+      Math.min(1, width / shape.width, (room ?? Infinity) / shape.height),
+    ),
+  };
+}
+
 /** How far the pointer must travel before a press becomes a drag. */
 const DRAG_THRESHOLD = 6;
 
+/** `ScopeCapsule` on a phone: smaller, with its name on up to two lines. */
+const PHONE_CAPSULE =
+  "gap-0 rounded-[16px] [&>span:last-child]:whitespace-normal [&>span:last-child]:px-1.5 [&>span:last-child]:leading-[18px] [&>span:first-child:not(:last-child)]:-left-1 [&>span:first-child:not(:last-child)]:-top-1 [&>svg]:size-[24px]";
+
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+/** Measured before the first paint, so a phone never shows the big ring first. */
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /**
  * A media query, read safely on the server and in test environments that have
@@ -187,14 +345,34 @@ export function ScopeOrbit({
   const [opening] = useState(animateOpen);
   const count = scopes.length;
   const turns = count > SHOW_ALL_UP_TO;
-  const { radius, capsuleScale } = orbitGeometry(count);
-  const ringW = radius * 2 + CAPSULE_W * capsuleScale + 16;
-  const ringH = radius * 2 + CAPSULE_H * capsuleScale + 16;
+  // The room the orbit is given; nothing until it is laid out (and in tests).
+  const [room, setRoom] = useState<{ width: number; height: number }>();
+  const controls = turns ? CONTROLS_H : 0;
+  // A phone, upright or sideways: the big ring would shrink its names away.
+  const phone =
+    room &&
+    (room.width < PHONE_WIDTH ||
+      (fit === "box" && room.width < 960 && room.height < 330))
+      ? phoneOrbit(
+          count,
+          room.width,
+          fit === "box" ? Math.max(1, room.height - controls) : undefined,
+        )
+      : undefined;
+  const { radius, capsuleScale: bigScale } = orbitGeometry(count);
+  const capsuleScale = phone ? 1 : bigScale;
+  const capsuleW = phone?.capsuleWidth ?? CAPSULE_W;
+  const capsuleH = phone?.capsuleHeight ?? CAPSULE_H;
+  const disc = phone?.disc ?? DISC;
+  const ringX = phone?.ringX ?? radius;
+  const ringY = phone?.ringY ?? radius;
+  const ringW = phone?.width ?? radius * 2 + CAPSULE_W * capsuleScale + 16;
+  const ringH = phone?.height ?? radius * 2 + CAPSULE_H * capsuleScale + 16;
   const stageW = ringW;
   const cx = ringW / 2;
   const cy = ringH / 2;
   // Room for the arrows only when there are arrows.
-  const stageH = ringH + (turns ? CONTROLS_H : 0);
+  const stageH = ringH + controls;
 
   const [offset, setOffset] = useState(0);
   const offsetRef = useRef(0);
@@ -212,25 +390,33 @@ export function ScopeOrbit({
 
   // Scale the fixed-size stage to the room it is given.
   const frameRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const frame = frameRef.current;
     if (!frame || typeof ResizeObserver === "undefined") return;
     const measure = () => {
-      const byWidth = frame.clientWidth / stageW;
-      const next =
-        fit === "box"
-          ? Math.min(byWidth, frame.clientHeight / stageH)
-          : byWidth;
-      if (Number.isFinite(next) && next > 0) {
-        setScale(Math.max(0.35, Math.min(1, next)));
-      }
+      const { clientWidth: width, clientHeight: height } = frame;
+      if (width <= 0) return;
+      setRoom((now) =>
+        // Fitted to its width, the frame's height is the orbit's own doing.
+        now?.width === width && (fit === "width" || now.height === height)
+          ? now
+          : { width, height },
+      );
     };
     const observer = new ResizeObserver(measure);
     observer.observe(frame);
     measure();
     return () => observer.disconnect();
-  }, [fit, stageH, stageW]);
+  }, [fit]);
+  const fitted = room
+    ? fit === "box"
+      ? Math.min(room.width / stageW, room.height / stageH)
+      : room.width / stageW
+    : 1;
+  const scale =
+    Number.isFinite(fitted) && fitted > 0
+      ? Math.max(0.35, Math.min(1, fitted))
+      : 1;
 
   // One frame loop, for easing towards a target (arrows, focus). The ring does
   // not move on its own.
@@ -326,7 +512,14 @@ export function ScopeOrbit({
   };
 
   const endDrag = () => {
-    if (dragRef.current?.moved) suppressClickRef.current = true;
+    if (dragRef.current?.moved) {
+      suppressClickRef.current = true;
+      // A phone's capsules rest in the track's places, never between two.
+      if (phone) {
+        const between = 360 / (turns ? WINDOW : count);
+        turnTo(Math.round(offsetRef.current / between) * between);
+      }
+    }
     dragRef.current = null;
   };
 
@@ -366,30 +559,38 @@ export function ScopeOrbit({
         <div
           aria-hidden="true"
           className={cn(
-            "absolute rounded-full border-[3px] border-dashed",
+            "absolute rounded-[999px] border-[3px] border-dotted",
             tone === "dark"
-              ? "border-white/45"
-              : "border-[hsl(var(--brand-purple)/.5)]",
+              ? "border-white/40"
+              : "border-[color:var(--look-lavender)]",
             closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
           )}
           style={{
-            left: cx - radius,
-            top: cy - radius,
-            width: radius * 2,
-            height: radius * 2,
+            left: cx - ringX,
+            top: cy - ringY,
+            width: ringX * 2,
+            height: ringY * 2,
           }}
         />
 
         {world && (
-          <OrbitWorld world={world} closing={closing} cx={cx} cy={cy} />
+          <OrbitWorld
+            world={world}
+            closing={closing}
+            cx={cx}
+            cy={cy}
+            size={disc}
+            tone={tone}
+          />
         )}
 
         {/* The capsules, in sortOrder so Tab follows the catalogue. */}
         {scopes.map((scope, index) => {
           const { theta, opacity } = capsulePlacement(index, count, offset);
           const radians = (theta * Math.PI) / 180;
-          const x = radius * Math.sin(radians);
-          const y = -radius * Math.cos(radians);
+          const { x, y } = phone
+            ? phone.place(theta)
+            : { x: radius * Math.sin(radians), y: -radius * Math.cos(radians) };
           const selected = selectedScopeIds.includes(scope.id);
           return (
             <div
@@ -398,8 +599,8 @@ export function ScopeOrbit({
               data-testid="scope-orbit-slot"
               data-visible={opacity > 0 ? "true" : "false"}
               style={{
-                left: cx - CAPSULE_W / 2,
-                top: cy - CAPSULE_H / 2,
+                left: cx - capsuleW / 2,
+                top: cy - capsuleH / 2,
                 // Scaled about the capsule's own centre, so it stays on the ring.
                 transform:
                   capsuleScale === 1
@@ -436,6 +637,19 @@ export function ScopeOrbit({
                       onFocus={() => {
                         if (turns && opacity < 1) bringToTop(index);
                       }}
+                      {...(phone
+                        ? {
+                            className: cn(
+                              PHONE_CAPSULE,
+                              phone.starless && "[&>svg]:hidden",
+                              // A long name takes two lines, whole.
+                              scope.name.length > 18
+                                ? "[&>span:last-child]:text-[13px]"
+                                : "[&>span:last-child]:text-[15px]",
+                            ),
+                            style: { width: capsuleW, height: capsuleH },
+                          }
+                        : {})}
                     />
                   </div>
                 </div>
@@ -449,12 +663,12 @@ export function ScopeOrbit({
             className="absolute inset-x-0 flex justify-center"
             style={{ top: ringH }}
           >
-            <div className="flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-1 py-0.5 text-small font-bold text-[hsl(var(--brand-navy))]">
+            <div className="flex items-center gap-1 rounded-full bg-[var(--look-cream)] px-1 py-0.5 text-small font-bold text-[color:var(--look-ink)]">
               <button
                 type="button"
                 aria-label="النطاقات السابقة"
                 onClick={() => step(-1)}
-                className="grid size-9 place-items-center rounded-full hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))]"
+                className="grid size-9 place-items-center rounded-full hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)]"
               >
                 <ChevronRight className="size-4" aria-hidden />
               </button>
@@ -466,7 +680,7 @@ export function ScopeOrbit({
                 type="button"
                 aria-label="النطاقات التالية"
                 onClick={() => step(1)}
-                className="grid size-9 place-items-center rounded-full hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))]"
+                className="grid size-9 place-items-center rounded-full hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)]"
               >
                 <ChevronLeft className="size-4" aria-hidden />
               </button>
@@ -487,12 +701,17 @@ function OrbitWorld({
   closing,
   cx,
   cy,
+  size,
+  tone,
 }: {
   world: PlayableWorld;
   closing: boolean;
   /** The ring's centre on the stage. */
   cx: number;
   cy: number;
+  /** The disc, in the stage's px. */
+  size: number;
+  tone: "light" | "dark";
 }) {
   const artwork =
     getMediaUrl(world.icon?.url) || getMediaUrl(world.banner?.url) || "";
@@ -505,14 +724,14 @@ function OrbitWorld({
         closing ? "akwaan-orbit-world-out" : "akwaan-orbit-world-in",
       )}
       style={{
-        left: cx - DISC / 2,
-        top: cy - DISC / 2,
-        width: DISC,
-        height: DISC,
+        left: cx - size / 2,
+        top: cy - size / 2,
+        width: size,
+        height: size,
       }}
     >
       <span
-        className="absolute inset-0 overflow-hidden rounded-full border-[3px] border-[hsl(var(--brand-navy))] shadow-[6px_7px_0_hsl(var(--brand-navy))]"
+        className="absolute inset-0 overflow-hidden rounded-full"
         style={{ background: discTint(world.id) }}
       >
         {artwork && (
@@ -526,7 +745,17 @@ function OrbitWorld({
           />
         )}
       </span>
-      <h2 className="absolute -bottom-4 left-1/2 m-0 -translate-x-1/2 whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 py-1 font-display text-h3 font-black text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]">
+      <h2
+        className={cn(
+          "absolute left-1/2 m-0 -translate-x-1/2 whitespace-nowrap rounded-full font-normal [font-family:var(--look-title-font)]",
+          size < 160
+            ? "-bottom-3 px-3 text-[16px] leading-[26px]"
+            : "-bottom-4 px-5 py-1 text-h3",
+          tone === "dark"
+            ? "bg-[var(--look-surface-3)] text-white"
+            : "bg-[var(--look-cream)] text-[color:var(--look-ink)]",
+        )}
+      >
         {world.name}
       </h2>
     </div>
@@ -563,11 +792,11 @@ export function ScopeTray({
       data-orbit-keep
       data-testid="scope-orbit-tray"
       className={cn(
-        "flex min-h-[4rem] w-full flex-wrap items-center gap-3 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 py-2.5 shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+        "flex min-h-[4rem] w-full flex-wrap items-center gap-3 rounded-[24px] bg-[var(--look-cream)] px-4 py-2.5 text-[color:var(--look-ink)]",
         className,
       )}
     >
-      <span className="font-display text-small font-black text-[hsl(var(--brand-navy))]">
+      <span className="text-small font-black">
         {status ??
           (chosen.length ? (
             <>
@@ -581,11 +810,11 @@ export function ScopeTray({
         {chosen.map(({ scope, tint }) => (
           <li
             key={scope.id}
-            className="flex items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[#F6E3B4] py-1 pe-1 ps-3 text-small font-semibold text-[hsl(var(--brand-navy))]"
+            className="flex items-center gap-1.5 rounded-full bg-[var(--look-gold)] py-1 pe-1 ps-3 text-small font-bold"
           >
             <i
               aria-hidden="true"
-              className="size-2.5 rounded-full border-[1.5px] border-[hsl(var(--brand-navy))]"
+              className="size-2.5 rounded-full"
               style={{ background: tint }}
             />
             {scope.name}
@@ -593,7 +822,7 @@ export function ScopeTray({
               type="button"
               aria-label={`إزالة ${scope.name}`}
               onClick={() => onToggle(scope.id)}
-              className="grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-white/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))]"
+              className="grid size-7 place-items-center rounded-full hover:bg-white/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)]"
             >
               <X className="size-3.5" aria-hidden />
             </button>

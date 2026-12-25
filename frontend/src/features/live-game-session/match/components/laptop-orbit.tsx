@@ -1,8 +1,8 @@
-import { Check, Loader2, Lock, type LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * The World as the laptop board draws it: a bigger planet, one purple ring,
+ * The World as the laptop board draws it: a bigger planet, one dotted ring,
  * and discs of a fixed size standing on it. `world-orbit.tsx` decides what
  * each position is; this file only draws it.
  */
@@ -22,8 +22,11 @@ function RingHalf({ front }: { front: boolean }) {
       aria-hidden
       viewBox="0 0 448 330"
       fill="none"
-      stroke="hsl(var(--brand-purple))"
-      strokeWidth="4"
+      stroke="white"
+      strokeOpacity=".5"
+      strokeWidth="3.5"
+      strokeLinecap="round"
+      strokeDasharray="0.1 11"
       className="absolute inset-0 size-full"
     >
       <path
@@ -50,7 +53,6 @@ export function LaptopOrbitFrame({
           with things standing on its edge. */}
       <span
         data-testid="laptop-planet"
-        // The board's rays turn around this box's centre.
         data-planet
         className="absolute left-1/2 top-1/2 grid aspect-square w-[57%] -translate-x-1/2 -translate-y-1/2 place-items-center"
       >
@@ -58,7 +60,7 @@ export function LaptopOrbitFrame({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={artwork} alt="" className="size-full object-contain" />
         ) : (
-          <span className="font-display grid size-[88%] place-items-center rounded-full bg-brand-mist p-3 text-center text-body font-black text-[hsl(var(--brand-navy)/.65)]">
+          <span className="grid size-[88%] place-items-center rounded-full bg-[var(--look-surface-3)] p-3 text-center text-body font-bold text-white">
             {worldName}
           </span>
         )}
@@ -69,66 +71,27 @@ export function LaptopOrbitFrame({
   );
 }
 
+/** The circle, and the challenge's name above or below it. */
 export function LaptopNodeBody({
   name,
-  Icon,
   labelAbove,
-  completed,
-  ownerFill,
-  locked,
-  inProgress,
-  pending,
-  interactive,
+  dim,
+  disc,
 }: {
   name: string;
-  Icon: LucideIcon;
   labelAbove: boolean;
-  completed: boolean;
-  /** The winning team's fill; absent on a draw, which stays navy. */
-  ownerFill?: string;
-  locked: boolean;
-  inProgress: boolean;
-  pending: boolean;
-  interactive: boolean;
+  /** Cannot be picked: the name steps back with its circle. */
+  dim: boolean;
+  disc: ReactNode;
 }) {
   return (
     <>
-      <span
-        data-testid="position-disc"
-        className={cn(
-          "grid size-full place-items-center rounded-full border-4 border-[hsl(var(--brand-navy))] text-[hsl(var(--brand-navy))] group-focus-visible:ring-4 group-focus-visible:ring-[hsl(var(--brand-purple))] group-focus-visible:ring-offset-2",
-          completed
-            ? cn("text-white", ownerFill ?? "bg-[hsl(var(--brand-navy))]")
-            : locked
-              ? "border-[3px] border-[hsl(var(--brand-navy)/.22)] bg-muted text-muted-foreground"
-              : cn(
-                  "shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                  inProgress ? "bg-brand-mist" : "bg-white",
-                ),
-          interactive &&
-            "transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none",
-        )}
-      >
-        {pending ? (
-          <Loader2
-            className="size-6 animate-spin motion-reduce:animate-none"
-            aria-hidden
-          />
-        ) : completed ? (
-          <Check className="size-7" strokeWidth={3.4} aria-hidden />
-        ) : locked ? (
-          <Lock data-testid="position-lock" className="size-5" aria-hidden />
-        ) : (
-          <Icon className="size-6" aria-hidden />
-        )}
-      </span>
+      {disc}
       <span
         className={cn(
-          // A soft white halo, so a name reads on the rays.
-          "absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-display text-[18px] font-extrabold leading-[28px] [text-shadow:0_0_4px_#fff,0_0_4px_#fff,0_0_4px_#fff]",
-          labelAbove ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+11px)]",
-          completed && "text-brand-slate",
-          locked && "text-muted-foreground",
+          "absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[20px] font-normal leading-[28px] [font-family:var(--look-title-font)]",
+          labelAbove ? "bottom-[calc(100%+3px)]" : "top-[calc(100%+5px)]",
+          dim && "text-[color:var(--look-lavender)]",
         )}
       >
         {name}

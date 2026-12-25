@@ -146,9 +146,12 @@ describe("the Match shell around the challenge lobby", () => {
     expectNavy(false);
   });
 
-  it("keeps the white header off the preflight", () => {
+  it("gives the board the charcoal page, and never the lobby's backdrop", () => {
     show({ stage: "board" });
-    expectNavy(false);
+    expect(screen.getByTestId("match-header").className).toContain(
+      "bg-transparent",
+    );
+    expect(screen.queryByTestId("challenge-lobby-backdrop")).toBeNull();
   });
 
   it.each(["participant", "shared-screen"] as const)(

@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import { Check, Layers, Puzzle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { LookButton } from "@/components/look/look-button";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { cn } from "@/lib/utils";
 import { ARABIC_NOUNS, arabicNoun } from "@/lib/arabic-plural";
 import { WorldArtworkPending } from "@/features/worlds/components/world-cover";
-import { JourneySection } from "@/features/worlds/components/journey-shell";
 import { JourneyError } from "@/features/worlds/components/journey-error";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { playableWorlds } from "@/features/worlds/utils/featured-worlds";
@@ -17,6 +16,7 @@ import {
   occurrenceLabel,
 } from "../state/match-setup-draft";
 import { useScopeAvailability } from "../api/setup-content-check";
+import { SetupEmpty, SetupLoading, SetupSection } from "./setup-section";
 
 /**
  * Choosing the World of one occurrence.
@@ -53,20 +53,12 @@ export function OccurrenceWorldStep({
   };
 
   return (
-    <JourneySection
-      id="occurrence-world"
+    <SetupSection
       title={`اختر ${occurrenceLabel(occurrenceIndex)}`}
       description="بعد ما تختار العالم تختار نطاقاته الأربعة. تقدر تكرّر نفس العالم في محطة ثانية."
     >
       {query.isLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }, (_, index) => (
-            <div
-              key={index}
-              className="h-52 animate-pulse rounded-3xl border border-border bg-card"
-            />
-          ))}
-        </div>
+        <SetupLoading />
       ) : query.isError ? (
         <JourneyError
           title="ما قدرنا نحمّل العوالم"
@@ -75,7 +67,7 @@ export function OccurrenceWorldStep({
           retrying={query.isFetching}
         />
       ) : worlds.length ? (
-        <ul className="grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {worlds.map((world) => (
             <li key={world.id}>
               <WorldChoiceCard
@@ -89,11 +81,9 @@ export function OccurrenceWorldStep({
           ))}
         </ul>
       ) : (
-        <p className="rounded-3xl border border-border bg-card p-10 text-center text-small leading-ui text-muted-foreground">
-          لا توجد عوالم جاهزة للعب بعد.
-        </p>
+        <SetupEmpty>لا توجد عوالم جاهزة للعب بعد.</SetupEmpty>
       )}
-    </JourneySection>
+    </SetupSection>
   );
 }
 
@@ -121,48 +111,45 @@ function WorldChoiceCard({
       data-used-up={usedUp ? "true" : undefined}
       onClick={() => onChoose(world.id)}
       className={cn(
-        "group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border bg-card text-right shadow-[0_10px_30px_rgba(24,16,54,.06)] transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2",
+        "group relative flex h-full w-full flex-col overflow-hidden rounded-[28px] bg-[var(--look-surface-2)] text-right text-white transition-transform duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)] motion-reduce:transition-none",
         usedUp
-          ? "cursor-not-allowed border-border opacity-60"
+          ? "cursor-not-allowed opacity-60"
           : selected
-            ? "border-primary/45 ring-2 ring-primary/20"
-            : "border-border hover:-translate-y-0.5 hover:border-primary/25",
+            ? "ring-4 ring-[var(--look-gold-deep)]"
+            : "hover:-translate-y-1 motion-reduce:hover:translate-y-0",
       )}
     >
       {/* The same pending plate the home grid uses. A World waiting for artwork
           must not look like two different problems on two screens. */}
       <span
-        className="relative -mx-px -mt-px mb-px block h-28 w-[calc(100%+2px)] overflow-hidden bg-primary/[0.06]"
+        className="relative mb-3 block h-32 w-full overflow-hidden bg-[var(--look-surface-3)]"
         data-has-artwork={cover ? "true" : "false"}
       >
         {cover ? (
-          <>
-            <Image
-              src={cover}
-              alt=""
-              fill
-              unoptimized
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover"
-            />
-            <span className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
-          </>
+          <Image
+            src={cover}
+            alt=""
+            fill
+            unoptimized
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+          />
         ) : (
           <WorldArtworkPending />
         )}
         {selected && (
-          <span className="absolute left-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground">
+          <span className="absolute left-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-[var(--look-gold)] text-[color:var(--look-ink)]">
             <Check className="h-5 w-5" aria-hidden />
           </span>
         )}
       </span>
       <span className="flex flex-1 flex-col gap-2 px-5 pb-5">
         <span className="flex items-center gap-2">
-          <span className="block text-lead font-black text-foreground">
+          <span className="block text-[23px] leading-[34px] [font-family:var(--look-title-font)]">
             {world.name}
           </span>
           {repeated && (
-            <span className="rounded-full border border-primary/20 bg-primary/[0.07] px-2 py-0.5 text-small font-black text-primary">
+            <span className="rounded-full bg-[var(--look-surface-3)] px-3 py-0.5 text-small font-bold text-[color:var(--look-lavender-soft)]">
               مُختار في محطة أخرى
             </span>
           )}
@@ -170,17 +157,17 @@ function WorldChoiceCard({
         {usedUp && (
           <span
             data-testid="world-used-up"
-            className="text-small font-bold text-foreground"
+            className="text-small font-bold text-[color:var(--look-gold)]"
           >
             ما بقى فيه 4 نطاقات جديدة لكم.
           </span>
         )}
         {world.description && (
-          <span className="line-clamp-2 text-small leading-ui text-muted-foreground">
+          <span className="line-clamp-2 text-small leading-ui text-[color:var(--look-on-soft)]">
             {world.description}
           </span>
         )}
-        <span className="mt-auto flex flex-wrap gap-3 pt-1 text-small font-bold text-muted-foreground">
+        <span className="mt-auto flex flex-wrap gap-3 pt-1 text-small font-bold text-[color:var(--look-on-soft)]">
           <span className="inline-flex items-center gap-1.5">
             <Layers className="h-4 w-4" aria-hidden />
             <span className="akwaan-numeral">{world.scopeCount}</span>{" "}
@@ -213,16 +200,10 @@ export function StepFooter({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-border bg-card px-6 py-5 shadow-[0_10px_30px_rgba(24,16,54,.05)]">
-      <Button
-        type="button"
-        variant="outline"
-        disabled={backDisabled}
-        onClick={onBack}
-        className="rounded-[var(--radius)] font-black"
-      >
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[28px] bg-[var(--look-surface-2)] px-6 py-4">
+      <LookButton tone="quiet" disabled={backDisabled} onClick={onBack}>
         رجوع
-      </Button>
+      </LookButton>
       <div className="flex flex-wrap items-center gap-3">{children}</div>
     </div>
   );
