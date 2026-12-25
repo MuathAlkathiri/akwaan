@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { LookStage } from "@/components/look/look-stage";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import {
@@ -9,6 +10,7 @@ import {
   TeamDot,
   type FieldTeam,
 } from "../match/components/stage/play-field";
+import { useStageGlow } from "../match/components/stage/stage-context";
 import {
   QASSA_ATHAR_CHALLENGE_NAME,
   QASSA_ATHAR_FLIP_STAGGER_MS,
@@ -34,11 +36,11 @@ const COLUMN_WEIGHT: Record<string, number> = {
   legs: 0.9,
 };
 
-const NAVY = "hsl(var(--brand-navy))";
-const TONE_FILL = {
-  match: "#5FD6A0",
-  miss: "#FFE4DF",
-  hint: "#F3DFB4",
+/** What a cell or a chip wears: green, a red tint, or a gold one. */
+export const QASSA_ATHAR_TONE = {
+  match: "bg-[var(--look-right)] text-white",
+  miss: "bg-[color-mix(in_srgb,var(--look-wrong)_16%,white)] text-[color:var(--look-ink)]",
+  hint: "bg-[color-mix(in_srgb,var(--look-gold)_80%,white)] text-[color:var(--look-ink)]",
 } as const;
 
 /**
@@ -69,10 +71,10 @@ export function QassaAtharTvScreen({
   testId: string;
 }) {
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={useStageGlow(rayColor)}
       data-testid={testId}
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       <PlayTopRow
         {...(scope ? { scope } : {})}
@@ -95,7 +97,7 @@ export function QassaAtharTvScreen({
           </div>
         }
       />
-    </section>
+    </LookStage>
   );
 }
 
@@ -120,12 +122,15 @@ function CellIcon({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke={NAVY}
+      stroke="currentColor"
       strokeWidth="3.4"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
-      className="flex-none"
+      className={cn(
+        "flex-none",
+        cell.verdict === "mismatch" && "text-[color:var(--look-wrong)]",
+      )}
     >
       <path d={path} />
     </svg>
@@ -201,7 +206,6 @@ export function QassaAtharTable({
     const gridRow = number + 1;
     if (row?.kind === "guess") {
       const fresh = freshGuess === number;
-      const border = fresh ? "3.5px" : "2.5px";
       return [
         <div
           key={`g-${number}`}
@@ -210,10 +214,10 @@ export function QassaAtharTable({
           data-kind="guess"
           {...(row.correct ? { "data-correct": "true" } : {})}
           className={cn(
-            "box-border flex min-w-0 items-center gap-[7px] overflow-hidden whitespace-nowrap rounded-xl px-2 text-[20px] font-bold",
-            row.correct ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
+            "box-border flex min-w-0 items-center gap-2 overflow-hidden whitespace-nowrap rounded-xl px-2.5 text-[23px] font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)]",
+            row.correct ? "bg-[var(--look-gold)]" : "bg-[var(--look-cream)]",
           )}
-          style={{ gridRow, gridColumn: 2, border: `${border} solid ${NAVY}` }}
+          style={{ gridRow, gridColumn: 2 }}
         >
           <TeamDot slot={slotOf(row.teamId)} size={15} />
           <bdi className="min-w-0 truncate">{row.nameAr}</bdi>
@@ -228,14 +232,13 @@ export function QassaAtharTable({
               data-verdict={cell.verdict}
               data-tone={tone}
               className={cn(
-                "box-border flex min-w-0 items-center justify-between gap-1 rounded-xl pe-1.5 ps-2 text-[16px] font-bold",
+                "box-border flex min-w-0 items-center justify-between gap-1 rounded-xl pe-2 ps-2.5 text-[17px] font-bold",
+                QASSA_ATHAR_TONE[tone],
                 fresh && styles.flip,
               )}
               style={{
                 gridRow,
                 gridColumn: index + 3,
-                border: `${border} solid ${NAVY}`,
-                background: TONE_FILL[tone],
                 ...(fresh
                   ? ({
                       animationDelay: `${index * QASSA_ATHAR_FLIP_STAGGER_MS}ms`,
@@ -265,16 +268,12 @@ export function QassaAtharTable({
           role="row"
           data-testid={`qassa-athar-row-${number}`}
           data-kind="timeout"
-          className="box-border flex min-w-0 items-center gap-2.5 rounded-xl bg-white/70 px-3.5 text-[19px] font-bold"
-          style={{
-            gridRow,
-            gridColumn: "2 / -1",
-            border: "2.5px solid #BBA67C",
-          }}
+          className="box-border flex min-w-0 items-center gap-2.5 rounded-xl bg-white/[0.08] px-3 text-[20px] font-bold"
+          style={{ gridRow, gridColumn: "2 / -1" }}
         >
           <TeamDot slot={slotOf(row.teamId)} size={15} />
           <bdi className="min-w-0 truncate">{teamName(row.teamId)}</bdi>
-          <span className="flex-none font-medium text-brand-slate">
+          <span className="flex-none font-medium text-[color:var(--look-on-soft)]">
             خلص وقتهم
           </span>
         </div>,
@@ -286,12 +285,8 @@ export function QassaAtharTable({
           key={`choose-${number}`}
           role="row"
           data-testid="qassa-athar-turn-row"
-          className="box-border flex min-w-0 items-center gap-[9px] rounded-xl bg-white px-3.5 text-[21px] font-bold shadow-[0_0_0_4px_hsl(var(--brand-gold))]"
-          style={{
-            gridRow,
-            gridColumn: "2 / -1",
-            border: `3px solid ${NAVY}`,
-          }}
+          className="box-border flex min-w-0 items-center gap-2.5 rounded-xl bg-[var(--look-cream)] px-3 text-[24px] font-normal text-[color:var(--look-ink)] shadow-[0_0_0_4px_var(--look-gold)] [font-family:var(--look-title-font)]"
+          style={{ gridRow, gridColumn: "2 / -1" }}
         >
           <TeamDot slot={slotOf(choosingTeamId)} size={15} />
           <bdi className="min-w-0 truncate">
@@ -305,12 +300,8 @@ export function QassaAtharTable({
         key={`e-${number}`}
         aria-hidden
         data-testid={`qassa-athar-empty-${number}`}
-        className="box-border min-w-0 rounded-xl bg-white/35"
-        style={{
-          gridRow,
-          gridColumn: "2 / -1",
-          border: "2.5px dashed #D3BE93",
-        }}
+        className="box-border min-w-0 rounded-xl bg-white/[0.06]"
+        style={{ gridRow, gridColumn: "2 / -1" }}
       />,
     ];
   };
@@ -333,7 +324,7 @@ export function QassaAtharTable({
           <div
             key={`h-${label}`}
             role="columnheader"
-            className="min-w-0 truncate text-center text-[18px] font-bold leading-[30px]"
+            className="min-w-0 truncate text-center text-[19px] font-bold leading-[30px] text-[color:var(--look-on-soft)]"
             style={{ gridRow: 1, gridColumn: index + 2 }}
           >
             {label}
@@ -349,23 +340,22 @@ export function QassaAtharTable({
             data-testid={`qassa-athar-group-${group.points}`}
             data-state={current ? "current" : passed ? "passed" : "future"}
             className={cn(
-              "box-border flex min-w-0 items-center justify-center rounded-2xl text-center font-bold leading-[25px]",
+              "box-border flex min-w-0 items-center justify-center rounded-2xl text-center text-[21px] font-normal leading-[27px] [font-family:var(--look-title-font)]",
               current
-                ? "bg-[hsl(var(--brand-gold))] text-[18px]"
-                : "bg-white/40 text-[16px] text-[#8A7548]",
-              passed && "line-through",
+                ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+                : "bg-white/[0.08] text-[color:var(--look-lavender)]",
+              passed && "line-through opacity-60",
             )}
             style={{
               gridRow: `${group.from + 1} / span ${group.to - group.from + 1}`,
               gridColumn: 1,
-              border: current
-                ? `3px solid ${NAVY}`
-                : "2.5px dashed #BBA67C",
             }}
           >
             {group.points === 3 ? (
               <span>
-                3
+                <span className="text-[34px] font-extrabold leading-[36px] [font-family:var(--look-number-font)]">
+                  3
+                </span>
                 <br />
                 نقاط
               </span>

@@ -1,0 +1,7 @@
+[
+  "features/live-game-session/components/qassa-athar-gameplay-panel.tsx",
+  "features/live-game-session/components/qassa-athar-phone-screen.tsx",
+  "features/live-game-session/components/qassa-athar-tv-screen.tsx",
+  "features/live-game-session/components/qassa-athar.module.css",
+  "features/live-game-session/match/components/qassa-athar-result-recap.tsx"
+]
