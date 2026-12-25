@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqList, FaqStructuredData } from "@/components/akwaan/faq-list";
 import { SitePage } from "@/components/akwaan/site-page";
 import { LookTitle } from "@/components/look/look-title";
 import { FaqPriceAnswer } from "@/features/payments/components/faq-price-answer";
 import { priceAnswer } from "@/features/payments/components/price-answer";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "الأسئلة الشائعة",
-  description:
-    "أجوبة سريعة عن أكوان: كم لاعب تحتاج اللعبة، هل كل واحد يحتاج حساب، هل تشتغل على أي جوال، وش يصير لو انقطع أحد، وكم تطول المباراة.",
-};
+export const metadata = pageMetadata("/faq");
 
 const PRICE_QUESTION = "كم تكلفة أكوان؟";
 
@@ -81,27 +78,13 @@ const FAQ = [
 ] as const;
 
 export default function FaqPage() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ.map(({ question, answer }) => ({
-      "@type": "Question",
-      name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer },
-    })),
-  };
-
   const link =
     "font-bold text-[color:var(--look-gold)] underline decoration-2 underline-offset-4 hover:text-white";
 
   return (
     <SitePage>
       <div className="mx-auto w-full max-w-[1180px] px-4 pb-32 pt-8 sm:px-8 sm:pt-12">
-        <script
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <FaqStructuredData items={FAQ} />
 
         <LookTitle mark="الشائعة">الأسئلة </LookTitle>
         <p className="mt-5 max-w-2xl text-lead text-[color:var(--look-on-soft)]">
@@ -115,29 +98,13 @@ export default function FaqPage() {
 
         <div className="mt-10 flex flex-col items-start gap-8 lg:flex-row">
           <div className="flex w-full min-w-0 flex-1 flex-col gap-5">
-            {FAQ.map(({ question, answer }, index) => (
-              // Native disclosure: it opens with a keyboard, a screen reader
-              // announces its state, and it needs no script to work.
-              <details
-                key={question}
-                open={index === 0}
-                className="group rounded-[20px] bg-[var(--look-surface-3)]"
-              >
-                <summary className="flex min-h-[4.25rem] cursor-pointer list-none items-center justify-between gap-4 px-5 rounded-[20px] py-3 text-h3 font-extrabold text-white sm:px-6 [&::-webkit-details-marker]:hidden">
-                  {question}
-                  <span
-                    aria-hidden
-                    className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--look-track)] text-h3 font-bold leading-none group-open:bg-[var(--look-gold)] group-open:text-[color:var(--look-ink)]"
-                  >
-                    <span className="group-open:hidden">+</span>
-                    <span className="hidden group-open:inline">−</span>
-                  </span>
-                </summary>
-                <p className="m-0 px-5 pb-6 text-body text-[#d9d9e0] sm:px-6">
-                  {question === PRICE_QUESTION ? <FaqPriceAnswer /> : answer}
-                </p>
-              </details>
-            ))}
+            <FaqList
+              items={FAQ.map(({ question, answer }) => ({
+                question,
+                answer:
+                  question === PRICE_QUESTION ? <FaqPriceAnswer /> : answer,
+              }))}
+            />
           </div>
 
           <aside className="w-full shrink-0 rounded-[24px] bg-[var(--look-surface-3)] p-6 text-white lg:sticky lg:top-28 lg:w-[320px]">

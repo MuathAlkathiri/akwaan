@@ -435,6 +435,7 @@ export class EngineJobAdminService {
         mechanicKey,
         scopeKey,
         used,
+        songPins: this.contexts.firstNotePins?.(),
         sourcedRecords:
           sourcedNumbers && ((path) => sourcedNumbers.records(path)),
       });

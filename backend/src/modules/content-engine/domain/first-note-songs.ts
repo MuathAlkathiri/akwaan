@@ -66,6 +66,11 @@ export interface FirstNotePinnedSong {
    * hear here (the answer is the title), but never in a who-sang-it family.
    */
   singleSinger: boolean;
+  /**
+   * Approved in the song library, not pinned in code. Its hint is always the
+   * singer or its sourced era: no clue or answer of it is the model's.
+   */
+  fromLibrary?: boolean;
 }
 
 export interface FirstNoteSongScope {
@@ -125,13 +130,14 @@ export function pinnedSongTitleKeys(song: FirstNotePinnedSong): string[] {
 
 /**
  * The Scope that owns a song another Scope's catalog is about to offer, or
- * null. A song lives in one Scope only: matched by the store track, or by the
+ * null; with no asking Scope, whichever Scope pins it. A song lives in one
+ * Scope only: matched by the store track, or by the
  * artist and any of the song's titles, so another recording of the same song
  * (a reissue, a second album) is caught too.
  */
 export function reservedSongOwner(
   song: { trackId?: number; artistId: number; trackName: string },
-  askingScopeKey: string,
+  askingScopeKey: string | null,
   registry: FirstNoteSongRegistry = FIRST_NOTE_SONG_REGISTRY,
 ): string | null {
   const key = songTitleKey(song.trackName);

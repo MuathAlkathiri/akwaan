@@ -299,6 +299,9 @@ describe("a finished batch on the generator page", () => {
       "ولّدنا 13 من 15 — الباقي مكرر، والميزانية ما تكفي نعوّضها",
     );
     expect(shortfallSentence({ ...shortfall, reason: "missing_audio" }, null)).toBe("ولّدنا 13 من 15 — أصوات ناقصة");
+    expect(
+      shortfallSentence({ target: 10, produced: 4, reason: "used_up", stoppedBy: "used_up" }, "أغاني عراقية"),
+    ).toBe("ولّدنا 4 من 10 — خلصت الأغاني الحقيقية");
     expect(shortfallSentence(null, "الطيور")).toBeNull();
   });
 

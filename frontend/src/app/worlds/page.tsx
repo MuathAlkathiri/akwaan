@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { SitePage } from "@/components/akwaan/site-page";
 import { Spark } from "@/components/akwaan/sticker";
 import { LookButton } from "@/components/look/look-button";
 import { LookTitle } from "@/components/look/look-title";
+import { SearchPageLinks } from "@/features/search-pages/search-page-links";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "العوالم",
-  description:
-    "وش يعني «عالم» في أكوان، ووش يتغيّر في اللعب لما تغيّرون العالم: التحدي الخاص، المجالات، والمحتوى اللي يجيكم في المباراة.",
-};
+export const metadata = pageMetadata("/worlds");
 
 /**
  * The Worlds explainer.
@@ -169,6 +166,7 @@ export default function WorldsIndexPage() {
             </Link>
           </div>
         </section>
+        <SearchPageLinks />
       </div>
     </SitePage>
   );

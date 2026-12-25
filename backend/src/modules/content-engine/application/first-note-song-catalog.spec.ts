@@ -219,7 +219,8 @@ describe('من أول نغمة song catalog', () => {
       count: 4,
       variantKeys: ['trend', 'big-hit', 'mid-fame', 'classic'],
     });
-    expect(catalog).toBeNull();
+    // Not "no songs left": the store never said so.
+    expect(catalog).toEqual({ songs: [], storeRefused: true });
     expect(fake.listArtistSongs).toHaveBeenCalledTimes(1);
   });
 

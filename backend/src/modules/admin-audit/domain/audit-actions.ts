@@ -131,6 +131,9 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   'ContentEngineMediaLibraryController.adopt': engine('اعتمد صورة للمكتبة'),
   'ContentEngineMediaLibraryController.add': engine('أضاف صورة للمكتبة'),
   'ContentEngineMediaLibraryController.remove': engine('حذف صورة من المكتبة'),
+  'ContentEngineSongLibraryController.decide': engine(
+    'قرّر في أغنية من المكتبة',
+  ),
   'ContentEngineAnswerAliasController.create': engine('أضاف إجابة بديلة'),
   'ContentEngineAnswerAliasController.update': engine('عدّل إجابة بديلة'),
   'ContentEngineAnswerAliasController.remove': engine('حذف إجابة بديلة'),

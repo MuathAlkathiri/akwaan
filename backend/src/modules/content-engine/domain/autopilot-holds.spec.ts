@@ -86,6 +86,13 @@ describe('what an automatic batch says about its cell', () => {
       'generation',
     ],
     [
+      'the song store did not answer',
+      { reason: 'FIRST_NOTE_CATALOG_UNAVAILABLE: the store refused' },
+      'outside',
+      0,
+      'FIRST_NOTE_CATALOG_UNAVAILABLE',
+    ],
+    [
       'search credit ran out',
       { reason: 'SEARCH_CREDITS_EXHAUSTED: Serper balance is spent' },
       'outside',

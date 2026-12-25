@@ -10,7 +10,7 @@ export const SITE_URL = "https://playakwaan.com";
 
 export const SITE_NAME = "أكوان";
 
-export const SITE_TITLE = "أكوان — لعبة جماعية لعوالم وتحديات";
+export const SITE_TITLE = "لعبة أكوان | لعبة جماعية للجمعات على الشاشة والجوال";
 
 /** The home-screen name, without the tagline. */
 export const SITE_SHORT_NAME = "أكوان";
@@ -22,7 +22,86 @@ export const SITE_THEME_COLOR = "#1e1e22";
 export const SITE_BACKGROUND_COLOR = "#2b2b31";
 
 export const SITE_DESCRIPTION =
-  "أكوان لعبة جماعية للمة والسفرات: شغّلوها على شاشة واحدة وكل واحد يشارك من جواله، واختاروا بين عوالم مختلفة وتحديات متنوعة تضحّك الكل وتخلي المنافسة حماس.";
+  "أكوان لعبة جماعية للجمعات، فريق ضد فريق: شاشة وحدة قدام الكل وكل واحد يلعب بجواله. اختاروا 3 عوالم وابدؤوا من المتصفح على طول، بدون تحميل أي تطبيق.";
+
+/**
+ * Every page a stranger can find through a search engine, and what its result
+ * says; `page-metadata.ts` turns it into the page's metadata. `/try` is not
+ * here: its words come from the trial it offers.
+ */
+export const PUBLIC_PAGES = {
+  "/": {
+    title: SITE_TITLE,
+    // Already carries the name, so the layout's «| أكوان» is not added.
+    named: true,
+    description: SITE_DESCRIPTION,
+  },
+  "/how-to-play": {
+    title: "كيف تلعب",
+    description:
+      "دليل أكوان من الصفر: وش تحتاجون، كيف ينضم اللاعبون بمسح رمز واحد، كيف تتكوّن المباراة من 3 عوالم و12 تحدي، وكيف تُحسب النقاط.",
+  },
+  "/worlds": {
+    // Only Worlds open to players.
+    title: "عوالم أكوان: أنمي، أفلام، كورة، أغاني وأكثر",
+    named: true,
+    description:
+      "وش يعني «عالم» في أكوان، ووش يتغيّر في اللعب لما تغيّرون العالم: التحدي الخاص، المجالات، والمحتوى اللي يجيكم في المباراة.",
+  },
+  "/faq": {
+    title: "الأسئلة الشائعة",
+    description:
+      "أجوبة سريعة عن أكوان: كم لاعب تحتاج اللعبة، هل كل واحد يحتاج حساب، هل تشتغل على أي جوال، وش يصير لو انقطع أحد، وكم تطول المباراة.",
+  },
+  // The three pages for people who search without knowing the name. Their
+  // titles carry it already.
+  "/group-games": {
+    title: "ألعاب جماعية للجمعات بالجوال | لعبة أكوان",
+    named: true,
+    description:
+      "12 تحدي مختلف في لعبة وحدة: فريق ضد فريق، شاشة وحدة وكل واحد بجواله. بدون تطبيق، وأول مباراة مجانية.",
+  },
+  "/guess-the-song": {
+    title: "خمّن الأغنية من أول نغمة | لعبة أكوان",
+    named: true,
+    description:
+      "تراهنون كم ثانية تكفيكم، وتسمعون بداية الأغنية وتجاوبون. أغاني سعودية وخليجية ومصرية وأجنبية وسبيستون.",
+  },
+  "/anime-quiz": {
+    title: "أسئلة أنمي مع الأجوبة: ناروتو وون بيس وأكثر | أكوان",
+    named: true,
+    description:
+      "10 أسئلة أنمي مع أجوبتها من ناروتو وون بيس وهجوم العمالقة وقاتل الشياطين، وبعدها تحدّوا أصحابكم على الشاشة.",
+  },
+  "/shop": {
+    title: "المتجر",
+    // No figures here: the prices live in one place (the backend catalogue),
+    // and a copy in the page description is how Google kept showing
+    // 15 / 60 / 150 after they changed.
+    description:
+      "أسعار باقات مباريات أكوان: مباراة وحدة، أو 3، أو 6 مباريات. تدفع مرة وحدة، بلا اشتراك ولا تجديد تلقائي.",
+  },
+  "/terms": {
+    title: "شروط الاستخدام",
+    description:
+      "شروط استخدام لعبة أكوان الرقمية، بما في ذلك الدفع والاستخدام المقبول.",
+  },
+  "/privacy": {
+    title: "سياسة الخصوصية",
+    description:
+      "توضح سياسة خصوصية أكوان البيانات المستخدمة في اللعب والدفع وحقوق طلب حذفها.",
+  },
+  "/refund": {
+    title: "سياسة الاسترجاع",
+    description:
+      "شروط استرجاع مدفوعات جلسات أكوان الرقمية وطريقة تقديم الطلب ومدته.",
+  },
+} as const satisfies Record<
+  string,
+  { title: string; description: string; named?: true }
+>;
+
+export type PublicPath = keyof typeof PUBLIC_PAGES;
 
 /**
  * Every spelling a player might type, declared as one entity.

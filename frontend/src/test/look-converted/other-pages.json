@@ -17,5 +17,11 @@
   "features/my-matches/my-matches-page.tsx",
   "app/worlds/page.tsx",
   "app/faq/page.tsx",
-  "app/not-found.tsx"
+  "app/not-found.tsx",
+  "app/group-games/page.tsx",
+  "app/guess-the-song/page.tsx",
+  "app/anime-quiz/page.tsx",
+  "components/akwaan/faq-list.tsx",
+  "features/search-pages/search-page.tsx",
+  "features/search-pages/search-page-links.tsx"
 ]

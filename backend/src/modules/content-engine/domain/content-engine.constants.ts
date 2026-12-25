@@ -21,7 +21,6 @@
  */
 export const ENGINE_AI_PROVIDER = Symbol('ENGINE_AI_PROVIDER');
 
-
 /**
  * The provider that *draws*. Separate from ENGINE_AI_PROVIDER because the two
  * are no longer the same supplier: text and vision go to Claude, which does
@@ -337,6 +336,9 @@ export interface ProviderCompletionEvidence {
   providerReportedCostUsd?: number;
   generationId?: string;
 }
+
+/** من أول نغمة: no pinned song and no store song of the Scope is left. */
+export const FIRST_NOTE_SONGS_EXHAUSTED = 'FIRST_NOTE_SONGS_EXHAUSTED';
 
 export const PROVIDER_OUTPUT_TOKENS_EXHAUSTED =
   'PROVIDER_OUTPUT_TOKENS_EXHAUSTED';

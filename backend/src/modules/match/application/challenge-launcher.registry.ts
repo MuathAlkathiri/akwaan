@@ -55,6 +55,11 @@ export interface MatchSelectableContentItem {
    * bank: two items that share one never meet in a challenge (draw-tags.ts).
    */
   drawTags?: string[];
+  /**
+   * The song it is about (`songTagsOf`): one of its questions is not drawn
+   * after another in the same World of a match.
+   */
+  songTags?: string[];
   /** القنبلة only: the item is a text card, which may accept many names. */
   textCard?: boolean;
   /** «رسالة من المسافر» only: `mechanicPayload.countryIso3`. */

@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { LegalSection, LegalShell } from "@/components/akwaan/legal-shell";
 import { SUPPORT_EMAIL } from "@/lib/support";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const SECTIONS = [
   "الخدمة ومقدمها",
@@ -11,11 +11,7 @@ const SECTIONS = [
   "القانون والتغييرات",
 ] as const;
 
-export const metadata: Metadata = {
-  title: "شروط الاستخدام",
-  description:
-    "شروط استخدام لعبة أكوان الرقمية، بما في ذلك الدفع والاستخدام المقبول.",
-};
+export const metadata = pageMetadata("/terms");
 
 export default function TermsPage() {
   return (

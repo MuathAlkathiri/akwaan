@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { LegalSection, LegalShell } from "@/components/akwaan/legal-shell";
 import { SUPPORT_EMAIL } from "@/lib/support";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const SECTIONS = [
   "البيانات التي نجمعها وأسباب استخدامها",
@@ -11,10 +11,7 @@ const SECTIONS = [
   "طلبات الخصوصية",
 ] as const;
 
-export const metadata: Metadata = {
-  title: "سياسة الخصوصية",
-  description: "توضح سياسة خصوصية أكوان البيانات المستخدمة في اللعب والدفع وحقوق طلب حذفها.",
-};
+export const metadata = pageMetadata("/privacy");
 
 export default function PrivacyPage() {
   return (

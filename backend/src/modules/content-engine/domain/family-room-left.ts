@@ -1,3 +1,4 @@
+import { FIRST_NOTE_SLUG } from '../../world-content/domain/world-content.constants';
 import {
   isVariantPausedFor,
   type CanonicalFamily,
@@ -6,6 +7,12 @@ import {
   COUNTRY_FLAG_FAMILY,
   countryFlagsLeft,
 } from './composed-country-flags';
+import { firstNoteArtistsOf } from './first-note-artists';
+import { unusedPins } from './first-note-asked-songs';
+import {
+  firstNoteSongsOf,
+  type FirstNoteSongRegistry,
+} from './first-note-songs';
 import { familyBankEntityId, isBankTemplateOpen } from './family-bank';
 import {
   sourcedNumberEntityId,
@@ -22,7 +29,8 @@ export interface FamilyRoomLeft {
 /**
  * How many questions a family can still give `mechanicKey` without repeating
  * one, for the families that draw from a fixed list: a bank, a dataset of
- * verified numbers, or a Scope's flags. `null` for a family the model writes:
+ * verified numbers, a Scope's flags, or its pinned songs where the store adds
+ * none. `null` for a family the model writes:
  * nothing bounds it here.
  *
  * Not `familyBankRoom`: that one counts a bank whole, used entries included,
@@ -35,11 +43,23 @@ export function familyRoomLeft(input: {
   mechanicKey: string;
   scopeKey: string;
   used: ReadonlySet<string>;
+  /** The «من أول نغمة» songs; absent, the pins in code. */
+  songPins?: FirstNoteSongRegistry;
   sourcedRecords?: (datasetPath: string) => readonly SourcedNumberRecord[];
 }): FamilyRoomLeft | null {
   const { family, mechanicKey, used } = input;
   if (family.familyKey === COUNTRY_FLAG_FAMILY) {
     return { total: countryFlagsLeft(input.scopeKey, used) };
+  }
+  if (mechanicKey === FIRST_NOTE_SLUG) {
+    const pinned = firstNoteSongsOf(input.scopeKey, input.songPins);
+    // The store tops the pins up from the Scope's listed singers.
+    const topsUp =
+      pinned?.maxOriginalYear === undefined &&
+      firstNoteArtistsOf(input.scopeKey) !== null;
+    return pinned && !topsUp
+      ? { total: unusedPins(input.scopeKey, pinned, [...used]).length }
+      : null;
   }
   const bank = (family.bank ?? []).filter((entry) =>
     isBankTemplateOpen(family, entry.variant, mechanicKey),

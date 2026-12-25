@@ -126,6 +126,14 @@ const RUN_RULES: Rule[] = [
     message: 'خلصت الأغاني اللي نقدر نسأل عن طولها.',
   },
   {
+    code: 'FIRST_NOTE_SONGS_EXHAUSTED',
+    message: 'خلصت الأغاني الحقيقية في هذا النطاق.',
+  },
+  {
+    code: 'FIRST_NOTE_CATALOG_UNAVAILABLE',
+    message: 'متجر الأغاني ما رد، فما قدرنا نجيب الأغاني.',
+  },
+  {
     code: 'FC_CARD_PLAN_UNAVAILABLE',
     message: 'ما لقينا بطاقات تكفي للدفعة.',
   },

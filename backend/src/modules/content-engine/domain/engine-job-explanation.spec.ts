@@ -5,6 +5,11 @@ describe('why a run ended, by the code it leads with', () => {
     ['FAMILY_BANK_EXHAUSTED', 'خلصت أسئلة بنك العائلة.'],
     ['SOURCED_NUMBERS_EXHAUSTED', 'خلصت الأرقام الموثقة لهذي العائلة.'],
     ['SONG_LENGTH_CATALOG_EXHAUSTED', 'خلصت الأغاني اللي نقدر نسأل عن طولها.'],
+    ['FIRST_NOTE_SONGS_EXHAUSTED', 'خلصت الأغاني الحقيقية في هذا النطاق.'],
+    [
+      'FIRST_NOTE_CATALOG_UNAVAILABLE',
+      'متجر الأغاني ما رد، فما قدرنا نجيب الأغاني.',
+    ],
     ['FC_CARD_PLAN_UNAVAILABLE', 'ما لقينا بطاقات تكفي للدفعة.'],
     ['SEARCH_CREDITS_EXHAUSTED', 'رصيد البحث خلص.'],
     [

@@ -455,9 +455,9 @@ export interface EngineJobShortfall {
   target: number;
   produced: number;
   /** What most of the dropped questions were dropped for. */
-  reason: "missing_picture" | "missing_audio" | "duplicate" | "failed_check" | "service_down" | "generation";
+  reason: "missing_picture" | "missing_audio" | "duplicate" | "failed_check" | "service_down" | "generation" | "used_up";
   /** Why it stopped trying, when it was not the two-round limit. */
-  stoppedBy: "budget" | "generation" | "service_down" | null;
+  stoppedBy: "budget" | "generation" | "service_down" | "used_up" | null;
 }
 
 export interface EngineJobStatus {

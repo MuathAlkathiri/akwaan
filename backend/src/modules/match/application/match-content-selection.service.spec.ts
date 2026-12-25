@@ -1773,3 +1773,76 @@ describe('MatchContentSelector — the replay guard (owner, 2026-12-21)', () => 
     expect(findById).toHaveBeenCalledTimes(1);
   });
 });
+
+/**
+ * A song's opening, its singer and its year are asked by different challenges
+ * of one World, and each answers another.
+ */
+describe('a song is asked about once in a World of a match', () => {
+  const about = (id: string, trackId: number) =>
+    item(id, 's0', { mechanicPayload: { drawTags: [`song:${trackId}`] } });
+  const opening = {
+    ...item('opening', 's0'),
+    metadata: { entityId: 'itunes:track:7' },
+  };
+  const selectWith = (pool: FakeItem[], played: unknown[]) => {
+    const findByIds = jest.fn(async () => played);
+    const service = new MatchContentSelector(
+      {
+        listPlayableForOccurrence: async () => pool,
+        findByIds,
+      } as unknown as ContentItemRepository,
+      {
+        selectable: async (_scope: unknown, ids: string[]) => ids,
+        reserve: async (_scope: unknown, ids: string[]) => ({
+          claimed: ids,
+          lost: [],
+        }),
+        recordPresented: async () => 0,
+        releaseUnseen: async () => 0,
+      } as unknown as ContentExposureService,
+      {
+        findByIds: async (ids: string[]) =>
+          ids.map((id) => ({ _id: id, slug: id })),
+      } as never,
+    );
+    const draw = (seed: number) =>
+      service.select({
+        matchId: `match-song-${seed}`,
+        occurrenceIndex: 0,
+        worldId: ANIME,
+        selectedScopeIds: ['s0'],
+        slotKey: WorldChallengeSlotKey.SLOT_2,
+        challengeTypeId: RYO_TYPE,
+        requirements: RYO_REQUIREMENTS,
+        usedContentItemIds: ['opening'],
+      });
+    return { draw, findByIds };
+  };
+
+  it('does not ask who sang the song whose opening was just played', async () => {
+    const pool = [
+      about('singer-7', 7),
+      ...[1, 2, 3].map((n) => about(`a${n}`, n)),
+    ];
+    const { draw } = selectWith(pool, [opening]);
+    for (let seed = 0; seed < 40; seed += 1) {
+      const drawn = await draw(seed);
+      expect(drawn).toHaveLength(3);
+      expect(drawn).not.toContain('singer-7');
+    }
+  });
+
+  it('asks it rather than refuse the challenge when too little is left', async () => {
+    const pool = [about('singer-7', 7), about('a1', 1), about('a2', 2)];
+    const { draw } = selectWith(pool, [opening]);
+    expect([...(await draw(0))].sort()).toEqual(['a1', 'a2', 'singer-7']);
+  });
+
+  it('reads nothing more when no item of the pool is about a song', async () => {
+    const pool = ['x', 'y', 'z'].map((id) => item(id, 's0'));
+    const { draw, findByIds } = selectWith(pool, [opening]);
+    expect(await draw(0)).toHaveLength(3);
+    expect(findByIds).not.toHaveBeenCalled();
+  });
+});
