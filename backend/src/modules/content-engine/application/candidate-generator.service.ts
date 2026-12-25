@@ -7,6 +7,7 @@ import { createHash } from 'crypto';
 import { Model } from 'mongoose';
 import { AiProvider } from '../../ai-agent/domain/ai-provider.interface';
 import {
+  FIRST_NOTE_SONGS_EXHAUSTED,
   AmbiguousProviderOutcomeError,
   ENGINE_AI_PROVIDER,
   GENERATION_REQUEST_TIMEOUT_MS,
@@ -156,21 +157,7 @@ import {
   buildOddPieceFactualClaims,
   selectOddPiecePrompt,
 } from '../domain/odd-piece-prompt';
-import {
-  OPEN_SONG_SPARES,
-  openSongClue,
-  openSongEntityId,
-  openSongGuidance,
-  openSongPin,
-  openSongSlotFames,
-  pinnedSlotsCovered,
-  usedSongLabels,
-} from '../domain/first-note-open-songs';
-import {
-  clueNamesSinger,
-  latinSingerName,
-  showsLatinSingers,
-} from '../domain/first-note-latin-singers';
+import { clueNamesSinger } from '../domain/first-note-latin-singers';
 import { EngineBudgetService } from './engine-budget.service';
 import {
   FirstNoteSongCatalogService,
@@ -185,9 +172,8 @@ import {
 import {
   FIRST_NOTE_SONG_FAME_LABELS,
   decadeLabelAr,
-  firstNoteSongsOf,
+  firstNoteSongFameOfVariant,
   type FirstNoteSongFame,
-  type FirstNoteSongScope,
 } from '../domain/first-note-songs';
 import {
   FIRST_NOTE_THEME_PROMPT_AR,
@@ -202,6 +188,7 @@ import {
   type ThemeBatchEntry,
 } from '../domain/first-note-themes';
 import { GenerationJobService } from './generation-job.service';
+import { replacementPlan } from './replacement-plan';
 /**
  * Output tokens allowed per requested candidate.
  *
@@ -1129,150 +1116,8 @@ export function withoutClueLabel(clue: string | undefined): string | undefined {
  * table hears on the radio today, not the canon.
  */
 export const FIRST_NOTE_MIN_RELEASE_YEAR = 2015;
-/** Songs from this year on count as current, for the trend tier. */
-export const FIRST_NOTE_TREND_FROM_YEAR = 2024;
 /** The player-facing prompt every من أول نغمة item carries. */
 export const FIRST_NOTE_PROMPT_AR = 'وش اسم الأغنية؟';
-export const FIRST_NOTE_CANDIDATE_SCHEMA: Record<string, unknown> = {
-  type: 'object',
-  additionalProperties: false,
-  required: ['candidates'],
-  properties: {
-    candidates: {
-      type: 'array',
-      items: {
-        type: 'object',
-        additionalProperties: false,
-        required: [
-          'concept',
-          'songTitle',
-          'songTitleAr',
-          'artist',
-          'artistAr',
-          'releaseYear',
-          'clueKind',
-          'contextualClue',
-          'acceptedAnswers',
-          'factualClaims',
-        ],
-        properties: {
-          concept: {
-            type: 'string',
-            description:
-              'Why this song belongs in this Scope and why a follower of it knows it within a few seconds of hearing it.',
-          },
-          songTitle: {
-            type: 'string',
-            description:
-              'The song title as a music store lists it, in Latin script (transliterated for an Arabic song: "Al Amaken"). Used to find the official recording.',
-          },
-          songTitleAr: {
-            type: 'string',
-            description:
-              'The song title in Arabic script as fans write it. For a song known only by an English title, the English title again.',
-          },
-          artist: {
-            type: 'string',
-            description:
-              'The performing artist as a music store lists them, in Latin script ("Mohammed Abdu").',
-          },
-          artistAr: {
-            type: 'string',
-            description: 'The performing artist in Arabic script.',
-          },
-          releaseYear: {
-            type: 'integer',
-            description: `The year the original recording was released. ${FIRST_NOTE_MIN_RELEASE_YEAR} or later; an older song is rejected.`,
-          },
-          clueKind: {
-            type: 'string',
-            enum: [...FIRST_NOTE_CLUE_KINDS],
-            description:
-              'What the pre-auction clue tells: artist, year (release year), album, era (decade or period), or other.',
-          },
-          contextualClue: {
-            type: 'string',
-            description:
-              'The one Arabic clue shown before bidding ("محمد عبده", "2004", "التسعينات"). Short. It must give enough context to bid on and must NOT contain the title or any word of it, nor make the title derivable without hearing the song.',
-          },
-          acceptedAnswers: {
-            type: 'array',
-            minItems: 1,
-            maxItems: 10,
-            items: { type: 'string' },
-            description:
-              'The song title, graded by text match. First the title as fans write it in Arabic, then genuinely different forms a correct player would type: a well-known short form, the English title for a song known by it. Never the artist. Do not list variants that differ only in أ/إ/آ, ة/ه, ى/ي, diacritics, punctuation, case or a leading ال — grading folds those.',
-          },
-          factualClaims: {
-            type: 'array',
-            items: { type: 'string' },
-            description:
-              'The claims the item rests on: who performs the song, and the fact the clue states.',
-          },
-        },
-      },
-    },
-  },
-};
-/**
- * The same item for a song the model names in a Scope of classics: the year
- * is the original release, with no recent-songs floor.
- */
-export const FIRST_NOTE_OPEN_CANDIDATE_SCHEMA: Record<string, unknown> =
-  (() => {
-    const schema = JSON.parse(JSON.stringify(FIRST_NOTE_CANDIDATE_SCHEMA)) as {
-      properties: {
-        candidates: {
-          items: { properties: Record<string, { description?: string }> };
-        };
-      };
-    };
-    const fields = schema.properties.candidates.items.properties;
-    fields.releaseYear.description =
-      "The year the song was FIRST released by the singer who made it famous, never a reissue's year.";
-    fields.songTitle.description =
-      'The song title in Latin script (transliterated: "Al Amaken").';
-    // Spares: the same item with its fame, taken by a slot whose song is
-    // held back (`OPEN_SONG_SPARES`).
-    const item = schema.properties.candidates.items as unknown as {
-      required: string[];
-      properties: Record<string, unknown>;
-    };
-    (schema as unknown as { required: string[] }).required = [
-      'candidates',
-      'spares',
-    ];
-    (schema.properties as Record<string, unknown>).spares = {
-      type: 'array',
-      description:
-        'Spare songs under the same rules, by singers used nowhere else in the reply. A slot whose song cannot be used takes the first spare of its fame.',
-      items: {
-        ...item,
-        required: ['fame', ...item.required],
-        properties: {
-          fame: {
-            type: 'string',
-            enum: ['icon', 'known'],
-            description: 'ICON or KNOWN, as the slots define them.',
-          },
-          ...item.properties,
-        },
-      },
-    };
-    return schema;
-  })();
-export const FIRST_NOTE_TASK_GUIDANCE = [
-  '## FIRST NOTE TASK',
-  `من أول نغمة is an auction. Both teams see one clue, then bid on how few seconds of the song they need to name it (${FIRST_NOTE_MAX_BID_SECONDS} at most). The winner hears exactly that many seconds and types the title.`,
-  'Each item is ONE real, released song. You write no question: you choose the song, its clue and its accepted answers. The engine fetches the official recording and cuts the clip itself.',
-  `RECENT SONGS ONLY: every song was released in ${FIRST_NOTE_MIN_RELEASE_YEAR} or later. No classics, no golden-era songs, nothing older however famous: the table must hear a song they play today. Put the year in releaseYear.`,
-  `Each slot names its fame tier in its Direction; follow it. TREND — a current song (${FIRST_NOTE_TREND_FROM_YEAR} or later) that is everywhere right now: TikTok sounds, radio, weddings this season. BIG HIT — a song from ${FIRST_NOTE_MIN_RELEASE_YEAR} on that almost everyone who follows this Scope knows. MID FAME — a song from ${FIRST_NOTE_MIN_RELEASE_YEAR} on that fans know well but that was not the year's biggest hit: the one that makes bidding a gamble.`,
-  'Never an album track only a specialist knows, in any tier.',
-  "Name the ORIGINAL studio recording by its performing artist. Never a cover, remix, live version or a song known mainly through someone else's version.",
-  'Vary the clue across the batch: artist, release year, album, era. Not every item the artist. The clue is what makes bidding a judgement call, so it must narrow the field without naming the song: never a word of the title, never a lyric, never a clue that only fits one song.',
-  'Vary the songs too: no two items by the same artist in one batch unless the Scope is about one artist, and spread the eras.',
-  'The answer is the song title, typed. If the song is known by two genuinely different titles, list both. If people would not agree on how to write its title, choose another song.',
-].join('\n');
 /**
  * من أول نغمة with a song catalog: the engine lists the store's songs of the
  * Scope's chosen artists and the model picks one by id. Title, artist, year
@@ -1947,11 +1792,6 @@ export interface BuildPromptOptions {
   ownerRejections?: readonly OwnerRejection[];
   /** من أول نغمة only: the songs this batch picks from. */
   songCatalog?: FirstNoteSongCatalog | null;
-  /**
-   * من أول نغمة only: the pinned songs of the Scope cannot fill the batch,
-   * so the model names the songs itself; see `first-note-open-songs.ts`.
-   */
-  openSongs?: OpenSongsBatch | null;
   /** من أول نغمة only: the Scope asks a closed list of cartoon themes. */
   themes?: ThemeBatch | null;
   /** رسالة من المسافر only: the places drawn for the slots, in order. */
@@ -2045,29 +1885,6 @@ function taskGuidanceOf(
         batch: [formatThemeBatch(options.themes.entries)],
       };
     }
-    if (options?.openSongs) {
-      return {
-        stable: [],
-        batch: [
-          openSongGuidance({
-            maxBidSeconds: FIRST_NOTE_MAX_BID_SECONDS,
-            maxOriginalYear: options.openSongs.scope.maxOriginalYear,
-            singers: [
-              ...new Set(
-                options.openSongs.scope.songs.map((song) => song.artist.nameAr),
-              ),
-            ],
-            used: usedSongLabels(
-              options.openSongs.scope,
-              options.openSongs.usedEntityIds,
-            ),
-            latinSingers: showsLatinSingers(options.openSongs.scopeKey),
-            spares: OPEN_SONG_SPARES,
-            pinned: (options.openSongs.pins ?? []).map((song) => song.pinned!),
-          }),
-        ],
-      };
-    }
     if (options?.songCatalog?.songs.length) {
       return {
         stable: [
@@ -2078,7 +1895,7 @@ function taskGuidanceOf(
         batch: [formatFirstNoteSongCatalog(options.songCatalog)],
       };
     }
-    return always(FIRST_NOTE_TASK_GUIDANCE);
+    return always(FIRST_NOTE_CATALOG_TASK_GUIDANCE);
   }
   if (answerMode === 'travel_call') {
     return {
@@ -2347,8 +2164,6 @@ export interface CandidateAuthoring {
    * this song's fame tier. `null` means none (the classic tier).
    */
   releaseYearFloor?: number | null;
-  /** من أول نغمة: the model named this song itself (the pins ran out). */
-  openSong?: boolean;
   /** من أول نغمة: the fame tier of the catalog song chosen. */
   fameTier?: string;
   /** من أول نغمة, pinned song: its registry key (`first-note-songs.ts`). */
@@ -2366,14 +2181,9 @@ export interface CandidateAuthoring {
    */
   songCatalogMiss?: string;
   /**
-   * من أول نغمة, model-named songs: this slot's own song was held back for
-   * this reason and a spare took its place.
-   */
-  spareFor?: string;
-  /**
-   * من أول نغمة, a pinned Scope: this slot's own song (a song the model named,
-   * or one held back) gave way to an unused pin, which the engine wrote
-   * itself; the reason it gave way.
+   * من أول نغمة, a pinned Scope: this slot's own song (a store song, or one
+   * held back) gave way to an unused pin, which the engine wrote itself; the
+   * reason it gave way.
    */
   pinFor?: string;
   /** For `colour-hue` Closest items: visible part whose hex hue is measured from the retrieved picture. */
@@ -2511,20 +2321,6 @@ export const imageIntentFields = (
   const mediaIntent = imageIntentFrom(value);
   return mediaIntent ? { mediaIntent } : {};
 };
-/** A من أول نغمة batch whose songs the model names; see `parseFirstNoteOpen`. */
-export interface OpenSongsBatch {
-  scopeKey: string;
-  scope: FirstNoteSongScope;
-  usedEntityIds: readonly string[];
-  /** The fame each slot asks for; a spare of the same fame replaces it. */
-  slotFames?: readonly (FirstNoteSongFame | null)[];
-  /**
-   * The Scope's unused pins, read from the store, when they are too few for
-   * the batch (owner, 2026-12-15): they fill their slots first and the model
-   * names songs only for the slots left.
-   */
-  pins?: FirstNoteSongCatalog['songs'];
-}
 /** A من أول نغمة batch over a theme list; see `parseFirstNoteTheme`. */
 export interface ThemeBatch {
   scopeKey: string;
@@ -2663,7 +2459,7 @@ export class CandidateGeneratorService {
     const seedId = replacement
       ? `${input.jobId}:r${replacement.round}`
       : input.jobId;
-    const count = spec
+    let count = spec
       ? validateTargetCount(
           replacement ? input.count : spec.targetCount,
           Math.max(this.maxBatchSize(), spec.targetCount),
@@ -3083,22 +2879,16 @@ export class CandidateGeneratorService {
       bankDirectRyo ||
       allPinnedVoice ||
       allPlacesReady;
-    // من أول نغمة: the songs come from the store's catalogue of the Scope's
-    // chosen artists, read before the model is asked. A Scope with chosen
-    // artists whose catalogue cannot be read fails here, before any spend,
-    // rather than letting the model name songs from memory.
+    // من أول نغمة: every song is a pin of the Scope or a store track of its
+    // listed singers, read before the model is asked. The model never names
+    // one (owner, 2026-12-25: of 23 it named, none was approved).
     let songCatalog: FirstNoteSongCatalog | null = null;
-    let openSongs: OpenSongsBatch | null = null;
-    const firstNoteSlotFames = openSongSlotFames(
-      Array.from(
-        { length: count },
-        (_, ordinal) => plannedSlots[ordinal]?.variantKey,
-      ),
+    const firstNoteSlotFames = Array.from({ length: count }, (_, ordinal) =>
+      firstNoteSongFameOfVariant(plannedSlots[ordinal]?.variantKey),
     );
     let themes: ThemeBatch | null = null;
-    // A theme Scope («سبيستون») asks its own closed list: no store, no
-    // model-named songs. A list too short for the batch fails here, before
-    // any spend.
+    // A theme Scope («سبيستون») asks its own closed list, not the store. A
+    // list too short for the batch fails here, before any spend.
     const themeScope =
       input.context.mechanicKey === FIRST_NOTE_SLUG
         ? firstNoteThemesOf(input.context.scopeKey)
@@ -3126,47 +2916,43 @@ export class CandidateGeneratorService {
         entries,
         searchSuffixAr: themeScope.searchSuffixAr,
       };
-    } else if (
-      input.context.mechanicKey === FIRST_NOTE_SLUG &&
-      this.songCatalogs?.covers(input.context.scopeKey)
-    ) {
-      songCatalog = await this.songCatalogs.build({
-        scopeKey: input.context.scopeKey,
-        count,
-        variantKeys: plannedSlots
-          .slice(0, count)
-          .map((slot) => slot?.variantKey),
-        usedEntityIds: input.existingEntityIds,
-      });
-      // A pinned Scope whose unused pins cannot fill this batch: the pins
-      // still fill the slots they can, and only the slots left go to songs
-      // the model names, whose recording the reviewer picks on YouTube
-      // (partial fill, owner 2026-12-15; until then such a batch went
-      // wholly to the model's songs, and a Scope of seven singers never
-      // spent its pins in a batch of ten). Before 2026-12-11 such a batch
-      // came back short and failed whole (CANDIDATE_COUNT_INVALID).
-      const pinned = firstNoteSongsOf(input.context.scopeKey);
-      const pins = songCatalog?.songs.filter((song) => song.pinned) ?? [];
-      if (
-        pinned &&
-        pinnedSlotsCovered(
-          pins.map((song) => song.pinned!),
-          firstNoteSlotFames,
-        ) < count
-      ) {
-        songCatalog = null;
-        openSongs = {
+    } else if (input.context.mechanicKey === FIRST_NOTE_SLUG) {
+      songCatalog =
+        (await this.songCatalogs?.build({
           scopeKey: input.context.scopeKey,
-          scope: pinned,
-          usedEntityIds: input.existingEntityIds ?? [],
-          slotFames: firstNoteSlotFames,
-          ...(pins.length ? { pins } : {}),
-        };
-      } else if (!songCatalog) {
-        throw new CandidateParseError(
-          'FIRST_NOTE_CATALOG_UNAVAILABLE',
-          'the store returned no usable song for any chosen artist of this Scope',
-        );
+          count,
+          variantKeys: plannedSlots
+            .slice(0, count)
+            .map((slot) => slot?.variantKey),
+          usedEntityIds: input.existingEntityIds,
+        })) ?? null;
+      const songs = songCatalog?.songs.length ?? 0;
+      if (!songs) {
+        throw songCatalog?.storeRefused
+          ? new CandidateParseError(
+              'FIRST_NOTE_CATALOG_UNAVAILABLE',
+              'the music store did not answer for the songs of this Scope',
+            )
+          : new CandidateParseError(
+              FIRST_NOTE_SONGS_EXHAUSTED,
+              `Scope "${input.context.scopeKey}" has no real song left to ask: its pinned songs and its singers' store songs are used up`,
+            );
+      }
+      // Fewer real songs than slots: that many questions, and no paid slot
+      // without a song.
+      if (songs < count) {
+        count = songs;
+        if (input.generationPlan) {
+          input = {
+            ...input,
+            generationPlan: replacementPlan(input.generationPlan, {
+              count,
+              slotIndexes: plannedSlots
+                .slice(0, count)
+                .map((slot) => slot.slotIndex),
+            }),
+          };
+        }
       }
     }
     const promptPlan =
@@ -3261,7 +3047,6 @@ export class CandidateGeneratorService {
       answerLibrary: input.answerLibrary,
       vehiclePhotoLibrary: input.vehiclePhotoLibrary,
       songCatalog,
-      openSongs,
       themes,
       travelPlans,
     };
@@ -3279,15 +3064,13 @@ export class CandidateGeneratorService {
     // failure of the two.
     const perCandidateTokens =
       spec?.outputTokensPerCandidate ?? this.outputTokensPerCandidate();
-    // Model-named songs come with spares, written in the same reply: their
-    // tokens are reserved and sent with the rest.
     const outputTokenBudget =
-      ((replacement ? undefined : spec?.maxOutputTokens) ??
+      (replacement ? undefined : spec?.maxOutputTokens) ??
         generationMaxOutputTokens(
           count,
           perCandidateTokens,
           resolveReasoningEffort(this.config),
-        )) + (openSongs ? OPEN_SONG_SPARES * perCandidateTokens : 0);
+        );
     const reservationId = replacement
       ? replacementReservationId(input.jobId, replacement.round, input.attempt)
       : `${input.jobId}:generation:${input.attempt}`;
@@ -3345,11 +3128,7 @@ export class CandidateGeneratorService {
             : input.context.mechanicKey === FIRST_NOTE_SLUG
               ? themes
                 ? FIRST_NOTE_THEME_CANDIDATE_SCHEMA
-                : songCatalog
-                ? FIRST_NOTE_CATALOG_CANDIDATE_SCHEMA
-                : openSongs
-                  ? FIRST_NOTE_OPEN_CANDIDATE_SCHEMA
-                  : FIRST_NOTE_CANDIDATE_SCHEMA
+                : FIRST_NOTE_CATALOG_CANDIDATE_SCHEMA
               : COMBO_CANDIDATE_SCHEMA
           : answerMode === 'odd_piece'
             ? ODD_PIECE_CANDIDATE_SCHEMA
@@ -3515,7 +3294,6 @@ export class CandidateGeneratorService {
                 requireSlotIdentity: hasCreativeSlots,
                 mechanicKey: input.context.mechanicKey,
                 songCatalog,
-                openSongs,
                 themes,
                 firstNoteSlotFames,
                 // The slots the engine draws. Their model output is discarded a few
@@ -4558,222 +4336,13 @@ export class CandidateGeneratorService {
     };
   }
   /**
-   * من أول نغمة, a song the model named for a pinned Scope whose pins ran
-   * out. The item is read as any model-authored song, then tied to the
-   * Scope: an identity that survives spelling, no store search, a clip that
-   * never sings the title. A song already asked, named twice, sung by a
-   * singer already in the batch or newer than the Scope's era holds back
-   * that item only.
-   */
-  private parseFirstNoteOpen(
-    item: unknown,
-    open: OpenSongsBatch,
-    picked: Set<string>,
-  ): ParsedCandidate {
-    const parsed = this.parseFirstNote(item);
-    const value = item as {
-      songTitle?: unknown;
-      songTitleAr?: unknown;
-      artist?: unknown;
-      artistAr?: unknown;
-      clueKind?: unknown;
-      contextualClue?: unknown;
-    };
-    const answers = (
-      (parsed.draft.answerPayload as { acceptedAnswers?: string[] })
-        ?.acceptedAnswers ?? []
-    ).filter(Boolean);
-    const titles = [
-      text(value.songTitleAr),
-      text(value.songTitle),
-      ...answers,
-    ].filter((title): title is string => Boolean(title));
-    const artists = [text(value.artistAr), text(value.artist)].filter(
-      (artist): artist is string => Boolean(artist),
-    );
-    const entityId = openSongEntityId(open.scopeKey, open.scope, {
-      titles,
-      singers: artists,
-    });
-    // One of the batch's unused pins, named by its title: it keeps its
-    // verified recording and is written as the pinned path writes it. A
-    // singer may give two pins; the singers of the pins are closed to the
-    // songs the model names.
-    const pin = open.pins?.find(
-      (entry) => firstNoteEntityId(entry.track.trackId) === entityId,
-    );
-    if (
-      pin &&
-      !open.usedEntityIds.includes(entityId) &&
-      !picked.has(entityId)
-    ) {
-      picked.add(entityId);
-      picked.add(`artist:${normalizeAnswer(pin.artist.nameAr)}`);
-      return this.firstNoteFromPin(
-        pin,
-        item as { concept?: unknown; clueKind?: unknown },
-        parsed.factualClaims,
-        answers,
-      );
-    }
-    const singer = `artist:${normalizeAnswer(artists[0] ?? '')}`;
-    const authoring = (parsed.authoring ?? {}) as CandidateAuthoring & {
-      releaseYear?: number;
-    };
-    const year = authoring.releaseYear;
-    const ceiling = open.scope.maxOriginalYear;
-    const registryPin = openSongPin(open.scope, entityId);
-    const latin = showsLatinSingers(open.scopeKey);
-    const latinSinger = latin
-      ? (registryPin?.artist.name ??
-        latinSingerName(open.scopeKey, open.scope, artists))
-      : undefined;
-    const miss = open.usedEntityIds.includes(entityId)
-      ? `${titles[0]} (already asked)`
-      : picked.has(entityId)
-        ? `${titles[0]} (twice)`
-        : picked.has(singer)
-          ? `${titles[0]} (singer twice)`
-          : ceiling && typeof year === 'number' && year > ceiling
-            ? `${titles[0]} (${year}, after ${ceiling})`
-            : latin && !latinSinger
-              ? `${titles[0]} (no Latin singer name)`
-              : '';
-    if (!miss) {
-      picked.add(entityId);
-      picked.add(singer);
-    }
-    const { minReleaseYear: _floor, ...audioIntent } = (authoring.audioIntent ??
-      {}) as CandidateAudioIntent;
-    void _floor;
-    // The model's year is a claim, not a source: it guards the ceiling above
-    // and is never shown as an era or kept as the original year.
-    const shown = openSongClue({
-      pin: registryPin,
-      asked: text(value.clueKind),
-      modelClue: withoutClueLabel(text(value.contextualClue)),
-      artistAr: artists[0] ?? '',
-      latinSinger,
-    });
-    const mechanicPayload = (parsed.draft.mechanicPayload ?? {}) as Record<
-      string,
-      unknown
-    >;
-    return {
-      ...parsed,
-      draft: {
-        ...parsed.draft,
-        mechanicPayload: {
-          ...mechanicPayload,
-          contextualClue: { ar: shown.clue },
-          clueLabel: { ar: FIRST_NOTE_CLUE_LABELS[shown.kind] },
-        },
-        metadata: { entityId },
-      },
-      authoring: {
-        ...authoring,
-        // The era is the Scope's ceiling, checked above: the recent-songs
-        // floor of the other Music Scopes does not apply.
-        releaseYearFloor: null,
-        ...(shown.originalYear
-          ? {
-              originalYear: shown.originalYear.year,
-              originalYearSource: shown.originalYear.source,
-            }
-          : {}),
-        openSong: true,
-        ...(miss ? { songCatalogMiss: miss } : {}),
-        ...(authoring.audioIntent
-          ? {
-              audioIntent: {
-                ...audioIntent,
-                cue: "the singer's voice, with no word of the title sung",
-                sourceContext: `original recording by ${artists[0] ?? 'the singer'}`,
-                skipStore: true,
-                avoidSungTitles: [...new Set(titles)],
-              },
-            }
-          : {}),
-      },
-    };
-  }
-  /**
-   * من أول نغمة, model-named songs: each slot is read, then a slot whose song
-   * is held back (already asked, a singer twice, after the era) or cannot be
-   * read takes the first valid spare of its fame. A slot no spare can fill
-   * keeps its held-back song, or fails the batch as before if it could not
-   * be read at all.
-   */
-  private withOpenSpares(
-    items: unknown[],
-    spares: unknown,
-    open: OpenSongsBatch,
-    picked: Set<string>,
-    isComposed: (ordinal: number) => boolean,
-    discarded: (item?: unknown, ordinal?: number) => ParsedCandidate,
-  ): ParsedCandidate[] {
-    const results: (ParsedCandidate | CandidateParseError)[] = items.map(
-      (item, ordinal) => {
-        if (isComposed(ordinal)) return discarded(item, ordinal);
-        try {
-          return this.parseFirstNoteOpen(item, open, picked);
-        } catch (error) {
-          if (error instanceof CandidateParseError) return error;
-          throw error;
-        }
-      },
-    );
-    const pool = (Array.isArray(spares) ? spares : []).slice(
-      0,
-      OPEN_SONG_SPARES,
-    );
-    const spent = new Set<number>();
-    results.forEach((result, ordinal) => {
-      const held =
-        result instanceof CandidateParseError
-          ? result.message
-          : result.authoring?.songCatalogMiss;
-      if (!held) return;
-      const fame = open.slotFames?.[ordinal] ?? null;
-      for (let index = 0; index < pool.length; index += 1) {
-        if (spent.has(index)) continue;
-        const spare = pool[index] as { fame?: unknown } | null;
-        if (fame && spare?.fame !== fame) continue;
-        spent.add(index);
-        let parsed: ParsedCandidate;
-        try {
-          parsed = this.parseFirstNoteOpen(spare, open, picked);
-        } catch (error) {
-          if (error instanceof CandidateParseError) continue;
-          throw error;
-        }
-        if (parsed.authoring?.songCatalogMiss) continue;
-        this.logger.log(
-          `FIRST_NOTE_OPEN_SPARE: slot ${ordinal} took a spare in place of ${held}`,
-        );
-        results[ordinal] = {
-          ...parsed,
-          authoring: { ...parsed.authoring, spareFor: held },
-        };
-        return;
-      }
-    });
-    const settled = open.pins?.length
-      ? this.pinsFirst(results, open.pins, open.slotFames, isComposed)
-      : results;
-    return settled.map((result) => {
-      if (result instanceof CandidateParseError) throw result;
-      return result;
-    });
-  }
-  /**
    * من أول نغمة, a pinned Scope (owner, 2026-12-15): a batch spends its
    * unused pins in this order. First one pin of each singer, then a second
-   * pin of a singer, and only once every pin is spent a song the model
-   * named. The model is told so; this holds it to it. A slot whose song was
-   * held back, or that the model gave a song of its own while a pin of its
-   * fame is left, takes that pin; then a singer's second pin gives way to a
-   * pin of a singer the batch does not have yet. A pin the engine places
+   * pin of a singer, and only once every pin is spent a store song of the
+   * Scope's singers. The model is told so; this holds it to it. A slot whose
+   * song was held back, or that took a store song while a pin is left, takes
+   * that pin, of its own fame first; then a singer's second pin gives way to
+   * a pin of a singer the batch does not have yet. A pin the engine places
    * is written from the registry, its clue the singer.
    */
   private pinsFirst(
@@ -4804,12 +4373,11 @@ export class CandidateGeneratorService {
     const fits = (song: (typeof pins)[number], ordinal: number) =>
       !slotFames?.[ordinal] || slotFames[ordinal] === song.pinned!.fame;
     const nextPin = (ordinal: number, newSingerOnly: boolean) => {
-      const free = pins.filter(
-        (song) => !spent.has(song.pinned!.key) && fits(song, ordinal),
-      );
+      const unspent = pins.filter((song) => !spent.has(song.pinned!.key));
+      const free = unspent.filter((song) => fits(song, ordinal));
       return (
         free.find((song) => !singers.get(song.artist.artistId)) ??
-        (newSingerOnly ? undefined : free[0])
+        (newSingerOnly ? undefined : (free[0] ?? unspent[0]))
       );
     };
     const place = (
@@ -4833,23 +4401,15 @@ export class CandidateGeneratorService {
         `FIRST_NOTE_PIN_FIRST: slot ${ordinal} took pin ${song.pinned!.key} in place of ${reason}`,
       );
     };
-    // A pin the store could not read, named by the model, is still a pin.
-    const registryPin = (result: ParsedCandidate | CandidateParseError) =>
-      !(result instanceof CandidateParseError) &&
-      !result.authoring?.songCatalogMiss &&
-      String(
-        (result.draft.metadata as { entityId?: unknown } | undefined)
-          ?.entityId ?? '',
-      ).startsWith('itunes:track:');
-    // A held-back slot, or a song of the model's own, while a pin is left.
+    // A held-back slot, or a store song, while a pin is left.
     out.forEach((result, ordinal) => {
-      if (isComposed(ordinal) || pinOf(result) || registryPin(result)) return;
+      if (isComposed(ordinal) || pinOf(result)) return;
       const song = nextPin(ordinal, false);
       if (!song) return;
       const reason =
         result instanceof CandidateParseError
           ? result.message
-          : (result.authoring?.songCatalogMiss ?? 'a song the model named');
+          : (result.authoring?.songCatalogMiss ?? 'a store song');
       place(ordinal, song, reason);
     });
     // A singer's second pin, while a singer the batch lacks has one.
@@ -4871,12 +4431,6 @@ export class CandidateGeneratorService {
     });
     return out;
   }
-  /**
-   * من أول نغمة: one song. The prompt is fixed — the player always names the
-   * song — so the model's work is the song, its clue and its answers. The clip
-   * is the opening of the song's store preview, cut to the auction ceiling by
-   * the media stage; the auction decides how much of it is heard.
-   */
   /**
    * من أول نغمة from a theme list («سبيستون»): the model named a theme by id
    * and a clue kind; the list is the truth for everything else. The answer
@@ -5009,114 +4563,6 @@ export class CandidateGeneratorService {
           ...(proposal.scopeKey ? { scopeKey: proposal.scopeKey } : {}),
           ...(proposal.nameEn ? { nameEn: proposal.nameEn } : {}),
         },
-      },
-    };
-  }
-  private parseFirstNote(item: unknown): ParsedCandidate {
-    const value = item as {
-      concept?: unknown;
-      songTitle?: unknown;
-      songTitleAr?: unknown;
-      artist?: unknown;
-      artistAr?: unknown;
-      releaseYear?: unknown;
-      clueKind?: unknown;
-      contextualClue?: unknown;
-      acceptedAnswers?: unknown;
-      factualClaims?: unknown;
-    };
-    const factualClaims = Array.isArray(value.factualClaims)
-      ? value.factualClaims.filter(
-          (claim): claim is string =>
-            typeof claim === 'string' && Boolean(claim.trim()),
-        )
-      : [];
-    if (!factualClaims.length) {
-      throw new CandidateParseError(
-        'CANDIDATE_FACTUAL_CLAIMS_REQUIRED',
-        'every candidate must state its answer-critical claim',
-      );
-    }
-    const songTitle = text(value.songTitle);
-    const artist = text(value.artist);
-    if (!songTitle || !artist) {
-      throw new CandidateParseError(
-        'FIRST_NOTE_SONG_REQUIRED',
-        'every من أول نغمة candidate must name its song and artist',
-      );
-    }
-    const clue = withoutClueLabel(text(value.contextualClue));
-    if (!clue) {
-      throw new CandidateParseError(
-        'FIRST_NOTE_CLUE_REQUIRED',
-        'every من أول نغمة candidate needs its pre-auction clue',
-      );
-    }
-    const seen = new Set<string>();
-    const acceptedAnswers: string[] = [];
-    for (const raw of Array.isArray(value.acceptedAnswers)
-      ? value.acceptedAnswers
-      : []) {
-      const answer = text(raw);
-      if (!answer) continue;
-      const key = normalizeAnswer(answer);
-      if (!key || seen.has(key)) continue;
-      seen.add(key);
-      acceptedAnswers.push(answer);
-    }
-    if (
-      !acceptedAnswers.length ||
-      acceptedAnswers.length > COMBO_MAX_ACCEPTED_ANSWERS
-    ) {
-      throw new CandidateParseError(
-        'FIRST_NOTE_ACCEPTED_ANSWERS_INVALID',
-        `acceptedAnswers must hold 1 to ${COMBO_MAX_ACCEPTED_ANSWERS} distinct non-empty answers`,
-      );
-    }
-    // A clue holding the title, or a song older than the floor, blocks only
-    // that item: the deterministic screen holds it back. Throwing here would
-    // fail the whole batch over one bad song.
-    const releaseYear =
-      typeof value.releaseYear === 'number' &&
-      Number.isInteger(value.releaseYear)
-        ? value.releaseYear
-        : Number.parseInt(String(value.releaseYear ?? ''), 10);
-    const clueKind = (FIRST_NOTE_CLUE_KINDS as readonly string[]).includes(
-      text(value.clueKind) ?? '',
-    )
-      ? (text(value.clueKind) as FirstNoteClueKind)
-      : 'other';
-    const songTitleAr = text(value.songTitleAr);
-    const artistAr = text(value.artistAr);
-    const audioIntent: CandidateAudioIntent = {
-      slotKey: FIRST_NOTE_AUDIO_SLOT,
-      subject: `${songTitle} - ${artist}`,
-      ...(songTitleAr || artistAr
-        ? {
-            subjectAr: `${songTitleAr ?? songTitle} - ${artistAr ?? artist}`,
-          }
-        : {}),
-      cue: 'the opening of the official studio recording',
-      sourceContext: `official studio recording by ${artist}`,
-      songPreview: true,
-      openingClipSeconds: FIRST_NOTE_MAX_BID_SECONDS,
-      minReleaseYear: FIRST_NOTE_MIN_RELEASE_YEAR,
-    };
-    return {
-      factualClaims,
-      draft: {
-        prompt: { ar: FIRST_NOTE_PROMPT_AR },
-        answerPayload: { mode: 'match', acceptedAnswers },
-        mechanicPayload: {
-          variant: 'first-note',
-          contextualClue: { ar: clue },
-          clueLabel: { ar: FIRST_NOTE_CLUE_LABELS[clueKind] },
-        },
-      },
-      authoring: {
-        ...(text(value.concept) ? { concept: text(value.concept) } : {}),
-        ...(Number.isFinite(releaseYear) ? { releaseYear } : {}),
-        audioIntent,
       },
     };
   }
@@ -6051,8 +5497,6 @@ export class CandidateGeneratorService {
       bombTextCardOrdinals?: ReadonlySet<number>;
       /** من أول نغمة: the catalog the batch's songs were picked from. */
       songCatalog?: FirstNoteSongCatalog | null;
-      /** من أول نغمة: the model named the songs itself. */
-      openSongs?: OpenSongsBatch | null;
       /** من أول نغمة: the fame each slot asks for, for a pinned catalog. */
       firstNoteSlotFames?: readonly (FirstNoteSongFame | null)[];
       /** من أول نغمة: the Scope's closed theme list. */
@@ -6311,19 +5755,11 @@ export class CandidateGeneratorService {
                       options.themes,
                       pickedSongIds,
                     )
-                  : options?.songCatalog?.songs.length
-                  ? this.parseFirstNoteFromCatalog(
+                  : this.parseFirstNoteFromCatalog(
                       item,
-                      options.songCatalog,
+                      options?.songCatalog ?? { songs: [] },
                       pickedSongIds,
                     )
-                  : options?.openSongs
-                    ? this.parseFirstNoteOpen(
-                        item,
-                        options.openSongs,
-                        pickedSongIds,
-                      )
-                    : this.parseFirstNote(item)
             : (item: unknown) => this.parseCombo(item);
       const pinnedCatalog = options?.songCatalog?.songs.some(
         (song) => song.pinned,
@@ -6357,20 +5793,6 @@ export class CandidateGeneratorService {
           if (result instanceof CandidateParseError) throw result;
           return result;
         });
-      }
-      if (
-        options?.mechanicKey === FIRST_NOTE_SLUG &&
-        options.openSongs &&
-        !options.songCatalog?.songs.length
-      ) {
-        return this.withOpenSpares(
-          orderedCandidates,
-          (payload as { spares?: unknown }).spares,
-          options.openSongs,
-          pickedSongIds,
-          (ordinal) => composedOrdinals?.has(ordinal) ?? false,
-          discarded,
-        );
       }
       return orderedCandidates.map((item, ordinal) =>
         composedOrdinals?.has(ordinal)

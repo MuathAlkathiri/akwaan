@@ -7,19 +7,12 @@ import {
   firstNoteSongsOf,
   validateFirstNoteSongRegistry,
 } from '../domain/first-note-songs';
-import {
-  openSongEntityId,
-  openSongSlotFames,
-  pinnedSlotsCovered,
-  pinsCoverBatch,
-} from '../domain/first-note-open-songs';
 
 /**
  * من أول نغمة in the Music Scopes pinned on 2026-12-14, and maghreb-music
- * (2026-12-25): each
- * batch's catalog comes from the Scope's own verified recordings, and a batch
- * the unused pins cannot cover goes to open songs (the model names the song,
- * the reviewer picks the recording), as زمن الطيبين already did.
+ * (2026-12-25): each batch's catalog comes from the Scope's own verified
+ * recordings. What a batch does once they run out is in
+ * `first-note-real-songs.spec.ts`.
  */
 const SCOPES = [
   'saudi-music',
@@ -43,7 +36,7 @@ const storeFor = () => {
   );
   return {
     listArtistSongs: jest.fn(async () => {
-      throw new Error('a pinned Scope never lists an artist');
+      throw new Error('pins that cover a batch never list an artist');
     }),
     lookupTracks: jest.fn(async (ids: readonly number[]) =>
       ids.map((trackId) => {
@@ -159,32 +152,6 @@ describe.each(SCOPES)('من أول نغمة in %s', (scope) => {
     });
     for (const song of catalog!.songs)
       expect(held).not.toContain(entityId(song.track.trackId));
-  });
-
-  it('covers a batch from pins while unused pins are enough, then fills the rest with open songs', () => {
-    const keys = (n: number) =>
-      Array.from({ length: n }, (_, i) => MUSIC_TEMPLATES[i % 4]);
-    const pins = pinned.songs.length;
-    // A singer may fill two slots (owner, 2026-12-15): the pins, not the
-    // singers, bound what a batch takes from them.
-    expect(
-      pinsCoverBatch(pinned, { count: pins, variantKeys: keys(pins) }),
-    ).toBe(true);
-    expect(
-      pinsCoverBatch(pinned, { count: pins + 1, variantKeys: keys(pins + 1) }),
-    ).toBe(false);
-    // One more slot than pins: every pin is spent, and one slot is open.
-    expect(
-      pinnedSlotsCovered(pinned.songs, openSongSlotFames(keys(pins + 1))),
-    ).toBe(pins);
-    // Every pin in the library: the batch is the model's (open songs).
-    expect(
-      pinsCoverBatch(pinned, {
-        count: 1,
-        variantKeys: keys(1),
-        usedEntityIds: pinned.songs.map((song) => entityId(song.trackId)),
-      }),
-    ).toBe(false);
   });
 
   it('lists one song of each singer before any singer twice', async () => {
@@ -330,12 +297,5 @@ describe('«غزالي»: two songs of one title by two singers', () => {
   it('still stops one of them asked twice, or from another recording', () => {
     expect(repeats(draft(saad), draft(saad))).not.toEqual([]);
     expect(repeats(draft(saad), draft(saad, 999))).not.toEqual([]);
-  });
-
-  it('ties a song the model names to the pin of its singer', () => {
-    const id = (singers: string[]) =>
-      openSongEntityId('maghreb-music', scope, { titles: ['غزالي'], singers });
-    expect(id(['ديستينكت', 'DYSTINCT'])).toBe(entityId(dystinct.trackId));
-    expect(id(['سعد لمجرد'])).toBe(entityId(saad.trackId));
   });
 });

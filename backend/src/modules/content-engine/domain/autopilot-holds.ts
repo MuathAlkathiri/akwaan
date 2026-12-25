@@ -37,6 +37,7 @@ const OUTSIDE_CODES: ReadonlySet<string> = new Set([
   'PROVIDER_OUTCOME_AMBIGUOUS',
   'PROVIDER_TIMEOUT',
   'PROVIDER_ERROR',
+  'FIRST_NOTE_CATALOG_UNAVAILABLE',
 ]);
 
 /** Fewer than a third of what was asked for is a batch that failed. */

@@ -8,6 +8,7 @@ import {
   DEFAULT_LEASE_MS,
   LeaseLostError,
   PricingUnavailableError,
+  FIRST_NOTE_SONGS_EXHAUSTED,
   PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
   ProviderOutputTokensExhaustedError,
   REVIEWABLE_PIPELINE_STATUSES,
@@ -1378,7 +1379,10 @@ export class ContentEngineOrchestratorService {
       return error instanceof BudgetExceededError ||
         error instanceof PricingUnavailableError
         ? 'budget'
-        : 'generation';
+        : error instanceof CandidateParseError &&
+            error.code === FIRST_NOTE_SONGS_EXHAUSTED
+          ? 'used_up'
+          : 'generation';
     }
   }
 

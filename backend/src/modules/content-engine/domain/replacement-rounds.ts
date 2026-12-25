@@ -31,10 +31,12 @@ export type ShortfallReason =
   | 'duplicate'
   | 'failed_check'
   | 'service_down'
-  | 'generation';
+  | 'generation'
+  | 'used_up';
 
 /** Why no further round was tried, when it was not the two-round limit. */
-export type ReplacementStop = 'budget' | 'generation' | 'service_down';
+export type ReplacementStop =
+  'budget' | 'generation' | 'service_down' | 'used_up';
 
 export interface JobShortfall {
   target: number;
@@ -113,7 +115,8 @@ export function shortfallOf(
     counts.set(reason, (counts.get(reason) ?? 0) + 1);
   }
   const [most] = [...counts].sort((a, b) => b[1] - a[1]);
-  return { target, produced, reason: most?.[0] ?? 'generation', stoppedBy };
+  const unmade = stoppedBy === 'used_up' ? 'used_up' : 'generation';
+  return { target, produced, reason: most?.[0] ?? unmade, stoppedBy };
 }
 
 /** The next round for a job that is short, or null when it is not. */
