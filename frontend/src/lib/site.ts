@@ -15,11 +15,11 @@ export const SITE_TITLE = "أكوان — لعبة جماعية لعوالم و�
 /** The home-screen name, without the tagline. */
 export const SITE_SHORT_NAME = "أكوان";
 
-/** The browser and installed-window chrome: the header's white. */
-export const SITE_THEME_COLOR = "#FFFFFF";
+/** The browser and installed-window chrome: the header's charcoal, `--look-page`. */
+export const SITE_THEME_COLOR = "#1e1e22";
 
-/** Behind the icon while the installed app opens: the icon's own cream. */
-export const SITE_BACKGROUND_COLOR = "#F7F4ED";
+/** Behind the icon while the installed app opens: the icon's own charcoal, `--look-ground`. */
+export const SITE_BACKGROUND_COLOR = "#2b2b31";
 
 export const SITE_DESCRIPTION =
   "أكوان لعبة جماعية للمة والسفرات: شغّلوها على شاشة واحدة وكل واحد يشارك من جواله، واختاروا بين عوالم مختلفة وتحديات متنوعة تضحّك الكل وتخلي المنافسة حماس.";

@@ -1,0 +1,53 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import manifest from "@/app/manifest";
+import { SITE_BACKGROUND_COLOR, SITE_THEME_COLOR } from "@/lib/site";
+
+const at = (path: string) => join(process.cwd(), path);
+/** A PNG says its width and height in its first bytes. */
+const pngSize = (path: string) => {
+  const file = readFileSync(at(path));
+  return [file.readUInt32BE(16), file.readUInt32BE(20)];
+};
+const css = readFileSync(at("src/app/globals.css"), "utf8");
+
+describe("the pictures that carry the site elsewhere", () => {
+  it("opens the installed app on the look's own charcoal", () => {
+    expect(css).toContain(`--look-page: ${SITE_THEME_COLOR};`);
+    expect(css).toContain(`--look-surface-2: ${SITE_BACKGROUND_COLOR};`);
+  });
+
+  it("serves every home-screen icon at the size it declares", () => {
+    for (const icon of manifest().icons ?? []) {
+      const [width] = pngSize(`public${icon.src.split("?")[0]}`);
+      expect(icon.sizes).toBe(`${width}x${width}`);
+    }
+  });
+
+  it("packs a tab-sized drawing first in the .ico, then 32 and 48", () => {
+    const ico = readFileSync(at("public/favicon.ico"));
+    expect(ico.readUInt16LE(4)).toBe(3);
+    expect([6, 22, 38].map((entry) => ico.readUInt8(entry))).toEqual([
+      16, 32, 48,
+    ]);
+  });
+
+  it("keeps the link preview small enough for chat apps", () => {
+    const path = "src/app/opengraph-image.png";
+    expect(pngSize(path)).toEqual([1200, 630]);
+    expect(readFileSync(at(path)).length).toBeLessThan(300 * 1024);
+  });
+
+  it("keeps serving the pictures older sign-in emails load", () => {
+    for (const name of [
+      "email-logo.png",
+      "email-logo-dark.png",
+      "email-logo-charcoal.png",
+      "email-team.png",
+    ])
+      expect(readFileSync(at(`public/brand/${name}`)).length).toBeGreaterThan(
+        0,
+      );
+  });
+});
