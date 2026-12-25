@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { WaitingRoom } from "@/features/live-game-session/components/waiting-room";
+import { MatchHostScreen } from "@/features/live-game-session/match/components/match-host-screen";
 import { MatchShell } from "@/features/live-game-session/match/components/match-shell";
 import { UnifiedBoard } from "@/features/live-game-session/match/components/unified-board";
 import { LAPTOP_BOARD_QUERY } from "@/features/live-game-session/match/components/use-laptop-board";
@@ -48,13 +49,13 @@ const person = (teamId: string, name: string, index: number) => ({
   presence: "connected",
 });
 
-function wrap(node: React.ReactNode, snapshot: unknown) {
+function wrap(node: React.ReactNode, snapshot: unknown, error?: unknown) {
   return (
     <QueryClientProvider
       client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
     >
       <LiveSessionContext.Provider
-        value={{ snapshot, connection: "connected", command: vi.fn() } as never}
+        value={{ snapshot, error, connection: "connected", command: vi.fn() } as never}
       >
         {node}
       </LiveSessionContext.Provider>
@@ -332,6 +333,19 @@ describe("the Scopes on a phone", () => {
         });
       }
     }
+  });
+});
+
+describe("before the room is known", () => {
+  it.each([
+    ["while it loads", undefined],
+    ["when it cannot be opened", { code: "SESSION_NOT_FOUND", message: "x" }],
+  ])("the host's page is charcoal %s", (_, error) => {
+    render(wrap(<MatchHostScreen />, undefined, error));
+    expect(screen.getByTestId("match-shell")).toHaveAttribute("data-look-page");
+    expect(screen.getByTestId("match-header").className).toContain(
+      "bg-transparent",
+    );
   });
 });
 

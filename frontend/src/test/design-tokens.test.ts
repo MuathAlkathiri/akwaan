@@ -146,7 +146,7 @@ describe("the canonical Akwaan brand asset", () => {
       const source = read(path);
       // The 2026 identity's header mark. The guard's real job is that the
       // Lammah logo never comes back; the path it allows moves with the brand.
-      expect(source).toMatch(/\/brand\/(logo-header\.svg|akwaan-logo\.png)/);
+      expect(source).toMatch(/\/brand\/(logo-header(-dark)?\.svg|akwaan-logo\.png)/);
       expect(source).not.toContain('/brand/lammah-logo.png');
     }
   });

@@ -15,6 +15,11 @@ vi.mock("@/features/match-setup", () => ({
 }));
 // The backdrop asks the catalog for the World's planet; there is no server here.
 let catalog: Array<{ id: string; slug: string }> = [];
+// The board's QR asks the server for the room's code; not what this file tests.
+vi.mock(
+  "@/features/live-game-session/match/components/board-late-join",
+  () => ({ BoardLateJoin: () => null }),
+);
 vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
   usePlayableWorlds: () => ({ data: catalog }),
 }));

@@ -117,7 +117,9 @@ export function MatchShell({
   // The room and the board are converted from end to end; the rest go by the
   // screen inside.
   const lookBoard = onBoard && actor !== "participant";
-  const mayBeDark = namesDecider || inRoom || lookBoard;
+  // Nothing has arrived yet, or it could not: the wait and the error.
+  const beforeSnapshot = !snapshot && actor !== "participant";
+  const mayBeDark = namesDecider || inRoom || lookBoard || beforeSnapshot;
   const lookChallengeKey =
     match?.stage.key === "challenge"
       ? snapshot?.gameplay?.mode.key
@@ -127,6 +129,7 @@ export function MatchShell({
   const lookPage =
     inRoom ||
     lookBoard ||
+    beforeSnapshot ||
     (mayBeDark && LOOK_CHALLENGE_KEYS.has(lookChallengeKey ?? ""));
   const boardControlsAvailable =
     actor === "controller" && match?.stage.key === "board";
@@ -267,7 +270,7 @@ export function MatchShell({
         <Header
           variant="match"
           merged
-          onNavy={showsLobby || inRoom || lookBoard}
+          onNavy={showsLobby || inRoom || lookBoard || beforeSnapshot}
           hud={hud}
           {...(inRoom
             ? { end: <OpenOnSecondScreen /> }
