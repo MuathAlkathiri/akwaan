@@ -1,0 +1,285 @@
+[
+ {
+  "key": "num-my-petronas",
+  "variant": "landmark",
+  "difficulty": "easy",
+  "brief": "طول أبراج بتروناس في كوالالمبور 452 متر.",
+  "subject": [
+   "أبراج بتروناس",
+   "Petronas Towers"
+  ],
+  "prompt": "كم متر طول أبراج بتروناس؟",
+  "correctValue": 452,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 300,
+   "max": 900,
+   "step": 4,
+   "unit": "متر"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Petronas_Towers",
+    "quote": "Architectural451.9 m (1,483 ft)"
+   },
+   {
+    "source": "The Skyscraper Center",
+    "url": "https://www.skyscrapercenter.com/building/petronas-twin-tower-1/149",
+    "quote": "451.9 m / 1,483 ft"
+   }
+  ]
+ },
+ {
+  "key": "num-jp-fuji",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "ارتفاع جبل فوجي في اليابان 3776 متر.",
+  "subject": [
+   "جبل فوجي",
+   "Mount Fuji"
+  ],
+  "prompt": "كم متر ارتفاع جبل فوجي؟",
+  "correctValue": 3776,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 4800,
+   "step": 32,
+   "unit": "متر"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Japan",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json",
+    "quote": "Mount Fuji 3,776 m"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mount_Fuji",
+    "quote": "with a summit elevation of 3,776.24 m"
+   }
+  ]
+ },
+ {
+  "key": "num-cn-neighbours",
+  "variant": "count",
+  "difficulty": "medium",
+  "brief": "الصين لها حدود مع 14 دولة.",
+  "subject": [
+   "الصين",
+   "China"
+  ],
+  "prompt": "كم دولة لها حدود مع الصين؟",
+  "correctValue": 14,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "unit": "دولة",
+   "unitPlural": "دول"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Borders_of_China",
+    "quote": "shares land borders with 14 countries"
+   },
+   {
+    "source": "CIA World Factbook archive: China",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+    "quote": "Afghanistan 91 km; Bhutan 477 km; Burma 2,129 km; India 2,659 km; Kazakhstan 1,765 km; North Korea 1,352 km; Kyrgyzstan 1,063 km; Laos 475 km; Mongolia 4,630 km; Nepal 1,389 km; Pakistan 438 km; Russia (northeast) 4,133 km and Russia (northwest) 46 km; Tajikistan 477 km; Vietnam 1,297 km"
+   }
+  ]
+ },
+ {
+  "key": "num-ph-islands",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "في الفلبين 7641 جزيرة، والخط يقرّبها إلى 7640.",
+  "subject": [
+   "الفلبين",
+   "Philippines"
+  ],
+  "prompt": "كم جزيرة في الفلبين؟",
+  "correctValue": 7640,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 5000,
+   "max": 13000,
+   "step": 40,
+   "unit": "جزيرة"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Philippines",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/rp.json",
+    "quote": "increased the number of islands to 7,641"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Philippines",
+    "quote": "an archipelago of approximately 7,641 islands"
+   }
+  ]
+ },
+ {
+  "key": "num-sg-rain-vortex",
+  "variant": "landmark",
+  "difficulty": "easy",
+  "brief": "ارتفاع الشلال الداخلي في مطار سنغافورة 40 متر.",
+  "subject": [
+   "مطار سنغافورة",
+   "Rain Vortex"
+  ],
+  "prompt": "كم متر ارتفاع شلال مطار سنغافورة؟",
+  "correctValue": 40,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 10,
+   "max": 50,
+   "step": 1,
+   "unit": "متر",
+   "unitPlural": "أمتار"
+  },
+  "readings": [
+   {
+    "source": "Jewel Changi Airport",
+    "url": "https://www.jewelchangiairport.com/en/attractions/rain-vortex.html",
+    "quote": "Flowing 40 metres down to the basement"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jewel_Changi_Airport",
+    "quote": "standing at 40 metres (130 ft) high"
+   }
+  ]
+ },
+ {
+  "key": "num-my-batu-steps",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "سلم كهوف باتو في ماليزيا فيه 272 درجة.",
+  "subject": [
+   "كهوف باتو",
+   "Batu Caves"
+  ],
+  "prompt": "كم درجة في سلم كهوف باتو بماليزيا؟",
+  "correctValue": 272,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 100,
+   "max": 340,
+   "step": 2,
+   "unit": "درجة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Batu_Caves",
+    "quote": "272 concrete steps were constructed"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Batu-H%C3%B6hlen",
+    "quote": "272 steile Treppenstufen führen vom Vorplatz hinauf"
+   }
+  ]
+ },
+ {
+  "key": "num-jp-shinkansen-speed",
+  "variant": "record",
+  "difficulty": "medium",
+  "brief": "أعلى سرعة لقطار اليابان السريع «شينكانسن» 320 كيلو بالساعة.",
+  "subject": [
+   "قطار اليابان السريع",
+   "Shinkansen"
+  ],
+  "prompt": "كم أعلى سرعة لقطار اليابان السريع؟",
+  "correctValue": 320,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 100,
+   "max": 400,
+   "step": 5,
+   "unit": "كيلو بالساعة"
+  },
+  "readings": [
+   {
+    "source": "Japan Guide",
+    "url": "https://www.japan-guide.com/e/e2018.html",
+    "quote": "Running at speeds of up to 320 km/h"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shinkansen",
+    "quote": "Shinkansen trains run regularly at speeds up to 320 km/h"
+   }
+  ]
+ },
+ {
+  "key": "num-cn-flag-stars",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "في علم الصين 5 نجوم، وحدة كبيرة وأربع صغار.",
+  "subject": [
+   "علم الصين",
+   "Flag of China"
+  ],
+  "prompt": "كم نجمة في علم الصين؟",
+  "correctValue": 5,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "نجمة",
+   "unitPlural": "نجوم"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_China",
+    "quote": "a Chinese red field with five golden stars"
+   },
+   {
+    "source": "CIA World Factbook archive: China",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+    "quote": "red with a large five-pointed yellow star and four smaller ones"
+   }
+  ]
+ },
+ {
+  "key": "num-my-flag-stripes",
+  "variant": "count",
+  "difficulty": "medium",
+  "brief": "في علم ماليزيا 14 خط، وعلم أمريكا 13.",
+  "subject": [
+   "علم ماليزيا",
+   "Flag of Malaysia"
+  ],
+  "prompt": "كم خط في علم ماليزيا؟",
+  "correctValue": 14,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "unit": "خط",
+   "unitPlural": "خطوط"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Malaysia",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/my.json",
+    "quote": "14 equal horizontal stripes of red alternating with white"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_Malaysia",
+    "quote": "Fourteen horizontal stripes alternating red and white"
+   }
+  ]
+ }
+]

@@ -70,7 +70,7 @@ export class WikidataDiscoveryProvider implements MediaDiscoveryProvider {
     // The article says which one is meant, so no name is matched.
     if (options.article) {
       const own = await this.claimsOfArticle(options.article, options.signal);
-      return this.picture(own, IMAGE, phrase, options.signal);
+      return this.picture(own, IMAGE, phrase, options);
     }
     // "Stamford Bridge (stadium)": the bracket says which Stamford Bridge.
     const gloss = subjectTokens(/\(([^)]*)\)/.exec(phrase)?.[1] ?? '');
@@ -120,7 +120,7 @@ export class WikidataDiscoveryProvider implements MediaDiscoveryProvider {
         own,
         wantsMark ? LOGO_IMAGE : IMAGE,
         phrase,
-        options.signal,
+        options,
       );
       if (found.length) return found;
     }
@@ -132,13 +132,13 @@ export class WikidataDiscoveryProvider implements MediaDiscoveryProvider {
     claims: WikidataClaims | undefined,
     property: string,
     phrase: string,
-    signal?: AbortSignal,
+    options: MediaDiscoverySearchOptions,
   ): Promise<DiscoveredMedia[]> {
     const file = values(claims, property).find(
       (value): value is string => typeof value === 'string' && !!value.trim(),
     );
     if (!file) return [];
-    const [media] = await this.commons.lookup([file], phrase, signal);
+    const [media] = await this.commons.lookup([file], phrase, options);
     return media
       ? [{ ...media, provider: this.name, rank: 0, subjectVerified: true }]
       : [];

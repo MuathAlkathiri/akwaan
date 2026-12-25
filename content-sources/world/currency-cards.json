@@ -1,0 +1,1138 @@
+{
+ "version": 1,
+ "asOf": "2026-12-24",
+ "sourceNote": "answers derived from currencies.json (valid_answer + also_uses); AU and NZ added to dollar from SIX list one; level = easiest answer country",
+ "rows": [
+  {
+   "key": "single-dirham",
+   "kind": "single",
+   "scope": "arab-countries",
+   "card_text": "درهم",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "درهم",
+   "except_iso2": null,
+   "answers_iso2": [
+    "AE",
+    "MA"
+   ],
+   "accepted": [
+    "الإمارات",
+    "المغرب",
+    "الإمارات العربية المتحدة",
+    "دولة الإمارات",
+    "المملكة المغربية",
+    "UAE",
+    "Emirates",
+    "Morocco"
+   ],
+   "accepted_count": 8,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "UNITED ARAB EMIRATES (THE) · UAE Dirham · AED"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "MOROCCO · Moroccan Dirham · MAD"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "درهم إماراتي"
+    }
+   ]
+  },
+  {
+   "key": "single-yen",
+   "kind": "single",
+   "scope": "east-asia",
+   "card_text": "ين",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "ين",
+   "except_iso2": null,
+   "answers_iso2": [
+    "JP"
+   ],
+   "accepted": [
+    "اليابان",
+    "Japan"
+   ],
+   "accepted_count": 2,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "JAPAN · Yen · JPY"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "ين ياباني"
+    }
+   ]
+  },
+  {
+   "key": "single-yuan",
+   "kind": "single",
+   "scope": "east-asia",
+   "card_text": "يوان",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "يوان",
+   "except_iso2": null,
+   "answers_iso2": [
+    "CN"
+   ],
+   "accepted": [
+    "الصين",
+    "China"
+   ],
+   "accepted_count": 2,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "CHINA · Yuan Renminbi · CNY"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "يوان صيني"
+    }
+   ]
+  },
+  {
+   "key": "single-won",
+   "kind": "single",
+   "scope": "east-asia",
+   "card_text": "وون",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "وون",
+   "except_iso2": null,
+   "answers_iso2": [
+    "KR",
+    "KP"
+   ],
+   "accepted": [
+    "كوريا الجنوبية",
+    "كوريا الشمالية",
+    "كوريا",
+    "South Korea",
+    "Korea",
+    "North Korea"
+   ],
+   "accepted_count": 6,
+   "level": "medium",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "KOREA (THE REPUBLIC OF) · Won · KRW"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "KOREA (THE DEMOCRATIC PEOPLE’S REPUBLIC OF) · North Korean Won · KPW"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "وون كوريا الجنوبية"
+    }
+   ]
+  },
+  {
+   "key": "single-baht",
+   "kind": "single",
+   "scope": "east-asia",
+   "card_text": "بات",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "بات",
+   "except_iso2": null,
+   "answers_iso2": [
+    "TH"
+   ],
+   "accepted": [
+    "تايلاند",
+    "تايلند",
+    "Thailand"
+   ],
+   "accepted_count": 3,
+   "level": "medium",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "THAILAND · Baht · THB"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "باخت تايلاندي"
+    }
+   ]
+  },
+  {
+   "key": "single-ringgit",
+   "kind": "single",
+   "scope": "east-asia",
+   "card_text": "رينغيت",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "رينغيت",
+   "except_iso2": null,
+   "answers_iso2": [
+    "MY"
+   ],
+   "accepted": [
+    "ماليزيا",
+    "Malaysia"
+   ],
+   "accepted_count": 2,
+   "level": "medium",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "MALAYSIA · Malaysian Ringgit · MYR"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "رينغيت ماليزي"
+    }
+   ]
+  },
+  {
+   "key": "single-taka",
+   "kind": "single",
+   "scope": "central-south-asia",
+   "card_text": "تاكا",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "تاكا",
+   "except_iso2": null,
+   "answers_iso2": [
+    "BD"
+   ],
+   "accepted": [
+    "بنغلاديش",
+    "بنجلاديش",
+    "بنقلاديش",
+    "بنغلادش",
+    "Bangladesh"
+   ],
+   "accepted_count": 5,
+   "level": "medium",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "BANGLADESH · Taka · BDT"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "تاكا بنغلاديشي"
+    }
+   ]
+  },
+  {
+   "key": "single-lari",
+   "kind": "single",
+   "scope": "central-south-asia",
+   "card_text": "لاري",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "لاري",
+   "except_iso2": null,
+   "answers_iso2": [
+    "GE"
+   ],
+   "accepted": [
+    "جورجيا",
+    "Georgia"
+   ],
+   "accepted_count": 2,
+   "level": "medium",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "GEORGIA · Lari · GEL"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "لارى جورجي"
+    }
+   ]
+  },
+  {
+   "key": "single-manat",
+   "kind": "single",
+   "scope": "central-south-asia",
+   "card_text": "مانات",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "مانات",
+   "except_iso2": null,
+   "answers_iso2": [
+    "AZ",
+    "TM"
+   ],
+   "accepted": [
+    "أذربيجان",
+    "تركمانستان",
+    "تركمنستان",
+    "Azerbaijan",
+    "Turkmenistan"
+   ],
+   "accepted_count": 5,
+   "level": "medium",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "AZERBAIJAN · Azerbaijan Manat · AZN"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "TURKMENISTAN · Turkmenistan New Manat · TMT"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "مانات أذربيجان"
+    }
+   ]
+  },
+  {
+   "key": "single-ruble",
+   "kind": "single",
+   "scope": "eastern-europe",
+   "card_text": "روبل",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "روبل",
+   "except_iso2": null,
+   "answers_iso2": [
+    "RU",
+    "BY"
+   ],
+   "accepted": [
+    "روسيا",
+    "بيلاروسيا",
+    "روسيا البيضاء",
+    "بيلاروس",
+    "Russia",
+    "Belarus"
+   ],
+   "accepted_count": 6,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "RUSSIAN FEDERATION (THE) · Russian Ruble · RUB"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "BELARUS · Belarusian Ruble · BYN"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "روبل روسي"
+    }
+   ]
+  },
+  {
+   "key": "single-mark",
+   "kind": "single",
+   "scope": "eastern-europe",
+   "card_text": "مارك",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "مارك",
+   "except_iso2": null,
+   "answers_iso2": [
+    "BA"
+   ],
+   "accepted": [
+    "البوسنة والهرسك",
+    "البوسنة",
+    "بوسنيا",
+    "Bosnia"
+   ],
+   "accepted_count": 4,
+   "level": "medium",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "BOSNIA AND HERZEGOVINA · Convertible Mark · BAM"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "مارك البوسنة والهرسك قابل للتحويل"
+    }
+   ]
+  },
+  {
+   "key": "except-riyal",
+   "kind": "except",
+   "scope": "arab-countries",
+   "card_text": "ريال، غير السعودية",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "ريال",
+   "except_iso2": "SA",
+   "answers_iso2": [
+    "QA",
+    "OM",
+    "YE",
+    "IR",
+    "BR"
+   ],
+   "accepted": [
+    "قطر",
+    "عُمان",
+    "اليمن",
+    "إيران",
+    "البرازيل",
+    "سلطنة عُمان",
+    "Qatar",
+    "Oman",
+    "Yemen",
+    "Iran",
+    "Brazil"
+   ],
+   "accepted_count": 11,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "QATAR · Qatari Rial · QAR"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "OMAN · Rial Omani · OMR"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "YEMEN · Yemeni Rial · YER"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "ريال قطري"
+    }
+   ]
+  },
+  {
+   "key": "except-dinar",
+   "kind": "except",
+   "scope": "arab-countries",
+   "card_text": "دينار، غير الكويت",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "دينار",
+   "except_iso2": "KW",
+   "answers_iso2": [
+    "BH",
+    "IQ",
+    "JO",
+    "TN",
+    "DZ",
+    "LY",
+    "RS",
+    "MK"
+   ],
+   "accepted": [
+    "البحرين",
+    "العراق",
+    "الأردن",
+    "تونس",
+    "الجزائر",
+    "ليبيا",
+    "صربيا",
+    "مقدونيا الشمالية",
+    "مملكة البحرين",
+    "مقدونيا",
+    "شمال مقدونيا",
+    "Bahrain",
+    "Iraq",
+    "Jordan",
+    "Tunisia",
+    "Algeria",
+    "Libya",
+    "Serbia",
+    "North Macedonia"
+   ],
+   "accepted_count": 19,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "BAHRAIN · Bahraini Dinar · BHD"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "IRAQ · Iraqi Dinar · IQD"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "JORDAN · Jordanian Dinar · JOD"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "دينار بحريني"
+    }
+   ]
+  },
+  {
+   "key": "except-dirham",
+   "kind": "except",
+   "scope": "arab-countries",
+   "card_text": "درهم، غير الإمارات",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "درهم",
+   "except_iso2": "AE",
+   "answers_iso2": [
+    "MA"
+   ],
+   "accepted": [
+    "المغرب",
+    "المملكة المغربية",
+    "Morocco"
+   ],
+   "accepted_count": 3,
+   "level": "medium",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "MOROCCO · Moroccan Dirham · MAD"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "درهم إماراتي"
+    }
+   ]
+  },
+  {
+   "key": "except-pound",
+   "kind": "except",
+   "scope": "arab-countries",
+   "card_text": "جنيه، غير مصر",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "جنيه",
+   "except_iso2": "EG",
+   "answers_iso2": [
+    "SD",
+    "GB",
+    "SS"
+   ],
+   "accepted": [
+    "السودان",
+    "بريطانيا",
+    "جنوب السودان",
+    "المملكة المتحدة",
+    "انجلترا",
+    "انكلترا",
+    "يو كي",
+    "السودان الجنوبي",
+    "Sudan",
+    "UK",
+    "Britain",
+    "England",
+    "South Sudan"
+   ],
+   "accepted_count": 13,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "SUDAN (THE) · Sudanese Pound · SDG"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "UNITED KINGDOM OF GREAT BRITAIN AND NORTHERN IRELAND (THE) · Pound Sterling · GBP"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "SOUTH SUDAN · South Sudanese Pound · SSP"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "جنيه سوداني"
+    }
+   ]
+  },
+  {
+   "key": "except-lira",
+   "kind": "except",
+   "scope": "central-south-asia",
+   "card_text": "ليرة، غير تركيا",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "ليرة",
+   "except_iso2": "TR",
+   "answers_iso2": [
+    "SY",
+    "LB"
+   ],
+   "accepted": [
+    "سوريا",
+    "لبنان",
+    "سوريه",
+    "Syria",
+    "Lebanon"
+   ],
+   "accepted_count": 5,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "SYRIAN ARAB REPUBLIC · Syrian Pound · SYP"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "LEBANON · Lebanese Pound · LBP"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "ليرة سورية"
+    }
+   ]
+  },
+  {
+   "key": "except-rupee",
+   "kind": "except",
+   "scope": "central-south-asia",
+   "card_text": "روبية، غير الهند",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "روبية",
+   "except_iso2": "IN",
+   "answers_iso2": [
+    "ID",
+    "PK",
+    "NP",
+    "LK",
+    "BT",
+    "MU",
+    "SC"
+   ],
+   "accepted": [
+    "إندونيسيا",
+    "باكستان",
+    "نيبال",
+    "سريلانكا",
+    "بوتان",
+    "موريشيوس",
+    "سيشل",
+    "سيلان",
+    "سيرلانكا",
+    "موريشس",
+    "سيشيل",
+    "Indonesia",
+    "Pakistan",
+    "Nepal",
+    "Sri Lanka",
+    "Bhutan",
+    "Mauritius",
+    "Seychelles"
+   ],
+   "accepted_count": 18,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-core/supplemental/currencyData.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "INDONESIA · Rupiah · IDR"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "PAKISTAN · Pakistan Rupee · PKR"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "NEPAL · Nepalese Rupee · NPR"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "روبية إندونيسية"
+    }
+   ]
+  },
+  {
+   "key": "except-dollar",
+   "kind": "except",
+   "scope": "north-america",
+   "card_text": "دولار، غير أمريكا",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "دولار",
+   "except_iso2": "US",
+   "answers_iso2": [
+    "SG",
+    "BN",
+    "TL",
+    "CA",
+    "JM",
+    "BS",
+    "BZ",
+    "SV",
+    "PA",
+    "HT",
+    "TT",
+    "BB",
+    "LC",
+    "VC",
+    "GD",
+    "DM",
+    "AG",
+    "KN",
+    "NA",
+    "LR",
+    "ZW",
+    "EC",
+    "GY",
+    "SR",
+    "AU",
+    "NZ"
+   ],
+   "accepted": [
+    "سنغافورة",
+    "بروناي",
+    "تيمور الشرقية",
+    "كندا",
+    "جامايكا",
+    "جزر البهاما",
+    "بليز",
+    "السلفادور",
+    "بنما",
+    "هايتي",
+    "ترينيداد وتوباغو",
+    "بربادوس",
+    "سانت لوسيا",
+    "سانت فنسنت",
+    "غرينادا",
+    "دومينيكا",
+    "أنتيغوا وباربودا",
+    "سانت كيتس ونيفيس",
+    "ناميبيا",
+    "ليبيريا",
+    "زيمبابوي",
+    "الإكوادور",
+    "غيانا",
+    "سورينام",
+    "أستراليا",
+    "نيوزيلندا",
+    "تيمور",
+    "تيمور ليشتي",
+    "جاميكا",
+    "البهاما",
+    "الباهاما",
+    "جزر الباهاما",
+    "هاييتي",
+    "ترينيداد",
+    "ترينيداد وتوباجو",
+    "باربادوس",
+    "سانت فنسنت وجزر غرينادين",
+    "جرينادا",
+    "قرينادا",
+    "أنتيغوا",
+    "سانت كيتس",
+    "زمبابوي",
+    "جويانا",
+    "نيوزلندا",
+    "Singapore",
+    "Brunei",
+    "Timor-Leste",
+    "Canada",
+    "Jamaica",
+    "Bahamas",
+    "Belize",
+    "El Salvador",
+    "Panama",
+    "Haiti",
+    "Trinidad & Tobago",
+    "Barbados",
+    "St. Lucia",
+    "St. Vincent & Grenadines",
+    "Grenada",
+    "Dominica",
+    "Antigua & Barbuda",
+    "St. Kitts & Nevis",
+    "Namibia",
+    "Liberia",
+    "Zimbabwe",
+    "Ecuador",
+    "Guyana",
+    "Suriname",
+    "Australia",
+    "New Zealand"
+   ],
+   "accepted_count": 70,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-core/supplemental/currencyData.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "SINGAPORE · Singapore Dollar · SGD"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "BRUNEI DARUSSALAM · Brunei Dollar · BND"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "TIMOR-LESTE · US Dollar · USD"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "دولار سنغافوري"
+    }
+   ]
+  },
+  {
+   "key": "except-euro",
+   "kind": "except",
+   "scope": "western-europe",
+   "card_text": "يورو، غير فرنسا",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "يورو",
+   "except_iso2": "FR",
+   "answers_iso2": [
+    "DE",
+    "IT",
+    "ES",
+    "NL",
+    "AT",
+    "GR",
+    "PT",
+    "BE",
+    "IE",
+    "FI",
+    "LU",
+    "MC",
+    "MT",
+    "CY",
+    "AD",
+    "SM",
+    "VA",
+    "BG",
+    "HR",
+    "SK",
+    "SI",
+    "EE",
+    "LV",
+    "LT",
+    "ME"
+   ],
+   "accepted": [
+    "ألمانيا",
+    "إيطاليا",
+    "إسبانيا",
+    "هولندا",
+    "النمسا",
+    "اليونان",
+    "البرتغال",
+    "بلجيكا",
+    "أيرلندا",
+    "فنلندا",
+    "لوكسمبورغ",
+    "موناكو",
+    "مالطا",
+    "قبرص",
+    "أندورا",
+    "سان مارينو",
+    "الفاتيكان",
+    "بلغاريا",
+    "كرواتيا",
+    "سلوفاكيا",
+    "سلوفينيا",
+    "إستونيا",
+    "لاتفيا",
+    "ليتوانيا",
+    "الجبل الأسود",
+    "هولاندا",
+    "نذرلاند",
+    "لوكسمبورج",
+    "لكسمبورغ",
+    "لتوانيا",
+    "مونتينيغرو",
+    "مونتنيجرو",
+    "Germany",
+    "Italy",
+    "Spain",
+    "Netherlands",
+    "Holland",
+    "Austria",
+    "Greece",
+    "Portugal",
+    "Belgium",
+    "Ireland",
+    "Finland",
+    "Luxembourg",
+    "Monaco",
+    "Malta",
+    "Cyprus",
+    "Andorra",
+    "San Marino",
+    "Vatican City",
+    "Bulgaria",
+    "Croatia",
+    "Slovakia",
+    "Slovenia",
+    "Estonia",
+    "Latvia",
+    "Lithuania",
+    "Montenegro"
+   ],
+   "accepted_count": 58,
+   "level": "easy",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "GERMANY · Euro · EUR"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "ITALY · Euro · EUR"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "SPAIN · Euro · EUR"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "يورو"
+    }
+   ]
+  },
+  {
+   "key": "except-krona",
+   "kind": "except",
+   "scope": "western-europe",
+   "card_text": "كرونة، غير السويد",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "كرونة",
+   "except_iso2": "SE",
+   "answers_iso2": [
+    "NO",
+    "DK",
+    "IS",
+    "CZ"
+   ],
+   "accepted": [
+    "النرويج",
+    "الدنمارك",
+    "آيسلندا",
+    "التشيك",
+    "الدانمارك",
+    "جمهورية التشيك",
+    "Norway",
+    "Denmark",
+    "Iceland",
+    "Czechia"
+   ],
+   "accepted_count": 10,
+   "level": "medium",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "NORWAY · Norwegian Krone · NOK"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "DENMARK · Danish Krone · DKK"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "ICELAND · Iceland Krona · ISK"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "كرونة نرويجية"
+    }
+   ]
+  },
+  {
+   "key": "except-peso",
+   "kind": "except",
+   "scope": "north-america",
+   "card_text": "بيزو، غير المكسيك",
+   "prompt": "عملة أي دولة؟",
+   "currency_ar": "بيزو",
+   "except_iso2": "MX",
+   "answers_iso2": [
+    "PH",
+    "CU",
+    "DO",
+    "AR",
+    "CL",
+    "CO",
+    "UY"
+   ],
+   "accepted": [
+    "الفلبين",
+    "كوبا",
+    "الدومينيكان",
+    "الأرجنتين",
+    "تشيلي",
+    "كولومبيا",
+    "الأوروغواي",
+    "جمهورية الدومينيكان",
+    "شيلي",
+    "الأوروجواي",
+    "أورجواي",
+    "Philippines",
+    "Cuba",
+    "Dominican Republic",
+    "Argentina",
+    "Chile",
+    "Colombia",
+    "Uruguay"
+   ],
+   "accepted_count": 18,
+   "level": "medium",
+   "sources": [
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+    "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json"
+   ],
+   "readings": [
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "PHILIPPINES (THE) · Philippine Peso · PHP"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "CUBA · Cuban Peso · CUP"
+    },
+    {
+     "source": "SIX, ISO 4217 list one (2026-09-17)",
+     "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+     "quote": "DOMINICAN REPUBLIC (THE) · Dominican Peso · DOP"
+    },
+    {
+     "source": "Unicode CLDR, Arabic currency names",
+     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar/currencies.json",
+     "quote": "بيزو فلبيني"
+    }
+   ]
+  }
+ ]
+}

@@ -221,4 +221,21 @@ describe('WikidataDiscoveryProvider', () => {
     await provider.search('تييري هنري', { limit: 4 });
     expect(calls[0].searchParams.get('language')).toBe('ar');
   });
+
+  it('passes the search’s waiting time on to Commons', async () => {
+    const { provider, fetchImpl } = build({
+      hits: [{ id: 'Q1', label: 'Petra' }],
+      claims: { Q1: { P18: [claim('Petra.jpg')] } },
+    });
+    const answer = fetchImpl.getMockImplementation()!;
+    fetchImpl.mockImplementation(async (input: string) =>
+      new URL(input).searchParams.has('titles')
+        ? json({ error: { code: 'cirrussearch-too-busy-error' } })
+        : answer(input),
+    );
+    await expect(
+      provider.search('Petra', { limit: 4, retryWait: { leftMs: 0 } }),
+    ).rejects.toMatchObject({ code: 'DISCOVERY_BAD_RESPONSE' });
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+  });
 });

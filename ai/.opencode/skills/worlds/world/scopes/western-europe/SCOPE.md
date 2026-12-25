@@ -9,7 +9,7 @@
 - Map: `frontend/public/maps/travel-call/western-europe.json`. Points for a landmark: 3 within 150 km,
   2 within 500 km, 1 within 1200 km. For a country: 3 inside, 2 within 150 km of its border, 1 within 500 km.
 - Places: `content-sources/world/western-europe/places.json` (26 places: 15 whole countries and 11 landmarks).
-- Challenges: رسالة من المسافر. The World's other three have no family yet.
+- Challenges: رسالة من المسافر، اقرأ خصمك، مين أقرب، القنبلة. Their families are in `KNOWLEDGE.md`.
 - `excludedChallengeTypeIds`: []
 - Pattern exclusions: none.
 - Safety: the World's rules (`WORLD.md`), first of all that nothing mentions Israel.

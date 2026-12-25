@@ -9,7 +9,7 @@ import {
   resolveCanonicalFamilies,
 } from '../domain/canonical-families';
 import { createHash } from 'crypto';
-import { existsSync, readFileSync } from 'fs';
+import { existsSync, readFileSync, statSync } from 'fs';
 import { dirname, join, resolve } from 'path';
 import {
   ExemplarMetadataError,
@@ -109,6 +109,8 @@ export interface AuthoringCatalogMechanic {
   profilePath: string;
   profilePresent: boolean;
   aliases: string[];
+  /** Of its profile; see `AuthoringManifestCatalog.stamp`. */
+  stamp: string;
 }
 
 export interface AuthoringCatalogScope {
@@ -120,6 +122,8 @@ export interface AuthoringCatalogScope {
   scopeProfilePresent: boolean;
   knowledgePresent: boolean;
   exemplarsPresent: boolean;
+  /** Of its three files; see `AuthoringManifestCatalog.stamp`. */
+  stamp: string;
 }
 
 export interface AuthoringCatalogWorld {
@@ -127,9 +131,18 @@ export interface AuthoringCatalogWorld {
   profilePath: string;
   profilePresent: boolean;
   scopeKeys: string[];
+  /** Of its profile; see `AuthoringManifestCatalog.stamp`. */
+  stamp: string;
 }
 
 export interface AuthoringManifestCatalog {
+  /**
+   * Size and modified time of the manifest and the global profile. Together
+   * with the stamps of its World, Scope and mechanic, this covers every file
+   * `resolve()` reads for a combination: while none changes, neither does what
+   * `resolve()` answers.
+   */
+  stamp: string;
   globalProfilePresent: boolean;
   worlds: AuthoringCatalogWorld[];
   scopes: AuthoringCatalogScope[];
@@ -200,6 +213,16 @@ export class AuthoringContextService {
     const manifest = this.manifest();
     const globalPath = 'ai/.opencode/knowledge/architecture/QUESTION-CRAFT.md';
     const globalProfilePresent = existsSync(join(root, globalPath));
+    // A look at each file, never a read. A missing one is a state of its own,
+    // so the day it appears is noticed.
+    const stamp = (...paths: string[]) =>
+      paths
+        .map((path) => {
+          const file =
+            path && statSync(join(root, path), { throwIfNoEntry: false });
+          return file ? `${file.size}@${file.mtimeMs}` : 'missing';
+        })
+        .join(' ');
 
     const worlds: AuthoringCatalogWorld[] = Object.entries(manifest.worlds).map(
       ([worldKey, world]) => ({
@@ -207,6 +230,7 @@ export class AuthoringContextService {
         profilePath: world.profile,
         profilePresent: existsSync(join(root, world.profile)),
         scopeKeys: [...(world.scopes ?? [])],
+        stamp: stamp(world.profile),
       }),
     );
 
@@ -224,6 +248,11 @@ export class AuthoringContextService {
           scopeProfilePresent: existsSync(join(root, scope.scopePath)),
           knowledgePresent: existsSync(join(root, scope.knowledgePath)),
           exemplarsPresent: existsSync(join(root, scope.exemplarsPath)),
+          stamp: stamp(
+            scope.scopePath,
+            scope.knowledgePath,
+            scope.exemplarsPath,
+          ),
         };
       },
     );
@@ -240,9 +269,11 @@ export class AuthoringContextService {
         mechanic.profile && existsSync(join(root, mechanic.profile)),
       ),
       aliases: [...(mechanic.aliases ?? [])],
+      stamp: stamp(mechanic.profile),
     }));
 
     return {
+      stamp: stamp('ai/.opencode/authoring-manifest.json', globalPath),
       globalProfilePresent,
       worlds,
       scopes,

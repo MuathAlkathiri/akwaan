@@ -2,6 +2,7 @@ import {
   BOMB_MAX_ITEMS,
   BOMB_MIN_ITEMS,
   buildBombRuntimeItems,
+  isTextCardPayload,
   type BombAuthoredItem,
 } from './bomb-content.policy';
 import {
@@ -207,6 +208,46 @@ describe('Bomb authored content', () => {
         },
       });
       expect(() => buildBombRuntimeItems(items)).toThrow(/repeats the same/);
+    });
+
+    /** Names that stay different once normalized. */
+    const names = (count: number) =>
+      Array.from({ length: count }, (_, index) => `دولة ${index + 1}`);
+    const accepting = (count: number, over: Partial<BombAuthoredItem> = {}) => {
+      const items = list(10);
+      items[0] = item(1, {
+        answerPayload: {
+          mode: ChallengeAnswerMode.MATCH,
+          acceptedAnswers: names(count),
+        },
+        ...over,
+      });
+      return () => buildBombRuntimeItems(items);
+    };
+
+    // «دولار، غير أمريكا» is right for 26 countries, each with its spellings.
+    it('reads a text card with 70 answers', () => {
+      expect(accepting(70, { textCard: true })()[0].acceptedAnswers).toEqual(
+        names(70),
+      );
+      expect(accepting(80, { textCard: true })).not.toThrow();
+    });
+
+    it('refuses a text card with 81', () => {
+      expect(accepting(81, { textCard: true })).toThrow(/Item 1 needs 1–80/);
+    });
+
+    it('still refuses a picture item with 11', () => {
+      expect(accepting(10)).not.toThrow();
+      expect(accepting(11)).toThrow(/Item 1 needs 1–10/);
+    });
+
+    it('knows a text card by the text stored on it', () => {
+      expect(isTextCardPayload({ bombTextCard: { text: 'دولار' } })).toBe(true);
+      expect(isTextCardPayload({ bombTextCard: { text: ' ' } })).toBe(false);
+      expect(isTextCardPayload({ bombTextCard: {} })).toBe(false);
+      expect(isTextCardPayload({ drawTags: ['country:ca'] })).toBe(false);
+      expect(isTextCardPayload(undefined)).toBe(false);
     });
 
     it('keeps several genuinely different answers', () => {

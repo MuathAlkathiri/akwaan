@@ -65,6 +65,10 @@ export interface ComposedCandidate {
   /** Set when the target's media contract governs this picture. */
   mediaPlan?: CandidateMediaSlot[];
   mediaReviewRevision?: number;
+  /** What keeps two items out of one challenge (`draw-tags.ts`). */
+  drawTags?: readonly string[];
+  /** The item's own difficulty, where its list rates it. */
+  difficulty?: string;
 }
 
 /**
@@ -693,6 +697,8 @@ export class ComposedVisualService {
         },
         authoring: { concept: bomb.concept, composedVisual },
         ...(governed ?? {}),
+        ...(bomb.drawTags ? { drawTags: bomb.drawTags } : {}),
+        ...(bomb.difficulty ? { difficulty: bomb.difficulty } : {}),
       };
     }
 

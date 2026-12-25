@@ -92,7 +92,10 @@
       "سريلانكي",
       "سريلانكية",
       "Sri Lanka",
-      "Sri Lankan"
+      "Sri Lankan",
+      "سريلانكيين",
+      "سيرلانكي",
+      "Sri Lankans"
      ]
     },
     {
@@ -165,7 +168,15 @@
       "بنغاليين",
       "Bangladesh",
       "Bangladeshi",
-      "Bengali"
+      "Bengali",
+      "بنغلاديشي",
+      "بنغلاديشية",
+      "بنغلاديشيين",
+      "بنقلاديشي",
+      "بنقلاديشية",
+      "بنقلاديشيين",
+      "بنجلاديشي",
+      "بنقاليين"
      ]
     },
     {
@@ -235,7 +246,8 @@
       "نيبالية",
       "Nepal",
       "Nepali",
-      "Nepalese"
+      "Nepalese",
+      "نيباليين"
      ]
     },
     {
@@ -309,7 +321,9 @@
       "جزر المالديف",
       "مالديفي",
       "Maldives",
-      "Maldivian"
+      "Maldivian",
+      "مالديفية",
+      "مالديفيين"
      ]
     },
     {
@@ -369,7 +383,10 @@
       "أذري",
       "Azerbaijan",
       "Azerbaijani",
-      "Azeri"
+      "Azeri",
+      "أذربيجانيين",
+      "أذرية",
+      "أذريين"
      ]
     },
     {
@@ -447,7 +464,8 @@
       "جورجية",
       "جورجيين",
       "Georgia",
-      "Georgian"
+      "Georgian",
+      "Georgians"
      ]
     },
     {
@@ -589,7 +607,12 @@
       "كازاخي",
       "كازاخستاني",
       "Kazakhstan",
-      "Kazakh"
+      "Kazakh",
+      "كازاخية",
+      "كازاخيين",
+      "كازاخ",
+      "كازاخستانية",
+      "كازاخستانيين"
      ]
     },
     {
@@ -659,7 +682,9 @@
       "أوزبكية",
       "أوزبك",
       "Uzbekistan",
-      "Uzbek"
+      "Uzbek",
+      "أوزبكيين",
+      "أوزباكستان"
      ]
     },
     {
@@ -746,7 +771,16 @@
       "جالاتا",
       "برج",
       "Galata",
-      "tower"
+      "tower",
+      "أبراج",
+      "برجين",
+      "برجان",
+      "برجا",
+      "بروج",
+      "ناطحة",
+      "ناطحات",
+      "towers",
+      "skyscraper"
      ]
     },
     {
@@ -765,7 +799,9 @@
       "أتراك",
       "Turkey",
       "Turkiye",
-      "Turkish"
+      "Turkish",
+      "تركيين",
+      "Turks"
      ]
     }
    ],
@@ -836,7 +872,9 @@
       "أتراك",
       "Turkey",
       "Turkiye",
-      "Turkish"
+      "Turkish",
+      "تركيين",
+      "Turks"
      ]
     },
     {
@@ -926,7 +964,9 @@
       "أتراك",
       "Turkey",
       "Turkiye",
-      "Turkish"
+      "Turkish",
+      "تركيين",
+      "Turks"
      ]
     },
     {
@@ -1019,7 +1059,9 @@
       "أتراك",
       "Turkey",
       "Turkiye",
-      "Turkish"
+      "Turkish",
+      "تركيين",
+      "Turks"
      ]
     },
     {
@@ -1106,7 +1148,10 @@
       "هندية",
       "هنود",
       "India",
-      "Indian"
+      "Indian",
+      "هنديين",
+      "هنديات",
+      "Indians"
      ]
     }
    ],
@@ -1172,7 +1217,12 @@
       "البوابة",
       "بوابة",
       "Gateway of India",
-      "gate"
+      "gate",
+      "بوابات",
+      "باب",
+      "أبواب",
+      "بيبان",
+      "gates"
      ]
     },
     {
@@ -1191,7 +1241,10 @@
       "هندية",
       "هنود",
       "India",
-      "Indian"
+      "Indian",
+      "هنديين",
+      "هنديات",
+      "Indians"
      ]
     }
    ],
@@ -1277,7 +1330,10 @@
       "هندية",
       "هنود",
       "India",
-      "Indian"
+      "Indian",
+      "هنديين",
+      "هنديات",
+      "Indians"
      ]
     }
    ],
@@ -1354,7 +1410,10 @@
       "هندية",
       "هنود",
       "India",
-      "Indian"
+      "Indian",
+      "هنديين",
+      "هنديات",
+      "Indians"
      ]
     }
    ],
@@ -1378,7 +1437,7 @@
    "photo": {
     "nameAr": "مراكب أليبي",
     "nameEn": "Kerala houseboat",
-    "article": "https://en.wikipedia.org/wiki/Alappuzha",
+    "article": "https://en.wikipedia.org/wiki/Kettuvallam",
     "mustShow": "a long houseboat with a curved woven roof on a calm canal lined with coconut palms, by day",
     "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Vietnam junks, Kashmir shikaras"
    },

@@ -1800,6 +1800,61 @@ describe('a real photograph of a place (realPhoto)', () => {
   });
 });
 
+// عالم الدول (2026-12-24): a list says what each photo must show and must not.
+describe('a photo its list describes (realPhoto)', () => {
+  const sent = (provider: { generateText: jest.Mock }) =>
+    (provider.generateText.mock.calls[0] as [{ prompt: string }])[0].prompt;
+  const sign = {
+    ...request,
+    question: 'لوحة هوليوود في أي مدينة؟',
+    acceptedAnswers: [],
+    mustNotShow: ['any writing other than the sign itself'],
+    subject: { name: 'Hollywood Sign', realPhoto: true },
+  };
+  const OWN_NAME = 'any writing in the picture names the place';
+
+  it('lets the list say which writing gives the answer away', async () => {
+    const listed = build({ reply: {} });
+    await listed.service.check({
+      ...sign,
+      subject: { ...sign.subject, writingByList: true },
+    });
+    expect(sent(listed.provider)).toContain(sign.mustNotShow[0]);
+    expect(sent(listed.provider)).not.toContain(OWN_NAME);
+
+    // A place the players have to name keeps its name out of the photo.
+    const place = build({ reply: {} });
+    await place.service.check(sign);
+    expect(sent(place.provider)).toContain(OWN_NAME);
+  });
+
+  it.each([
+    [{ name: 'Lisbon tram', realPhoto: true }, 'leaks'],
+    // An animal's or a character's colour is asked as it always was.
+    [{ name: 'flamingo', photographOnly: true }, 'clear'],
+  ])(
+    'holds the colour of %o to what its list keeps out: %s',
+    async (subject, status) => {
+      const { service } = build({
+        reply: {
+          readableText: '',
+          leaks: true,
+          targetColourHex: '#ff7a00',
+          reason: 'a face fills half of it',
+        },
+      });
+      const seen = await service.check({
+        ...request,
+        acceptedAnswers: [],
+        mustNotShow: ['a face as the subject'],
+        subject,
+        colourTargetPart: 'the painted side',
+      });
+      expect(seen.status).toBe(status);
+    },
+  );
+});
+
 it('never asks another kind of picture how large the place is', async () => {
   const { service, provider } = build({ reply: {} });
   await service.check({

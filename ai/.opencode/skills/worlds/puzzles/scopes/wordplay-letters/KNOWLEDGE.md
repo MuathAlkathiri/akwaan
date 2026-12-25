@@ -587,11 +587,13 @@ Per-family rules added by this decision:
   Answered on the slider, so it follows the Closest rule of this World: exact
   and computable by us, not reachable exactly in the time.
 - `alphabet-position` — a **between-anchors** slider: the players see a bare
-  line from the first letter to the last and no numbers, and place a mark. Use
-  the standard 28-letter order (أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م
-  ن هـ و ي); the answer is the letter's number in it. The prompt names both ends
-  and the letter, and never a number. The target is never in the middle fifth
-  of the line (letters 12–17) and not the first or last three letters.
+  line with the first letter on its right and the last on its left, as Arabic
+  reads, and no numbers, and place a mark. Use the standard 28-letter order
+  (أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي); the answer is the
+  letter's place in it, stored as counted from the left end. The prompt names
+  both ends and the letter, and never a number. The target is never in the
+  middle fifth of the line (letters 12–17) and not the first or last three
+  letters.
 
 ### اقرأ خصمك in this Scope — owner decision 2026-11-25
 

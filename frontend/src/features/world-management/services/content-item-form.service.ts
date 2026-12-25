@@ -31,6 +31,18 @@ import {
  * server's issue list is what the admin ultimately sees.
  */
 
+/**
+ * What the Content Engine writes on an item's payload and this form does not
+ * show: the tags that keep two questions out of one challenge, a Bomb card's
+ * text, and how a picture shows its subject. An edit gives them back as they
+ * were.
+ */
+const ENGINE_PAYLOAD_FIELDS = [
+  "drawTags",
+  "bombTextCard",
+  "subjectPresentation",
+] as const;
+
 export interface ContentItemFormValues {
   scopeId: string;
   promptAr: string;
@@ -53,6 +65,8 @@ export interface ContentItemFormValues {
   firstNote: FirstNoteFormState;
   ekshifni: EkshifniFormState;
   laTahriqha: LaTahriqhaFormState;
+  /** The stored `ENGINE_PAYLOAD_FIELDS`, when the item has any. */
+  engineFields?: Record<string, unknown>;
 }
 
 export const ODD_PIECE_CHALLENGE_SLUG = "odd-piece";
@@ -880,6 +894,8 @@ export interface AnswerFormState {
   closestMax: string;
   closestStep: string;
   closestUnit: string;
+  /** What 3 to 10 of the unit are called («7 دول»). Saved only beside a unit. */
+  closestUnitPlural: string;
   closestLeftAnchor: string;
   closestRightAnchor: string;
   /**
@@ -923,6 +939,7 @@ export function emptyAnswerState(
     closestMax: "",
     closestStep: "",
     closestUnit: "",
+    closestUnitPlural: "",
     closestLeftAnchor: "",
     closestRightAnchor: "",
     closestAnswerLabel: "",
@@ -1013,6 +1030,7 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
             targetTranscript?: string;
             clipSeconds?: number;
             unit?: string;
+            unitPlural?: string;
             displayFormat?: "number" | "calendar-year";
             leftAnchor?: string;
             rightAnchor?: string;
@@ -1021,7 +1039,13 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
         }
       | undefined
   )?.closestSlider;
+  const engineFields = Object.fromEntries(
+    ENGINE_PAYLOAD_FIELDS.filter(
+      (field) => item.mechanicPayload?.[field] !== undefined,
+    ).map((field) => [field, item.mechanicPayload![field]]),
+  );
   return {
+    ...(Object.keys(engineFields).length ? { engineFields } : {}),
     scopeId: item.scopeId,
     promptAr: item.prompt.ar,
     promptEn: item.prompt.en ?? "",
@@ -1108,6 +1132,7 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
           ? "calendar-year"
           : "number",
       closestUnit: closestSlider?.unit ?? "",
+      closestUnitPlural: closestSlider?.unitPlural ?? "",
       closestLeftAnchor: closestSlider?.leftAnchor ?? "",
       closestRightAnchor: closestSlider?.rightAnchor ?? "",
       closestAnswerLabel:
@@ -1514,8 +1539,9 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
     (values.answer.mode === "closest" &&
     hasClosestSliderMode(values.answer.closestInteraction)
       ? {}
-      : undefined))
+      : values.engineFields))
       ? {
+          ...values.engineFields,
           ...top5MechanicPayload,
           ...rakkibhaMechanicPayload,
           ...oneClueMechanicPayload,
@@ -1577,7 +1603,15 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
                             "calendar-year"
                             ? { displayFormat: "calendar-year" as const }
                             : values.answer.closestUnit.trim()
-                              ? { unit: values.answer.closestUnit.trim() }
+                              ? {
+                                  unit: values.answer.closestUnit.trim(),
+                                  ...(values.answer.closestUnitPlural.trim()
+                                    ? {
+                                        unitPlural:
+                                          values.answer.closestUnitPlural.trim(),
+                                      }
+                                    : {}),
+                                }
                               : {}
                           : values.answer.closestInteraction === "colour-hue"
                             ? toNumber(values.answer.closestRevealSeconds) ===

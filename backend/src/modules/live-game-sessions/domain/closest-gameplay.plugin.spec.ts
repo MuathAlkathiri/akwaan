@@ -287,6 +287,75 @@ describe('Closest gameplay', () => {
     });
   });
 
+  it('carries the plural of the unit to the screens, in play and on the result', () => {
+    const slider = {
+      mode: 'numeric-range' as const,
+      min: 0,
+      max: 40,
+      step: 1,
+      unit: 'دولة',
+      unitPlural: 'دول',
+    };
+    const counted = { ...item, correctValue: 7, slider };
+    const result = gradeClosestItem({
+      item: counted,
+      teamIds: ['a', 'b'],
+      answers: { a: 6, b: 11 },
+      assignedParticipantIds: { a: 'a1', b: 'b1' },
+      itemIndex: 0,
+      resolutionReason: 'both-submitted',
+      resolvedAt: '2026-01-01T00:00:00.000Z',
+    });
+    expect(result.slider).toEqual(slider);
+
+    const projected = CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+      {
+        itemsJson: JSON.stringify([
+          counted,
+          { ...item, id: 'item-2' },
+          { ...item, id: 'item-3' },
+        ]),
+        teamIdsJson: '["a","b"]',
+        currentItemIndex: 0,
+        phase: 'collecting',
+        answersJson: '{}',
+        resultsJson: '[]',
+        teamActionJson: serializeTeamActionAssignments(
+          createTeamActionAssignmentState([
+            { teamId: 'a', order: ['a1'], cursor: 0 },
+            { teamId: 'b', order: ['b1'], cursor: 0 },
+          ]),
+        ),
+        deadlineAt: null,
+      },
+      { kind: 'participant', participantId: 'b1', teamId: 'b' } as never,
+    );
+    expect(JSON.parse(String(projected.currentItemJson)).slider).toEqual(
+      slider,
+    );
+  });
+
+  it('says nothing of a plural where the item has none', () => {
+    const result = gradeClosestItem({
+      item: {
+        ...item,
+        slider: { mode: 'numeric-range', min: 0, max: 40, unit: 'غرفة' },
+      },
+      teamIds: ['a', 'b'],
+      answers: { a: 6 },
+      assignedParticipantIds: { a: 'a1', b: 'b1' },
+      itemIndex: 0,
+      resolutionReason: 'deadline',
+      resolvedAt: '2026-01-01T00:00:00.000Z',
+    });
+    expect(result.slider).toEqual({
+      mode: 'numeric-range',
+      min: 0,
+      max: 40,
+      unit: 'غرفة',
+    });
+  });
+
   it('closes a submitted team action without losing its answerer from the result', () => {
     let assignments = createTeamActionAssignmentState([
       { teamId: 'a', order: ['a1', 'a2'], cursor: 0 },

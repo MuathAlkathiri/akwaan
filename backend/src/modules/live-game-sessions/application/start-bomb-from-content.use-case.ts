@@ -5,8 +5,10 @@ import { ChallengeTypeRepository } from '../../world-content/persistence/challen
 import { WorldChallengeConfigurationRepository } from '../../world-content/persistence/world-challenge-configuration.repository';
 import {
   buildBombRuntimeItems,
+  isTextCardPayload,
   type BombAuthoredItem,
 } from '../../world-content/domain/bomb-content.policy';
+import { drawTagsOf } from '../../world-content/domain/draw-tags';
 import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
 import {
   GAMEPLAY_RUNTIME_REPOSITORY,
@@ -212,6 +214,8 @@ export class StartBombGameplayFromContent {
         prompt: item.prompt as BombAuthoredItem['prompt'],
         media: item.media as BombAuthoredItem['media'],
         answerPayload: item.answerPayload as BombAuthoredItem['answerPayload'],
+        textCard: isTextCardPayload(item.mechanicPayload),
+        drawTags: drawTagsOf(item.mechanicPayload),
       };
     });
 

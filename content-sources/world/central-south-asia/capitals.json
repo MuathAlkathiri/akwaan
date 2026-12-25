@@ -1,0 +1,372 @@
+[
+ {
+  "key": "cap-tr-ankara",
+  "variant": "capital-of",
+  "difficulty": "easy",
+  "brief": "أنقرة عاصمة تركيا، مو إسطنبول.",
+  "subject": [
+   "تركيا",
+   "Turkey"
+  ],
+  "prompt": "وش عاصمة تركيا؟",
+  "options": [
+   "أنقرة",
+   "إسطنبول",
+   "إزمير",
+   "أنطاليا"
+  ],
+  "reasons": [
+   "أشهر مدينة وأكبرها",
+   "مدينة كبيرة على البحر",
+   "أشهر مدينة سياحية على البحر"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Turkey, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+    "quote": "Ankara"
+   }
+  ]
+ },
+ {
+  "key": "cap-pk-islamabad",
+  "variant": "capital-of",
+  "difficulty": "easy",
+  "brief": "إسلام آباد عاصمة باكستان، مو كراتشي.",
+  "subject": [
+   "باكستان",
+   "Pakistan"
+  ],
+  "prompt": "وش عاصمة باكستان؟",
+  "options": [
+   "إسلام آباد",
+   "كراتشي",
+   "لاهور",
+   "بيشاور"
+  ],
+  "reasons": [
+   "أكبر مدينة وأشهرها",
+   "ثاني أكبر مدينة",
+   "مدينة قديمة معروفة"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Pakistan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/pk.json",
+    "quote": "Islamabad"
+   }
+  ]
+ },
+ {
+  "key": "cap-in-new-delhi",
+  "variant": "capital-of",
+  "difficulty": "easy",
+  "brief": "نيودلهي عاصمة الهند، مو مومباي.",
+  "subject": [
+   "الهند",
+   "India"
+  ],
+  "prompt": "وش عاصمة الهند؟",
+  "options": [
+   "نيودلهي",
+   "مومباي",
+   "كولكاتا",
+   "بنغالور"
+  ],
+  "reasons": [
+   "أشهر مدينة وبلد الأفلام",
+   "مدينة كبيرة وقديمة",
+   "مدينة التقنية"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: India, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json",
+    "quote": "New Delhi"
+   }
+  ]
+ },
+ {
+  "key": "cap-az-baku",
+  "variant": "which-country",
+  "difficulty": "easy",
+  "brief": "باكو عاصمة أذربيجان.",
+  "subject": [
+   "باكو",
+   "Baku"
+  ],
+  "prompt": "باكو عاصمة أي دولة؟",
+  "options": [
+   "أذربيجان",
+   "جورجيا",
+   "أرمينيا",
+   "أوزبكستان"
+  ],
+  "reasons": [
+   "جارتها، وعاصمتها تبليسي",
+   "جارتها، وعاصمتها يريفان",
+   "عاصمتها طشقند"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Azerbaijan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/aj.json",
+    "quote": "Baku (Baki, Baky)"
+   },
+   {
+    "source": "CIA World Factbook archive: Georgia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/gg.json",
+    "quote": "Tbilisi"
+   },
+   {
+    "source": "CIA World Factbook archive: Armenia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/am.json",
+    "quote": "Yerevan"
+   },
+   {
+    "source": "CIA World Factbook archive: Uzbekistan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/uz.json",
+    "quote": "Tashkent (Toshkent)"
+   }
+  ]
+ },
+ {
+  "key": "cap-ge-batumi-not",
+  "variant": "not-capital",
+  "difficulty": "medium",
+  "brief": "باتومي مدينة سياحية في جورجيا، والعاصمة تبليسي.",
+  "subject": [
+   "باتومي",
+   "Batumi"
+  ],
+  "prompt": "أي مدينة من هذي مو عاصمة دولة؟",
+  "options": [
+   "باتومي",
+   "تبليسي",
+   "باكو",
+   "سراييفو"
+  ],
+  "reasons": [
+   "عاصمة جورجيا",
+   "عاصمة أذربيجان",
+   "عاصمة البوسنة"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Batumi",
+    "quote": "is the second-largest city of Georgia"
+   },
+   {
+    "source": "CIA World Factbook archive: Georgia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/gg.json",
+    "quote": "Tbilisi"
+   },
+   {
+    "source": "CIA World Factbook archive: Azerbaijan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/aj.json",
+    "quote": "Baku (Baki, Baky)"
+   },
+   {
+    "source": "CIA World Factbook archive: Bosnia and Herzegovina, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/bk.json",
+    "quote": "Sarajevo"
+   }
+  ]
+ },
+ {
+  "key": "cap-mv-male",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "ماليه عاصمة المالديف.",
+  "subject": [
+   "ماليه",
+   "Male"
+  ],
+  "prompt": "ماليه عاصمة أي دولة؟",
+  "options": [
+   "المالديف",
+   "مالي",
+   "ماليزيا",
+   "موريشيوس"
+  ],
+  "reasons": [
+   "الاسم نفسه تقريبًا",
+   "الاسم يبدأ بنفس الحروف",
+   "جزر ثانية في نفس المحيط"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Maldives, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/mv.json",
+    "quote": "Mal&eacute;"
+   },
+   {
+    "source": "CIA World Factbook archive: Mali, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ml.json",
+    "quote": "Bamako"
+   },
+   {
+    "source": "CIA World Factbook archive: Malaysia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/my.json",
+    "quote": "Kuala Lumpur"
+   },
+   {
+    "source": "CIA World Factbook archive: Mauritius, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mp.json",
+    "quote": "Port Louis"
+   }
+  ]
+ },
+ {
+  "key": "cap-np-kathmandu",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "كاتماندو عاصمة نيبال.",
+  "subject": [
+   "كاتماندو",
+   "Kathmandu"
+  ],
+  "prompt": "كاتماندو عاصمة أي دولة؟",
+  "options": [
+   "نيبال",
+   "بوتان",
+   "الهند",
+   "منغوليا"
+  ],
+  "reasons": [
+   "دولة ثانية في نفس الجبال",
+   "جارتها الكبيرة",
+   "دولة جبال وبرد في آسيا"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Nepal, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "Kathmandu"
+   },
+   {
+    "source": "CIA World Factbook archive: Bhutan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/bt.json",
+    "quote": "Thimphu"
+   },
+   {
+    "source": "CIA World Factbook archive: India, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json",
+    "quote": "New Delhi"
+   }
+  ]
+ },
+ {
+  "key": "cap-uz-tashkent",
+  "variant": "capital-of",
+  "difficulty": "medium",
+  "brief": "طشقند عاصمة أوزبكستان، مو سمرقند.",
+  "subject": [
+   "أوزبكستان",
+   "Uzbekistan"
+  ],
+  "prompt": "وش عاصمة أوزبكستان؟",
+  "options": [
+   "طشقند",
+   "سمرقند",
+   "بخارى",
+   "ألماتي"
+  ],
+  "reasons": [
+   "أشهر مدينة تاريخية",
+   "مدينة الإمام البخاري",
+   "أكبر مدينة في كازاخستان جنبها"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Uzbekistan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/uz.json",
+    "quote": "Tashkent (Toshkent)"
+   }
+  ]
+ },
+ {
+  "key": "cap-bd-dhaka",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "دكا عاصمة بنغلاديش.",
+  "subject": [
+   "دكا",
+   "Dhaka"
+  ],
+  "prompt": "دكا عاصمة أي دولة؟",
+  "options": [
+   "بنغلاديش",
+   "باكستان",
+   "الهند",
+   "سريلانكا"
+  ],
+  "reasons": [
+   "بلد قريب في الاسم والتاريخ",
+   "جارتها الكبيرة",
+   "جزيرة جنوب الهند"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Bangladesh, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/bg.json",
+    "quote": "Dhaka"
+   },
+   {
+    "source": "CIA World Factbook archive: Pakistan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/pk.json",
+    "quote": "Islamabad"
+   },
+   {
+    "source": "CIA World Factbook archive: India, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json",
+    "quote": "New Delhi"
+   }
+  ]
+ },
+ {
+  "key": "cap-am-yerevan",
+  "variant": "which-country",
+  "difficulty": "hard",
+  "brief": "يريفان عاصمة أرمينيا.",
+  "subject": [
+   "يريفان",
+   "Yerevan"
+  ],
+  "prompt": "يريفان عاصمة أي دولة؟",
+  "options": [
+   "أرمينيا",
+   "جورجيا",
+   "أذربيجان",
+   "إيران"
+  ],
+  "reasons": [
+   "جارتها، وعاصمتها تبليسي",
+   "جارتها، وعاصمتها باكو",
+   "الاسم يشبه اسمها"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Armenia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/am.json",
+    "quote": "Yerevan"
+   },
+   {
+    "source": "CIA World Factbook archive: Georgia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/gg.json",
+    "quote": "Tbilisi"
+   },
+   {
+    "source": "CIA World Factbook archive: Azerbaijan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/aj.json",
+    "quote": "Baku (Baki, Baky)"
+   },
+   {
+    "source": "CIA World Factbook archive: Iran, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ir.json",
+    "quote": "Tehran"
+   }
+  ]
+ }
+]

@@ -11,7 +11,12 @@ import {
   seededRandom,
   shuffled,
 } from './composed-kit';
-import { ClosestSlider, dealt, placeable } from './composed-closest-paths';
+import {
+  ClosestSlider,
+  cellMiddle,
+  cellPlaceable,
+  dealt,
+} from './composed-closest-paths';
 import { withoutDots } from './composed-bomb-more';
 
 /**
@@ -223,9 +228,12 @@ function composeOddLetterSpot(
   const count = 18;
   const places: number[] = [];
   for (let i = 1; i < count; i += 1) {
-    if (placeable(i, count)) places.push(i);
+    if (cellPlaceable(i, count)) places.push(i);
   }
   const oddIndex = dealt(seed, places, random);
+  // The row starts on the right and the pointer on the left.
+  const value = cellMiddle(count - 1 - oddIndex);
+  const max = count * 2;
 
   const marginX = 72;
   const usableW = W - marginX * 2;
@@ -253,21 +261,21 @@ function composeOddLetterSpot(
     familyKey: 'odd-letter-spot',
     variantKey,
     variant: `${variantKey}:${common}->${oddLetter}@${oddIndex}`,
-    value: oddIndex,
+    value,
     prompt: 'في الصف حرف واحد مختلف عن الباقي. وين مكانه؟',
     slider: {
       mode: 'between-anchors',
       min: 0,
-      max: count,
+      max,
       step: 1,
-      leftAnchor: 'أول الصف',
-      rightAnchor: 'آخر الصف',
+      leftAnchor: 'آخر الصف',
+      rightAnchor: 'أول الصف',
     },
     altText: `صف من ${count} حرف متطابق (${common}) يتوسطها حرف مختلف واحد (${oddLetter})`,
     concept: 'Spot the single differing Arabic letter along a bold row.',
     strategy: 'Scan the row quickly for the dot or shape break and place the slider at its relative position.',
     domainDescription: 'a position along the row of letters',
-    factualClaim: `The odd letter «${oddLetter}» sits at index ${oddIndex} of ${count} in a row of «${common}».`,
+    factualClaim: `The odd letter «${oddLetter}» sits at place ${value} of ${max} from the left in a row of «${common}».`,
     svg: frame(body),
   };
 }
@@ -497,8 +505,8 @@ function anchorCardSvg(
       `<line x1="220" y1="470" x2="980" y2="470" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>` +
       `<circle cx="220" cy="470" r="14" fill="${RED}" stroke="${INK}" stroke-width="4"/>` +
       `<circle cx="980" cy="470" r="14" fill="${RED}" stroke="${INK}" stroke-width="4"/>` +
-      `<text x="980" y="520" text-anchor="middle" font-family="${PUZZLE_FONT_FAMILY}" font-weight="700" font-size="30" fill="${INK}">${leftLabel}</text>` +
-      `<text x="220" y="520" text-anchor="middle" font-family="${PUZZLE_FONT_FAMILY}" font-weight="700" font-size="30" fill="${INK}">${rightLabel}</text>`,
+      `<text x="980" y="520" text-anchor="middle" font-family="${PUZZLE_FONT_FAMILY}" font-weight="700" font-size="30" fill="${INK}">${rightLabel}</text>` +
+      `<text x="220" y="520" text-anchor="middle" font-family="${PUZZLE_FONT_FAMILY}" font-weight="700" font-size="30" fill="${INK}">${leftLabel}</text>`,
   );
 }
 
@@ -553,26 +561,34 @@ function composeAlphabetPosition(
     const startLetter = ALPHABET_28[lo];
     const endLetter = ALPHABET_28[hi];
     const target = ALPHABET_28[idx];
+    const [min, max] = [lo + 1, hi + 1];
+    // The later letter stands on the left, where the pointer starts.
+    const value = min + max - (idx + 1);
     return {
       familyKey: 'alphabet-position',
       variantKey,
       variant: `${variantKey}:${startLetter}-${endLetter}:${target}@${idx + 1}`,
-      value: idx + 1,
+      value,
       prompt: `في الأبجدية بين «${startLetter}» و«${endLetter}»، وين مكان حرف «${target}»؟`,
       slider: {
         mode: 'between-anchors',
-        min: lo + 1,
-        max: hi + 1,
+        min,
+        max,
         step: 1,
-        leftAnchor: startLetter,
-        rightAnchor: endLetter,
+        leftAnchor: endLetter,
+        rightAnchor: startLetter,
       },
       altText: `بطاقة تسأل عن موضع حرف ${target} بين ${startLetter} و${endLetter}`,
       concept: 'Place an Arabic letter between two interior alphabet anchors.',
       strategy: 'Recite the letters between the two anchors and judge the fraction.',
       domainDescription: 'position in a slice of the Arabic alphabet',
-      factualClaim: `«${target}» is letter #${idx + 1} in the Arabic alphabet, between «${startLetter}» (#${lo + 1}) and «${endLetter}» (#${hi + 1}).`,
-      svg: anchorCardSvg(target, 'وين في الترتيب الأبجدي؟', startLetter, endLetter),
+      factualClaim: `«${target}» is letter #${idx + 1} in the Arabic alphabet, between «${startLetter}» (#${min}) and «${endLetter}» (#${max}): place ${value} on a line from «${endLetter}» (${min}) to «${startLetter}» (${max}).`,
+      svg: anchorCardSvg(
+        target,
+        'وين في الترتيب الأبجدي؟',
+        endLetter,
+        startLetter,
+      ),
     };
   }
 
@@ -580,26 +596,29 @@ function composeAlphabetPosition(
   const indices = Array.from({ length: 26 }, (_, i) => i + 1);
   const idx = dealt(seed, indices, random);
   const target = ALPHABET_28[idx];
+  const [min, max] = [1, 28];
+  // «ي» stands on the left, where the pointer starts.
+  const value = min + max - (idx + 1);
   return {
     familyKey: 'alphabet-position',
     variantKey,
     variant: `${variantKey}:${target}@${idx + 1}`,
-    value: idx + 1,
+    value,
     prompt: `بين «أ» و«ي»، وين مكان حرف «${target}» في الأبجدية؟`,
     slider: {
       mode: 'between-anchors',
-      min: 1,
-      max: 28,
+      min,
+      max,
       step: 1,
-      leftAnchor: 'أ',
-      rightAnchor: 'ي',
+      leftAnchor: 'ي',
+      rightAnchor: 'أ',
     },
     altText: `بطاقة تسأل عن موضع حرف ${target} في الأبجدية العربية`,
     concept: 'Place an Arabic letter along the 28-letter alphabet.',
     strategy: 'Use mid-alphabet landmarks (س، ص، ع، ق) to place the letter quickly.',
     domainDescription: 'position in the 28-letter Arabic alphabet',
-    factualClaim: `«${target}» is letter #${idx + 1} of 28 in the Arabic alphabet.`,
-    svg: anchorCardSvg(target, 'وين في الأبجدية؟', 'أ', 'ي'),
+    factualClaim: `«${target}» is letter #${idx + 1} of 28 in the Arabic alphabet: place ${value} on a line from «ي» (${min}) to «أ» (${max}).`,
+    svg: anchorCardSvg(target, 'وين في الأبجدية؟', 'ي', 'أ'),
   };
 }
 

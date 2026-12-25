@@ -421,6 +421,8 @@ export interface BatchPlace {
   seed: string;
   /** This item's place in it, from 0. */
   ordinal: number;
+  /** What the library already holds, for a family that asks each thing once. */
+  usedEntityIds?: readonly string[];
 }
 
 /**
@@ -432,7 +434,7 @@ export interface BatchPlace {
  * from one starting point gives every item a different entry until the pool
  * runs out, and gives the same job the same items when it is recovered.
  */
-const walk = <T>(
+export const walk = <T>(
   items: readonly T[],
   place: BatchPlace | undefined,
   fallbackSeed: string,

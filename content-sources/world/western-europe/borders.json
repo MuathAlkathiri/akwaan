@@ -1,0 +1,372 @@
+[
+ {
+  "key": "bor-es-nearest-morocco",
+  "variant": "nearest",
+  "difficulty": "easy",
+  "brief": "إسبانيا أقرب دولة أوروبية للمغرب، بينهم مضيق جبل طارق.",
+  "subject": [
+   "إسبانيا",
+   "المغرب"
+  ],
+  "prompt": "وش أقرب دولة أوروبية للمغرب؟",
+  "options": [
+   "إسبانيا",
+   "البرتغال",
+   "فرنسا",
+   "إيطاليا"
+  ],
+  "reasons": [
+   "جنب إسبانيا وعلى نفس المحيط",
+   "أول دولة تجي مع المغرب في البال",
+   "قبال تونس، مو المغرب"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Strait_of_Gibraltar",
+    "quote": "The two continents are separated by 7.7 nautical miles (14.3 km; 8.9 mi) at its narrowest point."
+   },
+   {
+    "source": "CIA World Factbook archive: Morocco, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mo.json",
+    "quote": "Spain (Ceuta) 8 km and Spain (Melilla) 10.5 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-pt-only-spain",
+  "variant": "only-border",
+  "difficulty": "easy",
+  "brief": "البرتغال حدودها البرية مع إسبانيا فقط.",
+  "subject": [
+   "البرتغال",
+   "Portugal"
+  ],
+  "prompt": "البرتغال حدودها مع أي دولة؟",
+  "options": [
+   "إسبانيا",
+   "فرنسا",
+   "إيطاليا",
+   "بريطانيا"
+  ],
+  "reasons": [
+   "قريبة، وبينهم إسبانيا",
+   "بلد قريب في الثقافة واللغة",
+   "قبالها على المحيط"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Portugal, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/po.json",
+    "quote": "Spain 1,224 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-va-inside-rome",
+  "variant": "inside",
+  "difficulty": "easy",
+  "brief": "الفاتيكان دولة داخل مدينة روما.",
+  "subject": [
+   "الفاتيكان",
+   "Vatican City"
+  ],
+  "prompt": "أي دولة من هذي داخل مدينة روما؟",
+  "options": [
+   "الفاتيكان",
+   "سان مارينو",
+   "موناكو",
+   "مالطا"
+  ],
+  "reasons": [
+   "داخل إيطاليا، بس مو في روما",
+   "دولة صغيرة على ساحل فرنسا",
+   "جزر جنوب إيطاليا"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Holy See (Vatican City), Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/vt.json",
+    "quote": "Southern Europe, an enclave of Rome (Italy)"
+   },
+   {
+    "source": "CIA World Factbook archive: San Marino, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sm.json",
+    "quote": "Southern Europe, an enclave in central Italy"
+   },
+   {
+    "source": "CIA World Factbook archive: Monaco, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mn.json",
+    "quote": "Western Europe, bordering the Mediterranean Sea on the southern coast of France, near the border with Italy"
+   },
+   {
+    "source": "CIA World Factbook archive: Malta, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mt.json",
+    "quote": "Southern Europe, islands in the Mediterranean Sea, south of Sicily (Italy)"
+   }
+  ]
+ },
+ {
+  "key": "bor-at-landlocked",
+  "variant": "landlocked",
+  "difficulty": "medium",
+  "brief": "النمسا ما لها بحر.",
+  "subject": [
+   "النمسا",
+   "Austria"
+  ],
+  "prompt": "أي دولة من هذي ما لها بحر؟",
+  "options": [
+   "النمسا",
+   "بلجيكا",
+   "هولندا",
+   "الدنمارك"
+  ],
+  "reasons": [
+   "ساحلها قصير وقليل يدري عنه",
+   "على بحر الشمال",
+   "حولها بحر من كل جهة تقريبًا"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Austria, Coastline",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/au.json",
+    "quote": "0 km (landlocked)"
+   },
+   {
+    "source": "CIA World Factbook archive: Belgium, Coastline",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/be.json",
+    "quote": "66.5 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Netherlands, Coastline",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/nl.json",
+    "quote": "451 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Denmark, Coastline",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/da.json",
+    "quote": "7,314 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-sm-inside-italy",
+  "variant": "inside",
+  "difficulty": "medium",
+  "brief": "سان مارينو دولة صغيرة داخل إيطاليا من كل الجهات.",
+  "subject": [
+   "سان مارينو",
+   "San Marino"
+  ],
+  "prompt": "أي دولة من هذي داخل إيطاليا؟",
+  "options": [
+   "سان مارينو",
+   "موناكو",
+   "مالطا",
+   "أندورا"
+  ],
+  "reasons": [
+   "دولة صغيرة قريبة من حدود إيطاليا",
+   "جزر جنوب إيطاليا",
+   "دولة صغيرة بين فرنسا وإسبانيا"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/San_Marino",
+    "quote": "completely surrounded by Italy"
+   },
+   {
+    "source": "CIA World Factbook archive: Monaco, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mn.json",
+    "quote": "Western Europe, bordering the Mediterranean Sea on the southern coast of France, near the border with Italy"
+   },
+   {
+    "source": "CIA World Factbook archive: Malta, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mt.json",
+    "quote": "Southern Europe, islands in the Mediterranean Sea, south of Sicily (Italy)"
+   },
+   {
+    "source": "CIA World Factbook archive: Andorra, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/an.json",
+    "quote": "Southwestern Europe, Pyrenees mountains, on the border between France and Spain"
+   }
+  ]
+ },
+ {
+  "key": "bor-ad-france-spain",
+  "variant": "between",
+  "difficulty": "medium",
+  "brief": "أندورا دولة صغيرة في الجبال بين فرنسا وإسبانيا.",
+  "subject": [
+   "أندورا",
+   "Andorra"
+  ],
+  "prompt": "أي دولة من هذي بين فرنسا وإسبانيا؟",
+  "options": [
+   "أندورا",
+   "موناكو",
+   "سان مارينو",
+   "لوكسمبورغ"
+  ],
+  "reasons": [
+   "دولة صغيرة على ساحل فرنسا",
+   "دولة صغيرة داخل إيطاليا",
+   "دولة صغيرة بين فرنسا وألمانيا"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Andorra, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/an.json",
+    "quote": "Southwestern Europe, Pyrenees mountains, on the border between France and Spain"
+   }
+  ]
+ },
+ {
+  "key": "bor-pt-not-mediterranean",
+  "variant": "not-on-sea",
+  "difficulty": "medium",
+  "brief": "البرتغال على المحيط الأطلسي، مو على البحر المتوسط.",
+  "subject": [
+   "البرتغال",
+   "Portugal"
+  ],
+  "prompt": "أي دولة من هذي مو على البحر المتوسط؟",
+  "options": [
+   "البرتغال",
+   "إسبانيا",
+   "فرنسا",
+   "اليونان"
+  ],
+  "reasons": [
+   "على المتوسط والأطلسي مع بعض",
+   "ساحلها الجنوبي على المتوسط",
+   "من أشهر دول المتوسط"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Portugal, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/po.json",
+    "quote": "Southwestern Europe, bordering the North Atlantic Ocean, west of Spain"
+   },
+   {
+    "source": "CIA World Factbook archive: Spain, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sp.json",
+    "quote": "Southwestern Europe, bordering the Mediterranean Sea, North Atlantic Ocean, Bay of Biscay, and Pyrenees Mountains; southwest of France"
+   },
+   {
+    "source": "CIA World Factbook archive: Greece, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gr.json",
+    "quote": "Southern Europe, bordering the Aegean Sea, Ionian Sea, and the Mediterranean Sea, between Albania and Turkey"
+   },
+   {
+    "source": "CIA World Factbook archive: Monaco, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/mn.json",
+    "quote": "Western Europe, bordering the Mediterranean Sea on the southern coast of France, near the border with Italy"
+   }
+  ]
+ },
+ {
+  "key": "bor-ie-uk",
+  "variant": "has-border",
+  "difficulty": "medium",
+  "brief": "أيرلندا لها حدود برية مع بريطانيا، عند أيرلندا الشمالية.",
+  "subject": [
+   "أيرلندا",
+   "بريطانيا"
+  ],
+  "prompt": "أي دولة من هذي لها حدود برية مع بريطانيا؟",
+  "options": [
+   "أيرلندا",
+   "فرنسا",
+   "بلجيكا",
+   "هولندا"
+  ],
+  "reasons": [
+   "بينهم بحر ونفق",
+   "قريبة، وبينهم بحر",
+   "قريبة، وبينهم بحر"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: United Kingdom, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json",
+    "quote": "Ireland 499 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-it-not-germany",
+  "variant": "no-border",
+  "difficulty": "medium",
+  "brief": "إيطاليا ما لها حدود مع ألمانيا، بينهم النمسا وسويسرا.",
+  "subject": [
+   "إيطاليا",
+   "ألمانيا"
+  ],
+  "prompt": "أي دولة من هذي ما لها حدود مع ألمانيا؟",
+  "options": [
+   "إيطاليا",
+   "الدنمارك",
+   "بولندا",
+   "هولندا"
+  ],
+  "reasons": [
+   "جارة ألمانيا من الشمال",
+   "جارة ألمانيا من الشرق",
+   "جارة ألمانيا من الغرب"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Germany, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gm.json",
+    "quote": "Austria 801 km; Belgium 133 km; Czechia 704 km; Denmark 140 km; France 418 km; Luxembourg 128 km; Netherlands 575 km; Poland 447 km; Switzerland 348 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-no-russia",
+  "variant": "has-border",
+  "difficulty": "hard",
+  "brief": "النرويج لها حدود مع روسيا في أقصى الشمال، 191 كيلو.",
+  "subject": [
+   "النرويج",
+   "روسيا"
+  ],
+  "prompt": "أي دولة من هذي لها حدود مع روسيا؟",
+  "options": [
+   "النرويج",
+   "السويد",
+   "الدنمارك",
+   "ألمانيا"
+  ],
+  "reasons": [
+   "قريبة، وبينهم فنلندا",
+   "من دول الشمال",
+   "كبيرة ومن جهة الشرق"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Norway, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/no.json",
+    "quote": "Finland 709 km; Sweden 1,666 km; Russia 191 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Sweden, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/sw.json",
+    "quote": "Finland 545 km; Norway 1,666 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Denmark, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/da.json",
+    "quote": "Germany 140 km; Canada 1.3 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Germany, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gm.json",
+    "quote": "Austria 801 km; Belgium 133 km; Czechia 704 km; Denmark 140 km; France 418 km; Luxembourg 128 km; Netherlands 575 km; Poland 447 km; Switzerland 348 km"
+   }
+  ]
+ }
+]

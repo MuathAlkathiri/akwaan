@@ -1314,6 +1314,49 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
   });
 
+  it('lets an edited text card keep its many names, and no other typed answer', async () => {
+    const edited = (draft: Record<string, unknown>) => {
+      const current = candidate();
+      const { service } = build({ current, canonicalReferences: true });
+      return service.edit(
+        'candidate-1',
+        {
+          expectedRevision: 1,
+          draft: {
+            prompt: { ar: 'عملة أي دولة؟' },
+            answerPayload: {
+              mode: 'match',
+              acceptedAnswers: Array.from(
+                { length: 70 },
+                (_, i) => `دولة ${i}`,
+              ),
+            },
+            ...draft,
+          },
+          factualClaims: ['claim 1'],
+          explanation: 'one word',
+        } as never,
+        actor,
+      );
+    };
+    const codes = (write: Promise<unknown>) =>
+      write.then(
+        () => [],
+        (error: { getResponse?: () => { fieldErrors?: { code: string }[] } }) =>
+          (error.getResponse?.().fieldErrors ?? []).map(({ code }) => code),
+      );
+    expect(await codes(edited({}))).toContain(
+      'MATCH_ACCEPTED_ANSWERS_COUNT_INVALID',
+    );
+    expect(
+      await codes(
+        edited({
+          mechanicPayload: { bombTextCard: { text: 'دولار، غير أمريكا' } },
+        }),
+      ),
+    ).not.toContain('MATCH_ACCEPTED_ANSWERS_COUNT_INVALID');
+  });
+
   it('rejects duplicate normalized multiple-choice options during edit validation', async () => {
     const current = candidate();
     const { service, candidates } = build({ current });

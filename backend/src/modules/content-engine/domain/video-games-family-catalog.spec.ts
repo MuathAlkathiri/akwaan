@@ -663,9 +663,10 @@ describe('approved Video Games family catalogs', () => {
             expect([world, scope, family.familyKey]).toEqual([
               world,
               scope,
-              world === 'animals'
-                ? 'animal-colour-recall'
-                : 'character-colour-recall',
+              {
+                animals: 'animal-colour-recall',
+                world: 'country-colour-recall',
+              }[world] ?? 'character-colour-recall',
             ]);
             checked += 1;
           }

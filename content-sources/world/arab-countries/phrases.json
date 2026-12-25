@@ -1,0 +1,230 @@
+[
+ {
+  "key": "phr-lb-hi-kifak",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«هاي، كيفك، سافا» تحية لبنانية بثلاث لغات.",
+  "subject": [
+   "هاي، كيفك، سافا",
+   "لبنان"
+  ],
+  "prompt": "وين يقولون «هاي، كيفك، سافا»؟",
+  "options": [
+   "لبنان",
+   "سوريا",
+   "الأردن",
+   "مصر"
+  ],
+  "reasons": [
+   "لهجتهم قريبة",
+   "يقولون «كيفك» بعد",
+   "يدخلون كلام أجنبي"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Languages_of_Lebanon",
+    "quote": "the typical greeting \"hi, كيفك؟, ça va?\", which combines English, Levantine and French"
+   }
+  ]
+ },
+ {
+  "key": "phr-tn-barsha",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«برشا» كلمة تونسية معناها كثير.",
+  "subject": [
+   "برشا",
+   "تونس"
+  ],
+  "prompt": "وين يقولون «برشا» يعني «كثير»؟",
+  "options": [
+   "تونس",
+   "المغرب",
+   "ليبيا",
+   "مصر"
+  ],
+  "reasons": [
+   "لهجة قريبة، ويقولون «بزاف»",
+   "جارة تونس، ويقولون «هلبا»",
+   "يقولون «أوي»"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%B1%D8%B4%D8%A7",
+    "quote": "a lot of; much; many"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%B1%D8%B4%D8%A7",
+    "quote": "Tunisian Arabic"
+   }
+  ]
+ },
+ {
+  "key": "phr-dz-one-two-three",
+  "variant": "chant",
+  "difficulty": "easy",
+  "brief": "«وان، تو، ثري، فيفا لالجيري» هتاف جمهور منتخب الجزائر.",
+  "subject": [
+   "وان، تو، ثري",
+   "الجزائر"
+  ],
+  "prompt": "جمهور أي منتخب يهتف «وان، تو، ثري»؟",
+  "options": [
+   "الجزائر",
+   "المغرب",
+   "تونس",
+   "مصر"
+  ],
+  "reasons": [
+   "جمهور مغاربي معروف بهتافاته",
+   "جمهور مغاربي بعد",
+   "جمهور كبير وحماسي"
+  ],
+  "readings": [
+   {
+    "source": "Wikipédia",
+    "url": "https://fr.wikipedia.org/wiki/One,_two,_three,_viva_l'Alg%C3%A9rie_!",
+    "quote": "est un slogan scandé par les supporters de l'équipe d'Algérie de football"
+   }
+  ]
+ },
+ {
+  "key": "phr-sd-ya-zol",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«يا زول» نداء سوداني معناه يا رجل.",
+  "subject": [
+   "يا زول",
+   "السودان"
+  ],
+  "prompt": "وين يقولون «يا زول»؟",
+  "options": [
+   "السودان",
+   "مصر",
+   "الصومال",
+   "ليبيا"
+  ],
+  "reasons": [
+   "جارة السودان",
+   "بلد عربي في أفريقيا",
+   "جارة ثانية للسودان"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B2%D9%88%D9%84",
+    "quote": "man (human being)"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B2%D9%88%D9%84",
+    "quote": "Sudanese Arabic"
+   }
+  ]
+ },
+ {
+  "key": "phr-iq-shaku-maku",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«شكو ماكو» سؤال عراقي معناه وش الأخبار.",
+  "subject": [
+   "شكو ماكو",
+   "العراق"
+  ],
+  "prompt": "وين يقولون «شكو ماكو»؟",
+  "options": [
+   "العراق",
+   "الأردن",
+   "لبنان",
+   "اليمن"
+  ],
+  "reasons": [
+   "جار العراق",
+   "لهجة شامية يخلطون فيها",
+   "لهجة ما يعرفها الكل"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D9%83%D9%88",
+    "quote": "شكو ماكو (šaku mākū, “what's up”)"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D9%83%D9%88",
+    "quote": "Iraqi Arabic"
+   }
+  ]
+ },
+ {
+  "key": "phr-ma-daba",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«دابا» كلمة مغربية معناها الحين.",
+  "subject": [
+   "دابا",
+   "المغرب"
+  ],
+  "prompt": "وين يقولون «دابا» يعني «الحين»؟",
+  "options": [
+   "المغرب",
+   "تونس",
+   "ليبيا",
+   "مصر"
+  ],
+  "reasons": [
+   "لهجة مغاربية بعد",
+   "لهجة قريبة من التونسي",
+   "يقولون «دلوقتي»"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AF%D8%A7%D8%A8%D8%A7",
+    "quote": "now; right now; at present"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AF%D8%A7%D8%A8%D8%A7",
+    "quote": "Moroccan Arabic"
+   }
+  ]
+ },
+ {
+  "key": "phr-ly-halba",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«هلبا» كلمة ليبية معناها كثير.",
+  "subject": [
+   "هلبا",
+   "ليبيا"
+  ],
+  "prompt": "وين يقولون «هلبا» يعني «كثير»؟",
+  "options": [
+   "ليبيا",
+   "الجزائر",
+   "المغرب",
+   "موريتانيا"
+  ],
+  "reasons": [
+   "يقولون «بزاف»",
+   "يقولون «بزاف» بعد",
+   "لهجة قليل نسمعها"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D9%84%D8%A8%D8%A7",
+    "quote": "Libyan Arabic"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D9%84%D8%A8%D8%A7",
+    "quote": "much"
+   }
+  ]
+ }
+]

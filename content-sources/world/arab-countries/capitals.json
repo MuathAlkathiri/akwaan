@@ -1,0 +1,269 @@
+[
+ {
+  "key": "cap-ma-rabat",
+  "variant": "capital-of",
+  "difficulty": "easy",
+  "brief": "الرباط عاصمة المغرب، مو الدار البيضاء.",
+  "subject": [
+   "المغرب",
+   "Morocco"
+  ],
+  "prompt": "وش عاصمة المغرب؟",
+  "options": [
+   "الرباط",
+   "الدار البيضاء",
+   "مراكش",
+   "طنجة"
+  ],
+  "reasons": [
+   "أكبر مدينة وأشهرها",
+   "أشهر مدينة سياحية",
+   "مدينة معروفة على المضيق"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Morocco, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mo.json",
+    "quote": "Rabat"
+   }
+  ]
+ },
+ {
+  "key": "cap-ae-abu-dhabi",
+  "variant": "capital-of",
+  "difficulty": "easy",
+  "brief": "أبوظبي عاصمة الإمارات، مو دبي.",
+  "subject": [
+   "الإمارات",
+   "United Arab Emirates"
+  ],
+  "prompt": "وش عاصمة الإمارات؟",
+  "options": [
+   "أبوظبي",
+   "دبي",
+   "الشارقة",
+   "العين"
+  ],
+  "reasons": [
+   "أشهر مدينة عند السياح",
+   "إمارة كبيرة جنب دبي",
+   "مدينة كبيرة على حدود عُمان"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: United Arab Emirates, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ae.json",
+    "quote": "Abu Dhabi"
+   }
+  ]
+ },
+ {
+  "key": "cap-om-muscat",
+  "variant": "capital-of",
+  "difficulty": "easy",
+  "brief": "مسقط عاصمة عُمان، وصلالة مدينة الخريف.",
+  "subject": [
+   "عُمان",
+   "Oman"
+  ],
+  "prompt": "وش عاصمة عُمان؟",
+  "options": [
+   "مسقط",
+   "صلالة",
+   "نزوى",
+   "صحار"
+  ],
+  "reasons": [
+   "أشهر وجهة صيف",
+   "مدينة تاريخية معروفة",
+   "مدينة وميناء كبير"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Oman, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/mu.json",
+    "quote": "Muscat"
+   }
+  ]
+ },
+ {
+  "key": "cap-so-mogadishu",
+  "variant": "which-country",
+  "difficulty": "easy",
+  "brief": "مقديشو عاصمة الصومال.",
+  "subject": [
+   "مقديشو",
+   "Mogadishu"
+  ],
+  "prompt": "مقديشو عاصمة أي دولة؟",
+  "options": [
+   "الصومال",
+   "جيبوتي",
+   "إريتريا",
+   "السودان"
+  ],
+  "reasons": [
+   "جارة الصومال",
+   "من دول القرن الأفريقي",
+   "دولة عربية في أفريقيا"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Somalia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/so.json",
+    "quote": "Mogadishu"
+   }
+  ]
+ },
+ {
+  "key": "cap-ly-tripoli",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "طرابلس عاصمة ليبيا، ولبنان فيه مدينة بنفس الاسم وعاصمته بيروت.",
+  "subject": [
+   "طرابلس",
+   "Tripoli"
+  ],
+  "prompt": "طرابلس عاصمة أي دولة؟",
+  "options": [
+   "ليبيا",
+   "لبنان",
+   "تونس",
+   "سوريا"
+  ],
+  "reasons": [
+   "فيه مدينة اسمها طرابلس، بس عاصمته بيروت",
+   "جارة ليبيا على البحر",
+   "قريبة من طرابلس لبنان"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Libya, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ly.json",
+    "quote": "Tripoli (Tarabulus)"
+   },
+   {
+    "source": "CIA World Factbook archive: Lebanon, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/le.json",
+    "quote": "Beirut"
+   }
+  ]
+ },
+ {
+  "key": "cap-mr-nouakchott",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "نواكشوط عاصمة موريتانيا.",
+  "subject": [
+   "نواكشوط",
+   "Nouakchott"
+  ],
+  "prompt": "نواكشوط عاصمة أي دولة؟",
+  "options": [
+   "موريتانيا",
+   "السنغال",
+   "جيبوتي",
+   "مالي"
+  ],
+  "reasons": [
+   "جارتها على نفس المحيط، وعاصمتها داكار",
+   "دولة عربية ثانية في أفريقيا",
+   "جارتها، وعاصمتها باماكو"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Mauritania, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mr.json",
+    "quote": "Nouakchott"
+   },
+   {
+    "source": "CIA World Factbook archive: Senegal, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/sg.json",
+    "quote": "Dakar"
+   },
+   {
+    "source": "CIA World Factbook archive: Djibouti, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/dj.json",
+    "quote": "Djibouti"
+   },
+   {
+    "source": "CIA World Factbook archive: Mali, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ml.json",
+    "quote": "Bamako"
+   }
+  ]
+ },
+ {
+  "key": "cap-ma-marrakesh-not",
+  "variant": "not-capital",
+  "difficulty": "medium",
+  "brief": "مراكش مدينة مشهورة في المغرب، والعاصمة الرباط.",
+  "subject": [
+   "مراكش",
+   "Marrakesh"
+  ],
+  "prompt": "أي مدينة من هذي مو عاصمة دولة؟",
+  "options": [
+   "مراكش",
+   "عمّان",
+   "نواكشوط",
+   "مقديشو"
+  ],
+  "reasons": [
+   "عاصمة الأردن",
+   "عاصمة موريتانيا",
+   "عاصمة الصومال"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Morocco, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mo.json",
+    "quote": "Rabat"
+   },
+   {
+    "source": "CIA World Factbook archive: Jordan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/jo.json",
+    "quote": "Amman"
+   },
+   {
+    "source": "CIA World Factbook archive: Mauritania, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mr.json",
+    "quote": "Nouakchott"
+   },
+   {
+    "source": "CIA World Factbook archive: Somalia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/so.json",
+    "quote": "Mogadishu"
+   }
+  ]
+ },
+ {
+  "key": "cap-km-moroni",
+  "variant": "which-country",
+  "difficulty": "hard",
+  "brief": "موروني عاصمة جزر القمر.",
+  "subject": [
+   "موروني",
+   "Moroni"
+  ],
+  "prompt": "موروني عاصمة أي دولة؟",
+  "options": [
+   "جزر القمر",
+   "جيبوتي",
+   "موريتانيا",
+   "الصومال"
+  ],
+  "reasons": [
+   "دولة عربية صغيرة في أفريقيا",
+   "الاسم يبدأ بنفس الحروف",
+   "جارة قريبة على نفس المحيط"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Comoros, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/cn.json",
+    "quote": "Moroni"
+   }
+  ]
+ }
+]

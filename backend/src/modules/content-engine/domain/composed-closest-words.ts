@@ -8,7 +8,12 @@ import {
   seededRandom,
   shuffled,
 } from './composed-kit';
-import { ClosestSlider, dealt, placeable } from './composed-closest-paths';
+import {
+  ClosestSlider,
+  cellMiddle,
+  cellPlaceable,
+  dealt,
+} from './composed-closest-paths';
 import { LETTER_WORDS } from './composed-letters';
 
 /**
@@ -183,7 +188,7 @@ function composeOddWord(seed: string, variantKey: string): WordReading {
     throw new Error(`odd-word-place: no mark fills ${variantKey}`);
   const places: number[] = [];
   for (let place = 1; place < ODD_CELLS; place += 1)
-    if (placeable(place, ODD_CELLS)) places.push(place);
+    if (cellPlaceable(place, ODD_CELLS)) places.push(place);
   const odd = dealt(seed, places, random);
   const row = [...keep];
   row.splice(odd, 0, breakers[0]);
@@ -192,16 +197,18 @@ function composeOddWord(seed: string, variantKey: string): WordReading {
   const words = row
     .map((word, index) => text(word, at(index) + cw / 2, y + 13, 32))
     .join('');
+  const value = cellMiddle(odd);
+  const max = ODD_CELLS * 2;
   return {
     familyKey: 'odd-word-place',
     variantKey,
     variant: `${variantKey}:${mark}:${odd}:${row[odd]}`,
-    value: odd,
+    value,
     prompt: 'كل الكلمات تتبع قاعدة وحدة إلا كلمة. وين هي؟',
     slider: {
       mode: 'between-anchors',
       min: 0,
-      max: ODD_CELLS,
+      max,
       step: 1,
       leftAnchor: 'أول الصف',
       rightAnchor: 'آخر الصف',
@@ -212,7 +219,7 @@ function composeOddWord(seed: string, variantKey: string): WordReading {
     strategy:
       'Work the rule out from the first few words, then read on until one misses it.',
     domainDescription: 'a place along the row of words',
-    factualClaim: `«${row[odd]}» at place ${odd} breaks the rule: ${variantKey}.`,
+    factualClaim: `«${row[odd]}» at place ${value} of ${max} along the row breaks the rule: ${variantKey}.`,
     svg: frame(
       text('كل الكلمات تتبع قاعدة وحدة إلا كلمة. وين هي؟', W / 2, 116, 42) +
         text(rule.ar, W / 2, 176, 30, GREY) +

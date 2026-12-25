@@ -65,6 +65,19 @@ describe('familyRoomLeft, a family with a bank', () => {
     expect(left(withTemplate(bankClosedTo('closest'), 'x'))).toBeNull();
   });
 
+  it('counts the flags of a Scope, which are a fixed list too', () => {
+    const flags = (used: string[], scopeKey = 'north-america') =>
+      familyRoomLeft({
+        family: { familyKey: 'country-flag', variants: [] },
+        mechanicKey: 'bomb',
+        scopeKey,
+        used: new Set(used),
+      });
+    expect(flags([])).toEqual({ total: 6 });
+    expect(flags(['composed:bomb:flag-us'])).toEqual({ total: 5 });
+    expect(flags([], 'saudi-league')).toEqual({ total: 0 });
+  });
+
   it('is exactly what a fresh draw can serve', () => {
     const used = new Set([familyBankEntityId('f', 'w1')]);
     const f = withTemplate(family(), 'x');

@@ -1,0 +1,245 @@
+[
+ {
+  "key": "lin-np-kathmandu-height",
+  "variant": "height",
+  "difficulty": "medium",
+  "brief": "كاتماندو ارتفاعها 1400 متر تقريبًا. (1400 - 12) / (8849 - 12) = 16%",
+  "subject": [
+   "كاتماندو",
+   "Kathmandu"
+  ],
+  "prompt": "وين تجي كاتماندو بالارتفاع بين جدة وإفرست؟",
+  "correctValue": 16,
+  "answerLabel": "كاتماندو 1400 متر، أوطى من أبها",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "جدة",
+   "rightAnchor": "إفرست"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kathmandu",
+    "quote": "The average elevation is 1,400 metres (4,600 ft) above sea level."
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Kathmandu",
+    "quote": "Höhe 1356 m"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jeddah",
+    "quote": "Elevation12 m (39 ft)"
+   },
+   {
+    "source": "CIA World Factbook archive: Nepal, Elevation",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "8,849 m"
+   }
+  ]
+ },
+ {
+  "key": "lin-in-taj-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "تاج محل بدأ بناؤه سنة 1632. (1632 - 1173) / (1889 - 1173) = 64%",
+  "subject": [
+   "تاج محل",
+   "Taj Mahal"
+  ],
+  "prompt": "وين يجي تاج محل بالعمر بين برج بيزا وإيفل؟",
+  "correctValue": 64,
+  "answerLabel": "بعد برج بيزا بـ459 سنة",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "برج بيزا",
+   "rightAnchor": "برج إيفل"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Taj_Mahal",
+    "quote": "im Jahr 1632 begonnen"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+    "quote": "It was commissioned in 1631"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "quote": "On 9 August 1173, the foundations of the tower were laid."
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "quote": "15 May 1889"
+   }
+  ]
+ },
+ {
+  "key": "lin-tr-hagia-sophia-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "آيا صوفيا في إسطنبول افتتح سنة 537. (537 + 2600) / (2010 + 2600) = 68%",
+  "subject": [
+   "آيا صوفيا",
+   "Hagia Sophia"
+  ],
+  "prompt": "وين يجي آيا صوفيا بالعمر بين الأهرامات وبرج خليفة؟",
+  "correctValue": 68,
+  "answerLabel": "افتتح سنة 537",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "الأهرامات",
+   "rightAnchor": "برج خليفة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+    "quote": "Completed537 (current structure)"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Hagia_Sophia",
+    "quote": "Eröffnung 27. Dezember 537"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "quote": "Constructedc. 2600 BC"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Opened4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "lin-mv-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "المالديف مساحتها 298 كيلو مربع، والفاتيكان أقل من نص كيلو. 298 / 760 = 39%",
+  "subject": [
+   "المالديف",
+   "Maldives"
+  ],
+  "prompt": "وين تجي المالديف بالمساحة بين الفاتيكان والبحرين؟",
+  "correctValue": 39,
+  "answerLabel": "جزر المالديف كلها أقل من نص البحرين",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "الفاتيكان",
+   "rightAnchor": "البحرين"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Maldives, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/mv.json",
+    "quote": "298 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Bahrain, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "760 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Holy See (Vatican City), Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/vt.json",
+    "quote": "0 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-af-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "أفغانستان مساحتها 652 ألف كيلو مربع. (652,230 - 17,818) / (783,562 - 17,818) = 83%",
+  "subject": [
+   "أفغانستان",
+   "Afghanistan"
+  ],
+  "prompt": "وين تجي أفغانستان بالمساحة بين الكويت وتركيا؟",
+  "correctValue": 83,
+  "answerLabel": "أفغانستان قد العراق مرة ونص",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "الكويت",
+   "rightAnchor": "تركيا"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Afghanistan, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/af.json",
+    "quote": "652,230 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Kuwait, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ku.json",
+    "quote": "17,818 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Turkey, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+    "quote": "783,562 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-tr-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "تركيا مساحتها 784 ألف كيلو مربع. (783,562 - 760) / (2,149,690 - 760) = 36%",
+  "subject": [
+   "تركيا",
+   "Turkey"
+  ],
+  "prompt": "وين تجي تركيا بالمساحة بين البحرين والسعودية؟",
+  "correctValue": 36,
+  "answerLabel": "تركيا أكثر من ثلث السعودية بشوي",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البحرين",
+   "rightAnchor": "السعودية"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Turkey, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+    "quote": "783,562 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Bahrain, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "760 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "2,149,690 sq km"
+   }
+  ]
+ }
+]

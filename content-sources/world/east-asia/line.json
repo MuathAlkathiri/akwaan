@@ -1,0 +1,283 @@
+[
+ {
+  "key": "lin-jp-fuji-height",
+  "variant": "height",
+  "difficulty": "medium",
+  "brief": "جبل فوجي ارتفاعه 3776 متر. (3776 - 3000) / (8849 - 3000) = 13%",
+  "subject": [
+   "جبل فوجي",
+   "Mount Fuji"
+  ],
+  "prompt": "وين يجي جبل فوجي بالارتفاع بين السودة وإفرست؟",
+  "correctValue": 13,
+  "answerLabel": "فوجي 3776 متر، والسودة حول 3000",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "السودة",
+   "rightAnchor": "إفرست"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Japan, Elevation",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json",
+    "quote": "Mount Fuji 3,776 m"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mount_Fuji",
+    "quote": "with a summit elevation of 3,776.24 m"
+   },
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Elevation",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "As Sarawat range, 3,000 m"
+   },
+   {
+    "source": "CIA World Factbook archive: Nepal, Elevation",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "8,849 m"
+   }
+  ]
+ },
+ {
+  "key": "lin-id-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "إندونيسيا مساحتها 1.9 مليون كيلو مربع. (1,904,569 - 760) / (2,149,690 - 760) = 89%",
+  "subject": [
+   "إندونيسيا",
+   "Indonesia"
+  ],
+  "prompt": "وين تجي إندونيسيا بالمساحة بين البحرين والسعودية؟",
+  "correctValue": 89,
+  "answerLabel": "إندونيسيا 89% من مساحة السعودية",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البحرين",
+   "rightAnchor": "السعودية"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Indonesia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json",
+    "quote": "1,904,569 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Bahrain, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "760 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "2,149,690 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-mn-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "منغوليا مساحتها 1.56 مليون كيلو مربع. (1,564,116 - 760) / (2,149,690 - 760) = 73%",
+  "subject": [
+   "منغوليا",
+   "Mongolia"
+  ],
+  "prompt": "وين تجي منغوليا بالمساحة بين البحرين والسعودية؟",
+  "correctValue": 73,
+  "answerLabel": "منغوليا قد مصر مرة ونص",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البحرين",
+   "rightAnchor": "السعودية"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Mongolia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/mg.json",
+    "quote": "1,564,116 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Bahrain, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "760 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "2,149,690 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-kr-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "كوريا الجنوبية مساحتها 100 ألف كيلو مربع تقريبًا. (99,720 - 17,818) / (309,500 - 17,818) = 28%",
+  "subject": [
+   "كوريا الجنوبية",
+   "South Korea"
+  ],
+  "prompt": "وين تجي كوريا الجنوبية بالمساحة بين الكويت وعُمان؟",
+  "correctValue": 28,
+  "answerLabel": "عُمان قد كوريا الجنوبية 3 مرات",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "الكويت",
+   "rightAnchor": "عُمان"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: South Korea, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ks.json",
+    "quote": "99,720 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Kuwait, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ku.json",
+    "quote": "17,818 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Oman, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/mu.json",
+    "quote": "309,500 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-jp-shinkansen-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "قطار اليابان السريع بدأ سنة 1964. (1964 - 1889) / (2010 - 1889) = 62%",
+  "subject": [
+   "قطار اليابان السريع",
+   "Shinkansen"
+  ],
+  "prompt": "وين يجي قطار اليابان السريع بالعمر؟",
+  "correctValue": 62,
+  "answerLabel": "أول رحلة سنة 1964",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "برج إيفل",
+   "rightAnchor": "برج خليفة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shinkansen",
+    "quote": "The Tōkaidō Shinkansen began service on 1 October 1964"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Shinkansen",
+    "quote": "wurde am 1. Oktober 1964 zwischen der Hauptstadt Tokio und Osaka eröffnet"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "quote": "15 May 1889"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Opened4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "lin-cn-forbidden-city-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "المدينة المحرمة في بكين بدأ بناؤها سنة 1406. (1406 + 2600) / (2010 + 2600) = 87%",
+  "subject": [
+   "المدينة المحرمة",
+   "Forbidden City"
+  ],
+  "prompt": "وين تجي المدينة المحرمة بالعمر؟",
+  "correctValue": 87,
+  "answerLabel": "بدأ بناؤها سنة 1406، بعد برج بيزا",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "الأهرامات",
+   "rightAnchor": "برج خليفة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Forbidden_City",
+    "quote": "Established1406–1420"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Verbotene_Stadt",
+    "quote": "begann 1406 mit dem Bau der Verbotenen Stadt"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "quote": "Constructedc. 2600 BC"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Opened4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "lin-my-melaka-road",
+  "variant": "road",
+  "difficulty": "medium",
+  "brief": "ملقا على طريق كوالالمبور سنغافورة. المسافتين 143 و238 كيلو. 143 / 381 = 37%",
+  "subject": [
+   "ملقا",
+   "Malacca"
+  ],
+  "prompt": "وين تجي ملقا على طريق كوالالمبور سنغافورة؟",
+  "correctValue": 37,
+  "answerLabel": "ملقا تبعد 143 كيلو عن كوالالمبور",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "كوالالمبور",
+   "rightAnchor": "سنغافورة"
+  },
+  "readings": [
+   {
+    "source": "OpenStreetMap routing (OSRM), left end to the place",
+    "url": "https://router.project-osrm.org/route/v1/driving/101.69,3.14;102.25,2.19;103.85,1.29?overview=false",
+    "quote": "\"distance\":142941"
+   },
+   {
+    "source": "OpenStreetMap routing (OSRM), the place to the right end",
+    "url": "https://router.project-osrm.org/route/v1/driving/101.69,3.14;102.25,2.19;103.85,1.29?overview=false",
+    "quote": "\"distance\":238324.8"
+   },
+   {
+    "source": "OpenStreetMap routing (OSRM), whole road",
+    "url": "https://router.project-osrm.org/route/v1/driving/101.69,3.14;102.25,2.19;103.85,1.29?overview=false",
+    "quote": "\"distance\":381265.8"
+   }
+  ]
+ }
+]

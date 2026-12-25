@@ -1,0 +1,288 @@
+[
+ {
+  "key": "lin-it-pisa-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "برج بيزا بدأ بناؤه سنة 1173. (1173 + 2600) / (2010 + 2600) = 82%",
+  "subject": [
+   "برج بيزا",
+   "Leaning Tower of Pisa"
+  ],
+  "prompt": "وين يجي برج بيزا بالعمر بين الأهرامات وبرج خليفة؟",
+  "correctValue": 82,
+  "answerLabel": "بدأ بناؤه سنة 1173",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "الأهرامات",
+   "rightAnchor": "برج خليفة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "quote": "On 9 August 1173, the foundations of the tower were laid."
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Schiefer_Turm_von_Pisa",
+    "quote": "Grundsteinlegung am 9. August 1173"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "quote": "Constructedc. 2600 BC"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Opened4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "lin-it-colosseum-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "الكولوسيوم في روما بدأ بناؤه سنة 72. (72 + 2600) / (1173 + 2600) = 71%",
+  "subject": [
+   "الكولوسيوم",
+   "Colosseum"
+  ],
+  "prompt": "وين يجي الكولوسيوم بالعمر بين الأهرامات وبرج بيزا؟",
+  "correctValue": 71,
+  "answerLabel": "بعد الأهرامات بأكثر من 2600 سنة",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "الأهرامات",
+   "rightAnchor": "برج بيزا"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Kolosseum",
+    "quote": "Zwischen 72 und 80 n. Chr. errichtet"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Colosseum",
+    "quote": "and was completed in AD 80 under his successor"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "quote": "Constructedc. 2600 BC"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "quote": "On 9 August 1173, the foundations of the tower were laid."
+   }
+  ]
+ },
+ {
+  "key": "lin-gb-underground-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "مترو لندن افتتح سنة 1863. (1863 - 1792) / (2010 - 1792) = 33%",
+  "subject": [
+   "مترو لندن",
+   "London Underground"
+  ],
+  "prompt": "وين يجي مترو لندن بالعمر؟",
+  "correctValue": 33,
+  "answerLabel": "افتتح سنة 1863، أقدم من برج إيفل",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البيت الأبيض",
+   "rightAnchor": "برج خليفة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/London_Underground",
+    "quote": "Eröffnung10. Januar 1863"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/London_Underground",
+    "quote": "(1863–pres.)"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/White_House",
+    "quote": "Construction startedOctober 13, 1792"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Opened4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "lin-gb-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "بريطانيا مساحتها 244 ألف كيلو مربع. (243,610 - 760) / (2,149,690 - 760) = 11%",
+  "subject": [
+   "بريطانيا",
+   "United Kingdom"
+  ],
+  "prompt": "وين تجي بريطانيا بالمساحة بين البحرين والسعودية؟",
+  "correctValue": 11,
+  "answerLabel": "السعودية قد بريطانيا 9 مرات تقريبًا",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البحرين",
+   "rightAnchor": "السعودية"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: United Kingdom, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json",
+    "quote": "243,610 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Bahrain, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "760 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "2,149,690 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-de-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "ألمانيا مساحتها 357 ألف كيلو مربع. (357,022 - 760) / (1,001,450 - 760) = 36%",
+  "subject": [
+   "ألمانيا",
+   "Germany"
+  ],
+  "prompt": "وين تجي ألمانيا بالمساحة بين البحرين ومصر؟",
+  "correctValue": 36,
+  "answerLabel": "ألمانيا ثلث مساحة مصر تقريبًا",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البحرين",
+   "rightAnchor": "مصر"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Germany, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gm.json",
+    "quote": "357,022 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Bahrain, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "760 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Egypt, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/eg.json",
+    "quote": "1,001,450 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-mont-blanc-height",
+  "variant": "height",
+  "difficulty": "medium",
+  "brief": "مون بلان ارتفاعه 4806 متر. (4806 - 3000) / (8849 - 3000) = 31%",
+  "subject": [
+   "مون بلان",
+   "Mont Blanc"
+  ],
+  "prompt": "وين يجي مون بلان بالارتفاع بين السودة وإفرست؟",
+  "correctValue": 31,
+  "answerLabel": "مون بلان 4806 متر، أعلى جبال الألب",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "السودة",
+   "rightAnchor": "إفرست"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mont_Blanc",
+    "quote": "rising 4,805.59 metres (15,766.4 ft) above sea level"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Mont_Blanc",
+    "quote": "Höhe 4805,59 m"
+   },
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Elevation",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "As Sarawat range, 3,000 m"
+   },
+   {
+    "source": "CIA World Factbook archive: Nepal, Elevation",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "8,849 m"
+   }
+  ]
+ },
+ {
+  "key": "lin-at-salzburg-road",
+  "variant": "road",
+  "difficulty": "medium",
+  "brief": "سالزبورغ على خط القطار بين ميونخ وفيينا. ميونخ إلى سالزبورغ 153.5 كيلو (64.9 + 88.6)، وسالزبورغ إلى فيينا 312.2. 153.5 / 465.7 = 33%",
+  "subject": [
+   "سالزبورغ",
+   "Salzburg"
+  ],
+  "prompt": "وين تجي سالزبورغ على خط قطار ميونخ فيينا؟",
+  "correctValue": 33,
+  "answerLabel": "سالزبورغ تبعد 150 كيلو بس عن ميونخ",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "ميونخ",
+   "rightAnchor": "فيينا"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia: Munich–Rosenheim railway",
+    "url": "https://en.wikipedia.org/wiki/Munich%E2%80%93Rosenheim_railway",
+    "quote": "linelength_km=64.9"
+   },
+   {
+    "source": "Wikipedia: Rosenheim–Salzburg railway",
+    "url": "https://en.wikipedia.org/wiki/Rosenheim%E2%80%93Salzburg_railway",
+    "quote": "linelength_km = 88.6"
+   },
+   {
+    "source": "Wikipedia: Western Railway (Austria), Vienna to Salzburg",
+    "url": "https://en.wikipedia.org/wiki/Western_Railway_(Austria)",
+    "quote": "linelength_km =  312.2"
+   }
+  ]
+ }
+]
