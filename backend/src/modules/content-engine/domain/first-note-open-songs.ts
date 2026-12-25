@@ -88,12 +88,20 @@ export function pinsCoverBatch(
 export function openSongEntityId(
   scopeKey: string,
   scope: FirstNoteSongScope,
-  song: { titles: readonly string[] },
+  song: { titles: readonly string[]; singers?: readonly string[] },
 ): string {
   const keys = new Set(song.titles.map(songTitleKey).filter(Boolean));
-  const pin = scope.songs.find((entry) =>
+  const pins = scope.songs.filter((entry) =>
     titlesOf(entry).some((title) => keys.has(songTitleKey(title))),
   );
+  // Two pins of one title («غزالي»): the singer says which song it is.
+  const singers = new Set((song.singers ?? []).map(songTitleKey));
+  const pin =
+    pins.find(({ artist }) =>
+      [artist.name, artist.nameAr, artist.itunesName].some((name) =>
+        singers.has(songTitleKey(name)),
+      ),
+    ) ?? pins[0];
   if (pin) return pinnedEntityId(pin.trackId);
   // The title alone: a singer's name is spelt too many ways («عبدالحليم»,
   // «عبد الحليم») to tell two askings of one song apart, and two classics

@@ -12,6 +12,7 @@ import {
   TOP5_SLUG,
   TRAVEL_CALL_SLUG,
 } from '../../world-content/domain/world-content.constants';
+import { arePinnedNamesakes } from './first-note-songs';
 import type {
   ComparisonReasonCode,
   ContentIdentity,
@@ -178,6 +179,17 @@ export function applyDuplicateRule(
   comparison: ContentIdentityComparison,
 ): ContentIdentityComparison {
   if (comparison.isCrossScope) return comparison;
+  if (
+    mechanicKey === FIRST_NOTE_SLUG &&
+    arePinnedNamesakes(a.metadata?.entityId, b.metadata?.entityId)
+  ) {
+    return {
+      ...comparison,
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_NAMESAKE_SONG',
+      explanation: 'Two pinned songs share a title; their singers differ.',
+    };
+  }
   if (isRecognitionMechanic(mechanicKey)) {
     // A text card (D-140) is read, not recognised: its words are the question,
     // so two quotes of one character are two questions, and neither is the

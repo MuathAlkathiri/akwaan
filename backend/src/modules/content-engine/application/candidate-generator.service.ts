@@ -4576,7 +4576,10 @@ export class CandidateGeneratorService {
     const artists = [text(value.artistAr), text(value.artist)].filter(
       (artist): artist is string => Boolean(artist),
     );
-    const entityId = openSongEntityId(open.scopeKey, open.scope, { titles });
+    const entityId = openSongEntityId(open.scopeKey, open.scope, {
+      titles,
+      singers: artists,
+    });
     // One of the batch's unused pins, named by its title: it keeps its
     // verified recording and is written as the pinned path writes it. A
     // singer may give two pins; the singers of the pins are closed to the

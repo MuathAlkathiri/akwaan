@@ -26,17 +26,17 @@ tracks unknown outside one city.
 
 ## Songs for «من أول نغمة» (owner, 2026-12-25)
 
-The table is Saudi. The pinned songs are asked first; a song you name yourself
-once they run out meets the same bar, all of it:
+The mood comes first: modern, danceable Moroccan pop, like «هواسي» (لبنج) and
+سعد لمجرد. The pinned songs are asked first; a song you name yourself once they
+run out meets the same bar, all of it:
 
-- Famous in Saudi Arabia: a Saudi table has heard it at weddings, on the radio
-  or on TikTok. Famous in Morocco, Algeria or Tunisia alone is not enough.
-- A title a Saudi player can say and type from memory, in plain Arabic letters:
-  «لمعلم», «إنتي», «سيدي منصور», «يوم ورا يوم», «ديدي».
-- Never a hard Moroccan-dialect title («عندو الزين», «أنا ماشي ساهل», «نية») and
-  never a French one («Décapotable»). «سي لا في» is the one exception: every
-  Saudi player knows it by that name.
-- An older song is welcome when it is that famous («عايشة», «يا رايح»).
+- That mood: a song people dance to at a wedding or play in the car. No slow
+  ballad, no tarab, no older classic (وردة, ذكرى, سميرة سعيد, رشيد طه).
+- Known in Saudi Arabia: on the radio, at weddings, on TikTok or in the Saudi
+  charts. Famous in Morocco alone is not enough.
+- A title a Saudi player can say and type after hearing it. A Moroccan or
+  French title («ديكابوطابل», «سيليباتير») is fine only when the song itself is
+  a hit in Saudi Arabia; then accept its Arabic and Latin spellings generously.
 - Among the songs you name yourself, one per singer. سعد لمجرد, alone or in a
   duet, never twice.
 - When you are not sure Saudi players know the song, choose another.
@@ -1605,7 +1605,7 @@ for flagship material.
     {
       "familyKey": "song-opening",
       "name": "من أول نغمة",
-      "description": "أغنية مغاربية مشهورة في السعودية، واسمها سهل على اللاعب السعودي ينطقه ويكتبه (أمثلة: سعد لمجرد، سميرة سعيد، الشاب خالد، صابر الرباعي، بلطي). لا اسم بلهجة مغربية صعبة ولا اسم فرنسي (قرار المالك 2026-12-25). الأغاني المثبتة أول، وإذا خلصت يختار النموذج بنفس الشرط. المقطع أقصاه 15 ثانية، والمزاد يحدد كم ثانية تنسمع. قبل المزاد يظهر تلميح واحد بس (الفنان أو سنة الإصدار أو الألبوم أو الحقبة) وما يكشف اسم الأغنية. الأغاني ثلاث شرائح: ترند (من 2024)، ضربات مشهورة، وأغاني شهرتها أقل شوي؛ والقديمة المشهورة مقبولة. التسجيل الأصلي فقط؛ لا ريمكس ولا كوفر ولا لايف.",
+      "description": "بوب مغربي حديث يرقّص، بجو «هواسي» وسعد لمجرد، معروف في السعودية واسمه ينقال وينكتب (أمثلة: سعد لمجرد، لبنج، ديستينكت، زهير بهاوي، منال، بلطي). الاسم المغربي أو الفرنسي مقبول بس إذا الأغنية نفسها ضاربة في السعودية، وتنقبل كتاباته بالعربي واللاتيني. لا كلاسيكيات قديمة (قرار المالك 2026-12-25). الأغاني المثبتة أول، وإذا خلصت يختار النموذج بنفس الشرط. المقطع أقصاه 15 ثانية، والمزاد يحدد كم ثانية تنسمع. قبل المزاد يظهر تلميح واحد بس (الفنان أو سنة الإصدار أو الألبوم أو الحقبة) وما يكشف اسم الأغنية. الأغاني ثلاث شرائح: ترند (من 2024)، ضربات مشهورة، وأغاني شهرتها أقل شوي. التسجيل الأصلي فقط؛ لا ريمكس ولا كوفر ولا لايف.",
       "playerSolve": "اسمع أقل عدد ثواني تقدر تعرف منها الأغنية، وزايد على قد ثقتك.",
       "modality": "text",
       "evidenceType": "none",
@@ -1624,17 +1624,17 @@ for flagship material.
         {
           "key": "trend",
           "name": "ترند",
-          "brief": "TREND: أغنية من 2024 وطالع منتشرة الحين في السعودية (تيك توك، الإذاعة، الأعراس هالموسم)، واسمها سهل"
+          "brief": "TREND: أغنية من 2024 وطالع منتشرة الحين في السعودية (تيك توك، الإذاعة، الأعراس هالموسم)، بنفس الجو، واسمها ينقال"
         },
         {
           "key": "big-hit",
           "name": "ضربة مشهورة",
-          "brief": "BIG HIT: أغنية يعرفها تقريبًا كل السعوديين، من أي سنة، واسمها سهل"
+          "brief": "BIG HIT: أغنية يعرفها تقريبًا كل السعوديين، بنفس الجو، واسمها ينقال"
         },
         {
           "key": "mid-fame",
           "name": "شهرة متوسطة",
-          "brief": "MID FAME: أغنية معروفة في السعودية لكنها مو أشهر أغاني صاحبها، واسمها سهل"
+          "brief": "MID FAME: أغنية معروفة في السعودية لكنها مو أشهر أغاني صاحبها، بنفس الجو، واسمها ينقال"
         }
       ],
       "capacity": 100

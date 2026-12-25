@@ -15,10 +15,10 @@
   streaming/views/followers/chart totals; record-label and producer trivia;
   obscure local tracks unfamiliar to broader Arab players; songs with
   contested attribution.
-- «من أول نغمة» songs (owner, 2026-12-25): only a song famous in Saudi Arabia,
-  whose title a Saudi player can say and type. No hard Moroccan-dialect title
-  and no French title, however famous the song is in Morocco. The bar and its
-  examples are in KNOWLEDGE.md.
+- «من أول نغمة» songs (owner, 2026-12-25): modern, danceable Moroccan pop in the
+  mood of «هواسي» and سعد لمجرد, known in Saudi Arabia, with a title that can be
+  said and typed. A Moroccan or French title only when the song is a hit in
+  Saudi Arabia. No older classics. The full bar is in KNOWLEDGE.md.
 - `excludedChallengeTypeIds`: []
 - Pattern exclusions: verbatim lyrics longer than four words, except القنبلة's «الكلمة الناقصة» (`lyric-missing-word`), which may show one line of the song of up to six words, the blank included: a single line that never runs into the next, exactly one blank, and the blank is never a word of the song's title (D-141). «اسم الأغنية أو الفنان» (`lyric-to-song`) keeps four.
 - Safety: keep country and artist diversity across Morocco, Algeria, and
