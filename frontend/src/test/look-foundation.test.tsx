@@ -78,10 +78,38 @@ describe("one light for every page", () => {
     expect(CSS_LOOK.match(/--look-light:/g)).toHaveLength(1);
     expect(CSS_LOOK).toMatch(/\.stage,\s*\.glow \{\s*--look-light:/);
     const stage = CSS_LOOK.match(/\n\.stage \{[^}]*\}/)![0];
-    expect(stage).toMatch(/background-image:\s*var\(--look-light\)/);
+    expect(stage).toMatch(
+      /background-image:\s*var\(--look-grain\),\s*var\(--look-light\)/,
+    );
     const home = read("features/worlds/components/home/home-worlds.module.css");
     expect(home).toContain("background: var(--look-light)");
     expect(home).not.toContain("radial-gradient");
+  });
+
+  it("lies under one film grain on every charcoal ground, and no dots", () => {
+    const home = "features/worlds/components/home";
+    const grounds = [
+      "components/look/look.module.css",
+      "components/layout/header.tsx",
+      "components/layout/footer.tsx",
+      "features/match-setup/components/match-setup.module.css",
+      `${home}/worlds-home.module.css`,
+      `${home}/home-worlds.module.css`,
+      `${home}/home-all-challenges.module.css`,
+    ];
+    for (const path of grounds) {
+      expect(read(path), path).toMatch(/--look-grain/);
+      expect(read(path), path).not.toMatch(/--dots|22px 22px|1\.7px/);
+    }
+    // Two small tiles, their strength in their own alpha: nothing to blend.
+    for (const tile of ["grain", "grain-soft"]) {
+      expect(read("app/globals.css")).toContain(
+        `url("../components/look/${tile}.webp")`,
+      );
+      expect(
+        readFileSync(`src/components/look/${tile}.webp`).length,
+      ).toBeLessThan(25 * 1024);
+    }
   });
 
   it("meets the site's header and footer without a line", () => {

@@ -290,7 +290,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
       data-testid="site-header"
       data-merged={merged || undefined}
       className={cn(
-        "sticky top-0 z-20 w-full shrink-0 bg-[var(--look-page)]",
+        "sticky top-0 z-20 w-full shrink-0 bg-[color:var(--look-page)] bg-[image:var(--look-grain)]",
         "text-white",
       )}
     >

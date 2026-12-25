@@ -24,6 +24,19 @@
     )
     0 fill / 0 / 0 100vmax;
 }
+/* The grain reaches both edges the same way, so the stage lays none of its own. */
+.page {
+  --look-grain: none;
+}
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-image: url("../../../components/look/grain.webp") 0 fill / 0 / 0 100vmax
+    repeat;
+}
 @media (min-width: 768px) {
   .page {
     margin-block: -3rem;
