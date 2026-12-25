@@ -29,17 +29,16 @@ export function usePlayableWorld(worldId?: string) {
  * the API client redirects to the login page on a 401 — so a participant surface
  * that fetches this throws the player out of the game mid-Match. Any component a
  * phone can reach must pass `false`.
+ *
+ * `first` is shown until the first answer. It is a placeholder, not initial
+ * data, so no cache keeps it.
  */
-export function usePlayableWorlds(
-  enabled = true,
-  /** Shown until the first answer; never kept, so it cannot outlive it. */
-  placeholderData?: PlayableWorld[],
-) {
+export function usePlayableWorlds(enabled = true, first?: PlayableWorld[]) {
   return useQuery({
     queryKey: playerCatalogKeys.worlds,
     queryFn: fetchPlayableWorlds,
     enabled,
-    placeholderData,
+    placeholderData: first,
   });
 }
 
