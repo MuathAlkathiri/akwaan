@@ -330,6 +330,7 @@ const mediaBlockerLine = (finding: {
     MEDIA_REQUIRED_SLOT_MISSING: 'ارفع صورة لهذه الخانة من قسم الوسائط.',
     MEDIA_REQUIRED_SLOT_UNRESOLVED:
       'لا توجد وسائط صالحة؛ ارفع صورة أو استبدلها من قسم الوسائط.',
+    MEDIA_FETCH_PENDING: 'المقطع الجديد في الطريق؛ انتظره ثم اسمعه.',
     MEDIA_REVIEW_REQUIRED: 'اعتمد الوسائط أو ارفضها من قسم الوسائط.',
     MEDIA_REVIEW_REJECTED: 'الوسائط مرفوضة؛ استبدلها من قسم الوسائط.',
     MEDIA_REVIEW_STALE: 'قرار الوسائط يخص أصلًا آخر؛ راجع الوسائط الحالية.',
@@ -5077,11 +5078,15 @@ export class ContentEngineReviewService {
       const slot = (
         (candidate.mediaPlan ?? []) as unknown as CandidateMediaSlot[]
       ).find((entry) => entry.slotKey === blocker.slotKey);
+      if (slot?.pendingFetch && !slot.asset?.url)
+        return { blocked: 'الصوت في الطريق من جهازك؛ انتظره ثم اسمعه.' };
       if (!slot?.asset?.url || slot.status !== 'resolved')
         return {
           blocked:
             'ما فيه صورة مرفقة للسؤال؛ اختر من المقترحات أو ارفع صورة أول.',
         };
+      if (blocker.code === 'MEDIA_FETCH_PENDING')
+        return { blocked: 'المقطع الجديد في الطريق؛ انتظره ثم اسمعه.' };
       if (slot.visualCheck?.status === 'leaks')
         return { blocked: 'الصورة المرفقة عليها علامة إنها تكشف الإجابة.' };
       const step = steps.get(blocker.slotKey) ?? {

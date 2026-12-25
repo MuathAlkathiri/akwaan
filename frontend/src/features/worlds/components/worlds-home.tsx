@@ -15,7 +15,7 @@ import {
   type MatchSetupController,
 } from "@/features/match-setup/state/use-match-setup";
 import { HomeAllChallenges } from "./home/home-all-challenges";
-import { homeChallenges } from "./home/home-challenges";
+import { challengesOnTheWay, homeChallenges } from "./home/home-challenges";
 import { HomeComing } from "./home/home-coming";
 import { HomeHero } from "./home/home-hero";
 import { HomeHow } from "./home/home-how";
@@ -207,7 +207,9 @@ export function WorldsHome() {
             </div>
           )}
         </section>
-        <HomeAllChallenges challenges={challenges} />
+        <HomeAllChallenges
+          challenges={[...challenges, ...challengesOnTheWay(upcoming)]}
+        />
         {upcoming.length > 0 && <HomeComing upcoming={upcoming} />}
       </LookStage>
     </div>

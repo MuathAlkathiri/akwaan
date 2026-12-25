@@ -9,6 +9,8 @@ export interface HomeChallenge {
   name: string;
   /** The one World that has it; none for a challenge every World has. */
   world?: Pick<PlayableWorld, "name" | "slug" | "icon" | "banner">;
+  /** Its World is only announced, so it cannot be played yet. */
+  soon?: true;
 }
 
 /** A World's own challenge, or null when its Scopes carry none. */
@@ -70,6 +72,29 @@ export function homeChallenges(
       return signature ? [{ ...signature, world }] : [];
     }),
   ];
+}
+
+/**
+ * The own challenge of a World that may still be only announced, by World slug.
+ * Such a World's Scopes are not served, so the challenge cannot be read from
+ * them as `signatureOf` does. Once the World opens, this is no longer used.
+ */
+const ANNOUNCED: ReadonlyMap<
+  string,
+  Pick<HomeChallenge, "slug" | "name">
+> = new Map([
+  ["world-1796835723444", { slug: "la-tahriqha", name: "لا تحرقها" }],
+  ["world", { slug: "travel-call", name: "رسالة من المسافر" }],
+]);
+
+/** What the announced Worlds will bring. Only «كل التحديات» shows these. */
+export function challengesOnTheWay(
+  upcoming: readonly PlayableWorld[],
+): HomeChallenge[] {
+  return upcoming.flatMap((world) => {
+    const challenge = ANNOUNCED.get(world.slug);
+    return challenge ? [{ ...challenge, world, soon: true as const }] : [];
+  });
 }
 
 /** «عالم كرة القدم», whichever way the World was named. */

@@ -361,3 +361,176 @@ describe('clearYoutubeLead', () => {
     ).toBe('b');
   });
 });
+
+describe('CandidateMediaEnrichmentService — listening to the results', () => {
+  const official = [
+    {
+      id: 'officialoff',
+      title: 'شارة القناص',
+      channel: 'Spacetoon',
+      seconds: 95,
+    },
+  ];
+  const two = [
+    { id: 'fanfanfanf1', title: 'القناص', channel: 'fan', seconds: 100 },
+    { id: 'fanfanfanf2', title: 'القناص', channel: 'fan two', seconds: 90 },
+  ];
+  const chosen = {
+    status: 'chosen',
+    downloadUrl: 'https://www.youtube.com/watch?v=fanfanfanf2',
+    startSeconds: 12.5,
+    durationSeconds: 16.2,
+    words: 'قناص',
+  };
+  const run = async (
+    videos: unknown[],
+    result: unknown,
+    options: {
+      available?: boolean;
+      intent?: Record<string, unknown>;
+      retryAfter?: string[];
+    } = {},
+  ) => {
+    const listen = {
+      isAvailable: () => options.available ?? true,
+      listen: jest.fn(async () => {
+        if (result instanceof Error) throw result;
+        return result;
+      }),
+    };
+    const service = new CandidateMediaEnrichmentService(
+      {
+        discover: jest.fn(),
+        isAvailable: () => false,
+        hasFallback: () => false,
+      } as never,
+      { ingestRemote: jest.fn() } as never,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      { isAvailable: () => false } as never,
+      { ingestBytes: jest.fn() } as never,
+      { searchSongs: jest.fn(async () => []) } as never,
+      { isAvailable: () => true } as never,
+      { search: jest.fn(async () => videos) } as never,
+      undefined,
+      undefined,
+      listen as never,
+    );
+    const outcome = await service.enrich({
+      mechanicKey: 'first-note',
+      scopeKey: 'zaman-al-tayyibin',
+      authoring: {
+        ...authoring,
+        audioIntent: { ...authoring.audioIntent, ...options.intent },
+      },
+      mediaPlan: [slot()],
+      check: {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: 'q',
+        acceptedAnswers: [],
+      },
+      ...(options.retryAfter ? { retryAfter: options.retryAfter } : {}),
+    });
+    const [filled] = (outcome.set.mediaPlan ?? []) as CandidateMediaSlot[];
+    return { filled, listen };
+  };
+
+  it('asks for the recording, the start and the length the model heard', async () => {
+    const { filled, listen } = await run(two, chosen, {
+      intent: { avoidSungTitles: ['القناص'] },
+    });
+    expect(listen.listen).toHaveBeenCalledWith(
+      expect.objectContaining({
+        jobId: 'job-1',
+        reservationKey: 'cand-1:song-audio',
+        avoidTitles: ['القناص'],
+        brief: expect.objectContaining({ kind: 'opening' }),
+      }),
+    );
+    expect(filled.failureReason).toBe('AWAITING_LOCAL_FETCH');
+    expect(filled.pendingFetch).toMatchObject({
+      downloadUrl: chosen.downloadUrl,
+      startSeconds: 12.5,
+      durationSeconds: 16.2,
+      chosenBy: 'engine:listen',
+    });
+    // The reviewer can still choose another.
+    expect(filled.suggestions).toHaveLength(2);
+  });
+
+  it('hears only the clear lead when there is one', async () => {
+    const { listen } = await run([...two, ...official], {
+      status: 'unheard',
+    });
+    const [[heard]] = listen.listen.mock.calls as unknown as [
+      [{ recordings: { downloadUrl: string }[] }],
+    ];
+    expect(heard.recordings.map((one) => one.downloadUrl)).toEqual([
+      'https://www.youtube.com/watch?v=officialoff',
+    ]);
+  });
+
+  it.each([
+    ['unheard', { status: 'unheard' }],
+    ['unsure', { status: 'unsure' }],
+    ['a crash', new Error('boom')],
+    [
+      'a recording it was not given',
+      { ...chosen, downloadUrl: 'https://www.youtube.com/watch?v=otherotherr' },
+    ],
+  ])('keeps today’s behaviour on %s', async (_name, result) => {
+    const manual = await run(two, result);
+    expect(manual.filled.failureReason).toBe('AUDIO_PICK_REQUIRED');
+    expect(manual.filled.pendingFetch).toBeUndefined();
+    expect(manual.filled.suggestions).toHaveLength(2);
+    const lead = await run(official, result);
+    expect(lead.filled.pendingFetch).toMatchObject({
+      chosenBy: 'engine:clear-lead',
+    });
+  });
+
+  it('leaves the choice to the owner when the lead is not the original', async () => {
+    const { filled } = await run(official, { status: 'not-original' });
+    expect(filled.failureReason).toBe('AUDIO_PICK_REQUIRED');
+    expect(filled.pendingFetch).toBeUndefined();
+  });
+
+  it('listens for a game sound too, among the YouTube results only', async () => {
+    const { filled, listen } = await run(two, chosen, {
+      intent: {
+        songPreview: false,
+        openingClipSeconds: undefined,
+        youtubeSearch: true,
+        gameTitle: 'Call of Duty',
+      },
+    });
+    expect(listen.listen).toHaveBeenCalledWith(
+      expect.objectContaining({
+        brief: expect.objectContaining({ kind: 'sound' }),
+      }),
+    );
+    expect(filled.pendingFetch).toMatchObject({ chosenBy: 'engine:listen' });
+  });
+
+  it('pays for no listen when it is off, on a second look, or on a pinned clip', async () => {
+    const off = await run(two, chosen, { available: false });
+    const again = await run(two, chosen, { retryAfter: ['x'] });
+    const pinned = await run(two, chosen, {
+      intent: {
+        pinnedClip: {
+          key: 'k',
+          youtubeVideoId: 'pinnedpinne',
+          startSeconds: 3,
+          durationSeconds: 3,
+        },
+      },
+    });
+    for (const { listen } of [off, again, pinned]) {
+      expect(listen.listen).not.toHaveBeenCalled();
+    }
+    expect(pinned.filled.pendingFetch?.chosenBy).toBe('pinned-voice-mimic:k');
+  });
+});

@@ -3,7 +3,13 @@ import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { ROLES_KEY } from '../../../common/decorators/roles.decorator';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
+import { MEDIA_FETCH_ACTOR } from '../domain/media-fetch-actor';
 import { UserRole } from '../../users/schemas/user.schema';
+import {
+  ContentEngineMediaFetchController,
+  ContentEngineMediaFetchLinkController,
+} from './content-engine-media-fetch.controller';
+import { MediaFetchGuard } from './media-fetch.guard';
 import { ContentEngineReviewController } from './content-engine-review.controller';
 import {
   CandidateMediaAttachDto,
@@ -24,6 +30,51 @@ describe('ContentEngineReviewController authorization', () => {
       Reflect.getMetadata(GUARDS_METADATA, ContentEngineReviewController),
     ).toEqual([JwtAuthGuard, RolesGuard]);
   });
+
+  it('opens to the fetch service the six routes it needs, and no other', () => {
+    expect(
+      Reflect.getMetadata(GUARDS_METADATA, ContentEngineMediaFetchController),
+    ).toEqual([MediaFetchGuard]);
+    expect(
+      Object.getOwnPropertyNames(ContentEngineMediaFetchController.prototype)
+        .filter((name) => name !== 'constructor')
+        .sort(),
+    ).toEqual([
+      'attachMedia',
+      'attachPreparedClip',
+      'finishVoicePreparation',
+      'pendingMediaFetches',
+      'pendingVoicePreparations',
+      'reportMediaFetchFailure',
+    ]);
+  });
+
+  it('leaves the link itself to an Admin', () => {
+    expect(
+      Reflect.getMetadata(ROLES_KEY, ContentEngineMediaFetchLinkController),
+    ).toEqual([UserRole.ADMIN]);
+    expect(
+      Reflect.getMetadata(
+        GUARDS_METADATA,
+        ContentEngineMediaFetchLinkController,
+      ),
+    ).toEqual([JwtAuthGuard, RolesGuard]);
+  });
+
+  it('tells the service only that its call was taken', async () => {
+    const detail = { draft: 'a question nobody has published' };
+    const controller = new ContentEngineMediaFetchController({
+      reportFetchFailure: async () => detail,
+    } as never);
+    const answerTo = (user: unknown) =>
+      controller.reportMediaFetchFailure('c', 's', {} as never, user as never);
+    await expect(answerTo(MEDIA_FETCH_ACTOR)).resolves.toEqual({
+      data: { ok: true },
+    });
+    await expect(answerTo({ id: 'admin-1' })).resolves.toEqual({
+      data: detail,
+    });
+  });
 });
 
 describe('ContentEngineReviewController media-review contract (§30.22 Phase 3A)', () => {
@@ -37,12 +88,17 @@ describe('ContentEngineReviewController media-review contract (§30.22 Phase 3A)
     const { CandidateMediaReviewService } =
       await import('../application/candidate-media-review.service');
     const moduleRef = await Test.createTestingModule({
-      controllers: [ContentEngineReviewController],
+      controllers: [
+        ContentEngineReviewController,
+        ContentEngineMediaFetchController,
+      ],
       providers: [
         { provide: ContentEngineReviewService, useValue: {} },
         { provide: CandidateMediaReviewService, useValue: {} },
       ],
     })
+      .overrideGuard(MediaFetchGuard)
+      .useValue({ canActivate: () => true })
       .overrideGuard(JwtAuthGuard)
       .useValue({ canActivate: () => true })
       .overrideGuard(RolesGuard)

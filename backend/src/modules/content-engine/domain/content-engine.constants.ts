@@ -148,6 +148,15 @@ export const ENGINE_MEDIA_VISION_CHECK_ENABLED =
   'ENGINE_MEDIA_VISION_CHECK_ENABLED';
 export const ENGINE_MEDIA_VISION_MODEL = 'ENGINE_MEDIA_VISION_MODEL';
 
+/**
+ * Listening to a slot's YouTube results by link, to choose the recording and
+ * its start and end. The key is the switch: absent, the reviewer chooses by
+ * hand. Kept apart from `GEMINI_API_KEY`, which also moves the game's voice
+ * judge to another provider. Needs `gemini/<model>` in `ENGINE_MODEL_PRICING`.
+ */
+export const ENGINE_YOUTUBE_LISTEN_API_KEY = 'ENGINE_YOUTUBE_LISTEN_API_KEY';
+export const ENGINE_YOUTUBE_LISTEN_MODEL = 'ENGINE_YOUTUBE_LISTEN_MODEL';
+
 /** Identifies this deployment to image providers that require it. Optional. */
 export const ENGINE_MEDIA_DISCOVERY_USER_AGENT =
   'ENGINE_MEDIA_DISCOVERY_USER_AGENT';
