@@ -106,7 +106,7 @@ export function ChallengeLobby({
       // page's (`ChallengeLobbyBackdrop`, drawn by the Match shell).
       className="relative isolate flex w-full flex-1 flex-col font-play text-white [--look-on-soft:var(--look-lavender-soft)] [--look-on:white]"
     >
-      <div className="relative mx-auto grid w-full max-w-[1312px] flex-1 grid-cols-[236px_minmax(0,1fr)_236px] gap-6 px-6 pb-5 pt-3">
+      <div className="relative mx-auto grid w-full max-w-[1312px] min-[900px]:min-w-[1100px] flex-1 grid-cols-[236px_minmax(0,1fr)_236px] gap-6 px-6 pb-5 pt-3">
         {[0, 1].map((side) => {
           const team = preflight.teams[side];
           return (
@@ -413,7 +413,9 @@ const PLAYER_SIZE = (count: number) =>
       ? "h-[150px]"
       : count <= 4
         ? "h-[140px]"
-        : "h-[96px]";
+        : count <= 6
+          ? "h-[96px]"
+          : "h-[78px]";
 
 /**
  * One team at its side of the lobby: its name, its players whole and named (a
@@ -466,7 +468,10 @@ function LobbyTeam({
           >
             {players.map((player) => {
               const avatarKey = avatarOf(player.id);
-              const size = PLAYER_SIZE(players.length);
+              const size = PLAYER_SIZE(
+                // The «؟» of a short team needs a row of its own.
+                players.length > 4 && !team.ready ? 7 : players.length,
+              );
               return (
                 <span
                   key={player.id}

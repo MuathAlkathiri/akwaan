@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import look from "@/components/look/look.module.css";
 import { ChallengeLobby } from "@/features/live-game-session/match/components/challenge-lobby";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { RyoTvConfrontation } from "@/features/live-game-session/components/ryo-round-tv";
@@ -115,21 +116,41 @@ describe("a reload in the middle lands on the current step", () => {
     expect(within(recap).getByRole("heading", { level: 1 })).toHaveTextContent(
       /كفو يا/,
     );
+    // The way on beats in gold.
+    const next = within(recap).getByTestId(/^challenge-result-continue/);
+    expect(next.style.getPropertyValue("--lit-ring")).not.toBe("");
   });
 
   it.each([
     ["choose", "ryo-phone-choose", /مين سجّل/],
     ["locked", "ryo-phone-act", /مثّل على/],
     ["read", "ryo-phone-read", /بيطلع صح؟/],
-    ["confront", "ryo-phone-confront", /./],
+    ["confront", "ryo-phone-confront", /لا، ما بيطلع صح/],
     ["act-teammate", "ryo-phone-act", /عيونكم على الشاشة/],
     ["reveal-wait", "ryo-phone-reveal-wait", /لحظة الكشف/],
-    ["after-right", "ryo-phone-after", /./],
+    ["after-right", "ryo-phone-after", /جوابكم صح/],
   ])("the phone, %s", (variant, testId, heading) => {
     phone(variant);
     expect(
       within(screen.getByTestId(testId)).getByRole("heading", { level: 1 }),
     ).toHaveTextContent(heading);
+  });
+});
+
+describe("the room's phone", () => {
+  it("makes everyone smaller once a team is crowded", () => {
+    open("screen=waiting&surface=phone&as=p-a2&room=full");
+    expect(screen.getByTestId("join-wait")).toHaveAttribute(
+      "data-crowded",
+      "true",
+    );
+  });
+
+  it("keeps its own ink when the connection drops during the dark count", () => {
+    open("screen=waiting&surface=phone&as=p-a2&offline=1");
+    expect(screen.getByTestId("match-disconnect-strip").className).toContain(
+      look.light,
+    );
   });
 });
 

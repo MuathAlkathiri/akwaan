@@ -18,7 +18,12 @@ export function splitKeyWord(text: string): [rest: string, mark: string] {
     .slice(from)
     .map((segment) => segment.text)
     .join("");
-  const mark = segments[from]?.ltr ? tail : (tail.match(/\S+$/)?.[0] ?? tail);
+  let mark = segments[from]?.ltr ? tail : (tail.match(/\S+$/)?.[0] ?? tail);
+  // A letter stuck to a number («2010م») is one word with it.
+  const before = segments[from - 1];
+  if (mark === tail && before?.ltr && !/\s$/.test(before.text)) {
+    mark = before.text + mark;
+  }
   return [title.slice(0, title.length - mark.length), mark];
 }
 

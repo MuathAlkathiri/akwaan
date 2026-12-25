@@ -14,6 +14,8 @@ describe("the underlined word of a title", () => {
     ["مين فاز بكأس FIFA World Cup 2022؟", "مين فاز بكأس ", "FIFA World Cup 2022؟"],
     ["كم هدف في 2010؟", "كم هدف في ", "2010؟"],
     ["God of War", "", "God of War"],
+    // A letter stuck to a number is not a word of its own.
+    ["مين فاز سنة 2010م؟", "مين فاز سنة ", "2010م؟"],
   ])("«%s»", (text, rest, mark) => {
     expect(splitKeyWord(text)).toEqual([rest, mark]);
   });

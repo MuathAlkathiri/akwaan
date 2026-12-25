@@ -8,6 +8,7 @@ import { cn, getApiErrorMessage } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { InviteCodeContext } from "../../components/invite-friends";
 import { playersInRoom } from "../../participants";
+import look from "@/components/look/look.module.css";
 import { LookCharacter, type LookPose } from "@/components/look/look-character";
 import { PhoneFrameBody, PhoneFrameHeader } from "./stage/phone-frame";
 import sideways from "./phone-sideways.module.css";
@@ -103,10 +104,14 @@ export function JoinWait({ participantId }: { participantId?: string }) {
     }
   };
 
+  // Four and five teammates stand on one line, so nobody ends up under the
+  // button on a short phone.
+  const crowded = mates.length > 3;
   return (
     <PhoneFrameBody tone="lavender" className="[container-type:size]">
       <section
         data-testid="join-wait"
+        data-crowded={crowded ? "true" : "false"}
         className={cn(
           "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.592cqh,28px)] pt-[min(2.053cqh,16px)] text-center",
           sideways.room,
@@ -117,7 +122,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
             avatarKey={me.avatarKey}
             slot={slot}
             pose="cheer"
-            className="h-[min(29cqh,226px)]"
+            className={crowded ? "h-[min(19cqh,150px)]" : "h-[min(29cqh,226px)]"}
           />
           <h1 className="m-0 mt-[min(2.053cqh,16px)] text-[40px] font-normal leading-[56px] [font-family:var(--look-title-font)] [overflow-wrap:anywhere]">
             حيّاك يا <bdi>{me.displayName}</bdi>!
@@ -132,13 +137,17 @@ export function JoinWait({ participantId }: { participantId?: string }) {
               </strong>
               <ul
                 aria-label="فريقك"
-                className="m-0 flex list-none flex-wrap justify-center gap-4 p-0"
+                className={cn(
+                  "m-0 flex list-none justify-center p-0",
+                  crowded ? "gap-1.5" : "flex-wrap gap-4",
+                )}
               >
                 {mates.map((mate) => (
                   <li
                     key={mate.id}
                     className={cn(
-                      "flex w-[72px] flex-col items-center gap-1 text-[18px] font-bold leading-[26px]",
+                      "flex flex-col items-center gap-1 font-bold leading-[26px]",
+                      crowded ? "w-[60px] min-w-0 text-[15px]" : "w-[72px] text-[18px]",
                       stageStyles.inn,
                     )}
                   >
@@ -146,7 +155,9 @@ export function JoinWait({ participantId }: { participantId?: string }) {
                       avatarKey={mate.avatarKey}
                       slot={slot}
                       pose="stand"
-                      className="h-[min(10.5cqh,82px)]"
+                      className={
+                        crowded ? "h-[min(8cqh,62px)]" : "h-[min(10.5cqh,82px)]"
+                      }
                     />
                     <span className="w-full truncate">{mate.displayName}</span>
                   </li>
@@ -194,7 +205,10 @@ export function PhoneOffline({ header }: { header?: ReactNode }) {
       aria-live="polite"
       data-testid="match-disconnect-strip"
       dir="rtl"
-      className="fixed inset-0 z-50 flex flex-col bg-[var(--look-cream)] pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]"
+      className={cn(
+        look.light,
+        "fixed inset-0 z-50 flex flex-col bg-[var(--look-cream)] pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]",
+      )}
     >
       {header ??
         (seat && (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext } from "react";
+import { useContext, type CSSProperties } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { LookStage } from "@/components/look/look-stage";
 import look from "@/components/look/look.module.css";
@@ -381,6 +381,11 @@ export function RyoResultRecap({
                 continueAction.inert
                   ? "challenge-result-continue-preview"
                   : "challenge-result-continue"
+              }
+              style={
+                {
+                  "--lit-ring": "hsl(var(--brand-gold) / 0.45)",
+                } as CSSProperties
               }
               className={cn(
                 "box-border flex h-[72px] items-center gap-3 whitespace-nowrap rounded-full bg-[var(--look-gold)] px-7 text-[31px] font-normal text-[color:var(--look-ink)] transition-transform max-[1199px]:px-5 max-[1199px]:text-[25px] [font-family:var(--look-title-font)] hover:-translate-y-0.5 disabled:opacity-60",
