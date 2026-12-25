@@ -37,10 +37,12 @@ import { TeamDot } from "../match/components/stage/play-field";
 import { PlayerLine } from "../match/components/stage/player-badge";
 import { usePlaySound } from "../match/components/stage/play-sound";
 import { useStageRayColor } from "../match/components/stage/stage-context";
+import { TeamMascot } from "../match/components/stage/team-mascot";
+import type { LookPose } from "@/components/look/look-character";
+import { FirstNoteClue } from "./first-note-clue";
 import { FirstNotePlayer } from "./first-note-player";
 import {
   FirstNoteBidCenter,
-  FirstNoteClueChip,
   FirstNotePlayCenter,
   FirstNoteRevealCenter,
   FirstNoteStamp,
@@ -319,10 +321,28 @@ export function FirstNoteGameplayPanel({
     ? FIRST_NOTE_COPY.toResult
     : FIRST_NOTE_COPY.nextSong(view.songIndex + 2);
   const songLine = FIRST_NOTE_COPY.songOf(view.songIndex + 1, view.songCount);
+  // A song that begins in front of this screen shows its clue first. Only a
+  // picture: the auction is already open, and a reload does not see it again.
+  const opened = view.phase === "auction" && !countWindow;
+  const [seenSong, setSeenSong] = useState({ song: view.songIndex, opened });
+  const [freshSong, setFreshSong] = useState<number | undefined>();
+  if (seenSong.song !== view.songIndex || seenSong.opened !== opened) {
+    setSeenSong({ song: view.songIndex, opened });
+    if (opened) setFreshSong(view.songIndex);
+  }
+  const clueMoment =
+    opened &&
+    freshSong === view.songIndex &&
+    view.bids.length === 0 &&
+    Boolean(view.clue.ar);
   const clueChip = view.clue.ar ? (
-    <FirstNoteClueChip
+    <FirstNoteClue
       {...(view.clueLabel?.ar ? { label: view.clueLabel.ar } : {})}
       clue={view.clue.ar}
+      size={phone ? "phone" : "tv"}
+      spinning={clipPlaying}
+      {...(view.phase === "auction" ? { nod: view.bids.length } : {})}
+      fresh={phone && clueMoment}
     />
   ) : null;
   // The answering side, whoever holds the answer now.
@@ -375,6 +395,7 @@ export function FirstNoteGameplayPanel({
       status: FieldTeam["status"],
       phoneState: Parameters<typeof DrawnPhone>[0]["state"],
       raised = false,
+      pose?: LookPose,
     ): FieldTeam => ({
       id: teamId,
       name: teamName(teamId),
@@ -388,6 +409,19 @@ export function FirstNoteGameplayPanel({
         />
       ),
       raised,
+      ...(pose
+        ? {
+            mascot: (
+              <span className="-mb-2 block size-[116px]">
+                <TeamMascot
+                  slot={slotOf(teamId)}
+                  pose={pose}
+                  className="size-full"
+                />
+              </span>
+            ),
+          }
+        : {}),
     });
 
     let title: string = FIRST_NOTE_COPY.bidTitle;
@@ -419,6 +453,7 @@ export function FirstNoteGameplayPanel({
       center = (
         <FirstNoteBidCenter
           clue={clueChip}
+          fresh={clueMoment}
           {...(view.currentBidSeconds && view.currentBidTeamId
             ? {
                 standing: {
@@ -470,9 +505,8 @@ export function FirstNoteGameplayPanel({
       ) as [FieldTeam, FieldTeam];
       center = (
         <FirstNotePlayCenter
-          top={clueChip}
+          clue={clueChip}
           filled={view.finalBidSeconds ?? 0}
-          size="play"
           live={clipPlaying}
           line={FIRST_NOTE_COPY.ifRight(view.finalBidSeconds ?? 0)}
         />
@@ -496,17 +530,17 @@ export function FirstNoteGameplayPanel({
               "typing",
               true,
             )
-          : field(teamId, FIRST_NOTE_COPY.missed, "wrong"),
+          : field(teamId, FIRST_NOTE_COPY.missed, "wrong", false, "sad"),
       ) as [FieldTeam, FieldTeam];
       center = (
         <FirstNotePlayCenter
-          top={
+          clue={clueChip}
+          call={
             <FirstNoteStamp>
               {FIRST_NOTE_COPY.stealStamp(teamName(stealer))}
             </FirstNoteStamp>
           }
           filled={seconds}
-          size="steal"
           live={clipPlaying}
           line={FIRST_NOTE_COPY.stealLine(seconds)}
         />
@@ -530,19 +564,27 @@ export function FirstNoteGameplayPanel({
             ? FIRST_NOTE_COPY.stoleFrom(teamName(other(teamId)))
             : FIRST_NOTE_COPY.knewIn(reveal.finalBidSeconds);
         const said = answers[teamId];
-        return said ? FIRST_NOTE_COPY.said(said) : FIRST_NOTE_COPY.withdrew;
+        return said ? (
+          <span className="line-clamp-2 [overflow-wrap:anywhere]">
+            {FIRST_NOTE_COPY.said(said)}
+          </span>
+        ) : (
+          FIRST_NOTE_COPY.withdrew
+        );
       };
       stage = [first, second].map((teamId) =>
         field(
           teamId,
           statusOf(teamId),
           teamId === winner ? "right" : answers[teamId] ? "wrong" : "watching",
+          false,
+          teamId === winner ? "cheer" : "sad",
         ),
       ) as [FieldTeam, FieldTeam];
       center = (
         <FirstNoteRevealCenter
           title={reveal.title}
-          {...(view.clue.ar ? { clue: view.clue.ar } : {})}
+          clue={clueChip}
           {...(winner
             ? {
                 winner: {
@@ -604,6 +646,7 @@ export function FirstNoteGameplayPanel({
           center={center}
           rayColor={rayColor}
           phase={view.phase}
+          clueMoment={clueMoment}
         />
       </>
     );
@@ -640,6 +683,7 @@ export function FirstNoteGameplayPanel({
       const chosen = Math.min(max, Math.max(min, bid ?? max));
       return (
         <FirstNotePhoneBid
+          clue={clueChip}
           strip={
             opening
               ? {
@@ -684,8 +728,10 @@ export function FirstNoteGameplayPanel({
       : undefined;
     return (
       <FirstNotePhoneWait
+        clue={clueChip}
         slot={slotOf(view.biddingTeamId)}
         testId="first-note-auction-waiting"
+        {...(view.currentBidSeconds ? { seconds: view.currentBidSeconds } : {})}
         title={FIRST_NOTE_COPY.deciding(teamName(view.biddingTeamId))}
         {...(mine ? { line: FIRST_NOTE_COPY.youSaid(mine.seconds) } : {})}
       />
@@ -697,6 +743,7 @@ export function FirstNoteGameplayPanel({
       const seconds = clipSeconds ?? FIRST_NOTE_MAX_PLAYBACK_SECONDS;
       return (
         <FirstNotePhoneAnswer
+          clue={clueChip}
           seconds={seconds}
           prize={FIRST_NOTE_COPY.ifRightYou(seconds)}
           onPlay={playClip}
@@ -719,8 +766,10 @@ export function FirstNoteGameplayPanel({
       // The other team waits for a slip; its steal would be its own last bid.
       return (
         <FirstNotePhoneWait
+          clue={clueChip}
           slot={slotOf(owner)}
           testId="first-note-answer-waiting"
+          {...(clipSeconds ? { seconds: clipSeconds } : {})}
           title={FIRST_NOTE_COPY.listening(teamName(owner))}
           line={FIRST_NOTE_COPY.stealChance(
             firstNoteStealSecondsFor(view.bids, ownTeam),
@@ -730,8 +779,10 @@ export function FirstNoteGameplayPanel({
     }
     return (
       <FirstNotePhoneWait
+        clue={clueChip}
         slot={slotOf(owner)}
         testId="first-note-answer-waiting"
+        {...(clipSeconds ? { seconds: clipSeconds } : {})}
         title={FIRST_NOTE_COPY.stealing(teamName(owner))}
         line={FIRST_NOTE_COPY.stealNoPoints}
       />

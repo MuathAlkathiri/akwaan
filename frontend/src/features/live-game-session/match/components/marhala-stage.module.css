@@ -1,15 +1,59 @@
-/* «المرحلة» on the play screens (batch 5). */
+/* «المرحلة» on the play screens. */
 
-/* A station the active team could reach: a gold ring breathing. */
-.ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ring 1.4s ease-in-out infinite;
+/* The building's own colours: they are drawn things, not verdicts. */
+.board {
+  --floor: #1d1546;
+  --slide: #ee5a78;
+  --slide-edge: #8e1b33;
+  --slide-light: #ffb3c3;
+  --ladder: #2fa56b;
+  --ladder-light: #a8ebc6;
 }
-@keyframes ring {
+.number {
+  font-family: var(--look-number-font);
+  font-weight: 800;
+}
+.name {
+  font-family: var(--look-title-font);
+  font-weight: 400;
+}
+
+/* The arrow over a station the active team could reach. */
+.point {
+  animation: point 0.5s ease-in-out infinite alternate;
+}
+@keyframes point {
+  to {
+    transform: translateY(-12px);
+  }
+}
+
+/* A lift's arrows light one after the other, upwards. */
+.lift {
+  opacity: 0.25;
+  animation: lift 1.5s ease-in-out infinite;
+}
+@keyframes lift {
   50% {
-    opacity: 0.8;
-    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+/* The die lands in the middle of the board. */
+.dieLand {
+  animation: dieLand 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+@keyframes dieLand {
+  0% {
+    transform: translateY(-190px) rotate(-260deg) scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(14px) rotate(12deg) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
   }
 }
 
@@ -93,12 +137,32 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ring,
+  .point,
+  .lift,
+  .dieLand,
   .hopp,
   .hopOnce,
   .shake,
   .sway,
   .stamp {
     animation: none;
+  }
+}
+
+/* A phone held sideways: the clock and its line stand in a narrow column
+   beside the question and its choices. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .timerRow {
+    width: 150px;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 0 12px;
+    text-align: center;
+  }
+  .timerRow > :last-child {
+    flex: none;
+    width: 100%;
   }
 }

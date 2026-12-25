@@ -1,0 +1,145 @@
+/* «من أول نغمة» in the new look: the clue's plate and its record, and the
+   seconds of the clip as rounded bars. */
+
+/* The record turns while the clip plays, and while a new clue is shown. */
+.spin {
+  animation: spin 2.4s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Every new bid nudges the clue, so the room looks at it again. */
+.nod {
+  animation: nod 0.5s ease-in-out;
+}
+@keyframes nod {
+  30% {
+    transform: translateY(-7px) rotate(-1.5deg);
+  }
+  65% {
+    transform: translateY(2px) rotate(1deg);
+  }
+}
+
+/* A new song's clue on the room's screen: large in the middle under
+   «انتبهوا للتلميح!», then up to the place it keeps for the whole song. Only a
+   picture over the open auction: nothing waits for it. */
+.fresh {
+  --hold: 3s;
+}
+.fresh .plate {
+  position: relative;
+  z-index: 2;
+  animation: clueLand var(--hold) cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes clueLand {
+  0% {
+    transform: translateY(190px) scale(0.5);
+    opacity: 0;
+  }
+  12% {
+    transform: translateY(190px) scale(1.4);
+    opacity: 1;
+  }
+  17%,
+  78% {
+    transform: translateY(190px) scale(1.32);
+  }
+  100% {
+    transform: none;
+  }
+}
+.fresh .bigRecord {
+  animation: recordIn var(--hold) ease-out both;
+}
+@keyframes recordIn {
+  0% {
+    transform: translateX(-50%) scale(0.4);
+    opacity: 0;
+  }
+  12%,
+  78% {
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: translateX(-50%) scale(0.5);
+    opacity: 0;
+  }
+}
+.fresh .shout {
+  animation: shout var(--hold) ease-out both;
+}
+@keyframes shout {
+  0%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  78% {
+    opacity: 1;
+  }
+}
+.fresh .after,
+.freshStage h1 {
+  animation: afterClue 0.4s ease-out 2.7s both;
+}
+@keyframes afterClue {
+  from {
+    opacity: 0;
+  }
+}
+
+/* On a phone the plate only drops in: the bid under it is ready at once. */
+.phoneFresh {
+  animation: phoneFresh 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes phoneFresh {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The song's name, and the steal's call. */
+.pop {
+  animation: pop 0.5s 0.2s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.bar {
+  transition: background-color 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .nod,
+  .pop,
+  .phoneFresh,
+  .fresh .plate,
+  .fresh .after,
+  .freshStage h1 {
+    animation: none;
+  }
+  .fresh .bigRecord,
+  .fresh .shout {
+    display: none;
+  }
+}

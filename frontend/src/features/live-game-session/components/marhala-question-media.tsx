@@ -29,7 +29,7 @@ export function MarhalaQuestionImage({
   return (
     <div
       data-testid="marhala-question-image"
-      className="relative mx-auto flex aspect-video w-full max-w-xl items-center justify-center overflow-hidden rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-wash"
+      className="relative mx-auto flex aspect-video w-full max-w-xl items-center justify-center overflow-hidden rounded-[22px] bg-[var(--look-cream)] text-[color:var(--look-ink)]"
     >
       {state === "loading" && (
         <div
@@ -70,7 +70,7 @@ export function MarhalaQuestionImage({
           data-testid="marhala-image-unavailable"
           className="flex flex-col items-center gap-3 p-4 text-center"
         >
-          <p className="text-body font-bold text-[hsl(var(--brand-navy))]">
+          <p className="text-body font-bold">
             ما قدرنا نحمّل الصورة
           </p>
           {resolvedUrl && (
@@ -81,7 +81,7 @@ export function MarhalaQuestionImage({
                 setAttempt((current) => current + 1);
                 setState("loading");
               }}
-              className="inline-flex min-h-11 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-body font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
+              className="inline-flex min-h-11 items-center rounded-full bg-[var(--look-gold)] px-5 text-body font-bold text-[color:var(--look-ink)]"
             >
               حاول مرة ثانية
             </button>
@@ -282,7 +282,7 @@ export function MarhalaQuestionAudio({
   return (
     <div
       data-testid="marhala-question-audio"
-      className="relative mx-auto flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-[var(--radius)] border border-primary/25 bg-primary/5 p-4 text-center"
+      className="relative mx-auto flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-[22px] bg-[var(--look-cream)] p-4 text-center text-[color:var(--look-ink)]"
     >
       <audio
         ref={audioRef}
@@ -299,8 +299,8 @@ export function MarhalaQuestionAudio({
       />
 
       <div className="flex items-center gap-2">
-        <Volume2 className="size-5 text-primary" aria-hidden />
-        <span className="text-small font-black text-foreground">
+        <Volume2 className="size-5 text-[color:var(--look-purple)]" aria-hidden />
+        <span className="text-small font-black">
           مقطع صوتي للسؤال
         </span>
       </div>
@@ -309,7 +309,7 @@ export function MarhalaQuestionAudio({
         <p
           data-testid="marhala-audio-error"
           role="status"
-          className="text-small font-bold text-foreground"
+          className="text-small font-bold"
         >
           تعذّر تشغيل المقطع الصوتي
         </p>
@@ -341,7 +341,7 @@ export function MarhalaQuestionAudio({
             variant="ghost"
             size="sm"
             onClick={restartAudio}
-            className="flex items-center gap-1.5 font-bold text-muted-foreground hover:text-foreground"
+            className="flex items-center gap-1.5 font-bold text-[color:var(--look-ink)]"
             data-testid="marhala-audio-restart-button"
             aria-label="إعادة تشغيل المقطع"
           >

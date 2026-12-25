@@ -68,6 +68,9 @@ describe("the page a Match screen stands on", () => {
     `screen=result&${RYO}`,
     `screen=result&${RYO}&variant=tie`,
     "screen=result&mechanic=bomb",
+    "screen=challenge&mechanic=first-note",
+    "screen=challenge&mechanic=marhala",
+    "screen=challenge&mechanic=laqatha",
   ])("is charcoal around a converted screen: %s", (query) => {
     open(query);
     expect(darkPage()).toBe(true);
@@ -82,7 +85,6 @@ describe("the page a Match screen stands on", () => {
   it.each([
     "screen=board",
     "screen=challenge&mechanic=bomb",
-    "screen=challenge&mechanic=marhala",
     "screen=waiting",
   ])("stays light around the others: %s", (query) => {
     open(query);
