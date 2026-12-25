@@ -204,7 +204,8 @@ export function ChallengeLobby({
               <strong
                 dir="ltr"
                 data-testid="challenge-lobby-join-code"
-                className="akwaan-numeral min-h-[40px] text-[32px] leading-[40px] tracking-[5px] text-[color:var(--look-gold)] [font-family:var(--look-number-font)]"
+                // One face for letters and digits, as in the room.
+                className="font-question min-h-[40px] text-[30px] leading-[40px] tracking-[5px] text-[color:var(--look-gold)]"
               >
                 {preflight.join?.joinCode}
               </strong>
