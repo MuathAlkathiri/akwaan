@@ -66,6 +66,11 @@ export interface FirstNotePinnedSong {
    * hear here (the answer is the title), but never in a who-sang-it family.
    */
   singleSinger: boolean;
+  /**
+   * Approved in the song library, not pinned in code. Its hint is always the
+   * singer or its sourced era: no clue or answer of it is the model's.
+   */
+  fromLibrary?: boolean;
 }
 
 export interface FirstNoteSongScope {

@@ -102,6 +102,7 @@ import { CandidateMediaReviewService } from './application/candidate-media-revie
 import { MediaDiscoveryService } from './application/media-discovery.service';
 import { MediaLibraryService } from './application/media-library.service';
 import { SongLibraryService } from './application/song-library.service';
+import { SongLibraryFeed } from './application/song-library-feed.service';
 import { ContentEngineSongLibraryController } from './presentation/content-engine-song-library.controller';
 import {
   EngineSongLibraryDocument,
@@ -588,11 +589,16 @@ import {
       // من أول نغمة songs come from the store's catalogue of each Scope's
       // chosen artists. Off with the song-preview source.
       provide: FirstNoteSongCatalogService,
-      inject: [ItunesSongPreviewDiscoveryProvider],
+      inject: [ItunesSongPreviewDiscoveryProvider, SongLibraryFeed],
       useFactory: (
         store: ItunesSongPreviewDiscoveryProvider | null,
+        library: SongLibraryFeed,
       ): FirstNoteSongCatalogService | null =>
-        store ? new FirstNoteSongCatalogService(store) : null,
+        store
+          ? new FirstNoteSongCatalogService(store, {
+              pinnedSongs: () => library.firstNotePins(),
+            })
+          : null,
     },
     {
       provide: SongLengthQuestionService,
@@ -612,6 +618,7 @@ import {
     MediaFetchServiceService,
     MediaLibraryService,
     SongLibraryService,
+    SongLibraryFeed,
     CandidateMediaEnrichmentService,
     GEMINI_IMAGE_TEXT_CLEANER_PROVIDER,
     ENGINE_CREDIT_CHECK_PROVIDER,

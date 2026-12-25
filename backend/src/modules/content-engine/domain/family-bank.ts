@@ -88,6 +88,8 @@ export interface FamilyBankReading {
 }
 
 export interface FamilyBankEntry {
+  /** Never drawn again once the library holds it, in a manual batch too. */
+  once?: boolean;
   /** Stable kebab-case key, unique in the family. */
   key: string;
   /** The template (variant key) this entry is drawn for; absent: any. */
@@ -718,6 +720,7 @@ export function planFamilyBank(input: {
     const free = family.bank.filter((entry) => !taken.has(entry.key));
     const fresh = (entry: FamilyBankEntry) =>
       !input.used?.has(familyBankEntityId(family.familyKey, entry.key));
+    const again = (entry: FamilyBankEntry) => !entry.once || fresh(entry);
     const own = free.filter(serves);
     const other = free.filter(
       (entry) =>
@@ -734,7 +737,7 @@ export function planFamilyBank(input: {
       [
         own.filter(fresh),
         other.filter(fresh),
-        ...(input.freshOnly ? [] : [own, other]),
+        ...(input.freshOnly ? [] : [own.filter(again), other.filter(again)]),
       ].find((group) => group.length > 0) ?? [];
     // Two entries about one animal (two rhino facts) are not drawn into one
     // batch while an entry about another is left.

@@ -9,7 +9,10 @@ import {
 } from './composed-country-flags';
 import { firstNoteArtistsOf } from './first-note-artists';
 import { unusedPins } from './first-note-asked-songs';
-import { firstNoteSongsOf } from './first-note-songs';
+import {
+  firstNoteSongsOf,
+  type FirstNoteSongRegistry,
+} from './first-note-songs';
 import { familyBankEntityId, isBankTemplateOpen } from './family-bank';
 import {
   sourcedNumberEntityId,
@@ -40,6 +43,8 @@ export function familyRoomLeft(input: {
   mechanicKey: string;
   scopeKey: string;
   used: ReadonlySet<string>;
+  /** The «من أول نغمة» songs; absent, the pins in code. */
+  songPins?: FirstNoteSongRegistry;
   sourcedRecords?: (datasetPath: string) => readonly SourcedNumberRecord[];
 }): FamilyRoomLeft | null {
   const { family, mechanicKey, used } = input;
@@ -47,7 +52,7 @@ export function familyRoomLeft(input: {
     return { total: countryFlagsLeft(input.scopeKey, used) };
   }
   if (mechanicKey === FIRST_NOTE_SLUG) {
-    const pinned = firstNoteSongsOf(input.scopeKey);
+    const pinned = firstNoteSongsOf(input.scopeKey, input.songPins);
     // The store tops the pins up from the Scope's listed singers.
     const topsUp =
       pinned?.maxOriginalYear === undefined &&
