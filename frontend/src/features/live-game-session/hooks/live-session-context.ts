@@ -72,15 +72,15 @@ export interface LiveSessionContextValue {
   ) => void;
   /**
    * القنبلة only: ask the server whether a reading still being spoken holds
-   * the answer. Fire-and-forget — a miss changes nothing anywhere, and a hit
-   * arrives as the snapshot of the answer it became.
+   * the answer. A miss changes nothing anywhere, and a hit arrives as the
+   * snapshot of the answer it became; the verdict matters only to a spoken skip.
    */
   bombProbe?: (input: {
     roundId: string;
     itemIndex: number;
     heard: string;
     clientJson?: string;
-  }) => void;
+  }) => Promise<boolean> | void;
   /**
    * «اقرأ خصمك» only: keep a pick on the server without any other device being
    * told that anything happened.

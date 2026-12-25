@@ -20,7 +20,7 @@ import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model
 const voiceMock = vi.hoisted(() => ({
   onAnswer: undefined as
     ((value: string, alternatives: string[]) => void) | undefined,
-  onSkip: undefined as (() => void) | undefined,
+  onSkip: undefined as ((heard: string) => void) | undefined,
   onReading: undefined as ((reading: string) => void) | undefined,
   state: "idle" as string,
 }));
@@ -37,7 +37,7 @@ vi.mock("@/features/live-game-session/hooks/use-bomb-voice-input", () => ({
   },
   useBombVoiceInput: (input: {
     onAnswer: (value: string, alternatives: string[]) => void;
-    onSkip: () => void;
+    onSkip: (heard: string) => void;
     onReading?: (reading: string) => void;
   }) => {
     voiceMock.onAnswer = input.onAnswer;
@@ -320,13 +320,13 @@ describe("the acting phone", () => {
     );
   });
 
-  it("holds a spoken skip until the try before it is judged, then sends it", () => {
+  it("holds a spoken skip until the try before it is judged, then sends it", async () => {
     vi.useFakeTimers();
     try {
       const cmd = vi.fn();
       const { rerender } = render(phoneTree(runtimeOf({ revision: 4 }), cmd));
       act(() => voiceMock.onAnswer?.("أوساكا", []));
-      act(() => voiceMock.onSkip?.());
+      await act(async () => voiceMock.onSkip?.("تخطي"));
       expect(cmd).toHaveBeenCalledTimes(1);
 
       const delivery = cmd.mock.calls[0]?.[2] as {
@@ -362,13 +362,13 @@ describe("the acting phone", () => {
     }
   });
 
-  it("drops a waiting spoken skip when the try before it was right", () => {
+  it("drops a waiting spoken skip when the try before it was right", async () => {
     vi.useFakeTimers();
     try {
       const cmd = vi.fn();
       const { rerender } = render(phoneTree(runtimeOf(), cmd));
       act(() => voiceMock.onAnswer?.("طوكيو", []));
-      act(() => voiceMock.onSkip?.());
+      await act(async () => voiceMock.onSkip?.("تخطي"));
       rerender(
         phoneTree(
           runtimeOf(
@@ -431,9 +431,9 @@ describe("the acting phone", () => {
     );
   });
 
-  it("routes a voice skip through the canonical skip command", () => {
+  it("routes a voice skip through the canonical skip command", async () => {
     const { cmd } = renderPhone();
-    voiceMock.onSkip?.();
+    await act(async () => voiceMock.onSkip?.("تخطي"));
     expect(cmd).toHaveBeenCalledWith(
       "gameplay-command",
       {
@@ -1144,6 +1144,85 @@ describe("a reading still being spoken is offered to the server", () => {
       expect.objectContaining({ commandType: "submit-answer" }),
       expect.anything(),
     );
+  });
+});
+
+describe("a spoken skip is judged before it skips", () => {
+  const say = async (heard: string, verdict: boolean | Promise<boolean>) => {
+    const cmd = vi.fn();
+    const bombProbe = vi.fn(() => Promise.resolve(verdict));
+    const view = render(phoneTree(runtimeOf(), cmd, {}, { bombProbe }));
+    await act(async () => void voiceMock.onSkip?.(heard));
+    return { cmd, bombProbe, ...view };
+  };
+
+  it("skips when the server says it is not the answer", async () => {
+    const { cmd, bombProbe } = await say("باص", false);
+    expect(bombProbe).toHaveBeenCalledWith(
+      expect.objectContaining({ heard: "باص", itemIndex: 1 }),
+    );
+    expect(cmd).toHaveBeenCalledWith(
+      "gameplay-command",
+      expect.objectContaining({
+        commandType: "skip",
+        payload: expect.objectContaining({ itemIndex: 1, via: "voice" }),
+      }),
+      expect.anything(),
+    );
+  });
+
+  it("does not skip when the word is the answer", async () => {
+    const { cmd } = await say("باص", true);
+    expect(cmd).not.toHaveBeenCalled();
+  });
+
+  it("does not skip the next question while the verdict is on its way", async () => {
+    let answer: (matched: boolean) => void = () => {};
+    const { cmd, bombProbe, rerender } = await say(
+      "سكب",
+      new Promise<boolean>((resolve) => (answer = resolve)),
+    );
+    rerender(
+      phoneTree(
+        runtimeOf({ currentItem: { index: 2, totalItems: 10 } }),
+        cmd,
+        {},
+        { bombProbe },
+      ),
+    );
+    await act(async () => answer(false));
+    expect(cmd).not.toHaveBeenCalled();
+  });
+
+  it("keeps a skip waiting for a verdict when the room talks over it", async () => {
+    vi.useFakeTimers();
+    const cmd = vi.fn();
+    const bombProbe = vi.fn(() => Promise.resolve(false));
+    const { rerender } = render(phoneTree(runtimeOf(), cmd, {}, { bombProbe }));
+    act(() => voiceMock.onAnswer?.("أوساكا", []));
+    await act(async () => voiceMock.onSkip?.("سكب"));
+    act(() => voiceMock.onAnswer?.("كلام المجلس", []));
+    const delivery = cmd.mock.calls[0]?.[2] as {
+      onOutcome: (outcome: { status: string; runtimeRevision?: number }) => void;
+    };
+    act(() => delivery.onOutcome({ status: "accepted", runtimeRevision: 5 }));
+    rerender(
+      phoneTree(
+        runtimeOf({
+          revision: 5,
+          transitions: [
+            { type: "bomb-answer-incorrect", revision: 5, roundId: "round-1" },
+          ],
+        }),
+        cmd,
+        {},
+        { bombProbe },
+      ),
+    );
+    act(() => void vi.advanceTimersByTime(1));
+    vi.useRealTimers();
+    expect(cmd).toHaveBeenCalledTimes(2);
+    expect(cmd.mock.calls[1]?.[1]).toMatchObject({ commandType: "skip" });
   });
 });
 
