@@ -1,7 +1,9 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
@@ -12,6 +14,9 @@ import {
   type FieldTeam,
 } from "../match/components/stage/play-field";
 import { RingTimer } from "../match/components/stage/ring-timer";
+import { useStageGlow } from "../match/components/stage/stage-context";
+import { TeamMascot } from "../match/components/stage/team-mascot";
+import { UnderlinedTitle } from "../match/components/underlined-title";
 import styles from "./top5.module.css";
 import {
   TOP5_COPY,
@@ -20,6 +25,8 @@ import {
   top5PlacingLine,
   top5RestLine,
 } from "./top5-view-model";
+
+const other = (slot: TeamSlot): TeamSlot => (slot === "1" ? "2" : "1");
 
 /** One side of «أفضل 5» on the room's screen. */
 export interface Top5TvTeam {
@@ -50,10 +57,14 @@ export interface Top5TvPlacing {
 /**
  * «أفضل 5» on the room's screen while the cards are dealt: the topic in the
  * top row with the card count and its clock, each team's cards along the top
- * of its side, the card in the middle, and the two phones — the deciding
- * team's lit with its two buttons, the other's dark with its cards. Right
- * after a give, «دسّوها عليهم!»: the card flies to the other team. Once a team
- * has its five, «امتلأت أماكن …!», then each name left goes to the other.
+ * of its side, the card in the middle in the hands of the team whose moment it
+ * is, and the two phones — the deciding team's lit with its two buttons, the
+ * other's dark with its cards. Right after a give, «دسّوها عليهم!»: the card
+ * flies to the other team, whose character shakes. Once a team has its five,
+ * «امتلأت أماكن …!», then each name left goes to the other.
+ *
+ * What the room was already looking at does not arrive again: a screen opened
+ * in the middle draws the step as it stands (`arrives` for one that was here).
  *
  * Display only. Nothing here decides or sends anything.
  */
@@ -70,6 +81,7 @@ export function Top5TvScreen({
   placing,
   slip,
   rayColor,
+  arrives = false,
 }: {
   scope?: string;
   title: string;
@@ -84,19 +96,54 @@ export function Top5TvScreen({
   placing?: Top5TvPlacing;
   slip?: Top5TvSlip;
   rayColor: string;
+  /** The room watched the count into this card, so the card comes in. */
+  arrives?: boolean;
 }) {
   const shownNumber = slip ? slip.cardNumber : cardNumber;
+  const moment = placing
+    ? placing.notice
+      ? "full"
+      : "placing"
+    : slip
+      ? "slip"
+      : "deciding";
+  const step = `${moment}:${shownNumber}`;
+  const openedOn = useRef(arrives ? undefined : step);
+  if (openedOn.current !== step) openedOn.current = undefined;
+  const live = openedOn.current === undefined;
+  const heldAtOpen = useRef(
+    new Set(teams.flatMap((team) => team.cards.map((card) => card.id))),
+  );
+  // Whose hands the card is in: the decider's, the slipper's, or, with one
+  // team full, the team the rest go to.
+  const holderId = placing
+    ? placing.teamId
+    : slip
+      ? slip.fromTeamId
+      : activeTeamId;
+  const holder = teams.find((team) => team.id === holderId) ?? teams[0];
   const fieldTeams = teams.map((team, index) => {
     const tilt = index === 0 ? 4 : -4;
     // The slipped card is in the air: it lands in the list when it lands.
     const cards = slip
       ? team.cards.filter((owned) => owned.id !== slip.entryId)
       : team.cards;
+    const list = {
+      teamName: team.name,
+      slot: team.slot,
+      cards,
+      heldAtOpen: heldAtOpen.current,
+    };
     const top = places ? (
-      <TeamPlaces teamName={team.name} cards={cards} places={places} />
+      <TeamPlaces {...list} places={places} />
     ) : (
-      <OwnedCards teamName={team.name} cards={cards} />
+      <OwnedCards {...list} />
     );
+    // The character holding the card has left its place beside the name.
+    const mascot =
+      team.id === holder.id
+        ? { mascot: <span aria-hidden className="block h-[46px]" /> }
+        : {};
     if (placing) {
       const takes = team.id === placing.teamId;
       return {
@@ -112,6 +159,7 @@ export function Top5TvScreen({
           />
         ),
         top,
+        ...mascot,
       } satisfies FieldTeam;
     }
     if (slip) {
@@ -128,7 +176,22 @@ export function Top5TvScreen({
             tilt={tilt}
           />
         ),
-        ...(from ? {} : { phoneClassName: "-mb-[78px]" }),
+        ...(from
+          ? mascot
+          : {
+              phoneClassName: "-mb-[78px]",
+              mascot: (
+                <span
+                  className={cn("-mb-2 block size-[116px]", live && styles.hit)}
+                >
+                  <TeamMascot
+                    slot={team.slot}
+                    pose="sad"
+                    className="size-full"
+                  />
+                </span>
+              ),
+            }),
         top,
       } satisfies FieldTeam;
     }
@@ -161,6 +224,7 @@ export function Top5TvScreen({
       // Five places take the height the raised phone would stand in.
       ...(active && !places ? { phoneClassName: "-mb-[78px]" } : {}),
       top,
+      ...mascot,
     } satisfies FieldTeam;
   }) as [FieldTeam, FieldTeam];
 
@@ -179,19 +243,11 @@ export function Top5TvScreen({
     : undefined;
 
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={useStageGlow(rayColor)}
       data-testid="top5-panel"
-      data-moment={
-        placing
-          ? placing.notice
-            ? "full"
-            : "placing"
-          : slip
-            ? "slip"
-            : "deciding"
-      }
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      data-moment={moment}
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       <span data-testid="top5-card-counter" className="sr-only">
         {top5CardLine(shownNumber, cardCount)}
@@ -203,10 +259,22 @@ export function Top5TvScreen({
         question
         titleSize={title.length > 48 ? "sm" : "md"}
         sideWidth={256}
+        subtitle={
+          taking && placing && !placing.notice ? (
+            <span data-testid="top5-placing-line">
+              <BidiText>{top5PlacingLine(taking.name)}</BidiText>
+            </span>
+          ) : placing || slip ? (
+            // The row keeps its height, so the field does not jump.
+            <span aria-hidden>&nbsp;</span>
+          ) : (
+            TOP5_COPY.ask
+          )
+        }
         end={
           slip ? (
             <span className="flex flex-col items-end gap-2.5">
-              <span className="whitespace-nowrap text-[20px] font-bold leading-7">
+              <span className="whitespace-nowrap text-[20px] font-bold leading-7 text-[color:var(--look-on)]">
                 {top5CardLine(shownNumber, cardCount)}
               </span>
               <span aria-hidden className="flex gap-1">
@@ -214,10 +282,10 @@ export function Top5TvScreen({
                   <i
                     key={index}
                     className={cn(
-                      "box-border block h-[9px] w-[15px] rounded-[4px] border-2 border-[hsl(var(--brand-navy))]",
+                      "block h-2 w-[17px] rounded-full",
                       index < shownNumber
-                        ? "bg-[hsl(var(--brand-gold))]"
-                        : "bg-white",
+                        ? "bg-[var(--look-gold)]"
+                        : "bg-[color-mix(in_srgb,var(--look-on)_18%,transparent)]",
                     )}
                   />
                 ))}
@@ -227,7 +295,7 @@ export function Top5TvScreen({
             // As tall without the ring, so the field does not jump when the
             // rest start placing themselves and the clock goes.
             <span className="flex min-h-[76px] items-center gap-3.5">
-              <span className="whitespace-nowrap text-[20px] font-bold leading-7">
+              <span className="whitespace-nowrap text-[20px] font-bold leading-7 text-[color:var(--look-on)]">
                 {top5CardLine(shownNumber, cardCount)}
               </span>
               {clock && (
@@ -245,58 +313,81 @@ export function Top5TvScreen({
         teams={fieldTeams}
         rayColor={rayColor}
         center={
-          placing?.notice && full && taking ? (
-            <div
-              data-testid="top5-full"
-              className="flex size-full flex-col items-center justify-center gap-7 px-5 text-center"
-            >
-              <strong
-                className={cn(
-                  "inline-block max-w-full rounded-2xl border-[3.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-[26px] pb-2 pt-0.5 font-play text-[36px] font-bold leading-[54px] shadow-[4px_5px_0_hsl(var(--brand-navy))] [overflow-wrap:anywhere] [text-wrap:balance]",
-                  styles.fullStamp,
-                )}
+          <div className="flex size-full min-h-0 flex-col items-center justify-end px-3">
+            {placing?.notice && full && taking ? (
+              <div
+                data-testid="top5-full"
+                className="mb-6 flex flex-col items-center gap-5 text-center"
               >
-                <BidiText>{top5FullLine(full.name)}</BidiText>
-              </strong>
-              <span className="text-[25px] font-bold leading-[38px] [text-wrap:balance]">
-                <BidiText>{top5RestLine(taking.name)}</BidiText>
-              </span>
-            </div>
-          ) : slip ? (
-            <SlipCenter
-              label={slip.label}
-              rightToLeft={teams[fromIndex]!.slot === "1"}
-            />
-          ) : (
-            card && (
-              <div className="flex size-full flex-col items-center justify-center gap-11 px-5">
-                {card.picture}
-                <Top5BigCard
-                  key={card.label}
-                  label={card.label}
-                  size="tv"
-                  testId="top5-current-card"
-                  className={styles.cardIn}
-                />
-                {taking ? (
-                  <span
-                    data-testid="top5-placing-line"
-                    className="text-center text-[25px] font-bold leading-[38px] [text-wrap:balance]"
-                  >
-                    <BidiText>{top5PlacingLine(taking.name)}</BidiText>
-                  </span>
-                ) : (
-                  <span className="text-center text-[25px] font-bold leading-[38px]">
-                    {TOP5_COPY.ask}
-                  </span>
-                )}
+                <strong
+                  className={cn(
+                    look.call,
+                    "block max-w-full text-[56px] leading-[80px] [overflow-wrap:anywhere] [text-wrap:balance]",
+                    live && styles.fullStamp,
+                  )}
+                >
+                  <UnderlinedTitle text={top5FullLine(full.name)} />
+                </strong>
+                <span className="text-[25px] font-bold leading-[38px] text-[color:var(--look-on)] [text-wrap:balance]">
+                  <BidiText>{top5RestLine(taking.name)}</BidiText>
+                </span>
               </div>
-            )
-          )
+            ) : slip ? (
+              <SlipCenter
+                label={slip.label}
+                rightToLeft={teams[fromIndex]!.slot === "1"}
+                live={live}
+              />
+            ) : (
+              card && (
+                <>
+                  {card.picture && (
+                    <div className="mb-4 flex-none">{card.picture}</div>
+                  )}
+                  <Top5BigCard
+                    key={card.label}
+                    label={card.label}
+                    size="tv"
+                    testId="top5-current-card"
+                    fresh={live}
+                    className={cn("z-[1] -mb-5", live && styles.cardIn)}
+                  />
+                </>
+              )
+            )}
+            <Top5Holder slot={holder.slot} />
+          </div>
         }
       />
-    </section>
+    </LookStage>
   );
+}
+
+/** The character whose card it is, holding it up from the field's foot. */
+export function Top5Holder({
+  slot,
+  pose = "cheer",
+}: {
+  slot: TeamSlot;
+  pose?: "cheer" | "sad";
+}) {
+  return (
+    <span
+      data-testid="top5-holder"
+      data-slot={slot}
+      className="-mb-3 block h-[212px] min-h-[96px] w-[212px] shrink"
+    >
+      <TeamMascot slot={slot} pose={pose} className="size-full" />
+    </span>
+  );
+}
+
+interface TeamList {
+  teamName: string;
+  slot: TeamSlot;
+  cards: Top5TvTeam["cards"];
+  /** What the teams held when this screen opened: it does not come in. */
+  heldAtOpen: ReadonlySet<string>;
 }
 
 /**
@@ -305,13 +396,11 @@ export function Top5TvScreen({
  */
 function TeamPlaces({
   teamName,
+  slot,
   cards,
+  heldAtOpen,
   places,
-}: {
-  teamName: string;
-  cards: Top5TvTeam["cards"];
-  places: number;
-}) {
+}: TeamList & { places: number }) {
   return (
     <ul
       aria-label={`بطاقات ${teamName}`}
@@ -320,25 +409,23 @@ function TeamPlaces({
     >
       {Array.from({ length: places }, (_unused, index) => {
         const owned = cards[index];
+        const fresh = owned !== undefined && !heldAtOpen.has(owned.id);
         return (
           <li
             key={owned?.id ?? `place-${index}`}
             data-testid="top5-place"
             data-filled={owned ? "true" : "false"}
+            {...(fresh ? { "data-fresh": "true" } : {})}
             className={cn(
-              "box-border flex h-11 min-w-0 items-center gap-2 rounded-[13px] px-3.5",
-              owned
-                ? "border-[2.5px] border-[hsl(var(--brand-navy))] bg-white"
-                : "border-[2.5px] border-dashed border-[hsl(var(--brand-navy)/0.4)] bg-white/50",
-              owned && styles.chipIn,
+              TOP5_ROW,
+              owned ? TOP5_ROW_FILLED : TOP5_ROW_EMPTY,
+              fresh && styles.chipIn,
             )}
           >
             {owned && (
               <>
-                <bdi className="min-w-0 flex-1 truncate text-[22px] font-bold leading-[38px]">
-                  {owned.label}
-                </bdi>
-                {owned.slipped && <SlippedTag />}
+                <bdi className="min-w-0 flex-1 truncate">{owned.label}</bdi>
+                {owned.slipped && <SlippedTag from={other(slot)} />}
               </>
             )}
           </li>
@@ -349,13 +436,7 @@ function TeamPlaces({
 }
 
 /** A team's cards across the top of its side, two abreast. */
-function OwnedCards({
-  teamName,
-  cards,
-}: {
-  teamName: string;
-  cards: Top5TvTeam["cards"];
-}) {
+function OwnedCards({ teamName, slot, cards, heldAtOpen }: TeamList) {
   return (
     <ul
       aria-label={`بطاقات ${teamName}`}
@@ -366,38 +447,71 @@ function OwnedCards({
         <li
           key={owned.id}
           data-slipped={owned.slipped ? "true" : "false"}
+          {...(heldAtOpen.has(owned.id) ? {} : { "data-fresh": "true" })}
           className={cn(
-            "relative box-border flex h-10 min-w-0 items-center justify-center rounded-[11px] border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 text-center text-[17px] font-bold leading-9",
-            styles.chipIn,
+            TOP5_ROW,
+            TOP5_ROW_FILLED,
+            "text-[19px]",
+            !heldAtOpen.has(owned.id) && styles.chipIn,
           )}
         >
-          <bdi className="min-w-0 truncate">{owned.label}</bdi>
-          {owned.slipped && (
-            <SlippedTag className="absolute -top-2.5 left-2 text-[12px] leading-4" />
-          )}
+          <bdi className="min-w-0 flex-1 truncate">{owned.label}</bdi>
+          {owned.slipped && <SlippedTag from={other(slot)} size={22} />}
         </li>
       ))}
     </ul>
   );
 }
 
-/** «مدسوسة»: this card was slipped to the team holding it. */
-export function SlippedTag({ className }: { className?: string }) {
+/** A card's row on the room's screen, while dealt and while turned. */
+export const TOP5_ROW =
+  "box-border flex h-11 min-w-0 items-center gap-2.5 rounded-[13px] px-3.5 text-[23px] font-normal leading-[40px] [font-family:var(--look-title-font)]";
+export const TOP5_ROW_FILLED =
+  "bg-[var(--look-cream)] text-[color:var(--look-ink)]";
+const TOP5_ROW_EMPTY = "bg-white/[0.09]";
+
+/**
+ * «مدسوسة»: the fingerprint, in its colour, of the team that slipped this card
+ * to the one holding it.
+ */
+export function SlippedTag({
+  from,
+  size = 27,
+  className,
+}: {
+  from: TeamSlot;
+  size?: number;
+  className?: string;
+}) {
   return (
     <span
       data-testid="top5-slipped-tag"
-      className={cn(
-        "flex-none rounded-lg border-2 border-[hsl(var(--brand-navy))] bg-white px-1.5 text-[13px] font-bold leading-[18px]",
-        className,
-      )}
+      data-from={from}
+      className={cn("flex flex-none", className)}
     >
-      {TOP5_COPY.slippedTag}
+      <span className="sr-only">{TOP5_COPY.slippedTag}</span>
+      <svg
+        viewBox="0 0 40 40"
+        width={size}
+        height={size}
+        aria-hidden
+        className={from === "1" ? "text-team-1-base" : "text-team-2-base"}
+      >
+        <circle cx="20" cy="20" r="20" fill="currentColor" />
+        <path
+          d="M11 25v-6a9 9 0 0 1 18 0v5M15.5 28v-9a4.5 4.5 0 0 1 9 0v10M20 19v12M12.5 12a11 11 0 0 1 15 0"
+          fill="none"
+          stroke="white"
+          strokeWidth="2.7"
+          strokeLinecap="round"
+        />
+      </svg>
     </span>
   );
 }
 
 /**
- * The card itself: white, navy edge, two purple shadows, a little tilted.
+ * The card itself: a plain cream one, white on a phone's cream page.
  * `tv` in the middle of the room's screen, `reveal` with its figure under the
  * name, `slip` on its way across, `phone` on a player's phone.
  */
@@ -406,6 +520,7 @@ export function Top5BigCard({
   size,
   value,
   testId,
+  fresh = false,
   className,
   style,
 }: {
@@ -413,14 +528,19 @@ export function Top5BigCard({
   size: "tv" | "reveal" | "slip" | "phone";
   value?: string;
   testId?: string;
+  /** It comes in while the room watches. */
+  fresh?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
   return (
     <div
+      {...(fresh ? { "data-fresh": "true" } : {})}
       className={cn(
-        "box-border w-full max-w-[540px] rotate-[-2deg] rounded-[30px] border-4 border-[hsl(var(--brand-navy))] bg-white px-[26px] text-center shadow-[8px_10px_0_#7C62D5,16px_20px_0_#4B3A93]",
-        size === "phone" ? "py-[clamp(10px,3dvh,34px)]" : "pb-9 pt-[34px]",
+        "relative box-border w-full max-w-[540px] flex-none rounded-[26px] px-[26px] text-center text-[color:var(--look-ink)]",
+        size === "phone"
+          ? "border-2 border-[color:var(--look-line)] bg-white py-[clamp(10px,3dvh,34px)]"
+          : "bg-[var(--look-cream)] pb-7 pt-8",
         className,
       )}
       style={style}
@@ -428,9 +548,7 @@ export function Top5BigCard({
       <strong
         data-testid={testId}
         className={cn(
-          "block font-bold [overflow-wrap:anywhere] [text-wrap:balance]",
-          // The card is the question while it is asked, and a result once shown.
-          size === "reveal" ? "font-play" : "font-question",
+          "block font-normal [font-family:var(--look-title-font)] [overflow-wrap:anywhere] [text-wrap:balance]",
           size === "tv"
             ? "text-[50px] leading-[70px]"
             : size === "reveal"
@@ -445,7 +563,7 @@ export function Top5BigCard({
       {value && (
         <span
           data-testid="top5-card-value"
-          className="mt-1 block text-[30px] font-bold leading-[44px]"
+          className="block font-play text-[26px] font-bold leading-[38px]"
         >
           <BidiText>{value}</BidiText>
         </span>
@@ -456,33 +574,35 @@ export function Top5BigCard({
 
 /**
  * «دسّوها عليهم!»: the card on its way to the other team over a dotted arc,
- * and the gold stamp under it.
+ * and the gold stamp under it, over the hands that threw it.
  */
 function SlipCenter({
   label,
   rightToLeft,
+  live,
 }: {
   label: string;
   rightToLeft: boolean;
+  live: boolean;
 }) {
   // The first team stands on the right (RTL), the second on the left.
   const toward = rightToLeft ? -1 : 1;
   return (
     <div
       data-testid="top5-slip"
-      className="flex size-full flex-col items-center justify-center gap-11 px-5"
+      className="mb-4 flex w-full flex-col items-center gap-6"
     >
       <div className="relative flex w-full justify-center">
         <svg
           viewBox="0 0 560 200"
           aria-hidden
-          className="pointer-events-none absolute left-0 top-[-60px] h-[200px] w-full overflow-visible"
+          className="pointer-events-none absolute left-0 top-[-48px] h-[200px] w-full overflow-visible"
           style={rightToLeft ? undefined : { transform: "scaleX(-1)" }}
         >
           <path
             d="M520 130C430 10 150 0 10 110"
             fill="none"
-            stroke="hsl(var(--brand-navy))"
+            stroke="var(--look-lavender)"
             strokeWidth="5"
             strokeLinecap="round"
             strokeDasharray="2 18"
@@ -493,7 +613,7 @@ function SlipCenter({
             label={label}
             size="slip"
             testId="top5-slip-card"
-            className={styles.slipCard}
+            className={live ? styles.slipCard : styles.slipLanded}
             style={
               {
                 "--slip-from": `${toward * -60}px`,
@@ -506,8 +626,8 @@ function SlipCenter({
       </div>
       <strong
         className={cn(
-          "inline-block -rotate-[5deg] whitespace-nowrap rounded-2xl border-[3.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-[26px] pb-2 pt-0.5 font-play text-[32px] font-bold leading-[50px] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-          styles.stamp,
+          "inline-block -rotate-[5deg] whitespace-nowrap rounded-[18px] bg-[var(--look-gold)] px-7 pb-1 pt-2 text-[36px] font-normal leading-[50px] text-[color:var(--look-ink)] [font-family:var(--look-title-font)]",
+          live && styles.stamp,
         )}
       >
         {TOP5_COPY.slipStamp}

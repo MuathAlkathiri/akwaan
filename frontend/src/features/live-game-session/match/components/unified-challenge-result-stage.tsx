@@ -50,10 +50,8 @@ import type { MatchActor, MatchChallengeResult } from "../types";
  */
 /** Results with a canvas of their own, drawn at this width. */
 const DRAWN_AT_READING_WIDTH: ReadonlySet<string> = new Set([
-  "combo",
   "qassa-athar",
   "odd-piece",
-  "moving-xo",
   "la-tahriqha",
   "travel-call",
 ]);

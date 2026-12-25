@@ -203,7 +203,9 @@ describe("الكومبو — after a right answer", () => {
       "data-moment",
       "decide",
     );
-    expect(screen.getByText("نوقف ولا نكمّل؟")).toBeInTheDocument();
+    expect(screen.getByTestId("play-title")).toHaveTextContent(
+      "نوقف ولا نكمّل؟",
+    );
     expect(screen.getByTestId("play-subtitle")).toHaveTextContent("فرنسا");
     expect(screen.getByText("القرار عند محمد")).toBeInTheDocument();
     expect(screen.getByTestId("combo-streak")).toHaveTextContent(
@@ -317,7 +319,7 @@ describe("الكومبو — the hand-over", () => {
         )}
       />,
     );
-    expect(screen.getByText("طاح الكومبو!")).toBeInTheDocument();
+    expect(screen.getByTestId("play-title")).toHaveTextContent("طاح الكومبو!");
     expect(screen.getByTestId("combo-stamp")).toHaveTextContent(
       "راح الرصيد كله!",
     );

@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookStage } from "@/components/look/look-stage";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { DrawnPhone, type DrawnPhoneState } from "../match/components/stage/drawn-phone";
@@ -13,14 +14,21 @@ import {
   type FieldTeam,
 } from "../match/components/stage/play-field";
 import { RingTimer } from "../match/components/stage/ring-timer";
-import { TeamMascot } from "../match/components/stage/team-mascot";
+import { useStageGlow } from "../match/components/stage/stage-context";
 import styles from "../match/components/stage/stage.module.css";
+import { UnderlinedTitle } from "../match/components/underlined-title";
 import { COMBO_CHALLENGE_NAME } from "../match/combo.presentation";
 import type { PersonPhraseKind } from "../match/person-phrases";
 import {
   DeciderHighlight,
   type Decider,
 } from "../match/components/stage/decider-highlight";
+import {
+  ComboCoin,
+  ComboSafe,
+  ComboTower,
+  comboCoinSize,
+} from "./combo-tower";
 
 /** «نقطة», «نقطتين», «3 نقاط» — never «2 نقاط». */
 export function comboPointsLabel(count: number): string {
@@ -54,148 +62,51 @@ export interface ComboPerson {
   avatarKey: string | undefined;
 }
 
-const STEP =
-  "box-border flex h-[66px] items-center justify-center whitespace-nowrap rounded-2xl text-center font-play font-bold";
-
-function ComboStep({
-  kind,
-  width,
-  children,
-}: {
-  kind: "next" | "later" | "done" | "forced";
-  /** Fixed, or the ladder's own width when absent. */
-  width?: number;
-  children: ReactNode;
-}) {
+/** What stands on the other side of the tower: the question it may go on to. */
+function NextStep({ kind, label }: { kind: "next" | "forced"; label: ReactNode }) {
   return (
-    <div
+    <strong
       data-testid={`combo-step-${kind}`}
-      style={width ? { width } : undefined}
       className={cn(
-        STEP,
-        width ? "" : "w-full",
-        width !== undefined && width < 220 ? "text-[21px]" : "text-[22px]",
-        kind === "later" &&
-          "border-[3px] border-dashed border-[#C9BFDD] bg-white/35 text-[#8A80A6]",
-        kind === "next" &&
-          "border-[3px] border-dashed border-[hsl(var(--brand-navy))] bg-white/65 text-[hsl(var(--brand-navy))]",
-        kind === "done" &&
-          "border-[3.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))]",
-        kind === "forced" &&
-          "border-[3.5px] border-[hsl(var(--brand-navy))] bg-brand-coral text-[hsl(var(--brand-navy))]",
+        "box-border flex min-h-[54px] w-full items-center justify-center rounded-[14px] px-2 pt-0.5 text-center text-[25px] font-normal leading-[34px] [font-family:var(--look-title-font)]",
+        kind === "forced"
+          ? "bg-[var(--look-wrong)] text-white"
+          : "bg-[var(--look-gold)] text-[color:var(--look-ink)]",
+      )}
+    >
+      <span>{label}</span>
+    </strong>
+  );
+}
+
+/** «ثبّتوا» over the safe, «كمّلوا» over the next question. */
+function ChoicePill({ children, green }: { children: ReactNode; green?: boolean }) {
+  return (
+    <strong
+      className={cn(
+        "mx-auto block w-fit whitespace-nowrap rounded-full px-5 pb-0.5 pt-1 text-[27px] font-normal leading-[38px] [font-family:var(--look-title-font)]",
+        green
+          ? "bg-[var(--look-right)] text-white"
+          : "bg-[var(--look-gold)] text-[color:var(--look-ink)]",
       )}
     >
       {children}
-    </div>
+    </strong>
   );
 }
 
-function doneLabel(question: number) {
-  return (
-    <>
-      السؤال {question} · <bdi dir="ltr">+1</bdi>
-    </>
-  );
-}
-
-/**
- * The run as a ladder: the questions still to play above (the next one in a
- * dark dashed line), the playing team's character on the step it stands on,
- * and the questions it already took below in gold. The forced question is a
- * coral step on top.
- */
-export function ComboLadder({
-  slot,
-  cleared,
-  upcoming,
-  forced,
-  width,
-  wobble = false,
-  className,
-}: {
-  slot: TeamSlot;
-  /** Questions already taken, 1-based. */
-  cleared: number;
-  /** Questions still to play, nearest first. */
-  upcoming: readonly number[];
-  /** The forced question is next (or open). */
-  forced: boolean;
-  /** Fixed; otherwise as wide as `className` lets it be. */
-  width?: number;
-  wobble?: boolean;
-  className?: string;
-}) {
-  // The forced question takes the next step; any after it stay above.
-  const above = [...(forced ? upcoming.slice(1) : upcoming)].reverse();
-  return (
-    <div
-      data-testid="combo-ladder"
-      data-cleared={cleared}
-      className={cn("flex-none", wobble && styles.shake, className)}
-      style={width ? { width } : undefined}
-    >
-      <div className="mb-2.5 flex flex-col gap-1">
-        {above.map((question, index) => (
-          <ComboStep
-            key={question}
-            kind={!forced && index === above.length - 1 ? "next" : "later"}
-            {...(width ? { width } : {})}
-          >
-            السؤال {question}
-          </ComboStep>
-        ))}
-        {forced && (
-          <ComboStep kind="forced" {...(width ? { width } : {})}>
-            إجباري · <bdi dir="ltr">+2</bdi>
-          </ComboStep>
-        )}
-      </div>
-      <span className="relative z-[2] mx-auto -mb-[5px] block size-[108px]">
-        <TeamMascot slot={slot} className="size-full" />
-      </span>
-      <div className="flex flex-col gap-1">
-        {Array.from({ length: cleared }, (_, index) => cleared - index).map(
-          (question) => (
-            <ComboStep
-              key={question}
-              kind="done"
-              {...(width ? { width } : {})}
-            >
-              {doneLabel(question)}
-            </ComboStep>
-          ),
-        )}
-      </div>
-    </div>
-  );
-}
-
-/** What the run holds: the gold numeral (mint once kept) and its line. */
-export function ComboStake({
-  points,
-  label,
-  tone = "gold",
-}: {
-  points: number;
-  label: string;
-  tone?: "gold" | "mint";
-}) {
+/** What the run holds, and what that means now. */
+function ComboStake({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div
       data-testid="combo-streak"
       className="flex flex-col items-center text-center"
     >
-      <strong
-        data-testid="combo-streak-points"
-        className={cn(
-          "akwaan-numeral box-border min-w-[118px] rounded-3xl border-[3.5px] border-[hsl(var(--brand-navy))] px-5 pb-1 text-[72px] font-bold leading-[96px] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
-          tone === "mint" ? "bg-brand-mint" : "bg-[hsl(var(--brand-gold))]",
-        )}
-      >
-        {points}
-      </strong>
-      <span className="mt-3.5 whitespace-nowrap font-play text-[21px] font-bold leading-[31px]">
+      <span className="whitespace-nowrap font-play text-[20px] font-bold leading-[32px] text-[color:var(--look-on)]">
         {label}
+      </span>
+      <span data-testid="combo-streak-points" className="flex">
+        {children}
       </span>
     </div>
   );
@@ -212,76 +123,15 @@ function Stamp({
     <strong
       data-testid="combo-stamp"
       className={cn(
-        "inline-block -rotate-[4deg] whitespace-nowrap rounded-2xl border-[3.5px] border-[hsl(var(--brand-navy))] bg-brand-coral px-[26px] pb-2 pt-0.5 font-play font-bold shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-        size === "lg" ? "text-[30px] leading-[46px]" : "text-[25px] leading-[39px]",
+        "inline-block -rotate-[4deg] rounded-[18px] bg-[var(--look-wrong)] px-6 pb-1 pt-1.5 text-center font-normal text-white [font-family:var(--look-title-font)]",
+        size === "lg"
+          ? "whitespace-nowrap text-[36px] leading-[50px]"
+          : "w-max max-w-[250px] text-[27px] leading-[36px] [text-wrap:balance]",
         styles.stamp,
       )}
     >
       <BidiText>{String(children)}</BidiText>
     </strong>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg
-      width="56"
-      height="56"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="hsl(var(--brand-navy))"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" fill="#5FD6A0" />
-      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
-    </svg>
-  );
-}
-
-/** The run's taken questions, fallen off the ladder, with the character. */
-function FallenLadder({ slot, cleared }: { slot: TeamSlot; cleared: number }) {
-  const spots = [
-    { left: -34, bottom: 6, turn: -7 },
-    { left: 190, bottom: 34, turn: 24 },
-    { left: 70, bottom: 96, turn: -19 },
-    { left: 150, bottom: 150, turn: 12 },
-  ];
-  return (
-    <div
-      data-testid="combo-fallen"
-      className="relative h-[400px] w-[430px] flex-none"
-    >
-      {Array.from({ length: Math.min(cleared, spots.length) }, (_, index) => {
-        const spot = spots[index]!;
-        return (
-          <div
-            key={index}
-            className="absolute"
-            style={{
-              left: spot.left,
-              bottom: spot.bottom,
-              transform: `rotate(${spot.turn}deg)`,
-            }}
-          >
-            <ComboStep kind="done" width={250}>
-              {doneLabel(index + 1)}
-            </ComboStep>
-          </div>
-        );
-      })}
-      <span
-        className="absolute block size-[112px]"
-        style={{ left: 150, bottom: 206, transform: "rotate(28deg)" }}
-      >
-        <TeamMascot slot={slot} className="size-full" />
-      </span>
-      <div className="absolute left-1/2 top-1 -translate-x-1/2">
-        <Stamp size="lg">راح الرصيد كله!</Stamp>
-      </div>
-    </div>
   );
 }
 
@@ -296,7 +146,8 @@ export interface ComboTvNav {
 /**
  * «الكومبو» on the room's screen: the question (or what just happened) in the
  * top row, both teams at the edges with their phones, and in the middle the
- * playing team's ladder with what the run holds. Nothing here says whether
+ * playing team's tower with what the run holds, between the safe and the
+ * question it may go on to. Nothing here says whether
  * the other team has already played «ورّطوهم»: until the reveal the server
  * shows its trick as still in hand, and so does this screen.
  */
@@ -308,6 +159,7 @@ export function ComboTvPlay({
   questionsPerRun,
   cleared,
   stake,
+  floors,
   timer,
   picture,
   teams,
@@ -327,6 +179,11 @@ export function ComboTvPlay({
   cleared: number;
   /** The run's points: at stake, or kept. */
   stake: number;
+  /**
+   * The tower's floors, where they are not the run's points: during the beat
+   * of a wrong answer the points are gone and the tower still stands.
+   */
+  floors?: number;
   timer?: { seconds: number; fraction: number };
   picture?: ReactNode;
   /** In the Match's order: the first team on the right. */
@@ -339,15 +196,18 @@ export function ComboTvPlay({
   nav?: ComboTvNav;
   rayColor: string;
 }) {
+  const glow = useStageGlow(rayColor);
   const active = teams.find((team) => team.id === activeTeamId) ?? teams[0];
   const kind = moment.kind;
+  // A forced question pays more than one, so a tower can be taller than its
+  // questions: it comes down with every floor the room saw. A screen opened
+  // after the points went has only the questions to go by.
+  const stood = useRef<number>();
+  const lost = kind === "fall" || floors !== undefined;
+  if (!lost) stood.current = stake;
+  const standing = lost ? (stood.current ?? floors ?? cleared) : stake;
   const forcedNext =
     (kind === "question" && moment.forced) || kind === "trap";
-  const upcoming = Array.from(
-    { length: Math.max(0, questionsPerRun - cleared) },
-    (_, index) => cleared + 1 + index,
-  );
-
   const holderStatus = (kind: PersonPhraseKind, nobody: string) =>
     holder ? (
       <FieldTurnStatus
@@ -397,21 +257,19 @@ export function ComboTvPlay({
         ? "bolt-dark"
         : "watching";
 
-  const stakeBox =
-    kind === "bank" ? (
-      <ComboStake points={stake} label="مضمونة" tone="mint" />
-    ) : (
-      <ComboStake
-        points={stake}
-        label={
-          kind === "decide"
-            ? "يا تثبت، يا تروح"
-            : forcedNext
-              ? "كلها على المحك"
-              : "على المحك"
-        }
-      />
-    );
+  const coin = (
+    <ComboStake
+      label={
+        kind === "decide"
+          ? "يا تثبت، يا تروح"
+          : forcedNext
+            ? "كلها على المحك"
+            : "على المحك"
+      }
+    >
+      <ComboCoin points={stake} size={comboCoinSize(standing)} />
+    </ComboStake>
+  );
   const withPicture = kind === "question" && Boolean(picture);
 
   const fieldTeams = teams.map((team, index) => {
@@ -429,66 +287,131 @@ export function ComboTvPlay({
         />
       ),
       raised: isActive || otherPhone === "bolt",
-      // The playing team's character climbs the ladder, not its plate.
-      ...(isActive
+      // The playing team's character is on its tower, not on its plate, and
+      // the one that played the trick is on the safe.
+      ...(isActive || kind === "trap"
         ? { mascot: <span aria-hidden className="block h-[46px]" /> }
         : {}),
     } satisfies FieldTeam;
   }) as [FieldTeam, FieldTeam];
 
-  let center: ReactNode;
-  if (kind === "fall") {
-    center = (
-      <div className="flex items-end justify-center self-end">
-        <FallenLadder slot={active.slot} cleared={cleared} />
-      </div>
+  // Keyed and always in the same row, so one tower lives through the run: the
+  // one the room saw standing is the one that sways, grows and comes down.
+  const tower = (
+    <ComboTower
+      key="tower"
+      slot={active.slot}
+      cleared={cleared}
+      floors={standing}
+      fallen={kind === "fall"}
+      shaken={kind === "trap"}
+      {...(kind === "fall" || kind === "bank" ? {} : { coin })}
+      {...(kind === "fall"
+        ? { stamp: <Stamp size="lg">راح الرصيد كله!</Stamp> }
+        : {})}
+    />
+  );
+  let safeSide: ReactNode = null;
+  let nextSide: ReactNode = null;
+  if (kind === "bank") {
+    safeSide = (
+      <ComboSafe state="shut" slot={active.slot}>
+        <span
+          data-testid="combo-streak"
+          className="flex flex-col items-center text-white"
+        >
+          <strong
+            data-testid="combo-streak-points"
+            className="text-[46px] font-extrabold leading-[46px] [font-family:var(--look-number-font)]"
+          >
+            {stake}
+          </strong>
+          <span className="font-play text-[16px] font-bold leading-[22px]">
+            مضمونة
+          </span>
+        </span>
+      </ComboSafe>
     );
-  } else if (withPicture) {
-    // The picture takes the middle: both teams stand as narrow columns, and
-    // what the run holds stands beside a narrower ladder.
-    center = (
-      <div className="flex w-full min-w-0 items-end gap-6 self-stretch">
-        <div className="mb-8 self-center">{stakeBox}</div>
-        <div className="self-end">
-          <ComboLadder
-            slot={active.slot}
-            cleared={cleared}
-            upcoming={upcoming}
-            forced={forcedNext}
-            width={184}
-          />
-        </div>
-        <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center self-stretch py-5">
-          {picture}
-        </div>
-      </div>
-    );
-  } else {
-    center = (
-      <div className="flex w-full min-w-0 items-end justify-center gap-[34px] self-end">
-        <ComboLadder
+  } else if (kind !== "fall") {
+    safeSide = (
+      <>
+        {kind === "decide" && (
+          <div className="mb-2.5">
+            <ChoicePill green>ثبّتوا</ChoicePill>
+          </div>
+        )}
+        <ComboSafe
+          state={forcedNext ? "chained" : "open"}
           slot={active.slot}
-          cleared={cleared}
-          upcoming={kind === "bank" ? [] : upcoming}
-          forced={forcedNext}
-          wobble={kind === "trap"}
-          // As wide as the reference's 250px where the field allows, never
-          // pushing what the run holds under a phone.
-          className="w-[clamp(176px,calc(100%-152px),250px)]"
+          sitter={kind === "trap"}
         />
-        <div className="relative flex w-[118px] flex-none flex-col items-center gap-2.5 self-center">
-          {kind === "trap" && (
-            // Leans out over the other team's side, never over the ladder.
-            <div className="absolute bottom-full right-0 mb-[26px]">
-              <Stamp>{`${moment.byName} ورّطوهم!`}</Stamp>
-            </div>
-          )}
-          {kind === "bank" && <LockIcon />}
-          {stakeBox}
-        </div>
-      </div>
+      </>
     );
+    nextSide = forcedNext ? (
+      <NextStep
+        kind="forced"
+        label={
+          <>
+            إجباري · <bdi dir="ltr">+2</bdi>
+          </>
+        }
+      />
+    ) : kind === "decide" ? (
+      <>
+        <div className="mb-2.5">
+          <ChoicePill>كمّلوا</ChoicePill>
+        </div>
+        <NextStep kind="next" label={`السؤال ${questionNumber + 1}`} />
+      </>
+    ) : null;
   }
+  // The safe stands on the playing team's own side of the tower.
+  const sides = [
+    <div key="safe" className="relative w-[150px] flex-none pb-[18px]">
+      {safeSide}
+    </div>,
+    tower,
+    <div key="next" className="relative w-[150px] flex-none pb-[92px]">
+      {kind === "trap" && (
+        <div
+          className={cn(
+            "absolute bottom-full mb-[104px]",
+            active.id === teams[0].id ? "right-0" : "left-0",
+          )}
+        >
+          <Stamp>{`${moment.byName} ورّطوهم!`}</Stamp>
+        </div>
+      )}
+      {nextSide}
+    </div>,
+  ];
+  const row = withPicture
+    ? [
+        tower,
+        <div
+          key="picture"
+          className="flex min-h-0 min-w-0 flex-1 items-center justify-center self-stretch py-5"
+        >
+          {picture}
+        </div>,
+      ]
+    : kind === "fall"
+      ? [tower]
+      : active.id === teams[0].id
+        ? sides
+        : [...sides].reverse();
+  const center = (
+    <div
+      className={cn(
+        "flex items-end",
+        withPicture
+          ? "w-full min-w-0 gap-6 self-stretch"
+          : "justify-center gap-2 self-end",
+      )}
+    >
+      {row}
+    </div>
+  );
 
   const title =
     kind === "question"
@@ -505,7 +428,7 @@ export function ComboTvPlay({
       moment.answer ? (
         <>
           الجواب{" "}
-          <strong className="font-bold text-[hsl(var(--brand-navy))]">
+          <strong className="font-bold text-[color:var(--look-gold)]">
             <BidiText>{moment.answer}</BidiText>
           </strong>
         </>
@@ -514,7 +437,9 @@ export function ComboTvPlay({
       `ما فيه تثبيت، لازم يلعبون السؤال ${questionNumber + 1}`
     ) : kind === "bank" ? (
       "محد يقدر ياخذها منهم"
-    ) : undefined;
+    ) : (
+      `السؤال ${questionNumber} من ${questionsPerRun}`
+    );
 
   const end: ReactNode = nav ? (
     <NavigatorCta
@@ -529,11 +454,11 @@ export function ComboTvPlay({
   ) : null;
 
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={glow}
       data-testid="combo-stage"
       data-moment={kind}
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       {/* Trapped into one more question: their plate says so, and the room
           still sees whose phone it is on. */}
@@ -554,7 +479,7 @@ export function ComboTvPlay({
               <BidiText>{title}</BidiText>
             </span>
           ) : (
-            title
+            <UnderlinedTitle text={title} />
           )
         }
         question={kind === "question"}
@@ -571,11 +496,11 @@ export function ComboTvPlay({
         center={center}
         columns={withPicture}
       />
-    </section>
+    </LookStage>
   );
 }
 
-/** The question's picture, framed the way the reference draws it. */
+/** The question's picture, on a cream card. */
 export function ComboPicture({ url, alt }: { url: string; alt: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -583,7 +508,7 @@ export function ComboPicture({ url, alt }: { url: string; alt: string }) {
       src={url}
       alt={alt}
       data-testid="combo-picture"
-      className="box-border block max-h-[min(420px,100%)] max-w-full rounded-[26px] border-[3px] border-[hsl(var(--brand-navy))] bg-white object-contain shadow-[6px_7px_0_hsl(var(--brand-navy))]"
+      className="box-border block max-h-[min(420px,100%)] max-w-full rounded-[28px] bg-[var(--look-cream)] object-contain p-3"
     />
   );
 }
