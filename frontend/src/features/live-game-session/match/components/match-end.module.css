@@ -1,62 +1,55 @@
 /*
- * The end of the Match (batch 7): the reference's own motion. Every animation
- * stops under prefers-reduced-motion; the beats still arrive, only still.
+ * The end of the Match: its lights and its motion. Every animation stops under
+ * prefers-reduced-motion; the beats still arrive, only still.
  */
 
-/* The end's dark purple rays, here and nowhere else. */
-.rays {
-  background: repeating-conic-gradient(
-    from 0deg at 50% 58%,
-    #2e2860 0deg 15deg,
-    #3b3278 15deg 30deg
-  );
-}
-.raysTitles {
-  background: repeating-conic-gradient(
-    from 0deg at 50% 46%,
-    #2e2860 0deg 15deg,
-    #3b3278 15deg 30deg
-  );
-}
-.raysPhone {
-  background: repeating-conic-gradient(
-    from 0deg at 50% 24%,
-    #2e2860 0deg 15deg,
-    #3b3278 15deg 30deg
-  );
-}
-.raysPhoneTitle {
-  background: repeating-conic-gradient(
-    from 0deg at 50% 38%,
-    #2e2860 0deg 15deg,
-    #3b3278 15deg 30deg
-  );
+/* The page's light, one per step. The Worlds bring their own. */
+.lights {
+  --end-glow-1: #2347b5;
+  --end-glow-2: #a3245c;
+  --end-glow-tie: #4a2a9e;
+  --end-glow-titles: #5a3fb0;
+  --end-glow-mvp: #8a5f1e;
 }
 
-/* Stars twinkling over the rays. */
-.tw {
-  animation: tw 2.4s ease-in-out infinite;
+/* One light coming up over the one before it. */
+.light {
+  animation: light 0.7s ease-out both;
 }
-@keyframes tw {
-  50% {
-    opacity: 0.25;
+@keyframes light {
+  0% {
+    opacity: 0;
   }
+}
+
+/* A World's card and tile, in its own colour, a little up from the page's. */
+.world {
+  background: var(--end-world);
+  background: color-mix(in srgb, var(--end-world) 86%, white);
+  color: #ffffff;
 }
 
 /* Confetti, falling once when the crown lands. */
 .fall {
-  animation: fall 1.5s cubic-bezier(0.3, 0.6, 0.5, 1) both;
+  top: var(--rest);
+  animation: fall var(--t) linear var(--d) both;
 }
 @keyframes fall {
   0% {
-    transform: translateY(-760px) rotate(0);
+    top: -6%;
+    transform: rotate(0);
+  }
+  85% {
+    opacity: 1;
   }
   100% {
-    transform: translateY(0) rotate(var(--q));
+    top: 104%;
+    transform: translateX(var(--x)) rotate(var(--q));
+    opacity: 0;
   }
 }
 
-/* A World's card, a title's card: rising into place. */
+/* A World's card, rising into place. */
 .inn {
   animation: inn 0.45s ease-out both;
 }
@@ -75,18 +68,65 @@
   }
 }
 
-/* The podiums, rising out of the foot of the screen under the drums. */
-.rise {
-  transform-origin: 50% 100%;
-  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+/* A title's card: big in the middle of the wall, then off to its own place,
+   all inside its own 800 ms, before the next one comes. */
+.toPlace {
+  z-index: 2;
+  animation: toPlace 0.78s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
-@keyframes rise {
+@keyframes toPlace {
   0% {
-    transform: scaleY(0);
+    transform: translate(var(--from-x), var(--from-y)) scale(0.5);
+    opacity: 0;
+  }
+  22% {
+    transform: translate(var(--from-x), var(--from-y)) scale(1.4);
+    opacity: 1;
+  }
+  62% {
+    transform: translate(var(--from-x), var(--from-y)) scale(1.36);
   }
   100% {
     transform: none;
   }
+}
+
+/* The best player's card: the same, and it takes its time. */
+.mvpToPlace {
+  z-index: 3;
+  animation: mvpToPlace 2.1s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes mvpToPlace {
+  0% {
+    transform: translateX(var(--from-x)) scale(0.4);
+    opacity: 0;
+  }
+  12% {
+    transform: translateX(var(--from-x)) scale(1.1);
+    opacity: 1;
+  }
+  18%,
+  72% {
+    transform: translateX(var(--from-x)) scale(1.05);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* The wall steps back while it does. */
+.stepBack {
+  animation: stepBack 2.1s ease-in-out both;
+}
+@keyframes stepBack {
+  10%,
+  70% {
+    opacity: 0.3;
+  }
+}
+
+/* The podiums climb as the Worlds land. */
+.climb {
+  transition: height 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
 /* The crown, dropping onto the winner. */
@@ -104,7 +144,7 @@
   }
 }
 
-/* The headline and the MVP: stamped in. */
+/* The headline and the result: stamped in. */
 .stamp {
   animation: stamp 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
@@ -123,7 +163,7 @@
   }
 }
 
-/* While the drums roll: the podiums wobble. */
+/* While the drums roll: the podiums and the last tile wobble. */
 .wob {
   transform-origin: 50% 100%;
   animation: wob 0.35s ease-in-out infinite;
@@ -138,13 +178,81 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tw,
+  .light,
   .fall,
   .inn,
-  .rise,
+  .toPlace,
+  .mvpToPlace,
+  .stepBack,
   .crown,
   .stamp,
   .wob {
     animation: none;
+  }
+  .climb {
+    transition: none;
+  }
+  /* Nothing falls, so a few pieces along the top, clear of the result. */
+  .fall {
+    display: none;
+  }
+  .fall:nth-child(6n + 1) {
+    display: block;
+    top: calc(var(--rest) * 0.08);
+  }
+}
+
+/* ── The phone ─────────────────────────────────────────────────────────── */
+.phone {
+  display: flex;
+  flex-direction: column;
+  container-type: size;
+}
+.phoneSide {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: min(1.8cqh, 13px);
+}
+.phoneSide:first-child {
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+/* The character gives way first when the phone is short. */
+.phoneHero {
+  height: clamp(74px, calc(100cqh - 470px), 230px);
+}
+.phoneArt {
+  height: min(34cqh, 260px);
+}
+
+.planet {
+  display: block;
+}
+
+/* Held sideways: what happened on the right, the way on at the left. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .phone {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .phoneSide {
+    min-width: 0;
+    flex: 1 1 0%;
+    justify-content: center;
+    gap: 7px;
+  }
+  .phoneHero {
+    height: min(46cqh, 150px);
+  }
+  .phoneArt {
+    height: 40cqh;
+  }
+  /* The planet is the first thing a short row can do without. */
+  .planet {
+    display: none;
   }
 }

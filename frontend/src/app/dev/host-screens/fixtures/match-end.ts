@@ -4,13 +4,18 @@ import type {
   MatchTitles,
   UnifiedBoardPosition,
 } from "@/features/live-game-session/match/types/match";
+import { resultTimeline } from "@/features/live-game-session/match/match-end";
+import { MATCH_TITLE_DEFINITIONS } from "@/features/live-game-session/match/match-end-titles";
 
 /**
  * The end of the Match on the bench (batch 7): `?screen=complete&variant=…`.
  *
- * TV: `reveal` (Worlds landing), `roll` (the drums), `win`, `tie`,
+ * TV: `reveal` (Worlds landing), `roll` (the drums), `win`, `win-b`, `tie`,
  * `no-titles` (an old Match), `titles`, `titles-team`, `titles-all` (every
- * title, for review). Phones (`&surface=phone&as=<id>`): `win`, `lose`,
+ * title, for review). In the middle of a beat: `crown`, `title-now`,
+ * `mvp-roll`, `mvp-now`. Other lists: `mvp-only`, `no-mvp`, `few`, `one`
+ * (one title, long Latin names), `one-now`, `many`.
+ * Phones (`&surface=phone&as=<id>`): `win`, `lose`,
  * `lose1` (by one point), `tie`, `title`, `mvp`.
  */
 export interface MatchEndBench {
@@ -21,6 +26,9 @@ export interface MatchEndBench {
   endedAgoMs: number;
   titles: MatchTitles | null;
 }
+
+/** When three Worlds' titles come by themselves (`resultTimeline`). */
+const TITLES_AT = resultTimeline(3).titlesAt;
 
 const WIN: MatchEndBench["winners"] = [
   "team-a", "team-b", "team-a", "team-a",
@@ -89,11 +97,65 @@ export function matchEndBench(
   teamB: string,
 ): MatchEndBench {
   const titled = (captainB: boolean) => benchTitles(teamB, captainB);
+  const all = titled(false);
+  /** The titles step, `sinceTitles` ms in. */
+  const onTitles = (sinceTitles: number, titles: MatchTitles): MatchEndBench => ({
+    winners: WIN,
+    totals: { a: 6, b: 5 },
+    endedAgoMs: TITLES_AT + sinceTitles,
+    titles,
+  });
   switch (variant) {
     case "reveal":
       return { winners: WIN, totals: { a: 6, b: 5 }, endedAgoMs: 2_300, titles: titled(false) };
+    case "crown":
+      return { winners: WIN, totals: { a: 6, b: 5 }, endedAgoMs: 5_000, titles: all };
+    case "title-now":
+      return onTitles(2_250, all);
+    case "mvp-roll":
+      return onTitles(5_700, all);
+    case "mvp-now":
+      return onTitles(6_950, all);
+    case "mvp-only":
+      return onTitles(40_000, { awarded: [], mvp: all.mvp });
+    case "no-mvp":
+      return onTitles(40_000, { awarded: all.awarded, mvp: null });
+    case "few":
+      return onTitles(40_000, { awarded: all.awarded.slice(0, 2), mvp: all.mvp });
+    case "one":
+    case "one-now":
+      return onTitles(variant === "one" ? 40_000 : 900, {
+        awarded: [
+          {
+            ...all.awarded[0]!,
+            holder: player("p-a1", "Abdulrahman Alshammari Junior", "astronaut", "team-a"),
+          },
+        ],
+        mvp: {
+          ...all.mvp!,
+          holder: player("p-a2", "Abdulrahman Alshammari", "star", "team-a"),
+        },
+      });
+    case "many":
+      return onTitles(40_000, {
+        awarded: MATCH_TITLE_DEFINITIONS.map((definition, index) => ({
+          ...all.awarded[index % all.awarded.length]!,
+          key: definition.key,
+          titleAr: definition.titleAr,
+        })),
+        mvp: all.mvp,
+      });
     case "roll":
       return { winners: WIN, totals: { a: 6, b: 5 }, endedAgoMs: 4_200, titles: titled(false) };
+    case "win-b":
+      return {
+        winners: WIN.map((team) =>
+          team === "tie" ? team : team === "team-a" ? "team-b" : "team-a",
+        ),
+        totals: { a: 5, b: 6 },
+        endedAgoMs: 8_000,
+        titles: all,
+      };
     case "tie":
       return { winners: TIE, totals: { a: 5, b: 5 }, endedAgoMs: 8_000, titles: titled(false) };
     case "no-titles":

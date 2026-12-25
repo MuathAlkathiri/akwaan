@@ -1,0 +1,7 @@
+[
+  "features/live-game-session/match/components/unified-match-complete.tsx",
+  "features/live-game-session/match/components/match-end-phone.tsx",
+  "features/live-game-session/match/components/match-end-pieces.tsx",
+  "features/live-game-session/match/components/match-end.module.css",
+  "features/live-game-session/match/components/match-titles-catalogue.tsx"
+]

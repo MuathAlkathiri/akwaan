@@ -8,7 +8,7 @@ import { ArrowLeftRight } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import shellStyles from "./match-shell.module.css";
-import endStyles from "./match-end.module.css";
+import { EndScoreHud } from "./match-end-pieces";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { Header } from "@/components/layout/header";
 import { CaptainControl, CaptainControlContext } from "./captain-control";
@@ -119,8 +119,8 @@ export function MatchShell({
   // the Match's Worlds and «افتحها على شاشة ثانية».
   const inRoom =
     Boolean(snapshot) && !started && actor !== "participant";
-  // The end of the Match: dark purple rays under everything below the header
-  // (batch 7), on this screen only.
+  // The end of the Match stands on the same charcoal page, and lights it in the
+  // colour of whatever it is showing, as the board does.
   const atEnd =
     started && actor !== "participant" && match?.stage.key === "match_complete";
   const laptopBoard = useLaptopBoard() && onBoard;
@@ -130,7 +130,8 @@ export function MatchShell({
   const lookBoard = onBoard && actor !== "participant";
   // Nothing has arrived yet, or it could not: the wait and the error.
   const beforeSnapshot = !snapshot && actor !== "participant";
-  const mayBeDark = namesDecider || inRoom || lookBoard || beforeSnapshot;
+  const mayBeDark =
+    namesDecider || inRoom || lookBoard || atEnd || beforeSnapshot;
   const lookChallengeKey =
     match?.stage.key === "challenge"
       ? snapshot?.gameplay?.mode.key
@@ -140,6 +141,7 @@ export function MatchShell({
   const lookPage =
     inRoom ||
     lookBoard ||
+    atEnd ||
     beforeSnapshot ||
     (mayBeDark && LOOK_CHALLENGE_KEYS.has(lookChallengeKey ?? ""));
   const boardControlsAvailable =
@@ -195,10 +197,11 @@ export function MatchShell({
     }
   };
 
+  const ScoreHud = atEnd ? EndScoreHud : MatchScoreHud;
   const hud = inRoom ? (
     <RoomWorlds />
   ) : teams.length === 2 ? (
-      <MatchScoreHud
+      <ScoreHud
         teams={teams}
         activeTeamId={activeTeamId}
         doubles={match?.doubles}
@@ -237,7 +240,7 @@ export function MatchShell({
         lookBoard && "isolate",
         showsLobby && "isolate",
         inRoom && "isolate",
-        atEnd && "isolate bg-white",
+        atEnd && "isolate",
       )}
       data-testid="match-shell"
       data-challenge-lobby={showsLobby || undefined}
@@ -247,24 +250,15 @@ export function MatchShell({
         <ChallengeLobbyBackdrop />
       ) : (
         mayBeDark &&
-        !lookBoard && (
+        !lookBoard &&
+        !atEnd && (
           <LookPageBackdrop
             className={shellStyles.backdrop}
             {...(inRoom ? { testId: "room-backdrop" } : {})}
           />
         )
       )}
-      {atEnd && (
-        <div
-          aria-hidden
-          data-testid="match-end-backdrop"
-          className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-0 top-16 -z-10 min-[820px]:top-[4.5rem]",
-            endStyles.rays,
-          )}
-        />
-      )}
-      {lookBoard && (
+      {(lookBoard || atEnd) && (
         <div
           ref={setBoardBackdrop}
           aria-hidden
@@ -281,7 +275,9 @@ export function MatchShell({
         <Header
           variant="match"
           merged
-          onNavy={showsLobby || inRoom || lookBoard || beforeSnapshot}
+          onNavy={
+            showsLobby || inRoom || lookBoard || atEnd || beforeSnapshot
+          }
           hud={hud}
           {...(inRoom
             ? { end: <OpenOnSecondScreen /> }

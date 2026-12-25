@@ -162,7 +162,11 @@ function match(
     status: overrides.status ?? "active",
     stage: {
       key: overrides.stage ?? "board",
-      enteredAt: "2026-08-06T00:00:00.000Z",
+      // An ended Match is looked at a minute on, past the build-up to its crown.
+      enteredAt:
+        overrides.stage === "match_complete"
+          ? "2026-08-05T23:59:00.000Z"
+          : "2026-08-06T00:00:00.000Z",
       minimumDisplayDurationMs: 0,
       audioCue: null,
       animationCue: null,
