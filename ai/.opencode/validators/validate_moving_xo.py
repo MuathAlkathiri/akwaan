@@ -404,6 +404,14 @@ def validate_answer(row: dict, profile: dict | None, label: str) -> list[str]:
     accepted = field(row, "acceptedAnswers")
     if not isinstance(accepted, list) or not accepted:
         return errors + [f"{label}: match needs at least one accepted answer"]
+    # A proverb is judged by its key words, so its length is no burden.
+    key_words = field(row, "keyWords")
+    if key_words is not None and (
+        not isinstance(key_words, list)
+        or not 2 <= len(key_words) <= 5
+        or not all(isinstance(word, str) and word.strip() for word in key_words)
+    ):
+        errors.append(f"{label}: keyWords needs 2 to 5 words")
     seen = set()
     for answer in accepted:
         text = text_of(answer).strip()
@@ -417,7 +425,7 @@ def validate_answer(row: dict, profile: dict | None, label: str) -> list[str]:
                 f"{label}: accepted answer '{text}' contains digits, which the Arabic "
                 f"normalizer does not fold — use multiple_choice for numeric answers"
             )
-        if len(text.split()) > 2:
+        if len(text.split()) > 2 and not key_words:
             errors.append(
                 f"{label}: accepted answer '{text}' is too long to type in fifteen seconds — "
                 f"match is for short single words"

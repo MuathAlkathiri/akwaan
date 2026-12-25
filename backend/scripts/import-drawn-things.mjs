@@ -85,6 +85,23 @@ things.forEach((thing, index) => {
     .map((other) => other.key);
 });
 
+// Where the ink is on the 32-unit square: [x, y, width, height]. A question
+// that compares two drawings («كم قطة بطول الزرافة؟») measures the ink, not the
+// square it sits on.
+for (const thing of things) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 32 32" fill="none">${thing.body}</svg>`;
+  const { info } = await sharp(Buffer.from(svg))
+    .trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 1 })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  thing.box = [
+    -info.trimOffsetLeft,
+    -info.trimOffsetTop,
+    info.width,
+    info.height,
+  ].map((pixels) => pixels / 20);
+}
+
 writeFileSync(
   join(library, 'things.json'),
   `${JSON.stringify(

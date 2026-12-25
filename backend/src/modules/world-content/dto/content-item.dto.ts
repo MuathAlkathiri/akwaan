@@ -86,6 +86,12 @@ export class ContentAnswerPayloadDto {
   @IsString({ each: true })
   acceptedAnswers?: string[];
 
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  keyWords?: string[];
+
   @ApiPropertyOptional({ enum: VoteConsensusRule })
   @IsOptional()
   @IsEnum(VoteConsensusRule)

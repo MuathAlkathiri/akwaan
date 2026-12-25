@@ -923,6 +923,9 @@ Islamic geometric patterns, Persian tilework, butterfly wings, snowflake crystal
 | 20 | `dots-estimate` | كم نقطة حمراء؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (نقطة) |
 | 21 | `odd-one-place` | وين الشكل المختلف؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 22 | `lines-meet` | وين يتقاطعون؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 23 | `ink-colour` | لا تقرا الكلمة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 24 | `who-is-hiding` | مين المتخبّي؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 25 | `what-joins-them` | وش يجمعهم؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1334,10 +1337,12 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         {
           "key": "true-mirror",
           "name": "أي صف في المراية",
-          "brief": "Which of three rows is what a mirror beside the row would show."
+          "brief": "Which of three rows is what a mirror beside the row would show.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the clock, at easy times."
         }
       ],
-      "capacity": 200,
+      "capacity": 44,
       "pausedFor": [
         "bomb",
         "read-your-opponent",
@@ -1499,7 +1504,7 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Two discs ringed by big or small circles."
         }
       ],
-      "capacity": 150
+      "capacity": 39
     },
     {
       "familyKey": "count-changes",
@@ -1669,7 +1674,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "The most squares."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: لغز قديم وحساب."
     },
     {
       "familyKey": "dots-estimate",
@@ -1769,7 +1776,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "One circle among squares."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: الفرق ما ينشاف على التلفزيون."
     },
     {
       "familyKey": "lines-meet",
@@ -1820,6 +1829,111 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         }
       ],
       "capacity": 120
+    },
+    {
+      "familyKey": "ink-colour",
+      "name": "لا تقرا الكلمة",
+      "description": "كلمة مكتوبة بلون غير اللي تقوله. الجواب لون الحبر مو الكلمة.",
+      "playerSolve": "طالع اللون وانسَ القراية.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "colour-names",
+          "name": "اسم لون",
+          "brief": "A colour name in another colour."
+        },
+        {
+          "key": "fruit-names",
+          "name": "شي لونه معروف",
+          "brief": "A thing everyone knows the colour of, in another colour."
+        },
+        {
+          "key": "three-words",
+          "name": "ثلاث كلمات",
+          "brief": "Three colour names, and the colour of one is asked."
+        }
+      ],
+      "capacity": 90
+    },
+    {
+      "familyKey": "who-is-hiding",
+      "name": "مين المتخبّي؟",
+      "description": "حيوان ورا كرتون أو جدار أو سور، وباين جزء منه. الجواب اسمه.",
+      "playerSolve": "كمّل الحيوان من الجزء اللي باين.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "box",
+          "name": "ورا الكرتون",
+          "brief": "A box hides the bottom half."
+        },
+        {
+          "key": "wall",
+          "name": "ورا الجدار",
+          "brief": "A wall hides the back half."
+        },
+        {
+          "key": "fence",
+          "name": "ورا السور",
+          "brief": "A fence shows it in strips."
+        }
+      ],
+      "capacity": 90
+    },
+    {
+      "familyKey": "what-joins-them",
+      "name": "وش يجمعهم؟",
+      "description": "ثلاث رسمات على بطاقات. اللاعب يختار الشي الوحيد اللي يجمعها.",
+      "playerSolve": "اسأل وش يصير فيها، وش فيها، وش هي.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "what-they-do",
+          "name": "وش تسوي",
+          "brief": "Three things that do the same thing: melt, fly, sting."
+        },
+        {
+          "key": "what-they-have",
+          "name": "وش فيها",
+          "brief": "Three things that have the same part: keys, wheels, teeth."
+        },
+        {
+          "key": "what-they-are",
+          "name": "وش هي",
+          "brief": "Three things that are alike: red, played, worn on the head."
+        }
+      ],
+      "capacity": 41
     }
   ]
 }

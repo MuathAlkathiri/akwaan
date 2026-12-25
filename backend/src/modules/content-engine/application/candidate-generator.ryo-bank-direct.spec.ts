@@ -2,6 +2,8 @@ import type { ConfigService } from '@nestjs/config';
 import { CandidateGeneratorService } from './candidate-generator.service';
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
+import { ComposedVisualService } from './composed-visual.service';
+import { SvgRasterizer } from '../infrastructure/svg-rasterizer';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import { GenerationPlannerService } from './generation-planner.service';
 import { parseFamilyBlock } from '../domain/canonical-families';
@@ -157,9 +159,21 @@ const modelWrites = (slotIndex: number) => ({
 });
 
 async function run(
-  families: Family[],
-  over: { jobId?: string; slot?: Record<string, unknown> } = {},
+  written: Family[],
+  over: {
+    jobId?: string;
+    slot?: Record<string, unknown>;
+    /** Families of the batch the engine draws, after the written ones. */
+    drawn?: string[];
+    composer?: unknown;
+  } = {},
 ) {
+  const families = [
+    ...written,
+    ...(over.drawn ?? []).map(
+      (familyKey) => ({ familyKey, bank: [] }) as unknown as Family,
+    ),
+  ];
   const config = { get: () => undefined } as unknown as ConfigService;
   const updateOne = jest.fn(() => ({
     exec: async () => ({ matchedCount: 1 }),
@@ -178,6 +192,7 @@ async function run(
     { reserve, settle } as never,
     config,
     { generateText } as never,
+    over.composer as never,
   );
   await generator.generate({
     jobId: over.jobId ?? '6b1ee54083296ae0accb548',
@@ -221,7 +236,7 @@ async function run(
         familyNameAr: 'ع',
         familyModality: 'text',
         evidenceType: 'none',
-        variantKey: family.bank[0].variant,
+        variantKey: family.bank[0]?.variant,
         mode: 'exploitation',
         difficulty: 'medium',
         cognitiveTask: 't',
@@ -380,6 +395,39 @@ describe('«اقرأ خصمك» Bank-Direct', () => {
     for (const row of stored) expect(row.authoring.bankDirect).toBeUndefined();
     // The bank still fixes the words over what the model wrote.
     expect(stored[0].draft.prompt).toEqual({ ar: CAPITAL.prompt });
+  }, 60000);
+
+  it('writes a batch of bank questions and drawn puzzles for nothing', async () => {
+    const drawn = { drawn: ['odd-one-among', 'count-the-legs'] };
+    const composer = new ComposedVisualService(new SvgRasterizer(), {
+      ingestBytes: jest.fn(async () => ({
+        status: 'resolved',
+        asset: {
+          url: '/uploads/card.png',
+          mimetype: 'image/png',
+          width: 1200,
+          height: 675,
+          sha256: 'a',
+        },
+      })),
+    } as never);
+    const { stored, blockers, generateText, reserve } = await run(families, {
+      ...drawn,
+      composer,
+    });
+    expect(generateText).not.toHaveBeenCalled();
+    expect(reserve).not.toHaveBeenCalled();
+    expect(stored).toHaveLength(5);
+    expect(blockers.flat()).toEqual([]);
+    expect(stored.slice(3).map((row) => row.draft.prompt.ar)).toEqual([
+      'مين الغريب بينهم؟',
+      'كم رجل عندهم كلهم؟',
+    ]);
+    for (const row of stored)
+      expect(row.draft.answerPayload.options).toHaveLength(4);
+    // Nobody to draw them: the batch is the model's again.
+    const without = await run(families, drawn);
+    expect(without.generateText).toHaveBeenCalled();
   }, 60000);
 
   it('keeps a picture question on the paid path: its picture is still to be found', async () => {

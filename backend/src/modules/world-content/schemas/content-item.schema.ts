@@ -56,6 +56,7 @@ const AnswerPayloadSchema = new MongooseSchema(
     correctValue: { type: Number },
     acceptedTolerance: { type: Number, min: 0 },
     acceptedAnswers: { type: [String], default: undefined },
+    keyWords: { type: [String], default: undefined },
     consensusRule: { type: String, enum: VoteConsensusRule },
     splitPayload: { type: SplitPayloadSchema, default: undefined },
   },

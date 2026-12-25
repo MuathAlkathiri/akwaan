@@ -50,7 +50,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 18 | `alphabet-position` | وين في الترتيب؟ | Text only | `closest` |
 | 19 | `classic-riddle` | فوازير | Text only | `multiple_choice` |
 | 20 | `proverb-completion` | كمّل المثل | Text only | `multiple_choice` |
-| 21 | `word-completion` | كمّل الكلمة | Text only | `multiple_choice` |
+| 21 | `word-completion` | كمّل الكلمة | Composed picture | `multiple_choice` |
 | 22 | `antonym` | وش عكسها؟ | Text only | `multiple_choice` |
 | 23 | `picture-initials` | أول حرف | Image (drawn) | `match` |
 | 24 | `bomb-first-letters` | ألعاب الحروف | Composed picture | `match` |
@@ -63,6 +63,9 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 31 | `sentence-dots-count` | كم نقطة في الجملة؟ | Composed picture | `closest` |
 | 32 | `letter-hunt-board` | كم مرة ظهر الحرف؟ | Composed picture | `closest` |
 | 33 | `sentence-dotted-ratio` | نسبة الحروف المنقوطة | Composed picture | `closest` |
+| 34 | `word-backwards` | الكلمة المقلوبة | Composed picture | `match` |
+| 35 | `one-word-fits` | كلمة تركب على الثلاث | Composed picture | `multiple_choice` |
+| 36 | `picture-proverb` | المثل بالرسمات | Composed picture | `match` |
 
 > Rows 16–18 were approved by the owner on 2026-11-24. Which families the engine generates today — and which are paused — is recorded in KNOWLEDGE.md §10b–11. A row whose only answer mode is `closest` is answered on the مين أقرب slider and is not a Moving XO family.
 

@@ -36,6 +36,31 @@ describe("Closest slider authoring", () => {
     });
   });
 
+  it("gives a proverb back its key words, and adds none to other items", () => {
+    const edited = (answerPayload: ContentItem["answerPayload"]) =>
+      buildContentItemPayload(
+        toContentItemForm({
+          id: "item-1",
+          scopeId: "scope-1",
+          worldId: "world-1",
+          prompt: { ar: "وش المثل؟" },
+          compatibleChallengeTypeIds: [],
+          answerPayload,
+          status: "draft",
+          isReusableAcrossSessions: false,
+          readiness: { readiness: "not_ready", blockers: [], warnings: [] },
+        } as unknown as ContentItem),
+      ).answerPayload;
+    const proverb = {
+      mode: "match" as const,
+      acceptedAnswers: ["إذا غاب القط العب يا فار"],
+      keyWords: ["قط|قطة", "فار"],
+    };
+    expect(edited(proverb)).toEqual(proverb);
+    const plain = { mode: "match" as const, acceptedAnswers: ["مثلث"] };
+    expect(edited(plain)).toEqual(plain);
+  });
+
   /**
    * The review page saves a whole draft built from this form, so a field the
    * form does not show has to come back from it all the same: two questions

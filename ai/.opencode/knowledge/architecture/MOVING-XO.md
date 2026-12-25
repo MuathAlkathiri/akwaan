@@ -24,9 +24,10 @@ An item the runtime can play carries:
 | `answerPayload.mode` | ContentItem | `multiple_choice` or `match` — nothing else |
 | `answerPayload.options` + `correctOptionId` | `multiple_choice` | |
 | `answerPayload.acceptedAnswers` | `match` | |
+| `answerPayload.keyWords` | `match`, «وش المثل؟» only | optional; the words a typed proverb must hold |
 
-Answer truth never leaves the server: `correctOptionId` and `acceptedAnswers`
-are absent from every projection.
+Answer truth never leaves the server: `correctOptionId`, `acceptedAnswers` and
+`keyWords` are absent from every projection.
 
 An item in any other answer mode is rejected by the same canonical parser used
 for launch inventory and post-reservation hydration. If a legacy or raced write
@@ -90,6 +91,23 @@ be marked wrong and lose the turn.
 `match` is acceptable only for short, single-token Arabic words with accepted
 aliases covering the plausible spellings. Anything longer, numeric, or with more
 than one defensible phrasing belongs in `multiple_choice`.
+
+### The one exception: «وش المثل؟» (owner, 2026-12-25)
+
+A proverb is many words, and everybody says it a little differently. The family
+`picture-proverb` is still typed, with no choices, because reading the drawings
+and shouting the proverb is the fun. Its items carry `keyWords`: two to five
+words, each of which may name other forms of itself after a bar (`قط|قطة|بس`).
+
+- The answer is right when every key word is in it, in any order, whatever the
+  small words between them are. `normalizeAnswer` folds the spelling as always.
+- One typo is forgiven, in one key word of four letters or more.
+- One typed word answers for one key word, and an answer more than two words
+  longer than the proverb is refused, so a list of guesses does not pass.
+- The reveal shows `acceptedAnswers[0]`, the proverb as people say it.
+
+An item without `keyWords` is compared whole, exactly as before. The rule lives
+in `backend/src/common/utils/key-word-matching.util.ts`.
 
 ## Scope and family boundaries
 
