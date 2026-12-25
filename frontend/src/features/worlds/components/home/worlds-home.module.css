@@ -1,12 +1,11 @@
 /*
  * The home page's own ground: charcoal that lightens section by section, with
- * the look's dots over it.
+ * the look's grain over it.
  */
 .page {
   /* One screen, with the host zoom of a television taken back out. */
   --vw: calc(100vw / var(--host-zoom, 1));
   --vh: calc(100svh / var(--host-zoom, 1));
-  --dots: radial-gradient(rgb(255 255 255 / 0.055) 1.5px, transparent 1.7px);
   /* The page starts darker than the lit ground, and lightens on the way down. */
   --look-ground: var(--look-page);
   overflow-x: clip;
@@ -32,15 +31,12 @@
 .worlds,
 .coming {
   position: relative;
-  background-size:
-    22px 22px,
-    auto;
 }
 .how {
   scroll-margin-top: 66px;
   padding: 36px 14px 44px;
   background-image:
-    var(--dots), linear-gradient(var(--look-page), var(--look-surface) 240px);
+    var(--look-grain), linear-gradient(var(--look-page), var(--look-surface) 240px);
   text-align: center;
 }
 .how .video {
@@ -51,9 +47,11 @@
   isolation: isolate;
   scroll-margin-top: 54px;
   padding: 34px 0 56px;
-  background-image:
-    var(--dots),
-    linear-gradient(var(--look-surface), var(--look-surface-2) 240px);
+  /* Its grain is in `home-worlds.module.css`, over the World's light. */
+  background-image: linear-gradient(
+    var(--look-surface),
+    var(--look-surface-2) 240px
+  );
 }
 .notice {
   width: min(560px, 100% - 32px);
@@ -64,7 +62,7 @@
   scroll-margin-top: 66px;
   padding: 44px 14px 48px;
   background-image:
-    var(--dots), linear-gradient(var(--look-surface-3), var(--look-edge) 240px);
+    var(--look-grain-soft), linear-gradient(var(--look-surface-3), var(--look-edge) 240px);
   text-align: center;
 }
 .asleep {
