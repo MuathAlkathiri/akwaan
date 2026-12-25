@@ -7,6 +7,10 @@ import { ContentEngineAnswerAliasController } from '../../content-engine/present
 import { ContentEngineAutopilotController } from '../../content-engine/presentation/content-engine-autopilot.controller';
 import { ContentEngineJobsController } from '../../content-engine/presentation/content-engine-jobs.controller';
 import { ContentEngineMediaLibraryController } from '../../content-engine/presentation/content-engine-media-library.controller';
+import {
+  ContentEngineMediaFetchController,
+  ContentEngineMediaFetchLinkController,
+} from '../../content-engine/presentation/content-engine-media-fetch.controller';
 import { ContentEngineReviewController } from '../../content-engine/presentation/content-engine-review.controller';
 import { ContentEngineInventoryController } from '../../content-engine/presentation/content-engine-inventory.controller';
 import { TokensController } from '../../entitlements/presentation/tokens.controller';
@@ -32,6 +36,8 @@ const CONTROLLERS = [
   ContentEngineAutopilotController,
   ContentEngineJobsController,
   ContentEngineMediaLibraryController,
+  ContentEngineMediaFetchController,
+  ContentEngineMediaFetchLinkController,
   ContentEngineReviewController,
   ContentEngineInventoryController,
   TokensController,

@@ -334,7 +334,7 @@ export interface MediaAudioCheckResult {
   reason?: string;
 }
 
-function parseJsonObject(raw: string): Record<string, unknown> | null {
+export function parseJsonObject(raw: string): Record<string, unknown> | null {
   const trimmed = raw.trim();
   if (!trimmed) return null;
   const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(trimmed);

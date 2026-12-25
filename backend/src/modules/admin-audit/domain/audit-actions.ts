@@ -92,13 +92,26 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   'ContentEngineReviewController.rescreen': engine('أعاد فحص سؤال'),
   'ContentEngineReviewController.createDraft': engine('حوّل سؤال لمسودة'),
   'ContentEngineReviewController.publishReady': engine('جهّز سؤال للنشر'),
-  'ContentEngineReviewController.attachMedia': engine('أرفق صورة لسؤال'),
   'ContentEngineReviewController.attachSuggestedMedia': engine(
     'أرفق صورة مقترحة لسؤال',
   ),
   'ContentEngineReviewController.reviewMedia': engine('راجع صورة سؤال'),
   'ContentEngineReviewController.acknowledgeMediaRights': engine(
     'أكّد حقوق صورة سؤال',
+  ),
+  'ContentEngineMediaFetchController.attachMedia': engine('أرفق ملف لسؤال'),
+  'ContentEngineMediaFetchController.attachPreparedClip': engine(
+    'جهّز مقطع صوت لسؤال',
+  ),
+  'ContentEngineMediaFetchController.finishVoicePreparation': engine(
+    'خلّص تجهيز مقاطع سؤال',
+  ),
+  'ContentEngineMediaFetchController.reportMediaFetchFailure': engine(
+    'ما قدر يجيب مقطع سؤال',
+  ),
+  'ContentEngineMediaFetchLinkController.link': engine('ربط خدمة المقاطع'),
+  'ContentEngineMediaFetchLinkController.revoke': engine(
+    'ألغى ربط خدمة المقاطع',
   ),
   'ContentEngineJobsController.preflight': engine('فحص دفعة قبل إطلاقها', SKIP),
   'ContentEngineJobsController.submit': engine('أطلق دفعة توليد'),
@@ -138,8 +151,14 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
     accounts('عدّل اشتراك حساب'),
 };
 
+/** Handlers that moved to another controller; rows written before keep the old key. */
+const MOVED: Record<string, string> = {
+  'ContentEngineReviewController.attachMedia':
+    'ContentEngineMediaFetchController.attachMedia',
+};
+
 export const auditAction = (key: string): AuditActionInfo | undefined =>
-  AUDIT_ACTIONS[key];
+  AUDIT_ACTIONS[MOVED[key] ?? key];
 
 export const AUDIT_RETENTION_DAYS = 365;
 export const AUDIT_PAGE_LIMIT = 50;

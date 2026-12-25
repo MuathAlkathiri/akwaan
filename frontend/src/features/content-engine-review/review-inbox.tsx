@@ -23,6 +23,7 @@ import {
   sourcesOf,
 } from "./candidate-question-view";
 import { MISSING_DISPLAY_NAME, useEngineNames } from "./engine-names";
+import { MediaFetchServiceNotice } from "./media-fetch-service";
 import { refusalText } from "./refusal-texts";
 import { OWNER_REJECT_REASONS, type OwnerRejectReason } from "./reject-reasons";
 import { CANDIDATE_URL_PARAM } from "./review-navigation";
@@ -210,6 +211,7 @@ export function ReviewInbox() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="sr-only">صندوق المراجعة</h1>
+      <MediaFetchServiceNotice />
       <header className="mb-3 space-y-2">
         <p className="text-lead font-black text-brand-navy" aria-live="polite">
           {status === "ready" ? `تنتظرك: ${visible.length}` : "تنتظرك: …"}
@@ -325,7 +327,17 @@ function InboxQuestion({
       {card.searchContradiction && <SearchWarning sources={card.searchContradiction.sources} />}
       {picture &&
         (audio ? (
-          <audio controls preload="metadata" src={getMediaUrl(picture)} className="w-full" />
+          <div>
+            <audio controls preload="metadata" src={getMediaUrl(picture)} className="w-full" />
+            {gameplaySlot(card)?.provenance?.clip && (
+              <Link
+                href={`/admin/content-engine?surface=review&${CANDIDATE_URL_PARAM}=${encodeURIComponent(card.candidateId)}`}
+                className="inline-flex min-h-12 items-center text-small font-bold underline"
+              >
+                عدّل بداية المقطع أو نهايته
+              </Link>
+            )}
+          </div>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img

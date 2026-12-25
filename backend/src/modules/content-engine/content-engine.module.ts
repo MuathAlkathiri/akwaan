@@ -110,6 +110,8 @@ import {
 } from './schemas/engine-media-library.schema';
 import { MediaVisualCheckService } from './application/media-visual-check.service';
 import { MediaAudioCheckService } from './application/media-audio-check.service';
+import { MediaFetchServiceService } from './application/media-fetch-service.service';
+import { YoutubeListenService } from './application/youtube-listen.service';
 import { CandidateMediaEnrichmentService } from './application/candidate-media-enrichment.service';
 import {
   ENGINE_MEDIA_DISCOVERY_PROVIDERS,
@@ -158,6 +160,14 @@ import { ContentEngineAutopilotController } from './presentation/content-engine-
 import { ContentEngineInventoryController } from './presentation/content-engine-inventory.controller';
 import { ContentEngineJobsController } from './presentation/content-engine-jobs.controller';
 import { ContentEngineReviewController } from './presentation/content-engine-review.controller';
+import {
+  ContentEngineMediaFetchController,
+  ContentEngineMediaFetchLinkController,
+} from './presentation/content-engine-media-fetch.controller';
+import {
+  EngineMediaFetchLinkDocument,
+  EngineMediaFetchLinkSchema,
+} from './schemas/engine-media-fetch-link.schema';
 import {
   EngineAutopilotHoldDocument,
   EngineAutopilotHoldSchema,
@@ -249,6 +259,10 @@ import {
         schema: EngineAutopilotSettingsSchema,
       },
       {
+        name: EngineMediaFetchLinkDocument.name,
+        schema: EngineMediaFetchLinkSchema,
+      },
+      {
         name: EngineAutopilotRoundDocument.name,
         schema: EngineAutopilotRoundSchema,
       },
@@ -265,6 +279,8 @@ import {
   ],
   controllers: [
     ContentEngineReviewController,
+    ContentEngineMediaFetchController,
+    ContentEngineMediaFetchLinkController,
     ContentEngineJobsController,
     ContentEngineInventoryController,
     ContentEngineAutopilotController,
@@ -581,6 +597,8 @@ import {
     MediaDiscoveryService,
     MediaVisualCheckService,
     MediaAudioCheckService,
+    YoutubeListenService,
+    MediaFetchServiceService,
     MediaLibraryService,
     CandidateMediaEnrichmentService,
     GEMINI_IMAGE_TEXT_CLEANER_PROVIDER,

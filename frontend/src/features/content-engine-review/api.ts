@@ -742,6 +742,27 @@ export const updateAutopilot = (patch: Partial<AutopilotSettings>) =>
 export const resumeAutopilot = (target: AutopilotTarget) =>
   unwrap<AutopilotView>(apiClient.post(`${AUTOPILOT_PATH}/resume`, target));
 
+const MEDIA_FETCH_SERVICE_PATH = "/admin/content-engine/media-fetch-service";
+
+/** The owner's machine that brings the YouTube clips, as the server sees it. */
+export interface MediaFetchServiceStatus {
+  state: "not-linked" | "never-seen" | "ok" | "silent" | "refused";
+  linked: boolean;
+  linkedAt: string | null;
+  lastSeenAt: string | null;
+  /** Questions whose clip waits for it. */
+  waiting: number;
+}
+
+export const getMediaFetchService = () =>
+  unwrap<MediaFetchServiceStatus>(apiClient.get(MEDIA_FETCH_SERVICE_PATH));
+
+export const linkMediaFetchService = (code: string) =>
+  unwrap<MediaFetchServiceStatus>(apiClient.post(`${MEDIA_FETCH_SERVICE_PATH}/link`, { code }));
+
+export const revokeMediaFetchService = () =>
+  unwrap<MediaFetchServiceStatus>(apiClient.post(`${MEDIA_FETCH_SERVICE_PATH}/revoke`, {}));
+
 /** This month's engine money, in micros (millionths of a riyal). */
 export interface EngineBudget {
   periodKey: string;
@@ -873,6 +894,8 @@ export const chooseCandidateMediaSuggestion = (
     downloadUrl: string;
     /** YouTube only: where the clip starts, when the reviewer says. */
     startSeconds?: number;
+    /** With a start: exactly this long. */
+    durationSeconds?: number;
   },
 ) =>
   unwrap<ReviewCandidate>(
