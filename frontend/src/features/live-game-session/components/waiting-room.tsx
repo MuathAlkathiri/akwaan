@@ -38,9 +38,11 @@ import { TeamNameEditor } from "./team-name-editor";
  * Each side holds its players and nobody else: a seat appears with its player
  * and goes with them, so the room never says how many a team should be.
  *
- * The two teams stand either side of the way in — the QR and the code in the
- * middle, because every phone in the room is pointed there. A tap on a player
- * opens what the host can do with them; a tap on the code copies it. There is
+ * On the big screen each team's side has its own QR, which joins that team; the
+ * address and the code stand above the two for whoever cannot scan. On the
+ * host's phone there is one QR between the sides, and it asks for the team. A
+ * tap on a player opens what the host can do with them; a tap on the code
+ * copies it. There is
  * no invite link or WhatsApp button here: each phone waiting in the room has
  * its own «نادِ أصحابك».
  *
@@ -304,10 +306,13 @@ export function WaitingRoom() {
           const slot = team.identity.slot;
           // Four stand two by two; everyone else at most three to a line.
           const perLine = side.length === 4 ? 2 : 3;
-          const lastLine =
-            side.length > perLine
-              ? Math.floor((side.length - 1) / perLine) * perLine
+          const lastLineOf = (each: number) =>
+            side.length > each
+              ? Math.floor((side.length - 1) / each) * each
               : Number.POSITIVE_INFINITY;
+          const lastLine = lastLineOf(perLine);
+          // Beside their QR, on the big screen, they stand two to a line.
+          const lastWideLine = lastLineOf(2);
           return (
             <section
               key={team.id}
@@ -316,6 +321,8 @@ export function WaitingRoom() {
                 "relative box-border flex min-w-0 flex-col self-stretch rounded-[28px] bg-[var(--look-surface-2)] p-4 ring-[3px] ring-inset",
                 index === 0 ? layout.first : layout.second,
                 PANEL[slot],
+                // And over the other side, which is drawn after this one.
+                side.some((person) => person.id === openPlayerId) && "z-10",
               )}
             >
               <div className="flex items-center justify-between gap-3">
@@ -351,8 +358,21 @@ export function WaitingRoom() {
                   </span>
                 )}
               </div>
+              <div
+                className={cn(
+                  "flex min-h-0 flex-1",
+                  // The QRs stand at the outer edges, as far apart as can be.
+                  index === 1 && "flex-row-reverse",
+                )}
+              >
+              <TeamQr
+                teamName={team.name}
+                {...(joinCode && typeof window !== "undefined"
+                  ? { url: buildJoinInvite(joinCode, team.id).url }
+                  : {})}
+              />
               {side.length === 0 ? (
-                <div className="flex flex-1 flex-col items-center justify-center gap-3 py-5">
+                <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-3 py-5">
                   <TeamMascot
                     slot={slot}
                     pose="phone"
@@ -368,7 +388,12 @@ export function WaitingRoom() {
               ) : (
                 <ul
                   aria-label={`لاعبين ${team.name}`}
-                  className="m-0 flex flex-1 list-none flex-wrap content-center items-start justify-center gap-y-3 p-0 pt-3"
+                  className={cn(
+                    "m-0 flex min-w-0 flex-1 list-none flex-wrap content-center items-start justify-center gap-y-3 p-0 pt-3",
+                    // Three lines of two, without making the page any taller:
+                    // a taller page is a smaller QR.
+                    side.length > 4 && "min-[1000px]:gap-y-0",
+                  )}
                 >
                   {side.map((person, seat) => {
                     const open = openPlayerId === person.id;
@@ -387,7 +412,10 @@ export function WaitingRoom() {
                           perLine === 2 ? "w-1/2" : "w-1/3",
                           side.length === 1 && "w-2/3",
                           side.length === 2 && "w-1/2",
+                          side.length > 1 && "min-[1000px]:w-1/2",
                           stageStyles.inn,
+                          // Its options stand over the players beside it.
+                          open && "z-30",
                         )}
                       >
                         <button
@@ -402,6 +430,7 @@ export function WaitingRoom() {
                           className={cn(
                             "box-border flex w-full flex-col items-center gap-1 rounded-[20px] px-1 pb-1.5 pt-4 transition-colors hover:bg-[var(--look-surface-3)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)] disabled:cursor-default",
                             open && "bg-[var(--look-surface-3)]",
+                            side.length > 4 && "min-[1000px]:pt-2.5",
                             !person.connected && "opacity-60",
                           )}
                         >
@@ -416,6 +445,9 @@ export function WaitingRoom() {
                                   : side.length === 3
                                     ? "h-[156px]"
                                     : "h-[118px]",
+                                side.length === 2 && "min-[1000px]:h-[150px]",
+                                side.length === 3 && "min-[1000px]:h-[132px]",
+                                side.length > 4 && "min-[1000px]:h-[72px]",
                               )}
                             />
                             {/* Over the head, so it never takes room from the
@@ -455,8 +487,11 @@ export function WaitingRoom() {
                               // The bottom line's opens upwards: the screen
                               // ends right under it.
                               seat >= lastLine
-                                ? "bottom-[calc(100%-46px)]"
-                                : "top-[calc(100%-46px)]",
+                                ? "max-[999px]:bottom-[calc(100%-46px)]"
+                                : "max-[999px]:top-[calc(100%-46px)]",
+                              seat >= lastWideLine
+                                ? "min-[1000px]:bottom-[calc(100%-46px)]"
+                                : "min-[1000px]:top-[calc(100%-46px)]",
                             )}
                           >
                             <LookButton
@@ -506,6 +541,7 @@ export function WaitingRoom() {
                   })}
                 </ul>
               )}
+              </div>
             </section>
           );
         })}
@@ -666,7 +702,33 @@ function CaptainCrown({ wearer }: { wearer: string }) {
   );
 }
 
-/** The way in: the QR, and under it the code, which a tap copies. */
+/** A team's own way in, on the big screen: whoever scans it joins this team. */
+function TeamQr({ teamName, url }: { teamName: string; url?: string }) {
+  return (
+    <div
+      data-testid="waiting-room-team-qr"
+      data-join-url={url}
+      className="hidden aspect-square w-[min(300px,54%)] flex-none place-items-center self-center rounded-[28px] bg-white p-4 text-[color:var(--look-ink)] min-[1000px]:grid"
+    >
+      {url ? (
+        <ScannableQr
+          value={url}
+          fluid
+          enlargedTitle={`كبّر رمز ${teamName}`}
+          dialogTitle={teamName}
+          className="rounded-none border-0 p-0 hover:shadow-none"
+        />
+      ) : (
+        <span className="text-[18px] font-bold">نجهّز الرمز…</span>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The room's code, which a tap copies, and on the host's phone the one QR that
+ * asks for a team.
+ */
 function JoinCard({
   someoneJoined,
   joinCode,
@@ -680,7 +742,7 @@ function JoinCard({
     <section
       aria-label="الانضمام"
       className={cn(
-        "flex min-w-0 flex-col items-center gap-4 text-center",
+        "flex min-w-0 flex-col items-center gap-4 text-center min-[1000px]:gap-0",
         layout.join,
       )}
     >
@@ -691,7 +753,8 @@ function JoinCard({
       <div
         data-testid="waiting-room-qr"
         data-join-code={joinCode ?? ""}
-        className="mt-1 grid aspect-square w-full max-w-[300px] place-items-center rounded-[28px] bg-white p-4 text-[color:var(--look-ink)] max-md:max-w-[200px]"
+        data-join-url={inviteUrl}
+        className="mt-1 grid aspect-square w-full max-w-[300px] place-items-center rounded-[28px] bg-white p-4 text-[color:var(--look-ink)] max-md:max-w-[200px] min-[1000px]:hidden"
       >
         {inviteUrl ? (
           <ScannableQr
@@ -704,7 +767,7 @@ function JoinCard({
         )}
       </div>
       {joinCode && (
-        <p className="m-0 flex flex-col items-center text-[18px] font-bold leading-[28px] text-[color:var(--look-on-soft)]">
+        <p className="m-0 flex flex-col items-center gap-x-3 text-[18px] font-bold leading-[28px] text-[color:var(--look-on-soft)] min-[1000px]:flex-row min-[1000px]:text-[21px]">
           <span>
             أو افتحوا <bdi className="text-white">playakwaan.com</bdi> واكتبوا
           </span>

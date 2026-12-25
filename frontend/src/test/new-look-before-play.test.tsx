@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { WaitingRoom } from "@/features/live-game-session/components/waiting-room";
+import { buildJoinInvite } from "@/lib/share";
 import { PLAYER_CHARACTER_KEYS } from "@/features/live-game-session/components/player-characters";
 import { JoinWait } from "@/features/live-game-session/match/components/lobby-phone";
 import { MatchHostScreen } from "@/features/live-game-session/match/components/match-host-screen";
@@ -181,14 +182,32 @@ describe("seats grow with the team", () => {
     }
   });
 
-  it("keeps the room's one released way in: one QR, one code", async () => {
-    render(wrap(<WaitingRoom />, room(1, 1)));
+  it("gives each team its own QR, and the room one written code", async () => {
+    const snapshot = room(1, 6);
+    render(wrap(<WaitingRoom />, snapshot));
     await waitFor(() =>
       expect(screen.getByTestId("waiting-room-code")).toHaveTextContent(
         "YQ6WBTN",
       ),
     );
-    expect(screen.getAllByTestId("qr-enlarge-trigger")).toHaveLength(1);
+    expect(screen.getAllByTestId("waiting-room-code")).toHaveLength(1);
+    for (const team of snapshot.teams) {
+      const side = screen.getByTestId(`waiting-room-side-${team.id}`);
+      // A full side keeps its code too: its players may scan again.
+      const qr = within(side).getByTestId("waiting-room-team-qr");
+      expect(qr).toHaveAttribute(
+        "data-join-url",
+        buildJoinInvite("YQ6WBTN", team.id).url,
+      );
+      expect(
+        within(qr).getByRole("button", { name: `كبّر رمز ${team.name}` }),
+      ).toBeInTheDocument();
+    }
+    // The host's phone keeps the link that asks for a team.
+    expect(screen.getByTestId("waiting-room-qr")).toHaveAttribute(
+      "data-join-url",
+      buildJoinInvite("YQ6WBTN").url,
+    );
   });
 });
 
