@@ -316,7 +316,7 @@ export function ComboPhoneAnswer({
       <Top timer={timer}>
         {compact ? (
           // The question moves up beside the clock, to leave the names the room.
-          <div className="flex min-h-[min(11.8dvh,92px)] min-w-0 flex-1 items-center gap-3">
+          <div className="mb-1.5 flex min-h-[min(11.8dvh,92px)] min-w-0 flex-1 items-center gap-3">
             {picture && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
