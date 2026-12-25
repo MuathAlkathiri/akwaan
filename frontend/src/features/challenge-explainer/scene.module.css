@@ -1,19 +1,18 @@
+/* The charcoal card the whole explainer lives in. */
+.page {
+  border-radius: 26px;
+  padding: clamp(12px, 1.6vw, 22px);
+}
+
 .template {
-  color: hsl(var(--brand-navy));
+  color: var(--look-on);
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-/* The approved board: a lavender sticker card with a purple shadow. */
-.card {
-  box-sizing: border-box;
-  padding: 14px 20px 18px;
-  border-radius: 26px;
-  background: #f6f3fc;
-  border: 3px solid hsl(var(--brand-navy));
-  box-shadow: 6px 7px 0 hsl(var(--brand-purple));
+.board {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -26,7 +25,7 @@
   gap: 0.75rem;
   @apply text-body;
   font-weight: 600;
-  color: #4b4380;
+  color: var(--look-on-soft);
 }
 
 .counter {
@@ -40,14 +39,6 @@
   align-items: center;
   justify-content: center;
   gap: 34px;
-  --team-1-tint: white;
-  --team-2-tint: white;
-  --team-1-fill: var(--card);
-  --team-2-fill: var(--card);
-  --team-1-fill-foreground: var(--brand-navy);
-  --team-2-fill-foreground: var(--brand-navy);
-  --team-1-text: var(--brand-navy);
-  --team-2-text: var(--brand-navy);
 }
 
 .deviceColumn {
@@ -66,36 +57,37 @@
   min-height: 30px;
   padding: 0 14px;
   border-radius: 999px;
-  background: white;
-  border: 2px solid hsl(var(--brand-navy));
+  background: var(--look-surface-3);
   @apply text-body;
   font-weight: 700;
-  color: hsl(var(--brand-navy));
+  color: var(--look-on);
   white-space: nowrap;
 }
 
 .deviceRole {
   font-weight: 500;
-  color: #4a5468;
+  color: var(--look-on-soft);
 }
 
 .phone,
 .screen {
   position: relative;
   overflow: hidden;
-  background: white;
-  border: 4px solid hsl(var(--brand-navy));
-  box-shadow: 5px 6px 0 hsl(var(--brand-navy));
+  /* A device keeps its body's outline. */
+  border: 4px solid var(--look-device);
   box-sizing: border-box;
   flex: none;
 }
 
+/* The Match page around a challenge's stage is the same charcoal. */
 .screen {
   border-radius: 16px;
+  background: var(--look-ground);
 }
 
 .phone {
   border-radius: 26px;
+  background: var(--look-cream);
 }
 
 .caption {
@@ -139,11 +131,11 @@
 
 .timelineTrack {
   width: 66.667%;
-  background: #e3dff0;
+  background: var(--look-track);
 }
 
 .timelineProgress {
-  background: hsl(var(--brand-navy));
+  background: var(--look-gold-deep);
   transition: width 220ms ease;
 }
 
@@ -189,9 +181,9 @@
 .controlRound,
 .controlPlay {
   border-radius: 50%;
-  border: 3px solid hsl(var(--brand-navy));
-  background: white;
-  color: hsl(var(--brand-navy));
+  border: 0;
+  background: var(--look-surface-3);
+  color: var(--look-on);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -206,13 +198,12 @@
 .controlPlay {
   width: 76px;
   height: 76px;
-  background: hsl(var(--brand-gold));
-  box-shadow: 4px 5px 0 hsl(var(--brand-navy));
+  background: var(--look-gold);
+  color: var(--look-ink);
 }
 
 .controlPlay:disabled {
   opacity: 0.5;
-  box-shadow: none;
 }
 
 .controlText {
@@ -220,7 +211,7 @@
   padding: 0 16px;
   border: 0;
   background: transparent;
-  color: hsl(var(--brand-navy));
+  color: var(--look-on);
   @apply text-body;
   font-weight: 600;
   display: inline-flex;
@@ -233,7 +224,7 @@
 .controlPlay:focus-visible,
 .controlText:focus-visible,
 .timelineButton:focus-visible {
-  outline: 3px solid hsl(var(--brand-purple));
+  outline: 3px solid var(--look-gold-deep);
   outline-offset: 3px;
 }
 
@@ -263,10 +254,16 @@
 }
 
 .screenCanvas {
-  padding: 24px 32px;
+  /* No foot: what stands on a stage's foot stands on the screen's. */
+  padding: 24px 32px 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+}
+
+/* A result fills the screen from its top, so its podiums end whole. */
+.screenCanvas:has(:global([data-testid="unified-challenge-result"])) {
+  padding-top: 0;
 }
 
 .screenCanvas > :global([data-testid="challenge-frame"]),
@@ -439,16 +436,14 @@
 }
 
 .ryoExplain {
-  margin: 14px 0 0;
+  margin: 14px 0 24px;
   padding: 14px 24px;
-  border: 3px solid hsl(var(--brand-navy));
   border-radius: 18px;
-  background: hsl(var(--brand-gold));
-  color: hsl(var(--brand-navy));
+  background: var(--look-gold);
+  color: var(--look-ink);
   @apply text-h3;
   font-weight: 800;
   text-align: center;
-  box-shadow: 4px 5px 0 hsl(var(--brand-navy));
 }
 
 .phoneCanvas {
@@ -463,7 +458,7 @@
 
 .controls button:focus-visible,
 .timelineButton:focus-visible {
-  outline: 3px solid hsl(var(--brand-purple));
+  outline: 3px solid var(--look-gold-deep);
   outline-offset: 3px;
 }
 
@@ -474,24 +469,6 @@
     animation: none !important;
     transition: none !important;
   }
-}
-
-.scene :global(.bg-sem-success),
-.scene :global(.bg-success),
-.scene :global(.bg-brand-mint),
-.scene :global(.bg-brand-mint-tint) {
-  background: hsl(var(--sem-success));
-  color: hsl(var(--brand-navy));
-  border: 2px solid hsl(var(--brand-navy));
-}
-
-.scene :global(.bg-sem-error),
-.scene :global(.bg-destructive),
-.scene :global(.bg-brand-coral),
-.scene :global(.bg-brand-coral-tint) {
-  background: hsl(var(--sem-error));
-  color: hsl(var(--brand-navy));
-  border: 2px solid hsl(var(--brand-navy));
 }
 
 /* The board takes the phone's own title row away: the pill above the phone
