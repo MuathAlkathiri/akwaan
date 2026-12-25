@@ -238,6 +238,22 @@ export function phoneOrbit(
 /** How far the pointer must travel before a press becomes a drag. */
 const DRAG_THRESHOLD = 6;
 
+/**
+ * Where a turning ring stops with Scope `index` at the top, the short way from
+ * `from`. A phone's capsules rest in the track's places, never between two.
+ */
+export function topOffset(
+  index: number,
+  count: number,
+  from: number,
+  phone: boolean,
+) {
+  const loop = count * STEP;
+  const top = index * STEP + STEP / 2 - 180;
+  const base = phone ? Math.round(top / STEP) * STEP : top;
+  return base + Math.round((from - base) / loop) * loop;
+}
+
 /** `ScopeCapsule` on a phone: smaller, with its name on up to two lines. */
 const PHONE_CAPSULE =
   "gap-0 rounded-[16px] [&>span:last-child]:whitespace-normal [&>span:last-child]:px-1.5 [&>span:last-child]:leading-[18px] [&>span:first-child:not(:last-child)]:-left-1 [&>span:first-child:not(:last-child)]:-top-1 [&>svg]:size-[24px]";
@@ -462,10 +478,7 @@ export function ScopeOrbit({
 
   /** Turns the ring the short way until Scope `index` stands at the top. */
   const bringToTop = (index: number) => {
-    const loop = count * STEP;
-    const base = index * STEP + STEP / 2 - 180;
-    const turnsAway = Math.round((offsetRef.current - base) / loop);
-    turnTo(base + turnsAway * loop);
+    turnTo(topOffset(index, count, offsetRef.current, Boolean(phone)));
   };
 
   const angleOf = (event: ReactPointerEvent) => {

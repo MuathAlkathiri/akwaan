@@ -7,8 +7,8 @@ import { buildJoinInvite } from "@/lib/share";
 import { getJoinAccess } from "../../api/live-session-api";
 
 /**
- * The way in for whoever comes late, small at the end of the turn's row; a tap makes
- * it big. It shows the room's own code while the server still says it is open,
+ * The way in for whoever comes late, small at the end of the turn's row; a tap
+ * makes it big. It shows the room's own code while the server still says it is open,
  * and never issues one: the waiting room does that.
  *
  * Only on screens with a corner to spare, and only for the host: the code is
@@ -24,8 +24,19 @@ export function BoardLateJoin({ sessionId }: { sessionId: string }) {
   // The link carries this site's address, which only the browser knows.
   const [inBrowser, setInBrowser] = useState(false);
   useEffect(() => setInBrowser(true), []);
+  // A long Match outlives its code; a dead QR would only send people nowhere.
+  const expiresAt = access.data?.expiresAt;
+  const [expired, setExpired] = useState(false);
+  useEffect(() => {
+    if (!expiresAt) return;
+    const left = new Date(expiresAt).getTime() - Date.now();
+    setExpired(left <= 0);
+    if (left <= 0) return;
+    const timer = window.setTimeout(() => setExpired(true), left);
+    return () => window.clearTimeout(timer);
+  }, [expiresAt]);
   const joinCode = access.data?.enabled ? access.data.joinCode : undefined;
-  if (!joinCode || !inBrowser) return null;
+  if (!joinCode || !inBrowser || expired) return null;
   return (
     <aside
       data-testid="board-late-join"

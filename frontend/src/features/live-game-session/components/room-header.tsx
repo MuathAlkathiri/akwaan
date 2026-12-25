@@ -77,7 +77,7 @@ export function OpenOnSecondScreen() {
           toast.error("ما قدرنا ننسخ الرابط تلقائيًا.");
         }
       }}
-      className="h-11 whitespace-nowrap rounded-full bg-[var(--look-surface-3)] px-[18px] text-[17px] max-sm:h-9 max-sm:px-3 max-sm:text-small font-bold text-white transition-colors hover:bg-[var(--look-edge)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)] max-sm:h-10 max-sm:px-3 max-sm:text-small"
+      className="h-11 whitespace-nowrap rounded-full bg-[var(--look-surface-3)] px-[18px] text-[17px] font-bold text-white transition-colors hover:bg-[var(--look-edge)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)] max-sm:h-10 max-sm:px-3 max-sm:text-small"
     >
       افتحها على شاشة ثانية
     </button>

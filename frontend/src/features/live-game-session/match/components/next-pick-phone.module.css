@@ -1,7 +1,12 @@
 /* The picker's phone held sideways: the three Worlds beside each other, each
    with its four challenges one under the other. */
 @media (orientation: landscape) and (max-height: 500px) {
+  /* With a browser's bars on, the fourth row may stand below the fold. */
+  .stage.stage {
+    overflow-y: auto;
+  }
   .worlds {
+    flex: none;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;

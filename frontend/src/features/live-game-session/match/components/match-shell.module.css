@@ -17,28 +17,24 @@
 .backdrop {
   display: none;
 }
-.page[data-look-page] > .backdrop,
-.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) > .backdrop {
+.page[data-look-page] > .backdrop {
   display: block;
 }
 
-.page[data-look-page],
-.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) {
+.page[data-look-page] {
   --look-on: #ffffff;
   --look-on-soft: var(--look-lavender-soft);
   isolation: isolate;
   background: var(--look-page);
 }
 
-.page[data-look-page] > header,
-.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) > header {
+.page[data-look-page] > header {
   border-color: transparent;
   background: transparent;
 }
 
 /* The stage stands on the page's own ground: no second glow, no card edge. */
-.page[data-look-page] [data-testid="fit-stage"] [data-look-stage],
-.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) [data-testid="fit-stage"] [data-look-stage] {
+.page[data-look-page] [data-testid="fit-stage"] [data-look-stage] {
   border-radius: 0;
   background-color: transparent;
   background-image: none;
@@ -48,8 +44,37 @@
    the foot of the screen, not on a line above it. */
 @media (min-width: 768px) {
   .page[data-look-page] .region,
+  .page[data-look-page] .region > [data-testid="fit-stage"] {
+    padding-bottom: 0;
+  }
+}
+
+/* The same page for a converted screen the shell does not know by name. In rules
+   of its own: a browser without :has() drops every rule that mentions it. */
+.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) > .backdrop {
+  display: block;
+}
+
+.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) {
+  --look-on: #ffffff;
+  --look-on-soft: var(--look-lavender-soft);
+  isolation: isolate;
+  background: var(--look-page);
+}
+
+.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) > header {
+  border-color: transparent;
+  background: transparent;
+}
+
+.page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) [data-testid="fit-stage"] [data-look-stage] {
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+}
+
+@media (min-width: 768px) {
   .page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) .region,
-  .page[data-look-page] .region > [data-testid="fit-stage"],
   .page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) .region > [data-testid="fit-stage"] {
     padding-bottom: 0;
   }

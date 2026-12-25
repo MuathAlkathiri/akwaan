@@ -49,7 +49,10 @@ export function PlayerLobby({ participantId }: { participantId: string }) {
         dir="rtl"
         className="mx-auto flex min-h-dvh max-w-lg flex-col items-center justify-center gap-5 px-6 py-10 text-center"
       >
-        <SessionConnectionStatus />
+        {/* The badge writes in ink, so it stands on cream. */}
+        <div className="flex rounded-full bg-[var(--look-cream)] p-1">
+          <SessionConnectionStatus />
+        </div>
         <KeyWordTitle
           text={participant.ready ? "جاهز — ننتظر الباقين" : "بانتظار المضيف"}
           className="text-[32px]"

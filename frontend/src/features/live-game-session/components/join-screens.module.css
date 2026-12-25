@@ -2,6 +2,10 @@
    the button stand on the right and the twelve characters on the left. Nothing
    changes on an upright phone. */
 @media (orientation: landscape) and (max-height: 500px) {
+  /* With a browser's bars on, the button may stand below the fold. */
+  .phone.phone {
+    overflow-y: auto;
+  }
   .name {
     display: grid;
     max-width: 880px;
@@ -47,7 +51,8 @@
   .who > svg {
     height: 62px;
   }
-  .teams {
+  .teams.teams {
+    min-height: 132px;
     flex-direction: row;
     gap: 18px;
   }

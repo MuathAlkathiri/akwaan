@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
@@ -13,6 +13,7 @@ import type { UnifiedBoardPosition } from "@/features/live-game-session/match/ty
 import {
   PHONE_NAME_PX,
   phoneOrbit,
+  topOffset,
 } from "@/features/worlds/components/scope-orbit";
 
 /** The room before the match and the board, in the new look (Task 4). */
@@ -346,6 +347,74 @@ describe("before the room is known", () => {
     expect(screen.getByTestId("match-header").className).toContain(
       "bg-transparent",
     );
+  });
+});
+
+describe("small and narrow screens", () => {
+  const css = (path: string) =>
+    readFileSync(
+      resolve(process.cwd(), "src/features/live-game-session", path),
+      "utf8",
+    );
+
+  it("a turning phone orbit comes to rest in its places after a focus", () => {
+    for (const count of [13, 16, 20])
+      for (let index = 0; index < count; index += 1) {
+        // `+ 0`: a rest at -0 is a rest at 0.
+        expect((topOffset(index, count, 90, true) % 45) + 0).toBe(0);
+        expect(Math.abs(topOffset(index, count, 90, false) % 45)).toBe(22.5);
+      }
+  });
+
+  it("lets a very short sideways phone reach every button", () => {
+    for (const path of [
+      "match/components/next-pick-phone.module.css",
+      "components/join-screens.module.css",
+    ])
+      expect(css(path), path).toMatch(/max-height: 500px[\s\S]*overflow-y: auto/);
+  });
+
+  it("keeps the dark page where the browser has no :has()", () => {
+    const rules = css("match/components/match-shell.module.css")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .split("}");
+    for (const rule of rules) {
+      const selector = rule.split("{").at(-2) ?? "";
+      if (selector.includes(":has(")) {
+        expect(selector).not.toContain("[data-look-page]");
+      }
+    }
+  });
+
+  it("gives the name being typed the whole line", () => {
+    render(wrap(<WaitingRoom />, room(3, 2)));
+    fireEvent.click(screen.getByTestId("team-name-edit-team-a"));
+    expect(screen.getByTestId("team-name-input-team-a")).toBeInTheDocument();
+    const side = screen.getByTestId("waiting-room-side-team-a");
+    expect(within(side).queryByTestId("waiting-room-count")).toBeNull();
+  });
+
+  it("opens an edge player's options towards the middle on a phone", () => {
+    render(wrap(<WaitingRoom />, room(3, 0)));
+    const menu = (name: string) => {
+      fireEvent.click(screen.getByRole("button", { name: `خيارات ${name}` }));
+      return screen.getByTestId("waiting-room-player-options").className;
+    };
+    expect(menu(NAMES[0])).toContain("max-md:right-0");
+    expect(menu(NAMES[1])).not.toMatch(/max-md:(left|right)-0/);
+    expect(menu(NAMES[2])).toContain("max-md:left-0");
+  });
+
+  it("takes the board's QR away once its code has run out", async () => {
+    screenIs(false);
+    api.getJoinAccess.mockResolvedValueOnce({
+      ...JOIN,
+      expiresAt: "2020-01-01T00:00:00.000Z",
+    });
+    render(wrap(<MatchShell actor="controller">{null}</MatchShell>, board()));
+    await waitFor(() => expect(api.getJoinAccess).toHaveBeenCalled());
+    await act(async () => {});
+    expect(screen.queryByTestId("board-late-join")).toBeNull();
   });
 });
 

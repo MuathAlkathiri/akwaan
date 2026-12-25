@@ -51,7 +51,10 @@ export function JoinPhone({
     <div dir="rtl" className="h-dvh">
       <LookStage
         data-testid={testId}
-        className="box-border flex h-full flex-col overflow-hidden font-play [container-type:size]"
+        className={cn(
+          "box-border flex h-full flex-col overflow-hidden font-play [container-type:size]",
+          sideways.phone,
+        )}
       >
         {children}
       </LookStage>

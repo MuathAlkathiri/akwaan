@@ -42,7 +42,10 @@ export function NextPickPhone({
     <PhoneFrameBody>
       <LookStage
         data-testid="next-pick-phone"
-        className="box-border flex min-h-0 flex-1 flex-col gap-[clamp(5px,1.8dvh,14px)] overflow-hidden px-[18px] pb-[clamp(8px,3.3dvh,26px)] pt-1"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col gap-[clamp(5px,1.8dvh,14px)] overflow-hidden px-[18px] pb-[clamp(8px,3.3dvh,26px)] pt-1",
+          styles.stage,
+        )}
       >
         <KeyWordTitle
           text={NEXT_PICK_COPY.title}

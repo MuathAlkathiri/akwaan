@@ -18,6 +18,7 @@ export function TeamNameEditor({
   disabled,
   onRename,
   wrap = false,
+  onEditing,
 }: {
   teamId: string;
   name: string;
@@ -25,8 +26,14 @@ export function TeamNameEditor({
   onRename: (name: string) => void;
   /** Break a long name onto a second line instead of cutting it. */
   wrap?: boolean;
+  /** Told when the field opens and closes. */
+  onEditing?: (editing: boolean) => void;
 }) {
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditingState] = useState(false);
+  const setEditing = (next: boolean) => {
+    setEditingState(next);
+    onEditing?.(next);
+  };
   const [draft, setDraft] = useState(name);
   const input = useRef<HTMLInputElement>(null);
 

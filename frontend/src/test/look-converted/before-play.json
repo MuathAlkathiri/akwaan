@@ -25,5 +25,6 @@
   "features/match-setup/components/setup-section.tsx",
   "features/match-setup/components/setup-progress.tsx",
   "features/match-setup/components/occurrence-world-step.tsx",
-  "features/match-setup/components/occurrence-scopes-step.tsx"
+  "features/match-setup/components/occurrence-scopes-step.tsx",
+  "features/live-game-session/components/waiting-room.module.css"
 ]

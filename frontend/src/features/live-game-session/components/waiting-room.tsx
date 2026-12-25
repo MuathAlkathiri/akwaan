@@ -27,6 +27,7 @@ import {
 import { KeyWordTitle } from "../match/components/key-word-title";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import { usePlaySound } from "../match/components/stage/play-sound";
+import layout from "./waiting-room.module.css";
 import stageStyles from "../match/components/stage/stage.module.css";
 import { TeamNameEditor } from "./team-name-editor";
 
@@ -83,6 +84,8 @@ export function WaitingRoom() {
   const command = useLiveSessionCommands();
   const play = usePlaySound();
   const [splitting, setSplitting] = useState(false);
+  /** The team whose name is being typed: the field takes the whole line. */
+  const [renaming, setRenaming] = useState<string>();
   const [openPlayerId, setOpenPlayerId] = useState<string>();
   // The server's own reason, not a shrug: a refused move and a stale revision
   // are different problems with different fixes.
@@ -286,7 +289,10 @@ export function WaitingRoom() {
       data-testid="waiting-room"
       className="flex flex-1 flex-col font-play text-[color:var(--look-on)]"
     >
-      <div className="mx-auto box-border grid w-full max-w-[1360px] flex-1 grid-cols-1 content-center items-center gap-x-7 gap-y-5 px-1 pt-2 sm:grid-cols-[minmax(0,1fr)_252px_minmax(0,1fr)] min-[1000px]:min-w-[1080px] min-[1000px]:grid-cols-[minmax(0,1fr)_300px_minmax(0,1fr)] sm:px-6">
+      <div className={cn(
+          "mx-auto box-border grid w-full max-w-[1360px] flex-1 content-center items-center gap-x-7 gap-y-5 px-1 pt-2 sm:px-6",
+          layout.room,
+        )}>
         <JoinCard
           someoneJoined={players.length > 0}
           joinCode={joinCode}
@@ -307,8 +313,8 @@ export function WaitingRoom() {
               key={team.id}
               data-testid={`waiting-room-side-${team.id}`}
               className={cn(
-                "relative box-border flex min-w-0 flex-col self-stretch rounded-[28px] bg-[var(--look-surface-2)] p-4 ring-[3px] ring-inset sm:row-start-1 sm:min-h-[460px]",
-                index === 0 ? "sm:col-start-1" : "sm:col-start-3",
+                "relative box-border flex min-w-0 flex-col self-stretch rounded-[28px] bg-[var(--look-surface-2)] p-4 ring-[3px] ring-inset",
+                index === 0 ? layout.first : layout.second,
                 PANEL[slot],
               )}
             >
@@ -328,12 +334,15 @@ export function WaitingRoom() {
                     name={team.name}
                     disabled={busy}
                     wrap
+                    onEditing={(editing) =>
+                      setRenaming(editing ? team.id : undefined)
+                    }
                     onRename={(name) =>
                       act(() => rename.mutate({ teamId: team.id, name }))
                     }
                   />
                 </h2>
-                {side.length > 0 && (
+                {side.length > 0 && renaming !== team.id && (
                   <span
                     data-testid="waiting-room-count"
                     className="flex-none text-[18px] font-bold text-[color:var(--look-on-soft)]"
@@ -347,7 +356,7 @@ export function WaitingRoom() {
                   <TeamMascot
                     slot={slot}
                     pose="phone"
-                    className="block h-[210px] w-auto max-sm:h-[130px]"
+                    className="block h-[210px] w-auto max-md:h-[130px]"
                   />
                   <p
                     data-testid="waiting-room-empty-side"
@@ -364,6 +373,10 @@ export function WaitingRoom() {
                   {side.map((person, seat) => {
                     const open = openPlayerId === person.id;
                     const isCaptain = person.id === captainId;
+                    const inLine = Math.min(
+                      perLine,
+                      side.length - Math.floor(seat / perLine) * perLine,
+                    );
                     return (
                       <li
                         key={person.id}
@@ -392,12 +405,12 @@ export function WaitingRoom() {
                             !person.connected && "opacity-60",
                           )}
                         >
-                          <span className="relative block flex-none">
+                          <span className="relative block max-w-full flex-none">
                             <SeatCharacter
                               avatarKey={person.avatarKey}
                               slot={slot}
                               className={cn(
-                                "block w-auto max-sm:h-[84px]",
+                                "block w-auto max-w-full max-md:h-[84px]",
                                 side.length <= 2
                                   ? "h-[196px]"
                                   : side.length === 3
@@ -432,6 +445,13 @@ export function WaitingRoom() {
                             className={cn(
                               look.light,
                               "absolute left-1/2 z-30 box-border flex w-[250px] -translate-x-1/2 flex-col gap-2 rounded-[24px] bg-[var(--look-cream)] p-3",
+                              // On a phone the outer seats' open inwards.
+                              inLine > 1 &&
+                                seat % perLine === 0 &&
+                                "max-md:left-auto max-md:right-0 max-md:translate-x-0",
+                              inLine > 1 &&
+                                seat % perLine === inLine - 1 &&
+                                "max-md:left-0 max-md:translate-x-0",
                               // The bottom line's opens upwards: the screen
                               // ends right under it.
                               seat >= lastLine
@@ -634,7 +654,10 @@ function JoinCard({
   return (
     <section
       aria-label="الانضمام"
-      className="flex min-w-0 flex-col items-center gap-4 text-center sm:col-start-2 sm:row-start-1"
+      className={cn(
+        "flex min-w-0 flex-col items-center gap-4 text-center",
+        layout.join,
+      )}
     >
       <KeyWordTitle
         text={someoneJoined ? "باقي أحد؟ امسحوا" : "امسحوا وادخلوا"}
@@ -643,7 +666,7 @@ function JoinCard({
       <div
         data-testid="waiting-room-qr"
         data-join-code={joinCode ?? ""}
-        className="mt-1 grid aspect-square w-full max-w-[300px] place-items-center rounded-[28px] bg-white p-4 text-[color:var(--look-ink)] max-sm:max-w-[200px]"
+        className="mt-1 grid aspect-square w-full max-w-[300px] place-items-center rounded-[28px] bg-white p-4 text-[color:var(--look-ink)] max-md:max-w-[200px]"
       >
         {inviteUrl ? (
           <ScannableQr
