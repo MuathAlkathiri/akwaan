@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { ComboGameplayPanel } from "@/features/live-game-session/components/combo-gameplay-panel";
+import { ComboPhoneAnswer } from "@/features/live-game-session/components/combo-phone-screen";
 import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
@@ -198,6 +199,45 @@ describe("a reload in the middle lands on the current step", () => {
     const view = render(tree(question()));
     view.rerender(tree(fell));
     expect(screen.getByTestId("combo-ladder").dataset.falling).toBe("true");
+  });
+});
+
+describe("a tower taller than its questions", () => {
+  it("keeps every floor the room saw until it falls", () => {
+    // Two questions taken, one of them forced: three points.
+    const view = render(tree(question({ unbankedPoints: 3 })));
+    expect(floors()).toHaveLength(3);
+    view.rerender(tree({ ...fell, lastQuestionRevealJson: reveal(false, 0) }));
+    expect(floors()).toHaveLength(3);
+    view.rerender(tree(fell));
+    expect(screen.getByTestId("combo-ladder").dataset.falling).toBe("true");
+    expect(floors()).toHaveLength(3);
+  });
+});
+
+describe("a phone while a name is typed", () => {
+  const answer = (typing: boolean) => (
+    <ComboPhoneAnswer
+      timer={{ seconds: 40, fraction: 0.7 }}
+      stake={2}
+      prompt="وش اسمه؟"
+      picture={{ src: "/p.jpg", alt: "ملعب" }}
+      forced={false}
+      picker={<input aria-label="الجواب" />}
+      ready={false}
+      sending={false}
+      onSubmit={vi.fn()}
+      typing={typing}
+    />
+  );
+  it("puts the question beside the clock, so the names get the room", () => {
+    const view = render(answer(false));
+    const ring = screen.getByTestId("ring-timer");
+    view.rerender(answer(true));
+    expect(screen.getByTestId("ring-timer")).toBe(ring);
+    const row = ring.parentElement!;
+    expect(row).toContainElement(screen.getByTestId("combo-prompt"));
+    expect(row).toContainElement(screen.getByAltText("ملعب"));
   });
 });
 

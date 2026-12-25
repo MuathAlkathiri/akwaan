@@ -78,6 +78,7 @@ export function MovingXoPhonePanel({
   );
   // A move already played when this phone opened: it is drawn landed.
   const openedOn = useRef(view.lastMove?.resolvedAt);
+  const openedLocked = useRef(view.decisivePhase);
   const waitingForNext = useWaitingForNextQuestion();
   const phase = waitingForNext ? "question-pending" : view.phase;
   const terminal = phase === "completed";
@@ -256,6 +257,7 @@ export function MovingXoPhonePanel({
             board={view.board}
             teams={teams}
             locked={view.decisivePhase}
+            lockedStill={openedLocked.current}
             winningLine={won ? winningLineOf(view.board) : []}
           />
         }
@@ -303,6 +305,7 @@ export function MovingXoPhonePanel({
             board={view.board}
             teams={teams}
             locked={view.decisivePhase}
+            lockedStill={openedLocked.current}
             move={{
               to: kept.cell,
               from: kept.fromCell,
@@ -424,6 +427,7 @@ export function MovingXoPhonePanel({
               teams={teams}
               tile="lavender"
               locked={view.decisivePhase}
+              lockedStill={openedLocked.current}
               goldCells={view.legalCells.length ? view.legalCells : openCells(view.board.cells)}
               {...(ghost !== undefined ? { ghostCell: ghost } : {})}
               label={
@@ -481,6 +485,7 @@ export function MovingXoPhonePanel({
           board={view.board}
           teams={teams}
           locked={view.decisivePhase}
+          lockedStill={openedLocked.current}
           {...(ghost !== undefined ? { ghostCell: ghost } : {})}
         />
       }

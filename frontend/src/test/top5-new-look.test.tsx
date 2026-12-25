@@ -170,6 +170,18 @@ describe("the big screen", () => {
 });
 
 describe("the phone", () => {
+  it("keeps the small line under each decision in the reading face", () => {
+    const runtime = playing([A, A]) as { availableActions: string[] };
+    runtime.availableActions = ["mode:decide-card"];
+    render(tree(runtime as never, "p-a"));
+    for (const id of ["top5-keep", "top5-give"]) {
+      const line = screen.getByTestId(id).lastElementChild!;
+      expect(line).toHaveTextContent("تحسها");
+      expect(line.className).toContain("[font-family:var(--font-play)]");
+    }
+  });
+
+
   it("marks the slipped card with the same fingerprint as the big screen", () => {
     render(tree(playing([A, A, A]), "p-a"));
     expect(screen.getByTestId("top5-slipped-tag")).toHaveAttribute(

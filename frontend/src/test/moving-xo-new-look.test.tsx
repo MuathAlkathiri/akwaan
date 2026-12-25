@@ -212,3 +212,21 @@ describe("the page it stands on", () => {
     );
   });
 });
+
+describe("الحسم", () => {
+  const corners = () => [
+    ...document.querySelectorAll<SVGElement>("[data-locked='true']"),
+  ];
+  it("closes the corners as it starts, and finds them closed after a reload", () => {
+    const view = render(tree(moved(20_000)));
+    expect(corners()).toHaveLength(0);
+    view.rerender(tree(moved(20_000, { decisivePhase: true })));
+    expect(corners()).toHaveLength(6);
+    expect(corners().every((path) => path.dataset.still === "false")).toBe(true);
+    view.unmount();
+
+    render(tree(moved(20_000, { decisivePhase: true })));
+    expect(corners()).toHaveLength(6);
+    expect(corners().every((path) => path.dataset.still === "true")).toBe(true);
+  });
+});

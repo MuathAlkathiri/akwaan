@@ -212,6 +212,7 @@ export function MovingXoScreen({
 
   // A move already played when this screen opened: it is drawn landed.
   const openedOn = useRef(view.lastMove?.resolvedAt);
+  const openedLocked = useRef(view.decisivePhase);
 
   // Every puzzle this screen has shown, so a wrong answer's beat can keep
   // its picture up after the server has moved on to the next one.
@@ -328,6 +329,7 @@ export function MovingXoScreen({
       board={view.board}
       teams={teams}
       locked={view.decisivePhase}
+      lockedStill={openedLocked.current}
       {...extra}
     />
   );

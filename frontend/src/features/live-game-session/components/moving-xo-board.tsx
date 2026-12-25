@@ -222,6 +222,7 @@ export function MovingXoBoard({
   goldCells = [],
   winningLine = [],
   locked = false,
+  lockedStill = false,
   move,
   tile = "cream",
   onPlace,
@@ -244,6 +245,8 @@ export function MovingXoBoard({
   move?: { to: number; from: number | null; still?: boolean };
   /** الحسم: every mark is held in its place. */
   locked?: boolean;
+  /** It was already locked when this screen opened. */
+  lockedStill?: boolean;
   /** The tiles' own colour: lavender on a cream phone, cream anywhere else. */
   tile?: "cream" | "lavender";
   onPlace?: (cell: number) => void;
@@ -319,12 +322,13 @@ export function MovingXoBoard({
                 {locked && owner && !winning && (
                   <path
                     data-locked="true"
+                    data-still={lockedStill ? "true" : "false"}
                     d={clampOf(cell)}
                     fill="none"
                     stroke="var(--look-gold-deep)"
                     strokeWidth={11}
                     strokeLinecap="round"
-                    className={styles.clamp}
+                    className={lockedStill ? undefined : styles.clamp}
                     style={{ animationDelay: `${200 + cell * 70}ms` }}
                   />
                 )}

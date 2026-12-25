@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { LookStage } from "@/components/look/look-stage";
 import type { TeamSlot } from "@/lib/team-identity";
@@ -159,7 +159,7 @@ export function ComboTvPlay({
   questionsPerRun,
   cleared,
   stake,
-  floors = stake,
+  floors,
   timer,
   picture,
   teams,
@@ -199,6 +199,13 @@ export function ComboTvPlay({
   const glow = useStageGlow(rayColor);
   const active = teams.find((team) => team.id === activeTeamId) ?? teams[0];
   const kind = moment.kind;
+  // A forced question pays more than one, so a tower can be taller than its
+  // questions: it comes down with every floor the room saw. A screen opened
+  // after the points went has only the questions to go by.
+  const stood = useRef<number>();
+  const lost = kind === "fall" || floors !== undefined;
+  if (!lost) stood.current = stake;
+  const standing = lost ? (stood.current ?? floors ?? cleared) : stake;
   const forcedNext =
     (kind === "question" && moment.forced) || kind === "trap";
   const holderStatus = (kind: PersonPhraseKind, nobody: string) =>
@@ -260,7 +267,7 @@ export function ComboTvPlay({
             : "على المحك"
       }
     >
-      <ComboCoin points={stake} size={comboCoinSize(floors)} />
+      <ComboCoin points={stake} size={comboCoinSize(standing)} />
     </ComboStake>
   );
   const withPicture = kind === "question" && Boolean(picture);
@@ -295,7 +302,7 @@ export function ComboTvPlay({
       key="tower"
       slot={active.slot}
       cleared={cleared}
-      floors={kind === "fall" ? cleared : floors}
+      floors={standing}
       fallen={kind === "fall"}
       shaken={kind === "trap"}
       {...(kind === "fall" || kind === "bank" ? {} : { coin })}

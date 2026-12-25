@@ -22,7 +22,9 @@ import {
 
 /** The two decisions: the same size and weight, neither dressed as danger. */
 const DECISION =
-  "min-h-[clamp(48px,13.3dvh,104px)] flex-col gap-0 rounded-[22px] px-[18px] py-[clamp(4px,1.2dvh,10px)] text-center font-play text-[17px] font-bold leading-[25px]";
+  "min-h-[clamp(48px,13.3dvh,104px)] flex-col gap-0 rounded-[22px] px-[18px] py-[clamp(4px,1.2dvh,10px)] text-center";
+const DECISION_LINE =
+  "text-[17px] font-bold leading-[25px] [font-family:var(--font-play)]";
 const DECISION_WORD =
   "block text-[31px] font-normal leading-[42px] [font-family:var(--look-title-font)]";
 
@@ -135,7 +137,7 @@ export function Top5PhoneDecide({
                 className={cn(PHONE_GOLD, DECISION, styles.button)}
               >
                 <strong className={DECISION_WORD}>{copy.keep}</strong>
-                {copy.keepLine}
+                <span className={DECISION_LINE}>{copy.keepLine}</span>
               </button>
               <button
                 type="button"
@@ -150,7 +152,7 @@ export function Top5PhoneDecide({
                 )}
               >
                 <strong className={DECISION_WORD}>{copy.give}</strong>
-                {copy.giveLine}
+                <span className={DECISION_LINE}>{copy.giveLine}</span>
               </button>
             </div>
           </MobileActionArea>

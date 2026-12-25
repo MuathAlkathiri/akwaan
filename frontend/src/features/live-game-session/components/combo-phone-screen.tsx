@@ -314,7 +314,22 @@ export function ComboPhoneAnswer({
   return (
     <PhoneFrameBody className={styles.frame}>
       <Top timer={timer}>
-        {compact ? null : <Balance points={stake} />}
+        {compact ? (
+          // The question moves up beside the clock, to leave the names the room.
+          <div className="flex min-h-[min(11.8dvh,92px)] min-w-0 flex-1 items-center gap-3">
+            {picture && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={picture.src}
+                alt={picture.alt}
+                className="box-border h-[min(11.8dvh,92px)] w-[110px] flex-none rounded-[14px] bg-white object-cover"
+              />
+            )}
+            {question}
+          </div>
+        ) : (
+          <Balance points={stake} />
+        )}
       </Top>
       <main
         data-testid="combo-phone-answer"
@@ -326,24 +341,7 @@ export function ComboPhoneAnswer({
           "box-border flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[min(3.3dvh,26px)] pt-1",
         )}
       >
-        {compact ? (
-          <div
-            className={cn(
-              styles.read,
-              "mb-[min(1.8dvh,14px)] flex min-h-[min(9dvh,72px)] flex-none items-center gap-3.5",
-            )}
-          >
-            {picture && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={picture.src}
-                alt={picture.alt}
-                className="box-border h-[min(11.8dvh,92px)] w-[122px] flex-none rounded-[14px] bg-white object-cover"
-              />
-            )}
-            {question}
-          </div>
-        ) : (
+        {!compact && (
           <div
             className={cn(
               styles.read,
