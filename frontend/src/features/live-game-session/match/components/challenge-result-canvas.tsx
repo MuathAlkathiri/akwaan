@@ -10,6 +10,7 @@ import { teamName } from "../presentation";
 import type { MatchChallengeResult } from "../types";
 import { ChallengeResultActionContext } from "./challenge-result-action";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
+import { UnderlinedWord } from "./key-word-title";
 import { Confetti, Crown, WinSound } from "./stage/celebration";
 import { NextArrow } from "./stage/drawn-phone";
 import { TeamDot } from "./stage/play-field";
@@ -134,15 +135,18 @@ export function ChallengeResultCanvas({
         >
           {winnerName ? (
             <>
-              كفو يا <bdi>{winnerName}</bdi>!
+              كفو يا{" "}
+              <UnderlinedWord tone="inherit">
+                <bdi>{winnerName}</bdi>!
+              </UnderlinedWord>
             </>
           ) : (
-            "تعادل!"
+            <UnderlinedWord tone="inherit">تعادل!</UnderlinedWord>
           )}
         </h1>
         <p
           data-testid="challenge-match-point"
-          className="m-0 text-[21px] font-medium leading-[30px] text-[color:var(--look-on-soft)]"
+          className="m-0 mt-2.5 text-[21px] font-medium leading-[30px] text-[color:var(--look-on-soft)]"
         >
           {!winnerName
             ? "محد قدر على الثاني، وما فيه نقطة هالمرة"
@@ -154,7 +158,9 @@ export function ChallengeResultCanvas({
 
       <div
         className={cn(
-          "mx-auto box-border flex w-full max-w-[1340px] flex-1 px-8",
+          // An upright tablet has no room for three columns: the rounds take the
+          // whole width, with the podium and the way on under them.
+          "mx-auto box-border flex w-full max-w-[1340px] flex-1 px-8 max-[1023px]:flex-wrap max-[1023px]:justify-center max-[1023px]:gap-y-0 max-[1023px]:px-5",
           long ? "gap-6" : "gap-8",
           rows.length === 0 && "justify-center",
         )}
@@ -163,7 +169,7 @@ export function ChallengeResultCanvas({
           <section
             aria-label={listTitle}
             className={cn(
-              "min-w-0 basis-0 self-center py-4",
+              "min-w-0 basis-0 self-center py-4 max-[1023px]:flex-none max-[1023px]:basis-full",
               long ? "flex-[2.1]" : "flex-[1.6]",
             )}
           >
@@ -185,7 +191,7 @@ export function ChallengeResultCanvas({
                 "m-0 list-none p-0",
                 long
                   ? "grid grid-flow-col grid-cols-2 gap-x-3 gap-y-2"
-                  : "flex max-w-[540px] flex-col gap-2.5",
+                  : "flex max-w-[540px] flex-col gap-2.5 max-[1023px]:max-w-none",
               )}
               style={
                 long
@@ -239,7 +245,11 @@ export function ChallengeResultCanvas({
           </section>
         )}
 
-        <div className="flex flex-none items-end self-end" data-testid="challenge-podium">
+        {/* Under the rounds, the crown needs its own room above the podium. */}
+        <div
+          className="flex flex-none items-end self-end max-[1023px]:pt-14"
+          data-testid="challenge-podium"
+        >
           {podium.map((team, index) => {
             const won = team.id === winnerId;
             return (
@@ -339,7 +349,7 @@ export function ChallengeResultCanvas({
           })}
         </div>
 
-        <section className="flex min-w-0 flex-1 basis-0 flex-col items-end self-center">
+        <section className="flex min-w-0 flex-1 basis-0 flex-col items-end self-center max-[1023px]:items-center">
           <div className="flex flex-col items-center gap-7">
             {podium.length === 2 && podium.every((team) => team.score !== undefined) && (
               <div

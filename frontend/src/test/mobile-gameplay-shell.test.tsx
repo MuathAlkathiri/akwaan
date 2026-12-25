@@ -1,12 +1,19 @@
-import { render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { cleanup, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import {
   ParticipantMatchView,
   ControllerMatchView,
 } from "@/features/live-game-session/match/views";
-import { mobilePhaseOf } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
+import {
+  MobileGameplayShell,
+  mobilePhaseOf,
+} from "@/features/live-game-session/match/components/mobile-gameplay-shell";
+import shell from "@/features/live-game-session/match/components/mobile-gameplay-shell.module.css";
+import { LookStage } from "@/components/look/look-stage";
 import type { LiveSessionSnapshot } from "@/features/live-game-session/model";
 
 /**
@@ -533,5 +540,74 @@ describe("the shared verdict control", () => {
   it("stays away when the player cannot sign the signal", () => {
     onPhone(runtime({ currentContentItemId: "item-7" }), {});
     expect(screen.queryByTestId("question-verdict")).toBeNull();
+  });
+});
+
+/**
+ * Which ground the phone stands on, by the shell's real stylesheet: charcoal
+ * while the screen inside is a converted one, today's light page otherwise.
+ */
+describe("the ground a phone screen stands on", () => {
+  let sheet: HTMLStyleElement;
+  beforeEach(() => {
+    sheet = document.createElement("style");
+    sheet.textContent = readFileSync(
+      resolve(
+        process.cwd(),
+        "src/features/live-game-session/match/components/mobile-gameplay-shell.module.css",
+      ),
+      "utf8",
+    ).replace(/\.(shell|main)\b/g, (_, name) => `.${shell[name]}`);
+    document.head.append(sheet);
+  });
+  afterEach(() => {
+    cleanup();
+    sheet.remove();
+  });
+
+  const inside = (stage: string, screenInside: React.ReactNode) => {
+    render(
+      <LiveSessionContext.Provider
+        value={
+          {
+            snapshot: snapshotWith(stage),
+            connection: "connected",
+            resync: vi.fn(),
+          } as never
+        }
+      >
+        <MobileGameplayShell participantId="p-1" turnAlert={false}>
+          {screenInside}
+        </MobileGameplayShell>
+      </LiveSessionContext.Provider>,
+    );
+    const style = getComputedStyle(screen.getByTestId("mobile-gameplay-shell"));
+    return {
+      strip: style.getPropertyValue("--shell-strip").trim(),
+      text: style.getPropertyValue("--look-on").trim(),
+    };
+  };
+
+  it("turns the strips charcoal, text and all, above a converted screen", () => {
+    expect(inside("preflight", <LookStage>جاهزين</LookStage>)).toEqual({
+      strip: "var(--look-page)",
+      text: "#ffffff",
+    });
+  });
+
+  it("stays charcoal through the wait between the lobby and the count", () => {
+    expect(
+      inside("challenge", <div data-preparing="initial">نجهّز التحدي…</div>).text,
+    ).toBe("#ffffff");
+  });
+
+  it.each([
+    ["a screen in the old look", <p key="old">سؤال</p>],
+    ["the wait between two questions", <p key="gap" data-preparing="recurring" />],
+  ])("stays light above %s", (_name, screenInside) => {
+    expect(inside("challenge", screenInside)).toEqual({
+      strip: "var(--look-cream)",
+      text: "",
+    });
   });
 });

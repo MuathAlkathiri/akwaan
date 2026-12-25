@@ -40,16 +40,17 @@ export function Crown() {
   );
 }
 
+/** Where each piece comes to rest: scattered behind the result, never in a line. */
 const CONFETTI = [
-  { left: 8, delay: 0, slot: "gold" },
-  { left: 17, delay: 380, slot: "1" },
-  { left: 26, delay: 120, slot: "mint" },
-  { left: 38, delay: 620, slot: "2" },
-  { left: 49, delay: 240, slot: "gold" },
-  { left: 61, delay: 500, slot: "coral" },
-  { left: 72, delay: 60, slot: "1" },
-  { left: 83, delay: 440, slot: "mint" },
-  { left: 92, delay: 200, slot: "2" },
+  { left: 8, top: 9, turn: 24, delay: 0, slot: "gold" },
+  { left: 17, top: 27, turn: -18, delay: 380, slot: "1" },
+  { left: 26, top: 40, turn: 40, delay: 120, slot: "mint" },
+  { left: 38, top: 9, turn: 24, delay: 620, slot: "2" },
+  { left: 49, top: 27, turn: -18, delay: 240, slot: "gold" },
+  { left: 61, top: 0, turn: 0, delay: 500, slot: "coral" },
+  { left: 72, top: 40, turn: 40, delay: 60, slot: "1" },
+  { left: 83, top: 27, turn: -18, delay: 440, slot: "mint" },
+  { left: 92, top: 0, turn: 0, delay: 200, slot: "2" },
 ] as const;
 
 export function Confetti() {
@@ -59,7 +60,7 @@ export function Confetti() {
         <i
           key={index}
           className={cn(
-            "absolute top-0 block h-[18px] w-[10px] rounded-[3px]",
+            "absolute block h-[18px] w-[10px] rounded-[3px]",
             piece.slot === "gold"
               ? "bg-[hsl(var(--brand-gold))]"
               : piece.slot === "mint"
@@ -71,7 +72,12 @@ export function Confetti() {
                     : "bg-team-2-base",
             styles.confetti,
           )}
-          style={{ left: `${piece.left}%`, animationDelay: `${piece.delay}ms` }}
+          style={{
+            left: `${piece.left}%`,
+            top: `${piece.top}%`,
+            rotate: `${piece.turn}deg`,
+            animationDelay: `${piece.delay}ms`,
+          }}
         />
       ))}
     </div>

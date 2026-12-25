@@ -452,6 +452,16 @@ describe("home is a dashboard of Worlds", () => {
     expect(bar).toHaveAttribute("data-pinned", "true");
   });
 
+  it("follows the player over «اختره» only once all three are in", () => {
+    renderHome();
+    const bar = screen.getByTestId("world-selection-sidebar");
+    pick("كرة القدم");
+    pick("أنمي");
+    expect(bar).toHaveAttribute("data-ready", "false");
+    pick("ألعاب الفيديو");
+    expect(bar).toHaveAttribute("data-ready", "true");
+  });
+
   it("finds a World picked earlier in its place, with the wheel at rest", () => {
     const { unmount } = renderHome();
     pick("أنمي");

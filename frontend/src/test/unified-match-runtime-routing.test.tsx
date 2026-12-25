@@ -432,6 +432,22 @@ describe("a running challenge is routed by its runtime mode key", () => {
     });
     expect(mocks.adoptSnapshot).toHaveBeenCalledWith(boardSnapshot);
   });
+
+  it.each(["read-your-opponent", "first-note"])(
+    "says a refused pause in the page's own ink, light or charcoal: %s",
+    async (runtimeModeKey) => {
+      mocks.pauseActiveChallenge.mockRejectedValue(new Error("offline"));
+      renderRouter(match({ stage: "challenge", currentChallenge: running }), {
+        runtimeModeKey,
+      });
+      await userEvent.click(
+        screen.getByRole("button", { name: "العودة إلى اللوحة" }),
+      );
+      const alert = await screen.findByRole("alert");
+      expect(alert).toHaveClass("text-[color:var(--look-on)]");
+      expect(alert).not.toHaveClass("text-foreground");
+    },
+  );
 });
 
 describe("reconciliation returns to the board", () => {
