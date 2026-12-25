@@ -15,6 +15,11 @@ vi.mock("@/features/match-setup", () => ({
 }));
 // The backdrop asks the catalog for the World's planet; there is no server here.
 let catalog: Array<{ id: string; slug: string }> = [];
+// The board's QR asks the server for the room's code; not what this file tests.
+vi.mock(
+  "@/features/live-game-session/match/components/board-late-join",
+  () => ({ BoardLateJoin: () => null }),
+);
 vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
   usePlayableWorlds: () => ({ data: catalog }),
 }));
@@ -146,9 +151,12 @@ describe("the Match shell around the challenge lobby", () => {
     expectNavy(false);
   });
 
-  it("keeps the white header off the preflight", () => {
+  it("gives the board the charcoal page, and never the lobby's backdrop", () => {
     show({ stage: "board" });
-    expectNavy(false);
+    expect(screen.getByTestId("match-header").className).toContain(
+      "bg-transparent",
+    );
+    expect(screen.queryByTestId("challenge-lobby-backdrop")).toBeNull();
   });
 
   it.each(["participant", "shared-screen"] as const)(

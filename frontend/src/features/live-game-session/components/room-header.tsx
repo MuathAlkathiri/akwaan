@@ -5,12 +5,11 @@ import { toast } from "sonner";
 import { matchBoardRoute } from "@/features/match-setup/routes";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { copyToClipboard } from "@/lib/share";
-import { worldRayColor } from "../match/lobby-world-rays";
 import { useLiveSession } from "../hooks/live-session-context";
 
 /**
  * The room's header, between the logo and the far end: the Match's Worlds in
- * order, each in its own colour with its own picture (RoomEmpty's header).
+ * order, each with its own planet.
  * Before the session starts there is no score to show, so this takes the
  * score's place.
  */
@@ -34,8 +33,7 @@ export function RoomWorlds() {
         return (
           <span
             key={occurrence.occurrenceIndex}
-            style={{ background: worldRayColor(world?.slug) }}
-            className="flex h-[46px] items-center gap-2 whitespace-nowrap rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] pe-4 ps-3.5 text-[18px] font-bold text-[hsl(var(--brand-navy))]"
+            className="flex h-[46px] items-center gap-2 whitespace-nowrap rounded-full bg-[var(--look-surface-3)] pe-4 ps-3 text-[18px] font-bold text-white max-sm:h-9 max-sm:pe-3 max-sm:ps-2 max-sm:text-small"
           >
             {picture && (
               // eslint-disable-next-line @next/next/no-img-element -- a World's own uploaded picture, any host
@@ -46,7 +44,7 @@ export function RoomWorlds() {
                 onError={(event) => {
                   event.currentTarget.hidden = true;
                 }}
-                className="size-[34px] object-contain"
+                className="size-[34px] object-contain max-sm:size-6"
               />
             )}
             {occurrence.worldName ?? world?.name ?? "عالم"}
@@ -79,7 +77,7 @@ export function OpenOnSecondScreen() {
           toast.error("ما قدرنا ننسخ الرابط تلقائيًا.");
         }
       }}
-      className="h-11 whitespace-nowrap rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-[18px] text-[17px] font-bold text-[hsl(var(--brand-navy))] max-sm:h-10 max-sm:px-3 max-sm:text-small"
+      className="h-11 whitespace-nowrap rounded-full bg-[var(--look-surface-3)] px-[18px] text-[17px] font-bold text-white transition-colors hover:bg-[var(--look-edge)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)] max-sm:h-10 max-sm:px-3 max-sm:text-small"
     >
       افتحها على شاشة ثانية
     </button>

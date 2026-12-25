@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo } from "react";
-import { Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { teamIdentityOf } from "@/lib/team-identity";
+import { PositionDisc } from "./position-disc";
 import { challengeIcon } from "../challenge-identity";
 import { unavailableReasons } from "../presentation";
 import {
@@ -47,40 +47,6 @@ function onOrbit(angleDeg: number) {
 }
 
 const SLOT_PLACES = SLOT_ANGLES.map(onOrbit);
-
-/**
- * The World's ring: a pale band with one purple line through it.
- *
- * Flat on purpose. The identity has no gradients and no glow, and purple is
- * its decoration colour — gold is kept for what the game is saying. Two of
- * these are stacked and clipped to halves, which is what puts the planet
- * inside the ring instead of in front of a picture of one.
- */
-function OrbitRing() {
-  return (
-    <svg
-      viewBox="0 0 356 356"
-      className="absolute inset-0 size-full overflow-visible"
-    >
-      <circle
-        cx="178"
-        cy="178"
-        r="172"
-        fill="none"
-        stroke="#E3DCF6"
-        strokeWidth="14"
-      />
-      <circle
-        cx="178"
-        cy="178"
-        r="172"
-        fill="none"
-        stroke="hsl(var(--brand-purple))"
-        strokeWidth="4"
-      />
-    </svg>
-  );
-}
 
 /**
  * Which team a finished challenge went to; a draw belongs to neither.
@@ -131,11 +97,20 @@ function OrbitNode({
       ]
     : undefined;
   // «خلّصتوها ✓» (owner, 2026-12-11): every question this position could
-  // draw has been played on this account. An achievement, not a fault, so it
-  // reads like a finished circle, never like the greyed-out unplayable one.
+  // draw has been played on this account. It was not played in this Match, so
+  // its circle is locked, and the word under it says why.
   const spent =
     !completed && !inProgress && !unplayable && position.contentSpent === true;
   const Icon = challengeIcon(position.challengeKey);
+  const face = {
+    Icon,
+    completed,
+    // Not finished, so it wears no colour: a lock, like what cannot be played.
+    locked: unplayable || spent,
+    inProgress,
+    paused: Boolean(position.pausedAt),
+    pending,
+  };
   const interactive = (canSelect && !spent) || inProgress;
 
   const ownerTeamId = completed ? winnerOf(position) : undefined;
@@ -184,81 +159,28 @@ function OrbitNode({
   // sentence is what made this screen unreadable.
   const hint = reason?.detail ?? blockedReason;
 
+  const disc = (
+    <PositionDisc
+      {...face}
+      {...(owner ? { ownerFill: owner.dot } : {})}
+      interactive={interactive}
+      className={laptop ? "size-full" : "w-[45%]"}
+    />
+  );
   const body = laptop ? (
     <LaptopNodeBody
       name={position.challengeName}
-      Icon={Icon}
       labelAbove={place.labelAbove}
-      completed={completed}
-      {...(owner ? { ownerFill: owner.dot } : {})}
-      // A check reads as "played", so a spent position is locked here.
-      locked={unplayable || spent}
-      inProgress={inProgress}
-      pending={pending}
-      interactive={interactive}
+      dim={face.locked}
+      disc={disc}
     />
   ) : (
     <>
+      {disc}
       <span
         className={cn(
-          "relative grid aspect-square w-[45%] place-items-center rounded-full border-4 border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-          // The shell is a transparent box, so the ring goes on the disc: a
-          // keyboard user needs to see which circle they are on.
-          "group-focus-visible:ring-4 group-focus-visible:ring-[hsl(var(--brand-purple))] group-focus-visible:ring-offset-2",
-          // Gold is game state: this one is done. Whose it is rides on the
-          // corner as a dot, never as the circle's own colour.
-          completed && "bg-[hsl(var(--brand-gold))]",
-          spent && "bg-[hsl(var(--brand-gold)/.35)] shadow-none",
-          inProgress && "bg-[#E3DAF6]",
-          unplayable &&
-            "border-[hsl(var(--brand-navy)/.22)] bg-muted shadow-none",
-          interactive &&
-            "transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none",
-        )}
-      >
-        {pending ? (
-          // Only a tap in flight spins. An in-progress challenge keeps its own
-          // icon: the circles are what the host aims at and the room reads, so
-          // they hold still, and a spinner here also hid which of the twelve
-          // was actually running.
-          <Loader2
-            className="size-[44%] animate-spin motion-reduce:animate-none"
-            aria-hidden
-          />
-        ) : completed || spent ? (
-          <Check
-            className="size-[46%]"
-            strokeWidth={3}
-            aria-label={completed ? "مكتمل" : "خلّصتوها"}
-          />
-        ) : (
-          <Icon
-            className={cn(
-              "size-[44%]",
-              unplayable && "text-disabled-foreground",
-            )}
-            aria-hidden
-          />
-        )}
-        {completed && owner && (
-          <span
-            aria-hidden
-            data-testid="position-winner-dot"
-            className={cn(
-              "absolute -top-1 end-[-4px] size-[26%] rounded-full border-[3px] border-[hsl(var(--brand-navy))]",
-              completed && owner && owner.dot,
-            )}
-          />
-        )}
-      </span>
-      <span
-        className={cn(
-          "text-small font-bold whitespace-nowrap sm:text-body",
-          // The television board (every board this wide that is not the
-          // laptop's): a soft white halo, to read on the rays.
-          "lg:font-display lg:text-[18px] lg:font-extrabold lg:leading-[28px] lg:[text-shadow:0_0_4px_#fff,0_0_4px_#fff,0_0_4px_#fff]",
-          completed && "text-brand-slate",
-          unplayable && "text-disabled-foreground",
+          "whitespace-nowrap text-[17px] font-normal leading-[26px] [font-family:var(--look-title-font)] sm:text-[19px] [@media(max-height:500px)]:text-[14px] [@media(max-height:500px)]:leading-[18px] lg:text-[21px] lg:leading-[30px]",
+          face.locked && "text-[color:var(--look-lavender)]",
         )}
       >
         {position.challengeName}
@@ -266,7 +188,7 @@ function OrbitNode({
       {spent && (
         <span
           data-testid="position-content-spent"
-          className="text-small font-bold whitespace-nowrap text-brand-slate"
+          className="text-small font-bold whitespace-nowrap text-[color:var(--look-on-soft)]"
         >
           خلّصتوها ✓
         </span>
@@ -276,7 +198,7 @@ function OrbitNode({
       {unplayable && position.unavailableReason === "content_short" && (
         <span
           data-testid="position-content-short"
-          className="text-small font-bold whitespace-nowrap text-brand-slate"
+          className="text-small font-bold whitespace-nowrap text-[color:var(--look-on-soft)]"
         >
           {reason?.label}
         </span>
@@ -389,9 +311,7 @@ export function WorldOrbit({
   }
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[25rem] md:w-[min(100cqw_-_2rem,100cqh,30rem)] md:max-w-none">
-      {/* The path the four challenges stand on, drawn once and still, so the
-          eye has something to read the arrangement against while the galaxy
-          turns behind it. */}
+      {/* The path the four challenges stand on, drawn once and still. */}
       <svg
         aria-hidden
         viewBox="0 0 400 400"
@@ -404,62 +324,37 @@ export function WorldOrbit({
           ry="150"
           transform="rotate(-14 200 196)"
           fill="none"
-          stroke="#DDD6F3"
-          strokeWidth="2"
+          stroke="white"
+          strokeOpacity=".5"
+          strokeWidth="3"
           strokeLinecap="round"
-          strokeDasharray="2 9"
+          strokeDasharray="0.1 11"
         />
       </svg>
-
-      {/* The band is one ring drawn twice: the half behind the planet, then the
-          half in front of it. That is the whole trick of the depth — nothing
-          here is a picture of a ring, it is a ring the planet sits inside. */}
-      <div
-        aria-hidden
-        className="absolute top-[49%] left-1/2 z-0 aspect-square w-[89%] [clip-path:inset(-20%_-20%_50%_-20%)] [transform:translate(-50%,-50%)_rotate(-14deg)_scaleY(.326)]"
-      >
-        <OrbitRing />
-      </div>
 
       {/* Two spans, not one: the centring translate and the drift are both
           transforms, and an animation on the same element would throw the
           planet off centre the moment it ran. */}
       <span
-        // The board's rays turn around this box's centre.
         data-planet
-        className="absolute top-[49%] left-1/2 z-10 aspect-square w-[37.5%] -translate-x-1/2 -translate-y-1/2"
+        className="absolute top-[49%] left-1/2 z-10 aspect-square w-[52%] -translate-x-1/2 -translate-y-1/2"
       >
         <span
-          className="akwaan-planet-drift relative block size-full overflow-hidden rounded-full bg-[#F1DCEC]"
+          className="akwaan-planet-drift relative block size-full"
           style={{ animationDelay: `${-seed * 2.3}s` }}
         >
           {artwork ? (
-            // Zoomed onto the World's own planet. A World's picture is a
-            // planet drawn in the middle of a light sky, so a plain crop
-            // leaves a pale rim inside the circle and the whole thing reads
-            // as a square photo in a sticker. 1.35 fills the circle with the
-            // planet on the art we have without cutting into what is drawn
-            // on it.
+            // Whole, not cropped to a circle: a World's picture is a cut-out
+            // planet with things standing on its edge.
             // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={artwork}
-              alt=""
-              className="size-full object-cover [transform:scale(1.35)_translateY(2%)]"
-            />
+            <img src={artwork} alt="" className="size-full object-contain" />
           ) : (
-            <span className="font-display grid size-full place-items-center p-3 text-center text-small font-black text-[hsl(var(--brand-navy)/.65)]">
+            <span className="grid size-full place-items-center rounded-full bg-[var(--look-surface-3)] p-3 text-center text-body font-bold text-white">
               {worldName}
             </span>
           )}
         </span>
       </span>
-
-      <div
-        aria-hidden
-        className="absolute top-[49%] left-1/2 z-[15] aspect-square w-[89%] [clip-path:inset(50%_-20%_-20%_-20%)] [transform:translate(-50%,-50%)_rotate(-14deg)_scaleY(.326)]"
-      >
-        <OrbitRing />
-      </div>
 
       {nodes}
     </div>

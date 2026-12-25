@@ -146,7 +146,7 @@ describe("the player's phone", () => {
     const input = await screen.findByLabelText("اسمك");
     expect(input).toHaveValue("");
     expect(input).toHaveAttribute("placeholder", "اسمك هنا");
-    expect(screen.getByText("وش اسمك؟")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "وش اسمك؟" })).toBeInTheDocument();
   });
 
   it("asks for a name before the sides, in gold, not red", async () => {
@@ -273,7 +273,7 @@ describe("the player's phone", () => {
   it("offers the code again when it opens nothing (JoinCode)", async () => {
     api.resolveJoinCode.mockRejectedValue({ response: { status: 404 } });
     mount();
-    expect(await screen.findByText("الكود ما ضبط")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "الكود ما ضبط" })).toBeInTheDocument();
     expect(screen.getByText("يمكن انتهى، أو فيه حرف غلط")).toBeInTheDocument();
     expect(screen.getByLabelText("كود الغرفة")).toHaveAttribute("maxLength", "7");
     expect(screen.getByRole("button", { name: "ادخل" })).toBeInTheDocument();

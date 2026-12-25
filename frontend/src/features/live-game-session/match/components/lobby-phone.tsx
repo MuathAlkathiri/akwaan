@@ -10,6 +10,8 @@ import { InviteCodeContext } from "../../components/invite-friends";
 import { playersInRoom } from "../../participants";
 import look from "@/components/look/look.module.css";
 import { LookCharacter, type LookPose } from "@/components/look/look-character";
+import { LookStage } from "@/components/look/look-stage";
+import { LookTitle } from "@/components/look/look-title";
 import { PhoneFrameBody, PhoneFrameHeader } from "./stage/phone-frame";
 import sideways from "./phone-sideways.module.css";
 import { TeamMascot } from "./stage/team-mascot";
@@ -108,7 +110,11 @@ export function JoinWait({ participantId }: { participantId?: string }) {
   // button on a short phone.
   const crowded = mates.length > 3;
   return (
-    <PhoneFrameBody tone="lavender" className="[container-type:size]">
+    <LookStage
+      data-testid="phone-frame-body"
+      glow={`hsl(var(--team-${slot}-base))`}
+      className="flex min-h-0 flex-1 flex-col font-play [container-type:size]"
+    >
       <section
         data-testid="join-wait"
         data-crowded={crowded ? "true" : "false"}
@@ -124,10 +130,17 @@ export function JoinWait({ participantId }: { participantId?: string }) {
             pose="cheer"
             className={crowded ? "h-[min(19cqh,150px)]" : "h-[min(29cqh,226px)]"}
           />
-          <h1 className="m-0 mt-[min(2.053cqh,16px)] text-[40px] font-normal leading-[56px] [font-family:var(--look-title-font)] [overflow-wrap:anywhere]">
-            حيّاك يا <bdi>{me.displayName}</bdi>!
-          </h1>
-          <p className="m-0 mb-[min(4.361cqh,34px)] mt-0.5 text-[20px] leading-[31px] text-[color:var(--look-on-soft)]">
+          <LookTitle
+            mark={
+              <>
+                <bdi>{me.displayName}</bdi>!
+              </>
+            }
+            className="!mt-[min(2.053cqh,16px)] text-[40px] leading-[56px] [overflow-wrap:anywhere]"
+          >
+            حيّاك يا{" "}
+          </LookTitle>
+          <p className="m-0 mb-[min(4.361cqh,34px)] mt-3 text-[20px] leading-[31px] text-[color:var(--look-on-soft)]">
             ننتظر الباقين، والمباراة تبدأ من الشاشة
           </p>
           {mates.length > 0 && (
@@ -182,13 +195,13 @@ export function JoinWait({ participantId }: { participantId?: string }) {
             data-testid="join-wait-switch"
             disabled={switching}
             onClick={() => void switchTeam()}
-            className="mt-[min(1.797cqh,14px)] h-12 flex-none bg-transparent text-[19px] font-bold text-[color:var(--look-purple)] underline underline-offset-[5px] disabled:opacity-60"
+            className="mt-[min(1.797cqh,14px)] h-12 flex-none bg-transparent text-[19px] font-bold text-[color:var(--look-on-soft)] underline underline-offset-[5px] disabled:opacity-60"
           >
             بدّل فريقك
           </button>
         )}
       </section>
-    </PhoneFrameBody>
+    </LookStage>
   );
 }
 

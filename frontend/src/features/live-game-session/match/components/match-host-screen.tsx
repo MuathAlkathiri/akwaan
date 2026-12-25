@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { Home, RefreshCw } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { LookButton } from "@/components/look/look-button";
+import { LookStage } from "@/components/look/look-stage";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { MatchStageRouter } from "../match-stage-router";
 import { matchErrorCopy } from "../match-error-copy";
+import { KeyWordTitle } from "./key-word-title";
 import { MatchShell } from "./match-shell";
 import { ConfirmationDialog } from "@/components/shared/confirmation-dialog";
 import { useExitGuard } from "../use-exit-guard";
@@ -41,40 +42,39 @@ export function MatchHostScreen() {
     const copy = matchErrorCopy(error);
     return (
       <MatchShell actor="controller">
-        <Alert
-          variant="destructive"
-          dir="rtl"
-          data-testid="match-host-error"
-          data-error-code={error.code}
-          className="mx-auto max-w-xl text-center"
+        <LookStage
+          className="grid flex-1 place-items-center rounded-[28px] p-6"
         >
-          <AlertTitle className="text-h3 font-black">{copy.title}</AlertTitle>
-          <AlertDescription className="space-y-4">
-            <p className="text-body leading-prose">{copy.body}</p>
-            <div className="flex flex-wrap items-center justify-center gap-2">
+          <div
+            role="alert"
+            dir="rtl"
+            data-testid="match-host-error"
+            data-error-code={error.code}
+            className="flex max-w-xl flex-col items-center gap-5 text-center"
+          >
+            <KeyWordTitle
+              text={copy.title}
+              className="text-[34px] sm:text-[44px]"
+            />
+            <p className="m-0 text-lead leading-prose text-[color:var(--look-on-soft)]">
+              {copy.body}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
               {copy.retryable && (
-                <Button
-                  type="button"
-                  onClick={() => resync?.()}
-                  className="font-black"
-                >
-                  <RefreshCw className="size-4" aria-hidden />
+                <LookButton onClick={() => resync?.()} className="gap-2">
+                  <RefreshCw className="size-5" aria-hidden />
                   إعادة المحاولة
-                </Button>
+                </LookButton>
               )}
-              <Button
-                asChild
-                variant="outline"
-                className="font-black no-underline [&_a]:no-underline"
-              >
+              <LookButton asChild tone="quiet" className="gap-2 no-underline">
                 <Link href="/">
-                  <Home className="size-4" aria-hidden />
+                  <Home className="size-5" aria-hidden />
                   الرئيسية
                 </Link>
-              </Button>
+              </LookButton>
             </div>
-          </AlertDescription>
-        </Alert>
+          </div>
+        </LookStage>
       </MatchShell>
     );
   }

@@ -37,6 +37,11 @@ function renderHydrating(overrides: Partial<LiveSessionContextValue> = {}) {
   );
 }
 
+// The page's backdrop asks the catalog for the World's colour.
+vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
+  usePlayableWorlds: () => ({ data: [] }),
+}));
+
 describe("Match loading composition", () => {
   it("still shows the one approved loader, with its caller-supplied line", () => {
     renderHydrating();

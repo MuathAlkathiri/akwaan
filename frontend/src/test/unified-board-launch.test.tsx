@@ -558,7 +558,7 @@ describe("unified board", () => {
     expect(tile("0#slot_2").tagName).toBe("BUTTON");
   });
 
-  it("gives a drawn challenge's colour to neither side, circle and dash alike", () => {
+  it("gives a drawn challenge to neither side: both colours, and no winner", () => {
     // Two places answer "who won this position": the circle's fill and the
     // dash under the orbit. They used to answer differently — the circle gave
     // a draw to nobody, the dash gave it to whichever team the score array
@@ -598,18 +598,14 @@ describe("unified board", () => {
       "listitem",
       { hidden: true },
     );
-    // The draw: no team's colour, and the tally says so out loud.
+    // The draw: both colours, and the label says so out loud.
     const disc = (key: string) => tile(key).firstElementChild as HTMLElement;
-    // A circle never wears a team's colour: a finished one is gold, and the
-    // winner rides its corner as a dot. A draw has no dot at all.
+    // A finished circle is filled with its winner's colour, a drawn one with
+    // both.
     expect(disc("0#slot_1").className).not.toMatch(/bg-team-\d/);
-    expect(disc("0#slot_2").className).not.toMatch(/bg-team-\d/);
-    expect(
-      within(tile("0#slot_1")).queryByTestId("position-winner-dot"),
-    ).toBeNull();
-    expect(
-      within(tile("0#slot_2")).getByTestId("position-winner-dot").className,
-    ).toContain("bg-team-2-base");
+    expect(disc("0#slot_1").className).toContain("--team-1-base");
+    expect(disc("0#slot_1").className).toContain("--team-2-base");
+    expect(disc("0#slot_2").className).toContain("bg-team-2-base");
     expect(tile("0#slot_1").getAttribute("aria-label")).toContain("تعادل");
     expect(dashes[0].className).not.toMatch(/bg-team-\d/);
     // The win: the winner's colour in both places, and the same winner.
@@ -617,9 +613,9 @@ describe("unified board", () => {
     expect(tile("0#slot_2").getAttribute("aria-label")).toContain(
       "صقور الرياض",
     );
-    // The dashes count what has been played; who won is the dot above.
+    // The dashes count what has been played; who won is the circle above.
     expect(dashes[1].className).not.toMatch(/bg-team-\d/);
-    expect(dashes[1].className).toContain("brand-gold");
+    expect(dashes[1].className).toContain("--look-gold");
   });
 
   it("says so in the heading when the server is not taking a choice", () => {

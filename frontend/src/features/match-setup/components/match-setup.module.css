@@ -1,0 +1,19 @@
+/* The setup stands inside the site's padded page: the charcoal goes over that
+   padding, up to the header, down to the footer and out to both edges. */
+.page {
+  margin: -2rem;
+  box-shadow: 0 0 0 100vmax var(--look-page);
+  clip-path: inset(0 -100vmax);
+}
+@media (min-width: 768px) {
+  .page {
+    margin-block: -3rem;
+  }
+}
+
+/* The trail above the wizard is every journey page's own, drawn for a light
+   page. Here it stands on the charcoal. */
+.page nav {
+  --foreground: 0 0% 100%;
+  --muted-foreground: 254 56% 92%;
+}

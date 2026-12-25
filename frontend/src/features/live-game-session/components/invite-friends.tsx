@@ -3,9 +3,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { Share2 } from "lucide-react";
 import { toast } from "sonner";
-import { STICKER } from "@/components/akwaan/sticker";
+import { LookButton } from "@/components/look/look-button";
 import { buildJoinInvite, shareOrCopy } from "@/lib/share";
-import { cn } from "@/lib/utils";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { LiveSessionSnapshot } from "../model";
 
@@ -73,17 +72,14 @@ export function InviteFriendsButton() {
   };
 
   return (
-    <button
-      type="button"
+    <LookButton
+      tone="cream"
       data-testid="invite-friends"
       onClick={() => void invite()}
-      className={cn(
-        "inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-body font-extrabold text-brand-navy transition-transform hover:-translate-y-0.5 motion-reduce:transform-none",
-        STICKER.small,
-      )}
+      className="gap-2"
     >
       <Share2 className="size-5" aria-hidden />
       ادعُ أصحابك
-    </button>
+    </LookButton>
   );
 }

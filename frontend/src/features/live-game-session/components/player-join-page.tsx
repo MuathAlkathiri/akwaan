@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useIsMutating, useMutation, useQuery } from "@tanstack/react-query";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
 import { extractJoinCode } from "@/lib/share";
-import { Skeleton } from "@/components/ui/skeleton";
+import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
+import { LookStage } from "@/components/look/look-stage";
 import {
   joinLiveSession,
   reconnectLiveParticipant,
@@ -229,10 +230,9 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
   }
   if (metadata.isLoading || reconnect.isPending) {
     return (
-      <div dir="rtl" className="mx-auto max-w-md space-y-4 px-4 py-10">
-        <Skeleton className="h-16 w-full rounded-[var(--radius)]" />
-        <Skeleton className="h-72 w-full rounded-[var(--radius)]" />
-      </div>
+      <LookStage className="grid h-dvh place-items-center">
+        <AkwaanLoader />
+      </LookStage>
     );
   }
   // Not `metadata.error`: one failed re-read keeps the last room we saw, and
