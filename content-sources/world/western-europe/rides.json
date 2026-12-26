@@ -1,0 +1,176 @@
+[
+  {
+    "key": "ride-gondola",
+    "variant": "which-city",
+    "difficulty": "easy",
+    "brief": "القندول قارب البندقية المشهور.",
+    "subject": [
+      "القندول",
+      "Gondola"
+    ],
+    "prompt": "القندول مشهور في أي مدينة؟",
+    "options": [
+      "البندقية",
+      "روما",
+      "أمستردام",
+      "باريس"
+    ],
+    "reasons": [
+      "مدينة إيطالية بعد",
+      "فيها قنوات موية",
+      "فيها قوارب في النهر"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gondola",
+        "quote": "the gondola was a major means of transportation and the most common watercraft within Venice"
+      }
+    ]
+  },
+  {
+    "key": "ride-tram-28",
+    "variant": "which-city",
+    "difficulty": "medium",
+    "brief": "ترام 28 يمر في أحياء لشبونة القديمة.",
+    "subject": [
+      "ترام 28",
+      "Tram 28"
+    ],
+    "prompt": "ترام 28 القديم مشهور في أي مدينة؟",
+    "options": [
+      "لشبونة",
+      "ميلان",
+      "أمستردام",
+      "فيينا"
+    ],
+    "reasons": [
+      "الترام فيها قديم بعد",
+      "الترام فيها كثير",
+      "الترام فيها كثير"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Trams_in_Lisbon",
+        "quote": "28 - Praça Martim Moniz ↔ Graça ↔ Estrela ↔ Campo de Ourique"
+      }
+    ]
+  },
+  {
+    "key": "ride-tube",
+    "variant": "ride-name",
+    "difficulty": "easy",
+    "brief": "مترو لندن اسمه عند أهلها التيوب.",
+    "subject": [
+      "التيوب",
+      "The Tube"
+    ],
+    "prompt": "وش يسمّون المترو في لندن؟",
+    "options": [
+      "التيوب",
+      "السبواي",
+      "الترام",
+      "الكيبل"
+    ],
+    "reasons": [
+      "اسمه في نيويورك",
+      "يمشي على سكة بعد",
+      "اسم مواصلات بعد"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/London_Underground",
+        "quote": "The name \"Tube\" comes from the circular tube-like tunnels"
+      }
+    ]
+  },
+  {
+    "key": "ride-glacier-express",
+    "variant": "which-country",
+    "difficulty": "medium",
+    "brief": "قليشر إكسبرس قطار سياحي بين جبال سويسرا.",
+    "subject": [
+      "Glacier Express",
+      "قليشر إكسبرس"
+    ],
+    "prompt": "قطار Glacier Express في أي دولة؟",
+    "options": [
+      "سويسرا",
+      "النمسا",
+      "النرويج",
+      "إيطاليا"
+    ],
+    "reasons": [
+      "في جبال الألب بعد",
+      "مشهورة بالثلج",
+      "في جبال الألب بعد"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Glacier_Express",
+        "quote": "The Glacier Express is a named train in Switzerland, running as a Panorama Express"
+      }
+    ]
+  },
+  {
+    "key": "ride-tgv",
+    "variant": "which-country",
+    "difficulty": "medium",
+    "brief": "قطار TGV السريع في فرنسا.",
+    "subject": [
+      "TGV",
+      "تي جي في"
+    ],
+    "prompt": "قطار TGV السريع حق أي دولة؟",
+    "options": [
+      "فرنسا",
+      "ألمانيا",
+      "إسبانيا",
+      "إيطاليا"
+    ],
+    "reasons": [
+      "قطارها السريع اسمه ICE",
+      "قطارها السريع اسمه AVE",
+      "عندها قطارات سريعة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/TGV",
+        "quote": "the generic name of the trainsets used for the intercity high-speed rail service run by France's national"
+      }
+    ]
+  },
+  {
+    "key": "ride-bateau-mouche",
+    "variant": "which-city",
+    "difficulty": "medium",
+    "brief": "باتو موش قوارب سياحية في نهر السين في باريس.",
+    "subject": [
+      "باتو موش",
+      "Bateaux Mouches"
+    ],
+    "prompt": "قارب «باتو موش» السياحي في أي مدينة؟",
+    "options": [
+      "باريس",
+      "البندقية",
+      "لندن",
+      "بروكسل"
+    ],
+    "reasons": [
+      "مشهورة بالقوارب",
+      "فيها جولات نهرية",
+      "لغتهم فرنسية بعد"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bateaux_Mouches",
+        "quote": "Open excursion boats operating on the river Seine in Paris, France"
+      }
+    ]
+  }
+]

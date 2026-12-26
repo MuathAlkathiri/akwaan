@@ -2220,6 +2220,90 @@ deterministic and safe for flagship material.
         }
       ],
       "capacity": 7
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/levantine-music/duets.json): وائل كفوري ونوال الزغبي، فضل شاكر ويارا، مروان خوري وكارول سماحة، إليسا وسعد لمجرد، نانسي عجرم وMarshmello. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 5,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 5,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "مين حبيبي أنا",
+          "accepted": [
+            "مين حبيبي انا",
+            "مين حبيبي",
+            "Min Habibi Ana",
+            "Meen Habibi Ana"
+          ],
+          "search": "Wael Kfoury وائل كفوري and Nawal Al Zoghbi نوال الزغبي together"
+        },
+        {
+          "answer": "خدني معك",
+          "accepted": [
+            "خذني معك",
+            "آخدني معك",
+            "اخدني معك",
+            "خدني معاك",
+            "Khedni Maak",
+            "Akhedni Maak"
+          ],
+          "search": "Fadel Chaker فضل شاكر and Yara Lebanese singer يارا together"
+        },
+        {
+          "answer": "يا رب",
+          "accepted": [
+            "يارب",
+            "Ya Rab",
+            "Ya Rabb"
+          ],
+          "search": "Marwan Khoury مروان خوري and Carole Samaha كارول سماحة together"
+        },
+        {
+          "answer": "من أول دقيقة",
+          "accepted": [
+            "من اول دقيقة",
+            "من اول دقيقه",
+            "أول دقيقة",
+            "Min Awel Dekika",
+            "Men Awel De2e2a"
+          ],
+          "search": "Elissa Lebanese singer إليسا and Saad Lamjarred سعد لمجرد together"
+        },
+        {
+          "answer": "صح صح",
+          "accepted": [
+            "صح",
+            "Sah Sah",
+            "Sa7 Sa7"
+          ],
+          "search": "Nancy Ajram نانسي عجرم and Marshmello DJ together"
+        }
+      ]
     }
   ]
 }

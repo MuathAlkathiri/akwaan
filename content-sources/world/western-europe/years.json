@@ -1,0 +1,277 @@
+[
+ {
+  "key": "year-berlin-wall",
+  "variant": "happened",
+  "difficulty": "medium",
+  "brief": "جدار برلين طاح يوم 9 نوفمبر 1989.",
+  "subject": [
+   "جدار برلين",
+   "Berlin Wall"
+  ],
+  "prompt": "أي سنة طاح جدار برلين؟",
+  "correctValue": 1989,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Berlin_Wall",
+    "quote": "announced on 9 November 1989 that all GDR citizens could visit the FRG and West Berlin"
+   }
+  ]
+ },
+ {
+  "key": "year-channel-tunnel",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "نفق المانش بين بريطانيا وفرنسا افتتح سنة 1994.",
+  "subject": [
+   "نفق المانش",
+   "Channel Tunnel"
+  ],
+  "prompt": "أي سنة افتتحوا نفق المانش؟",
+  "correctValue": 1994,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+    "quote": "by the French president François Mitterrand and Queen Elizabeth II, at a ceremony in Calais on 6 May 1994"
+   }
+  ]
+ },
+ {
+  "key": "year-disneyland-paris",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "ديزني لاند باريس افتتحت سنة 1992.",
+  "subject": [
+   "ديزني لاند باريس",
+   "Disneyland Paris"
+  ],
+  "prompt": "أي سنة افتتحوا ديزني لاند باريس؟",
+  "correctValue": 1992,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Disneyland_Paris",
+    "quote": "Opened on 12 April 1992, the resort is operated by Disney"
+   }
+  ]
+ },
+ {
+  "key": "year-france-first-world-cup",
+  "variant": "happened",
+  "difficulty": "easy",
+  "brief": "فرنسا فازت بأول كأس عالم سنة 1998.",
+  "subject": [
+   "فرنسا",
+   "كأس العالم 1998"
+  ],
+  "prompt": "أي سنة فازت فرنسا بأول كأس عالم؟",
+  "correctValue": 1998,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup",
+    "quote": "won by host country France, who beat defending champions Brazil 3–0 in the final to win their first title"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup",
+    "quote": "The final was held on 12 July 1998 at the Stade de France"
+   }
+  ]
+ },
+ {
+  "key": "year-spain-world-cup",
+  "variant": "happened",
+  "difficulty": "easy",
+  "brief": "إسبانيا فازت بأول كأس عالم سنة 2010.",
+  "subject": [
+   "إسبانيا",
+   "كأس العالم 2010"
+  ],
+  "prompt": "أي سنة فازت إسبانيا بأول كأس عالم؟",
+  "correctValue": 2010,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+    "quote": "beat third-time losing finalists the Netherlands 1–0 after extra time to win their first world title"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+    "quote": "The 2010 FIFA World Cup was the 19th FIFA World Cup"
+   }
+  ]
+ },
+ {
+  "key": "year-greece-euro",
+  "variant": "happened",
+  "difficulty": "hard",
+  "brief": "اليونان فازت بكأس أوروبا سنة 2004.",
+  "subject": [
+   "اليونان",
+   "يورو 2004"
+  ],
+  "prompt": "أي سنة فازت اليونان بكأس أوروبا؟",
+  "correctValue": 2004,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2004",
+    "quote": "Greece won the match 1–0 and were crowned European champions"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2004",
+    "quote": "hosted for the first time in Portugal, from 12 June to 4 July 2004"
+   }
+  ]
+ },
+ {
+  "key": "year-euro-notes",
+  "variant": "happened",
+  "difficulty": "medium",
+  "brief": "أوراق اليورو صارت في يد الناس سنة 2002.",
+  "subject": [
+   "اليورو",
+   "Euro banknotes"
+  ],
+  "prompt": "أي سنة نزلت أوراق اليورو للناس؟",
+  "correctValue": 2002,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Euro_banknotes",
+    "quote": "have been in circulation since the first series (also called ES1) was issued in 2002"
+   }
+  ]
+ },
+ {
+  "key": "year-eiffel",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "برج إيفل افتتح سنة 1889.",
+  "subject": [
+   "برج إيفل",
+   "Eiffel Tower"
+  ],
+  "prompt": "أي سنة افتتحوا برج إيفل؟",
+  "correctValue": 1889,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1800,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "quote": "Opening 15 May 1889; 137 years ago"
+   }
+  ]
+ },
+ {
+  "key": "year-mona-lisa-theft",
+  "variant": "happened",
+  "difficulty": "hard",
+  "brief": "الموناليزا انسرقت من اللوفر سنة 1911.",
+  "subject": [
+   "الموناليزا",
+   "Mona Lisa"
+  ],
+  "prompt": "أي سنة انسرقت لوحة الموناليزا؟",
+  "correctValue": 1911,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1800,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+    "quote": "On 21 August 1911, the painting was stolen from the Louvre"
+   }
+  ]
+ },
+ {
+  "key": "year-first-olympics",
+  "variant": "happened",
+  "difficulty": "hard",
+  "brief": "أول أولمبياد حديث كان في أثينا سنة 1896.",
+  "subject": [
+   "أولمبياد أثينا",
+   "1896 Summer Olympics"
+  ],
+  "prompt": "أي سنة كان أول أولمبياد حديث؟",
+  "correctValue": 1896,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1800,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+    "quote": "were the first international Olympic Games held in modern history"
+   }
+  ]
+ }
+]

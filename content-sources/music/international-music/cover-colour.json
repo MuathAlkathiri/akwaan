@@ -1,0 +1,302 @@
+[
+  {
+    "key": "international-music-cover-colour-brat",
+    "variant": "cover-colour",
+    "difficulty": "easy",
+    "brief": "غلاف ألبوم «brat» لـCharli xcx لونه أخضر ليموني.",
+    "subject": [
+      "brat",
+      "Charli xcx"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «brat»",
+    "colourName": "أخضر ليموني",
+    "colourTargetPart": "the plain background",
+    "photo": {
+      "search": "brat Charli xcx album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover (white deluxe cover or remix album)"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Brat_(album)",
+        "quote": "The cover is a lime green square with the title in lowercase imposed in Arial font"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-multiply",
+    "variant": "cover-colour",
+    "difficulty": "easy",
+    "brief": "غلاف ألبوم «× (Multiply)» لـEd Sheeran لونه أخضر.",
+    "subject": [
+      "× (Multiply)",
+      "Ed Sheeran"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «Multiply»",
+    "colourName": "أخضر",
+    "colourTargetPart": "the painted background around the black x",
+    "photo": {
+      "search": "x Multiply Ed Sheeran album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/X_(Ed_Sheeran_album)",
+        "quote": "shows a large black lowercase letter x in a green background"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-divide",
+    "variant": "cover-colour",
+    "difficulty": "easy",
+    "brief": "غلاف ألبوم «÷ (Divide)» لـEd Sheeran لونه أزرق فاتح.",
+    "subject": [
+      "÷ (Divide)",
+      "Ed Sheeran"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «Divide»",
+    "colourName": "أزرق فاتح",
+    "colourTargetPart": "the painted blue background",
+    "photo": {
+      "search": "Divide Ed Sheeran album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover"
+    },
+    "readings": [
+      {
+        "source": "cornellsun.com",
+        "url": "https://cornellsun.com/2017/03/10/test-spin-ed-sheeran-%c3%b7",
+        "quote": "The light blue turned out to correlate with the color of the album cover for his third studio album"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-subtract",
+    "variant": "cover-colour",
+    "difficulty": "medium",
+    "brief": "غلاف ألبوم «- (Subtract)» لـEd Sheeran لونه أصفر.",
+    "subject": [
+      "- (Subtract)",
+      "Ed Sheeran"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «Subtract»",
+    "colourName": "أصفر",
+    "colourTargetPart": "the plain background",
+    "photo": {
+      "search": "Subtract Ed Sheeran album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover"
+    },
+    "readings": [
+      {
+        "source": "bedfordshirelive.co.uk",
+        "url": "https://www.bedfordshirelive.co.uk/whats-on/music-nightlife/ed-sheeran-subtract-death-lutons-8205902",
+        "quote": "a yellow background featuring a depiction of Ed Sheeran's face"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-igor",
+    "variant": "cover-colour",
+    "difficulty": "easy",
+    "brief": "غلاف ألبوم «IGOR» لـTyler, The Creator لونه وردي.",
+    "subject": [
+      "IGOR",
+      "Tyler, The Creator"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «IGOR»",
+    "colourName": "وردي",
+    "colourTargetPart": "the plain background",
+    "photo": {
+      "search": "IGOR Tyler, The Creator album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover (yellow, blue or green CD versions)"
+    },
+    "readings": [
+      {
+        "source": "numero.com",
+        "url": "https://numero.com/en/culture/with-igor-tyler-the-creator-signs-a-future-musical-classic/",
+        "quote": "On the pale pink album cover for Igor"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-sour",
+    "variant": "cover-colour",
+    "difficulty": "easy",
+    "brief": "غلاف ألبوم «SOUR» لـOlivia Rodrigo لونه بنفسجي.",
+    "subject": [
+      "SOUR",
+      "Olivia Rodrigo"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «SOUR»",
+    "colourName": "بنفسجي",
+    "colourTargetPart": "the plain background",
+    "photo": {
+      "search": "SOUR Olivia Rodrigo album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sour_(album)",
+        "quote": "depicts Rodrigo standing against a purple backdrop"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-changes",
+    "variant": "cover-colour",
+    "difficulty": "medium",
+    "brief": "غلاف ألبوم «Changes» لـJustin Bieber لونه أحمر.",
+    "subject": [
+      "Changes",
+      "Justin Bieber"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «Changes»",
+    "colourName": "أحمر",
+    "colourTargetPart": "the red tint over the whole cover",
+    "photo": {
+      "search": "Changes Justin Bieber album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover"
+    },
+    "readings": [
+      {
+        "source": "iheart.com",
+        "url": "https://iheart.com/content/2020-01-28-justin-bieber-unveils-release-date-cover-art-for-new-album-changes",
+        "quote": "the all-red cover art for the LP"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-short-n-sweet",
+    "variant": "cover-colour",
+    "difficulty": "medium",
+    "brief": "غلاف ألبوم «Short n' Sweet» لـSabrina Carpenter لونه أزرق.",
+    "subject": [
+      "Short n' Sweet",
+      "Sabrina Carpenter"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «Short n' Sweet»",
+    "colourName": "أزرق",
+    "colourTargetPart": "the sky background",
+    "photo": {
+      "search": "Short n Sweet Sabrina Carpenter album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover (deluxe or signed versions)"
+    },
+    "readings": [
+      {
+        "source": "thetab.com",
+        "url": "https://thetab.com/uk/2024/06/05/sabrina-carpenter-slammed-for-copying-artwork-for-new-album-cover-short-n-sweet-368646",
+        "quote": "a photo of her in front of a bright blue background, looking over her shoulder"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-nothing-was-the-same",
+    "variant": "cover-colour",
+    "difficulty": "medium",
+    "brief": "غلاف ألبوم «Nothing Was the Same» لـDrake لونه أزرق سماوي.",
+    "subject": [
+      "Nothing Was the Same",
+      "Drake"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «Nothing Was the Same»",
+    "colourName": "أزرق سماوي",
+    "colourTargetPart": "the blue sky",
+    "photo": {
+      "search": "Nothing Was the Same Drake album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover (either the child or the adult cover; both have the same sky)"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Nothing_Was_the_Same",
+        "quote": "Both covers are set against a blissful cloudy blue sky"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-flower-boy",
+    "variant": "cover-colour",
+    "difficulty": "medium",
+    "brief": "غلاف ألبوم «Flower Boy» لـTyler, The Creator لونه برتقالي.",
+    "subject": [
+      "Flower Boy",
+      "Tyler, The Creator"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «Flower Boy»",
+    "colourName": "برتقالي",
+    "colourTargetPart": "the orange sky",
+    "photo": {
+      "search": "Flower Boy Tyler, The Creator album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover (the drawn alternate cover)"
+    },
+    "readings": [
+      {
+        "source": "itsnicethat.com",
+        "url": "https://www.itsnicethat.com/articles/eric-white-tyler-the-creator-art-020817",
+        "quote": "tangerine skies, a field of sunflowers and a buzzing fleet of supersized bees"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-doo-wops-and-hooligans",
+    "variant": "cover-colour",
+    "difficulty": "medium",
+    "brief": "غلاف ألبوم «Doo-Wops & Hooligans» لـBruno Mars لونه أصفر.",
+    "subject": [
+      "Doo-Wops & Hooligans",
+      "Bruno Mars"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «Doo-Wops & Hooligans»",
+    "colourName": "أصفر",
+    "colourTargetPart": "the plain background",
+    "photo": {
+      "search": "Doo-Wops & Hooligans Bruno Mars album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover"
+    },
+    "readings": [
+      {
+        "source": "peoplesgdarchive.org",
+        "url": "https://peoplesgdarchive.org/item/12822/doo-wops-and-hooligans-by-bruno-mars-album-cover",
+        "quote": "the use of yellow in color psychology often represents happiness or optimism"
+      }
+    ]
+  },
+  {
+    "key": "international-music-cover-colour-sos",
+    "variant": "cover-colour",
+    "difficulty": "medium",
+    "brief": "غلاف ألبوم «SOS» لـSZA لونه أزرق غامق.",
+    "subject": [
+      "SOS",
+      "SZA"
+    ],
+    "prompt": "تذكّر لون غلاف ألبوم «SOS»",
+    "colourName": "أزرق غامق",
+    "colourTargetPart": "the sea that fills the background",
+    "photo": {
+      "search": "SOS SZA album cover",
+      "mustShow": "the album's front cover, whole",
+      "mustNotShow": "another edition of the cover (the SOS Deluxe: LANA cover)"
+    },
+    "readings": [
+      {
+        "source": "nme.com",
+        "url": "https://www.nme.com/news/music/sza-shares-moody-nobody-gets-me-video-3364418",
+        "quote": "The cover features SZA sitting on the edge of a white diving board, surrounded by deep blue water"
+      }
+    ]
+  }
+]

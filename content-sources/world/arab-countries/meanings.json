@@ -1,0 +1,823 @@
+[
+ {
+  "key": "mean-ma-afia",
+  "variant": "arab-word",
+  "difficulty": "easy",
+  "brief": "«العافية» في المغرب معناها «النار».",
+  "subject": [
+   "العافية",
+   "ʿafya"
+  ],
+  "prompt": "في المغرب، وش معنى «العافية»؟",
+  "options": [
+   "النار",
+   "الصحة",
+   "الراحة",
+   "القوة"
+  ],
+  "reasons": [
+   "هذا معناها عندنا",
+   "قريبة من معناها عندنا",
+   "تجي مع الصحة"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%A7%D9%81%D9%8A%D8%A9",
+    "quote": "عافية • (ʕāfya) f (plural عوافي (ʕwāfi)) fire Synonym: نار"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%A7%D9%81%D9%8A%D8%A9",
+    "quote": "Moroccan Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-ma-zanqa",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«الزنقة» في المغرب معناها «الشارع».",
+  "subject": [
+   "الزنقة",
+   "zanqa"
+  ],
+  "prompt": "في المغرب، وش معنى «الزنقة»؟",
+  "options": [
+   "الشارع",
+   "الورطة",
+   "الزحمة",
+   "الغرفة"
+  ],
+  "reasons": [
+   "الزنقة عندنا ورطة",
+   "تشبه الضيق",
+   "مكان ضيق"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B2%D9%86%D9%82%D8%A9",
+    "quote": "زَنقة or زُنقة • (zanqa or zunqa) f (plural زناقي (znāqi) or زَنقات (zanqāt) or زُنقات (zunqāt)) street, alley"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B2%D9%86%D9%82%D8%A9",
+    "quote": "Moroccan Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-ma-magana",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«المكانة» في المغرب معناها «الساعة».",
+  "subject": [
+   "المكانة",
+   "magana"
+  ],
+  "prompt": "في المغرب، وش معنى «المكانة»؟",
+  "options": [
+   "الساعة",
+   "المنصب",
+   "المنزل",
+   "السيارة"
+  ],
+  "reasons": [
+   "المكانة عندنا قدر ومنصب",
+   "فيها كلمة «مكان»",
+   "تشبه «مكينة»"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D9%83%D8%A7%D9%86%D8%A9",
+    "quote": "مكانة • (magāna) f (plural ماكن (māgin) or مواكن (mwāgin)) clock, watch"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D9%83%D8%A7%D9%86%D8%A9",
+    "quote": "Moroccan Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-ma-limun",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«الليمون» في المغرب معناها «البرتقال».",
+  "subject": [
+   "الليمون",
+   "limun"
+  ],
+  "prompt": "في المغرب، وش معنى «الليمون»؟",
+  "options": [
+   "البرتقال",
+   "النعناع",
+   "التفاح",
+   "المانجو"
+  ],
+  "reasons": [
+   "ينحط مع الليمون والشاهي",
+   "فاكهة بعد",
+   "فاكهة صفراء"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%84%D9%8A%D9%85%D9%88%D9%86",
+    "quote": "(collective, singulative لَيْمونة f (laymūna) or لِيمونة f (līmūna), paucal لَيْمونات (laymūnāt) or لِيمونات (līmūnāt)) oranges"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%84%D9%8A%D9%85%D9%88%D9%86",
+    "quote": "Moroccan Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-ma-hut",
+  "variant": "arab-word",
+  "difficulty": "easy",
+  "brief": "«الحوت» في المغرب معناها «السمك».",
+  "subject": [
+   "الحوت",
+   "hut"
+  ],
+  "prompt": "في المغرب، وش معنى «الحوت»؟",
+  "options": [
+   "السمك",
+   "الجمبري",
+   "السلحفاة",
+   "الدلفين"
+  ],
+  "reasons": [
+   "أكل بحري بعد",
+   "تعيش في البحر",
+   "ناس تحسبه قريب الحوت"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AD%D9%88%D8%AA",
+    "quote": "حوت • (ḥūt) m (collective, singulative حوتة f (ḥūta), paucal حوتات (ḥūtāt)) fish"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AD%D9%88%D8%AA",
+    "quote": "Moroccan Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-ma-mashi",
+  "variant": "arab-word",
+  "difficulty": "hard",
+  "brief": "«ماشي» في المغرب معناها «مو».",
+  "subject": [
+   "ماشي",
+   "mashi"
+  ],
+  "prompt": "في المغرب، وش معنى «ماشي»؟",
+  "options": [
+   "مو",
+   "تمام",
+   "بسرعة",
+   "بعدين"
+  ],
+  "reasons": [
+   "ماشي عندنا موافقة",
+   "من المشي",
+   "رد ينقال كثير"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D8%B4%D9%8A",
+    "quote": "ماشي • (māši) not هو ماشي مغربي."
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D8%B4%D9%8A",
+    "quote": "Moroccan Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-tn-bahi",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«باهي» في تونس معناها «زين».",
+  "subject": [
+   "باهي",
+   "bahi"
+  ],
+  "prompt": "في تونس، وش معنى «باهي»؟",
+  "options": [
+   "زين",
+   "غالي",
+   "مغرور",
+   "بعيد"
+  ],
+  "reasons": [
+   "الباهي عندنا فخم",
+   "من التباهي",
+   "كلمة وصف بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D9%87%D9%8A",
+    "quote": "باهي (bēhi) m good"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D9%87%D9%8A",
+    "quote": "Tunisian Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-tn-kar",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«الكار» في تونس معناها «الباص».",
+  "subject": [
+   "الكار",
+   "kar"
+  ],
+  "prompt": "في تونس، وش معنى «الكار»؟",
+  "options": [
+   "الباص",
+   "القطار",
+   "المطار",
+   "الكرت"
+  ],
+  "reasons": [
+   "شي تركبه بعد",
+   "نفس نغمة الكلمة",
+   "يشبه «كارت»"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%83%D8%A7%D8%B1",
+    "quote": "كار (kār) f (plural كِيرَان (kīrān)) bus"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%83%D8%A7%D8%B1",
+    "quote": "Tunisian Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-tn-yasser",
+  "variant": "arab-word",
+  "difficulty": "hard",
+  "brief": "«ياسر» في تونس معناها «كثير».",
+  "subject": [
+   "ياسر",
+   "yesser"
+  ],
+  "prompt": "في تونس، وش معنى «ياسر»؟",
+  "options": [
+   "كثير",
+   "سهل",
+   "رخيص",
+   "قريب"
+  ],
+  "reasons": [
+   "من اليسر",
+   "اليسير رخيص",
+   "كلمة وصف بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%8A%D8%A7%D8%B3%D8%B1",
+    "quote": "ياسر (yēser) too much Synonym: بَرشَا"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%8A%D8%A7%D8%B3%D8%B1",
+    "quote": "Tunisian Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-ly-marbua",
+  "variant": "arab-word",
+  "difficulty": "hard",
+  "brief": "«المربوعة» في ليبيا معناها «المجلس».",
+  "subject": [
+   "المربوعة",
+   "marbuʿa"
+  ],
+  "prompt": "في ليبيا، وش معنى «المربوعة»؟",
+  "options": [
+   "المجلس",
+   "السجادة",
+   "السفرة",
+   "الوصلة"
+  ],
+  "reasons": [
+   "شكلها مربع",
+   "تجمع الناس بعد",
+   "على وزن المربوطة"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D8%B1%D8%A8%D9%88%D8%B9%D8%A9",
+    "quote": "a room in a house for receiving male guests"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D8%B1%D8%A8%D9%88%D8%B9%D8%A9",
+    "quote": "Libyan Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-eg-eish",
+  "variant": "arab-word",
+  "difficulty": "easy",
+  "brief": "«العيش» في مصر معناها «الخبز».",
+  "subject": [
+   "العيش",
+   "eish"
+  ],
+  "prompt": "في مصر، وش معنى «العيش»؟",
+  "options": [
+   "الخبز",
+   "الرز",
+   "العدس",
+   "المعكرونة"
+  ],
+  "reasons": [
+   "العيش في الخليج رز",
+   "أكلة مصرية مشهورة",
+   "تنحط في الكشري"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+    "quote": "عيش • (ʕēš) m bread الفرّان بيخبز العيش في الفرن"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+    "quote": "Egyptian Arabic"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+    "quote": "plural عْيوش (ʕyūš)) rice"
+   }
+  ]
+ },
+ {
+  "key": "mean-eg-laban",
+  "variant": "arab-word",
+  "difficulty": "easy",
+  "brief": "«اللبن» في مصر معناها «الحليب».",
+  "subject": [
+   "اللبن",
+   "laban"
+  ],
+  "prompt": "في مصر، وش معنى «اللبن»؟",
+  "options": [
+   "الحليب",
+   "الزبادي",
+   "الجبن",
+   "القشطة"
+  ],
+  "reasons": [
+   "قريب من لبننا",
+   "من الألبان بعد",
+   "من الألبان بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%84%D8%A8%D9%86",
+    "quote": "لبن • (laban) m (plural ألبان (ʔalbān)) milk Synonym: حليب"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%84%D8%A8%D9%86",
+    "quote": "Egyptian Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-eg-arabeya",
+  "variant": "arab-word",
+  "difficulty": "easy",
+  "brief": "«عربية» في مصر معناها «سيارة».",
+  "subject": [
+   "عربية",
+   "ʿarabiyya"
+  ],
+  "prompt": "في مصر، وش معنى «عربية»؟",
+  "options": [
+   "سيارة",
+   "دراجة",
+   "طيارة",
+   "سفينة"
+  ],
+  "reasons": [
+   "تمشي في الشارع بعد",
+   "شي تركبه بعد",
+   "شي تركبه بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "quote": "araba, coach automobile, car"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "quote": "Egyptian Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-eg-agala",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«العجلة» في مصر معناها «الدراجة».",
+  "subject": [
+   "العجلة",
+   "ʿagala"
+  ],
+  "prompt": "في مصر، وش معنى «العجلة»؟",
+  "options": [
+   "الدراجة",
+   "السرعة",
+   "الشنطة",
+   "الثلاجة"
+  ],
+  "reasons": [
+   "العجلة عندنا استعجال",
+   "تنجر على كفرات",
+   "على نفس الوزن"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%AC%D9%84%D8%A9",
+    "quote": "عجلة • (ʕagala) m (plural عجلات (ʕagalāt)) bicycle"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%AC%D9%84%D8%A9",
+    "quote": "Egyptian Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-sd-habboba",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«الحبوبة» في السودان معناها «الجدة».",
+  "subject": [
+   "الحبوبة",
+   "habboba"
+  ],
+  "prompt": "في السودان، وش معنى «الحبوبة»؟",
+  "options": [
+   "الجدة",
+   "العروس",
+   "البنت",
+   "الجارة"
+  ],
+  "reasons": [
+   "محبوبة الكل يوم عرسها",
+   "ندلّعها بهالكلمة",
+   "تكون حبوبة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AD%D8%A8%D9%88%D8%A8%D8%A9",
+    "quote": "حبوبة • (ḥabbōba) f grandmother"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AD%D8%A8%D9%88%D8%A8%D8%A9",
+    "quote": "Sudanese Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-iq-hwaya",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«هواية» في العراق معناها «كثير».",
+  "subject": [
+   "هواية",
+   "hwaya"
+  ],
+  "prompt": "في العراق، وش معنى «هواية»؟",
+  "options": [
+   "كثير",
+   "تسلية",
+   "فاضي",
+   "بارد"
+  ],
+  "reasons": [
+   "الهواية عندنا تسلية",
+   "الهواية لوقت الفراغ",
+   "من الهوا"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D9%88%D8%A7%D9%8A%D8%A9",
+    "quote": "هواية (hwāya, huwāya) much; many; a lot"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D9%88%D8%A7%D9%8A%D8%A9",
+    "quote": "Iraqi Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-iq-shakar",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«الشكر» في العراق معناها «السكر».",
+  "subject": [
+   "الشكر",
+   "shakar"
+  ],
+  "prompt": "في العراق، وش معنى «الشكر»؟",
+  "options": [
+   "السكر",
+   "الملح",
+   "العسل",
+   "الفلفل"
+  ],
+  "reasons": [
+   "بياضه مثل السكر",
+   "حلو بعد",
+   "ينباع عند العطار"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%83%D8%B1",
+    "quote": "شَكَر (šakar) m sugar"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%83%D8%B1",
+    "quote": "Iraqi Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-iq-toba",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«الطوبة» في العراق معناها «الكورة».",
+  "subject": [
+   "الطوبة",
+   "toba"
+  ],
+  "prompt": "في العراق، وش معنى «الطوبة»؟",
+  "options": [
+   "الكورة",
+   "الحجرة",
+   "الشنطة",
+   "الجزمة"
+  ],
+  "reasons": [
+   "الطوبة عندنا من الطوب",
+   "تنشال باليد",
+   "شي للرجول بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B7%D9%88%D8%A8%D8%A9",
+    "quote": "طوبة (ṭōba or ṭūba) f (plural طوبات (ṭōbāt) or طوبات (ṭūbāt) or طوب (ṭuwab)) ball"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B7%D9%88%D8%A8%D8%A9",
+    "quote": "Iraqi Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-iq-timman",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«التمن» في العراق معناها «الرز».",
+  "subject": [
+   "التمن",
+   "timman"
+  ],
+  "prompt": "في العراق، وش معنى «التمن»؟",
+  "options": [
+   "الرز",
+   "السعر",
+   "التمر",
+   "اللحم"
+  ],
+  "reasons": [
+   "يشبه «الثمن»",
+   "يشبه الكلمة ومشهور هناك",
+   "يجي مع الرز"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AA%D9%85%D9%86",
+    "quote": "تمن (timman) m rice"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AA%D9%85%D9%86",
+    "quote": "Iraqi Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-lb-barrad",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«البراد» في لبنان معناها «الثلاجة».",
+  "subject": [
+   "البراد",
+   "barrad"
+  ],
+  "prompt": "في لبنان، وش معنى «البراد»؟",
+  "options": [
+   "الثلاجة",
+   "الإبريق",
+   "المكيف",
+   "الفرن"
+  ],
+  "reasons": [
+   "البراد عندنا للشاهي",
+   "يبرّد بعد",
+   "جهاز في المطبخ بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%B1%D8%A7%D8%AF",
+    "quote": "براد • (barrād) m (plural برادات (barrādāt)) refrigerator, fridge"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%B1%D8%A7%D8%AF",
+    "quote": "North Levantine Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-lb-khityar",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«الختيار» في لبنان معناها «الشايب».",
+  "subject": [
+   "الختيار",
+   "khityar"
+  ],
+  "prompt": "في لبنان، وش معنى «الختيار»؟",
+  "options": [
+   "الشايب",
+   "القرار",
+   "المدير",
+   "العريس"
+  ],
+  "reasons": [
+   "يشبه «الاختيار»",
+   "ينختار للمنصب",
+   "وقع عليه الاختيار"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1",
+    "quote": "ختيار • (ḵityār) m (plural ختياريّة (ḵityāriyye) or ختايرة (ḵatāyra), feminine خِتْيَارَة (ḵityāra)) old man"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1",
+    "quote": "North Levantine Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-jo-zaki",
+  "variant": "arab-word",
+  "difficulty": "easy",
+  "brief": "«زاكي» في الأردن معناها «لذيذ».",
+  "subject": [
+   "زاكي",
+   "zaki"
+  ],
+  "prompt": "في الأردن، وش معنى «زاكي»؟",
+  "options": [
+   "لذيذ",
+   "ذكي",
+   "نظيف",
+   "غالي"
+  ],
+  "reasons": [
+   "تنسمع مثلها",
+   "الزكي طاهر ونظيف",
+   "وصف ينقال كثير"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B2%D8%A7%D9%83%D9%8A",
+    "quote": "زاكي • (zāki) (feminine زاكية (zākye), elative أزكى (ʔazka)) tasty, delicious"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B2%D8%A7%D9%83%D9%8A",
+    "quote": "South Levantine Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-jo-shob",
+  "variant": "arab-word",
+  "difficulty": "easy",
+  "brief": "«الشوب» في الأردن معناها «الحر».",
+  "subject": [
+   "الشوب",
+   "shob"
+  ],
+  "prompt": "في الأردن، وش معنى «الشوب»؟",
+  "options": [
+   "الحر",
+   "العطش",
+   "السوق",
+   "المشروب"
+  ],
+  "reasons": [
+   "يجي مع الحر",
+   "مثل «شوب» الإنجليزية",
+   "من الشرب"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%88%D8%A8",
+    "quote": "شوب • (šōb) m heat (of the weather) الدنيا شوب"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%88%D8%A8",
+    "quote": "South Levantine Arabic"
+   }
+  ]
+ },
+ {
+  "key": "mean-jo-khalawi",
+  "variant": "arab-word",
+  "difficulty": "medium",
+  "brief": "«الخلوي» في الأردن معناها «الجوال».",
+  "subject": [
+   "الخلوي",
+   "khalawi"
+  ],
+  "prompt": "في الأردن، وش معنى «الخلوي»؟",
+  "options": [
+   "الجوال",
+   "المخيم",
+   "البستان",
+   "الفندق"
+  ],
+  "reasons": [
+   "من الخلا",
+   "من الخلا بعد",
+   "مكان للخلوة"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AE%D9%84%D9%88%D9%8A",
+    "quote": "خلوي • (ḵalawi) m cellphone, mobile phone"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%AE%D9%84%D9%88%D9%8A",
+    "quote": "South Levantine Arabic"
+   }
+  ]
+ }
+]

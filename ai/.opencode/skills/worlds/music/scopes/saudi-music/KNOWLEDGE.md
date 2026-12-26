@@ -3284,6 +3284,394 @@ must match established usage.
         }
       ],
       "capacity": 8
+    },
+    {
+      "familyKey": "who-made-it",
+      "name": "لحن مين؟",
+      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/saudi-music/who-made-it.json).",
+      "playerSolve": "كل ملحن له طعم، وكل شاعر له كلام.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "composer",
+          "name": "لحن مين؟",
+          "brief": "Who composed a song everybody knows.",
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "lyricist",
+          "name": "كلمات مين؟",
+          "brief": "Who wrote the words of a song everybody knows.",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "capacity": 8,
+      "bank": [
+        {
+          "key": "saudi-music-lyricist-al-amaken",
+          "variant": "lyricist",
+          "difficulty": "hard",
+          "brief": "منصور الشادي هو اللي كتب «الأماكن» لمحمد عبده.",
+          "subject": [
+            "منصور الشادي",
+            "الأماكن"
+          ],
+          "prompt": "مين كتب «الأماكن» لمحمد عبده؟",
+          "options": [
+            "منصور الشادي",
+            "بدر بن عبدالمحسن",
+            "فائق عبدالجليل",
+            "خالد الفيصل"
+          ],
+          "reasons": [
+            "كتب لمحمد عبده أغاني كثيرة",
+            "كتب له «أبعاد»",
+            "شاعر غنى له محمد عبده كثير"
+          ],
+          "readings": [
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/الأماكن_(أغنية)",
+              "quote": "من كلمات الشاعر السعودي منصور الشادي وغناء محمد عبده"
+            },
+            {
+              "source": "diwanalarab.com",
+              "url": "https://diwanalarab.com/%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%83%D9%84%D9%87%D8%A7-%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A9-%D9%84%D9%83.html",
+              "quote": "كتب الشاعر منصور الشادي أغنية الأماكن"
+            },
+            {
+              "source": "elbalad.news",
+              "url": "https://elbalad.news/5140153",
+              "quote": "يجتمع فيها مع الشاعر منصور الشادي، والملحن ناصر الصالح، بعد مرور ١٧ عاما من نجاح الثلاثي في أغنية الأماكن"
+            }
+          ]
+        },
+        {
+          "key": "saudi-music-composer-al-amaken",
+          "variant": "composer",
+          "difficulty": "hard",
+          "brief": "ناصر الصالح هو اللي لحّن «الأماكن» لمحمد عبده.",
+          "subject": [
+            "ناصر الصالح",
+            "الأماكن"
+          ],
+          "prompt": "مين لحّن «الأماكن» لمحمد عبده؟",
+          "options": [
+            "ناصر الصالح",
+            "عبدالرب إدريس",
+            "سراج عمر",
+            "يوسف المهنا"
+          ],
+          "reasons": [
+            "ملحن كبير تعاون مع محمد عبده",
+            "ملحن سعودي مشهور",
+            "لحّن له «أبعاد»"
+          ],
+          "readings": [
+            {
+              "source": "diwanalarab.com",
+              "url": "https://diwanalarab.com/%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%83%D9%84%D9%87%D8%A7-%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A9-%D9%84%D9%83.html",
+              "quote": "وقد أعطت كلمات الأغنية للملحن ناصر الصالح ليلحنها"
+            },
+            {
+              "source": "elbalad.news",
+              "url": "https://elbalad.news/5140153",
+              "quote": "يجتمع فيها مع الشاعر منصور الشادي، والملحن ناصر الصالح، بعد مرور ١٧ عاما من نجاح الثلاثي في أغنية الأماكن"
+            }
+          ]
+        },
+        {
+          "key": "saudi-music-composer-maqadeer",
+          "variant": "composer",
+          "difficulty": "hard",
+          "brief": "سراج عمر هو اللي لحّن «مقادير» لطلال مداح.",
+          "subject": [
+            "سراج عمر",
+            "مقادير"
+          ],
+          "prompt": "مين لحّن «مقادير» لطلال مداح؟",
+          "options": [
+            "سراج عمر",
+            "طارق عبدالحكيم",
+            "عبدالرب إدريس",
+            "يوسف المهنا"
+          ],
+          "reasons": [
+            "ملحن سعودي من جيل الرواد",
+            "ملحن كبير من نفس الفترة",
+            "ملحن خليجي من نفس الفترة"
+          ],
+          "readings": [
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/مقادير_(أغنية)",
+              "quote": "من كلمات الأمير محمد بن عبد الله الفيصل وألحان سراج عمر"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/سراج_عمر",
+              "quote": "مقادير لمحمد بن عبد الله الفيصل آل سعود"
+            }
+          ]
+        },
+        {
+          "key": "saudi-music-lyricist-abaad",
+          "variant": "lyricist",
+          "difficulty": "hard",
+          "brief": "فائق عبدالجليل هو اللي كتب «أبعاد» لمحمد عبده.",
+          "subject": [
+            "فائق عبدالجليل",
+            "فائق عبد الجليل",
+            "أبعاد"
+          ],
+          "prompt": "مين كتب «أبعاد» لمحمد عبده؟",
+          "options": [
+            "فائق عبدالجليل",
+            "بدر بورسلي",
+            "بدر بن عبدالمحسن",
+            "إبراهيم خفاجي"
+          ],
+          "reasons": [
+            "شاعر كويتي من نفس الجيل",
+            "كتب لمحمد عبده أغاني كثيرة",
+            "كتب لمحمد عبده في بداياته"
+          ],
+          "readings": [
+            {
+              "source": "sayidaty.net",
+              "url": "https://www.sayidaty.net/node/1509426",
+              "quote": "وكلمات الشاعر الكويتي فائق عبدالجليل، وألحان يوسف المهنا"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/يوسف_المهنا",
+              "quote": "«أبعاد» للشاعر فائق عبد الجليل"
+            }
+          ]
+        },
+        {
+          "key": "saudi-music-composer-abaad",
+          "variant": "composer",
+          "difficulty": "hard",
+          "brief": "يوسف المهنا هو اللي لحّن «أبعاد» لمحمد عبده.",
+          "subject": [
+            "يوسف المهنا",
+            "أبعاد"
+          ],
+          "prompt": "مين لحّن «أبعاد» لمحمد عبده؟",
+          "options": [
+            "يوسف المهنا",
+            "سراج عمر",
+            "عبدالرب إدريس",
+            "ناصر الصالح"
+          ],
+          "reasons": [
+            "ملحن سعودي من نفس الفترة",
+            "لحّن لمحمد عبده أغاني ثانية",
+            "لحّن له «الأماكن»"
+          ],
+          "readings": [
+            {
+              "source": "sayidaty.net",
+              "url": "https://www.sayidaty.net/node/1509426",
+              "quote": "وكلمات الشاعر الكويتي فائق عبدالجليل، وألحان يوسف المهنا"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/فائق_عبد_الجليل",
+              "quote": "(أبعاد) ألحان: يوسف المهنا عام 1975"
+            }
+          ]
+        },
+        {
+          "key": "saudi-music-composer-al-musafer",
+          "variant": "composer",
+          "difficulty": "hard",
+          "brief": "عبدالرب إدريس هو اللي لحّن «المسافر» لراشد الماجد.",
+          "subject": [
+            "عبدالرب إدريس",
+            "عبد الرب إدريس",
+            "المسافر"
+          ],
+          "prompt": "مين لحّن «المسافر» لراشد الماجد؟",
+          "options": [
+            "عبدالرب إدريس",
+            "ناصر الصالح",
+            "سراج عمر",
+            "طارق عبدالحكيم"
+          ],
+          "reasons": [
+            "ملحن سعودي لحّن لنجوم كثير",
+            "ملحن سعودي مشهور",
+            "ملحن سعودي من الرواد"
+          ],
+          "readings": [
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/عبد_الرب_إدريس",
+              "quote": "المسافر لبدر بن عبد المحسن بن عبد العزيز آل سعود"
+            }
+          ]
+        },
+        {
+          "key": "saudi-music-lyricist-sotak-yenadini",
+          "variant": "lyricist",
+          "difficulty": "hard",
+          "brief": "بدر بن عبدالمحسن هو اللي كتب «صوتك يناديني» لمحمد عبده.",
+          "subject": [
+            "بدر بن عبدالمحسن",
+            "بدر بن عبد المحسن",
+            "صوتك يناديني"
+          ],
+          "prompt": "مين كتب «صوتك يناديني» لمحمد عبده؟",
+          "options": [
+            "بدر بن عبدالمحسن",
+            "خالد الفيصل",
+            "إبراهيم خفاجي",
+            "فائق عبدالجليل"
+          ],
+          "reasons": [
+            "أمير شاعر غنى له محمد عبده",
+            "كتب لمحمد عبده كثير",
+            "كتب له «أبعاد»"
+          ],
+          "readings": [
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/بدر_بن_عبد_المحسن_آل_سعود",
+              "quote": "صوتك يناديني - محمد عبده"
+            }
+          ]
+        },
+        {
+          "key": "saudi-music-lyricist-national-anthem",
+          "variant": "lyricist",
+          "difficulty": "hard",
+          "brief": "إبراهيم خفاجي هو اللي كتب كلمات النشيد الوطني السعودي.",
+          "subject": [
+            "إبراهيم خفاجي",
+            "النشيد الوطني السعودي"
+          ],
+          "prompt": "مين كتب النشيد الوطني السعودي؟",
+          "options": [
+            "إبراهيم خفاجي",
+            "غازي القصيبي",
+            "بدر بن عبدالمحسن",
+            "خالد الفيصل"
+          ],
+          "reasons": [
+            "شاعر سعودي مشهور",
+            "كتب «فوق هام السحب»",
+            "أمير شاعر معروف بالأغاني الوطنية"
+          ],
+          "readings": [
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/النشيد_الوطني_السعودي",
+              "quote": "كتبه الشاعر السعودي إبراهيم خفاجي"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/إبراهيم_خفاجي",
+              "quote": "كتب النشيد الوطني في غضون ستة أشهر"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/saudi-music/duets.json): راشد الماجد وحسين الجسمي، راشد الماجد ويارا، محمد عبده وذكرى، عبادي الجوهر ووردة، أبو بكر سالم وراشد الماجد. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 5,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 5,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "الغرقان",
+          "accepted": [
+            "غرقان",
+            "Al Gharqan",
+            "Gharqan",
+            "Elghargan"
+          ],
+          "search": "Rashed Al Majid راشد الماجد and Hussain Al Jassmi حسين الجسمي together"
+        },
+        {
+          "answer": "الموعد الضايع",
+          "accepted": [
+            "الموعد الضائع",
+            "موعد ضايع",
+            "Al Mawed Al Dayea",
+            "Elmaw3ed Elday3"
+          ],
+          "search": "Rashed Al Majid راشد الماجد and Yara Lebanese singer يارا together"
+        },
+        {
+          "answer": "حلمنا الوردي",
+          "accepted": [
+            "حلمنا الوردى",
+            "Helmna Al Wardi",
+            "Holmna Elwardy"
+          ],
+          "search": "Mohammed Abdu محمد عبده and Thekra Tunisian singer ذكرى together"
+        },
+        {
+          "answer": "زمن ما هو زماني",
+          "accepted": [
+            "زمن ماهو زماني",
+            "زمن مو زماني",
+            "Zaman Maho Zamany",
+            "Zaman Ma Hu Zamani"
+          ],
+          "search": "Abadi Al Johar عبادي الجوهر and Warda Al Jazairia وردة الجزائرية together"
+        },
+        {
+          "answer": "سامح",
+          "accepted": [
+            "Sameh",
+            "Samih"
+          ],
+          "search": "Abu Bakr Salem أبو بكر سالم and Rashed Al Majid راشد الماجد together"
+        }
+      ]
     }
   ]
 }

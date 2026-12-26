@@ -2325,7 +2325,8 @@ time-sensitive fact. Arabic transliterations must match common usage
           "key": "album-cover",
           "name": "لون الغلاف",
           "brief": "اللون الصارخ الأساسي في غلاف ألبوم عالمي أيقوني (ممنوع الأبيض والأسود)",
-          "closestSliderMode": "colour-hue"
+          "closestSliderMode": "colour-hue",
+          "status": "paused"
         },
         {
           "key": "iconic-outfit",
@@ -3177,6 +3178,1226 @@ time-sensitive fact. Arabic transliterations must match common usage
         }
       ],
       "capacity": 12
+    },
+    {
+      "familyKey": "song-film",
+      "name": "أغنية أي فيلم؟",
+      "description": "أغنية مشهورة طلعت في فيلم، واللاعب يختار الفيلم. السؤال وجوابه من bank بالحرف (content-sources/music/international-music/song-film.json).",
+      "playerSolve": "الأغنية ترجّع لك المشهد.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "song-film",
+          "name": "أغنية أي فيلم؟",
+          "brief": "The film a famous song was sung in or made for.",
+          "evidenceType": "none",
+          "capacity": 24
+        }
+      ],
+      "capacity": 24,
+      "bank": [
+        {
+          "key": "international-music-song-film-see-you-again",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«See You Again» لـWiz Khalifa هي أغنية فيلم «Furious 7».",
+          "subject": [
+            "See You Again",
+            "Wiz Khalifa"
+          ],
+          "prompt": "«See You Again» أغنية أي فيلم؟",
+          "options": [
+            "Furious 7",
+            "Need for Speed",
+            "Baby Driver",
+            "Gone in 60 Seconds"
+          ],
+          "reasons": [
+            "فيلم سيارات من نفس الفترة",
+            "فيلم سيارات مشهور بأغانيه",
+            "فيلم سيارات معروف"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/See_You_Again",
+              "quote": "commissioned for the soundtrack of the 2015 film Furious 7 as a tribute to Fast & Furious actor Paul Walker"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-my-heart-will-go-on",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«My Heart Will Go On» لـCeline Dion هي أغنية فيلم «Titanic».",
+          "subject": [
+            "My Heart Will Go On",
+            "Celine Dion"
+          ],
+          "prompt": "«My Heart Will Go On» أغنية أي فيلم؟",
+          "options": [
+            "Titanic",
+            "Pearl Harbor",
+            "Ghost",
+            "The Notebook"
+          ],
+          "reasons": [
+            "قصة حب وسط كارثة",
+            "فيلم رومانسي بأغنية مشهورة",
+            "فيلم رومانسي مشهور"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/My_Heart_Will_Go_On",
+              "quote": "recorded by the Canadian singer Celine Dion as the theme for the 1997 film Titanic"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-eye-of-the-tiger",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Eye of the Tiger» لـSurvivor هي أغنية فيلم «Rocky III».",
+          "subject": [
+            "Eye of the Tiger",
+            "Survivor"
+          ],
+          "prompt": "«Eye of the Tiger» أغنية أي فيلم؟",
+          "options": [
+            "Rocky III",
+            "Raging Bull",
+            "The Karate Kid",
+            "Bloodsport"
+          ],
+          "reasons": [
+            "فيلم ملاكمة مشهور",
+            "فيلم قتال من الثمانينات",
+            "فيلم قتال من الثمانينات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Eye_of_the_Tiger",
+              "quote": "as the theme song for the 1982 film Rocky III"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-lose-yourself",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«Lose Yourself» لـEminem هي أغنية فيلم «8 Mile».",
+          "subject": [
+            "Lose Yourself",
+            "Eminem"
+          ],
+          "prompt": "«Lose Yourself» أغنية أي فيلم؟",
+          "options": [
+            "8 Mile",
+            "Creed",
+            "Straight Outta Compton",
+            "Southpaw"
+          ],
+          "reasons": [
+            "فيلم تحدي بأغاني راب",
+            "فيلم عن الراب",
+            "فيلم ملاكمة غنى فيه Eminem"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lose_Yourself",
+              "quote": "from the soundtrack to the 2002 film 8 Mile"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-shallow",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«Shallow» لـLady Gaga هي أغنية فيلم «A Star Is Born».",
+          "subject": [
+            "Shallow",
+            "Lady Gaga"
+          ],
+          "prompt": "«Shallow» أغنية أي فيلم؟",
+          "options": [
+            "A Star Is Born",
+            "La La Land",
+            "House of Gucci",
+            "Burlesque"
+          ],
+          "reasons": [
+            "فيلم موسيقي من نفس الفترة",
+            "فيلم ثاني مثلت فيه Lady Gaga",
+            "فيلم بطلته مغنية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Shallow_(Lady_Gaga_and_Bradley_Cooper_song)",
+              "quote": "lead single from the soundtrack to the 2018 musical romantic drama film A Star Is Born"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-i-will-always-love-you",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«I Will Always Love You» لـWhitney Houston هي أغنية فيلم «The Bodyguard».",
+          "subject": [
+            "I Will Always Love You",
+            "Whitney Houston"
+          ],
+          "prompt": "«I Will Always Love You» أغنية أي فيلم؟",
+          "options": [
+            "The Bodyguard",
+            "Pretty Woman",
+            "Dirty Dancing",
+            "Waiting to Exhale"
+          ],
+          "reasons": [
+            "فيلم رومانسي من التسعينات",
+            "فيلم رومانسي مشهور بأغانيه",
+            "فيلم ثاني مثلت فيه Whitney Houston"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/I_Will_Always_Love_You",
+              "quote": "Whitney Houston recorded a pop-ballad arrangement of the song for the 1992 film The Bodyguard"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-gangstas-paradise",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Gangsta's Paradise» لـCoolio هي أغنية فيلم «Dangerous Minds».",
+          "subject": [
+            "Gangsta's Paradise",
+            "Coolio"
+          ],
+          "prompt": "«Gangsta's Paradise» أغنية أي فيلم؟",
+          "options": [
+            "Dangerous Minds",
+            "Bad Boys",
+            "Dead Poets Society",
+            "Menace II Society"
+          ],
+          "reasons": [
+            "فيلم من نفس السنة",
+            "فيلم عن معلم وطلابه",
+            "فيلم عصابات من التسعينات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gangsta%27s_Paradise",
+              "quote": "soundtrack to the film of Dangerous Minds starring Michelle Pfeiffer"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-sunflower",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«Sunflower» لـPost Malone هي أغنية فيلم «Spider-Man: Into the Spider-Verse».",
+          "subject": [
+            "Sunflower",
+            "Post Malone"
+          ],
+          "prompt": "«Sunflower» أغنية أي فيلم؟",
+          "options": [
+            "Spider-Man: Into the Spider-Verse",
+            "Venom",
+            "The Amazing Spider-Man 2",
+            "Big Hero 6"
+          ],
+          "reasons": [
+            "فيلم من عالم سبايدرمان بنفس السنة",
+            "فيلم سبايدرمان ثاني",
+            "فيلم أبطال كرتوني"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sunflower_(Post_Malone_and_Swae_Lee_song)",
+              "quote": "as a single from the soundtrack to the 2018 animated film Spider-Man: Into the Spider-Verse"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-what-was-i-made-for",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«What Was I Made For?» لـBillie Eilish هي أغنية فيلم «Barbie».",
+          "subject": [
+            "What Was I Made For?",
+            "Billie Eilish"
+          ],
+          "prompt": "«What Was I Made For?» أغنية أي فيلم؟",
+          "options": [
+            "Barbie",
+            "Wicked",
+            "Turning Red",
+            "No Time to Die"
+          ],
+          "reasons": [
+            "فيلم وردي بأغاني كثيرة",
+            "فيلم شاركت Billie Eilish في أغانيه",
+            "فيلم ثاني غنت له Billie Eilish"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/What_Was_I_Made_For%3F",
+              "quote": "as the fifth single from the soundtrack to the fantasy comedy film Barbie (2023)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-happy",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Happy» لـPharrell Williams هي أغنية فيلم «Despicable Me 2».",
+          "subject": [
+            "Happy",
+            "Pharrell Williams"
+          ],
+          "prompt": "«Happy» أغنية أي فيلم؟",
+          "options": [
+            "Despicable Me 2",
+            "The Lego Movie",
+            "Sing",
+            "Hotel Transylvania"
+          ],
+          "reasons": [
+            "فيلم كرتون بأغنية مرحة",
+            "فيلم كرتون غنائي",
+            "فيلم كرتون من نفس الفترة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Happy_(Pharrell_Williams_song)",
+              "quote": "the only single from the soundtrack album for the film Despicable Me 2 (2013)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-lose-my-mind",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Lose My Mind» لـDon Toliver هي أغنية فيلم «F1».",
+          "subject": [
+            "Lose My Mind",
+            "Don Toliver"
+          ],
+          "prompt": "«Lose My Mind» أغنية أي فيلم؟",
+          "options": [
+            "F1",
+            "Rush",
+            "Ford v Ferrari",
+            "Gran Turismo"
+          ],
+          "reasons": [
+            "فيلم عن الفورمولا 1",
+            "فيلم سباقات مشهور",
+            "فيلم سباقات قريب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lose_My_Mind_(Don_Toliver_song)",
+              "quote": "as the lead single from the soundtrack album of the film F1"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-i-dont-want-to-miss-a-thing",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«I Don't Want to Miss a Thing» لـAerosmith هي أغنية فيلم «Armageddon».",
+          "subject": [
+            "I Don't Want to Miss a Thing",
+            "Aerosmith"
+          ],
+          "prompt": "«I Don't Want to Miss a Thing» أغنية أي فيلم؟",
+          "options": [
+            "Armageddon",
+            "Deep Impact",
+            "Independence Day",
+            "Con Air"
+          ],
+          "reasons": [
+            "فيلم نيزك من نفس السنة",
+            "فيلم إنقاذ الأرض من التسعينات",
+            "فيلم أكشن من التسعينات بأغنية رومانسية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/I_Don%27t_Want_to_Miss_a_Thing",
+              "quote": "served as the theme song for the 1998 science fiction disaster film Armageddon"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-hold-my-hand",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Hold My Hand» لـLady Gaga هي أغنية فيلم «Top Gun: Maverick».",
+          "subject": [
+            "Hold My Hand",
+            "Lady Gaga"
+          ],
+          "prompt": "«Hold My Hand» أغنية أي فيلم؟",
+          "options": [
+            "Top Gun: Maverick",
+            "Mission: Impossible – Fallout",
+            "House of Gucci",
+            "Joker: Folie à Deux"
+          ],
+          "reasons": [
+            "فيلم ثاني لـTom Cruise",
+            "فيلم مثلت فيه Lady Gaga",
+            "فيلم غنت فيه Lady Gaga"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hold_My_Hand_(Lady_Gaga_song)",
+              "quote": "lead single for the movie soundtrack of Top Gun: Maverick (2022)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-golden",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«Golden» لـHUNTR/X هي أغنية فيلم «KPop Demon Hunters».",
+          "subject": [
+            "Golden",
+            "HUNTR/X"
+          ],
+          "prompt": "«Golden» أغنية أي فيلم؟",
+          "options": [
+            "KPop Demon Hunters",
+            "Elio",
+            "The Mitchells vs. the Machines",
+            "Trolls Band Together"
+          ],
+          "reasons": [
+            "فيلم كرتون من نفس السنة",
+            "فيلم كرتون من نفس الاستديو",
+            "فيلم كرتون فيه فرقة غنائية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Golden_(Huntrix_song)",
+              "quote": "Huntrix in the 2025 animated musical urban fantasy film KPop Demon Hunters"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-cant-stop-the-feeling",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«Can't Stop the Feeling» لـJustin Timberlake هي أغنية فيلم «Trolls».",
+          "subject": [
+            "Can't Stop the Feeling",
+            "Justin Timberlake"
+          ],
+          "prompt": "«Can't Stop the Feeling» أغنية أي فيلم؟",
+          "options": [
+            "Trolls",
+            "Shrek the Third",
+            "Sing",
+            "Minions"
+          ],
+          "reasons": [
+            "فيلم كرتون بصوت Justin Timberlake",
+            "فيلم كرتون غنائي من نفس السنة",
+            "فيلم كرتون مرح من نفس الفترة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Can%27t_Stop_the_Feeling!",
+              "quote": "as the lead single of the soundtrack to the film Trolls (2016)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-try-everything",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Try Everything» لـShakira هي أغنية فيلم «Zootopia».",
+          "subject": [
+            "Try Everything",
+            "Shakira"
+          ],
+          "prompt": "«Try Everything» أغنية أي فيلم؟",
+          "options": [
+            "Zootopia",
+            "Madagascar",
+            "Rio",
+            "The Secret Life of Pets"
+          ],
+          "reasons": [
+            "فيلم كرتون أبطاله حيوانات",
+            "فيلم كرتون بأغاني لاتينية",
+            "فيلم حيوانات من نفس السنة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Try_Everything",
+              "quote": "recorded by Colombian singer Shakira for the 2016 Walt Disney Animation Studios film Zootopia"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-how-far-ill-go",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«How Far I'll Go» لـAuliʻi Cravalho هي أغنية فيلم «Moana».",
+          "subject": [
+            "How Far I'll Go",
+            "Auliʻi Cravalho"
+          ],
+          "prompt": "«How Far I'll Go» أغنية أي فيلم؟",
+          "options": [
+            "Moana",
+            "Frozen",
+            "Brave",
+            "Tangled"
+          ],
+          "reasons": [
+            "فيلم أميرات بأغنية حلم مشهورة",
+            "فيلم أميرة شجاعة",
+            "فيلم أميرة تحلم تطلع"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/How_Far_I%27ll_Go",
+              "quote": "two musical numbers from Disney's 2016 animated musical feature film Moana"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-remember-me",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Remember Me» لـBenjamin Bratt هي أغنية فيلم «Coco».",
+          "subject": [
+            "Remember Me",
+            "Benjamin Bratt"
+          ],
+          "prompt": "«Remember Me» أغنية أي فيلم؟",
+          "options": [
+            "Coco",
+            "Encanto",
+            "Soul",
+            "The Book of Life"
+          ],
+          "reasons": [
+            "فيلم عائلة لاتينية بأغاني",
+            "فيلم Pixar عن الموسيقى",
+            "فيلم كرتون مكسيكي قريب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Remember_Me_(Coco_song)",
+              "quote": "is a song from the 2017 animated Disney/Pixar film Coco"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-jai-ho",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Jai Ho» لـA. R. Rahman هي أغنية فيلم «Slumdog Millionaire».",
+          "subject": [
+            "Jai Ho",
+            "A. R. Rahman"
+          ],
+          "prompt": "«Jai Ho» أغنية أي فيلم؟",
+          "options": [
+            "Slumdog Millionaire",
+            "3 Idiots",
+            "Lagaan",
+            "Life of Pi"
+          ],
+          "reasons": [
+            "فيلم هندي مشهور من نفس الفترة",
+            "فيلم هندي لحّن أغانيه A. R. Rahman",
+            "فيلم عالمي بطله هندي"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jai_Ho_(song)",
+              "quote": "is a song composed by A.R. Rahman for the 2008 film Slumdog Millionaire"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-young-and-beautiful",
+          "variant": "song-film",
+          "difficulty": "hard",
+          "brief": "«Young and Beautiful» لـLana Del Rey هي أغنية فيلم «The Great Gatsby».",
+          "subject": [
+            "Young and Beautiful",
+            "Lana Del Rey"
+          ],
+          "prompt": "«Young and Beautiful» أغنية أي فيلم؟",
+          "options": [
+            "The Great Gatsby",
+            "Moulin Rouge!",
+            "Maleficent",
+            "Romeo + Juliet"
+          ],
+          "reasons": [
+            "فيلم فخم لنفس المخرج",
+            "فيلم ثاني غنت له Lana Del Rey",
+            "فيلم ثاني لـLeonardo DiCaprio"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Young_and_Beautiful_(Lana_Del_Rey_song)",
+              "quote": "used for the soundtrack to the drama film The Great Gatsby"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-city-of-stars",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«City of Stars» لـRyan Gosling هي أغنية فيلم «La La Land».",
+          "subject": [
+            "City of Stars",
+            "Ryan Gosling"
+          ],
+          "prompt": "«City of Stars» أغنية أي فيلم؟",
+          "options": [
+            "La La Land",
+            "The Greatest Showman",
+            "Chicago",
+            "Begin Again"
+          ],
+          "reasons": [
+            "فيلم غنائي من نفس الفترة",
+            "فيلم غنائي مشهور",
+            "فيلم رومانسي عن الموسيقى"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/City_of_Stars",
+              "quote": "performed by Ryan Gosling and Emma Stone in the Damien Chazelle directed film La La Land (2016)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-rewrite-the-stars",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Rewrite the Stars» لـZac Efron هي أغنية فيلم «The Greatest Showman».",
+          "subject": [
+            "Rewrite the Stars",
+            "Zac Efron"
+          ],
+          "prompt": "«Rewrite the Stars» أغنية أي فيلم؟",
+          "options": [
+            "The Greatest Showman",
+            "La La Land",
+            "High School Musical",
+            "Hairspray"
+          ],
+          "reasons": [
+            "فيلم غنائي عن النجوم",
+            "فيلم غنائي ثاني لـZac Efron",
+            "فيلم غنائي ثاني لـZac Efron"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Rewrite_the_Stars",
+              "quote": "performed by Zac Efron and Zendaya for the film The Greatest Showman (2017)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-we-dont-talk-about-bruno",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«We Don't Talk About Bruno» لـCarolina Gaitán هي أغنية فيلم «Encanto».",
+          "subject": [
+            "We Don't Talk About Bruno",
+            "Carolina Gaitán"
+          ],
+          "prompt": "«We Don't Talk About Bruno» أغنية أي فيلم؟",
+          "options": [
+            "Encanto",
+            "Coco",
+            "Luca",
+            "Moana"
+          ],
+          "reasons": [
+            "فيلم عائلة لاتينية بأغاني",
+            "فيلم كرتون من نفس السنة",
+            "فيلم Disney بأغاني مشهورة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/We_Don%27t_Talk_About_Bruno",
+              "quote": "is a song from Disney's 2021 animated musical film Encanto"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-lift-me-up",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Lift Me Up» لـRihanna هي أغنية فيلم «Black Panther: Wakanda Forever».",
+          "subject": [
+            "Lift Me Up",
+            "Rihanna"
+          ],
+          "prompt": "«Lift Me Up» أغنية أي فيلم؟",
+          "options": [
+            "Black Panther: Wakanda Forever",
+            "Thor: Love and Thunder",
+            "Eternals",
+            "Avengers: Endgame"
+          ],
+          "reasons": [
+            "فيلم Marvel من نفس السنة",
+            "فيلم Marvel قريب منه",
+            "فيلم Marvel حزين ومشهور"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lift_Me_Up_(Rihanna_song)",
+              "quote": "lead single from the soundtrack album of the 2022 superhero film Black Panther: Wakanda Forever"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/international-music/duets.json): Lady Gaga وBruno Mars، Rosé وBruno Mars، Lady Gaga وBradley Cooper، The Kid LAROI وJustin Bieber، Wiz Khalifa وCharlie Puth، Post Malone وSwae Lee، Gotye وKimbra، Shakira وWyclef Jean، Billie Eilish وKhalid، Charlie Puth وSelena Gomez، Lil Nas X وBilly Ray Cyrus، Luis Fonsi وDaddy Yankee، Mark Ronson وBruno Mars، Sia وSean Paul، ZAYN وSia، Pitbull وKesha، DJ Snake وJustin Bieber، P!nk وNate Ruess. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 18,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 18,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "Die With a Smile",
+          "accepted": [
+            "داي وذ ا سمايل",
+            "داي ويذ أ سمايل"
+          ],
+          "search": "Lady Gaga and Bruno Mars together"
+        },
+        {
+          "answer": "APT.",
+          "accepted": [
+            "APT",
+            "Apartment",
+            "أبت",
+            "ابتو",
+            "اباتو",
+            "أباتشو"
+          ],
+          "search": "Rosé and Bruno Mars together"
+        },
+        {
+          "answer": "Shallow",
+          "accepted": [
+            "شالو",
+            "شالوو"
+          ],
+          "search": "Lady Gaga and Bradley Cooper together"
+        },
+        {
+          "answer": "Stay",
+          "accepted": [
+            "ستاي"
+          ],
+          "search": "The Kid LAROI and Justin Bieber together"
+        },
+        {
+          "answer": "See You Again",
+          "accepted": [
+            "سي يو اقين",
+            "سي يو أغين",
+            "سي يو اجين"
+          ],
+          "search": "Wiz Khalifa and Charlie Puth together"
+        },
+        {
+          "answer": "Sunflower",
+          "accepted": [
+            "سن فلاور",
+            "صن فلاور"
+          ],
+          "search": "Post Malone and Swae Lee together"
+        },
+        {
+          "answer": "Somebody That I Used to Know",
+          "accepted": [
+            "Somebody I Used to Know",
+            "سمبدي ذات اي يوزد تو نو"
+          ],
+          "search": "Gotye and Kimbra together"
+        },
+        {
+          "answer": "Hips Don't Lie",
+          "accepted": [
+            "Hips Dont Lie",
+            "هيبس دونت لاي"
+          ],
+          "search": "Shakira and Wyclef Jean together"
+        },
+        {
+          "answer": "Lovely",
+          "accepted": [
+            "لوفلي"
+          ],
+          "search": "Billie Eilish and Khalid together"
+        },
+        {
+          "answer": "We Don't Talk Anymore",
+          "accepted": [
+            "We Dont Talk Anymore",
+            "وي دونت توك انيمور"
+          ],
+          "search": "Charlie Puth and Selena Gomez together"
+        },
+        {
+          "answer": "Old Town Road",
+          "accepted": [
+            "اولد تاون رود",
+            "أولد تاون رود"
+          ],
+          "search": "Lil Nas X and Billy Ray Cyrus together"
+        },
+        {
+          "answer": "Despacito",
+          "accepted": [
+            "ديسباسيتو",
+            "دسباسيتو",
+            "ديسباسيتوو"
+          ],
+          "search": "Luis Fonsi and Daddy Yankee together"
+        },
+        {
+          "answer": "Uptown Funk",
+          "accepted": [
+            "اب تاون فنك",
+            "أبتاون فانك",
+            "ابتاون فنك"
+          ],
+          "search": "Mark Ronson and Bruno Mars together"
+        },
+        {
+          "answer": "Cheap Thrills",
+          "accepted": [
+            "تشيب ثريلز",
+            "شيب ثريلز"
+          ],
+          "search": "Sia and Sean Paul together"
+        },
+        {
+          "answer": "Dusk Till Dawn",
+          "accepted": [
+            "Dusk Til Dawn",
+            "دسك تل دون",
+            "داسك تيل دون"
+          ],
+          "search": "ZAYN and Sia together"
+        },
+        {
+          "answer": "Timber",
+          "accepted": [
+            "تيمبر",
+            "تمبر"
+          ],
+          "search": "Pitbull and Kesha together"
+        },
+        {
+          "answer": "Let Me Love You",
+          "accepted": [
+            "لت مي لوف يو",
+            "ليت مي لوف يو"
+          ],
+          "search": "DJ Snake and Justin Bieber together"
+        },
+        {
+          "answer": "Just Give Me a Reason",
+          "accepted": [
+            "Give Me a Reason",
+            "جست قيف مي ا ريزن",
+            "جست غيف مي أ ريزون"
+          ],
+          "search": "P!nk and Nate Ruess together"
+        }
+      ]
+    },
+    {
+      "familyKey": "cover-colour",
+      "name": "لون الغلاف",
+      "description": "غلاف ألبوم مشهور ينعرض بالألوان 3 ثواني ثم يصير أبيض وأسود، واللاعب يختار درجة لونه. المحرك يجيب الغلاف ويقيس اللون منه. الجزء اللي ينقاس مكتوب في آخر سطر السؤال: انسخه مثل ما هو في `colourTargetPart`. ممنوع اسم اللون في السؤال وفي وصف الصورة. كل سؤال من القائمة بالحرف (content-sources/music/international-music/cover-colour.json)، وممنوع أي غلاف من برا القائمة.",
+      "playerSolve": "يثبّت لون الغلاف في باله 3 ثواني، ثم يختار أقرب درجة له.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "closestSliderMode": "colour-hue",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "cover-colour",
+          "name": "لون الغلاف",
+          "brief": "The one colour of a famous album cover.",
+          "closestSliderMode": "colour-hue",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "international-music-cover-colour-brat",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «brat» لـCharli xcx لونه أخضر ليموني. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "brat",
+            "Charli xcx"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «brat»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Brat_(album)",
+              "quote": "The cover is a lime green square with the title in lowercase imposed in Arial font"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (white deluxe cover or remix album)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-multiply",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «× (Multiply)» لـEd Sheeran لونه أخضر. الجزء اللي ينقاس لونه (colourTargetPart): the painted background around the black x",
+          "subject": [
+            "× (Multiply)",
+            "Ed Sheeran"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Multiply»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/X_(Ed_Sheeran_album)",
+              "quote": "shows a large black lowercase letter x in a green background"
+            }
+          ],
+          "colourTargetPart": "the painted background around the black x",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-divide",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «÷ (Divide)» لـEd Sheeran لونه أزرق فاتح. الجزء اللي ينقاس لونه (colourTargetPart): the painted blue background",
+          "subject": [
+            "÷ (Divide)",
+            "Ed Sheeran"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Divide»",
+          "readings": [
+            {
+              "source": "cornellsun.com",
+              "url": "https://cornellsun.com/2017/03/10/test-spin-ed-sheeran-%c3%b7",
+              "quote": "The light blue turned out to correlate with the color of the album cover for his third studio album"
+            }
+          ],
+          "colourTargetPart": "the painted blue background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-subtract",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «- (Subtract)» لـEd Sheeran لونه أصفر. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "- (Subtract)",
+            "Ed Sheeran"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Subtract»",
+          "readings": [
+            {
+              "source": "bedfordshirelive.co.uk",
+              "url": "https://www.bedfordshirelive.co.uk/whats-on/music-nightlife/ed-sheeran-subtract-death-lutons-8205902",
+              "quote": "a yellow background featuring a depiction of Ed Sheeran's face"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-igor",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «IGOR» لـTyler, The Creator لونه وردي. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "IGOR",
+            "Tyler, The Creator"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «IGOR»",
+          "readings": [
+            {
+              "source": "numero.com",
+              "url": "https://numero.com/en/culture/with-igor-tyler-the-creator-signs-a-future-musical-classic/",
+              "quote": "On the pale pink album cover for Igor"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (yellow, blue or green CD versions)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-sour",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «SOUR» لـOlivia Rodrigo لونه بنفسجي. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "SOUR",
+            "Olivia Rodrigo"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «SOUR»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sour_(album)",
+              "quote": "depicts Rodrigo standing against a purple backdrop"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-changes",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Changes» لـJustin Bieber لونه أحمر. الجزء اللي ينقاس لونه (colourTargetPart): the red tint over the whole cover",
+          "subject": [
+            "Changes",
+            "Justin Bieber"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Changes»",
+          "readings": [
+            {
+              "source": "iheart.com",
+              "url": "https://iheart.com/content/2020-01-28-justin-bieber-unveils-release-date-cover-art-for-new-album-changes",
+              "quote": "the all-red cover art for the LP"
+            }
+          ],
+          "colourTargetPart": "the red tint over the whole cover",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-short-n-sweet",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Short n' Sweet» لـSabrina Carpenter لونه أزرق. الجزء اللي ينقاس لونه (colourTargetPart): the sky background",
+          "subject": [
+            "Short n' Sweet",
+            "Sabrina Carpenter"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Short n' Sweet»",
+          "readings": [
+            {
+              "source": "thetab.com",
+              "url": "https://thetab.com/uk/2024/06/05/sabrina-carpenter-slammed-for-copying-artwork-for-new-album-cover-short-n-sweet-368646",
+              "quote": "a photo of her in front of a bright blue background, looking over her shoulder"
+            }
+          ],
+          "colourTargetPart": "the sky background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (deluxe or signed versions)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-nothing-was-the-same",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Nothing Was the Same» لـDrake لونه أزرق سماوي. الجزء اللي ينقاس لونه (colourTargetPart): the blue sky",
+          "subject": [
+            "Nothing Was the Same",
+            "Drake"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Nothing Was the Same»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Nothing_Was_the_Same",
+              "quote": "Both covers are set against a blissful cloudy blue sky"
+            }
+          ],
+          "colourTargetPart": "the blue sky",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (either the child or the adult cover; both have the same sky)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-flower-boy",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Flower Boy» لـTyler, The Creator لونه برتقالي. الجزء اللي ينقاس لونه (colourTargetPart): the orange sky",
+          "subject": [
+            "Flower Boy",
+            "Tyler, The Creator"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Flower Boy»",
+          "readings": [
+            {
+              "source": "itsnicethat.com",
+              "url": "https://www.itsnicethat.com/articles/eric-white-tyler-the-creator-art-020817",
+              "quote": "tangerine skies, a field of sunflowers and a buzzing fleet of supersized bees"
+            }
+          ],
+          "colourTargetPart": "the orange sky",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (the drawn alternate cover)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-doo-wops-and-hooligans",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Doo-Wops & Hooligans» لـBruno Mars لونه أصفر. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "Doo-Wops & Hooligans",
+            "Bruno Mars"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Doo-Wops & Hooligans»",
+          "readings": [
+            {
+              "source": "peoplesgdarchive.org",
+              "url": "https://peoplesgdarchive.org/item/12822/doo-wops-and-hooligans-by-bruno-mars-album-cover",
+              "quote": "the use of yellow in color psychology often represents happiness or optimism"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-sos",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «SOS» لـSZA لونه أزرق غامق. الجزء اللي ينقاس لونه (colourTargetPart): the sea that fills the background",
+          "subject": [
+            "SOS",
+            "SZA"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «SOS»",
+          "readings": [
+            {
+              "source": "nme.com",
+              "url": "https://www.nme.com/news/music/sza-shares-moody-nobody-gets-me-video-3364418",
+              "quote": "The cover features SZA sitting on the edge of a white diving board, surrounded by deep blue water"
+            }
+          ],
+          "colourTargetPart": "the sea that fills the background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (the SOS Deluxe: LANA cover)"
+          ]
+        }
+      ]
     }
   ]
 }

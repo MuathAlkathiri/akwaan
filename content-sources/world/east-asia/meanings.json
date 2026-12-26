@@ -1,0 +1,274 @@
+[
+ {
+  "key": "mean-my-makan",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«ماكان» في ماليزيا معناها «أكل».",
+  "subject": [
+   "ماكان",
+   "makan"
+  ],
+  "prompt": "في ماليزيا، وش معنى «ماكان»؟",
+  "options": [
+   "أكل",
+   "موقع",
+   "نوم",
+   "سفر"
+  ],
+  "reasons": [
+   "تنسمع مثل «مكان»",
+   "كلمة تحتاجها في السفر",
+   "كلمة تحتاجها في السفر"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/makan",
+    "quote": "(ambitransitive, literally) to eat"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/makan",
+    "quote": "Malay"
+   }
+  ]
+ },
+ {
+  "key": "mean-my-ayam",
+  "variant": "foreign-word",
+  "difficulty": "easy",
+  "brief": "«أيام» في ماليزيا معناها «دجاج».",
+  "subject": [
+   "أيام",
+   "ayam"
+  ],
+  "prompt": "في ماليزيا، وش معنى «أيام»؟",
+  "options": [
+   "دجاج",
+   "أسابيع",
+   "سمك",
+   "رز"
+  ],
+  "reasons": [
+   "أيام عندنا وقت",
+   "أكل بعد",
+   "أكل بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/ayam",
+    "quote": "chicken, a domesticated subspecies of red junglefowl"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/ayam",
+    "quote": "Malay"
+   }
+  ]
+ },
+ {
+  "key": "mean-id-abu-abu",
+  "variant": "foreign-word",
+  "difficulty": "hard",
+  "brief": "«أبو أبو» في إندونيسيا معناها «رمادي».",
+  "subject": [
+   "أبو أبو",
+   "abu-abu"
+  ],
+  "prompt": "في إندونيسيا، وش معنى «أبو أبو»؟",
+  "options": [
+   "رمادي",
+   "جد",
+   "أصفر",
+   "توأم"
+  ],
+  "reasons": [
+   "أبو الأبو جد",
+   "لون بعد",
+   "الكلمة مكررة مرتين"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/abu-abu",
+    "quote": "abu-abu grey (colour) Synonym: kelabu"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/abu-abu",
+    "quote": "Indonesian"
+   }
+  ]
+ },
+ {
+  "key": "mean-jp-hai",
+  "variant": "foreign-word",
+  "difficulty": "easy",
+  "brief": "«هاي» في اليابان معناها «نعم».",
+  "subject": [
+   "هاي",
+   "hai はい"
+  ],
+  "prompt": "في اليابان، وش معنى «هاي»؟",
+  "options": [
+   "نعم",
+   "أهلًا",
+   "لا",
+   "شكرًا"
+  ],
+  "reasons": [
+   "هاي بالإنجليزي أهلًا",
+   "رد قصير بعد",
+   "كلمة تنقال كثير"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E3%81%AF%E3%81%84",
+    "quote": "はい • (hai) [from 1774] yes; okay"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E3%81%AF%E3%81%84",
+    "quote": "Japanese"
+   }
+  ]
+ },
+ {
+  "key": "mean-jp-hana",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«هنا» في اليابان معناها «وردة».",
+  "subject": [
+   "هنا",
+   "hana 花"
+  ],
+  "prompt": "في اليابان، وش معنى «هنا»؟",
+  "options": [
+   "وردة",
+   "بيت",
+   "قريب",
+   "بنت"
+  ],
+  "reasons": [
+   "مكان نشير له",
+   "هنا يعني قريب",
+   "هنا اسم بنت"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E8%8A%B1",
+    "quote": "花(はな) • (hana) flower"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E8%8A%B1",
+    "quote": "Japanese"
+   }
+  ]
+ },
+ {
+  "key": "mean-jp-umi",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«أومي» في اليابان معناها «بحر».",
+  "subject": [
+   "أومي",
+   "umi 海"
+  ],
+  "prompt": "في اليابان، وش معنى «أومي»؟",
+  "options": [
+   "بحر",
+   "والدة",
+   "جبل",
+   "سما"
+  ],
+  "reasons": [
+   "تنسمع مثل «أمي»",
+   "طبيعة بعد",
+   "طبيعة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E6%B5%B7",
+    "quote": "海(うみ) • (umi) a sea, an ocean"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E6%B5%B7",
+    "quote": "Japanese"
+   }
+  ]
+ },
+ {
+  "key": "mean-kr-bap",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«باب» في كوريا الجنوبية معناها «رز».",
+  "subject": [
+   "باب",
+   "bap 밥"
+  ],
+  "prompt": "في كوريا الجنوبية، وش معنى «باب»؟",
+  "options": [
+   "رز",
+   "شباك",
+   "بيت",
+   "شاي"
+  ],
+  "reasons": [
+   "قريب من الباب",
+   "البيت له باب",
+   "على سفرتهم بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%EB%B0%A5",
+    "quote": "밥 • (bap) cooked rice"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%EB%B0%A5",
+    "quote": "Korean"
+   }
+  ]
+ },
+ {
+  "key": "mean-kr-mul",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«مول» في كوريا الجنوبية معناها «موية».",
+  "subject": [
+   "مول",
+   "mul 물"
+  ],
+  "prompt": "في كوريا الجنوبية، وش معنى «مول»؟",
+  "options": [
+   "موية",
+   "سوق",
+   "فندق",
+   "ملح"
+  ],
+  "reasons": [
+   "المول عندنا سوق",
+   "مكان كبير بعد",
+   "على السفرة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%EB%AC%BC",
+    "quote": "물 • (mul) water"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%EB%AC%BC",
+    "quote": "Korean"
+   }
+  ]
+ }
+]

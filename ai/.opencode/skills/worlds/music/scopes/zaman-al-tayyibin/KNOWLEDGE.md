@@ -2022,6 +2022,59 @@ credits, chart and view counts, anything about an artist's death.
         }
       ],
       "capacity": 6
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/zaman-al-tayyibin/duets.json): صباح وفؤاد المهندس، ليلى مراد ونجيب الريحاني. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 2,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 2,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "الراجل ده هيجنني",
+          "accepted": [
+            "الراجل ده حيجنني",
+            "الراجل دا هيجنني",
+            "الراجل ده",
+            "رمضان قال احمدوه",
+            "El Ragel Da Haygannini"
+          ],
+          "search": "Sabah Lebanese singer صباح and Fouad el-Mohandes فؤاد المهندس together"
+        },
+        {
+          "answer": "عيني بترف",
+          "accepted": [
+            "عينى بترف",
+            "Eini Betref",
+            "Einy Betref"
+          ],
+          "search": "Leila Mourad ليلى مراد and Naguib el-Rihani نجيب الريحاني together"
+        }
+      ]
     }
   ]
 }

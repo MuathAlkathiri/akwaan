@@ -1,0 +1,210 @@
+[
+ {
+  "key": "year-korea-japan-world-cup",
+  "variant": "happened",
+  "difficulty": "medium",
+  "brief": "كوريا الجنوبية واليابان استضافتا كأس العالم سنة 2002.",
+  "subject": [
+   "كوريا واليابان",
+   "كأس العالم 2002"
+  ],
+  "prompt": "أي سنة استضافت كوريا واليابان كأس العالم؟",
+  "correctValue": 2002,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup",
+    "quote": "held from 31 May to 30 June 2002 at sites in South Korea and Japan"
+   }
+  ]
+ },
+ {
+  "key": "year-beijing-olympics",
+  "variant": "happened",
+  "difficulty": "medium",
+  "brief": "بكين استضافت الأولمبياد الصيفي سنة 2008.",
+  "subject": [
+   "بكين",
+   "أولمبياد 2008"
+  ],
+  "prompt": "أي سنة استضافت بكين الأولمبياد الصيفي؟",
+  "correctValue": 2008,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2008_Summer_Olympics",
+    "quote": "were an international multi-sport event held from 8 to 24 August 2008, in Beijing, China"
+   }
+  ]
+ },
+ {
+  "key": "year-seoul-olympics",
+  "variant": "happened",
+  "difficulty": "hard",
+  "brief": "سيول استضافت الأولمبياد سنة 1988.",
+  "subject": [
+   "سيول",
+   "أولمبياد 1988"
+  ],
+  "prompt": "أي سنة استضافت سيول الأولمبياد؟",
+  "correctValue": 1988,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/1988_Summer_Olympics",
+    "quote": "were an international multi-sport event held from 17 September to 2 October 1988 in Seoul, South Korea"
+   }
+  ]
+ },
+ {
+  "key": "year-tokyo-disneyland",
+  "variant": "opened",
+  "difficulty": "hard",
+  "brief": "ديزني لاند طوكيو افتتحت سنة 1983.",
+  "subject": [
+   "ديزني لاند طوكيو",
+   "Tokyo Disneyland"
+  ],
+  "prompt": "أي سنة افتتحوا ديزني لاند طوكيو؟",
+  "correctValue": 1983,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tokyo_Disneyland",
+    "quote": "Status Operating Opened April 15, 1983"
+   }
+  ]
+ },
+ {
+  "key": "year-universal-japan",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "يونيفرسال ستوديوز اليابان افتتحت في أوساكا سنة 2001.",
+  "subject": [
+   "يونيفرسال أوساكا",
+   "Universal Studios Japan"
+  ],
+  "prompt": "أي سنة افتتحوا يونيفرسال في أوساكا؟",
+  "correctValue": 2001,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Universal_Studios_Japan",
+    "quote": "Status Operating Opened 31 March 2001"
+   }
+  ]
+ },
+ {
+  "key": "year-shanghai-disneyland",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "ديزني لاند شنغهاي افتتحت سنة 2016.",
+  "subject": [
+   "ديزني لاند شنغهاي",
+   "Shanghai Disneyland"
+  ],
+  "prompt": "أي سنة افتتحوا ديزني لاند شنغهاي؟",
+  "correctValue": 2016,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shanghai_Disneyland",
+    "quote": "The park opened on June 16, 2016"
+   }
+  ]
+ },
+ {
+  "key": "year-tokyo-tower",
+  "variant": "opened",
+  "difficulty": "hard",
+  "brief": "برج طوكيو افتتح سنة 1958.",
+  "subject": [
+   "برج طوكيو",
+   "Tokyo Tower"
+  ],
+  "prompt": "أي سنة افتتحوا برج طوكيو؟",
+  "correctValue": 1958,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1800,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+    "quote": "Opening 23 December 1958; 68 years ago"
+   }
+  ]
+ },
+ {
+  "key": "year-gangnam-style",
+  "variant": "happened",
+  "difficulty": "easy",
+  "brief": "أغنية Gangnam Style نزلت سنة 2012.",
+  "subject": [
+   "Gangnam Style",
+   "PSY"
+  ],
+  "prompt": "أي سنة نزلت أغنية Gangnam Style الكورية؟",
+  "correctValue": 2012,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gangnam_Style",
+    "quote": "K-pop song by South Korean singer Psy, released on July 15, 2012"
+   }
+  ]
+ }
+]

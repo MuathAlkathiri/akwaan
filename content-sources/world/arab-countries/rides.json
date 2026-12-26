@@ -1,0 +1,147 @@
+[
+  {
+    "key": "ride-abra",
+    "variant": "which-city",
+    "difficulty": "easy",
+    "brief": "العبرة قارب خشب ينقل الناس في خور دبي.",
+    "subject": [
+      "العبرة",
+      "Abra"
+    ],
+    "prompt": "قارب «العبرة» مشهور في أي مدينة؟",
+    "options": [
+      "دبي",
+      "جدة",
+      "الدوحة",
+      "المنامة"
+    ],
+    "reasons": [
+      "على البحر بعد",
+      "على البحر بعد",
+      "على البحر بعد"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Abra_(boat)",
+        "quote": "Abras are used to ferry people across the Dubai Creek in Dubai"
+      }
+    ]
+  },
+  {
+    "key": "ride-al-boraq",
+    "variant": "which-country",
+    "difficulty": "medium",
+    "brief": "البراق قطار سريع في المغرب بين طنجة والدار البيضاء.",
+    "subject": [
+      "البراق",
+      "Al Boraq"
+    ],
+    "prompt": "قطار «البراق» السريع في أي دولة؟",
+    "options": [
+      "المغرب",
+      "السعودية",
+      "مصر",
+      "الإمارات"
+    ],
+    "reasons": [
+      "عندها قطار الحرمين السريع",
+      "القطارات فيها مشهورة",
+      "عندها قطارات جديدة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Al-Boraq",
+        "quote": "Native name البُراق Owner Morocco Locale Morocco"
+      }
+    ]
+  },
+  {
+    "key": "ride-louage",
+    "variant": "ride-name",
+    "difficulty": "hard",
+    "brief": "التاكسي المشترك في تونس اسمه لواج.",
+    "subject": [
+      "لواج",
+      "Louage"
+    ],
+    "prompt": "وش يسمّون التاكسي المشترك في تونس؟",
+    "options": [
+      "لواج",
+      "سرفيس",
+      "ركشة",
+      "عبرة"
+    ],
+    "reasons": [
+      "اسمه في الشام",
+      "اسم التوك توك في السودان",
+      "قارب في دبي"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Louage",
+        "quote": "Share taxis in Tunisia are called louages"
+      }
+    ]
+  },
+  {
+    "key": "ride-petit-taxi",
+    "variant": "which-country",
+    "difficulty": "medium",
+    "brief": "البيتي تاكسي هو تاكسي المدينة الصغير في المغرب.",
+    "subject": [
+      "البيتي تاكسي",
+      "Petit taxi"
+    ],
+    "prompt": "«البيتي تاكسي» مشهور في أي دولة؟",
+    "options": [
+      "المغرب",
+      "لبنان",
+      "مصر",
+      "موريتانيا"
+    ],
+    "reasons": [
+      "يستخدمون كلمات فرنسية",
+      "التاكسي فيها مشهور",
+      "يستخدمون كلمات فرنسية"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Taxis_of_Morocco",
+        "quote": "Two main types of taxis can be found in Morocco: petits taxis and grands taxis"
+      }
+    ]
+  },
+  {
+    "key": "ride-raksha",
+    "variant": "ride-name",
+    "difficulty": "medium",
+    "brief": "التوك توك في السودان اسمه ركشة.",
+    "subject": [
+      "ركشة",
+      "Raksha"
+    ],
+    "prompt": "وش يسمّون التوك توك في السودان؟",
+    "options": [
+      "ركشة",
+      "لواج",
+      "حنطور",
+      "دباب"
+    ],
+    "reasons": [
+      "اسم التاكسي المشترك في تونس",
+      "عربة حصان في مصر",
+      "اسمه يطلع على الدراجة النارية"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Auto_rickshaw",
+        "quote": "Rickshaws, known as \"Raksha\" in Sudan, are the most common means of transportation"
+      }
+    ]
+  }
+]

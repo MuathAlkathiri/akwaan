@@ -124,6 +124,9 @@ describe('زمن الطيبين: the Scope catalog', () => {
       [
         'artist-origin',
         'artist-photo',
+        // The owner's new families (2026-12-26).
+        'duet-song',
+        'song-in-drawings',
         // «وين تقع على الخط؟» (owner, 2026-12-14).
         'era-timeline',
         // القنبلة text cards (D-140 / D-141).
@@ -151,7 +154,7 @@ describe('زمن الطيبين: the Scope catalog', () => {
     }
   });
 
-  it('asks the picture Bomb only «مين هذا الفنان؟», word for word', () => {
+  it('asks a singer photo only «مين هذا الفنان؟», word for word', () => {
     const bomb = catalog.families.filter(
       (family) => family.mechanicFit?.bomb === 'EXCELLENT',
     );
@@ -160,6 +163,9 @@ describe('زمن الطيبين: the Scope catalog', () => {
     const pictures = bomb.filter((family) => family.evidenceType !== 'none');
     expect(pictures.map((family) => family.familyKey)).toEqual([
       'artist-photo',
+      // One photo of two singers; the drawings are the engine's own.
+      'duet-song',
+      'song-in-drawings',
     ]);
     expect(
       bomb
