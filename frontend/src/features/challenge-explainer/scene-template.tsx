@@ -9,6 +9,8 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "./use-explainer-timeline";
@@ -67,11 +69,14 @@ export function SceneTemplate({
   renderSurface,
   captions,
   roles,
+  glow,
 }: {
   renderSurface: (step: number, team?: string) => ReactNode;
   captions: readonly [string, string, string];
   /** Per step, what each team's phone is doing. Absent keeps the pill to the name. */
   roles?: readonly [SceneDeviceRoles, SceneDeviceRoles, SceneDeviceRoles];
+  /** The World's colour, which lights the page behind the devices. */
+  glow?: string;
 }) {
   const [step, setStep] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -146,160 +151,163 @@ export function SceneTemplate({
   };
 
   return (
-    <section className={styles.template} dir="rtl" aria-label="شرح التحدي">
-      <div className={styles.card}>
-        <div className={styles.metaBar}>
-          <span data-testid="scene-demo-badge">
-            شرح توضيحي · مو السؤال الحقيقي
-          </span>
-          <span data-testid="scene-step-counter" className={styles.counter}>
-            <bdi dir="ltr" className="akwaan-numeral">
-              {step + 1} / 3
-            </bdi>
-          </span>
-        </div>
+    <LookStage {...(glow ? { glow } : {})} className={styles.page}>
+      <section className={styles.template} dir="rtl" aria-label="شرح التحدي">
+        <div className={styles.board}>
+          <div className={styles.metaBar}>
+            <span data-testid="scene-demo-badge">
+              شرح توضيحي · مو السؤال الحقيقي
+            </span>
+            <span data-testid="scene-step-counter" className={styles.counter}>
+              <bdi dir="ltr" className="akwaan-numeral">
+                {step + 1} / 3
+              </bdi>
+            </span>
+          </div>
 
-        <div
-          ref={stageShell}
-          className={styles.stageShell}
-          style={{ height: Math.ceil(stage.height * fit) }}
-        >
           <div
-            className={styles.stageViewport}
-            style={{ transform: `translateX(-50%) scale(${fit})` }}
+            ref={stageShell}
+            className={styles.stageShell}
+            style={{ height: Math.ceil(stage.height * fit) }}
           >
-            <div className={styles.scene} ref={scene}>
-              {DEVICES.map(({ team, name, slot }) => {
-                const role = roleOf(team);
-                return (
-                  <div key={team ?? "shared"} className={styles.deviceColumn}>
-                    <span
-                      data-testid={`scene-label-${team ?? "shared"}`}
-                      className={styles.deviceLabel}
-                    >
-                      {slot && (
-                        <i
-                          aria-hidden
-                          className={cn(
-                            "size-3 shrink-0 rounded-full border-2 border-brand-navy",
-                            teamIdentity(slot).dot,
-                          )}
-                        />
-                      )}
-                      {name}
-                      {role && (
-                        <span className={styles.deviceRole}>· {role}</span>
-                      )}
-                    </span>
-                    <ScaledSurface phone={!!team}>
-                      {renderSurface(step, team)}
-                    </ScaledSurface>
-                  </div>
-                );
-              })}
+            <div
+              className={styles.stageViewport}
+              style={{ transform: `translateX(-50%) scale(${fit})` }}
+            >
+              <div className={styles.scene} ref={scene}>
+                {DEVICES.map(({ team, name, slot }) => {
+                  const role = roleOf(team);
+                  return (
+                    <div key={team ?? "shared"} className={styles.deviceColumn}>
+                      <span
+                        data-testid={`scene-label-${team ?? "shared"}`}
+                        className={styles.deviceLabel}
+                      >
+                        {slot && (
+                          <i
+                            aria-hidden
+                            className={cn(
+                              "size-3 shrink-0 rounded-full",
+                              teamIdentity(slot).dot,
+                            )}
+                          />
+                        )}
+                        {name}
+                        {role && (
+                          <span className={styles.deviceRole}>· {role}</span>
+                        )}
+                      </span>
+                      <ScaledSurface phone={!!team}>
+                        {renderSurface(step, team)}
+                      </ScaledSurface>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <p className={styles.caption}>{captions[step]}</p>
+        <p className={styles.caption}>{captions[step]}</p>
 
-      <div className={styles.stepRow}>
-        <ol className={styles.timeline} data-testid="scene-timeline">
-          <span aria-hidden className={styles.timelineTrack} />
-          <span
-            aria-hidden
-            className={styles.timelineProgress}
-            style={{ width: `${(step / (STEP_NAMES.length - 1)) * 66.667}%` }}
-          />
-          {STEP_NAMES.map((label, index) => {
-            const current = index === step;
-            const passed = index < step;
-            return (
-              <li key={label} className={styles.timelineItem}>
-                <button
-                  type="button"
-                  aria-current={current ? "step" : undefined}
-                  onClick={() => seek(index)}
-                  className={styles.timelineButton}
-                >
-                  <span aria-hidden className={styles.timelineDotSlot}>
+        <div className={styles.stepRow}>
+          <ol className={styles.timeline} data-testid="scene-timeline">
+            <span aria-hidden className={styles.timelineTrack} />
+            <span
+              aria-hidden
+              className={styles.timelineProgress}
+              style={{ width: `${(step / (STEP_NAMES.length - 1)) * 66.667}%` }}
+            />
+            {STEP_NAMES.map((label, index) => {
+              const current = index === step;
+              const passed = index < step;
+              return (
+                <li key={label} className={styles.timelineItem}>
+                  <button
+                    type="button"
+                    aria-current={current ? "step" : undefined}
+                    onClick={() => seek(index)}
+                    className={styles.timelineButton}
+                  >
+                    <span aria-hidden className={styles.timelineDotSlot}>
+                      <span
+                        data-state={
+                          current ? "current" : passed ? "passed" : "upcoming"
+                        }
+                        className={cn(
+                          "block rounded-full",
+                          current &&
+                            "size-[28px] bg-[var(--look-gold)] shadow-[0_0_0_5px_rgb(239_207_142/0.25)]",
+                          passed && "size-[18px] bg-[var(--look-gold-deep)]",
+                          !current &&
+                            !passed &&
+                            "size-[18px] bg-[var(--look-track)]",
+                        )}
+                      />
+                    </span>
                     <span
-                      data-state={
-                        current ? "current" : passed ? "passed" : "upcoming"
-                      }
                       className={cn(
-                        "block rounded-full",
-                        current &&
-                          "size-[28px] border-4 border-brand-navy bg-brand-gold shadow-[0_0_0_5px_#F3E7CC]",
-                        passed &&
-                          "size-[18px] border-[3px] border-brand-navy bg-brand-navy",
+                        styles.timelineLabel,
+                        current && "font-extrabold text-[color:var(--look-on)]",
+                        passed && "font-semibold text-[color:var(--look-on)]",
                         !current &&
                           !passed &&
-                          "size-[18px] border-[3px] border-brand-dash bg-white",
+                          "font-semibold text-[color:var(--look-on-soft)]",
                       )}
-                    />
-                  </span>
-                  <span
-                    className={cn(
-                      styles.timelineLabel,
-                      current && "font-extrabold text-brand-navy",
-                      passed && "font-semibold text-brand-navy",
-                      !current && !passed && "font-semibold text-brand-slate",
-                    )}
-                  >
-                    {label}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+                    >
+                      {label}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
 
-        <div className={styles.controls}>
-          <button
-            type="button"
-            aria-label="السابق"
-            onClick={() => seek(step - 1)}
-            className={styles.controlRound}
-          >
-            <ChevronRight className="size-[22px]" aria-hidden />
-          </button>
-          <button
-            type="button"
-            aria-label={playing ? "إيقاف مؤقت" : "شغّل الشرح"}
-            disabled={reduced}
-            onClick={() => setPaused(!paused)}
-            className={styles.controlPlay}
-          >
-            {playing ? (
-              <Pause className="size-[30px]" aria-hidden />
-            ) : (
-              <Play className="size-[30px]" aria-hidden />
-            )}
-          </button>
-          <button
-            type="button"
-            aria-label="التالي"
-            onClick={() => seek(step + 1)}
-            className={styles.controlRound}
-          >
-            <ChevronLeft className="size-[22px]" aria-hidden />
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setStep(0);
-              setPaused(false);
-            }}
-            className={styles.controlText}
-          >
-            <RotateCcw className="size-4" aria-hidden />
-            أعد الشرح
-          </button>
+          <div className={styles.controls}>
+            <button
+              type="button"
+              aria-label="السابق"
+              onClick={() => seek(step - 1)}
+              className={styles.controlRound}
+            >
+              <ChevronRight className="size-[22px]" aria-hidden />
+            </button>
+            <button
+              type="button"
+              aria-label={playing ? "إيقاف مؤقت" : "شغّل الشرح"}
+              disabled={reduced}
+              onClick={() => setPaused(!paused)}
+              className={styles.controlPlay}
+            >
+              {playing ? (
+                <Pause className="size-[30px]" aria-hidden />
+              ) : (
+                <Play className="size-[30px]" aria-hidden />
+              )}
+            </button>
+            <button
+              type="button"
+              aria-label="التالي"
+              onClick={() => seek(step + 1)}
+              className={styles.controlRound}
+            >
+              <ChevronLeft className="size-[22px]" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setStep(0);
+                setPaused(false);
+              }}
+              className={styles.controlText}
+            >
+              <RotateCcw className="size-4" aria-hidden />
+              أعد الشرح
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </LookStage>
   );
 }
 
@@ -313,7 +321,7 @@ function ScaledSurface({
   const frame = phone ? PHONE_FRAME : SHARED_SCREEN_FRAME;
   return (
     <div
-      className={phone ? styles.phone : styles.screen}
+      className={phone ? cn(look.light, styles.phone) : styles.screen}
       data-testid={phone ? "scene-phone-frame" : "scene-screen-frame"}
       style={{ width: frame.width, height: frame.height }}
       ref={(node) => {

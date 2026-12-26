@@ -1,0 +1,8 @@
+[
+  "features/challenge-explainer/scene-template.tsx",
+  "features/challenge-explainer/scene.module.css",
+  "features/challenge-explainer/game-scene.tsx",
+  "features/challenge-explainer/components/explainer-closed.tsx",
+  "features/challenge-explainer/components/explainer-controls.tsx",
+  "features/challenge-explainer/components/inline-mechanic-tutorial.tsx"
+]

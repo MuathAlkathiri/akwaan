@@ -388,7 +388,7 @@ describe("GameScene unified explainers", () => {
     }
   });
 
-  it("renders odd-piece puzzle cards inside UnifiedChallengeResultStage and keeps MarhalaScreen on step 3", () => {
+  it("renders odd-piece puzzle cards inside UnifiedChallengeResultStage and ends المرحلة on its result", () => {
     const { unmount } = render(
       <MechanicTutorialRenderer
         scenario={SAMPLE_ODD_PIECE_V2_TUTORIAL_SCENARIO}
@@ -415,10 +415,8 @@ describe("GameScene unified explainers", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "التالي" }));
     fireEvent.click(screen.getByRole("button", { name: "التالي" }));
-    expect(screen.getByTestId("marhala-screen")).toHaveAttribute(
-      "data-marhala-phase",
-      "completed",
-    );
+    // The board draws nothing once it is over: the result takes its place.
+    expect(screen.getByTestId("unified-challenge-result")).toBeInTheDocument();
     expect(screen.getAllByTestId("participant-waiting")).toHaveLength(2);
   });
 });

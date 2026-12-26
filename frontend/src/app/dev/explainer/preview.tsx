@@ -7,6 +7,7 @@ import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
 import { STATE_ACTION, StateCard } from "@/components/akwaan/state-card";
 import { STICKER } from "@/components/akwaan/sticker";
 import {
+  InlineMechanicTutorial,
   SAMPLE_COMBO_TUTORIAL_SCENARIO,
   SAMPLE_EKSHIFNI_TUTORIAL_SCENARIO,
   SAMPLE_LA_TAHRIQHA_TUTORIAL_SCENARIO,
@@ -465,6 +466,18 @@ export function Preview({
     />
   ) : null;
 
+  // The Match shows the challenge card now; the explainer itself is what the
+  // Admin previews, so it is drawn here on its own, under the card.
+  const explainerNode = world ? (
+    <InlineMechanicTutorial
+      key={`${world.id}-${useSample ? "sample" : "api"}`}
+      mechanicKey={mechanicKey}
+      worldId={world.id}
+      worldName={world.name}
+      challengeName={name}
+    />
+  ) : null;
+
   return (
     <main dir="rtl" className="mx-auto max-w-[1440px] space-y-4 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -558,9 +571,13 @@ export function Preview({
       ) : sampleClient ? (
         <QueryClientProvider client={sampleClient}>
           {preflightNode}
+          {explainerNode}
         </QueryClientProvider>
       ) : (
-        preflightNode
+        <>
+          {preflightNode}
+          {explainerNode}
+        </>
       )}
     </main>
   );

@@ -40,6 +40,7 @@ import { BOMB_SKIP_PENALTY_SECONDS } from "../live-game-session/bomb-rules";
 import { RYO_DECISION_PRESENTATION } from "../live-game-session/match/ryo-decision.presentation";
 import { useBoundedAudio } from "../live-game-session/hooks/use-bounded-audio";
 import { TravelCallGameplayPanel } from "../live-game-session/components/travel-call-gameplay-panel";
+import { worldColour } from "@/lib/world-colour";
 import { SceneTemplate } from "./scene-template";
 
 const captions = {
@@ -208,14 +209,14 @@ function FirstNoteAudioDemo({
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 p-2">
       <button
-        className="rounded-md border border-current px-3 py-1 text-small font-bold"
+        className="rounded-full bg-[var(--look-surface-3)] px-4 py-1.5 text-small font-bold text-white"
         type="button"
         onClick={() => play(attemptSeconds)}
       >
         اسمع المحاولة ({attemptSeconds} ث)
       </button>
       <button
-        className="rounded-md border border-current px-3 py-1 text-small font-bold"
+        className="rounded-full bg-[var(--look-surface-3)] px-4 py-1.5 text-small font-bold text-white"
         type="button"
         onClick={() => play(stealSeconds)}
       >
@@ -235,6 +236,7 @@ export function GameScene({
 }) {
   return (
     <SceneTemplate
+      glow={worldColour(world?.name ?? "")}
       captions={captions[example.kind ?? "ryo"]}
       roles={deviceRoles[example.kind ?? "ryo"]}
       renderSurface={(step, team) => (
@@ -370,9 +372,6 @@ function Surface({
       }
       if (example.kind === "moving-xo") {
         return <MovingXoScreen runtime={runtime} />;
-      }
-      if (example.kind === "marhala") {
-        return <MarhalaScreen runtime={runtime} />;
       }
       return <InertResultStage />;
     }
