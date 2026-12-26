@@ -172,7 +172,9 @@ const ryoRequest = (overrides: Record<string, unknown> = {}) => ({
 });
 
 /** Admin service wired to the real planner, with mutable coverage. */
-const buildAdmin = (opts: { catalogThrows?: boolean } = {}) => {
+const buildAdmin = (
+  opts: { catalogThrows?: boolean; ownerTaste?: unknown } = {},
+) => {
   const state = {
     coverage: coverageReport({ 'anagram-rearrange': 3, 'plural-form': 1 }),
   };
@@ -216,6 +218,13 @@ const buildAdmin = (opts: { catalogThrows?: boolean } = {}) => {
     undefined,
     undefined,
     historicalCoverage as never,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    opts.ownerTaste as never,
   );
   return { service, jobs, budget, contexts, historicalCoverage, state };
 };
@@ -377,6 +386,61 @@ describe('C-9 Generation Plan Seed Parity', () => {
       expect(reserved.promptTokens + reserved.maxOutputTokens).toBe(
         preflight.generationEstimatedMicros,
       );
+    });
+
+    it('the price before a batch counts the owner’s taste notes', async () => {
+      const notes = ['سؤال مباشر بجملة وحدة.', 'اسأل عن اللعبة نفسها.'];
+      const bare = await buildAdmin().service.preflight(ryoRequest());
+      const forWorld = jest.fn(async () => notes);
+      const { service, jobs } = buildAdmin({
+        ownerTaste: { notesForWorld: forWorld },
+      });
+      const preflight = await service.preflight(ryoRequest());
+      const reserve = jest.fn(async () => ({ reservedMicros: 0 }));
+      const generator = new CandidateGeneratorService(
+        { updateOne: jest.fn(() => ({ exec: async () => ({}) })) } as never,
+        { holdsLease: jest.fn(async () => true) } as never,
+        { estimate: jest.fn(estimateFn), reserve } as never,
+        makeConfig(),
+        {
+          generateText: jest.fn(async () => {
+            throw new Error('provider not under test');
+          }),
+        } as never,
+      );
+      await generator
+        .generate({
+          jobId: 'job-taste-parity',
+          leaseEpoch: 1,
+          attempt: 1,
+          context: resolvedCtx as never,
+          count: TARGET,
+          generationPlan: preflight.generationPlan,
+          generationSpec: preflight.generationSpec,
+          ownerTaste: {
+            notes,
+            favourites: [],
+            approvals: [],
+            otherRejections: [],
+          },
+        })
+        .catch(() => undefined);
+      const [{ expected }] = reserve.mock.calls[0] as unknown as [
+        { expected: { promptTokens: number; maxOutputTokens: number } },
+      ];
+      expect(preflight.generationEstimatedMicros).toBe(
+        expected.promptTokens + expected.maxOutputTokens,
+      );
+      expect(preflight.generationEstimatedMicros!).toBeGreaterThan(
+        bare.generationEstimatedMicros!,
+      );
+      expect(forWorld).toHaveBeenCalledWith(WORLD);
+      // Submit prices the same way, or the digest it was approved under breaks.
+      await service.submit(
+        { ...ryoRequest(), planDigest: preflight.planDigest },
+        { actorId: 'admin-1' } as never,
+      );
+      expect(jobs.submit).toHaveBeenCalledTimes(1);
     });
 
     it('the pre-C-9 seeds (static fallback, jobId) would not have reproduced the Preflight plan', async () => {

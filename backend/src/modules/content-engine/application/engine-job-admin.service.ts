@@ -81,6 +81,7 @@ import {
   GenerationPlannerService,
   GenerationPlan,
 } from './generation-planner.service';
+import { OwnerTasteService } from './owner-taste.service';
 import { HistoricalCoverageService } from './historical-coverage.service';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
@@ -356,6 +357,7 @@ export class EngineJobAdminService {
     @Optional() private readonly credits?: EngineCreditCheckService,
     /** The verified numbers an automatic batch counts what is left of. */
     @Optional() private readonly sourcedNumbers?: SourcedNumberQuestionService,
+    @Optional() private readonly ownerTaste?: OwnerTasteService,
   ) {}
 
   /**
@@ -622,6 +624,8 @@ export class EngineJobAdminService {
       >,
     generationSpec: GenerationSpecification,
     generationPlan?: GenerationPlan,
+    /** Sent with every batch, so its price counts them. */
+    tasteNotes: string[] = [],
   ): {
     estimatedMicros: number;
     generationEstimatedMicros: number;
@@ -643,6 +647,12 @@ export class EngineJobAdminService {
         ryoDifficultyTargets: generationSpec.ryoDifficultyTargets,
         batchGuidance: generationSpec.batchGuidance,
         generationPlan,
+        ownerTaste: {
+          notes: tasteNotes,
+          favourites: [],
+          approvals: [],
+          otherRejections: [],
+        },
       },
       () => resolveRyoMixedDifficultyTargets(this.config),
     );
@@ -1889,6 +1899,7 @@ export class EngineJobAdminService {
         resolvedContext!,
         generationSpec,
         generationPlan,
+        await this.ownerTaste?.notesForWorld(generationSpec.worldKey),
       );
       const {
         estimatedMicros,
@@ -2259,6 +2270,7 @@ export class EngineJobAdminService {
         resolvedContext,
         generationSpec,
         generationPlan,
+        await this.ownerTaste?.notesForWorld(generationSpec.worldKey),
       );
       const { estimatedMicros } = costPlan;
       const totalEstimatedMicros =
