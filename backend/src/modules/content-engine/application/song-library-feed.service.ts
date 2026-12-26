@@ -38,6 +38,12 @@ export class SongLibraryFeed implements OnModuleInit {
     return this.songs.filter((song) => song.scopeKey === scopeKey);
   }
 
+  /** Every song the owner approved or turned down, of every Scope. */
+  decided(): readonly SongLibraryRecord[] {
+    this.keepFresh();
+    return this.songs;
+  }
+
   firstNotePins(): FirstNoteSongRegistry {
     this.keepFresh();
     return this.pins;

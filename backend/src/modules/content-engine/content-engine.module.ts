@@ -605,6 +605,7 @@ import {
         store
           ? new FirstNoteSongCatalogService(store, {
               pinnedSongs: () => library.firstNotePins(),
+              decidedSongs: () => library.decided(),
             })
           : null,
     },
