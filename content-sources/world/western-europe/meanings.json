@@ -1,0 +1,274 @@
+[
+ {
+  "key": "mean-it-nonno",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«نونو» في إيطاليا معناها «الجد».",
+  "subject": [
+   "نونو",
+   "nonno"
+  ],
+  "prompt": "في إيطاليا، وش معنى «نونو»؟",
+  "options": [
+   "الجد",
+   "البيبي",
+   "القطو",
+   "الخال"
+  ],
+  "reasons": [
+   "النونو عندنا بيبي",
+   "شي صغير مثل النونو",
+   "من العائلة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/nonno",
+    "quote": "nonno m (plural nonni, feminine nonna, diminutive nonnétto or nonnìno, pejorative nonnàccio, endearing nonnùccio) grandfather"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/nonno",
+    "quote": "Italian"
+   }
+  ]
+ },
+ {
+  "key": "mean-it-caldo",
+  "variant": "foreign-word",
+  "difficulty": "easy",
+  "brief": "«كالدو» في إيطاليا معناها «حار».",
+  "subject": [
+   "كالدو",
+   "caldo"
+  ],
+  "prompt": "في إيطاليا، وش معنى «كالدو»؟",
+  "options": [
+   "حار",
+   "بارد",
+   "حلو",
+   "مالح"
+  ],
+  "reasons": [
+   "تشبه «كولد» بالإنجليزي",
+   "وصف أكل بعد",
+   "وصف أكل بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/caldo",
+    "quote": "pejorative caldàccio) warm, hot"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/caldo",
+    "quote": "Italian"
+   }
+  ]
+ },
+ {
+  "key": "mean-it-casa",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«كازا» في إيطاليا معناها «بيت».",
+  "subject": [
+   "كازا",
+   "casa"
+  ],
+  "prompt": "في إيطاليا، وش معنى «كازا»؟",
+  "options": [
+   "بيت",
+   "كوب",
+   "مطعم",
+   "سيارة"
+  ],
+  "reasons": [
+   "تشبه «كاسة»",
+   "اسم مطاعم كثيرة",
+   "تشبه «كار»"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/casa",
+    "quote": "endearing-derogatory casùccia) house"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/casa",
+    "quote": "Italian"
+   }
+  ]
+ },
+ {
+  "key": "mean-de-gift",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«قِفت» في ألمانيا معناها «سم».",
+  "subject": [
+   "قِفت",
+   "Gift"
+  ],
+  "prompt": "في ألمانيا، وش معنى «قِفت»؟",
+  "options": [
+   "سم",
+   "هدية",
+   "عطر",
+   "ورد"
+  ],
+  "reasons": [
+   "القفت هدية بالإنجليزي",
+   "ينهدى كثير",
+   "ينهدى كثير"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/Gift",
+    "quote": "plural Gifte) poison; toxin; venom"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/Gift",
+    "quote": "German"
+   }
+  ]
+ },
+ {
+  "key": "mean-de-handy",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«هاندي» في ألمانيا معناها «جوال».",
+  "subject": [
+   "هاندي",
+   "Handy"
+  ],
+  "prompt": "في ألمانيا، وش معنى «هاندي»؟",
+  "options": [
+   "جوال",
+   "شنطة",
+   "يد",
+   "كرسي"
+  ],
+  "reasons": [
+   "تمسكها باليد",
+   "«هاند» يد بالإنجليزي",
+   "شي في البيت"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/Handy",
+    "quote": "(mobile telephony) mobile phone, mobile, cell phone"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/Handy",
+    "quote": "German"
+   }
+  ]
+ },
+ {
+  "key": "mean-fr-chaud",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«شو» في فرنسا معناها «حار».",
+  "subject": [
+   "شو",
+   "chaud"
+  ],
+  "prompt": "في فرنسا، وش معنى «شو»؟",
+  "options": [
+   "حار",
+   "عرض",
+   "جزمة",
+   "إيش"
+  ],
+  "reasons": [
+   "الشو عرض بالإنجليزي",
+   "تشبه «شوز»",
+   "شو بالشامي إيش"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/chaud",
+    "quote": "feminine plural chaudes) warm, hot"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/chaud",
+    "quote": "French"
+   }
+  ]
+ },
+ {
+  "key": "mean-gr-nai",
+  "variant": "foreign-word",
+  "difficulty": "hard",
+  "brief": "«ني» في اليونان معناها «نعم».",
+  "subject": [
+   "ني",
+   "nai ναι"
+  ],
+  "prompt": "في اليونان، وش معنى «ني»؟",
+  "options": [
+   "نعم",
+   "لا",
+   "شكرًا",
+   "آسف"
+  ],
+  "reasons": [
+   "تشبه «نو»",
+   "كلمة تنقال كثير",
+   "كلمة تنقال كثير"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%CE%BD%CE%B1%CE%B9",
+    "quote": "ναι • (nai) yes"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%CE%BD%CE%B1%CE%B9",
+    "quote": "Greek"
+   }
+  ]
+ },
+ {
+  "key": "mean-es-ojala",
+  "variant": "foreign-word",
+  "difficulty": "hard",
+  "brief": "«أوخالا» في إسبانيا معناها «يا ليت».",
+  "subject": [
+   "أوخالا",
+   "ojalá"
+  ],
+  "prompt": "في إسبانيا، وش معنى «أوخالا»؟",
+  "options": [
+   "يا ليت",
+   "يا خالة",
+   "يا سلام",
+   "يا هلا"
+  ],
+  "reasons": [
+   "تنسمع مثلها",
+   "على نفس الشكل",
+   "على نفس الشكل"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/ojal%C3%A1",
+    "quote": "ojalá I wish, I hope Synonyms: amalaya"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/ojal%C3%A1",
+    "quote": "Spanish"
+   }
+  ]
+ }
+]

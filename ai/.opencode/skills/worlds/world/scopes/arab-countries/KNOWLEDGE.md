@@ -35,6 +35,9 @@ changed in its list, then the script is run again.
 | `country-numbers` | أرقام الدولة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-line` | على الخط | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `word-meaning` | عندهم وش معناها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `ride` | يتنقلون بإيش؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `what-year` | متى صارت؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-currency` | عملة الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `country-flag` | علم الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 
@@ -2760,6 +2763,1372 @@ changed in its list, then the script is run again.
           "pictureHides": [
             "a face as the subject, readable signs, the old red carpet",
             "the flag of Saudi Arabia"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "word-meaning",
+      "name": "عندهم وش معناها؟",
+      "description": "كلمة نعرفها، ومعناها عندهم غير. الخيارات الغلط منها معناها عندنا، ولكل واحد سبب يغري. كل سؤال من القائمة بالحرف (content-sources/world/arab-countries/meanings.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يكتشف إن الكلمة اللي يعرفها معناها عندهم شي ثاني.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "arab-word",
+          "name": "كلمة عربية",
+          "brief": "كلمة عربية معناها في الدولة غير معناها عندنا.",
+          "capacity": 24
+        }
+      ],
+      "capacity": 24,
+      "bank": [
+        {
+          "key": "mean-ma-afia",
+          "variant": "arab-word",
+          "difficulty": "easy",
+          "brief": "«العافية» في المغرب معناها «النار».",
+          "subject": [
+            "العافية",
+            "ʿafya"
+          ],
+          "prompt": "في المغرب، وش معنى «العافية»؟",
+          "options": [
+            "النار",
+            "الصحة",
+            "الراحة",
+            "القوة"
+          ],
+          "reasons": [
+            "هذا معناها عندنا",
+            "قريبة من معناها عندنا",
+            "تجي مع الصحة"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%A7%D9%81%D9%8A%D8%A9",
+              "quote": "عافية • (ʕāfya) f (plural عوافي (ʕwāfi)) fire Synonym: نار"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%A7%D9%81%D9%8A%D8%A9",
+              "quote": "Moroccan Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-ma-zanqa",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«الزنقة» في المغرب معناها «الشارع».",
+          "subject": [
+            "الزنقة",
+            "zanqa"
+          ],
+          "prompt": "في المغرب، وش معنى «الزنقة»؟",
+          "options": [
+            "الشارع",
+            "الورطة",
+            "الزحمة",
+            "الغرفة"
+          ],
+          "reasons": [
+            "الزنقة عندنا ورطة",
+            "تشبه الضيق",
+            "مكان ضيق"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B2%D9%86%D9%82%D8%A9",
+              "quote": "زَنقة or زُنقة • (zanqa or zunqa) f (plural زناقي (znāqi) or زَنقات (zanqāt) or زُنقات (zunqāt)) street, alley"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B2%D9%86%D9%82%D8%A9",
+              "quote": "Moroccan Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-ma-magana",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«المكانة» في المغرب معناها «الساعة».",
+          "subject": [
+            "المكانة",
+            "magana"
+          ],
+          "prompt": "في المغرب، وش معنى «المكانة»؟",
+          "options": [
+            "الساعة",
+            "المنصب",
+            "المنزل",
+            "السيارة"
+          ],
+          "reasons": [
+            "المكانة عندنا قدر ومنصب",
+            "فيها كلمة «مكان»",
+            "تشبه «مكينة»"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%85%D9%83%D8%A7%D9%86%D8%A9",
+              "quote": "مكانة • (magāna) f (plural ماكن (māgin) or مواكن (mwāgin)) clock, watch"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%85%D9%83%D8%A7%D9%86%D8%A9",
+              "quote": "Moroccan Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-ma-limun",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«الليمون» في المغرب معناها «البرتقال».",
+          "subject": [
+            "الليمون",
+            "limun"
+          ],
+          "prompt": "في المغرب، وش معنى «الليمون»؟",
+          "options": [
+            "البرتقال",
+            "النعناع",
+            "التفاح",
+            "المانجو"
+          ],
+          "reasons": [
+            "ينحط مع الليمون والشاهي",
+            "فاكهة بعد",
+            "فاكهة صفراء"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%84%D9%8A%D9%85%D9%88%D9%86",
+              "quote": "(collective, singulative لَيْمونة f (laymūna) or لِيمونة f (līmūna), paucal لَيْمونات (laymūnāt) or لِيمونات (līmūnāt)) oranges"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%84%D9%8A%D9%85%D9%88%D9%86",
+              "quote": "Moroccan Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-ma-hut",
+          "variant": "arab-word",
+          "difficulty": "easy",
+          "brief": "«الحوت» في المغرب معناها «السمك».",
+          "subject": [
+            "الحوت",
+            "hut"
+          ],
+          "prompt": "في المغرب، وش معنى «الحوت»؟",
+          "options": [
+            "السمك",
+            "الجمبري",
+            "السلحفاة",
+            "الدلفين"
+          ],
+          "reasons": [
+            "أكل بحري بعد",
+            "تعيش في البحر",
+            "ناس تحسبه قريب الحوت"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%AD%D9%88%D8%AA",
+              "quote": "حوت • (ḥūt) m (collective, singulative حوتة f (ḥūta), paucal حوتات (ḥūtāt)) fish"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%AD%D9%88%D8%AA",
+              "quote": "Moroccan Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-ma-mashi",
+          "variant": "arab-word",
+          "difficulty": "hard",
+          "brief": "«ماشي» في المغرب معناها «مو».",
+          "subject": [
+            "ماشي",
+            "mashi"
+          ],
+          "prompt": "في المغرب، وش معنى «ماشي»؟",
+          "options": [
+            "مو",
+            "تمام",
+            "بسرعة",
+            "بعدين"
+          ],
+          "reasons": [
+            "ماشي عندنا موافقة",
+            "من المشي",
+            "رد ينقال كثير"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D8%B4%D9%8A",
+              "quote": "ماشي • (māši) not هو ماشي مغربي."
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D8%B4%D9%8A",
+              "quote": "Moroccan Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-tn-bahi",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«باهي» في تونس معناها «زين».",
+          "subject": [
+            "باهي",
+            "bahi"
+          ],
+          "prompt": "في تونس، وش معنى «باهي»؟",
+          "options": [
+            "زين",
+            "غالي",
+            "مغرور",
+            "بعيد"
+          ],
+          "reasons": [
+            "الباهي عندنا فخم",
+            "من التباهي",
+            "كلمة وصف بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D9%87%D9%8A",
+              "quote": "باهي (bēhi) m good"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D9%87%D9%8A",
+              "quote": "Tunisian Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-tn-kar",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«الكار» في تونس معناها «الباص».",
+          "subject": [
+            "الكار",
+            "kar"
+          ],
+          "prompt": "في تونس، وش معنى «الكار»؟",
+          "options": [
+            "الباص",
+            "القطار",
+            "المطار",
+            "الكرت"
+          ],
+          "reasons": [
+            "شي تركبه بعد",
+            "نفس نغمة الكلمة",
+            "يشبه «كارت»"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%83%D8%A7%D8%B1",
+              "quote": "كار (kār) f (plural كِيرَان (kīrān)) bus"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%83%D8%A7%D8%B1",
+              "quote": "Tunisian Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-tn-yasser",
+          "variant": "arab-word",
+          "difficulty": "hard",
+          "brief": "«ياسر» في تونس معناها «كثير».",
+          "subject": [
+            "ياسر",
+            "yesser"
+          ],
+          "prompt": "في تونس، وش معنى «ياسر»؟",
+          "options": [
+            "كثير",
+            "سهل",
+            "رخيص",
+            "قريب"
+          ],
+          "reasons": [
+            "من اليسر",
+            "اليسير رخيص",
+            "كلمة وصف بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%8A%D8%A7%D8%B3%D8%B1",
+              "quote": "ياسر (yēser) too much Synonym: بَرشَا"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%8A%D8%A7%D8%B3%D8%B1",
+              "quote": "Tunisian Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-ly-marbua",
+          "variant": "arab-word",
+          "difficulty": "hard",
+          "brief": "«المربوعة» في ليبيا معناها «المجلس».",
+          "subject": [
+            "المربوعة",
+            "marbuʿa"
+          ],
+          "prompt": "في ليبيا، وش معنى «المربوعة»؟",
+          "options": [
+            "المجلس",
+            "السجادة",
+            "السفرة",
+            "الوصلة"
+          ],
+          "reasons": [
+            "شكلها مربع",
+            "تجمع الناس بعد",
+            "على وزن المربوطة"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%85%D8%B1%D8%A8%D9%88%D8%B9%D8%A9",
+              "quote": "a room in a house for receiving male guests"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%85%D8%B1%D8%A8%D9%88%D8%B9%D8%A9",
+              "quote": "Libyan Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-eg-eish",
+          "variant": "arab-word",
+          "difficulty": "easy",
+          "brief": "«العيش» في مصر معناها «الخبز».",
+          "subject": [
+            "العيش",
+            "eish"
+          ],
+          "prompt": "في مصر، وش معنى «العيش»؟",
+          "options": [
+            "الخبز",
+            "الرز",
+            "العدس",
+            "المعكرونة"
+          ],
+          "reasons": [
+            "العيش في الخليج رز",
+            "أكلة مصرية مشهورة",
+            "تنحط في الكشري"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+              "quote": "عيش • (ʕēš) m bread الفرّان بيخبز العيش في الفرن"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+              "quote": "Egyptian Arabic"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D9%8A%D8%B4",
+              "quote": "plural عْيوش (ʕyūš)) rice"
+            }
+          ]
+        },
+        {
+          "key": "mean-eg-laban",
+          "variant": "arab-word",
+          "difficulty": "easy",
+          "brief": "«اللبن» في مصر معناها «الحليب».",
+          "subject": [
+            "اللبن",
+            "laban"
+          ],
+          "prompt": "في مصر، وش معنى «اللبن»؟",
+          "options": [
+            "الحليب",
+            "الزبادي",
+            "الجبن",
+            "القشطة"
+          ],
+          "reasons": [
+            "قريب من لبننا",
+            "من الألبان بعد",
+            "من الألبان بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%84%D8%A8%D9%86",
+              "quote": "لبن • (laban) m (plural ألبان (ʔalbān)) milk Synonym: حليب"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%84%D8%A8%D9%86",
+              "quote": "Egyptian Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-eg-arabeya",
+          "variant": "arab-word",
+          "difficulty": "easy",
+          "brief": "«عربية» في مصر معناها «سيارة».",
+          "subject": [
+            "عربية",
+            "ʿarabiyya"
+          ],
+          "prompt": "في مصر، وش معنى «عربية»؟",
+          "options": [
+            "سيارة",
+            "دراجة",
+            "طيارة",
+            "سفينة"
+          ],
+          "reasons": [
+            "تمشي في الشارع بعد",
+            "شي تركبه بعد",
+            "شي تركبه بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+              "quote": "araba, coach automobile, car"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+              "quote": "Egyptian Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-eg-agala",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«العجلة» في مصر معناها «الدراجة».",
+          "subject": [
+            "العجلة",
+            "ʿagala"
+          ],
+          "prompt": "في مصر، وش معنى «العجلة»؟",
+          "options": [
+            "الدراجة",
+            "السرعة",
+            "الشنطة",
+            "الثلاجة"
+          ],
+          "reasons": [
+            "العجلة عندنا استعجال",
+            "تنجر على كفرات",
+            "على نفس الوزن"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%AC%D9%84%D8%A9",
+              "quote": "عجلة • (ʕagala) m (plural عجلات (ʕagalāt)) bicycle"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B9%D8%AC%D9%84%D8%A9",
+              "quote": "Egyptian Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-sd-habboba",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«الحبوبة» في السودان معناها «الجدة».",
+          "subject": [
+            "الحبوبة",
+            "habboba"
+          ],
+          "prompt": "في السودان، وش معنى «الحبوبة»؟",
+          "options": [
+            "الجدة",
+            "العروس",
+            "البنت",
+            "الجارة"
+          ],
+          "reasons": [
+            "محبوبة الكل يوم عرسها",
+            "ندلّعها بهالكلمة",
+            "تكون حبوبة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%AD%D8%A8%D9%88%D8%A8%D8%A9",
+              "quote": "حبوبة • (ḥabbōba) f grandmother"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%AD%D8%A8%D9%88%D8%A8%D8%A9",
+              "quote": "Sudanese Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-iq-hwaya",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«هواية» في العراق معناها «كثير».",
+          "subject": [
+            "هواية",
+            "hwaya"
+          ],
+          "prompt": "في العراق، وش معنى «هواية»؟",
+          "options": [
+            "كثير",
+            "تسلية",
+            "فاضي",
+            "بارد"
+          ],
+          "reasons": [
+            "الهواية عندنا تسلية",
+            "الهواية لوقت الفراغ",
+            "من الهوا"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%87%D9%88%D8%A7%D9%8A%D8%A9",
+              "quote": "هواية (hwāya, huwāya) much; many; a lot"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%87%D9%88%D8%A7%D9%8A%D8%A9",
+              "quote": "Iraqi Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-iq-shakar",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«الشكر» في العراق معناها «السكر».",
+          "subject": [
+            "الشكر",
+            "shakar"
+          ],
+          "prompt": "في العراق، وش معنى «الشكر»؟",
+          "options": [
+            "السكر",
+            "الملح",
+            "العسل",
+            "الفلفل"
+          ],
+          "reasons": [
+            "بياضه مثل السكر",
+            "حلو بعد",
+            "ينباع عند العطار"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%83%D8%B1",
+              "quote": "شَكَر (šakar) m sugar"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%83%D8%B1",
+              "quote": "Iraqi Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-iq-toba",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«الطوبة» في العراق معناها «الكورة».",
+          "subject": [
+            "الطوبة",
+            "toba"
+          ],
+          "prompt": "في العراق، وش معنى «الطوبة»؟",
+          "options": [
+            "الكورة",
+            "الحجرة",
+            "الشنطة",
+            "الجزمة"
+          ],
+          "reasons": [
+            "الطوبة عندنا من الطوب",
+            "تنشال باليد",
+            "شي للرجول بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B7%D9%88%D8%A8%D8%A9",
+              "quote": "طوبة (ṭōba or ṭūba) f (plural طوبات (ṭōbāt) or طوبات (ṭūbāt) or طوب (ṭuwab)) ball"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B7%D9%88%D8%A8%D8%A9",
+              "quote": "Iraqi Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-iq-timman",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«التمن» في العراق معناها «الرز».",
+          "subject": [
+            "التمن",
+            "timman"
+          ],
+          "prompt": "في العراق، وش معنى «التمن»؟",
+          "options": [
+            "الرز",
+            "السعر",
+            "التمر",
+            "اللحم"
+          ],
+          "reasons": [
+            "يشبه «الثمن»",
+            "يشبه الكلمة ومشهور هناك",
+            "يجي مع الرز"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%AA%D9%85%D9%86",
+              "quote": "تمن (timman) m rice"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%AA%D9%85%D9%86",
+              "quote": "Iraqi Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-lb-barrad",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«البراد» في لبنان معناها «الثلاجة».",
+          "subject": [
+            "البراد",
+            "barrad"
+          ],
+          "prompt": "في لبنان، وش معنى «البراد»؟",
+          "options": [
+            "الثلاجة",
+            "الإبريق",
+            "المكيف",
+            "الفرن"
+          ],
+          "reasons": [
+            "البراد عندنا للشاهي",
+            "يبرّد بعد",
+            "جهاز في المطبخ بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%B1%D8%A7%D8%AF",
+              "quote": "براد • (barrād) m (plural برادات (barrādāt)) refrigerator, fridge"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%B1%D8%A7%D8%AF",
+              "quote": "North Levantine Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-lb-khityar",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«الختيار» في لبنان معناها «الشايب».",
+          "subject": [
+            "الختيار",
+            "khityar"
+          ],
+          "prompt": "في لبنان، وش معنى «الختيار»؟",
+          "options": [
+            "الشايب",
+            "القرار",
+            "المدير",
+            "العريس"
+          ],
+          "reasons": [
+            "يشبه «الاختيار»",
+            "ينختار للمنصب",
+            "وقع عليه الاختيار"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1",
+              "quote": "ختيار • (ḵityār) m (plural ختياريّة (ḵityāriyye) or ختايرة (ḵatāyra), feminine خِتْيَارَة (ḵityāra)) old man"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1",
+              "quote": "North Levantine Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-jo-zaki",
+          "variant": "arab-word",
+          "difficulty": "easy",
+          "brief": "«زاكي» في الأردن معناها «لذيذ».",
+          "subject": [
+            "زاكي",
+            "zaki"
+          ],
+          "prompt": "في الأردن، وش معنى «زاكي»؟",
+          "options": [
+            "لذيذ",
+            "ذكي",
+            "نظيف",
+            "غالي"
+          ],
+          "reasons": [
+            "تنسمع مثلها",
+            "الزكي طاهر ونظيف",
+            "وصف ينقال كثير"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B2%D8%A7%D9%83%D9%8A",
+              "quote": "زاكي • (zāki) (feminine زاكية (zākye), elative أزكى (ʔazka)) tasty, delicious"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B2%D8%A7%D9%83%D9%8A",
+              "quote": "South Levantine Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-jo-shob",
+          "variant": "arab-word",
+          "difficulty": "easy",
+          "brief": "«الشوب» في الأردن معناها «الحر».",
+          "subject": [
+            "الشوب",
+            "shob"
+          ],
+          "prompt": "في الأردن، وش معنى «الشوب»؟",
+          "options": [
+            "الحر",
+            "العطش",
+            "السوق",
+            "المشروب"
+          ],
+          "reasons": [
+            "يجي مع الحر",
+            "مثل «شوب» الإنجليزية",
+            "من الشرب"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%88%D8%A8",
+              "quote": "شوب • (šōb) m heat (of the weather) الدنيا شوب"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%88%D8%A8",
+              "quote": "South Levantine Arabic"
+            }
+          ]
+        },
+        {
+          "key": "mean-jo-khalawi",
+          "variant": "arab-word",
+          "difficulty": "medium",
+          "brief": "«الخلوي» في الأردن معناها «الجوال».",
+          "subject": [
+            "الخلوي",
+            "khalawi"
+          ],
+          "prompt": "في الأردن، وش معنى «الخلوي»؟",
+          "options": [
+            "الجوال",
+            "المخيم",
+            "البستان",
+            "الفندق"
+          ],
+          "reasons": [
+            "من الخلا",
+            "من الخلا بعد",
+            "مكان للخلوة"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%AE%D9%84%D9%88%D9%8A",
+              "quote": "خلوي • (ḵalawi) m cellphone, mobile phone"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%AE%D9%84%D9%88%D9%8A",
+              "quote": "South Levantine Arabic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "ride",
+      "name": "يتنقلون بإيش؟",
+      "description": "وسيلة نقل مشهورة في بلد: وين هي، أو وش اسمها عندهم. كل سؤال من القائمة بالحرف (content-sources/world/arab-countries/rides.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يتذكر صورة من سفره أو من الأفلام.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-city",
+          "name": "في أي مدينة؟",
+          "brief": "وسيلة نقل مشهورة، والجواب مدينتها.",
+          "capacity": 1
+        },
+        {
+          "key": "which-country",
+          "name": "في أي دولة؟",
+          "brief": "وسيلة نقل مشهورة، والجواب دولتها.",
+          "capacity": 2
+        },
+        {
+          "key": "ride-name",
+          "name": "وش يسمّونها؟",
+          "brief": "وسيلة نقل، والجواب اسمها عندهم.",
+          "capacity": 2
+        }
+      ],
+      "capacity": 5,
+      "bank": [
+        {
+          "key": "ride-abra",
+          "variant": "which-city",
+          "difficulty": "easy",
+          "brief": "العبرة قارب خشب ينقل الناس في خور دبي.",
+          "subject": [
+            "العبرة",
+            "Abra"
+          ],
+          "prompt": "قارب «العبرة» مشهور في أي مدينة؟",
+          "options": [
+            "دبي",
+            "جدة",
+            "الدوحة",
+            "المنامة"
+          ],
+          "reasons": [
+            "على البحر بعد",
+            "على البحر بعد",
+            "على البحر بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Abra_(boat)",
+              "quote": "Abras are used to ferry people across the Dubai Creek in Dubai"
+            }
+          ]
+        },
+        {
+          "key": "ride-al-boraq",
+          "variant": "which-country",
+          "difficulty": "medium",
+          "brief": "البراق قطار سريع في المغرب بين طنجة والدار البيضاء.",
+          "subject": [
+            "البراق",
+            "Al Boraq"
+          ],
+          "prompt": "قطار «البراق» السريع في أي دولة؟",
+          "options": [
+            "المغرب",
+            "السعودية",
+            "مصر",
+            "الإمارات"
+          ],
+          "reasons": [
+            "عندها قطار الحرمين السريع",
+            "القطارات فيها مشهورة",
+            "عندها قطارات جديدة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Al-Boraq",
+              "quote": "Native name البُراق Owner Morocco Locale Morocco"
+            }
+          ]
+        },
+        {
+          "key": "ride-louage",
+          "variant": "ride-name",
+          "difficulty": "hard",
+          "brief": "التاكسي المشترك في تونس اسمه لواج.",
+          "subject": [
+            "لواج",
+            "Louage"
+          ],
+          "prompt": "وش يسمّون التاكسي المشترك في تونس؟",
+          "options": [
+            "لواج",
+            "سرفيس",
+            "ركشة",
+            "عبرة"
+          ],
+          "reasons": [
+            "اسمه في الشام",
+            "اسم التوك توك في السودان",
+            "قارب في دبي"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Louage",
+              "quote": "Share taxis in Tunisia are called louages"
+            }
+          ]
+        },
+        {
+          "key": "ride-petit-taxi",
+          "variant": "which-country",
+          "difficulty": "medium",
+          "brief": "البيتي تاكسي هو تاكسي المدينة الصغير في المغرب.",
+          "subject": [
+            "البيتي تاكسي",
+            "Petit taxi"
+          ],
+          "prompt": "«البيتي تاكسي» مشهور في أي دولة؟",
+          "options": [
+            "المغرب",
+            "لبنان",
+            "مصر",
+            "موريتانيا"
+          ],
+          "reasons": [
+            "يستخدمون كلمات فرنسية",
+            "التاكسي فيها مشهور",
+            "يستخدمون كلمات فرنسية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Taxis_of_Morocco",
+              "quote": "Two main types of taxis can be found in Morocco: petits taxis and grands taxis"
+            }
+          ]
+        },
+        {
+          "key": "ride-raksha",
+          "variant": "ride-name",
+          "difficulty": "medium",
+          "brief": "التوك توك في السودان اسمه ركشة.",
+          "subject": [
+            "ركشة",
+            "Raksha"
+          ],
+          "prompt": "وش يسمّون التوك توك في السودان؟",
+          "options": [
+            "ركشة",
+            "لواج",
+            "حنطور",
+            "دباب"
+          ],
+          "reasons": [
+            "اسم التاكسي المشترك في تونس",
+            "عربة حصان في مصر",
+            "اسمه يطلع على الدراجة النارية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Auto_rickshaw",
+              "quote": "Rickshaws, known as \"Raksha\" in Sudan, are the most common means of transportation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "what-year",
+      "name": "متى صارت؟",
+      "description": "سنة افتتاح معلم أو حدث مشهور في البلد يتذكره الناس، بدون حروب ولا سياسة. كل سؤال من القائمة بالحرف (content-sources/world/arab-countries/years.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يقدّر السنة من ذكرياته، والأقرب يفوز.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opened",
+          "name": "متى افتتحوه؟",
+          "brief": "سنة افتتاح مكان مشهور.",
+          "capacity": 7
+        },
+        {
+          "key": "happened",
+          "name": "متى صار؟",
+          "brief": "سنة حدث مشهور.",
+          "capacity": 4
+        }
+      ],
+      "capacity": 11,
+      "bank": [
+        {
+          "key": "year-burj-khalifa",
+          "variant": "opened",
+          "difficulty": "easy",
+          "brief": "برج خليفة افتتح في يناير 2010.",
+          "subject": [
+            "برج خليفة",
+            "Burj Khalifa"
+          ],
+          "prompt": "أي سنة افتتحوا برج خليفة؟",
+          "correctValue": 2010,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+              "quote": "The building officially opened on 4 January 2010"
+            }
+          ]
+        },
+        {
+          "key": "year-dubai-metro",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "مترو دبي اشتغل يوم 9 سبتمبر 2009.",
+          "subject": [
+            "مترو دبي",
+            "Dubai Metro"
+          ],
+          "prompt": "أي سنة افتتحوا مترو دبي؟",
+          "correctValue": 2009,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dubai_Metro",
+              "quote": "Began operation 9 September 2009"
+            }
+          ]
+        },
+        {
+          "key": "year-burj-al-arab",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "برج العرب افتتح في ديسمبر 1999.",
+          "subject": [
+            "برج العرب",
+            "Burj Al Arab"
+          ],
+          "prompt": "أي سنة افتتحوا برج العرب في دبي؟",
+          "correctValue": 1999,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+              "quote": "The building opened on 1 December 1999"
+            }
+          ]
+        },
+        {
+          "key": "year-king-fahd-causeway",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "جسر الملك فهد افتتح في نوفمبر 1986.",
+          "subject": [
+            "جسر الملك فهد",
+            "King Fahd Causeway"
+          ],
+          "prompt": "أي سنة افتتحوا جسر الملك فهد؟",
+          "correctValue": 1986,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/King_Fahd_Causeway",
+              "quote": "On 26 November 1986, the causeway was officially inaugurated"
+            }
+          ]
+        },
+        {
+          "key": "year-riyadh-metro",
+          "variant": "opened",
+          "difficulty": "easy",
+          "brief": "مترو الرياض بدأ في ديسمبر 2024.",
+          "subject": [
+            "مترو الرياض",
+            "Riyadh Metro"
+          ],
+          "prompt": "أي سنة افتتحوا مترو الرياض؟",
+          "correctValue": 2024,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Riyadh_Metro",
+              "quote": "featuring Lines 1, 4, and 6 – took place on 1 December 2024"
+            }
+          ]
+        },
+        {
+          "key": "year-haramain-train",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "قطار الحرمين افتتح سنة 2018.",
+          "subject": [
+            "قطار الحرمين",
+            "Haramain High Speed Railway"
+          ],
+          "prompt": "أي سنة افتتحوا قطار الحرمين؟",
+          "correctValue": 2018,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Haramain_High_Speed_Railway",
+              "quote": "officially inaugurated on 25 September 2018, opening to the public on 11 October 2018"
+            }
+          ]
+        },
+        {
+          "key": "year-louvre-abu-dhabi",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "اللوفر أبوظبي افتتح في نوفمبر 2017.",
+          "subject": [
+            "اللوفر أبوظبي",
+            "Louvre Abu Dhabi"
+          ],
+          "prompt": "أي سنة افتتحوا متحف اللوفر أبوظبي؟",
+          "correctValue": 2017,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Louvre_Abu_Dhabi",
+              "quote": "The museum was eventually inaugurated on 8 November 2017"
+            }
+          ]
+        },
+        {
+          "key": "year-riyadh-season",
+          "variant": "happened",
+          "difficulty": "easy",
+          "brief": "أول نسخة من موسم الرياض كانت في أكتوبر 2019.",
+          "subject": [
+            "موسم الرياض",
+            "Riyadh Season"
+          ],
+          "prompt": "أي سنة كان أول موسم رياض؟",
+          "correctValue": 2019,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Riyadh_Season",
+              "quote": "Country Saudi Arabia Founded October 11, 2019"
+            }
+          ]
+        },
+        {
+          "key": "year-iraq-asian-cup",
+          "variant": "happened",
+          "difficulty": "medium",
+          "brief": "العراق فاز بكأس آسيا سنة 2007.",
+          "subject": [
+            "العراق",
+            "كأس آسيا 2007"
+          ],
+          "prompt": "أي سنة فاز العراق بكأس آسيا؟",
+          "correctValue": 2007,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2007_AFC_Asian_Cup",
+              "quote": "Iraq won the continental title for the first time after defeating three-time champion Saudi Arabia"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2007_AFC_Asian_Cup",
+              "quote": "alkeeper Noor Sabri Fair play award Japan ← 2004 2011 → The 2007 AFC Asian Cup was the 14th edition of the men's AFC Asian Cup"
+            }
+          ]
+        },
+        {
+          "key": "year-saudi-first-world-cup",
+          "variant": "happened",
+          "difficulty": "easy",
+          "brief": "أول كأس عالم لعبته السعودية كان سنة 1994.",
+          "subject": [
+            "السعودية",
+            "المنتخب السعودي"
+          ],
+          "prompt": "أي سنة لعبت السعودية أول كأس عالم؟",
+          "correctValue": 1994,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Saudi_Arabia_national_football_team",
+              "quote": "World Cup Appearances 7 (first in 1994)"
+            }
+          ]
+        },
+        {
+          "key": "year-saudi-oil",
+          "variant": "happened",
+          "difficulty": "medium",
+          "brief": "النفط اكتشف في بئر الدمام رقم 7 سنة 1938.",
+          "subject": [
+            "بئر الدمام رقم 7",
+            "Dammam No. 7"
+          ],
+          "prompt": "أي سنة اكتشفوا النفط في السعودية؟",
+          "correctValue": 1938,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dammam_No._7",
+              "quote": "commercial quantities of oil were first discovered in the country on March 3, 1938"
+            }
           ]
         }
       ]

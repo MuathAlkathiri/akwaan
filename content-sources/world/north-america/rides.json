@@ -1,0 +1,89 @@
+[
+  {
+    "key": "ride-cable-car",
+    "variant": "which-city",
+    "difficulty": "medium",
+    "brief": "الكيبل كار القديم يطلع تلال سان فرانسيسكو.",
+    "subject": [
+      "الكيبل كار",
+      "San Francisco cable car"
+    ],
+    "prompt": "«الكيبل كار» القديم مشهور في أي مدينة؟",
+    "options": [
+      "سان فرانسيسكو",
+      "ميامي",
+      "لاس فيغاس",
+      "نيويورك"
+    ],
+    "reasons": [
+      "مدينة سياحية بعد",
+      "مدينة سياحية بعد",
+      "مشهورة بالمترو والتاكسي"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/San_Francisco_cable_car_system",
+        "quote": "Historic cable car system in San Francisco, California"
+      }
+    ]
+  },
+  {
+    "key": "ride-coco-taxi",
+    "variant": "which-country",
+    "difficulty": "hard",
+    "brief": "الكوكو تاكسي عربة مدوّرة في كوبا.",
+    "subject": [
+      "كوكو تاكسي",
+      "Coco taxi"
+    ],
+    "prompt": "«كوكو تاكسي» مشهور في أي دولة؟",
+    "options": [
+      "كوبا",
+      "جامايكا",
+      "المكسيك",
+      "بنما"
+    ],
+    "reasons": [
+      "جزيرة قريبة منها",
+      "ألوانها كثيرة بعد",
+      "اسم من نفس المنطقة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Coco_taxi",
+        "quote": "Coco-taxi is an auto rickshaw-type taxi vehicle in Cuba"
+      }
+    ]
+  },
+  {
+    "key": "ride-subway",
+    "variant": "ride-name",
+    "difficulty": "easy",
+    "brief": "مترو نيويورك اسمه السبواي.",
+    "subject": [
+      "السبواي",
+      "New York City Subway"
+    ],
+    "prompt": "وش يسمّون المترو في نيويورك؟",
+    "options": [
+      "السبواي",
+      "التيوب",
+      "الترام",
+      "الكيبل"
+    ],
+    "reasons": [
+      "اسمه في لندن",
+      "يمشي على سكة بعد",
+      "اسم مواصلات بعد"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/New_York_City_Subway",
+        "quote": "The New York City Subway is a rapid transit system"
+      }
+    ]
+  }
+]

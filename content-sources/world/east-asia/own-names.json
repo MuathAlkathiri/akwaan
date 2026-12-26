@@ -1,0 +1,122 @@
+[
+ {
+  "key": "own-nihon",
+  "variant": "own-name",
+  "difficulty": "easy",
+  "brief": "أهل اليابان يسمّون بلدهم «نيهون».",
+  "subject": [
+   "نيهون",
+   "اليابان",
+   "Nihon"
+  ],
+  "prompt": "مين يسمّون بلدهم «نيهون»؟",
+  "options": [
+   "اليابان",
+   "الصين",
+   "كوريا الجنوبية",
+   "فيتنام"
+  ],
+  "reasons": [
+   "كتابتهم قريبة",
+   "جارة اليابان",
+   "اسم آسيوي بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Names_of_Japan",
+    "quote": "The Japanese names for Japan are Nihon"
+   }
+  ]
+ },
+ {
+  "key": "own-zhongguo",
+  "variant": "own-name",
+  "difficulty": "medium",
+  "brief": "أهل الصين يسمّون بلدهم «تشونغ غوو».",
+  "subject": [
+   "تشونغ غوو",
+   "الصين",
+   "Zhongguo"
+  ],
+  "prompt": "مين يسمّون بلدهم «تشونغ غوو»؟",
+  "options": [
+   "الصين",
+   "سنغافورة",
+   "اليابان",
+   "تايلند"
+  ],
+  "reasons": [
+   "ناس كثير فيها أصلهم صيني",
+   "جارة الصين",
+   "اسم آسيوي بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Names_of_China",
+    "quote": "East Asian country known as 中国; 中國; Zhōngguó ('Central State' or 'Middle Kingdom') in Standard Chinese"
+   }
+  ]
+ },
+ {
+  "key": "own-hanguk",
+  "variant": "own-name",
+  "difficulty": "medium",
+  "brief": "أهل كوريا الجنوبية يسمّون بلدهم «هان غوك».",
+  "subject": [
+   "هان غوك",
+   "كوريا الجنوبية",
+   "Hanguk"
+  ],
+  "prompt": "مين يسمّون بلدهم «هان غوك»؟",
+  "options": [
+   "كوريا الجنوبية",
+   "الصين",
+   "تايلند",
+   "فيتنام"
+  ],
+  "reasons": [
+   "قومية «الهان» صينية",
+   "اسم آسيوي بعد",
+   "عاصمتها هانوي"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Names_of_Korea",
+    "quote": "Korea is called Chosŏn (조선; 朝鮮) in North Korea, and Hanguk (한국; 韓國) in South Korea"
+   }
+  ]
+ },
+ {
+  "key": "own-choson",
+  "variant": "own-name",
+  "difficulty": "hard",
+  "brief": "أهل كوريا الشمالية يسمّون بلدهم «تشوسون».",
+  "subject": [
+   "تشوسون",
+   "كوريا الشمالية",
+   "Choson"
+  ],
+  "prompt": "مين يسمّون بلدهم «تشوسون»؟",
+  "options": [
+   "كوريا الشمالية",
+   "الصين",
+   "اليابان",
+   "منغوليا"
+  ],
+  "reasons": [
+   "جارتها",
+   "جارتها من البحر",
+   "جارة الصين بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Names_of_Korea",
+    "quote": "Korea is called Chosŏn (조선; 朝鮮) in North Korea, and Hanguk (한국; 韓國) in South Korea"
+   }
+  ]
+ }
+]

@@ -35,6 +35,10 @@ changed in its list, then the script is run again.
 | `country-numbers` | أرقام الدولة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-line` | على الخط | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `word-meaning` | عندهم وش معناها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `own-name` | اسم الدولة عند أهلها | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `ride` | يتنقلون بإيش؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `what-year` | متى صارت؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-currency` | عملة الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `country-flag` | علم الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 
@@ -2686,6 +2690,1091 @@ changed in its list, then the script is run again.
           "pictureHides": [
             "a red British post box, a readable street name",
             "the flag of Saudi Arabia"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "word-meaning",
+      "name": "عندهم وش معناها؟",
+      "description": "كلمة نعرفها، ومعناها عندهم غير. الخيارات الغلط منها معناها عندنا، ولكل واحد سبب يغري. كل سؤال من القائمة بالحرف (content-sources/world/western-europe/meanings.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يكتشف إن الكلمة اللي يعرفها معناها عندهم شي ثاني.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "foreign-word",
+          "name": "كلمة من لغتهم",
+          "brief": "كلمة من لغتهم تشبه كلمة عندنا، ومعناها ثاني.",
+          "capacity": 8
+        }
+      ],
+      "capacity": 8,
+      "bank": [
+        {
+          "key": "mean-it-nonno",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«نونو» في إيطاليا معناها «الجد».",
+          "subject": [
+            "نونو",
+            "nonno"
+          ],
+          "prompt": "في إيطاليا، وش معنى «نونو»؟",
+          "options": [
+            "الجد",
+            "البيبي",
+            "القطو",
+            "الخال"
+          ],
+          "reasons": [
+            "النونو عندنا بيبي",
+            "شي صغير مثل النونو",
+            "من العائلة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/nonno",
+              "quote": "nonno m (plural nonni, feminine nonna, diminutive nonnétto or nonnìno, pejorative nonnàccio, endearing nonnùccio) grandfather"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/nonno",
+              "quote": "Italian"
+            }
+          ]
+        },
+        {
+          "key": "mean-it-caldo",
+          "variant": "foreign-word",
+          "difficulty": "easy",
+          "brief": "«كالدو» في إيطاليا معناها «حار».",
+          "subject": [
+            "كالدو",
+            "caldo"
+          ],
+          "prompt": "في إيطاليا، وش معنى «كالدو»؟",
+          "options": [
+            "حار",
+            "بارد",
+            "حلو",
+            "مالح"
+          ],
+          "reasons": [
+            "تشبه «كولد» بالإنجليزي",
+            "وصف أكل بعد",
+            "وصف أكل بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/caldo",
+              "quote": "pejorative caldàccio) warm, hot"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/caldo",
+              "quote": "Italian"
+            }
+          ]
+        },
+        {
+          "key": "mean-it-casa",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«كازا» في إيطاليا معناها «بيت».",
+          "subject": [
+            "كازا",
+            "casa"
+          ],
+          "prompt": "في إيطاليا، وش معنى «كازا»؟",
+          "options": [
+            "بيت",
+            "كوب",
+            "مطعم",
+            "سيارة"
+          ],
+          "reasons": [
+            "تشبه «كاسة»",
+            "اسم مطاعم كثيرة",
+            "تشبه «كار»"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/casa",
+              "quote": "endearing-derogatory casùccia) house"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/casa",
+              "quote": "Italian"
+            }
+          ]
+        },
+        {
+          "key": "mean-de-gift",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«قِفت» في ألمانيا معناها «سم».",
+          "subject": [
+            "قِفت",
+            "Gift"
+          ],
+          "prompt": "في ألمانيا، وش معنى «قِفت»؟",
+          "options": [
+            "سم",
+            "هدية",
+            "عطر",
+            "ورد"
+          ],
+          "reasons": [
+            "القفت هدية بالإنجليزي",
+            "ينهدى كثير",
+            "ينهدى كثير"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/Gift",
+              "quote": "plural Gifte) poison; toxin; venom"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/Gift",
+              "quote": "German"
+            }
+          ]
+        },
+        {
+          "key": "mean-de-handy",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«هاندي» في ألمانيا معناها «جوال».",
+          "subject": [
+            "هاندي",
+            "Handy"
+          ],
+          "prompt": "في ألمانيا، وش معنى «هاندي»؟",
+          "options": [
+            "جوال",
+            "شنطة",
+            "يد",
+            "كرسي"
+          ],
+          "reasons": [
+            "تمسكها باليد",
+            "«هاند» يد بالإنجليزي",
+            "شي في البيت"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/Handy",
+              "quote": "(mobile telephony) mobile phone, mobile, cell phone"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/Handy",
+              "quote": "German"
+            }
+          ]
+        },
+        {
+          "key": "mean-fr-chaud",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«شو» في فرنسا معناها «حار».",
+          "subject": [
+            "شو",
+            "chaud"
+          ],
+          "prompt": "في فرنسا، وش معنى «شو»؟",
+          "options": [
+            "حار",
+            "عرض",
+            "جزمة",
+            "إيش"
+          ],
+          "reasons": [
+            "الشو عرض بالإنجليزي",
+            "تشبه «شوز»",
+            "شو بالشامي إيش"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/chaud",
+              "quote": "feminine plural chaudes) warm, hot"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/chaud",
+              "quote": "French"
+            }
+          ]
+        },
+        {
+          "key": "mean-gr-nai",
+          "variant": "foreign-word",
+          "difficulty": "hard",
+          "brief": "«ني» في اليونان معناها «نعم».",
+          "subject": [
+            "ني",
+            "nai ναι"
+          ],
+          "prompt": "في اليونان، وش معنى «ني»؟",
+          "options": [
+            "نعم",
+            "لا",
+            "شكرًا",
+            "آسف"
+          ],
+          "reasons": [
+            "تشبه «نو»",
+            "كلمة تنقال كثير",
+            "كلمة تنقال كثير"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%CE%BD%CE%B1%CE%B9",
+              "quote": "ναι • (nai) yes"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%CE%BD%CE%B1%CE%B9",
+              "quote": "Greek"
+            }
+          ]
+        },
+        {
+          "key": "mean-es-ojala",
+          "variant": "foreign-word",
+          "difficulty": "hard",
+          "brief": "«أوخالا» في إسبانيا معناها «يا ليت».",
+          "subject": [
+            "أوخالا",
+            "ojalá"
+          ],
+          "prompt": "في إسبانيا، وش معنى «أوخالا»؟",
+          "options": [
+            "يا ليت",
+            "يا خالة",
+            "يا سلام",
+            "يا هلا"
+          ],
+          "reasons": [
+            "تنسمع مثلها",
+            "على نفس الشكل",
+            "على نفس الشكل"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/ojal%C3%A1",
+              "quote": "ojalá I wish, I hope Synonyms: amalaya"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/ojal%C3%A1",
+              "quote": "Spanish"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "own-name",
+      "name": "اسم الدولة عند أهلها",
+      "description": "الاسم اللي أهل الدولة يسمّون فيه بلدهم، واللاعب يختار الدولة. كل سؤال من القائمة بالحرف (content-sources/world/western-europe/own-names.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يربط اسم غريب عليه بدولة يعرفها، ويتفاجأ.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "own-name",
+          "name": "مين يسمّون بلدهم؟",
+          "brief": "اسم الدولة بلغة أهلها، والجواب الدولة.",
+          "capacity": 7
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "own-deutschland",
+          "variant": "own-name",
+          "difficulty": "easy",
+          "brief": "أهل ألمانيا يسمّون بلدهم «دويتشلاند».",
+          "subject": [
+            "دويتشلاند",
+            "ألمانيا",
+            "Deutschland"
+          ],
+          "prompt": "مين يسمّون بلدهم «دويتشلاند»؟",
+          "options": [
+            "ألمانيا",
+            "الدنمارك",
+            "السويد",
+            "آيسلندا"
+          ],
+          "reasons": [
+            "جارتها وتبدأ بالدال",
+            "اسم أوروبي شمالي",
+            "آخرها «لاند» بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Germany",
+              "quote": "\"Deutschland\" redirects here"
+            }
+          ]
+        },
+        {
+          "key": "own-suomi",
+          "variant": "own-name",
+          "difficulty": "medium",
+          "brief": "أهل فنلندا يسمّون بلدهم «سومي».",
+          "subject": [
+            "سومي",
+            "فنلندا",
+            "Suomi"
+          ],
+          "prompt": "مين يسمّون بلدهم «سومي»؟",
+          "options": [
+            "فنلندا",
+            "السويد",
+            "النرويج",
+            "مالطا"
+          ],
+          "reasons": [
+            "تبدأ بالسين بعد",
+            "جارتها",
+            "اسم قصير مثلها"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Finland",
+              "quote": "Finland is known by two unrelated names: Suomi (Finnish for 'Finland'), used in Finnish"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/%D9%81%D9%86%D9%84%D9%86%D8%AF%D8%A7",
+              "quote": "أصل التسمية سومي (بالفنلندية تعني فنلندا)"
+            }
+          ]
+        },
+        {
+          "key": "own-ellada",
+          "variant": "own-name",
+          "difficulty": "hard",
+          "brief": "أهل اليونان يسمّون بلدهم «إلادا».",
+          "subject": [
+            "إلادا",
+            "اليونان",
+            "Ellada"
+          ],
+          "prompt": "مين يسمّون بلدهم «إلادا»؟",
+          "options": [
+            "اليونان",
+            "إيطاليا",
+            "البرتغال",
+            "قبرص"
+          ],
+          "reasons": [
+            "على المتوسط بعد",
+            "اسم أوروبي جنوبي",
+            "جزيرة قريبة منها"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Greece",
+              "quote": "Greek: Ελλάδα, romanised: Helláda, IPA: [eˈlaða]; also Ελλάς (Hellás)"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%8A%D9%88%D9%86%D8%A7%D9%86",
+              "quote": "أطلقوا على البلاد هيلاس أو إلادا"
+            }
+          ]
+        },
+        {
+          "key": "own-osterreich",
+          "variant": "own-name",
+          "difficulty": "medium",
+          "brief": "أهل النمسا يسمّون بلدهم «أوستررايخ».",
+          "subject": [
+            "أوستررايخ",
+            "النمسا",
+            "Österreich"
+          ],
+          "prompt": "مين يسمّون بلدهم «أوستررايخ»؟",
+          "options": [
+            "النمسا",
+            "سويسرا",
+            "بلجيكا",
+            "لوكسمبورغ"
+          ],
+          "reasons": [
+            "ناس فيها يتكلمون ألماني",
+            "جارة ألمانيا بعد",
+            "جارة ألمانيا بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Austria",
+              "quote": "Republic of Austria Republik Österreich (German)"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Austria",
+              "quote": "\"Österreich\" redirects here. For history of the name of the country, see Name of Austria"
+            }
+          ]
+        },
+        {
+          "key": "own-sverige",
+          "variant": "own-name",
+          "difficulty": "hard",
+          "brief": "أهل السويد يسمّون بلدهم «سفيريه».",
+          "subject": [
+            "سفيريه",
+            "السويد",
+            "Sverige"
+          ],
+          "prompt": "مين يسمّون بلدهم «سفيريه»؟",
+          "options": [
+            "السويد",
+            "سويسرا",
+            "النرويج",
+            "الدنمارك"
+          ],
+          "reasons": [
+            "تبدأ بالسين بعد",
+            "جارتها ولغتها قريبة",
+            "جارتها ولغتها قريبة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Name_of_Sweden",
+              "quote": "the name of Sweden (Swedish: Sverige"
+            }
+          ]
+        },
+        {
+          "key": "own-eire",
+          "variant": "own-name",
+          "difficulty": "medium",
+          "brief": "أهل أيرلندا يسمّون بلدهم «إيره».",
+          "subject": [
+            "إيره",
+            "أيرلندا",
+            "Éire"
+          ],
+          "prompt": "مين يسمّون بلدهم «إيره»؟",
+          "options": [
+            "أيرلندا",
+            "آيسلندا",
+            "مالطا",
+            "النرويج"
+          ],
+          "reasons": [
+            "تبدأ بنفس الصوت",
+            "جزيرة بعد",
+            "اسم من شمال أوروبا"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Republic_of_Ireland",
+              "quote": "For other uses, see Ireland (disambiguation). Ireland Éire Flag"
+            }
+          ]
+        },
+        {
+          "key": "own-nederland",
+          "variant": "own-name",
+          "difficulty": "easy",
+          "brief": "أهل هولندا يسمّون بلدهم «نيدرلاند».",
+          "subject": [
+            "نيدرلاند",
+            "هولندا",
+            "Nederland"
+          ],
+          "prompt": "مين يسمّون بلدهم «نيدرلاند»؟",
+          "options": [
+            "هولندا",
+            "بلجيكا",
+            "النرويج",
+            "فنلندا"
+          ],
+          "reasons": [
+            "جارتها وفيها ناس لغتهم مثلها",
+            "تبدأ بالنون",
+            "آخرها «لند» بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Netherlands",
+              "quote": "\"Nederland\" redirects here. For other uses, see Nederland"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "ride",
+      "name": "يتنقلون بإيش؟",
+      "description": "وسيلة نقل مشهورة في بلد: وين هي، أو وش اسمها عندهم. كل سؤال من القائمة بالحرف (content-sources/world/western-europe/rides.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يتذكر صورة من سفره أو من الأفلام.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-city",
+          "name": "في أي مدينة؟",
+          "brief": "وسيلة نقل مشهورة، والجواب مدينتها.",
+          "capacity": 3
+        },
+        {
+          "key": "which-country",
+          "name": "في أي دولة؟",
+          "brief": "وسيلة نقل مشهورة، والجواب دولتها.",
+          "capacity": 2
+        },
+        {
+          "key": "ride-name",
+          "name": "وش يسمّونها؟",
+          "brief": "وسيلة نقل، والجواب اسمها عندهم.",
+          "capacity": 1
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "ride-gondola",
+          "variant": "which-city",
+          "difficulty": "easy",
+          "brief": "القندول قارب البندقية المشهور.",
+          "subject": [
+            "القندول",
+            "Gondola"
+          ],
+          "prompt": "القندول مشهور في أي مدينة؟",
+          "options": [
+            "البندقية",
+            "روما",
+            "أمستردام",
+            "باريس"
+          ],
+          "reasons": [
+            "مدينة إيطالية بعد",
+            "فيها قنوات موية",
+            "فيها قوارب في النهر"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gondola",
+              "quote": "the gondola was a major means of transportation and the most common watercraft within Venice"
+            }
+          ]
+        },
+        {
+          "key": "ride-tram-28",
+          "variant": "which-city",
+          "difficulty": "medium",
+          "brief": "ترام 28 يمر في أحياء لشبونة القديمة.",
+          "subject": [
+            "ترام 28",
+            "Tram 28"
+          ],
+          "prompt": "ترام 28 القديم مشهور في أي مدينة؟",
+          "options": [
+            "لشبونة",
+            "ميلان",
+            "أمستردام",
+            "فيينا"
+          ],
+          "reasons": [
+            "الترام فيها قديم بعد",
+            "الترام فيها كثير",
+            "الترام فيها كثير"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Trams_in_Lisbon",
+              "quote": "28 - Praça Martim Moniz ↔ Graça ↔ Estrela ↔ Campo de Ourique"
+            }
+          ]
+        },
+        {
+          "key": "ride-tube",
+          "variant": "ride-name",
+          "difficulty": "easy",
+          "brief": "مترو لندن اسمه عند أهلها التيوب.",
+          "subject": [
+            "التيوب",
+            "The Tube"
+          ],
+          "prompt": "وش يسمّون المترو في لندن؟",
+          "options": [
+            "التيوب",
+            "السبواي",
+            "الترام",
+            "الكيبل"
+          ],
+          "reasons": [
+            "اسمه في نيويورك",
+            "يمشي على سكة بعد",
+            "اسم مواصلات بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/London_Underground",
+              "quote": "The name \"Tube\" comes from the circular tube-like tunnels"
+            }
+          ]
+        },
+        {
+          "key": "ride-glacier-express",
+          "variant": "which-country",
+          "difficulty": "medium",
+          "brief": "قليشر إكسبرس قطار سياحي بين جبال سويسرا.",
+          "subject": [
+            "Glacier Express",
+            "قليشر إكسبرس"
+          ],
+          "prompt": "قطار Glacier Express في أي دولة؟",
+          "options": [
+            "سويسرا",
+            "النمسا",
+            "النرويج",
+            "إيطاليا"
+          ],
+          "reasons": [
+            "في جبال الألب بعد",
+            "مشهورة بالثلج",
+            "في جبال الألب بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Glacier_Express",
+              "quote": "The Glacier Express is a named train in Switzerland, running as a Panorama Express"
+            }
+          ]
+        },
+        {
+          "key": "ride-tgv",
+          "variant": "which-country",
+          "difficulty": "medium",
+          "brief": "قطار TGV السريع في فرنسا.",
+          "subject": [
+            "TGV",
+            "تي جي في"
+          ],
+          "prompt": "قطار TGV السريع حق أي دولة؟",
+          "options": [
+            "فرنسا",
+            "ألمانيا",
+            "إسبانيا",
+            "إيطاليا"
+          ],
+          "reasons": [
+            "قطارها السريع اسمه ICE",
+            "قطارها السريع اسمه AVE",
+            "عندها قطارات سريعة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/TGV",
+              "quote": "the generic name of the trainsets used for the intercity high-speed rail service run by France's national"
+            }
+          ]
+        },
+        {
+          "key": "ride-bateau-mouche",
+          "variant": "which-city",
+          "difficulty": "medium",
+          "brief": "باتو موش قوارب سياحية في نهر السين في باريس.",
+          "subject": [
+            "باتو موش",
+            "Bateaux Mouches"
+          ],
+          "prompt": "قارب «باتو موش» السياحي في أي مدينة؟",
+          "options": [
+            "باريس",
+            "البندقية",
+            "لندن",
+            "بروكسل"
+          ],
+          "reasons": [
+            "مشهورة بالقوارب",
+            "فيها جولات نهرية",
+            "لغتهم فرنسية بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Bateaux_Mouches",
+              "quote": "Open excursion boats operating on the river Seine in Paris, France"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "what-year",
+      "name": "متى صارت؟",
+      "description": "سنة افتتاح معلم أو حدث مشهور في البلد يتذكره الناس، بدون حروب ولا سياسة. كل سؤال من القائمة بالحرف (content-sources/world/western-europe/years.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يقدّر السنة من ذكرياته، والأقرب يفوز.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opened",
+          "name": "متى افتتحوه؟",
+          "brief": "سنة افتتاح مكان مشهور.",
+          "capacity": 3
+        },
+        {
+          "key": "happened",
+          "name": "متى صار؟",
+          "brief": "سنة حدث مشهور.",
+          "capacity": 7
+        }
+      ],
+      "capacity": 10,
+      "bank": [
+        {
+          "key": "year-berlin-wall",
+          "variant": "happened",
+          "difficulty": "medium",
+          "brief": "جدار برلين طاح يوم 9 نوفمبر 1989.",
+          "subject": [
+            "جدار برلين",
+            "Berlin Wall"
+          ],
+          "prompt": "أي سنة طاح جدار برلين؟",
+          "correctValue": 1989,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Berlin_Wall",
+              "quote": "announced on 9 November 1989 that all GDR citizens could visit the FRG and West Berlin"
+            }
+          ]
+        },
+        {
+          "key": "year-channel-tunnel",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "نفق المانش بين بريطانيا وفرنسا افتتح سنة 1994.",
+          "subject": [
+            "نفق المانش",
+            "Channel Tunnel"
+          ],
+          "prompt": "أي سنة افتتحوا نفق المانش؟",
+          "correctValue": 1994,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+              "quote": "by the French president François Mitterrand and Queen Elizabeth II, at a ceremony in Calais on 6 May 1994"
+            }
+          ]
+        },
+        {
+          "key": "year-disneyland-paris",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "ديزني لاند باريس افتتحت سنة 1992.",
+          "subject": [
+            "ديزني لاند باريس",
+            "Disneyland Paris"
+          ],
+          "prompt": "أي سنة افتتحوا ديزني لاند باريس؟",
+          "correctValue": 1992,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Disneyland_Paris",
+              "quote": "Opened on 12 April 1992, the resort is operated by Disney"
+            }
+          ]
+        },
+        {
+          "key": "year-france-first-world-cup",
+          "variant": "happened",
+          "difficulty": "easy",
+          "brief": "فرنسا فازت بأول كأس عالم سنة 1998.",
+          "subject": [
+            "فرنسا",
+            "كأس العالم 1998"
+          ],
+          "prompt": "أي سنة فازت فرنسا بأول كأس عالم؟",
+          "correctValue": 1998,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup",
+              "quote": "won by host country France, who beat defending champions Brazil 3–0 in the final to win their first title"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup",
+              "quote": "The final was held on 12 July 1998 at the Stade de France"
+            }
+          ]
+        },
+        {
+          "key": "year-spain-world-cup",
+          "variant": "happened",
+          "difficulty": "easy",
+          "brief": "إسبانيا فازت بأول كأس عالم سنة 2010.",
+          "subject": [
+            "إسبانيا",
+            "كأس العالم 2010"
+          ],
+          "prompt": "أي سنة فازت إسبانيا بأول كأس عالم؟",
+          "correctValue": 2010,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+              "quote": "beat third-time losing finalists the Netherlands 1–0 after extra time to win their first world title"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+              "quote": "The 2010 FIFA World Cup was the 19th FIFA World Cup"
+            }
+          ]
+        },
+        {
+          "key": "year-greece-euro",
+          "variant": "happened",
+          "difficulty": "hard",
+          "brief": "اليونان فازت بكأس أوروبا سنة 2004.",
+          "subject": [
+            "اليونان",
+            "يورو 2004"
+          ],
+          "prompt": "أي سنة فازت اليونان بكأس أوروبا؟",
+          "correctValue": 2004,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2004",
+              "quote": "Greece won the match 1–0 and were crowned European champions"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/UEFA_Euro_2004",
+              "quote": "hosted for the first time in Portugal, from 12 June to 4 July 2004"
+            }
+          ]
+        },
+        {
+          "key": "year-euro-notes",
+          "variant": "happened",
+          "difficulty": "medium",
+          "brief": "أوراق اليورو صارت في يد الناس سنة 2002.",
+          "subject": [
+            "اليورو",
+            "Euro banknotes"
+          ],
+          "prompt": "أي سنة نزلت أوراق اليورو للناس؟",
+          "correctValue": 2002,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Euro_banknotes",
+              "quote": "have been in circulation since the first series (also called ES1) was issued in 2002"
+            }
+          ]
+        },
+        {
+          "key": "year-eiffel",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "برج إيفل افتتح سنة 1889.",
+          "subject": [
+            "برج إيفل",
+            "Eiffel Tower"
+          ],
+          "prompt": "أي سنة افتتحوا برج إيفل؟",
+          "correctValue": 1889,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+              "quote": "Opening 15 May 1889; 137 years ago"
+            }
+          ]
+        },
+        {
+          "key": "year-mona-lisa-theft",
+          "variant": "happened",
+          "difficulty": "hard",
+          "brief": "الموناليزا انسرقت من اللوفر سنة 1911.",
+          "subject": [
+            "الموناليزا",
+            "Mona Lisa"
+          ],
+          "prompt": "أي سنة انسرقت لوحة الموناليزا؟",
+          "correctValue": 1911,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+              "quote": "On 21 August 1911, the painting was stolen from the Louvre"
+            }
+          ]
+        },
+        {
+          "key": "year-first-olympics",
+          "variant": "happened",
+          "difficulty": "hard",
+          "brief": "أول أولمبياد حديث كان في أثينا سنة 1896.",
+          "subject": [
+            "أولمبياد أثينا",
+            "1896 Summer Olympics"
+          ],
+          "prompt": "أي سنة كان أول أولمبياد حديث؟",
+          "correctValue": 1896,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+              "quote": "were the first international Olympic Games held in modern history"
+            }
           ]
         }
       ]

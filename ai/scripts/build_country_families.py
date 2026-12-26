@@ -187,6 +187,48 @@ FAMILIES = (
         {**PHOTO, "closestSliderMode": "colour-hue"},
     ),
     Family(
+        "word-meaning", "عندهم وش معناها؟", "read-your-opponent", "multiple_choice", "{scope}/meanings.json",
+        "كلمة نعرفها، ومعناها عندهم غير. الخيارات الغلط منها معناها عندنا، ولكل واحد سبب يغري.",
+        "يكتشف إن الكلمة اللي يعرفها معناها عندهم شي ثاني.",
+        "text",
+        {
+            "arab-word": Template("كلمة عربية", "كلمة عربية معناها في الدولة غير معناها عندنا."),
+            "foreign-word": Template("كلمة من لغتهم", "كلمة من لغتهم تشبه كلمة عندنا، ومعناها ثاني."),
+        },
+        TEXT,
+    ),
+    Family(
+        "own-name", "اسم الدولة عند أهلها", "read-your-opponent", "multiple_choice", "{scope}/own-names.json",
+        "الاسم اللي أهل الدولة يسمّون فيه بلدهم، واللاعب يختار الدولة.",
+        "يربط اسم غريب عليه بدولة يعرفها، ويتفاجأ.",
+        "text",
+        {"own-name": Template("مين يسمّون بلدهم؟", "اسم الدولة بلغة أهلها، والجواب الدولة.")},
+        TEXT,
+    ),
+    Family(
+        "ride", "يتنقلون بإيش؟", "read-your-opponent", "multiple_choice", "{scope}/rides.json",
+        "وسيلة نقل مشهورة في بلد: وين هي، أو وش اسمها عندهم.",
+        "يتذكر صورة من سفره أو من الأفلام.",
+        "text",
+        {
+            "which-city": Template("في أي مدينة؟", "وسيلة نقل مشهورة، والجواب مدينتها."),
+            "which-country": Template("في أي دولة؟", "وسيلة نقل مشهورة، والجواب دولتها."),
+            "ride-name": Template("وش يسمّونها؟", "وسيلة نقل، والجواب اسمها عندهم."),
+        },
+        TEXT,
+    ),
+    Family(
+        "what-year", "متى صارت؟", "closest", "closest", "{scope}/years.json",
+        "سنة افتتاح معلم أو حدث مشهور في البلد يتذكره الناس، بدون حروب ولا سياسة.",
+        "يقدّر السنة من ذكرياته، والأقرب يفوز.",
+        "numeric-estimation",
+        {
+            "opened": Template("متى افتتحوه؟", "سنة افتتاح مكان مشهور."),
+            "happened": Template("متى صار؟", "سنة حدث مشهور."),
+        },
+        {**TEXT, "closestSliderMode": "numeric-range"},
+    ),
+    Family(
         "country-currency", "عملة الدولة", "bomb", "match", "currencies.json, currency-cards.json",
         "بطاقة يرسمها المحرك وفيها اسم بس: اسم دولة والجواب عملتها، أو اسم عملة والجواب أي دولة تستخدمها. الدولة "
         "المكتوبة بعد «غير» ما تنحسب.",
@@ -459,6 +501,9 @@ def build(root: Path) -> dict[Path, str]:
             if family.key == "country-currency":
                 bank = [*(country_entry(row) for row in countries if row["scope"] == scope),
                         *(currency_entry(card) for card in cards if card["scope"] == scope)]
+            elif not (root / LISTS / family.source.format(scope=scope)).exists():
+                # Not every Scope has questions for every idea.
+                continue
             else:
                 bank = [question_entry(row, named) for row in read(family.source.format(scope=scope))]
             known.update(entry["key"] for entry in bank)

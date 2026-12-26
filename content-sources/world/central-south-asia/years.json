@@ -1,0 +1,163 @@
+[
+  {
+    "key": "year-bosphorus-bridge",
+    "variant": "opened",
+    "difficulty": "hard",
+    "brief": "جسر البوسفور الأول في إسطنبول افتتح سنة 1973.",
+    "subject": [
+      "جسر البوسفور",
+      "Bosphorus Bridge"
+    ],
+    "prompt": "أي سنة افتتحوا جسر البوسفور الأول؟",
+    "correctValue": 1973,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1960,
+      "max": 2026,
+      "step": 1,
+      "displayFormat": "calendar-year"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bosphorus_Bridge",
+        "quote": "The bridge was completed on 30 October 1973, one day after the 50th anniversary"
+      }
+    ]
+  },
+  {
+    "key": "year-istanbul-final",
+    "variant": "happened",
+    "difficulty": "medium",
+    "brief": "نهائي إسطنبول بين ليفربول وميلان كان سنة 2005.",
+    "subject": [
+      "نهائي إسطنبول",
+      "ليفربول وميلان"
+    ],
+    "prompt": "أي سنة كان نهائي ليفربول وميلان بإسطنبول؟",
+    "correctValue": 2005,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1960,
+      "max": 2026,
+      "step": 1,
+      "displayFormat": "calendar-year"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/2005_UEFA_Champions_League_final",
+        "quote": "contested between Milan of Italy and Liverpool of England at the Atatürk Olympic Stadium in Istanbul on 25 May 2005"
+      }
+    ]
+  },
+  {
+    "key": "year-marmaray",
+    "variant": "opened",
+    "difficulty": "hard",
+    "brief": "قطار مرمراي تحت البوسفور افتتح سنة 2013.",
+    "subject": [
+      "مرمراي",
+      "Marmaray"
+    ],
+    "prompt": "أي سنة افتتحوا قطار مرمراي تحت البوسفور؟",
+    "correctValue": 2013,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1960,
+      "max": 2026,
+      "step": 1,
+      "displayFormat": "calendar-year"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Marmaray",
+        "quote": "On 29 October 2013, the first stage of the Marmaray project, the underground tunnel between Europe and Asia, was inaugurated"
+      }
+    ]
+  },
+  {
+    "key": "year-everest",
+    "variant": "happened",
+    "difficulty": "hard",
+    "brief": "أول وصول لقمة إفرست كان سنة 1953.",
+    "subject": [
+      "قمة إفرست",
+      "Mount Everest"
+    ],
+    "prompt": "أي سنة وصل أول إنسان قمة إفرست؟",
+    "correctValue": 1953,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1800,
+      "max": 2026,
+      "step": 1,
+      "displayFormat": "calendar-year"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+        "quote": "They reached the summit at 11:30 am local time on 29 May 1953"
+      }
+    ]
+  },
+  {
+    "key": "year-statue-of-unity",
+    "variant": "opened",
+    "difficulty": "hard",
+    "brief": "تمثال الوحدة في الهند، أطول تمثال في العالم، افتتح سنة 2018.",
+    "subject": [
+      "تمثال الوحدة",
+      "Statue of Unity"
+    ],
+    "prompt": "أي سنة افتتحوا أطول تمثال في العالم؟",
+    "correctValue": 2018,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1960,
+      "max": 2026,
+      "step": 1,
+      "displayFormat": "calendar-year"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Statue_of_Unity",
+        "quote": "The Statue of Unity is the world's tallest statue"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Statue_of_Unity",
+        "quote": "then Prime Minister of India, on 31 October 2018"
+      }
+    ]
+  },
+  {
+    "key": "year-galatasaray-uefa",
+    "variant": "happened",
+    "difficulty": "medium",
+    "brief": "غلطة سراي فاز بكأس الاتحاد الأوروبي سنة 2000.",
+    "subject": [
+      "غلطة سراي",
+      "Galatasaray"
+    ],
+    "prompt": "أي سنة فاز غلطة سراي بكأس الاتحاد الأوروبي؟",
+    "correctValue": 2000,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1960,
+      "max": 2026,
+      "step": 1,
+      "displayFormat": "calendar-year"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/2000_UEFA_Cup_final",
+        "quote": "Galatasaray won 4–1 on penalties Date 17 May 2000"
+      }
+    ]
+  }
+]
