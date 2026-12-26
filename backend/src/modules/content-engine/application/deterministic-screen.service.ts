@@ -3444,7 +3444,7 @@ export class DeterministicScreenService {
       }
     }
 
-    findings.push(...this.batchDuplicate(prompt, options));
+    findings.push(...this.batchDuplicate(prompt, options, authoring));
     findings.push(...this.screenHistoricalOnly(draft, authoring, options));
     findings.push(
       ...this.exemplarImitation(
@@ -3881,11 +3881,19 @@ export class DeterministicScreenService {
   private batchDuplicate(
     prompt: string,
     options?: ScreenOptions,
+    authoring?: Record<string, unknown> | null,
   ): ScreenFinding[] {
     const session = this.getActiveSession(options);
     const normalized = normalizeAnswer(prompt);
     if (!normalized) return [];
-    const identity = `closest:${normalized}`;
+    // A drawn family asks one short question of many drawings («كم كرة؟»):
+    // there the drawing is the question, and its wording says nothing.
+    const drawn = authoring?.composedVisual as
+      { familyKey?: unknown; variant?: unknown } | undefined;
+    const identity =
+      drawn && typeof drawn.variant === 'string'
+        ? `closest-drawn:${String(drawn.familyKey)}:${drawn.variant}`
+        : `closest:${normalized}`;
     if (session.seenInBatch.has(identity)) {
       return [
         blocking(

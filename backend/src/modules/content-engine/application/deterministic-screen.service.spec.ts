@@ -1198,6 +1198,24 @@ describe('DeterministicScreenService — closest', () => {
       expect(second.passed).toBe(false);
     });
 
+    it('tells drawn questions apart by the drawing, not the wording', () => {
+      const codes = (variant: string) =>
+        service
+          .screen(
+            closest({
+              answerPayload: { correctValue: 100 },
+              rest: {
+                media: { type: 'image', assets: [{ url: '/drawn.png' }] },
+              },
+            }),
+            { composedVisual: { familyKey: 'battery-level', variant } },
+          )
+          .findings.map((finding) => finding.code);
+      expect(codes('phone:20')).not.toContain('DUPLICATE_PROMPT_IN_BATCH');
+      expect(codes('phone:70')).not.toContain('DUPLICATE_PROMPT_IN_BATCH');
+      expect(codes('phone:20')).toContain('DUPLICATE_PROMPT_IN_BATCH');
+    });
+
     it('forgets everything when a new batch begins', () => {
       warnings(closest());
       service.beginBatch();
