@@ -335,9 +335,26 @@ export const COLOUR_LIGHTNESS = 50;
 
 /** Hues an answer may take: every fifth degree round the wheel. */
 export const COLOUR_HUE_STEP = 5;
-export const COLOUR_HUES: readonly number[] = Array.from(
-  { length: 360 / COLOUR_HUE_STEP },
-  (_, index) => index * COLOUR_HUE_STEP,
+/**
+ * Only hues a person has a name for: red, orange, yellow, green, sky, blue,
+ * purple, pink (owner, 2026-12-26). The ones between them were guesses.
+ */
+export const COLOUR_HUES: readonly number[] = (
+  [
+    [0, 5],
+    [25, 35],
+    [50, 55],
+    [110, 130],
+    [190, 200],
+    [215, 230],
+    [270, 285],
+    [320, 335],
+  ] as const
+).flatMap(([from, to]) =>
+  Array.from(
+    { length: (to - from) / COLOUR_HUE_STEP + 1 },
+    (_, index) => from + index * COLOUR_HUE_STEP,
+  ),
 );
 
 /** How far apart, the short way round, two colours in one picture must be. */
@@ -483,12 +500,20 @@ export function colourScene(seed: string): ColourScene {
   while (third === first || third === second) {
     third = (third + 1) % COLOUR_OBJECTS.length;
   }
-  const secondOffset = 90 + (bytes[6] % 11) * COLOUR_HUE_STEP; // 90..140
-  const thirdOffset = 230 + (bytes[7] % 9) * COLOUR_HUE_STEP; // 230..270
+  const apart = (one: number, two: number) => {
+    const gap = Math.abs(one - two);
+    return Math.min(gap, 360 - gap) >= COLOUR_MIN_SEPARATION;
+  };
+  const pairs = COLOUR_HUES.flatMap((left) =>
+    COLOUR_HUES.filter(
+      (right) => apart(hue, left) && apart(hue, right) && apart(left, right),
+    ).map((right) => [left, right]),
+  );
+  const [secondHue, thirdHue] = pairs[bytes.readUInt16BE(6) % pairs.length];
   const picks = [
     { index: first, hue },
-    { index: second, hue: (hue + secondOffset) % 360 },
-    { index: third, hue: (hue + thirdOffset) % 360 },
+    { index: second, hue: secondHue },
+    { index: third, hue: thirdHue },
   ];
   // Position must not tell which is asked: rotate the row by the seed.
   const rotation = bytes[8] % 3;

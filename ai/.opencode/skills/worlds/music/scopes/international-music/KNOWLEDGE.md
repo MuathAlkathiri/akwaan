@@ -85,7 +85,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "artist-nickname",
       "name": "لقب الفنان",
-      "description": "لقب مشهور لـفنان أجنبي من السكوب، واللاعب يختار صاحبه من 4 فنانين («ملك البوب» → مايكل جاكسون، «ملكة البوب» → مادونا، «ملك الروك آند رول» → إلفيس بريسلي). اللقب لازم يكون لفنان واحد بس؛ لقب يتشاركه أكثر من فنان ما ينسأل إلا إذا الخيارات فيها واحد بس من أصحابه.",
+      "description": "لقب مشهور لـفنان أجنبي من السكوب، واللاعب يختار صاحبه من 4 فنانين («ملك البوب» → مايكل جاكسون، «ملكة البوب» → مادونا، «ملك الروك آند رول» → إلفيس بريسلي). اللقب لازم يكون لفنان واحد بس؛ لقب يتشاركه أكثر من فنان ما ينسأل إلا إذا الخيارات فيها واحد بس من أصحابه. بس الألقاب اللي تخلي الواحد يفكر شوي. ممنوع اللقب اللي يعرفه كل الناس مثل «كوكب الشرق»، وممنوع نسأل نفس اللقب بالعكس.",
       "playerSolve": "اربط اللقب بصاحبه، أو استبعد اللي ما ينطبق عليهم.",
       "modality": "text",
       "evidenceType": "none",
@@ -109,15 +109,16 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "artist-to-nickname",
           "name": "من الفنان للقب",
-          "brief": "اسم الفنان في السؤال والخيارات أربعة ألقاب، ثلاثة منها لفنانين آخرين من السكوب"
+          "brief": "اسم الفنان في السؤال والخيارات أربعة ألقاب، ثلاثة منها لفنانين آخرين من السكوب",
+          "status": "paused"
         }
       ],
-      "capacity": 8,
+      "capacity": 6,
       "bank": [
         {
           "key": "intl-nick-queen-of-pop",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «ملكة البوب»؟",
+          "prompt": "مين لقبها «ملكة البوب»؟",
           "brief": "تُعرف المغنية الأمريكية مادونا عالميًا بلقب «ملكة البوب» (Queen of Pop) منذ ثمانينيات القرن العشرين.",
           "subject": [
             "مادونا",
@@ -125,10 +126,10 @@ time-sensitive fact. Arabic transliterations must match common usage
             "ملكة البوب"
           ],
           "options": [
-            "مادونا",
-            "بيونسيه",
-            "ليدي غاغا",
-            "تايلور سويفت"
+            "Madonna",
+            "Beyoncé",
+            "Lady Gaga",
+            "Taylor Swift"
           ],
           "readings": [
             {
@@ -142,7 +143,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-nick-queen-bey",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «Queen Bey»؟",
+          "prompt": "مين لقبها «Queen Bey»؟",
           "brief": "تُلقّب المغنية الأمريكية بيونسيه بلقب «Queen Bey» في الإعلام وبين جمهورها حول العالم.",
           "subject": [
             "بيونسيه",
@@ -150,10 +151,10 @@ time-sensitive fact. Arabic transliterations must match common usage
             "Queen Bey"
           ],
           "options": [
-            "بيونسيه",
-            "ريهانا",
-            "أديل",
-            "شاكيرا"
+            "Beyoncé",
+            "Rihanna",
+            "Adele",
+            "Shakira"
           ],
           "readings": [
             {
@@ -167,7 +168,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-nick-princess-of-pop",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «أميرة البوب»؟",
+          "prompt": "مين لقبها «أميرة البوب»؟",
           "brief": "تُعرف المغنية الأمريكية بريتني سبيرز في الثقافة الشعبية والإعلام بلقب «أميرة البوب» (Princess of Pop).",
           "subject": [
             "بريتني سبيرز",
@@ -175,10 +176,10 @@ time-sensitive fact. Arabic transliterations must match common usage
             "أميرة البوب"
           ],
           "options": [
-            "بريتني سبيرز",
-            "تايلور سويفت",
-            "دوا ليبا",
-            "بيلي إيليش"
+            "Britney Spears",
+            "Taylor Swift",
+            "Dua Lipa",
+            "Billie Eilish"
           ],
           "readings": [
             {
@@ -192,7 +193,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-nick-mother-monster",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «Mother Monster»؟",
+          "prompt": "مين لقبها «Mother Monster»؟",
           "brief": "تُلقّب المغنية الأمريكية ليدي غاغا بلقب «Mother Monster» من قِبل جمهورها المعروف باسم «Little Monsters».",
           "subject": [
             "ليدي غاغا",
@@ -200,10 +201,10 @@ time-sensitive fact. Arabic transliterations must match common usage
             "Mother Monster"
           ],
           "options": [
-            "ليدي غاغا",
-            "لانا ديل راي",
-            "سيا",
-            "مادونا"
+            "Lady Gaga",
+            "Lana Del Rey",
+            "Sia",
+            "Madonna"
           ],
           "readings": [
             {
@@ -217,7 +218,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-nick-queen-of-latin-pop",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «ملكة اللاتين بوب»؟",
+          "prompt": "مين لقبها «ملكة اللاتين بوب»؟",
           "brief": "تُلقّب المغنية الكولومبية شاكيرا عالميًا بلقب «ملكة اللاتين بوب» (Queen of Latin Music) لدورها الكبير في نشر الموسيقى اللاتينية عالميًا.",
           "subject": [
             "شاكيرا",
@@ -225,10 +226,10 @@ time-sensitive fact. Arabic transliterations must match common usage
             "ملكة اللاتين بوب"
           ],
           "options": [
-            "شاكيرا",
-            "ريهانا",
-            "مادونا",
-            "دوا ليبا"
+            "Shakira",
+            "Rihanna",
+            "Madonna",
+            "Dua Lipa"
           ],
           "readings": [
             {
@@ -242,7 +243,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-nick-slim-shady",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «Slim Shady»؟",
+          "prompt": "مين لقبه «Slim Shady»؟",
           "brief": "«Slim Shady» هو اللقب والشخصية الفنية الأشهر لمغني الراب الأمريكي إيمينيم منذ ألبومه «The Slim Shady LP».",
           "subject": [
             "إيمينيم",
@@ -250,66 +251,16 @@ time-sensitive fact. Arabic transliterations must match common usage
             "Slim Shady"
           ],
           "options": [
-            "إيمينيم",
-            "دريك",
-            "ذا ويكند",
-            "برونو مارس"
+            "Eminem",
+            "Drake",
+            "The Weeknd",
+            "Bruno Mars"
           ],
           "readings": [
             {
               "source": "en.wikipedia.org",
               "url": "https://en.wikipedia.org/wiki/Eminem",
               "quote": "Slim Shady is Eminem's famous alter ego, introduced on his Slim Shady EP (1997) and featured on The Slim Shady LP (1999)."
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "key": "intl-nick-michael-jackson-king-of-pop",
-          "variant": "artist-to-nickname",
-          "prompt": "أي لقب يُعرف به مايكل جاكسون؟",
-          "brief": "يُعرف الفنان الأمريكي الراحل مايكل جاكسون عالميًا بلقب «ملك البوب» (King of Pop) لتأثيره التاريخي في الموسيقى والاستعراض.",
-          "subject": [
-            "مايكل جاكسون",
-            "Michael Jackson",
-            "ملك البوب"
-          ],
-          "options": [
-            "ملك البوب",
-            "Slim Shady",
-            "Starboy",
-            "Mother Monster"
-          ],
-          "readings": [
-            {
-              "source": "en.wikipedia.org",
-              "url": "https://en.wikipedia.org/wiki/Michael_Jackson",
-              "quote": "Michael Jackson, dubbed the King of Pop, is regarded as one of the most significant cultural figures of the 20th century."
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "key": "intl-nick-the-weeknd-starboy",
-          "variant": "artist-to-nickname",
-          "prompt": "أي لقب يُعرف به ذا ويكند؟",
-          "brief": "يشتهر المغني الكندي ذا ويكند بلقب وشخصية «Starboy» التي ارتبطت بألبومه وأغنيته الشهيرة عام 2016.",
-          "subject": [
-            "ذا ويكند",
-            "The Weeknd",
-            "Starboy"
-          ],
-          "options": [
-            "Starboy",
-            "Slim Shady",
-            "Queen Bey",
-            "Mother Monster"
-          ],
-          "readings": [
-            {
-              "source": "en.wikipedia.org",
-              "url": "https://en.wikipedia.org/wiki/Starboy_(album)",
-              "quote": "Starboy is the third studio album and signature persona era by Canadian singer-songwriter the Weeknd, released in November 2016."
             }
           ],
           "difficulty": "easy"
@@ -1453,7 +1404,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "title-completion",
       "name": "كمّل اسم الأغنية",
-      "description": "بداية عنوان أغنية مشهورة، واللاعب يختار الكلمة أو الكلمتين اللي تكمّله من 4 خيارات. عنوان الأغنية فقط وليس كلماتها، والجزء الظاهر أقصاه 4 كلمات (لا مقاطع من كلمات الأغاني). الخيارات الغلط كلمات معقولة تنفع لعنوان أغنية.",
+      "description": "بداية عنوان أغنية مشهورة، واللاعب يختار الكلمة أو الكلمتين اللي تكمّله من 4 خيارات. عنوان الأغنية فقط وليس كلماتها، والجزء الظاهر أقصاه 4 كلمات (لا مقاطع من كلمات الأغاني). الخيارات الغلط كلمات معقولة تنفع لعنوان أغنية. الكلمة الناقصة لازم تلخبط: فيه كلمتين على الأقل تركب في العنوان. ممنوع عنوان يعرفه الكل من أول كلمة.",
       "playerSolve": "اسمع العنوان في راسك وكمّله، أو استبعد اللي ما يركب على وزنه.",
       "modality": "text",
       "evidenceType": "none",
@@ -1472,20 +1423,22 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "complete-last-word",
           "name": "الكلمة الأخيرة",
-          "brief": "العنوان ناقص كلمته الأخيرة"
+          "brief": "العنوان ناقص كلمته الأخيرة",
+          "capacity": 17
         },
         {
           "key": "complete-first-word",
           "name": "الكلمة الأولى",
-          "brief": "العنوان ناقص كلمته الأولى"
+          "brief": "العنوان ناقص كلمته الأولى",
+          "capacity": 10
         }
       ],
-      "capacity": 30,
+      "capacity": 27,
       "bank": [
         {
           "key": "intl-tc-the-weeknd-blinding-lights",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية ذا ويكند (The Weeknd): «Blinding ...»",
+          "prompt": "كمّل عنوان أغنية The Weeknd: «Blinding ...»",
           "brief": "«Blinding Lights» هي أشهر أغاني ذا ويكند من ألبوم After Hours (2020) وحققت أرقاماً قياسية تاريخية في الاستماع العالمي.",
           "subject": [
             "Blinding Lights",
@@ -1509,7 +1462,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-benson-boone-beautiful-things",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية بنسون بون (Benson Boone): «Beautiful ...»",
+          "prompt": "كمّل عنوان أغنية Benson Boone: «Beautiful ...»",
           "brief": "«Beautiful Things» أغنية بنسون بون التي صدرت عام 2024 وتصدرت قائمة Billboard Global 200 وحققت انتشاراً واسعاً على تيك توك ومنصات الاستماع.",
           "subject": [
             "Beautiful Things",
@@ -1531,33 +1484,9 @@ time-sensitive fact. Arabic transliterations must match common usage
           "difficulty": "easy"
         },
         {
-          "key": "intl-tc-ed-sheeran-shape-of-you",
-          "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية إد شيران (Ed Sheeran): «Shape of ...»",
-          "brief": "«Shape of You» من أشهر أغاني إد شيران الصادرة عام 2017 ضمن ألبوم Divide، وحصدت جائزة غرامي لأفضل أداء بوب منفرد.",
-          "subject": [
-            "Shape of You",
-            "Ed Sheeran"
-          ],
-          "options": [
-            "You",
-            "Us",
-            "Home",
-            "Time"
-          ],
-          "readings": [
-            {
-              "source": "en.wikipedia.org",
-              "url": "https://en.wikipedia.org/wiki/Shape_of_You",
-              "quote": "\"Shape of You\" is a song by English singer-songwriter Ed Sheeran, released on 6 January 2017 from his third studio album, Divide."
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
           "key": "intl-tc-adele-rolling-in-the-deep",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية أديل (Adele): «Rolling in the ...»",
+          "prompt": "كمّل عنوان أغنية Adele: «Rolling in the ...»",
           "brief": "«Rolling in the Deep» هي الأغنية الافتتاحية لألبوم أديل الشهير 21، وفازت بجائزتي غرامي لتسجيل العام وأغنية العام.",
           "subject": [
             "Rolling in the Deep",
@@ -1581,7 +1510,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-eminem-lose-yourself",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية إيمينيم (Eminem): «Lose ...»",
+          "prompt": "كمّل عنوان أغنية Eminem: «Lose ...»",
           "brief": "«Lose Yourself» هي أشهر أغاني الراب لإيمينيم من فيلم 8 Mile (2002)، وهي أول أغنية راب تفوز بجائزة الأوسكار لأفضل أغنية أصلية.",
           "subject": [
             "Lose Yourself",
@@ -1605,7 +1534,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-billie-eilish-birds-of-a-feather",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية بيلي إيليش (Billie Eilish): «Birds of a ...»",
+          "prompt": "كمّل عنوان أغنية Billie Eilish: «Birds of a ...»",
           "brief": "«Birds of a Feather» من أبرز أغاني بيلي إيليش عام 2024 من ألبوم Hit Me Hard and Soft، وتصدرت قوائم الاستماع العالمية.",
           "subject": [
             "Birds of a Feather",
@@ -1629,7 +1558,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-harry-styles-watermelon-sugar",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية هاري ستايلز (Harry Styles): «Watermelon ...»",
+          "prompt": "كمّل عنوان أغنية Harry Styles: «Watermelon ...»",
           "brief": "«Watermelon Sugar» أغنية هاري ستايلز من ألبوم Fine Line، وحصلت على جائزة غرامي لأفضل أداء بوب منفرد عام 2021.",
           "subject": [
             "Watermelon Sugar",
@@ -1653,7 +1582,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-the-neighbourhood-sweater-weather",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية فرقة The Neighbourhood: «Sweater ...»",
+          "prompt": "كمّل عنوان أغنية The Neighbourhood: «Sweater ...»",
           "brief": "«Sweater Weather» هي أشهر أغاني فرقة The Neighbourhood، صدرت عام 2012 وشهدت عودة انتشار ضخمة على تيك توك وسبوتيفاي.",
           "subject": [
             "Sweater Weather",
@@ -1677,7 +1606,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-lana-del-rey-summertime-sadness",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية لانا ديل راي (Lana Del Rey): «Summertime ...»",
+          "prompt": "كمّل عنوان أغنية Lana Del Rey: «Summertime ...»",
           "brief": "«Summertime Sadness» من أشهر أغاني لانا ديل راي من ألبوم Born to Die (2012) وحققت انتشاراً عالمياً واسعاً.",
           "subject": [
             "Summertime Sadness",
@@ -1701,7 +1630,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-glass-animals-heat-waves",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية فرقة Glass Animals: «Heat ...»",
+          "prompt": "كمّل عنوان أغنية Glass Animals: «Heat ...»",
           "brief": "«Heat Waves» أغنية فرقة Glass Animals التي تحولت لظاهرة عالمية على تيك توك وتصدرت قائمة Billboard Hot 100 عام 2022.",
           "subject": [
             "Heat Waves",
@@ -1725,7 +1654,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-mark-ronson-bruno-mars-uptown-funk",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية مارك رونسون وبرونو مارس (Mark Ronson & Bruno Mars): «Uptown ...»",
+          "prompt": "كمّل عنوان أغنية Mark Ronson & Bruno Mars: «Uptown ...»",
           "brief": "«Uptown Funk» تعاون شهير بين مارك رونسون وبرونو مارس عام 2014، وفازت بجائزة غرامي لتسجيل العام.",
           "subject": [
             "Uptown Funk",
@@ -1749,7 +1678,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-bruno-mars-locked-out-of-heaven",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية برونو مارس (Bruno Mars): «Locked Out of ...»",
+          "prompt": "كمّل عنوان أغنية Bruno Mars: «Locked Out of ...»",
           "brief": "«Locked Out of Heaven» هي الأغنية الرئيسية لألبوم برونو مارس Unorthodox Jukebox (2012) وتصدرت قائمة Billboard Hot 100 لستة أسابيع.",
           "subject": [
             "Locked Out of Heaven",
@@ -1773,7 +1702,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-taylor-swift-cruel-summer",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية تايلور سويفت (Taylor Swift): «Cruel ...»",
+          "prompt": "كمّل عنوان أغنية Taylor Swift: «Cruel ...»",
           "brief": "«Cruel Summer» من ألبوم Lover (2019) لتايلور سويفت، وتصدرت قائمة Billboard Hot 100 عام 2023 بعد انتشارها الكبير في جولة The Eras Tour.",
           "subject": [
             "Cruel Summer",
@@ -1797,7 +1726,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-lady-gaga-bad-romance",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية ليدي غاغا (Lady Gaga): «Bad ...»",
+          "prompt": "كمّل عنوان أغنية Lady Gaga: «Bad ...»",
           "brief": "«Bad Romance» من أشهر أغاني ليدي غاغا وأكثرها تأثيراً، صدرت ضمن The Fame Monster (2009) وفازت بجائزتي غرامي.",
           "subject": [
             "Bad Romance",
@@ -1821,7 +1750,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-drake-gods-plan",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية دريك (Drake): «God's ...»",
+          "prompt": "كمّل عنوان أغنية Drake: «God's ...»",
           "brief": "«God's Plan» أغنية دريك الصادرة عام 2018 ضمن ألبوم Scorpion، وتصدرت قائمة Billboard Hot 100 لـ11 أسبوعاً متتالياً.",
           "subject": [
             "God's Plan",
@@ -1845,7 +1774,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-onerepublic-counting-stars",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية فرقة OneRepublic: «Counting ...»",
+          "prompt": "كمّل عنوان أغنية OneRepublic: «Counting ...»",
           "brief": "«Counting Stars» من أشهر أغاني فرقة OneRepublic من ألبوم Native (2013)، وحققت مليارات المشاهدات على يوتيوب.",
           "subject": [
             "Counting Stars",
@@ -1869,7 +1798,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-tones-and-i-dance-monkey",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية تونز آند آي (Tones and I): «Dance ...»",
+          "prompt": "كمّل عنوان أغنية Tones and I: «Dance ...»",
           "brief": "«Dance Monkey» أغنية الفنانة الأسترالية تونز آند آي الصادرة عام 2019، وتصدرت القوائم في أكثر من 30 دولة حول العالم.",
           "subject": [
             "Dance Monkey",
@@ -1893,7 +1822,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-lady-gaga-bruno-mars-die-with-a-smile",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية ليدي غاغا وبرونو مارس (Lady Gaga & Bruno Mars): «Die With a ...»",
+          "prompt": "كمّل عنوان أغنية Lady Gaga & Bruno Mars: «Die With a ...»",
           "brief": "«Die With a Smile» دويتو غنائي بين ليدي غاغا وبرونو مارس صدر عام 2024 وحقق انتشاراً عالمياً ضخماً في صدارة القوائم.",
           "subject": [
             "Die With a Smile",
@@ -1917,7 +1846,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-adele-someone-like-you",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية أديل (Adele): «... Like You»",
+          "prompt": "كمّل عنوان أغنية Adele: «... Like You»",
           "brief": "«Someone Like You» من أشهر أغاني البالاد لأديل من ألبوم 21 (2011)، وتصدرت القوائم العالمية وفازت بجائزة غرامي.",
           "subject": [
             "Someone Like You",
@@ -1941,7 +1870,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-billie-eilish-bad-guy",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية بيلي إيليش (Billie Eilish): «... Guy»",
+          "prompt": "كمّل عنوان أغنية Billie Eilish: «... Guy»",
           "brief": "«Bad Guy» هي الأغنية التي أطلقت شهرة بيلي إيليش العالمية عام 2019، وفازت بجائزتي غرامي لتسجيل العام وأغنية العام.",
           "subject": [
             "Bad Guy",
@@ -1965,7 +1894,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-taylor-swift-love-story",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية تايلور سويفت (Taylor Swift): «... Story»",
+          "prompt": "كمّل عنوان أغنية Taylor Swift: «... Story»",
           "brief": "«Love Story» من أشهر أغاني تايلور سويفت المستوحاة من روميو وجولييت، صدرت في ألبوم Fearless وأُعيد تسجيلها عام 2021.",
           "subject": [
             "Love Story",
@@ -1989,7 +1918,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-coldplay-viva-la-vida",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية فرقة كولدبلاي (Coldplay): «... La Vida»",
+          "prompt": "كمّل عنوان أغنية Coldplay: «... La Vida»",
           "brief": "«Viva La Vida» من أبرز أغاني فرقة كولدبلاي، تصدرت القوائم في بريطانيا وأمريكا وفازت بجائزة غرامي لأغنية العام 2009.",
           "subject": [
             "Viva La Vida",
@@ -2011,33 +1940,9 @@ time-sensitive fact. Arabic transliterations must match common usage
           "difficulty": "medium"
         },
         {
-          "key": "intl-tc-lady-gaga-poker-face",
-          "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية ليدي غاغا (Lady Gaga): «... Face»",
-          "brief": "«Poker Face» من ألبوم The Fame لليدي غاغا، وتصدرت قوائم الأغاني في أكثر من 20 دولة حول العالم.",
-          "subject": [
-            "Poker Face",
-            "Lady Gaga"
-          ],
-          "options": [
-            "Poker",
-            "Silver",
-            "Broken",
-            "Hidden"
-          ],
-          "readings": [
-            {
-              "source": "en.wikipedia.org",
-              "url": "https://en.wikipedia.org/wiki/Poker_Face_(song)",
-              "quote": "\"Poker Face\" is a song by American singer Lady Gaga from her debut studio album, The Fame (2008)."
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
           "key": "intl-tc-harry-styles-as-it-was",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية هاري ستايلز (Harry Styles): «... It Was»",
+          "prompt": "كمّل عنوان أغنية Harry Styles: «... It Was»",
           "brief": "«As It Was» أغنية هاري ستايلز من ألبوم Harry's House (2022)، وكانت أكثر أغنية مبيعاً واستماعاً عالمياً في عام 2022.",
           "subject": [
             "As It Was",
@@ -2061,7 +1966,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-wiz-khalifa-charlie-puth-see-you-again",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية ويز خليفة وتشارلي بوث (Wiz Khalifa & Charlie Puth): «... You Again»",
+          "prompt": "كمّل عنوان أغنية Wiz Khalifa & Charlie Puth: «... You Again»",
           "brief": "«See You Again» أغنية فيلم Furious 7 تكريماً للممثل بول ووكر، وتُعد من أكثر الأغاني مشاهدة في تاريخ يوتيوب.",
           "subject": [
             "See You Again",
@@ -2085,7 +1990,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-lil-nas-x-old-town-road",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية ليل ناس إكس (Lil Nas X): «... Town Road»",
+          "prompt": "كمّل عنوان أغنية Lil Nas X: «... Town Road»",
           "brief": "«Old Town Road» أغنية ليل ناس إكس التي حطمت الرقم القياسي في صدارة Billboard Hot 100 لـ19 أسبوعاً متتالياً عام 2019.",
           "subject": [
             "Old Town Road",
@@ -2107,33 +2012,9 @@ time-sensitive fact. Arabic transliterations must match common usage
           "difficulty": "easy"
         },
         {
-          "key": "intl-tc-michael-jackson-billie-jean",
-          "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية مايكل جاكسون (Michael Jackson): «... Jean»",
-          "brief": "«Billie Jean» من أعظم كلاسيكيات مايكل جاكسون في ألبوم Thriller، وارتبطت بأول عرض لحركة مشية القمر (Moonwalk).",
-          "subject": [
-            "Billie Jean",
-            "Michael Jackson"
-          ],
-          "options": [
-            "Billie",
-            "Johnny",
-            "Bonnie",
-            "Charlie"
-          ],
-          "readings": [
-            {
-              "source": "en.wikipedia.org",
-              "url": "https://en.wikipedia.org/wiki/Billie_Jean",
-              "quote": "\"Billie Jean\" is a song by American singer Michael Jackson, released on January 2, 1983, as the second single from his sixth studio album, Thriller."
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
           "key": "intl-tc-michael-jackson-smooth-criminal",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية مايكل جاكسون (Michael Jackson): «... Criminal»",
+          "prompt": "كمّل عنوان أغنية Michael Jackson: «... Criminal»",
           "brief": "«Smooth Criminal» من أبرز أغاني مايكل جاكسون في ألبوم Bad، واشتهرت بحركة الميلان المضاد للجاذبية وعبارة Annie, are you OK?.",
           "subject": [
             "Smooth Criminal",
@@ -2157,7 +2038,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-queen-bohemian-rhapsody",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية فرقة كوين (Queen): «... Rhapsody»",
+          "prompt": "كمّل عنوان أغنية Queen: «... Rhapsody»",
           "brief": "«Bohemian Rhapsody» هي الأغنية الأيقونية لفرقة كوين من تأليف فريدي ميركوري عام 1975، وتُعد من أعظم أغاني الروك في التاريخ.",
           "subject": [
             "Bohemian Rhapsody",
@@ -2181,7 +2062,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-the-weeknd-save-your-tears",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية ذا ويكند (The Weeknd): «... Your Tears»",
+          "prompt": "كمّل عنوان أغنية The Weeknd: «... Your Tears»",
           "brief": "«Save Your Tears» من ألبوم After Hours لذا ويكند، وتصدرت قائمة Billboard Hot 100 وكانت الأغنية الأكثر مبيعاً عالمياً عام 2021.",
           "subject": [
             "Save Your Tears",
@@ -2207,7 +2088,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "release-year",
       "name": "سنة نزول الأغنية",
-      "description": "سنة نزول أغنية أو ألبوم مشهور من الأغاني الأجنبية، على مسطرة سنوات. السنة لازم تكون ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع).",
+      "description": "سنة نزول أغنية أو ألبوم مشهور من الأغاني الأجنبية، على مسطرة سنوات. السنة لازم تكون ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع). بس الأغاني اللي لها ذكرى عند الناس: ضربة موسم أو أغنية مناسبة أو أغنية مسلسل.",
       "playerSolve": "ثبّت الحقبة من صوت الأغنية وأسلوبها، وبعدها ضيّق.",
       "modality": "text",
       "evidenceType": "none",
@@ -2248,7 +2129,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "era-timeline",
       "name": "وين تقع على الخط؟",
-      "description": "موضع أغنية مشهورة من الأغاني الأجنبية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "description": "موضع أغنية مشهورة من الأغاني الأجنبية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134). السؤال: «وين تقع «X» بين «A» و«B»؟». بس الأغاني اللي لها ذكرى عند الناس.",
       "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
       "modality": "text",
       "evidenceType": "none",
@@ -2284,7 +2165,7 @@ time-sensitive fact. Arabic transliterations must match common usage
       "bank": [
         {
           "key": "et-int-billie-jean-1983",
-          "prompt": "وين تقع أغنية «Billie Jean» (مايكل جاكسون) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "prompt": "وين تقع «Billie Jean» بين «Bohemian Rhapsody» و«Die With A Smile»؟",
           "brief": "صدرت أغنية Billie Jean لمايكل جاكسون عام 1983 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
           "subject": [
             "Billie Jean",
@@ -2318,7 +2199,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         },
         {
           "key": "et-int-rolling-in-the-deep-2010",
-          "prompt": "وين تقع أغنية «Rolling in the Deep» (أديل) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "prompt": "وين تقع «Rolling in the Deep» بين «Bohemian Rhapsody» و«Die With A Smile»؟",
           "brief": "صدرت أغنية Rolling in the Deep لأديل عام 2010 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
           "subject": [
             "Rolling in the Deep",
@@ -2352,7 +2233,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         },
         {
           "key": "et-int-despacito-2017",
-          "prompt": "وين تقع أغنية «Despacito» (لويس فونسي) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "prompt": "وين تقع «Despacito» بين «Bohemian Rhapsody» و«Die With A Smile»؟",
           "brief": "صدرت أغنية Despacito للويس فونسي عام 2017 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
           "subject": [
             "Despacito",
@@ -2386,7 +2267,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         },
         {
           "key": "et-int-blinding-lights-2019",
-          "prompt": "وين تقع أغنية «Blinding Lights» (ذا ويكند) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "prompt": "وين تقع «Blinding Lights» بين «Bohemian Rhapsody» و«Die With A Smile»؟",
           "brief": "صدرت أغنية Blinding Lights لذا ويكند عام 2019 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
           "subject": [
             "Blinding Lights",
@@ -2496,7 +2377,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "voice-mimic",
       "name": "تقليد الصوت",
-      "description": "مقطع شهير من أغنية أجنبية معروفة (مقطع «Bohemian Rhapsody» أو صرخة مايكل جاكسون المميزة)، مدته 3–8 ثوانٍ، ويقلّد اللاعبون نفس البارت بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للحن والنبرة والكلمات (0–100%). البارت لازم يكون أيقوني ومعروف عند الكل (غالبًا الكورس، لأن معاينة الأغنية 30 ثانية من وسطها)، ومو مقطع طويل من الكلمات. المحرك يجيب المقطع بنفسه: يدوّر الأغنية في iTunes، ويسمع المعاينة ويحدد مكان البارت، ويقصّه.",
+      "description": "مقطع شهير من أغنية أجنبية معروفة (مقطع «Bohemian Rhapsody» أو صرخة مايكل جاكسون المميزة)، مدته 3–8 ثوانٍ، ويقلّد اللاعبون نفس البارت بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للحن والنبرة والكلمات (0–100%). البارت لازم يكون أيقوني ومعروف عند الكل (غالبًا الكورس، لأن معاينة الأغنية 30 ثانية من وسطها)، ومو مقطع طويل من الكلمات. المحرك يجيب المقطع بنفسه: يدوّر الأغنية في iTunes، ويسمع المعاينة ويحدد مكان البارت، ويقصّه. بس المقاطع اللي يعرفها الكل، وصوت المغني لحاله وواضح.",
       "playerSolve": "اسمع البارت المشهور وغنّه بنفس اللحن والنبرة.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -2537,7 +2418,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "artist-photo",
       "name": "مين هذا الفنان؟",
-      "description": "صورة حقيقية لـفنان أجنبي مشهور، واللاعب يقول اسمه. الصورة بدون أي كتابة تذكر اسمه (لا غلاف ألبوم ولا لافتة حفلة فيها الاسم). الفنانون في السكوب: مايكل جاكسون، مادونا، ليدي غاغا، أديل، ذا ويكند، إد شيران، تايلور سويفت، فرقة كوين، البيتلز، كولدبلاي.",
+      "description": "صورة حقيقية لـفنان أجنبي مشهور، واللاعب يقول اسمه. الصورة بدون أي كتابة تذكر اسمه (لا غلاف ألبوم ولا لافتة حفلة فيها الاسم). الفنانون في السكوب: مايكل جاكسون، مادونا، ليدي غاغا، أديل، ذا ويكند، إد شيران، تايلور سويفت، فرقة كوين، البيتلز، كولدبلاي. بس الفنانين اللي وجههم معروف لأي سعودي، وصورة قريبة وواضحة للوجه.",
       "playerSolve": "الوجه يكفي؛ قل الاسم المشهور.",
       "modality": "image",
       "evidenceType": "image",
@@ -2583,7 +2464,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "band-photo",
       "name": "وش اسم هالفرقة؟",
-      "description": "صورة حقيقية لفرقة أجنبية مشهورة (كوين، البيتلز، كولدبلاي، ABBA، ميامي ساوند ماشين…) بأعضائها، واللاعب يقول اسم الفرقة. الصورة بدون أي كتابة تذكر اسم الفرقة.",
+      "description": "صورة حقيقية لفرقة أجنبية مشهورة (كوين، البيتلز، كولدبلاي، ABBA، ميامي ساوند ماشين…) بأعضائها، واللاعب يقول اسم الفرقة. الصورة بدون أي كتابة تذكر اسم الفرقة. بس الفرق المشهورة جدًا في السعودية، مثل كوين وABBA وBTS وكولدبلاي.",
       "playerSolve": "اعرف الفرقة من أعضائها أو من شكل صورتها المشهورة.",
       "modality": "image",
       "evidenceType": "image",
@@ -2617,7 +2498,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "song-opening",
       "name": "من أول نغمة",
-      "description": "أغنية عالمية من فنانين اختارهم المالك، يعرفها المتابع من أول ثواني منها. المحرك يجيب قائمة أغاني حقيقية لهؤلاء الفنانين من المتجر (iTunes)، والنموذج يختار منها بس، والمقطع يُقص من نفس التسجيل (أقصاه 15 ثانية)، والمزاد يحدد كم ثانية تنسمع. قبل المزاد يظهر تلميح واحد بس (الفنان أو سنة الإصدار أو الألبوم أو الحقبة للكلاسيك) وما يكشف اسم الأغنية. الأغاني أربع شرائح: ترند (من 2024)، نجوم الصف الأول (من 2015)، شهرة وسط (من 2015)، وكلاسيك أيقوني (بلا حد سنة، ونصيبه 1% بس لأن الكلاسيكيات مكانها سكوب «زمن الطيبين»، قرار المالك 2026-12-10). التسجيل الأصلي فقط؛ لا ريمكس ولا كوفر ولا لايف.",
+      "description": "أغنية عالمية من فنانين اختارهم المالك، يعرفها المتابع من أول ثواني منها. المحرك يجيب قائمة أغاني حقيقية لهؤلاء الفنانين من المتجر (iTunes)، والنموذج يختار منها بس، والمقطع يُقص من نفس التسجيل (أقصاه 15 ثانية)، والمزاد يحدد كم ثانية تنسمع. قبل المزاد يظهر تلميح واحد بس (الفنان أو سنة الإصدار أو الألبوم أو الحقبة للكلاسيك) وما يكشف اسم الأغنية. الأغاني أربع شرائح: ترند (من 2024)، نجوم الصف الأول (من 2015)، شهرة وسط (من 2015)، وكلاسيك أيقوني (بلا حد سنة، ونصيبه 1% بس لأن الكلاسيكيات مكانها سكوب «زمن الطيبين»، قرار المالك 2026-12-10). التسجيل الأصلي فقط؛ لا ريمكس ولا كوفر ولا لايف. بس الأغاني المشهورة اللي مقدمتها واضحة ومختلفة من أول ثانيتين. ممنوع مقدمة هادية أو كلام أو صوت جمهور.",
       "playerSolve": "اسمع أقل عدد ثواني تقدر تعرف منها الأغنية، وزايد على قد ثقتك.",
       "modality": "text",
       "evidenceType": "none",

@@ -53,7 +53,6 @@ interface ScopeCase {
 const SHARED_OPEN_FAMILIES = [
   'animal-clue-card',
   'animal-photo-open',
-  'survival-and-defense',
   'body-superpowers',
   'which-animal-can',
   'life-cycle-numbers',
@@ -72,6 +71,8 @@ const DROPPED = [
   'myth-buster-open',
   'habitat-and-life',
   'natural-records-open',
+  // Merged into `body-superpowers`: the same idea.
+  'survival-and-defense',
 ];
 
 const CASES: ScopeCase[] = [

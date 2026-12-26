@@ -70,7 +70,7 @@ changed in its list, then the script is run again.
     {
       "familyKey": "country-capital",
       "name": "وش العاصمة؟",
-      "description": "سؤال مباشر عن عاصمة دولة معروفة. الخيارات الغلط مدن أشهر من العاصمة أو عواصم قريبة منها، ولكل واحد سبب يغري. كل سؤال من القائمة بالحرف (content-sources/world/central-south-asia/capitals.json)، وممنوع أي سؤال من برا القائمة.",
+      "description": "سؤال مباشر عن عاصمة دولة معروفة. الخيارات الغلط مدن أشهر من العاصمة أو عواصم قريبة منها، ولكل واحد سبب يغري. صياغة السؤال تتنوّع من سكوب لسكوب. كل سؤال من القائمة بالحرف (content-sources/world/central-south-asia/capitals.json)، وممنوع أي سؤال من برا القائمة.",
       "playerSolve": "يختار العاصمة بين أربع مدن يعرفها، والخصم يقرأ تردده.",
       "modality": "text",
       "evidenceType": "none",
@@ -251,7 +251,7 @@ changed in its list, then the script is run again.
             "باتومي",
             "Batumi"
           ],
-          "prompt": "أي مدينة من هذي مو عاصمة دولة؟",
+          "prompt": "وحدة بس مو عاصمة. مين هي؟",
           "options": [
             "باتومي",
             "تبليسي",
@@ -2089,7 +2089,7 @@ changed in its list, then the script is run again.
     {
       "familyKey": "country-colour-recall",
       "name": "تذكّر اللون",
-      "description": "صورة حقيقية لشي لونه مشهور في البلد. تنعرض بالألوان 3 ثواني ثم تصير أبيض وأسود، واللاعب يختار درجة اللون. المحرك يجيب الصورة ويقيس اللون منها. الجزء اللي ينقاس مكتوب في آخر سطر السؤال: انسخه مثل ما هو في `colourTargetPart`. وممنوع اسم اللون في السؤال وفي وصف الصورة. كل سؤال من القائمة بالحرف (content-sources/world/central-south-asia/colour.json)، وممنوع أي سؤال من برا القائمة.",
+      "description": "صورة حقيقية لشي لونه مشهور في البلد. تنعرض بالألوان 3 ثواني ثم تصير أبيض وأسود، واللاعب يختار درجة اللون. المحرك يجيب الصورة ويقيس اللون منها. الجزء اللي ينقاس مكتوب في آخر سطر السؤال: انسخه مثل ما هو في `colourTargetPart`. وممنوع اسم اللون في السؤال وفي وصف الصورة. بس الأماكن والأشياء اللي يعرفها الكل، ولون القطعة المطلوبة واحد وواضح. كل سؤال من القائمة بالحرف (content-sources/world/central-south-asia/colour.json)، وممنوع أي سؤال من برا القائمة.",
       "playerSolve": "يثبّت اللون في باله 3 ثواني، ثم يختار أقرب درجة له على الدائرة.",
       "modality": "image",
       "evidenceType": "image",

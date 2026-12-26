@@ -206,7 +206,7 @@ describeIf('Animals World registration', () => {
       'animal-clue-card': 'active',
       'animal-photo-open': 'active',
       'animal-arabic-names': 'active',
-      'survival-and-defense': 'active',
+      'survival-and-defense': 'paused',
       'body-superpowers': 'active',
       'which-animal-can': 'active',
       'myth-buster-open': 'paused',

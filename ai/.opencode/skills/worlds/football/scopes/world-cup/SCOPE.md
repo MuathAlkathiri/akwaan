@@ -42,7 +42,7 @@
 | 28 | `shootout-score` | نتيجة الترجيح | Text Layout | `multiple_choice` |
 | 29 | `edition-winner` | بطل المونديال | Text Layout | `multiple_choice` |
 | 30 | `group-qualifiers` | المتأهل من المجموعة | Text Layout | `multiple_choice` |
-| 31 | `group-missing-side` | الناقص من الجدول | Composed picture | `multiple_choice, match` |
+| 31 | `group-missing-side` | الناقص من الجدول | Composed picture | `multiple_choice` |
 | 32 | `squad-edition` | هذي التشكيلة من أي مونديال؟ | Composed picture | `multiple_choice, match` |
 | 33 | `order-position` | موضعه في التسلسل (موقوفة) | Text only | `closest` |
 | 34 | `character-colour-recall` | تذكّر اللون | Image | `closest` |

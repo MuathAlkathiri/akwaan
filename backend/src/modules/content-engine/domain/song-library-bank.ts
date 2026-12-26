@@ -237,7 +237,7 @@ function completeLastWord(song: TitledSong, source: Source): RawEntry | null {
     .slice(0, 3);
   if (wrong.length < 3) return null;
   const singer = showsLatinSingers(source.scopeKey)
-    ? `${song.singerAr} (${song.singerLatin})`
+    ? song.singerLatin
     : song.singerAr;
   return {
     brief: `«${song.titleAr}» اسم أغنية ${song.singerAr}.`,
@@ -284,7 +284,7 @@ function betweenSongs(song: TitledSong, source: Source): RawEntry | null {
   return {
     brief: `نزلت أغنية «${song.titleAr}» (${song.singerAr}) سنة ${song.year}، بين «${left.title}» (${left.year}) و«${right.title}» (${right.year}).`,
     readings: [yearReading(song), left.reading, right.reading],
-    prompt: `وين تقع أغنية «${song.titleAr}» (${song.singerAr}) على الخط الزمني بين «${left.title}» و«${right.title}»؟`,
+    prompt: `وين تقع «${song.titleAr}» بين «${left.title}» و«${right.title}»؟`,
     correctValue: song.year,
     slider: {
       mode: 'between-anchors',

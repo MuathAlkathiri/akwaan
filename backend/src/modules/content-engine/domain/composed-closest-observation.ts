@@ -477,7 +477,9 @@ function composeLines(seed: string, variantKey: string): ObservationReading {
   const topY = 180;
   const baseY = 438;
   const apex = at(meet);
-  const drawn = 0.62;
+  // Most of each line is drawn: at 0.62 the question read as unclear
+  // (owner, 2026-12-26).
+  const drawn = 0.8;
   const line = (fromX: number, colour: string) =>
     `<line x1="${round(fromX)}" y1="${round(baseY)}" x2="${round(fromX + (apex - fromX) * drawn)}" y2="${round(baseY + (topY - baseY) * drawn)}" stroke="${colour}" stroke-width="9" stroke-linecap="round"/>`;
   return {
@@ -485,7 +487,7 @@ function composeLines(seed: string, variantKey: string): ObservationReading {
     variantKey,
     variant: `${variantKey}:${meet}:${spread}`,
     value: meet,
-    prompt: 'لو كمّلنا الخطين، وين بيتقاطعون؟',
+    prompt: 'وين بيتقاطع الخطين؟',
     slider: {
       mode: 'between-anchors',
       min: 0,
@@ -502,7 +504,7 @@ function composeLines(seed: string, variantKey: string): ObservationReading {
     domainDescription: 'a place along the board',
     factualClaim: `The two lines, carried on, cross above place ${meet}.`,
     svg: frame(
-      text('لو كمّلنا الخطين، وين بيتقاطعون؟', W / 2, 112, 42) +
+      text('وين بيتقاطع الخطين؟', W / 2, 112, 42) +
         line(apex - spread, BLUE) +
         line(apex + spread, RED) +
         body +
