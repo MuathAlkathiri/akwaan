@@ -107,6 +107,8 @@
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `iconic-item-or-place` | الأداة أو المكان | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
+| 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 
 ---
 
@@ -1463,6 +1465,761 @@
         }
       ],
       "capacity": 80
+    },
+    {
+      "familyKey": "episode-number",
+      "name": "في أي حلقة؟",
+      "description": "رقم الحلقة اللي صارت فيها لحظة يعرفها كل متابع. ما ينكشف فيها موت ولا نهاية. السؤال وجوابه من bank بالحرف (content-sources/anime/dragon-ball/episode-number.json).",
+      "playerSolve": "كم حلقة شفت قبل ما توصلها؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "first-time",
+          "name": "أول مرة",
+          "brief": "The episode something happened in for the first time.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 6
+        },
+        {
+          "key": "big-moment",
+          "name": "لحظة كبيرة",
+          "brief": "The episode of a moment everybody remembers.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "capacity": 13,
+      "bank": [
+        {
+          "key": "db-ep-first-kamehameha",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "تعلّم Goku الـKamehameha في الحلقة 8 من Dragon Ball.",
+          "subject": [
+            "Kamehameha",
+            "كاميهاميها"
+          ],
+          "prompt": "في أي حلقة من Dragon Ball تعلّم Goku الـKamehameha؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 153,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: List of Dragon Ball episodes",
+              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_episodes",
+              "quote": "He tries it anyway, and is miraculously able to do it on the first try"
+            },
+            {
+              "source": "Dragonball Fandom: The Kamehameha Wave",
+              "url": "https://dragonball.fandom.com/wiki/The_Kamehameha_Wave",
+              "quote": "is the eighth episode of Dragon Ball"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-king-piccolo",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "انهزم King Piccolo في الحلقة 122 من Dragon Ball.",
+          "subject": [
+            "King Piccolo",
+            "بيكولو الكبير"
+          ],
+          "prompt": "في أي حلقة من Dragon Ball انهزم King Piccolo؟",
+          "correctValue": 122,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 153,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: List of Dragon Ball episodes",
+              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_episodes",
+              "quote": "to punch a hole through King Piccolo's torso"
+            },
+            {
+              "source": "Dragonball Fandom: Final Showdown",
+              "url": "https://dragonball.fandom.com/wiki/Final_Showdown",
+              "quote": "the one hundred twenty-second episode in the Dragon Ball series … punches a hole clean through King Piccolo's torso"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-goku-dies",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "مات Goku أول مرة في الحلقة 5 من Dragon Ball Z.",
+          "subject": [
+            "Goku",
+            "Son Goku",
+            "قوكو"
+          ],
+          "prompt": "في أي حلقة من DBZ مات Goku أول مرة؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 291,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 1",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_1",
+              "quote": "5 4 \"Goku Dies! There's Only One Last Chance\""
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 1",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_1",
+              "quote": "Goku lives to see Bulma, Roshi and Krillin arrive and hear that the unconscious Gohan is alive, but thereafter dies"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-piccolo-dies",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "ضحى Piccolo عشان Gohan في الحلقة 28 من Dragon Ball Z.",
+          "subject": [
+            "Piccolo",
+            "بيكولو"
+          ],
+          "prompt": "في أي حلقة من DBZ ضحى Piccolo عشان Gohan؟",
+          "correctValue": 28,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 291,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 1",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_1",
+              "quote": "28 21 \"Ferocity of the Saiyans! Kami-sama and Piccolo Both Die\""
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 1",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_1",
+              "quote": "dives in front of Gohan to block Nappa's attack"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-super-saiyan",
+          "variant": "first-time",
+          "difficulty": "easy",
+          "brief": "ظهر Super Saiyan لأول مرة في الحلقة 95 من Dragon Ball Z.",
+          "subject": [
+            "Super Saiyan",
+            "سوبر سايان"
+          ],
+          "prompt": "في أي حلقة من DBZ ظهر أول Super Saiyan؟",
+          "correctValue": 95,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 291,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 3",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_3",
+              "quote": "95 80 \"Transformed At Last!! Son Goku, the Legendary Super Saiyan\""
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 3",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_3",
+              "quote": "he ascends to become a Super Saiyan, with his hair turning spiky and gold"
+            },
+            {
+              "source": "Dragonball Fandom: Transformed at Last",
+              "url": "https://dragonball.fandom.com/wiki/Transformed_at_Last",
+              "quote": "the ninety-fifth overall episode in the uncut Dragon Ball Z series"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-trunks-frieza",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "قتل Trunks خصمه Frieza في الحلقة 120 من Dragon Ball Z.",
+          "subject": [
+            "Trunks",
+            "Future Trunks",
+            "ترانكس"
+          ],
+          "prompt": "في أي حلقة من DBZ قتل Trunks خصمه Frieza؟",
+          "correctValue": 120,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 291,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 4",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_4",
+              "quote": "120 105 \"Freeza Halved by a Single Stroke!! Another Super Saiyan\""
+            },
+            {
+              "source": "Dragonball Fandom: Another Super Saiyan?",
+              "url": "https://dragonball.fandom.com/wiki/Another_Super_Saiyan%3F",
+              "quote": "the one hundred twentieth overall episode in the uncut Dragon Ball Z series … the youth slices Frieza vertically in half"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-cell-dies",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "هزم Gohan خصمه Cell في الحلقة 191 من Dragon Ball Z.",
+          "subject": [
+            "Cell",
+            "سيل"
+          ],
+          "prompt": "في أي حلقة من DBZ هزم Gohan خصمه Cell؟",
+          "correctValue": 191,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 291,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 6",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_6",
+              "quote": "191 176 \"The Battle is Over... Thank You, Son Goku\""
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 6",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_6",
+              "quote": "this distraction is just enough for Gohan to make the final push and defeat Cell"
+            },
+            {
+              "source": "Dragonball Fandom: Save the World",
+              "url": "https://dragonball.fandom.com/wiki/Save_the_World",
+              "quote": "the one hundred ninety-first overall episode in the uncut Dragon Ball Z series"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-vegeta-sacrifice",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "ضحى Vegeta بنفسه في الحلقة 237 من Dragon Ball Z.",
+          "subject": [
+            "Vegeta",
+            "فيجيتا"
+          ],
+          "prompt": "في أي حلقة من DBZ ضحى Vegeta بنفسه؟",
+          "correctValue": 237,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 291,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 8",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_8",
+              "quote": "237 222 \"For Those Whom He Loves... Vegeta Perishes!!\""
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 8",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_8",
+              "quote": "Majin Vegeta makes the ultimate sacrifice: he erupts in a blinding flash of light"
+            },
+            {
+              "source": "Dragonball Fandom: Final Atonement",
+              "url": "https://dragonball.fandom.com/wiki/Final_Atonement",
+              "quote": "the two hundred and thirty-seventh overall episode in the original dubbed and uncut Dragon Ball Z series"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-ssj3",
+          "variant": "first-time",
+          "difficulty": "easy",
+          "brief": "ظهر Super Saiyan 3 في الحلقة 245 من Dragon Ball Z.",
+          "subject": [
+            "Super Saiyan 3",
+            "سوبر سايان 3"
+          ],
+          "prompt": "في أي حلقة من DBZ ظهر Super Saiyan 3؟",
+          "correctValue": 245,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 291,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 8",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_8",
+              "quote": "245 230 \"An Astounding Great Transformation!! Super Saiyan 3\""
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 8",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_8",
+              "quote": "He then transforms into Super Saiyan 3, and the immense power of this transformation rocks the entire planet"
+            },
+            {
+              "source": "Dragonball Fandom: Super Saiyan 3?!",
+              "url": "https://dragonball.fandom.com/wiki/Super_Saiyan_3%3F!",
+              "quote": "the two hundred forty-fifth overall episode in the original dubbed and the uncut Dragon Ball Z series … This episode marks the first appearance of the Super Saiyan 3 form"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-vegito",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Vegito في الحلقة 268 من Dragon Ball Z.",
+          "subject": [
+            "Vegito",
+            "Vegetto",
+            "فيجيتو"
+          ],
+          "prompt": "في أي حلقة من DBZ ظهر Vegito؟",
+          "correctValue": 268,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 291,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 9",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_9",
+              "quote": "268 253 \"Merged!! Vegeta's Pride and Goku's Rage\""
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 9",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_9",
+              "quote": "The two last surviving Saiyans fuse and a new being is created"
+            },
+            {
+              "source": "Dragonball Fandom: Union of Rivals",
+              "url": "https://dragonball.fandom.com/wiki/Union_of_Rivals",
+              "quote": "the two hundred sixty-eighth overall episode in the original dubbed and the uncut Dragon Ball Z series"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-buu-dies",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "انتهى Kid Buu بالـSpirit Bomb في الحلقة 286 من Dragon Ball Z.",
+          "subject": [
+            "Kid Buu",
+            "Majin Buu",
+            "بو"
+          ],
+          "prompt": "في أي حلقة من DBZ انتهى Kid Buu؟",
+          "correctValue": 286,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 291,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Dragon Ball Z season 9",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_9",
+              "quote": "286 271 \"Son Goku is Strongest After All!! Majin Boo is Eliminated\""
+            },
+            {
+              "source": "Wikipedia: Dragon Ball Z season 9",
+              "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_9",
+              "quote": "The Super Spirit Bomb hits with full force, finally destroying Kid Buu once and for all"
+            },
+            {
+              "source": "Dragonball Fandom: Spirit Bomb Triumphant",
+              "url": "https://dragonball.fandom.com/wiki/Spirit_Bomb_Triumphant",
+              "quote": "the two hundred eighty-sixth overall episode in the original dubbed and the uncut Dragon Ball Z series"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-rose",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Rosé في الحلقة 56 من Dragon Ball Super.",
+          "subject": [
+            "Rosé",
+            "Super Saiyan Rosé"
+          ],
+          "prompt": "في أي حلقة من DB Super ظهر Rosé؟",
+          "correctValue": 56,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 131,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: List of Dragon Ball Super episodes",
+              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_episodes",
+              "quote": "56 10 \"Rematch With Goku Black! Super Saiyan Rosé Appears\""
+            },
+            {
+              "source": "Wikipedia: List of Dragon Ball Super episodes",
+              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_episodes",
+              "quote": "he transforms into a pink-haired form he dubbed"
+            },
+            {
+              "source": "Dragonball Fandom: Rematch with Goku Black! Enter Super Saiyan Rosé",
+              "url": "https://dragonball.fandom.com/wiki/Rematch_with_Goku_Black!_Enter_Super_Saiyan_Ros%C3%A9",
+              "quote": "is the fifty-sixth episode of Dragon Ball Super"
+            }
+          ]
+        },
+        {
+          "key": "db-ep-ultra-instinct",
+          "variant": "first-time",
+          "difficulty": "easy",
+          "brief": "ظهر Ultra Instinct في الحلقة 110 من Dragon Ball Super.",
+          "subject": [
+            "Ultra Instinct",
+            "الترا انستنكت"
+          ],
+          "prompt": "في أي حلقة من DB Super ظهر Ultra Instinct؟",
+          "correctValue": 110,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 131,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: List of Dragon Ball Super episodes",
+              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_episodes",
+              "quote": "110 34 \"Son Goku Wakes! New Level of the Awakened!!\""
+            },
+            {
+              "source": "Wikipedia: List of Dragon Ball Super episodes",
+              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_episodes",
+              "quote": "Whis realizes that Goku accidentally achieved the legendary deity transformation of gods called"
+            },
+            {
+              "source": "Dragonball Fandom: Goku Enkindled! The Awakened One's New Ultra Instinct!",
+              "url": "https://dragonball.fandom.com/wiki/Goku_Enkindled!_The_Awakened_One's_New_Ultra_Instinct!",
+              "quote": "is the one hundred and tenth episode of Dragon Ball Super"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-height",
+      "name": "كم طوله؟",
+      "description": "طول شخصية مشهورة بالسنتيمتر، من الرقم الرسمي بس. السؤال وجوابه من bank بالحرف (content-sources/anime/dragon-ball/height.json).",
+      "playerSolve": "حطه جنب واحد تعرف طوله.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "height",
+          "name": "كم طوله؟",
+          "brief": "The official height of a character everybody knows.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 9
+        }
+      ],
+      "capacity": 9,
+      "bank": [
+        {
+          "key": "db-h-goku",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Goku وهو كبير هو 175 سم.",
+          "subject": [
+            "Goku",
+            "قوكو"
+          ],
+          "prompt": "كم سنتيمتر طول Goku وهو كبير؟",
+          "correctValue": 175,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Dragonball Fandom: Goku",
+              "url": "https://dragonball.fandom.com/wiki/Goku",
+              "quote": "Height 175 cm (5'9\") \" adult"
+            }
+          ]
+        },
+        {
+          "key": "db-h-vegeta",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Vegeta هو 164 سم.",
+          "subject": [
+            "Vegeta",
+            "فيجيتا"
+          ],
+          "prompt": "كم سنتيمتر طول Vegeta؟",
+          "correctValue": 164,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Dragonball Fandom: Vegeta",
+              "url": "https://dragonball.fandom.com/wiki/Vegeta",
+              "quote": "Height 164 cm (5'4\") Weight 56"
+            }
+          ]
+        },
+        {
+          "key": "db-h-krillin",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Krillin هو 153 سم.",
+          "subject": [
+            "Krillin",
+            "كريلين"
+          ],
+          "prompt": "كم سنتيمتر طول Krillin؟",
+          "correctValue": 153,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Dragonball Fandom: Krillin",
+              "url": "https://dragonball.fandom.com/wiki/Krillin",
+              "quote": "Height 153 cm (5'0\") Weight 45"
+            }
+          ]
+        },
+        {
+          "key": "db-h-piccolo",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Piccolo هو 226 سم.",
+          "subject": [
+            "Piccolo",
+            "بيكولو"
+          ],
+          "prompt": "كم سنتيمتر طول Piccolo؟",
+          "correctValue": 226,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Dragonball Fandom: Piccolo",
+              "url": "https://dragonball.fandom.com/wiki/Piccolo",
+              "quote": "Height 226 cm (7'5\") Weight 116"
+            }
+          ]
+        },
+        {
+          "key": "db-h-bulma",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Bulma وهي كبيرة هو 165 سم.",
+          "subject": [
+            "Bulma",
+            "بولما"
+          ],
+          "prompt": "كم سنتيمتر طول Bulma وهي كبيرة؟",
+          "correctValue": 165,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Dragonball Fandom: Bulma",
+              "url": "https://dragonball.fandom.com/wiki/Bulma",
+              "quote": "Height 163 cm (5'4\") \"teen\" 165 cm (5'5\")"
+            }
+          ]
+        },
+        {
+          "key": "db-h-master-roshi",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Master Roshi هو 165 سم.",
+          "subject": [
+            "Master Roshi",
+            "السلحفاة العبقري"
+          ],
+          "prompt": "كم سنتيمتر طول Master Roshi؟",
+          "correctValue": 165,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Dragonball Fandom: Master Roshi",
+              "url": "https://dragonball.fandom.com/wiki/Master_Roshi",
+              "quote": "Height 165 cm (5'5\") Weight 44"
+            }
+          ]
+        },
+        {
+          "key": "db-h-tien-shinhan",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Tien Shinhan هو 187 سم.",
+          "subject": [
+            "Tien Shinhan",
+            "تينشينهان"
+          ],
+          "prompt": "كم سنتيمتر طول Tien Shinhan؟",
+          "correctValue": 187,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Dragonball Fandom: Tien Shinhan",
+              "url": "https://dragonball.fandom.com/wiki/Tien_Shinhan",
+              "quote": "Height 187 cm (6'2\") Weight 75"
+            }
+          ]
+        },
+        {
+          "key": "db-h-chiaotzu",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Chiaotzu هو 138 سم.",
+          "subject": [
+            "Chiaotzu",
+            "تشاوزو"
+          ],
+          "prompt": "كم سنتيمتر طول Chiaotzu؟",
+          "correctValue": 138,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Dragonball Fandom: Chiaotzu",
+              "url": "https://dragonball.fandom.com/wiki/Chiaotzu",
+              "quote": "Height 138 cm (4'6\") Weight 33"
+            }
+          ]
+        },
+        {
+          "key": "db-h-mr-satan",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Mr. Satan هو 188 سم.",
+          "subject": [
+            "Mr. Satan",
+            "مستر ساتان"
+          ],
+          "prompt": "كم سنتيمتر طول Mr. Satan؟",
+          "correctValue": 188,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Dragonball Fandom: Mr. Satan",
+              "url": "https://dragonball.fandom.com/wiki/Mr._Satan",
+              "quote": "Height 188 cm (6'2\") Weight 94"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -118,6 +118,8 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `aot-visual-icon` | عمالقة ورموز القصة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
+| 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 
 ---
 
@@ -1504,6 +1506,853 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
         }
       ],
       "capacity": 30
+    },
+    {
+      "familyKey": "episode-number",
+      "name": "في أي حلقة؟",
+      "description": "رقم الحلقة اللي صارت فيها لحظة يعرفها كل متابع. ما ينكشف فيها موت ولا نهاية. السؤال وجوابه من bank بالحرف (content-sources/anime/attack-on-titan/episode-number.json).",
+      "playerSolve": "كم حلقة شفت قبل ما توصلها؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "first-time",
+          "name": "أول مرة",
+          "brief": "The episode something happened in for the first time.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "big-moment",
+          "name": "لحظة كبيرة",
+          "brief": "The episode of a moment everybody remembers.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 10
+        }
+      ],
+      "capacity": 13,
+      "bank": [
+        {
+          "key": "aot-ep-eren-eaten",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "بلع العملاق Eren في الحلقة 5 من Attack on Titan.",
+          "subject": [
+            "Eren",
+            "Eren Jaeger",
+            "ايرين"
+          ],
+          "prompt": "في أي حلقة بلع العملاق Eren؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "5 5 \"First Battle: The Struggle for Trost, Part 1\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "the Bearded Titan closes its jaws, severing Eren's left arm and swallowing him"
+            },
+            {
+              "source": "Attackontitan Fandom: First Battle: The Struggle for Trost, Part 1",
+              "url": "https://attackontitan.fandom.com/wiki/First_Battle:_The_Struggle_for_Trost,_Part_1",
+              "quote": "the 5th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-eren-emerges",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "طلع Eren من رقبة Attack Titan في الحلقة 8 من Attack on Titan.",
+          "subject": [
+            "Attack Titan",
+            "Eren",
+            "Eren Jaeger"
+          ],
+          "prompt": "في أي حلقة طلع Eren من رقبة العملاق؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "8 8 \"I Can Hear His Heartbeat: The Struggle for Trost, Part 4\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "They watch in shock as Eren emerges from its body, alive"
+            },
+            {
+              "source": "Attackontitan Fandom: I Can Hear His Heartbeat: The Struggle for Trost, Part 4",
+              "url": "https://attackontitan.fandom.com/wiki/I_Can_Hear_His_Heartbeat:_The_Struggle_for_Trost,_Part_4",
+              "quote": "the 8th episode overall of the Attack on Titan anime … Eren Jaeger emerges unconscious from the Titan's nape"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-female-titan",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Female Titan لأول مرة في الحلقة 17 من Attack on Titan.",
+          "subject": [
+            "Female Titan",
+            "العملاق الأنثى"
+          ],
+          "prompt": "في أي حلقة ظهر Female Titan لأول مرة؟",
+          "correctValue": 17,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "17 17 \"Female Titan: The 57th Exterior Scouting Mission, Part 1\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "a Female Titan suddenly appears at high speed toward Armin's squad"
+            },
+            {
+              "source": "Attackontitan Fandom: Female Titan: The 57th Exterior Scouting Mission, Part 1",
+              "url": "https://attackontitan.fandom.com/wiki/Female_Titan:_The_57th_Exterior_Scouting_Mission,_Part_1",
+              "quote": "the 17th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-levi-female-titan",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "قطّع Levi الـFemale Titan في الحلقة 22 من Attack on Titan.",
+          "subject": [
+            "Levi",
+            "Levi Ackerman",
+            "ليفاي"
+          ],
+          "prompt": "في أي حلقة قطّع Levi الـFemale Titan؟",
+          "correctValue": 22,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "22 22 \"The Defeated: The 57th Exterior Scouting Mission, Part 6\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "Levi debilitates the Female Titan at incredibly high speed"
+            },
+            {
+              "source": "Attackontitan Fandom: The Defeated: The 57th Exterior Scouting Mission, Part 6",
+              "url": "https://attackontitan.fandom.com/wiki/The_Defeated:_The_57th_Exterior_Scouting_Mission,_Part_6",
+              "quote": "the 22nd episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-beast-titan",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Beast Titan لأول مرة في الحلقة 26 من Attack on Titan.",
+          "subject": [
+            "Beast Titan",
+            "العملاق الوحش"
+          ],
+          "prompt": "في أي حلقة ظهر Beast Titan لأول مرة؟",
+          "correctValue": 26,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 2",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_2",
+              "quote": "26 1 \"Beast Titan\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 2",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_2",
+              "quote": "Miche is captured by a Beast Titan, which looks apelike and is capable of speaking"
+            },
+            {
+              "source": "Attackontitan Fandom: Beast Titan (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Beast_Titan_(Episode)",
+              "quote": "the 26th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-reiner-reveal",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "اعترف Reiner إنه Armored Titan في الحلقة 31 من Attack on Titan.",
+          "subject": [
+            "Reiner",
+            "Reiner Braun",
+            "راينر"
+          ],
+          "prompt": "في أي حلقة اعترف Reiner إنه Armored Titan؟",
+          "correctValue": 31,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 2",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_2",
+              "quote": "31 6 \"Warrior\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 2",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_2",
+              "quote": "Eren learns that Reiner and Bertholdt are the Armored Titan and Colossal Titan respectively"
+            },
+            {
+              "source": "Attackontitan Fandom: Warrior (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Warrior_(Episode)",
+              "quote": "the 31st episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-levi-beast",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "قطّع Levi الـBeast Titan (Zeke Jaeger) لأول مرة في الحلقة 54 من Attack on Titan.",
+          "subject": [
+            "Zeke Jaeger",
+            "Levi",
+            "Levi Ackerman"
+          ],
+          "prompt": "في أي حلقة قطّع Levi الـBeast Titan لأول مرة؟",
+          "correctValue": 54,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "54 17 \"Hero\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "Levi uses this distraction to incapacitate the Beast Titan"
+            },
+            {
+              "source": "Attackontitan Fandom: Hero (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Hero_(Episode)",
+              "quote": "the 54th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-erwin-death",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "مات Erwin في الحلقة 55 من Attack on Titan.",
+          "subject": [
+            "Erwin",
+            "Erwin Smith",
+            "ايروين"
+          ],
+          "prompt": "في أي حلقة مات Erwin؟",
+          "correctValue": 55,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "55 18 \"Midnight Sun\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "Levi and Hange mourn the deceased Erwin"
+            },
+            {
+              "source": "Attackontitan Fandom: Midnight Sun (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Midnight_Sun_(Episode)",
+              "quote": "the 55th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-basement",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "دخل Eren قبو أبوه (Basement) في الحلقة 56 من Attack on Titan.",
+          "subject": [
+            "Basement",
+            "Grisha Jaeger",
+            "القبو"
+          ],
+          "prompt": "في أي حلقة دخل Eren قبو أبوه؟",
+          "correctValue": 56,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "56 19 \"The Basement\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "Hange, Levi, Eren and Mikasa finally investigate Eren's basement"
+            },
+            {
+              "source": "Attackontitan Fandom: The Basement (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/The_Basement_(Episode)",
+              "quote": "the 56th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-declaration-war",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "أعلن Willy Tybur الحرب في الحلقة 64 من Attack on Titan.",
+          "subject": [
+            "Willy Tybur",
+            "Declaration of War"
+          ],
+          "prompt": "في أي حلقة أعلن Willy Tybur الحرب؟",
+          "correctValue": 64,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "64 5 \"Declaration of War\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "Willy announces that the Founding Titan was stolen by Eren Jaeger"
+            },
+            {
+              "source": "Attackontitan Fandom: Declaration of War (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Declaration_of_War_(Episode)",
+              "quote": "the 64th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-war-hammer",
+          "variant": "first-time",
+          "difficulty": "hard",
+          "brief": "ظهر War Hammer Titan لأول مرة في الحلقة 65 من Attack on Titan.",
+          "subject": [
+            "War Hammer Titan",
+            "عملاق المطرقة"
+          ],
+          "prompt": "في أي حلقة ظهر War Hammer Titan لأول مرة؟",
+          "correctValue": 65,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "65 6 \"The War Hammer Titan\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "Lara Tybur transforms into the War Hammer Titan and overpowers Eren"
+            },
+            {
+              "source": "Attackontitan Fandom: The War Hammer Titan (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/The_War_Hammer_Titan_(Episode)",
+              "quote": "the 65th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-sasha-death",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "ماتت Sasha في الحلقة 67 من Attack on Titan.",
+          "subject": [
+            "Sasha",
+            "Sasha Blouse",
+            "ساشا"
+          ],
+          "prompt": "في أي حلقة ماتت Sasha؟",
+          "correctValue": 67,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "67 8 \"Assassin's Bullet\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "Sasha dies, leaving the Scouts distraught"
+            },
+            {
+              "source": "Attackontitan Fandom: Assassin's Bullet (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Assassin's_Bullet_(Episode)",
+              "quote": "the 67th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-rumbling",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "بدأ الـRumbling في الحلقة 80 من Attack on Titan.",
+          "subject": [
+            "Rumbling",
+            "The Rumbling"
+          ],
+          "prompt": "في أي حلقة بدأ الـRumbling؟",
+          "correctValue": 80,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "80 21 \"From You, 2,000 Years Ago\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "the Rumbling begins as the Walls collapse"
+            },
+            {
+              "source": "Attackontitan Fandom: From You, 2,000 Years Ago (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/From_You,_2,000_Years_Ago_(Episode)",
+              "quote": "the 80th episode overall of the Attack on Titan anime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-height",
+      "name": "كم طوله؟",
+      "description": "طول شخصية مشهورة بالسنتيمتر، من الرقم الرسمي بس. السؤال وجوابه من bank بالحرف (content-sources/anime/attack-on-titan/height.json).",
+      "playerSolve": "حطه جنب واحد تعرف طوله.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "height",
+          "name": "كم طوله؟",
+          "brief": "The official height of a character everybody knows.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 11
+        }
+      ],
+      "capacity": 11,
+      "bank": [
+        {
+          "key": "aot-h-levi",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Levi هو 160 سم.",
+          "subject": [
+            "Levi",
+            "Levi Ackerman",
+            "ليفاي"
+          ],
+          "prompt": "كم سنتيمتر طول Levi؟",
+          "correctValue": 160,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Levi Ackerman",
+              "url": "https://attackontitan.fandom.com/wiki/Levi_Ackerman",
+              "quote": "Height 160 cm Weight 65 kg"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-erwin",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Erwin هو 188 سم.",
+          "subject": [
+            "Erwin",
+            "Erwin Smith",
+            "ايروين"
+          ],
+          "prompt": "كم سنتيمتر طول Erwin؟",
+          "correctValue": 188,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Erwin Smith",
+              "url": "https://attackontitan.fandom.com/wiki/Erwin_Smith",
+              "quote": "Height 188 cm Weight 92 kg"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-bertholdt",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Bertholdt هو 192 سم.",
+          "subject": [
+            "Bertholdt",
+            "Bertolt Hoover",
+            "بيرتولدت"
+          ],
+          "prompt": "كم سنتيمتر طول Bertholdt؟",
+          "correctValue": 192,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Bertolt Hoover",
+              "url": "https://attackontitan.fandom.com/wiki/Bertolt_Hoover",
+              "quote": "Height 192 cm 60 m"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-annie",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Annie هو 153 سم.",
+          "subject": [
+            "Annie",
+            "Annie Leonhart",
+            "اني"
+          ],
+          "prompt": "كم سنتيمتر طول Annie؟",
+          "correctValue": 153,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Annie Leonhart",
+              "url": "https://attackontitan.fandom.com/wiki/Annie_Leonhart",
+              "quote": "Height 153 cm 14 m"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-historia",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Historia هو 145 سم.",
+          "subject": [
+            "Historia",
+            "Historia Reiss",
+            "هيستوريا"
+          ],
+          "prompt": "كم سنتيمتر طول Historia؟",
+          "correctValue": 145,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Historia Reiss",
+              "url": "https://attackontitan.fandom.com/wiki/Historia_Reiss",
+              "quote": "Height 145 cm Weight 42 kg"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-hange",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Hange هو 170 سم.",
+          "subject": [
+            "Hange",
+            "Hange Zoë",
+            "هانجي"
+          ],
+          "prompt": "كم سنتيمتر طول Hange؟",
+          "correctValue": 170,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Hange Zoë",
+              "url": "https://attackontitan.fandom.com/wiki/Hange_Zo%C3%AB",
+              "quote": "Height 170 cm Weight 60 kg"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-eren",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Eren وعمره 15 هو 170 سم.",
+          "subject": [
+            "Eren",
+            "Eren Jaeger",
+            "ايرين"
+          ],
+          "prompt": "كم سنتيمتر طول Eren وعمره 15؟",
+          "correctValue": 170,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Eren Jaeger",
+              "url": "https://attackontitan.fandom.com/wiki/Eren_Jaeger",
+              "quote": "Height 170 cm (850) 15 m"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-mikasa",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Mikasa وعمرها 15 هو 170 سم.",
+          "subject": [
+            "Mikasa",
+            "Mikasa Ackermann",
+            "ميكاسا"
+          ],
+          "prompt": "كم سنتيمتر طول Mikasa وعمرها 15؟",
+          "correctValue": 170,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Mikasa Ackermann",
+              "url": "https://attackontitan.fandom.com/wiki/Mikasa_Ackermann",
+              "quote": "Height 170 cm (850) Weight 68"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-jean",
+          "variant": "height",
+          "difficulty": "hard",
+          "brief": "طول Jean بعد القفزة الزمنية هو 190 سم.",
+          "subject": [
+            "Jean",
+            "Jean Kirstein",
+            "جان"
+          ],
+          "prompt": "كم سنتيمتر طول Jean بعد القفزة الزمنية؟",
+          "correctValue": 190,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Jean Kirstein",
+              "url": "https://attackontitan.fandom.com/wiki/Jean_Kirstein",
+              "quote": "Height 175 cm (850) 190 cm (854)"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-connie",
+          "variant": "height",
+          "difficulty": "hard",
+          "brief": "طول Connie بعد القفزة الزمنية هو 180 سم.",
+          "subject": [
+            "Connie",
+            "Connie Springer",
+            "كوني"
+          ],
+          "prompt": "كم سنتيمتر طول Connie بعد القفزة الزمنية؟",
+          "correctValue": 180,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Connie Springer",
+              "url": "https://attackontitan.fandom.com/wiki/Connie_Springer",
+              "quote": "Height 158 cm (850) 180 cm (854)"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-zeke",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Zeke هو 183 سم.",
+          "subject": [
+            "Zeke",
+            "Zeke Yeager",
+            "زيك"
+          ],
+          "prompt": "كم سنتيمتر طول Zeke؟",
+          "correctValue": 183,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Zeke Yeager",
+              "url": "https://attackontitan.fandom.com/wiki/Zeke_Yeager",
+              "quote": "Height 183 cm 17 m"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

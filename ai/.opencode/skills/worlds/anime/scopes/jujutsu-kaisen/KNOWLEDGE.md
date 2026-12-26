@@ -123,6 +123,8 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
 | 28 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 29 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 30 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
+| 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 
 ---
 
@@ -1367,7 +1369,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
     {
       "familyKey": "anime-estimation",
       "name": "تقديرات من عالم الأنمي",
-      "description": "أرقام تقديرية كنسية موثّقة وثابتة من أنمي جوجوتسو كايسن (S1 + JJK 0 + S2 فقط) بمؤشر يحمل مرساتين رقميتين مرجعيتين واضحتين عند الطرفين (numeric-references): أصابع سوكونا في محطات معروفة، أرقام حلقات وأطوال مواسم S1/S2 المكتملة، مقاييس المعارك والمدد الزمنية المذكورة صراحة في الأنمي، والأطوال والأعمار الكنسية المثبّتة في 2018 — ممنوع أي رقم مانجا غير مقتبس وممنوع جعل الجواب في المنتصف بالضبط.",
+      "description": "أرقام تقديرية كنسية موثّقة وثابتة من أنمي جوجوتسو كايسن (S1 + JJK 0 + S2 فقط) بمؤشر يحمل مرساتين رقميتين مرجعيتين واضحتين عند الطرفين (numeric-references): أصابع سوكونا في محطات معروفة، أرقام حلقات وأطوال مواسم S1/S2 المكتملة، مقاييس المعارك والمدد الزمنية المذكورة صراحة في الأنمي، والأعمار الكنسية المثبّتة في 2018 — ممنوع أي رقم مانجا غير مقتبس وممنوع جعل الجواب في المنتصف بالضبط.",
       "playerSolve": "استعن بالمرجعين الرقميين على طرفي المؤشر وحدسك بأرقام القصة أو الحلقات أو مقاييس المعارك.",
       "modality": "text",
       "closestSliderMode": "numeric-references",
@@ -1396,8 +1398,8 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
         },
         {
           "key": "character-stats",
-          "name": "أطوال وأعمار كنسية (2018)",
-          "brief": "أطوال أو أعمار رسمية موثّقة لشخصيات رئيسية في خط قصة 2018 مع مرساتين رقميتين واضحتين (مثل الأطوال بالسم: غوجو 190، نانامي 184، ميغومي 175، يوجي 173، نوبارا 160؛ والأعمار في 2018: غوجو 28، نانامي 27، يوتا 17، يوجي وميغومي 15)",
+          "name": "أعمار كنسية (2018)",
+          "brief": "أعمار رسمية موثّقة لشخصيات رئيسية في خط قصة 2018 مع مرساتين رقميتين واضحتين (الأطوال لها عائلتها «كم طوله؟»؛ الأعمار في 2018: غوجو 28، نانامي 27، يوتا 17، يوجي وميغومي 15)",
           "closestSliderMode": "numeric-references"
         },
         {
@@ -1489,6 +1491,686 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
         }
       ],
       "capacity": 80
+    },
+    {
+      "familyKey": "episode-number",
+      "name": "في أي حلقة؟",
+      "description": "رقم الحلقة اللي صارت فيها لحظة يعرفها كل متابع. ما ينكشف فيها موت ولا نهاية. السؤال وجوابه من bank بالحرف (content-sources/anime/jujutsu-kaisen/episode-number.json).",
+      "playerSolve": "كم حلقة شفت قبل ما توصلها؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "first-time",
+          "name": "أول مرة",
+          "brief": "The episode something happened in for the first time.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "big-moment",
+          "name": "لحظة كبيرة",
+          "brief": "The episode of a moment everybody remembers.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 9
+        }
+      ],
+      "capacity": 13,
+      "bank": [
+        {
+          "key": "jjk-ep-yuji-heart",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "نزع Sukuna قلب Yuji في الحلقة 5 من Jujutsu Kaisen.",
+          "subject": [
+            "Sukuna",
+            "Ryomen Sukuna",
+            "سوكونا"
+          ],
+          "prompt": "في أي حلقة نزع Sukuna قلب Yuji؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 1",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
+              "quote": "5 5 \"Curse Womb Must Die -II-\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 1",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
+              "quote": "Sukuna confronts Megumi and forcibly removes Yuji's heart"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 5",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_5",
+              "quote": "is the fifth episode of the Jujutsu Kaisen anime adaptation … Sukuna rips out Yuji's heart"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-gojo-domain",
+          "variant": "first-time",
+          "difficulty": "easy",
+          "brief": "فتح Gojo الـDomain حقه Unlimited Void لأول مرة في الحلقة 7 من Jujutsu Kaisen.",
+          "subject": [
+            "Unlimited Void",
+            "Gojo",
+            "Satoru Gojo"
+          ],
+          "prompt": "في أي حلقة فتح Gojo الـDomain لأول مرة؟",
+          "correctValue": 7,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 1",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
+              "quote": "7 7 \"Assault\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 1",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
+              "quote": "Gojo counters Jogo's Domain Expansion with his"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 7",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_7",
+              "quote": "is the seventh episode of the Jujutsu Kaisen anime adaptation"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-todo",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Todo لأول مرة في الحلقة 8 من Jujutsu Kaisen.",
+          "subject": [
+            "Todo",
+            "Aoi Todo",
+            "تودو"
+          ],
+          "prompt": "في أي حلقة ظهر Todo لأول مرة؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 1",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
+              "quote": "8 8 \"Boredom\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 1",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
+              "quote": "Nobara and Megumi meet Kyoto Jujutsu High second-year students"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 8",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_8",
+              "quote": "is the eighth episode of the Jujutsu Kaisen anime adaptation … Aoi Todo and Mai Zenin arrive to confront Megumi and Nobara"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-black-flash",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ضرب Yuji أول Black Flash في الحلقة 19 من Jujutsu Kaisen.",
+          "subject": [
+            "Black Flash",
+            "الوميض الأسود"
+          ],
+          "prompt": "في أي حلقة ضرب Yuji أول Black Flash؟",
+          "correctValue": 19,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 1",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
+              "quote": "19 19 \"Black Flash\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 1",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
+              "quote": "Yuji demonstrates his mastery of the Black Flash technique, which he learned from Todo"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 19",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_19",
+              "quote": "is the nineteenth episode of the Jujutsu Kaisen anime adaptation"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-purple",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Hollow Purple لأول مرة في الحلقة 20 من Jujutsu Kaisen.",
+          "subject": [
+            "Hollow Purple",
+            "Hollow Technique: Purple"
+          ],
+          "prompt": "في أي حلقة ظهر Hollow Purple لأول مرة؟",
+          "correctValue": 20,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 1",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
+              "quote": "20 20 \"Nonstandard\""
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 20",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_20",
+              "quote": "is the twentieth episode of the Jujutsu Kaisen anime adaptation … Red together, resulting in Hollow Technique: Purple"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-toji-stabs",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "طعن Toji خصمه Gojo في الحلقة 27 من Jujutsu Kaisen.",
+          "subject": [
+            "Toji",
+            "Toji Fushiguro",
+            "توجي"
+          ],
+          "prompt": "في أي حلقة طعن Toji خصمه Gojo؟",
+          "correctValue": 27,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "27 3 \"Hidden Inventory 3\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "Toji bypasses Gojo's powers and apparently kills him"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 27",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_27",
+              "quote": "is the twenty-seventh episode of the Jujutsu Kaisen anime adaptation … Toji Fushiguro stabs Satoru from behind, surprising everyone there"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-gojo-toji",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "هزم Gojo خصمه Toji في الحلقة 28 من Jujutsu Kaisen.",
+          "subject": [
+            "Gojo",
+            "Satoru Gojo",
+            "قوجو"
+          ],
+          "prompt": "في أي حلقة هزم Gojo خصمه Toji؟",
+          "correctValue": 28,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "28 4 \"Hidden Inventory 4\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "Hollow Purple, which obliterates the left side of Toji's body"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 28",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_28",
+              "quote": "is the twenty-eighth episode of the Jujutsu Kaisen anime adaptation … Satoru defeats Toji with the all-powerful Hollow Technique: Purple"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-gojo-sealed",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "انختم Gojo داخل Prison Realm في الحلقة 33 من Jujutsu Kaisen.",
+          "subject": [
+            "Prison Realm",
+            "Gojo",
+            "Satoru Gojo"
+          ],
+          "prompt": "في أي حلقة انختم Gojo؟",
+          "correctValue": 33,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "33 9 \"Shibuya Incident – Gate, Open\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "Yuji learns through a Mechamaru earpiece that Gojo has been sealed"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 33",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_33",
+              "quote": "is the thirty-third episode of the Jujutsu Kaisen anime adaptation … reveals that Satoru Gojo has been sealed"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-choso-yuji",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "تقاتل Choso وYuji في الحلقة 37 من Jujutsu Kaisen.",
+          "subject": [
+            "Choso",
+            "تشوسو"
+          ],
+          "prompt": "في أي حلقة تقاتل Choso وYuji؟",
+          "correctValue": 37,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "37 13 \"Red Scale\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "Choso halts the fight and wanders away"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 37",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_37",
+              "quote": "is the thirty-seventh episode of the Jujutsu Kaisen anime adaptation"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-jogo-death",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "حرق Sukuna الشيطان Jogo في الحلقة 40 من Jujutsu Kaisen.",
+          "subject": [
+            "Jogo",
+            "جوقو"
+          ],
+          "prompt": "في أي حلقة حرق Sukuna الشيطان Jogo؟",
+          "correctValue": 40,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "40 16 \"Thunderclap\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "which incinerates Jogo almost instantly"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 40",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_40",
+              "quote": "is the fortieth episode of the Jujutsu Kaisen anime adaptation"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-mahoraga",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "تقاتل Sukuna وMahoraga في الحلقة 41 من Jujutsu Kaisen.",
+          "subject": [
+            "Mahoraga",
+            "ماهوراقا"
+          ],
+          "prompt": "في أي حلقة تقاتل Sukuna وMahoraga؟",
+          "correctValue": 41,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "41 17 \"Thunderclap, Part 2\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "intervenes and battles Mahoraga himself"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 41",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_41",
+              "quote": "is the forty-first episode of the Jujutsu Kaisen anime adaptation"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-nanami-death",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "مات Nanami في الحلقة 42 من Jujutsu Kaisen.",
+          "subject": [
+            "Nanami",
+            "Kento Nanami",
+            "نانامي"
+          ],
+          "prompt": "في أي حلقة مات Nanami؟",
+          "correctValue": 42,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "42 18 \"Right and Wrong\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "Nanami entrusts everything to Yuji before dying"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 42",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_42",
+              "quote": "is the forty-second episode of the Jujutsu Kaisen anime adaptation … Mahito promptly kills Nanami"
+            }
+          ]
+        },
+        {
+          "key": "jjk-ep-nobara",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "لمس Mahito وجه Nobara في الحلقة 43 من Jujutsu Kaisen.",
+          "subject": [
+            "Nobara",
+            "Nobara Kugisaki",
+            "نوبارا"
+          ],
+          "prompt": "في أي حلقة لمس Mahito وجه Nobara؟",
+          "correctValue": 43,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 47,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "43 19 \"Right and Wrong, Part 2\""
+            },
+            {
+              "source": "Wikipedia: Jujutsu Kaisen season 2",
+              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
+              "quote": "allowing the real Mahito to land a direct hit on Nobara's face with Idle Transfiguration"
+            },
+            {
+              "source": "Jujutsu-kaisen Fandom: Episode 43",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_43",
+              "quote": "is the forty-third episode of the Jujutsu Kaisen anime adaptation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-height",
+      "name": "كم طوله؟",
+      "description": "طول شخصية مشهورة بالسنتيمتر، من الرقم الرسمي بس. السؤال وجوابه من bank بالحرف (content-sources/anime/jujutsu-kaisen/height.json).",
+      "playerSolve": "حطه جنب واحد تعرف طوله.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "height",
+          "name": "كم طوله؟",
+          "brief": "The official height of a character everybody knows.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "capacity": 5,
+      "bank": [
+        {
+          "key": "jjk-h-yuji",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Yuji هو 173 سم.",
+          "subject": [
+            "Yuji",
+            "Yuji Itadori",
+            "يوجي"
+          ],
+          "prompt": "كم سنتيمتر طول Yuji؟",
+          "correctValue": 173,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Jujutsu-kaisen Fandom: Yuji Itadori",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Yuji_Itadori",
+              "quote": "Height 173 cm (5'8\") Weight 80"
+            }
+          ]
+        },
+        {
+          "key": "jjk-h-megumi",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Megumi هو 175 سم.",
+          "subject": [
+            "Megumi",
+            "Megumi Fushiguro",
+            "ميقومي"
+          ],
+          "prompt": "كم سنتيمتر طول Megumi؟",
+          "correctValue": 175,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Jujutsu-kaisen Fandom: Megumi Fushiguro",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Megumi_Fushiguro",
+              "quote": "Height 175 cm (5'9\") Weight 60"
+            }
+          ]
+        },
+        {
+          "key": "jjk-h-nobara",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Nobara هو 160 سم.",
+          "subject": [
+            "Nobara",
+            "Nobara Kugisaki",
+            "نوبارا"
+          ],
+          "prompt": "كم سنتيمتر طول Nobara؟",
+          "correctValue": 160,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Jujutsu-kaisen Fandom: Nobara Kugisaki",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Nobara_Kugisaki",
+              "quote": "Height 160 cm (5'3\") Hair Color"
+            }
+          ]
+        },
+        {
+          "key": "jjk-h-nanami",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Nanami هو 184 سم.",
+          "subject": [
+            "Nanami",
+            "Kento Nanami",
+            "نانامي"
+          ],
+          "prompt": "كم سنتيمتر طول Nanami؟",
+          "correctValue": 184,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Jujutsu-kaisen Fandom: Kento Nanami",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Kento_Nanami",
+              "quote": "Height 184 cm (6'0½\") Hair Color"
+            }
+          ]
+        },
+        {
+          "key": "jjk-h-maki",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Maki هو 170 سم.",
+          "subject": [
+            "Maki",
+            "Maki Zenin",
+            "ماكي"
+          ],
+          "prompt": "كم سنتيمتر طول Maki؟",
+          "correctValue": 170,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Jujutsu-kaisen Fandom: Maki Zenin",
+              "url": "https://jujutsu-kaisen.fandom.com/wiki/Maki_Zenin",
+              "quote": "Height 170 cm (5'7\") Hair Color"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

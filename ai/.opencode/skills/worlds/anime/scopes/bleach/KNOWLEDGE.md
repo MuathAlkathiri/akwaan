@@ -162,6 +162,8 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
+| 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 
 ---
 
@@ -1401,7 +1403,7 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
     {
       "familyKey": "anime-estimation",
       "name": "تقديرات من عالم الأنمي",
-      "description": "أرقام تقديرية ممتعة وموثّقة ومكتملة (لا تتغير مع عرض Cour 4) من عالم أنمي بليتش الكنسي، دائمًا ≥ 15 وبمؤشر يحمل أمثلة مرجعية واضحة عند الطرفين — تشمل طول الأقواس/المسلسل المكتمل، المدد التاريخية، مقاييس الغوتي 13 والقدرات، والأطوال الرسمية الموثّقة للشخصيات ذات التباين الواضح. ممنوع الأرقام الصغيرة (1..13 فرق، 1..10 إسبادا) وممنوع أرقام Cour 4 غير المقتبس.",
+      "description": "أرقام تقديرية ممتعة وموثّقة ومكتملة (لا تتغير مع عرض Cour 4) من عالم أنمي بليتش الكنسي، دائمًا ≥ 15 وبمؤشر يحمل أمثلة مرجعية واضحة عند الطرفين — تشمل طول الأقواس/المسلسل المكتمل، المدد التاريخية، ومقاييس الغوتي 13 والقدرات. الأطوال لها عائلتها «كم طوله؟» (`character-height`). ممنوع الأرقام الصغيرة (1..13 فرق، 1..10 إسبادا) وممنوع أرقام Cour 4 غير المقتبس.",
       "playerSolve": "استعن بالمرجعين المحددين على طرفي المؤشر وحدسك بحجم الآرك أو الحقبة التاريخية أو طول الشخصية في بليتش.",
       "modality": "text",
       "closestSliderMode": "numeric-references",
@@ -1432,12 +1434,6 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           "key": "world-scale",
           "name": "مقاييس الغوتي والقدرات",
           "brief": "أرقام كمية ثابتة ومذكورة صراحة في بليتش ≥ 15 (مثل 320 مقاطعة في الروكونغاي بمعدل 80 لكل اتجاه، 46 عضوًا في الغرفة المركزية 46، 26 حرفًا لأبجدية الستيرنريتر، 99 أعلى رقم لتعويذات الكيدو، 15 مليون درجة مئوية حرارة بانكاي ياماموتو زانكا نو تاتشي، 500 ضعف سرعة الصوت لسرعة بانكاي غين، 100 مليون نصل لسينبونزاكورا كاغيوشي)",
-          "closestSliderMode": "numeric-references"
-        },
-        {
-          "key": "character-heights",
-          "name": "أطوال شخصيات موثّقة",
-          "brief": "الطول الرسمي بالسنتيمتر لشخصيات أيقونية متباينة بوضوح مع مراجع طرفية مألوفة (مثل توشيرو هيتسوغايا 133 سم، روكيا 144 سم، ياماموتو 168 سم، إيتشيغو في البداية 174 سم / بعد القفزة 181 سم مع تثبيت الحقبة، بياكويا 180 سم، آيزن 186 سم، رينجي 188 سم، تشاد 197 سم، كينباتشي 202 سم، ساجين كومامورا 288 سم)",
           "closestSliderMode": "numeric-references"
         }
       ],
@@ -1523,6 +1519,821 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
         }
       ],
       "capacity": 80
+    },
+    {
+      "familyKey": "episode-number",
+      "name": "في أي حلقة؟",
+      "description": "رقم الحلقة اللي صارت فيها لحظة يعرفها كل متابع. ما ينكشف فيها موت ولا نهاية. السؤال وجوابه من bank بالحرف (content-sources/anime/bleach/episode-number.json).",
+      "playerSolve": "كم حلقة شفت قبل ما توصلها؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "first-time",
+          "name": "أول مرة",
+          "brief": "The episode something happened in for the first time.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "big-moment",
+          "name": "لحظة كبيرة",
+          "brief": "The episode of a moment everybody remembers.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "bl-ep-zangetsu-name",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "عرف Ichigo إن اسم سيفه Zangetsu في الحلقة 20 من Bleach.",
+          "subject": [
+            "Zangetsu",
+            "زانقيتسو"
+          ],
+          "prompt": "في أي حلقة من Bleach عرف Ichigo اسم سيفه؟",
+          "correctValue": 20,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 366,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 1",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_1",
+              "quote": "20 20 \"Ichimaru Gin's Shadow\""
+            },
+            {
+              "source": "Wikipedia: Bleach season 1",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_1",
+              "quote": "Ichigo learns that Zangetsu is the name of his zanpakutō"
+            },
+            {
+              "source": "Bleach Fandom: Gin Ichimaru's Shadow",
+              "url": "https://bleach.fandom.com/wiki/Gin_Ichimaru's_Shadow",
+              "quote": "is the twentieth episode of the Bleach anime"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-ichigo-bankai",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "أطلق Ichigo أول Bankai له، Tensa Zangetsu، في الحلقة 58 من Bleach.",
+          "subject": [
+            "Tensa Zangetsu",
+            "Ichigo Bankai"
+          ],
+          "prompt": "في أي حلقة من Bleach أطلق Ichigo أول Bankai؟",
+          "correctValue": 58,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 366,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 3",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+              "quote": "58 17 \"Unseal! The Black Blade, the Miraculous Power\""
+            },
+            {
+              "source": "Wikipedia: Bleach season 3",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+              "quote": "Ichigo uses his own bankai, Tensa Zangetsu, which makes him incredibly fast"
+            },
+            {
+              "source": "Bleach Fandom: Release! The Black Blade, the Miraculous Power",
+              "url": "https://bleach.fandom.com/wiki/Release!_The_Black_Blade,_the_Miraculous_Power",
+              "quote": "is the fifty-eighth episode of the Bleach anime"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-aizen-hinamori",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "طعن Aizen مساعدته Hinamori في الحلقة 60 من Bleach.",
+          "subject": [
+            "Aizen",
+            "Sōsuke Aizen",
+            "ايزن"
+          ],
+          "prompt": "في أي حلقة من Bleach طعن Aizen مساعدته Hinamori؟",
+          "correctValue": 60,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 366,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 3",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+              "quote": "60 19 \"Reality of the Despair, the Assassin's Dagger Is Swung\""
+            },
+            {
+              "source": "Wikipedia: Bleach season 3",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+              "quote": "Aizen impales Hinamori with his sword"
+            },
+            {
+              "source": "Bleach Fandom: Reality of the Despair, the Assassin's Dagger is Swung",
+              "url": "https://bleach.fandom.com/wiki/Reality_of_the_Despair,_the_Assassin's_Dagger_is_Swung",
+              "quote": "is the sixtieth episode of the Bleach anime"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-grimmjow",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "هزم Ichigo خصمه Grimmjow في الحلقة 167 من Bleach.",
+          "subject": [
+            "Grimmjow",
+            "قريمجو"
+          ],
+          "prompt": "في أي حلقة من Bleach هزم Ichigo خصمه Grimmjow؟",
+          "correctValue": 167,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 366,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 8",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_8",
+              "quote": "167 16 \"The Moment of Conclusion, The End of Grimmjow\""
+            },
+            {
+              "source": "Wikipedia: Bleach season 8",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_8",
+              "quote": "He uses his strongest attack on Ichigo, but Ichigo overcomes it and deals a final blow"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-nnoitra",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "هزم Kenpachi خصمه Nnoitra في الحلقة 202 من Bleach.",
+          "subject": [
+            "Nnoitra",
+            "Kenpachi vs Nnoitra"
+          ],
+          "prompt": "في أي حلقة من Bleach هزم Kenpachi خصمه Nnoitra؟",
+          "correctValue": 202,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 366,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 10",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_10",
+              "quote": "202 13 \"Fierce Fighting Conclusion! Who's the Strongest?\""
+            },
+            {
+              "source": "Wikipedia: Bleach season 10",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_10",
+              "quote": "He charges Kenpachi, who inflicts the finishing blow"
+            },
+            {
+              "source": "Bleach Fandom: Fierce Fighting Conclusion! Who's the Strongest?",
+              "url": "https://bleach.fandom.com/wiki/Fierce_Fighting_Conclusion!_Who's_the_Strongest%3F",
+              "quote": "is the two hundred second episode of the Bleach anime … Kenpachi and Nnoitra clash, resulting in Nnoitra's defeat"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-ichigo-returns",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "تحوّل Ichigo تحوله الكامل في قتال Ichigo vs Ulquiorra في الحلقة 271 من Bleach.",
+          "subject": [
+            "Ichigo vs Ulquiorra",
+            "Vasto Lorde Ichigo"
+          ],
+          "prompt": "في أي حلقة من Bleach تحوّل Ichigo ضد Ulquiorra؟",
+          "correctValue": 271,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 366,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 14",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+              "quote": "271 6 \"Ichigo Dies! Orihime, the Cry of Sorrow!\""
+            },
+            {
+              "source": "Wikipedia: Bleach season 14",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+              "quote": "Orihime's lament breakdown unexpectedly triggers Ichigo to undergo a fully hollowfication"
+            },
+            {
+              "source": "Bleach Fandom: Ichigo Dies! Orihime, the Cry of Sorrow!",
+              "url": "https://bleach.fandom.com/wiki/Ichigo_Dies!_Orihime,_the_Cry_of_Sorrow!",
+              "quote": "is the two hundred seventy first episode of the Bleach anime … As Ichigo Kurosaki's Hollow form completely takes him over, he begins battling Ulquiorra Cifer again"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-gin-death",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "مات Gin في الحلقة 308 من Bleach.",
+          "subject": [
+            "Gin",
+            "Gin Ichimaru",
+            "قين"
+          ],
+          "prompt": "في أي حلقة من Bleach مات Gin؟",
+          "correctValue": 308,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 366,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 14",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+              "quote": "308 43 \"Goodbye...Rangiku\""
+            },
+            {
+              "source": "Wikipedia: Bleach season 14",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+              "quote": "Gin, seeing the changed look in Ichigo's eyes, rests in peace"
+            },
+            {
+              "source": "Bleach Fandom: Goodbye...Rangiku",
+              "url": "https://bleach.fandom.com/wiki/Goodbye...Rangiku",
+              "quote": "is the three hundred and eighth episode of the Bleach anime"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-final-getsuga",
+          "variant": "first-time",
+          "difficulty": "easy",
+          "brief": "ظهر Final Getsuga Tensho في الحلقة 309 من Bleach.",
+          "subject": [
+            "Final Getsuga Tensho",
+            "Mugetsu"
+          ],
+          "prompt": "في أي حلقة من Bleach ظهر Final Getsuga Tensho؟",
+          "correctValue": 309,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 366,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 14",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+              "quote": "309 44 \"Fierce Fighting Conclusion! Release, the Final Getsuga Tenshō!\""
+            },
+            {
+              "source": "Wikipedia: Bleach season 14",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+              "quote": "Ichigo then unleashes the Final Getsuga Tenshō"
+            },
+            {
+              "source": "Bleach Fandom: Fierce Fighting Conclusion! Release, the Final Getsuga Tenshō!",
+              "url": "https://bleach.fandom.com/wiki/Fierce_Fighting_Conclusion!_Release,_the_Final_Getsuga_Tensh%C5%8D!",
+              "quote": "is the three hundred ninth episode of the Bleach anime … Ichigo Kurosaki uses the Final Getsuga Tenshō against Sousuke Aizen"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-rukia-returns-power",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "رجّعت Rukia قوة Ichigo في الحلقة 361 من Bleach.",
+          "subject": [
+            "Rukia",
+            "Rukia Kuchiki",
+            "روكيا"
+          ],
+          "prompt": "في أي حلقة من Bleach رجّعت Rukia قوة Ichigo؟",
+          "correctValue": 361,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 366,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 16",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_16",
+              "quote": "361 19 \"A New Appearance! The Gotei 13 Arrives!\""
+            },
+            {
+              "source": "Wikipedia: Bleach season 16",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_16",
+              "quote": "Ichigo is then impaled by a sword held by Rukia which causes him to become a Soul Reaper once again"
+            },
+            {
+              "source": "Bleach Fandom: A New Appearance! Meet the Gotei 13!",
+              "url": "https://bleach.fandom.com/wiki/A_New_Appearance!_Meet_the_Gotei_13!",
+              "quote": "is the three hundred and sixty-first episode of the Bleach anime … is stabbed by Rukia Kuchiki and has his Shinigami powers returned to him"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-yamamoto-bankai",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "أطلق Yamamoto الـBankai في الحلقة 6 من Bleach: Thousand-Year Blood War.",
+          "subject": [
+            "Yamamoto",
+            "Zanka no Tachi",
+            "ياماموتو"
+          ],
+          "prompt": "في أي حلقة من Bleach TYBW أطلق Yamamoto الـBankai؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+              "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+              "quote": "372 6 \"The Fire\""
+            },
+            {
+              "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+              "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+              "quote": "Yamamoto activates his Bankai, Zanka no Tachi, which causes water to evaporate"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-ichigo-two-swords",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "صار لـIchigo سيفين في الحلقة 13 من Bleach: Thousand-Year Blood War.",
+          "subject": [
+            "Ichigo",
+            "Zangetsu"
+          ],
+          "prompt": "في أي حلقة من Bleach TYBW صار لـIchigo سيفين؟",
+          "correctValue": 13,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+              "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+              "quote": "379 13 \"The Blade Is Me\""
+            },
+            {
+              "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+              "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+              "quote": "Ichigo embraces both embodiments, manifesting his new dual-bladed Shikai"
+            }
+          ]
+        },
+        {
+          "key": "bl-ep-rukia-bankai",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "أطلقت Rukia الـBankai، Hakka no Togame، في الحلقة 19 من Bleach: Thousand-Year Blood War.",
+          "subject": [
+            "Hakka no Togame",
+            "Rukia",
+            "روكيا"
+          ],
+          "prompt": "في أي حلقة من Bleach TYBW أطلقت Rukia الـBankai؟",
+          "correctValue": 19,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+              "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+              "quote": "385 19 \"The White Haze\""
+            },
+            {
+              "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+              "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+              "quote": "Rukia unleashes her dangerous Bankai, Hakka no Togame"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-height",
+      "name": "كم طوله؟",
+      "description": "طول شخصية مشهورة بالسنتيمتر، من الرقم الرسمي بس. السؤال وجوابه من bank بالحرف (content-sources/anime/bleach/height.json).",
+      "playerSolve": "حطه جنب واحد تعرف طوله.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "height",
+          "name": "كم طوله؟",
+          "brief": "The official height of a character everybody knows.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "bl-h-ichigo",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Ichigo أول المسلسل هو 174 سم.",
+          "subject": [
+            "Ichigo",
+            "Ichigo Kurosaki",
+            "ايتشيقو"
+          ],
+          "prompt": "كم سنتيمتر طول Ichigo أول المسلسل؟",
+          "correctValue": 174,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Ichigo Kurosaki",
+              "url": "https://bleach.fandom.com/wiki/Ichigo_Kurosaki",
+              "quote": "Height 174 cm (5'8¾\") ( formerly)"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-rukia",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Rukia هو 144 سم.",
+          "subject": [
+            "Rukia",
+            "Rukia Kuchiki",
+            "روكيا"
+          ],
+          "prompt": "كم سنتيمتر طول Rukia؟",
+          "correctValue": 144,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Rukia Kuchiki",
+              "url": "https://bleach.fandom.com/wiki/Rukia_Kuchiki",
+              "quote": "Height 144 cm (4'9\") Weight 33"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-hitsugaya",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Hitsugaya هو 133 سم.",
+          "subject": [
+            "Hitsugaya",
+            "Tōshirō Hitsugaya",
+            "هيتسوقايا"
+          ],
+          "prompt": "كم سنتيمتر طول Hitsugaya؟",
+          "correctValue": 133,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Tōshirō Hitsugaya",
+              "url": "https://bleach.fandom.com/wiki/T%C5%8Dshir%C5%8D_Hitsugaya",
+              "quote": "Height 133 cm (4'4½\") Weight 28"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-kenpachi",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Kenpachi هو 202 سم.",
+          "subject": [
+            "Kenpachi",
+            "Kenpachi Zaraki",
+            "كينباتشي"
+          ],
+          "prompt": "كم سنتيمتر طول Kenpachi؟",
+          "correctValue": 202,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Kenpachi Zaraki",
+              "url": "https://bleach.fandom.com/wiki/Kenpachi_Zaraki",
+              "quote": "Height 202 cm (6'8\") Weight 90"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-chad",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Chad هو 197 سم.",
+          "subject": [
+            "Chad",
+            "Yasutora Sado",
+            "تشاد"
+          ],
+          "prompt": "كم سنتيمتر طول Chad؟",
+          "correctValue": 197,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Yasutora Sado",
+              "url": "https://bleach.fandom.com/wiki/Yasutora_Sado",
+              "quote": "Height 197 cm (6'6”) Weight 112"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-yoruichi",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Yoruichi هو 156 سم.",
+          "subject": [
+            "Yoruichi",
+            "Yoruichi Shihōin",
+            "يورويتشي"
+          ],
+          "prompt": "كم سنتيمتر طول Yoruichi؟",
+          "correctValue": 156,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Yoruichi Shihōin",
+              "url": "https://bleach.fandom.com/wiki/Yoruichi_Shih%C5%8Din",
+              "quote": "Height 156 cm (5'1½\") Weight 42"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-aizen",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Aizen هو 186 سم.",
+          "subject": [
+            "Aizen",
+            "Sōsuke Aizen",
+            "ايزن"
+          ],
+          "prompt": "كم سنتيمتر طول Aizen؟",
+          "correctValue": 186,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Sōsuke Aizen",
+              "url": "https://bleach.fandom.com/wiki/S%C5%8Dsuke_Aizen",
+              "quote": "Height 186 cm (6'1\") Weight 74"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-byakuya",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Byakuya هو 180 سم.",
+          "subject": [
+            "Byakuya",
+            "Byakuya Kuchiki",
+            "بياكويا"
+          ],
+          "prompt": "كم سنتيمتر طول Byakuya؟",
+          "correctValue": 180,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Byakuya Kuchiki",
+              "url": "https://bleach.fandom.com/wiki/Byakuya_Kuchiki",
+              "quote": "Height 180 cm (5'11\") Weight 64"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-renji",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Renji هو 188 سم.",
+          "subject": [
+            "Renji",
+            "Renji Abarai",
+            "رينجي"
+          ],
+          "prompt": "كم سنتيمتر طول Renji؟",
+          "correctValue": 188,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Renji Abarai",
+              "url": "https://bleach.fandom.com/wiki/Renji_Abarai",
+              "quote": "Height 188 cm (6'2\") Weight 78"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-urahara",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Urahara هو 183 سم.",
+          "subject": [
+            "Urahara",
+            "Kisuke Urahara",
+            "اوراهارا"
+          ],
+          "prompt": "كم سنتيمتر طول Urahara؟",
+          "correctValue": 183,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Kisuke Urahara",
+              "url": "https://bleach.fandom.com/wiki/Kisuke_Urahara",
+              "quote": "Height 183 cm (6'0\") Weight 69"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-ulquiorra",
+          "variant": "height",
+          "difficulty": "hard",
+          "brief": "طول Ulquiorra هو 169 سم.",
+          "subject": [
+            "Ulquiorra",
+            "Ulquiorra Cifer",
+            "اولكيورا"
+          ],
+          "prompt": "كم سنتيمتر طول Ulquiorra؟",
+          "correctValue": 169,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Ulquiorra Cifer",
+              "url": "https://bleach.fandom.com/wiki/Ulquiorra_Cifer",
+              "quote": "Height 169 cm (5'6½\") Weight 55"
+            }
+          ]
+        },
+        {
+          "key": "bl-h-orihime",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Orihime هو 157 سم.",
+          "subject": [
+            "Orihime",
+            "Orihime Inoue",
+            "اوريهيمي"
+          ],
+          "prompt": "كم سنتيمتر طول Orihime؟",
+          "correctValue": 157,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Bleach Fandom: Orihime Inoue",
+              "url": "https://bleach.fandom.com/wiki/Orihime_Inoue",
+              "quote": "Height 157 cm (5'2\") Weight 45"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
