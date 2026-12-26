@@ -823,7 +823,7 @@ describe('the clip window: the singer, never the sung title', () => {
 
 describe('«كم مدة الأغنية؟» in every Music Scope', () => {
   it.each(MUSIC_SCOPES)(
-    'is a numeric مين أقرب family in %s, active only in زمن الطيبين',
+    'is a numeric مين أقرب family in %s, paused',
     (scope) => {
       const family = catalogOf(scope).families.find(
         (entry) => entry.familyKey === 'song-length',
@@ -833,20 +833,20 @@ describe('«كم مدة الأغنية؟» in every Music Scope', () => {
       expect(family!.closestSliderMode).toBe('numeric-range');
       expect(isSongLengthSlot('closest', family!.familyKey)).toBe(true);
       // Owner, 2026-12-14: everyday songs all last 3–5 minutes, so guessing a
-      // length is dull; only زمن الطيبين, whose recordings run 3 to 45+
-      // minutes, keeps it. A Scope without a song catalog keeps its own
-      // reason.
+      // length is dull. 2026-12-26: زمن الطيبين dropped it too. A Scope
+      // without a song catalog keeps its own reason.
       const svc = new FirstNoteSongCatalogService({
         listArtistSongs: jest.fn(),
       });
       expect(svc.covers('zaman-al-tayyibin')).toBe(true);
-      expect(family!.status).toBe(
-        scope === 'zaman-al-tayyibin' ? 'active' : 'paused',
+      expect(family!.status).toBe('paused');
+      expect(family!.pausedReason).toMatch(
+        scope === 'zaman-al-tayyibin'
+          ? /2026-12-26/
+          : svc.covers(scope)
+            ? /2026-12-14/
+            : /Data/,
       );
-      if (family!.status === 'paused')
-        expect(family!.pausedReason).toMatch(
-          svc.covers(scope) ? /2026-12-14/ : /Data/,
-        );
     },
   );
 
