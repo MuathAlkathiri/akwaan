@@ -53,6 +53,8 @@ interface SpeechRecognitionEventLike extends Event {
 
 interface SpeechRecognitionErrorEventLike extends Event {
   error: string;
+  /** The browser's own words for why; Safari passes on Apple's. */
+  message?: string;
 }
 
 interface SpeechRecognitionLike extends EventTarget {
@@ -124,16 +126,30 @@ export const ENABLED_GRACE_MS = 600;
  * A permission refusal after this hook has already heard the player is the
  * browser refusing an overlapping start, not the player saying no. It is
  * retried this many times in a row before it is believed — and "in a row"
- * starts again with every picture, every sound heard, and every tap on the
- * mic, so one bad moment cannot silence the rest of a turn.
+ * starts again with every picture, every engine that worked, and every tap on
+ * the mic, so one bad moment cannot silence the rest of a turn.
  */
 const MAX_REFUSALS_AFTER_HEARING = 3;
 /**
- * Engine errors in a row («network», «audio-capture», «aborted», a start that
- * throws) a whole-turn listener rides out on its own, a little later each time,
- * before it stops asking for this item.
+ * Failed engines in a row («network», «audio-capture», «aborted», a start that
+ * throws, an engine that ends at once) a whole-turn listener rides out on its
+ * own, a little later each time, before it stops and waits for a tap.
+ *
+ * Only a finished sentence or an engine that stays open (`HEALTHY_ENGINE_MS`)
+ * starts the count again. Hearing something does not: in a loud room every
+ * engine hears something, and a phone whose speech service kept failing opened
+ * and closed the mic for the whole turn (playtest, 2026-12-25).
  */
 const MAX_TRANSIENT_ERRORS = 5;
+/** An engine whose audio has been open this long works, whatever ends it. */
+const HEALTHY_ENGINE_MS = 2_000;
+/** The server keeps this much of each error; see `compactMicEvidence`. */
+const MAX_ERROR_NOTE = 48;
+/**
+ * Safari has no «no-speech». Its «aborted» covers every way Apple's speech task
+ * can fail, silence included, and only the message tells them apart.
+ */
+const APPLE_SILENCE = /no speech/i;
 
 /**
  * Which speech engine is behind `SpeechRecognition`. They differ in ways the
@@ -180,11 +196,14 @@ export interface VoiceAttemptMeta {
 
 /** What the mic is doing right now, for an answer that did not come from it. */
 export interface VoiceMicStatus {
-  state: VoiceInputState | "muted";
+  state: VoiceInputState | "muted" | "gave-up";
   eng: VoiceEngineKind;
   /** Engines opened since the turn, item or question last changed. */
   engines: number;
-  /** Engine errors since the last hand-over, most recent last. */
+  /**
+   * Engine errors since the last hand-over, most recent last: the name, how
+   * long that engine had been open, and the browser's reason if it gave one.
+   */
   errors: string[];
 }
 
@@ -253,6 +272,14 @@ export function useVoiceInput({
   state: VoiceInputState;
   transcript: string;
   muted: boolean;
+  /**
+   * A whole-turn listener is holding the mic for the player. Stays true from
+   * one engine to the next, so a screen can show one steady state; false once
+   * it is muted, refused, offline or `stalled`.
+   */
+  listening: boolean;
+  /** It stopped trying by itself; a tap on the mic starts it again. */
+  stalled: boolean;
   start: () => void;
   stop: (nextState?: VoiceInputState) => void;
   toggleMute: () => void;
@@ -264,6 +291,7 @@ export function useVoiceInput({
   const [state, setState] = useState<VoiceInputState>("idle");
   const [transcript, setTranscript] = useState("");
   const [muted, setMuted] = useState(false);
+  const [stalled, setStalled] = useState(false);
   // Counts returns to the page, so each one asks again for a listen.
   const [pageReturns, setPageReturns] = useState(0);
 
@@ -307,17 +335,28 @@ export function useVoiceInput({
   const connectionRef = useRef(connection);
   const stateRef = useRef(state);
   const mutedRef = useRef(muted);
+  const stalledRef = useRef(stalled);
+  const healthyTimerRef = useRef<number>();
   const mountedRef = useRef(true);
 
   enabledRef.current = enabled;
   connectionRef.current = connection;
   stateRef.current = state;
   mutedRef.current = muted;
+  stalledRef.current = stalled;
   langRef.current = lang;
 
   const gaveUp = () =>
     autoListenRef.current &&
-    transientErrorsRef.current >= MAX_TRANSIENT_ERRORS;
+    transientErrorsRef.current + emptyEndsRef.current >= MAX_TRANSIENT_ERRORS;
+
+  /** The mic works, or somebody asked for it again: no failure counts now. */
+  const forgetFailures = useCallback(() => {
+    refusalsRef.current = 0;
+    emptyEndsRef.current = 0;
+    transientErrorsRef.current = 0;
+    setStalled(false);
+  }, []);
 
   useEffect(() => {
     callbackRef.current = onFinalTranscript;
@@ -379,6 +418,7 @@ export function useVoiceInput({
         return;
       }
       clearStopSafetyTimer();
+      window.clearTimeout(healthyTimerRef.current);
       if (ctrl.recognition) {
         ctrl.recognition.onresult = null;
         ctrl.recognition.onerror = null;
@@ -421,6 +461,7 @@ export function useVoiceInput({
     ) => {
       clearTimer();
       clearGraceTimer();
+      window.clearTimeout(healthyTimerRef.current);
       finalHandledRef.current = false;
       const ctrl = ctrlRef.current;
       if (!preservePendingStart) {
@@ -513,6 +554,12 @@ export function useVoiceInput({
     // Whether the microphone had already worked before THIS engine started.
     const heardEarlier = heardBeforeRef.current;
 
+    const noteError = (note: string) => {
+      errorsRef.current = [
+        ...errorsRef.current,
+        note.slice(0, MAX_ERROR_NOTE),
+      ].slice(-3);
+    };
     const isStale = () => ctrl.retired || ctrl.recognition !== recognition;
 
     const measure = (src: VoiceAttemptMeta["src"]): VoiceAttemptMeta => ({
@@ -527,9 +574,6 @@ export function useVoiceInput({
     const heard = () => {
       heardSomething = true;
       heardBeforeRef.current = true;
-      refusalsRef.current = 0;
-      emptyEndsRef.current = 0;
-      transientErrorsRef.current = 0;
       sentenceStartedAt ??= Date.now();
     };
     const forgetSentence = () => {
@@ -551,6 +595,7 @@ export function useVoiceInput({
     ) => {
       metaRef.current = measure(src);
       errorsRef.current = [];
+      forgetFailures();
       forgetSentence();
       setTranscript(finalTranscript);
       if (hot) {
@@ -631,7 +676,13 @@ export function useVoiceInput({
     recognition.onaudiostart = () => {
       if (isStale()) return;
       ctrl.phase = "listening";
-      refusalsRef.current = 0;
+      // From here, not from the start: until the audio opens the browser may
+      // still be asking the player.
+      window.clearTimeout(healthyTimerRef.current);
+      healthyTimerRef.current = window.setTimeout(
+        forgetFailures,
+        HEALTHY_ENGINE_MS,
+      );
     };
 
     recognition.onresult = (event) => {
@@ -710,11 +761,19 @@ export function useVoiceInput({
     recognition.onerror = (event) => {
       if (isStale()) return;
       finalHandledRef.current = false;
-      errorsRef.current = [...errorsRef.current, event.error].slice(-3);
-      if (event.error !== "no-speech") failed = true;
+      window.clearTimeout(healthyTimerRef.current);
+      const openMs = Date.now() - startedAt;
+      const reason = event.message?.replace(/\s+/g, " ").trim();
+      noteError(`${event.error} ${openMs}ms${reason ? ` ${reason}` : ""}`);
+      const silence =
+        event.error === "no-speech" ||
+        (event.error === "aborted" &&
+          openMs >= EMPTY_END_MS &&
+          APPLE_SILENCE.test(reason ?? ""));
+      if (!silence) failed = true;
       const refused =
         event.error === "not-allowed" || event.error === "service-not-allowed";
-      if (event.error === "no-speech") {
+      if (silence) {
         setState("no-speech");
       } else if (
         refused &&
@@ -728,13 +787,14 @@ export function useVoiceInput({
       } else {
         transientErrorsRef.current += 1;
         setState("error");
+        if (gaveUp()) setStalled(true);
       }
       // Keep the controller in `stopping` until the engine's real `onend`
       // arrives (or the 1500 ms safety timeout fires), so no new engine can
-      // overlap the dying one. For `no-speech`, keep `retired = false` so
+      // overlap the dying one. For a silence, keep `retired = false` so
       // `onend` can still deliver any last interim reading.
       ctrl.phase = "stopping";
-      if (event.error !== "no-speech") {
+      if (!silence) {
         ctrl.retired = true;
       }
       ctrl.skip = undefined;
@@ -757,9 +817,14 @@ export function useVoiceInput({
             if (Date.now() - startedAt < EMPTY_END_MS) {
               emptyEndsRef.current += 1;
             }
-            setState((current) =>
-              current === "listening" ? "no-speech" : current,
-            );
+            if (gaveUp()) {
+              setState("error");
+              setStalled(true);
+            } else {
+              setState((current) =>
+                current === "listening" ? "no-speech" : current,
+              );
+            }
           }
         } else {
           if (!finalHandledRef.current && lastReading) {
@@ -780,12 +845,15 @@ export function useVoiceInput({
         ctrl.phase = "listening";
       }
     } catch {
-      errorsRef.current = [...errorsRef.current, "start-threw"].slice(-3);
+      noteError("start-threw");
       transientErrorsRef.current += 1;
       reachOff(recognition);
       setState("error");
+      if (gaveUp()) setStalled(true);
     }
-  }, [armStopSafety, clearGraceTimer, clearTimer, reachOff]);
+    // `gaveUp` reads refs only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [armStopSafety, clearGraceTimer, clearTimer, forgetFailures, reachOff]);
 
   launchRef.current = launchEngine;
 
@@ -875,10 +943,14 @@ export function useVoiceInput({
   }, [clearGraceTimer, connection, enabled, state, stop]);
 
   useEffect(() => {
-    // A new picture is a fresh start for everything that counts failures.
+    // A new picture asks a mic that failed once more, not five times more: a
+    // phone that cannot listen would open and close it on every picture.
     refusalsRef.current = 0;
+    transientErrorsRef.current = Math.min(
+      transientErrorsRef.current + emptyEndsRef.current,
+      MAX_TRANSIENT_ERRORS - 1,
+    );
     emptyEndsRef.current = 0;
-    transientErrorsRef.current = 0;
     errorsRef.current = [];
     recentFinalsRef.current = [];
     const ctrl = ctrlRef.current;
@@ -896,6 +968,9 @@ export function useVoiceInput({
       return;
     }
     enginesRef.current = 0;
+    // The one try a mic that failed gets here is made at once, not after the
+    // wait its failures had earned.
+    if (transientErrorsRef.current > 0) quickRestartRef.current = true;
     // The last engine may still be letting go of the mic (a tap on «تخطي» stops
     // it) with the next start already waiting for it. Keep that start: the
     // state is already "idle", so nothing else would ever ask again and the mic
@@ -928,9 +1003,7 @@ export function useVoiceInput({
     };
     const comeBack = () => {
       // Whatever failed on the way out or while hidden was not the player.
-      refusalsRef.current = 0;
-      emptyEndsRef.current = 0;
-      transientErrorsRef.current = 0;
+      forgetFailures();
       setPageReturns((count) => count + 1);
     };
     const onVisibility = () => {
@@ -949,7 +1022,7 @@ export function useVoiceInput({
       window.removeEventListener("pagehide", letGo);
       window.removeEventListener("pageshow", onPageShow);
     };
-  }, [stop]);
+  }, [forgetFailures, stop]);
 
   // Cleanup on unmount: cancel all timers and abort any open engine without
   // scheduling a post-unmount restart.
@@ -961,6 +1034,7 @@ export function useVoiceInput({
       clearTimer();
       clearGraceTimer();
       clearStopSafetyTimer();
+      window.clearTimeout(healthyTimerRef.current);
       ctrl.pendingStart = false;
       const rec = ctrl.recognition;
       ctrl.recognition = undefined;
@@ -985,11 +1059,9 @@ export function useVoiceInput({
     // failures starts again, including a refusal that had been believed.
     const retry =
       !mutedRef.current &&
-      (gaveUp() ||
+      (stalledRef.current ||
         (autoListenRef.current && stateRef.current === "permission-denied"));
-    refusalsRef.current = 0;
-    emptyEndsRef.current = 0;
-    transientErrorsRef.current = 0;
+    forgetFailures();
     stop("idle");
     // A mic that gave up or was refused is not listening, so muting it would
     // mean nothing: the tap asks it to try again. It starts from the tap itself,
@@ -999,9 +1071,7 @@ export function useVoiceInput({
       return;
     }
     setMuted((current) => !current);
-    // `gaveUp` reads refs only.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stop]);
+  }, [forgetFailures, stop]);
 
   /**
    * Listening again by itself, for as long as it is this player's turn.
@@ -1036,7 +1106,11 @@ export function useVoiceInput({
   const meta = useCallback(() => metaRef.current, []);
   const micStatus = useCallback(
     (): VoiceMicStatus => ({
-      state: mutedRef.current ? "muted" : stateRef.current,
+      state: mutedRef.current
+        ? "muted"
+        : stalledRef.current
+          ? "gave-up"
+          : stateRef.current,
       eng: voiceEngineKind(),
       engines: enginesRef.current,
       errors: errorsRef.current.slice(-3),
@@ -1048,6 +1122,15 @@ export function useVoiceInput({
     state,
     transcript,
     muted,
+    listening:
+      autoListen &&
+      enabled &&
+      connection === "connected" &&
+      !muted &&
+      !stalled &&
+      state !== "permission-denied" &&
+      state !== "unsupported",
+    stalled,
     start,
     stop,
     toggleMute,

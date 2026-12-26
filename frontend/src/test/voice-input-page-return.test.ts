@@ -334,7 +334,7 @@ describe("cleanup and measurements", () => {
       state: "listening",
       eng: "ios",
       engines: 2,
-      errors: ["audio-capture"],
+      errors: [expect.stringMatching(/^audio-capture \d+ms$/)],
     });
     act(() => result.current.toggleMute());
     expect(result.current.micStatus().state).toBe("muted");
