@@ -386,8 +386,9 @@
 | 24 | `shadow-break` | وين الظل الغلط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 25 | `how-tilted` | كم مايل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 | 26 | `what-is-missing` | وش الناقص؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
-| 27 | `who-did-it` | مين الحرامي؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 27 | `who-did-it` | مين الحرامي؟ (موقوفة) | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 | 28 | `odd-one-among` | مين الغريب؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 29 | `wrong-word-proverb` | الكلمة الغلط في المثل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1338,7 +1339,9 @@ form: with four choices it is too easy.
           "brief": "Three clues, one suspect fits them all."
         }
       ],
-      "capacity": 90
+      "capacity": 90,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: شالها المالك في مراجعة العوائل."
     },
     {
       "familyKey": "odd-one-among",
@@ -1369,6 +1372,38 @@ form: with four choices it is too easy.
         }
       ],
       "capacity": 72
+    },
+    {
+      "familyKey": "wrong-word-proverb",
+      "name": "الكلمة الغلط في المثل",
+      "description": "مثل معروف مكتوب وفيه كلمة وحدة مبدّلة، والاختيارات كلمات من المثل نفسه.",
+      "playerSolve": "اقرأ المثل، والكلمة اللي ما تعرفها هي الغلط.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "animals",
+          "name": "أمثال الحيوانات",
+          "brief": "A proverb with animals in it, one word swapped.",
+          "capacity": 15
+        },
+        {
+          "key": "sayings",
+          "name": "أمثال الناس",
+          "brief": "A proverb of people and things, one word swapped.",
+          "capacity": 43
+        }
+      ],
+      "capacity": 58
     }
   ]
 }

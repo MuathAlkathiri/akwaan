@@ -63,6 +63,11 @@ export interface FamilyBankSlider {
   unit?: string;
   /** Beside `unit`: what 3 to 10 of it are called («7 دول», «11 دولة»). */
   unitPlural?: string;
+  /**
+   * The number is a year, shown as it is written (1994, not 1,994). Only on a
+   * bare number line, and in place of the unit.
+   */
+  displayFormat?: 'calendar-year';
   /** `numeric-references` / `between-anchors`: the label at `min`. */
   leftAnchor?: string;
   /** `numeric-references` / `between-anchors`: the label at `max`. */
@@ -479,8 +484,24 @@ export function parseFamilyBank(
         return {
           error: `${at} (${key}): a unitPlural goes beside the unit of a number, in at most ${CLOSEST_UNIT_PLURAL_MAX_LENGTH} characters`,
         };
-      // A position line shows no number at all; every other slider does.
-      if (mode === 'between-anchors') {
+      const year = slider.displayFormat === 'calendar-year';
+      if (
+        slider.displayFormat !== undefined &&
+        (!year || anchored || slider.unit !== undefined)
+      )
+        return {
+          error: `${at} (${key}): a slider's displayFormat is calendar-year, on a bare number line without a unit`,
+        };
+      // A position line shows no number at all; every other slider does, and
+      // a year is the one number that needs no unit.
+      if (year) {
+        if (
+          !Number.isInteger(value.correctValue) ||
+          !Number.isInteger(slider.min) ||
+          !Number.isInteger(slider.step)
+        )
+          return { error: `${at} (${key}): a year is a whole number` };
+      } else if (mode === 'between-anchors') {
         if (slider.unit !== undefined)
           return {
             error: `${at} (${key}): a between-anchors slider shows no number, so it takes no unit`,
@@ -518,6 +539,7 @@ export function parseFamilyBank(
         step: slider.step,
         ...(unit && mode !== 'between-anchors' ? { unit } : {}),
         ...(unitPlural ? { unitPlural } : {}),
+        ...(year ? { displayFormat: 'calendar-year' as const } : {}),
         ...(anchored ? { leftAnchor, rightAnchor } : {}),
         ...(answerLabel ? { answerLabel } : {}),
       };
@@ -824,7 +846,7 @@ export function familyBankBrief(entry: FamilyBankEntry): string {
         ? `The answer is position ${entry.correctValue} on a bare line from «${entry.slider.leftAnchor}» (${entry.slider.min}) to «${entry.slider.rightAnchor}» (${entry.slider.max}); the engine writes it and the line. Write no number in the question.`
         : entry.slider.mode === 'numeric-references'
           ? `The answer is ${entry.correctValue} ${entry.slider.unit}, between the references «${entry.slider.leftAnchor}» (${entry.slider.min}) and «${entry.slider.rightAnchor}» (${entry.slider.max}); the engine writes it and the slider (step ${entry.slider.step}).`
-          : `The answer is ${entry.correctValue} ${entry.slider.unit}; the engine writes it and the slider (${entry.slider.min} to ${entry.slider.max}, step ${entry.slider.step}).`
+          : `The answer is ${entry.slider.unit ? `${entry.correctValue} ${entry.slider.unit}` : `the year ${entry.correctValue}`}; the engine writes it and the slider (${entry.slider.min} to ${entry.slider.max}, step ${entry.slider.step}).`
       : '',
   ]
     .filter(Boolean)
@@ -1219,6 +1241,7 @@ export function familyBankClosestSlider(
     step: slider.step,
     ...(slider.unit ? { unit: slider.unit } : {}),
     ...(slider.unitPlural ? { unitPlural: slider.unitPlural } : {}),
+    ...(slider.displayFormat ? { displayFormat: slider.displayFormat } : {}),
     ...(slider.mode === 'numeric-references'
       ? { leftAnchor: slider.leftAnchor, rightAnchor: slider.rightAnchor }
       : {}),

@@ -231,7 +231,8 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رفضت كل اللي طلع منها، وكتبت «ممل».",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
@@ -369,7 +370,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       ],
       "pausedFor": [
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رقم حفظ، والخيارات قليلة."
     },
     {
       "familyKey": "voice-mimic",
@@ -454,7 +457,8 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب القصة صعب وجملته طويلة.",
       "variants": [
         {
           "key": "mob",

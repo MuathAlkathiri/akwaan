@@ -83,7 +83,7 @@
 | 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 6 | `faction-member` | الانتماء | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 7 | `name-fragment` | إكمال الاسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 7 | `name-fragment` | إكمال الاسم (موقوفة) | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (paused) |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
@@ -98,7 +98,7 @@
 | 19 | `power-number` | رقم من العالم | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
 | 20 | `size-or-height` | الحجم أو الطول | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
 | 21 | `release-year` | سنة الصدور | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
-| 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 22 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 23 | `transformation-owner` | التحوّل وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 24 | `power-scale` | مقياس القوة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
 | 25 | `saga-order` | ترتيب الساغا | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
@@ -491,7 +491,9 @@
           "brief": "الاسم الذي تنكّرت به شخصية في بطولة أو آرك (مثل جاكي تشون لماستر روشي في البطولة الـ 21، ماجونيور لبيكولو في البطولة الـ 23، غريت سايامان لغوهان، مايتي ماسك لغوتين وترانكس)"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «وش اسم العائلة؟» حفظ أسماء، مو متعة."
     },
     {
       "familyKey": "character-to-work",
@@ -1125,7 +1127,9 @@
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: جملتها طويلة ومكانها على الخط ما أحد يعرفه بالضبط."
     },
     {
       "familyKey": "transformation-owner",

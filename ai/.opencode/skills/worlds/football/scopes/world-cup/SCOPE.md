@@ -26,7 +26,7 @@
 | 12 | `event-year` | سنة الحدث | Text only | `closest` |
 | 13 | `goal-minute` | دقيقة الهدف | Text only | `closest` |
 | 14 | `age-at-moment` | العمر في اللحظة | Text only | `closest` |
-| 15 | `years-between` | الفارق بين حدثين | Text only | `closest` |
+| 15 | `years-between` | الفارق بين حدثين (موقوفة) | Text only | `closest` |
 | 16 | `final-attendance` | حضور المباراة | Text only | `closest` |
 | 17 | `career-total` | إجمالي المسيرة | Text only | `closest` |
 | 18 | `top5-winners` | أكثر 5 تتويجًا | Text Layout | `ranking` |
@@ -44,7 +44,7 @@
 | 30 | `group-qualifiers` | المتأهل من المجموعة | Text Layout | `multiple_choice` |
 | 31 | `group-missing-side` | الناقص من الجدول | Composed picture | `multiple_choice, match` |
 | 32 | `squad-edition` | هذي التشكيلة من أي مونديال؟ | Composed picture | `multiple_choice, match` |
-| 33 | `order-position` | موضعه في التسلسل | Text only | `closest` |
+| 33 | `order-position` | موضعه في التسلسل (موقوفة) | Text only | `closest` |
 | 34 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 35 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 | 36 | `cup-moments` | لحظات المونديال | Text Layout | `multiple_choice` |

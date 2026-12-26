@@ -1140,7 +1140,8 @@ deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «من أي دولة؟» سهلة ومملة.",
       "variants": [
         {
           "key": "artist-to-country",
@@ -1172,7 +1173,8 @@ deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رفضت نصها، وكتبت «ممل».",
       "variants": [
         {
           "key": "oldest-song",
@@ -1539,7 +1541,8 @@ deterministic and safe for flagship material.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «من أي دولة؟» سهلة ومملة.",
       "variants": [
         {
           "key": "male-artist-country",
@@ -1612,7 +1615,7 @@ deterministic and safe for flagship material.
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
+      "pausedReason": "Owner review 2026-12-26: ثواني الأغنية رقم ما يعرفه أحد. وقبلها: أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
       "variants": [
         {
           "key": "track-length",

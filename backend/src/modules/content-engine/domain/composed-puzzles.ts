@@ -71,6 +71,10 @@ export const COMPOSED_PUZZLE_FAMILIES = [
   'count-the-legs',
   'symbol-arithmetic',
   'word-completion',
+  // Text puzzles (owner, 2026-12-26)
+  'wrong-word-proverb',
+  'longest-time',
+  'two-meanings',
 ] as const;
 
 export type ComposedPuzzleFamily = (typeof COMPOSED_PUZZLE_FAMILIES)[number];

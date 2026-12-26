@@ -1756,7 +1756,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «خرافة وإلا حقيقة».",
       "variants": [
         {
           "key": "common-myth",
@@ -1782,7 +1783,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: درس علوم أكثر من لعبة.",
       "variants": [
         {
           "key": "environment-adaptation",
@@ -1814,7 +1816,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قدّر رقم الحيوان».",
       "variants": [
         {
           "key": "top-speed",

@@ -47,7 +47,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 15 | `word-ladder-mini` | سلالم الكلمات المصغرة | Text Layout | `multiple_choice` |
 | 16 | `wordle-single-guess` | ووردل بتخمينة واحدة | Composed tiles | `multiple_choice` |
 | 17 | `alphabet-counts` | من لغتنا | Text only | `closest` |
-| 18 | `alphabet-position` | وين في الترتيب؟ | Text only | `closest` |
+| 18 | `alphabet-position` | وين في الترتيب؟ (موقوفة) | Text only | `closest` |
 | 19 | `classic-riddle` | فوازير | Text only | `multiple_choice` |
 | 20 | `proverb-completion` | كمّل المثل | Text only | `multiple_choice` |
 | 21 | `word-completion` | كمّل الكلمة | Composed picture | `multiple_choice` |
@@ -66,6 +66,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 34 | `word-backwards` | الكلمة المقلوبة | Composed picture | `match` |
 | 35 | `one-word-fits` | كلمة تركب على الثلاث | Composed picture | `multiple_choice` |
 | 36 | `picture-proverb` | المثل بالرسمات | Composed picture | `match` |
+| 37 | `two-meanings` | كلمة لها معنيين | Composed picture | `match` |
 
 > Rows 16–18 were approved by the owner on 2026-11-24. Which families the engine generates today — and which are paused — is recorded in KNOWLEDGE.md §10b–11. A row whose only answer mode is `closest` is answered on the مين أقرب slider and is not a Moving XO family.
 

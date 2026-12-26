@@ -41,12 +41,12 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `food-photo` | وش هالأكلة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `dish-roots` | أصل الأكلة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `odd-dish-out` | الدخيلة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
-| `world-dish-country-open` | أكلة أي مطبخ؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `world-dish-country-open` | أكلة أي مطبخ؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `world-dish-main-ingredient-open` | وش المكوّن الأساسي؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `world-dish-everyday-pick-open` | مين فيهم؟ (فروقات سهلة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `food-per-capita` | نصيب الفرد | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
-| `world-dish-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `world-dish-kitchen-numbers-open` | أرقام وطبخ الأكلات العالمية | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `world-dish-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `world-dish-kitchen-numbers-open` | أرقام وطبخ الأكلات العالمية | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 
 ## Machine-Readable Family Catalog
@@ -181,7 +181,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: قلت ما تبغى أسئلة «من أي بلد؟» في الأكل، وكتبت «ممل».",
       "variants": [
         {
           "key": "dish-to-cuisine",
@@ -295,7 +296,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: سعرات وأرقام تغذية. تحسها درس مو لعبة.",
       "variants": [
         {
           "key": "world-calories-serving",
@@ -323,7 +325,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: أرقام علمية عن الأكل، مو عن أكلنا له.",
       "variants": [
         {
           "key": "world-cooking-number",

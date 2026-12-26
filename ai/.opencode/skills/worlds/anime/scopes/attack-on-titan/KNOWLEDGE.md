@@ -94,7 +94,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 6 | `faction-member` | الانتماء | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
-| 7 | `name-fragment` | إكمال الاسم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
+| 7 | `name-fragment` | إكمال الاسم (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · Paused |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
@@ -109,9 +109,9 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 19 | `power-number` | رقم من العالم | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider · Paused |
 | 20 | `size-or-height` | الحجم أو الطول | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider · Paused |
 | 21 | `release-year` | سنة الصدور | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider · Paused |
-| 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 22 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 23 | `titan-form-owner` | شكل العملاق وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
-| 24 | `corps-member` | الانتماء للفيلق | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
+| 24 | `corps-member` | الانتماء للفيلق (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
 | 25 | `wall-order` | ترتيب الأسوار | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider · Paused |
 | 26 | `titan-size` | حجم العملاق | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
@@ -483,7 +483,6 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "تُنتج أجزاء أسماء أو ألقاب عائلية منفردة وليست دائمًا اسم شخصية كاملًا مناسبًا للإكمال التلقائي في الكومبو؛ نشطة بالكامل في اقرأ خصمك.",
       "description": "إكمال جزء من اسم شخصية شهيرة في هجوم العمالقة أو ربط اسمها الحقيقي باسمها المستعار/الحركي في اقرأ خصمك (بصياغة سعودية طبيعية و4 خيارات متقاربة بدون خيارات بديهية).",
       "playerSolve": "الأسماء العائلية والأسماء المستعارة في هجوم العمالقة تكشف الخلفية والأصل (باراديس مقابل مارلي).",
       "modality": "text",
@@ -520,7 +519,9 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "brief": "الاسم المستعار أو التنكّري لشخصية (مثل «كريستا لينز» لهيستوريا ريس، «السيد كروغر» لإيرين ييغر في مستشفى ليبيريو، «البومة» لإيرين كروغر) بـ 4 خيارات متقاربة"
         }
       ],
-      "capacity": 140
+      "capacity": 140,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «وش اسم العائلة؟» حفظ أسماء، مو متعة. وقبلها: تُنتج أجزاء أسماء أو ألقاب عائلية منفردة وليست دائمًا اسم شخصية كاملًا مناسبًا للإكمال التلقائي في الكومبو؛ نشطة بالكامل في اقرأ خصمك."
     },
     {
       "familyKey": "character-to-work",
@@ -1154,7 +1155,9 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 160
+      "capacity": 160,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: جملتها طويلة ومكانها على الخط ما أحد يعرفه بالضبط."
     },
     {
       "familyKey": "titan-form-owner",
@@ -1203,7 +1206,6 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "جواب الانتماء للفيلق يكون اسم فيلق/فرقة أو يشترك فيه عشرات الجنود بدون خيارات؛ موقوفة للكومبو لضمان الإكمال التلقائي بأسماء الشخصيات ونشطة بالكامل في اقرأ خصمك.",
       "description": "انتماء شخصية لأحد فيالق باراديس العسكرية (فيلق الاستطلاع، فيلق الحامية، الشرطة العسكرية، الكتيبة 104، أو الوحدات الميدانية داخلها) في اقرأ خصمك مع تثبيت الحقبة لمن انتقل بين الفيلقين — التنظيمات المارلية والسياسية مكانها faction-member فقط (D-114).",
       "playerSolve": "الشعار على العباءة والدور الميداني يحددان الفيلق العسكري في باراديس وتثبّت من الحقبة.",
       "modality": "text",
@@ -1240,7 +1242,9 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "brief": "انتماء لوحدة ميدانية محددة داخل الفيالق (مثل فرقة ليفاي الأولى في الموسم الأول، فرقة ليفاي الجديدة، فرقة مايك في قلعة أوتغارد، فرقة هانجي للأبحاث) مع تثبيت الحقبة"
         }
       ],
-      "capacity": 140
+      "capacity": 140,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: نفس فكرة «الانتماء». تكفينا وحدة. وقبلها: جواب الانتماء للفيلق يكون اسم فيلق/فرقة أو يشترك فيه عشرات الجنود بدون خيارات؛ موقوفة للكومبو لضمان الإكمال التلقائي بأسماء الشخصيات ونشطة بالكامل في اقرأ خصمك."
     },
     {
       "familyKey": "wall-order",

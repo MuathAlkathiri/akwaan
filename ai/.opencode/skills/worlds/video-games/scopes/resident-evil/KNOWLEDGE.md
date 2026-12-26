@@ -214,7 +214,8 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: لغز واحد من اللعبة، وما تتوسع.",
       "evidenceType": "none",
       "pausedFor": [
         "marhala",
@@ -590,7 +591,8 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب القصة صعب وجملته طويلة.",
       "variants": [
         {
           "key": "release",

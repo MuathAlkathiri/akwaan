@@ -3438,7 +3438,8 @@ The two picture families declare `subjectPresentation`.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «خرافة وإلا حقيقة».",
       "variants": [
         {
           "key": "common-myth",
@@ -3464,7 +3465,8 @@ The two picture families declare `subjectPresentation`.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: درس علوم أكثر من لعبة.",
       "variants": [
         {
           "key": "environment-adaptation",
@@ -3496,7 +3498,8 @@ The two picture families declare `subjectPresentation`.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قدّر رقم الحيوان».",
       "variants": [
         {
           "key": "top-speed",

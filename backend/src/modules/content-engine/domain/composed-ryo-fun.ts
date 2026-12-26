@@ -18,6 +18,12 @@ import {
   onceEntityId,
   thing,
 } from './composed-fun-kit';
+import {
+  LONGEST_TIME_VARIANTS,
+  WRONG_WORD_VARIANTS,
+  composeLongestTime,
+  composeWrongWord,
+} from './composed-word-games';
 
 /**
  * اقرأ خصمك, easy enough that a player can doubt themselves (owner,
@@ -36,6 +42,8 @@ export const FUN_RYO_VARIANTS = {
     'household',
     'school-and-office',
   ],
+  'wrong-word-proverb': WRONG_WORD_VARIANTS,
+  'longest-time': LONGEST_TIME_VARIANTS,
 } as const;
 
 export type FunRyoFamily = keyof typeof FUN_RYO_VARIANTS;
@@ -529,6 +537,10 @@ export function composeFunRyo(
       return composePrices(seed, variantKey, place);
     case 'word-completion':
       return composeGaps(seed, variantKey, place);
+    case 'wrong-word-proverb':
+      return composeWrongWord(seed, variantKey, place);
+    case 'longest-time':
+      return composeLongestTime(seed, variantKey, place);
     default:
       return composeOdd(familyKey, seed, variantKey, place);
   }

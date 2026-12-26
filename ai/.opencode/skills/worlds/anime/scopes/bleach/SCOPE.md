@@ -19,7 +19,7 @@
 | 4 | `weapon-or-relic` | السلاح وصاحبه | Text Layout | `multiple_choice, match` |
 | 5 | `mentor-student` | من علّم من | Text Layout | `multiple_choice, match` |
 | 6 | `faction-member` | الانتماء | Text Layout | `multiple_choice` |
-| 7 | `name-fragment` | إكمال الاسم | Text Layout | `multiple_choice` |
+| 7 | `name-fragment` | إكمال الاسم (موقوفة) | Text Layout | `multiple_choice` |
 | 8 | `character-to-work` | الشخصية لأي عمل | Text Layout | `multiple_choice, match` |
 | 9 | `odd-one-out` | الشاذ من أربعة | Text Layout | `multiple_choice` |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | Text Layout | `multiple_choice, match` |
@@ -34,7 +34,7 @@
 | 19 | `power-number` | رقم من العالم | Text only | `closest` |
 | 20 | `size-or-height` | الحجم أو الطول | Text only | `closest` |
 | 21 | `release-year` | سنة الصدور | Text only | `closest` |
-| 22 | `order-position` | موضعه في التسلسل | Text only | `closest` |
+| 22 | `order-position` | موضعه في التسلسل (موقوفة) | Text only | `closest` |
 | 23 | `zanpakuto-owner` | الزانباكتو وصاحبه | Text Layout | `multiple_choice, match` |
 | 24 | `squad-number` | رقم الفرقة | Text Layout | `multiple_choice, match` |
 | 25 | `bankai-owner` | البانكاي | Text Layout | `multiple_choice, match` |

@@ -99,7 +99,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
 | 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Character Match |
 | 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Character Match |
 | 6 | `faction-member` | الانتماء | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · (pausedFor combo) |
-| 7 | `name-fragment` | إكمال الاسم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · (pausedFor combo) |
+| 7 | `name-fragment` | إكمال الاسم (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · (pausedFor combo) |
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Paused (Single-anime scope) |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · (pausedFor combo) |
@@ -114,9 +114,9 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
 | 19 | `power-number` | رقم من العالم | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | Paused |
 | 20 | `size-or-height` | الحجم أو الطول | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | Paused |
 | 21 | `release-year` | سنة الصدور | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | Paused |
-| 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 22 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 23 | `cursed-technique-owner` | التقنية الملعونة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Character Match |
-| 24 | `curse-grade` | درجة اللعنة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · (pausedFor combo) |
+| 24 | `curse-grade` | درجة اللعنة (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · (pausedFor combo) |
 | 25 | `domain-expansion` | توسيع المجال | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Character Match |
 | 26 | `cursed-tool` | الأداة الملعونة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Character Match |
 | 27 | `cursed-object-frame` | الأداة أو الغرض الملعون | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
@@ -488,7 +488,6 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "إجابات إكمال الاسم تكون غالبًا اسم عائلة أو اسمًا أولًا جزئيًا لا يطابق قائمة الإكمال التلقائي لأسماء الشخصيات في الكومبو؛ نشطة لاقرأ خصمك.",
       "variants": [
         {
           "key": "family-name",
@@ -511,7 +510,9 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           "brief": "ربط الاسم الحقيقي بالاسم المتداول في الأنمي (مثل كوكيتشي موتا = ميكامارو، توجي زينين = توجي فوشيغورو، كو-غاي = لعنة الجراد في شيبويا)"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «وش اسم العائلة؟» حفظ أسماء، مو متعة. وقبلها: إجابات إكمال الاسم تكون غالبًا اسم عائلة أو اسمًا أولًا جزئيًا لا يطابق قائمة الإكمال التلقائي لأسماء الشخصيات في الكومبو؛ نشطة لاقرأ خصمك."
     },
     {
       "familyKey": "character-to-work",
@@ -1155,7 +1156,9 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: جملتها طويلة ومكانها على الخط ما أحد يعرفه بالضبط."
     },
     {
       "familyKey": "cursed-technique-owner",
@@ -1220,7 +1223,6 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "إجابات درجات اللعنات قد تكون مسميات درجات («درجة خاصة»، «شبه درجة أولى») وليست أسماء شخصيات؛ مُوقَفة للكومبو ونشطة لاقرأ خصمك.",
       "variants": [
         {
           "key": "special",
@@ -1243,7 +1245,9 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           "brief": "لعنات تطوّرت أو غيّرت شكلها داخل المعركة في S1/S2 (مثل تطور داغون من رحم ملعون إلى لعنة كاملة في شيبويا، أو تطور ماهيتو إلى «جسد الروح الفوري للقتل المشوّه»)"
         }
       ],
-      "capacity": 160
+      "capacity": 160,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: تصنيفات ما يحفظها إلا القليل. وقبلها: إجابات درجات اللعنات قد تكون مسميات درجات («درجة خاصة»، «شبه درجة أولى») وليست أسماء شخصيات؛ مُوقَفة للكومبو ونشطة لاقرأ خصمك."
     },
     {
       "familyKey": "domain-expansion",

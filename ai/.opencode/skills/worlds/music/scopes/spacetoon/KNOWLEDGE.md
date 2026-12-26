@@ -937,7 +937,8 @@ remakes and covers, anything about the show's plot (Anime World).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: قلت ما تبغى «من أي كرتون؟» في الأغاني.",
       "variants": [
         {
           "key": "quote-to-cartoon",

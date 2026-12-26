@@ -54,6 +54,9 @@ const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
 // Opened for retrieval, then paused after review: the retrieved picture
 // leaks the answer. Acquisition stays `retrieve` for when a composer lands.
 const RETRIEVE_PAUSED = new Set([
+  // Owner's review of every family (2026-12-26).
+  'call-of-duty/warzone-buy-station',
+  'minecraft/transformation-lab',
   // Staging batches 6b12f9e8 and 6b130b55 (2026-12-04): place pictures were
   // labelled maps or the wrong scene; runic names were invented, no icons.
   'god-of-war/place-and-map',
@@ -170,15 +173,14 @@ const CLOSEST_MODES: Record<string, string[]> = {
   overwatch: ['character-colour-recall', 'voice-mimic'],
   'marvel-rivals': ['character-colour-recall', 'voice-mimic'],
   valorant: ['character-colour-recall', 'voice-mimic'],
-  minecraft: ['order-position', 'character-colour-recall', 'voice-mimic'],
-  'call-of-duty': ['order-position'],
-  gta: ['order-position', 'character-colour-recall'],
-  'god-of-war': ['order-position', 'character-colour-recall'],
-  'resident-evil': ['order-position', 'character-colour-recall'],
-  fifa: ['order-position', 'character-colour-recall'],
+  // order-position left every Scope in the owner's review (2026-12-26).
+  minecraft: ['character-colour-recall', 'voice-mimic'],
+  gta: ['character-colour-recall'],
+  'god-of-war': ['character-colour-recall'],
+  'resident-evil': ['character-colour-recall'],
+  fifa: ['character-colour-recall'],
 };
 const CLOSEST_MODE_OF: Record<string, string> = {
-  'order-position': 'between-anchors',
   'character-colour-recall': 'colour-hue',
   'voice-mimic': 'voice-mimic',
 };
@@ -777,7 +779,7 @@ describe('approved Video Games family catalogs', () => {
       'god-of-war': ['gameplay-numbers', 'remembered-numbers'],
       // marvel-rivals and valorant gameplay-numbers are paused: no sourced
       // dataset (Scope closes 2026-12-05).
-      minecraft: ['gameplay-numbers', 'enchantment-effects'],
+      minecraft: ['gameplay-numbers'],
     };
 
     for (const [scope, familyKeys] of Object.entries(expected)) {
@@ -953,7 +955,7 @@ describe('approved Video Games family catalogs', () => {
     }
   });
 
-  it('opens resident-evil/missing-symbol as a text question over sourced real puzzles', () => {
+  it('keeps resident-evil/missing-symbol a text question over sourced real puzzles', () => {
     const source = `${BASE}/resident-evil/KNOWLEDGE.md`;
     const family = parseFamilyBlock(
       readFileSync(resolve(ROOT, source), 'utf8'),
@@ -980,8 +982,9 @@ describe('approved Video Games family catalogs', () => {
     // Staging 6b133b1d invented 20 abstract puzzles from no RE game, so every
     // question now comes from the bank. Opened 2026-12-12 without a picture: a
     // bank entry cannot pin one, and search fails on this kind of shot.
-    expect(family?.status).toBe('active');
-    expect(family?.pausedReason).toBeUndefined();
+    // Paused in the owner's review of every family (2026-12-26); the bank stays.
+    expect(family?.status).toBe('paused');
+    expect(family?.pausedReason).toContain('2026-12-26');
     expect(family?.modality).toBe('text');
     expect(family?.evidenceType).toBe('none');
     expect(family?.imageAcquisition).toBeUndefined();
@@ -2198,7 +2201,6 @@ describe('approved Video Games family catalogs', () => {
         bomb: [...BANKED.bomb, 'vg-clue-card-open'],
         closest: [
           'gameplay-numbers',
-          'order-position',
           'character-colour-recall',
           'vg-world-numbers-open',
           'vg-record-stats-open',
@@ -3182,7 +3184,7 @@ describe('approved Video Games family catalogs', () => {
           ['closest', 'gameplay-numbers', ['remembered-numbers']],
           [
             'read-your-opponent',
-            'required-weapon',
+            'vg-story-and-lore-open',
             ['famous-ends', 'journey-finds'],
           ],
         ] as const) {

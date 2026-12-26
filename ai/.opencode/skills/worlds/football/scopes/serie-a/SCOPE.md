@@ -12,7 +12,7 @@
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
-| 1 | `club-nickname` | ألقاب الأندية | Text Layout | `multiple_choice` |
+| 1 | `club-nickname` | ألقاب الأندية (موقوفة) | Text Layout | `multiple_choice` |
 | 2 | `career-path` | مسار اللاعب | Text Layout | `multiple_choice` |
 | 3 | `crest-recognition` | شعار النادي | Image | `multiple_choice, match` |
 | 4 | `stadium-recognition` | الملعب من صورته | Image | `multiple_choice, match` |
@@ -28,14 +28,14 @@
 | 14 | `event-year` | سنة الحدث | Text only | `closest` |
 | 15 | `age-at-moment` | العمر في اللحظة | Text only | `closest` |
 | 16 | `goal-minute` | دقيقة الهدف | Text only | `closest` |
-| 17 | `stadium-capacity` | سعة الملعب | Text only | `closest` |
-| 18 | `years-between` | الفارق بين حدثين | Text only | `closest` |
+| 17 | `stadium-capacity` | سعة الملعب (موقوفة) | Text only | `closest` |
+| 18 | `years-between` | الفارق بين حدثين (موقوفة) | Text only | `closest` |
 | 19 | `career-total` | إجمالي المسيرة | Text only | `closest` |
 | 20 | `top5-club-titles` | أكثر 5 تتويجًا | Text Layout | `ranking` |
 | 21 | `top5-scorers` | أفضل 5 هدافين | Text Layout | `ranking` |
 | 22 | `top5-appearances` | أكثر 5 مشاركة | Text Layout | `ranking` |
 | 23 | `top5-transfer-fees` | أغلى 5 صفقات | Text Layout | `ranking` |
-| 24 | `top5-stadium-size` | أكبر 5 ملاعب | Text Layout | `ranking` |
+| 24 | `top5-stadium-size` | أكبر 5 ملاعب (موقوفة) | Text Layout | `ranking` |
 | 25 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 26 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
 | 27 | `lineup-flags` | خمّن النادي من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |
@@ -48,6 +48,6 @@
 | 34 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | Text Layout | `ranking` |
 | 35 | `top5-season-goal-difference` | أفضل 5 فارق أهداف في موسم | Text Layout | `ranking` |
 | 36 | `kit-season` | قميص أي موسم | Image | `multiple_choice, closest` |
-| 37 | `order-position` | موضعه في التسلسل | Text only | `closest` |
+| 37 | `order-position` | موضعه في التسلسل (موقوفة) | Text only | `closest` |
 | 38 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 39 | `voice-mimic` | تقليد الصوت | Audio | `closest` |

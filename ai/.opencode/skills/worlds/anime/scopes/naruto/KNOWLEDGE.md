@@ -87,7 +87,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 6 | `faction-member` | الانتماء | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها منظمة/فريق لا شخصية) |
-| 7 | `name-fragment` | إكمال الاسم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها جزء اسم لا شخصية) |
+| 7 | `name-fragment` | إكمال الاسم (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها جزء اسم لا شخصية) |
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
@@ -102,11 +102,11 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 19 | `power-number` | رقم من العالم | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 20 | `size-or-height` | الحجم أو الطول | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 21 | `release-year` | سنة الصدور | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 22 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 23 | `jutsu-owner` | الجيتسو وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 24 | `village-symbol` | رمز القرية | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 25 | `hokage-order` | ترتيب الهوكاجي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 26 | `clan-member` | العشيرة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها عشيرة لا شخصية) |
+| 26 | `clan-member` | العشيرة (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها عشيرة لا شخصية) |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
@@ -395,7 +395,6 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "جوابها جزء اسم أو لقب عائلي أو اسم مستعار وليس اسم الشخصية المعتمد في مكتبة الإكمال التلقائي للكومبو؛ تبقى نشطة في اقرأ خصمك.",
       "description": "إكمال جزء من اسم شخصية شهيرة في أنمي ناروتو أو شيبودن الكنسي أو ربط اسمها الحقيقي باسمها الحركي/المستعار (بصياغة سعودية طبيعية و4 خيارات متقاربة بدون خيارات بديهية).",
       "playerSolve": "كثير من شخصيات ناروتو تُعرف بلقبها أو باسمها الأول فقط، بينما اسم عائلتها أو اسمها الحقيقي يكشفه المتابع المتعمق.",
       "modality": "text",
@@ -432,7 +431,9 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "brief": "الاسم الحركي أو التنكّري لشخصية في القصة (مثل تينزو لياماتو، توبي لأوبيتو، باين/تندو لناغاتو وياهيكو، ساي كاسم حركي من دانزو) بـ 4 خيارات plausible"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «وش اسم العائلة؟» حفظ أسماء، مو متعة. وقبلها: جوابها جزء اسم أو لقب عائلي أو اسم مستعار وليس اسم الشخصية المعتمد في مكتبة الإكمال التلقائي للكومبو؛ تبقى نشطة في اقرأ خصمك."
     },
     {
       "familyKey": "character-to-work",
@@ -1073,7 +1074,9 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: جملتها طويلة ومكانها على الخط ما أحد يعرفه بالضبط."
     },
     {
       "familyKey": "jutsu-owner",
@@ -1211,7 +1214,6 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "جوابها الطبيعي اسم عشيرة وليس اسم شخصية؛ تُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات وتبقى نشطة في اقرأ خصمك.",
       "description": "شخصية أو قدرة وراثية وعشيرتها في أنمي ناروتو أو شيبودن الكنسي (بصياغة سعودية طبيعية و4 عشائر متقاربة بدون أسئلة بديهية وبدون عشائر الفيلر أو بوروتو — هذه العائلة مخصصة للعشائر فقط، أما الفرق والتنظيمات فمكانها faction-member وفق D-114).",
       "playerSolve": "الدوجيتسو أو الكيكي غينكاي أو التقنية السرية تقودك مباشرة للعشيرة الصحيحة.",
       "modality": "text",
@@ -1248,7 +1250,9 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "brief": "شخصية استخدمت عينًا أو قدرة وراثية لعشيرة لا تنتمي لها بالنسب (مثل كاكاشي ودانزو بالشارينغان، آو بالبياكوغان، ياماتو بأسلوب الخشب، ناغاتو برينيغان مادارا) بـ 4 خيارات من نفس المستوى"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: نفس فكرة «الانتماء». تكفينا وحدة. وقبلها: جوابها الطبيعي اسم عشيرة وليس اسم شخصية؛ تُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات وتبقى نشطة في اقرأ خصمك."
     },
     {
       "familyKey": "anime-estimation",

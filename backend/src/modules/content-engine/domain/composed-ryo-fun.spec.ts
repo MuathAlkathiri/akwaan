@@ -51,6 +51,14 @@ describe('the funny families of اقرأ خصمك', () => {
       );
       if (family === 'word-completion')
         expect(written.join('')).not.toBe(rightOf(item));
+      // Every choice is written in the picture, so none of them stands out.
+      else if (family === 'longest-time')
+        expect(written).toEqual(
+          item.options.map(({ label }) => `\u200F${label}`),
+        );
+      else if (family === 'wrong-word-proverb')
+        for (const { label } of item.options)
+          expect(written.join(' ').split(' ')).toContain(label);
       else if (family !== 'symbol-arithmetic') expect(written).toEqual([]);
       expect(item.svg).not.toContain('NaN');
     }

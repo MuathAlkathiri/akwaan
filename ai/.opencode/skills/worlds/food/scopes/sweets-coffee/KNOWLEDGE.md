@@ -41,7 +41,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 |---|---|---|---|---|---|---|---|
 | `dish-ingredients` | لا تحرقها: مكوّنات الطبق | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | la_tahriqha | paused |
 | `food-photo` | وش هالحلا أو الكافيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
-| `date-photo` | وش هالتمر؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `date-photo` | وش هالتمر؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
 | `name-story` | الاسم وش قصته؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `coffee-build` | وش في الكوب؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `coffee-drink-easy-open` | وش في مشروب القهوة؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
@@ -49,8 +49,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `sweet-coffee-everyday-pick-open` | مين فيهم؟ (فروقات الكافيه والحلا) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `order-position` | بين مرجعين | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
-| `sweet-coffee-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `coffee-caffeine-and-brew-open` | أرقام الكافيه والقهوة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `sweet-coffee-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `coffee-caffeine-and-brew-open` | أرقام الكافيه والقهوة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `menu-inside` | من المنيو: وش فيه؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 
@@ -138,7 +138,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: خمسة من ثمانية كانت غلط، والتمور متشابهة في الصورة.",
       "variants": [
         {
           "key": "date",
@@ -342,7 +343,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "البيانات ما تكفي لعبة وحدة متنوعة: 5 سنوات مؤكدة بس في content-sources/food/sweets-coffee/facts-dates.json، منها نسكافيه 1938 وكوكيز 1938 (نفس السنة)، وV60 2005، وسينابون 1985 (سلسلة، مكانها مطاعمنا)، وإدراج القهوة السعودية في اليونسكو 2015 (مو سنة نزول). ترجع لما يجمع Data سنوات مؤكدة أكثر.",
+      "pausedReason": "Owner review 2026-12-26: خط زمني، وكنت حاذفه من تصميم الأكل. وقبلها: البيانات ما تكفي لعبة وحدة متنوعة: 5 سنوات مؤكدة بس في content-sources/food/sweets-coffee/facts-dates.json، منها نسكافيه 1938 وكوكيز 1938 (نفس السنة)، وV60 2005، وسينابون 1985 (سلسلة، مكانها مطاعمنا)، وإدراج القهوة السعودية في اليونسكو 2015 (مو سنة نزول). ترجع لما يجمع Data سنوات مؤكدة أكثر.",
       "variants": [
         {
           "key": "year-between-anchors",
@@ -371,7 +372,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: سعرات وأرقام تغذية. تحسها درس مو لعبة.",
       "variants": [
         {
           "key": "sweet-drink-calories",
@@ -399,7 +401,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: أرقام علمية عن الأكل، مو عن أكلنا له.",
       "variants": [
         {
           "key": "caffeine-and-brew",

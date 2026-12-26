@@ -5037,6 +5037,7 @@ export class CandidateGeneratorService {
       step: slider.step,
       correctValue: entry.correctValue,
       ...(slider.unit ? { unit: slider.unit } : {}),
+      ...(slider.displayFormat ? { displayFormat: slider.displayFormat } : {}),
       leftAnchor: slider.leftAnchor ?? '',
       rightAnchor: slider.rightAnchor ?? '',
       factualClaims: familyBankClaims(entry),

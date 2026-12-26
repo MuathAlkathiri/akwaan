@@ -238,7 +238,8 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
       (f) => f.familyKey === 'secret-identity-alias',
     );
     if (scope === 'disney-pixar') expect(alias).toBeUndefined();
-    else expect(alias?.status).toBe('active');
+    // Paused in the owner's review of every family (2026-12-26).
+    else expect(alias?.status).toBe('paused');
   });
 
   it('banks only the verified families: the timeline, the two quote cards and the researched four', () => {
