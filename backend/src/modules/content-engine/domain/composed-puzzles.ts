@@ -75,6 +75,9 @@ export const COMPOSED_PUZZLE_FAMILIES = [
   'wrong-word-proverb',
   'longest-time',
   'two-meanings',
+  'which-is-right',
+  'from-above',
+  'metro-map',
 ] as const;
 
 export type ComposedPuzzleFamily = (typeof COMPOSED_PUZZLE_FAMILIES)[number];

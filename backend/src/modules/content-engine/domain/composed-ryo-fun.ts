@@ -18,6 +18,7 @@ import {
   onceEntityId,
   thing,
 } from './composed-fun-kit';
+import { METRO_VARIANTS, composeMetro } from './composed-metro';
 import {
   LONGEST_TIME_VARIANTS,
   WRONG_WORD_VARIANTS,
@@ -44,6 +45,7 @@ export const FUN_RYO_VARIANTS = {
   ],
   'wrong-word-proverb': WRONG_WORD_VARIANTS,
   'longest-time': LONGEST_TIME_VARIANTS,
+  'metro-map': METRO_VARIANTS,
 } as const;
 
 export type FunRyoFamily = keyof typeof FUN_RYO_VARIANTS;
@@ -541,6 +543,8 @@ export function composeFunRyo(
       return composeWrongWord(seed, variantKey, place);
     case 'longest-time':
       return composeLongestTime(seed, variantKey, place);
+    case 'metro-map':
+      return composeMetro(seed, variantKey, place);
     default:
       return composeOdd(familyKey, seed, variantKey, place);
   }

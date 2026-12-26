@@ -3061,12 +3061,16 @@ export class DeterministicScreenService {
     const displayFormat = slider.displayFormat;
 
     // A colour question needs a picture whose colour is known exactly — either
-    // drawn by the composer (`colour-recall`) or assigned to an image-backed
+    // drawn by the composer (`colour-recall`, `colour-mix`) or assigned to an image-backed
     // `colour-hue` slot whose pixel hue is measured from the retrieved image.
     const composedColour =
       mode === 'colour-hue' &&
-      (authoring?.composedVisual as { familyKey?: unknown } | undefined)
-        ?.familyKey === 'colour-recall';
+      ['colour-recall', 'colour-mix'].includes(
+        String(
+          (authoring?.composedVisual as { familyKey?: unknown } | undefined)
+            ?.familyKey,
+        ),
+      );
     const authoredColour =
       mode === 'colour-hue' && assignedSliderMode === 'colour-hue';
     const authoredVoiceMimic =
