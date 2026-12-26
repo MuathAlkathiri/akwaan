@@ -1,0 +1,176 @@
+[
+  {
+    "key": "wild-name-hamza",
+    "variant": "other-name",
+    "difficulty": "medium",
+    "brief": "حمزة من أسماء الأسد، سمّوه كذا لشدته.",
+    "subject": [
+      "الأسد",
+      "Lion"
+    ],
+    "prompt": "«حمزة» اسم أي حيوان؟",
+    "options": [
+      "الأسد",
+      "الفهد",
+      "الصقر",
+      "الحصان"
+    ],
+    "reasons": [
+      "اسم قوة مثله",
+      "اسم شجاعة",
+      "رمز الشجاعة عند العرب"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%AD%D9%85%D8%B2%D8%A9",
+        "quote": "الحَمْزَةُ ): الأسد؛ لشدَّته وصلابته"
+      }
+    ]
+  },
+  {
+    "key": "wild-name-aws",
+    "variant": "other-name",
+    "difficulty": "hard",
+    "brief": "أوس من أسماء الذئب.",
+    "subject": [
+      "الذئب",
+      "Wolf"
+    ],
+    "prompt": "«أوس» اسم أي حيوان؟",
+    "options": [
+      "الذئب",
+      "النمر",
+      "الصقر",
+      "الغزال"
+    ],
+    "reasons": [
+      "قوي ومفترس",
+      "اسم ولد مثله",
+      "اسمه خفيف"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%A3%D9%88%D8%B3",
+        "quote": "الأَوْس : الذِّئْب وبه سُمِّي الرجلُ"
+      }
+    ]
+  },
+  {
+    "key": "wild-name-sirhan",
+    "variant": "other-name",
+    "difficulty": "medium",
+    "brief": "سرحان من أسماء الذئب.",
+    "subject": [
+      "الذئب",
+      "Wolf"
+    ],
+    "prompt": "«سرحان» اسم أي حيوان؟",
+    "options": [
+      "الذئب",
+      "القرد",
+      "الثعلب",
+      "الجمل"
+    ],
+    "reasons": [
+      "يسرح ويمرح",
+      "يسرح بالليل",
+      "يسرح بالمرعى"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%B3%D8%B1%D8%AD%D8%A7%D9%86",
+        "quote": "والسِّرْحانُ الذِّئبُ والجمع سَراحٍ"
+      }
+    ]
+  },
+  {
+    "key": "wild-name-reem",
+    "variant": "other-name",
+    "difficulty": "easy",
+    "brief": "الريم هو الغزال الأبيض.",
+    "subject": [
+      "الغزال",
+      "Gazelle"
+    ],
+    "prompt": "«الريم» اسم أي حيوان؟",
+    "options": [
+      "الغزال",
+      "الأرنب",
+      "الزرافة",
+      "الحمامة"
+    ],
+    "reasons": [
+      "أبيض وناعم",
+      "طويلة وجميلة",
+      "اسم بنت وناعم"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%B1%D9%8A%D9%85",
+        "quote": "والرِّيمُ الظَّبْيُ الأَبيض الخالص البياض"
+      }
+    ]
+  },
+  {
+    "key": "wild-name-umm-amer",
+    "variant": "other-name",
+    "difficulty": "medium",
+    "brief": "أم عامر كنية الضبع عند العرب.",
+    "subject": [
+      "الضبع",
+      "Hyena"
+    ],
+    "prompt": "«أم عامر» كنية أي حيوان؟",
+    "options": [
+      "الضبع",
+      "الدجاجة",
+      "الناقة",
+      "القطة"
+    ],
+    "reasons": [
+      "بيتها دايم عامر",
+      "العرب يكنّون الإبل",
+      "أليفة بالبيوت"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%A3%D9%85_%D8%B9%D8%A7%D9%85%D8%B1",
+        "quote": "يقال للضبع أُمّ عامر"
+      }
+    ]
+  },
+  {
+    "key": "wild-name-rasha",
+    "variant": "young-name",
+    "difficulty": "medium",
+    "brief": "الرشا هو ولد الغزال إذا قوي ومشى مع أمه.",
+    "subject": [
+      "الغزال",
+      "Gazelle"
+    ],
+    "prompt": "«الرشا» صغير أي حيوان؟",
+    "options": [
+      "الغزال",
+      "الحصان",
+      "الزرافة",
+      "الأرنب"
+    ],
+    "reasons": [
+      "رشيق وسريع",
+      "رشيقة",
+      "ناعم وصغير"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%B1%D8%B4%D8%A3",
+        "quote": "الرَّشَأُ ): ولد الظّبي"
+      }
+    ]
+  }
+]

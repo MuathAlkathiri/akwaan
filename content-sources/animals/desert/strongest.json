@@ -1,0 +1,289 @@
+[
+  {
+    "key": "desert-strongest-camel-lion",
+    "variant": "heaviest",
+    "difficulty": "easy",
+    "brief": "الجمل أثقل من الحمار والأسد.",
+    "subject": [
+      "الجمل",
+      "Camel"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "الجمل",
+      "الأسد",
+      "الحمار",
+      "الغوريلا"
+    ],
+    "reasons": [
+      "ملك الغابة",
+      "يشيل أحمال ثقيلة",
+      "عضلاته كبيرة"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/camel",
+        "quote": "weights 880 to 1,320 pounds (400 to 600 kilograms) when grown"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+        "quote": "Average mass 250000 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+        "quote": "Adult males typically weigh 189 kg"
+      }
+    ]
+  },
+  {
+    "key": "desert-strongest-porcupine-fox",
+    "variant": "heaviest",
+    "difficulty": "medium",
+    "brief": "النيص أثقل من الثعلب.",
+    "subject": [
+      "النيص",
+      "Porcupine"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "النيص",
+      "الثعلب",
+      "القط",
+      "الوبر"
+    ],
+    "reasons": [
+      "أطول منه بالنظر",
+      "نشوف قطط سمينة",
+      "جسمه مدوّر"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Hystrix_indica/",
+        "quote": "Range mass 11 to 18 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+        "quote": "weight from 3 to 14 kg"
+      }
+    ]
+  },
+  {
+    "key": "desert-strongest-horse-run",
+    "variant": "fastest",
+    "difficulty": "easy",
+    "brief": "أسرع حصان ينطلق أسرع من السلوقي والجمل.",
+    "subject": [
+      "الحصان",
+      "Horse"
+    ],
+    "prompt": "مين الأسرع بالركض؟",
+    "options": [
+      "الحصان",
+      "السلوقي",
+      "الجمل",
+      "الذئب"
+    ],
+    "reasons": [
+      "كلب سباقات",
+      "له سباقات مشهورة",
+      "صيّاد سريع"
+    ],
+    "readings": [
+      {
+        "source": "Speed of Animals",
+        "url": "https://www.speedofanimals.com/animals/horse",
+        "quote": "The world record for a horse galloping over a short, sprint distance is 88 kilometres per hour"
+      },
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/camel/",
+        "quote": "Top Speed 40 mph"
+      },
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/saluki/",
+        "quote": "Top Speed 40 mph running"
+      }
+    ]
+  },
+  {
+    "key": "desert-strongest-hare-run",
+    "variant": "fastest",
+    "difficulty": "medium",
+    "brief": "الأرنب البري يركض أسرع من الزرافة والدب البني.",
+    "subject": [
+      "الأرنب البري",
+      "Hare"
+    ],
+    "prompt": "مين الأسرع بالركض؟",
+    "options": [
+      "الأرنب البري",
+      "الزرافة",
+      "الدب البني",
+      "القط"
+    ],
+    "reasons": [
+      "خطوتها كبيرة",
+      "سريع رغم وزنه",
+      "خفيف وينطلق فجأة"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Lepus_capensis/",
+        "quote": "They can run at speeds up to 48 miles per hour"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+        "quote": "speeds from 32 to 60 km/h"
+      }
+    ]
+  },
+  {
+    "key": "desert-strongest-camel-run",
+    "variant": "fastest",
+    "difficulty": "hard",
+    "brief": "الجمل يركض أسرع من الدب البني والقط.",
+    "subject": [
+      "الجمل",
+      "Camel"
+    ],
+    "prompt": "مين الأسرع بالركض؟",
+    "options": [
+      "الجمل",
+      "الدب البني",
+      "القط",
+      "فرس النهر"
+    ],
+    "reasons": [
+      "سريع رغم وزنه",
+      "خفيف وينطلق فجأة",
+      "يركض أسرع من شكله"
+    ],
+    "readings": [
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/camel/",
+        "quote": "Top Speed 40 mph"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+        "quote": "having been clocked at speeds of 30 miles per hour"
+      },
+      {
+        "source": "Speed of Animals",
+        "url": "https://www.speedofanimals.com/animals/domestic_cat",
+        "quote": "domestic cat Felis catus top speed 48 km/h"
+      }
+    ]
+  },
+  {
+    "key": "desert-strongest-camel-life",
+    "variant": "longest-lived",
+    "difficulty": "easy",
+    "brief": "الجمل يعيش أكثر من الحصان والبقرة.",
+    "subject": [
+      "الجمل",
+      "Camel"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "الجمل",
+      "الحصان",
+      "البقرة",
+      "الأسد"
+    ],
+    "reasons": [
+      "نعرف خيل عمرها كبير",
+      "حجمها كبير",
+      "ملك الغابة"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Camelus_dromedarius/",
+        "quote": "have a lifespan of about 40-50 years"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+        "quote": "domestic horses have a lifespan of 25 to 30 years"
+      }
+    ]
+  },
+  {
+    "key": "desert-strongest-donkey-life",
+    "variant": "longest-lived",
+    "difficulty": "medium",
+    "brief": "الحمار يعيش أكثر من الخروف والماعز.",
+    "subject": [
+      "الحمار",
+      "Donkey"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "الحمار",
+      "الخروف",
+      "الماعز",
+      "الأرنب"
+    ],
+    "reasons": [
+      "نربّيه بالحوش",
+      "تتحمّل كل شي",
+      "صغير وصحته قوية"
+    ],
+    "readings": [
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/donkey/",
+        "quote": "Typical captive/domestic lifespan is ~25-30 years, with reports of individuals reaching ~40+ years"
+      },
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/sheep/",
+        "quote": "Lifespan commonly ~10-12 years; individuals may reach ~20 years with good care"
+      }
+    ]
+  },
+  {
+    "key": "desert-strongest-horse-life",
+    "variant": "longest-lived",
+    "difficulty": "medium",
+    "brief": "الحصان يعيش أكثر من البقرة والماعز.",
+    "subject": [
+      "الحصان",
+      "Horse"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "الحصان",
+      "البقرة",
+      "الماعز",
+      "القط"
+    ],
+    "reasons": [
+      "حجمها كبير",
+      "تتحمّل كل شي",
+      "يقولون بسبع أرواح"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+        "quote": "domestic horses have a lifespan of 25 to 30 years"
+      },
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/cow/",
+        "quote": "often live about 15–20 years with low-intensity care"
+      }
+    ]
+  }
+]

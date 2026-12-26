@@ -1,0 +1,347 @@
+[
+  {
+    "key": "birds-strongest-emperor-penguin",
+    "variant": "heaviest",
+    "difficulty": "easy",
+    "brief": "البطريق الإمبراطور أثقل من الديك الرومي والنسر الأصلع.",
+    "subject": [
+      "البطريق الإمبراطور",
+      "Emperor penguin"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "البطريق الإمبراطور",
+      "الديك الرومي",
+      "النسر الأصلع",
+      "الطاووس"
+    ],
+    "reasons": [
+      "جسمه مليان",
+      "جناحه ضخم",
+      "ذيله كبير"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+        "quote": "Range mass 25 to 45 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+        "quote": "Range mass 3.6 to 11 kg"
+      }
+    ]
+  },
+  {
+    "key": "birds-strongest-pelican",
+    "variant": "heaviest",
+    "difficulty": "medium",
+    "brief": "البجع الأبيض الكبير أثقل من النسر الأصلع.",
+    "subject": [
+      "البجع",
+      "Pelican"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "البجع",
+      "النسر الأصلع",
+      "الطاووس",
+      "الفلامنجو"
+    ],
+    "reasons": [
+      "جناحه ضخم",
+      "ذيله كبير",
+      "طويل"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/pelican",
+        "quote": "great white pelican Pelecanus onocrotalus, 20 to 33 pounds (9 to 15 kilograms"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/bald-eagle",
+        "quote": "Females, 10 to 15 pounds (4.5 to 6.8 kilograms); males, 6 to 9 pounds (2.7 to 4 kilograms"
+      }
+    ]
+  },
+  {
+    "key": "birds-strongest-raven",
+    "variant": "heaviest",
+    "difficulty": "medium",
+    "brief": "الغراب الأسود الكبير أثقل من بومة الحظائر.",
+    "subject": [
+      "الغراب",
+      "Raven"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "الغراب",
+      "البومة",
+      "الحمامة",
+      "الهدهد"
+    ],
+    "reasons": [
+      "ريشها يخليها تبان ضخمة",
+      "جسمها مليان",
+      "عرفه يكبّر شكله"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Corvus_corax/",
+        "quote": "from 689 to 1625 grams in weight"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+        "quote": "Range mass 430 to 620 g"
+      }
+    ]
+  },
+  {
+    "key": "birds-strongest-ostrich-run",
+    "variant": "fastest",
+    "difficulty": "easy",
+    "brief": "النعامة تركض أسرع من الإيمو والدب البني.",
+    "subject": [
+      "النعامة",
+      "Ostrich"
+    ],
+    "prompt": "مين الأسرع بالركض؟",
+    "options": [
+      "النعامة",
+      "الإيمو",
+      "الدب البني",
+      "وحيد القرن"
+    ],
+    "reasons": [
+      "يشبه النعامة",
+      "سريع رغم وزنه",
+      "هجمته سريعة"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/ostrich",
+        "quote": "can sprint in short bursts up to 43 miles per hour (70 kilometers per hour"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/emu",
+        "quote": "can sprint at 30 miles (48 kilometers) per hour"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+        "quote": "having been clocked at speeds of 30 miles per hour"
+      }
+    ]
+  },
+  {
+    "key": "birds-strongest-emu-run",
+    "variant": "fastest",
+    "difficulty": "medium",
+    "brief": "الإيمو يركض أسرع من فرس النهر والتمساح.",
+    "subject": [
+      "الإيمو",
+      "Emu"
+    ],
+    "prompt": "مين الأسرع بالركض؟",
+    "options": [
+      "الإيمو",
+      "فرس النهر",
+      "التمساح",
+      "الدجاجة"
+    ],
+    "reasons": [
+      "يركض أسرع من شكله",
+      "ينطلق فجأة",
+      "خفيفة وسريعة"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/emu",
+        "quote": "can sprint at 30 miles (48 kilometers) per hour"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+        "quote": "hippos can reach speeds of up to 22 miles per hour on land"
+      }
+    ]
+  },
+  {
+    "key": "birds-strongest-macaw-life",
+    "variant": "longest-lived",
+    "difficulty": "easy",
+    "brief": "ببغاء المكاو يعيش أكثر من النسر الأصلع والصقر.",
+    "subject": [
+      "الببغاء",
+      "Macaw"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "الببغاء",
+      "النسر الأصلع",
+      "الصقر",
+      "البطة"
+    ],
+    "reasons": [
+      "قوي ومشهور بطول العمر",
+      "قوي وصيّاد",
+      "نشوفها بكل مكان"
+    ],
+    "readings": [
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/birds/facts/macaws",
+        "quote": "Average Life Span In The Wild: Up to 60 years"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/birds/facts/bald-eagle",
+        "quote": "Average Life Span In The Wild: 20 to 30 years"
+      }
+    ]
+  },
+  {
+    "key": "birds-strongest-eagle-life",
+    "variant": "longest-lived",
+    "difficulty": "medium",
+    "brief": "النسر الأصلع يعيش بالطبيعة أكثر من الصقر الشاهين.",
+    "subject": [
+      "النسر الأصلع",
+      "Bald eagle"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "النسر الأصلع",
+      "الصقر",
+      "الديك الرومي",
+      "الطنّان"
+    ],
+    "reasons": [
+      "قوي وصيّاد",
+      "حجمه كبير",
+      "صغير وأكله خفيف"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+        "quote": "Range lifespan Status: wild 28 (high) years"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+        "quote": "Range lifespan Status: wild 20 (high) years"
+      }
+    ]
+  },
+  {
+    "key": "birds-strongest-albatross-life",
+    "variant": "longest-lived",
+    "difficulty": "medium",
+    "brief": "القطرس يعيش أكثر من النورس.",
+    "subject": [
+      "القطرس",
+      "Albatross"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "القطرس",
+      "النورس",
+      "الصقر",
+      "البطة"
+    ],
+    "reasons": [
+      "طائر بحري مثله",
+      "قوي وصيّاد",
+      "نشوفها بكل مكان"
+    ],
+    "readings": [
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/birds/facts/wandering-albatross",
+        "quote": "Average Life Span In The Wild: Up to 50 years"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Larus_argentatus/",
+        "quote": "Range lifespan Status: wild 31 (high) years"
+      }
+    ]
+  },
+  {
+    "key": "birds-strongest-emu-height",
+    "variant": "tallest-or-longest",
+    "difficulty": "medium",
+    "brief": "الإيمو أطول من الفلامنجو والبطريق الإمبراطور.",
+    "subject": [
+      "الإيمو",
+      "Emu"
+    ],
+    "prompt": "مين الأطول فيهم؟",
+    "options": [
+      "الإيمو",
+      "الفلامنجو",
+      "البطريق الإمبراطور",
+      "النسر الأصلع"
+    ],
+    "reasons": [
+      "رجوله ورقبته طويلة",
+      "أطول البطاريق",
+      "جناحه يوهم إنه أطول"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/emu",
+        "quote": "Height: 4.9 to 6.2 feet (1.5 to 1.9 meters"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/flamingo",
+        "quote": "greater flamingo, 3.9 to 4.7 feet (120 to 145 centimeters"
+      }
+    ]
+  },
+  {
+    "key": "birds-strongest-albatross-wings",
+    "variant": "tallest-or-longest",
+    "difficulty": "medium",
+    "brief": "القطرس جناحه مفرود أطول من جناح النسر الأصلع.",
+    "subject": [
+      "القطرس",
+      "Albatross"
+    ],
+    "prompt": "مين جناحه أطول؟",
+    "options": [
+      "القطرس",
+      "النسر الأصلع",
+      "الفلامنجو",
+      "النورس"
+    ],
+    "reasons": [
+      "أشهر جناح بين الطيور",
+      "طويل وجناحه كبير",
+      "طائر بحري مثله"
+    ],
+    "readings": [
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/birds/facts/wandering-albatross",
+        "quote": "have the longest wingspan of any bird—up to 11 feet"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/bald-eagle",
+        "quote": "Wingspan: 5.5 to 8 feet (1.7 to 2.4 meters"
+      }
+    ]
+  }
+]

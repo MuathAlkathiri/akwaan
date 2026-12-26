@@ -1,0 +1,381 @@
+[
+  {
+    "key": "marine-strongest-sperm-whale-shark",
+    "variant": "heaviest",
+    "difficulty": "medium",
+    "brief": "حوت العنبر أثقل من قرش الحوت.",
+    "subject": [
+      "حوت العنبر",
+      "Sperm whale"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "حوت العنبر",
+      "قرش الحوت",
+      "الأوركا",
+      "القرش الأبيض"
+    ],
+    "reasons": [
+      "اسمه حوت وهو أكبر سمكة",
+      "يسمونها الحوت القاتل",
+      "أشهر قرش بالأفلام"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Physeter_catodon/",
+        "quote": "Range mass 35000 to 50000 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Rhincodon_typus/",
+        "quote": "Range mass 30844 (high) kg"
+      }
+    ]
+  },
+  {
+    "key": "marine-strongest-elephant-seal",
+    "variant": "heaviest",
+    "difficulty": "hard",
+    "brief": "ذكر فقمة الفيل أثقل من الفظ والدب القطبي.",
+    "subject": [
+      "فقمة الفيل",
+      "Elephant seal"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "فقمة الفيل",
+      "الفظ",
+      "الدب القطبي",
+      "الدلفين"
+    ],
+    "reasons": [
+      "أنيابه وجسمه كبير",
+      "أضخم الدببة",
+      "يبان كبير بالعروض"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Mirounga_leonina/",
+        "quote": "Males can grow up to 6 m long and weigh more than 3,700 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+        "quote": "up to 1200 to 1500 kg and can be as long as 320 cm"
+      }
+    ]
+  },
+  {
+    "key": "marine-strongest-orca-hippo",
+    "variant": "heaviest",
+    "difficulty": "medium",
+    "brief": "ذكر الأوركا أثقل من فرس النهر ووحيد القرن.",
+    "subject": [
+      "الأوركا",
+      "Killer whale"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "الأوركا",
+      "فرس النهر",
+      "وحيد القرن",
+      "الزرافة"
+    ],
+    "reasons": [
+      "من أثقل حيوانات البر",
+      "جسمه كأنه دبابة",
+      "أطول حيوان"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+        "quote": "The average weight for a male killer whale is 7200 kg"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/hippo",
+        "quote": "Females, 3,000 pounds (1,400 kilograms) average; males, 3,500 to 9,920 pounds (1,600 to 4,500 kilograms"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+        "quote": "Range mass 1000 to 3600 kg"
+      }
+    ]
+  },
+  {
+    "key": "marine-strongest-walrus-polar-bear",
+    "variant": "heaviest",
+    "difficulty": "medium",
+    "brief": "ذكر الفظ أثقل من الدب القطبي.",
+    "subject": [
+      "الفظ",
+      "Walrus"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "الفظ",
+      "الدب القطبي",
+      "الدلفين",
+      "الغوريلا"
+    ],
+    "reasons": [
+      "أضخم الدببة",
+      "أكبر مما نتوقع",
+      "عضلاته كبيرة"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+        "quote": "up to 1200 to 1500 kg and can be as long as 320 cm"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ursus_maritimus/",
+        "quote": "Adult males weigh between 300-800 kg"
+      }
+    ]
+  },
+  {
+    "key": "marine-strongest-turtle-panda",
+    "variant": "heaviest",
+    "difficulty": "hard",
+    "brief": "السلحفاة البحرية الخضراء أثقل من الباندا.",
+    "subject": [
+      "السلحفاة الخضراء",
+      "Green sea turtle"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "السلحفاة الخضراء",
+      "الباندا",
+      "الكنغر",
+      "الضبع"
+    ],
+    "reasons": [
+      "شكلها مدوّر وثقيل",
+      "عضلاته كبيرة",
+      "أكتافه عريضة"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Chelonia_mydas/",
+        "quote": "weigh around 150 to 200"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+        "quote": "Range mass 80 to 125 kg"
+      }
+    ]
+  },
+  {
+    "key": "marine-strongest-swordfish-speed",
+    "variant": "fastest",
+    "difficulty": "medium",
+    "brief": "أبو سيف يسبح أسرع من القرش الأبيض.",
+    "subject": [
+      "أبو سيف",
+      "Swordfish"
+    ],
+    "prompt": "مين الأسرع بالسباحة؟",
+    "options": [
+      "أبو سيف",
+      "القرش الأبيض",
+      "الدلفين",
+      "الحوت الأحدب"
+    ],
+    "reasons": [
+      "صيّاد وينطلق بقوة",
+      "نشوفه يسابق القوارب",
+      "ذيله ضخم"
+    ],
+    "readings": [
+      {
+        "source": "Oceana",
+        "url": "https://oceana.org/marine-life/swordfish/",
+        "quote": "swimming up to 80 kilometers per hour (50 miles per hour"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
+        "quote": "propel them through the water at up to 35 miles per hour"
+      }
+    ]
+  },
+  {
+    "key": "marine-strongest-white-shark-speed",
+    "variant": "fastest",
+    "difficulty": "medium",
+    "brief": "القرش الأبيض يسبح أسرع من الدلفين.",
+    "subject": [
+      "القرش الأبيض",
+      "Great white shark"
+    ],
+    "prompt": "مين الأسرع بالسباحة؟",
+    "options": [
+      "القرش الأبيض",
+      "الدلفين",
+      "الحوت الأحدب",
+      "البطريق الإمبراطور"
+    ],
+    "reasons": [
+      "نشوفه يسابق القوارب",
+      "ذيله ضخم",
+      "يطير تحت الماي"
+    ],
+    "readings": [
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
+        "quote": "propel them through the water at up to 35 miles per hour"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+        "quote": "can swim up to speeds of 30 km/hr"
+      }
+    ]
+  },
+  {
+    "key": "marine-strongest-blue-whale-life",
+    "variant": "longest-lived",
+    "difficulty": "easy",
+    "brief": "الحوت الأزرق يعيش أكثر من الدلفين والفظ.",
+    "subject": [
+      "الحوت الأزرق",
+      "Blue whale"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "الحوت الأزرق",
+      "الدلفين",
+      "الفظ",
+      "الفقمة"
+    ],
+    "reasons": [
+      "ذكي وعمره طويل",
+      "ضخم ويعيش بالبرد",
+      "جسمها يتحمّل البرد"
+    ],
+    "readings": [
+      {
+        "source": "NOAA Fisheries",
+        "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+        "quote": "average lifespan is estimated at around 80 to 90 years"
+      },
+      {
+        "source": "NOAA Fisheries",
+        "url": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+        "quote": "Lifespan 40 to 60 years"
+      }
+    ]
+  },
+  {
+    "key": "marine-strongest-turtle-life",
+    "variant": "longest-lived",
+    "difficulty": "easy",
+    "brief": "السلحفاة البحرية الخضراء تعيش أكثر من الفظ والفقمة.",
+    "subject": [
+      "السلحفاة الخضراء",
+      "Green sea turtle"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "السلحفاة الخضراء",
+      "الفظ",
+      "الفقمة",
+      "الأخطبوط"
+    ],
+    "reasons": [
+      "ضخم ويعيش بالبرد",
+      "جسمها يتحمّل البرد",
+      "أذكى واحد فيهم"
+    ],
+    "readings": [
+      {
+        "source": "NOAA Fisheries",
+        "url": "https://www.fisheries.noaa.gov/species/green-turtle",
+        "quote": "Green turtles are long-lived and could live for at least 70 years or more"
+      },
+      {
+        "source": "SeaWorld",
+        "url": "https://seaworld.org/animals/facts/mammals/walrus/",
+        "quote": "Life Span Up to 40 years"
+      }
+    ]
+  },
+  {
+    "key": "marine-strongest-whale-shark-length",
+    "variant": "tallest-or-longest",
+    "difficulty": "easy",
+    "brief": "قرش الحوت أطول من الأوركا والقرش الأبيض.",
+    "subject": [
+      "قرش الحوت",
+      "Whale shark"
+    ],
+    "prompt": "مين الأطول فيهم؟",
+    "options": [
+      "قرش الحوت",
+      "الأوركا",
+      "القرش الأبيض",
+      "الدلفين"
+    ],
+    "reasons": [
+      "يسمونها الحوت القاتل",
+      "أشهر قرش بالأفلام",
+      "جسمه طويل ونحيف"
+    ],
+    "readings": [
+      {
+        "source": "Oceana",
+        "url": "https://oceana.org/marine-life/whale-shark/",
+        "quote": "can grow to lengths approaching 19.8 meters (65 feet"
+      },
+      {
+        "source": "Oceana",
+        "url": "https://oceana.org/marine-life/killer-whale/",
+        "quote": "up to 9.8 meters (32 feet) in length"
+      }
+    ]
+  },
+  {
+    "key": "marine-strongest-orca-length",
+    "variant": "tallest-or-longest",
+    "difficulty": "medium",
+    "brief": "الأوركا أطول من القرش الأبيض.",
+    "subject": [
+      "الأوركا",
+      "Killer whale"
+    ],
+    "prompt": "مين الأطول فيهم؟",
+    "options": [
+      "الأوركا",
+      "القرش الأبيض",
+      "الفظ",
+      "الدلفين"
+    ],
+    "reasons": [
+      "نحسبه أكبر مفترس بالبحر",
+      "جسمه ضخم",
+      "جسمه طويل ونحيف"
+    ],
+    "readings": [
+      {
+        "source": "Oceana",
+        "url": "https://oceana.org/marine-life/killer-whale/",
+        "quote": "up to 9.8 meters (32 feet) in length"
+      },
+      {
+        "source": "Oceana",
+        "url": "https://oceana.org/marine-life/great-white-shark/",
+        "quote": "thought to be able to grow up to 6 meters (20 feet) long"
+      }
+    ]
+  }
+]

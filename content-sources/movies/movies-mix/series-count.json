@@ -1,0 +1,324 @@
+[
+  {
+    "key": "mix-count-bond",
+    "variant": "series-count",
+    "difficulty": "easy",
+    "brief": "أفلام James Bond الرسمية 25 لين 2021.",
+    "subject": [
+      "James Bond",
+      "جيمس بوند"
+    ],
+    "prompt": "كم فيلم «James Bond» رسمي لين 2021؟",
+    "correctValue": 25,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/List_of_James_Bond_films",
+        "quote": "The Eon series currently has twenty-five films, with the most recent, No Time to Die, released in September 2021"
+      }
+    ]
+  },
+  {
+    "key": "mix-count-star-wars",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "القصة الأساسية في Star Wars 9 أفلام لين 2019.",
+    "subject": [
+      "Star Wars",
+      "حرب النجوم"
+    ],
+    "prompt": "كم فيلم أساسي بقصة «Star Wars» لين 2019؟",
+    "correctValue": 9,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Star_Wars",
+        "quote": "centers on three sets of trilogies, the nine films of which are collectively referred to as the \"Skywalker Saga\""
+      }
+    ]
+  },
+  {
+    "key": "mix-count-fast",
+    "variant": "series-count",
+    "difficulty": "easy",
+    "brief": "أجزاء Fast & Furious الأساسية 10 لين 2023.",
+    "subject": [
+      "Fast & Furious",
+      "فاست آند فيوريس"
+    ],
+    "prompt": "كم جزء أساسي من «Fast & Furious» لين 2023؟",
+    "correctValue": 10,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Fast_%26_Furious",
+        "quote": "An eleventh and final film, Fast Forever, is set to be released in 2028"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Fast_%26_Furious",
+        "quote": "1.9 F9 (2021) 1.10 Fast X (2023) 2 Spin-off"
+      }
+    ]
+  },
+  {
+    "key": "mix-count-mission-impossible",
+    "variant": "series-count",
+    "difficulty": "easy",
+    "brief": "أفلام Mission: Impossible 8 لين 2025.",
+    "subject": [
+      "Mission: Impossible",
+      "المهمة المستحيلة"
+    ],
+    "prompt": "كم فيلم «Mission: Impossible» نزل لين 2025؟",
+    "correctValue": 8,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_(film_series)",
+        "quote": "the eighth film, The Final Reckoning, had its theatrical release in late May 2025"
+      }
+    ]
+  },
+  {
+    "key": "mix-count-jurassic",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "أفلام Jurassic 7 لين 2025.",
+    "subject": [
+      "Jurassic Park",
+      "Jurassic World"
+    ],
+    "prompt": "كم فيلم «Jurassic» نزل لين 2025؟",
+    "correctValue": 7,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jurassic_Park",
+        "quote": "The film spawned a multimedia franchise that includes six sequels, starting with The Lost World: Jurassic Park"
+      }
+    ]
+  },
+  {
+    "key": "mix-count-saw",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "أفلام Saw 10 لين 2023.",
+    "subject": [
+      "Saw",
+      "سو"
+    ],
+    "prompt": "كم فيلم «Saw» نزل لين 2023؟",
+    "correctValue": 10,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Saw_(franchise)",
+        "quote": "The tenth film received generally positive reviews from critics, becoming the only film in the franchise to do so. An eleventh fi"
+      }
+    ]
+  },
+  {
+    "key": "mix-count-home-alone",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "أفلام Home Alone 6 لين 2021.",
+    "subject": [
+      "Home Alone",
+      "وحدي في المنزل"
+    ],
+    "prompt": "كم فيلم «Home Alone» نزل لين 2021؟",
+    "correctValue": 6,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Home_Alone_(franchise)",
+        "quote": "a sixth film in the franchise was produced by the newly renamed 20th Century Studios"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Home_Alone_(franchise)",
+        "quote": "Home Sweet Home Alone (2021) Untitled seventh film (TBA)"
+      }
+    ]
+  },
+  {
+    "key": "mix-count-rocky",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "أفلام Rocky بدون Creed عددها 6.",
+    "subject": [
+      "Rocky",
+      "روكي"
+    ],
+    "prompt": "كم فيلم «Rocky» نزل بدون أفلام «Creed»؟",
+    "correctValue": 6,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rocky_(franchise)",
+        "quote": "Rocky V (1990), and Rocky Balboa (2006). Stallone wrote each of the five sequels"
+      }
+    ]
+  },
+  {
+    "key": "mix-count-terminator",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "أفلام Terminator 6 لين 2019.",
+    "subject": [
+      "The Terminator",
+      "Terminator"
+    ],
+    "prompt": "كم فيلم «Terminator» نزل لين 2019؟",
+    "correctValue": 6,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Terminator_(franchise)",
+        "quote": "Terminator: Dark Fate is the sixth installment of the franchise and a direct sequel to Terminator 2: Judgment Day"
+      }
+    ]
+  },
+  {
+    "key": "mix-count-transformers",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "أفلام Transformers غير الكرتون 7 لين 2023.",
+    "subject": [
+      "Transformers",
+      "ترانسفورمرز"
+    ],
+    "prompt": "كم فيلم «Transformers» مو كرتون لين 2023؟",
+    "correctValue": 7,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Transformers_(film_series)",
+        "quote": "a seventh film, Rise of the Beasts, directed by Steven Caple Jr., was released in 2023"
+      }
+    ]
+  },
+  {
+    "key": "mix-count-rambo",
+    "variant": "series-count",
+    "difficulty": "hard",
+    "brief": "أفلام Rambo خمسة لين 2019.",
+    "subject": [
+      "Rambo",
+      "رامبو"
+    ],
+    "prompt": "كم فيلم «Rambo» نزل لين 2019؟",
+    "correctValue": 5,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rambo_(franchise)",
+        "quote": "The five films are First Blood (1982), Rambo: First Blood Part II (1985)"
+      }
+    ]
+  },
+  {
+    "key": "mix-count-final-destination",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "أفلام Final Destination 6 لين 2025.",
+    "subject": [
+      "Final Destination",
+      "الوجهة النهائية"
+    ],
+    "prompt": "كم فيلم «Final Destination» نزل لين 2025؟",
+    "correctValue": 6,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Final_Destination",
+        "quote": "It includes six films, nine novels, and two comic books"
+      }
+    ]
+  }
+]

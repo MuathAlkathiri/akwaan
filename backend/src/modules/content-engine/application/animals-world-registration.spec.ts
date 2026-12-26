@@ -209,9 +209,13 @@ describeIf('Animals World registration', () => {
       'survival-and-defense': 'active',
       'body-superpowers': 'active',
       'which-animal-can': 'active',
-      'myth-buster-open': 'active',
-      'habitat-and-life': 'active',
-      'natural-records-open': 'active',
+      'myth-buster-open': 'paused',
+      'habitat-and-life': 'paused',
+      'natural-records-open': 'paused',
+      'weight-line': 'active',
+      strongest: 'active',
+      'not-one-of-them': 'active',
+      'other-names': 'active',
       'life-cycle-numbers': 'active',
       'body-counts-open': 'active',
       'animal-colour-recall': 'active',
@@ -892,8 +896,9 @@ describeIf('Animals World registration', () => {
           'survival-and-defense',
           'body-superpowers',
           'which-animal-can',
-          'myth-buster-open',
-          'habitat-and-life',
+          'strongest',
+          'not-one-of-them',
+          'other-names',
         ]).toContain(slot.familyKey);
       }
     });
@@ -905,14 +910,16 @@ describeIf('Animals World registration', () => {
         expect([
           'animal-stat-estimate',
           'animal-colour-recall',
-          'natural-records-open',
+          'weight-line',
           'life-cycle-numbers',
           'body-counts-open',
         ]).toContain(slot.familyKey);
         expect(slot.closestSliderMode).toBe(
           slot.familyKey === 'animal-colour-recall'
             ? 'colour-hue'
-            : 'numeric-range',
+            : slot.familyKey === 'weight-line'
+              ? 'between-anchors'
+              : 'numeric-range',
         );
       }
     });

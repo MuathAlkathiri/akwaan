@@ -1,0 +1,535 @@
+[
+  {
+    "key": "dp-said-worth-melting",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Olaf قال «Some people are worth melting for» في «Frozen».",
+    "subject": [
+      "Olaf",
+      "أولاف"
+    ],
+    "prompt": "مين قال «Some people are worth melting for»؟",
+    "options": [
+      "Olaf",
+      "Anna",
+      "Kristoff",
+      "Elsa"
+    ],
+    "reasons": [
+      "كانت تتجمد بالقصة",
+      "يحب Anna ويبيع الثلج",
+      "بطلة الثلج نفسها"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Frozen_(2013_film)",
+        "quote": "Anna: Olaf, you're melting! Olaf: Some people are worth melting for."
+      }
+    ]
+  },
+  {
+    "key": "dp-said-the-claw",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Aliens الخضر قال «The claw is our master» في «Toy Story».",
+    "subject": [
+      "Aliens الخضر",
+      "Aliens",
+      "الفضائيين الخضر"
+    ],
+    "prompt": "مين قال «The claw is our master»؟",
+    "options": [
+      "Aliens الخضر",
+      "Buzz Lightyear",
+      "Rex",
+      "Emperor Zurg"
+    ],
+    "reasons": [
+      "كان معهم داخل اللعبة",
+      "ديناصور وعنده مخالب",
+      "فضائي وعنده جيش"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Toy_Story",
+        "quote": "Alien #1: The claw is our master. Alien #2: The claw chooses who will go"
+      }
+    ]
+  },
+  {
+    "key": "dp-said-so-long-partner",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Woody قال «So long, partner» في «Toy Story 3».",
+    "subject": [
+      "Woody",
+      "وودي"
+    ],
+    "prompt": "مين قال «So long, partner»؟",
+    "options": [
+      "Woody",
+      "Jessie",
+      "Stinky Pete",
+      "Buzz Lightyear"
+    ],
+    "reasons": [
+      "راعية بقر مثله",
+      "من نفس مسلسل رعاة البقر",
+      "أعز أصحابه"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Woody",
+        "quote": "\"So long, partner.\" —Woody, saying his final farewell to Andy"
+      }
+    ]
+  },
+  {
+    "key": "dp-said-no-capes",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Edna Mode قال «No capes» في «The Incredibles».",
+    "subject": [
+      "Edna Mode",
+      "إيدنا"
+    ],
+    "prompt": "مين قال «No capes»؟",
+    "options": [
+      "Edna Mode",
+      "Mr. Incredible",
+      "Elastigirl",
+      "Syndrome"
+    ],
+    "reasons": [
+      "كان يبي عباية في بدلته",
+      "تلبس من تصميمها",
+      "الشرير اللي لابس عباية"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Incredibles",
+        "quote": "Oh, the cape and the boots— Edna Mode: No capes!"
+      }
+    ]
+  },
+  {
+    "key": "dp-said-super-suit",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Frozone قال «Where is my super suit» في «The Incredibles».",
+    "subject": [
+      "Frozone",
+      "Lucius Best"
+    ],
+    "prompt": "مين قال «Where is my super suit»؟",
+    "options": [
+      "Frozone",
+      "Mr. Incredible",
+      "Dash",
+      "Syndrome"
+    ],
+    "reasons": [
+      "بدلته أهم شي عنده",
+      "طفل متحمس للبدلة",
+      "بدلته من اختراعه"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Incredibles",
+        "quote": "Honey Best: [off-screen] What? Lucius: Where’s my supersuit? Honey Best: What? Lucius: WHERE… IS MY SUPER SUIT?!"
+      }
+    ]
+  },
+  {
+    "key": "dp-said-squirrel",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Dug قال «Squirrel» في «Up».",
+    "subject": [
+      "Dug",
+      "دَغ"
+    ],
+    "prompt": "مين قال «Squirrel»؟",
+    "options": [
+      "Dug",
+      "Russell",
+      "Kevin الطائر",
+      "Carl"
+    ],
+    "reasons": [
+      "طفل يلاحق الحيوانات",
+      "حيوان يطارد كل شي",
+      "كان واقف معهم"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
+        "quote": "he made me this collar so that I may talk. SQUIRREL!"
+      },
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Dug",
+        "quote": "\"May I take your bird back to camp, as my prisoner?\" \"Squirrel!\""
+      }
+    ]
+  },
+  {
+    "key": "dp-said-mine",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "طيور النورس قال «Mine, mine, mine» في «Finding Nemo».",
+    "subject": [
+      "طيور النورس",
+      "Seagulls"
+    ],
+    "prompt": "مين قال «Mine, mine, mine»؟",
+    "options": [
+      "طيور النورس",
+      "أسماك القرش",
+      "السلاحف",
+      "سمك الأنقليس"
+    ],
+    "reasons": [
+      "جوعانين ويطاردون السمك",
+      "مجموعة كبيرة تتكلم سوا",
+      "يخوفون السمك الصغير"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Seagulls",
+        "quote": "they all call first dibs on it, with their endless cries of \"Mine, mine, mine!\""
+      }
+    ]
+  },
+  {
+    "key": "dp-said-fish-are-friends",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Bruce قال «Fish are friends, not food» في «Finding Nemo».",
+    "subject": [
+      "Bruce",
+      "القرش بروس"
+    ],
+    "prompt": "مين قال «Fish are friends, not food»؟",
+    "options": [
+      "Bruce",
+      "Crush",
+      "Marlin",
+      "Gill"
+    ],
+    "reasons": [
+      "كبير وطيب مع السمك",
+      "سمكة تخاف تنأكل",
+      "زعيم سمك الحوض"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Bruce",
+        "quote": "Fish are friends, not food.”—Bruce reciting the \"Fish Are Friends, Not Food\" support group slogan"
+      }
+    ]
+  },
+  {
+    "key": "dp-said-pit-stop",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Guido قال «Pit stop» في «Cars».",
+    "subject": [
+      "Guido",
+      "غيدو"
+    ],
+    "prompt": "مين قال «Pit stop»؟",
+    "options": [
+      "Guido",
+      "Luigi",
+      "Mater",
+      "Doc Hudson"
+    ],
+    "reasons": [
+      "شريكه بمحل الكفرات",
+      "صاحب McQueen المضحك",
+      "مدرب McQueen بالسباق"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Guido",
+        "quote": "The only English words he says are \"Pit Stop!\" , \"Paparazzi\", and \"okay.\""
+      }
+    ]
+  },
+  {
+    "key": "dp-said-always-watching",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Roz قال «I'm watching you, Wazowski» في «Monsters, Inc.».",
+    "subject": [
+      "Roz",
+      "روز"
+    ],
+    "prompt": "مين قال «I'm watching you, Wazowski»؟",
+    "options": [
+      "Roz",
+      "Randall",
+      "Sulley",
+      "Mr. Waternoose"
+    ],
+    "reasons": [
+      "يراقب Mike ويكرهه",
+      "معه طول الوقت",
+      "مدير الشركة"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Roz",
+        "quote": "\"I'm watching you, Wazowski. Always watching. Always!\" \"This office is now closed!\""
+      }
+    ]
+  },
+  {
+    "key": "dp-said-kitty",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Boo قال «Kitty» في «Monsters, Inc.».",
+    "subject": [
+      "Boo",
+      "بو"
+    ],
+    "prompt": "مين قال «Kitty»؟",
+    "options": [
+      "Boo",
+      "Mike Wazowski",
+      "Celia",
+      "Randall"
+    ],
+    "reasons": [
+      "ينادي Sulley بألقاب",
+      "تعطي حبيبها أسماء دلع",
+      "يطارد البنت الصغيرة"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Boo",
+        "quote": "\"Kitty!\" —Boo, nicknaming Sulley \"Mike Wazowski!\" —Boo, reciting Mike's name"
+      }
+    ]
+  },
+  {
+    "key": "dp-said-dishonor-cow",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Mushu قال «Dishonor on your cow» في «Mulan».",
+    "subject": [
+      "Mushu",
+      "موشو"
+    ],
+    "prompt": "مين قال «Dishonor on your cow»؟",
+    "options": [
+      "Mushu",
+      "Li Shang",
+      "Yao",
+      "Shan Yu"
+    ],
+    "reasons": [
+      "القائد الجاد مع الجنود",
+      "عصبي ويصارخ دايم",
+      "الشرير اللي يهدد الكل"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Mulan_(1998_film)",
+        "quote": "Dishonor on your whole family! [to Cri-kee] Make a note of this. Dishonor on YOU, dishonor on your COW!"
+      }
+    ]
+  },
+  {
+    "key": "dp-said-remember-who-you-are",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Mufasa قال «Remember who you are» في «The Lion King».",
+    "subject": [
+      "Mufasa",
+      "موفاسا"
+    ],
+    "prompt": "مين قال «Remember who you are»؟",
+    "options": [
+      "Mufasa",
+      "Rafiki",
+      "Nala",
+      "Zazu"
+    ],
+    "reasons": [
+      "كان مع Simba بنفس الليلة",
+      "طلبت من Simba يرجع",
+      "ينصح Simba دايم"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+        "quote": "Mufasa's Ghost: [now fully formed in the sky] Remember who you are."
+      }
+    ]
+  },
+  {
+    "key": "dp-said-mister-pig",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Pumbaa قال «They call me Mr. Pig» في «The Lion King».",
+    "subject": [
+      "Pumbaa",
+      "بومبا"
+    ],
+    "prompt": "مين قال «They call me Mr. Pig»؟",
+    "options": [
+      "Pumbaa",
+      "Timon",
+      "Hamm",
+      "Zazu"
+    ],
+    "reasons": [
+      "صاحبه وكان معه بالمعركة",
+      "خنزير بس من Toy Story",
+      "يعصب إذا أحد أهانه"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+        "quote": "Pumbaa: THEY CALL ME MR. PIG!!!"
+      },
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Pumbaa",
+        "quote": "“They call me Mr. Pig!” ―Pumbaa when being called a pig"
+      }
+    ]
+  },
+  {
+    "key": "dp-said-cosmic-powers",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Genie قال «Phenomenal cosmic powers» في «Aladdin».",
+    "subject": [
+      "Genie",
+      "الجني"
+    ],
+    "prompt": "مين قال «Phenomenal cosmic powers»؟",
+    "options": [
+      "Genie",
+      "Jafar",
+      "Aladdin",
+      "الساحرة Ursula"
+    ],
+    "reasons": [
+      "صار جني في آخر الفيلم",
+      "كان واقف قدامه بالمشهد",
+      "عندها قوى سحرية"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Aladdin_(1992_Disney_film)",
+        "quote": "It's all part-and-parcel, the whole genie gig. [grows gigantic, voice echoes] Phenomenal cosmic powers!"
+      }
+    ]
+  },
+  {
+    "key": "dp-said-not-fast",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Baymax قال «I am not fast» في «Big Hero 6».",
+    "subject": [
+      "Baymax",
+      "بايماكس"
+    ],
+    "prompt": "مين قال «I am not fast»؟",
+    "options": [
+      "Baymax",
+      "Flash السلوث",
+      "Sulley",
+      "Pumbaa"
+    ],
+    "reasons": [
+      "أبطأ شخصية في Zootopia",
+      "ضخم وحركته ثقيلة",
+      "ثقيل ويلهث إذا ركض"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Big_Hero_6_(film)",
+        "quote": "I cannot deactivate until you say you are satisfied with your care. [Repeated line] Oh, no. I am not fast."
+      }
+    ]
+  },
+  {
+    "key": "dp-said-wreck-it",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Ralph قال «I'm gonna wreck it» في «Wreck-It Ralph».",
+    "subject": [
+      "Ralph",
+      "رالف"
+    ],
+    "prompt": "مين قال «I'm gonna wreck it»؟",
+    "options": [
+      "Ralph",
+      "Fix-It Felix",
+      "Vanellope",
+      "King Candy"
+    ],
+    "reasons": [
+      "معه بنفس اللعبة بس يصلّح",
+      "تخرب السباقات بخللها",
+      "الشرير في الفيلم"
+    ],
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(character)",
+        "quote": "“I'm gonna wreck it!” ―Ralph's catchphrase"
+      }
+    ]
+  },
+  {
+    "key": "dp-said-mother-knows-best",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Mother Gothel قال «Mother knows best» في «Tangled».",
+    "subject": [
+      "Mother Gothel",
+      "الأم جوثل"
+    ],
+    "prompt": "مين قال «Mother knows best»؟",
+    "options": [
+      "Mother Gothel",
+      "Lady Tremaine",
+      "Evil Queen",
+      "Ursula"
+    ],
+    "reasons": [
+      "زوجة أب Cinderella القاسية",
+      "زوجة أب Snow White",
+      "شريرة تخدع بنت صغيرة"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Tangled",
+        "quote": "Mother Gothel: I love you most. [singing] Don't forget it. You'll regret it. Mother knows best."
+      }
+    ]
+  }
+]

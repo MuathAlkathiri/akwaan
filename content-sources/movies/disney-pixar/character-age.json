@@ -1,0 +1,341 @@
+[
+  {
+    "key": "dp-age-elsa",
+    "variant": "character-age",
+    "difficulty": "easy",
+    "brief": "عمر Elsa في «Frozen» 21 سنة.",
+    "subject": [
+      "Elsa",
+      "إلسا"
+    ],
+    "prompt": "كم عمر Elsa في «Frozen»؟",
+    "correctValue": 21,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Elsa",
+        "quote": "At 21 years of age in the original film and 24 in the sequel, Elsa is a beautiful young woman"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-anna",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Anna في «Frozen» 18 سنة.",
+    "subject": [
+      "Anna",
+      "آنا"
+    ],
+    "prompt": "كم عمر Anna في «Frozen»؟",
+    "correctValue": 18,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Anna",
+        "quote": "At 18 years of age during the original film and 21 during Frozen 2, Anna"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-ariel",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Ariel في «The Little Mermaid» 16 سنة.",
+    "subject": [
+      "Ariel",
+      "أرييل"
+    ],
+    "prompt": "كم عمر Ariel في «The Little Mermaid»؟",
+    "correctValue": 16,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Ariel",
+        "quote": "At the age of 16, she unexpectedly becomes deeply infatuated with a young and handsome"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-moana",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Moana في «Moana» 16 سنة.",
+    "subject": [
+      "Moana",
+      "موانا"
+    ],
+    "prompt": "كم عمر Moana في «Moana»؟",
+    "correctValue": 16,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Moana_(character)",
+        "quote": "At 16 years old (19 in the sequel), Moana of Motunui has a slender yet muscular"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-hiro",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Hiro في «Big Hero 6» 14 سنة.",
+    "subject": [
+      "Hiro",
+      "هيرو"
+    ],
+    "prompt": "كم عمر Hiro في «Big Hero 6»؟",
+    "correctValue": 14,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Hiro_Hamada",
+        "quote": "He is a fourteen-year-old robotics prodigy living in San Fransokyo"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-mirabel",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Mirabel في «Encanto» 15 سنة.",
+    "subject": [
+      "Mirabel",
+      "ميرابيل"
+    ],
+    "prompt": "كم عمر Mirabel في «Encanto»؟",
+    "correctValue": 15,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Mirabel_Madrigal",
+        "quote": "Mirabel is a 15-year-old Colombian girl of a 5'2\" height"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-violet",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Violet في «The Incredibles» 14 سنة.",
+    "subject": [
+      "Violet",
+      "فيوليت"
+    ],
+    "prompt": "كم عمر Violet في «The Incredibles»؟",
+    "correctValue": 14,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Violet_Parr",
+        "quote": "Violet is a 14-year-old teenage girl with a slender build"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-dash",
+    "variant": "character-age",
+    "difficulty": "easy",
+    "brief": "عمر Dash في «The Incredibles» 10 سنة.",
+    "subject": [
+      "Dash",
+      "داش"
+    ],
+    "prompt": "كم عمر Dash في «The Incredibles»؟",
+    "correctValue": 10,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Dash_Parr",
+        "quote": "Dash is a 10-year-old boy, as described by his mother, Helen, in the movie"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-boo",
+    "variant": "character-age",
+    "difficulty": "easy",
+    "brief": "عمر Boo في «Monsters, Inc.» 2 سنة.",
+    "subject": [
+      "Boo",
+      "بو"
+    ],
+    "prompt": "كم عمر Boo في «Monsters, Inc.»؟",
+    "correctValue": 2,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Boo",
+        "quote": "Boo is a 2-year-old human toddler and among many of Randall's potential victims"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-lilo",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Lilo في «Lilo & Stitch» 6 سنة.",
+    "subject": [
+      "Lilo",
+      "ليلو"
+    ],
+    "prompt": "كم عمر Lilo في «Lilo & Stitch»؟",
+    "correctValue": 6,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Lilo_Pelekai",
+        "quote": "Lilo is a six-year-old girl living on the island of Kauai with her older sister"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-judy",
+    "variant": "character-age",
+    "difficulty": "hard",
+    "brief": "عمر Judy في «Zootopia» 24 سنة.",
+    "subject": [
+      "Judy",
+      "Judy Hopps",
+      "جودي"
+    ],
+    "prompt": "كم عمر Judy في «Zootopia»؟",
+    "correctValue": 24,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Disney Fandom",
+        "url": "https://disney.fandom.com/wiki/Judy_Hopps",
+        "quote": "She is 24 years old during the first film's main events"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-miguel",
+    "variant": "character-age",
+    "difficulty": "easy",
+    "brief": "عمر Miguel في «Coco» 12 سنة.",
+    "subject": [
+      "Miguel",
+      "ميغيل"
+    ],
+    "prompt": "كم عمر Miguel في «Coco»؟",
+    "correctValue": 12,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+        "quote": "Anthony Gonzalez as Miguel, a 12-year-old aspiring musician"
+      }
+    ]
+  },
+  {
+    "key": "dp-age-riley",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Riley في «Inside Out 2» 13 سنة.",
+    "subject": [
+      "Riley",
+      "رايلي"
+    ],
+    "prompt": "كم عمر Riley في «Inside Out 2»؟",
+    "correctValue": 13,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Riley_Andersen",
+        "quote": "In the second film, Riley is now 13 years old"
+      }
+    ]
+  }
+]

@@ -1,0 +1,578 @@
+[
+  {
+    "key": "hero-film-iron-man-dies",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Iron Man مات في «Avengers: Endgame».",
+    "subject": [
+      "Iron Man",
+      "آيرون مان",
+      "Tony Stark"
+    ],
+    "prompt": "في أي فيلم مات Iron Man؟",
+    "options": [
+      "Avengers: Endgame",
+      "Avengers: Infinity War",
+      "Captain America: Civil War",
+      "Avengers: Age of Ultron"
+    ],
+    "reasons": [
+      "انصاب فيه إصابة قوية",
+      "انهزم في آخره",
+      "كان بطل فيه"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+        "quote": "Rogers and Thor also look mournfully on as Stark dies."
+      }
+    ]
+  },
+  {
+    "key": "hero-film-black-widow-dies",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Black Widow ضحّت بنفسها في «Avengers: Endgame».",
+    "subject": [
+      "Black Widow",
+      "بلاك ويدو",
+      "Natasha Romanoff"
+    ],
+    "prompt": "في أي فيلم ماتت Black Widow؟",
+    "options": [
+      "Avengers: Endgame",
+      "Black Widow",
+      "Avengers: Infinity War",
+      "Captain America: Civil War"
+    ],
+    "reasons": [
+      "نزل بعد موتها بس أحداثه قبل",
+      "مات فيه ناس كثير",
+      "كانت مطاردة بعده"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+        "quote": "Ultimately, Romanoff makes the jump and dies, leaving Barton with the Soul Stone."
+      }
+    ]
+  },
+  {
+    "key": "hero-film-loki-killed",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Loki قتله Thanos في «Avengers: Infinity War».",
+    "subject": [
+      "Loki",
+      "لوكي"
+    ],
+    "prompt": "في أي فيلم مات Loki على يد Thanos؟",
+    "options": [
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Thor: Ragnarok",
+      "Thor: The Dark World"
+    ],
+    "reasons": [
+      "Thanos موجود فيه",
+      "ينتهي قبل موته بشوي",
+      "مثّل فيه إنه مات"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+        "quote": "Thanos effortlessly breaks Loki's neck and drops his lifeless body to the floor"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-cap-lifts-hammer",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Captain America قاتل بمطرقة Thor في «Avengers: Endgame».",
+    "subject": [
+      "Captain America",
+      "كابتن أمريكا",
+      "Steve Rogers"
+    ],
+    "prompt": "في أي فيلم قاتل Captain America بمطرقة Thor؟",
+    "options": [
+      "Avengers: Endgame",
+      "Avengers: Age of Ultron",
+      "Avengers: Infinity War",
+      "Thor: Ragnarok"
+    ],
+    "reasons": [
+      "حاول يرفعها وتحركت شوي",
+      "كانت المطرقة مكسورة",
+      "انكسرت فيه المطرقة"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+        "quote": "Rogers wields Mjølnir against the time-displaced Titan"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Mjolnir",
+        "quote": "Only Steve Rogers managed to move the hammer slightly"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-hammer-broken",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "مطرقة Thor كسرتها Hela في «Thor: Ragnarok».",
+    "subject": [
+      "مطرقة Thor",
+      "Mjolnir",
+      "ميولنير"
+    ],
+    "prompt": "في أي فيلم انكسرت مطرقة Thor؟",
+    "options": [
+      "Thor: Ragnarok",
+      "Thor: The Dark World",
+      "Avengers: Infinity War",
+      "Avengers: Age of Ultron"
+    ],
+    "reasons": [
+      "فيلم Thor اللي قبله",
+      "صنع فيه سلاح جديد",
+      "لعبوا فيه برفع المطرقة"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+        "quote": "as Thor throws Mjølnir toward her, she easily catches it with one hand and destroys it into pieces"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-holland-first",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Tom Holland لعب Spider-Man أول مرة في «Captain America: Civil War».",
+    "subject": [
+      "Tom Holland",
+      "توم هولاند"
+    ],
+    "prompt": "وش أول فيلم طلع فيه Tom Holland كـSpider-Man؟",
+    "options": [
+      "Captain America: Civil War",
+      "Spider-Man: Homecoming",
+      "Avengers: Infinity War",
+      "Avengers: Age of Ultron"
+    ],
+    "reasons": [
+      "أول فيلم باسمه هو",
+      "طلع فيه مع الفريق كله",
+      "جمع أبطال كثير"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+        "quote": "Tom Holland as Peter Parker/Spider-Man"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+        "quote": "Stark travels to New York City and meets Peter Parker, a high school student"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-hulkbuster",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Iron Man تضارب مع Hulk ببدلة Hulkbuster في «Avengers: Age of Ultron».",
+    "subject": [
+      "Hulkbuster",
+      "هالك باستر"
+    ],
+    "prompt": "في أي فيلم تضارب Iron Man مع Hulk؟",
+    "options": [
+      "Avengers: Age of Ultron",
+      "Avengers: Infinity War",
+      "Captain America: Civil War",
+      "Thor: Ragnarok"
+    ],
+    "reasons": [
+      "طلعت فيه نفس البدلة",
+      "تضارب فيه الأبطال مع بعض",
+      "تضارب فيه Hulk مع Thor"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Hulkbuster",
+        "quote": "It was used by Stark to fight Hulk in Johannesburg"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Age_of_Ultron",
+        "quote": "which deploys the Iron Man Armor: Mark XLIV armor Stark needs to defeat Hulk"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-quicksilver-dies",
+    "variant": "which-film",
+    "difficulty": "hard",
+    "brief": "Pietro أخو Wanda مات في «Avengers: Age of Ultron».",
+    "subject": [
+      "Pietro",
+      "بيترو",
+      "Quicksilver"
+    ],
+    "prompt": "في أي فيلم مات Pietro أخو Wanda؟",
+    "options": [
+      "Avengers: Age of Ultron",
+      "Captain America: Civil War",
+      "Avengers: Infinity War",
+      "Captain America: The Winter Soldier"
+    ],
+    "reasons": [
+      "طلعت فيه Wanda بدون أخوها",
+      "خسرت فيه Wanda حبيبها",
+      "ظهروا في لقطة بنهايته"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Age_of_Ultron",
+        "quote": "Ultron hijacks the Avengers' Quinjet and kills Pietro"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-joker-bank",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Joker سرق البنك في بداية «The Dark Knight».",
+    "subject": [
+      "Joker",
+      "الجوكر"
+    ],
+    "prompt": "أي فيلم بدايته سرقة Joker للبنك؟",
+    "options": [
+      "The Dark Knight",
+      "Joker: Folie à Deux",
+      "Batman Begins",
+      "Suicide Squad"
+    ],
+    "reasons": [
+      "فيلم باسم الشخصية",
+      "فيلم من نفس الثلاثية",
+      "طلع فيه جوكر ثاني"
+    ],
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/The_Dark_Knight_(film)",
+        "quote": "robbing the mob-owned Gotham National Bank"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-bane-back",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Bane كسر ظهر Batman في «The Dark Knight Rises».",
+    "subject": [
+      "Bane",
+      "بين"
+    ],
+    "prompt": "في أي فيلم كسر Bane ظهر Batman؟",
+    "options": [
+      "The Dark Knight Rises",
+      "Batman Begins",
+      "Justice League",
+      "Batman & Robin"
+    ],
+    "reasons": [
+      "أول فيلم في نفس الثلاثية",
+      "فيلم فيه Batman بدون Bane",
+      "طلع فيه Bane بشكل ثاني"
+    ],
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/Batman_(Nolanverse)",
+        "quote": "Bane breaks Batman's back over his knee"
+      },
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/Bane_(Nolanverse)",
+        "quote": "Portrayed by: Tom Hardy Appearances: The Dark Knight Rises"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-train",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Spider-Man وقّف القطار بجسمه في «Spider-Man 2».",
+    "subject": [
+      "Spider-Man",
+      "سبايدرمان"
+    ],
+    "prompt": "في أي فيلم وقّف Spider-Man القطار بنفسه؟",
+    "options": [
+      "Spider-Man 2",
+      "Spider-Man 3",
+      "The Amazing Spider-Man",
+      "Spider-Man: Homecoming"
+    ],
+    "reasons": [
+      "من نفس السلسلة",
+      "أول فيلم لـAndrew Garfield",
+      "مسك فيه سفينة انقسمت"
+    ],
+    "readings": [
+      {
+        "source": "marvel-movies Fandom",
+        "url": "https://marvel-movies.fandom.com/wiki/Spider-Man_2",
+        "quote": "Spider-Man manages to stop the train before it can plunge over the end of the track"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-sandman-venom",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Spider-Man واجه Sandman وVenom في «Spider-Man 3».",
+    "subject": [
+      "Spider-Man",
+      "سبايدرمان"
+    ],
+    "prompt": "في أي فيلم حارب Spider-Man الثنائي Sandman وVenom؟",
+    "options": [
+      "Spider-Man 3",
+      "Spider-Man 2",
+      "The Amazing Spider-Man",
+      "Spider-Man: No Way Home"
+    ],
+    "reasons": [
+      "من نفس السلسلة بس خصمه غير",
+      "خصمه فيه السحلية",
+      "رجع فيه Sandman بدون Venom"
+    ],
+    "readings": [
+      {
+        "source": "marvel-movies Fandom",
+        "url": "https://marvel-movies.fandom.com/wiki/Spider-Man_3",
+        "quote": "Topher Grace as Edward \"Eddie\" Brock, Jr./Venom Thomas Haden Church as Flint Marko/Sandman"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-gwen-dies",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Gwen Stacy ماتت في «The Amazing Spider-Man 2».",
+    "subject": [
+      "Gwen Stacy",
+      "قوين ستيسي"
+    ],
+    "prompt": "في أي فيلم ماتت Gwen حبيبة Spider-Man؟",
+    "options": [
+      "The Amazing Spider-Man 2",
+      "Spider-Man 3",
+      "Spider-Man: No Way Home",
+      "Spider-Man: Into the Spider-Verse"
+    ],
+    "reasons": [
+      "طلعت فيه Gwen ثانية",
+      "انذكر فيه موتها",
+      "طلعت فيه Gwen بطلة"
+    ],
+    "readings": [
+      {
+        "source": "marvel-movies Fandom",
+        "url": "https://marvel-movies.fandom.com/wiki/The_Amazing_Spider-Man_2",
+        "quote": "Gwen again falls, only this time Spider-Man is tragically unable to save her"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-three-spidermen",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Tobey Maguire وTom Holland اجتمعوا أول مرة في «Spider-Man: No Way Home».",
+    "subject": [
+      "Tobey Maguire",
+      "توبي ماغواير"
+    ],
+    "prompt": "وش أول فيلم جمع Tobey Maguire مع Tom Holland؟",
+    "options": [
+      "Spider-Man: No Way Home",
+      "Spider-Man: Far From Home",
+      "Spider-Man: Homecoming",
+      "Spider-Man: Into the Spider-Verse"
+    ],
+    "reasons": [
+      "الفيلم اللي قبله مباشرة",
+      "أول فيلم باسم Tom Holland",
+      "جمع أكثر من Spider-Man"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+        "quote": "Andrew Garfield as Peter Parker/Spider-Man, and Tobey Maguire as Peter Parker/Spider-Man"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-zod-neck",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Superman كسر رقبة Zod في «Man of Steel».",
+    "subject": [
+      "Superman",
+      "سوبرمان"
+    ],
+    "prompt": "في أي فيلم كسر Superman رقبة Zod؟",
+    "options": [
+      "Man of Steel",
+      "Justice League",
+      "Superman Returns",
+      "Batman v Superman: Dawn of Justice"
+    ],
+    "reasons": [
+      "نفس الممثل",
+      "فيلم أقدم للبطل",
+      "طلعت فيه جثة Zod"
+    ],
+    "readings": [
+      {
+        "source": "dcextendeduniverse Fandom",
+        "url": "https://dcextendeduniverse.fandom.com/wiki/Man_of_Steel",
+        "quote": "Clark stops Zod's violence by snapping the General's neck, killing him"
+      }
+    ]
+  },
+  {
+    "key": "hero-film-wolverine-dies",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Wolverine مات في «Logan».",
+    "subject": [
+      "Wolverine",
+      "وولفرين"
+    ],
+    "prompt": "في أي فيلم مات Wolverine؟",
+    "options": [
+      "Logan",
+      "X-Men: The Last Stand",
+      "X-Men: Apocalypse",
+      "Deadpool & Wolverine"
+    ],
+    "reasons": [
+      "مات فيه كثير من X-Men",
+      "من نفس السلسلة",
+      "انحفر فيه قبره"
+    ],
+    "readings": [
+      {
+        "source": "xmenmovies Fandom",
+        "url": "https://xmenmovies.fandom.com/wiki/Logan_(film)",
+        "quote": "After Logan succumbs to his wounds, Laura and the children bury him"
+      }
+    ]
+  },
+  {
+    "key": "hero-part-endgame",
+    "variant": "part-number",
+    "difficulty": "easy",
+    "brief": "«Avengers: Endgame» هو الرابع بين أفلام Avengers.",
+    "subject": [
+      "Avengers: Endgame",
+      "اند قيم"
+    ],
+    "prompt": "«Avengers: Endgame» الجزء الكم من أفلام Avengers؟",
+    "options": [
+      "الرابع",
+      "الثالث",
+      "الخامس",
+      "الثاني"
+    ],
+    "reasons": [
+      "الثالث هو Infinity War",
+      "الخامس هو Doomsday",
+      "الثاني هو Age of Ultron"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+        "quote": "The third film title was shortened to Avengers: Infinity War and the fourth film was simply the Untitled Avengers film"
+      }
+    ]
+  },
+  {
+    "key": "hero-part-ragnarok",
+    "variant": "part-number",
+    "difficulty": "medium",
+    "brief": "«Thor: Ragnarok» هو الثالث بين أفلام Thor.",
+    "subject": [
+      "Thor: Ragnarok",
+      "ثور راغناروك"
+    ],
+    "prompt": "«Thor: Ragnarok» الجزء الكم من أفلام Thor؟",
+    "options": [
+      "الثالث",
+      "الثاني",
+      "الرابع",
+      "الأول"
+    ],
+    "reasons": [
+      "كثير ينسون The Dark World",
+      "الرابع هو Love and Thunder",
+      "كأنه بداية جديدة للسلسلة"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+        "quote": "The film is a sequel to Thor, Thor: The Dark World, and Avengers: Age of Ultron"
+      }
+    ]
+  },
+  {
+    "key": "hero-part-winter-soldier",
+    "variant": "part-number",
+    "difficulty": "medium",
+    "brief": "«The Winter Soldier» هو الثاني بين أفلام Captain America.",
+    "subject": [
+      "The Winter Soldier",
+      "وينتر سولجر"
+    ],
+    "prompt": "«The Winter Soldier» الجزء الكم من أفلام Captain America؟",
+    "options": [
+      "الثاني",
+      "الثالث",
+      "الأول",
+      "الرابع"
+    ],
+    "reasons": [
+      "الثالث هو Civil War",
+      "الأول هو The First Avenger",
+      "الرابع هو Brave New World"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_The_Winter_Soldier",
+        "quote": "The film is a sequel to Captain America: The First Avenger and The Avengers"
+      }
+    ]
+  }
+]

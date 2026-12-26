@@ -1,0 +1,382 @@
+[
+  {
+    "key": "birds-weight-ostrich",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "النعامة وزنها حوالي 110 كيلو، بين البطريق الإمبراطور والحصان. بين متوسط الذكر والأنثى.",
+    "subject": [
+      "النعامة",
+      "Ostrich"
+    ],
+    "prompt": "وين تجي النعامة بالوزن بين البطريق الإمبراطور والحصان؟",
+    "correctValue": 110,
+    "answerLabel": "حوالي 110 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 35,
+      "max": 560,
+      "step": 1,
+      "leftAnchor": "البطريق الإمبراطور",
+      "rightAnchor": "الحصان"
+    },
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/ostrich",
+        "quote": "Female, 198 to 242 pounds (90 to 110 kilograms); male, 220 to 287 pounds (100 to 130 kilograms"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+        "quote": "Range mass 25 to 45 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+        "quote": "Range mass 227 to 900 kg"
+      }
+    ]
+  },
+  {
+    "key": "birds-weight-emperor-penguin",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "البطريق الإمبراطور وزنه حوالي 35 كيلو، بين الدجاجة والنعامة. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "البطريق الإمبراطور",
+      "Emperor penguin"
+    ],
+    "prompt": "وين يجي البطريق الإمبراطور بالوزن بين الدجاجة والنعامة؟",
+    "correctValue": 35,
+    "answerLabel": "حوالي 35 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 2.5,
+      "max": 110,
+      "step": 0.5,
+      "leftAnchor": "الدجاجة",
+      "rightAnchor": "النعامة"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+        "quote": "Range mass 25 to 45 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+        "quote": "Average mass 2580.2 g"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/ostrich",
+        "quote": "Female, 198 to 242 pounds (90 to 110 kilograms); male, 220 to 287 pounds (100 to 130 kilograms"
+      }
+    ]
+  },
+  {
+    "key": "birds-weight-emu",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الإيمو وزنه حوالي 42 كيلو، بين الديك الرومي والذئب. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "الإيمو",
+      "Emu"
+    ],
+    "prompt": "وين يجي الإيمو بالوزن بين الديك الرومي والذئب؟",
+    "correctValue": 42,
+    "answerLabel": "حوالي 42 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 7,
+      "max": 50,
+      "step": 1,
+      "leftAnchor": "الديك الرومي",
+      "rightAnchor": "الذئب"
+    },
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/emu",
+        "quote": "Weight: 66 to 121 pounds (30 to 55 kilograms"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+        "quote": "Range mass 3.6 to 11 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+        "quote": "Males can weigh from 30 to 80 kg, with an average of 55 kg, females can weigh from 23 to 55 kg, with an average of 45 kg"
+      }
+    ]
+  },
+  {
+    "key": "birds-weight-peacock",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الطاووس وزنه حوالي 4 كيلو، بين الحمامة والبجع. متوسط الطاووس، والبجع الأبيض الكبير نص المدى.",
+    "subject": [
+      "الطاووس",
+      "Peafowl"
+    ],
+    "prompt": "وين يجي الطاووس بالوزن بين الحمامة والبجع؟",
+    "correctValue": 4,
+    "answerLabel": "حوالي 4 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 0.4,
+      "max": 10.4,
+      "step": 0.1,
+      "leftAnchor": "الحمامة",
+      "rightAnchor": "البجع"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+        "quote": "Average mass 4 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Columba_livia/",
+        "quote": "Average mass 358.7 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Pelecanus_onocrotalus/",
+        "quote": "Range mass 9.07 to 11.79 kg"
+      }
+    ]
+  },
+  {
+    "key": "birds-weight-bald-eagle",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "النسر الأصلع وزنه حوالي 4.3 كيلو، بين الدجاجة والبجع. متوسط النسر الأصلع.",
+    "subject": [
+      "النسر الأصلع",
+      "Bald eagle"
+    ],
+    "prompt": "وين يجي النسر الأصلع بالوزن بين الدجاجة والبجع؟",
+    "correctValue": 4.3,
+    "answerLabel": "حوالي 4.3 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 2.6,
+      "max": 10.4,
+      "step": 0.1,
+      "leftAnchor": "الدجاجة",
+      "rightAnchor": "البجع"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+        "quote": "Average mass 4.3 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+        "quote": "Average mass 2580.2 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Pelecanus_onocrotalus/",
+        "quote": "Range mass 9.07 to 11.79 kg"
+      }
+    ]
+  },
+  {
+    "key": "birds-weight-raven",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الغراب وزنه حوالي 1.2 كيلو، بين الحمامة والنسر الأصلع. الغراب الأسود الكبير، نص المدى اللي بالمصدر.",
+    "subject": [
+      "الغراب",
+      "Raven"
+    ],
+    "prompt": "وين يجي الغراب بالوزن بين الحمامة والنسر الأصلع؟",
+    "correctValue": 1.2,
+    "answerLabel": "حوالي 1.2 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 0.4,
+      "max": 4.3,
+      "step": 0.1,
+      "leftAnchor": "الحمامة",
+      "rightAnchor": "النسر الأصلع"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Corvus_corax/",
+        "quote": "from 689 to 1625 grams in weight"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Columba_livia/",
+        "quote": "Average mass 358.7 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+        "quote": "Average mass 4.3 kg"
+      }
+    ]
+  },
+  {
+    "key": "birds-weight-falcon",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الصقر وزنه حوالي 900 غرام، بين الحمامة والدجاجة. متوسط الشاهين.",
+    "subject": [
+      "الصقر",
+      "Falcon"
+    ],
+    "prompt": "وين يجي الصقر بالوزن بين الحمامة والدجاجة؟",
+    "correctValue": 0.9,
+    "answerLabel": "حوالي 900 غرام",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 0.4,
+      "max": 2.6,
+      "step": 0.1,
+      "leftAnchor": "الحمامة",
+      "rightAnchor": "الدجاجة"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+        "quote": "Average mass 907 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Columba_livia/",
+        "quote": "Average mass 358.7 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+        "quote": "Average mass 2580.2 g"
+      }
+    ]
+  },
+  {
+    "key": "birds-weight-owl",
+    "variant": "weight-line",
+    "difficulty": "hard",
+    "brief": "البومة وزنها حوالي 520 غرام، بين الحمامة والبطة. بومة الحظائر، نص المدى اللي بالمصدر.",
+    "subject": [
+      "البومة",
+      "Barn owl"
+    ],
+    "prompt": "وين تجي البومة بالوزن بين الحمامة والبطة؟",
+    "correctValue": 0.52,
+    "answerLabel": "حوالي 520 غرام",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 0.36,
+      "max": 1.08,
+      "step": 0.01,
+      "leftAnchor": "الحمامة",
+      "rightAnchor": "البطة"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+        "quote": "Range mass 430 to 620 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Columba_livia/",
+        "quote": "Average mass 358.7 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Anas_platyrhynchos/",
+        "quote": "Average mass 1082 g"
+      }
+    ]
+  },
+  {
+    "key": "birds-weight-flamingo",
+    "variant": "weight-line",
+    "difficulty": "hard",
+    "brief": "الفلامنجو وزنه حوالي 3.1 كيلو، بين البومة والطاووس. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "الفلامنجو",
+      "Flamingo"
+    ],
+    "prompt": "وين يجي الفلامنجو بالوزن بين البومة والطاووس؟",
+    "correctValue": 3.1,
+    "answerLabel": "حوالي 3.1 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.1,
+      "leftAnchor": "البومة",
+      "rightAnchor": "الطاووس"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Phoenicopterus_ruber/",
+        "quote": "Range mass 2.1 to 4.1 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+        "quote": "Range mass 430 to 620 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+        "quote": "Average mass 4 kg"
+      }
+    ]
+  },
+  {
+    "key": "birds-weight-turkey",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الديك الرومي وزنه حوالي 7.5 كيلو، بين الدجاجة والبطريق الإمبراطور. الديك الرومي البري، نص المدى اللي بالمصدر.",
+    "subject": [
+      "الديك الرومي",
+      "Turkey"
+    ],
+    "prompt": "وين يجي الديك الرومي بالوزن بين الدجاجة والبطريق الإمبراطور؟",
+    "correctValue": 7.5,
+    "answerLabel": "حوالي 7.5 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 2.5,
+      "max": 35,
+      "step": 0.5,
+      "leftAnchor": "الدجاجة",
+      "rightAnchor": "البطريق الإمبراطور"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+        "quote": "Range mass 3.6 to 11 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+        "quote": "Average mass 2580.2 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+        "quote": "Range mass 25 to 45 kg"
+      }
+    ]
+  }
+]

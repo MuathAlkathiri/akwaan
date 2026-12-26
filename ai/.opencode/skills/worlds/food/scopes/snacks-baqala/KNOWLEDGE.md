@@ -198,8 +198,9 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `order-position` | بين مرجعين | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `snack-calories-and-sugar-open` | كم سعرة أو جرام سكر فيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
-| `snack-pack-numbers-open` | أرقام البقالة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `snack-pack-numbers-open` | أرقام البقالة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `character-colour-recall` | لون الغلاف / الكوب | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `how-many-in-it` | كم وحدة فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 
 ## Machine-Readable Family Catalog
 
@@ -549,7 +550,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: انضمت لعائلة «كم وحدة فيها؟» (how-many-in-it)",
       "variants": [
         {
           "key": "pack-size-or-count",
@@ -584,6 +586,472 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "name": "لون الغلاف",
           "brief": "منتج بقالة واحد بغلافه الأصلي المعروف، والقطعة هي لون خلفية الغلاف الغالب (مو الشعار ولا الكتابة)",
           "closestSliderMode": "colour-hue"
+        }
+      ]
+    },
+    {
+      "familyKey": "how-many-in-it",
+      "name": "كم وحدة فيها؟",
+      "description": "كم حبة في العلبة أو كم مكوّن في الأكلة. رقم صغير يتخيله اللاعب، مو سعرات ولا سنوات. السؤال وجوابه من bank بالحرف (content-sources/food/snacks-baqala/how-many-in-it.json).",
+      "playerSolve": "تخيّل العلبة مفتوحة قدامك وعدّ.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "in-the-pack",
+          "name": "في العلبة",
+          "brief": "How many pieces come in a pack everybody has opened.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 16
+        }
+      ],
+      "capacity": 16,
+      "bank": [
+        {
+          "key": "baq-many-laughing-cow",
+          "variant": "in-the-pack",
+          "difficulty": "easy",
+          "brief": "علبة البقرة الضاحكة الصغيرة الدائرية (120 جرام) فيها 8 مثلثات.",
+          "subject": [
+            "البقرة الضاحكة",
+            "La Vache qui rit",
+            "The Laughing Cow"
+          ],
+          "prompt": "كم مثلث في علبة «البقرة الضاحكة» الصغيرة؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "مثلث"
+          },
+          "readings": [
+            {
+              "source": "spinneys.com",
+              "url": "https://www.spinneys.com/en-sa/catalogue/the-laughing-cow-spreadable-cream-cheese-x8-128g_967",
+              "quote": "La Vache qui rit Original Spreadable Cheese Triangles x 8 120g"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-kitkat",
+          "variant": "in-the-pack",
+          "difficulty": "easy",
+          "brief": "كيت كات العادي فيه 4 أصابع.",
+          "subject": [
+            "كيت كات",
+            "Kit Kat"
+          ],
+          "prompt": "كم صباع في كيت كات العادي؟",
+          "correctValue": 4,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "صباع"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Kit_Kat",
+              "quote": "The traditional bar has four fingers which each measure approximately 1 centimetre"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-oreo-flowers",
+          "variant": "in-the-pack",
+          "difficulty": "hard",
+          "brief": "وجه بسكويتة أوريو مرسوم عليه 12 زهرة.",
+          "subject": [
+            "أوريو",
+            "Oreo"
+          ],
+          "prompt": "كم زهرة مرسومة على وجه بسكويت أوريو؟",
+          "correctValue": 12,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "زهرة"
+          },
+          "readings": [
+            {
+              "source": "spoonuniversity.com",
+              "url": "https://spoonuniversity.com/lifestyle/10-things-you-never-knew-about-oreos",
+              "quote": "Every Oreo cookie contains 90 ridges, 12 flowers, 12 dashes, and 12 dots."
+            },
+            {
+              "source": "yahoo.com",
+              "url": "https://www.yahoo.com/food/what-you-didnt-know-about-the-oreo-there-are-100005565436.html",
+              "quote": "The design also contains exactly 12 flowers, 12 dots and 12 dashes."
+            }
+          ]
+        },
+        {
+          "key": "baq-many-mentos",
+          "variant": "in-the-pack",
+          "difficulty": "medium",
+          "brief": "لفة منتوس النعناع العادية فيها 14 حبة.",
+          "subject": [
+            "منتوس",
+            "Mentos"
+          ],
+          "prompt": "كم حبة في لفة منتوس النعناع العادية؟",
+          "correctValue": 14,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "حبة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mentos",
+              "quote": "They are typically sold in rolls that contain 14 mint discs"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-smarties",
+          "variant": "in-the-pack",
+          "difficulty": "medium",
+          "brief": "سمارتيز يجي بـ 8 ألوان.",
+          "subject": [
+            "سمارتيز",
+            "Smarties"
+          ],
+          "prompt": "كم لون في علبة سمارتيز؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "لون"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Smarties",
+              "quote": "They come in eight colours: red, orange, yellow, green, blue, violet, pink and brown."
+            }
+          ]
+        },
+        {
+          "key": "baq-many-mms",
+          "variant": "in-the-pack",
+          "difficulty": "medium",
+          "brief": "إم آند إمز العادي فيه 6 ألوان.",
+          "subject": [
+            "إم آند إمز",
+            "M&M's"
+          ],
+          "prompt": "كم لون في كيس إم آند إمز العادي؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "لون"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/M%26M's",
+              "quote": "when red M&M's were reintroduced in 1987, they were added as a sixth color instead of replacing any of the existing colors"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-skittles",
+          "variant": "in-the-pack",
+          "difficulty": "easy",
+          "brief": "كيس سكيتلز الأصلي فيه 5 نكهات فواكه.",
+          "subject": [
+            "سكيتلز",
+            "Skittles"
+          ],
+          "prompt": "كم نكهة في كيس سكيتلز الأصلي؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "نكهة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/List_of_Skittles_products",
+              "quote": "are orange, lemon, lime, grape and strawberry"
+            },
+            {
+              "source": "thetakeout.com",
+              "url": "https://www.thetakeout.com/1833759/discontinued-skittles-flavors-never-eat-again/",
+              "quote": "Skittles almost always come in bags of five flavors"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-bottle-cap",
+          "variant": "in-the-pack",
+          "difficulty": "hard",
+          "brief": "غطا قارورة البيبسي الزجاج المعدني فيه 21 سن.",
+          "subject": [
+            "غطا قارورة البيبسي الزجاج",
+            "Crown cork",
+            "بيبسي"
+          ],
+          "prompt": "كم سن في غطا قارورة البيبسي الزجاج؟",
+          "correctValue": 21,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "سن"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Bottle_cap",
+              "quote": "The current version has 21 teeth."
+            },
+            {
+              "source": "croxsons.com",
+              "url": "https://croxsons.com/?p=1140",
+              "quote": "The current version has 21 teeth and is international standard."
+            }
+          ]
+        },
+        {
+          "key": "baq-many-vimto",
+          "variant": "in-the-pack",
+          "difficulty": "medium",
+          "brief": "فيمتو الأصلي فيه عصير 3 فواكه: عنب وتوت أحمر وتوت أسود.",
+          "subject": [
+            "فيمتو",
+            "Vimto"
+          ],
+          "prompt": "كم نوع فاكهة في فيمتو الأصلي؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "نوع"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Vimto",
+              "quote": "containing the juice of grapes, raspberries, and blackcurrants"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-dr-pepper",
+          "variant": "in-the-pack",
+          "difficulty": "hard",
+          "brief": "دكتور بيبر خلطة من 23 نكهة.",
+          "subject": [
+            "دكتور بيبر",
+            "Dr Pepper"
+          ],
+          "prompt": "كم نكهة مخلوطة في دكتور بيبر؟",
+          "correctValue": 23,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "نكهة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dr_Pepper",
+              "quote": "Proprietary combination of 23 flavors"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-petit-beurre",
+          "variant": "in-the-pack",
+          "difficulty": "hard",
+          "brief": "بسكويت بتي بور الأصلي فيه 24 نقرة، 4 صفوف في كل صف 6.",
+          "subject": [
+            "بتي بور",
+            "Petit Beurre"
+          ],
+          "prompt": "كم نقرة على وجه بسكويت «بتي بور» الأصلي؟",
+          "correctValue": 24,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "نقرة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Petit-Beurre",
+              "quote": "presents twenty-four indents in four lines of six"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-ritz",
+          "variant": "in-the-pack",
+          "difficulty": "hard",
+          "brief": "بسكويتة ريتز فيها 7 خروم.",
+          "subject": [
+            "ريتز",
+            "Ritz"
+          ],
+          "prompt": "كم خرم في بسكويتة ريتز؟",
+          "correctValue": 7,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "خرم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Ritz_Crackers",
+              "quote": "Each cracker has seven perforations and a finely scalloped edge."
+            }
+          ]
+        },
+        {
+          "key": "baq-many-loacker",
+          "variant": "in-the-pack",
+          "difficulty": "medium",
+          "brief": "ويفر لواكر الكلاسيك 3 طبقات ويفر بينها طبقتين كريمة.",
+          "subject": [
+            "لواكر",
+            "Loacker"
+          ],
+          "prompt": "كم طبقة ويفر في حبة لواكر الكلاسيك؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "طبقة"
+          },
+          "readings": [
+            {
+              "source": "loacker.com",
+              "url": "https://www.loacker.com/arabia/en/products/world-of-wafers/classic-napolitaner",
+              "quote": "Three crispy wafers and two layers of delicious Napolitaner cream filling"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-kinder-joy",
+          "variant": "in-the-pack",
+          "difficulty": "easy",
+          "brief": "كيندر جوي فيه كرتين ويفر فوق الكريمة.",
+          "subject": [
+            "كيندر جوي",
+            "Kinder Joy"
+          ],
+          "prompt": "كم كرة مقرمشة في كيندر جوي؟",
+          "correctValue": 2,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "كرة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Kinder_Joy",
+              "quote": "one half contains layers of cocoa and milk cream topped with two wafer balls"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-kinder-chocolate",
+          "variant": "in-the-pack",
+          "difficulty": "medium",
+          "brief": "علبة كيندر شوكولاتة 100 جرام فيها 8 أصابع.",
+          "subject": [
+            "كيندر شوكولاتة",
+            "Kinder Chocolate"
+          ],
+          "prompt": "كم صباع في علبة كيندر شوكولاتة 100 جرام؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "صباع"
+          },
+          "readings": [
+            {
+              "source": "kinder.com",
+              "url": "https://www.kinder.com/uk/en/kinder-chocolate",
+              "quote": "Kinder Chocolate Small Bar 8 Pack 100g"
+            }
+          ]
+        },
+        {
+          "key": "baq-many-egg-tray",
+          "variant": "in-the-pack",
+          "difficulty": "easy",
+          "brief": "طبق البيض الكبير المفتوح فيه 30 بيضة، 5 في 6.",
+          "subject": [
+            "طبق البيض",
+            "Egg tray"
+          ],
+          "prompt": "كم بيضة في طبق البيض الكبير؟",
+          "correctValue": 30,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "بيضة"
+          },
+          "readings": [
+            {
+              "source": "webstaurantstore.com",
+              "url": "https://www.webstaurantstore.com/araven-73056-11-38-x-11-38-x-1-58-reusable-egg-storage-tray-holds-30-eggs/15973056.html",
+              "quote": "Reusable Egg Storage Tray - Holds 30 Eggs"
+            }
+          ]
         }
       ]
     }

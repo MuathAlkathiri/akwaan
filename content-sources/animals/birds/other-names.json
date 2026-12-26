@@ -1,0 +1,117 @@
+[
+  {
+    "key": "birds-name-shaheen",
+    "variant": "other-name",
+    "difficulty": "easy",
+    "brief": "الشاهين نوع من الصقور.",
+    "subject": [
+      "الصقر",
+      "Falcon"
+    ],
+    "prompt": "«الشاهين» اسم أي حيوان؟",
+    "options": [
+      "الصقر",
+      "النسر",
+      "البومة",
+      "الغراب"
+    ],
+    "reasons": [
+      "جارح وكبير",
+      "جارحة مثله",
+      "أسود وقوي"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%B4%D8%A7%D9%87%D9%8A%D9%86",
+        "quote": "طائر من جوارح الطَّيْرِ وسِبَاعِها، من جنس الصقر"
+      }
+    ]
+  },
+  {
+    "key": "birds-name-abu-jirab",
+    "variant": "other-name",
+    "difficulty": "easy",
+    "brief": "أبو جراب هو البجع، من كيس منقاره.",
+    "subject": [
+      "البجع",
+      "Pelican"
+    ],
+    "prompt": "«أبو جراب» كنية أي طائر؟",
+    "options": [
+      "البجع",
+      "النعامة",
+      "الديك الرومي",
+      "البطريق"
+    ],
+    "reasons": [
+      "كبيرة وتبلع كل شي",
+      "رقبته متدلّية",
+      "يخبّي بيضه تحته"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%A8%D8%AC%D8%B9",
+        "quote": "ويُسَمَّى أيضاً \"أبو جِرابٍ\"، وَالحَوْصَلَ"
+      }
+    ]
+  },
+  {
+    "key": "birds-name-zalim",
+    "variant": "other-name",
+    "difficulty": "medium",
+    "brief": "الظليم هو ذكر النعام.",
+    "subject": [
+      "النعامة",
+      "Ostrich"
+    ],
+    "prompt": "«الظليم» اسم ذكر أي طائر؟",
+    "options": [
+      "النعامة",
+      "البطة",
+      "الحمامة",
+      "البومة"
+    ],
+    "reasons": [
+      "ذكره لونه مختلف",
+      "ذكره يغني لها",
+      "تطلع بالظلام"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%B8%D9%84%D9%8A%D9%85",
+        "quote": "والظَّلِيمُ الذكَرُ من النعامِ"
+      }
+    ]
+  },
+  {
+    "key": "birds-name-khuttaf",
+    "variant": "other-name",
+    "difficulty": "medium",
+    "brief": "الخطّاف هو السنونو.",
+    "subject": [
+      "السنونو"
+    ],
+    "prompt": "«الخطّاف» اسم أي حيوان؟",
+    "options": [
+      "السنونو",
+      "الصقر",
+      "النورس",
+      "الغراب"
+    ],
+    "reasons": [
+      "يخطف فريسته",
+      "يخطف الأكل",
+      "يخطف الأشياء اللامعة"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%AE%D8%B7%D8%A7%D9%81",
+        "quote": "السُّنُونو، وهو ضرب من الطيور القواطع، عريض المنقار"
+      }
+    ]
+  }
+]

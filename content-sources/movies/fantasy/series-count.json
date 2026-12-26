@@ -1,0 +1,153 @@
+[
+  {
+    "key": "fan-count-potter",
+    "variant": "series-count",
+    "difficulty": "easy",
+    "brief": "Harry Potter نزل منها 8 أفلام.",
+    "subject": [
+      "Harry Potter",
+      "هاري بوتر"
+    ],
+    "prompt": "كم فيلم «Harry Potter» نزل؟",
+    "correctValue": 8,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_(film_series)",
+        "quote": "present for the filming of all eight films"
+      },
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+        "quote": "the final film in the Harry Potter series"
+      }
+    ]
+  },
+  {
+    "key": "fan-count-potter-beasts",
+    "variant": "series-count",
+    "difficulty": "hard",
+    "brief": "Harry Potter مع Fantastic Beasts نزل منهم 11 فيلم.",
+    "subject": [
+      "Harry Potter",
+      "هاري بوتر",
+      "Fantastic Beasts"
+    ],
+    "prompt": "كم مجموع أفلام «Harry Potter» و«Fantastic Beasts»؟",
+    "correctValue": 11,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_(film_series)",
+        "quote": "present for the filming of all eight films"
+      },
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Fantastic_Beasts:_The_Secrets_of_Dumbledore",
+        "quote": "the third instalment of the series of films based on Fantastic Beasts and Where to Find Them"
+      }
+    ]
+  },
+  {
+    "key": "fan-count-middle-earth",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "Peter Jackson أخرج 6 أفلام من Lord of the Rings وThe Hobbit.",
+    "subject": [
+      "Peter Jackson",
+      "بيتر جاكسون"
+    ],
+    "prompt": "كم مجموع أفلام «Lord of the Rings» و«The Hobbit» لـPeter Jackson؟",
+    "correctValue": 6,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "lotr Fandom",
+        "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+        "quote": "The film is the sixth and final live-action Middle-earth film adaptation to be released"
+      }
+    ]
+  },
+  {
+    "key": "fan-count-pirates",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "Pirates of the Caribbean نزل منها 5 أفلام إلى نهاية 2025.",
+    "subject": [
+      "Pirates of the Caribbean",
+      "قراصنة الكاريبي"
+    ],
+    "prompt": "كم فيلم «Pirates of the Caribbean» نزل لين نهاية 2025؟",
+    "correctValue": 5,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "pirates Fandom",
+        "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+        "quote": "is the fifth installment in the Pirates of the Caribbean film franchise"
+      },
+      {
+        "source": "pirates Fandom",
+        "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean_(film_series)",
+        "quote": "A fifth film, subtitled Dead Men Tell No Tales, was released on May 26, 2017"
+      }
+    ]
+  },
+  {
+    "key": "fan-count-jumanji",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "Jumanji نزل منها 3 أفلام إلى نهاية 2025.",
+    "subject": [
+      "Jumanji",
+      "جومانجي"
+    ],
+    "prompt": "كم فيلم باسم «Jumanji» نزل لين نهاية 2025؟",
+    "correctValue": 3,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "jumanji Fandom",
+        "url": "https://jumanji.fandom.com/wiki/Jumanji:_The_Next_Level",
+        "quote": "It is the third film in the \"JUMANJI\" film series overall"
+      },
+      {
+        "source": "jumanji Fandom",
+        "url": "https://jumanji.fandom.com/wiki/Jumanji:_Open_World",
+        "quote": "Release Date December 25, 2026"
+      }
+    ]
+  }
+]

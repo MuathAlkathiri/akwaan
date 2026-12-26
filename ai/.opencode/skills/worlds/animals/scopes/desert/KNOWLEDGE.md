@@ -3559,6 +3559,1186 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
           "closestSliderMode": "colour-hue"
         }
       ]
+    },
+    {
+      "familyKey": "weight-line",
+      "name": "وين يجي بالوزن؟",
+      "description": "حيوان بين حيوانين، واللاعب يحط العلامة وين يجي وزنه بينهم. الأوزان من نفس نوع المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/weight-line.json).",
+      "playerSolve": "قارنه بالاثنين: أقرب للخفيف أو للثقيل؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "weight-line",
+          "name": "بين حيوانين",
+          "brief": "Where an animal's weight falls between two others.",
+          "closestSliderMode": "between-anchors",
+          "evidenceType": "none",
+          "capacity": 9
+        }
+      ],
+      "capacity": 9,
+      "bank": [
+        {
+          "key": "desert-weight-camel",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الجمل وزنه حوالي 500 كيلو، بين الماعز ووحيد القرن. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الجمل",
+            "Camel"
+          ],
+          "prompt": "وين يجي الجمل بالوزن بين الماعز ووحيد القرن؟",
+          "correctValue": 500,
+          "answerLabel": "حوالي 500 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 45,
+            "max": 2300,
+            "step": 5,
+            "leftAnchor": "الماعز",
+            "rightAnchor": "وحيد القرن"
+          },
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/camel",
+              "quote": "weights 880 to 1,320 pounds (400 to 600 kilograms) when grown"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Capra_hircus/",
+              "quote": "Average mass 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+              "quote": "Range mass 1000 to 3600 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-horse",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الحصان وزنه حوالي 560 كيلو، بين الحمار والبقرة. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الحصان",
+            "Horse"
+          ],
+          "prompt": "وين يجي الحصان بالوزن بين الحمار والبقرة؟",
+          "correctValue": 560,
+          "answerLabel": "حوالي 560 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 250,
+            "max": 725,
+            "step": 1,
+            "leftAnchor": "الحمار",
+            "rightAnchor": "البقرة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "Range mass 227 to 900 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+              "quote": "Average mass 250000 g"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/cow/",
+              "quote": "Weight 1600 lbs"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-donkey",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الحمار وزنه حوالي 250 كيلو، بين الغزال والبقرة. متوسط الحمار، والغزال ذكر.",
+          "subject": [
+            "الحمار",
+            "Donkey"
+          ],
+          "prompt": "وين يجي الحمار بالوزن بين الغزال والبقرة؟",
+          "correctValue": 250,
+          "answerLabel": "حوالي 250 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 16,
+            "max": 725,
+            "step": 1,
+            "leftAnchor": "الغزال",
+            "rightAnchor": "البقرة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+              "quote": "Average mass 250000 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gazella_dorcas/",
+              "quote": "Adult males average 16.5 kg"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/cow/",
+              "quote": "Weight 1600 lbs"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-goat",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الماعز وزنه حوالي 45 كيلو، بين الأرنب البري والحمار. متوسط الماعز.",
+          "subject": [
+            "الماعز",
+            "Goat"
+          ],
+          "prompt": "وين يجي الماعز بالوزن بين الأرنب البري والحمار؟",
+          "correctValue": 45,
+          "answerLabel": "حوالي 45 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 4.5,
+            "max": 250,
+            "step": 0.5,
+            "leftAnchor": "الأرنب البري",
+            "rightAnchor": "الحمار"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Capra_hircus/",
+              "quote": "Average mass 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Lepus_capensis/",
+              "quote": "Range mass 4 to 5 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+              "quote": "Average mass 250000 g"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-hedgehog",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "القنفذ وزنه حوالي كيلو، بين الجربوع والقط. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "القنفذ",
+            "Hedgehog"
+          ],
+          "prompt": "وين يجي القنفذ بالوزن بين الجربوع والقط؟",
+          "correctValue": 1,
+          "answerLabel": "حوالي كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.1,
+            "max": 4.8,
+            "step": 0.1,
+            "leftAnchor": "الجربوع",
+            "rightAnchor": "القط"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Erinaceus_europaeus/",
+              "quote": "Range mass 800 to 1200 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
+              "quote": "Average mass 55 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Felis_catus/",
+              "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-fennec",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الفنك وزنه حوالي 1.2 كيلو، بين الجربوع والثعلب. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الفنك",
+            "Fennec fox"
+          ],
+          "prompt": "وين يجي الفنك بالوزن بين الجربوع والثعلب؟",
+          "correctValue": 1.2,
+          "answerLabel": "حوالي 1.2 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.1,
+            "max": 8.5,
+            "step": 0.1,
+            "leftAnchor": "الجربوع",
+            "rightAnchor": "الثعلب"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Vulpes_zerda/",
+              "quote": "Range mass 0.8 to 1.5 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
+              "quote": "Average mass 55 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+              "quote": "weight from 3 to 14 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-porcupine",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "النيص وزنه حوالي 14.5 كيلو، بين القط والماعز. النيص الهندي اللي يعيش بالجزيرة، نص المدى.",
+          "subject": [
+            "النيص",
+            "Porcupine"
+          ],
+          "prompt": "وين يجي النيص بالوزن بين القط والماعز؟",
+          "correctValue": 14.5,
+          "answerLabel": "حوالي 14.5 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5,
+            "max": 45,
+            "step": 0.5,
+            "leftAnchor": "القط",
+            "rightAnchor": "الماعز"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Hystrix_indica/",
+              "quote": "Range mass 11 to 18 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Felis_catus/",
+              "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Capra_hircus/",
+              "quote": "Average mass 45 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-hyrax",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الوبر وزنه حوالي 3.8 كيلو، بين القنفذ والثعلب. متوسط الوبر.",
+          "subject": [
+            "الوبر",
+            "Rock hyrax"
+          ],
+          "prompt": "وين يجي الوبر بالوزن بين القنفذ والثعلب؟",
+          "correctValue": 3.8,
+          "answerLabel": "حوالي 3.8 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1,
+            "max": 8.5,
+            "step": 0.1,
+            "leftAnchor": "القنفذ",
+            "rightAnchor": "الثعلب"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Procavia_capensis/",
+              "quote": "Average mass 3.8 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Erinaceus_europaeus/",
+              "quote": "Range mass 800 to 1200 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+              "quote": "weight from 3 to 14 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-saluki",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "السلوقي وزنه حوالي 24 كيلو، بين القط والضبع. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "السلوقي",
+            "Saluki"
+          ],
+          "prompt": "وين يجي السلوقي بالوزن بين القط والضبع؟",
+          "correctValue": 24,
+          "answerLabel": "حوالي 24 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5,
+            "max": 62,
+            "step": 1,
+            "leftAnchor": "القط",
+            "rightAnchor": "الضبع"
+          },
+          "readings": [
+            {
+              "source": "American Kennel Club",
+              "url": "https://www.akc.org/dog-breeds/saluki/",
+              "quote": "Weight: 40-65 pounds"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Felis_catus/",
+              "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+              "quote": "Range mass 45 to 80 kg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "strongest",
+      "name": "مين الأقوى فيهم؟",
+      "description": "أربع حيوانات، ووحد منهم الأثقل أو الأسرع أو الأطول عمر أو الأطول. الفرق واضح في المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/strongest.json).",
+      "playerSolve": "رتّبهم في راسك، والجواب مو دايم الأشهر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "heaviest",
+          "name": "الأثقل",
+          "brief": "The heaviest of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "fastest",
+          "name": "الأسرع",
+          "brief": "The fastest of four animals.",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "longest-lived",
+          "name": "الأطول عمر",
+          "brief": "The longest-lived of four animals.",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 8,
+      "bank": [
+        {
+          "key": "desert-strongest-camel-lion",
+          "variant": "heaviest",
+          "difficulty": "easy",
+          "brief": "الجمل أثقل من الحمار والأسد.",
+          "subject": [
+            "الجمل",
+            "Camel"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الجمل",
+            "الأسد",
+            "الحمار",
+            "الغوريلا"
+          ],
+          "reasons": [
+            "ملك الغابة",
+            "يشيل أحمال ثقيلة",
+            "عضلاته كبيرة"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/camel",
+              "quote": "weights 880 to 1,320 pounds (400 to 600 kilograms) when grown"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+              "quote": "Average mass 250000 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+              "quote": "Adult males typically weigh 189 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-porcupine-fox",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "النيص أثقل من الثعلب.",
+          "subject": [
+            "النيص",
+            "Porcupine"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "النيص",
+            "الثعلب",
+            "القط",
+            "الوبر"
+          ],
+          "reasons": [
+            "أطول منه بالنظر",
+            "نشوف قطط سمينة",
+            "جسمه مدوّر"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Hystrix_indica/",
+              "quote": "Range mass 11 to 18 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+              "quote": "weight from 3 to 14 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-horse-run",
+          "variant": "fastest",
+          "difficulty": "easy",
+          "brief": "أسرع حصان ينطلق أسرع من السلوقي والجمل.",
+          "subject": [
+            "الحصان",
+            "Horse"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الحصان",
+            "السلوقي",
+            "الجمل",
+            "الذئب"
+          ],
+          "reasons": [
+            "كلب سباقات",
+            "له سباقات مشهورة",
+            "صيّاد سريع"
+          ],
+          "readings": [
+            {
+              "source": "Speed of Animals",
+              "url": "https://www.speedofanimals.com/animals/horse",
+              "quote": "The world record for a horse galloping over a short, sprint distance is 88 kilometres per hour"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/camel/",
+              "quote": "Top Speed 40 mph"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/saluki/",
+              "quote": "Top Speed 40 mph running"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-hare-run",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "الأرنب البري يركض أسرع من الزرافة والدب البني.",
+          "subject": [
+            "الأرنب البري",
+            "Hare"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الأرنب البري",
+            "الزرافة",
+            "الدب البني",
+            "القط"
+          ],
+          "reasons": [
+            "خطوتها كبيرة",
+            "سريع رغم وزنه",
+            "خفيف وينطلق فجأة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Lepus_capensis/",
+              "quote": "They can run at speeds up to 48 miles per hour"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+              "quote": "speeds from 32 to 60 km/h"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-camel-run",
+          "variant": "fastest",
+          "difficulty": "hard",
+          "brief": "الجمل يركض أسرع من الدب البني والقط.",
+          "subject": [
+            "الجمل",
+            "Camel"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الجمل",
+            "الدب البني",
+            "القط",
+            "فرس النهر"
+          ],
+          "reasons": [
+            "سريع رغم وزنه",
+            "خفيف وينطلق فجأة",
+            "يركض أسرع من شكله"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/camel/",
+              "quote": "Top Speed 40 mph"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+              "quote": "having been clocked at speeds of 30 miles per hour"
+            },
+            {
+              "source": "Speed of Animals",
+              "url": "https://www.speedofanimals.com/animals/domestic_cat",
+              "quote": "domestic cat Felis catus top speed 48 km/h"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-camel-life",
+          "variant": "longest-lived",
+          "difficulty": "easy",
+          "brief": "الجمل يعيش أكثر من الحصان والبقرة.",
+          "subject": [
+            "الجمل",
+            "Camel"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الجمل",
+            "الحصان",
+            "البقرة",
+            "الأسد"
+          ],
+          "reasons": [
+            "نعرف خيل عمرها كبير",
+            "حجمها كبير",
+            "ملك الغابة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Camelus_dromedarius/",
+              "quote": "have a lifespan of about 40-50 years"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "domestic horses have a lifespan of 25 to 30 years"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-donkey-life",
+          "variant": "longest-lived",
+          "difficulty": "medium",
+          "brief": "الحمار يعيش أكثر من الخروف والماعز.",
+          "subject": [
+            "الحمار",
+            "Donkey"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الحمار",
+            "الخروف",
+            "الماعز",
+            "الأرنب"
+          ],
+          "reasons": [
+            "نربّيه بالحوش",
+            "تتحمّل كل شي",
+            "صغير وصحته قوية"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/donkey/",
+              "quote": "Typical captive/domestic lifespan is ~25-30 years, with reports of individuals reaching ~40+ years"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/sheep/",
+              "quote": "Lifespan commonly ~10-12 years; individuals may reach ~20 years with good care"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-horse-life",
+          "variant": "longest-lived",
+          "difficulty": "medium",
+          "brief": "الحصان يعيش أكثر من البقرة والماعز.",
+          "subject": [
+            "الحصان",
+            "Horse"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الحصان",
+            "البقرة",
+            "الماعز",
+            "القط"
+          ],
+          "reasons": [
+            "حجمها كبير",
+            "تتحمّل كل شي",
+            "يقولون بسبع أرواح"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "domestic horses have a lifespan of 25 to 30 years"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/cow/",
+              "quote": "often live about 15–20 years with low-intensity care"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-one-of-them",
+      "name": "مين مو منهم؟",
+      "description": "أربع حيوانات، ثلاثة منهم من عايلة أو يقدرون على شي، والرابع لا. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/not-one-of-them.json).",
+      "playerSolve": "لا يغرّك الشكل، فيهم واحد دخيل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-that-kind",
+          "name": "مو من نفس النوع",
+          "brief": "The one of four animals that is not of the kind named.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "cannot",
+          "name": "ما يقدر",
+          "brief": "The one of four animals that cannot do what the rest can.",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "desert-not-insect",
+          "variant": "not-that-kind",
+          "difficulty": "easy",
+          "brief": "العنكبوت مو حشرة، له ثمان رجول.",
+          "subject": [
+            "العنكبوت",
+            "Spider"
+          ],
+          "prompt": "مين مو حشرة؟",
+          "options": [
+            "العنكبوت",
+            "الجراد",
+            "النحلة",
+            "الخنفساء"
+          ],
+          "reasons": [
+            "كبير على الحشرات",
+            "تعطينا العسل",
+            "قشرتها قاسية"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/spider",
+              "quote": "Spiders are not insects, and they are different in many ways"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-rodent",
+          "variant": "not-that-kind",
+          "difficulty": "hard",
+          "brief": "الأرنب مو من القوارض.",
+          "subject": [
+            "الأرنب",
+            "Rabbit"
+          ],
+          "prompt": "مين مو من القوارض؟",
+          "options": [
+            "الأرنب",
+            "الجربوع",
+            "النيص",
+            "السنجاب"
+          ],
+          "reasons": [
+            "ينط مثل الأرنب",
+            "كبير وله شوك",
+            "ذيله كثيف"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/rabbit/",
+              "quote": "Rabbits look like rodents, act like rodents, and were once classified as rodents. So why aren't they"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-venom",
+          "variant": "cannot",
+          "difficulty": "hard",
+          "brief": "أبو شبث شكله يخوّف بس ما عنده سم.",
+          "subject": [
+            "أبو شبث",
+            "Camel spider"
+          ],
+          "prompt": "مين ما عنده سم؟",
+          "options": [
+            "أبو شبث",
+            "العقرب",
+            "النحلة",
+            "الأفعى أم قرون"
+          ],
+          "reasons": [
+            "صغير بعضه",
+            "لسعتها خفيفة",
+            "نحسب قرونها سلاحها"
+          ],
+          "readings": [
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/40025-camel-spiders-facts.html",
+              "quote": "Camel spiders are not venomous, and though their bites are painful"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/camel-spider/",
+              "quote": "No stinger or venom"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-cud",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الحصان ما يجترّ مثل الجمل والبقرة.",
+          "subject": [
+            "الحصان",
+            "Horse"
+          ],
+          "prompt": "مين ما يجترّ أكله؟",
+          "options": [
+            "الحصان",
+            "الجمل",
+            "البقرة",
+            "الماعز"
+          ],
+          "reasons": [
+            "ما له قرون مثلهم",
+            "أكلها كله عشب",
+            "صغيرة عليهم"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/horse/",
+              "quote": "They use foregut fermentation, whereas horses use hindgut fermentation"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/camel",
+              "quote": "Camels are ruminants, like cows"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-eight-legs",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "الجراد حشرة وله ست رجول بس.",
+          "subject": [
+            "الجراد",
+            "Locust"
+          ],
+          "prompt": "مين ما عنده ثمان رجول؟",
+          "options": [
+            "الجراد",
+            "العقرب",
+            "العنكبوت",
+            "القراد"
+          ],
+          "reasons": [
+            "نعدّ كلاباته مع رجوله",
+            "نعرفه من شبكته",
+            "صغير وما نشوف رجوله"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/spider",
+              "quote": "Spiders have eight legs while insects have six"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/scorpion",
+              "quote": "like spiders, and have eight legs"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-spines",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الوبر جسمه شعر كثيف وما عليه شوك.",
+          "subject": [
+            "الوبر",
+            "Rock hyrax"
+          ],
+          "prompt": "مين ما عنده شوك؟",
+          "options": [
+            "الوبر",
+            "القنفذ",
+            "النيص",
+            "الضب"
+          ],
+          "reasons": [
+            "شوكه قصير",
+            "نحسب شوكه شعر",
+            "شوكه بذيله بس"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Procavia_capensis/",
+              "quote": "The coat of Procavia capensis is dense and rough, with a thick undercoat"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-group",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "القنفذ يعيش لحاله.",
+          "subject": [
+            "القنفذ",
+            "Hedgehog"
+          ],
+          "prompt": "مين ما يعيش في مجموعات؟",
+          "options": [
+            "القنفذ",
+            "الوبر",
+            "النحلة",
+            "الجمل"
+          ],
+          "reasons": [
+            "نشوفه لحاله على الصخر",
+            "نشوفها لحالها على الورد",
+            "نشوفه لحاله بالبر"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Erinaceus_europaeus/",
+              "quote": "is nocturnal, predominantly solitary, and non-territorial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "other-names",
+      "name": "اسمه الثاني",
+      "description": "اسم ثاني للحيوان أو اسم صغيره، مثل ما يعرفه الناس. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/other-names.json).",
+      "playerSolve": "سمعته من كبارك أو في مثل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "other-name",
+          "name": "اسم ثاني",
+          "brief": "The animal another well-known name belongs to.",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "young-name",
+          "name": "اسم الصغير",
+          "brief": "What the young of an animal is called.",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "desert-name-arqam",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "الأرقم نوع من الحيّات.",
+          "subject": [
+            "الأفعى",
+            "Snake"
+          ],
+          "prompt": "«الأرقم» اسم أي حيوان؟",
+          "options": [
+            "الأفعى",
+            "الحصان",
+            "الضب",
+            "الذئب"
+          ],
+          "reasons": [
+            "العرب يسمّون خيلهم",
+            "جلده منقوش",
+            "اسم قوي يناسبه"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A3%D8%B1%D9%82%D9%85",
+              "quote": "الأَرْقَمُ أَخبث الحيات وأَطلبها للناس"
+            }
+          ]
+        },
+        {
+          "key": "desert-name-jundub",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "الجندب نوع من الجراد.",
+          "subject": [
+            "الجراد",
+            "Locust"
+          ],
+          "prompt": "«جندب» اسم أي حيوان؟",
+          "options": [
+            "الجراد",
+            "العقرب",
+            "الضب",
+            "الجربوع"
+          ],
+          "reasons": [
+            "صغير ويخوّف",
+            "من حيوانات البر",
+            "ينط وصغير"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%AC%D9%86%D8%AF%D8%A8",
+              "quote": "نوع من الجراد يَصِرُّ ويقفز ويطير"
+            }
+          ]
+        },
+        {
+          "key": "desert-name-bakr",
+          "variant": "young-name",
+          "difficulty": "medium",
+          "brief": "البَكر هو الفتي من الإبل.",
+          "subject": [
+            "الجمل",
+            "Camel"
+          ],
+          "prompt": "«البَكْر» الصغير من أي حيوان؟",
+          "options": [
+            "الجمل",
+            "الحصان",
+            "الخروف",
+            "الأرنب"
+          ],
+          "reasons": [
+            "العرب يهتمون بصغاره",
+            "صغيره بكل بيت",
+            "يولد كثير"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A8%D9%83%D8%B1",
+              "quote": "والبَكْرُ: الفَتيُّ من الإِبل، والأنثى بِكْرَةٌ"
+            }
+          ]
+        },
+        {
+          "key": "desert-name-jahsh",
+          "variant": "young-name",
+          "difficulty": "easy",
+          "brief": "الجحش هو ولد الحمار.",
+          "subject": [
+            "الحمار",
+            "Donkey"
+          ],
+          "prompt": "«الجحش» صغير أي حيوان؟",
+          "options": [
+            "الحمار",
+            "الجمل",
+            "البقرة",
+            "الماعز"
+          ],
+          "reasons": [
+            "يشيل أحمال مثله",
+            "كبيرة وبالمزرعة",
+            "صغيرها عنيد"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%AC%D8%AD%D8%B4",
+              "quote": "الجَحْشُ ولدُ الحمار"
+            }
+          ]
+        },
+        {
+          "key": "desert-name-sakhla",
+          "variant": "young-name",
+          "difficulty": "easy",
+          "brief": "السخلة ولد الماعز أول ما ينولد.",
+          "subject": [
+            "الماعز",
+            "Goat"
+          ],
+          "prompt": "«السخلة» صغير أي حيوان؟",
+          "options": [
+            "الماعز",
+            "الناقة",
+            "البقرة",
+            "الأرنب"
+          ],
+          "reasons": [
+            "من حلال البدو",
+            "بالمزرعة مثلها",
+            "صغير وناعم"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B3%D8%AE%D9%84%D8%A9",
+              "quote": "السَّخْلَةُ ولد الشاة من المَعَز والضَّأْن"
+            }
+          ]
+        },
+        {
+          "key": "desert-name-adham",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "الأدهم هو الحصان الأسود، ومنه حصان عنترة.",
+          "subject": [
+            "الحصان",
+            "Horse"
+          ],
+          "prompt": "«الأدهم» اسم أي حيوان؟",
+          "options": [
+            "الحصان",
+            "الأسد",
+            "الصقر",
+            "الذئب"
+          ],
+          "reasons": [
+            "اسم قوة يناسبه",
+            "رمز الشجاعة",
+            "لونه غامق"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A3%D8%AF%D9%87%D9%85",
+              "quote": "فرس أَدْهَمُ بَهِيمٌ إذا كان أَسود لا شِيَةَ فيه"
+            },
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A3%D8%AF%D9%87%D9%85",
+              "quote": "والأَدْهَمُ فرس عَنْتَرَةَ"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

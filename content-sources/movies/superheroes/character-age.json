@@ -1,0 +1,276 @@
+[
+  {
+    "key": "hero-age-peter-homecoming",
+    "variant": "character-age",
+    "difficulty": "easy",
+    "brief": "Peter Parker عمره 15 سنة في «Spider-Man: Homecoming».",
+    "subject": [
+      "Peter Parker",
+      "بيتر باركر",
+      "Spider-Man"
+    ],
+    "prompt": "كم عمر Peter Parker في «Spider-Man: Homecoming»؟",
+    "correctValue": 15,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man/Quote",
+        "quote": "Everyone else said I was crazy to recruit a 14-year-old kid.\" \"I'm 15.\""
+      }
+    ]
+  },
+  {
+    "key": "hero-age-peter-nwh",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "Peter Parker عمره 17 سنة في «Spider-Man: No Way Home».",
+    "subject": [
+      "Peter Parker",
+      "بيتر باركر",
+      "Spider-Man"
+    ],
+    "prompt": "كم عمر Peter Parker ببداية «Spider-Man: No Way Home»؟",
+    "correctValue": 17,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man/Quote",
+        "quote": "Peter Parker! A seventeen-year-old high school delinquent"
+      }
+    ]
+  },
+  {
+    "key": "hero-age-billy-shazam",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "Billy Batson عمره 14 سنة في «Shazam!».",
+    "subject": [
+      "Billy Batson",
+      "بيلي باتسون",
+      "Shazam"
+    ],
+    "prompt": "كم عمر Billy اللي يتحول إلى Shazam؟",
+    "correctValue": 14,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "dcextendeduniverse Fandom",
+        "url": "https://dcextendeduniverse.fandom.com/wiki/Shazam_(film)",
+        "quote": "this streetwise 14-year-old foster kid can turn into the adult Super Hero Shazam"
+      }
+    ]
+  },
+  {
+    "key": "hero-age-star-lord-abducted",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "Star-Lord انخطف من الأرض وعمره 8 سنوات.",
+    "subject": [
+      "Star-Lord",
+      "ستار لورد",
+      "Peter Quill"
+    ],
+    "prompt": "كم كان عمر Star-Lord يوم انخطف من الأرض؟",
+    "correctValue": 8,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Star-Lord",
+        "quote": "My mother died in front of me when I was eight years old"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Star-Lord",
+        "quote": "Directly after her death, Quill ran out of the hospital crying, and was suddenly abducted from Earth"
+      }
+    ]
+  },
+  {
+    "key": "hero-age-laura",
+    "variant": "character-age",
+    "difficulty": "hard",
+    "brief": "Laura عمرها 11 سنة في «Logan».",
+    "subject": [
+      "Laura",
+      "لورا",
+      "X-23"
+    ],
+    "prompt": "كم عمر البنت Laura في فيلم «Logan»؟",
+    "correctValue": 11,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "xmenmovies Fandom",
+        "url": "https://xmenmovies.fandom.com/wiki/Logan_(film)",
+        "quote": "She later asks him to escort her and an 11-year-old girl named Laura"
+      }
+    ]
+  },
+  {
+    "key": "hero-age-tony-ceo",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "Tony Stark مسك شركة أبوه وعمره 21 سنة.",
+    "subject": [
+      "Tony Stark",
+      "توني ستارك",
+      "Iron Man"
+    ],
+    "prompt": "كم كان عمر Tony Stark يوم مسك شركة أبوه؟",
+    "correctValue": 21,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man/Quote",
+        "quote": "Until at age 21, the prodigal son returns, and is anointed the new CEO of Stark Industries"
+      }
+    ]
+  },
+  {
+    "key": "hero-age-tony-mit",
+    "variant": "character-age",
+    "difficulty": "hard",
+    "brief": "Tony Stark تخرج من جامعة MIT وعمره 17 سنة.",
+    "subject": [
+      "Tony Stark",
+      "توني ستارك",
+      "Iron Man"
+    ],
+    "prompt": "كم كان عمر Tony Stark يوم تخرج من الجامعة؟",
+    "correctValue": 17,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man/Quote",
+        "quote": "And at seventeen, he graduated Summa Cum Laude from MIT"
+      }
+    ]
+  },
+  {
+    "key": "hero-age-wanda-parents",
+    "variant": "character-age",
+    "difficulty": "hard",
+    "brief": "Wanda ماتوا أهلها وعمرها 10 سنوات.",
+    "subject": [
+      "Wanda",
+      "واندا",
+      "Scarlet Witch"
+    ],
+    "prompt": "كم كان عمر Wanda يوم ماتوا أهلها؟",
+    "correctValue": 10,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Wanda_Maximoff",
+        "quote": "both killed during an air raid when Maximoff and her twin brother, Pietro, were ten"
+      }
+    ]
+  },
+  {
+    "key": "hero-age-spiderverse-peter",
+    "variant": "character-age",
+    "difficulty": "hard",
+    "brief": "Peter Parker الأشقر مات وعمره 26 سنة في «Into the Spider-Verse».",
+    "subject": [
+      "Peter Parker",
+      "بيتر باركر"
+    ],
+    "prompt": "كم عمر Peter الأشقر اللي مات في «Spider-Man: Into the Spider-Verse»؟",
+    "correctValue": 26,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "intothespiderverse Fandom",
+        "url": "https://intothespiderverse.fandom.com/wiki/Peter_Parker_(Earth-1610)",
+        "quote": "Peter was reported to have died at 26 years of age"
+      }
+    ]
+  },
+  {
+    "key": "hero-age-bruce-bats",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "Bruce Wayne طاح في حفرة الخفافيش وعمره 8 سنوات.",
+    "subject": [
+      "Bruce Wayne",
+      "بروس واين",
+      "Batman"
+    ],
+    "prompt": "كم كان عمر Bruce Wayne يوم طاح بين الخفافيش؟",
+    "correctValue": 8,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/Batman_(Nolanverse)",
+        "quote": "One day at age eight, while playing with her in the garden greenhouse, Bruce fell into a cave"
+      }
+    ]
+  }
+]

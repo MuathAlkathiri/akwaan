@@ -1,0 +1,225 @@
+[
+  {
+    "key": "birds-not-fly",
+    "variant": "cannot",
+    "difficulty": "easy",
+    "brief": "البطريق طائر بس ما يطير.",
+    "subject": [
+      "البطريق",
+      "Penguin"
+    ],
+    "prompt": "مين ما يطير؟",
+    "options": [
+      "البطريق",
+      "الطاووس",
+      "الديك الرومي",
+      "الفلامنجو"
+    ],
+    "reasons": [
+      "ذيله يوهم إنه ما يطير",
+      "ثقيل ونشوفه يمشي",
+      "دايم واقف بالماي"
+    ],
+    "readings": [
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/emperor-penguin/",
+        "quote": "It is a flightless seabird adapted for deep diving and extreme cold"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/peafowl",
+        "quote": "the peacock can fly away"
+      }
+    ]
+  },
+  {
+    "key": "birds-not-raptor",
+    "variant": "not-that-kind",
+    "difficulty": "medium",
+    "brief": "الغراب من الطيور المغرّدة، مو من الجوارح.",
+    "subject": [
+      "الغراب",
+      "Raven"
+    ],
+    "prompt": "مين مو من الطيور الجارحة؟",
+    "options": [
+      "الغراب",
+      "البومة",
+      "النسر",
+      "الشاهين"
+    ],
+    "reasons": [
+      "تصيد بالليل وما ننتبه",
+      "ياكل الجيف أحيانًا",
+      "اسمه ما يوحي"
+    ],
+    "readings": [
+      {
+        "source": "Audubon",
+        "url": "https://www.audubon.org/field-guide/bird/common-raven",
+        "quote": "Of the birds classified as perching birds or 'songbirds,' the Common Raven is the largest"
+      }
+    ]
+  },
+  {
+    "key": "birds-not-nest",
+    "variant": "cannot",
+    "difficulty": "medium",
+    "brief": "الوقواق ما يبني عش، يحط بيضه عند غيره.",
+    "subject": [
+      "الوقواق",
+      "Cuckoo"
+    ],
+    "prompt": "مين ما يبني عشه؟",
+    "options": [
+      "الوقواق",
+      "السنونو",
+      "اللقلق",
+      "نقّار الخشب"
+    ],
+    "reasons": [
+      "عشه من طين",
+      "عشه فوق الأبراج",
+      "يحفر بيته بالشجرة"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Cuculus_canorus/",
+        "quote": "common cuckoos do not build their own nests"
+      },
+      {
+        "source": "RSPB",
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/cuckoo",
+        "quote": "they don’t build their own nests, but the female Cuckoos lay their eggs in other birds’ nests"
+      }
+    ]
+  },
+  {
+    "key": "birds-not-australia",
+    "variant": "cannot",
+    "difficulty": "hard",
+    "brief": "نقّار الخشب ما يعيش بأستراليا.",
+    "subject": [
+      "نقّار الخشب",
+      "Woodpecker"
+    ],
+    "prompt": "مين ما يعيش بأستراليا؟",
+    "options": [
+      "نقّار الخشب",
+      "البطريق",
+      "الببغاء",
+      "الإيمو"
+    ],
+    "reasons": [
+      "نربطه بالثلج",
+      "نربطه بالأمازون",
+      "نخلطه مع النعامة"
+    ],
+    "readings": [
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/woodpecker/",
+        "quote": "Woodpecker species live throughout the world except for the North and South poles, Australia"
+      }
+    ]
+  },
+  {
+    "key": "birds-not-africa",
+    "variant": "cannot",
+    "difficulty": "hard",
+    "brief": "الطنّان ما يعيش إلا بالأمريكتين.",
+    "subject": [
+      "الطنّان",
+      "Hummingbird"
+    ],
+    "prompt": "مين ما يعيش بأفريقيا؟",
+    "options": [
+      "الطنّان",
+      "البطريق",
+      "الفلامنجو",
+      "النعامة"
+    ],
+    "reasons": [
+      "نربطه بالثلج",
+      "نربطه بالبحيرات والحدائق",
+      "نشوفها بحدائق كثيرة"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/hummingbird",
+        "quote": "only found in North, Central, and South America"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/african-penguin",
+        "quote": "African penguins live along the rocky shoreline of South Africa"
+      }
+    ]
+  },
+  {
+    "key": "birds-not-migrate",
+    "variant": "cannot",
+    "difficulty": "medium",
+    "brief": "الديك الرومي البري ما يهاجر.",
+    "subject": [
+      "الديك الرومي",
+      "Turkey"
+    ],
+    "prompt": "مين ما يهاجر؟",
+    "options": [
+      "الديك الرومي",
+      "السنونو",
+      "اللقلق",
+      "الطنّان"
+    ],
+    "reasons": [
+      "صغير على السفر",
+      "كبير وثقيل",
+      "حجمه قد الإصبع"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+        "quote": "Wild turkeys are diurnal and non-migratory"
+      }
+    ]
+  },
+  {
+    "key": "birds-not-father",
+    "variant": "cannot",
+    "difficulty": "hard",
+    "brief": "ذكر البط يترك الأنثى وهي ترقد على البيض لحالها.",
+    "subject": [
+      "البطة",
+      "Mallard"
+    ],
+    "prompt": "مين أبوهم ما يرقد على البيض؟",
+    "options": [
+      "البطة",
+      "النعامة",
+      "الإيمو",
+      "البطريق الإمبراطور"
+    ],
+    "reasons": [
+      "نحسب الأم لحالها",
+      "يشبه النعامة",
+      "البرد يوهم إن الأم تتولاه"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Anas_platyrhynchos/",
+        "quote": "Mallard males leave the hen soon after mating occurs"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Dromaius_novaehollandiae/",
+        "quote": "After the males begin the incubation period"
+      }
+    ]
+  }
+]
