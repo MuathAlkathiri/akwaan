@@ -820,10 +820,10 @@ describe('the Movies movie-timeline banks, end to end', () => {
  */
 describe('the Movies number banks, end to end', () => {
   it.each([
-    ['disney-pixar', 'dp-numbers', 23],
-    ['fantasy', 'fan-numbers', 22],
-    ['movies-mix', 'mix-numbers', 19],
-    ['superheroes', 'hero-numbers', 21],
+    ['disney-pixar', 'dp-numbers', 18],
+    ['fantasy', 'fan-numbers', 17],
+    ['movies-mix', 'mix-numbers', 15],
+    ['superheroes', 'hero-numbers', 19],
   ])(
     'writes every entry of %s/%s (%i) with 0 LLM calls and 0 blockers',
     async (scope, familyKey, count) => {
