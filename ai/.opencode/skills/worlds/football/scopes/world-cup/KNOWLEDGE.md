@@ -63,7 +63,7 @@ FIFA sources and authoritative match records; label the exact edition.
 | 16 | `final-attendance` | حضور المباراة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 17 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 18 | `top5-winners` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 19 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 19 | `top5-scorers` | أفضل 5 هدافين (موقوفة) | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 20 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 21 | `top5-biggest-wins` | أكبر 5 انتصارات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 22 | `top5-host-cities` | أكثر 5 استضافة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
@@ -1119,7 +1119,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "status": "paused"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "موقوفة: جدولها الوحيد «عبر التاريخ»، والمالك يبي موسم أو نسخة محددة (2026-12-26). ترجع لما يصير لها جدول موسم."
     },
     {
       "familyKey": "top5-appearances",

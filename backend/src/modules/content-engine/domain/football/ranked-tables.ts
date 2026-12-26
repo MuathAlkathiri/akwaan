@@ -38,6 +38,12 @@ export interface RankedTable {
   /** The catalogue family this table answers for, e.g. `top5-scorers`. */
   familyKey: string;
   scopeKey: string;
+  /**
+   * The angle (variant) of the family this table answers. Pausing the angle in
+   * the catalogue keeps the table from being drawn. Omitted when the family
+   * has no angle for it, and then only the family's own status governs it.
+   */
+  variantKey?: string;
   /** The card's title. */
   title: string;
   /** What exactly is being ranked, including the window. */
@@ -63,6 +69,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'pl-top-scorers',
     familyKey: 'top5-scorers',
     scopeKey: 'premier-league',
+    variantKey: 'all-time',
     title: 'أكثر الهدافين في تاريخ الدوري الإنجليزي الممتاز',
     rankingBasis:
       'أهداف الدوري الإنجليزي الممتاز وحده منذ تأسيسه موسم 1992-1993، لا أهداف الدرجة الأولى الإنجليزية قبله',
@@ -87,6 +94,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'pl-appearances',
     familyKey: 'top5-appearances',
     scopeKey: 'premier-league',
+    variantKey: 'all-time',
     title: 'أكثر اللاعبين مباريات في الدوري الإنجليزي الممتاز',
     rankingBasis:
       'مباريات الدوري الإنجليزي الممتاز وحده منذ موسم 1992-1993، لا مباريات الدوري الإنجليزي قبله ولا الكؤوس',
@@ -112,6 +120,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'pl-stadium-size',
     familyKey: 'top5-stadium-size',
     scopeKey: 'premier-league',
+    variantKey: 'capacity',
     title: 'أكبر ملاعب أندية الدوري الإنجليزي',
     rankingBasis: 'السعة الحالية لملعب النادي كما يسجّلها المصدر',
     unit: 'متفرج',
@@ -136,6 +145,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'pl-transfer-fees',
     familyKey: 'top5-transfer-fees',
     scopeKey: 'premier-league',
+    variantKey: 'all-time',
     title: 'أغلى الصفقات التي اشتراها نادٍ إنجليزي',
     rankingBasis:
       'قيمة الصفقة باليورو كما يسجّلها المصدر، للصفقات التي كان المشتري فيها ناديًا من الدوري الإنجليزي الممتاز',
@@ -161,6 +171,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'sl-top-scorers',
     familyKey: 'top5-scorers',
     scopeKey: 'saudi-league',
+    variantKey: 'all-time',
     title: 'أكثر الهدافين في تاريخ الدوري السعودي',
     rankingBasis:
       'أهداف دوري المحترفين السعودي على مدى تاريخه كما يسجّلها المصدر',
@@ -186,6 +197,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'wc-finals-reached',
     familyKey: 'top5-winners',
     scopeKey: 'world-cup',
+    variantKey: 'finals',
     title: 'أكثر المنتخبات وصولًا إلى نهائي كأس العالم',
     rankingBasis:
       'عدد مرات الوصول إلى نهائي كأس العالم للرجال (1930–2026، بما فيها مباراة حسم 1950)، لقبًا أو وصافة',
@@ -235,6 +247,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'wc-team-goals',
     familyKey: 'top5-scorers',
     scopeKey: 'world-cup',
+    variantKey: 'all-time',
     title: 'أكثر المنتخبات تسجيلًا للأهداف في تاريخ كأس العالم',
     rankingBasis:
       'أهداف المنتخبات في نهائيات كأس العالم للرجال وحدها (1930–2026)، بدون التصفيات وبدون ركلات الترجيح',
@@ -260,6 +273,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'wc-team-participations',
     familyKey: 'top5-appearances',
     scopeKey: 'world-cup',
+    variantKey: 'teams',
     title: 'أكثر المنتخبات مشاركة في نهائيات كأس العالم',
     rankingBasis:
       'عدد نسخ نهائيات كأس العالم للرجال التي شارك فيها كل منتخب (1930–2026، إجمالي 23 نسخة)',
@@ -285,6 +299,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'wc-team-matches',
     familyKey: 'top5-appearances',
     scopeKey: 'world-cup',
+    variantKey: 'teams',
     title: 'أكثر المنتخبات خوضًا للمباريات في تاريخ كأس العالم',
     rankingBasis:
       'مجموع المباريات التي خاضها كل منتخب في نهائيات كأس العالم للرجال وحدها (1930–2026)، بدون التصفيات',
@@ -311,6 +326,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'legends-career-goals',
     familyKey: 'top5-scorers',
     scopeKey: 'football-legends',
+    variantKey: 'all-time',
     title: 'أكثر اللاعبين تسجيلًا للأهداف الرسمية في التاريخ',
     rankingBasis:
       'الأهداف الرسمية في مسيرة كرة القدم للرجال (الأندية والمنتخب معًا) وفق تصنيف RSSSF حتى ديسمبر 2026',
@@ -336,6 +352,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'legends-international-goals',
     familyKey: 'top5-scorers',
     scopeKey: 'football-legends',
+    variantKey: 'national',
     title: 'أكثر الهدافين الدوليين في تاريخ كرة القدم',
     rankingBasis:
       'الأهداف الدولية الرسمية مع المنتخبات الأولى للرجال فقط حتى ديسمبر 2026',
@@ -361,6 +378,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'legends-ballon-dor',
     familyKey: 'top5-ballon-dor',
     scopeKey: 'football-legends',
+    variantKey: 'wins',
     title: 'أكثر اللاعبين فوزًا بالكرة الذهبية',
     rankingBasis:
       'جوائز الكرة الذهبية للرجال (Ballon d\'Or وFIFA Ballon d\'Or، من 1956 حتى 2026)',
@@ -385,6 +403,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'legends-career-matches',
     familyKey: 'top5-appearances',
     scopeKey: 'football-legends',
+    variantKey: 'career',
     title: 'أكثر اللاعبين خوضًا للمباريات الرسمية في التاريخ',
     rankingBasis:
       'المباريات الرسمية على مستوى الأندية والمنتخبات للرجال فقط حتى ديسمبر 2026',
@@ -410,6 +429,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'legends-international-caps',
     familyKey: 'top5-appearances',
     scopeKey: 'football-legends',
+    variantKey: 'national',
     title: 'أكثر اللاعبين خوضًا للمباريات الدولية في التاريخ',
     rankingBasis:
       'المباريات الدولية الرسمية المعتمدة من فيفا للمنتخبات الأولى للرجال حتى ديسمبر 2026',
@@ -435,6 +455,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'legends-transfer-fees',
     familyKey: 'top5-transfer-fees',
     scopeKey: 'football-legends',
+    variantKey: 'all-time',
     title: 'أغلى صفقات الانتقال في تاريخ كرة القدم',
     rankingBasis:
       'أغلى انتقالات كرة القدم للرجال بالقيمة الأساسية المعلنة بالمليون يورو (بدون الإضافات غير المضمونة) حتى ديسمبر 2026',
@@ -460,6 +481,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'legends-total-trophies',
     familyKey: 'top5-trophies',
     scopeKey: 'football-legends',
+    variantKey: 'all',
     title: 'أكثر اللاعبين تتويجًا بالألقاب الرسمية في التاريخ',
     rankingBasis:
       'مجموع البطولات الجماعية الرسمية للرجال (الأندية والمنتخب معًا) المعتمدة في قائمة ويكيبيديا الإسبانية حتى ديسمبر 2026',
@@ -485,6 +507,7 @@ export const RANKED_TABLES: readonly RankedTable[] = [
     key: 'legends-ucl-titles',
     familyKey: 'top5-trophies',
     scopeKey: 'football-legends',
+    variantKey: 'europe',
     title: 'أكثر اللاعبين تتويجًا بدوري أبطال أوروبا',
     rankingBasis:
       'ألقاب كأس أوروبا للأندية الأبطال ودوري أبطال أوروبا للرجال (1955–2026)، للاعبين فقط',

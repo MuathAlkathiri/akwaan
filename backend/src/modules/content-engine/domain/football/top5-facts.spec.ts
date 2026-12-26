@@ -24,6 +24,7 @@ import {
   TOP5_FACT_FAMILIES,
   composeTop5Fact,
   isTop5FactFamily,
+  top5AngleOf,
   top5TableFor,
   top5TablesFor,
 } from './top5-facts';
@@ -77,6 +78,24 @@ describe('توب ٥ composed from a ranked table', () => {
         ),
       );
       expect(reached.size).toBe(held.length);
+    }
+  });
+
+  it('leaves out the tables of a paused angle, and only those', () => {
+    const keys = (scopeKey: string, paused: string[]) =>
+      top5TablesFor('top5-scorers', scopeKey, paused).map((table) => table.key);
+    const all = keys('premier-league', []);
+    expect(all).toContain('pl-top-scorers');
+    expect(keys('premier-league', ['all-time'])).toEqual(
+      all.filter((key) => key !== 'pl-top-scorers'),
+    );
+    expect(keys('premier-league', ['season'])).toEqual(['pl-top-scorers']);
+    // Nothing left to draw is a refusal, not the table that was paused.
+    for (const scopeKey of ['saudi-league', 'world-cup']) {
+      expect(composeTop5Fact('top5-scorers', 'seed', scopeKey)).not.toBeNull();
+      expect(
+        composeTop5Fact('top5-scorers', 'seed', scopeKey, ['all-time']),
+      ).toBeNull();
     }
   });
 
@@ -447,14 +466,22 @@ describe('the catalogue agrees with the tables it can be built from', () => {
       for (const family of families) {
         const key = String(family.familyKey ?? '');
         if (!key.startsWith('top5-')) continue;
-        const composable = Boolean(top5TableFor(key, scopeKey));
+        const variants = (family.variants ?? []) as Array<{
+          key: string;
+          status?: string;
+        }>;
+        for (const table of top5TablesFor(key, scopeKey)) {
+          const angle = top5AngleOf(table);
+          if (angle && !variants.some((variant) => variant.key === angle))
+            wrong.push(`${table.key}: no angle «${angle}» in ${scopeKey}`);
+        }
+        const paused = variants
+          .filter((variant) => variant.status === 'paused')
+          .map((variant) => variant.key);
+        const composable = Boolean(top5TableFor(key, scopeKey, '', paused));
         const active = family.status !== 'paused';
-        // Closed on the owner's notes (2026-12-26), though a table exists. The
-        // legends' scorer tables are whole careers; he wants a fixed season.
-        if (
-          key === 'top5-stadium-size' ||
-          (scopeKey === 'football-legends' && key === 'top5-scorers')
-        ) {
+        // Dropped by the owner (2026-12-26), though its table exists.
+        if (key === 'top5-stadium-size') {
           expect(active).toBe(false);
           continue;
         }

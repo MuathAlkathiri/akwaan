@@ -443,7 +443,12 @@ export class ComposedVisualService {
   async compose(
     familyKey: ComposedFamily,
     seed: string,
-    target?: { mechanicKey: string; scopeKey: string },
+    target?: {
+      mechanicKey: string;
+      scopeKey: string;
+      /** The family's angles the catalogue has paused for this challenge. */
+      pausedVariantKeys?: readonly string[];
+    },
     /** The template the slot was given; the seed chooses when there is none. */
     variantKey?: string,
     /**
@@ -480,7 +485,12 @@ export class ComposedVisualService {
     // but its answer lives in `mechanicPayload` rather than in options, so it
     // cannot share their candidate shape.
     if (isTop5FactFamily(familyKey)) {
-      const item = composeTop5Fact(familyKey, seed, target?.scopeKey);
+      const item = composeTop5Fact(
+        familyKey,
+        seed,
+        target?.scopeKey,
+        target?.pausedVariantKeys,
+      );
       if (!item) {
         throw new Error(
           `no ranked table to build ${familyKey} from in ${target?.scopeKey ?? 'this Scope'}`,
