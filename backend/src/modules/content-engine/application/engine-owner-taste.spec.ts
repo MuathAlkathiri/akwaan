@@ -63,6 +63,19 @@ describe('a batch and the owner’s taste', () => {
     expect(round.existingPrompts).toEqual(['هريس', 'منسف', 'كبسة']);
   });
 
+  it('is told what was approved with its price, not what changed since', async () => {
+    const approved = {
+      taste: { ...TASTE, notes: ['الملاحظة وقت الاعتماد'] },
+      avoid: ['مندي'],
+    };
+    const { job, taste } = run({ approvedTaste: approved });
+    await job.run();
+    expect(taste.forBatch).not.toHaveBeenCalled();
+    const [input] = inputs(job);
+    expect(input.ownerTaste).toEqual(approved.taste);
+    expect(input.existingPrompts).toEqual(['مندي']);
+  });
+
   it('is written without a taste service too', async () => {
     const { job } = run({ taste: undefined });
     await job.run();

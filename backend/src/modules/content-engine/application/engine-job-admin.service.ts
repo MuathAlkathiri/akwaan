@@ -81,7 +81,7 @@ import {
   GenerationPlannerService,
   GenerationPlan,
 } from './generation-planner.service';
-import { OwnerTasteService } from './owner-taste.service';
+import { OwnerTasteService, type BatchTaste } from './owner-taste.service';
 import { HistoricalCoverageService } from './historical-coverage.service';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
@@ -605,6 +605,17 @@ export class EngineJobAdminService {
     }
   }
 
+  private tasteFor(
+    { worldKey, mechanicKey }: GenerationSpecification,
+    plan: GenerationPlan,
+  ): Promise<BatchTaste> | undefined {
+    return this.ownerTaste?.forBatch({
+      worldKey,
+      mechanicKey,
+      familyKeys: [...new Set(plan.slots?.map((slot) => slot.familyKey))],
+    });
+  }
+
   private estimateBatchCost(
     context: Pick<
       ResolvedAuthoringContext,
@@ -624,8 +635,8 @@ export class EngineJobAdminService {
       >,
     generationSpec: GenerationSpecification,
     generationPlan?: GenerationPlan,
-    /** Sent with every batch, so its price counts them. */
-    tasteNotes: string[] = [],
+    /** What the batch will be sent, so its price counts it. */
+    taste?: BatchTaste,
   ): {
     estimatedMicros: number;
     generationEstimatedMicros: number;
@@ -647,12 +658,8 @@ export class EngineJobAdminService {
         ryoDifficultyTargets: generationSpec.ryoDifficultyTargets,
         batchGuidance: generationSpec.batchGuidance,
         generationPlan,
-        ownerTaste: {
-          notes: tasteNotes,
-          favourites: [],
-          approvals: [],
-          otherRejections: [],
-        },
+        ownerTaste: taste?.taste,
+        existingPrompts: taste?.avoid,
       },
       () => resolveRyoMixedDifficultyTargets(this.config),
     );
@@ -1899,7 +1906,7 @@ export class EngineJobAdminService {
         resolvedContext!,
         generationSpec,
         generationPlan,
-        await this.ownerTaste?.notesForWorld(generationSpec.worldKey),
+        await this.tasteFor(generationSpec, generationPlan),
       );
       const {
         estimatedMicros,
@@ -2233,6 +2240,7 @@ export class EngineJobAdminService {
 
     let currentPlanDigest: string | undefined;
     let approvedPlan: GenerationPlan | undefined;
+    let approvedTaste: BatchTaste | undefined;
     if (hasExplicitEngineConfig) {
       const readiness = this.resolveEngineReadiness({
         targetCount: generationSpec.targetCount,
@@ -2266,11 +2274,12 @@ export class EngineJobAdminService {
             throw error;
           },
         );
+      const taste = await this.tasteFor(generationSpec, generationPlan);
       const costPlan = this.estimateBatchCost(
         resolvedContext,
         generationSpec,
         generationPlan,
-        await this.ownerTaste?.notesForWorld(generationSpec.worldKey),
+        taste,
       );
       const { estimatedMicros } = costPlan;
       const totalEstimatedMicros =
@@ -2328,7 +2337,10 @@ export class EngineJobAdminService {
       // The digest matched, so this is exactly the plan the Admin approved
       // and was priced. Persisting it is what lets Runtime execute it rather
       // than re-plan against coverage that may have moved since.
-      if (planResolved) approvedPlan = generationPlan;
+      if (planResolved) {
+        approvedPlan = generationPlan;
+        approvedTaste = taste;
+      }
     } else if (input.planDigest !== undefined) {
       const engineEnabled = this.truthy(CONTENT_ENGINE_ENABLED);
       const liveProviderEnabled = this.truthy(ENGINE_LIVE_PROVIDER_ENABLED);
@@ -2368,6 +2380,7 @@ export class EngineJobAdminService {
       generationSpec,
       ...(currentPlanDigest ? { planDigest: currentPlanDigest } : {}),
       ...(approvedPlan ? { approvedPlan } : {}),
+      ...(approvedTaste ? { approvedTaste } : {}),
       ...(actor
         ? {
             createdBy: actor.actorId,

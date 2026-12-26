@@ -34,6 +34,8 @@ export function engineRun(options: {
   env?: Record<string, string>;
   credits?: object;
   taste?: object;
+  /** The taste Submit priced and stored with the job. */
+  approvedTaste?: object;
   verify?: jest.Mock;
   judge?: jest.Mock;
   enrich?: (input: Record<string, any>) => Promise<Record<string, any>> | null;
@@ -68,7 +70,12 @@ export function engineRun(options: {
   const rows: HarnessRow[] = [];
   const events: string[] = [];
   const stored: Record<string, any> = {
-    stageCheckpoints: { context_resolved: { pinnedPlan: plan } },
+    stageCheckpoints: {
+      context_resolved: { pinnedPlan: plan },
+      ...(options.approvedTaste
+        ? { pending: { approvedTaste: options.approvedTaste } }
+        : {}),
+    },
   };
   const ledger: string[] = [];
   let leaseHeld = true;

@@ -732,7 +732,10 @@ export class ContentEngineOrchestratorService {
       // The slots as planned: the generator fills its own copy in as it goes.
       const plannedBatch = pinnedPlan ? structuredClone(pinnedPlan) : undefined;
       // Read once for the batch and its replacement rounds.
-      let taste: BatchTaste | undefined;
+      // What Submit priced comes first, so a retry sends the same text too.
+      let taste = (persisted?.[APPROVED_PLAN_CHECKPOINT_STAGE]?.approvedTaste ??
+        leased?.[APPROVED_PLAN_CHECKPOINT_STAGE]?.approvedTaste) as
+        BatchTaste | undefined;
       const write = async (
         over: Pick<GenerateInput, 'count' | 'generationPlan'> &
           Partial<GenerateInput>,

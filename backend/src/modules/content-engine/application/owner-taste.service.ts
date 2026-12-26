@@ -128,7 +128,7 @@ export class OwnerTasteService {
     familyKeys: readonly string[];
   }): Promise<BatchTaste> {
     const [notes, examples] = await Promise.all([
-      this.notesForWorld(batch.worldKey),
+      this.orNothing(() => this.notesFor(batch.worldKey), []),
       this.orNothing(() => this.examplesFor(batch), {
         favourites: [],
         approvals: [],
@@ -138,11 +138,6 @@ export class OwnerTasteService {
     ]);
     const { avoid, ...shown } = examples;
     return { taste: { notes, ...shown }, avoid };
-  }
-
-  /** The two notes a batch of this World is sent. */
-  notesForWorld(worldKey: string): Promise<string[]> {
-    return this.orNothing(() => this.notesFor(worldKey), []);
   }
 
   /** A read that fails costs the batch a hint, never the batch. */
