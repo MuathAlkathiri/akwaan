@@ -67,6 +67,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 35 | `one-word-fits` | كلمة تركب على الثلاث | Composed picture | `multiple_choice` |
 | 36 | `picture-proverb` | المثل بالرسمات | Composed picture | `match` |
 | 37 | `two-meanings` | كلمة لها معنيين | Composed picture | `match` |
+| 38 | `tongue-twister` | قولها بدون ما تغلط | Audio | `closest` |
 
 > Rows 16–18 were approved by the owner on 2026-11-24. Which families the engine generates today — and which are paused — is recorded in KNOWLEDGE.md §10b–11. A row whose only answer mode is `closest` is answered on the مين أقرب slider and is not a Moving XO family.
 

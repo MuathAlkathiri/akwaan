@@ -134,7 +134,7 @@ describeIf('عالم الدول registration', () => {
     ).toEqual([{ slotKey: TRAVEL_CALL_IMAGE_SLOT, required: true }]);
   });
 
-  it('gives each of the five Scopes its nine families', () => {
+  it('gives each of the five Scopes its families', () => {
     const fits: Record<string, string> = {
       [FAMILY]: 'travel-call',
       'country-capital': 'read-your-opponent',
@@ -146,6 +146,8 @@ describeIf('عالم الدول registration', () => {
       'country-colour-recall': 'closest',
       'country-currency': 'bomb',
       'country-flag': 'bomb',
+      // Paused until its clips are chosen.
+      'accent-mimic': 'closest',
     };
     const board = ['travel-call', 'read-your-opponent', 'closest', 'bomb'];
     const five = scopes.filter((scopeKey) =>
@@ -160,7 +162,9 @@ describeIf('عالم الدول registration', () => {
       // Each belongs to one challenge of the World's four, and is closed to
       // the rest.
       for (const family of families) {
-        expect(family.status).toBe('active');
+        expect(family.status).toBe(
+          family.familyKey === 'accent-mimic' ? 'paused' : 'active',
+        );
         expect({ scopeKey, ...family.mechanicFit }).toEqual({
           scopeKey,
           ...Object.fromEntries(

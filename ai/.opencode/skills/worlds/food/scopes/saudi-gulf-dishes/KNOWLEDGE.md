@@ -74,6 +74,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `home-dish-nutrition-facts-open` | نِسب وأرقام في أكلنا | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `goes-with` | وش يجي معها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `food-call-mimic` | نداءات الأكل | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
 ## Machine-Readable Family Catalog
 
@@ -1036,6 +1037,37 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           ]
         }
       ]
+    },
+    {
+      "familyKey": "food-call-mimic",
+      "name": "نداءات الأكل",
+      "description": "مقطع قصير من ثانيتين إلى 4 ثواني لنداء أكل حقيقي، والفريقين يقلّدونه بالتسجيل.",
+      "playerSolve": "اسمع النداء وقلّد لحنه.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "variants": [
+        {
+          "key": "call",
+          "name": "النداء",
+          "brief": "نداء «الغدا جاهز»، بيّاع البليلة",
+          "capacity": 10,
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 10,
+      "pausedReason": "تنتظر مقاطع صوت حقيقية يختارها المالك (2026-12-26). المصادر المقترحة في PR العائلات المرسومة والمصوّرة."
     }
   ]
 }

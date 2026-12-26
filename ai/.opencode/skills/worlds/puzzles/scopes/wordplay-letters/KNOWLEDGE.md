@@ -477,6 +477,7 @@
 | 35 | `one-word-fits` | كلمة تركب على الثلاث | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 | 36 | `picture-proverb` | المثل بالرسمات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Match (typed) |
 | 37 | `two-meanings` | كلمة لها معنيين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 38 | `tongue-twister` | قولها بدون ما تغلط | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
 
 ---
 
@@ -6613,6 +6614,37 @@ The block below is the structured form of the 15 canonical families approved for
         }
       ],
       "capacity": 72
+    },
+    {
+      "familyKey": "tongue-twister",
+      "name": "قولها بدون ما تغلط",
+      "description": "جملة عربية يصعب نطقها بسرعة. يسمعها الفريقين بصوت واضح ثم يقولونها بنفس السرعة.",
+      "playerSolve": "خذ نفس وقولها بدون ما تتلخبط.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "variants": [
+        {
+          "key": "twister",
+          "name": "جملة تلخبط اللسان",
+          "brief": "خيط حرير على حيط خليل، قميص نفيسة نفيس",
+          "capacity": 30,
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 30,
+      "pausedReason": "تنتظر تسجيل واضح لكل جملة وتجربة الحكم الصوتي عليها (2026-12-26)."
     }
   ]
 }

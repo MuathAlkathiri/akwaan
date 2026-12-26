@@ -187,7 +187,7 @@ class BuildCountryFamiliesTests(unittest.TestCase):
                 rows = [[cell.strip() for cell in line.strip("|").split("|")]
                         for line in table.splitlines() if line.startswith("| `")]
                 families = families_in(text)
-                self.assertEqual(len(families), 10)
+                self.assertEqual(len(families), 11)
                 self.assertEqual(rows, [[
                     f"`{family['familyKey']}`", family["name"],
                     *(family["mechanicFit"][slug] for slug in

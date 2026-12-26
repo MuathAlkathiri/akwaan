@@ -390,7 +390,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(resolved.canonicalFamilies.version).toBe(1);
       expect(resolved.canonicalFamilies.scopeKey).toBe('wordplay-letters');
       expect(resolved.canonicalFamilies.worldKey).toBe('puzzles');
-      expect(resolved.canonicalFamilies.families).toHaveLength(37);
+      expect(resolved.canonicalFamilies.families).toHaveLength(38);
 
       const keys = resolved.canonicalFamilies.families.map((f) => f.familyKey);
       expect(keys).toEqual([
@@ -424,6 +424,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         'substitute-letter',
         'survivor-words',
         'synonym',
+        'tongue-twister',
         'two-meanings',
         'word-backwards',
         'word-completion',
@@ -719,8 +720,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(report.valid).toBe(true);
       expect(report.driftCount).toBe(0);
       expect(report.tablesFound).toBe(2);
-      expect(report.authoritativeFamilyCount).toBe(37);
-      expect(report.catalogFamilyCount).toBe(37);
+      expect(report.authoritativeFamilyCount).toBe(38);
+      expect(report.catalogFamilyCount).toBe(38);
       expect(report.verifiedFields).toEqual([
         'familyKey',
         'membership',
@@ -737,8 +738,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         'KNOWLEDGE.md',
       );
 
-      expect(scopeExtracted).toHaveLength(37);
-      expect(knowledgeExtracted).toHaveLength(37);
+      expect(scopeExtracted).toHaveLength(38);
+      expect(knowledgeExtracted).toHaveLength(38);
       expect(scopeExtracted[0].familyKey).toBe('plural-form');
       expect(knowledgeExtracted[0].mechanicFit).toEqual({
         'moving-xo': 'DO_NOT_FORCE',

@@ -5545,11 +5545,11 @@ claim.
           "key": "shadow",
           "name": "الظل",
           "brief": "The whole character as one black silhouette on a plain background, no face and no writing.",
-          "capacity": 8,
+          "capacity": 9,
           "prompt": "ظل مين هذا؟"
         }
       ],
-      "capacity": 8,
+      "capacity": 9,
       "answers": [
         {
           "answer": "Darth Vader",
@@ -5614,6 +5614,13 @@ claim.
             "Rocky Balboa"
           ],
           "search": "Rocky black silhouette"
+        },
+        {
+          "answer": "Shrek",
+          "accepted": [
+            "شريك"
+          ],
+          "search": "Shrek black silhouette"
         }
       ]
     }

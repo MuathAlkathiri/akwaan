@@ -64,6 +64,7 @@ const SHARED_OPEN_FAMILIES = [
   'strongest',
   'not-one-of-them',
   'other-names',
+  'young-animal',
 ];
 
 /** Dropped by the owner (2026-12-26). */
@@ -129,7 +130,7 @@ const CASES: ScopeCase[] = [
       'sea-tricks',
       'sea-surprises',
     ],
-    openFamilies: SHARED_OPEN_FAMILIES,
+    openFamilies: [...SHARED_OPEN_FAMILIES, 'animal-skin'],
   },
   {
     scopeKey: 'birds',
@@ -242,7 +243,11 @@ const CASES: ScopeCase[] = [
       'desert-tricks',
       'desert-truth',
     ],
-    openFamilies: [...SHARED_OPEN_FAMILIES, 'animal-arabic-names'],
+    openFamilies: [
+      ...SHARED_OPEN_FAMILIES,
+      'animal-arabic-names',
+      'animal-skin',
+    ],
   },
 ];
 
@@ -328,7 +333,8 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
         'myth-or-fact': 'active',
         'animal-stat-estimate': 'active',
         'animal-lookalike': 'paused',
-        'animal-voice-mimic': 'paused',
+        // The rooster has a clear clip; the others wait for one.
+        'animal-voice-mimic': scope.scopeKey === 'birds' ? 'active' : 'paused',
         'qassa-athar-animals': 'active',
         ...Object.fromEntries(scope.researched.map((key) => [key, 'active'])),
         ...Object.fromEntries(scope.openFamilies.map((key) => [key, 'active'])),
