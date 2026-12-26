@@ -661,7 +661,11 @@ describe('approved Video Games family catalogs', () => {
             scope,
             false,
           ]);
-          if (family.closestSliderMode === 'colour-hue') {
+          if (
+            family.closestSliderMode === 'colour-hue' &&
+            // Album covers from a list, beside the Scope's own (2026-12-26).
+            `${world}/${family.familyKey}` !== 'music/cover-colour'
+          ) {
             expect([world, scope, family.familyKey]).toEqual([
               world,
               scope,
