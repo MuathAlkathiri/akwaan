@@ -3442,21 +3442,21 @@ export class CandidateGeneratorService {
         { mediaPlan: unknown[]; mediaReviewRevision: number } | undefined;
       let composed: ComposedCandidate | undefined;
       if (this.composedVisuals && isComposedFamily(assignedSlot?.familyKey)) {
+        const composedFamily = input.context.canonicalFamilies?.families?.find(
+          (family) => family.familyKey === assignedSlot.familyKey,
+        );
+        const pausedVariantKeys = (composedFamily?.variants ?? [])
+          .filter((variant) =>
+            isVariantPausedFor(variant, input.context.mechanicKey),
+          )
+          .map((variant) => variant.key);
         composed = await this.composedVisuals.compose(
           assignedSlot.familyKey,
           `${seedId}:${ordinal}`,
           {
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
-            pausedVariantKeys: (
-              input.context.canonicalFamilies?.families?.find(
-                (family) => family.familyKey === assignedSlot.familyKey,
-              )?.variants ?? []
-            )
-              .filter((variant) =>
-                isVariantPausedFor(variant, input.context.mechanicKey),
-              )
-              .map((variant) => variant.key),
+            ...(pausedVariantKeys.length ? { pausedVariantKeys } : {}),
           },
           assignedSlot.variantKey,
           // The pool is walked from one place per job, so fourteen slots
