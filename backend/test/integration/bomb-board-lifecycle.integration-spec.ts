@@ -13,6 +13,7 @@ import {
   seedIntegrationFixtures,
 } from '../fixtures/integration.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { coinTossGoesTo } from '../helpers/coin-toss';
 import { giveMatchTokens } from '../helpers/match-tokens';
 import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
 import {
@@ -69,6 +70,9 @@ import {
 const BOMB_ITEM_COUNT = 10;
 
 describe('Bomb board lifecycle integration', () => {
+  // Every script below is «team one, then team two».
+  beforeEach(() => coinTossGoesTo(0));
+
   let app: INestApplication;
   let database: Connection;
   let token: string;
@@ -950,6 +954,23 @@ describe('Bomb board lifecycle integration', () => {
     const second = (await rawRuntime(sessionId))!.state.activeRound.modeState;
     expect(second.prompt).toBe('صورة رقم 2');
     expect(second.imageUrl).toBe('/uploads/bomb/2.webp');
+  }, 180_000);
+
+  it('hands the bomb first to the team that picked, when that is the second one', async () => {
+    coinTossGoesTo(1);
+    const { sessionId, participants } = await startSession();
+    await bombRunning(sessionId);
+    const session = (await rawSession(sessionId))!.state;
+    expect(session.activeTeamId).toBe(session.teams[1].id);
+    await command(
+      sessionId,
+      await activeActor(sessionId, participants),
+      'submit-answer',
+      { answer: answerFor(0) },
+    );
+    expect((await rawSession(sessionId))!.state.activeTeamId).toBe(
+      session.teams[0].id,
+    );
   }, 180_000);
 
   it('6: a correct answer advances the item and switches the active team', async () => {
@@ -1932,9 +1953,8 @@ describe('Bomb board lifecycle integration', () => {
       ).toBeNull();
       expect((await clocks(sessionId)).some((c) => c.running)).toBe(false);
       // Only the host may start — or the one phone that picked the challenge
-      // (owner rule 2026-12-18) — and only once. The coin toss is random, so
-      // the picker is team A's captain or team B's only player; every other
-      // phone is refused.
+      // (owner rule 2026-12-18) — and only once. Every other phone is
+      // refused.
       const { selectingTeamId } = (
         (await matchSnapshot(sessionId)).match as unknown as {
           unified: { selectingTeamId: string };

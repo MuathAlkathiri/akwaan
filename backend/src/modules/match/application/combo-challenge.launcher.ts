@@ -116,6 +116,9 @@ export class ComboChallengeLauncher
       worldId: context.worldId,
       slotKey: context.slotKey,
       contentItemIds: context.contentItemIds,
+      ...(context.startingTeamId
+        ? { startingTeamId: context.startingTeamId }
+        : {}),
       // Answer autocomplete for questions whose answer is a library name. A
       // failed or oversized read only means free text, never a failed launch.
       answerLibrary: await this.answerLibrary.autocompleteLibrary(

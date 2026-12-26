@@ -51,8 +51,10 @@ import {
   isRyoRead,
   isRyoSecret,
   otherRyoRead,
+  ryoAfterLine,
   ryoAfterTitle,
   ryoBeatReached,
+  ryoEarned,
   ryoEnding,
   ryoRoundOutcome,
   ryoSecretStamp,
@@ -939,6 +941,12 @@ export function RyoGameplayPanel({
             correctAnswer: String(outcomePayload.correctAnswer ?? ""),
             delta,
           })}
+          line={ryoAfterLine({
+            side,
+            outcome,
+            readerDelta: points[outcomeOpposingId] ?? 0,
+            readerTeam: team(outcomeOpposingId),
+          })}
           verdict={
             runtime.currentContentItemId ? (
               <QuestionVerdict
@@ -1082,6 +1090,10 @@ export function RyoGameplayPanel({
       (typeof selectedAnswer === "string" || typeof selectedAnswer === "number")
         ? String(selectedAnswer)
         : undefined;
+    const deltas = {
+      reader: points[outcomeOpposingId] ?? 0,
+      answerer: points[outcomeAnsweringId] ?? 0,
+    };
     return (
       <div className="flex min-h-0 flex-1 flex-col" data-testid="ryo-tv">
         <RyoTvReveal
@@ -1096,10 +1108,13 @@ export function RyoGameplayPanel({
           correct={outcome.correct}
           secretStamp={ryoSecretStamp(outcome.secret)}
           ending={ryoEnding(outcome, reader.name)}
-          deltas={{
-            reader: points[outcomeOpposingId] ?? 0,
-            answerer: points[outcomeAnsweringId] ?? 0,
-          }}
+          deltas={deltas}
+          earned={ryoEarned(outcome, deltas).map((entry) => ({
+            ...entry,
+            team: team(
+              entry.side === "reader" ? outcomeOpposingId : outcomeAnsweringId,
+            ),
+          }))}
           shown={{
             call: reached("call"),
             answer: reached("answer"),

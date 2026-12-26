@@ -135,6 +135,9 @@ export class BombChallengeLauncher
       worldId: context.worldId,
       slotKey: context.slotKey,
       contentItemIds: context.contentItemIds,
+      ...(context.startingTeamId
+        ? { startingTeamId: context.startingTeamId }
+        : {}),
       ...(context.pickingTeamId
         ? { pickingTeamId: context.pickingTeamId }
         : {}),

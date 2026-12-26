@@ -255,44 +255,67 @@ describe("the auction controller", () => {
   });
 });
 
-// Owner decision 2026-12-15: the answer and the steal are open-ended.
-describe("the answer and the steal have no clock", () => {
+// Owner decision 2026-12-26: a minute to answer, from the end of the clip.
+describe("the answer and the steal have a one-minute clock", () => {
+  const answering = (over: Record<string, unknown> = {}) => ({
+    phase: "answering",
+    canBid: false,
+    canPass: false,
+    canAnswer: true,
+    answerOwnerTeamId: "team-alpha",
+    finalBidSeconds: 5,
+    answerSeconds: 60,
+    answerDeadlineAt: null,
+    ...over,
+  });
+  // The snapshot's server time is :10.
+  const cases: Array<[string, string, string]> = [
+    ["the clip is still playing", "2026-01-01T00:01:14.000Z", "60"],
+    ["the minute is running", "2026-01-01T00:00:52.000Z", "42"],
+  ];
+
   it.each(["answering", "steal"])(
-    "tells the phone the time is open during %s, with no countdown",
+    "shows no clock during %s until the clip is played",
     (phase) => {
-      // A runtime started before the change may still carry an old instant;
-      // it must not start a countdown either.
-      renderPhone(
-        phoneState({
-          phase,
-          canBid: false,
-          canPass: false,
-          canAnswer: true,
-          answerOwnerTeamId: "team-alpha",
-          finalBidSeconds: 5,
-          deadlineAt: "2026-01-01T00:00:15.000Z",
-        }),
-      );
-      expect(screen.queryByTestId("challenge-countdown")).toBeNull();
+      renderPhone(phoneState(answering({ phase })));
       expect(screen.queryByTestId("ring-timer")).toBeNull();
       expect(screen.getByTestId("first-note-answer-input")).toBeInTheDocument();
     },
   );
 
-  it("tells the TV the time is open, with no countdown", () => {
-    renderHost(
-      screenState({
-        phase: "answering",
-        finalBidSeconds: 5,
-        deadlineAt: "2026-01-01T00:00:15.000Z",
-      }),
-    );
-    expect(screen.queryByTestId("challenge-countdown")).toBeNull();
+  it("starts no clock from a runtime that carries only the old instant", () => {
+    const old = {
+      phase: "answering",
+      finalBidSeconds: 5,
+      deadlineAt: "2026-01-01T00:00:15.000Z",
+    };
+    renderHost(screenState(old));
     expect(screen.queryByTestId("ring-timer")).toBeNull();
-    expect(screen.getByTestId("first-note-tv")).toHaveAttribute(
-      "data-phase",
-      "answering",
-    );
+  });
+
+  it.each(cases)("on every screen, while %s", (_name, answerDeadlineAt, left) => {
+    for (const phase of ["answering", "steal"]) {
+      const own = renderPhone(
+        phoneState(answering({ phase, answerDeadlineAt })),
+      );
+      expect(screen.getByTestId("ring-timer")).toHaveTextContent(left);
+      own.unmount();
+      const other = renderPhone(
+        phoneState(
+          answering({
+            phase,
+            answerDeadlineAt,
+            canAnswer: false,
+            answerOwnerTeamId: "team-beta",
+          }),
+        ),
+      );
+      expect(screen.getByTestId("first-note-answer-waiting")).toBeInTheDocument();
+      expect(screen.getByTestId("ring-timer")).toHaveTextContent(left);
+      other.unmount();
+    }
+    renderHost(screenState(answering({ answerDeadlineAt })));
+    expect(screen.getByTestId("ring-timer")).toHaveTextContent(left);
   });
 });
 

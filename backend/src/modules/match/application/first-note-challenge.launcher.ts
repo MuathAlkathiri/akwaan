@@ -73,6 +73,9 @@ export class FirstNoteChallengeLauncher
       worldId: context.worldId,
       slotKey: context.slotKey,
       contentItemIds: context.contentItemIds,
+      ...(context.startingTeamId
+        ? { startingTeamId: context.startingTeamId }
+        : {}),
       ...((context.pickingTeamId ?? context.startingTeamId)
         ? { pickingTeamId: context.pickingTeamId ?? context.startingTeamId }
         : {}),

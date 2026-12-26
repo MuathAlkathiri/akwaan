@@ -411,6 +411,22 @@ const phone: Record<string, PhoneBenchState> = {
       assigned: false,
     }),
   },
+  // The answering team, wrong, while the other team called it.
+  "after-read-against": {
+    participantId: "p-a1",
+    runtime: held(OUTCOME_WRONG, TEXT_ITEM, { availableActions: [] }, {
+      role: "answering",
+      assigned: false,
+    }),
+  },
+  // The reading team, after calling a wrong answer.
+  "after-read-right": {
+    participantId: "p-b1",
+    runtime: held(OUTCOME_WRONG, TEXT_ITEM, { availableActions: [] }, {
+      role: "opposing",
+      assigned: true,
+    }),
+  },
   // The reading team, after doubting a team that knew it.
   "after-wrong": {
     participantId: "p-b1",

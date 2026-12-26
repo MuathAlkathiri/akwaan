@@ -87,6 +87,14 @@ const steal = (over: ModeState = {}) =>
     ...over,
   });
 
+/** After the clip: 42 seconds of the minute left. */
+const clocked = (modeState: ModeState): ModeState => ({
+  ...modeState,
+  clipPlaySequence: 1,
+  answerSeconds: 60,
+  answerDeadlineAt: at(42_000),
+});
+
 const resolved = (stolen: boolean | null, over: ModeState = {}) =>
   answering({
     phase: "resolved",
@@ -150,7 +158,10 @@ export const firstNote: MechanicBenchFixture = {
     ),
     count: state(counting()),
     play: state(answering({ clipPlaySequence: 1 })),
+    // The clip is over and the minute runs.
+    clock: state(clocked(answering())),
     steal: state(steal()),
+    "steal-clock": state(clocked(steal({ wrongAnswerJson: "null" }))),
     reveal: reveal(true),
     known: reveal(false),
     none: reveal(null),
@@ -241,6 +252,29 @@ export const firstNote: MechanicBenchFixture = {
           ],
         },
       ),
+    },
+    "answer-clock": {
+      participantId: "p-a2",
+      runtime: state(
+        {
+          ...clocked(answering()),
+          actorTeamId: "team-a",
+          canAnswer: true,
+          canPlayClip: true,
+          isAssignedActor: true,
+          assignedParticipantId: "p-a2",
+        },
+        {
+          availableActions: [
+            "mode:submit-first-note-answer",
+            "mode:play-first-note-clip",
+          ],
+        },
+      ),
+    },
+    "wait-clock": {
+      participantId: "p-b1",
+      runtime: state({ ...clocked(answering()), actorTeamId: "team-b" }),
     },
     wait: {
       participantId: "p-b1",

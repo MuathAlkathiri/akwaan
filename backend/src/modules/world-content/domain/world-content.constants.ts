@@ -430,11 +430,15 @@ export const FIRST_NOTE_MIN_BID_SECONDS = 1;
 export const FIRST_NOTE_OPENING_MIN_BID_SECONDS = 8;
 export const FIRST_NOTE_MAX_BID_SECONDS = 15;
 /**
+ * How long a team has to answer once its clip has ended, and the same again
+ * for a steal after its own clip (owner decision 2026-12-26).
+ */
+export const FIRST_NOTE_ANSWER_SECONDS = 60;
+/**
  * How long a resolved song's reveal holds before play moves on by itself.
  *
- * A reveal hold, not an answer timer: the answer and the steal stay untimed
- * (owner decision 2026-12-15). The navigator's phone or the host can move on
- * sooner.
+ * A reveal hold, not the answer clock above. The navigator's phone or the host
+ * can move on sooner.
  */
 export const FIRST_NOTE_REVEAL_HOLD_SECONDS = Number(
   process.env.FIRST_NOTE_REVEAL_HOLD_SECONDS ?? 20,

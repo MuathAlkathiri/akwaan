@@ -196,8 +196,8 @@ export type ClosestSliderConfig =
   | {
       /**
        * «تقليد الصوت» (D-129): a short reference audio clip plays and each
-       * team's assigned player records up to 2 takes within 20 seconds
-       * simultaneously. The server scores similarity 0–100 (tone/delivery +
+       * team's assigned player, one team at a time, has 40 seconds to record
+       * and send a take (up to 2 of them). The server scores similarity 0–100 (tone/delivery +
        * words when `clipKind === 'speech'`, tone/energy/rhythm when
        * `clipKind === 'sound-effect'`) and `correctValue` is 100.
        */
@@ -230,7 +230,11 @@ export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS =
   CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS;
 export const CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS = 3;
 export const CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS = 10;
-export const CLOSEST_VOICE_MIMIC_TIMER_SECONDS = 20;
+/**
+ * How long each team has to record and send, once the clip has played (owner,
+ * 2026-12-26; it was 20). Sending a take still ends the turn at once.
+ */
+export const CLOSEST_VOICE_MIMIC_TIMER_SECONDS = 40;
 export const CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS = 30;
 /** Slack after the clip for the screen to load and start it. */
 export const CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS = 1;

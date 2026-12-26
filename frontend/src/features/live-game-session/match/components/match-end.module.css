@@ -29,24 +29,93 @@
   color: #ffffff;
 }
 
-/* Confetti, falling once when the crown lands. */
+/* Confetti when the crown lands. Moved by transform alone, measured against its
+   own layer, so a hundred pieces cost the page no layout. */
+.confettiLayer {
+  container-type: size;
+}
 .fall {
-  top: var(--rest);
+  top: -24px;
   animation: fall var(--t) linear var(--d) both;
 }
 @keyframes fall {
   0% {
-    top: -6%;
-    transform: rotate(0);
+    transform: translate3d(0, 0, 0) rotate(0);
   }
   85% {
     opacity: 1;
   }
   100% {
-    top: 104%;
-    transform: translateX(var(--x)) rotate(var(--q));
+    transform: translate3d(var(--x), calc(100cqh + 48px), 0) rotate(var(--q));
     opacity: 0;
   }
+}
+/* Thrown up from a lower corner, then dropping away. */
+.burst {
+  bottom: 0;
+  animation: burst var(--t) var(--d) both;
+}
+@keyframes burst {
+  0% {
+    transform: translate3d(0, 20px, 0) rotate(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+  45% {
+    transform: translate3d(var(--bx), var(--by), 0)
+      rotate(calc(var(--q) * 0.5));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  100% {
+    transform: translate3d(calc(var(--bx) * 1.25), 40px, 0) rotate(var(--q));
+    opacity: 0;
+  }
+}
+
+/* The winner jumps for as long as the crowd cheers; its crown jumps with it. */
+.jump {
+  transform-origin: 50% 100%;
+  animation: jump 0.78s cubic-bezier(0.3, 0, 0.4, 1) 0.55s 13;
+}
+/* A draw: both sides, a few small hops. */
+.hop {
+  transform-origin: 50% 100%;
+  animation: jump 0.9s cubic-bezier(0.3, 0, 0.4, 1) 0.2s 3;
+  --jump: -10px;
+}
+@keyframes jump {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: scale(1.05, 0.94);
+  }
+  50% {
+    transform: translateY(var(--jump, -26px)) scale(0.98, 1.03)
+      rotate(var(--tilt, 0deg));
+  }
+  86% {
+    transform: scale(1.03, 0.97);
+  }
+}
+/* A soft light behind the winner. */
+.halo {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  z-index: -1;
+  width: 420px;
+  height: 320px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--look-gold) 48%, transparent),
+    transparent
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
 /* A World's card, rising into place. */
@@ -180,6 +249,9 @@
 @media (prefers-reduced-motion: reduce) {
   .light,
   .fall,
+  .burst,
+  .jump,
+  .hop,
   .inn,
   .toPlace,
   .mvpToPlace,
@@ -193,7 +265,8 @@
     transition: none;
   }
   /* Nothing falls, so a few pieces along the top, clear of the result. */
-  .fall {
+  .fall,
+  .burst {
     display: none;
   }
   .fall:nth-child(6n + 1) {

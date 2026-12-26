@@ -16,7 +16,11 @@ import {
   MatchChallengeLaunchContext,
   MatchChallengeLauncher,
 } from './challenge-launcher.registry';
+import { BombChallengeLauncher } from './bomb-challenge.launcher';
 import { ClosestChallengeLauncher } from './closest-challenge.launcher';
+import { ComboChallengeLauncher } from './combo-challenge.launcher';
+import { FirstNoteChallengeLauncher } from './first-note-challenge.launcher';
+import { MarhalaChallengeLauncher } from './marhala-challenge.launcher';
 import { StartClosestGameplay } from '../../live-game-sessions/application/start-closest-gameplay.use-case';
 import { MatchTransitionNotifier } from './match-transition.notifier';
 import {
@@ -569,6 +573,7 @@ describe('picking the next challenge from the phone', () => {
         slotKey: SLOT_1,
       });
       expect(h.launchContexts.at(-1)?.pickingTeamId).toBe(BETA);
+      expect(h.launchContexts.at(-1)?.startingTeamId).toBe(BETA);
     });
 
     it('is the preflight’s selecting team after the big screen prepares and starts', async () => {
@@ -599,6 +604,7 @@ describe('picking the next challenge from the phone', () => {
         slotKey: SLOT_2,
       });
       expect(h.launchContexts.at(-1)?.pickingTeamId).toBe(BETA);
+      expect(h.launchContexts.at(-1)?.startingTeamId).toBe(BETA);
     });
 
     it('is the picker’s team when a phone picks and starts', async () => {
@@ -638,6 +644,40 @@ describe('picking the next challenge from the phone', () => {
         pickingTeamId: BETA,
       });
       expect(execute.mock.calls[0][0]).toMatchObject({ pickingTeamId: BETA });
+    });
+
+    it.each([
+      ['القنبلة', BombChallengeLauncher],
+      ['من أول نغمة', FirstNoteChallengeLauncher],
+      ['الكومبو', ComboChallengeLauncher],
+      ['المرحلة', MarhalaChallengeLauncher],
+      ['مين أقرب', ClosestChallengeLauncher],
+    ])('reaches «%s» as the team that starts', async (_name, Launcher) => {
+      const execute = jest.fn().mockResolvedValue(undefined);
+      const launcher = new (
+        Launcher as unknown as new (
+          ...args: unknown[]
+        ) => MatchChallengeLauncher
+      )(
+        new ChallengeLauncherRegistry(),
+        { execute },
+        { findBySessionId: () => Promise.resolve({ id: 'runtime' }) },
+        { autocompleteLibrary: () => Promise.resolve([]) },
+      );
+      await launcher.launch({
+        sessionId: SESSION_ID,
+        actorId: CONTROLLER,
+        matchId: 'match-1',
+        occurrenceIndex: 0,
+        worldId: WORLD_ID,
+        slotKey: SLOT_2,
+        challengeTypeId: 'type',
+        challengeTypeSlug: 'slug',
+        contentItemIds: [],
+        startingTeamId: BETA,
+        pickingTeamId: BETA,
+      });
+      expect(execute.mock.calls[0][0]).toMatchObject({ startingTeamId: BETA });
     });
   });
 });
