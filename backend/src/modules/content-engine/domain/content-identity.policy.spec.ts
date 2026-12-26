@@ -1673,8 +1673,68 @@ describe('مين أقرب questions of one family with one number', () => {
         ),
       ) as { rows: Row[] }
     ).rows;
+  // The production case in its own words. The owner's note of 2026-12-26 took
+  // six of these rows out of the banks and shortened the other two.
+  const asPublished: Array<Row & { bank: Bank }> = [
+    {
+      bank: 'dp-numbers',
+      key: 'dp-d-helium',
+      prompt: 'في Up («فوق»)، كم يوم قال كارل إن الهيليوم بيصمد؟',
+      value: 3,
+    },
+    {
+      bank: 'dp-numbers',
+      key: 'dp-y-supers',
+      prompt:
+        'في The Incredibles («الخارقون»)، كم سنة مرّت بين منع الأبطال وشغل بوب بالتأمين؟',
+      value: 15,
+    },
+    {
+      bank: 'dp-numbers',
+      key: 'dp-d-final',
+      prompt:
+        'في «سيارات» (Cars)، كم يوم بين سباق التعادل والسباق الفاصل بكاليفورنيا؟',
+      value: 7,
+    },
+    {
+      bank: 'dp-numbers',
+      key: 'dp-h-bob',
+      prompt:
+        'في Incredibles 2 («الخارقون 2»)، كم ساعة نام بوب بعد ما ترك الرضيع عند إيدنا المصممة؟',
+      value: 17,
+    },
+    {
+      bank: 'dp-numbers',
+      key: 'dp-y-andy',
+      prompt: 'في «حكاية لعبة 3» (Toy Story 3)، كم عمر آندي وهو يجهز للجامعة؟',
+      value: 17,
+    },
+    {
+      bank: 'fan-numbers',
+      key: 'car-witnesses',
+      prompt:
+        'كم واحد من الناس العاديين شاف السيارة الطايرة في «هاري بوتر 2» (Chamber of Secrets) حسب كلام سنيب؟',
+      value: 7,
+    },
+    {
+      bank: 'fan-numbers',
+      key: 'jones-deadline',
+      prompt:
+        "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم يوم عطى ديفي جونز جاك يجمع له 100 روح؟",
+      value: 3,
+    },
+    {
+      bank: 'fan-numbers',
+      key: 'jack-island',
+      prompt:
+        'كم يوم قعد جاك فعلاً على الجزيرة المهجورة أول مرة حسب اعترافه في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)؟',
+      value: 3,
+    },
+  ];
   const row = (bank: Bank, key: string): Row => {
-    const found = rowsOf(bank).find((entry) => entry.key === key);
+    const found =
+      asPublished.find((entry) => entry.bank === bank && entry.key === key) ??
+      rowsOf(bank).find((entry) => entry.key === key);
     if (!found) throw new Error(`no ${key} in ${bank}`);
     return found;
   };
@@ -1759,6 +1819,27 @@ describe('مين أقرب questions of one family with one number', () => {
       ).toBe('DISTINCT');
     });
   });
+
+  it.each(Object.keys(banks) as Bank[])(
+    'reads no two entries of today’s %s as one question',
+    (bank) => {
+      const rows = rowsOf(bank);
+      const repeats = rows.flatMap((a, index) =>
+        rows
+          .slice(index + 1)
+          .filter(
+            (b) =>
+              verdict(
+                item(bank, a.prompt, a.value, a.key),
+                item(bank, b.prompt, b.value, b.key),
+              ) === 'DUPLICATE',
+          )
+          .map((b) => `${a.key} + ${b.key}`),
+      );
+      expect(rows.length).toBeGreaterThan(10);
+      expect(repeats).toEqual([]);
+    },
+  );
 
   it('tells two entries apart even when one template words them both', () => {
     expect(
