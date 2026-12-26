@@ -908,6 +908,26 @@ export class Match {
   }
 
   /**
+   * What each challenge of this occurrence asked, one list per challenge: the
+   * questions its result says were shown, else the deck it was launched with.
+   */
+  playedContentByChallenge(occurrenceIndex: number): string[][] {
+    const occurrence = this.state.occurrences.find(
+      (candidate) => candidate.index === occurrenceIndex,
+    );
+    return Object.entries(occurrence?.slots ?? {})
+      .map(([slotKey, slot]) => {
+        const shown = this.state.challengeResults.find(
+          (result) =>
+            result.occurrenceIndex === occurrenceIndex &&
+            result.slotKey === slotKey,
+        )?.presentedContentItemIds;
+        return [...(shown?.length ? shown : (slot?.contentItemIds ?? []))];
+      })
+      .filter((ids) => ids.length > 0);
+  }
+
+  /**
    * Chooses a board position without starting it.
    *
    * Nothing irreversible happens here: no runtime is created, no content is drawn,

@@ -110,6 +110,13 @@ export class MatchContentSelector {
      * draw reuses the same seeded Scope order and keeps taking the first Scope.
      */
     scopeTurn?: ScopeTurn;
+    /**
+     * What each challenge already launched in this occurrence asked, one list
+     * per challenge ({@link Match.playedContentByChallenge}). The Scopes that
+     * appeared in the fewest of them go first. Order only: a caller that just
+     * asks whether a position can be filled leaves it out.
+     */
+    playedChallenges?: readonly (readonly string[])[];
   }): Promise<string[]> {
     await this.assertNotReplay(input.matchId);
     const required = input.requirements.contentItemCount;
@@ -152,8 +159,12 @@ export class MatchContentSelector {
       input.occurrenceIndex,
       input.slotKey,
     ).value;
+    const appearances = await this.scopeAppearances(input.playedChallenges);
     const strata = input.requirements.selectionStrata;
     if (strata) {
+      // Shared by the strata: a Scope that gave the easy question waits while
+      // another can give the hard one.
+      const taken = new Map<string, number>();
       // Each stratum is drawn independently, and a stratum that cannot be
       // filled fails the launch with the same shortage error as any other —
       // before a runtime exists, so nothing is left half-owned.
@@ -193,6 +204,7 @@ export class MatchContentSelector {
             strata.perStratum,
             `${positionKey}#${stratum}`,
             input.matchId,
+            { selectedScopeIds: input.selectedScopeIds, appearances, taken },
           ),
         );
       }
@@ -250,13 +262,26 @@ export class MatchContentSelector {
         playableCapacity,
       ),
     );
-    const draw = (items: MatchSelectableContentItem[]): string[] =>
+    const drawBy = (
+      items: MatchSelectableContentItem[],
+      scopeAppearances?: ReadonlyMap<string, number>,
+    ): string[] =>
       this.draw(items, target, positionKey, input.matchId, {
         selectedScopeIds: input.selectedScopeIds,
         scopeTurn: input.scopeTurn,
         maxMatchingItems: cap,
         subjectGuard: input.requirements.subjectGuard,
+        appearances: scopeAppearances,
       });
+    // Under a subject guard the Scope order can decide how many items fit
+    // together. Balance is a preference: where it leaves the draw short, the
+    // plain order — the one the board's readiness check used — is tried too.
+    const draw = (items: MatchSelectableContentItem[]): string[] => {
+      const balanced = drawBy(items, appearances);
+      if (balanced.length >= target || !appearances.size) return balanced;
+      const plain = drawBy(items);
+      return plain.length > balanced.length ? plain : balanced;
+    };
     // A song's opening beside its singer gives the answer away, whichever
     // challenge asked first. A preference: with too little else left, the
     // question is asked rather than the challenge refused.
@@ -302,6 +327,34 @@ export class MatchContentSelector {
       return new Set();
     const used = await this.items.findByIds(usedContentItemIds);
     return new Set(used.flatMap((item) => songTagsOf(item)));
+  }
+
+  /**
+   * In how many of this occurrence's challenges each Scope appeared.
+   *
+   * Challenges, not questions: القنبلة shows up to fifteen pictures and المرحلة
+   * asks one a turn, so a count of questions would let one of them decide the
+   * order of the whole World. Appearing is what a player notices.
+   */
+  private async scopeAppearances(
+    playedChallenges: readonly (readonly string[])[] = [],
+  ): Promise<Map<string, number>> {
+    const appearances = new Map<string, number>();
+    const ids = [...new Set(playedChallenges.flat())];
+    if (!ids.length) return appearances;
+    const scopeOf = new Map(
+      (await this.items.findByIds(ids)).map((item) => [
+        String(item._id),
+        String(item.scopeId),
+      ]),
+    );
+    for (const challenge of playedChallenges) {
+      for (const scopeId of new Set(challenge.map((id) => scopeOf.get(id)))) {
+        if (!scopeId) continue;
+        appearances.set(scopeId, (appearances.get(scopeId) ?? 0) + 1);
+      }
+    }
+    return appearances;
   }
 
   /** The candidate pool of one position, and which of it this account has seen. */
@@ -350,10 +403,11 @@ export class MatchContentSelector {
   }
 
   /**
-   * Spreads the draw across the occurrence's Scopes: one item from each Scope in
-   * turn before taking a second from any. That is the whole balancing rule — a
-   * challenge normally reaches three of the four Scopes rather than draining one —
-   * and it is deliberately not a weighting engine.
+   * Spreads the draw across the occurrence's Scopes (owner, 2026-12-26): every
+   * item comes from the Scope that has given this challenge the fewest, so none
+   * gives a second while another still has a usable first. Between equals, the
+   * Scope that appeared in the fewest challenges of this World goes first, and
+   * after that the seeded shuffle decides. Deliberately not a weighting engine.
    *
    * Under a subject guard it may return fewer than `required`; the caller says why.
    */
@@ -367,6 +421,10 @@ export class MatchContentSelector {
       scopeTurn?: ScopeTurn;
       maxMatchingItems?: MatchChallengeLaunchRequirements['maxMatchingItems'];
       subjectGuard?: MatchChallengeLaunchRequirements['subjectGuard'];
+      /** Challenges of this World each Scope already appeared in. */
+      appearances?: ReadonlyMap<string, number>;
+      /** Items each Scope has given this challenge; shared between strata. */
+      taken?: Map<string, number>;
     },
   ): string[] {
     const random = seededRandom(`${matchId}:${positionKey}`);
@@ -383,8 +441,15 @@ export class MatchContentSelector {
           rotation.scopeTurn,
           `${matchId}:${positionKey}`,
         ).filter((scopeId) => byScope.has(scopeId))
-      : shuffled;
-    for (const scopeId of scopes) {
+      : // The sort is stable, so equals keep their shuffled order.
+        [...shuffled].sort(
+          (left, right) =>
+            (rotation?.appearances?.get(left) ?? 0) -
+            (rotation?.appearances?.get(right) ?? 0),
+        );
+    // The items are shuffled in the seed's own order, so the balance changes
+    // which Scopes are asked and never which of a Scope's questions is next.
+    for (const scopeId of rotation?.scopeTurn ? scopes : shuffled) {
       byScope.set(scopeId, shuffle(byScope.get(scopeId) ?? [], random));
     }
 
@@ -405,45 +470,43 @@ export class MatchContentSelector {
       const against = guard.guards(candidate) ? drawnKeys : guardedKeys;
       return keys.some((key) => against.has(key));
     };
-    const roundRobin = (
+    const taken = rotation?.taken ?? new Map<string, number>();
+    const take = (item: MatchSelectableContentItem): void => {
+      if (cap?.predicate(item)) matchedCount += 1;
+      if (guard) {
+        const keys = guard.keysOf(item);
+        for (const key of keys) drawnKeys.add(key);
+        if (guard.guards(item)) for (const key of keys) guardedKeys.add(key);
+      }
+      taken.set(item.scopeId, (taken.get(item.scopeId) ?? 0) + 1);
+      selected.push(item.id);
+    };
+    /** The Scope's next usable item; what it skips can never be used again. */
+    const nextUsable = (
+      bucket: MatchSelectableContentItem[],
+    ): MatchSelectableContentItem | undefined => {
+      while (bucket.length > 0) {
+        const candidate = bucket.shift()!;
+        if (cap?.predicate(candidate) && matchedCount >= maxMatching) continue;
+        if (!clashes(candidate)) return candidate;
+      }
+      return undefined;
+    };
+    const fillFrom = (
       buckets: Map<string, MatchSelectableContentItem[]>,
     ): void => {
       while (selected.length < required) {
-        let tookOne = false;
-        for (const scopeId of scopes) {
-          if (selected.length === required) break;
-          const bucket = buckets.get(scopeId);
-          if (!bucket?.length) continue;
-          let item: MatchSelectableContentItem | undefined;
-          while (bucket.length > 0) {
-            const candidate = bucket.shift()!;
-            if (
-              cap &&
-              cap.predicate(candidate) &&
-              matchedCount >= maxMatching
-            ) {
-              continue;
-            }
-            if (clashes(candidate)) continue;
-            item = candidate;
-            break;
-          }
-          if (!item) continue;
-          if (cap && cap.predicate(item)) {
-            matchedCount += 1;
-          }
-          if (guard) {
-            const keys = guard.keysOf(item);
-            for (const key of keys) drawnKeys.add(key);
-            if (guard.guards(item))
-              for (const key of keys) guardedKeys.add(key);
-          }
-          selected.push(item.id);
-          tookOne = true;
+        const fewestFirst = [...scopes].sort(
+          (left, right) => (taken.get(left) ?? 0) - (taken.get(right) ?? 0),
+        );
+        let item: MatchSelectableContentItem | undefined;
+        for (const scopeId of fewestFirst) {
+          item = nextUsable(buckets.get(scopeId) ?? []);
+          if (item) break;
         }
-        // Guarded rather than assumed: the caller already proved the pool is
-        // big enough, and an empty pass would otherwise spin forever.
-        if (!tookOne) break;
+        // Nothing usable is left in this tier.
+        if (!item) break;
+        take(item);
       }
     };
 
@@ -465,7 +528,7 @@ export class MatchContentSelector {
           ...bucket.filter((item) => item.isFallback),
         ]);
       }
-      roundRobin(byScope);
+      fillFrom(byScope);
     } else {
       const tier = (fallback: boolean) =>
         new Map(
@@ -484,7 +547,16 @@ export class MatchContentSelector {
         buckets: Map<string, MatchSelectableContentItem[]>,
       ): void => {
         if (!cap || targetPreferred <= 0) return;
-        for (const scopeId of scopes) {
+        // With too few other Scopes to cover the challenge, the preferred item
+        // comes from a Scope that can give nothing else.
+        const givesOthers = (scopeId: string): boolean =>
+          (buckets.get(scopeId) ?? []).some((item) => !cap.predicate(item));
+        const others = scopes.filter(givesOthers);
+        const order =
+          others.length < required
+            ? [...scopes.filter((id) => !givesOthers(id)), ...others]
+            : scopes;
+        for (const scopeId of order) {
           if (matchedCount >= targetPreferred || selected.length >= required) {
             break;
           }
@@ -494,23 +566,15 @@ export class MatchContentSelector {
             (candidate) => cap.predicate(candidate) && !clashes(candidate),
           );
           if (idx === -1) continue;
-          const [item] = bucket.splice(idx, 1);
-          matchedCount += 1;
-          if (guard) {
-            const keys = guard.keysOf(item);
-            for (const key of keys) drawnKeys.add(key);
-            if (guard.guards(item))
-              for (const key of keys) guardedKeys.add(key);
-          }
-          selected.push(item.id);
+          take(bucket.splice(idx, 1)[0]);
         }
       };
       if (targetPreferred > 0) {
         takePreferredFrom(fresh);
         if (matchedCount < targetPreferred) takePreferredFrom(reserve);
       }
-      roundRobin(fresh);
-      roundRobin(reserve);
+      fillFrom(fresh);
+      fillFrom(reserve);
       if (targetPreferred > 0 && matchedCount > 0) {
         const ordered = shuffle(selected, random);
         selected.splice(0, selected.length, ...ordered);

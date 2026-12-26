@@ -82,6 +82,8 @@ describe('MatchUseCases transitions', () => {
       fenced?: string[][];
       /** Every spend the ledger was asked for. */
       spent?: string[];
+      /** What each launch told the content draw. */
+      draws?: Array<{ playedChallenges?: readonly (readonly string[])[] }>;
     } = {},
   ) => {
     let stored: MatchState | null = null;
@@ -177,7 +179,12 @@ describe('MatchUseCases transitions', () => {
       ),
       // Server-side content selection has its own tests; these assert transitions.
       {
-        select: () => Promise.resolve(['i1', 'i2', 'i3']),
+        select: (
+          input: NonNullable<typeof options.draws>[number],
+        ): Promise<string[]> => {
+          options.draws?.push(input);
+          return Promise.resolve(['i1', 'i2', 'i3']);
+        },
       } as unknown as MatchContentSelector,
       // The exposure ledger has its own suites; a draw that always wins its
       // reservation keeps these assertions about the Match transitions.
@@ -294,6 +301,36 @@ describe('MatchUseCases transitions', () => {
       occurrenceIndex: 0,
       slotKey,
     });
+
+  it('tells the draw what the earlier challenges of this World asked', async () => {
+    const draws: Array<{ playedChallenges?: readonly (readonly string[])[] }> =
+      [];
+    const context = setup({ draws });
+    await createUnified(context);
+    await launch(context, 'launch-1', 0);
+    const match = context.current()!;
+    const revision = match.revision;
+    match.completeChallenge({
+      commandId: 'complete-1',
+      now,
+      runtimeId: match.currentChallenge!.runtimeId,
+      events: [],
+      presentedContentItemIds: ['i1', 'i2'],
+    });
+    match.continueFromChallengeResult({ commandId: 'continue-1', now });
+    await context.matches.save(match, revision);
+    await launch(
+      context,
+      'launch-2',
+      match.revision,
+      WorldChallengeSlotKey.SLOT_3,
+    );
+
+    expect(draws.map((draw) => draw.playedChallenges)).toEqual([
+      [],
+      [['i1', 'i2']],
+    ]);
+  });
 
   it('leaves no Match behind when there is no token to pay for it', async () => {
     // The charge and the insert share one transaction, so a refused balance
