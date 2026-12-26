@@ -125,6 +125,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
 | 30 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 33 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -2169,6 +2170,96 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
               "quote": "Height 170 cm (5'7\") Hair Color"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "whose-eyes",
+      "name": "عيون مين؟",
+      "description": "لقطة أنمي أصلية مقصوصة على العيون بس، لشخصية تنعرف من عيونها. الشخصيات المسموحة بس اللي في answers. الوجه كامل ما يبين، وما فيها كتابة ولا ترجمة ولا كوزبلاي. imageSubject: اسم الشخصية بالإنجليزي ثم «eyes close-up».",
+      "playerSolve": "العيون لحالها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "eyes",
+          "name": "العيون",
+          "brief": "The eyes alone filling the frame, from the anime itself.",
+          "capacity": 7,
+          "prompt": "عيون مين؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 7,
+      "answers": [
+        {
+          "answer": "Gojo",
+          "accepted": [
+            "غوجو"
+          ],
+          "search": "Gojo",
+          "closeUpPart": "bright sky-blue eyes with white lashes"
+        },
+        {
+          "answer": "Sukuna",
+          "accepted": [
+            "سوكونا"
+          ],
+          "search": "Sukuna",
+          "closeUpPart": "red eyes with a second pair beneath and black face lines"
+        },
+        {
+          "answer": "Mahito",
+          "accepted": [
+            "ماهيتو"
+          ],
+          "search": "Mahito",
+          "closeUpPart": "eyes of two colours with a stitched scar"
+        },
+        {
+          "answer": "Nanami",
+          "accepted": [
+            "نانامي"
+          ],
+          "search": "Nanami",
+          "closeUpPart": "small rimless tinted glasses"
+        },
+        {
+          "answer": "Choso",
+          "accepted": [
+            "تشوسو"
+          ],
+          "search": "Choso",
+          "closeUpPart": "tired eyes with a dark band across the nose"
+        },
+        {
+          "answer": "Jogo",
+          "accepted": [
+            "جوغو"
+          ],
+          "search": "Jogo",
+          "closeUpPart": "one very large single eye"
+        },
+        {
+          "answer": "Megumi",
+          "accepted": [
+            "ميغومي"
+          ],
+          "search": "Megumi",
+          "closeUpPart": "dark blue narrow eyes under spiky black hair"
         }
       ]
     }

@@ -395,6 +395,7 @@
 | 20 | `fold-line` | وين الطية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 21 | `balance-point` | وين يتزن؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 22 | `whose-head` | راس مين؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 23 | `from-above` | وش هذا من فوق؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1286,6 +1287,39 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
       "capacity": 90,
       "status": "paused",
       "pausedReason": "Owner review 2026-12-26: شالها المالك في مراجعة العوائل."
+    },
+    {
+      "familyKey": "from-above",
+      "name": "وش هذا من فوق؟",
+      "description": "شي معروف مرسوم من فوق، واللاعب يعرفه.",
+      "playerSolve": "تخيّل إنك واقف فوقه وتطالع تحت.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "at-home",
+          "name": "في البيت",
+          "brief": "A thing at home, drawn from above.",
+          "capacity": 13
+        },
+        {
+          "key": "out-there",
+          "name": "برا البيت",
+          "brief": "A thing outside, drawn from above.",
+          "capacity": 14
+        }
+      ],
+      "capacity": 27
     }
   ]
 }

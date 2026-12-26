@@ -1287,7 +1287,7 @@ The two picture families declare `subjectPresentation`.
     {
       "familyKey": "animal-voice-mimic",
       "name": "قلّد الحيوان",
-      "description": "مقطع صوت حيوان حقيقي من السكوب بمدة 2 إلى 4 ثوانٍ كحد أقصى (قرار المالك 2026-12-20)، من مصدر مفتوح الرخصة (Wikimedia Commons أو Freesound: PD / CC0 / CC BY / CC BY-SA)، والفريقان يقلّدونه بالتسجيل في «مين أقرب» (D-129) بنوع `sound-effect` و`maxRecordSeconds: 5`. المقاطع المختارة ومصادرها في `content-sources/animals/voice-mimic-clips.json`: صياح الديك، أذان الديك السريع، صرخة النسر، نعيب الغراب، بطبطة البطة، صيحة الطاووس، صياح النورس، نقر نقّار الخشب، نداء البجع، صيحة الببغاء، نعيق البومة.",
+      "description": "صياح الديك بس: هو المقطع الوحيد الواضح (مراجعة المالك 2026-12-26). مقطع حقيقي من ثانيتين إلى 4 ثواني من مصدر مفتوح الرخصة، والفريقان يقلّدونه بالتسجيل في «مين أقرب» (D-129) بنوع `sound-effect` و`maxRecordSeconds: 5`. باقي الطيور تنتظر مقاطع أوضح: مقاطعهم في `voice-mimic-clips.data.ts` عليها `awaitsClearerClip`.",
       "playerSolve": "اسمع النبرة والإيقاع، وقلّدها بأقرب إحساس.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1302,23 +1302,25 @@ The two picture families declare `subjectPresentation`.
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
+      "status": "active",
       "variants": [
         {
           "key": "classic-bird-call",
-          "name": "صياح ونداء مشهور",
-          "brief": "صياح الديك أو نعيب الغراب أو بطبطة البطة أو نعيق البومة أو صيحة الطاووس (2–4 ثوانٍ، sound-effect)",
-          "closestSliderMode": "voice-mimic"
+          "name": "صياح الديك",
+          "brief": "صياح الديك بس (2–4 ثوانٍ، sound-effect)",
+          "closestSliderMode": "voice-mimic",
+          "capacity": 2
         },
         {
           "key": "sharp-or-rhythmic",
           "name": "صرخة أو إيقاع طائر",
           "brief": "صرخة النسر أو صياح النورس أو صيحة الببغاء أو نداء البجع أو نقر نقّار الخشب (2–4 ثوانٍ، sound-effect)",
-          "closestSliderMode": "voice-mimic"
+          "closestSliderMode": "voice-mimic",
+          "status": "paused",
+          "pausedReason": "تنتظر مقاطع أوضح (مراجعة المالك 2026-12-26)"
         }
       ],
-      "capacity": 11,
-      "pausedReason": "موقوفة مؤقتًا بقرار المالك (2026-12-20) لحين اختيار لقطات صوتية بجودة أعلى"
+      "capacity": 2
     },
     {
       "familyKey": "qassa-athar-animals",
@@ -4831,6 +4833,125 @@ The two picture families declare `subjectPresentation`.
               "quote": "السُّنُونو، وهو ضرب من الطيور القواطع، عريض المنقار"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "young-animal",
+      "name": "صغير مين؟",
+      "description": "صورة حقيقية لصغير حيوان لحاله، وشكله غير عن شكله وهو كبير. الحيوانات المسموحة بس: البطريق، الفلامنجو، البطة، النعامة، البومة، النسر، الحمامة، الديك. الصورة فيها الصغير واضح وكامل، وما معه أمه ولا أي حيوان كبير، وما فيها كتابة. imageSubject هو اسم الصغير بالإنجليزي من search، وimageKind «other».",
+      "playerSolve": "دوّر في الصغير على شي من شكل الكبير.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "young",
+          "name": "الصغير",
+          "brief": "One young animal alone, whole and clear, with no grown one beside it.",
+          "capacity": 8,
+          "prompt": "صغير أي حيوان؟"
+        }
+      ],
+      "capacity": 8,
+      "answers": [
+        {
+          "answer": "البطريق",
+          "accepted": [
+            "بطريق",
+            "بطاريق",
+            "البطريق الإمبراطور",
+            "Penguin",
+            "Emperor penguin"
+          ],
+          "search": "Emperor penguin chick"
+        },
+        {
+          "answer": "الفلامنجو",
+          "accepted": [
+            "فلامنجو",
+            "فلامينجو",
+            "فلامنغو",
+            "فلامينغو",
+            "فلامنقو",
+            "فلامينقو",
+            "Flamingo"
+          ],
+          "search": "Flamingo chick"
+        },
+        {
+          "answer": "البطة",
+          "accepted": [
+            "بطة",
+            "بط",
+            "Duck"
+          ],
+          "search": "Mallard duckling"
+        },
+        {
+          "answer": "النعامة",
+          "accepted": [
+            "نعامة",
+            "نعام",
+            "Ostrich"
+          ],
+          "search": "Ostrich chick"
+        },
+        {
+          "answer": "البومة",
+          "accepted": [
+            "بومة",
+            "بوم",
+            "Owl",
+            "Barn owl"
+          ],
+          "search": "Barn owl chick"
+        },
+        {
+          "answer": "النسر",
+          "accepted": [
+            "نسر",
+            "Eagle",
+            "Bald eagle"
+          ],
+          "search": "Bald eagle chick in nest"
+        },
+        {
+          "answer": "الحمامة",
+          "accepted": [
+            "حمامة",
+            "حمام",
+            "Pigeon",
+            "Dove",
+            "زغلول"
+          ],
+          "search": "Pigeon squab"
+        },
+        {
+          "answer": "الديك",
+          "accepted": [
+            "ديك",
+            "دجاجة",
+            "Rooster",
+            "Chicken",
+            "Hen",
+            "كتكوت",
+            "صوص",
+            "الدجاجة"
+          ],
+          "search": "Yellow chicken chick"
         }
       ]
     }

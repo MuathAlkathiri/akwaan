@@ -82,7 +82,8 @@ describe('the pinned «تقليد الصوت» registry', () => {
       'movies-mix': 5,
       wild: 8,
       marine: 5,
-      birds: 11,
+      // The rooster alone; the others wait for clearer clips (2026-12-26).
+      birds: 2,
       desert: 4,
     });
     for (const entry of VOICE_MIMIC_CLIPS) {

@@ -107,6 +107,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -2191,6 +2192,104 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
               "quote": "Height 173 cm (5'8\") Weight 74"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "whose-eyes",
+      "name": "عيون مين؟",
+      "description": "لقطة أنمي أصلية مقصوصة على العيون بس، لشخصية تنعرف من عيونها. الشخصيات المسموحة بس اللي في answers. الوجه كامل ما يبين، وما فيها كتابة ولا ترجمة ولا كوزبلاي. imageSubject: اسم الشخصية بالإنجليزي ثم «eyes close-up».",
+      "playerSolve": "العيون لحالها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "eyes",
+          "name": "العيون",
+          "brief": "The eyes alone filling the frame, from the anime itself.",
+          "capacity": 8,
+          "prompt": "عيون مين؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 8,
+      "answers": [
+        {
+          "answer": "Tanjiro",
+          "accepted": [
+            "تانجيرو"
+          ],
+          "search": "Tanjiro",
+          "closeUpPart": "dark red eyes with a scar above"
+        },
+        {
+          "answer": "Nezuko",
+          "accepted": [
+            "نيزوكو"
+          ],
+          "search": "Nezuko",
+          "closeUpPart": "large pale pink eyes"
+        },
+        {
+          "answer": "Rengoku",
+          "accepted": [
+            "رينغوكو"
+          ],
+          "search": "Rengoku",
+          "closeUpPart": "wide gold and red eyes under forked eyebrows"
+        },
+        {
+          "answer": "Obanai",
+          "accepted": [
+            "أوباناي"
+          ],
+          "search": "Obanai",
+          "closeUpPart": "one yellow eye and one turquoise eye"
+        },
+        {
+          "answer": "Kokushibo",
+          "accepted": [
+            "كوكوشيبو"
+          ],
+          "search": "Kokushibo",
+          "closeUpPart": "six eyes in three rows"
+        },
+        {
+          "answer": "Muzan",
+          "accepted": [
+            "موزان"
+          ],
+          "search": "Muzan",
+          "closeUpPart": "red eyes with slit pupils"
+        },
+        {
+          "answer": "Shinobu",
+          "accepted": [
+            "شينوبو"
+          ],
+          "search": "Shinobu",
+          "closeUpPart": "large purple eyes with no pupils"
+        },
+        {
+          "answer": "Akaza",
+          "accepted": [
+            "أكازا"
+          ],
+          "search": "Akaza",
+          "closeUpPart": "yellow eyes with blue lines on the face"
         }
       ]
     }

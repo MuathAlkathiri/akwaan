@@ -216,6 +216,8 @@ describeIf('Animals World registration', () => {
       strongest: 'active',
       'not-one-of-them': 'active',
       'other-names': 'active',
+      'young-animal': 'active',
+      'animal-skin': 'active',
       'life-cycle-numbers': 'active',
       'body-counts-open': 'active',
       'animal-colour-recall': 'active',
@@ -310,13 +312,17 @@ describeIf('Animals World registration', () => {
       'التمساح',
     ];
 
-    it('declares two different presentations', () => {
+    it('declares its presentations', () => {
+      expect(family('animal-skin')?.subjectPresentation).toBe('close-up');
       expect(family('animal-close-up')?.subjectPresentation).toBe('close-up');
       expect(family('animal-full-photo')?.subjectPresentation).toBe(
         'full-photo',
       );
       for (const f of wild().families.filter(
-        (x) => !['animal-close-up', 'animal-full-photo'].includes(x.familyKey),
+        (x) =>
+          !['animal-close-up', 'animal-full-photo', 'animal-skin'].includes(
+            x.familyKey,
+          ),
       ))
         expect(f.subjectPresentation).toBeUndefined();
     });
@@ -867,10 +873,12 @@ describeIf('Animals World registration', () => {
           'animal-photo-open',
           'animal-clue-card',
           'animal-arabic-names',
+          'young-animal',
+          'animal-skin',
         ]).toContain(slot.familyKey);
         if (
-          ['animal-close-up', 'animal-full-photo', 'animal-photo-open'].includes(
-            slot.familyKey,
+          !['animal-clue-card', 'animal-arabic-names'].includes(
+            slot.familyKey ?? '',
           )
         ) {
           expect(slot.imageAcquisition).toBe('retrieve');

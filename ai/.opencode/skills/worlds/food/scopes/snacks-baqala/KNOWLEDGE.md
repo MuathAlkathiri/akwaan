@@ -201,6 +201,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `snack-pack-numbers-open` | أرقام البقالة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `character-colour-recall` | لون الغلاف / الكوب | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `how-many-in-it` | كم وحدة فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `cut-in-half` | مقصوصة من النص | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 
 ## Machine-Readable Family Catalog
 
@@ -1052,6 +1053,128 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
               "quote": "Reusable Egg Storage Tray - Holds 30 Eggs"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "cut-in-half",
+      "name": "مقصوصة من النص",
+      "description": "حبة حلا أو بسكويت من البقالة مقصوصة من النص، وداخلها باين. الغلاف مو في الصورة والاسم ما ينقرا على الحبة. المسموح بس القائمة في answers. imageSubject من search، وimageKind «object».",
+      "playerSolve": "تذكّر أول عضّة وش يبان منها.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "cross-section",
+          "name": "من جوّا",
+          "brief": "One bar or biscuit cut in half with its inside facing the camera, no wrapper.",
+          "capacity": 12,
+          "prompt": "وش هالحلا من جوّا؟"
+        }
+      ],
+      "capacity": 12,
+      "answers": [
+        {
+          "answer": "سنيكرز",
+          "accepted": [
+            "سنكرز",
+            "Snickers"
+          ],
+          "search": "Snickers bar cut in half cross section"
+        },
+        {
+          "answer": "تويكس",
+          "accepted": [
+            "Twix"
+          ],
+          "search": "Twix bar cut in half cross section"
+        },
+        {
+          "answer": "كيندر بوينو",
+          "accepted": [
+            "بوينو",
+            "Kinder Bueno"
+          ],
+          "search": "Kinder Bueno cut in half cross section"
+        },
+        {
+          "answer": "كيت كات",
+          "accepted": [
+            "كت كات",
+            "Kit Kat",
+            "KitKat"
+          ],
+          "search": "KitKat wafer cut in half cross section"
+        },
+        {
+          "answer": "باونتي",
+          "accepted": [
+            "Bounty"
+          ],
+          "search": "Bounty coconut bar cut in half cross section"
+        },
+        {
+          "answer": "مارس",
+          "accepted": [
+            "Mars"
+          ],
+          "search": "Mars bar cut in half cross section"
+        },
+        {
+          "answer": "أوريو",
+          "accepted": [
+            "Oreo"
+          ],
+          "search": "Oreo cookie split in half cream"
+        },
+        {
+          "answer": "مالتيزرز",
+          "accepted": [
+            "Maltesers"
+          ],
+          "search": "Maltesers cut in half honeycomb"
+        },
+        {
+          "answer": "فيريرو روشيه",
+          "accepted": [
+            "روشيه",
+            "Ferrero Rocher"
+          ],
+          "search": "Ferrero Rocher cut in half hazelnut"
+        },
+        {
+          "answer": "كيندر شوكولاتة",
+          "accepted": [
+            "كيندر",
+            "Kinder Chocolate"
+          ],
+          "search": "Kinder Chocolate bar cut in half milk filling"
+        },
+        {
+          "answer": "لواكر",
+          "accepted": [
+            "Loacker"
+          ],
+          "search": "Loacker wafer cut layers close up"
+        },
+        {
+          "answer": "كورنيتو",
+          "accepted": [
+            "Cornetto"
+          ],
+          "search": "Cornetto ice cream cone cut in half"
         }
       ]
     }

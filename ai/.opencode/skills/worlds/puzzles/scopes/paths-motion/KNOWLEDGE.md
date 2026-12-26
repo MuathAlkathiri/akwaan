@@ -384,6 +384,8 @@ All puzzles in this Scope must be self-contained in the visible diagram. The pla
 | 24 | `hidden-line-exit` | وين بيطلع الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 | 25 | `cup-game` | لعبة الكاسات (موقوفة) | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 | 26 | `odd-mover` | مين يتحرك غير؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 27 | `how-far-along` | وين واصل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Numeric Slider |
+| 28 | `metro-map` | خريطة المترو | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1483,6 +1485,75 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         }
       ],
       "capacity": 26
+    },
+    {
+      "familyKey": "how-far-along",
+      "name": "وين واصل؟",
+      "description": "سيارة على طريق أو واحد يتسلق نخلة، واللاعب يقدّر كم بالمية قطع.",
+      "playerSolve": "قارن اللي قطعه باللي باقي وحط رقمك.",
+      "modality": "composed-visual",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "road",
+          "name": "الطريق",
+          "brief": "A car part of the way along a winding road.",
+          "capacity": 30,
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "palm-climb",
+          "name": "النخلة",
+          "brief": "A climber part of the way up a palm.",
+          "capacity": 30,
+          "closestSliderMode": "numeric-range"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "metro-map",
+      "name": "خريطة المترو",
+      "description": "خريطة مترو مرسومة، واللاعب يعرف وين يبدّل الخط أو كم مرة.",
+      "playerSolve": "امشي على الخط بعينك لين يقطع الثاني.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "where-to-change",
+          "name": "وين نبدّل؟",
+          "brief": "The station where two lines meet.",
+          "capacity": 36
+        },
+        {
+          "key": "how-many-changes",
+          "name": "كم مرة نبدّل؟",
+          "brief": "The fewest changes between two stations.",
+          "capacity": 36
+        }
+      ],
+      "capacity": 72
     }
   ]
 }

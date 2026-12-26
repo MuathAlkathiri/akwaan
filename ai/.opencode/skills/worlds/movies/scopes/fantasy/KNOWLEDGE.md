@@ -250,6 +250,8 @@ unstable claim. Arabic fandom spellings must match established usage
 | 21 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 22 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 23 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 24 | `film-in-drawings` | الفيلم بالرسمات | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 25 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 
 ## Machine-Readable Family Catalog
 
@@ -5563,6 +5565,128 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "1 hr 44 min"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-in-drawings",
+      "name": "الفيلم بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 6,
+          "prompt": "وش الفيلم؟"
+        }
+      ],
+      "capacity": 6
+    },
+    {
+      "familyKey": "whose-shadow",
+      "name": "ظل مين؟",
+      "description": "ظل أسود كامل لشخصية فيلم مشهورة على خلفية سادة، بدون وجه وبدون كتابة. الشخصيات المسموحة بس اللي في answers، وأسماؤهم بالإنجليزي. imageSubject من search، وimageKind «work-or-scene».",
+      "playerSolve": "الشكل من برا يكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "shadow",
+          "name": "الظل",
+          "brief": "The whole character as one black silhouette on a plain background, no face and no writing.",
+          "capacity": 8,
+          "prompt": "ظل مين هذا؟"
+        }
+      ],
+      "capacity": 8,
+      "answers": [
+        {
+          "answer": "Gandalf",
+          "accepted": [
+            "غاندالف",
+            "قاندالف"
+          ],
+          "search": "Gandalf black silhouette"
+        },
+        {
+          "answer": "Harry Potter",
+          "accepted": [
+            "هاري بوتر",
+            "هاري"
+          ],
+          "search": "Harry Potter black silhouette"
+        },
+        {
+          "answer": "Jack Sparrow",
+          "accepted": [
+            "جاك سبارو",
+            "Captain Jack Sparrow"
+          ],
+          "search": "Jack Sparrow black silhouette"
+        },
+        {
+          "answer": "Gollum",
+          "accepted": [
+            "غولوم",
+            "قولم"
+          ],
+          "search": "Gollum black silhouette"
+        },
+        {
+          "answer": "Dobby",
+          "accepted": [
+            "دوبي"
+          ],
+          "search": "Dobby black silhouette"
+        },
+        {
+          "answer": "Hagrid",
+          "accepted": [
+            "هاغريد",
+            "هاقريد"
+          ],
+          "search": "Hagrid black silhouette"
+        },
+        {
+          "answer": "Legolas",
+          "accepted": [
+            "ليغولاس",
+            "ليقولاس"
+          ],
+          "search": "Legolas black silhouette"
+        },
+        {
+          "answer": "Davy Jones",
+          "accepted": [
+            "ديفي جونز"
+          ],
+          "search": "Davy Jones black silhouette"
         }
       ]
     }

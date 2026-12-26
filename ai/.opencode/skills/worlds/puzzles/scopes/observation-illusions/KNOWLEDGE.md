@@ -1936,6 +1936,35 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         }
       ],
       "capacity": 41
+    },
+    {
+      "familyKey": "colour-mix",
+      "name": "وش يطلع لو خلطناهم؟",
+      "description": "لونين قدامك، واللاعب يحط على دايرة الألوان اللون اللي يطلع لو انخلطوا.",
+      "playerSolve": "تخيّل الدهان يختلط وحط لونه.",
+      "modality": "composed-visual",
+      "closestSliderMode": "colour-hue",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "two-paints",
+          "name": "دهانين",
+          "brief": "Two pots of paint and the colour they make together.",
+          "capacity": 9,
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 9
     }
   ]
 }

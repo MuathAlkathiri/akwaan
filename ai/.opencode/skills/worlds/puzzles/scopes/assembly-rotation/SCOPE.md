@@ -54,6 +54,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 20 | `fold-line` | وين الطية؟ | Composed picture | `closest` |
 | 21 | `balance-point` | وين يتزن؟ | Composed picture | `closest` |
 | 22 | `whose-head` | راس مين؟ (موقوفة) | Composed picture | `match` |
+| 23 | `from-above` | وش هذا من فوق؟ | Composed picture | `multiple_choice` |
 
 ---
 

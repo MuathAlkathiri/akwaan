@@ -69,6 +69,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 35 | `how-many-fill` | كم واحد يعبّيه؟ (موقوفة) | Composed picture | `closest` |
 | 36 | `count-the-legs` | كم رجل عندهم؟ (موقوفة) | Composed picture | `multiple_choice` |
 | 37 | `longest-time` | أيهم أطول؟ | Composed picture | `multiple_choice` |
+| 38 | `how-far-along` | وين واصل؟ | Composed picture | `closest` |
 
 > Rows 13–23 were approved by the owner on 2026-11-24. Which families the engine generates today — and which are paused — is recorded in KNOWLEDGE.md §11–12. A row whose only answer mode is `closest` is answered on the مين أقرب slider and is not a Moving XO family.
 

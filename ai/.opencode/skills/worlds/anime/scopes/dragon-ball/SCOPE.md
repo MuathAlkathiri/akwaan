@@ -45,3 +45,4 @@
 | 30 | `iconic-item-or-place` | الأداة أو المكان | Image | `match` |
 | 31 | `episode-number` | في أي حلقة؟ | Text only | `closest` |
 | 32 | `character-height` | كم طوله؟ | Text only | `closest` |
+| 33 | `whose-eyes` | عيون مين؟ | Photo | `match` |

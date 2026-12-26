@@ -2156,6 +2156,34 @@ must match established usage.
         }
       ],
       "capacity": 5
+    },
+    {
+      "familyKey": "song-in-drawings",
+      "name": "الأغنية بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 5,
+          "prompt": "وش الأغنية؟"
+        }
+      ],
+      "capacity": 5
     }
   ]
 }

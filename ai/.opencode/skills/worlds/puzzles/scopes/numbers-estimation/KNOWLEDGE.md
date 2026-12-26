@@ -400,6 +400,7 @@
 | 35 | `how-many-fill` | كم واحد يعبّيه؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 | 36 | `count-the-legs` | كم رجل عندهم؟ (موقوفة) | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 | 37 | `longest-time` | أيهم أطول؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 38 | `how-far-along` | وين واصل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Numeric Slider |
 
 ---
 
@@ -2079,6 +2080,49 @@ out of generation; `pausedReason` says why.
         }
       ],
       "capacity": 80
+    },
+    {
+      "familyKey": "how-far-along",
+      "name": "وين واصل؟",
+      "description": "شريط فيلم أو تحميل أو رسالة صوتية وقف في مكان، واللاعب يقدّر كم بالمية راح منه.",
+      "playerSolve": "قارن اللي راح باللي باقي وحط رقمك.",
+      "modality": "composed-visual",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "film",
+          "name": "الفيلم",
+          "brief": "A film bar stopped part of the way.",
+          "capacity": 30,
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "download",
+          "name": "التحميل",
+          "brief": "A download bar stopped part of the way.",
+          "capacity": 30,
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "voice-note",
+          "name": "الرسالة الصوتية",
+          "brief": "A voice note stopped part of the way.",
+          "capacity": 30,
+          "closestSliderMode": "numeric-range"
+        }
+      ],
+      "capacity": 90
     }
   ]
 }

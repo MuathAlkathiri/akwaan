@@ -471,6 +471,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'battery-level',
           'colour-recall',
           'copy-the-mark',
+          'how-far-along',
           'how-much-left',
         ]);
       });
@@ -510,6 +511,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
 
       it('the three visual Scopes draw only what the composer can draw', () => {
         expect(drawable('assembly-rotation', 'moving-xo')).toEqual([
+          'from-above',
           'missing-puzzle-piece',
         ]);
         expect(drawable('paths-motion', 'moving-xo')).toEqual([
@@ -538,17 +540,16 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
             ],
           },
           'paths-motion': {
-            'read-your-opponent': ['odd-mover'],
+            'read-your-opponent': ['metro-map', 'odd-mover'],
             bomb: ['bomb-thread-end'],
-            closest: [
-              'thread-length',
-            ],
+            closest: ['how-far-along', 'thread-length'],
           },
           'observation-illusions': {
             'read-your-opponent': ['count-changes'],
             bomb: ['bomb-what-is-it', 'ink-colour'],
             closest: [
               'clutter-count',
+              'colour-mix',
               'dots-estimate',
               'length-illusion-ratio',
               'lines-meet',
@@ -556,7 +557,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           },
         };
         others['spot-the-error'] = {
-          'moving-xo': ['broken-grid-pattern'],
+          'moving-xo': ['broken-grid-pattern', 'which-is-right'],
           'read-your-opponent': ['odd-one-among', 'wrong-word-proverb'],
           bomb: ['bomb-odd-one-out', 'what-is-missing'],
           closest: [

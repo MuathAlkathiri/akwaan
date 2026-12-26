@@ -375,7 +375,9 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
           "name": "نقش الجلد",
           "brief": "النقش يملأ الإطار: خطوط الحمار الوحشي، نقش الزرافة، خطوط النمر البرتقالية على الجنب",
           "prompt": "وش هذا الحيوان؟",
-          "pictureFraming": "detail"
+          "pictureFraming": "detail",
+          "status": "paused",
+          "pausedReason": "صارت عائلة لحالها: «جلد مين؟» (animal-skin)، مراجعة المالك 2026-12-26"
         },
         {
           "key": "feature",
@@ -3249,6 +3251,218 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "الرَّشَأُ ): ولد الظّبي"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "young-animal",
+      "name": "صغير مين؟",
+      "description": "صورة حقيقية لصغير حيوان لحاله، وشكله غير عن شكله وهو كبير. الحيوانات المسموحة بس: الأسد، الدب، الذئب، الثعلب، الفيل، التمساح، الباندا، الغوريلا، وحيد القرن. الصورة فيها الصغير واضح وكامل، وما معه أمه ولا أي حيوان كبير، وما فيها كتابة. imageSubject هو اسم الصغير بالإنجليزي من search، وimageKind «other».",
+      "playerSolve": "دوّر في الصغير على شي من شكل الكبير.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "young",
+          "name": "الصغير",
+          "brief": "One young animal alone, whole and clear, with no grown one beside it.",
+          "capacity": 9,
+          "prompt": "صغير أي حيوان؟"
+        }
+      ],
+      "capacity": 9,
+      "answers": [
+        {
+          "answer": "الأسد",
+          "accepted": [
+            "أسد",
+            "Lion"
+          ],
+          "search": "Lion cub"
+        },
+        {
+          "answer": "الدب",
+          "accepted": [
+            "دب",
+            "الدب البني",
+            "Bear",
+            "Brown bear"
+          ],
+          "search": "Brown bear cub"
+        },
+        {
+          "answer": "الذئب",
+          "accepted": [
+            "ذئب",
+            "ذيب",
+            "الذيب",
+            "الذئب الرمادي",
+            "Wolf"
+          ],
+          "search": "Grey wolf pup"
+        },
+        {
+          "answer": "الثعلب",
+          "accepted": [
+            "ثعلب",
+            "الحصني",
+            "الثعلب الأحمر",
+            "Fox",
+            "Red fox"
+          ],
+          "search": "Red fox kit"
+        },
+        {
+          "answer": "الفيل",
+          "accepted": [
+            "فيل",
+            "الفيل الأفريقي",
+            "Elephant",
+            "African elephant"
+          ],
+          "search": "African elephant calf"
+        },
+        {
+          "answer": "التمساح",
+          "accepted": [
+            "تمساح",
+            "تمساح النيل",
+            "Crocodile"
+          ],
+          "search": "Crocodile hatchling"
+        },
+        {
+          "answer": "الباندا",
+          "accepted": [
+            "باندا",
+            "دب الباندا",
+            "الباندا العملاقة",
+            "Panda",
+            "Giant panda"
+          ],
+          "search": "Giant panda cub"
+        },
+        {
+          "answer": "الغوريلا",
+          "accepted": [
+            "غوريلا",
+            "قوريلا",
+            "الغوريلا الغربية",
+            "Gorilla"
+          ],
+          "search": "Baby gorilla"
+        },
+        {
+          "answer": "وحيد القرن",
+          "accepted": [
+            "وحيد القرن الأبيض",
+            "Rhino",
+            "Rhinoceros",
+            "White rhino"
+          ],
+          "search": "White rhinoceros calf"
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-skin",
+      "name": "جلد مين؟",
+      "description": "صورة حقيقية مقرّبة لنقشة جلد أو قشور أو صوف تملأ الإطار، وما يبين الراس. الحيوانات المسموحة بس: الحمار الوحشي، الزرافة، النمر، التمساح، الفيل. ممنوع النقشة اللي تصلح لأكثر من حيوان، مثل الفرو المنقّط. ما فيها كتابة. imageSubject: الاسم الإنجليزي من search ثم «skin close-up»، وimageKind «other».",
+      "playerSolve": "النقشة وحدها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "skin",
+          "name": "النقشة",
+          "brief": "The skin, scales or wool filling the frame, with no head in it.",
+          "capacity": 5,
+          "prompt": "جلد أي حيوان؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 5,
+      "answers": [
+        {
+          "answer": "الحمار الوحشي",
+          "accepted": [
+            "حمار وحشي",
+            "زيبرا",
+            "الزيبرا",
+            "Zebra"
+          ],
+          "search": "Plains zebra",
+          "closeUpPart": "black-and-white stripes filling the frame"
+        },
+        {
+          "answer": "الزرافة",
+          "accepted": [
+            "زرافة",
+            "Giraffe"
+          ],
+          "search": "Giraffe",
+          "closeUpPart": "the giraffe's net-like patchwork coat filling the frame"
+        },
+        {
+          "answer": "النمر",
+          "accepted": [
+            "نمر",
+            "التايغر",
+            "تايقر",
+            "ببر",
+            "النمر البنغالي",
+            "Tiger"
+          ],
+          "search": "Bengal tiger",
+          "closeUpPart": "orange fur with black stripes filling the frame"
+        },
+        {
+          "answer": "التمساح",
+          "accepted": [
+            "تمساح",
+            "تمساح النيل",
+            "Crocodile"
+          ],
+          "search": "Nile crocodile",
+          "closeUpPart": "rows of square armoured scales on the back filling the frame"
+        },
+        {
+          "answer": "الفيل",
+          "accepted": [
+            "فيل",
+            "الفيل الأفريقي",
+            "Elephant",
+            "African elephant"
+          ],
+          "search": "African bush elephant",
+          "closeUpPart": "deeply wrinkled grey skin filling the frame"
         }
       ]
     }

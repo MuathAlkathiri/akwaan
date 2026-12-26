@@ -48,3 +48,4 @@
 | 30 | `aot-visual-icon` | عمالقة ورموز القصة | Image | `match` |
 | 31 | `episode-number` | في أي حلقة؟ | Text only | `closest` |
 | 32 | `character-height` | كم طوله؟ | Text only | `closest` |
+| 33 | `whose-eyes` | عيون مين؟ | Photo | `match` |

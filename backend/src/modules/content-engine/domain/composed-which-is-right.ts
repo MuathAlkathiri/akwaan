@@ -103,8 +103,7 @@ const clock = (numbers: readonly number[]): string =>
   line('M0 0V-52M0 0L34 20', INK, 8);
 const HOURS = Array.from({ length: 12 }, (_, at) => at + 1);
 /** The numbers walked around the dial, `from` at the first place. */
-const turned = (by: number) =>
-  HOURS.map((_, at) => ((at + by + 12) % 12) + 1);
+const turned = (by: number) => HOURS.map((_, at) => ((at + by + 12) % 12) + 1);
 
 const sign = (points: number, turn: number): string => {
   const corners = Array.from({ length: points }, (_, at) => {
@@ -132,7 +131,11 @@ const wifi = (turn: number): string =>
   [38, 74, 110]
     .map((r) => {
       const at = round(r * Math.SQRT1_2);
-      return line(`M${-at} ${58 - at}A${r} ${r} 0 0 1 ${at} ${58 - at}`, INK, 17);
+      return line(
+        `M${-at} ${58 - at}A${r} ${r} 0 0 1 ${at} ${58 - at}`,
+        INK,
+        17,
+      );
     })
     .join('') +
   `<circle cy="58" r="15" fill="${INK}"/></g>`;

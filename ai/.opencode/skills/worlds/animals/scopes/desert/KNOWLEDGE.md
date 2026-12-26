@@ -4739,6 +4739,169 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
           ]
         }
       ]
+    },
+    {
+      "familyKey": "young-animal",
+      "name": "صغير مين؟",
+      "description": "صورة حقيقية لصغير حيوان لحاله، وشكله غير عن شكله وهو كبير. الحيوانات المسموحة بس: الجمل، الحصان، الماعز، الخروف، القنفذ، الأرنب، المها. الصورة فيها الصغير واضح وكامل، وما معه أمه ولا أي حيوان كبير، وما فيها كتابة. imageSubject هو اسم الصغير بالإنجليزي من search، وimageKind «other».",
+      "playerSolve": "دوّر في الصغير على شي من شكل الكبير.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "young",
+          "name": "الصغير",
+          "brief": "One young animal alone, whole and clear, with no grown one beside it.",
+          "capacity": 7,
+          "prompt": "صغير أي حيوان؟"
+        }
+      ],
+      "capacity": 7,
+      "answers": [
+        {
+          "answer": "الجمل",
+          "accepted": [
+            "جمل",
+            "بعير",
+            "ناقة",
+            "إبل",
+            "Camel",
+            "Dromedary",
+            "حوار"
+          ],
+          "search": "Dromedary camel calf"
+        },
+        {
+          "answer": "الحصان",
+          "accepted": [
+            "حصان",
+            "Horse"
+          ],
+          "search": "Horse foal"
+        },
+        {
+          "answer": "الماعز",
+          "accepted": [
+            "ماعز",
+            "Goat"
+          ],
+          "search": "Goat kid"
+        },
+        {
+          "answer": "الخروف",
+          "accepted": [
+            "خروف",
+            "غنم",
+            "Sheep"
+          ],
+          "search": "Lamb"
+        },
+        {
+          "answer": "القنفذ",
+          "accepted": [
+            "قنفذ",
+            "Hedgehog"
+          ],
+          "search": "Hedgehog hoglet"
+        },
+        {
+          "answer": "الأرنب",
+          "accepted": [
+            "أرنب",
+            "Hare",
+            "Rabbit"
+          ],
+          "search": "Baby rabbit"
+        },
+        {
+          "answer": "المها",
+          "accepted": [
+            "مها",
+            "Oryx",
+            "Arabian oryx"
+          ],
+          "search": "Arabian oryx calf"
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-skin",
+      "name": "جلد مين؟",
+      "description": "صورة حقيقية مقرّبة لنقشة جلد أو قشور أو صوف تملأ الإطار، وما يبين الراس. الحيوانات المسموحة بس: الأفعى، القنفذ، الخروف. ممنوع النقشة اللي تصلح لأكثر من حيوان، مثل الفرو المنقّط. ما فيها كتابة. imageSubject: الاسم الإنجليزي من search ثم «skin close-up»، وimageKind «other».",
+      "playerSolve": "النقشة وحدها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "skin",
+          "name": "النقشة",
+          "brief": "The skin, scales or wool filling the frame, with no head in it.",
+          "capacity": 3,
+          "prompt": "جلد أي حيوان؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 3,
+      "answers": [
+        {
+          "answer": "الأفعى",
+          "accepted": [
+            "أفعى",
+            "حية",
+            "ثعبان",
+            "Snake",
+            "Viper"
+          ],
+          "search": "Snake",
+          "closeUpPart": "overlapping scales of a snake filling the frame"
+        },
+        {
+          "answer": "القنفذ",
+          "accepted": [
+            "قنفذ",
+            "Hedgehog"
+          ],
+          "search": "Hedgehog",
+          "closeUpPart": "dense banded spines filling the frame"
+        },
+        {
+          "answer": "الخروف",
+          "accepted": [
+            "خروف",
+            "غنم",
+            "Sheep"
+          ],
+          "search": "Sheep",
+          "closeUpPart": "curly wool filling the frame"
+        }
+      ]
     }
   ]
 }

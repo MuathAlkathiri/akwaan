@@ -128,7 +128,10 @@ function composeWhereToChange(
           .map((stop, at) => station(x(at), 150) + label(stop, x(at), 80, 44))
           .join('') +
         goals
-          .map((one, at) => station(goalX(at), 552) + label(one, goalX(at), 622, 46))
+          .map(
+            (one, at) =>
+              station(goalX(at), 552) + label(one, goalX(at), 622, 46),
+          )
           .join(''),
     ),
   };
@@ -238,10 +241,7 @@ function composeHowManyChanges(
     factualClaim: `The fewest changes is ${trip.changes}.`,
     svg: frame(
       [0, 1, 2]
-        .map(
-          (at) =>
-            track(`M${column(at)} 105V612`, colours[3 + at]),
-        )
+        .map((at) => track(`M${column(at)} 105V612`, colours[3 + at]))
         .join('') +
         [0, 1, 2]
           .map((at) => track(`M1010 ${row(at)}H150`, colours[at]))

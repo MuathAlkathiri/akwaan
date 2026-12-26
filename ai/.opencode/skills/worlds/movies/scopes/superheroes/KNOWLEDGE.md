@@ -261,6 +261,8 @@ unstable claim. Arabic fandom spellings must match established usage.
 | 21 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 22 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 23 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 24 | `film-in-drawings` | الفيلم بالرسمات | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 25 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 
 ## Machine-Readable Family Catalog
 
@@ -5482,6 +5484,142 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "1 hr 37 min"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-in-drawings",
+      "name": "الفيلم بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 7,
+          "prompt": "وش الفيلم؟"
+        }
+      ],
+      "capacity": 7
+    },
+    {
+      "familyKey": "whose-shadow",
+      "name": "ظل مين؟",
+      "description": "ظل أسود كامل لشخصية فيلم مشهورة على خلفية سادة، بدون وجه وبدون كتابة. الشخصيات المسموحة بس اللي في answers، وأسماؤهم بالإنجليزي. imageSubject من search، وimageKind «work-or-scene».",
+      "playerSolve": "الشكل من برا يكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "shadow",
+          "name": "الظل",
+          "brief": "The whole character as one black silhouette on a plain background, no face and no writing.",
+          "capacity": 10,
+          "prompt": "ظل مين هذا؟"
+        }
+      ],
+      "capacity": 10,
+      "answers": [
+        {
+          "answer": "Batman",
+          "accepted": [
+            "باتمان",
+            "الرجل الوطواط"
+          ],
+          "search": "Batman black silhouette"
+        },
+        {
+          "answer": "Spider-Man",
+          "accepted": [
+            "سبايدرمان",
+            "الرجل العنكبوت"
+          ],
+          "search": "Spider-Man black silhouette"
+        },
+        {
+          "answer": "Wolverine",
+          "accepted": [
+            "وولفرين"
+          ],
+          "search": "Wolverine black silhouette"
+        },
+        {
+          "answer": "Captain America",
+          "accepted": [
+            "كابتن أمريكا"
+          ],
+          "search": "Captain America black silhouette"
+        },
+        {
+          "answer": "Hulk",
+          "accepted": [
+            "هالك",
+            "الهولك"
+          ],
+          "search": "Hulk black silhouette"
+        },
+        {
+          "answer": "Thor",
+          "accepted": [
+            "ثور"
+          ],
+          "search": "Thor black silhouette"
+        },
+        {
+          "answer": "Iron Man",
+          "accepted": [
+            "آيرون مان",
+            "الرجل الحديدي"
+          ],
+          "search": "Iron Man black silhouette"
+        },
+        {
+          "answer": "Wonder Woman",
+          "accepted": [
+            "ووندر وومان",
+            "المرأة الخارقة"
+          ],
+          "search": "Wonder Woman black silhouette"
+        },
+        {
+          "answer": "Superman",
+          "accepted": [
+            "سوبرمان"
+          ],
+          "search": "Superman black silhouette"
+        },
+        {
+          "answer": "Groot",
+          "accepted": [
+            "قروت",
+            "غروت"
+          ],
+          "search": "Groot black silhouette"
         }
       ]
     }

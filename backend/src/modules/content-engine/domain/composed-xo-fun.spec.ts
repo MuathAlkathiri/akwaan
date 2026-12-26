@@ -58,8 +58,8 @@ describe('the funny families of إكس أو', () => {
         item.options.filter(({ id }) => id === item.correctOptionId),
       ).toHaveLength(1);
       expect(item.distractorRationale).toHaveLength(3);
-      // The letters of the cups name them all, the right one among them.
-      if (family !== 'cup-game')
+      // Letters name every cup and every drawing, the right one among them.
+      if (family !== 'cup-game' && family !== 'which-is-right')
         expect(words(item.svg)).not.toContain(rightOf(item));
     }
   });
@@ -67,16 +67,18 @@ describe('the funny families of إكس أو', () => {
   it.each(CASES)(
     '%s/%s repeats nothing in a batch of 10',
     (family, variant) => {
+      // «أي وحدة الصح؟» has seven things a template.
+      const size = family === 'which-is-right' ? 7 : 10;
       for (const seed of ['one', 'two', 'three']) {
-        const batch = Array.from({ length: 10 }, (_, ordinal) =>
+        const batch = Array.from({ length: size }, (_, ordinal) =>
           composePuzzle(family, `${seed}:${ordinal}`, variant, {
             seed,
             ordinal,
           }),
         );
-        expect(new Set(batch.map(({ svg }) => svg)).size).toBe(10);
+        expect(new Set(batch.map(({ svg }) => svg)).size).toBe(size);
         if (batch[0].itemKey)
-          expect(new Set(batch.map(({ itemKey }) => itemKey)).size).toBe(10);
+          expect(new Set(batch.map(({ itemKey }) => itemKey)).size).toBe(size);
       }
     },
   );

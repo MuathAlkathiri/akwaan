@@ -389,6 +389,7 @@
 | 27 | `who-did-it` | مين الحرامي؟ (موقوفة) | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 | 28 | `odd-one-among` | مين الغريب؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 | 29 | `wrong-word-proverb` | الكلمة الغلط في المثل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 30 | `which-is-right` | أي وحدة الصح؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1404,6 +1405,39 @@ form: with four choices it is too easy.
         }
       ],
       "capacity": 58
+    },
+    {
+      "familyKey": "which-is-right",
+      "name": "أي وحدة الصح؟",
+      "description": "أربع رسمات لنفس الشي الشائع، ووحدة بس صحيحة.",
+      "playerSolve": "تذكّر شكلها الحقيقي في بالك.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "street-and-home",
+          "name": "الشارع والبيت",
+          "brief": "Four drawings of a thing seen every day, one of them right.",
+          "capacity": 7
+        },
+        {
+          "key": "screens",
+          "name": "الجوال والشاشة",
+          "brief": "Four drawings of a sign seen on a screen, one of them right.",
+          "capacity": 7
+        }
+      ],
+      "capacity": 14
     }
   ]
 }
