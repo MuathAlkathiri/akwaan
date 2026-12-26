@@ -134,6 +134,7 @@ import {
   remapDistractorRationale,
 } from '../domain/family-bank';
 import { slotTemplateFields } from '../domain/creative-slot-allocator';
+import { isVariantPausedFor } from '../domain/canonical-family.types';
 import {
   pinnedVoiceMimicClipsForScope,
   pinnedVoiceMimicEntityId,
@@ -3447,6 +3448,15 @@ export class CandidateGeneratorService {
           {
             mechanicKey: input.context.mechanicKey,
             scopeKey: input.context.scopeKey,
+            pausedVariantKeys: (
+              input.context.canonicalFamilies?.families?.find(
+                (family) => family.familyKey === assignedSlot.familyKey,
+              )?.variants ?? []
+            )
+              .filter((variant) =>
+                isVariantPausedFor(variant, input.context.mechanicKey),
+              )
+              .map((variant) => variant.key),
           },
           assignedSlot.variantKey,
           // The pool is walked from one place per job, so fourteen slots

@@ -1,9 +1,12 @@
 import type { ConfigService } from '@nestjs/config';
+import { readFileSync } from 'fs';
+import { resolve } from 'path';
 import { BOMB_SLUG } from '../../world-content/domain/world-content.constants';
 import {
   isEngineComposed,
   verifyComposedVisualCandidate,
 } from '../domain/composed-visual-verification';
+import { parseFamilyBlock } from '../domain/canonical-families';
 import { CandidateGeneratorService } from './candidate-generator.service';
 import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import { ComposedVisualService } from './composed-visual.service';
@@ -53,6 +56,8 @@ function engine(options: {
   drop?: number[];
   /** Entity ids of the Bomb questions the Scope already has. */
   library?: string[];
+  /** The Scope's catalogue, when the test needs its real angles. */
+  catalog?: object[];
 }) {
   const mechanicKey = options.mechanicKey ?? BOMB_SLUG;
   const worldKey = 'puzzles';
@@ -261,7 +266,7 @@ function engine(options: {
         historicalExemplars: '',
         exemplarDiagnostics: [],
         sources: {},
-        canonicalFamilies: {},
+        canonicalFamilies: options.catalog ? { families: options.catalog } : {},
         contextHash: 'c'.repeat(64),
         effectiveRules: {
           version: 1,
@@ -380,6 +385,45 @@ describe('a question the engine composes whole makes no paid call', () => {
         claims: [{ reason: 'VERIFIED_BY_COMPOSED_VISUAL' }],
       });
     }
+  });
+
+  it('never draws the ranked table of an angle the catalogue paused', async () => {
+    const file = resolve(
+      __dirname,
+      '../../../../../ai/.opencode/skills/worlds/football/scopes/premier-league/KNOWLEDGE.md',
+    );
+    const catalog = parseFamilyBlock(readFileSync(file, 'utf8'), file, {
+      worldKey: 'football',
+      scopeKey: 'premier-league',
+    });
+    const titles = async (families: typeof catalog) => {
+      const job = engine({
+        families: Array.from({ length: 30 }, () => ({
+          familyKey: 'top5-scorers',
+          variantKey: 'season',
+        })),
+        mechanicKey: 'top-5',
+        scopeKey: 'premier-league',
+        catalog: families,
+      });
+      await job.run();
+      return job.rows.map((row) => String(row.draft.mechanicPayload.title));
+    };
+    const drawn = await titles(catalog);
+    expect(drawn).toHaveLength(30);
+    expect(new Set(drawn).size).toBeGreaterThan(3);
+    expect(drawn.filter((title) => title.includes('تاريخ'))).toEqual([]);
+    // With the angle open the same batch does draw it, so the pause decides.
+    const open = await titles(
+      catalog.map((family) => ({
+        ...family,
+        variants: family.variants?.map(({ status, ...rest }) => {
+          void status;
+          return rest;
+        }),
+      })),
+    );
+    expect(open.some((title) => title.includes('تاريخ'))).toBe(true);
   });
 
   it('still pays nothing when dropped questions are written again', async () => {

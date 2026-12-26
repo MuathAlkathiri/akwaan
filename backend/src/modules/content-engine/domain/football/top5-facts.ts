@@ -76,13 +76,34 @@ export interface ComposedTop5Item {
 const rankOf = (seed: string, value: string): string =>
   createHash('sha256').update(`${seed}:${value}`).digest('hex');
 
-/** Every table that answers for this family in this Scope, in a fixed order. */
+/**
+ * The catalogue angle a table answers. A hand-written table names its own; the
+ * season pack is generated without one, and a season's angle follows from its
+ * family: the scorers of one season (one edition, in the Champions League), or
+ * the only angle a club-season family has.
+ */
+export const top5AngleOf = (table: RankedTable): string | undefined => {
+  if (table.variantKey || !SEASON_TABLES.includes(table)) {
+    return table.variantKey;
+  }
+  if (table.familyKey !== 'top5-scorers') return 'one-season';
+  return table.scopeKey === 'champions-league' ? 'one-edition' : 'season';
+};
+
+/**
+ * Every table that answers for this family in this Scope, in a fixed order,
+ * without those of the angles the catalogue has paused.
+ */
 export const top5TablesFor = (
   familyKey: string,
   scopeKey: string | undefined,
+  pausedVariantKeys: readonly string[] = [],
 ): readonly RankedTable[] =>
   ALL_TABLES.filter(
-    (table) => table.familyKey === familyKey && table.scopeKey === scopeKey,
+    (table) =>
+      table.familyKey === familyKey &&
+      table.scopeKey === scopeKey &&
+      !pausedVariantKeys.includes(top5AngleOf(table) ?? ''),
   );
 
 /**
@@ -96,8 +117,9 @@ export const top5TableFor = (
   familyKey: string,
   scopeKey: string | undefined,
   seed = '',
+  pausedVariantKeys: readonly string[] = [],
 ): RankedTable | null => {
-  const tables = top5TablesFor(familyKey, scopeKey);
+  const tables = top5TablesFor(familyKey, scopeKey, pausedVariantKeys);
   if (!tables.length) return null;
   const digest = createHash('sha256').update(`${familyKey}:${seed}`).digest();
   return tables[digest.readUInt32BE(0) % tables.length];
@@ -115,9 +137,10 @@ export function composeTop5Fact(
   familyKey: string,
   seed: string,
   scopeKey?: string,
+  pausedVariantKeys: readonly string[] = [],
 ): ComposedTop5Item | null {
   if (!isTop5FactFamily(familyKey)) return null;
-  const table = top5TableFor(familyKey, scopeKey, seed);
+  const table = top5TableFor(familyKey, scopeKey, seed, pausedVariantKeys);
   if (!table) return null;
   if (rankedTableProblems(table).length) return null;
 
