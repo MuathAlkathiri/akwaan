@@ -164,8 +164,8 @@ export class StartFirstNoteGameplay {
         ...(input.pickingTeamId && teams.includes(input.pickingTeamId)
           ? { pickingTeamId: input.pickingTeamId }
           : {}),
-        // No answer window: the answer and the steal are open-ended (owner
-        // decision 2026-12-15), so the runtime carries no clock at all.
+        // No instant here: the answer clock starts when a team's own clip
+        // ends, so nothing is running until somebody plays one.
         // One phone per team moment, from the opening bid onward. Without this
         // the auction accepts a bid from any of the team's phones and the room
         // argues about which one counted.

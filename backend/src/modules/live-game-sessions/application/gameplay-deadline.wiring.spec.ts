@@ -525,6 +525,14 @@ describe('a mechanic may own more than one deadline window', () => {
         });
         continue;
       }
+      if (plugin.key === 'first-note') {
+        // A minute after each team's own clip; `resolved` is the reveal hold.
+        expect(declaration.commandTypeByPhase).toEqual({
+          answering: 'expire-first-note-answer',
+          steal: 'expire-first-note-answer',
+        });
+        continue;
+      }
       if (plugin.key === 'closest') {
         // The held reveal moves on by itself when its hold ends.
         expect(declaration.commandTypeByPhase).toEqual({

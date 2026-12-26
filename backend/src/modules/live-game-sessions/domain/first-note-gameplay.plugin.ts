@@ -1,6 +1,7 @@
 import { idsFrom } from './gameplay-content-ids';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
+  FIRST_NOTE_ANSWER_SECONDS,
   FIRST_NOTE_ITEM_COUNT,
   FIRST_NOTE_MAX_BID_SECONDS,
   FIRST_NOTE_MIN_BID_SECONDS,
@@ -44,15 +45,22 @@ import {
 } from './team-navigator';
 
 export const FIRST_NOTE_MODE_KEY = FIRST_NOTE_SLUG;
-export { FIRST_NOTE_ITEM_COUNT, FIRST_NOTE_REVEAL_HOLD_SECONDS };
+export {
+  FIRST_NOTE_ANSWER_SECONDS,
+  FIRST_NOTE_ITEM_COUNT,
+  FIRST_NOTE_REVEAL_HOLD_SECONDS,
+};
 /** Moves the room past a song's held reveal: the navigator, the host, or the hold ending. */
 export const FIRST_NOTE_ADVANCE_COMMAND = 'advance-first-note';
 /**
  * «شغّلوا المقطع»: the team that is answering plays its clip on the shared
- * screen. As many times as it likes (owner, 2026-12-18). Presentation only — it
- * moves no phase, no score and no clock.
+ * screen. As many times as it likes (owner, 2026-12-18). It moves no phase and
+ * no score; the first press starts the answer clock, which runs from the end of
+ * the clip, and a replay never restarts it.
  */
 export const FIRST_NOTE_PLAY_CLIP_COMMAND = 'play-first-note-clip';
+/** The answering or stealing team's minute ran out. The scheduler's alone. */
+export const FIRST_NOTE_EXPIRE_ANSWER_COMMAND = 'expire-first-note-answer';
 /** The runtime phase that holds a resolved song's reveal on screen. */
 export const FIRST_NOTE_REVEAL_PHASE = 'resolved';
 export type FirstNotePhase =
@@ -201,15 +209,27 @@ function validate(state: GameplayModeState): GameplayModeState {
 }
 
 /*
- * The answer and the steal have no clock (owner decision 2026-12-15). The
- * owner answers when ready; a wrong answer opens the steal, and a wrong steal
- * ends the song with no point. This mechanic keeps no deadline instant at all.
+ * The answer and the steal each run a one-minute clock (owner decision
+ * 2026-12-26). It starts when the clip the answering team played ends, so a
+ * team that has not pressed play yet has no clock at all, and a replay does not
+ * give it more. A minute that runs out is a wrong answer: the owner's opens the
+ * steal, the stealer's ends the song with no point.
  *
- * A runtime started before this change still carries `answerWindowSeconds`,
- * and may carry an answer instant from its last auction. Both are ignored:
- * validation no longer reads the window, the projection never sends the
- * instant to a screen, and the plugin declares no deadline to arm.
+ * `deadlineAt` is the one instant. Entering `answering` or `steal` clears it,
+ * the first clip press sets it, and `resolved` reuses it for the reveal hold. A
+ * runtime started before the clock existed simply holds none until its next
+ * press.
  */
+
+/** How long the clip runs for the team that holds the answer. */
+const clipSecondsOf = (state: GameplayModeState): number =>
+  state.phase === 'steal'
+    ? firstNoteStealSeconds(state, String(state.answerOwnerTeamId))
+    : Number(state.finalBidSeconds);
+
+const answerDeadlineElapsed = (state: GameplayModeState, now: Date) =>
+  typeof state.deadlineAt === 'string' &&
+  Date.parse(state.deadlineAt) <= now.getTime();
 
 const actorTeam = (context: GameplayPluginContext, teams: string[]) => {
   const participant = context.eligibleParticipants?.find(
@@ -410,13 +430,30 @@ function resolve(
       ...state,
       phase: 'resolved',
       resultsJson: JSON.stringify([...resultsOf(state), result]),
-      // The reveal holds, then the scheduler moves the room on by itself. A
-      // reveal hold, not an answer clock: nothing before this was timed.
+      // The reveal holds, then the scheduler moves the room on by itself. This
+      // replaces whatever was left of the answer clock.
       deadlineAt: new Date(
         now.getTime() + FIRST_NOTE_REVEAL_HOLD_SECONDS * 1000,
       ).toISOString(),
     },
     'first-note-song-resolved',
+  );
+}
+
+/** What a wrong answer and a minute that ran out both lead to. */
+function missed(state: GameplayModeState, now: Date): GameplayCommandResult {
+  if (state.phase === 'steal') return resolve(state, now, null, true, 0);
+  return commandResult(
+    {
+      ...state,
+      phase: 'steal',
+      answerOwnerTeamId: teamsOf(state).find(
+        (team) => team !== state.answerOwnerTeamId,
+      )!,
+      // The steal's minute starts after its own clip.
+      deadlineAt: null,
+    },
+    'first-note-steal-opened',
   );
 }
 
@@ -492,6 +529,15 @@ function publicState(
     // Every «شغّلوا المقطع» press: the shared screen plays the clip once per
     // new number. Cumulative across the challenge, so a number never repeats.
     clipPlaySequence: Number(valid.clipPlaySequence ?? 0),
+    // The answer clock: when the minute after the clip ends, once somebody has
+    // played it. `answerSeconds` is the whole of it, for the ring.
+    answerSeconds: FIRST_NOTE_ANSWER_SECONDS,
+    answerDeadlineAt:
+      (phase === 'answering' || phase === 'steal') &&
+      Number(valid.clipPlaySequence ?? 0) > 0 &&
+      typeof valid.deadlineAt === 'string'
+        ? valid.deadlineAt
+        : null,
     // When the first song's auction opens, behind the 3-2-1 count.
     visibleFrom:
       typeof valid.visibleFrom === 'string' ? valid.visibleFrom : null,
@@ -499,7 +545,8 @@ function publicState(
       ? { audioJson: JSON.stringify(safeAudio(song.audio)) }
       : {}),
     // The steal opens because the owner's answer was wrong; that answer is
-    // already judged, so the room is told what it was.
+    // already judged, so the room is told what it was. Null when the owner's
+    // minute ran out with no answer.
     ...(phase === 'steal' && valid.answerOwnerTeamId
       ? {
           wrongAnswerJson: JSON.stringify(
@@ -651,6 +698,8 @@ function reduceFirstNote(
         phase: 'answering',
         answerOwnerTeamId: state.currentBidTeamId,
         finalBidSeconds: state.currentBidSeconds,
+        // No clock until this team plays its clip.
+        deadlineAt: null,
       },
       'first-note-auction-resolved',
     );
@@ -695,18 +744,18 @@ function reduceFirstNote(
         },
       );
     }
-    if (phase === 'answering') {
-      const opponent = teams.find((t) => t !== team)!;
-      return commandResult(
-        {
-          ...state,
-          phase: 'steal',
-          answerOwnerTeamId: opponent,
-        },
-        'first-note-steal-opened',
+    return missed(state, now);
+  }
+  if (command.type === FIRST_NOTE_EXPIRE_ANSWER_COMMAND) {
+    if (
+      (phase !== 'answering' && phase !== 'steal') ||
+      !answerDeadlineElapsed(state, now)
+    )
+      return fail(
+        'FIRST_NOTE_ANSWER_NOT_EXPIRED',
+        'The answer clock has not run out',
       );
-    }
-    return resolve(state, now, null, true, 0);
+    return missed(state, now);
   }
   if (command.type === FIRST_NOTE_PLAY_CLIP_COMMAND) {
     const team = actorTeam(context, teams);
@@ -727,6 +776,16 @@ function reduceFirstNote(
         ...state,
         clipPlaySequence: sequence,
         clipPlayAt: now.toISOString(),
+        // The first press starts the minute, counted from the end of the clip.
+        // A replay leaves it where it is.
+        ...(typeof state.deadlineAt === 'string'
+          ? {}
+          : {
+              deadlineAt: new Date(
+                now.getTime() +
+                  (clipSecondsOf(state) + FIRST_NOTE_ANSWER_SECONDS) * 1000,
+              ).toISOString(),
+            }),
       }),
       roundState: command.roundState,
       eventType: 'first-note-clip-played',
@@ -805,15 +864,18 @@ export const FIRST_NOTE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       return undefined;
     }
   },
-  // The only clock is the reveal hold between songs. The answer and the steal
-  // stay open-ended: a legacy runtime that still holds an answer instant is in
-  // `answering` or `steal`, neither of which is armed. Fair-start comes from
-  // `requiredPresentationSurfaces`, the same multi-surface barrier اقرأ خصمك
-  // uses.
+  // Three clocks on one instant: the minute after the owner's clip, the minute
+  // after the stealer's, and the reveal hold between songs. Fair-start comes
+  // from `requiredPresentationSurfaces`, the same multi-surface barrier اقرأ
+  // خصمك uses.
   deadline: {
     source: 'runtime-state',
     commandType: FIRST_NOTE_ADVANCE_COMMAND,
     activePhases: [FIRST_NOTE_REVEAL_PHASE],
+    commandTypeByPhase: {
+      answering: FIRST_NOTE_EXPIRE_ANSWER_COMMAND,
+      steal: FIRST_NOTE_EXPIRE_ANSWER_COMMAND,
+    },
   },
   requiredPresentationSurfaces: () => [{ capability: 'shared' }],
   createInitialRuntimeState: (c) => validate(c.initialState ?? {}),
@@ -854,6 +916,14 @@ export const FIRST_NOTE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         allowedRoundStatuses: ['active'],
         validatePayload: noPayload,
       };
+    if (type === FIRST_NOTE_EXPIRE_ANSWER_COMMAND)
+      return {
+        type,
+        // The scheduler sends it as the host; the reducer checks the instant.
+        authorization: 'controller',
+        allowedRoundStatuses: ['active'],
+        validatePayload: noPayload,
+      };
     if (type === FIRST_NOTE_PLAY_CLIP_COMMAND)
       return {
         type,
@@ -865,8 +935,8 @@ export const FIRST_NOTE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     return undefined;
   },
   // The first song opens behind the shared one-time count: its auction is
-  // live at once, but no bid lands before `visibleFrom`. A gate, not a timer —
-  // the answer and the steal stay open-ended (owner decision 2026-12-15).
+  // live at once, but no bid lands before `visibleFrom`. A gate, not a timer:
+  // the auction itself is untimed.
   activatePresentation: (state, now, context) => {
     if (String(state.phase) !== 'preparing') return state;
     const counted =
