@@ -23,6 +23,8 @@ const voiceMock = vi.hoisted(() => ({
   onSkip: undefined as ((heard: string) => void) | undefined,
   onReading: undefined as ((reading: string) => void) | undefined,
   state: "idle" as string,
+  listening: false,
+  stalled: false,
 }));
 
 vi.mock("@/features/live-game-session/hooks/use-bomb-voice-input", () => ({
@@ -45,6 +47,8 @@ vi.mock("@/features/live-game-session/hooks/use-bomb-voice-input", () => ({
     voiceMock.onReading = input.onReading;
     return {
       state: voiceMock.state as "idle",
+      listening: voiceMock.listening,
+      stalled: voiceMock.stalled,
       transcript: "",
       muted: false,
       start: vi.fn(),
@@ -773,6 +777,50 @@ describe("the answer lock opens on this command's own outcome", () => {
 describe("voice says what it knows, and no more", () => {
   afterEach(() => {
     voiceMock.state = "idle";
+    voiceMock.listening = false;
+    voiceMock.stalled = false;
+  });
+
+  it.each(["idle", "listening", "no-speech", "error"])(
+    "shows the same calm mic while an engine is «%s»",
+    (state) => {
+      voiceMock.state = state;
+      voiceMock.listening = true;
+      renderPhone();
+      expect(screen.getByTestId("answer-listening")).toBeInTheDocument();
+      expect(screen.queryByTestId("bomb-phone-voice-state")).toBeNull();
+      expect(screen.getByTestId("bomb-phone-voice")).toHaveAttribute(
+        "data-mic",
+        "listening",
+      );
+    },
+  );
+
+  it.each(["idle", "listening", "error"])(
+    "asks for a tap once the mic gave up, whatever its engine is («%s»)",
+    (state) => {
+      voiceMock.state = state;
+      voiceMock.stalled = true;
+      renderPhone();
+      expect(screen.queryByTestId("answer-listening")).toBeNull();
+      expect(screen.getByTestId("bomb-phone-voice-state")).toHaveTextContent(
+        "المايك وقف — اضغط عشان يرجع",
+      );
+      expect(screen.getByTestId("bomb-phone-voice")).toBeEnabled();
+      expect(screen.getByTestId("bomb-phone-answer")).toBeEnabled();
+    },
+  );
+
+  it("says how the mic was when the holder only taps «تخطي»", () => {
+    const { cmd } = renderPhone();
+    fireEvent.click(screen.getByTestId("bomb-phone-skip"));
+    expect(JSON.parse(cmd.mock.calls[0]![1].payload.clientJson)).toEqual({
+      src: "button",
+      state: "error",
+      eng: "ios",
+      engines: 3,
+      errors: ["audio-capture"],
+    });
   });
 
   it("never says an answer was sent before the server has answered", () => {

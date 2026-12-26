@@ -66,8 +66,8 @@ class FakeRecognition {
     });
     this.onresult?.({ resultIndex, results });
   }
-  fail(error: string) {
-    this.onerror?.({ error });
+  fail(error: string, message?: string) {
+    this.onerror?.({ error, message });
   }
   static latest() {
     return FakeRecognition.instances[FakeRecognition.instances.length - 1];
@@ -427,14 +427,14 @@ describe("an engine error mid-turn", () => {
     expect(FakeRecognition.instances).toHaveLength(5);
   });
 
-  it("starts counting again once it hears the player", () => {
+  it("starts counting again once an answer gets through", () => {
     const { result } = setup();
     for (let round = 0; round < 4; round += 1) {
       failOnce("network");
       act(() => void vi.advanceTimersByTime(2_000));
     }
     act(() =>
-      FakeRecognition.latest().results([{ transcript: "ميسي", isFinal: false }]),
+      FakeRecognition.latest().results([{ transcript: "ميسي", isFinal: true }]),
     );
     for (let round = 0; round < 4; round += 1) {
       failOnce("network");
@@ -474,6 +474,187 @@ describe("an engine error mid-turn", () => {
     act(() => void vi.advanceTimersByTime(10_000));
     expect(result.current.state).toBe("permission-denied");
     expect(FakeRecognition.instances).toHaveLength(1);
+  });
+});
+
+/**
+ * The 2026-12-25 playtest: on some iPhones the mic went on and off without end.
+ * Safari reports every failure of Apple's speech service as «aborted», and one
+ * sound from a loud room was enough to start the count of failures again.
+ */
+describe("an iPhone whose speech service keeps failing", () => {
+  const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+  const engines = () => FakeRecognition.instances.length;
+  const failOnce = (message?: string) => {
+    act(() => FakeRecognition.latest().fail("aborted", message));
+    act(() => FakeRecognition.latest().onend?.());
+  };
+  const audioOpens = () =>
+    act(() => FakeRecognition.latest().onaudiostart?.());
+  const hearThenFail = () => {
+    audioOpens();
+    act(() => FakeRecognition.latest().results([{ transcript: "يا" }]));
+    failOnce();
+  };
+  const giveUp = () => {
+    for (let round = 0; round < 5; round += 1) {
+      failOnce();
+      wait(2_000);
+    }
+  };
+
+  beforeEach(() => void useAgent(IPHONE));
+
+  it("gives up although every engine hears a bit of the room first", () => {
+    const { result } = setup();
+    for (let round = 0; round < 20; round += 1) {
+      hearThenFail();
+      wait(2_000);
+    }
+    expect(engines()).toBe(5);
+    expect(result.current.stalled).toBe(true);
+    expect(result.current.listening).toBe(false);
+  });
+
+  it("believes a service that keeps refusing after the mic has opened", () => {
+    const { result } = setup();
+    act(() =>
+      FakeRecognition.latest().results([{ transcript: "ميسي", isFinal: true }]),
+    );
+    act(() => FakeRecognition.latest().onend?.());
+    wait(50);
+    for (let round = 0; round < 10; round += 1) {
+      audioOpens();
+      act(() => FakeRecognition.latest().fail("service-not-allowed"));
+      act(() => FakeRecognition.latest().onend?.());
+      wait(2_000);
+    }
+    expect(result.current.state).toBe("permission-denied");
+    expect(result.current.listening).toBe(false);
+    expect(engines()).toBe(5);
+  });
+
+  it("shows one calm listening state until it gives up, then never claims it", () => {
+    const { result } = setup();
+    for (let round = 0; round < 4; round += 1) {
+      failOnce();
+      expect(result.current.listening).toBe(true);
+      wait(2_000);
+      expect(result.current.listening).toBe(true);
+    }
+    failOnce();
+    expect(result.current.listening).toBe(false);
+    wait(30_000);
+    expect(result.current.listening).toBe(false);
+    expect(engines()).toBe(5);
+  });
+
+  it("tries a new picture once, still saying the mic is off", () => {
+    const { result, rerender } = setup();
+    giveUp();
+    rerender({ lifecycleKey: "item-2" });
+    wait(RESTART);
+    expect(engines()).toBe(6);
+    expect(result.current.stalled).toBe(true);
+    failOnce();
+    wait(30_000);
+    expect(engines()).toBe(6);
+  });
+
+  it("says it listens again once an engine stays open", () => {
+    const { result, rerender } = setup();
+    giveUp();
+    rerender({ lifecycleKey: "item-2" });
+    wait(RESTART);
+    audioOpens();
+    wait(2_000);
+    expect(result.current.stalled).toBe(false);
+    expect(result.current.listening).toBe(true);
+  });
+
+  it("opens again from the tap, and does not mute, during that one try", () => {
+    const { result, rerender } = setup();
+    giveUp();
+    rerender({ lifecycleKey: "item-2" });
+    wait(RESTART);
+    act(() => result.current.toggleMute());
+    act(() => FakeRecognition.latest().onend?.());
+    expect(engines()).toBe(7);
+    expect(result.current.muted).toBe(false);
+    expect(result.current.listening).toBe(true);
+  });
+
+  it("never gives up on engines that stay open a while and then end", () => {
+    const { result } = setup();
+    for (let round = 0; round < 12; round += 1) {
+      audioOpens();
+      wait(2_000);
+      failOnce();
+      wait(RESTART);
+    }
+    expect(engines()).toBe(13);
+    expect(result.current.listening).toBe(true);
+  });
+
+  it("does not count Apple's «No speech detected» as a failure", () => {
+    const { result } = setup();
+    for (let round = 0; round < 12; round += 1) {
+      wait(1_500);
+      failOnce("No speech detected");
+      wait(RESTART);
+    }
+    expect(result.current.listening).toBe(true);
+  });
+
+  it("gives up on engines that end at once without an error", () => {
+    const { result } = setup();
+    for (let round = 0; round < 40; round += 1) {
+      act(() => FakeRecognition.latest().onend?.());
+      wait(500);
+    }
+    expect(engines()).toBe(5);
+    expect(result.current.stalled).toBe(true);
+  });
+
+  it("stays calm across ordinary sentences, one engine each", () => {
+    const { result } = setup();
+    for (let round = 0; round < 4; round += 1) {
+      act(() =>
+        FakeRecognition.latest().results([{ transcript: "ميسي", isFinal: true }]),
+      );
+      act(() => FakeRecognition.latest().onend?.());
+      expect(result.current.listening).toBe(true);
+      wait(50);
+      expect(result.current.listening).toBe(true);
+    }
+    expect(engines()).toBe(5);
+  });
+
+  it("claims nothing while muted, off, offline or refused", () => {
+    const { result, rerender } = setup();
+    act(() => result.current.toggleMute());
+    expect(result.current.listening).toBe(false);
+    act(() => result.current.toggleMute());
+    expect(result.current.listening).toBe(true);
+    rerender({ connection: "reconnecting" });
+    expect(result.current.listening).toBe(false);
+    rerender({ enabled: false });
+    expect(result.current.listening).toBe(false);
+  });
+
+  it("records why an engine failed, how long it lived, and that it gave up", () => {
+    const { result } = setup();
+    wait(300);
+    failOnce("Siri and Dictation are disabled");
+    expect(result.current.micStatus().errors).toEqual([
+      "aborted 300ms Siri and Dictation are disabled",
+    ]);
+    wait(RESTART);
+    giveUp();
+    expect(result.current.micStatus().state).toBe("gave-up");
+    expect(
+      result.current.micStatus().errors.every((entry) => entry.length <= 48),
+    ).toBe(true);
   });
 });
 

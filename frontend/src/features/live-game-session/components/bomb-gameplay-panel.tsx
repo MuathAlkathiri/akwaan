@@ -726,7 +726,8 @@ export function BombGameplayPanel({
       const clientJson = JSON.stringify(
         via === "voice"
           ? (voiceMetaRef.current() ?? { src: "final" })
-          : { src: "button" },
+          : // A holder who never answers still says how the mic was.
+            { src: "button", ...micStatusRef.current() },
       );
       try {
         gameplayCommand(
@@ -953,9 +954,17 @@ export function BombGameplayPanel({
     }
     const other = sides.find((side) => side.id !== activeTeamId);
     const rejected = notice === "incorrect" || notice === "rejected";
+    // One engine ends and the next opens many times in a turn. The player is
+    // told what holds for the turn, not what this moment's engine is doing.
+    const micNote =
+      voice.muted ||
+      voice.stalled ||
+      (!voice.listening &&
+        voice.state !== "idle" &&
+        voice.state !== "listening");
     const notes = (
       <>
-        {voice.state === "listening" && <AnswerListeningPill />}
+        {voice.listening && <AnswerListeningPill />}
         {notice && (
           <AnswerNote
             tone={rejected ? "rejected" : "info"}
@@ -971,18 +980,21 @@ export function BombGameplayPanel({
             )}
           </AnswerNote>
         )}
-        {(voice.muted ||
-          (voice.state !== "idle" && voice.state !== "listening")) && (
+        {micNote && (
           <AnswerNote tone="info" data-testid="bomb-phone-voice-state">
             {voice.transcript
               ? `«${stripInvisibleFormatMarks(voice.transcript)}» · `
               : ""}
-            {voiceMessage(voice.state, sending, voice.muted)}
+            {voiceMessage(
+              voice.stalled ? "error" : voice.state,
+              sending,
+              voice.muted,
+            )}
           </AnswerNote>
         )}
       </>
     );
-    const hasNotes = Boolean(notice) || voice.muted || voice.state !== "idle";
+    const hasNotes = Boolean(notice) || micNote || voice.listening;
     return (
       <BombPhoneHolder
         seconds={activeSide?.seconds ?? clockSeconds}
@@ -1025,7 +1037,7 @@ export function BombGameplayPanel({
         mic={
           voice.muted
             ? "muted"
-            : voice.state === "listening"
+            : voice.listening
               ? "listening"
               : voice.state === "processing"
                 ? "processing"

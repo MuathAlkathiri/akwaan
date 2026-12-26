@@ -395,13 +395,11 @@ export function useBombVoiceInput({
     autoListen: true,
     onFinalTranscript,
   });
-  const { state } = voice;
+  const refused = voice.state === "permission-denied";
+  const heard = Boolean(voice.transcript);
   useEffect(() => {
-    if (state === "processing" || state === "recognized") {
-      noteMicAnswer("allowed");
-    } else if (state === "permission-denied") {
-      noteMicAnswer("blocked");
-    }
-  }, [state]);
+    if (refused) noteMicAnswer("blocked");
+    else if (heard) noteMicAnswer("allowed");
+  }, [heard, refused]);
   return voice;
 }
