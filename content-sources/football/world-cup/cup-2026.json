@@ -15,7 +15,7 @@
         "Ferran Torres",
         "2026 final"
       ],
-      "prompt": "مين سجل هدف فوز إسبانيا على الأرجنتين في نهائي 2026؟",
+      "prompt": "مين سجل هدف فوز إسبانيا في نهائي 2026؟",
       "options": [
         "فيران توريس",
         "ميكيل ميرينو",
@@ -70,7 +70,7 @@
         "Mikel Merino",
         "2026"
       ],
-      "prompt": "أي لاعب إسباني نزل احتياط في 2026 وسجل هدف الفوز آخر الوقت مرتين ورا بعض؟",
+      "prompt": "أي بديل إسباني سجل هدف الفوز مرتين في مونديال 2026؟",
       "options": [
         "ميكيل ميرينو",
         "فيران توريس",
@@ -125,7 +125,7 @@
         "Enzo Fernández",
         "2026 final"
       ],
-      "prompt": "مين اللي طلع له الأحمر من الأرجنتين وهم يلعبون نهائي 2026 قدام إسبانيا؟",
+      "prompt": "مين انطرد من الأرجنتين في نهائي 2026؟",
       "options": [
         "إنزو فرنانديز",
         "دي بول",
@@ -175,7 +175,7 @@
         "Vozinha",
         "Cape Verde 2026"
       ],
-      "prompt": "الحارس «فوزينيا»، عمره 40 وصار نجم السوشال في مونديال 2026. مع أي منتخب؟",
+      "prompt": "مع أي منتخب لعب الحارس «فوزينيا» في مونديال 2026؟",
       "options": [
         "الرأس الأخضر",
         "كوراساو",
@@ -230,7 +230,7 @@
         "Mostafa Ziko",
         "Egypt 2026"
       ],
-      "prompt": "مين سجل هدف مصر الثاني لما تقدمت 2-0 على الأرجنتين في 2026؟",
+      "prompt": "مين سجل هدف مصر الثاني على الأرجنتين في 2026؟",
       "options": [
         "مصطفى زيكو",
         "محمد صلاح",
@@ -280,7 +280,7 @@
         "Gilberto Mora",
         "Mexico 2026"
       ],
-      "prompt": "مين كان أصغر لاعب في مونديال 2026، عمره 17 سنة؟",
+      "prompt": "مين كان أصغر لاعب في مونديال 2026؟",
       "options": [
         "جيلبرتو مورا",
         "لامين يامال",
@@ -335,7 +335,7 @@
         "Folarin Balogun",
         "USA 2026"
       ],
-      "prompt": "أي مهاجم أمريكي أخذ كرت أحمر في 2026 والفيفا سمحت له يلعب المباراة اللي بعدها؟",
+      "prompt": "أي مهاجم أمريكي أخذ كرت أحمر في مونديال 2026؟",
       "options": [
         "بالوغون",
         "بوليسيك",
@@ -375,376 +375,6 @@
       ]
     },
     {
-      "key": "c26-flute",
-      "template": "wc26-what",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Mbappé mimed playing a flute after his first goal in 2026.",
-      "subject": [
-        "Kylian Mbappé",
-        "2026"
-      ],
-      "prompt": "مبابي سجل أول أهدافه في 2026 واحتفل كأنه يعزف على آلة. وش هي؟",
-      "options": [
-        "ناي (فلوت)",
-        "كمان",
-        "بيانو",
-        "طبلة"
-      ],
-      "reasons": [
-        "احتفال مشهور للاعبين ثانيين",
-        "آلة معروفة، بس مو اللي قلّدها",
-        "آلة الجماهير، بس مو اللي قلّدها"
-      ],
-      "wrongOptions": [
-        {
-          "option": "كمان",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "بيانو",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "طبلة",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        }
-      ],
-      "sources": [
-        {
-          "source": "ESPN",
-          "url": "https://africa.espn.com/football/story/_/id/49094331/how-james-corden-inspired-kylian-mbappe-new-celebration",
-          "quote": "Corden then pulled out a flute as Mbappé was challenged to show off his skills."
-        },
-        {
-          "source": "FourFourTwo",
-          "url": "https://www.fourfourtwo.com/person/player/kylian-mbappes-unusual-celebration-for-france-against-senegal-explained",
-          "quote": "Corden then pulled out a flute for Mbappe, with the former Paris Saint-Germain striker playing a couple of notes."
-        },
-        {
-          "source": "FOX Sports",
-          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
-          "quote": "After finding the back of the net, Mbappé ran to the corner flag and started playing an imaginary flute with his hands, which made the rounds on social media afterward."
-        }
-      ]
-    },
-    {
-      "key": "c26-viking",
-      "template": "wc26-what",
-      "difficulty": "easy",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Norway's fans did the Viking row in 2026.",
-      "subject": [
-        "Norway",
-        "Viking row",
-        "2026"
-      ],
-      "prompt": "جمهور النرويج في 2026 اشتهر بحركة جماعية في المدرجات. وش كانوا يسوون؟",
-      "options": [
-        "يجدّفون",
-        "يصفقون فوق روسهم",
-        "ينطون وظهورهم للملعب",
-        "يلوّحون بالمناديل"
-      ],
-      "reasons": [
-        "تصفيق جمهور آيسلندا المشهور",
-        "احتفال جمهور مانشستر سيتي",
-        "عادة جماهير إسبانيا"
-      ],
-      "wrongOptions": [
-        {
-          "option": "يصفقون فوق روسهم",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "ينطون وظهورهم للملعب",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "يلوّحون بالمناديل",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        }
-      ],
-      "sources": [
-        {
-          "source": "FOX Sports",
-          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
-          "quote": "Fans also brought the Viking row to New York City’s Times Square."
-        },
-        {
-          "source": "The Star (Malaysia)",
-          "url": "https://www.thestar.com.my/starpicks/2026/07/20/fifa-world-cup-highlights-the-biggest-moments-from-the-tournament",
-          "quote": "Norway’s fans brought a little Viking magic to the World Cup with their iconic “Viking Row” celebration."
-        }
-      ]
-    },
-    {
-      "key": "c26-keyne",
-      "template": "wc26-what",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Lamine Yamal's little brother Keyne became a star of the stands in 2026.",
-      "subject": [
-        "Keyne Yamal",
-        "2026"
-      ],
-      "prompt": "طفل صغير خطف الكاميرات في مدرجات مونديال 2026 وهو يشجع أخوه. مين أخوه؟",
-      "options": [
-        "لامين يامال",
-        "نيكو ويليامز",
-        "كيليان مبابي",
-        "جود بيلينغهام"
-      ],
-      "reasons": [
-        "أخوه المشهور إنياكي لاعب",
-        "أخوه إيثان لاعب",
-        "أخوه جوب لاعب"
-      ],
-      "wrongOptions": [
-        {
-          "option": "نيكو ويليامز",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "كيليان مبابي",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "جود بيلينغهام",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        }
-      ],
-      "sources": [
-        {
-          "source": "ESPN",
-          "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
-          "quote": "While Lamine Yamal was busy turning heads for Spain on the pitch, it was his younger brother, Keyne, who stole the show while cheering his elder sibling on from the stands."
-        },
-        {
-          "source": "FOX Sports",
-          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
-          "quote": "Keyne Yamal became a popular figure on social media during Spain's World Cup campaign with his great reactions in the stands and interactions with big brother’s teammates on the pitch."
-        }
-      ]
-    },
-    {
-      "key": "c26-roads",
-      "template": "wc26-what",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Country Roads became the American fans' anthem in 2026.",
-      "subject": [
-        "USA",
-        "2026"
-      ],
-      "prompt": "أي أغنية صارت نشيد جمهور أمريكا في مونديال 2026؟",
-      "options": [
-        "Country Roads",
-        "Sweet Caroline",
-        "YMCA",
-        "Seven Nation Army"
-      ],
-      "reasons": [
-        "نشيد جمهور إنجلترا",
-        "تنلعب في ملاعب أمريكا كثير",
-        "نشيد جماهير أوروبا"
-      ],
-      "wrongOptions": [
-        {
-          "option": "Sweet Caroline",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "YMCA",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "Seven Nation Army",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        }
-      ],
-      "sources": [
-        {
-          "source": "FOX Sports",
-          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
-          "quote": "As the full-time whistle blew at Seattle Stadium confirming that the U.S. had clinched a spot in the 2026 World Cup knockout rounds, John Denver’s \"Take Me Home, Country Roads\" sounded."
-        },
-        {
-          "source": "Sports Illustrated",
-          "url": "https://www.si.com/soccer/top-moments-2026-world-cup-ranked",
-          "quote": "The noise throughout the two games, including the round of 16, was a constant introduction of “Country Roads” as a victory song brought a college football vibe to U.S. soccer support, which finally seemed to break out at this tournament."
-        }
-      ]
-    },
-    {
-      "key": "c26-merlin",
-      "template": "wc26-what",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Merlin the duck was a viral star of the 2026 World Cup.",
-      "subject": [
-        "Merlin",
-        "2026"
-      ],
-      "prompt": "«ميرلين» صار ترند في مونديال 2026. وش هو؟",
-      "options": [
-        "بطة",
-        "أخطبوط",
-        "كلب",
-        "قطة"
-      ],
-      "reasons": [
-        "أشهر أخطبوط، بول، كان في 2010",
-        "بيكلز لقى الكأس في 1966",
-        "قطة «أخيل» توقعت نتائج 2018"
-      ],
-      "wrongOptions": [
-        {
-          "option": "أخطبوط",
-          "basis": "evidence",
-          "source": {
-            "source": "Wikipedia",
-            "url": "https://en.wikipedia.org/wiki/Paul_the_Octopus",
-            "quote": "Wikimedia Commons has media related to Paul the Octopus."
-          }
-        },
-        {
-          "option": "كلب",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "قطة",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        }
-      ],
-      "sources": [
-        {
-          "source": "Gulf News",
-          "url": "https://gulfnews.com/sport/football/world-cup/meet-merlin-the-duck-the-unexpected-star-of-fifa-world-cup-2026-in-mexico-1.500575943",
-          "quote": "Meet Merlin: a two-year-old duck, World Cup superfan, and the internet’s new favourite football sensation."
-        },
-        {
-          "source": "PBS",
-          "url": "https://pbs.org/newshour/world/meet-merlin-the-duck-a-mexico-city-streetside-regular-turned-world-cup-mascot",
-          "quote": "A duck named Merlin wears a Mexico national soccer team jersey, during the World Cup in Mexico City on Monday."
-        },
-        {
-          "source": "ESPN",
-          "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
-          "quote": "Ranking the 2026 World Cup's best viral moments, from Merlin the Duck to the Viking Row"
-        }
-      ]
-    },
-    {
-      "key": "c26-henderson",
-      "template": "wc26-what",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Jordan Henderson broke his wrist jumping the boards after beating Mexico in 2026.",
-      "subject": [
-        "Jordan Henderson",
-        "England 2026"
-      ],
-      "prompt": "هندرسون ما لعب ولا دقيقة قدام المكسيك في 2026، ومع كذا انكسرت يده بعد المباراة. كيف؟",
-      "options": [
-        "طاح وهو ينط لوحات الإعلان",
-        "ضربته كرة وهو على الدكة",
-        "تزحلق في غرفة الملابس",
-        "انصدم بحارس المرمى وهو يحتفل"
-      ],
-      "reasons": [
-        "كان على الدكة فعلًا، بس مو هذا السبب",
-        "كان راجع للغرفة وما وصلها",
-        "انصاب بعد الاحتفال، بس لحاله"
-      ],
-      "wrongOptions": [
-        {
-          "option": "ضربته كرة وهو على الدكة",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "تزحلق في غرفة الملابس",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "انصدم بحارس المرمى وهو يحتفل",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        }
-      ],
-      "sources": [
-        {
-          "source": "FourFourTwo",
-          "url": "https://www.fourfourtwo.com/features/footballers-who-suffered-ridiculous-injuries",
-          "quote": "After joining his team-mates in a rendition of 'Wonderwall' in front of the travelling England supporters, Henderson vaulted the advertising boards to return to the dressing room but slipped on landing and fell awkwardly on his wrist."
-        },
-        {
-          "source": "ESPN",
-          "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
-          "quote": "There were questions asked when Thomas Tuchel deigned to include Jordan Henderson in his England World Cup squad but few can argue with the impact the 36-year-old Brentford midfielder had on the tournament -- specifically the impact he made just beside the advertising boards at the Azteca Stadium."
-        }
-      ]
-    },
-    {
-      "key": "c26-halftime",
-      "template": "wc26-what",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "The 2026 final was the first with a half-time show.",
-      "subject": [
-        "2026 final"
-      ],
-      "prompt": "وش الشي اللي صار لأول مرة في نهائي مونديال 2026؟",
-      "options": [
-        "حفلة غنائية بين الشوطين",
-        "الحسم بركلات ترجيح",
-        "استخدام الـVAR",
-        "طرد لاعب"
-      ],
-      "reasons": [
-        "صار في نهائيات قبله، آخرها 2022",
-        "بدأ من مونديال 2018",
-        "زيدان انطرد في نهائي 2006"
-      ],
-      "wrongOptions": [
-        {
-          "option": "الحسم بركلات ترجيح",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "استخدام الـVAR",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        },
-        {
-          "option": "طرد لاعب",
-          "basis": "Both sources give the right answer by name and neither gives this one."
-        }
-      ],
-      "sources": [
-        {
-          "source": "Al Jazeera",
-          "url": "https://www.aljazeera.com/amp/sports/2026/7/20/key-takeaways-from-the-world-cup-2026-final-as-spain-beat-argentina",
-          "quote": "Then, there was the overblown final, presented with two hydration breaks, plus a 27-minute half-time show – delays that could only take away from the drama."
-        },
-        {
-          "source": "ESPN",
-          "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
-          "quote": "The first-ever World Cup final halftime show flagrantly infringed FIFA's own laws of the game by extending well beyond the regulation 15 minutes allowed for halftime, with the 11-minute extravaganza squeezing in performances by Madonna, Justin Bieber, BTS, Shakira, Coldplay and even The Muppets."
-        },
-        {
-          "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
-          "quote": "The final match featured the first-ever Super Bowl–style halftime show in FIFA World Cup history."
-        }
-      ]
-    },
-    {
       "key": "c26-ronaldo-back",
       "template": "wc26-against",
       "difficulty": "hard",
@@ -755,7 +385,7 @@
         "Cristiano Ronaldo",
         "Uzbekistan 2026"
       ],
-      "prompt": "كريستيانو صاح للكاميرا «أنا رجعت» بعد ما سجل في 2026. على مين؟",
+      "prompt": "على مين سجل كريستيانو وصاح «أنا رجعت» في 2026؟",
       "options": [
         "أوزبكستان",
         "كولومبيا",
@@ -810,7 +440,7 @@
         "Lamine Yamal",
         "Saudi Arabia 2026"
       ],
-      "prompt": "لامين يامال سجل أول هدف له في كأس العالم سنة 2026. على مين؟",
+      "prompt": "على مين سجل لامين يامال أول أهدافه المونديالية في 2026؟",
       "options": [
         "السعودية",
         "الرأس الأخضر",
@@ -865,7 +495,7 @@
         "Erling Haaland",
         "Brazil 2026"
       ],
-      "prompt": "هالاند سجل هدفين آخر المباراة وطلّع منتخب كبير من مونديال 2026. مين هو؟",
+      "prompt": "أي منتخب كبير طلّعه هالاند بهدفين من مونديال 2026؟",
       "options": [
         "البرازيل",
         "إنجلترا",
@@ -915,7 +545,7 @@
         "Egypt",
         "Australia 2026"
       ],
-      "prompt": "مصر في 2026 فازت بركلات الترجيح في أول دور إقصائي. على مين؟",
+      "prompt": "على مين فازت مصر بركلات الترجيح في مونديال 2026؟",
       "options": [
         "أستراليا",
         "إيران",
@@ -965,7 +595,7 @@
         "Morocco",
         "Netherlands 2026"
       ],
-      "prompt": "المغرب في 2026 طلّع منتخب أوروبي كبير بركلات الترجيح. مين هو؟",
+      "prompt": "أي منتخب أوروبي طلّعه المغرب بركلات الترجيح في 2026؟",
       "options": [
         "هولندا",
         "إسبانيا",
@@ -1018,6 +648,34 @@
     {
       "what": "Most saves in one match (Eloy Room)",
       "reason": "15 or 16, by source."
+    },
+    {
+      "what": "c26-flute",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "c26-viking",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "c26-keyne",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "c26-roads",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "c26-merlin",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "c26-henderson",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "c26-halftime",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
     }
   ]
 }

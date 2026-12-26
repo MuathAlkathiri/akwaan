@@ -449,8 +449,12 @@ describe('the catalogue agrees with the tables it can be built from', () => {
         if (!key.startsWith('top5-')) continue;
         const composable = Boolean(top5TableFor(key, scopeKey));
         const active = family.status !== 'paused';
-        // Dropped by the owner (2026-12-26), though its table exists.
-        if (key === 'top5-stadium-size') {
+        // Closed on the owner's notes (2026-12-26), though a table exists. The
+        // legends' scorer tables are whole careers; he wants a fixed season.
+        if (
+          key === 'top5-stadium-size' ||
+          (scopeKey === 'football-legends' && key === 'top5-scorers')
+        ) {
           expect(active).toBe(false);
           continue;
         }

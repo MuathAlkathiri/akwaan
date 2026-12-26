@@ -180,7 +180,7 @@ A single annual fixture that opens the European season. Content must prioritize 
     {
       "familyKey": "career-path",
       "name": "مسار اللاعب",
-      "description": "سلسلة محطات لاعب في البطولة، واللاعب يعرف من هو.",
+      "description": "سلسلة محطات لاعب في البطولة، واللاعب يعرف من هو. بس لاعبين يعرفهم أي مشجع: نجوم منتخبات كبيرة أو فايزين بالكرة الذهبية أو هدافين مشهورين.",
       "playerSolve": "ابدأ من أول محطة؛ هي أضيق مفتاح.",
       "modality": "text",
       "scalability": "HIGH",
@@ -362,7 +362,7 @@ A single annual fixture that opens the European season. Content must prioritize 
     {
       "familyKey": "odd-one-out",
       "name": "الشاذ من أربعة",
-      "description": "أربعة تجمعها صفة إلا واحدًا.",
+      "description": "أربعة تجمعها صفة إلا واحدًا. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. الشكل: «مين فيهم ما فاز بدوري الأبطال؟».",
       "playerSolve": "استنتج الصفة من ثلاثة ثم امشِ على الرابع.",
       "modality": "text",
       "scalability": "HIGH",
@@ -442,7 +442,7 @@ A single annual fixture that opens the European season. Content must prioritize 
     {
       "familyKey": "name-fragment",
       "name": "جزء من الاسم",
-      "description": "جزء من اسم لاعب أو مدرب، واللاعب يكمّله.",
+      "description": "جزء من اسم لاعب أو مدرب، واللاعب يكمّله. الجزء اللي نسأل عنه يكون اسم ما ينقال كثير لنجم الكل يعرفه، مثل الاسم الكامل لبيليه. ممنوع «وش اسمه الأول؟» للاعب اسمه الأول مشهور.",
       "playerSolve": "الاسم الشهير بين الجماهير هو المطلوب غالبًا.",
       "modality": "text",
       "scalability": "HIGH",
@@ -459,7 +459,8 @@ A single annual fixture that opens the European season. Content must prioritize 
         {
           "key": "first-name",
           "name": "الاسم الأول",
-          "brief": "اللقب معطى"
+          "brief": "اللقب معطى",
+          "status": "paused"
         },
         {
           "key": "surname",
@@ -474,7 +475,8 @@ A single annual fixture that opens the European season. Content must prioritize 
         {
           "key": "initials",
           "name": "الحروف الأولى",
-          "brief": "حروف الاسم"
+          "brief": "حروف الاسم",
+          "status": "paused"
         }
       ],
       "capacity": 200
@@ -522,7 +524,7 @@ A single annual fixture that opens the European season. Content must prioritize 
     {
       "familyKey": "title-count-choice",
       "name": "كم بطولة",
-      "description": "عدد ألقاب فريق في البطولة، بأربعة خيارات.",
+      "description": "عدد ألقاب فريق في البطولة، بأربعة خيارات. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. الشكل: «كم مرة أخذ ريال مدريد دوري الأبطال؟». ممنوع الشروط الإضافية.",
       "playerSolve": "قرّب العدد من فريق تعرف رصيده ثم عدّل.",
       "modality": "text",
       "scalability": "HIGH",
@@ -545,17 +547,20 @@ A single annual fixture that opens the European season. Content must prioritize 
         {
           "key": "finals",
           "name": "النهائيات",
-          "brief": "عدد النهائيات المبلوغة"
+          "brief": "عدد النهائيات المبلوغة",
+          "status": "paused"
         },
         {
           "key": "semis",
           "name": "نصف النهائي",
-          "brief": "عدد مرات بلوغ نصف النهائي"
+          "brief": "عدد مرات بلوغ نصف النهائي",
+          "status": "paused"
         },
         {
           "key": "appearances",
           "name": "المشاركات",
-          "brief": "عدد المشاركات"
+          "brief": "عدد المشاركات",
+          "status": "paused"
         }
       ],
       "capacity": 200
@@ -766,7 +771,7 @@ A single annual fixture that opens the European season. Content must prioritize 
     {
       "familyKey": "final-attendance",
       "name": "حضور المباراة",
-      "description": "عدد من حضر مباراة من البطولة.",
+      "description": "عدد من حضر مباراة من البطولة. بس النهائيات المشهورة اللي يتذكرها الناس، مثل نهائي إسطنبول 2005 أو نهائي قطر 2022.",
       "playerSolve": "قدّر من سعة الملعب لا من شهرة المباراة.",
       "modality": "text",
       "scalability": "HIGH",
@@ -788,17 +793,20 @@ A single annual fixture that opens the European season. Content must prioritize 
         {
           "key": "record",
           "name": "الرقم القياسي",
-          "brief": "أعلى حضور في البطولة"
+          "brief": "أعلى حضور في البطولة",
+          "status": "paused"
         },
         {
           "key": "smallest",
           "name": "الأقل",
-          "brief": "أقل حضور في نهائي"
+          "brief": "أقل حضور في نهائي",
+          "status": "paused"
         },
         {
           "key": "average",
           "name": "المعدل",
-          "brief": "معدل حضور نسخة"
+          "brief": "معدل حضور نسخة",
+          "status": "paused"
         }
       ],
       "capacity": 200
@@ -806,7 +814,7 @@ A single annual fixture that opens the European season. Content must prioritize 
     {
       "familyKey": "top5-winners",
       "name": "أكثر 5 تتويجًا",
-      "description": "قائمة أكثر خمسة فرق تتويجًا.",
+      "description": "قائمة أكثر خمسة فرق تتويجًا. لازم المركز الخامس لحاله: لو تعادل الخامس والسادس، اترك القائمة.",
       "playerSolve": "الأسماء الكبيرة أولًا، والخامس هو موضع الخلاف.",
       "modality": "text",
       "scalability": "HIGH",
@@ -848,7 +856,7 @@ A single annual fixture that opens the European season. Content must prioritize 
     {
       "familyKey": "top5-scorers",
       "name": "أفضل 5 هدافين",
-      "description": "قائمة أكثر خمسة لاعبين تسجيلًا في البطولة.",
+      "description": "قائمة أكثر خمسة لاعبين تسجيلًا في البطولة. ثبّت القائمة على موسم محدد أو نسخة محددة، ومكتوب في السؤال: «أكثر 5 هدافين في موسم 2023-24». ممنوع «تاريخ الدوري». والمركز الخامس لازم يكون لحاله.",
       "playerSolve": "ابدأ بالمعاصرين ثم ارجع للتاريخ.",
       "modality": "text",
       "scalability": "HIGH",
@@ -865,7 +873,8 @@ A single annual fixture that opens the European season. Content must prioritize 
         {
           "key": "all-time",
           "name": "عبر التاريخ",
-          "brief": "هدافو البطولة"
+          "brief": "هدافو البطولة",
+          "status": "paused"
         },
         {
           "key": "one-edition",
@@ -875,12 +884,14 @@ A single annual fixture that opens the European season. Content must prioritize 
         {
           "key": "finals",
           "name": "في النهائيات",
-          "brief": "من سجّل في النهائيات"
+          "brief": "من سجّل في النهائيات",
+          "status": "paused"
         },
         {
           "key": "country",
           "name": "من دولة",
-          "brief": "هدافو دولة"
+          "brief": "هدافو دولة",
+          "status": "paused"
         }
       ],
       "capacity": 200,
@@ -1186,7 +1197,7 @@ A single annual fixture that opens the European season. Content must prioritize 
     {
       "familyKey": "final-shootout",
       "name": "نتيجة الترجيح",
-      "description": "نسخة من السوبر حُسمت من علامة الجزاء، واللاعب يحدد نتيجة الركلات.",
+      "description": "نسخة من السوبر حُسمت من علامة الجزاء، واللاعب يحدد نتيجة الركلات. نفس فكرة «نتيجة الترجيح» في كأس العالم، والسكوب الواحد فيه وحدة بس. بس النهائيات اللي يتذكرها الناس.",
       "playerSolve": "عدد الضائعة هو ما يصنع الفارق، لا عدد المسجّلة.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1262,7 +1273,7 @@ A single annual fixture that opens the European season. Content must prioritize 
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض لقطة أصلية من السوبر الأوروبي فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص نادٍ أوروبي الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "description": "تُعرض لقطة أصلية من السوبر الأوروبي فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص نادٍ أوروبي الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي). بس قميص لونه واحد وواضح في الصورة، مثل أحمر ليفربول. ممنوع القمصان المخططة والشعارات اللي فيها أكثر من لون.",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",

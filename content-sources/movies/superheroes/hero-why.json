@@ -14,7 +14,7 @@
       "subject": [
         "Spider-Man: Homecoming"
       ],
-      "prompt": "في «Spider-Man: Homecoming»، ليش تومز ترك شغله وصار الشرير «فولتشر»؟",
+      "prompt": "ليش صار تومز الشرير «فولتشر» في «Spider-Man: Homecoming»؟",
       "options": [
         "أخذوا منه عقد التنظيف",
         "طردوه من شركة ستارك",
@@ -63,7 +63,7 @@
       "subject": [
         "Spider-Man: No Way Home"
       ],
-      "prompt": "في «Spider-Man: No Way Home»، وش اللي خلّى بيتر يروح لدكتور سترينج يطلب التعويذة؟",
+      "prompt": "ليش طلب بيتر التعويذة في «Spider-Man: No Way Home»؟",
       "options": [
         "أصحابه انرفضوا من الجامعة",
         "عمته انطردت من شغلها",
@@ -113,7 +113,7 @@
         "Spider-Man (2002)",
         "Spider-Man"
       ],
-      "prompt": "في «Spider-Man (2002)»، ليش بيتر ترك الحرامي يهرب قدامه عند المصعد؟",
+      "prompt": "ليش ترك بيتر الحرامي يهرب في «Spider-Man (2002)»؟",
       "options": [
         "صاحب الفلوس كان غاشّه",
         "خاف أحد يكشف قوته",
@@ -163,7 +163,7 @@
         "Spider-Man (2002)",
         "Spider-Man"
       ],
-      "prompt": "في «Spider-Man (2002)»، وش كان بيتر ناوي يشتري بفلوس المصارعة؟",
+      "prompt": "وش كان بيتر يبي بفلوس المصارعة في «Spider-Man (2002)»؟",
       "options": [
         "سيارة تعجب ماري جين",
         "كاميرا جديدة للجريدة",
@@ -212,7 +212,7 @@
       "subject": [
         "Batman Begins"
       ],
-      "prompt": "في «Batman Begins»، ليش بروس الصغير طلب من أهله يطلعون من المسرح؟",
+      "prompt": "ليش طلب بروس الصغير يترك المسرح في «Batman Begins»؟",
       "options": [
         "الممثلين ذكّروه بالخفافيش",
         "شاف رجّال يراقب أمه",
@@ -261,7 +261,7 @@
       "subject": [
         "Logan"
       ],
-      "prompt": "في «Logan»، ليش لوغان يجمع فلوس عشان يشتري قارب؟",
+      "prompt": "ليش يبي لوغان يشتري قارب في «Logan»؟",
       "options": [
         "يبعد تشارلز عن الناس",
         "يهرّب لورا لدولة ثانية",
@@ -310,7 +310,7 @@
       "subject": [
         "Aquaman"
       ],
-      "prompt": "في «Aquaman»، وش سبب كره مانتا لأكوامان؟",
+      "prompt": "ليش يكره مانتا أكوامان في «Aquaman»؟",
       "options": [
         "رفض ينقذ أبوه",
         "سرق منه الغواصة",
@@ -359,7 +359,7 @@
       "subject": [
         "Shazam!"
       ],
-      "prompt": "في «Shazam!»، ليش بيلي حبس الشرطة داخل المحل أول الفيلم؟",
+      "prompt": "ليش حبس بيلي الشرطة داخل المحل في «Shazam!»؟",
       "options": [
         "يدوّر عن أمه بكمبيوترهم",
         "يسرق سلاح من سيارتهم",
@@ -408,7 +408,7 @@
       "subject": [
         "Avengers: Age of Ultron"
       ],
-      "prompt": "في «Avengers: Age of Ultron»، وش اللي خلّى ألترون يعصّب ويقطع يد المهرب كلاو؟",
+      "prompt": "ليش قطع ألترون يد كلاو في «Avengers: Age of Ultron»؟",
       "options": [
         "شبّهه بتوني ستارك",
         "رفض يبيع المعدن",
@@ -457,7 +457,7 @@
       "subject": [
         "Superman (1978)"
       ],
-      "prompt": "في «Superman (1978)»، ليش ليكس لوثر يبي يغرّق الساحل الغربي؟",
+      "prompt": "ليش يبي ليكس لوثر يغرّق الساحل في «Superman (1978)»؟",
       "options": [
         "تصير أراضيه على البحر",
         "يغرق مخبأ سوبرمان",
@@ -506,7 +506,7 @@
       "subject": [
         "Captain America: The Winter Soldier"
       ],
-      "prompt": "في «Captain America: The Winter Soldier»، وين خبّى ستيف الفلاش اللي عطاه فيوري؟",
+      "prompt": "وين خبّى ستيف الفلاش في «Captain America: The Winter Soldier»؟",
       "options": [
         "في مكينة بيع الحلويات",
         "تحت مقعد دراجته النارية",
@@ -546,55 +546,6 @@
       ]
     },
     {
-      "key": "civil-war-giant-man-movie-idea",
-      "template": "plan",
-      "difficulty": "easy",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Spider-Man's idea for bringing down Giant-Man comes from The Empire Strikes Back.",
-      "subject": [
-        "Captain America: Civil War"
-      ],
-      "prompt": "في «Captain America: Civil War»، من أي فيلم جاب سبايدرمان فكرة تطييح آنت مان العملاق؟",
-      "options": [
-        "الإمبراطورية ترد الضربات",
-        "كينق كونق القديم",
-        "عودة محارب الجيداي",
-        "حديقة الديناصورات الأولى"
-      ],
-      "reasons": [
-        "وحش ضخم ويطيح",
-        "نفس السلسلة وفيها معارك مشاة",
-        "وحوش ضخمة تطيح وتطارد الناس"
-      ],
-      "wrongOptions": [
-        {
-          "option": "كينق كونق القديم",
-          "basis": "He never mentions King Kong."
-        },
-        {
-          "option": "عودة محارب الجيداي",
-          "basis": "He names the snow-planet film, not this one."
-        },
-        {
-          "option": "حديقة الديناصورات الأولى",
-          "basis": "He never mentions Jurassic Park."
-        }
-      ],
-      "sources": [
-        {
-          "source": "Fandom",
-          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man",
-          "quote": "Spider-Man was inspired by the movie The Empire Strikes Back and had come up with a strategy to defeat Giant-Man"
-        },
-        {
-          "source": "Scraps from the Loft (film dialogue)",
-          "url": "https://scrapsfromtheloft.com/movies/captain-america-civil-war-transcript/",
-          "quote": "Hey, guys, you ever see that really old movie, Empire Strikes Back?"
-        }
-      ]
-    },
-    {
       "key": "x2-magneto-escapes-with-iron",
       "template": "plan",
       "difficulty": "medium",
@@ -604,7 +555,7 @@
       "subject": [
         "X2: X-Men United"
       ],
-      "prompt": "في «X2: X-Men United»، كيف طلع ماقنيتو من سجنه البلاستيك؟",
+      "prompt": "كيف طلع ماقنيتو من سجنه البلاستيك في «X2: X-Men United»؟",
       "options": [
         "سحب حديد من جسم الحارس",
         "ميستيك فتحت له الباب",
@@ -653,7 +604,7 @@
       "subject": [
         "Aquaman"
       ],
-      "prompt": "في «Aquaman»، وين تخبّى آرثر وميرا يوم هربوا من جنود أورم؟",
+      "prompt": "وين تخبّى آرثر وميرا عن الجنود في «Aquaman»؟",
       "options": [
         "في فم حوت",
         "داخل سفينة غرقانة",
@@ -702,7 +653,7 @@
       "subject": [
         "The Dark Knight"
       ],
-      "prompt": "في «The Dark Knight»، وش ركب الجوكر يوم هرب من سرقة البنك؟",
+      "prompt": "وش ركب الجوكر بعد سرقة البنك في «The Dark Knight»؟",
       "options": [
         "باص مدرسة",
         "سيارة إسعاف",
@@ -751,7 +702,7 @@
       "subject": [
         "X-Men: Days of Future Past"
       ],
-      "prompt": "في «X-Men: Days of Future Past»، وش المهمة اللي احتاجوا فيها السريع كويك سيلفر؟",
+      "prompt": "ليش احتاجوا كويك سيلفر في «X-Men: Days of Future Past»؟",
       "options": [
         "يهرّبون ماقنيتو من البنتاغون",
         "يسرقون ملفات من تراسك",
@@ -801,7 +752,7 @@
         "Superman (2025)",
         "Superman"
       ],
-      "prompt": "في «Superman (2025)»، وش سوّى سوبرمان يوم طاح مصاب في الثلج أول الفيلم؟",
+      "prompt": "وش سوّى سوبرمان المصاب في الثلج في «Superman (2025)»؟",
       "options": [
         "صفّر لكلبه كريبتو",
         "اتصل على لويس لين",
@@ -850,7 +801,7 @@
       "subject": [
         "Wonder Woman"
       ],
-      "prompt": "في «Wonder Woman»، كيف خلّوا الأمازونيات الطيار ستيف يقول الحقيقة؟",
+      "prompt": "كيف خلّوا الأمازونيات ستيف يعترف في «Wonder Woman»؟",
       "options": [
         "ربطوه بحبل ديانا الذهبي",
         "سقوه من نبع الجزيرة",
@@ -926,6 +877,10 @@
     {
       "what": "كم دولار طلب ريس من فوكس في «ذا دارك نايت»",
       "reason": "10 ملايين، لقيناها في مصدر واحد"
+    },
+    {
+      "what": "civil-war-giant-man-movie-idea",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
     }
   ]
 }

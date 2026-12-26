@@ -1609,7 +1609,7 @@ describe('approved Video Games family catalogs', () => {
       expect(reversed).toHaveLength(8);
       expect(bank.map((entry) => entry.key)).toContain('mw2-tactical-nuke-25');
       for (const entry of reversed) {
-        // «الـ<Killstreak> كم قتلة ورا بعض يبي؟»: the streak is named, the
+        // «كم قتلة يبي الـ<Killstreak> في «…»؟»: the streak is named, the
         // options are kill counts, every one a real cost in the same entry.
         const [game, name] = entry.subject!;
         const streak = data.streaks.find(
@@ -1617,9 +1617,7 @@ describe('approved Video Games family catalogs', () => {
         )!;
         expect(streak.confidence).toBe('verified');
         expect(streak.stable).toBe(true);
-        expect(entry.prompt).toBe(
-          `في ${game}، بدون Hardline: الـ${name} كم قتلة ورا بعض يبي؟`,
-        );
+        expect(entry.prompt).toBe(`كم قتلة يبي الـ${name} في «${game}»؟`);
         expect(entry.options![0]).toBe(String(streak.kills));
         const costs = new Set(
           data.streaks
@@ -1638,9 +1636,9 @@ describe('approved Video Games family catalogs', () => {
         expect(answer.stable).toBe(true);
         expect(entry.prompt).toContain(game);
         expect(entry.prompt).toContain(
-          `${answer.kills} ${answer.kills <= 10 ? 'قتلات' : 'قتلة'} ورا بعض`,
+          `${answer.kills} ${answer.kills <= 10 ? 'قتلات' : 'قتلة'} في`,
         );
-        expect(entry.prompt).toContain('بدون Hardline');
+        expect(entry.prompt).toMatch(/^أي Killstreak يبي \d+ .+ في «.+»؟$/);
         for (const option of entry.options!.slice(1)) {
           expect(cost(option).kills).not.toBe(answer.kills);
         }

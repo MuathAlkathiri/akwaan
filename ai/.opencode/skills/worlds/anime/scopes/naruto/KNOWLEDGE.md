@@ -107,7 +107,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 24 | `village-symbol` | رمز القرية | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 25 | `hokage-order` | ترتيب الهوكاجي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 26 | `clan-member` | العشيرة (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها عشيرة لا شخصية) |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
@@ -221,7 +221,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "quote-speaker",
       "name": "من قال هذي الجملة",
-      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي ناروتو أو شيبودن الكنسي (بصياغة عربية دقيقة ومألوفة للمتابعين، و4 خيارات متقاربة بدون جمل ردّدها أكثر من شخص مثل جملة «من يتخلى عن رفاقه أسوأ من الحثالة» المشتركة بين أوبيتو وكاكاشي). في الكومبو الجواب دائمًا اسم الشخصية القائل من مكتبة الإكمال التلقائي.",
+      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي ناروتو أو شيبودن الكنسي (بصياغة عربية دقيقة ومألوفة للمتابعين، و4 خيارات متقاربة بدون جمل ردّدها أكثر من شخص مثل جملة «من يتخلى عن رفاقه أسوأ من الحثالة» المشتركة بين أوبيتو وكاكاشي). في الكومبو الجواب دائمًا اسم الشخصية القائل من مكتبة الإكمال التلقائي. بس الجمل اللي يعرفها أي متابع للأنمي، حتى اللي ما حفظ الحلقات. لو الجملة تحتاج تتذكر مشهد بعينه، اتركها.",
       "playerSolve": "نبرة الجملة وفلسفة صاحبها وموقفها العاطفي تدل على قائلها فورًا.",
       "modality": "text",
       "scalability": "HIGH",
@@ -484,7 +484,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "odd-one-out",
       "name": "الشاذ من أربعة",
-      "description": "أربع شخصيات أو عناصر من أنمي ناروتو أو شيبودن الكنسي تجمعها صفة واضحة وحاسمة إلا واحدًا (لا بد أن تكون الـ 4 خيارات من نفس الطبقة وبنسبة شك حقيقية 40–80% — ممنوع البديهيات مثل 3 من عشيرة هيوغا مع ساسكي، وممنوع أخطاء المصير مثل الزعم بنجاة كونان أو الخلط بين الإحياء المؤقت بالإيدو تينسي والنجاة الحقيقية).",
+      "description": "أربع شخصيات أو عناصر من أنمي ناروتو أو شيبودن الكنسي تجمعها صفة واضحة وحاسمة إلا واحدًا (لا بد أن تكون الـ 4 خيارات من نفس الطبقة وبنسبة شك حقيقية 40–80% — ممنوع البديهيات مثل 3 من عشيرة هيوغا مع ساسكي، وممنوع أخطاء المصير مثل الزعم بنجاة كونان أو الخلط بين الإحياء المؤقت بالإيدو تينسي والنجاة الحقيقية). السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اسأل بالإثبات: «مين فيهم عملاق؟» بدل «أي واحد من هذولا ليس…؟». ممنوع النفي في السؤال.",
       "playerSolve": "اكتشف القاسم المشترك بين ثلاثة (القرية، التنظيم، القدرة أو الجينشوريكي، المصير المؤكّد) ثم استبعد الرابع.",
       "modality": "text",
       "scalability": "HIGH",
@@ -575,7 +575,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "first-appearance-order",
       "name": "أيهم ظهر أولًا",
-      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي ناروتو وناروتو شيبودن الكنسي (دائمًا 4 خيارات متنافية التزامًا بـ D-043 — ممنوع سؤال خيارين فقط، وممنوع الفيلر وبوروتو، وممنوع الظهور كظل أو مجرد ذكر بالاسم أو بديهية زابوزا مقابل خصوم متأخرين جدًا).",
+      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي ناروتو وناروتو شيبودن الكنسي (دائمًا 4 خيارات متنافية التزامًا بـ D-043 — ممنوع سؤال خيارين فقط، وممنوع الفيلر وبوروتو، وممنوع الظهور كظل أو مجرد ذكر بالاسم أو بديهية زابوزا مقابل خصوم متأخرين جدًا). الخيارات الأربعة شخصيات بس. ممنوع التقنيات والأماكن والأحداث. السؤال: «مين ظهر أول؟».",
       "playerSolve": "اربط كل واحد من الأربعة بالقوس الذي ظهر فيه فعليًا على الشاشة في الأنمي ثم اختر الأسبق.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1260,7 +1260,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "anime-estimation",
       "name": "تقديرات من عالم الأنمي",
-      "description": "أرقام تقديرية ممتعة وموثّقة من ناروتو وشيبودن بنمط numeric-references (إلزامي وضع مرجعين حقيقيين من نفس الوحدة عند min و max مثل طول قوسين مختلفين أو جيشين/رقمين معروفين، وكتابة 3 factualClaims بالإنجليزية للطرفين والهدف). ممنوع الأعداد الصغيرة أقل من 15 (مثل عدد الهوكاجي 7)، وممنوع تكرار نفس رقم الحلقات/المجلدات الكلي في أكثر من سؤال.",
+      "description": "أرقام تقديرية ممتعة وموثّقة من ناروتو وشيبودن بنمط numeric-references (إلزامي وضع مرجعين حقيقيين من نفس الوحدة عند min و max مثل طول قوسين مختلفين أو جيشين/رقمين معروفين، وكتابة 3 factualClaims بالإنجليزية للطرفين والهدف). ممنوع الأعداد الصغيرة أقل من 15 (مثل عدد الهوكاجي 7)، وممنوع تكرار نفس رقم الحلقات/المجلدات الكلي في أكثر من سؤال. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. بس الأرقام المشهورة اللي يتكلم عنها المتابعين. ممنوع رقم انذكر مرة في بطاقة معلومات.",
       "playerSolve": "استعن بالمرجعين الحقيقيين على طرفي المؤشر لتقدير حجم القوس أو المعركة أو الرقم في ناروتو.",
       "modality": "text",
       "closestSliderMode": "numeric-references",
@@ -1303,307 +1303,10 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "capacity": 200,
       "bank": [
         {
-          "key": "naruto-shippuden-s1-kazekage-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الأول من ناروتو شيبودن (إنقاذ الكازيكاجي) = 32 حلقة بين الموسم السابع (8) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم الأول من ناروتو شيبودن (مهمة إنقاذ الكازيكاجي)؟",
-          "correctValue": 32,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 8,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع في شيبودن (8)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 7 (2010): 8 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 1 (2007): 32 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s8-pain-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الثامن من ناروتو شيبودن (هجوم باين) = 24 حلقة بين الموسم السابع (8) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم الثامن من ناروتو شيبودن (آرك هجوم باين)؟",
-          "correctValue": 24,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 8,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع في شيبودن (8)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 7 (2010): 8 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 8 (2010): 24 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s4-hidan-kakuzu-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الرابع من ناروتو شيبودن (هيدان وكاكوزو) = 17 حلقة بين الموسم السابع (8) والموسم السادس (31)",
-          "prompt": "كم عدد حلقات الموسم الرابع من ناروتو شيبودن (مواجهة هيدان وكاكوزو)؟",
-          "correctValue": 17,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 8,
-            "max": 31,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع في شيبودن (8)",
-            "rightAnchor": "الموسم السادس في شيبودن (31)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 7 (2010): 8 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 6 (2009–10): 31 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 4 (2008): 17 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s6-itachi-sasuke-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم السادس من ناروتو شيبودن (قتال إيتاتشي وساسكي) = 31 حلقة بين الموسم السادس عشر (13) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم السادس من ناروتو شيبودن (آرك نبوءة المعلم وانتقام ساسكي)؟",
-          "correctValue": 31,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 13,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السادس عشر في شيبودن (13)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 16 (2014): 13 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 6 (2009–10): 31 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s10-five-kage-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم العاشر من ناروتو شيبودن (قمة الكاجي الخمسة) = 25 حلقة بين الموسم السابع عشر (11) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم العاشر من ناروتو شيبودن (آرك قمة الكاجي الخمسة)؟",
-          "correctValue": 25,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 11,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع عشر في شيبودن (11)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 17 (2014): 11 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 10 (2011): 25 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s12-nine-tails-taming-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الثاني عشر من ناروتو شيبودن (ترويض الكيوبي) = 33 حلقة بين الموسم السادس عشر (13) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم الثاني عشر من ناروتو شيبودن (ترويض الكيوبي وبداية الحرب)؟",
-          "correctValue": 33,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 13,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السادس عشر في شيبودن (13)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 16 (2014): 13 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 12 (2012): 33 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s15-war-climax-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الخامس عشر من ناروتو شيبودن (ذروة الحرب الرابعة) = 28 حلقة بين الموسم السابع عشر (11) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم الخامس عشر من ناروتو شيبودن (ذروة حرب النينجا العظمى الرابعة)؟",
-          "correctValue": 28,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 11,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع عشر في شيبودن (11)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 17 (2014): 11 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 15 (2013–14): 28 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-og-s1-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الأول من ناروتو الجزء الأول = 35 حلقة بين الموسم السابع في شيبودن (8) والموسم الثاني في الجزء الأول (48)",
-          "prompt": "كم عدد حلقات الموسم الأول من أنمي ناروتو (الجزء الأول)؟",
-          "correctValue": 35,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 8,
-            "max": 48,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع في شيبودن (8)",
-            "rightAnchor": "الموسم الثاني في الجزء الأول (48)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 7 (2010): 8 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto_episodes",
-              "quote": "Season 2 (2003–04): 48 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto_episodes",
-              "quote": "Season 1 (2002–03): 35 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-og-s5-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الخامس والأخير من ناروتو الجزء الأول = 41 حلقة بين الموسم الأول (35) والموسم الرابع (48)",
-          "prompt": "كم عدد حلقات الموسم الخامس والأخير من أنمي ناروتو (الجزء الأول)؟",
-          "correctValue": 41,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 35,
-            "max": 48,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم الأول في الجزء الأول (35)",
-            "rightAnchor": "الموسم الرابع في الجزء الأول (48)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto_episodes",
-              "quote": "Season 1 (2002–03): 35 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto_episodes",
-              "quote": "Season 4 (2005–06): 48 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto_episodes",
-              "quote": "Season 5 (2006–07): 41 episodes."
-            }
-          ]
-        },
-        {
           "key": "naruto-part1-chapters",
           "variant": "milestones",
           "brief": "عدد فصول الجزء الأول من مانجا ناروتو (مع كاكاشي غايدن) = 244 فصلًا بين 72 مجلدًا و700 فصل للمانجا كاملة",
-          "prompt": "كم عدد فصول الجزء الأول من مانجا ناروتو (حتى نهاية كاكاشي غايدن)؟",
+          "prompt": "كم فصل في مانجا Naruto الأولى قبل شيبودن؟",
           "correctValue": 244,
           "slider": {
             "mode": "numeric-references",
@@ -1636,7 +1339,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "key": "naruto-part1-episodes-total",
           "variant": "milestones",
           "brief": "إجمالي حلقات أنمي ناروتو الجزء الأول = 220 حلقة بين 72 مجلدًا و500 حلقة لشيبودن",
-          "prompt": "كم إجمالي عدد حلقات أنمي ناروتو (الجزء الأول قبل شيبودن)؟",
+          "prompt": "كم حلقة في أنمي Naruto الأول قبل شيبودن؟",
           "correctValue": 220,
           "slider": {
             "mode": "numeric-references",
@@ -1669,7 +1372,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "key": "naruto-shippuden-seasons-count",
           "variant": "milestones",
           "brief": "عدد مواسم ناروتو شيبودن = 22 موسمًا بين مواسم الجزء الأول (5) وإجمالي مجلدات المانجا (72)",
-          "prompt": "كم عدد مواسم أنمي ناروتو شيبودن الكامل (من 2007 حتى 2017)؟",
+          "prompt": "كم موسم في أنمي Naruto Shippuden كله؟",
           "correctValue": 22,
           "slider": {
             "mode": "numeric-references",
@@ -1703,7 +1406,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض لقطة أنمي أصلية لشخصية من ناروتو بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (ملابس، شعر، عباءة، غيوم أكاتسوكي، ربطة أو جرة) على دائرة الألوان 0..360°. ممنوع تمامًا السؤال عن الأسود أو الأبيض أو الرمادي أو البني الباهت، وممنوع ذكر اسم اللون في السؤال. المحرك يقيس درجة اللون الدقيقة تلقائيًا من الصورة المجلوبة.",
+      "description": "تُعرض لقطة أنمي أصلية لشخصية من ناروتو بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (ملابس، شعر، عباءة، غيوم أكاتسوكي، ربطة أو جرة) على دائرة الألوان 0..360°. ممنوع تمامًا السؤال عن الأسود أو الأبيض أو الرمادي أو البني الباهت، وممنوع ذكر اسم اللون في السؤال. المحرك يقيس درجة اللون الدقيقة تلقائيًا من الصورة المجلوبة. اختر لقطة إضاءتها طبيعية والقطعة المطلوبة كبيرة وواضحة ولونها واحد. ممنوع اللقطات الليلية أو اللي عليها فلتر لون.",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
@@ -1744,7 +1447,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "voice-mimic",
       "name": "تقليد الصوت",
-      "description": "مقطع صوتي قصير (3–8 ثوانٍ) لصرخة أو جملة أو ضحكة شهيرة من أنمي ناروتو، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). اختر لحظات صوتية أيقونية وممتعة للتقليد في المجلس (مثل «راسينغان!»، «داتيبايو!»، «شينرا تينسي!»، «ساسكييي!»، ضحكة مادارا أو أوروتشيمارو). يُرفق المقطع الصوتي من شاشة المراجعة.",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) لصرخة أو جملة أو ضحكة شهيرة من أنمي ناروتو، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). اختر لحظات صوتية أيقونية وممتعة للتقليد في المجلس (مثل «راسينغان!»، «داتيبايو!»، «شينرا تينسي!»، «ساسكييي!»، ضحكة مادارا أو أوروتشيمارو). يُرفق المقطع الصوتي من شاشة المراجعة. بس الصرخات اللي يعرفها الكل، وصوت الشخصية لحاله وواضح بدون موسيقى عالية ولا أصوات ثانية.",
       "playerSolve": "اسمع نبرة الشخصية وإيقاعها في المقطع الأصلي وقلّدها بأقرب إحساس ونبرة.",
       "modality": "audio",
       "evidenceType": "audio",

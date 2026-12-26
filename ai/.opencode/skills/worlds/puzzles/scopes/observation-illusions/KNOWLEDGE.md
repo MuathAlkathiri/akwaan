@@ -1783,7 +1783,7 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
     {
       "familyKey": "lines-meet",
       "name": "وين يتقاطعون؟",
-      "description": "خطين مايلين مرسومين جزئيًا، واللاعب يعلّم وين بيتقاطعون لو كمّلناهم.",
+      "description": "خطين مايلين مرسومين جزئيًا، واللاعب يعلّم وين بيتقاطعون لو كمّلناهم. أغلب الخط مرسوم، والناقص قريب من التقاطع.",
       "playerSolve": "تابع ميل كل خط بعد ما يوقف وشوف وين يلتقي الثاني.",
       "modality": "composed-visual",
       "scalability": "HIGH",

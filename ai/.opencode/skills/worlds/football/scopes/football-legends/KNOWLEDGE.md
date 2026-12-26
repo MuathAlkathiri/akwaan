@@ -46,7 +46,7 @@ A global celebration of the greatest figures in football history across eras, em
 | # | Family Slug | Arabic Name | أفضل 5 | RYO | Bomb | Closest | Primary Media | Typical Phone Interaction |
 |---|---|---|:---:|:---:|:---:|:---:|---|---|
 | 1 | `career-path` | مسار اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
-| 2 | `player-nickname` | كنية اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
+| 2 | `player-nickname` | كنية اللاعب (موقوفة) | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
 | 3 | `position-recall` | المركز (موقوفة) | DO_NOT_FORCE | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 positions) |
 | 4 | `national-team` | المنتخب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 teams) |
 | 5 | `ballon-dor` | الكرة الذهبية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
@@ -64,7 +64,7 @@ A global celebration of the greatest figures in football history across eras, em
 | 17 | `years-between` | الفارق بين حدثين (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 18 | `caps-count` | المباريات الدولية | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 19 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 20 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 20 | `top5-scorers` | أفضل 5 هدافين (موقوفة) | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 21 | `top5-ballon-dor` | أكثر 5 بالكرة الذهبية | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 22 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 23 | `top5-transfer-fees` | أغلى 5 صفقات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
@@ -76,7 +76,7 @@ A global celebration of the greatest figures in football history across eras, em
 | 29 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 30 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 31 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
-| 32 | `legend-moments` | حكايات الأساطير | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 32 | `legend-moments` | حكايات الأساطير | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 33 | `legend-nicknames` | ألقاب النجوم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 34 | `legend-gulf` | نجوم في الخليج | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 35 | `legend-numbers` | أرقام الأساطير (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
@@ -91,75 +91,38 @@ A global celebration of the greatest figures in football history across eras, em
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| مين لاعب أرسنال اللي رمى بيتزا على السير أليكس فيرغسون في نفق أولد ترافورد؟ | فابريغاس | أشلي كول، باتريك فييرا، ينز ليمان |
-| مين الإيطالي اللي دف الحكم وطيّحه على الأرض في الدوري الإنجليزي سنة 1998؟ | باولو دي كانيو | فابريزيو رافانيلي، جيانلوكا فيالي، بينيتو كاربوني |
-| بعد زحلقة جيرارد المشهورة قدام تشيلسي في 2014، مين خطف الكرة وسجل؟ | ديمبا با | ويليان، فيرناندو توريس، صامويل إيتو |
-| سواريز عضّ مدافع تشيلسي في 2013. مين كان؟ | إيفانوفيتش | جون تيري، ديفيد لويز، غاري كاهيل |
-| مين اللي ركض الملعب كله عشان يحتفل قدام جمهور أرسنال، فريقه القديم؟ | أديبايور | فان بيرسي، سمير نصري، أشلي كول |
-| مين سجل هدف بورتو اللي خلّى مورينيو يركض على خط أولد ترافورد في 2004؟ | كوستينيا | بيني مكارثي، ديكو، كارلوس ألبرتو |
-| مين لعب الركنية السريعة اللي نوّمت دفاع برشلونة في الـ4-0 بأنفيلد؟ | ترينت أرنولد | أندي روبرتسون، شاكيري، جيمس ميلنر |
-| مين سجل هدف الـ6-1 في ريمونتادا برشلونة على باريس سان جيرمان 2017؟ | سيرجي روبيرتو | نيمار، سواريز، جيرارد بيكيه |
-| أي حارس رفض يطلع من الملعب لما طلب المدرب تبديله في نهائي كأس الرابطة 2019؟ | كيبا | كورتوا، كاباييرو، إيدرسون |
-| مين المهاجم الطويل اللي كان يحتفل برقصة الروبوت؟ | بيتر كراوتش | يان كولر، لوكا توني، نيكولا زيغيتش |
-| أي لاعب وسط لبس الرقم 1 وهو مدرب ولاعب في نفس الوقت؟ | إدغار دافيدز | كلارنس سيدورف، جينارو غاتوزو، رود خوليت |
-| مين الألماني اللي تمسخر على نفسه واحتفل بغطسة على العشب لما راح توتنهام؟ | كلينسمان | أوليفر بيرهوف، رودي فولر، توماس هاسلر |
-| فيرغسون عصّب في غرفة الملابس وشات جزمة. جت في وجه مين؟ | ديفيد بيكهام | روي كين، رايان غيغز، غاري نيفيل |
-| مين اللاعب اللي اشتعل حمام بيته من ألعاب نارية؟ | بالوتيلي | كارلوس تيفيز، أنطونيو كاسانو، جوي بارتون |
-| مين سجل في الديربي وطلّع جوال وتصوّر سيلفي مع الجمهور؟ | توتي | دي روسي، كلوزه، ديل بييرو |
-| مين اللي أعلن وصوله لوس أنجلوس بصفحة كاملة في الجريدة: «عزيزتي لوس أنجلوس، العفو»؟ | إبراهيموفيتش | بيكهام، جيرارد، روبي كين |
-| مين قال في مؤتمر صحفي جملته الغريبة عن النوارس اللي تلحق قارب الصيد، وطلع؟ | إريك كانتونا | جوزيه مورينيو، تييري هنري، دافيد جينولا |
-| لاعب مجهول اسمه علي ضيا انضم لساوثهامبتون بمكالمة كذب. المتصل ادّعى إنه مين؟ | جورج ويا | عبيدي بيليه، توني ييبواه، نوانكو كانو |
-| في نفق هايبري 2005، روي كين تهاوش مع أي لاعب قبل المباراة؟ | باتريك فييرا | أشلي كول، فريدي ليونغبرغ، لورين |
-| تدخل روي كين الانتقامي المشهور في 2001 كان على لاعب ولده اليوم نجم. مين؟ | ألفي هالاند | بيتر شمايكل، داني بليند، باتريك كلويفرت |
-| أي لاعب من برشلونة وقف له جمهور ريال مدريد وصفق في 2005؟ | رونالدينيو | صامويل إيتو، ديكو، تشافي |
-| مين احتفل مع الجمهور في إسبانيا وطاح عليه جدار وكسر رجله؟ | مارتن باليرمو | هيرنان كريسبو، دييغو ميليتو، كلاوديو لوبيز |
-| مين الحارس اللي طاحت قزازة عطر على رجله وراح عليه مونديال 2002؟ | كانيزاريس | كاسياس، بيبي رينا، أوليفر كان |
-| أي نجم إسباني صار DJ بعد الكورة؟ | ميندييتا | خوان كارلوس فاليرون، روبن باراخا، خوسيبا إتشيبيريا |
-| مين مهاجم أرسنال اللي غيّر رقمه من 26 إلى 52؟ | بيندتنر | أديبايور، فان بيرسي، والكوت |
-| أي حارس عالمي صار سائق سباقات بعد ما اعتزل؟ | فابيان بارتيز | أوليفر كان، بيتر شمايكل، إدوين فان دير سار |
-| أي حارس ألماني ضخّم جسمه وصار مصارع WWE؟ | تيم فيزه | ينز ليمان، رومان فايدنفيلر، رينيه أدلر |
-| أي نجم من مانشستر يونايتد صار ممثل سينما بعد الكورة؟ | إريك كانتونا | لويس ساها، دوايت يورك، آندي كول |
+| مين سجل بعد زحلقة جيرارد قدام تشيلسي في 2014؟ | ديمبا با | ويليان، فيرناندو توريس، صامويل إيتو |
+| مين سجل هدف بورتو القاتل على مانشستر يونايتد في 2004؟ | كوستينيا | بيني مكارثي، ديكو، كارلوس ألبرتو |
+| مين لعب الركنية السريعة في رباعية ليفربول على برشلونة؟ | ترينت أرنولد | أندي روبرتسون، شاكيري، جيمس ميلنر |
+| مين سجل سادس أهداف برشلونة في ريمونتادا باريس 2017؟ | سيرجي روبيرتو | نيمار، سواريز، جيرارد بيكيه |
+| أي حارس رفض التبديل في نهائي كأس الرابطة 2019؟ | كيبا | كورتوا، كاباييرو، إيدرسون |
+| مين صوّر سيلفي مع الجمهور بعد هدفه في الديربي؟ | توتي | دي روسي، كلوزه، ديل بييرو |
+| لأي لاعب من برشلونة صفق جمهور ريال مدريد في 2005؟ | رونالدينيو | صامويل إيتو، ديكو، تشافي |
 | أي فايز بالكرة الذهبية صار رئيس دولة؟ | جورج ويا | أندريه شيفتشينكو، لوثار ماتيوس، أوليغ بلوخين |
 
 ### حكايات الأساطير › وش صار؟ (`legend-moments` › `what-happened`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| وش رمى جمهور برشلونة على فيغو بقميص ريال مدريد في كلاسيكو 2002؟ | راس خنزير | ديك ميت، قطة، دمية بقميصه |
-| وش سوّى مورينيو بمساعد غوارديولا في هوشة الكلاسيكو 2011؟ | دخّل إصبعه في عينه | رش عليه موية، سحبه من ربطة عنقه، داس على رجله |
-| على وش انكتب أول اتفاق بين برشلونة وميسي وهو طفل؟ | منديل | ظهر فاتورة، تذكرة مباراة، كرت أعمال |
-| مورينيو قال إنه كان موقوف وتخبّى عشان يدخل على لاعبين تشيلسي. وين؟ | سلة الغسيل | صندوق سيارة المعدات، تحت طاولة المساج، شنطة الكور |
-| باجيو انتقل ليوفنتوس ورجع يلعب ضد فيورنتينا، فريقه القديم. وش سوّى لما جت ضربة جزاء؟ | رفض يسددها | سجلها وما احتفل، سددها برا متعمد، سجلها وبكى |
-| وش سوّى ميسي قدام جمهور ريال مدريد بعد هدف الفوز القاتل في 2017؟ | رفع قميصه لهم | حط يده ورا أذنه، سكّتهم بإصبعه، جلس على الكرة |
-| كيف أصاب ريو فيرديناند ركبته وهو في ليدز؟ | رجله على الطاولة وهو يتابع التلفزيون | طاح من درج الطيارة، ركل باب غرفة الملابس، كان يلعب مع كلبه |
-| وش اللي صار لبانيغا في محطة البنزين وكسر رجله؟ | سيارته مشت عليه | انفجر الكفر، طاح عليه الخرطوم، تزحلق بالبنزين |
-| ليش غاب أسينسيو عن مباراة لريال مدريد في دوري الأبطال 2017؟ | حبة من حلاقة رجوله | نام عن الباص، لدغته نحلة، تسمم من السوشي |
-| كولو توريه تأخر عن بداية الشوط الثاني في مباراة لأرسنال. ليش؟ | لازم يطلع آخر واحد | ضيّع جزمته، كان يتعالج، نسي رقمه الجديد |
-| سندرلاند حط في عقد السويدي ستيفان شفارتز بند يمنعه من شي. وش هو؟ | السفر للفضاء | القفز بالمظلة، ركوب الدراجات النارية، التزلج |
-| وش اللي رفض بيركامب يسويه مع أرسنال طول سنينه؟ | يركب طيارة | يسدد ضربات الجزاء، ينزل احتياط، يعطي مقابلات |
-| رونالدينيو فاز ببطولة كورة وهو في السجن في باراغواي. وش كانت الجائزة؟ | خنزير | كرتون سجاير، تلفزيون، خروف |
-| زامورانو تنازل عن الرقم 9 في إنتر. كيف احتفظ فيه بذكاء؟ | لبس 18 وبين الرقمين علامة زايد | لبس 27 لأن مجموعه 9، لبس 99، كتب 9 على الشورت |
-| وش كان مكتوب على فانيلة بالوتيلي لما سجل في ديربي مانشستر 2011؟ | Why always me? | Just do it، Who's next?، Sorry not sorry |
-| ساحل العاج تأهلت لمونديال 2006. وش سوّى دروغبا في غرفة الملابس على الهوا؟ | ركع وطلب وقف الحرب | أعلن اعتزاله، وعد يبني ملعب، اتصل على الرئيس |
-| رونالدو البرازيلي راح ميلان ولقى الـ9 مع إنزاغي. أي رقم لبس؟ | 99 | 90، 18، 80 |
+| وش سوّى ميسي بعد هدفه القاتل على ريال مدريد 2017؟ | رفع قميصه لهم | حط يده ورا أذنه، سكّتهم بإصبعه، جلس على الكرة |
+| وش كتب بالوتيلي على فانيلته تحت قميصه في الديربي 2011؟ | Why always me? | Just do it، Who's next?، Sorry not sorry |
 
 ### حكايات الأساطير › على مين كانت؟ (`legend-moments` › `against-whom`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| بيكهام سجل هدف من نص الملعب في 1996. على مين؟ | ويمبلدون | كريستال بالاس، كوفنتري سيتي، ساوثهامبتون |
-| طايرة زيدان التاريخية في نهائي دوري الأبطال 2002، على مين كانت؟ | باير ليفركوزن | بايرن ميونخ، فالنسيا، يوفنتوس |
-| هنري لمس الكرة بيده وأهّل فرنسا لمونديال 2010. على حساب مين؟ | إيرلندا | النرويج، أوكرانيا، صربيا |
-| هيغيتا سوّى صدّة العقرب المشهورة قدام أي منتخب؟ | إنجلترا | إيطاليا، الكاميرون، الأرجنتين |
-| فاول روبرتو كارلوس اللي لفّ لفة مستحيلة في 1997، على مين كان؟ | فرنسا | إيطاليا، إنجلترا، هولندا |
-| بيركامب لفّ على المدافع بلمسة سحرية وسجل في 2002. على مين؟ | نيوكاسل | ليستر سيتي، أستون فيلا، توتنهام |
-| مقصية إبراهيموفيتش من خارج المنطقة في 2012، على أي منتخب؟ | إنجلترا | إيطاليا، فرنسا، الدنمارك |
-| طايرة فان باستن من زاوية شبه مستحيلة كانت في نهائي يورو 1988. على مين؟ | الاتحاد السوفييتي | ألمانيا الغربية، إنجلترا، إيطاليا |
-| غاسكوين رفع الكرة فوق المدافع وسجل وانسدح يشرب في يورو 96. على مين؟ | اسكتلندا | هولندا، ألمانيا، سويسرا |
-| جورج ويا قطع الملعب كله وسجل لميلان في 1996. على مين؟ | هيلاس فيرونا | بارما، سامبدوريا، أودينيزي |
-| كانتونا نط وركل واحد من الجمهور في 1995. كان جمهور أي فريق؟ | كريستال بالاس | ليدز يونايتد، ليفربول، تشيلسي |
-| بيل نزل احتياط وسجل مقصية في نهائي دوري الأبطال 2018. على مين؟ | ليفربول | يوفنتوس، أتلتيكو مدريد، بايرن ميونخ |
-| كريستيانو سجل مقصية وجمهور الخصم وقف يصفق له في 2018. مين الخصم؟ | يوفنتوس | ليفربول، بايرن ميونخ، باريس سان جيرمان |
+| على مين سجل بيكهام هدفه من نص الملعب في 1996؟ | ويمبلدون | كريستال بالاس، كوفنتري سيتي، ساوثهامبتون |
+| على مين كانت طايرة زيدان في نهائي دوري الأبطال 2002؟ | باير ليفركوزن | بايرن ميونخ، فالنسيا، يوفنتوس |
+| على حساب مين تأهلت فرنسا بيد هنري لمونديال 2010؟ | إيرلندا | النرويج، أوكرانيا، صربيا |
+| قدام أي منتخب سوّى هيغيتا صدّة العقرب؟ | إنجلترا | إيطاليا، الكاميرون، الأرجنتين |
+| على مين كان فاول روبرتو كارلوس المستحيل في 1997؟ | فرنسا | إيطاليا، إنجلترا، هولندا |
+| على مين سجل بيركامب هدف اللفّة السحرية في 2002؟ | نيوكاسل | ليستر سيتي، أستون فيلا، توتنهام |
+| على أي منتخب سجل إبراهيموفيتش مقصيته البعيدة في 2012؟ | إنجلترا | إيطاليا، فرنسا، الدنمارك |
+| على مين كانت طايرة فان باستن في نهائي يورو 1988؟ | الاتحاد السوفييتي | ألمانيا الغربية، إنجلترا، إيطاليا |
+| على مين سجل غاسكوين هدفه المشهور في يورو 96؟ | اسكتلندا | هولندا، ألمانيا، سويسرا |
+| على مين قطع جورج ويا الملعب كله وسجل لميلان؟ | هيلاس فيرونا | بارما، سامبدوريا، أودينيزي |
+| على مين سجل بيل مقصيته في نهائي دوري الأبطال 2018؟ | ليفربول | يوفنتوس، أتلتيكو مدريد، بايرن ميونخ |
+| على مين سجل كريستيانو مقصيته مع ريال مدريد في 2018؟ | يوفنتوس | ليفربول، بايرن ميونخ، باريس سان جيرمان |
 
 ### ألقاب النجوم › مين صاحب اللقب؟ (`legend-nicknames` › `who-nicknamed`)
 
@@ -252,7 +215,7 @@ A global celebration of the greatest figures in football history across eras, em
     {
       "familyKey": "career-path",
       "name": "مسار اللاعب",
-      "description": "سلسلة أندية مرّ عليها لاعب بالترتيب.",
+      "description": "سلسلة أندية مرّ عليها لاعب بالترتيب. بس لاعبين يعرفهم أي مشجع: نجوم منتخبات كبيرة أو فايزين بالكرة الذهبية أو هدافين مشهورين.",
       "playerSolve": "اقرأ السلسلة من أولها؛ النادي الأول غالبًا يحسمها.",
       "modality": "text",
       "scalability": "HIGH",
@@ -327,7 +290,9 @@ A global celebration of the greatest figures in football history across eras, em
           "brief": "كنى حقبة معينة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "ندمجت مع «ألقاب النجوم» (legend-nicknames): نفس الفكرة (مراجعة المالك 2026-12-26)."
     },
     {
       "familyKey": "position-recall",
@@ -374,7 +339,7 @@ A global celebration of the greatest figures in football history across eras, em
     {
       "familyKey": "national-team",
       "name": "المنتخب",
-      "description": "منتخب لعب له لاعب معروف.",
+      "description": "منتخب لعب له لاعب معروف. بس لاعبين يلخبطون: لعبوا لمنتخب غير اللي تتوقعه من اسمهم أو ناديهم أو مكان ولادتهم. ممنوع نجم منتخبه معروف للكل.",
       "playerSolve": "ابدأ من الاسم وجنسيته الظاهرة ثم تحقق.",
       "modality": "text",
       "scalability": "HIGH",
@@ -499,7 +464,7 @@ A global celebration of the greatest figures in football history across eras, em
     {
       "familyKey": "name-fragment",
       "name": "جزء من الاسم",
-      "description": "جزء من اسم لاعب، واللاعب يكمّله.",
+      "description": "جزء من اسم لاعب، واللاعب يكمّله. الجزء اللي نسأل عنه يكون اسم ما ينقال كثير لنجم الكل يعرفه، مثل الاسم الكامل لبيليه. ممنوع «وش اسمه الأول؟» للاعب اسمه الأول مشهور.",
       "playerSolve": "الاسم الشهير بين الجماهير هو المطلوب غالبًا.",
       "modality": "text",
       "scalability": "HIGH",
@@ -516,7 +481,8 @@ A global celebration of the greatest figures in football history across eras, em
         {
           "key": "first-name",
           "name": "الاسم الأول",
-          "brief": "اللقب معطى"
+          "brief": "اللقب معطى",
+          "status": "paused"
         },
         {
           "key": "surname",
@@ -531,7 +497,8 @@ A global celebration of the greatest figures in football history across eras, em
         {
           "key": "initials",
           "name": "الحروف الأولى",
-          "brief": "حروف الاسم"
+          "brief": "حروف الاسم",
+          "status": "paused"
         }
       ],
       "capacity": 200
@@ -539,7 +506,7 @@ A global celebration of the greatest figures in football history across eras, em
     {
       "familyKey": "odd-player-out",
       "name": "اللاعب الشاذ",
-      "description": "أربعة لاعبين تجمعهم صفة إلا واحدًا.",
+      "description": "أربعة لاعبين تجمعهم صفة إلا واحدًا. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. الشكل: «مين فيهم ما فاز بكأس العالم؟».",
       "playerSolve": "استنتج الصفة من ثلاثة ثم امشِ على الرابع.",
       "modality": "text",
       "scalability": "HIGH",
@@ -699,7 +666,7 @@ A global celebration of the greatest figures in football history across eras, em
     {
       "familyKey": "title-count-choice",
       "name": "كم لقبًا",
-      "description": "عدد ألقاب لاعب، بأربعة خيارات.",
+      "description": "عدد ألقاب لاعب، بأربعة خيارات. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. الشكل: «كم مرة أخذ ريال مدريد دوري الأبطال؟». ممنوع الشروط الإضافية.",
       "playerSolve": "قرّب العدد من لاعب تعرف رصيده ثم عدّل.",
       "modality": "text",
       "scalability": "HIGH",
@@ -863,7 +830,7 @@ A global celebration of the greatest figures in football history across eras, em
     {
       "familyKey": "career-total",
       "name": "إجمالي المسيرة",
-      "description": "حصيلة لاعب عبر مسيرته كاملة.",
+      "description": "حصيلة لاعب عبر مسيرته كاملة. الأهداف والبطولات بس. ممنوع المباريات والتمريرات الحاسمة وعدد النسخ.",
       "playerSolve": "اضرب معدّل الموسم في عدد المواسم.",
       "modality": "text",
       "scalability": "HIGH",
@@ -885,12 +852,14 @@ A global celebration of the greatest figures in football history across eras, em
         {
           "key": "appearances",
           "name": "المباريات",
-          "brief": "عدد المباريات"
+          "brief": "عدد المباريات",
+          "status": "paused"
         },
         {
           "key": "assists",
           "name": "الصناعات",
-          "brief": "صناعات المسيرة"
+          "brief": "صناعات المسيرة",
+          "status": "paused"
         },
         {
           "key": "trophies",
@@ -1025,7 +994,7 @@ A global celebration of the greatest figures in football history across eras, em
     {
       "familyKey": "top5-scorers",
       "name": "أفضل 5 هدافين",
-      "description": "قائمة أكثر خمسة لاعبين تسجيلًا.",
+      "description": "قائمة أكثر خمسة لاعبين تسجيلًا. ثبّت القائمة على موسم محدد أو نسخة محددة، ومكتوب في السؤال: «أكثر 5 هدافين في موسم 2023-24». ممنوع «تاريخ الدوري». والمركز الخامس لازم يكون لحاله.",
       "playerSolve": "ابدأ بالمعاصرين ثم ارجع للتاريخ.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1042,25 +1011,31 @@ A global celebration of the greatest figures in football history across eras, em
         {
           "key": "all-time",
           "name": "عبر التاريخ",
-          "brief": "هدافو اللعبة"
+          "brief": "هدافو اللعبة",
+          "status": "paused"
         },
         {
           "key": "national",
           "name": "مع المنتخبات",
-          "brief": "أكثر الهدافين الدوليين"
+          "brief": "أكثر الهدافين الدوليين",
+          "status": "paused"
         },
         {
           "key": "one-club",
           "name": "في نادٍ واحد",
-          "brief": "هدافو نادٍ"
+          "brief": "هدافو نادٍ",
+          "status": "paused"
         },
         {
           "key": "era",
           "name": "حقبة",
-          "brief": "هدافو حقبة"
+          "brief": "هدافو حقبة",
+          "status": "paused"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "كل زواياها «عبر التاريخ»، والقائمة لازم تكون لموسم أو نسخة محددة (مراجعة المالك 2026-12-26)."
     },
     {
       "familyKey": "top5-ballon-dor",
@@ -1105,7 +1080,7 @@ A global celebration of the greatest figures in football history across eras, em
     {
       "familyKey": "top5-appearances",
       "name": "أكثر 5 مشاركة",
-      "description": "قائمة أكثر خمسة لاعبين خوضًا للمباريات.",
+      "description": "قائمة أكثر خمسة لاعبين خوضًا للمباريات. لازم المركز الخامس لحاله: لو تعادل الخامس والسادس، اترك القائمة.",
       "playerSolve": "طول المسيرة أهم من المستوى هنا.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1145,7 +1120,7 @@ A global celebration of the greatest figures in football history across eras, em
     {
       "familyKey": "top5-transfer-fees",
       "name": "أغلى 5 صفقات",
-      "description": "قائمة أغلى خمس صفقات ارتبطت بلاعبين كبار.",
+      "description": "قائمة أغلى خمس صفقات ارتبطت بلاعبين كبار. القائمة من مصدر واحد مذكور يجمع الأسعار كلها بنفس العملة، وتاريخها مكتوب. لو المصادر تختلف على ترتيب الخمسة، اترك القائمة.",
       "playerSolve": "الصفقات الحديثة تتصدر عادة.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1446,7 +1421,7 @@ A global celebration of the greatest figures in football history across eras, em
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض لقطة أصلية من أساطير الكرة فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص نادي أو منتخب الأسطورة الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "description": "تُعرض لقطة أصلية من أساطير الكرة فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص نادي أو منتخب الأسطورة الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي). بس قميص لونه واحد وواضح في الصورة، مثل أحمر ليفربول. ممنوع القمصان المخططة والشعارات اللي فيها أكثر من لون.",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
@@ -1531,14 +1506,14 @@ A global celebration of the greatest figures in football history across eras, em
           "name": "مين صاحب الحكاية؟",
           "brief": "نجم ورا لقطة أو قصة مشهورة؛ السؤال والخيارات من bank بالحرف.",
           "evidenceType": "none",
-          "capacity": 29
+          "capacity": 8
         },
         {
           "key": "what-happened",
           "name": "وش صار؟",
           "brief": "التفصيلة الغريبة في قصة نجم؛ السؤال والخيارات من bank بالحرف.",
           "evidenceType": "none",
-          "capacity": 17
+          "capacity": 2
         },
         {
           "key": "against-whom",
@@ -1546,89 +1521,10 @@ A global celebration of the greatest figures in football history across eras, em
           "brief": "خصم هدف أو لقطة مشهورة؛ السؤال والخيارات من bank بالحرف.",
           "batchShare": 0.2,
           "evidenceType": "none",
-          "capacity": 13
+          "capacity": 12
         }
       ],
       "bank": [
-        {
-          "key": "lg-pizza",
-          "variant": "who-was-it",
-          "difficulty": "easy",
-          "brief": "Cesc Fàbregas threw the pizza that hit Alex Ferguson in 2004. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Cesc Fàbregas",
-            "Alex Ferguson",
-            "2004"
-          ],
-          "readings": [
-            {
-              "source": "FourFourTwo",
-              "url": "https://fourfourtwo.com/news/pizzagate-settled-cesc-fabregas-admits-throwing-pizza-alex-fergusons-face",
-              "quote": "Fabregas then gestured to confirm the pizza had hit Ferguson on the side of his face."
-            },
-            {
-              "source": "Irish Examiner",
-              "url": "https://www.irishexaminer.com/sport/soccer/arid-30808507.html",
-              "quote": "Fabregas was asked where the pizza struck Ferguson and indicated it was on the Scot's cheek."
-            },
-            {
-              "source": "theScore",
-              "url": "https://www.thescore.com/epl/news/1347935",
-              "quote": "\"They say it was Cesc Fabregas who threw the pizza at me but, to this day, I have no idea who the culprit is."
-            }
-          ],
-          "prompt": "مين لاعب أرسنال اللي رمى بيتزا على السير أليكس فيرغسون في نفق أولد ترافورد؟",
-          "options": [
-            "فابريغاس",
-            "أشلي كول",
-            "باتريك فييرا",
-            "ينز ليمان"
-          ],
-          "reasons": [
-            "كان في أرسنال نفس الليلة",
-            "قائد أرسنال نفس الليلة",
-            "حارس أرسنال نفس الليلة"
-          ]
-        },
-        {
-          "key": "lg-alcock",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Paolo Di Canio pushed over referee Paul Alcock in 1998. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Paolo Di Canio",
-            "1998"
-          ],
-          "readings": [
-            {
-              "source": "ESPN",
-              "url": "https://global.espn.com/football/story/_/id/37637746/english-footballs-longest-bans-suarez-cantona-eclipse-mitrovics-8-game-suspension",
-              "quote": "The combustible Di Canio was sent off while playing for Sheffield Wednesday for pushing referee Paul Alcock during a game against Arsenal in September 1998."
-            },
-            {
-              "source": "WhatCulture",
-              "url": "https://whatculture.com/sport/10-notorious-long-bans-football-history",
-              "quote": "During a match between Wednesday and Arsenal in 1998, Di Canio was sent off by referee Paul Alcock for an incident that he clearly didn't believe was worthy of the punishment."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/the-most-eccentric-characters-in-football",
-              "quote": "A proper Premier League madman, Paolo Di Canio gained notoriety for his shove on referee Paul Alcock during his Sheffield Wednesday days (ok, Alcock made a right meal of it, but Di Canio still got an 11-match ban)."
-            }
-          ],
-          "prompt": "مين الإيطالي اللي دف الحكم وطيّحه على الأرض في الدوري الإنجليزي سنة 1998؟",
-          "options": [
-            "باولو دي كانيو",
-            "فابريزيو رافانيلي",
-            "جيانلوكا فيالي",
-            "بينيتو كاربوني"
-          ],
-          "reasons": [
-            "إيطالي لعب في الدوري الإنجليزي في التسعينات",
-            "إيطالي كان في تشيلسي نفس السنة",
-            "زميله في نفس الفريق"
-          ]
-        },
         {
           "key": "lg-demba-ba",
           "variant": "who-was-it",
@@ -1651,7 +1547,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Steven Gerrard's costly slip against Chelsea as Demba Ba scored and ultimately gave Man City the edge for the PL title"
             }
           ],
-          "prompt": "بعد زحلقة جيرارد المشهورة قدام تشيلسي في 2014، مين خطف الكرة وسجل؟",
+          "prompt": "مين سجل بعد زحلقة جيرارد قدام تشيلسي في 2014؟",
           "options": [
             "ديمبا با",
             "ويليان",
@@ -1662,85 +1558,6 @@ A global celebration of the greatest figures in football history across eras, em
             "سجل الهدف الثاني في نفس المباراة",
             "هو اللي صنع الهدف الثاني في نفس المباراة",
             "من مهاجمين تشيلسي نفس الموسم"
-          ]
-        },
-        {
-          "key": "lg-ivanovic",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Luis Suárez bit Branislav Ivanović in 2013. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Luis Suárez",
-            "Branislav Ivanović",
-            "2013"
-          ],
-          "readings": [
-            {
-              "source": "ESPN",
-              "url": "https://global.espn.com/football/story/_/id/37637746/english-footballs-longest-bans-suarez-cantona-eclipse-mitrovics-8-game-suspension",
-              "quote": "Luis Suarez (right) missed the end of Liverpool's season after biting Chelsea's Branislav Ivanovic."
-            },
-            {
-              "source": "Sports Illustrated",
-              "url": "https://www.si.com/soccer/2020/05/06/luis-suarez-handball-uruguay-ghana-2010-world-cup",
-              "quote": "Two further biting incidents would come in subsequent years: in 2013, he bit Chelsea's Branislav Ivanovic while playing for Liverpool; in the 2014 World Cup, he bit Italy's Giorgio Chiellini."
-            },
-            {
-              "source": "WhatCulture",
-              "url": "https://whatculture.com/sport/10-notorious-long-bans-football-history",
-              "quote": "For the racial abuse, he was slapped with an eight-match ban from the FA, but that wasn't the only incident of note Suarez had with a Premier League opponent, as in April 2013, Branislav Ivanovic became the second player to feel the cold, hard edge of Suarez's teeth. This time the FA took a more serious stance, and imposed a ten-match ban, which put him off from biting forever."
-            }
-          ],
-          "prompt": "سواريز عضّ مدافع تشيلسي في 2013. مين كان؟",
-          "options": [
-            "إيفانوفيتش",
-            "جون تيري",
-            "ديفيد لويز",
-            "غاري كاهيل"
-          ],
-          "reasons": [
-            "قائد تشيلسي نفس الموسم",
-            "مدافع تشيلسي نفس الموسم",
-            "مدافع تشيلسي نفس الموسم"
-          ]
-        },
-        {
-          "key": "lg-adebayor",
-          "variant": "who-was-it",
-          "difficulty": "easy",
-          "brief": "Emmanuel Adebayor ran the length of the pitch to celebrate in front of Arsenal fans in 2009. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Emmanuel Adebayor",
-            "2009"
-          ],
-          "readings": [
-            {
-              "source": "theScore",
-              "url": "https://www.thescore.com/mls/news/1972755",
-              "quote": "When Adebayor scored, he sprinted the length of the pitch to celebrate in front of the Arsenal fans who'd spent the entire match tormenting him."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/the-most-iconic-goal-celebrations",
-              "quote": "After scoring a header to make it 3-1 to City, Adebayor turned and sprinted 90 yards to celebrate in front of the Arsenal end, sinking to his knees in front of the travelling supporters."
-            },
-            {
-              "source": "Sports Illustrated",
-              "url": "https://www.si.com/soccer/greatest-goal-celebrations-all-time-ranked",
-              "quote": "Emmanuel Adebayor loved celebrating against his former club a bit too much. | Shaun Botterill/Getty Images"
-            }
-          ],
-          "prompt": "مين اللي ركض الملعب كله عشان يحتفل قدام جمهور أرسنال، فريقه القديم؟",
-          "options": [
-            "أديبايور",
-            "فان بيرسي",
-            "سمير نصري",
-            "أشلي كول"
-          ],
-          "reasons": [
-            "ترك أرسنال لمانشستر يونايتد وما سوّاها",
-            "ترك أرسنال لسيتي وما سوّاها",
-            "ترك أرسنال لتشيلسي وما سوّاها"
           ]
         },
         {
@@ -1769,7 +1586,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "With time winding down, Costinha pounced on a loose ball in the box to give Porto the advantage once again, after which Mourinho went sprinting down the Old Trafford touchline."
             }
           ],
-          "prompt": "مين سجل هدف بورتو اللي خلّى مورينيو يركض على خط أولد ترافورد في 2004؟",
+          "prompt": "مين سجل هدف بورتو القاتل على مانشستر يونايتد في 2004؟",
           "options": [
             "كوستينيا",
             "بيني مكارثي",
@@ -1803,7 +1620,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Trent Alexander-Arnold's quick corner, 2018/19"
             }
           ],
-          "prompt": "مين لعب الركنية السريعة اللي نوّمت دفاع برشلونة في الـ4-0 بأنفيلد؟",
+          "prompt": "مين لعب الركنية السريعة في رباعية ليفربول على برشلونة؟",
           "options": [
             "ترينت أرنولد",
             "أندي روبرتسون",
@@ -1837,7 +1654,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Sergi Roberto celebrates scoring one of the most notable goals in Barcelona's history"
             }
           ],
-          "prompt": "مين سجل هدف الـ6-1 في ريمونتادا برشلونة على باريس سان جيرمان 2017؟",
+          "prompt": "مين سجل سادس أهداف برشلونة في ريمونتادا باريس 2017؟",
           "options": [
             "سيرجي روبيرتو",
             "نيمار",
@@ -1876,7 +1693,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "There were extraordinary scenes at the end of the Carabao Cup final on Sunday, as Chelsea goalkeeper Kepa Arrizabalaga refused to be substituted by his manager Maurizio Sarri."
             }
           ],
-          "prompt": "أي حارس رفض يطلع من الملعب لما طلب المدرب تبديله في نهائي كأس الرابطة 2019؟",
+          "prompt": "أي حارس رفض التبديل في نهائي كأس الرابطة 2019؟",
           "options": [
             "كيبا",
             "كورتوا",
@@ -1887,192 +1704,6 @@ A global celebration of the greatest figures in football history across eras, em
             "كان ترك تشيلسي قبلها بصيف",
             "هو البديل اللي كان بينزل",
             "حارس الفريق الثاني في نفس النهائي"
-          ]
-        },
-        {
-          "key": "lg-crouch",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Peter Crouch celebrated with the robot dance. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Peter Crouch",
-            "2006"
-          ],
-          "readings": [
-            {
-              "source": "Bleacher Report",
-              "url": "https://bleacherreport.com/articles/896237-50-of-our-all-time-favorite-must-see-goal-celebrations",
-              "quote": "They went over so well that Crouchy incorporated \"the robot\" into his goal celebrations in pre-tournament friendlies against Jamaica and Hungary."
-            },
-            {
-              "source": "theScore",
-              "url": "https://www.thescore.com/mls/news/1972755",
-              "quote": "Peter Crouch and his lanky frame did the robot for the first time against Hungary in 2006, and he reprised the role in another pre-World Cup friendly against Jamaica."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/the-most-iconic-goal-celebrations",
-              "quote": "Peter Crouch has said he first did his robot dance at a house party at David Beckham's house."
-            }
-          ],
-          "prompt": "مين المهاجم الطويل اللي كان يحتفل برقصة الروبوت؟",
-          "options": [
-            "بيتر كراوتش",
-            "يان كولر",
-            "لوكا توني",
-            "نيكولا زيغيتش"
-          ],
-          "reasons": [
-            "مهاجم طوله 2.02",
-            "احتفاله كان يلف يده عند أذنه",
-            "مهاجم طوله 2.02"
-          ]
-        },
-        {
-          "key": "lg-davids",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Edgar Davids wore No. 1 as a midfielder at Barnet. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Edgar Davids",
-            "Barnet"
-          ],
-          "readings": [
-            {
-              "source": "90min",
-              "url": "https://www.90min.com/posts/strangest-shirt-numbers-football-history-donnarumma-ronaldo-messi",
-              "quote": "While Davids was wearing the number one, there was a goalkeeper wearing the number ten shirt in Italy in the early 2000s."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/ranked-the-10-worst-squad-number-choices-in-history",
-              "quote": "Claiming he was going to \"start a trend\", Davids gave himself the No.1 shirt – yes, really – and proceeded to get sent off three times in the first eight games of the season – still, yes, really."
-            }
-          ],
-          "prompt": "أي لاعب وسط لبس الرقم 1 وهو مدرب ولاعب في نفس الوقت؟",
-          "options": [
-            "إدغار دافيدز",
-            "كلارنس سيدورف",
-            "جينارو غاتوزو",
-            "رود خوليت"
-          ],
-          "reasons": [
-            "هولندي من نفس الجيل ولاعب وسط",
-            "كان مدرب ولاعب مع سيون",
-            "كان مدرب ولاعب مع تشيلسي"
-          ]
-        },
-        {
-          "key": "lg-klinsmann",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Jürgen Klinsmann celebrated his Tottenham debut goal with a dive. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Jürgen Klinsmann",
-            "Tottenham 1994"
-          ],
-          "readings": [
-            {
-              "source": "Sports Illustrated",
-              "url": "https://www.si.com/soccer/greatest-goal-celebrations-all-time-ranked",
-              "quote": "Scoring on his debut in a 4-3 win over Sheffield Wednesday, Klinsmann celebrated by diving in front of the home supporters."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/the-most-iconic-goal-celebrations",
-              "quote": "After scoring a header for Spurs in a 4-3 win at Hillsborough, Klinsmann threw himself to the ground in a mock dive and his team-mates followed suit in a memorable celebration."
-            },
-            {
-              "source": "Bleacher Report",
-              "url": "https://bleacherreport.com/articles/896237-50-of-our-all-time-favorite-must-see-goal-celebrations",
-              "quote": "When Jürgen Klinsmann first signed with Tottenham Hotspur in 1994, his reputation as a diver and role in eliminating England from the 1990 World Cup made him a less-than-popular figure in the Premiership."
-            }
-          ],
-          "prompt": "مين الألماني اللي تمسخر على نفسه واحتفل بغطسة على العشب لما راح توتنهام؟",
-          "options": [
-            "كلينسمان",
-            "أوليفر بيرهوف",
-            "رودي فولر",
-            "توماس هاسلر"
-          ],
-          "reasons": [
-            "مهاجم ألماني من نفس الجيل",
-            "مهاجم ألماني من نفس الجيل",
-            "نجم ألماني من نفس الجيل"
-          ]
-        },
-        {
-          "key": "lg-boot",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "A boot kicked by Ferguson hit David Beckham in the face in 2003. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Alex Ferguson",
-            "David Beckham",
-            "2003"
-          ],
-          "readings": [
-            {
-              "source": "Sports Illustrated",
-              "url": "https://www.si.com/soccer/2019/06/21/50-biggest-controversies-football-history",
-              "quote": "Nope, Beckham got a face full of boot, instead."
-            },
-            {
-              "source": "Sportskeeda",
-              "url": "https://www.sportskeeda.com/football/top-10-infamous-player-manager-clashes-football",
-              "quote": "In anger, Ferguson kicked a boot that struck Beckham's face, requiring stitches."
-            },
-            {
-              "source": "GOAL",
-              "url": "https://www.goal.com/en/news/ever-banega-run-over-by-his-own-car-the-top-10-bizarre/blt8ae0dfef9c7f7fad",
-              "quote": "Millions of female football fans - and just females in general - must have shrieked with horror when they found out Beckham's face had been scarred by a flying boot."
-            }
-          ],
-          "prompt": "فيرغسون عصّب في غرفة الملابس وشات جزمة. جت في وجه مين؟",
-          "options": [
-            "ديفيد بيكهام",
-            "روي كين",
-            "رايان غيغز",
-            "غاري نيفيل"
-          ],
-          "reasons": [
-            "قائد الفريق نفس الموسم",
-            "لعب نفس الموسم",
-            "لعب نفس الموسم"
-          ]
-        },
-        {
-          "key": "lg-fireworks",
-          "variant": "who-was-it",
-          "difficulty": "easy",
-          "brief": "Mario Balotelli's bathroom was set on fire by fireworks in 2011. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Mario Balotelli",
-            "2011"
-          ],
-          "readings": [
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/iconic-premier-league-photos",
-              "quote": "Mario Balotelli arrived in England with a bad boy reputation and lived up to it (fireworks in the bathroom, that kind of thing…)."
-            },
-            {
-              "source": "90min",
-              "url": "https://www.90min.com/posts/4226078-9-of-the-weirdest-clauses-inserted-into-football-player-and-coach-contracts",
-              "quote": "Wandering into a women's prison because he fancied a look around and allowing friends to set off fireworks in his bathroom were among the many odd behaviours on Mario Balotelli's record when Liverpool spent £16m to bring him back to England in 2014."
-            }
-          ],
-          "prompt": "مين اللاعب اللي اشتعل حمام بيته من ألعاب نارية؟",
-          "options": [
-            "بالوتيلي",
-            "كارلوس تيفيز",
-            "أنطونيو كاسانو",
-            "جوي بارتون"
-          ],
-          "reasons": [
-            "زميله في سيتي نفس الوقت",
-            "زميله في منتخب إيطاليا ومعروف بالجنون",
-            "مشاكله كثيرة، بس غير هذي"
           ]
         },
         {
@@ -2101,7 +1732,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "It's the selfie that will live forever. In the midst of chaos, Francesco Totti - who was celebrating his second goal of the day against bitter rivals Lazio - beckoned for his phone and posed in front of Roma's famous Curva Sud."
             }
           ],
-          "prompt": "مين سجل في الديربي وطلّع جوال وتصوّر سيلفي مع الجمهور؟",
+          "prompt": "مين صوّر سيلفي مع الجمهور بعد هدفه في الديربي؟",
           "options": [
             "توتي",
             "دي روسي",
@@ -2112,189 +1743,6 @@ A global celebration of the greatest figures in football history across eras, em
             "زميله في روما ونفس الديربي",
             "كان في الفريق الثاني، لاتسيو",
             "رمز إيطالي مثله، بس مع يوفنتوس"
-          ]
-        },
-        {
-          "key": "lg-zlatan-ad",
-          "variant": "who-was-it",
-          "difficulty": "hard",
-          "brief": "A full-page newspaper ad in Los Angeles announced Zlatan with the words You're welcome. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Zlatan Ibrahimović",
-            "LA 2018"
-          ],
-          "readings": [
-            {
-              "source": "Sky Sports",
-              "url": "https://www.skysports.com/football/news/11667/11301260/zlatan-ibrahimovic-greets-la-galaxy-fans-with-newspaper-advert",
-              "quote": "Ibrahimovic, whose distinguished career has seen him win 11 domestic league titles in France, Spain, Italy and the Netherlands, greeted his new supporters by posting the signed message: \"Dear Los Angeles, you're welcome.\""
-            },
-            {
-              "source": "MLSsoccer.com",
-              "url": "https://mlssoccer.com/news/zlatan-ibrahimovic-takes-out-full-page-ad-los-angeles-times",
-              "quote": "Zlatan Ibrahimovic takes out a full-page ad in Los Angeles Times"
-            }
-          ],
-          "prompt": "مين اللي أعلن وصوله لوس أنجلوس بصفحة كاملة في الجريدة: «عزيزتي لوس أنجلوس، العفو»؟",
-          "options": [
-            "إبراهيموفيتش",
-            "بيكهام",
-            "جيرارد",
-            "روبي كين"
-          ],
-          "reasons": [
-            "راح لوس أنجلوس قبله بسنين",
-            "لعب مع نفس النادي",
-            "لعب مع نفس النادي"
-          ]
-        },
-        {
-          "key": "lg-seagulls",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Eric Cantona said the seagulls line after his kung-fu kick. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Eric Cantona",
-            "1995"
-          ],
-          "readings": [
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/what-does-eric-cantonas-seagulls-follow-the-trawler-quote-mean-the-story-behind-the-speech",
-              "quote": "What does Cantona's \"seagull\" quote mean?"
-            },
-            {
-              "source": "The Irish Times",
-              "url": "https://www.irishtimes.com/sport/soccer/2024/03/27/it-just-came-out-eric-cantona-reveals-inspiration-for-1995-seagulls-comment",
-              "quote": "When Eric Cantona said at a 1995 press conference: “When the seagulls follow the trawler, it is because they think sardines will be thrown into the sea,” everyone was left scratching their heads."
-            },
-            {
-              "source": "NZ Herald",
-              "url": "https://nzherald.co.nz/sport/football/soccer-pitbull-seeks-new-leash-of-life/QRNIAVUXTJZS33RWMGQ3NNYQSY",
-              "quote": "He doesn't quite rival Eric Cantona, who famously said, \"when the seagulls follow the trawler, it's because they think sardines will be thrown into the sea,\" in reference to the interest the English media took in him."
-            }
-          ],
-          "prompt": "مين قال في مؤتمر صحفي جملته الغريبة عن النوارس اللي تلحق قارب الصيد، وطلع؟",
-          "options": [
-            "إريك كانتونا",
-            "جوزيه مورينيو",
-            "تييري هنري",
-            "دافيد جينولا"
-          ],
-          "reasons": [
-            "ملك المؤتمرات الصحفية، بس الجملة مو له",
-            "فرنسي لعب في الدوري الإنجليزي",
-            "فرنسي لعب في الدوري الإنجليزي في التسعينات"
-          ]
-        },
-        {
-          "key": "lg-ali-dia",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Southampton signed Ali Dia after a call from someone claiming to be George Weah. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "George Weah",
-            "Ali Dia",
-            "1996"
-          ],
-          "readings": [
-            {
-              "source": "Listverse",
-              "url": "https://listverse.com/2022/03/29/top-10-weirdest-things-to-have-happened-in-football/",
-              "quote": "“Weah” turned out to be Dia’s roommate from his university days."
-            },
-            {
-              "source": "Bleacher Report",
-              "url": "https://bleacherreport.com/articles/879337-25-of-the-weirdest-decisions-in-world-football-history",
-              "quote": "Weah claimed that Ali Dia was his all-star cousin who had played for Paris Saint-Germain and been capped a number of times for the national team."
-            },
-            {
-              "source": "Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/George_Weah",
-              "quote": "In September 2019, Weah attended the National Economic Dialogue (NED), seeking solutions amidst Liberia's economic crisis."
-            }
-          ],
-          "prompt": "لاعب مجهول اسمه علي ضيا انضم لساوثهامبتون بمكالمة كذب. المتصل ادّعى إنه مين؟",
-          "options": [
-            "جورج ويا",
-            "عبيدي بيليه",
-            "توني ييبواه",
-            "نوانكو كانو"
-          ],
-          "reasons": [
-            "نجم أفريقي من نفس الجيل",
-            "نجم أفريقي كان في الدوري الإنجليزي",
-            "نجم أفريقي من نفس الفترة"
-          ]
-        },
-        {
-          "key": "lg-tunnel",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Roy Keane and Patrick Vieira clashed in the Highbury tunnel in 2005. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Roy Keane",
-            "Patrick Vieira",
-            "2005"
-          ],
-          "readings": [
-            {
-              "source": "Bleacher Report",
-              "url": "https://bleacherreport.com/articles/1887494-15-of-the-most-iconic-moments-in-premier-league-history",
-              "quote": "The most famous example of this was in the tunnel at Highbury in 2005, when Keane took offence to some comments Vieira made at Gary Neville."
-            },
-            {
-              "source": "Sky Sports",
-              "url": "https://www.skysports.com/football/news/11685/12670372/thirty-years-of-the-premier-league-the-most-memorable-moments",
-              "quote": "Roy Keane and Patrick Vieira's Highbury tunnel bust-up - February 2005"
-            }
-          ],
-          "prompt": "في نفق هايبري 2005، روي كين تهاوش مع أي لاعب قبل المباراة؟",
-          "options": [
-            "باتريك فييرا",
-            "أشلي كول",
-            "فريدي ليونغبرغ",
-            "لورين"
-          ],
-          "reasons": [
-            "لعب نفس المباراة مع أرسنال",
-            "لعب نفس المباراة مع أرسنال",
-            "لعب نفس المباراة مع أرسنال"
-          ]
-        },
-        {
-          "key": "lg-haaland-sr",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Roy Keane's revenge tackle in 2001 was on Alfie Haaland. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Roy Keane",
-            "Alfie Haaland",
-            "2001"
-          ],
-          "readings": [
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/gallery/50-greatest-footballing-feuds",
-              "quote": "The challenge was the culmination of a feud that began in 1997, when Keane tore his cruciate ligament while kicking out at Haaland in a game against Leeds."
-            },
-            {
-              "source": "GOAL",
-              "url": "https://www.goal.com/en-gb/news/mythbuster-did-roy-keane-end-alf-inge-haalands-career/fmtobupz9vw21v73ve7ruztcn",
-              "quote": "Haaland was ultimately forced to retire due to injury in 2003 – two years later – and when later asked about the last impacting of Keane's challenge, he told the Daily Mail: \"The knee still hurts, that isn’t going to go away."
-            }
-          ],
-          "prompt": "تدخل روي كين الانتقامي المشهور في 2001 كان على لاعب ولده اليوم نجم. مين؟",
-          "options": [
-            "ألفي هالاند",
-            "بيتر شمايكل",
-            "داني بليند",
-            "باتريك كلويفرت"
-          ],
-          "reasons": [
-            "ولده كاسبر حارس مشهور",
-            "ولده دالي لاعب مشهور",
-            "ولده جاستن لاعب"
           ]
         },
         {
@@ -2323,7 +1771,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "It takes something truly special for a Barcelona player to earn a standing ovation at the Bernabeu. But Ronaldinho was one of a kind, his talent on the field matched with an infectious joy that made the Brazilian one of the most lovable stars in the game."
             }
           ],
-          "prompt": "أي لاعب من برشلونة وقف له جمهور ريال مدريد وصفق في 2005؟",
+          "prompt": "لأي لاعب من برشلونة صفق جمهور ريال مدريد في 2005؟",
           "options": [
             "رونالدينيو",
             "صامويل إيتو",
@@ -2334,258 +1782,6 @@ A global celebration of the greatest figures in football history across eras, em
             "سجل في نفس المباراة",
             "لعب نفس المباراة مع برشلونة",
             "لعب نفس المباراة مع برشلونة"
-          ]
-        },
-        {
-          "key": "lg-wall",
-          "variant": "who-was-it",
-          "difficulty": "hard",
-          "brief": "Martín Palermo broke his leg celebrating when a wall fell on him. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Martín Palermo"
-          ],
-          "readings": [
-            {
-              "source": "Villarreal CF",
-              "url": "https://villarrealcf.es/en/martin-palermo-the-signing-that-sent-shockwaves-around-the-football-world/",
-              "quote": "Palermo approached the visiting fans to celebrate the goal with them, but a small wall gave way and collapsed on him."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/footballers-who-suffered-ridiculous-injuries",
-              "quote": "After scoring in a Copa del Rey clash against Levante, Palermo celebrated by standing on a small concrete wall, but it collapsed under the weight of his team's fans, leaving him with a fractured tibia and fibula in his left leg."
-            },
-            {
-              "source": "Sports Illustrated",
-              "url": "https://www.si.com/soccer/2012/02/22/spain-bizarre-injuries",
-              "quote": "Palermo ran to the fans to celebrate, while they ran to the front of the stand to celebrate back. The concrete wall gave way and a combination of bricks, mortar and supporters came crashing down on the striker's leg."
-            }
-          ],
-          "prompt": "مين احتفل مع الجمهور في إسبانيا وطاح عليه جدار وكسر رجله؟",
-          "options": [
-            "مارتن باليرمو",
-            "هيرنان كريسبو",
-            "دييغو ميليتو",
-            "كلاوديو لوبيز"
-          ],
-          "reasons": [
-            "مهاجم أرجنتيني من نفس الجيل",
-            "مهاجم أرجنتيني لعب في إسبانيا",
-            "مهاجم أرجنتيني لعب في إسبانيا"
-          ]
-        },
-        {
-          "key": "lg-canizares",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Santiago Cañizares missed the 2002 World Cup after dropping an aftershave bottle on his foot. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Santiago Cañizares",
-            "2002"
-          ],
-          "readings": [
-            {
-              "source": "Bleacher Report",
-              "url": "https://bleacherreport.com/articles/2332070-robin-van-persie-and-10-freak-football-injuries",
-              "quote": "At a pre-tournament training camp in Jerez, Canizares was shaving in his hotel room when he dropped a bottle of aftershave in his sink, shattering it in the process."
-            },
-            {
-              "source": "Sportskeeda",
-              "url": "https://www.sportskeeda.com/football/10-weirdest-injuries-football",
-              "quote": "At the training base in Jerez prior to the quadrennial competition, Canizares accidentally smashed a bottle of aftershave resulting in a shard of glass penetrating his flesh and severing a tendon in his right foot."
-            }
-          ],
-          "prompt": "مين الحارس اللي طاحت قزازة عطر على رجله وراح عليه مونديال 2002؟",
-          "options": [
-            "كانيزاريس",
-            "كاسياس",
-            "بيبي رينا",
-            "أوليفر كان"
-          ],
-          "reasons": [
-            "هو اللي لعب بداله",
-            "حارس إسباني من جيل بعده",
-            "حارس نفس البطولة، بس ألماني"
-          ]
-        },
-        {
-          "key": "lg-dj",
-          "variant": "who-was-it",
-          "difficulty": "hard",
-          "brief": "Gaizka Mendieta became a DJ after football. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Gaizka Mendieta"
-          ],
-          "readings": [
-            {
-              "source": "Soccer News",
-              "url": "https://www.soccernews.com/top-10-players-with-weirdest-careers-after-football/338561/",
-              "quote": "His love for football went hand in hand with his love for music and Mendieta himself admitted he used to secretly do his DJ dream after matches."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://fourfourtwo.com/features/players-who-had-unusual-jobs-after-football",
-              "quote": "Gaizka Mendieta was a two-time Champions League runner-up at Real Madrid and Djibril Cisse won the thing with Liverpool – and both of them went on to another kind of glamour after retiring from the game: DJ-ing."
-            }
-          ],
-          "prompt": "أي نجم إسباني صار DJ بعد الكورة؟",
-          "options": [
-            "ميندييتا",
-            "خوان كارلوس فاليرون",
-            "روبن باراخا",
-            "خوسيبا إتشيبيريا"
-          ],
-          "reasons": [
-            "صانع لعب إسباني من نفس الجيل",
-            "زميله في فالنسيا",
-            "جناح إسباني من نفس الجيل"
-          ]
-        },
-        {
-          "key": "lg-bendtner",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Nicklas Bendtner changed his number to 52 at Arsenal. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Nicklas Bendtner"
-          ],
-          "readings": [
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
-              "quote": "Nicklas Bendtner did have the No.26 for Arsenal, actually, before doubling it to steal the No.52."
-            },
-            {
-              "source": "90min",
-              "url": "https://www.90min.com/posts/the-strangest-squad-numbers-in-premier-league-history",
-              "quote": "After being allocated the number 26 for Arsenal ahead of the 2009/10 season, Nicklas Bendtner changed his number to 52."
-            },
-            {
-              "source": "ESPN",
-              "url": "https://africa.espn.com/football/story/_/id/37613741/what-inspires-soccer-players-strange-squad-numbers-clairvoyants-michael-jordan-basic-arithmetic",
-              "quote": "Right before the start of the 2009-10 season, Arsenal striker Bendtner decided to double his squad number up from No.26 to No.52."
-            }
-          ],
-          "prompt": "مين مهاجم أرسنال اللي غيّر رقمه من 26 إلى 52؟",
-          "options": [
-            "بيندتنر",
-            "أديبايور",
-            "فان بيرسي",
-            "والكوت"
-          ],
-          "reasons": [
-            "زميله في هجوم أرسنال، ورقمه 25",
-            "زميله في هجوم أرسنال، ورقمه 11",
-            "زميله في أرسنال، ورقمه 14"
-          ]
-        },
-        {
-          "key": "lg-barthez-race",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Fabien Barthez became a racing driver after football. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Fabien Barthez"
-          ],
-          "readings": [
-            {
-              "source": "WhatCulture",
-              "url": "https://whatculture.com/sport/15-footballers-with-bizarre-side-jobs",
-              "quote": "The iconic World Cup winning goalkeeper Fabian Barthez swopped his goalie gloves for the steering wheel upon retirement in 2007, taking up a career in motor-racing."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://fourfourtwo.com/features/players-who-had-unusual-jobs-after-football",
-              "quote": "Fabien Barthez was always a bit crazy (as all good goalkeepers should be), so it was no great surprise to see him pursue a career in the adrenaline-fuelled world of motorsport."
-            },
-            {
-              "source": "nss sports",
-              "url": "https://www.nss-sports.com/en/lifestyle/31923/che-lavoro-fanno-i-calciatori-quando-smettono",
-              "quote": "In 2014, he took part in the 24 Hours of Le Mans for the first time and in 2016, together with Olivier Panis, he founded the Panis Barthez Competition team to race on the famous French circuit."
-            }
-          ],
-          "prompt": "أي حارس عالمي صار سائق سباقات بعد ما اعتزل؟",
-          "options": [
-            "فابيان بارتيز",
-            "أوليفر كان",
-            "بيتر شمايكل",
-            "إدوين فان دير سار"
-          ],
-          "reasons": [
-            "اعتزل وصار في الإدارة والإعلام",
-            "اعتزل وطلع في التلفزيون",
-            "اعتزل وصار إداري في أياكس"
-          ]
-        },
-        {
-          "key": "lg-wiese",
-          "variant": "who-was-it",
-          "difficulty": "medium",
-          "brief": "Goalkeeper Tim Wiese became a WWE wrestler. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Tim Wiese"
-          ],
-          "readings": [
-            {
-              "source": "Late Tackle",
-              "url": "https://latetacklemagazine.com/?p=2008",
-              "quote": "Another former pro who has played on the biggest stage of football took up wrestling, as German goalkeeper Tim Wiese took to throwing people instead of balls."
-            },
-            {
-              "source": "ShortList",
-              "url": "https://shortlist.com/news/footballers-unusual-jobs-emile-heskey-george-weah-pat-nevin",
-              "quote": "There was a reward in store, though, as Wiese was handed a contract by WWE and made his official professional wrestling debut in 2016, not looking one bit out of place."
-            },
-            {
-              "source": "Soccer News",
-              "url": "https://www.soccernews.com/top-10-players-with-weirdest-careers-after-football/338561/",
-              "quote": "Wiese’s first wrestling appearance came as a guest timekeeper at a WWE live event in Frankfurt, whereas the former goalkeeper made his WWE debut in Munich last year when he teamed up with the likes of Sheamus and Cesaro to defeat The Shining Stars and Bo Dallas."
-            }
-          ],
-          "prompt": "أي حارس ألماني ضخّم جسمه وصار مصارع WWE؟",
-          "options": [
-            "تيم فيزه",
-            "ينز ليمان",
-            "رومان فايدنفيلر",
-            "رينيه أدلر"
-          ],
-          "reasons": [
-            "حارس ألمانيا قبله",
-            "حارس ألماني من نفس الجيل",
-            "حارس ألماني من نفس الجيل"
-          ]
-        },
-        {
-          "key": "lg-cantona-actor",
-          "variant": "who-was-it",
-          "difficulty": "easy",
-          "brief": "Eric Cantona became an actor after football. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Eric Cantona"
-          ],
-          "readings": [
-            {
-              "source": "FourFourTwo",
-              "url": "https://fourfourtwo.com/features/players-who-had-unusual-jobs-after-football",
-              "quote": "A fair few footballers have gone into acting, and Eric Cantona, Vinnie Jones and Frank Leboeuf are three of the most notable."
-            },
-            {
-              "source": "Bleacher Report",
-              "url": "https://bleacherreport.com/articles/1035594-25-footballers-who-are-known-for-something-beyond-their-soccer-careers",
-              "quote": "After being perhaps the most flamboyant footballer of the 1990s, Eric Cantona has made a name for himself as an actor, model and politician (well, almost)."
-            }
-          ],
-          "prompt": "أي نجم من مانشستر يونايتد صار ممثل سينما بعد الكورة؟",
-          "options": [
-            "إريك كانتونا",
-            "لويس ساها",
-            "دوايت يورك",
-            "آندي كول"
-          ],
-          "reasons": [
-            "فرنسي لعب مع نفس النادي",
-            "نجم هجوم نفس النادي",
-            "نجم هجوم نفس النادي"
           ]
         },
         {
@@ -2627,187 +1823,6 @@ A global celebration of the greatest figures in football history across eras, em
           ]
         },
         {
-          "key": "lg-figo-pig",
-          "variant": "what-happened",
-          "difficulty": "easy",
-          "brief": "Barcelona fans threw a pig's head at Luís Figo in 2002. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Luís Figo",
-            "2002"
-          ],
-          "readings": [
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/news/pigs-head-car-door-sex-toy-9-weird-things-thrown-football-pitches",
-              "quote": "Arguably the most famous instance of such an occurrence came in 2002 when Barcelona supporters lobbed a pig's head towards Luis Figo."
-            },
-            {
-              "source": "Sky Sports",
-              "url": "https://www.skysports.com/football/news/11828/10070994/el-clasico-moments-figos-pig-head",
-              "quote": "El Clasico moments: Luis Figo's return to the Nou Camp and the pig's head"
-            }
-          ],
-          "prompt": "وش رمى جمهور برشلونة على فيغو بقميص ريال مدريد في كلاسيكو 2002؟",
-          "options": [
-            "راس خنزير",
-            "ديك ميت",
-            "قطة",
-            "دمية بقميصه"
-          ],
-          "reasons": [
-            "من الأشياء الغريبة اللي ترميها الجماهير",
-            "حيوان برضه، بس اللي انرمى غيره",
-            "طريقة مشهورة للاحتجاج على اللاعبين"
-          ]
-        },
-        {
-          "key": "lg-mourinho-vilanova",
-          "variant": "what-happened",
-          "difficulty": "medium",
-          "brief": "José Mourinho poked Tito Vilanova in the eye in 2011. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "José Mourinho",
-            "Tito Vilanova",
-            "2011"
-          ],
-          "readings": [
-            {
-              "source": "The42",
-              "url": "https://the42.ie/mourinho-sorry-for-poking-new-barca-boss-vilanova-in-the-eye-551428-Aug2012",
-              "quote": "Email “Mourinho sorry for poking new Barca boss Vilanova in the eye”."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/news/vilanova-and-mourinho-set-go-eye-eye",
-              "quote": "Tito Vilanova was still Pep Guardiola's Barcelona assistant when he hit the headlines last August after Real Madrid coach Jose Mourinho jabbed him in the eye during a touchline scuffle in the Spanish Super Cup."
-            }
-          ],
-          "prompt": "وش سوّى مورينيو بمساعد غوارديولا في هوشة الكلاسيكو 2011؟",
-          "options": [
-            "دخّل إصبعه في عينه",
-            "رش عليه موية",
-            "سحبه من ربطة عنقه",
-            "داس على رجله"
-          ],
-          "reasons": [
-            "تصير في هوشات الدكة، بس مو هنا",
-            "تصير في هوشات المدربين",
-            "فيلانوفا رد عليه بدفة في راسه"
-          ]
-        },
-        {
-          "key": "lg-messi-napkin",
-          "variant": "what-happened",
-          "difficulty": "easy",
-          "brief": "Messi's first agreement with Barcelona was written on a napkin. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Lionel Messi",
-            "Barcelona"
-          ],
-          "readings": [
-            {
-              "source": "NBC Sports",
-              "url": "https://www.nbcsports.com/soccer/news/lionel-messi-was-signed-by-barcelona-on-a-napkin",
-              "quote": "Cool story out of Spain today where Sid Lowe of The Guardian reports that Lionel Messi was first signed by Barcelona on a napkin."
-            },
-            {
-              "source": "Sportskeeda",
-              "url": "https://www.sportskeeda.com/football/football-10-facts-about-lionel-messi-that-you-did-not-know",
-              "quote": "#2 It was a piece of napkin that started Lionel Messi\\'s career at Barcelona"
-            },
-            {
-              "source": "Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/Lionel_Messi",
-              "quote": "On 14 December, an ultimatum was issued for Barcelona to prove their commitment, and Rexach, with no other paper at hand, wrote a contract on a paper napkin. In February 2001, Messi's family relocated to Barcelona, where they moved into an apartment near the club's stadium, Camp Nou."
-            }
-          ],
-          "prompt": "على وش انكتب أول اتفاق بين برشلونة وميسي وهو طفل؟",
-          "options": [
-            "منديل",
-            "ظهر فاتورة",
-            "تذكرة مباراة",
-            "كرت أعمال"
-          ],
-          "reasons": [
-            "ورقة قريبة في أي مطعم",
-            "شي يلقونه في نادي",
-            "الوكيل كان موجود وقتها"
-          ]
-        },
-        {
-          "key": "lg-mourinho-basket",
-          "variant": "what-happened",
-          "difficulty": "medium",
-          "brief": "Mourinho says he hid in a laundry basket during a ban in 2005. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "José Mourinho",
-            "Chelsea 2005"
-          ],
-          "readings": [
-            {
-              "source": "Sky Sports",
-              "url": "https://www.skysports.com/football/news/11095/11612678/jose-mourinho-explains-how-he-hid-in-laundry-basket-to-escape-ban-while-at-chelsea",
-              "quote": "Jose Mourinho has finally admitted he once got round a two-match ban by hiding in a laundry basket so he could give a Chelsea team talk."
-            },
-            {
-              "source": "Planet Football",
-              "url": "https://www.planetfootball.com/nostalgia/jose-mourinho-chelsea-v-bayern-munich-and-that-laundry-basket",
-              "quote": "Football has made us all do strange things, but we’re not sure it has ever been weirder than the time Jose Mourinho travelled to a Champions League quarter-final in a laundry basket."
-            }
-          ],
-          "prompt": "مورينيو قال إنه كان موقوف وتخبّى عشان يدخل على لاعبين تشيلسي. وين؟",
-          "options": [
-            "سلة الغسيل",
-            "صندوق سيارة المعدات",
-            "تحت طاولة المساج",
-            "شنطة الكور"
-          ],
-          "reasons": [
-            "قريبة من الحكاية، بس مو هي",
-            "موجودة في كل غرفة ملابس",
-            "مع عامل الملابس برضه"
-          ]
-        },
-        {
-          "key": "lg-baggio-refuse",
-          "variant": "what-happened",
-          "difficulty": "hard",
-          "brief": "Baggio, then at Juventus, refused to take a penalty against Fiorentina. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Roberto Baggio",
-            "Fiorentina 1991"
-          ],
-          "readings": [
-            {
-              "source": "These Football Times",
-              "url": "https://thesefootballtimes.co/2015/07/27/in-celebration-of-roberto-baggio/",
-              "quote": "A key moment in the game came when Baggio earned his side a penalty, but then refused to take it."
-            },
-            {
-              "source": "The Gentleman Ultra",
-              "url": "https://gentlemanultra.com/2021/04/06/fiorentina-juventus-and-the-penalty-roberto-baggio-refused-to-take/",
-              "quote": "Fiorentina, Juventus and the penalty Roberto Baggio refused to take"
-            },
-            {
-              "source": "Forza Italian Football",
-              "url": "https://forzaitalianfootball.com/2015/04/when-roberto-baggio-returned-to-fiorentina-with-juventus/",
-              "quote": "However, despite being a penalty kick specialist, he refused to take the spot-kick. His refusal came as Baggio believed his former teammate knew him so well, he would almost certainly stop his shot."
-            }
-          ],
-          "prompt": "باجيو انتقل ليوفنتوس ورجع يلعب ضد فيورنتينا، فريقه القديم. وش سوّى لما جت ضربة جزاء؟",
-          "options": [
-            "رفض يسددها",
-            "سجلها وما احتفل",
-            "سددها برا متعمد",
-            "سجلها وبكى"
-          ],
-          "reasons": [
-            "كثير نجوم يسوونها ضد فريقهم القديم",
-            "ما سددها أصلًا، وزميله ضيّعها",
-            "بكى أهل فلورنسا لما راح، مو هنا"
-          ]
-        },
-        {
           "key": "lg-messi-shirt",
           "variant": "what-happened",
           "difficulty": "easy",
@@ -2833,7 +1848,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Nabil Fekir copied the shirt celebration a few months after Messi did it in 2017 when he held his jersey aloft after scoring for Lyon in a derby match against St Etienne."
             }
           ],
-          "prompt": "وش سوّى ميسي قدام جمهور ريال مدريد بعد هدف الفوز القاتل في 2017؟",
+          "prompt": "وش سوّى ميسي بعد هدفه القاتل على ريال مدريد 2017؟",
           "options": [
             "رفع قميصه لهم",
             "حط يده ورا أذنه",
@@ -2844,307 +1859,6 @@ A global celebration of the greatest figures in football history across eras, em
             "احتفال مشهور له في وقت ثاني",
             "احتفال راؤول المشهور في ملعب برشلونة",
             "ما سواها هناك"
-          ]
-        },
-        {
-          "key": "lg-rio-tv",
-          "variant": "what-happened",
-          "difficulty": "hard",
-          "brief": "Rio Ferdinand injured his knee by watching TV with his foot on a coffee table. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Rio Ferdinand"
-          ],
-          "readings": [
-            {
-              "source": "GOAL",
-              "url": "https://www.goal.com/en/news/ever-banega-run-over-by-his-own-car-the-top-10-bizarre/blt8ae0dfef9c7f7fad",
-              "quote": "Ferdinand, while still at Leeds United in 2001, was lounging at home watching TV with his feet up on the coffee table."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/footballers-who-suffered-ridiculous-injuries",
-              "quote": "But during his time at Elland Road, Ferdinand was out for several weeks with a strained tendon in his knee after watching television in one position for too long and trying to reach the phone with his foot."
-            }
-          ],
-          "prompt": "كيف أصاب ريو فيرديناند ركبته وهو في ليدز؟",
-          "options": [
-            "رجله على الطاولة وهو يتابع التلفزيون",
-            "طاح من درج الطيارة",
-            "ركل باب غرفة الملابس",
-            "كان يلعب مع كلبه"
-          ],
-          "reasons": [
-            "إصابة سفر محتملة",
-            "لاعبين ثانيين سووها",
-            "إصابة بيت مشهورة لغيره"
-          ]
-        },
-        {
-          "key": "lg-banega",
-          "variant": "what-happened",
-          "difficulty": "medium",
-          "brief": "Éver Banega was run over by his own car at a petrol station. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Éver Banega",
-            "2012"
-          ],
-          "readings": [
-            {
-              "source": "Bleacher Report",
-              "url": "https://bleacherreport.com/articles/1288848-20-most-embarrassing-injuries-in-world-football-history",
-              "quote": "From the Spanish league and Valencia, Ever Banega hit the headlines when he stopped at a gas station to fill his car up."
-            },
-            {
-              "source": "Sportskeeda",
-              "url": "https://www.sportskeeda.com/football/10-weirdest-injuries-football",
-              "quote": "“The player Ever Banega has suffered an accident with his own car after training on Sunday when he received a trauma to his left leg that caused a fracture to his tibia and the perone bones.” – Valencia’s official statement."
-            },
-            {
-              "source": "Planet Football",
-              "url": "https://www.planetfootball.com/lists-and-rankings/salad-cream-dog-pss-drills-tricycles-13-strangest-injuries",
-              "quote": "Banega’s story of being run over by his own car doesn’t quite live up to Brian Harvey’s, but the then-Valencia midfielder missed six months in 2012 after failing to put on the handbrake when filling up at a petrol station, with his car rolling back and trapping his leg against the curb."
-            }
-          ],
-          "prompt": "وش اللي صار لبانيغا في محطة البنزين وكسر رجله؟",
-          "options": [
-            "سيارته مشت عليه",
-            "انفجر الكفر",
-            "طاح عليه الخرطوم",
-            "تزحلق بالبنزين"
-          ],
-          "reasons": [
-            "ممكنة في أي محطة",
-            "ممكنة في أي محطة",
-            "ممكنة، بس مو اللي صار"
-          ]
-        },
-        {
-          "key": "lg-asensio",
-          "variant": "what-happened",
-          "difficulty": "medium",
-          "brief": "Marco Asensio missed a match because of a pimple from shaving his legs. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Marco Asensio",
-            "2017"
-          ],
-          "readings": [
-            {
-              "source": "The Irish Times",
-              "url": "https://www.irishtimes.com/sport/soccer/champions-league/marco-asensio-left-scarlet-as-pimple-rules-him-out-of-madrid-game-1.3219650",
-              "quote": "Marco Asensio will miss Real Madrid’s Champions League opener on Wednesday night due to an infection caused by shaving his legs."
-            },
-            {
-              "source": "Sky Sports",
-              "url": "https://www.skysports.com/football/news/11065/11034691/real-madrids-marco-asensio-misses-european-tie-with-infected-pimple",
-              "quote": "Marco Asensio missed the club's opening Champions League group game against APOEL Nicosia with an infected pimple - reportedly as a result of shaving his legs."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/footballers-who-suffered-ridiculous-injuries",
-              "quote": "Marco Asensio missed Real Madrid's Champions League clash against APOEL in September 2017 with an infected pimple after shaving his legs with an epilator."
-            }
-          ],
-          "prompt": "ليش غاب أسينسيو عن مباراة لريال مدريد في دوري الأبطال 2017؟",
-          "options": [
-            "حبة من حلاقة رجوله",
-            "نام عن الباص",
-            "لدغته نحلة",
-            "تسمم من السوشي"
-          ],
-          "reasons": [
-            "عذر لاعبين ثانيين",
-            "غريبة مثلها، بس مو هي",
-            "عذر معروف للغياب"
-          ]
-        },
-        {
-          "key": "lg-toure-last",
-          "variant": "what-happened",
-          "difficulty": "hard",
-          "brief": "Kolo Touré missed the restart because he insisted on leaving the dressing room last. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Kolo Touré",
-            "2009"
-          ],
-          "readings": [
-            {
-              "source": "GOAL",
-              "url": "https://www.goal.com/en/lists/footballs-famous-superstitions-terrys-toilet-trick-kissing/srzewxt4svm313jlvgsgwg561",
-              "quote": "As Toure waited for Gallas, Arsenal began the second half with nine men."
-            },
-            {
-              "source": "GiveMeSport",
-              "url": "https://www.givemesport.com/1557909-10-of-the-most-ridiculous-superstitions-in-football-featuring-cristiano-ronaldo-john-terry-and-pele",
-              "quote": "But Toure refused to come out before Gallas and the game resumed without either of them, leaving Arsenal down to nine men."
-            },
-            {
-              "source": "Bleacher Report",
-              "url": "https://bleacherreport.com/articles/1462008-10-most-ridiculous-superstitions-in-world-football",
-              "quote": "With Toure’s then central-defensive partner William Gallas receiving half-time treatment on an injury, Toure refused to come out before Gallas and the game restarted without them."
-            }
-          ],
-          "prompt": "كولو توريه تأخر عن بداية الشوط الثاني في مباراة لأرسنال. ليش؟",
-          "options": [
-            "لازم يطلع آخر واحد",
-            "ضيّع جزمته",
-            "كان يتعالج",
-            "نسي رقمه الجديد"
-          ],
-          "reasons": [
-            "ممكنة، بس مو السبب",
-            "زميله غالاس هو اللي كان يتعالج",
-            "ما غيّر رقمه وقتها"
-          ]
-        },
-        {
-          "key": "lg-schwarz-space",
-          "variant": "what-happened",
-          "difficulty": "hard",
-          "brief": "Stefan Schwarz's Sunderland contract banned space travel. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Stefan Schwarz",
-            "Sunderland 1999"
-          ],
-          "readings": [
-            {
-              "source": "Balls.ie",
-              "url": "https://balls.ie/football/the-maddest-contract-clauses-in-football-487783",
-              "quote": "In 1999, Swedish international Stefan Schwarz had dreams of flying into space."
-            },
-            {
-              "source": "WhatCulture",
-              "url": "https://whatculture.com/sport/10-insanely-weird-football-contract-clauses",
-              "quote": "Schwarz had expressed a desire to be one of the first to sign up for commercial flights to space."
-            },
-            {
-              "source": "GiveMeSport",
-              "url": "https://www.givemesport.com/1571108-ten-of-the-most-bizarre-contract-clauses-in-football-history",
-              "quote": "When Schwarz signed for Sunderland from Valencia in 1999, he was considering signing up for one of the first commercial flights to space."
-            }
-          ],
-          "prompt": "سندرلاند حط في عقد السويدي ستيفان شفارتز بند يمنعه من شي. وش هو؟",
-          "options": [
-            "السفر للفضاء",
-            "القفز بالمظلة",
-            "ركوب الدراجات النارية",
-            "التزلج"
-          ],
-          "reasons": [
-            "بند مشهور في عقود ثانية",
-            "بند مشهور في عقود الرياضيين",
-            "بند في عقد النرويجي بيورنيبي مع ليفربول"
-          ]
-        },
-        {
-          "key": "lg-bergkamp-fly",
-          "variant": "what-happened",
-          "difficulty": "medium",
-          "brief": "Dennis Bergkamp did not fly, and it was in his Arsenal contract. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Dennis Bergkamp",
-            "Arsenal"
-          ],
-          "readings": [
-            {
-              "source": "CF Montréal",
-              "url": "https://en.cfmontreal.com/news/famous-nicknames-second-part",
-              "quote": "Dennis Bergkamp “The Non-Flying Dutchman”"
-            },
-            {
-              "source": "Balls.ie",
-              "url": "https://balls.ie/football/the-maddest-contract-clauses-in-football-487783",
-              "quote": "One of the more well publicised clauses, Arsenal legend Bergkamp wasn't willing to get on a plane."
-            },
-            {
-              "source": "GiveMeSport",
-              "url": "https://www.givemesport.com/1571108-ten-of-the-most-bizarre-contract-clauses-in-football-history",
-              "quote": "Bergkamp made sure he wasn’t required to travel on trips where the club needed to take a flight, meaning he missed many European away matches."
-            }
-          ],
-          "prompt": "وش اللي رفض بيركامب يسويه مع أرسنال طول سنينه؟",
-          "options": [
-            "يركب طيارة",
-            "يسدد ضربات الجزاء",
-            "ينزل احتياط",
-            "يعطي مقابلات"
-          ],
-          "reasons": [
-            "سدد كم وحدة معهم",
-            "نزل احتياط كثير آخر سنينه",
-            "كان يطلع في المقابلات عادي"
-          ]
-        },
-        {
-          "key": "lg-ronaldinho-jail",
-          "variant": "what-happened",
-          "difficulty": "medium",
-          "brief": "Ronaldinho won a prison football tournament in Paraguay and the prize was a pig. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Ronaldinho",
-            "Paraguay 2020"
-          ],
-          "readings": [
-            {
-              "source": "The Daily Star",
-              "url": "https://www.thedailystar.net/node/1881079",
-              "quote": "The prize was one worthy of champions as well: a 16kg pig to the winner."
-            },
-            {
-              "source": "Football España",
-              "url": "https://www.football-espana.net/2020/03/13/former-barcelona-star-ronaldinho-in-prison-football-tournament-to-win-suckling-pig",
-              "quote": "Former Barcelona star Ronaldinho is set to play in a prison football tournament in Paraguay for the chance to win a 16kg suckling pig."
-            },
-            {
-              "source": "The Irish Times",
-              "url": "https://www.irishtimes.com/sport/soccer/ronaldinho-showcases-old-samba-magic-in-a-paraguayan-prison-1.4205102",
-              "quote": "Others said he was asked to play under the stipulation that he would not be allowed to score in the tournament, in which the trophy was a 16kg roast pig."
-            }
-          ],
-          "prompt": "رونالدينيو فاز ببطولة كورة وهو في السجن في باراغواي. وش كانت الجائزة؟",
-          "options": [
-            "خنزير",
-            "كرتون سجاير",
-            "تلفزيون",
-            "خروف"
-          ],
-          "reasons": [
-            "عملة السجون المشهورة",
-            "جائزة منطقية",
-            "أقرب شي للجائزة الأصلية"
-          ]
-        },
-        {
-          "key": "lg-zamorano",
-          "variant": "what-happened",
-          "difficulty": "medium",
-          "brief": "Iván Zamorano put a plus sign between 1 and 8 after giving up the No. 9. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Iván Zamorano",
-            "Inter 1998"
-          ],
-          "readings": [
-            {
-              "source": "Sportskeeda",
-              "url": "https://www.sportskeeda.com/football/the-strangest-kit-numbers-football-history",
-              "quote": "This meant that Zamorano lost his shirt, but after refusing to wear any other number he elected for 1+8."
-            },
-            {
-              "source": "90min",
-              "url": "https://www.90min.com/posts/strangest-shirt-numbers-football-history-donnarumma-ronaldo-messi",
-              "quote": "As Zamorano didn't want to not be number nine, he chose 18 and had a plus sign put in the middle to make nine."
-            }
-          ],
-          "prompt": "زامورانو تنازل عن الرقم 9 في إنتر. كيف احتفظ فيه بذكاء؟",
-          "options": [
-            "لبس 18 وبين الرقمين علامة زايد",
-            "لبس 27 لأن مجموعه 9",
-            "لبس 99",
-            "كتب 9 على الشورت"
-          ],
-          "reasons": [
-            "يطلع 9 بالحساب، بس مو هي",
-            "هذا رونالدو مع ميلان",
-            "الشورت عليه نفس رقم القميص"
           ]
         },
         {
@@ -3173,7 +1887,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "'Why Always Me?': Mario Balotelli's celebration as Man City win 6-1 at Man Utd - October 2011"
             }
           ],
-          "prompt": "وش كان مكتوب على فانيلة بالوتيلي لما سجل في ديربي مانشستر 2011؟",
+          "prompt": "وش كتب بالوتيلي على فانيلته تحت قميصه في الديربي 2011؟",
           "options": [
             "Why always me?",
             "Just do it",
@@ -3184,74 +1898,6 @@ A global celebration of the greatest figures in football history across eras, em
             "شعار شركة رياضية مشهورة",
             "ما كانت هي الجملة",
             "جملة انتشرت بعدها"
-          ]
-        },
-        {
-          "key": "lg-drogba-war",
-          "variant": "what-happened",
-          "difficulty": "hard",
-          "brief": "Didier Drogba knelt with his team-mates on TV and begged for an end to the civil war in 2005. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Didier Drogba",
-            "Ivory Coast 2005"
-          ],
-          "readings": [
-            {
-              "source": "GOAL",
-              "url": "https://www.goal.com/en/lists/we-beg-you-on-our-knees-how-chelsea-legend-didier-drogba-helped-halt-a-civil-war/blt8aba42456980b635",
-              "quote": "“Today we implore you on our knees,” Drogba declared, dropping to one knee and prompting his teammates to do the same."
-            },
-            {
-              "source": "CNN",
-              "url": "https://amp.cnn.com/cnn/2017/11/11/football/ivory-coast-didier-drogba-stops-civil-war-copa",
-              "quote": "By the time Drogba addressed the nation from the Al-Merrikh Stadium in October 2005, the civil war had been raging for three years."
-            }
-          ],
-          "prompt": "ساحل العاج تأهلت لمونديال 2006. وش سوّى دروغبا في غرفة الملابس على الهوا؟",
-          "options": [
-            "ركع وطلب وقف الحرب",
-            "أعلن اعتزاله",
-            "وعد يبني ملعب",
-            "اتصل على الرئيس"
-          ],
-          "reasons": [
-            "كمّل دولي بعدها سنين",
-            "بنى مستشفى، بس مو هنا",
-            "الكلام كان لكل البلد"
-          ]
-        },
-        {
-          "key": "lg-r9-milan",
-          "variant": "what-happened",
-          "difficulty": "easy",
-          "brief": "Ronaldo wore 99 at AC Milan because Filippo Inzaghi had the No. 9. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Ronaldo",
-            "AC Milan 2007"
-          ],
-          "readings": [
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/footballers-who-wore-unusual-shirt-numbers",
-              "quote": "Filippo Inzaghi wore the No.9 shirt at Milan, so Ronaldo chose 99 instead."
-            },
-            {
-              "source": "Sportskeeda",
-              "url": "https://www.sportskeeda.com/football/history-football-squad-numbers-explained",
-              "quote": "Ronaldo famously wore number 99 for AC Milan; former Barnet manager Edgar Davids had assigned number 1 to himself with the hope of “starting a trend”; defender William Gallas donned the number 10 jersey during his spell at the Emirates Stadium and more recently, forward Samuel Eto’o turned out for Everton wearing number 5."
-            }
-          ],
-          "prompt": "رونالدو البرازيلي راح ميلان ولقى الـ9 مع إنزاغي. أي رقم لبس؟",
-          "options": [
-            "99",
-            "90",
-            "18",
-            "80"
-          ],
-          "reasons": [
-            "فيه التسعة، بس مو هو اللي اختاره",
-            "زامورانو لبسه في إنتر بعلامة زايد",
-            "رقم رونالدينيو مع ميلان"
           ]
         },
         {
@@ -3275,7 +1921,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Catching Neil Sullivan off his line in injury time at Wimbledon's temporary Selhurst Park digs, Manchester United product Beckham sent the ball onto a floating, swirling trajectory from before the halfway line that perfectly found the onion bag without the aid of a bounce."
             }
           ],
-          "prompt": "بيكهام سجل هدف من نص الملعب في 1996. على مين؟",
+          "prompt": "على مين سجل بيكهام هدفه من نص الملعب في 1996؟",
           "options": [
             "ويمبلدون",
             "كريستال بالاس",
@@ -3314,7 +1960,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Zinedine Zidane vs Bayer Leverkusen (2002)"
             }
           ],
-          "prompt": "طايرة زيدان التاريخية في نهائي دوري الأبطال 2002، على مين كانت؟",
+          "prompt": "على مين كانت طايرة زيدان في نهائي دوري الأبطال 2002؟",
           "options": [
             "باير ليفركوزن",
             "بايرن ميونخ",
@@ -3348,7 +1994,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "What's mind-boggling is, given his unfavorable track record, controversial tactics and the French team already in the midst of a PR nightmare after Thierry Henry's handball against Ireland, why he was still in charge of the team before the tournament."
             }
           ],
-          "prompt": "هنري لمس الكرة بيده وأهّل فرنسا لمونديال 2010. على حساب مين؟",
+          "prompt": "على حساب مين تأهلت فرنسا بيد هنري لمونديال 2010؟",
           "options": [
             "إيرلندا",
             "النرويج",
@@ -3387,7 +2033,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Higuita's most notable use of the scorpion was when he performed it while clearing a cross from Jamie Redknapp during a friendly against England at Wembley Stadium on 6 September 1995, earning him considerable media attention."
             }
           ],
-          "prompt": "هيغيتا سوّى صدّة العقرب المشهورة قدام أي منتخب؟",
+          "prompt": "قدام أي منتخب سوّى هيغيتا صدّة العقرب؟",
           "options": [
             "إنجلترا",
             "إيطاليا",
@@ -3421,7 +2067,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "He was thus called up for the Tournoi de France, the pre-World Cup friendly shindig in which Roberto Carlos scored that banana free-kick, before Brazil headed off to the slightly bigger distraction of the Copa America."
             }
           ],
-          "prompt": "فاول روبرتو كارلوس اللي لفّ لفة مستحيلة في 1997، على مين كان؟",
+          "prompt": "على مين كان فاول روبرتو كارلوس المستحيل في 1997؟",
           "options": [
             "فرنسا",
             "إيطاليا",
@@ -3455,7 +2101,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Dennis Bergkamp is quick to shush those who claim his otherworldly strike against Newcastle in 2002 was a fluke."
             }
           ],
-          "prompt": "بيركامب لفّ على المدافع بلمسة سحرية وسجل في 2002. على مين؟",
+          "prompt": "على مين سجل بيركامب هدف اللفّة السحرية في 2002؟",
           "options": [
             "نيوكاسل",
             "ليستر سيتي",
@@ -3489,7 +2135,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "It’s been hailed as the (***)Goal of the Century(***) but is Zlatan Ibrahimovic(***)s fourth goal in Sweden(***)s 4-2 win over England worthy of a spot in the hall of fame? [Reuters]"
             }
           ],
-          "prompt": "مقصية إبراهيموفيتش من خارج المنطقة في 2012، على أي منتخب؟",
+          "prompt": "على أي منتخب سجل إبراهيموفيتش مقصيته البعيدة في 2012؟",
           "options": [
             "إنجلترا",
             "إيطاليا",
@@ -3523,7 +2169,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Or how about Marco Van Basten(***)s strike for the Netherlands against the Soviet Union in the 1988 European Championship final? [GETTY]"
             }
           ],
-          "prompt": "طايرة فان باستن من زاوية شبه مستحيلة كانت في نهائي يورو 1988. على مين؟",
+          "prompt": "على مين كانت طايرة فان باستن في نهائي يورو 1988؟",
           "options": [
             "الاتحاد السوفييتي",
             "ألمانيا الغربية",
@@ -3562,7 +2208,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "After scoring a brilliant solo goal against Scotland, Paul Gascoigne lay down on the Wembley pitch as Alan Shearer, Steve McManaman and Jamie Redknapp poured liquid down his throat from a water bottle in a re-enactment of the \"dentist's chair\" routine."
             }
           ],
-          "prompt": "غاسكوين رفع الكرة فوق المدافع وسجل وانسدح يشرب في يورو 96. على مين؟",
+          "prompt": "على مين سجل غاسكوين هدفه المشهور في يورو 96؟",
           "options": [
             "اسكتلندا",
             "هولندا",
@@ -3601,7 +2247,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Accadde oggi, George Weah e il \"coast to coast\" contro il Verona"
             }
           ],
-          "prompt": "جورج ويا قطع الملعب كله وسجل لميلان في 1996. على مين؟",
+          "prompt": "على مين قطع جورج ويا الملعب كله وسجل لميلان؟",
           "options": [
             "هيلاس فيرونا",
             "بارما",
@@ -3612,45 +2258,6 @@ A global celebration of the greatest figures in football history across eras, em
             "من فرق الدوري نفس الموسم",
             "من فرق الدوري نفس الموسم",
             "من فرق الدوري نفس الموسم"
-          ]
-        },
-        {
-          "key": "lg-cantona-kick",
-          "variant": "against-whom",
-          "difficulty": "medium",
-          "brief": "Eric Cantona's kung-fu kick was at a Crystal Palace fan. (sources in content-sources/football/football-legends/legend-moments.json). Text question, no picture.",
-          "subject": [
-            "Eric Cantona",
-            "1995"
-          ],
-          "readings": [
-            {
-              "source": "Khel Now",
-              "url": "https://khelnow.com/football/2023-04-world-football-longest-bans-english-football-history",
-              "quote": "Eric Cantona, who was banned for nine months in 1995 for kung fu kicking a Crystal Palace fan, is ranked fourth."
-            },
-            {
-              "source": "90min",
-              "url": "https://www.90min.com/posts/the-biggest-bans-in-football-history",
-              "quote": "After hearing racial slurs from a member of the Crystal Palace crowd in 1995, Cantona lost his temper and kicked Matthew Simmons in the chest."
-            },
-            {
-              "source": "Bleacher Report",
-              "url": "https://bleacherreport.com/articles/2302746-the-10-strangest-football-press-conferences-ever",
-              "quote": "Eric Cantona earned a four-month ban and 120 hours of community service after he kicked and punched an abusive Crystal Palace fan at Selhurst Park in January of 1995."
-            }
-          ],
-          "prompt": "كانتونا نط وركل واحد من الجمهور في 1995. كان جمهور أي فريق؟",
-          "options": [
-            "كريستال بالاس",
-            "ليدز يونايتد",
-            "ليفربول",
-            "تشيلسي"
-          ],
-          "reasons": [
-            "فريق كانتونا القديم",
-            "غريم مانشستر يونايتد",
-            "من فرق لندن في نفس الموسم"
           ]
         },
         {
@@ -3679,7 +2286,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Gareth Bale vs Liverpool (2018)"
             }
           ],
-          "prompt": "بيل نزل احتياط وسجل مقصية في نهائي دوري الأبطال 2018. على مين؟",
+          "prompt": "على مين سجل بيل مقصيته في نهائي دوري الأبطال 2018؟",
           "options": [
             "ليفربول",
             "يوفنتوس",
@@ -3718,7 +2325,7 @@ A global celebration of the greatest figures in football history across eras, em
               "quote": "Cristiano Ronaldo thanked Juventus fans who applauded his stunning bicycle kick goal for Real Madrid against the Italian side on Tuesday and said he had been hoping for a long time to score in such spectacular fashion."
             }
           ],
-          "prompt": "كريستيانو سجل مقصية وجمهور الخصم وقف يصفق له في 2018. مين الخصم؟",
+          "prompt": "على مين سجل كريستيانو مقصيته مع ريال مدريد في 2018؟",
           "options": [
             "يوفنتوس",
             "ليفربول",
@@ -3731,7 +2338,8 @@ A global celebration of the greatest figures in football history across eras, em
             "طلع من ريال مدريد في نفس الموسم"
           ]
         }
-      ]
+      ],
+      "capacity": 22
     },
     {
       "familyKey": "legend-nicknames",
