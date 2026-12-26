@@ -163,9 +163,9 @@ describe('زمن الطيبين: the Scope catalog', () => {
     const pictures = bomb.filter((family) => family.evidenceType !== 'none');
     expect(pictures.map((family) => family.familyKey)).toEqual([
       'artist-photo',
-      // The engine draws it; the duet is one photo of two singers.
-      'song-in-drawings',
+      // One photo of two singers; the drawings are the engine's own.
       'duet-song',
+      'song-in-drawings',
     ]);
     expect(
       bomb
