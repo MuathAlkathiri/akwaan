@@ -110,7 +110,7 @@ export interface ClosestRuntimeItem {
 export function closestItemTimerSeconds(
   item?: Partial<ClosestRuntimeItem> | null,
 ): number {
-  // A voice question listens to its clip first; the 20 recording seconds
+  // A voice question listens to its clip first; the recording seconds
   // start only once it has played.
   return item?.slider?.mode === 'voice-mimic'
     ? closestVoiceMimicListenSeconds(item.slider.clipSeconds) +

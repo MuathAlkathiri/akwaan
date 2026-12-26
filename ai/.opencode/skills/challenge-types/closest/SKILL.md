@@ -279,7 +279,7 @@ plays on the shared screen, and each team's assigned player (Captain / assigned
 turn answerer) records their mimicry at the same time; the closer similarity
 score to `100` wins the item.
 
-- **Timing & attempts:** **20 seconds** (`CLOSEST_VOICE_MIMIC_TIMER_SECONDS`),
+- **Timing & attempts:** **40 seconds** a team (`CLOSEST_VOICE_MIMIC_TIMER_SECONDS`),
   up to **2 takes** (`CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS`) per team. Each take is
   capped at `maxRecordSeconds` (whole seconds `3..10`, default `8`).
 - **Per-challenge cap:** **at most 1 `voice-mimic` item out of the 3 items** in
@@ -295,12 +295,12 @@ score to `100` wins the item.
   asset carrying a non-empty `url`.
 - **Listening before recording:** the room hears the reference clip first.
   The server opens recording `ceil(clipSeconds) + 1` seconds after the item
-  starts (8 s assumed when `clipSeconds` is absent), then the 20 s window runs.
+  starts (8 s assumed when `clipSeconds` is absent), then the 40 s window runs.
   `clipSeconds` is measured automatically when the clip is uploaded in Admin.
 - **One team at a time:** teams record in turn so two voices never overlap in
   the room (first team alternates by item index). When the first team's take
   is scored, it skips, or its time runs out, the clip plays again and the
-  second team gets its own listening window plus 20 s. Equal voice scores are
+  second team gets its own listening window plus 40 s. Equal voice scores are
   a tie (arrival order is not a tie-break when teams take turns).
 - **Clock stops on send:** the moment a take reaches the server its team's
   clock stops while it is judged (bounded by a 60 s safety hold). If the judge
