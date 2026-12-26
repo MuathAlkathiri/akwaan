@@ -1,0 +1,156 @@
+[
+  {
+    "key": "maghreb-music-duet-youm-wara-youm",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«يوم ورا يوم» هي الأغنية اللي جمعت سميرة سعيد والشاب مامي.",
+    "subject": [
+      "يوم ورا يوم",
+      "سميرة سعيد",
+      "الشاب مامي"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "يوم ورا يوم",
+      "يوم ورى يوم",
+      "يوم وراء يوم",
+      "Youm Wara Youm",
+      "Yom Wara Yom"
+    ],
+    "artists": [
+      {
+        "name": "سميرة سعيد",
+        "search": "Samira Said سميرة سعيد portrait"
+      },
+      {
+        "name": "الشاب مامي",
+        "search": "Cheb Mami الشاب مامي portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "ويكيبيديا",
+        "url": "https://ar.wikipedia.org/wiki/سميرة_سعيد",
+        "quote": "قدمت ديو مع الشاب مامي يوم ورا يوم 2002 والذي حقق نجاحا هائلا"
+      }
+    ]
+  },
+  {
+    "key": "maghreb-music-duet-mas-w-loli",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«ماس ولولي» هي الأغنية اللي جمعت الشاب خالد وديانا حداد.",
+    "subject": [
+      "ماس ولولي",
+      "الشاب خالد",
+      "ديانا حداد"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "ماس ولولي",
+      "ماس و لولي",
+      "الماس ولولي",
+      "Mas Wi Loli",
+      "Mas W Loly"
+    ],
+    "artists": [
+      {
+        "name": "الشاب خالد",
+        "search": "Cheb Khaled الشاب خالد portrait"
+      },
+      {
+        "name": "ديانا حداد",
+        "search": "Diana Haddad ديانا حداد portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/mas-wi-loli/1097702965?i=1097702972",
+        "quote": "Listen to Mas Wi Loli by Cheb Khaled & Diana Hadad on Apple Music"
+      }
+    ]
+  },
+  {
+    "key": "maghreb-music-duet-ensay",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«إنساي» هي الأغنية اللي جمعت سعد لمجرد ومحمد رمضان.",
+    "subject": [
+      "إنساي",
+      "سعد لمجرد",
+      "محمد رمضان"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "إنساي",
+      "انساي",
+      "أنساي",
+      "انساى",
+      "Ensay",
+      "Insay"
+    ],
+    "artists": [
+      {
+        "name": "سعد لمجرد",
+        "search": "Saad Lamjarred سعد لمجرد portrait"
+      },
+      {
+        "name": "محمد رمضان",
+        "search": "Mohamed Ramadan actor محمد رمضان portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/ensay/1474373950?i=1474373951",
+        "quote": "Listen to Ensay by Saad Lamjarred & Mohamed Ramadan on Apple Music"
+      },
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/981431",
+        "quote": "سعد المجرد ومحمد رمضان - إنساي"
+      }
+    ]
+  },
+  {
+    "key": "maghreb-music-duet-desert-rose",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Desert Rose» هي الأغنية اللي جمعت Sting والشاب مامي.",
+    "subject": [
+      "Desert Rose",
+      "Sting",
+      "الشاب مامي"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Desert Rose",
+      "ديزرت روز",
+      "ديزيرت روز",
+      "وردة الصحراء"
+    ],
+    "artists": [
+      {
+        "name": "Sting",
+        "search": "Sting singer portrait"
+      },
+      {
+        "name": "الشاب مامي",
+        "search": "Cheb Mami الشاب مامي portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Desert_Rose_(Sting_song)",
+        "quote": "is a song by British musician Sting featuring Algerian raï singer Cheb Mami"
+      },
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/desert-rose-feat-cheb-mami/1771700915?i=1771701388",
+        "quote": "Desert Rose (feat. Cheb Mami)"
+      }
+    ]
+  }
+]

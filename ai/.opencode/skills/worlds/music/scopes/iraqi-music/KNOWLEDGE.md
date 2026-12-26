@@ -2240,6 +2240,175 @@ associations are deterministic and safe for flagship material.
         }
       ],
       "capacity": 6
+    },
+    {
+      "familyKey": "who-made-it",
+      "name": "لحن مين؟",
+      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/iraqi-music/who-made-it.json).",
+      "playerSolve": "كل ملحن له طعم، وكل شاعر له كلام.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "lyricist",
+          "name": "كلمات مين؟",
+          "brief": "Who wrote the words of a song everybody knows.",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "iraqi-music-lyricist-zidini-ishqan",
+          "variant": "lyricist",
+          "difficulty": "hard",
+          "brief": "نزار قباني هو اللي كتب «زيديني عشقاً» لكاظم الساهر.",
+          "subject": [
+            "نزار قباني",
+            "زيديني عشقاً"
+          ],
+          "prompt": "مين كتب «زيديني عشقاً» لكاظم الساهر؟",
+          "options": [
+            "نزار قباني",
+            "كريم العراقي",
+            "حسن المرواني",
+            "أسعد الغريري"
+          ],
+          "reasons": [
+            "كتب لكاظم الساهر أغاني كثيرة",
+            "كتب له «أنا وليلى»",
+            "كتب لكاظم الساهر أغاني ثانية"
+          ],
+          "readings": [
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/نزار_قباني",
+              "quote": "كاظم الساهر: إني خيّرتك فاختاري. زيديني عشقًا"
+            }
+          ]
+        },
+        {
+          "key": "iraqi-music-lyricist-abart-al-shat",
+          "variant": "lyricist",
+          "difficulty": "hard",
+          "brief": "عزيز الرسام هو اللي كتب «عبرت الشط» لكاظم الساهر.",
+          "subject": [
+            "عزيز الرسام",
+            "عبرت الشط"
+          ],
+          "prompt": "مين كتب «عبرت الشط» لكاظم الساهر؟",
+          "options": [
+            "عزيز الرسام",
+            "كريم العراقي",
+            "أسعد الغريري",
+            "نزار قباني"
+          ],
+          "reasons": [
+            "كتب لكاظم الساهر أغاني كثيرة",
+            "كتب لكاظم في بداياته",
+            "غنى له كاظم الساهر قصائد كثيرة"
+          ],
+          "readings": [
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/كاظم_الساهر",
+              "quote": "في أغنية «عبرت الشط» من كلمات عزيز الرسام"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/عزيز_الرسام",
+              "quote": "«شلون أودعك يالعزيز» و«عبرت الشط علي مودك»"
+            }
+          ]
+        },
+        {
+          "key": "iraqi-music-lyricist-tathakkar",
+          "variant": "lyricist",
+          "difficulty": "hard",
+          "brief": "كريم العراقي هو اللي كتب «تذكر» لكاظم الساهر.",
+          "subject": [
+            "كريم العراقي",
+            "تذكر"
+          ],
+          "prompt": "مين كتب «تذكر» لكاظم الساهر؟",
+          "options": [
+            "كريم العراقي",
+            "نزار قباني",
+            "عزيز الرسام",
+            "أسعد الغريري"
+          ],
+          "reasons": [
+            "غنى له كاظم الساهر قصائد كثيرة",
+            "كتب له «عبرت الشط»",
+            "كتب لكاظم في بداياته"
+          ],
+          "readings": [
+            {
+              "source": "emaratalyoum.com",
+              "url": "https://www.emaratalyoum.com/life/four-sides/2023-09-01-1.1779368",
+              "quote": "وحصل على جائزة منظمة اليونسيف لأفضل أغنية إنسانية عن قصيدة تذكّر التي لحنها وغناها الفنان كاظم الساهر"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/كريم_العراقي",
+              "quote": "حصل على جائزة منظمة اليونسيف لأفضل أغنية إنسانية عن قصيدة تذكّر التي لحنها وغناها الفنان كاظم الساهر"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/iraqi-music/duets.json): سيف نبيل وبلقيس. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 1,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 1,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "ممكن",
+          "accepted": [
+            "Momken",
+            "Mumkin"
+          ],
+          "search": "Saif Nabeel سيف نبيل and Balqees Fathi بلقيس فتحي together"
+        }
+      ]
     }
   ]
 }

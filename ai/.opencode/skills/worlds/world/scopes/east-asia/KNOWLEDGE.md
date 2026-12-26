@@ -36,6 +36,10 @@ changed in its list, then the script is run again.
 | `country-numbers` | أرقام الدولة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-line` | على الخط | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `word-meaning` | عندهم وش معناها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `own-name` | اسم الدولة عند أهلها | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `ride` | يتنقلون بإيش؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `what-year` | متى صارت؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-currency` | عملة الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `country-flag` | علم الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `accent-mimic` | قلّد لهجتهم | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
@@ -2423,6 +2427,948 @@ changed in its list, then the script is run again.
           "pictureHides": [
             "the red autumn bushes, tulips, crowds close up",
             "the flag of Saudi Arabia"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "word-meaning",
+      "name": "عندهم وش معناها؟",
+      "description": "كلمة نعرفها، ومعناها عندهم غير. الخيارات الغلط منها معناها عندنا، ولكل واحد سبب يغري. كل سؤال من القائمة بالحرف (content-sources/world/east-asia/meanings.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يكتشف إن الكلمة اللي يعرفها معناها عندهم شي ثاني.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "foreign-word",
+          "name": "كلمة من لغتهم",
+          "brief": "كلمة من لغتهم تشبه كلمة عندنا، ومعناها ثاني.",
+          "capacity": 8
+        }
+      ],
+      "capacity": 8,
+      "bank": [
+        {
+          "key": "mean-my-makan",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«ماكان» في ماليزيا معناها «أكل».",
+          "subject": [
+            "ماكان",
+            "makan"
+          ],
+          "prompt": "في ماليزيا، وش معنى «ماكان»؟",
+          "options": [
+            "أكل",
+            "موقع",
+            "نوم",
+            "سفر"
+          ],
+          "reasons": [
+            "تنسمع مثل «مكان»",
+            "كلمة تحتاجها في السفر",
+            "كلمة تحتاجها في السفر"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/makan",
+              "quote": "(ambitransitive, literally) to eat"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/makan",
+              "quote": "Malay"
+            }
+          ]
+        },
+        {
+          "key": "mean-my-ayam",
+          "variant": "foreign-word",
+          "difficulty": "easy",
+          "brief": "«أيام» في ماليزيا معناها «دجاج».",
+          "subject": [
+            "أيام",
+            "ayam"
+          ],
+          "prompt": "في ماليزيا، وش معنى «أيام»؟",
+          "options": [
+            "دجاج",
+            "أسابيع",
+            "سمك",
+            "رز"
+          ],
+          "reasons": [
+            "أيام عندنا وقت",
+            "أكل بعد",
+            "أكل بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/ayam",
+              "quote": "chicken, a domesticated subspecies of red junglefowl"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/ayam",
+              "quote": "Malay"
+            }
+          ]
+        },
+        {
+          "key": "mean-id-abu-abu",
+          "variant": "foreign-word",
+          "difficulty": "hard",
+          "brief": "«أبو أبو» في إندونيسيا معناها «رمادي».",
+          "subject": [
+            "أبو أبو",
+            "abu-abu"
+          ],
+          "prompt": "في إندونيسيا، وش معنى «أبو أبو»؟",
+          "options": [
+            "رمادي",
+            "جد",
+            "أصفر",
+            "توأم"
+          ],
+          "reasons": [
+            "أبو الأبو جد",
+            "لون بعد",
+            "الكلمة مكررة مرتين"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/abu-abu",
+              "quote": "abu-abu grey (colour) Synonym: kelabu"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/abu-abu",
+              "quote": "Indonesian"
+            }
+          ]
+        },
+        {
+          "key": "mean-jp-hai",
+          "variant": "foreign-word",
+          "difficulty": "easy",
+          "brief": "«هاي» في اليابان معناها «نعم».",
+          "subject": [
+            "هاي",
+            "hai はい"
+          ],
+          "prompt": "في اليابان، وش معنى «هاي»؟",
+          "options": [
+            "نعم",
+            "أهلًا",
+            "لا",
+            "شكرًا"
+          ],
+          "reasons": [
+            "هاي بالإنجليزي أهلًا",
+            "رد قصير بعد",
+            "كلمة تنقال كثير"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%E3%81%AF%E3%81%84",
+              "quote": "はい • (hai) [from 1774] yes; okay"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%E3%81%AF%E3%81%84",
+              "quote": "Japanese"
+            }
+          ]
+        },
+        {
+          "key": "mean-jp-hana",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«هنا» في اليابان معناها «وردة».",
+          "subject": [
+            "هنا",
+            "hana 花"
+          ],
+          "prompt": "في اليابان، وش معنى «هنا»؟",
+          "options": [
+            "وردة",
+            "بيت",
+            "قريب",
+            "بنت"
+          ],
+          "reasons": [
+            "مكان نشير له",
+            "هنا يعني قريب",
+            "هنا اسم بنت"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%E8%8A%B1",
+              "quote": "花(はな) • (hana) flower"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%E8%8A%B1",
+              "quote": "Japanese"
+            }
+          ]
+        },
+        {
+          "key": "mean-jp-umi",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«أومي» في اليابان معناها «بحر».",
+          "subject": [
+            "أومي",
+            "umi 海"
+          ],
+          "prompt": "في اليابان، وش معنى «أومي»؟",
+          "options": [
+            "بحر",
+            "والدة",
+            "جبل",
+            "سما"
+          ],
+          "reasons": [
+            "تنسمع مثل «أمي»",
+            "طبيعة بعد",
+            "طبيعة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%E6%B5%B7",
+              "quote": "海(うみ) • (umi) a sea, an ocean"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%E6%B5%B7",
+              "quote": "Japanese"
+            }
+          ]
+        },
+        {
+          "key": "mean-kr-bap",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«باب» في كوريا الجنوبية معناها «رز».",
+          "subject": [
+            "باب",
+            "bap 밥"
+          ],
+          "prompt": "في كوريا الجنوبية، وش معنى «باب»؟",
+          "options": [
+            "رز",
+            "شباك",
+            "بيت",
+            "شاي"
+          ],
+          "reasons": [
+            "قريب من الباب",
+            "البيت له باب",
+            "على سفرتهم بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%EB%B0%A5",
+              "quote": "밥 • (bap) cooked rice"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%EB%B0%A5",
+              "quote": "Korean"
+            }
+          ]
+        },
+        {
+          "key": "mean-kr-mul",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«مول» في كوريا الجنوبية معناها «موية».",
+          "subject": [
+            "مول",
+            "mul 물"
+          ],
+          "prompt": "في كوريا الجنوبية، وش معنى «مول»؟",
+          "options": [
+            "موية",
+            "سوق",
+            "فندق",
+            "ملح"
+          ],
+          "reasons": [
+            "المول عندنا سوق",
+            "مكان كبير بعد",
+            "على السفرة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%EB%AC%BC",
+              "quote": "물 • (mul) water"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%EB%AC%BC",
+              "quote": "Korean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "own-name",
+      "name": "اسم الدولة عند أهلها",
+      "description": "الاسم اللي أهل الدولة يسمّون فيه بلدهم، واللاعب يختار الدولة. كل سؤال من القائمة بالحرف (content-sources/world/east-asia/own-names.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يربط اسم غريب عليه بدولة يعرفها، ويتفاجأ.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "own-name",
+          "name": "مين يسمّون بلدهم؟",
+          "brief": "اسم الدولة بلغة أهلها، والجواب الدولة.",
+          "capacity": 4
+        }
+      ],
+      "capacity": 4,
+      "bank": [
+        {
+          "key": "own-nihon",
+          "variant": "own-name",
+          "difficulty": "easy",
+          "brief": "أهل اليابان يسمّون بلدهم «نيهون».",
+          "subject": [
+            "نيهون",
+            "اليابان",
+            "Nihon"
+          ],
+          "prompt": "مين يسمّون بلدهم «نيهون»؟",
+          "options": [
+            "اليابان",
+            "الصين",
+            "كوريا الجنوبية",
+            "فيتنام"
+          ],
+          "reasons": [
+            "كتابتهم قريبة",
+            "جارة اليابان",
+            "اسم آسيوي بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Names_of_Japan",
+              "quote": "The Japanese names for Japan are Nihon"
+            }
+          ]
+        },
+        {
+          "key": "own-zhongguo",
+          "variant": "own-name",
+          "difficulty": "medium",
+          "brief": "أهل الصين يسمّون بلدهم «تشونغ غوو».",
+          "subject": [
+            "تشونغ غوو",
+            "الصين",
+            "Zhongguo"
+          ],
+          "prompt": "مين يسمّون بلدهم «تشونغ غوو»؟",
+          "options": [
+            "الصين",
+            "سنغافورة",
+            "اليابان",
+            "تايلند"
+          ],
+          "reasons": [
+            "ناس كثير فيها أصلهم صيني",
+            "جارة الصين",
+            "اسم آسيوي بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Names_of_China",
+              "quote": "East Asian country known as 中国; 中國; Zhōngguó ('Central State' or 'Middle Kingdom') in Standard Chinese"
+            }
+          ]
+        },
+        {
+          "key": "own-hanguk",
+          "variant": "own-name",
+          "difficulty": "medium",
+          "brief": "أهل كوريا الجنوبية يسمّون بلدهم «هان غوك».",
+          "subject": [
+            "هان غوك",
+            "كوريا الجنوبية",
+            "Hanguk"
+          ],
+          "prompt": "مين يسمّون بلدهم «هان غوك»؟",
+          "options": [
+            "كوريا الجنوبية",
+            "الصين",
+            "تايلند",
+            "فيتنام"
+          ],
+          "reasons": [
+            "قومية «الهان» صينية",
+            "اسم آسيوي بعد",
+            "عاصمتها هانوي"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Names_of_Korea",
+              "quote": "Korea is called Chosŏn (조선; 朝鮮) in North Korea, and Hanguk (한국; 韓國) in South Korea"
+            }
+          ]
+        },
+        {
+          "key": "own-choson",
+          "variant": "own-name",
+          "difficulty": "hard",
+          "brief": "أهل كوريا الشمالية يسمّون بلدهم «تشوسون».",
+          "subject": [
+            "تشوسون",
+            "كوريا الشمالية",
+            "Choson"
+          ],
+          "prompt": "مين يسمّون بلدهم «تشوسون»؟",
+          "options": [
+            "كوريا الشمالية",
+            "الصين",
+            "اليابان",
+            "منغوليا"
+          ],
+          "reasons": [
+            "جارتها",
+            "جارتها من البحر",
+            "جارة الصين بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Names_of_Korea",
+              "quote": "Korea is called Chosŏn (조선; 朝鮮) in North Korea, and Hanguk (한국; 韓國) in South Korea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "ride",
+      "name": "يتنقلون بإيش؟",
+      "description": "وسيلة نقل مشهورة في بلد: وين هي، أو وش اسمها عندهم. كل سؤال من القائمة بالحرف (content-sources/world/east-asia/rides.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يتذكر صورة من سفره أو من الأفلام.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-city",
+          "name": "في أي مدينة؟",
+          "brief": "وسيلة نقل مشهورة، والجواب مدينتها.",
+          "capacity": 3
+        },
+        {
+          "key": "which-country",
+          "name": "في أي دولة؟",
+          "brief": "وسيلة نقل مشهورة، والجواب دولتها.",
+          "capacity": 3
+        },
+        {
+          "key": "ride-name",
+          "name": "وش يسمّونها؟",
+          "brief": "وسيلة نقل، والجواب اسمها عندهم.",
+          "capacity": 1
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "ride-jeepney",
+          "variant": "which-country",
+          "difficulty": "medium",
+          "brief": "الجيبني باص ملوّن مشهور في الفلبين.",
+          "subject": [
+            "الجيبني",
+            "Jeepney"
+          ],
+          "prompt": "باص «الجيبني» الملوّن مشهور في أي دولة؟",
+          "options": [
+            "الفلبين",
+            "تايلند",
+            "إندونيسيا",
+            "فيتنام"
+          ],
+          "reasons": [
+            "التوك توك فيها ملوّن بعد",
+            "دولة جزر بعد",
+            "زحمتها مشهورة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jeepney",
+              "quote": "serves as the most popular means of public transportation in the Philippines"
+            }
+          ]
+        },
+        {
+          "key": "ride-shinkansen",
+          "variant": "which-country",
+          "difficulty": "easy",
+          "brief": "شينكانسن هو قطار اليابان السريع.",
+          "subject": [
+            "شينكانسن",
+            "Shinkansen"
+          ],
+          "prompt": "قطار «شينكانسن» السريع في أي دولة؟",
+          "options": [
+            "اليابان",
+            "الصين",
+            "كوريا الجنوبية",
+            "تايلند"
+          ],
+          "reasons": [
+            "قطاراتها سريعة بعد",
+            "قطارها السريع اسمه KTX",
+            "اسم آسيوي بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Shinkansen",
+              "quote": "colloquially known in English as the bullet train, is a network of primarily high-speed railway lines in Japan"
+            }
+          ]
+        },
+        {
+          "key": "ride-maglev",
+          "variant": "which-city",
+          "difficulty": "hard",
+          "brief": "قطار ماقليف في شنغهاي يمشي بالمغناطيس.",
+          "subject": [
+            "ماقليف",
+            "Shanghai maglev"
+          ],
+          "prompt": "قطار «ماقليف» الطاير بالمغناطيس في أي مدينة؟",
+          "options": [
+            "شنغهاي",
+            "بانكوك",
+            "سنغافورة",
+            "مانيلا"
+          ],
+          "reasons": [
+            "قطارها معلّق فوق الشارع",
+            "مدينة متطورة بعد",
+            "مدينة كبيرة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Shanghai_maglev_train",
+              "quote": "is a magnetic levitation train (maglev) line that operates in Shanghai, China"
+            }
+          ]
+        },
+        {
+          "key": "ride-star-ferry",
+          "variant": "which-city",
+          "difficulty": "medium",
+          "brief": "عبّارة ستار فيري تمشي بين ضفتين في هونغ كونغ.",
+          "subject": [
+            "Star Ferry",
+            "ستار فيري"
+          ],
+          "prompt": "عبّارة Star Ferry مشهورة في أي مدينة؟",
+          "options": [
+            "هونغ كونغ",
+            "طوكيو",
+            "سيول",
+            "بكين"
+          ],
+          "reasons": [
+            "مدينة أبراج على البحر",
+            "فيها نهر وقوارب",
+            "مدينة صينية بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Star_Ferry",
+              "quote": "is a passenger ferry service operator and tourist attraction in Hong Kong"
+            }
+          ]
+        },
+        {
+          "key": "ride-bts-skytrain",
+          "variant": "which-city",
+          "difficulty": "medium",
+          "brief": "قطار BTS المعلّق في بانكوك، ما له علاقة بالفرقة الكورية.",
+          "subject": [
+            "قطار BTS",
+            "BTS Skytrain"
+          ],
+          "prompt": "قطار BTS المعلّق في أي مدينة؟",
+          "options": [
+            "بانكوك",
+            "سيول",
+            "طوكيو",
+            "هانوي"
+          ],
+          "reasons": [
+            "فرقة BTS كورية",
+            "قطاراتها مشهورة",
+            "جارة تايلند بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/BTS_Skytrain",
+              "quote": "Elevated rapid transit system in Bangkok, Thailand"
+            }
+          ]
+        },
+        {
+          "key": "ride-ktx",
+          "variant": "which-country",
+          "difficulty": "medium",
+          "brief": "قطار KTX السريع في كوريا الجنوبية.",
+          "subject": [
+            "KTX",
+            "Korea Train Express"
+          ],
+          "prompt": "قطار KTX السريع في أي دولة؟",
+          "options": [
+            "كوريا الجنوبية",
+            "اليابان",
+            "الصين",
+            "ماليزيا"
+          ],
+          "reasons": [
+            "قطارها السريع أشهر",
+            "قطاراتها سريعة بعد",
+            "دولة آسيوية متطورة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Korea_Train_Express",
+              "quote": "High-speed rail system of South Korea Not to be confused with"
+            }
+          ]
+        },
+        {
+          "key": "ride-ojek",
+          "variant": "ride-name",
+          "difficulty": "hard",
+          "brief": "تاكسي الدباب في إندونيسيا اسمه أوجيك.",
+          "subject": [
+            "أوجيك",
+            "Ojek"
+          ],
+          "prompt": "وش يسمّون تاكسي الدباب في إندونيسيا؟",
+          "options": [
+            "أوجيك",
+            "جيبني",
+            "ريكشا",
+            "توك توك"
+          ],
+          "reasons": [
+            "باص في الفلبين",
+            "عربة بثلاث كفرات",
+            "عربة بثلاث كفرات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Motorcycle_taxi",
+              "quote": "Gojek Motorcycle taxis, a variation of Ojek, the unlicensed transport in Indonesia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "what-year",
+      "name": "متى صارت؟",
+      "description": "سنة افتتاح معلم أو حدث مشهور في البلد يتذكره الناس، بدون حروب ولا سياسة. كل سؤال من القائمة بالحرف (content-sources/world/east-asia/years.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يقدّر السنة من ذكرياته، والأقرب يفوز.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opened",
+          "name": "متى افتتحوه؟",
+          "brief": "سنة افتتاح مكان مشهور.",
+          "capacity": 4
+        },
+        {
+          "key": "happened",
+          "name": "متى صار؟",
+          "brief": "سنة حدث مشهور.",
+          "capacity": 4
+        }
+      ],
+      "capacity": 8,
+      "bank": [
+        {
+          "key": "year-korea-japan-world-cup",
+          "variant": "happened",
+          "difficulty": "medium",
+          "brief": "كوريا الجنوبية واليابان استضافتا كأس العالم سنة 2002.",
+          "subject": [
+            "كوريا واليابان",
+            "كأس العالم 2002"
+          ],
+          "prompt": "أي سنة استضافت كوريا واليابان كأس العالم؟",
+          "correctValue": 2002,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup",
+              "quote": "held from 31 May to 30 June 2002 at sites in South Korea and Japan"
+            }
+          ]
+        },
+        {
+          "key": "year-beijing-olympics",
+          "variant": "happened",
+          "difficulty": "medium",
+          "brief": "بكين استضافت الأولمبياد الصيفي سنة 2008.",
+          "subject": [
+            "بكين",
+            "أولمبياد 2008"
+          ],
+          "prompt": "أي سنة استضافت بكين الأولمبياد الصيفي؟",
+          "correctValue": 2008,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2008_Summer_Olympics",
+              "quote": "were an international multi-sport event held from 8 to 24 August 2008, in Beijing, China"
+            }
+          ]
+        },
+        {
+          "key": "year-seoul-olympics",
+          "variant": "happened",
+          "difficulty": "hard",
+          "brief": "سيول استضافت الأولمبياد سنة 1988.",
+          "subject": [
+            "سيول",
+            "أولمبياد 1988"
+          ],
+          "prompt": "أي سنة استضافت سيول الأولمبياد؟",
+          "correctValue": 1988,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1988_Summer_Olympics",
+              "quote": "were an international multi-sport event held from 17 September to 2 October 1988 in Seoul, South Korea"
+            }
+          ]
+        },
+        {
+          "key": "year-tokyo-disneyland",
+          "variant": "opened",
+          "difficulty": "hard",
+          "brief": "ديزني لاند طوكيو افتتحت سنة 1983.",
+          "subject": [
+            "ديزني لاند طوكيو",
+            "Tokyo Disneyland"
+          ],
+          "prompt": "أي سنة افتتحوا ديزني لاند طوكيو؟",
+          "correctValue": 1983,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Tokyo_Disneyland",
+              "quote": "Status Operating Opened April 15, 1983"
+            }
+          ]
+        },
+        {
+          "key": "year-universal-japan",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "يونيفرسال ستوديوز اليابان افتتحت في أوساكا سنة 2001.",
+          "subject": [
+            "يونيفرسال أوساكا",
+            "Universal Studios Japan"
+          ],
+          "prompt": "أي سنة افتتحوا يونيفرسال في أوساكا؟",
+          "correctValue": 2001,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Universal_Studios_Japan",
+              "quote": "Status Operating Opened 31 March 2001"
+            }
+          ]
+        },
+        {
+          "key": "year-shanghai-disneyland",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "ديزني لاند شنغهاي افتتحت سنة 2016.",
+          "subject": [
+            "ديزني لاند شنغهاي",
+            "Shanghai Disneyland"
+          ],
+          "prompt": "أي سنة افتتحوا ديزني لاند شنغهاي؟",
+          "correctValue": 2016,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Shanghai_Disneyland",
+              "quote": "The park opened on June 16, 2016"
+            }
+          ]
+        },
+        {
+          "key": "year-tokyo-tower",
+          "variant": "opened",
+          "difficulty": "hard",
+          "brief": "برج طوكيو افتتح سنة 1958.",
+          "subject": [
+            "برج طوكيو",
+            "Tokyo Tower"
+          ],
+          "prompt": "أي سنة افتتحوا برج طوكيو؟",
+          "correctValue": 1958,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+              "quote": "Opening 23 December 1958; 68 years ago"
+            }
+          ]
+        },
+        {
+          "key": "year-gangnam-style",
+          "variant": "happened",
+          "difficulty": "easy",
+          "brief": "أغنية Gangnam Style نزلت سنة 2012.",
+          "subject": [
+            "Gangnam Style",
+            "PSY"
+          ],
+          "prompt": "أي سنة نزلت أغنية Gangnam Style الكورية؟",
+          "correctValue": 2012,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gangnam_Style",
+              "quote": "K-pop song by South Korean singer Psy, released on July 15, 2012"
+            }
           ]
         }
       ]

@@ -1,0 +1,206 @@
+[
+  {
+    "key": "mean-mx-torta",
+    "variant": "foreign-word",
+    "difficulty": "medium",
+    "brief": "«تورتة» في المكسيك معناها «ساندويتش».",
+    "subject": [
+      "تورتة",
+      "torta"
+    ],
+    "prompt": "في المكسيك، وش معنى «تورتة»؟",
+    "options": [
+      "ساندويتش",
+      "كيكة",
+      "فطيرة",
+      "آيسكريم"
+    ],
+    "reasons": [
+      "التورتة عندنا كيكة",
+      "قريبة من الكيك",
+      "حلا بعد"
+    ],
+    "readings": [
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/torta",
+        "quote": "(Mexico, Guatemala) submarine sandwich"
+      },
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/torta",
+        "quote": "Spanish"
+      }
+    ]
+  },
+  {
+    "key": "mean-ca-loonie",
+    "variant": "foreign-word",
+    "difficulty": "medium",
+    "brief": "«لوني» في كندا معناها «دولار».",
+    "subject": [
+      "لوني",
+      "loonie"
+    ],
+    "prompt": "في كندا، وش معنى «لوني»؟",
+    "options": [
+      "دولار",
+      "صبغة",
+      "طاقية",
+      "قهوة"
+    ],
+    "reasons": [
+      "تشبه «لون»",
+      "يلبسونها في البرد",
+      "مشهورة في كندا"
+    ],
+    "readings": [
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/loonie",
+        "quote": "The Canadian dollar coin in common circulation since 1987"
+      },
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/loonie",
+        "quote": "English"
+      }
+    ]
+  },
+  {
+    "key": "mean-ca-toonie",
+    "variant": "foreign-word",
+    "difficulty": "hard",
+    "brief": "«توني» في كندا معناها «دولارين».",
+    "subject": [
+      "توني",
+      "toonie"
+    ],
+    "prompt": "في كندا، وش معنى «توني»؟",
+    "options": [
+      "دولارين",
+      "قبعة",
+      "كوبين",
+      "دقيقتين"
+    ],
+    "reasons": [
+      "يلبسونها في البرد",
+      "فيها معنى اثنين",
+      "توّني يعني قبل شوي"
+    ],
+    "readings": [
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/toonie",
+        "quote": "(Canada, informal) A Canadian two-dollar coin"
+      },
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/toonie",
+        "quote": "English"
+      }
+    ]
+  },
+  {
+    "key": "mean-us-gas",
+    "variant": "foreign-word",
+    "difficulty": "easy",
+    "brief": "«قاز» في أمريكا معناها «بنزين».",
+    "subject": [
+      "قاز",
+      "gas"
+    ],
+    "prompt": "في أمريكا، وش معنى «قاز»؟",
+    "options": [
+      "بنزين",
+      "كيروسين",
+      "فحم",
+      "كهرباء"
+    ],
+    "reasons": [
+      "القاز عندنا كيروسين",
+      "وقود بعد",
+      "تشغّل السيارات بعد"
+    ],
+    "readings": [
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/gas",
+        "quote": "(uncountable, Canada, US, New Zealand, Philippines) Gasoline, a light derivative of petroleum"
+      },
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/gas",
+        "quote": "English"
+      }
+    ]
+  },
+  {
+    "key": "mean-cu-guagua",
+    "variant": "foreign-word",
+    "difficulty": "medium",
+    "brief": "«واوا» في كوبا معناها «باص».",
+    "subject": [
+      "واوا",
+      "guagua"
+    ],
+    "prompt": "في كوبا، وش معنى «واوا»؟",
+    "options": [
+      "باص",
+      "جرح",
+      "كلب",
+      "مستشفى"
+    ],
+    "reasons": [
+      "الواوا عندنا تعويرة",
+      "يشبه صوته",
+      "مكان الواوا"
+    ],
+    "readings": [
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/guagua",
+        "quote": "(Caribbean, Canary Islands, Guatemala, Equatorial Guinea) bus"
+      },
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/guagua",
+        "quote": "Spanish"
+      }
+    ]
+  },
+  {
+    "key": "mean-us-biscuit",
+    "variant": "foreign-word",
+    "difficulty": "hard",
+    "brief": "«بسكوت» في أمريكا معناها «خبز».",
+    "subject": [
+      "بسكوت",
+      "biscuit"
+    ],
+    "prompt": "في أمريكا، وش معنى «بسكوت»؟",
+    "options": [
+      "خبز",
+      "كيك",
+      "شوكولاتة",
+      "فطيرة"
+    ],
+    "reasons": [
+      "يتاكل مع الشاهي بعد",
+      "تجي مع البسكوت",
+      "معجنات بعد"
+    ],
+    "readings": [
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/biscuit",
+        "quote": "(chiefly Canada, US, rare in Scotland and Guernsey) A small, usually soft and flaky bread, generally made with baking soda, which is similar in texture to a scone but wh"
+      },
+      {
+        "source": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/biscuit",
+        "quote": "English"
+      }
+    ]
+  }
+]

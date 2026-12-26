@@ -141,6 +141,11 @@ describeIf('عالم الدول registration', () => {
       'country-borders': 'read-your-opponent',
       'country-phrase': 'read-your-opponent',
       'landmark-place': 'read-your-opponent',
+      // The owner's new families (2026-12-26).
+      'word-meaning': 'read-your-opponent',
+      'own-name': 'read-your-opponent',
+      ride: 'read-your-opponent',
+      'what-year': 'closest',
       'country-numbers': 'closest',
       'country-line': 'closest',
       'country-colour-recall': 'closest',
@@ -157,7 +162,13 @@ describeIf('عالم الدول registration', () => {
     for (const scopeKey of five) {
       const families = familiesOf(scopeKey);
       expect(families.map((family) => family.familyKey).sort()).toEqual(
-        Object.keys(fits).sort(),
+        Object.keys(fits)
+          .filter(
+            (key) =>
+              key !== 'own-name' ||
+              !['arab-countries', 'north-america'].includes(scopeKey),
+          )
+          .sort(),
       );
       // Each belongs to one challenge of the World's four, and is closed to
       // the rest.

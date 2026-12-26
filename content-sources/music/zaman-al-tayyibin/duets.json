@@ -1,0 +1,74 @@
+[
+  {
+    "key": "zaman-al-tayyibin-duet-el-ragel-da",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«الراجل ده هيجنني» هي الأغنية اللي جمعت صباح وفؤاد المهندس.",
+    "subject": [
+      "الراجل ده هيجنني",
+      "صباح",
+      "فؤاد المهندس"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "الراجل ده هيجنني",
+      "الراجل ده حيجنني",
+      "الراجل دا هيجنني",
+      "الراجل ده",
+      "رمضان قال احمدوه",
+      "El Ragel Da Haygannini"
+    ],
+    "artists": [
+      {
+        "name": "صباح",
+        "search": "Sabah Lebanese singer صباح portrait"
+      },
+      {
+        "name": "فؤاد المهندس",
+        "search": "Fouad el-Mohandes فؤاد المهندس portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "maspero.eg",
+        "url": "https://www.maspero.eg/radio/2023/04/06/347049/",
+        "quote": "دويتو صباح و فؤاد المهندس الشهير بــ \" الراجل ده هيجنني\""
+      }
+    ]
+  },
+  {
+    "key": "zaman-al-tayyibin-duet-eini-betref",
+    "variant": "duet",
+    "difficulty": "hard",
+    "brief": "«عيني بترف» هي الأغنية اللي جمعت ليلى مراد ونجيب الريحاني.",
+    "subject": [
+      "عيني بترف",
+      "ليلى مراد",
+      "نجيب الريحاني"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "عيني بترف",
+      "عينى بترف",
+      "Eini Betref",
+      "Einy Betref"
+    ],
+    "artists": [
+      {
+        "name": "ليلى مراد",
+        "search": "Leila Mourad ليلى مراد portrait"
+      },
+      {
+        "name": "نجيب الريحاني",
+        "search": "Naguib el-Rihani نجيب الريحاني portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "ويكيبيديا",
+        "url": "https://ar.wikipedia.org/wiki/غزل_البنات_(فيلم)",
+        "quote": "عيني بترف نجيب الريحاني، ليلى مراد"
+      }
+    ]
+  }
+]

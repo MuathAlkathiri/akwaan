@@ -1,0 +1,308 @@
+[
+ {
+  "key": "mean-tr-misafir",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«مسافر» في تركيا معناها «ضيف».",
+  "subject": [
+   "مسافر",
+   "misafir"
+  ],
+  "prompt": "في تركيا، وش معنى «مسافر»؟",
+  "options": [
+   "ضيف",
+   "سائق",
+   "جار",
+   "موظف"
+  ],
+  "reasons": [
+   "يكون معك في السفر",
+   "ناس تعرفها بعد",
+   "موظف المطار مثلًا"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/misafir",
+    "quote": "synonym of konuk (“guest”)"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/misafir",
+    "quote": "Turkish"
+   }
+  ]
+ },
+ {
+  "key": "mean-tr-bir",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«بير» في تركيا معناها «واحد».",
+  "subject": [
+   "بير",
+   "bir"
+  ],
+  "prompt": "في تركيا، وش معنى «بير»؟",
+  "options": [
+   "واحد",
+   "كبير",
+   "بارد",
+   "ماء"
+  ],
+  "reasons": [
+   "نفس النغمة",
+   "موية البير باردة",
+   "البير عندنا فيه موية"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/bir",
+    "quote": "bir one Synonym: yek"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/bir",
+    "quote": "Turkish"
+   }
+  ]
+ },
+ {
+  "key": "mean-tr-sut",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«سوت» في تركيا معناها «حليب».",
+  "subject": [
+   "سوت",
+   "süt"
+  ],
+  "prompt": "في تركيا، وش معنى «سوت»؟",
+  "options": [
+   "حليب",
+   "بدلة",
+   "صوت",
+   "سكر"
+  ],
+  "reasons": [
+   "السوت بدلة بالإنجليزي",
+   "تنسمع مثلها",
+   "ينحط مع القهوة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/s%C3%BCt",
+    "quote": "süt (definite accusative sütü, plural sütler) milk"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/s%C3%BCt",
+    "quote": "Turkish"
+   }
+  ]
+ },
+ {
+  "key": "mean-ge-mama",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«ماما» في جورجيا معناها «الأب».",
+  "subject": [
+   "ماما",
+   "მამა"
+  ],
+  "prompt": "في جورجيا، وش معنى «ماما»؟",
+  "options": [
+   "الأب",
+   "الأم",
+   "الجدة",
+   "الأخت"
+  ],
+  "reasons": [
+   "ماما عندنا الأم",
+   "ناس تناديها ماما",
+   "من العائلة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E1%83%9B%E1%83%90%E1%83%9B%E1%83%90",
+    "quote": "მამა • (mama) (plural მამები) father"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E1%83%9B%E1%83%90%E1%83%9B%E1%83%90",
+    "quote": "Georgian"
+   }
+  ]
+ },
+ {
+  "key": "mean-ir-sib",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«سيب» في إيران معناها «تفاح».",
+  "subject": [
+   "سيب",
+   "سیب"
+  ],
+  "prompt": "في إيران، وش معنى «سيب»؟",
+  "options": [
+   "تفاح",
+   "اترك",
+   "انتظر",
+   "موز"
+  ],
+  "reasons": [
+   "سيب بالمصري اترك",
+   "كلمة أمر مثلها",
+   "فاكهة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%DB%8C%D8%A8",
+    "quote": "سیب • (sēb / sib) (Tajik spelling себ) apple"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%DB%8C%D8%A8",
+    "quote": "Persian"
+   }
+  ]
+ },
+ {
+  "key": "mean-ir-mahi",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«ماهي» في إيران معناها «سمك».",
+  "subject": [
+   "ماهي",
+   "ماهی"
+  ],
+  "prompt": "في إيران، وش معنى «ماهي»؟",
+  "options": [
+   "سمك",
+   "موية",
+   "مين",
+   "دجاج"
+  ],
+  "reasons": [
+   "تشبه «ماي» بالخليجي",
+   "تشبه «ما هي؟»",
+   "أكل بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D9%87%DB%8C",
+    "quote": "ماهی • (māhī / mâhi) (plural ماهیان (māhīyān / mâhiyân), or ماهی‌ها (māhī-hā / mâhi-hâ), Tajik spelling моҳӣ) fish"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D9%87%DB%8C",
+    "quote": "Persian"
+   }
+  ]
+ },
+ {
+  "key": "mean-ir-ruz",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«روز» في إيران معناها «يوم».",
+  "subject": [
+   "روز",
+   "روز"
+  ],
+  "prompt": "في إيران، وش معنى «روز»؟",
+  "options": [
+   "يوم",
+   "وردة",
+   "رز",
+   "شهر"
+  ],
+  "reasons": [
+   "الروز وردة بالإنجليزي",
+   "تنسمع مثلها",
+   "وقت بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B1%D9%88%D8%B2",
+    "quote": "روز • (rōz / ruz) (plural روزها (rōz-hā / ruz-hâ), or روزان (rōzān / ruzân), Tajik spelling рӯз) day"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B1%D9%88%D8%B2",
+    "quote": "Persian"
+   }
+  ]
+ },
+ {
+  "key": "mean-pk-gharib",
+  "variant": "foreign-word",
+  "difficulty": "medium",
+  "brief": "«غريب» في باكستان معناها «فقير».",
+  "subject": [
+   "غريب",
+   "غریب"
+  ],
+  "prompt": "في باكستان، وش معنى «غريب»؟",
+  "options": [
+   "فقير",
+   "مجنون",
+   "زعلان",
+   "بخيل"
+  ],
+  "reasons": [
+   "تصرفاته غريبة",
+   "وصف ناس بعد",
+   "وصف عن الفلوس بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%BA%D8%B1%DB%8C%D8%A8",
+    "quote": "Urdu"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%BA%D8%B1%DB%8C%D8%A8",
+    "quote": "غَرِیب • (ġarīb) (indeclinable, Gurmukhi spelling ਗ਼ਰੀਬ) poor (as opposed to rich)"
+   }
+  ]
+ },
+ {
+  "key": "mean-pk-shadi",
+  "variant": "foreign-word",
+  "difficulty": "easy",
+  "brief": "«شادي» في باكستان معناها «زواج».",
+  "subject": [
+   "شادي",
+   "شادی"
+  ],
+  "prompt": "في باكستان، وش معنى «شادي»؟",
+  "options": [
+   "زواج",
+   "مطرب",
+   "سفر",
+   "مطعم"
+  ],
+  "reasons": [
+   "الشادي عندنا يغني",
+   "شي يفرّح بعد",
+   "شي يفرّح بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%D8%AF%DB%8C",
+    "quote": "شادی • (śādī) f (Hindi spelling शादी) wedding, marriage"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%D8%AF%DB%8C",
+    "quote": "Urdu"
+   }
+  ]
+ }
+]
