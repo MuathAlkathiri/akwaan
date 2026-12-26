@@ -179,7 +179,12 @@ describeIf('Animals researched banks (owner, 2026-12-19, D-142)', () => {
   it('asks no question twice in the four animal Scopes', () => {
     const prompts = ['marine', 'desert', 'birds', 'wild'].flatMap((scope) =>
       catalog(scope).families.flatMap((f) =>
-        (f.bank ?? []).map((e) => normalizeAnswer(e.prompt!)),
+        // «مين الأثقل فيهم؟» is asked of many fours: the choices are part of it.
+        (f.bank ?? []).map((e) =>
+          normalizeAnswer(
+            [e.prompt!, ...(e.options ? [...e.options].sort() : [])].join(' '),
+          ),
+        ),
       ),
     );
     expect(new Set(prompts).size).toBe(prompts.length);
