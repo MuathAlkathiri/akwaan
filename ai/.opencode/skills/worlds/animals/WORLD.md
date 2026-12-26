@@ -99,7 +99,9 @@ decisions.
   contract in code (`qassa-athar-columns.ts`). The hidden animal is drawn from
   the match's chosen Scopes; guesses come from the whole World's published
   animals. Weights are visible to players as clues, so a weight question in
-  another challenge repeats what they may already have seen.
+  another challenge repeats what they may already have seen. The owner opened
+  two weight families all the same on 2026-12-26: «وين يجي بالوزن؟» places an
+  animal between two others, and «مين الأقوى فيهم؟» asks for the heaviest.
 - Board composition (roadmap §3.1): four slots — this World's Signature
   `qassa-athar` plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
   `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,

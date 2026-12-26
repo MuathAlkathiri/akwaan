@@ -4394,6 +4394,1141 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
           "closestSliderMode": "colour-hue"
         }
       ]
+    },
+    {
+      "familyKey": "weight-line",
+      "name": "وين يجي بالوزن؟",
+      "description": "حيوان بين حيوانين، واللاعب يحط العلامة وين يجي وزنه بينهم. الأوزان من نفس نوع المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/weight-line.json).",
+      "playerSolve": "قارنه بالاثنين: أقرب للخفيف أو للثقيل؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "weight-line",
+          "name": "بين حيوانين",
+          "brief": "Where an animal's weight falls between two others.",
+          "closestSliderMode": "between-anchors",
+          "evidenceType": "none",
+          "capacity": 9
+        }
+      ],
+      "capacity": 9,
+      "bank": [
+        {
+          "key": "marine-weight-dolphin",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الدلفين وزنه حوالي 400 كيلو، بين الفقمة والفظ. متوسط الدلفين قاروري الأنف.",
+          "subject": [
+            "الدلفين",
+            "Dolphin"
+          ],
+          "prompt": "وين يجي الدلفين بالوزن بين الفقمة والفظ؟",
+          "correctValue": 400,
+          "answerLabel": "حوالي 400 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 125,
+            "max": 1000,
+            "step": 1,
+            "leftAnchor": "الفقمة",
+            "rightAnchor": "الفظ"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+              "quote": "Average mass 400 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+              "quote": "Average mass 80 to 170 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "Average mass 1000 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-green-turtle",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "السلحفاة الخضراء وزنها حوالي 175 كيلو، بين الفقمة والدلفين. السلحفاة البحرية الخضراء، نص المدى اللي بالمصدر.",
+          "subject": [
+            "السلحفاة الخضراء",
+            "Green sea turtle"
+          ],
+          "prompt": "وين تجي السلحفاة الخضراء بالوزن بين الفقمة والدلفين؟",
+          "correctValue": 175,
+          "answerLabel": "حوالي 175 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 125,
+            "max": 400,
+            "step": 1,
+            "leftAnchor": "الفقمة",
+            "rightAnchor": "الدلفين"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Chelonia_mydas/",
+              "quote": "weigh around 150 to 200"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+              "quote": "Average mass 80 to 170 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+              "quote": "Average mass 400 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-walrus",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الفظ وزنه حوالي 1000 كيلو، بين الدلفين والأوركا. متوسط الفظ، والأوركا ذكر.",
+          "subject": [
+            "الفظ",
+            "Walrus"
+          ],
+          "prompt": "وين يجي الفظ بالوزن بين الدلفين والأوركا؟",
+          "correctValue": 1000,
+          "answerLabel": "حوالي 1000 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 400,
+            "max": 7200,
+            "step": 100,
+            "leftAnchor": "الدلفين",
+            "rightAnchor": "الأوركا"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "Average mass 1000 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+              "quote": "Average mass 400 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+              "quote": "The average weight for a male killer whale is 7200 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-orca",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الأوركا وزنها حوالي 7200 كيلو، بين الفيل والحوت الأحدب. متوسط ذكر الأوركا، والفيل ذكر أفريقي.",
+          "subject": [
+            "الأوركا",
+            "Killer whale"
+          ],
+          "prompt": "وين تجي الأوركا بالوزن بين الفيل والحوت الأحدب؟",
+          "correctValue": 7200,
+          "answerLabel": "حوالي 7200 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5300,
+            "max": 30000,
+            "step": 100,
+            "leftAnchor": "الفيل",
+            "rightAnchor": "الحوت الأحدب"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+              "quote": "The average weight for a male killer whale is 7200 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+              "quote": "ranging from 4,500 to 6,100kg in mass"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Megaptera_novaeangliae/",
+              "quote": "Average mass 3e+07 g"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-humpback",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الحوت الأحدب وزنه حوالي 30 طن، بين الفيل والحوت الأزرق. متوسط الأحدب، والأزرق أكبر وزن بالمصدر.",
+          "subject": [
+            "الحوت الأحدب",
+            "Humpback whale"
+          ],
+          "prompt": "وين يجي الحوت الأحدب بالوزن بين الفيل والحوت الأزرق؟",
+          "correctValue": 30000,
+          "answerLabel": "حوالي 30 طن",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5000,
+            "max": 150000,
+            "step": 1000,
+            "leftAnchor": "الفيل",
+            "rightAnchor": "الحوت الأزرق"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Megaptera_novaeangliae/",
+              "quote": "Average mass 3e+07 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+              "quote": "ranging from 4,500 to 6,100kg in mass"
+            },
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+              "quote": "Weight Up to 330,000 pounds"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-sperm-whale",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "حوت العنبر وزنه حوالي 42 طن، بين الأوركا والحوت الأزرق. ذكر حوت العنبر، نص المدى اللي بالمصدر.",
+          "subject": [
+            "حوت العنبر",
+            "Sperm whale"
+          ],
+          "prompt": "وين يجي حوت العنبر بالوزن بين الأوركا والحوت الأزرق؟",
+          "correctValue": 42000,
+          "answerLabel": "حوالي 42 طن",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 7000,
+            "max": 150000,
+            "step": 1000,
+            "leftAnchor": "الأوركا",
+            "rightAnchor": "الحوت الأزرق"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Physeter_catodon/",
+              "quote": "Range mass 35000 to 50000 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+              "quote": "The average weight for a male killer whale is 7200 kg"
+            },
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+              "quote": "Weight Up to 330,000 pounds"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-sea-otter",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "ثعلب البحر وزنه حوالي 29 كيلو، بين القط والفقمة. متوسط الذكور.",
+          "subject": [
+            "ثعلب البحر",
+            "Sea otter"
+          ],
+          "prompt": "وين يجي ثعلب البحر بالوزن بين القط والفقمة؟",
+          "correctValue": 29,
+          "answerLabel": "حوالي 29 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5,
+            "max": 125,
+            "step": 1,
+            "leftAnchor": "القط",
+            "rightAnchor": "الفقمة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Enhydra_lutris/",
+              "quote": "otters average 29 kg in mass, while females average 20 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Felis_catus/",
+              "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+              "quote": "Average mass 80 to 170 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-beluga",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "البيلوغا وزنها حوالي 1500 كيلو، بين الحصان والفيل. متوسط البيلوغا، والفيل ذكر أفريقي.",
+          "subject": [
+            "البيلوغا",
+            "Beluga whale"
+          ],
+          "prompt": "وين تجي البيلوغا بالوزن بين الحصان والفيل؟",
+          "correctValue": 1500,
+          "answerLabel": "حوالي 1500 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 560,
+            "max": 5300,
+            "step": 10,
+            "leftAnchor": "الحصان",
+            "rightAnchor": "الفيل"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Delphinapterus_leucas/",
+              "quote": "Average mass 1,500 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "Range mass 227 to 900 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+              "quote": "ranging from 4,500 to 6,100kg in mass"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-dugong",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الأطوم وزنه حوالي 315 كيلو، بين الفقمة والفظ. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الأطوم",
+            "Dugong"
+          ],
+          "prompt": "وين يجي الأطوم بالوزن بين الفقمة والفظ؟",
+          "correctValue": 315,
+          "answerLabel": "حوالي 315 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 125,
+            "max": 1000,
+            "step": 1,
+            "leftAnchor": "الفقمة",
+            "rightAnchor": "الفظ"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Dugong_dugon/",
+              "quote": "Adult dugongs weigh from 230 to 400 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+              "quote": "Average mass 80 to 170 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "Average mass 1000 kg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "strongest",
+      "name": "مين الأقوى فيهم؟",
+      "description": "أربع حيوانات، ووحد منهم الأثقل أو الأسرع أو الأطول عمر أو الأطول. الفرق واضح في المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/strongest.json).",
+      "playerSolve": "رتّبهم في راسك، والجواب مو دايم الأشهر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "heaviest",
+          "name": "الأثقل",
+          "brief": "The heaviest of four animals.",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "fastest",
+          "name": "الأسرع",
+          "brief": "The fastest of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "longest-lived",
+          "name": "الأطول عمر",
+          "brief": "The longest-lived of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "tallest-or-longest",
+          "name": "الأطول",
+          "brief": "The tallest or the longest of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        }
+      ],
+      "capacity": 11,
+      "bank": [
+        {
+          "key": "marine-strongest-sperm-whale-shark",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "حوت العنبر أثقل من قرش الحوت.",
+          "subject": [
+            "حوت العنبر",
+            "Sperm whale"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "حوت العنبر",
+            "قرش الحوت",
+            "الأوركا",
+            "القرش الأبيض"
+          ],
+          "reasons": [
+            "اسمه حوت وهو أكبر سمكة",
+            "يسمونها الحوت القاتل",
+            "أشهر قرش بالأفلام"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Physeter_catodon/",
+              "quote": "Range mass 35000 to 50000 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Rhincodon_typus/",
+              "quote": "Range mass 30844 (high) kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-elephant-seal",
+          "variant": "heaviest",
+          "difficulty": "hard",
+          "brief": "ذكر فقمة الفيل أثقل من الفظ والدب القطبي.",
+          "subject": [
+            "فقمة الفيل",
+            "Elephant seal"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "فقمة الفيل",
+            "الفظ",
+            "الدب القطبي",
+            "الدلفين"
+          ],
+          "reasons": [
+            "أنيابه وجسمه كبير",
+            "أضخم الدببة",
+            "يبان كبير بالعروض"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Mirounga_leonina/",
+              "quote": "Males can grow up to 6 m long and weigh more than 3,700 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "up to 1200 to 1500 kg and can be as long as 320 cm"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-orca-hippo",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "ذكر الأوركا أثقل من فرس النهر ووحيد القرن.",
+          "subject": [
+            "الأوركا",
+            "Killer whale"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الأوركا",
+            "فرس النهر",
+            "وحيد القرن",
+            "الزرافة"
+          ],
+          "reasons": [
+            "من أثقل حيوانات البر",
+            "جسمه كأنه دبابة",
+            "أطول حيوان"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+              "quote": "The average weight for a male killer whale is 7200 kg"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/hippo",
+              "quote": "Females, 3,000 pounds (1,400 kilograms) average; males, 3,500 to 9,920 pounds (1,600 to 4,500 kilograms"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+              "quote": "Range mass 1000 to 3600 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-walrus-polar-bear",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "ذكر الفظ أثقل من الدب القطبي.",
+          "subject": [
+            "الفظ",
+            "Walrus"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الفظ",
+            "الدب القطبي",
+            "الدلفين",
+            "الغوريلا"
+          ],
+          "reasons": [
+            "أضخم الدببة",
+            "أكبر مما نتوقع",
+            "عضلاته كبيرة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "up to 1200 to 1500 kg and can be as long as 320 cm"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ursus_maritimus/",
+              "quote": "Adult males weigh between 300-800 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-turtle-panda",
+          "variant": "heaviest",
+          "difficulty": "hard",
+          "brief": "السلحفاة البحرية الخضراء أثقل من الباندا.",
+          "subject": [
+            "السلحفاة الخضراء",
+            "Green sea turtle"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "السلحفاة الخضراء",
+            "الباندا",
+            "الكنغر",
+            "الضبع"
+          ],
+          "reasons": [
+            "شكلها مدوّر وثقيل",
+            "عضلاته كبيرة",
+            "أكتافه عريضة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Chelonia_mydas/",
+              "quote": "weigh around 150 to 200"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+              "quote": "Range mass 80 to 125 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-swordfish-speed",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "أبو سيف يسبح أسرع من القرش الأبيض.",
+          "subject": [
+            "أبو سيف",
+            "Swordfish"
+          ],
+          "prompt": "مين الأسرع بالسباحة؟",
+          "options": [
+            "أبو سيف",
+            "القرش الأبيض",
+            "الدلفين",
+            "الحوت الأحدب"
+          ],
+          "reasons": [
+            "صيّاد وينطلق بقوة",
+            "نشوفه يسابق القوارب",
+            "ذيله ضخم"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/swordfish/",
+              "quote": "swimming up to 80 kilometers per hour (50 miles per hour"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
+              "quote": "propel them through the water at up to 35 miles per hour"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-white-shark-speed",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "القرش الأبيض يسبح أسرع من الدلفين.",
+          "subject": [
+            "القرش الأبيض",
+            "Great white shark"
+          ],
+          "prompt": "مين الأسرع بالسباحة؟",
+          "options": [
+            "القرش الأبيض",
+            "الدلفين",
+            "الحوت الأحدب",
+            "البطريق الإمبراطور"
+          ],
+          "reasons": [
+            "نشوفه يسابق القوارب",
+            "ذيله ضخم",
+            "يطير تحت الماي"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
+              "quote": "propel them through the water at up to 35 miles per hour"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+              "quote": "can swim up to speeds of 30 km/hr"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-blue-whale-life",
+          "variant": "longest-lived",
+          "difficulty": "easy",
+          "brief": "الحوت الأزرق يعيش أكثر من الدلفين والفظ.",
+          "subject": [
+            "الحوت الأزرق",
+            "Blue whale"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الحوت الأزرق",
+            "الدلفين",
+            "الفظ",
+            "الفقمة"
+          ],
+          "reasons": [
+            "ذكي وعمره طويل",
+            "ضخم ويعيش بالبرد",
+            "جسمها يتحمّل البرد"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+              "quote": "average lifespan is estimated at around 80 to 90 years"
+            },
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+              "quote": "Lifespan 40 to 60 years"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-turtle-life",
+          "variant": "longest-lived",
+          "difficulty": "easy",
+          "brief": "السلحفاة البحرية الخضراء تعيش أكثر من الفظ والفقمة.",
+          "subject": [
+            "السلحفاة الخضراء",
+            "Green sea turtle"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "السلحفاة الخضراء",
+            "الفظ",
+            "الفقمة",
+            "الأخطبوط"
+          ],
+          "reasons": [
+            "ضخم ويعيش بالبرد",
+            "جسمها يتحمّل البرد",
+            "أذكى واحد فيهم"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/green-turtle",
+              "quote": "Green turtles are long-lived and could live for at least 70 years or more"
+            },
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/facts/mammals/walrus/",
+              "quote": "Life Span Up to 40 years"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-whale-shark-length",
+          "variant": "tallest-or-longest",
+          "difficulty": "easy",
+          "brief": "قرش الحوت أطول من الأوركا والقرش الأبيض.",
+          "subject": [
+            "قرش الحوت",
+            "Whale shark"
+          ],
+          "prompt": "مين الأطول فيهم؟",
+          "options": [
+            "قرش الحوت",
+            "الأوركا",
+            "القرش الأبيض",
+            "الدلفين"
+          ],
+          "reasons": [
+            "يسمونها الحوت القاتل",
+            "أشهر قرش بالأفلام",
+            "جسمه طويل ونحيف"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/whale-shark/",
+              "quote": "can grow to lengths approaching 19.8 meters (65 feet"
+            },
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/killer-whale/",
+              "quote": "up to 9.8 meters (32 feet) in length"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-orca-length",
+          "variant": "tallest-or-longest",
+          "difficulty": "medium",
+          "brief": "الأوركا أطول من القرش الأبيض.",
+          "subject": [
+            "الأوركا",
+            "Killer whale"
+          ],
+          "prompt": "مين الأطول فيهم؟",
+          "options": [
+            "الأوركا",
+            "القرش الأبيض",
+            "الفظ",
+            "الدلفين"
+          ],
+          "reasons": [
+            "نحسبه أكبر مفترس بالبحر",
+            "جسمه ضخم",
+            "جسمه طويل ونحيف"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/killer-whale/",
+              "quote": "up to 9.8 meters (32 feet) in length"
+            },
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/great-white-shark/",
+              "quote": "thought to be able to grow up to 6 meters (20 feet) long"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-one-of-them",
+      "name": "مين مو منهم؟",
+      "description": "أربع حيوانات، ثلاثة منهم من عايلة أو يقدرون على شي، والرابع لا. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/not-one-of-them.json).",
+      "playerSolve": "لا يغرّك الشكل، فيهم واحد دخيل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-that-kind",
+          "name": "مو من نفس النوع",
+          "brief": "The one of four animals that is not of the kind named.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "cannot",
+          "name": "ما يقدر",
+          "brief": "The one of four animals that cannot do what the rest can.",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "marine-not-fish",
+          "variant": "not-that-kind",
+          "difficulty": "easy",
+          "brief": "الدلفين ثديي مو سمكة.",
+          "subject": [
+            "الدلفين",
+            "Dolphin"
+          ],
+          "prompt": "مين مو سمكة؟",
+          "options": [
+            "الدلفين",
+            "القرش",
+            "حصان البحر",
+            "أبو سيف"
+          ],
+          "reasons": [
+            "نحسبه شي ثاني غير السمك",
+            "شكله ما يشبه السمك",
+            "اسمه غريب"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+              "quote": "Like all marine mammals, bottlenose dolphins are protected under the MMPA"
+            }
+          ]
+        },
+        {
+          "key": "marine-not-whale",
+          "variant": "not-that-kind",
+          "difficulty": "easy",
+          "brief": "قرش الحوت سمكة، مو من الحيتان.",
+          "subject": [
+            "قرش الحوت",
+            "Whale shark"
+          ],
+          "prompt": "مين مو من الحيتان؟",
+          "options": [
+            "قرش الحوت",
+            "النروال",
+            "البيلوغا",
+            "الحوت الأحدب"
+          ],
+          "reasons": [
+            "له قرن وشكله غريب",
+            "أبيض وصغير",
+            "شكله مختلف عن الأزرق"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/whale-shark/",
+              "quote": "are the largest fish in the ocean"
+            }
+          ]
+        },
+        {
+          "key": "marine-not-group",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "الأخطبوط يعيش لحاله.",
+          "subject": [
+            "الأخطبوط"
+          ],
+          "prompt": "مين ما يعيش في مجموعات؟",
+          "options": [
+            "الأخطبوط",
+            "الدلفين",
+            "الأوركا",
+            "الفظ"
+          ],
+          "reasons": [
+            "نشوفه لحاله بالعروض",
+            "نحسبها تصيد لحالها",
+            "ضخم وكسول"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Octopus_vulgaris/",
+              "quote": "Octopus vulgaris is normally solitary and territorial"
+            }
+          ]
+        },
+        {
+          "key": "marine-not-brain",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "قنديل البحر ما عنده مخ.",
+          "subject": [
+            "قنديل البحر",
+            "Jellyfish"
+          ],
+          "prompt": "مين ما عنده مخ؟",
+          "options": [
+            "قنديل البحر",
+            "الأخطبوط",
+            "السلطعون",
+            "حصان البحر"
+          ],
+          "reasons": [
+            "شكله رخو كله",
+            "صغير وقشرته قاسية",
+            "صغير وشكله غريب"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Ocean Service",
+              "url": "https://oceanservice.noaa.gov/facts/jellyfish.html",
+              "quote": "Lacking brains, blood, or even hearts, jellyfish are pretty simple critters"
+            }
+          ]
+        },
+        {
+          "key": "marine-not-south-pole",
+          "variant": "cannot",
+          "difficulty": "hard",
+          "brief": "الفظ يعيش بالقطب الشمالي بس.",
+          "subject": [
+            "الفظ",
+            "Walrus"
+          ],
+          "prompt": "مين ما يعيش بالقطب الجنوبي؟",
+          "options": [
+            "الفظ",
+            "البطريق الإمبراطور",
+            "الأوركا",
+            "فقمة الفيل"
+          ],
+          "reasons": [
+            "نخلط بين القطبين",
+            "نشوفها ببحار ثانية",
+            "تشبه الفظ"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "are found in Arctic regions of the world"
+            }
+          ]
+        },
+        {
+          "key": "marine-not-egg",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "الفقمة تولد وما تبيض.",
+          "subject": [
+            "الفقمة",
+            "Harbor seal"
+          ],
+          "prompt": "مين ما يبيض؟",
+          "options": [
+            "الفقمة",
+            "السلحفاة",
+            "الأخطبوط",
+            "البطريق"
+          ],
+          "reasons": [
+            "تعيش بالماي أغلب وقتها",
+            "شكله ما يوحي",
+            "يشبه الفقمة بحياته"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+              "quote": "typically give birth to a single pup every season"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "other-names",
+      "name": "اسمه الثاني",
+      "description": "اسم ثاني للحيوان أو اسم صغيره، مثل ما يعرفه الناس. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/other-names.json).",
+      "playerSolve": "سمعته من كبارك أو في مثل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "other-name",
+          "name": "اسم ثاني",
+          "brief": "The animal another well-known name belongs to.",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "marine-name-sartan",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "السرطان هو السلطعون، والبرج على اسمه.",
+          "subject": [
+            "السلطعون",
+            "Crab"
+          ],
+          "prompt": "برج «السرطان» اسم أي حيوان؟",
+          "options": [
+            "السلطعون",
+            "العقرب",
+            "الاستاكوزا",
+            "السلحفاة"
+          ],
+          "reasons": [
+            "برج ثاني لحاله",
+            "تشبهه بالكلابات",
+            "صدفتها قاسية"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B3%D8%B1%D8%B7%D8%A7%D9%86",
+              "quote": "والسَرَطانُ من خَلْقِ الماء، وبُرجٌ في السماء"
+            }
+          ]
+        },
+        {
+          "key": "marine-name-killer-whale",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "الحوت القاتل هو الأوركا.",
+          "subject": [
+            "الأوركا",
+            "Killer whale"
+          ],
+          "prompt": "«الحوت القاتل» اسم أي حيوان؟",
+          "options": [
+            "الأوركا",
+            "القرش الأبيض",
+            "حوت العنبر",
+            "الحوت الأزرق"
+          ],
+          "reasons": [
+            "أشهر قاتل بالبحر",
+            "ضخم وله أسنان",
+            "أكبر الحيتان"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/killer-whale",
+              "quote": "The killer whale, also known as orca, is the ocean’s top predator"
+            }
+          ]
+        },
+        {
+          "key": "marine-name-sea-dog",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "كلب البحر نوع من القرش.",
+          "subject": [
+            "القرش",
+            "Shark"
+          ],
+          "prompt": "«كلب البحر» اسم أي حيوان؟",
+          "options": [
+            "القرش",
+            "الدلفين",
+            "الفظ",
+            "البيلوغا"
+          ],
+          "reasons": [
+            "ذكي ويلعب مثل الكلب",
+            "وجهه وشواربه",
+            "أليف مع الناس"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D9%83%D9%84%D8%A8",
+              "quote": "كَلْبُ البَحْرِ\" : نَوْعٌ مِنْ سَمَكِ القِرْشِ"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

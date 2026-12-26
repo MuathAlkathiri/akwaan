@@ -1,0 +1,550 @@
+[
+  {
+    "key": "hero-said-assemble",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Captain America قال «Avengers... assemble» في «Avengers: Endgame».",
+    "subject": [
+      "Captain America",
+      "Steve Rogers",
+      "كابتن أمريكا"
+    ],
+    "prompt": "مين قال «Avengers... assemble»؟",
+    "options": [
+      "Captain America",
+      "Iron Man",
+      "Nick Fury",
+      "Thor"
+    ],
+    "reasons": [
+      "قائد ثاني في الفريق",
+      "هو اللي أسّس الفريق",
+      "واقف جنبه في نفس المعركة"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Avengers:_Endgame",
+        "quote": "Captain America: Avengers... [he summons Mjolnir] ...assemble."
+      }
+    ]
+  },
+  {
+    "key": "hero-said-smash",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Captain America قال «Smash» في «The Avengers».",
+    "subject": [
+      "Captain America",
+      "Steve Rogers",
+      "كابتن أمريكا"
+    ],
+    "prompt": "مين أمر Hulk وقال له «Smash»؟",
+    "options": [
+      "Captain America",
+      "Iron Man",
+      "Black Widow",
+      "Hawkeye"
+    ],
+    "reasons": [
+      "دايم يستفز Hulk",
+      "هي اللي تعرف تهدّيه",
+      "كان معهم في نفس اللقطة"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Avengers_(2012_film)",
+        "quote": "Captain America: [Points to Chitauri] Smash."
+      }
+    ]
+  },
+  {
+    "key": "hero-said-army",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Loki قال «I have an army» في «The Avengers».",
+    "subject": [
+      "Loki",
+      "لوكي"
+    ],
+    "prompt": "مين قال «I have an army»؟",
+    "options": [
+      "Loki",
+      "Thanos",
+      "Ultron",
+      "Hela"
+    ],
+    "reasons": [
+      "صاحب الجيش الأكبر",
+      "عنده جيش روبوتات",
+      "رجعت بجيش في Asgard"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Loki/Quote",
+        "quote": "I have an army."
+      },
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/The_Avengers_(2012_film)",
+        "quote": "Loki: I have an army."
+      }
+    ]
+  },
+  {
+    "key": "hero-said-puny-god",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Hulk قال «Puny god» في «The Avengers».",
+    "subject": [
+      "Hulk",
+      "هالك",
+      "Bruce Banner"
+    ],
+    "prompt": "مين قال «Puny god»؟",
+    "options": [
+      "Hulk",
+      "Thanos",
+      "Drax",
+      "Iron Man"
+    ],
+    "reasons": [
+      "يستهين بالآلهة دايم",
+      "يتكلم بكلمات قليلة",
+      "مشهور بالتعليقات الساخرة"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Hulk/Quote",
+        "quote": "\"Puny god.\" ―Hulk"
+      }
+    ]
+  },
+  {
+    "key": "hero-said-friend-from-work",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Thor قال «He's a friend from work» في «Thor: Ragnarok».",
+    "subject": [
+      "Thor",
+      "ثور"
+    ],
+    "prompt": "مين قال «He's a friend from work»؟",
+    "options": [
+      "Thor",
+      "Loki",
+      "Hulk",
+      "Star-Lord"
+    ],
+    "reasons": [
+      "كان حاضر في نفس المشهد",
+      "هو الصديق المقصود",
+      "مشهور بالنكت وقت القتال"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor/Quote",
+        "quote": "We know each other! He's a friend from work!"
+      }
+    ]
+  },
+  {
+    "key": "hero-said-over-my-head",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Drax قال «Nothing goes over my head» في «Guardians of the Galaxy».",
+    "subject": [
+      "Drax",
+      "دراكس",
+      "Drax the Destroyer"
+    ],
+    "prompt": "مين قال «Nothing goes over my head»؟",
+    "options": [
+      "Drax",
+      "Rocket",
+      "Star-Lord",
+      "Groot"
+    ],
+    "reasons": [
+      "هو اللي كان يتكلم عنه",
+      "يحب يستعرض بنفسه",
+      "من نفس الفريق"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Drax_the_Destroyer/Quote",
+        "quote": "Nothing goes over my head. My reflexes are too fast. I would catch it."
+      }
+    ]
+  },
+  {
+    "key": "hero-said-balanced",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Thanos قال «Perfectly balanced, as all things should be» في «Avengers: Infinity War».",
+    "subject": [
+      "Thanos",
+      "ثانوس"
+    ],
+    "prompt": "مين قال «Perfectly balanced, as all things should be»؟",
+    "options": [
+      "Thanos",
+      "Doctor Strange",
+      "Ultron",
+      "Vision"
+    ],
+    "reasons": [
+      "يتكلم دايم عن التوازن",
+      "يبي يصلح العالم بطريقته",
+      "كلامه فلسفي وهادي"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thanos/Quote",
+        "quote": "Perfectly balanced, as all things should be.\" ―Thanos"
+      }
+    ]
+  },
+  {
+    "key": "hero-said-endgame-now",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Doctor Strange قال «We're in the endgame now» في «Avengers: Infinity War».",
+    "subject": [
+      "Doctor Strange",
+      "دكتور سترينج"
+    ],
+    "prompt": "مين قال «We're in the endgame now»؟",
+    "options": [
+      "Doctor Strange",
+      "Iron Man",
+      "Thanos",
+      "Nick Fury"
+    ],
+    "reasons": [
+      "هو اللي سأله قبلها",
+      "كان كاسب المعركة",
+      "يحب الجمل الغامضة"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Doctor_Strange/Quote",
+        "quote": "We're in the endgame now.\" ―Doctor Strange"
+      },
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Avengers:_Infinity_War",
+        "quote": "Strange: We're in the endgame now."
+      }
+    ]
+  },
+  {
+    "key": "hero-said-what-are-those",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Shuri قال «What are those?» في «Black Panther».",
+    "subject": [
+      "Shuri",
+      "شوري"
+    ],
+    "prompt": "مين قال «What are those?»؟",
+    "options": [
+      "Shuri",
+      "Okoye",
+      "Nakia",
+      "Killmonger"
+    ],
+    "reasons": [
+      "دايم قريبة من الملك",
+      "كانت معه في المهمة",
+      "أسلوبه أمريكي"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther/Quote",
+        "quote": "\"What are those?\" ―Shuri to T'Challa"
+      }
+    ]
+  },
+  {
+    "key": "hero-said-mary-poppins",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Yondu قال «I'm Mary Poppins, y'all!» في «Guardians of the Galaxy Vol. 2».",
+    "subject": [
+      "Yondu",
+      "يوندو",
+      "Yondu Udonta"
+    ],
+    "prompt": "مين قال «I'm Mary Poppins, y'all»؟",
+    "options": [
+      "Yondu",
+      "Star-Lord",
+      "Rocket",
+      "Drax"
+    ],
+    "reasons": [
+      "هو اللي شبّهه بها",
+      "يحب يمزح وهو يقاتل",
+      "ما يفهم التشبيهات"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Yondu_Udonta",
+        "quote": "I'm Mary Poppins, y'all!\" ―Star-Lord and Yondu Udonta"
+      }
+    ]
+  },
+  {
+    "key": "hero-said-without-suit",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Tony Stark قال «If you're nothing without this suit» في «Spider-Man: Homecoming».",
+    "subject": [
+      "Tony Stark",
+      "توني ستارك",
+      "Iron Man"
+    ],
+    "prompt": "مين قال «If you're nothing without this suit»؟",
+    "options": [
+      "Tony Stark",
+      "Happy Hogan",
+      "Captain America",
+      "Nick Fury"
+    ],
+    "reasons": [
+      "كان مسؤول عن Peter",
+      "يحب النصايح",
+      "يعامل الأبطال بحزم"
+    ],
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man/Quote",
+        "quote": "If you're nothing without this suit, then you shouldn't have it, okay?"
+      }
+    ]
+  },
+  {
+    "key": "hero-said-world-burn",
+    "variant": "who-said",
+    "difficulty": "hard",
+    "brief": "Alfred قال «Some men just want to watch the world burn» في «The Dark Knight».",
+    "subject": [
+      "Alfred",
+      "ألفرد",
+      "Alfred Pennyworth"
+    ],
+    "prompt": "مين قال «Some men just want to watch the world burn»؟",
+    "options": [
+      "Alfred",
+      "Joker",
+      "Two-Face",
+      "Batman"
+    ],
+    "reasons": [
+      "الجملة تنوصف فيه",
+      "صار يحب الفوضى",
+      "هو اللي سمعها"
+    ],
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/The_Joker_(Nolanverse)",
+        "quote": "Some men just want to watch the world burn.\" ―Alfred Pennyworth talking to Batman"
+      }
+    ]
+  },
+  {
+    "key": "hero-said-adopted-dark",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Bane قال «You merely adopted the dark» في «The Dark Knight Rises».",
+    "subject": [
+      "Bane",
+      "بين"
+    ],
+    "prompt": "مين قال «You merely adopted the dark»؟",
+    "options": [
+      "Bane",
+      "Joker",
+      "Ra's al Ghul",
+      "Batman"
+    ],
+    "reasons": [
+      "أشهر خصوم Batman",
+      "درّب Batman في الظلام",
+      "الظلام أسلوبه هو"
+    ],
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/Bane_(Nolanverse)",
+        "quote": "You merely adopted the dark, I was born in it."
+      }
+    ]
+  },
+  {
+    "key": "hero-said-complete-me",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Joker قال «You complete me» في «The Dark Knight».",
+    "subject": [
+      "Joker",
+      "الجوكر"
+    ],
+    "prompt": "مين قال «You complete me»؟",
+    "options": [
+      "Joker",
+      "Batman",
+      "Catwoman",
+      "Harvey Dent"
+    ],
+    "reasons": [
+      "كان قدامه في نفس المشهد",
+      "بينها وبينه إعجاب",
+      "من نفس الفيلم"
+    ],
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/The_Joker_(Nolanverse)",
+        "quote": "you complete me.\" ―The Joker during Batman's interrogation"
+      }
+    ]
+  },
+  {
+    "key": "hero-said-that-name",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Batman قال «Why did you say that name?» في «Batman v Superman: Dawn of Justice».",
+    "subject": [
+      "Batman",
+      "باتمان",
+      "Bruce Wayne"
+    ],
+    "prompt": "مين قال «Why did you say that name?»؟",
+    "options": [
+      "Batman",
+      "Superman",
+      "Lex Luthor",
+      "Wonder Woman"
+    ],
+    "reasons": [
+      "هو اللي نطق الاسم",
+      "خطف صاحبة الاسم",
+      "ظهرت في نفس الفيلم"
+    ],
+    "readings": [
+      {
+        "source": "dcextendeduniverse Fandom",
+        "url": "https://dcextendeduniverse.fandom.com/wiki/Martha_Wayne",
+        "quote": "Why did you say that name? WHY DID YOU SAY THAT NAME?\" ―Batman to Superman"
+      }
+    ]
+  },
+  {
+    "key": "hero-said-scientist",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Norman Osborn قال «I'm something of a scientist myself» في «Spider-Man (2002)».",
+    "subject": [
+      "Norman Osborn",
+      "نورمان أوزبورن",
+      "Green Goblin"
+    ],
+    "prompt": "مين قال «I'm something of a scientist myself»؟",
+    "options": [
+      "Norman Osborn",
+      "Otto Octavius",
+      "Tony Stark",
+      "Bruce Banner"
+    ],
+    "reasons": [
+      "عالم وخصم Spider-Man",
+      "مخترع مشهور",
+      "عالم معروف"
+    ],
+    "readings": [
+      {
+        "source": "villains Fandom",
+        "url": "https://villains.fandom.com/wiki/Green_Goblin_(Raimiverse)",
+        "quote": "You know, I'm something of a scientist myself."
+      }
+    ]
+  },
+  {
+    "key": "hero-said-tiger",
+    "variant": "who-said",
+    "difficulty": "medium",
+    "brief": "Mary Jane قال «Go get 'em, tiger» في «Spider-Man 2».",
+    "subject": [
+      "Mary Jane",
+      "ماري جين",
+      "MJ"
+    ],
+    "prompt": "مين قال «Go get 'em, tiger»؟",
+    "options": [
+      "Mary Jane",
+      "Gwen Stacy",
+      "Aunt May",
+      "Harry Osborn"
+    ],
+    "reasons": [
+      "حبيبة Peter في سلسلة ثانية",
+      "تشجعه دايم",
+      "أقرب أصحابه"
+    ],
+    "readings": [
+      {
+        "source": "hero Fandom",
+        "url": "https://hero.fandom.com/wiki/Mary_Jane_Watson_(Spider-Man_Films)",
+        "quote": "Go get 'em, tiger. „ ~ Mary Jane's famous line"
+      }
+    ]
+  },
+  {
+    "key": "hero-said-pizza-time",
+    "variant": "who-said",
+    "difficulty": "easy",
+    "brief": "Peter Parker قال «Pizza time!» في «Spider-Man 2».",
+    "subject": [
+      "Peter Parker",
+      "بيتر باركر",
+      "Spider-Man"
+    ],
+    "prompt": "مين قال «Pizza time»؟",
+    "options": [
+      "Peter Parker",
+      "Harry Osborn",
+      "J. Jonah Jameson",
+      "Ned Leeds"
+    ],
+    "reasons": [
+      "صاحبه في نفس الأفلام",
+      "كان مديره في الجريدة",
+      "صاحب Peter في أفلام ثانية"
+    ],
+    "readings": [
+      {
+        "source": "Wikiquote",
+        "url": "https://en.wikiquote.org/wiki/Spider-Man_2",
+        "quote": "[drops boxes of pizza on desk] Pizza time!"
+      },
+      {
+        "source": "hero Fandom",
+        "url": "https://hero.fandom.com/wiki/Spider-Man_(Raimiverse)",
+        "quote": "Pizza time! „ ~ Peter"
+      }
+    ]
+  }
+]

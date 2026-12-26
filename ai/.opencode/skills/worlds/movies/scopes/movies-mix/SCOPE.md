@@ -13,8 +13,9 @@
   aliases and code names, Academy Award wins.
 - Excluded: superheroes (`superheroes`), fantasy and magic franchises such as
   The Lord of the Rings and Pirates of the Caribbean (`fantasy`), Disney and
-  Pixar animation (`disney-pixar`). Box-office gross and running time are
-  never asked.
+  Pixar animation (`disney-pixar`). Box-office gross is
+  never asked; a film's length is asked by `film-length` alone (owner,
+  2026-12-26).
 - One Scope per film: a film listed in this Scope's KNOWLEDGE.md is never
   asked in another Movies Scope.
 - `excludedChallengeTypeIds`: []
@@ -46,3 +47,8 @@
 | 17 | `mix-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 18 | `mix-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 19 | `mix-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 20 | `who-said` | مين قالها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 21 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 22 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 23 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 24 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |

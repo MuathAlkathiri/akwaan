@@ -1,0 +1,183 @@
+[
+  {
+    "key": "hero-length-endgame",
+    "variant": "film-length",
+    "difficulty": "easy",
+    "brief": "«Avengers: Endgame» مدته 181 دقيقة يوم نزل في 2019.",
+    "subject": [
+      "Avengers: Endgame",
+      "اند قيم"
+    ],
+    "prompt": "كم دقيقة مدة «Avengers: Endgame» يوم نزل 2019؟",
+    "correctValue": 181,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+        "quote": "Running Time 181 minutes"
+      }
+    ]
+  },
+  {
+    "key": "hero-length-the-batman",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "«The Batman» مدته 176 دقيقة.",
+    "subject": [
+      "The Batman",
+      "ذا باتمان"
+    ],
+    "prompt": "كم دقيقة مدة «The Batman»؟",
+    "correctValue": 176,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/The_Batman_(film)",
+        "quote": "Duration 176 minutes"
+      },
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt1877830/",
+        "quote": "2 hr 56 min"
+      }
+    ]
+  },
+  {
+    "key": "hero-length-dark-knight-rises",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "«The Dark Knight Rises» مدته 164 دقيقة.",
+    "subject": [
+      "The Dark Knight Rises",
+      "دارك نايت رايزز"
+    ],
+    "prompt": "كم دقيقة مدة «The Dark Knight Rises»؟",
+    "correctValue": 164,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+        "quote": "Duration 164 mins"
+      },
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt1345836/",
+        "quote": "2 hr 44 min"
+      }
+    ]
+  },
+  {
+    "key": "hero-length-wakanda-forever",
+    "variant": "film-length",
+    "difficulty": "hard",
+    "brief": "«Black Panther: Wakanda Forever» مدته 161 دقيقة.",
+    "subject": [
+      "Black Panther: Wakanda Forever",
+      "واكاندا فوريفر"
+    ],
+    "prompt": "كم دقيقة مدة «Black Panther: Wakanda Forever»؟",
+    "correctValue": 161,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther:_Wakanda_Forever",
+        "quote": "Running Time 161 minutes"
+      },
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt9114286/",
+        "quote": "2 hr 41 min"
+      }
+    ]
+  },
+  {
+    "key": "hero-length-the-marvels",
+    "variant": "film-length",
+    "difficulty": "hard",
+    "brief": "«The Marvels» مدته 105 دقيقة.",
+    "subject": [
+      "The Marvels",
+      "ذا مارفلز"
+    ],
+    "prompt": "كم دقيقة مدة «The Marvels»؟",
+    "correctValue": 105,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/The_Marvels",
+        "quote": "Running Time 105 minutes"
+      },
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt10676048/",
+        "quote": "1 hr 45 min"
+      }
+    ]
+  },
+  {
+    "key": "hero-length-venom-carnage",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "«Venom: Let There Be Carnage» مدته 97 دقيقة.",
+    "subject": [
+      "Venom: Let There Be Carnage",
+      "فينوم 2"
+    ],
+    "prompt": "كم دقيقة مدة «Venom: Let There Be Carnage»؟",
+    "correctValue": 97,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "marvel-movies Fandom",
+        "url": "https://marvel-movies.fandom.com/wiki/Venom:_Let_There_Be_Carnage",
+        "quote": "Running Time: 97 mins"
+      },
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt7097896/",
+        "quote": "1 hr 37 min"
+      }
+    ]
+  }
+]

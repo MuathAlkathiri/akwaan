@@ -1,0 +1,209 @@
+[
+  {
+    "key": "fan-length-return-of-the-king",
+    "variant": "film-length",
+    "difficulty": "easy",
+    "brief": "«The Lord of the Rings: The Return of the King» مدته 201 دقيقة بنسخة السينما.",
+    "subject": [
+      "The Lord of the Rings: The Return of the King",
+      "عودة الملك"
+    ],
+    "prompt": "كم دقيقة مدة «The Lord of the Rings: The Return of the King» بنسخة السينما؟",
+    "correctValue": 201,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt0167260/",
+        "quote": "3 hr 21 min"
+      }
+    ]
+  },
+  {
+    "key": "fan-length-fellowship",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "«The Lord of the Rings: The Fellowship of the Ring» مدته 178 دقيقة بنسخة السينما.",
+    "subject": [
+      "The Lord of the Rings: The Fellowship of the Ring",
+      "رفقة الخاتم"
+    ],
+    "prompt": "كم دقيقة مدة «The Lord of the Rings: The Fellowship of the Ring» بنسخة السينما؟",
+    "correctValue": 178,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "lotr Fandom",
+        "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+        "quote": "Running time 178 minutes (Theatrical)"
+      },
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt0120737/",
+        "quote": "2 hr 58 min"
+      }
+    ]
+  },
+  {
+    "key": "fan-length-unexpected-journey",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "«The Hobbit: An Unexpected Journey» مدته 169 دقيقة بنسخة السينما.",
+    "subject": [
+      "The Hobbit: An Unexpected Journey",
+      "الهوبيت 1"
+    ],
+    "prompt": "كم دقيقة مدة «The Hobbit: An Unexpected Journey» بنسخة السينما؟",
+    "correctValue": 169,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "lotr Fandom",
+        "url": "https://lotr.fandom.com/wiki/The_Hobbit:_An_Unexpected_Journey",
+        "quote": "Running time 169 minutes (Theatrical)"
+      },
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt0903624/",
+        "quote": "2 hr 49 min"
+      }
+    ]
+  },
+  {
+    "key": "fan-length-chamber",
+    "variant": "film-length",
+    "difficulty": "hard",
+    "brief": "«Harry Potter and the Chamber of Secrets» مدته 161 دقيقة بنسخة السينما.",
+    "subject": [
+      "Harry Potter and the Chamber of Secrets",
+      "حجرة الأسرار"
+    ],
+    "prompt": "كم دقيقة مدة «Harry Potter and the Chamber of Secrets» بنسخة السينما؟",
+    "correctValue": 161,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+        "quote": "161 minutes"
+      },
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt0295297/",
+        "quote": "2 hr 41 min"
+      }
+    ]
+  },
+  {
+    "key": "fan-length-hallows-2",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "«Harry Potter and the Deathly Hallows – Part 2» مدته 130 دقيقة.",
+    "subject": [
+      "Harry Potter and the Deathly Hallows – Part 2",
+      "مقدسات الموت 2"
+    ],
+    "prompt": "كم دقيقة مدة «Harry Potter and the Deathly Hallows – Part 2»؟",
+    "correctValue": 130,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+        "quote": "Run-time 130 minutes"
+      },
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt1201607/",
+        "quote": "2 hr 10 min"
+      }
+    ]
+  },
+  {
+    "key": "fan-length-worlds-end",
+    "variant": "film-length",
+    "difficulty": "hard",
+    "brief": "«Pirates of the Caribbean: At World's End» مدته 169 دقيقة.",
+    "subject": [
+      "Pirates of the Caribbean: At World's End",
+      "قراصنة الكاريبي 3"
+    ],
+    "prompt": "كم دقيقة مدة «Pirates of the Caribbean: At World's End»؟",
+    "correctValue": 169,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "pirates Fandom",
+        "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+        "quote": "With a running time of 169 minutes (2 hours and 49 minutes), At World's End is the longest"
+      },
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt0449088/",
+        "quote": "2 hr 49 min"
+      }
+    ]
+  },
+  {
+    "key": "fan-length-jumanji",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "«Jumanji» مدته 104 دقيقة (فيلم 1995).",
+    "subject": [
+      "Jumanji",
+      "جومانجي"
+    ],
+    "prompt": "كم دقيقة مدة «Jumanji» القديم حق 1995؟",
+    "correctValue": 104,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Box Office Mojo",
+        "url": "https://www.boxofficemojo.com/title/tt0113497/",
+        "quote": "1 hr 44 min"
+      }
+    ]
+  }
+]

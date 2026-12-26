@@ -3616,6 +3616,1223 @@ The two picture families declare `subjectPresentation`.
           "closestSliderMode": "colour-hue"
         }
       ]
+    },
+    {
+      "familyKey": "weight-line",
+      "name": "وين يجي بالوزن؟",
+      "description": "حيوان بين حيوانين، واللاعب يحط العلامة وين يجي وزنه بينهم. الأوزان من نفس نوع المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/weight-line.json).",
+      "playerSolve": "قارنه بالاثنين: أقرب للخفيف أو للثقيل؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "weight-line",
+          "name": "بين حيوانين",
+          "brief": "Where an animal's weight falls between two others.",
+          "closestSliderMode": "between-anchors",
+          "evidenceType": "none",
+          "capacity": 10
+        }
+      ],
+      "capacity": 10,
+      "bank": [
+        {
+          "key": "birds-weight-ostrich",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "النعامة وزنها حوالي 110 كيلو، بين البطريق الإمبراطور والحصان. بين متوسط الذكر والأنثى.",
+          "subject": [
+            "النعامة",
+            "Ostrich"
+          ],
+          "prompt": "وين تجي النعامة بالوزن بين البطريق الإمبراطور والحصان؟",
+          "correctValue": 110,
+          "answerLabel": "حوالي 110 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 35,
+            "max": 560,
+            "step": 1,
+            "leftAnchor": "البطريق الإمبراطور",
+            "rightAnchor": "الحصان"
+          },
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/ostrich",
+              "quote": "Female, 198 to 242 pounds (90 to 110 kilograms); male, 220 to 287 pounds (100 to 130 kilograms"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+              "quote": "Range mass 25 to 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "Range mass 227 to 900 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-emperor-penguin",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "البطريق الإمبراطور وزنه حوالي 35 كيلو، بين الدجاجة والنعامة. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "البطريق الإمبراطور",
+            "Emperor penguin"
+          ],
+          "prompt": "وين يجي البطريق الإمبراطور بالوزن بين الدجاجة والنعامة؟",
+          "correctValue": 35,
+          "answerLabel": "حوالي 35 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2.5,
+            "max": 110,
+            "step": 0.5,
+            "leftAnchor": "الدجاجة",
+            "rightAnchor": "النعامة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+              "quote": "Range mass 25 to 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+              "quote": "Average mass 2580.2 g"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/ostrich",
+              "quote": "Female, 198 to 242 pounds (90 to 110 kilograms); male, 220 to 287 pounds (100 to 130 kilograms"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-emu",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الإيمو وزنه حوالي 42 كيلو، بين الديك الرومي والذئب. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الإيمو",
+            "Emu"
+          ],
+          "prompt": "وين يجي الإيمو بالوزن بين الديك الرومي والذئب؟",
+          "correctValue": 42,
+          "answerLabel": "حوالي 42 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 7,
+            "max": 50,
+            "step": 1,
+            "leftAnchor": "الديك الرومي",
+            "rightAnchor": "الذئب"
+          },
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/emu",
+              "quote": "Weight: 66 to 121 pounds (30 to 55 kilograms"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+              "quote": "Range mass 3.6 to 11 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+              "quote": "Males can weigh from 30 to 80 kg, with an average of 55 kg, females can weigh from 23 to 55 kg, with an average of 45 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-peacock",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الطاووس وزنه حوالي 4 كيلو، بين الحمامة والبجع. متوسط الطاووس، والبجع الأبيض الكبير نص المدى.",
+          "subject": [
+            "الطاووس",
+            "Peafowl"
+          ],
+          "prompt": "وين يجي الطاووس بالوزن بين الحمامة والبجع؟",
+          "correctValue": 4,
+          "answerLabel": "حوالي 4 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.4,
+            "max": 10.4,
+            "step": 0.1,
+            "leftAnchor": "الحمامة",
+            "rightAnchor": "البجع"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+              "quote": "Average mass 4 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Columba_livia/",
+              "quote": "Average mass 358.7 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Pelecanus_onocrotalus/",
+              "quote": "Range mass 9.07 to 11.79 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-bald-eagle",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "النسر الأصلع وزنه حوالي 4.3 كيلو، بين الدجاجة والبجع. متوسط النسر الأصلع.",
+          "subject": [
+            "النسر الأصلع",
+            "Bald eagle"
+          ],
+          "prompt": "وين يجي النسر الأصلع بالوزن بين الدجاجة والبجع؟",
+          "correctValue": 4.3,
+          "answerLabel": "حوالي 4.3 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2.6,
+            "max": 10.4,
+            "step": 0.1,
+            "leftAnchor": "الدجاجة",
+            "rightAnchor": "البجع"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+              "quote": "Average mass 4.3 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+              "quote": "Average mass 2580.2 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Pelecanus_onocrotalus/",
+              "quote": "Range mass 9.07 to 11.79 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-raven",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الغراب وزنه حوالي 1.2 كيلو، بين الحمامة والنسر الأصلع. الغراب الأسود الكبير، نص المدى اللي بالمصدر.",
+          "subject": [
+            "الغراب",
+            "Raven"
+          ],
+          "prompt": "وين يجي الغراب بالوزن بين الحمامة والنسر الأصلع؟",
+          "correctValue": 1.2,
+          "answerLabel": "حوالي 1.2 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.4,
+            "max": 4.3,
+            "step": 0.1,
+            "leftAnchor": "الحمامة",
+            "rightAnchor": "النسر الأصلع"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Corvus_corax/",
+              "quote": "from 689 to 1625 grams in weight"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Columba_livia/",
+              "quote": "Average mass 358.7 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+              "quote": "Average mass 4.3 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-falcon",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الصقر وزنه حوالي 900 غرام، بين الحمامة والدجاجة. متوسط الشاهين.",
+          "subject": [
+            "الصقر",
+            "Falcon"
+          ],
+          "prompt": "وين يجي الصقر بالوزن بين الحمامة والدجاجة؟",
+          "correctValue": 0.9,
+          "answerLabel": "حوالي 900 غرام",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.4,
+            "max": 2.6,
+            "step": 0.1,
+            "leftAnchor": "الحمامة",
+            "rightAnchor": "الدجاجة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+              "quote": "Average mass 907 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Columba_livia/",
+              "quote": "Average mass 358.7 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+              "quote": "Average mass 2580.2 g"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-owl",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "البومة وزنها حوالي 520 غرام، بين الحمامة والبطة. بومة الحظائر، نص المدى اللي بالمصدر.",
+          "subject": [
+            "البومة",
+            "Barn owl"
+          ],
+          "prompt": "وين تجي البومة بالوزن بين الحمامة والبطة؟",
+          "correctValue": 0.52,
+          "answerLabel": "حوالي 520 غرام",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.36,
+            "max": 1.08,
+            "step": 0.01,
+            "leftAnchor": "الحمامة",
+            "rightAnchor": "البطة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+              "quote": "Range mass 430 to 620 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Columba_livia/",
+              "quote": "Average mass 358.7 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Anas_platyrhynchos/",
+              "quote": "Average mass 1082 g"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-flamingo",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الفلامنجو وزنه حوالي 3.1 كيلو، بين البومة والطاووس. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الفلامنجو",
+            "Flamingo"
+          ],
+          "prompt": "وين يجي الفلامنجو بالوزن بين البومة والطاووس؟",
+          "correctValue": 3.1,
+          "answerLabel": "حوالي 3.1 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.5,
+            "max": 4,
+            "step": 0.1,
+            "leftAnchor": "البومة",
+            "rightAnchor": "الطاووس"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoenicopterus_ruber/",
+              "quote": "Range mass 2.1 to 4.1 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+              "quote": "Range mass 430 to 620 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+              "quote": "Average mass 4 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-turkey",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الديك الرومي وزنه حوالي 7.5 كيلو، بين الدجاجة والبطريق الإمبراطور. الديك الرومي البري، نص المدى اللي بالمصدر.",
+          "subject": [
+            "الديك الرومي",
+            "Turkey"
+          ],
+          "prompt": "وين يجي الديك الرومي بالوزن بين الدجاجة والبطريق الإمبراطور؟",
+          "correctValue": 7.5,
+          "answerLabel": "حوالي 7.5 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2.5,
+            "max": 35,
+            "step": 0.5,
+            "leftAnchor": "الدجاجة",
+            "rightAnchor": "البطريق الإمبراطور"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+              "quote": "Range mass 3.6 to 11 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+              "quote": "Average mass 2580.2 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+              "quote": "Range mass 25 to 45 kg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "strongest",
+      "name": "مين الأقوى فيهم؟",
+      "description": "أربع حيوانات، ووحد منهم الأثقل أو الأسرع أو الأطول عمر أو الأطول. الفرق واضح في المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/strongest.json).",
+      "playerSolve": "رتّبهم في راسك، والجواب مو دايم الأشهر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "heaviest",
+          "name": "الأثقل",
+          "brief": "The heaviest of four animals.",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "fastest",
+          "name": "الأسرع",
+          "brief": "The fastest of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "longest-lived",
+          "name": "الأطول عمر",
+          "brief": "The longest-lived of four animals.",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "tallest-or-longest",
+          "name": "الأطول",
+          "brief": "The tallest or the longest of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        }
+      ],
+      "capacity": 10,
+      "bank": [
+        {
+          "key": "birds-strongest-emperor-penguin",
+          "variant": "heaviest",
+          "difficulty": "easy",
+          "brief": "البطريق الإمبراطور أثقل من الديك الرومي والنسر الأصلع.",
+          "subject": [
+            "البطريق الإمبراطور",
+            "Emperor penguin"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "البطريق الإمبراطور",
+            "الديك الرومي",
+            "النسر الأصلع",
+            "الطاووس"
+          ],
+          "reasons": [
+            "جسمه مليان",
+            "جناحه ضخم",
+            "ذيله كبير"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+              "quote": "Range mass 25 to 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+              "quote": "Range mass 3.6 to 11 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-pelican",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "البجع الأبيض الكبير أثقل من النسر الأصلع.",
+          "subject": [
+            "البجع",
+            "Pelican"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "البجع",
+            "النسر الأصلع",
+            "الطاووس",
+            "الفلامنجو"
+          ],
+          "reasons": [
+            "جناحه ضخم",
+            "ذيله كبير",
+            "طويل"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/pelican",
+              "quote": "great white pelican Pelecanus onocrotalus, 20 to 33 pounds (9 to 15 kilograms"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/bald-eagle",
+              "quote": "Females, 10 to 15 pounds (4.5 to 6.8 kilograms); males, 6 to 9 pounds (2.7 to 4 kilograms"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-raven",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "الغراب الأسود الكبير أثقل من بومة الحظائر.",
+          "subject": [
+            "الغراب",
+            "Raven"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الغراب",
+            "البومة",
+            "الحمامة",
+            "الهدهد"
+          ],
+          "reasons": [
+            "ريشها يخليها تبان ضخمة",
+            "جسمها مليان",
+            "عرفه يكبّر شكله"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Corvus_corax/",
+              "quote": "from 689 to 1625 grams in weight"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+              "quote": "Range mass 430 to 620 g"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-ostrich-run",
+          "variant": "fastest",
+          "difficulty": "easy",
+          "brief": "النعامة تركض أسرع من الإيمو والدب البني.",
+          "subject": [
+            "النعامة",
+            "Ostrich"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "النعامة",
+            "الإيمو",
+            "الدب البني",
+            "وحيد القرن"
+          ],
+          "reasons": [
+            "يشبه النعامة",
+            "سريع رغم وزنه",
+            "هجمته سريعة"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/ostrich",
+              "quote": "can sprint in short bursts up to 43 miles per hour (70 kilometers per hour"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/emu",
+              "quote": "can sprint at 30 miles (48 kilometers) per hour"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+              "quote": "having been clocked at speeds of 30 miles per hour"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-emu-run",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "الإيمو يركض أسرع من فرس النهر والتمساح.",
+          "subject": [
+            "الإيمو",
+            "Emu"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الإيمو",
+            "فرس النهر",
+            "التمساح",
+            "الدجاجة"
+          ],
+          "reasons": [
+            "يركض أسرع من شكله",
+            "ينطلق فجأة",
+            "خفيفة وسريعة"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/emu",
+              "quote": "can sprint at 30 miles (48 kilometers) per hour"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+              "quote": "hippos can reach speeds of up to 22 miles per hour on land"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-macaw-life",
+          "variant": "longest-lived",
+          "difficulty": "easy",
+          "brief": "ببغاء المكاو يعيش أكثر من النسر الأصلع والصقر.",
+          "subject": [
+            "الببغاء",
+            "Macaw"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الببغاء",
+            "النسر الأصلع",
+            "الصقر",
+            "البطة"
+          ],
+          "reasons": [
+            "قوي ومشهور بطول العمر",
+            "قوي وصيّاد",
+            "نشوفها بكل مكان"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/macaws",
+              "quote": "Average Life Span In The Wild: Up to 60 years"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/bald-eagle",
+              "quote": "Average Life Span In The Wild: 20 to 30 years"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-eagle-life",
+          "variant": "longest-lived",
+          "difficulty": "medium",
+          "brief": "النسر الأصلع يعيش بالطبيعة أكثر من الصقر الشاهين.",
+          "subject": [
+            "النسر الأصلع",
+            "Bald eagle"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "النسر الأصلع",
+            "الصقر",
+            "الديك الرومي",
+            "الطنّان"
+          ],
+          "reasons": [
+            "قوي وصيّاد",
+            "حجمه كبير",
+            "صغير وأكله خفيف"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+              "quote": "Range lifespan Status: wild 28 (high) years"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+              "quote": "Range lifespan Status: wild 20 (high) years"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-albatross-life",
+          "variant": "longest-lived",
+          "difficulty": "medium",
+          "brief": "القطرس يعيش أكثر من النورس.",
+          "subject": [
+            "القطرس",
+            "Albatross"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "القطرس",
+            "النورس",
+            "الصقر",
+            "البطة"
+          ],
+          "reasons": [
+            "طائر بحري مثله",
+            "قوي وصيّاد",
+            "نشوفها بكل مكان"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/wandering-albatross",
+              "quote": "Average Life Span In The Wild: Up to 50 years"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Larus_argentatus/",
+              "quote": "Range lifespan Status: wild 31 (high) years"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-emu-height",
+          "variant": "tallest-or-longest",
+          "difficulty": "medium",
+          "brief": "الإيمو أطول من الفلامنجو والبطريق الإمبراطور.",
+          "subject": [
+            "الإيمو",
+            "Emu"
+          ],
+          "prompt": "مين الأطول فيهم؟",
+          "options": [
+            "الإيمو",
+            "الفلامنجو",
+            "البطريق الإمبراطور",
+            "النسر الأصلع"
+          ],
+          "reasons": [
+            "رجوله ورقبته طويلة",
+            "أطول البطاريق",
+            "جناحه يوهم إنه أطول"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/emu",
+              "quote": "Height: 4.9 to 6.2 feet (1.5 to 1.9 meters"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/flamingo",
+              "quote": "greater flamingo, 3.9 to 4.7 feet (120 to 145 centimeters"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-albatross-wings",
+          "variant": "tallest-or-longest",
+          "difficulty": "medium",
+          "brief": "القطرس جناحه مفرود أطول من جناح النسر الأصلع.",
+          "subject": [
+            "القطرس",
+            "Albatross"
+          ],
+          "prompt": "مين جناحه أطول؟",
+          "options": [
+            "القطرس",
+            "النسر الأصلع",
+            "الفلامنجو",
+            "النورس"
+          ],
+          "reasons": [
+            "أشهر جناح بين الطيور",
+            "طويل وجناحه كبير",
+            "طائر بحري مثله"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/wandering-albatross",
+              "quote": "have the longest wingspan of any bird—up to 11 feet"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/bald-eagle",
+              "quote": "Wingspan: 5.5 to 8 feet (1.7 to 2.4 meters"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-one-of-them",
+      "name": "مين مو منهم؟",
+      "description": "أربع حيوانات، ثلاثة منهم من عايلة أو يقدرون على شي، والرابع لا. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/not-one-of-them.json).",
+      "playerSolve": "لا يغرّك الشكل، فيهم واحد دخيل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-that-kind",
+          "name": "مو من نفس النوع",
+          "brief": "The one of four animals that is not of the kind named.",
+          "evidenceType": "none",
+          "capacity": 1
+        },
+        {
+          "key": "cannot",
+          "name": "ما يقدر",
+          "brief": "The one of four animals that cannot do what the rest can.",
+          "evidenceType": "none",
+          "capacity": 6
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "birds-not-fly",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "البطريق طائر بس ما يطير.",
+          "subject": [
+            "البطريق",
+            "Penguin"
+          ],
+          "prompt": "مين ما يطير؟",
+          "options": [
+            "البطريق",
+            "الطاووس",
+            "الديك الرومي",
+            "الفلامنجو"
+          ],
+          "reasons": [
+            "ذيله يوهم إنه ما يطير",
+            "ثقيل ونشوفه يمشي",
+            "دايم واقف بالماي"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/emperor-penguin/",
+              "quote": "It is a flightless seabird adapted for deep diving and extreme cold"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/peafowl",
+              "quote": "the peacock can fly away"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-raptor",
+          "variant": "not-that-kind",
+          "difficulty": "medium",
+          "brief": "الغراب من الطيور المغرّدة، مو من الجوارح.",
+          "subject": [
+            "الغراب",
+            "Raven"
+          ],
+          "prompt": "مين مو من الطيور الجارحة؟",
+          "options": [
+            "الغراب",
+            "البومة",
+            "النسر",
+            "الشاهين"
+          ],
+          "reasons": [
+            "تصيد بالليل وما ننتبه",
+            "ياكل الجيف أحيانًا",
+            "اسمه ما يوحي"
+          ],
+          "readings": [
+            {
+              "source": "Audubon",
+              "url": "https://www.audubon.org/field-guide/bird/common-raven",
+              "quote": "Of the birds classified as perching birds or 'songbirds,' the Common Raven is the largest"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-nest",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الوقواق ما يبني عش، يحط بيضه عند غيره.",
+          "subject": [
+            "الوقواق",
+            "Cuckoo"
+          ],
+          "prompt": "مين ما يبني عشه؟",
+          "options": [
+            "الوقواق",
+            "السنونو",
+            "اللقلق",
+            "نقّار الخشب"
+          ],
+          "reasons": [
+            "عشه من طين",
+            "عشه فوق الأبراج",
+            "يحفر بيته بالشجرة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Cuculus_canorus/",
+              "quote": "common cuckoos do not build their own nests"
+            },
+            {
+              "source": "RSPB",
+              "url": "https://www.rspb.org.uk/birds-and-wildlife/cuckoo",
+              "quote": "they don’t build their own nests, but the female Cuckoos lay their eggs in other birds’ nests"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-australia",
+          "variant": "cannot",
+          "difficulty": "hard",
+          "brief": "نقّار الخشب ما يعيش بأستراليا.",
+          "subject": [
+            "نقّار الخشب",
+            "Woodpecker"
+          ],
+          "prompt": "مين ما يعيش بأستراليا؟",
+          "options": [
+            "نقّار الخشب",
+            "البطريق",
+            "الببغاء",
+            "الإيمو"
+          ],
+          "reasons": [
+            "نربطه بالثلج",
+            "نربطه بالأمازون",
+            "نخلطه مع النعامة"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/woodpecker/",
+              "quote": "Woodpecker species live throughout the world except for the North and South poles, Australia"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-africa",
+          "variant": "cannot",
+          "difficulty": "hard",
+          "brief": "الطنّان ما يعيش إلا بالأمريكتين.",
+          "subject": [
+            "الطنّان",
+            "Hummingbird"
+          ],
+          "prompt": "مين ما يعيش بأفريقيا؟",
+          "options": [
+            "الطنّان",
+            "البطريق",
+            "الفلامنجو",
+            "النعامة"
+          ],
+          "reasons": [
+            "نربطه بالثلج",
+            "نربطه بالبحيرات والحدائق",
+            "نشوفها بحدائق كثيرة"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/hummingbird",
+              "quote": "only found in North, Central, and South America"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/african-penguin",
+              "quote": "African penguins live along the rocky shoreline of South Africa"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-migrate",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الديك الرومي البري ما يهاجر.",
+          "subject": [
+            "الديك الرومي",
+            "Turkey"
+          ],
+          "prompt": "مين ما يهاجر؟",
+          "options": [
+            "الديك الرومي",
+            "السنونو",
+            "اللقلق",
+            "الطنّان"
+          ],
+          "reasons": [
+            "صغير على السفر",
+            "كبير وثقيل",
+            "حجمه قد الإصبع"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+              "quote": "Wild turkeys are diurnal and non-migratory"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-father",
+          "variant": "cannot",
+          "difficulty": "hard",
+          "brief": "ذكر البط يترك الأنثى وهي ترقد على البيض لحالها.",
+          "subject": [
+            "البطة",
+            "Mallard"
+          ],
+          "prompt": "مين أبوهم ما يرقد على البيض؟",
+          "options": [
+            "البطة",
+            "النعامة",
+            "الإيمو",
+            "البطريق الإمبراطور"
+          ],
+          "reasons": [
+            "نحسب الأم لحالها",
+            "يشبه النعامة",
+            "البرد يوهم إن الأم تتولاه"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Anas_platyrhynchos/",
+              "quote": "Mallard males leave the hen soon after mating occurs"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Dromaius_novaehollandiae/",
+              "quote": "After the males begin the incubation period"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "other-names",
+      "name": "اسمه الثاني",
+      "description": "اسم ثاني للحيوان أو اسم صغيره، مثل ما يعرفه الناس. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/other-names.json).",
+      "playerSolve": "سمعته من كبارك أو في مثل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "other-name",
+          "name": "اسم ثاني",
+          "brief": "The animal another well-known name belongs to.",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "capacity": 4,
+      "bank": [
+        {
+          "key": "birds-name-shaheen",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "الشاهين نوع من الصقور.",
+          "subject": [
+            "الصقر",
+            "Falcon"
+          ],
+          "prompt": "«الشاهين» اسم أي حيوان؟",
+          "options": [
+            "الصقر",
+            "النسر",
+            "البومة",
+            "الغراب"
+          ],
+          "reasons": [
+            "جارح وكبير",
+            "جارحة مثله",
+            "أسود وقوي"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B4%D8%A7%D9%87%D9%8A%D9%86",
+              "quote": "طائر من جوارح الطَّيْرِ وسِبَاعِها، من جنس الصقر"
+            }
+          ]
+        },
+        {
+          "key": "birds-name-abu-jirab",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "أبو جراب هو البجع، من كيس منقاره.",
+          "subject": [
+            "البجع",
+            "Pelican"
+          ],
+          "prompt": "«أبو جراب» كنية أي طائر؟",
+          "options": [
+            "البجع",
+            "النعامة",
+            "الديك الرومي",
+            "البطريق"
+          ],
+          "reasons": [
+            "كبيرة وتبلع كل شي",
+            "رقبته متدلّية",
+            "يخبّي بيضه تحته"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A8%D8%AC%D8%B9",
+              "quote": "ويُسَمَّى أيضاً \"أبو جِرابٍ\"، وَالحَوْصَلَ"
+            }
+          ]
+        },
+        {
+          "key": "birds-name-zalim",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "الظليم هو ذكر النعام.",
+          "subject": [
+            "النعامة",
+            "Ostrich"
+          ],
+          "prompt": "«الظليم» اسم ذكر أي طائر؟",
+          "options": [
+            "النعامة",
+            "البطة",
+            "الحمامة",
+            "البومة"
+          ],
+          "reasons": [
+            "ذكره لونه مختلف",
+            "ذكره يغني لها",
+            "تطلع بالظلام"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B8%D9%84%D9%8A%D9%85",
+              "quote": "والظَّلِيمُ الذكَرُ من النعامِ"
+            }
+          ]
+        },
+        {
+          "key": "birds-name-khuttaf",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "الخطّاف هو السنونو.",
+          "subject": [
+            "السنونو"
+          ],
+          "prompt": "«الخطّاف» اسم أي حيوان؟",
+          "options": [
+            "السنونو",
+            "الصقر",
+            "النورس",
+            "الغراب"
+          ],
+          "reasons": [
+            "يخطف فريسته",
+            "يخطف الأكل",
+            "يخطف الأشياء اللامعة"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%AE%D8%B7%D8%A7%D9%81",
+              "quote": "السُّنُونو، وهو ضرب من الطيور القواطع، عريض المنقار"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

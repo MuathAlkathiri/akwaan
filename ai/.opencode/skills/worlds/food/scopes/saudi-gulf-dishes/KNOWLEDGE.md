@@ -73,6 +73,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `home-dish-kitchen-time-open` | أرقام المطبخ والطبخ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `home-dish-nutrition-facts-open` | نِسب وأرقام في أكلنا | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `goes-with` | وش يجي معها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 
 ## Machine-Readable Family Catalog
 
@@ -504,6 +505,535 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "name": "لون جزء من الطبق",
           "brief": "جزء واحد مسمّى من طبق سعودي أو خليجي معروف، بلون مشبّع في الصورة، «في هذي الصورة»",
           "closestSliderMode": "colour-hue"
+        }
+      ]
+    },
+    {
+      "familyKey": "goes-with",
+      "name": "وش يجي معها؟",
+      "description": "وش ينحط مع الأكلة أو جواها أو فوقها. الأكلة مشهورة والاختيارات كلها تنأكل. السؤال وجوابه من bank بالحرف (content-sources/food/saudi-gulf-dishes/goes-with.json).",
+      "playerSolve": "تذكّر آخر مرة أكلتها وش كان معها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "sauce-or-side",
+          "name": "معها",
+          "brief": "The sauce or the side a dish is served with.",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "filling",
+          "name": "جواها",
+          "brief": "What a stuffed or rolled dish holds inside.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "on-top",
+          "name": "فوقها",
+          "brief": "What is put on top of a dish.",
+          "evidenceType": "none",
+          "capacity": 9
+        }
+      ],
+      "capacity": 16,
+      "bank": [
+        {
+          "key": "sgd-with-jareesh-kashna",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "الجريش تنحط فوقه كشنة البصل.",
+          "subject": [
+            "الجريش",
+            "Jareesh"
+          ],
+          "prompt": "وش يحطون فوق الجريش عادةً؟",
+          "options": [
+            "كشنة البصل",
+            "قشطة وعسل",
+            "جبن مبشور",
+            "لبن بخيار"
+          ],
+          "reasons": [
+            "فوق المعصوب مو الجريش",
+            "فوق المكرونة",
+            "جنب الرز مو فوق الجريش"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AC%D8%B1%D9%8A%D8%B4",
+              "quote": "بصل يحمر في الزيت حتى يحمر ويوضع على الوجه"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-foul-tamees",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "الخبز المشهور مع الفول في فطورنا هو التميس.",
+          "subject": [
+            "الفول",
+            "التميس"
+          ],
+          "prompt": "وش الخبز المشهور مع الفول في الفطور؟",
+          "options": [
+            "تميس",
+            "رقاق",
+            "باقيت",
+            "تورتيلا"
+          ],
+          "reasons": [
+            "خبز الثريد",
+            "خبز فطور برا",
+            "خبز لف معروف"
+          ],
+          "readings": [
+            {
+              "source": "saudipedia.com",
+              "url": "https://saudipedia.com/%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D8%B3",
+              "quote": "ويأكل السعوديون التميس عادة مع طبق الفول"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-kabsa-daqoos",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "الصلصة الحمراء الحارة جنب الكبسة اسمها دقوس.",
+          "subject": [
+            "الكبسة",
+            "الدقوس"
+          ],
+          "prompt": "وش الصوص الأحمر الحار جنب الكبسة؟",
+          "options": [
+            "دقوس",
+            "هريسة",
+            "كاتشب",
+            "سويت تشيلي"
+          ],
+          "reasons": [
+            "صوص أحمر حار مغربي",
+            "أشهر صوص أحمر",
+            "أحمر وحار شوي"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Kabsa",
+              "quote": "served hot with daqqūs"
+            },
+            {
+              "source": "mawdoo3.com",
+              "url": "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D8%A7%D9%84%D8%AF%D9%82%D9%88%D8%B3_%D9%84%D9%84%D9%83%D8%A8%D8%B3%D8%A9",
+              "quote": "إضافة العديد من الصلصات المتنوعة بجانبها ولعل أهمها الدقوس"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-balaleet-egg",
+          "variant": "on-top",
+          "difficulty": "medium",
+          "brief": "البلاليط شعيرية حلوة ويحطون فوقها بيض.",
+          "subject": [
+            "البلاليط",
+            "Balaleet"
+          ],
+          "prompt": "وش يحطون فوق البلاليط الحلوة؟",
+          "options": [
+            "بيض",
+            "لحم مفروم",
+            "جبن أبيض",
+            "حمص"
+          ],
+          "reasons": [
+            "مالح مع شعيرية",
+            "مالح للفطور",
+            "ينحط فوق أكلات كثيرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Balaleet",
+              "quote": "served with an overlying egg omelette"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7",
+              "quote": "ويقدّم عادةً مع البيض المقلي."
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-kabsa-raisins",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "الكبسة تتزين بالزبيب واللوز.",
+          "subject": [
+            "الكبسة",
+            "Kabsa"
+          ],
+          "prompt": "وش الفاكهة المجففة اللي تنرش فوق الكبسة؟",
+          "options": [
+            "زبيب",
+            "تين",
+            "مشمش",
+            "توت"
+          ],
+          "reasons": [
+            "فاكهة مجففة معروفة",
+            "ينحط مجفف مع أكلات ثانية",
+            "فاكهة مجففة صغيرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://ar.wikipedia.org/wiki/%D9%83%D8%A8%D8%B3%D8%A9",
+              "quote": "وتُزيّن باللوز المقشر والزبيب والصنوبر المقلي"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-mutabbaq-egg",
+          "variant": "filling",
+          "difficulty": "medium",
+          "brief": "حشوة المطبق المالح لحم مفروم مع بيض وكراث.",
+          "subject": [
+            "المطبق",
+            "Murtabak"
+          ],
+          "prompt": "وش يخلطون مع لحم المطبق المالح؟",
+          "options": [
+            "بيض",
+            "رز",
+            "حمص",
+            "مكرونة"
+          ],
+          "reasons": [
+            "حشوة محاشي مع اللحم",
+            "يجي مع اللحم في أكلات",
+            "يجي معها لحم مفروم"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Murtabak",
+              "quote": "usually stuffed with beaten eggs, chopped leeks, chives, or green onion, and minced meat"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-masoub-honey",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "المعصوب ينصب فوقه عسل.",
+          "subject": [
+            "المعصوب",
+            "Masoob"
+          ],
+          "prompt": "وش يصبون فوق المعصوب؟",
+          "options": [
+            "عسل",
+            "دبس رمان",
+            "طحينة",
+            "دقوس"
+          ],
+          "reasons": [
+            "لونه قريب من العسل",
+            "تنصب فوق أكلات كثيرة",
+            "ينصب جنب الرز"
+          ],
+          "readings": [
+            {
+              "source": "webteb.com",
+              "url": "https://www.webteb.com/diet/recipes/%D8%A7%D9%84%D9%85%D8%B9%D8%B5%D9%88%D8%A8_772",
+              "quote": "افرد المكونات في الطبق، ثم رش العسل عشوائيًّا."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D8%B5%D9%88%D8%A8",
+              "quote": "وطرأت عليه إضافات أخرى مع مرور الوقت كالعسل والسمن والقشطة"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-falafel-tahini",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "الفلافل صوصها المعروف الطحينة.",
+          "subject": [
+            "الفلافل",
+            "Falafel"
+          ],
+          "prompt": "وش الصوص المشهور مع الفلافل؟",
+          "options": [
+            "طحينة",
+            "رانش",
+            "باربكيو",
+            "مايونيز"
+          ],
+          "reasons": [
+            "صوص أبيض للمقليات",
+            "صوص ساندوتشات",
+            "أبيض ومنتشر في الساندوتشات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Falafel",
+              "quote": "Falafel is commonly accompanied by tahini sauce."
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-hummus-olive-oil",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "صحن الحمص يتزين بزيت الزيتون.",
+          "subject": [
+            "الحمص",
+            "Hummus"
+          ],
+          "prompt": "وش يصبون على وجه صحن الحمص؟",
+          "options": [
+            "زيت زيتون",
+            "زيت سمسم",
+            "دبس تمر",
+            "خل أبيض"
+          ],
+          "reasons": [
+            "الطحينة أصلها سمسم",
+            "ينصب على أكلات كثيرة",
+            "ينصب على السلطات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hummus",
+              "quote": "The standard garnish includes olive oil, a few whole chickpeas, parsley, and paprika."
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-musakhan-sumac",
+          "variant": "on-top",
+          "difficulty": "medium",
+          "brief": "المسخن مشهور بالسماق مع البصل والدجاج.",
+          "subject": [
+            "المسخن",
+            "Musakhan"
+          ],
+          "prompt": "وش البهار اللي يشتهر فيه المسخن؟",
+          "options": [
+            "سماق",
+            "كركم",
+            "كاري",
+            "هيل"
+          ],
+          "reasons": [
+            "بهار دجاج معروف",
+            "بهار دجاج معروف بلونه",
+            "بهار بيوتنا"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Musakhan",
+              "quote": "roasted chicken baked with onions, sumac, allspice, saffron, and fried pine nuts"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-shish-tawook-garlic",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "شيش طاووق يجي معه صوص الثوم.",
+          "subject": [
+            "شيش طاووق",
+            "Shish taouk"
+          ],
+          "prompt": "وش الصوص المشهور مع شيش طاووق؟",
+          "options": [
+            "ثوم",
+            "ترياكي",
+            "تارتار",
+            "باربكيو"
+          ],
+          "reasons": [
+            "صوص دجاج مشوي",
+            "أبيض بس للسمك",
+            "صوص مشاوي معروف"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Shish_taouk",
+              "quote": "usually served with toum (a garlic paste sauce), hummus and tabbouleh"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-kibbeh-pine-nuts",
+          "variant": "filling",
+          "difficulty": "medium",
+          "brief": "حشوة الكبة المقلية فيها لحم مع صنوبر.",
+          "subject": [
+            "الكبة",
+            "Kibbeh"
+          ],
+          "prompt": "وش المكسرات المشهورة داخل حشوة الكبة؟",
+          "options": [
+            "صنوبر",
+            "كاجو",
+            "فول سوداني",
+            "بندق"
+          ],
+          "reasons": [
+            "مكسرات تنرش على الرز",
+            "مكسرات موجودة بكل بيت",
+            "مكسرات صغيرة ومدورة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Kibbeh",
+              "quote": "forming it into ovoid shapes, with toasted pine nuts and spices"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-koshary-chickpeas",
+          "variant": "on-top",
+          "difficulty": "medium",
+          "brief": "الكشري ينرش فوقه حمص وبصل مقرمش.",
+          "subject": [
+            "الكشري",
+            "Koshary"
+          ],
+          "prompt": "وش البقول اللي تنحط فوق صحن الكشري؟",
+          "options": [
+            "حمص",
+            "فاصوليا",
+            "بازلاء",
+            "لوبيا"
+          ],
+          "reasons": [
+            "بقول مع الصلصة الحمراء",
+            "تنحط مع الرز",
+            "بقول معروفة في مصر"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Koshary",
+              "quote": "topped with chickpeas, a garlicky tomato sauce, garlic vinegar, and crispy fried onions"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-molokhia-garlic",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "طشة الملوخية ثوم وكزبرة ينقلون بالسمن وينضافون آخر شي.",
+          "subject": [
+            "الملوخية",
+            "Mulukhiyah"
+          ],
+          "prompt": "وش أساس طشة الملوخية؟",
+          "options": [
+            "ثوم",
+            "زنجبيل",
+            "طماطم",
+            "فلفل رومي"
+          ],
+          "reasons": [
+            "نكهة قوية تنقلي",
+            "تنقلي في أكلات كثيرة",
+            "ينقلي في الصالونات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mulukhiyah",
+              "quote": "Coriander and garlic are fried separately in ghee or oil to make the ta'leyya"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-lentil-soup-lemon",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "شوربة العدس ينعصر عليها ليمون.",
+          "subject": [
+            "شوربة العدس",
+            "Lentil soup"
+          ],
+          "prompt": "وش يعصرون على شوربة العدس؟",
+          "options": [
+            "ليمون",
+            "برتقال",
+            "رمان",
+            "طماطم"
+          ],
+          "reasons": [
+            "حمضي وينعصر بعد",
+            "يعطي حموضة",
+            "تعطي حموضة ولون"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lentil_soup",
+              "quote": "served with a lemon for squeezing"
+            }
+          ]
+        },
+        {
+          "key": "sgd-with-harees-ghee",
+          "variant": "on-top",
+          "difficulty": "medium",
+          "brief": "الهريس ينصب على وجهه سمن.",
+          "subject": [
+            "الهريس",
+            "Harees"
+          ],
+          "prompt": "وش يصبون على وجه الهريس؟",
+          "options": [
+            "سمن",
+            "طحينة",
+            "دبس رمان",
+            "دقوس"
+          ],
+          "reasons": [
+            "تنصب فوق أكلات كثيرة",
+            "ينصب على المقبلات",
+            "ينصب جنب الرز"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harees",
+              "quote": "It is often garnished with ghee for added flavor."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://ar.wikipedia.org/wiki/%D9%87%D8%B1%D9%8A%D8%B3",
+              "quote": "يتم تسخين السمن ليوضع على رأس الطبق"
+            }
+          ]
         }
       ]
     }
