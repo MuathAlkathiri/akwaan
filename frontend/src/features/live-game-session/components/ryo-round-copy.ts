@@ -76,6 +76,54 @@ export function ryoRoundOutcome(
 export const ryoReadWasRight = (outcome: RyoRoundOutcome): boolean =>
   outcome.read !== null && (outcome.read === "steal") === outcome.correct;
 
+/** One point of a finished question: which side earned it, and for what. */
+export interface RyoEarned {
+  side: "reader" | "answerer";
+  text: string;
+  delta: number;
+}
+
+/**
+ * Who earned a point, the reading team first: a right read pays even when the
+ * answer was wrong, and a playtest showed nobody saw it. Only points the server
+ * recorded, so a question played under the old rule claims nothing it did not
+ * pay.
+ */
+export function ryoEarned(
+  outcome: RyoRoundOutcome,
+  deltas: { reader: number; answerer: number },
+): RyoEarned[] {
+  return [
+    ...(ryoReadWasRight(outcome) && deltas.reader > 0
+      ? [{ side: "reader" as const, text: "توقعوها!", delta: deltas.reader }]
+      : []),
+    ...(outcome.correct && deltas.answerer > 0
+      ? [
+          {
+            side: "answerer" as const,
+            text: "جاوبوا صح",
+            delta: deltas.answerer,
+          },
+        ]
+      : []),
+  ];
+}
+
+/** Under the other phones' title: the point the reading team took. */
+export function ryoAfterLine(input: {
+  side: "answering" | "opposing" | "none";
+  outcome: RyoRoundOutcome;
+  /** The reading team's points, as the server recorded them. */
+  readerDelta: number;
+  readerTeam: string;
+}): string | undefined {
+  return input.side !== "opposing" &&
+    ryoReadWasRight(input.outcome) &&
+    input.readerDelta > 0
+    ? `${input.readerTeam} توقعوها، ونقطة لهم`
+    : undefined;
+}
+
 /** The round's last line, and the one the room laughs at. */
 export function ryoEnding(outcome: RyoRoundOutcome, reader: string): string {
   const { correct, answered, read, secret } = outcome;
@@ -119,7 +167,7 @@ export function ryoAfterTitle(input: {
   if (side === "opposing") {
     if (!outcome.read) return outcome.correct ? "جواب صح!" : "جواب غلط!";
     if (ryoReadWasRight(outcome)) {
-      return `${mine ? "توقعتها!" : "توقعتوها!"}${point}`;
+      return `${mine ? "توقعتها!" : "توقعتوها!"}${point && `${point} لفريقكم`}`;
     }
     return mine ? "راحت عليك هالمرة" : "راحت عليكم هالمرة";
   }

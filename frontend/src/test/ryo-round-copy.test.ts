@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  ryoAfterLine,
   ryoAfterTitle,
   ryoBeatReached,
+  ryoEarned,
   ryoEnding,
   ryoRoundOutcome,
   ryoSecretStamp,
@@ -66,7 +68,7 @@ describe("the phone after the reveal", () => {
     ).toBe("غلط! الصح 64");
     expect(
       ryoAfterTitle({ ...base, side: "opposing", outcome: outcome() }),
-    ).toBe("توقعتها! نقطة");
+    ).toBe("توقعتها! نقطة لفريقكم");
     expect(
       ryoAfterTitle({
         ...base,
@@ -94,6 +96,57 @@ describe("the phone after the reveal", () => {
         outcome: outcome({ read: null }),
       }),
     ).toBe("جواب صح!");
+  });
+});
+
+describe("who earned a point, and for what", () => {
+  const names = { reader: "الصقور", answerer: "النمور" };
+  it("names the reading team when the answer was wrong and they called it", () => {
+    expect(
+      ryoEarned(outcome({ read: "trust", correct: false }), {
+        reader: 1,
+        answerer: 0,
+      }),
+    ).toEqual([{ side: "reader", text: "توقعوها!", delta: 1 }]);
+    expect(
+      ryoAfterLine({
+        side: "answering",
+        outcome: outcome({ read: "trust", correct: false }),
+        readerDelta: 1,
+        readerTeam: names.reader,
+      }),
+    ).toBe("الصقور توقعوها، ونقطة لهم");
+  });
+
+  it("names both teams when the answer was right and they called it", () => {
+    expect(ryoEarned(outcome(), { reader: 1, answerer: 1 })).toEqual([
+      { side: "reader", text: "توقعوها!", delta: 1 },
+      { side: "answerer", text: "جاوبوا صح", delta: 1 },
+    ]);
+  });
+
+  it("claims no point that was not paid", () => {
+    const wrongRead = outcome({ read: "steal", correct: false });
+    expect(ryoEarned(wrongRead, { reader: 0, answerer: 0 })).toEqual([]);
+    // The old rule charged a wrong read and paid only a doubted answer.
+    expect(ryoEarned(outcome(), { reader: -1, answerer: 0 })).toEqual([]);
+    expect(
+      ryoAfterLine({
+        side: "answering",
+        outcome: wrongRead,
+        readerDelta: 0,
+        readerTeam: names.reader,
+      }),
+    ).toBeUndefined();
+    // Their own phone says it in its title already.
+    expect(
+      ryoAfterLine({
+        side: "opposing",
+        outcome: outcome(),
+        readerDelta: 1,
+        readerTeam: names.reader,
+      }),
+    ).toBeUndefined();
   });
 });
 
