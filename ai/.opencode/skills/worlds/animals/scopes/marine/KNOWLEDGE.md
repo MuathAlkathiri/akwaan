@@ -1395,7 +1395,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Blue whale calves measure about 7 m (23 ft.) in length."
             }
           ],
-          "prompt": "صغير الحوت الأزرق يوم ينولد، كم طوله تقريبًا؟",
+          "prompt": "كم متر طول صغير الحوت الأزرق وقت ولادته؟",
           "correctValue": 7.0,
           "slider": {
             "min": 0,
@@ -1425,7 +1425,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Newborn calves are 13 feet long and weigh about a ton."
             }
           ],
-          "prompt": "حوت العنبر توّه مولود، كم طوله تقريبًا؟",
+          "prompt": "كم متر طول صغير حوت العنبر وقت ولادته؟",
           "correctValue": 4.0,
           "slider": {
             "min": 0,
@@ -1455,7 +1455,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "are about 2.4 m (7 ft 10 in) long"
             }
           ],
-          "prompt": "كم طول صغير الأوركا أول ما يطلع من بطن أمه تقريبًا؟",
+          "prompt": "كم متر طول صغير الأوركا وقت ولادته؟",
           "correctValue": 2.4,
           "slider": {
             "min": 0,
@@ -1485,7 +1485,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Calves are approximately 5 feet in length"
             }
           ],
-          "prompt": "النروال هو الحوت اللي له ناب طويل قدّامه. المولود منه كم طوله تقريبًا؟",
+          "prompt": "كم متر طول صغير النروال وقت ولادته؟",
           "correctValue": 1.5,
           "slider": {
             "min": 0,
@@ -1515,7 +1515,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Reaching a height of up to 1.8 m (6 ft.) in a large adult male"
             }
           ],
-          "prompt": "الزعنفة الواقفة على ظهر ذكر الأوركا، لين كم يوصل ارتفاعها تقريبًا؟",
+          "prompt": "كم متر ارتفاع زعنفة ظهر ذكر الأوركا؟",
           "correctValue": 1.8,
           "slider": {
             "min": 0,
@@ -1545,7 +1545,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "swordlike, spiral tusk up to 10 feet long"
             }
           ],
-          "prompt": "لو قست أطول ناب عند النروال، كم متر يطلع معك تقريبًا؟",
+          "prompt": "كم متر أطول ناب عند النروال؟",
           "correctValue": 3.0,
           "slider": {
             "min": 0,
@@ -1575,7 +1575,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "which can grow up to 1m long"
             }
           ],
-          "prompt": "ذكر الفظ أنيابه طويلة بشكل مبالغ فيه. أقصى طول للناب الواحد كم تقريبًا؟",
+          "prompt": "كم متر أطول ناب عند الفظ؟",
           "correctValue": 1.0,
           "slider": {
             "min": 0,
@@ -1605,7 +1605,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "spanning up to 12.5 feet from the tip of one front claw to the other"
             }
           ],
-          "prompt": "أكبر سلطعون في العالم لو فرد أرجله، كم متر من طرف لطرف تقريبًا؟",
+          "prompt": "كم متر أكبر سلطعون في العالم بأرجله المفرودة؟",
           "correctValue": 3.7,
           "slider": {
             "min": 0,
@@ -1635,7 +1635,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "It can grow up to 20 feet in length"
             }
           ],
-          "prompt": "قرش المطرقة الكبير، أطول واحد فيهم كم متر تقريبًا؟",
+          "prompt": "كم متر أطول قرش مطرقة؟",
           "correctValue": 6.0,
           "slider": {
             "min": 0,
@@ -1665,7 +1665,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "these fish can grow to 4.45 meters (14.6 feet) long"
             }
           ],
-          "prompt": "لو مدّدت أكبر سمكة أبو سيف مع سيفها، كم طولها تقريبًا؟",
+          "prompt": "كم متر أكبر سمكة أبو سيف مع سيفها؟",
           "correctValue": 4.5,
           "slider": {
             "min": 0,
@@ -1696,7 +1696,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "growing up to seven feet long"
             }
           ],
-          "prompt": "السلحفاة الجلدية أكبر سلحفاة عايشة. الكبيرة منها في العادة يوصل طولها لين كم تقريبًا؟",
+          "prompt": "كم متر طول السلحفاة الجلدية الكبيرة؟",
           "correctValue": 2.1,
           "slider": {
             "min": 0,
@@ -1726,7 +1726,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "can reach 10 feet in length"
             }
           ],
-          "prompt": "قنديل البحر الصندوقي جسمه قد الراس. أطول خيط من خيوطه اللاسعة كم متر تقريبًا؟",
+          "prompt": "كم متر أطول خيط في قنديل البحر الصندوقي؟",
           "correctValue": 3.0,
           "slider": {
             "min": 0,
@@ -1756,7 +1756,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "referring to the four teeth of the type genus"
             }
           ],
-          "prompt": "السمكة المنفوخة لها فم كأنه منقار. هالمنقار مكوّن من كم سن؟",
+          "prompt": "كم سن في منقار السمكة المنفوخة؟",
           "correctValue": 4,
           "slider": {
             "min": 0,
@@ -1786,7 +1786,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "There are five teeth in most sea urchins"
             }
           ],
-          "prompt": "قنفذ البحر كله شوك وما يبان له فم، بس عنده أسنان. كم سن؟",
+          "prompt": "كم سن عند قنفذ البحر؟",
           "correctValue": 5,
           "slider": {
             "min": 0,
@@ -1816,7 +1816,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "they have eight arms and two longer feeding tentacles"
             }
           ],
-          "prompt": "الحبار عنده أذرع قصيرة ومعها لوامس طويلة. كم المجموع؟",
+          "prompt": "كم ذراع ولامسة عند الحبار بالمجموع؟",
           "correctValue": 10,
           "slider": {
             "min": 0,
@@ -1846,7 +1846,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "And not just one or two eyes, but 24 in total."
             }
           ],
-          "prompt": "قنديل البحر الصندوقي شكله كيس شفاف، بس له عيون! كم عين؟",
+          "prompt": "كم عين عند قنديل البحر الصندوقي؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -1876,7 +1876,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "It has fifteen to twenty-four arms"
             }
           ],
-          "prompt": "نجم البحر المعروف له 5 أذرع. بس فيه نوع اسمه نجم دوّار الشمس، لين كم ذراع يوصل؟",
+          "prompt": "كم أكثر عدد أذرع عند نجم دوّار الشمس؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -1906,7 +1906,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "(40 to 56 teeth total)"
             }
           ],
-          "prompt": "افتح فم الأوركا وعدّ أسنانها. أكثر عدد ممكن تلقاه كم سن؟",
+          "prompt": "كم أكثر عدد أسنان عند الأوركا؟",
           "correctValue": 56,
           "slider": {
             "min": 0,
@@ -1936,7 +1936,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Three of their five pairs of legs have claws"
             }
           ],
-          "prompt": "الاستاكوزا كم رجل لها، لو حسبنا المقصّين الكبار معها؟",
+          "prompt": "كم رجل عند الاستاكوزا مع المقصّين؟",
           "correctValue": 10,
           "slider": {
             "min": 0,
@@ -1966,7 +1966,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "90 percent of that time is spent underwater"
             }
           ],
-          "prompt": "فقمة الفيل تتنفس هوا مثلنا. وهي في البحر، كم بالمية من وقتها تقضيه تحت الماي تقريبًا؟",
+          "prompt": "كم بالمية من وقتها تقضي فقمة الفيل تحت الماي؟",
           "correctValue": 90,
           "slider": {
             "min": 0,
@@ -1997,7 +1997,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "40% of all shark species lay eggs"
             }
           ],
-          "prompt": "فيه قروش تبيض وقروش تولد. كم بالمية من أنواع القرش تبيض تقريبًا؟",
+          "prompt": "كم بالمية من أنواع القرش تبيض؟",
           "correctValue": 40,
           "slider": {
             "min": 0,
@@ -2027,7 +2027,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "is about a third the length of their body"
             }
           ],
-          "prompt": "حوت العنبر مشهور براسه الضخم. راسه كم بالمية من طول جسمه تقريبًا؟",
+          "prompt": "كم بالمية ياخذ راس حوت العنبر من طوله؟",
           "correctValue": 33,
           "slider": {
             "min": 0,
@@ -2057,7 +2057,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Parrotfish spend 90 percent of their time feeding"
             }
           ],
-          "prompt": "سمكة الببغاء لا صحت بدت تاكل. كم بالمية من يومها رايح في الأكل تقريبًا؟",
+          "prompt": "كم بالمية من يومها تاكل سمكة الببغاء؟",
           "correctValue": 90,
           "slider": {
             "min": 0,
@@ -2087,7 +2087,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "supporting about 25 percent of all marine creatures"
             }
           ],
-          "prompt": "الشعاب المرجانية ما تغطي حتى 1% من قاع البحر. بس كم بالمية من كائنات البحر تعتمد عليها تقريبًا؟",
+          "prompt": "كم بالمية من كائنات البحر تعتمد على المرجان؟",
           "correctValue": 25,
           "slider": {
             "min": 0,
@@ -2168,7 +2168,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "with a top speed of up to 35km/h"
             }
           ],
-          "prompt": "الفظ شكله ثقيل وكسلان. لو شد حيله في السباحة، كم سرعته تقريبًا؟",
+          "prompt": "كم أقصى سرعة للفظ وهو يسبح؟",
           "correctValue": 35,
           "slider": {
             "min": 0,
@@ -2198,7 +2198,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "is capable of speeds of up to 9 kilometres per hour"
             }
           ],
-          "prompt": "ثعلب البحر وهو غاطس يسبح، كم أقصى سرعته تقريبًا؟",
+          "prompt": "كم أقصى سرعة لثعلب البحر وهو غاطس؟",
           "correctValue": 9,
           "slider": {
             "min": 0,
@@ -2228,7 +2228,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "evidence suggests they can live over 200 years"
             }
           ],
-          "prompt": "فيه حوت في القطب الشمالي يعتبرونه أطول الثدييات عمر. العلماء يقولون إنه ممكن يعدّي كم سنة؟",
+          "prompt": "كم سنة ممكن يعيش حوت القطب الشمالي؟",
           "correctValue": 200,
           "slider": {
             "min": 0,
@@ -2258,7 +2258,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "it is believed they may live to be 100 years old"
             }
           ],
-          "prompt": "يتوقعون إن الاستاكوزا الأمريكية ممكن تعمّر لين كم سنة تقريبًا؟",
+          "prompt": "كم سنة ممكن تعيش الاستاكوزا الأمريكية؟",
           "correctValue": 100,
           "slider": {
             "min": 0,
@@ -2288,7 +2288,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The maximum lifespan of female orcas in the wild is believed to be 80 to 90 years"
             }
           ],
-          "prompt": "جدّة الأوركا تقود العيلة سنين. العلماء يقدّرون إنها ممكن تعيش لين كم سنة تقريبًا؟",
+          "prompt": "كم سنة ممكن تعيش أنثى الأوركا؟",
           "correctValue": 90,
           "slider": {
             "min": 0,
@@ -2318,7 +2318,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "dugongs may live up to 70 years"
             }
           ],
-          "prompt": "الأطوم، بقرة البحر اللي عندنا في البحر الأحمر والخليج، لين كم سنة ممكن يعيش تقريبًا؟",
+          "prompt": "كم سنة ممكن يعيش الأطوم، بقرة البحر؟",
           "correctValue": 70,
           "slider": {
             "min": 0,
@@ -2348,7 +2348,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The average lifespan of a walrus is up to 40 years"
             }
           ],
-          "prompt": "الفظ في الطبيعة، يعيش عادة لين كم سنة تقريبًا؟",
+          "prompt": "كم سنة يعيش الفظ في الطبيعة؟",
           "correctValue": 40,
           "slider": {
             "min": 0,
@@ -2378,7 +2378,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "occupy depths from the surface to 1000 meters"
             }
           ],
-          "prompt": "التونة زرقاء الزعنفة تغوص كثير تدوّر أكلها. لين كم متر توصل غوصاتها العادية تقريبًا؟",
+          "prompt": "لين كم متر تغوص التونة زرقاء الزعنفة عادة؟",
           "correctValue": 1000,
           "slider": {
             "min": 0,
@@ -2408,7 +2408,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Belugas can reach depths of 3,300 ft."
             }
           ],
-          "prompt": "البيلوغا، الحوت الأبيض اللي كأنه يبتسم، لين كم متر يقدر ينزل تحت الماي تقريبًا؟",
+          "prompt": "لين كم متر ينزل البيلوغا، الحوت الأبيض؟",
           "correctValue": 1000,
           "slider": {
             "min": 0,
@@ -2438,7 +2438,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "They are found between 1 to 300 meters"
             }
           ],
-          "prompt": "قرش المطرقة الكبير يحب الماي القريب من السطح. أعمق شي ينزل له كم متر تقريبًا؟",
+          "prompt": "كم متر أعمق مكان ينزل له قرش المطرقة؟",
           "correctValue": 300,
           "slider": {
             "min": 0,
@@ -2515,7 +2515,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Pufferfish inflate by rapidly pumping water into their stomach."
             }
           ],
-          "prompt": "السمكة المنفوخة إذا خافت تصير كورة. بإيش تنفخ نفسها؟",
+          "prompt": "بإيش تنفخ السمكة المنفوخة نفسها؟",
           "options": [
             "ماي تبلعه بسرعة",
             "غاز يطلع من دمها",
@@ -2549,7 +2549,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "when they have to protect themselves, they turn themselves inside out and eject their intestines"
             }
           ],
-          "prompt": "خيار البحر شكله ما يقدر يدافع عن نفسه. وش ممكن يسوي إذا هجموا عليه؟",
+          "prompt": "كيف يدافع خيار البحر عن نفسه؟",
           "options": [
             "يرمي شي من أعضاء بطنه",
             "يطلع صوت عالي يخرّع",
@@ -2583,7 +2583,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "they swim backward quickly when they flee by curling and uncurling their abdomens"
             }
           ],
-          "prompt": "الاستاكوزا تمشي قدّام على مهلها. إذا انخرعت كيف تهرب؟",
+          "prompt": "كيف تهرب الاستاكوزا إذا انخرعت؟",
           "options": [
             "تسبح على ورا بضربات ذيلها",
             "تركض على جنبها مثل السلطعون",
@@ -2618,7 +2618,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "to interfere with the attacker's sense of smell"
             }
           ],
-          "prompt": "حبر الأخطبوط يغطي على نظر المفترس. وش بعد يخرّب عليه؟",
+          "prompt": "وش يعطّل حبر الأخطبوط عند عدوه غير النظر؟",
           "options": [
             "حاسة الشم",
             "السمع",
@@ -2653,7 +2653,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "extends the other two to resemble a venomous sea snake"
             }
           ],
-          "prompt": "الأخطبوط المقلّد يدخل في حفرة ويطلّع ذراعين مخططة بس، كل وحدة في جهة. مين يقلّد؟",
+          "prompt": "مين يقلّد الأخطبوط لما يطلّع ذراعين مخططة بس؟",
           "options": [
             "ثعبان البحر",
             "نجم البحر",
@@ -2687,7 +2687,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The primary functions of the tusks are establishing social dominance and hauling out onto ice or rocky shores."
             }
           ],
-          "prompt": "الفظ ما يستعمل أنيابه للتهديد بس. وش بعد يسوي فيها؟",
+          "prompt": "وش يسوي الفظ بأنيابه غير التهديد؟",
           "options": [
             "يغرزها في الجليد ويسحب جسمه فوق",
             "ينبش فيها القاع عن المحار",
@@ -2721,7 +2721,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "enhances the shark's ability to detect prey through specialized sensory organs"
             }
           ],
-          "prompt": "راس قرش المطرقة ليش عريض؟ وش أكثر شي يفيده؟",
+          "prompt": "وش فايدة راس قرش المطرقة العريض؟",
           "options": [
             "يوزّع حسّاساته فيلقى الفريسة أسهل",
             "يخزّن فيه دهون للشتا",
@@ -2755,7 +2755,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The suction disc is actually a highly modified fin"
             }
           ],
-          "prompt": "الريمورا هي السمكة اللي تلزق في القرش بلزّاقة فوق راسها. هاللزّاقة وش أصلها؟",
+          "prompt": "وش أصل اللزّاقة اللي فوق راس سمكة الريمورا؟",
           "options": [
             "زعنفة الظهر وتغيّر شكلها",
             "شفايفها لفّت لفوق",
@@ -2789,7 +2789,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "store them in their underarm pockets"
             }
           ],
-          "prompt": "ثعلب البحر عنده جيب من جلده تحت إبطه. وش يحط فيه؟",
+          "prompt": "وش يحط ثعلب البحر في جيبه تحت إبطه؟",
           "options": [
             "أكله وحجر يكسر فيه الصدف",
             "صغيره إذا تعب من السباحة",
@@ -2824,7 +2824,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "backwards-pointing spines to help keep their soft-bodied prey down"
             }
           ],
-          "prompt": "افتح فم السلحفاة الجلدية تلقى حلقها كله أشواك. وش فايدتها؟",
+          "prompt": "وش فايدة الأشواك في حلق السلحفاة الجلدية؟",
           "options": [
             "تمسك قنديل البحر لا ينزلق برا",
             "تطحن قشور السلطعون",
@@ -2858,7 +2858,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Male narwhals have a tooth that grows into a long"
             }
           ],
-          "prompt": "النروال يسمونه يونيكورن البحر. القرن اللي في وجهه وش هو في الحقيقة؟",
+          "prompt": "وش القرن اللي في وجه النروال؟",
           "options": [
             "سن طال لين طلع برا",
             "عظم نابت من جمجمته",
@@ -2892,7 +2892,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "the swordfish slashes larger prey with its distinctive, swordlike bill"
             }
           ],
-          "prompt": "أبو سيف كيف يستعمل سيفه مع السمك اللي يصيده؟",
+          "prompt": "كيف يصيد أبو سيف السمك بسيفه؟",
           "options": [
             "يضرب فيه يمين ويسار",
             "يشكّ السمكة ويرفعها",
@@ -2926,7 +2926,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The ability of clownfish to avoid being stung is attributed to their mucus coating."
             }
           ],
-          "prompt": "شقائق البحر تلسع السمك، بس سمكة المهرج (نيمو) ساكنة داخلها. وش اللي يحميها؟",
+          "prompt": "وش يحمي سمكة المهرج من لسعة شقائق البحر؟",
           "options": [
             "طبقة مخاط على جلدها",
             "قشور سميكة مثل الدرع",
@@ -2960,7 +2960,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "fasten them to hooked bristles, called setae, on the back of its shell"
             }
           ],
-          "prompt": "فيه سلطعون يزيّن ظهره بأعشاب وإسفنج عشان يتخبّى. كيف يثبّتها عليه؟",
+          "prompt": "كيف يثبّت السلطعون الأعشاب على ظهره؟",
           "options": [
             "شعيرات معقوفة على ظهره",
             "صمغ يطلع من فمه",
@@ -2994,7 +2994,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "basically a pole with a light bulb on its end, where bioluminescent bacteria live"
             }
           ],
-          "prompt": "سمكة الأعماق اللي قدّام وجهها لمبة، وطلعت في فيلم نيمو. الضو من وين يجي؟",
+          "prompt": "من وين يجي ضو سمكة الأعماق في «Finding Nemo»؟",
           "options": [
             "بكتيريا مضيئة ساكنة فيها",
             "كهربا تطلع من عضلاتها",
@@ -3028,7 +3028,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Thresher sharks use their long tails to smack and stun fish"
             }
           ],
-          "prompt": "فيه قرش ذيله طويل قريب من نص طوله. وش يسوي فيه إذا لقى سمك؟",
+          "prompt": "وش يسوي قرش الدرّاس بذيله الطويل؟",
           "options": [
             "يجلده فيه مثل السوط",
             "يلفّه عليه مثل الحبل",
@@ -3062,7 +3062,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "in which they entangle themselves to provide anchorage"
             }
           ],
-          "prompt": "ثعلب البحر ينام وهو طافي على ظهره. كيف يضمن إن الموج ما ياخذه؟",
+          "prompt": "كيف ينام ثعلب البحر بدون ما ياخذه الموج؟",
           "options": [
             "يلفّ على نفسه أعشاب البحر",
             "يحط حجر ثقيل على بطنه",
@@ -3096,7 +3096,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "wrapping themselves in a safety cocoon made of mucus"
             }
           ],
-          "prompt": "فيه أنواع من سمكة الببغاء قبل النوم تجهّز لها فراش كل ليلة. وش هو؟",
+          "prompt": "في وش تنام بعض أنواع سمكة الببغاء؟",
           "options": [
             "كيس مخاط تلفّه على نفسها",
             "حفرة رمل على قدّها",
@@ -3130,7 +3130,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "through their acute sense of smell"
             }
           ],
-          "prompt": "السلمون يرجع من البحر لنفس النهر اللي انولد فيه. وش أكثر شي يدلّه إذا قرّب؟",
+          "prompt": "وش يدلّ السلمون على نهره إذا قرّب؟",
           "options": [
             "ريحة ماي النهر",
             "صوت الشلالات",
@@ -3164,7 +3164,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "hermit crabs will form a line, biggest to smallest"
             }
           ],
-          "prompt": "السلطعون الناسك يسكن صدف غيره. إذا لقت شلّة منهم صدفة كبيرة فاضية، وش ممكن يسوون؟",
+          "prompt": "وش يسوي السلطعون الناسك وربعه عند صدفة كبيرة؟",
           "options": [
             "يصفّون بالحجم ويتبادلون",
             "يكسرونها ويتقاسمون القطع",
@@ -3234,7 +3234,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "males will compose intricate songs"
             }
           ],
-          "prompt": "الحوت الأحدب مشهور بأغانيه الطويلة. مين اللي يغني؟",
+          "prompt": "مين اللي يغني عند الحوت الأحدب؟",
           "options": [
             "الذكور",
             "الإناث لصغارها",
@@ -3268,7 +3268,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The immortal jelly can regress from a medusa back into a polyp, restarting its lifecycle from the beginning."
             }
           ],
-          "prompt": "فيه قنديل بحر صغير يسمونه الخالد. وش يسوي إذا تعب أو كبر؟",
+          "prompt": "وش يسوي قنديل البحر الخالد إذا كبر؟",
           "options": [
             "يرجع لمرحلة طفولته ويبدأ من جديد",
             "ينام في الجليد مئات السنين",
@@ -3302,7 +3302,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "parrotfish create the very sand on our beaches"
             }
           ],
-          "prompt": "رمل أبيض ناعم على شواطئ الجزر، جزء كبير منه يجي من سمكة الببغاء. كيف؟",
+          "prompt": "كيف تطلّع سمكة الببغاء رمل أبيض؟",
           "options": [
             "تاكل المرجان ويطلع منها رمل",
             "تحتّ قشورها على الصخور",
@@ -3443,7 +3443,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Red pigmented eye spots are found on the end of each arm."
             }
           ],
-          "prompt": "نجم البحر له عيون بسيطة. وين مكانها؟",
+          "prompt": "وين عيون نجم البحر؟",
           "options": [
             "في أطراف أذرعه",
             "حول فمه من تحت",
@@ -3477,7 +3477,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "eversion of their stomachs"
             }
           ],
-          "prompt": "نجم البحر فمه صغير، بس ياكل محار أكبر من فمه. كيف؟",
+          "prompt": "كيف ياكل نجم البحر محار أكبر من فمه؟",
           "options": [
             "يطلّع معدته برا ويهضم",
             "يكسره بضربات أذرعه",
@@ -3511,7 +3511,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The mouth is at the base of the animal"
             }
           ],
-          "prompt": "قنفذ البحر كورة شوك. وين فمه؟",
+          "prompt": "وين فم قنفذ البحر؟",
           "options": [
             "من تحت، لازق بالقاع",
             "فوق في القمة",
@@ -3545,7 +3545,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "designed to protect the oyster from a parasite or an injury (not just a grain of sand as is commonly believed)"
             }
           ],
-          "prompt": "اللؤلؤة الطبيعية غالبًا تبدأ من إيش داخل المحارة؟",
+          "prompt": "من إيش تبدأ أغلب اللؤلؤ الطبيعي؟",
           "options": [
             "كائن طفيلي دخل عليها",
             "حبة رمل دخلت بالغلط",
@@ -3580,7 +3580,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "an ambush predator that lies on the seabed, use buccal (mouth) pumping"
             }
           ],
-          "prompt": "يقولون القرش لو وقف عن السباحة يموت. وش الصح؟",
+          "prompt": "القرش يموت لو وقف عن السباحة، صح؟",
           "options": [
             "فيه أنواع ترتاح على القاع عادي",
             "صح على كل القروش",
@@ -3614,7 +3614,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "condenses upon contact with the colder outside air and forms a cloud"
             }
           ],
-          "prompt": "النافورة اللي تطلع من ظهر الحوت الأزرق، وش هي في الأساس؟",
+          "prompt": "وش النافورة اللي تطلع من ظهر الحوت؟",
           "options": [
             "نفَسه الدافي لا لقى هوا بارد",
             "ماي بلعه ويرجّعه",
@@ -3648,7 +3648,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "a single opening for eating and expelling waste"
             }
           ],
-          "prompt": "قنديل البحر بعد ما يهضم أكله، من وين يطلّع الفضلات؟",
+          "prompt": "من وين يطلّع قنديل البحر فضلاته؟",
           "options": [
             "من نفس فمه",
             "من أطراف أذرعه",
@@ -3683,7 +3683,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "which is the only hard part of their body"
             }
           ],
-          "prompt": "الأخطبوط يمر من فتحات صغيرة ما تصدقها. وش الشي الوحيد القاسي فيه اللي يحدد له الفتحة؟",
+          "prompt": "وش الشي القاسي الوحيد في جسم الأخطبوط؟",
           "options": [
             "منقاره",
             "أضلاعه",
@@ -3717,7 +3717,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "even though they're colorblind"
             }
           ],
-          "prompt": "السبيدج (الحبار أبو عظمة) أستاذ في تغيير ألوانه. وش الغريب في نظره؟",
+          "prompt": "وش الغريب في نظر السبيدج؟",
           "options": [
             "ما يميّز الألوان",
             "ما يشوف إلا في الليل",
@@ -3751,7 +3751,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "extremely simple digestive systems that lack a stomach"
             }
           ],
-          "prompt": "حصان البحر ياكل طول اليوم تقريبًا وما يشبع. ليش؟",
+          "prompt": "ليش ياكل حصان البحر طول اليوم؟",
           "options": [
             "ما عنده معدة تخزّن الأكل",
             "يطعم صغاره من فمه",
@@ -3785,7 +3785,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "One of the dugong’s closest land relatives is the elephant."
             }
           ],
-          "prompt": "الأطوم (بقرة البحر)، مين أقرب قريب له من هالأربعة؟",
+          "prompt": "مين أقرب قريب للأطوم، بقرة البحر؟",
           "options": [
             "الفيل",
             "البقرة",
@@ -3819,7 +3819,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The skull contains the largest brain of any animal in the world"
             }
           ],
-          "prompt": "مين عنده أكبر مخ من بين كل الحيوانات؟",
+          "prompt": "مين عنده أكبر مخ؟",
           "options": [
             "حوت العنبر",
             "الحوت الأزرق",
@@ -3921,7 +3921,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The loudest sounds made by an animal are unidirectional clicks produced by sperm whales"
             }
           ],
-          "prompt": "مين من هالأربعة سجّلوا له أعلى صوت بالديسيبل؟",
+          "prompt": "مين صوته أعلى بالديسيبل؟",
           "options": [
             "حوت العنبر",
             "الأسد",
@@ -3955,7 +3955,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Atlantic bluefins are warm-blooded, a rare trait among fish"
             }
           ],
-          "prompt": "أغلب السمك حرارته من حرارة الماي. مين من هالسمك جسمه يدفّي نفسه؟",
+          "prompt": "أي سمكة جسمها يدفّي نفسه؟",
           "options": [
             "التونة زرقاء الزعنفة",
             "الهامور",
@@ -3990,7 +3990,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Their flippers, neck, and head are not retractile."
             }
           ],
-          "prompt": "مين من هالأربعة ما يقدر يدخل كله داخل صدفته؟",
+          "prompt": "مين ما يقدر يدخل كله داخل صدفته؟",
           "options": [
             "السلحفاة البحرية",
             "سلحفاة البر",
@@ -4024,7 +4024,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "are closely related to spiders and scorpions"
             }
           ],
-          "prompt": "سلطعون حدوة الحصان شكله خوذة تمشي. مين أقرب له من هالأربعة؟",
+          "prompt": "مين أقرب قريب لسلطعون حدوة الحصان؟",
           "options": [
             "العنكبوت",
             "السلطعون العادي",

@@ -14,7 +14,7 @@
       "subject": [
         "Iron Man"
       ],
-      "prompt": "في «Iron Man»، وش أول شي طلبه توني بعد ما رجع من الأسر؟",
+      "prompt": "وش أول شي طلبه توني بعد الأسر في «Iron Man»؟",
       "options": [
         "برجر بالجبن",
         "بيتزا كبيرة",
@@ -63,7 +63,7 @@
       "subject": [
         "Captain America: The First Avenger"
       ],
-      "prompt": "في «Captain America: The First Avenger»، وش سوّى ستيف النحيف يوم رمى العقيد قنبلة بين الجنود؟",
+      "prompt": "وش سوّى ستيف بالقنبلة في «Captain America: The First Avenger»؟",
       "options": [
         "نط فوقها بجسمه",
         "رماها بعيد عنهم",
@@ -112,7 +112,7 @@
       "subject": [
         "Joker"
       ],
-      "prompt": "في «Joker»، وش طاح من آرثر وهو يرقص للأطفال في المستشفى؟",
+      "prompt": "وش طاح من آرثر قدام الأطفال في «Joker»؟",
       "options": [
         "مسدس كان مخبّيه",
         "علبة حبوبه النفسية",
@@ -161,7 +161,7 @@
       "subject": [
         "Spider-Man: Into the Spider-Verse"
       ],
-      "prompt": "في «Spider-Man: Into the Spider-Verse»، وش صار يوم مايلز حط يده على كتف قوين بالمدرسة؟",
+      "prompt": "وش صار بيد مايلز مع قوين في «Spider-Man: Into the Spider-Verse»؟",
       "options": [
         "لصقت يده بشعرها",
         "كهربها بدون قصد",
@@ -210,7 +210,7 @@
       "subject": [
         "Deadpool & Wolverine"
       ],
-      "prompt": "في «Deadpool & Wolverine»، وش كان ويد يبي من هابي هوقان أول الفيلم؟",
+      "prompt": "وش طلب ويد من هابي في «Deadpool & Wolverine»؟",
       "options": [
         "ينضم لفريق الأفنجرز",
         "يشتري بدلة من ستارك",
@@ -259,7 +259,7 @@
       "subject": [
         "Avengers: Endgame"
       ],
-      "prompt": "في «Avengers: Endgame»، كيف رجع سكوت لانق من العالم الكمي؟",
+      "prompt": "كيف رجع سكوت من العالم الكمي في «Avengers: Endgame»؟",
       "options": [
         "فأر داس على الجهاز",
         "بنته شغّلت الجهاز",
@@ -308,7 +308,7 @@
       "subject": [
         "Thor: Ragnarok"
       ],
-      "prompt": "في «Thor: Ragnarok»، طيارة الأفنجرز ما عرفت ثور. وش اللقب اللي قبلته في الأخير؟",
+      "prompt": "بأي لقب عرفت الطيارة ثور في «Thor: Ragnarok»؟",
       "options": [
         "بوينت بريك",
         "أقوى منتقم",
@@ -357,7 +357,7 @@
       "subject": [
         "Wonder Woman 1984"
       ],
-      "prompt": "في بداية «Wonder Woman 1984»، ليش منعوا ديانا الصغيرة من الفوز بالسباق؟",
+      "prompt": "ليش منعوا ديانا الصغيرة من الفوز في «Wonder Woman 1984»؟",
       "options": [
         "أخذت طريق مختصر",
         "عمرها أصغر من المسموح",
@@ -406,7 +406,7 @@
       "subject": [
         "Thor: Ragnarok"
       ],
-      "prompt": "في «Thor: Ragnarok»، بأي شكل تحوّل لوكي وهو صغير عشان يخدع ثور ويطعنه؟",
+      "prompt": "بأي شكل خدع لوكي ثور وهم صغار في «Thor: Ragnarok»؟",
       "options": [
         "ثعبان عادي",
         "ضفدع صغير",
@@ -455,7 +455,7 @@
       "subject": [
         "Black Panther"
       ],
-      "prompt": "في «Black Panther»، إمباكو هدد يأكّل روس لعياله. وش قال بعدها؟",
+      "prompt": "وش قال إمباكو لروس بعد تهديده في «Black Panther»؟",
       "options": [
         "إنهم نباتيين",
         "إن لحمه مر",
@@ -504,7 +504,7 @@
       "subject": [
         "Doctor Strange"
       ],
-      "prompt": "في «Doctor Strange»، موردو عطاه ورقة مكتوب فيها «شامبالا». وش طلعت؟",
+      "prompt": "وش طلعت كلمة «شامبالا» في «Doctor Strange»؟",
       "options": [
         "كلمة سر الواي فاي",
         "تعويذة أول درس",
@@ -553,7 +553,7 @@
       "subject": [
         "Avengers: Infinity War"
       ],
-      "prompt": "في «Avengers: Infinity War»، دراكس مقتنع إنه يصير مخفي إذا سوّى وش؟",
+      "prompt": "كيف يحسب دراكس نفسه مخفي في «Avengers: Infinity War»؟",
       "options": [
         "وقف بدون حركة",
         "حبس نفسه دقيقة",
@@ -602,7 +602,7 @@
       "subject": [
         "Avengers: Infinity War"
       ],
-      "prompt": "في «Avengers: Infinity War»، وش سوّى كويل من الغيرة يوم شاف ثور؟",
+      "prompt": "وش سوّى كويل غيرة من ثور في «Avengers: Infinity War»؟",
       "options": [
         "خشّن صوته مثله",
         "لبس عباية تشبهه",
@@ -651,7 +651,7 @@
       "subject": [
         "Thor"
       ],
-      "prompt": "في «Thor»، وش أول شي طلبه ثور من محل الحيوانات الأليفة؟",
+      "prompt": "وش طلب ثور من محل الحيوانات في «Thor»؟",
       "options": [
         "حصان يركبه",
         "كلب يحرسه",
@@ -700,7 +700,7 @@
       "subject": [
         "Venom"
       ],
-      "prompt": "في «Venom»، وين نط إيدي في المطعم عشان يبرّد جسمه؟",
+      "prompt": "وين نط إيدي في المطعم في «Venom»؟",
       "options": [
         "في حوض اللوبستر",
         "في ثلاجة المطبخ",
@@ -749,7 +749,7 @@
       "subject": [
         "Logan"
       ],
-      "prompt": "في «Logan»، وين عند لورا مخالب زيادة ما هي عند لوغان؟",
+      "prompt": "وين مخالب لورا الزيادة عن لوغان في «Logan»؟",
       "options": [
         "في أقدامها",
         "في أكواعها",
@@ -798,7 +798,7 @@
       "subject": [
         "Justice League"
       ],
-      "prompt": "في «Justice League»، أكوامان فجأة اعترف بكل مشاعره. وش السبب؟",
+      "prompt": "ليش اعترف أكوامان بمشاعره في «Justice League»؟",
       "options": [
         "كان جالس على حبل الحقيقة",
         "فلاش لمسه بالكهرباء",
@@ -847,7 +847,7 @@
       "subject": [
         "Deadpool"
       ],
-      "prompt": "في «Deadpool»، وش نسي ديدبول في التاكسي قبل المعركة الكبيرة؟",
+      "prompt": "وش نسي ديدبول في التاكسي في «Deadpool»؟",
       "options": [
         "شنطة الأسلحة",
         "قناع البدلة",

@@ -120,116 +120,111 @@ established usage.
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في The Incredibles («الخارقون»)، ليش انفجر بوب على مديره القصير ورماه عبر الجدران؟ | منعه ينقذ رجال ينسرق | كشف سره قدام الموظفين · خصم من راتبه غيابه · رفض تعويض عجوز مسكينة |
-| في «حكاية لعبة 2» (Toy Story 2)، ليش خاطر وودي وطلع لبيع الأغراض المستعملة قدام البيت؟ | ينقذ البطريق ويزي | يرجّع قبعته الضايعة · يصلح ذراعه المقطوعة · يجيب صاحبته بو بيب |
-| في Up («فوق»)، ليش ضرب كارل عامل البناء قدام بيته؟ | خرّب صندوق بريده | هدم سور حديقته · فرقع بالوناته الملونة · سخر من زوجته |
-| في Tangled («رابونزل»)، ليش وافق فلين ياخذها تشوف الأنوار؟ | خبّت عنه شنطة التاج | هددته تسلمه للحرس · وعدته بجايزة من الملك · أنقذته من الغرق |
-| في «مولان»، الأجداد اختاروا التنين الحجري لمولان، ليش راح موشو بداله؟ | كسر التمثال وهو يصحّيه | التنين رفض يترك المعبد · سبق التنين عشان الشهرة · مولان دعت باسمه |
-| في «الجميلة النائمة» (Sleeping Beauty)، ليش عصّبت ماليفسنت ولعنت الأميرة الرضيعة؟ | ما عزموها على الحفل | الملك سرق أرضها · رفضوا هديتها للأميرة · غارت من جمال الأميرة |
-| في «شركة المرعبين المحدودة» (Monsters, Inc)، ليش كان شلبي لحاله بصالة الرعب بعد الدوام؟ | يخلّص أوراق صاحبه مارد | يتدرب على رقم جديد · يراقب خصمه راندل · يدوّر خوذته الضايعة |
-| في Wreck-It Ralph («رالف المدمر»)، ليش أخذت فانيلوبي ميدالية رالف؟ | تدفعها عشان تدخل السباق | تشتري فيها محرك جديد · تنتقم من إزعاجه لها · تثبت إنها بطلة اللعبة |
-| في «زوتوبيا»، كان مستر بيج بيرمي جودي بالموية المثلجة، ليش غيّر رأيه؟ | أنقذت بنته قبلها بيوم | نِك سدّد دينه القديم · طلعت تعرف جدته · خاف من انتقام الشرطة |
-| في The Incredibles («الخارقون»)، ليش مصممة البدلات إيدنا ترفض أي بدلة فيها عباءة؟ | أبطال راحوا ضحيتها | تبطّئ البطل بالجري · صارت موضة قديمة · تحترق بسرعة |
+| ليش رمى بوب مديره على الجدران في «The Incredibles»؟ | منعه ينقذ رجال ينسرق | كشف سره قدام الموظفين · خصم من راتبه غيابه · رفض تعويض عجوز مسكينة |
+| ليش طلع وودي لبيع الأغراض المستعملة في «Toy Story 2»؟ | ينقذ البطريق ويزي | يرجّع قبعته الضايعة · يصلح ذراعه المقطوعة · يجيب صاحبته بو بيب |
+| ليش ضرب كارل عامل البناء في «Up»؟ | خرّب صندوق بريده | هدم سور حديقته · فرقع بالوناته الملونة · سخر من زوجته |
+| ليش وافق فلين ياخذ رابونزل تشوف الأنوار في «Tangled»؟ | خبّت عنه شنطة التاج | هددته تسلمه للحرس · وعدته بجايزة من الملك · أنقذته من الغرق |
+| ليش راح موشو مع مولان بدل التنين الحجري؟ | كسر التمثال وهو يصحّيه | التنين رفض يترك المعبد · سبق التنين عشان الشهرة · مولان دعت باسمه |
+| ليش لعنت ماليفسنت الأميرة الرضيعة في «Sleeping Beauty»؟ | ما عزموها على الحفل | الملك سرق أرضها · رفضوا هديتها للأميرة · غارت من جمال الأميرة |
+| ليش كان شلبي لحاله بصالة الرعب في «Monsters, Inc»؟ | يخلّص أوراق صاحبه مارد | يتدرب على رقم جديد · يراقب خصمه راندل · يدوّر خوذته الضايعة |
+| ليش أخذت فانيلوبي ميدالية رالف في «Wreck-It Ralph»؟ | تدفعها عشان تدخل السباق | تشتري فيها محرك جديد · تنتقم من إزعاجه لها · تثبت إنها بطلة اللعبة |
+| ليش عفا مستر بيج عن جودي في «Zootopia»؟ | أنقذت بنته قبلها بيوم | نِك سدّد دينه القديم · طلعت تعرف جدته · خاف من انتقام الشرطة |
+| ليش ترفض إيدنا العباءات في «The Incredibles»؟ | أبطال راحوا ضحيتها | تبطّئ البطل بالجري · صارت موضة قديمة · تحترق بسرعة |
 
 ### ليش سواها؟ › كيف سواها؟ (`dp-why` › `plan`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «حكاية لعبة 2» (Toy Story 2)، كيف قطعت الألعاب الشارع المزدحم؟ | تحت أقماع المرور | على ظهر الكلب · داخل ماسورة كبيرة · تحت شاحنة بيتزا |
-| في «البحث عن نيمو» (Finding Nemo)، وش طلب جيل زعيم الحوض من نيمو عشان يتوسخ الماء؟ | يسد الفلتر بحصاة | يقطع سلك المضخة · يكب علبة الأكل · يكسر مصباح الحوض |
-| في «علاء الدين»، كيف طلع علاء الدين من الكهف بدون ما يخسر أمنية؟ | استفز الجني بكلامه | وعد الجني بالحرية · طار من الفتحة بالبساط · خلّى عبو يفرك المصباح |
-| في Tangled («رابونزل»)، وش طلبت البطلة من جوثل عشان تبعد عن البرج كم يوم؟ | ألوان رسم جديدة | فستان من المدينة · دواء لمرضها · كتب من السوق |
-| في «زوتوبيا»، كيف أجبرت جودي الثعلب نِك يساعدها بالقضية؟ | سجّلت كلامه بقلمها | صوّرته وهو يسرق · حبست صاحبه الصغير · أخذت مفاتيح سيارته |
-| في Ratatouille («الفأر الطباخ»)، كيف كان الفأر يحرك لينجويني وهو يطبخ؟ | يشد شعره | يهمس بأذنه · يدق على راسه · يسحب ياقته |
-| في «مولان»، وش سوّت البطلة بآخر صاروخ عشان توقف جيش الهون؟ | أسقطت عليهم الثلج | صوّبته على قائدهم · فجّرت فيه الجسر · حرقت خيام الجيش |
-| في «الأسد الملك» (The Lion King)، كيف ألهى تيمون وبومبا الضباع عشان يمر سيمبا؟ | رقصوا رقصة هاواي | قلّدوا صوت سكار · رموا عليهم حشرات · تظاهروا إنهم أموات |
+| كيف قطعت الألعاب الشارع في «Toy Story 2»؟ | تحت أقماع المرور | على ظهر الكلب · داخل ماسورة كبيرة · تحت شاحنة بيتزا |
+| كيف وسّخ نيمو ماء الحوض في «Finding Nemo»؟ | يسد الفلتر بحصاة | يقطع سلك المضخة · يكب علبة الأكل · يكسر مصباح الحوض |
+| كيف وفّر علاء الدين أمنية طلعته من الكهف؟ | استفز الجني بكلامه | وعد الجني بالحرية · طار من الفتحة بالبساط · خلّى عبو يفرك المصباح |
+| وش طلبت رابونزل من جوثل عشان تبعدها في «Tangled»؟ | ألوان رسم جديدة | فستان من المدينة · دواء لمرضها · كتب من السوق |
+| كيف أجبرت جودي نِك يساعدها في «Zootopia»؟ | سجّلت كلامه بقلمها | صوّرته وهو يسرق · حبست صاحبه الصغير · أخذت مفاتيح سيارته |
+| كيف يحرّك الفأر لينجويني وهو يطبخ في «Ratatouille»؟ | يشد شعره | يهمس بأذنه · يدق على راسه · يسحب ياقته |
+| وش سوّت مولان بآخر صاروخ ضد جيش الهون؟ | أسقطت عليهم الثلج | صوّبته على قائدهم · فجّرت فيه الجسر · حرقت خيام الجيش |
+| كيف ألهى تيمون وبومبا الضباع في «The Lion King»؟ | رقصوا رقصة هاواي | قلّدوا صوت سكار · رموا عليهم حشرات · تظاهروا إنهم أموات |
 
 ### وش صار بعدها؟ › وش صار بعدها؟ (`dp-moments` › `next-move`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «حكاية لعبة 3» (Toy Story 3)، حاولوا يصلحون باز، وش صار له؟ | صار يتكلم إسباني | انطفى وما اشتغل · صار صوته بطيء · علق على جملة وحدة |
-| في «حكاية لعبة» (Toy Story)، وش شاف باز ببيت سيد وخلّاه يصدق إنه لعبة؟ | إعلان بالتلفزيون | نسخة ثانية منه · كرتونته الأصلية · رسالة من آندي |
-| في «طرزان»، وش صار يوم حاول طرزان الصغير يسحب شعرة فيل؟ | هجّت الفيلة على الغوريلات | طاح بفخ صيادين · رماه الفيل فوق شجرة · طلعت له نمرة جايعة |
-| في «علاء الدين»، وش سوّى القرد عبو وخلّى الكهف ينهار؟ | لمس جوهرة ممنوعة | فرك المصباح بالغلط · كسر باب الكنز · سرق البساط الطاير |
+| وش صار لباز بعد ما حاولوا يصلحونه في «Toy Story 3»؟ | صار يتكلم إسباني | انطفى وما اشتغل · صار صوته بطيء · علق على جملة وحدة |
+| وش خلّى باز يصدق إنه لعبة في «Toy Story»؟ | إعلان بالتلفزيون | نسخة ثانية منه · كرتونته الأصلية · رسالة من آندي |
+| وش صار يوم سحب طرزان الصغير شعرة فيل؟ | هجّت الفيلة على الغوريلات | طاح بفخ صيادين · رماه الفيل فوق شجرة · طلعت له نمرة جايعة |
+| وش سوّى القرد عبو وانهار الكهف في «Aladdin»؟ | لمس جوهرة ممنوعة | فرك المصباح بالغلط · كسر باب الكنز · سرق البساط الطاير |
 
 ### وش صار بعدها؟ › التفصيلة الغريبة (`dp-moments` › `odd-detail`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «شركة المرعبين المحدودة» (Monsters, Inc)، وش كان لاصق بظهر الوحش جورج يوم صرخوا 2319؟ | جورب طفل | لعبة قطن · مصاصة رضيع · شريطة شعر |
-| في «حكاية لعبة 3» (Toy Story 3)، أستاذ بطاطس راح جسمه، وش أول شي ركّب عليه عيونه وأطرافه؟ | خبزة تورتيلا | شريحة بيتزا · كرة مطاط · علبة كرتون |
-| في Inside Out («قلباً وقالباً»)، وش ينزل من عيون بينج بونج إذا بكى؟ | حبات حلوى | فقاعات صابون · قطرات ألوان · حبات لؤلؤ |
-| في Up («فوق»)، وش المضحك بألفا زعيم الكلاب أول ما تكلم؟ | صوته رفيع مرة | يتكلم بالمقلوب · يتلعثم كثير · يكرر آخر كلمة |
-| في «سيارات» (Cars)، وش سر كشافات برق بنزين (ماكوين) الأمامية؟ | مجرد ملصقات | مكسورة من الحادث · تشتغل بالنهار بس · مسروقة من سيارة |
-| في «سندريلا»، وش صار الحصان بسحر العرابة ليلة الحفلة؟ | سائق العربة | خادم الباب · عازف الحفلة · حارس القصر |
-| في «بياض الثلج» (Snow White)، وش جاب الصياد للملكة عشان يخدعها؟ | قلب خنزير | قلب غزال · قلب ذئب · قلب أرنب |
-| في «حورية البحر» (The Little Mermaid)، وش سوّت أرييل بالشوكة على العشاء؟ | مشّطت شعرها | عزفت عليها موسيقى · حكّت ظهر سيباستيان · علّقتها بأذنها |
-| في «WALL-E»، وين حط الروبوت النبتة الصغيرة اللي لقاها؟ | جزمة قديمة | خوذة عامل · علبة معدن · كوب مكسور |
+| وش كان لاصق بظهر جورج في «Monsters, Inc»؟ | جورب طفل | لعبة قطن · مصاصة رضيع · شريطة شعر |
+| على إيش ركّب أستاذ بطاطس عيونه في «Toy Story 3»؟ | خبزة تورتيلا | شريحة بيتزا · كرة مطاط · علبة كرتون |
+| وش ينزل من عيون بينج بونج في «Inside Out»؟ | حبات حلوى | فقاعات صابون · قطرات ألوان · حبات لؤلؤ |
+| وش المضحك بألفا زعيم الكلاب في «Up»؟ | صوته رفيع مرة | يتكلم بالمقلوب · يتلعثم كثير · يكرر آخر كلمة |
+| وش سر كشافات برق بنزين في «Cars»؟ | مجرد ملصقات | مكسورة من الحادث · تشتغل بالنهار بس · مسروقة من سيارة |
+| وش صار الحصان بسحر العرابة في «Cinderella»؟ | سائق العربة | خادم الباب · عازف الحفلة · حارس القصر |
+| وش جاب الصياد للملكة عشان يخدعها في «Snow White»؟ | قلب خنزير | قلب غزال · قلب ذئب · قلب أرنب |
+| وش سوّت أرييل بالشوكة في «The Little Mermaid»؟ | مشّطت شعرها | عزفت عليها موسيقى · حكّت ظهر سيباستيان · علّقتها بأذنها |
+| وين حط الروبوت النبتة في «WALL-E»؟ | جزمة قديمة | خوذة عامل · علبة معدن · كوب مكسور |
 
 ### قانون الفيلم › وش القانون؟ (`dp-rules` › `world-rule`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «البحث عن نيمو» (Finding Nemo)، كيف كان أبو نيمو ودوري يتفادون لسع القناديل؟ | ينطّون على ظهورها | يسبحون من تحتها · يثبتون بدون حركة · يتخبون ورا صدفة |
-| في «كوكو»، وش يصير لميجيل لو طلعت الشمس قبل يرجع؟ | يعلق بعالم الأموات | ينسى أهله كلهم · يضيع صوته للأبد · يرجع رجال عجوز |
-| في «كوكو»، وش يحتاج الميت عشان يقدر يزور أهله؟ | صورته عند أهله | شمعة على قبره · أغنية من حفيده · ورد من بيته |
-| في Wreck-It Ralph («رالف المدمر»)، وش يصير للشخصية لو ماتت برّا لعبتها؟ | تروح وما ترجع | ترجع لأول مرحلة · تصير شخصية شريرة · تعلق بين الألعاب |
-| في «Big Hero 6»، متى يرضى بيماكس يوقف ويرجع لصندوقه؟ | إذا أعلن المريض رضاه | إذا نام المريض · إذا نزلت حرارة المريض · إذا ضغطوا زر صدره |
-| في Inside Out («قلباً وقالباً»)، متى يوقف قطار الأفكار براس رايلي؟ | وقت نومها | وقت زعلها · وقت المدرسة · وقت اللعب |
-| في «ليلو وستيتش»، وش الشي اللي ستيتش ما يقدر عليه أبداً؟ | الطفو على الماء | تسلق الجدران · رفع الأشياء الثقيلة · الشوف بالظلام |
+| كيف تفادى مارلن ودوري لسع القناديل في «Finding Nemo»؟ | ينطّون على ظهورها | يسبحون من تحتها · يثبتون بدون حركة · يتخبون ورا صدفة |
+| وش يصير لميجيل لو طلعت الشمس في «Coco»؟ | يعلق بعالم الأموات | ينسى أهله كلهم · يضيع صوته للأبد · يرجع رجال عجوز |
+| وش يحتاج الميت عشان يزور أهله في «Coco»؟ | صورته عند أهله | شمعة على قبره · أغنية من حفيده · ورد من بيته |
+| وش يصير للشخصية لو ماتت برّا لعبتها في «Wreck-It Ralph»؟ | تروح وما ترجع | ترجع لأول مرحلة · تصير شخصية شريرة · تعلق بين الألعاب |
+| متى يرجع بيماكس لصندوقه في «Big Hero 6»؟ | إذا أعلن المريض رضاه | إذا نام المريض · إذا نزلت حرارة المريض · إذا ضغطوا زر صدره |
+| متى يوقف قطار الأفكار في «Inside Out»؟ | وقت نومها | وقت زعلها · وقت المدرسة · وقت اللعب |
+| وش اللي ما يقدر عليه ستيتش في «Lilo & Stitch»؟ | الطفو على الماء | تسلق الجدران · رفع الأشياء الثقيلة · الشوف بالظلام |
 
 ### قانون الفيلم › وش سر الغرض؟ (`dp-rules` › `object-secret`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «حورية البحر» (The Little Mermaid)، وين حبست أورسولا صوت أرييل؟ | صدفة حول رقبتها | قارورة بكهفها · لؤلؤة بتاجها · كرة زجاج بيدها |
-| في «هرقل»، شرب الرضيع جرعة هيدز، ليش ما راحت قوته؟ | ما شرب آخر قطرة | الجرعة كانت قديمة · أبوه زيوس حماه · رجّعها من بطنه |
-| في «إنكانتو»، وش العلاج السحري عند جولييتا أم ميرابيل؟ | أكل من يدها | دموع من عينها · زهور من حديقتها · أغنية بصوتها |
-| في Tangled («رابونزل»)، وش يصير للشعر السحري إذا انقص؟ | يروح سحره | يطول أسرع · يصير ذهب · يلتصق من جديد |
+| وين حبست أورسولا صوت أرييل في «The Little Mermaid»؟ | صدفة حول رقبتها | قارورة بكهفها · لؤلؤة بتاجها · كرة زجاج بيدها |
+| ليش ما راحت قوة هرقل بعد جرعة هيدز؟ | ما شرب آخر قطرة | الجرعة كانت قديمة · أبوه زيوس حماه · رجّعها من بطنه |
+| وش العلاج السحري عند جولييتا في «Encanto»؟ | أكل من يدها | دموع من عينها · زهور من حديقتها · أغنية بصوتها |
+| وش يصير لشعر رابونزل إذا انقص في «Tangled»؟ | يروح سحره | يطول أسرع · يصير ذهب · يلتصق من جديد |
 
 ### أرقام من الشاشة › أرقام كبيرة (`dp-numbers` › `how-big`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «البحث عن نيمو» (Finding Nemo)، كم بيضة تقريباً كانت عند أبو نيمو وأمه بأول الفيلم؟ | 400 بيضة | 0 إلى 1100 |
-| في «البحث عن نيمو» (Finding Nemo)، كم عمر السلحفاة كراش (كروات) على كلامه؟ | 150 سنة | 0 إلى 1100 |
-| في «زوتوبيا»، كم أخ وأخت عند الأرنبة جودي؟ | 275 أخ وأخت | 0 إلى 1100 |
-| في «زوتوبيا»، كم دولار باليوم يقول الثعلب نِك إنه يكسب؟ | 200 دولار | 0 إلى 1100 |
-| في «WALL-E»، كم سنة مرّت من يوم تركوا البشر الأرض؟ | 700 سنة | 0 إلى 1100 |
-| في «موانا»، كم سنة تقريباً بين سرقة ماوي للقلب واختيار البحر للبطلة؟ | 1000 سنة | 0 إلى 1100 |
-| في «الجميلة والوحش» (Beauty and the Beast)، كم بيضة ياكل جاستون باليوم بعد ما كبر، حسب أغنيته؟ | 60 بيضة | 0 إلى 1100 |
+| كم بيضة كانت عند أهل نيمو في «Finding Nemo»؟ | 400 بيضة | 0 إلى 1100 |
+| كم عمر السلحفاة كراش في «Finding Nemo»؟ | 150 سنة | 0 إلى 1100 |
+| كم أخ وأخت عند الأرنبة جودي في «Zootopia»؟ | 275 أخ وأخت | 0 إلى 1100 |
+| كم دولار يكسب الثعلب نِك باليوم في «Zootopia»؟ | 200 دولار | 0 إلى 1100 |
+| كم سنة مرّت من تركوا البشر الأرض في «WALL-E»؟ | 700 سنة | 0 إلى 1100 |
+| كم سنة مرّت على سرقة ماوي للقلب في «Moana»؟ | 1000 سنة | 0 إلى 1100 |
+| كم بيضة ياكل جاستون باليوم في «Beauty and the Beast»؟ | 60 بيضة | 0 إلى 1100 |
 
 ### أرقام من الشاشة › كم سنة؟ (`dp-numbers` › `how-years`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «إنكانتو»، كم سنة مرّت على شمعة العائلة السحرية وقت القصة؟ | 50 سنة | 0 إلى 90 |
-| في Wreck-It Ralph («رالف المدمر»)، كم سنة كمّلت اللعبة يوم سووا لها حفلة وما عزموا رالف؟ | 30 سنة | 0 إلى 90 |
-| في Tangled («رابونزل»)، كم سنة تقريباً قضتها البطلة محبوسة بالبرج؟ | 18 سنة | 0 إلى 90 |
-| في The Incredibles («الخارقون»)، كم سنة مرّت بين منع الأبطال وشغل بوب بالتأمين؟ | 15 سنة | 0 إلى 90 |
-| في «الجميلة النائمة» (Sleeping Beauty)، اللعنة قالت إن المغزل يصيب الأميرة بعيد ميلادها الكم؟ | 16 سنة | 0 إلى 90 |
-| في «حكاية لعبة 3» (Toy Story 3)، كم عمر آندي وهو يجهز للجامعة؟ | 17 سنة | 0 إلى 90 |
+| كم سنة عمر الشمعة السحرية في «Encanto»؟ | 50 سنة | 0 إلى 90 |
+| كم سنة كمّلت لعبة رالف في «Wreck-It Ralph»؟ | 30 سنة | 0 إلى 90 |
+| كم سنة قضتها رابونزل بالبرج في «Tangled»؟ | 18 سنة | 0 إلى 90 |
+| بأي عمر تصيب اللعنة الأميرة في «Sleeping Beauty»؟ | 16 سنة | 0 إلى 90 |
+| كم عمر آندي في «Toy Story 3»؟ | 17 سنة | 0 إلى 90 |
 
 ### أرقام من الشاشة › كم العدد؟ (`dp-numbers` › `how-many`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في Up («فوق»)، كم يوم قال كارل إن الهيليوم بيصمد؟ | 3 يوم | 0 إلى 20 |
-| في «سيارات» (Cars)، كم يوم بين سباق التعادل والسباق الفاصل بكاليفورنيا؟ | 7 يوم | 0 إلى 20 |
-| في «حورية البحر» (The Little Mermaid)، كم يوم عطت أورسولا أرييل وهي بشرية؟ | 3 يوم | 0 إلى 20 |
-| في «فروزن»، كم أخ أكبر من الأمير هانز؟ | 12 أخ | 0 إلى 20 |
-| في «سيارات» (Cars)، كم مرة فاز الملك بالبطولة قبل اعتزاله؟ | 7 مرة | 0 إلى 20 |
-| في «101 كلب دلماسي» (‎101 Dalmatians)، كم جرو ولدت بيرديتا؟ | 15 جرو | 0 إلى 20 |
+| كم يوم مهلة أرييل وهي بشرية في «The Little Mermaid»؟ | 3 يوم | 0 إلى 20 |
+| كم أخ أكبر من الأمير هانز في «Frozen»؟ | 12 أخ | 0 إلى 20 |
+| كم مرة فاز الملك بالبطولة في «Cars»؟ | 7 مرة | 0 إلى 20 |
+| كم جرو ولدت بيرديتا في «‎101 Dalmatians»؟ | 15 جرو | 0 إلى 20 |
 
 ### أرقام من الشاشة › كم ساعة؟ (`dp-numbers` › `how-hours`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «زوتوبيا»، كم ساعة عطى بوجو جودي عشان تحل القضية؟ | 48 ساعة | 0 إلى 72 |
-| في «زوتوبيا»، كم ساعة قال نِك للمدير إنها باقية لجودي عشان تحل القضية؟ | 10 ساعة | 0 إلى 72 |
-| في «هرقل»، كم ساعة طلب هيدز من البطل يتنازل عن قوته؟ | 24 ساعة | 0 إلى 72 |
-| في Incredibles 2 («الخارقون 2»)، كم ساعة نام بوب بعد ما ترك الرضيع عند إيدنا المصممة؟ | 17 ساعة | 0 إلى 72 |
+| كم ساعة مهلة جودي عشان تحل القضية في «Zootopia»؟ | 48 ساعة | 0 إلى 72 |
+| كم ساعة طلب هيدز من هرقل يتنازل عن قوته؟ | 24 ساعة | 0 إلى 72 |
 
 ## Family matrix
 
@@ -1161,7 +1156,7 @@ established usage.
               "quote": "Huph furiously stops Bob from going to the victim's aid, angrily threatening to fire him, and the mugger escapes."
             }
           ],
-          "prompt": "في The Incredibles («الخارقون»)، ليش انفجر بوب على مديره القصير ورماه عبر الجدران؟",
+          "prompt": "ليش رمى بوب مديره على الجدران في «The Incredibles»؟",
           "options": [
             "منعه ينقذ رجال ينسرق",
             "كشف سره قدام الموظفين",
@@ -1195,7 +1190,7 @@ established usage.
               "quote": "Woody calls Andy's dog Buster and rides on him to get to the yard sale to save Wheezy."
             }
           ],
-          "prompt": "في «حكاية لعبة 2» (Toy Story 2)، ليش خاطر وودي وطلع لبيع الأغراض المستعملة قدام البيت؟",
+          "prompt": "ليش طلع وودي لبيع الأغراض المستعملة في «Toy Story 2»؟",
           "options": [
             "ينقذ البطريق ويزي",
             "يرجّع قبعته الضايعة",
@@ -1229,7 +1224,7 @@ established usage.
               "quote": "After striking a construction worker with his cane over the accidental damaging of his mailbox, the court labeled Carl as a public menace"
             }
           ],
-          "prompt": "في Up («فوق»)، ليش ضرب كارل عامل البناء قدام بيته؟",
+          "prompt": "ليش ضرب كارل عامل البناء في «Up»؟",
           "options": [
             "خرّب صندوق بريده",
             "هدم سور حديقته",
@@ -1263,7 +1258,7 @@ established usage.
               "quote": "When he wakes up, Rapunzel makes a deal with Flynn, promising to return the satchel with the crown to him if he escorts her to see the floating lights"
             }
           ],
-          "prompt": "في Tangled («رابونزل»)، ليش وافق فلين ياخذها تشوف الأنوار؟",
+          "prompt": "ليش وافق فلين ياخذ رابونزل تشوف الأنوار في «Tangled»؟",
           "options": [
             "خبّت عنه شنطة التاج",
             "هددته تسلمه للحرس",
@@ -1297,7 +1292,7 @@ established usage.
               "quote": "After several unsuccessful attempts at waking the dragon, he ends up accidentally destroying the dragon statue."
             }
           ],
-          "prompt": "في «مولان»، الأجداد اختاروا التنين الحجري لمولان، ليش راح موشو بداله؟",
+          "prompt": "ليش راح موشو مع مولان بدل التنين الحجري؟",
           "options": [
             "كسر التمثال وهو يصحّيه",
             "التنين رفض يترك المعبد",
@@ -1331,7 +1326,7 @@ established usage.
               "quote": "Insulted by her lack of invitation from the kingdom, Maleficent curses the baby, Aurora"
             }
           ],
-          "prompt": "في «الجميلة النائمة» (Sleeping Beauty)، ليش عصّبت ماليفسنت ولعنت الأميرة الرضيعة؟",
+          "prompt": "ليش لعنت ماليفسنت الأميرة الرضيعة في «Sleeping Beauty»؟",
           "options": [
             "ما عزموها على الحفل",
             "الملك سرق أرضها",
@@ -1366,7 +1361,7 @@ established usage.
               "quote": "In order to allow Mike to take out his girlfriend, Sulley agrees to stay at work late and turn in his paperwork."
             }
           ],
-          "prompt": "في «شركة المرعبين المحدودة» (Monsters, Inc)، ليش كان شلبي لحاله بصالة الرعب بعد الدوام؟",
+          "prompt": "ليش كان شلبي لحاله بصالة الرعب في «Monsters, Inc»؟",
           "options": [
             "يخلّص أوراق صاحبه مارد",
             "يتدرب على رقم جديد",
@@ -1400,7 +1395,7 @@ established usage.
               "quote": "he meets Vanellope von Schweetz, a glitchy character who makes off with the medal, planning to use it to buy entry into an after-hours race."
             }
           ],
-          "prompt": "في Wreck-It Ralph («رالف المدمر»)، ليش أخذت فانيلوبي ميدالية رالف؟",
+          "prompt": "ليش أخذت فانيلوبي ميدالية رالف في «Wreck-It Ralph»؟",
           "options": [
             "تدفعها عشان تدخل السباق",
             "تشتري فيها محرك جديد",
@@ -1434,7 +1429,7 @@ established usage.
               "quote": "Big spares their lives after learning that Judy had rescued his daughter Fru Fru from being crushed by a donut sign"
             }
           ],
-          "prompt": "في «زوتوبيا»، كان مستر بيج بيرمي جودي بالموية المثلجة، ليش غيّر رأيه؟",
+          "prompt": "ليش عفا مستر بيج عن جودي في «Zootopia»؟",
           "options": [
             "أنقذت بنته قبلها بيوم",
             "نِك سدّد دينه القديم",
@@ -1468,7 +1463,7 @@ established usage.
               "quote": "because while capes may look cool, they serve no practical purpose and have proven hazardous in the past."
             }
           ],
-          "prompt": "في The Incredibles («الخارقون»)، ليش مصممة البدلات إيدنا ترفض أي بدلة فيها عباءة؟",
+          "prompt": "ليش ترفض إيدنا العباءات في «The Incredibles»؟",
           "options": [
             "أبطال راحوا ضحيتها",
             "تبطّئ البطل بالجري",
@@ -1502,7 +1497,7 @@ established usage.
               "quote": "They cross the road by walking while underneath traffic cones, dropping when cars come near."
             }
           ],
-          "prompt": "في «حكاية لعبة 2» (Toy Story 2)، كيف قطعت الألعاب الشارع المزدحم؟",
+          "prompt": "كيف قطعت الألعاب الشارع في «Toy Story 2»؟",
           "options": [
             "تحت أقماع المرور",
             "على ظهر الكلب",
@@ -1536,7 +1531,7 @@ established usage.
               "quote": "Learning that because Nemo is a young fish who can fit through small tubes, Gill immediately put together a plan to have him use a pebble to stop the aquarium filter."
             }
           ],
-          "prompt": "في «البحث عن نيمو» (Finding Nemo)، وش طلب جيل زعيم الحوض من نيمو عشان يتوسخ الماء؟",
+          "prompt": "كيف وسّخ نيمو ماء الحوض في «Finding Nemo»؟",
           "options": [
             "يسد الفلتر بحصاة",
             "يقطع سلك المضخة",
@@ -1570,7 +1565,7 @@ established usage.
               "quote": "To ensure he doesn't waste any wishes, Aladdin tricks Genie into freeing him and Abu from the cave, which Genie, in a fit of prideful rage, falls for"
             }
           ],
-          "prompt": "في «علاء الدين»، كيف طلع علاء الدين من الكهف بدون ما يخسر أمنية؟",
+          "prompt": "كيف وفّر علاء الدين أمنية طلعته من الكهف؟",
           "options": [
             "استفز الجني بكلامه",
             "وعد الجني بالحرية",
@@ -1604,7 +1599,7 @@ established usage.
               "quote": "Rapunzel comes up with a plan to send her \"mother\" away for three days, asking for new paint as a birthday gift instead."
             }
           ],
-          "prompt": "في Tangled («رابونزل»)، وش طلبت البطلة من جوثل عشان تبعد عن البرج كم يوم؟",
+          "prompt": "وش طلبت رابونزل من جوثل عشان تبعدها في «Tangled»؟",
           "options": [
             "ألوان رسم جديدة",
             "فستان من المدينة",
@@ -1638,7 +1633,7 @@ established usage.
               "quote": "coerces him to assist her with the investigation lest he be charged with tax evasion, which he openly admitted and Judy recorded with her carrot pen"
             }
           ],
-          "prompt": "في «زوتوبيا»، كيف أجبرت جودي الثعلب نِك يساعدها بالقضية؟",
+          "prompt": "كيف أجبرت جودي نِك يساعدها في «Zootopia»؟",
           "options": [
             "سجّلت كلامه بقلمها",
             "صوّرته وهو يسرق",
@@ -1672,7 +1667,7 @@ established usage.
               "quote": "There Remy learns a way to work with Linguini to cook while Remy can remain covertly hidden which is to use Linguini's hair to control Linguini like a puppet."
             }
           ],
-          "prompt": "في Ratatouille («الفأر الطباخ»)، كيف كان الفأر يحرك لينجويني وهو يطبخ؟",
+          "prompt": "كيف يحرّك الفأر لينجويني وهو يطبخ في «Ratatouille»؟",
           "options": [
             "يشد شعره",
             "يهمس بأذنه",
@@ -1706,7 +1701,7 @@ established usage.
               "quote": "she was able to quickly think of using the last cannon to cause an avalanche on the entire Hun army"
             }
           ],
-          "prompt": "في «مولان»، وش سوّت البطلة بآخر صاروخ عشان توقف جيش الهون؟",
+          "prompt": "وش سوّت مولان بآخر صاروخ ضد جيش الهون؟",
           "options": [
             "أسقطت عليهم الثلج",
             "صوّبته على قائدهم",
@@ -1740,7 +1735,7 @@ established usage.
               "quote": "At Pride Rock, he and Pumbaa dance the hula to distract the hyenas so that Simba and Nala can get by."
             }
           ],
-          "prompt": "في «الأسد الملك» (The Lion King)، كيف ألهى تيمون وبومبا الضباع عشان يمر سيمبا؟",
+          "prompt": "كيف ألهى تيمون وبومبا الضباع في «The Lion King»؟",
           "options": [
             "رقصوا رقصة هاواي",
             "قلّدوا صوت سكار",
@@ -1811,7 +1806,7 @@ established usage.
               "quote": "That attraction intensifies when Buzz’s computer processor is accidentally switched to Spanish."
             }
           ],
-          "prompt": "في «حكاية لعبة 3» (Toy Story 3)، حاولوا يصلحون باز، وش صار له؟",
+          "prompt": "وش صار لباز بعد ما حاولوا يصلحونه في «Toy Story 3»؟",
           "options": [
             "صار يتكلم إسباني",
             "انطفى وما اشتغل",
@@ -1845,7 +1840,7 @@ established usage.
               "quote": "While the duo split up to hide from Scud, Buzz watches a TV commercial for the line of toys of himself"
             }
           ],
-          "prompt": "في «حكاية لعبة» (Toy Story)، وش شاف باز ببيت سيد وخلّاه يصدق إنه لعبة؟",
+          "prompt": "وش خلّى باز يصدق إنه لعبة في «Toy Story»؟",
           "options": [
             "إعلان بالتلفزيون",
             "نسخة ثانية منه",
@@ -1879,7 +1874,7 @@ established usage.
               "quote": "Eventually, he gets the hair, but his actions cause all the elephants (except Tantor) to stampede right towards the gorillas"
             }
           ],
-          "prompt": "في «طرزان»، وش صار يوم حاول طرزان الصغير يسحب شعرة فيل؟",
+          "prompt": "وش صار يوم سحب طرزان الصغير شعرة فيل؟",
           "options": [
             "هجّت الفيلة على الغوريلات",
             "طاح بفخ صيادين",
@@ -1913,7 +1908,7 @@ established usage.
               "quote": "Abu, overcome with greed, seizes one of the forbidden treasures, causing the cave to shake more in violence"
             }
           ],
-          "prompt": "في «علاء الدين»، وش سوّى القرد عبو وخلّى الكهف ينهار؟",
+          "prompt": "وش سوّى القرد عبو وانهار الكهف في «Aladdin»؟",
           "options": [
             "لمس جوهرة ممنوعة",
             "فرك المصباح بالغلط",
@@ -1948,7 +1943,7 @@ established usage.
               "quote": "When he comes out of his doors one day, he has a child's sock on his back"
             }
           ],
-          "prompt": "في «شركة المرعبين المحدودة» (Monsters, Inc)، وش كان لاصق بظهر الوحش جورج يوم صرخوا 2319؟",
+          "prompt": "وش كان لاصق بظهر جورج في «Monsters, Inc»؟",
           "options": [
             "جورب طفل",
             "لعبة قطن",
@@ -1982,7 +1977,7 @@ established usage.
               "quote": "After his hand grabs hold of the tortilla, he sticks his parts into it, turning himself into \"Mr. Tortilla Head\"."
             }
           ],
-          "prompt": "في «حكاية لعبة 3» (Toy Story 3)، أستاذ بطاطس راح جسمه، وش أول شي ركّب عليه عيونه وأطرافه؟",
+          "prompt": "على إيش ركّب أستاذ بطاطس عيونه في «Toy Story 3»؟",
           "options": [
             "خبزة تورتيلا",
             "شريحة بيتزا",
@@ -2016,7 +2011,7 @@ established usage.
               "quote": "He cried candy when he was sad."
             }
           ],
-          "prompt": "في Inside Out («قلباً وقالباً»)، وش ينزل من عيون بينج بونج إذا بكى؟",
+          "prompt": "وش ينزل من عيون بينج بونج في «Inside Out»؟",
           "options": [
             "حبات حلوى",
             "فقاعات صابون",
@@ -2050,7 +2045,7 @@ established usage.
               "quote": "Alpha has a problem with his collar which makes his voice high-pitched (like a chipmunk)."
             }
           ],
-          "prompt": "في Up («فوق»)، وش المضحك بألفا زعيم الكلاب أول ما تكلم؟",
+          "prompt": "وش المضحك بألفا زعيم الكلاب في «Up»؟",
           "options": [
             "صوته رفيع مرة",
             "يتكلم بالمقلوب",
@@ -2084,7 +2079,7 @@ established usage.
               "quote": "Until Cars 2, Lightning had no headlights, just stickers in place of them, like most other stock cars."
             }
           ],
-          "prompt": "في «سيارات» (Cars)، وش سر كشافات برق بنزين (ماكوين) الأمامية؟",
+          "prompt": "وش سر كشافات برق بنزين في «Cars»؟",
           "options": [
             "مجرد ملصقات",
             "مكسورة من الحادث",
@@ -2118,7 +2113,7 @@ established usage.
               "quote": "She then turns Cinderella's horse, Major, into a coachman, and her dog Bruno into a footman."
             }
           ],
-          "prompt": "في «سندريلا»، وش صار الحصان بسحر العرابة ليلة الحفلة؟",
+          "prompt": "وش صار الحصان بسحر العرابة في «Cinderella»؟",
           "options": [
             "سائق العربة",
             "خادم الباب",
@@ -2153,7 +2148,7 @@ established usage.
               "quote": "the Huntsman has decieved her by bringing her a pig's heart."
             }
           ],
-          "prompt": "في «بياض الثلج» (Snow White)، وش جاب الصياد للملكة عشان يخدعها؟",
+          "prompt": "وش جاب الصياد للملكة عشان يخدعها في «Snow White»؟",
           "options": [
             "قلب خنزير",
             "قلب غزال",
@@ -2187,7 +2182,7 @@ established usage.
               "quote": "At dinner, Ariel notices a fork and uses it to comb her hair, leaving Eric and his servants dumbfounded."
             }
           ],
-          "prompt": "في «حورية البحر» (The Little Mermaid)، وش سوّت أرييل بالشوكة على العشاء؟",
+          "prompt": "وش سوّت أرييل بالشوكة في «The Little Mermaid»؟",
           "options": [
             "مشّطت شعرها",
             "عزفت عليها موسيقى",
@@ -2220,7 +2215,7 @@ established usage.
               "quote": "he carefully pots it in an old boot he had collected earlier in the day."
             }
           ],
-          "prompt": "في «WALL-E»، وين حط الروبوت النبتة الصغيرة اللي لقاها؟",
+          "prompt": "وين حط الروبوت النبتة في «WALL-E»؟",
           "options": [
             "جزمة قديمة",
             "خوذة عامل",
@@ -2291,7 +2286,7 @@ established usage.
               "quote": "Luckily, the tops of the jellyfish don't sting, so they treated it like a game."
             }
           ],
-          "prompt": "في «البحث عن نيمو» (Finding Nemo)، كيف كان أبو نيمو ودوري يتفادون لسع القناديل؟",
+          "prompt": "كيف تفادى مارلن ودوري لسع القناديل في «Finding Nemo»؟",
           "options": [
             "ينطّون على ظهورها",
             "يسبحون من تحتها",
@@ -2325,7 +2320,7 @@ established usage.
               "quote": "he must receive a family blessing to return to the living world before sunrise or he will remain in the Land of the Dead forever."
             }
           ],
-          "prompt": "في «كوكو»، وش يصير لميجيل لو طلعت الشمس قبل يرجع؟",
+          "prompt": "وش يصير لميجيل لو طلعت الشمس في «Coco»؟",
           "options": [
             "يعلق بعالم الأموات",
             "ينسى أهله كلهم",
@@ -2359,7 +2354,7 @@ established usage.
               "quote": "Taking him back with them, they realize Imelda cannot visit since Miguel removed her photo from the ofrenda."
             }
           ],
-          "prompt": "في «كوكو»، وش يحتاج الميت عشان يقدر يزور أهله؟",
+          "prompt": "وش يحتاج الميت عشان يزور أهله في «Coco»؟",
           "options": [
             "صورته عند أهله",
             "شمعة على قبره",
@@ -2393,7 +2388,7 @@ established usage.
               "quote": "Because video game characters who die outside their own game are unable to ever regenerate"
             }
           ],
-          "prompt": "في Wreck-It Ralph («رالف المدمر»)، وش يصير للشخصية لو ماتت برّا لعبتها؟",
+          "prompt": "وش يصير للشخصية لو ماتت برّا لعبتها في «Wreck-It Ralph»؟",
           "options": [
             "تروح وما ترجع",
             "ترجع لأول مرحلة",
@@ -2426,7 +2421,7 @@ established usage.
               "quote": "Baymax is instantly summoned by the sound of distress, and can only deactivate once his current patient states"
             }
           ],
-          "prompt": "في «Big Hero 6»، متى يرضى بيماكس يوقف ويرجع لصندوقه؟",
+          "prompt": "متى يرجع بيماكس لصندوقه في «Big Hero 6»؟",
           "options": [
             "إذا أعلن المريض رضاه",
             "إذا نام المريض",
@@ -2460,7 +2455,7 @@ established usage.
               "quote": "Joy, Sadness, and Bing Bong arrive at the loading dock for the Train of Thought, only to realize the train does not run during nighttime."
             }
           ],
-          "prompt": "في Inside Out («قلباً وقالباً»)، متى يوقف قطار الأفكار براس رايلي؟",
+          "prompt": "متى يوقف قطار الأفكار في «Inside Out»؟",
           "options": [
             "وقت نومها",
             "وقت زعلها",
@@ -2494,7 +2489,7 @@ established usage.
               "quote": "Stitch's greatest weakness is his inability to float, let alone swim, in water due to his molecular structure being much denser than the average human or animal."
             }
           ],
-          "prompt": "في «ليلو وستيتش»، وش الشي اللي ستيتش ما يقدر عليه أبداً؟",
+          "prompt": "وش اللي ما يقدر عليه ستيتش في «Lilo & Stitch»؟",
           "options": [
             "الطفو على الماء",
             "تسلق الجدران",
@@ -2528,7 +2523,7 @@ established usage.
               "quote": "the spell took Ariel's voice out of her throat and into Ursula's necklace."
             }
           ],
-          "prompt": "في «حورية البحر» (The Little Mermaid)، وين حبست أورسولا صوت أرييل؟",
+          "prompt": "وين حبست أورسولا صوت أرييل في «The Little Mermaid»؟",
           "options": [
             "صدفة حول رقبتها",
             "قارورة بكهفها",
@@ -2562,7 +2557,7 @@ established usage.
               "quote": "he retains his superhuman strength (for the potion to fully work, Hercules had to drink every last drop, but missed one when they were interrupted"
             }
           ],
-          "prompt": "في «هرقل»، شرب الرضيع جرعة هيدز، ليش ما راحت قوته؟",
+          "prompt": "ليش ما راحت قوة هرقل بعد جرعة هيدز؟",
           "options": [
             "ما شرب آخر قطرة",
             "الجرعة كانت قديمة",
@@ -2596,7 +2591,7 @@ established usage.
               "quote": "A nurturing caretaker, Julieta was gifted with the power to cook healing foods."
             }
           ],
-          "prompt": "في «إنكانتو»، وش العلاج السحري عند جولييتا أم ميرابيل؟",
+          "prompt": "وش العلاج السحري عند جولييتا في «Encanto»؟",
           "options": [
             "أكل من يدها",
             "دموع من عينها",
@@ -2630,7 +2625,7 @@ established usage.
               "quote": "Gothel sneaks into the castle and discovers that Rapunzel's hair has inherited the healing power of the flower, but loses it as soon as it is cut off."
             }
           ],
-          "prompt": "في Tangled («رابونزل»)، وش يصير للشعر السحري إذا انقص؟",
+          "prompt": "وش يصير لشعر رابونزل إذا انقص في «Tangled»؟",
           "options": [
             "يروح سحره",
             "يطول أسرع",
@@ -2679,7 +2674,7 @@ established usage.
           "brief": "عمر أو سنين تنذكر بالفيلم. المؤشر من 0 إلى 90؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 6
+          "capacity": 5
         },
         {
           "key": "how-many",
@@ -2687,7 +2682,7 @@ established usage.
           "brief": "عدد صغير أو أيام تنذكر بالفيلم. المؤشر من 0 إلى 20؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 6
+          "capacity": 4
         },
         {
           "key": "how-hours",
@@ -2695,7 +2690,7 @@ established usage.
           "brief": "مدة بالساعات تنذكر بالفيلم. المؤشر من 0 إلى 72؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 4
+          "capacity": 2
         }
       ],
       "bank": [
@@ -2720,7 +2715,7 @@ established usage.
               "quote": "They are expecting 400 children, which are due to hatch soon."
             }
           ],
-          "prompt": "في «البحث عن نيمو» (Finding Nemo)، كم بيضة تقريباً كانت عند أبو نيمو وأمه بأول الفيلم؟",
+          "prompt": "كم بيضة كانت عند أهل نيمو في «Finding Nemo»؟",
           "correctValue": 400,
           "slider": {
             "min": 0,
@@ -2750,7 +2745,7 @@ established usage.
               "quote": "The 150-year-old sea turtle is young at heart with a laid-back surfer dude attitude that lets him go with the flow."
             }
           ],
-          "prompt": "في «البحث عن نيمو» (Finding Nemo)، كم عمر السلحفاة كراش (كروات) على كلامه؟",
+          "prompt": "كم عمر السلحفاة كراش في «Finding Nemo»؟",
           "correctValue": 150,
           "slider": {
             "min": 0,
@@ -2780,7 +2775,7 @@ established usage.
               "quote": "275 unnamed siblings"
             }
           ],
-          "prompt": "في «زوتوبيا»، كم أخ وأخت عند الأرنبة جودي؟",
+          "prompt": "كم أخ وأخت عند الأرنبة جودي في «Zootopia»؟",
           "correctValue": 275,
           "slider": {
             "min": 0,
@@ -2810,7 +2805,7 @@ established usage.
               "quote": "claiming to have made $200 on a daily basis since the age of twelve"
             }
           ],
-          "prompt": "في «زوتوبيا»، كم دولار باليوم يقول الثعلب نِك إنه يكسب؟",
+          "prompt": "كم دولار يكسب الثعلب نِك باليوم في «Zootopia»؟",
           "correctValue": 200,
           "slider": {
             "min": 0,
@@ -2839,7 +2834,7 @@ established usage.
               "quote": "Humanity was evacuated to space by the megacorporation Buy n Large on giant spaceships 700 years earlier"
             }
           ],
-          "prompt": "في «WALL-E»، كم سنة مرّت من يوم تركوا البشر الأرض؟",
+          "prompt": "كم سنة مرّت من تركوا البشر الأرض في «WALL-E»؟",
           "correctValue": 700,
           "slider": {
             "min": 0,
@@ -2869,7 +2864,7 @@ established usage.
               "quote": "A thousand years after Maui's disappearance, Tala's granddaughter, Moana, was chosen by the ocean"
             }
           ],
-          "prompt": "في «موانا»، كم سنة تقريباً بين سرقة ماوي للقلب واختيار البحر للبطلة؟",
+          "prompt": "كم سنة مرّت على سرقة ماوي للقلب في «Moana»؟",
           "correctValue": 1000,
           "slider": {
             "min": 0,
@@ -2899,7 +2894,7 @@ established usage.
               "quote": "Gaston's significant strength is attributed to his daily consumption of five dozen eggs."
             }
           ],
-          "prompt": "في «الجميلة والوحش» (Beauty and the Beast)، كم بيضة ياكل جاستون باليوم بعد ما كبر، حسب أغنيته؟",
+          "prompt": "كم بيضة ياكل جاستون باليوم في «Beauty and the Beast»؟",
           "correctValue": 60,
           "slider": {
             "min": 0,
@@ -2929,7 +2924,7 @@ established usage.
               "quote": "Fifty years later, a new village thrives under the candle's protection"
             }
           ],
-          "prompt": "في «إنكانتو»، كم سنة مرّت على شمعة العائلة السحرية وقت القصة؟",
+          "prompt": "كم سنة عمر الشمعة السحرية في «Encanto»؟",
           "correctValue": 50,
           "slider": {
             "min": 0,
@@ -2959,7 +2954,7 @@ established usage.
               "quote": "Skrillex makes a cameo in Fix-it Felix's penthouse, during the 30th-anniversary party."
             }
           ],
-          "prompt": "في Wreck-It Ralph («رالف المدمر»)، كم سنة كمّلت اللعبة يوم سووا لها حفلة وما عزموا رالف؟",
+          "prompt": "كم سنة كمّلت لعبة رالف في «Wreck-It Ralph»؟",
           "correctValue": 30,
           "slider": {
             "min": 0,
@@ -2989,38 +2984,8 @@ established usage.
               "quote": "Rapunzel was abducted by Mother Gothel and locked away in a remote tower for eighteen years"
             }
           ],
-          "prompt": "في Tangled («رابونزل»)، كم سنة تقريباً قضتها البطلة محبوسة بالبرج؟",
+          "prompt": "كم سنة قضتها رابونزل بالبرج في «Tangled»؟",
           "correctValue": 18,
-          "slider": {
-            "min": 0,
-            "max": 90,
-            "step": 1,
-            "unit": "سنة"
-          }
-        },
-        {
-          "key": "dp-y-supers",
-          "variant": "how-years",
-          "difficulty": "medium",
-          "brief": "The story jumps 15 years after the heroes are banned. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
-          "subject": [
-            "الخارقون",
-            "The Incredibles"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/The_Incredibles",
-              "quote": "[Title card reading: \"15 Years Later\"."
-            },
-            {
-              "source": "Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/The_Incredibles",
-              "quote": "Fifteen years later, Bob lives with Helen and their children, Violet, Dash, and baby Jack-Jack, in a quiet suburb of Metroville."
-            }
-          ],
-          "prompt": "في The Incredibles («الخارقون»)، كم سنة مرّت بين منع الأبطال وشغل بوب بالتأمين؟",
-          "correctValue": 15,
           "slider": {
             "min": 0,
             "max": 90,
@@ -3049,7 +3014,7 @@ established usage.
               "quote": "to prick her finger on a spinning wheel's spindle before the sun sets on her 16th birthday"
             }
           ],
-          "prompt": "في «الجميلة النائمة» (Sleeping Beauty)، اللعنة قالت إن المغزل يصيب الأميرة بعيد ميلادها الكم؟",
+          "prompt": "بأي عمر تصيب اللعنة الأميرة في «Sleeping Beauty»؟",
           "correctValue": 16,
           "slider": {
             "min": 0,
@@ -3079,73 +3044,13 @@ established usage.
               "quote": "Alas, however, 17-year-olds like Andy aren’t often in the playing mood."
             }
           ],
-          "prompt": "في «حكاية لعبة 3» (Toy Story 3)، كم عمر آندي وهو يجهز للجامعة؟",
+          "prompt": "كم عمر آندي في «Toy Story 3»؟",
           "correctValue": 17,
           "slider": {
             "min": 0,
             "max": 90,
             "step": 1,
             "unit": "سنة"
-          }
-        },
-        {
-          "key": "dp-d-helium",
-          "variant": "how-many",
-          "difficulty": "medium",
-          "brief": "Carl says the helium will last three days at best. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
-          "subject": [
-            "فوق",
-            "Up"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
-              "quote": "We have three days, at best, before the helium leaks out of those balloons."
-            },
-            {
-              "source": "Pixar Wiki",
-              "url": "https://pixar.fandom.com/wiki/Carl_Fredricksen",
-              "quote": "hoping to reach the falls before the balloons deflate in what Carl predicted to be three days."
-            }
-          ],
-          "prompt": "في Up («فوق»)، كم يوم قال كارل إن الهيليوم بيصمد؟",
-          "correctValue": 3,
-          "slider": {
-            "min": 0,
-            "max": 20,
-            "step": 1,
-            "unit": "يوم"
-          }
-        },
-        {
-          "key": "dp-d-final",
-          "variant": "how-many",
-          "difficulty": "medium",
-          "brief": "The tiebreaker race is one week after the tie. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
-          "subject": [
-            "سيارات",
-            "Cars"
-          ],
-          "readings": [
-            {
-              "source": "Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/Cars_(film)",
-              "quote": "The race ends in a three-way tie between the leaders, setting the stage for a decisive tiebreaker race at the Los Angeles International Speedway in one week."
-            },
-            {
-              "source": "Scraps from the Loft",
-              "url": "https://scrapsfromtheloft.com/movies/cars-2006-transcript/",
-              "quote": "between the three leaders will be held in California in one week."
-            }
-          ],
-          "prompt": "في «سيارات» (Cars)، كم يوم بين سباق التعادل والسباق الفاصل بكاليفورنيا؟",
-          "correctValue": 7,
-          "slider": {
-            "min": 0,
-            "max": 20,
-            "step": 1,
-            "unit": "يوم"
           }
         },
         {
@@ -3169,7 +3074,7 @@ established usage.
               "quote": "Ursula makes a deal with Ariel to transform her into a human for three days in exchange for Ariel's voice"
             }
           ],
-          "prompt": "في «حورية البحر» (The Little Mermaid)، كم يوم عطت أورسولا أرييل وهي بشرية؟",
+          "prompt": "كم يوم مهلة أرييل وهي بشرية في «The Little Mermaid»؟",
           "correctValue": 3,
           "slider": {
             "min": 0,
@@ -3199,7 +3104,7 @@ established usage.
               "quote": "Hans openly relates to this by mentioning three of his twelve older brothers"
             }
           ],
-          "prompt": "في «فروزن»، كم أخ أكبر من الأمير هانز؟",
+          "prompt": "كم أخ أكبر من الأمير هانز في «Frozen»؟",
           "correctValue": 12,
           "slider": {
             "min": 0,
@@ -3229,7 +3134,7 @@ established usage.
               "quote": "The King is rumored to be hanging up his tires after this season, having already secured seven Piston Cups to his illustrious name."
             }
           ],
-          "prompt": "في «سيارات» (Cars)، كم مرة فاز الملك بالبطولة قبل اعتزاله؟",
+          "prompt": "كم مرة فاز الملك بالبطولة في «Cars»؟",
           "correctValue": 7,
           "slider": {
             "min": 0,
@@ -3260,7 +3165,7 @@ established usage.
               "quote": "To add to the happiness Pongo and his mate, Perdita become the proud parents of 15 puppies."
             }
           ],
-          "prompt": "في «101 كلب دلماسي» (‎101 Dalmatians)، كم جرو ولدت بيرديتا؟",
+          "prompt": "كم جرو ولدت بيرديتا في «‎101 Dalmatians»؟",
           "correctValue": 15,
           "slider": {
             "min": 0,
@@ -3290,38 +3195,8 @@ established usage.
               "quote": "However, Bogo gets Judy to agree to resign if she cannot solve the case within 48 hours."
             }
           ],
-          "prompt": "في «زوتوبيا»، كم ساعة عطى بوجو جودي عشان تحل القضية؟",
+          "prompt": "كم ساعة مهلة جودي عشان تحل القضية في «Zootopia»؟",
           "correctValue": 48,
-          "slider": {
-            "min": 0,
-            "max": 72,
-            "step": 1,
-            "unit": "ساعة"
-          }
-        },
-        {
-          "key": "dp-h-left",
-          "variant": "how-hours",
-          "difficulty": "hard",
-          "brief": "Nick points out that ten hours are still left. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
-          "subject": [
-            "زوتوبيا",
-            "Zootopia"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/Zootopia",
-              "quote": "You gave her the 48 hours, so technically we still have... [counts and holds out his paws] ten left to find our Mr. Otterton"
-            },
-            {
-              "source": "Disney Wiki",
-              "url": "https://disney.fandom.com/wiki/Nick_Wilde",
-              "quote": "noting that she still has ten hours left to solve the case."
-            }
-          ],
-          "prompt": "في «زوتوبيا»، كم ساعة قال نِك للمدير إنها باقية لجودي عشان تحل القضية؟",
-          "correctValue": 10,
           "slider": {
             "min": 0,
             "max": 72,
@@ -3350,7 +3225,7 @@ established usage.
               "quote": "manipulate him to give up his strength for twenty-four hours in return for Meg's safety."
             }
           ],
-          "prompt": "في «هرقل»، كم ساعة طلب هيدز من البطل يتنازل عن قوته؟",
+          "prompt": "كم ساعة طلب هيدز من هرقل يتنازل عن قوته؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -3358,38 +3233,9 @@ established usage.
             "step": 1,
             "unit": "ساعة"
           }
-        },
-        {
-          "key": "dp-h-bob",
-          "variant": "how-hours",
-          "difficulty": "medium",
-          "brief": "Exhausted Bob sleeps 17 hours straight. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
-          "subject": [
-            "الخارقون 2",
-            "Incredibles 2"
-          ],
-          "readings": [
-            {
-              "source": "The Ringer",
-              "url": "https://www.theringer.com/2018/06/15/movies/incredibles-2-mr-incredible-parenting-skills",
-              "quote": "Now Bob can sleep, and he does—for 17 straight hours!"
-            },
-            {
-              "source": "Movie Mistakes",
-              "url": "https://moviemistakes.com/film12345",
-              "quote": "he is woken up and Violet informs him he has slept for 17 hours."
-            }
-          ],
-          "prompt": "في Incredibles 2 («الخارقون 2»)، كم ساعة نام بوب بعد ما ترك الرضيع عند إيدنا المصممة؟",
-          "correctValue": 17,
-          "slider": {
-            "min": 0,
-            "max": 72,
-            "step": 1,
-            "unit": "ساعة"
-          }
         }
-      ]
+      ],
+      "capacity": 18
     },
     {
       "familyKey": "who-said",

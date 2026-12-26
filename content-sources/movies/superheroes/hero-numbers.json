@@ -36,7 +36,7 @@
       "subject": [
         "Man of Steel"
       ],
-      "prompt": "في «Man of Steel»، كم ساعة عطى زود سوبرمان عشان يسلّم نفسه؟",
+      "prompt": "كم ساعة عطى زود سوبرمان يسلّم نفسه في «Man of Steel»؟",
       "value": 24,
       "unit": "ساعة",
       "sources": [
@@ -53,32 +53,6 @@
       ]
     },
     {
-      "key": "ross-deadline-hours",
-      "template": "hours",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Ross gives Stark 36 hours to bring in Captain America's side.",
-      "subject": [
-        "Captain America: Civil War"
-      ],
-      "prompt": "في «Captain America: Civil War»، كم ساعة عطى روس توني عشان يجيب كابتن أمريكا؟",
-      "value": 36,
-      "unit": "ساعة",
-      "sources": [
-        {
-          "source": "Fandom",
-          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
-          "quote": "Stark convinces Ross to give him thirty-six hours to bring his renegade comrades in"
-        },
-        {
-          "source": "Scraps from the Loft (film dialogue)",
-          "url": "https://scrapsfromtheloft.com/movies/captain-america-civil-war-transcript/",
-          "quote": "Ross gave me 36 hours to bring you in."
-        }
-      ]
-    },
-    {
       "key": "paradox-deadline-hours",
       "template": "hours",
       "difficulty": "hard",
@@ -88,7 +62,7 @@
       "subject": [
         "Deadpool & Wolverine"
       ],
-      "prompt": "في «Deadpool & Wolverine»، حسب كلام بارادوكس، كم ساعة باقية قبل ينمحي عالم ويد؟",
+      "prompt": "كم ساعة باقية على عالم ويد في «Deadpool & Wolverine»؟",
       "value": 72,
       "unit": "ساعة",
       "sources": [
@@ -114,7 +88,7 @@
       "subject": [
         "Spider-Man: No Way Home"
       ],
-      "prompt": "في «Spider-Man: No Way Home»، كم ساعة ظل سترينج معلّق فوق الوادي بسبب بيتر؟",
+      "prompt": "كم ساعة ظل سترينج معلّق في «Spider-Man: No Way Home»؟",
       "value": 12,
       "unit": "ساعة",
       "sources": [
@@ -140,7 +114,7 @@
       "subject": [
         "Avengers: Endgame"
       ],
-      "prompt": "في «Avengers: Endgame»، كم ساعة حس سكوت لانق إنها مرت عليه داخل العالم الكمي؟",
+      "prompt": "كم ساعة مرت على سكوت بالعالم الكمي في «Avengers: Endgame»؟",
       "value": 5,
       "unit": "ساعة",
       "sources": [
@@ -166,7 +140,7 @@
       "subject": [
         "Batman Begins"
       ],
-      "prompt": "في «Batman Begins»، كم سنة غاب بروس عن قوثام قبل يرجع ويصير باتمان؟",
+      "prompt": "كم سنة غاب بروس عن قوثام في «Batman Begins»؟",
       "value": 7,
       "unit": "سنة",
       "sources": [
@@ -192,7 +166,7 @@
       "subject": [
         "The Dark Knight Rises"
       ],
-      "prompt": "في بداية «The Dark Knight Rises»، كم سنة كان بروس معتزل باتمان وحابس نفسه بالقصر؟",
+      "prompt": "كم سنة اعتزل باتمان في بداية «The Dark Knight Rises»؟",
       "value": 8,
       "unit": "سنة",
       "sources": [
@@ -218,7 +192,7 @@
       "subject": [
         "Spider-Man: Into the Spider-Verse"
       ],
-      "prompt": "في «Spider-Man: Into the Spider-Verse»، من كم سنة وبيتر اللي درّب مايلز وهو سبايدرمان؟",
+      "prompt": "كم سنة لبيتر الكبير سبايدرمان في «Spider-Man: Into the Spider-Verse»؟",
       "value": 22,
       "unit": "سنة",
       "sources": [
@@ -245,7 +219,7 @@
         "Superman (2025)",
         "Superman"
       ],
-      "prompt": "في «Superman (2025)»، قبل كم سنة وصل سوبرمان الأرض وهو رضيع؟",
+      "prompt": "كم سنة لسوبرمان على الأرض في «Superman (2025)»؟",
       "value": 30,
       "unit": "سنة",
       "sources": [
@@ -271,7 +245,7 @@
       "subject": [
         "Man of Steel"
       ],
-      "prompt": "في «Man of Steel»، كم سنة ظل زود يدور في الفضاء قبل يلقى الأرض؟",
+      "prompt": "كم سنة دوّر زود قبل يلقى الأرض في «Man of Steel»؟",
       "value": 33,
       "unit": "سنة",
       "sources": [
@@ -297,7 +271,7 @@
       "subject": [
         "Doctor Strange"
       ],
-      "prompt": "في «Doctor Strange»، كم مسمار معدني حطوا في يدينه بعد الحادث؟",
+      "prompt": "كم مسمار حطوا في يدين سترينج في «Doctor Strange»؟",
       "value": 11,
       "unit": "مسمار",
       "sources": [
@@ -323,7 +297,7 @@
       "subject": [
         "Deadpool"
       ],
-      "prompt": "في «Deadpool»، كم رصاصة كانت معه في معركة الجسر أول الفيلم؟",
+      "prompt": "كم رصاصة مع ديدبول في معركة الجسر في «Deadpool»؟",
       "value": 12,
       "unit": "رصاصة",
       "sources": [
@@ -349,7 +323,7 @@
       "subject": [
         "Guardians of the Galaxy"
       ],
-      "prompt": "في «Guardians of the Galaxy»، كم سجن يقول روكيت إنه هرب منه؟",
+      "prompt": "كم سجن هرب منه روكيت في «Guardians of the Galaxy»؟",
       "value": 22,
       "unit": "سجن",
       "sources": [
@@ -375,7 +349,7 @@
       "subject": [
         "Thor: Ragnarok"
       ],
-      "prompt": "في «Thor: Ragnarok»، كم دقيقة ظل لوكي يطيح جوّا بوابة دكتور سترينج؟",
+      "prompt": "كم دقيقة ظل لوكي يطيح في «Thor: Ragnarok»؟",
       "value": 30,
       "unit": "دقيقة",
       "sources": [
@@ -401,7 +375,7 @@
       "subject": [
         "Spider-Man 2"
       ],
-      "prompt": "في «Spider-Man 2»، كم بلوك كان لازم بيتر يقطع عشان توصل البيتزا على الوقت؟",
+      "prompt": "كم بلوك قطع بيتر يوصّل البيتزا في «Spider-Man 2»؟",
       "value": 42,
       "unit": "بلوك",
       "sources": [
@@ -427,7 +401,7 @@
       "subject": [
         "The Dark Knight"
       ],
-      "prompt": "في «The Dark Knight»، كم دقيقة مهلة عطاها الجوكر للناس قبل يفجّر مستشفى؟",
+      "prompt": "كم دقيقة مهلة الجوكر قبل تفجير المستشفى في «The Dark Knight»؟",
       "value": 60,
       "unit": "دقيقة",
       "sources": [
@@ -454,7 +428,7 @@
         "Spider-Man (2002)",
         "Spider-Man"
       ],
-      "prompt": "في «Spider-Man (2002)»، كم دولار استلم بيتر فعلاً بعد ما فاز بالمصارعة؟",
+      "prompt": "كم دولار استلم بيتر من المصارعة في «Spider-Man (2002)»؟",
       "value": 100,
       "unit": "دولار",
       "sources": [
@@ -480,7 +454,7 @@
       "subject": [
         "Captain America: Civil War"
       ],
-      "prompt": "في «Captain America: Civil War»، كم دولة وافقت على اتفاقية سوكوفيا؟",
+      "prompt": "كم دولة وافقت على اتفاقية سوكوفيا في «Captain America: Civil War»؟",
       "value": 117,
       "unit": "دولة",
       "sources": [
@@ -497,32 +471,6 @@
       ]
     },
     {
-      "key": "nidavellir-dwarves",
-      "template": "big-count",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Eitri says 300 dwarves lived on the ring of Nidavellir.",
-      "subject": [
-        "Avengers: Infinity War"
-      ],
-      "prompt": "في «Avengers: Infinity War»، كم قزم كانوا عايشين في المكان اللي يصنعون فيه سلاح ثور؟",
-      "value": 300,
-      "unit": "قزم",
-      "sources": [
-        {
-          "source": "Fandom",
-          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Eitri",
-          "quote": "Three hundred Dwarves lived on this ring."
-        },
-        {
-          "source": "Scraps from the Loft (film dialogue)",
-          "url": "https://scrapsfromtheloft.com/movies/avengers-infinity-war-transcript/",
-          "quote": "300 dwarves lived on this ring."
-        }
-      ]
-    },
-    {
       "key": "steve-rescued-soldiers",
       "template": "big-count",
       "difficulty": "medium",
@@ -532,7 +480,7 @@
       "subject": [
         "Captain America: The First Avenger"
       ],
-      "prompt": "في «Captain America: The First Avenger»، كم أسير تقريباً حرّر ستيف من قاعدة هايدرا لحاله؟",
+      "prompt": "كم أسير حرّر ستيف من هايدرا في «Captain America: The First Avenger»؟",
       "value": 400,
       "unit": "أسير",
       "sources": [
@@ -558,7 +506,7 @@
       "subject": [
         "Spider-Man: Homecoming"
       ],
-      "prompt": "في «Spider-Man: Homecoming»، كم طريقة لإطلاق الشبكة في بدلة ستارك المتطورة؟",
+      "prompt": "كم طريقة لإطلاق الشبكة في بدلة «Spider-Man: Homecoming»؟",
       "value": 576,
       "unit": "طريقة",
       "sources": [
@@ -579,6 +527,14 @@
     {
       "what": "(all withheld facts of this Scope)",
       "reason": "listed once, in hero-why.json"
+    },
+    {
+      "what": "ross-deadline-hours",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "nidavellir-dwarves",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
     }
   ]
 }

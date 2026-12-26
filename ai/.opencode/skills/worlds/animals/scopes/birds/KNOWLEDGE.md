@@ -1409,7 +1409,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "each one of which weighs as much as two dozen chicken eggs"
             }
           ],
-          "prompt": "حط بيضة نعامة بكفّة ميزان، كم بيضة دجاج تقريبًا تحتاج بالكفّة الثانية عشان تتعادل؟",
+          "prompt": "كم بيضة دجاج توزن بيضة نعامة وحدة؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -1440,7 +1440,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "They are capable of reaching speeds up to 36 km (about 22 miles) per hour"
             }
           ],
-          "prompt": "بطريق الجنتو أسرع البطاريق بالسباحة، سرعته تحت الماي توصل لين كم كيلو بالساعة تقريبًا؟",
+          "prompt": "كم أقصى سرعة لبطريق الجنتو تحت الماي؟",
           "correctValue": 36,
           "slider": {
             "min": 0,
@@ -1471,7 +1471,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "the egg enters the shell gland where the shell forms over about 20 hours"
             }
           ],
-          "prompt": "البيضة وهي تتكوّن داخل الدجاجة، القشرة لحالها تاخذ كم ساعة تقريبًا؟",
+          "prompt": "كم ساعة تاخذ قشرة البيضة وهي تتكوّن؟",
           "correctValue": 20,
           "slider": {
             "min": 0,
@@ -1501,7 +1501,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The American white pelican can hold some 3 gallons of water in its bill."
             }
           ],
-          "prompt": "البجع الأبيض الأمريكي لو عبّيت جيب منقاره ماي، ياخذ لين كم لتر تقريبًا؟",
+          "prompt": "كم لتر ماي يشيل جيب منقار البجع؟",
           "correctValue": 11,
           "slider": {
             "min": 0,
@@ -1531,7 +1531,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "when necessary can sprint at 48 km/h (30 mph)"
             }
           ],
-          "prompt": "الإيمو ما يطير بس رجوله تعوّضه، إذا انطلق ركض يوصل لين كم كيلو بالساعة تقريبًا؟",
+          "prompt": "كم أقصى سرعة للإيمو وهو يركض؟",
           "correctValue": 48,
           "slider": {
             "min": 0,
@@ -1561,7 +1561,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The Ruby-throated Hummingbird beats its wings an average of 53 times per second."
             }
           ],
-          "prompt": "الطنّان ياقوتي الحلق وهو واقف بالهوا قدام الوردة، كم مرة يرفرف تقريبًا بالثانية؟",
+          "prompt": "كم مرة يرفرف الطنّان في الثانية؟",
           "correctValue": 53,
           "slider": {
             "min": 0,
@@ -1592,7 +1592,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "A flamingo has 19 elongated cervical (neck) vertebrae"
             }
           ],
-          "prompt": "رقبتنا فيها 7 فقرات بس، ورقبة الفلامنجو الملتوية كم فقرة فيها؟",
+          "prompt": "كم فقرة في رقبة الفلامنجو؟",
           "correctValue": 19,
           "slider": {
             "min": 0,
@@ -1622,7 +1622,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Turkeys have been recorded flying at 88.5 km/h."
             }
           ],
-          "prompt": "الديك الرومي البرّي ثقيل بس يطير مسافات قصيرة بسرعة، يوصل لين كم كيلو بالساعة تقريبًا؟",
+          "prompt": "كم أقصى سرعة للديك الرومي البرّي وهو طاير؟",
           "correctValue": 88,
           "slider": {
             "min": 0,
@@ -1652,7 +1652,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "leaves the male to incubate them for about eight weeks"
             }
           ],
-          "prompt": "أبو الإيمو يجلس على البيض لين يفقس، بدون أكل ولا شرب. كم يوم تقريبًا؟",
+          "prompt": "كم يوم يصوم أبو الإيمو على البيض؟",
           "correctValue": 56,
           "slider": {
             "min": 0,
@@ -1682,7 +1682,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "A female may visit up to 50 nests during a breeding season."
             }
           ],
-          "prompt": "أنثى الوقواق تدور على أعشاش غيرها عشان تدسّ بيضها، بالموسم الواحد ممكن تزور لين كم عش؟",
+          "prompt": "كم عش تزور أنثى الوقواق في الموسم؟",
           "correctValue": 50,
           "slider": {
             "min": 0,
@@ -1713,7 +1713,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "These chicks grow quickly—about one foot each month"
             }
           ],
-          "prompt": "فرخ النعامة يطوّل بسرعة تخوّف، كم سنتي تقريبًا يزيد طوله كل شهر وهو صغير؟",
+          "prompt": "كم سنتي يطوّل فرخ النعامة كل شهر؟",
           "correctValue": 30,
           "slider": {
             "min": 0,
@@ -1743,7 +1743,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "About 80% of the song consists of expert mimicry"
             }
           ],
-          "prompt": "طائر القيثارة الأسترالي يقلّد كل شي يسمعه، حتى المنشار ومحرّك السيارة. كم بالمية تقريبًا من غناه تقليد؟",
+          "prompt": "كم بالمية من غنا طائر القيثارة تقليد؟",
           "correctValue": 80,
           "slider": {
             "min": 0,
@@ -1773,7 +1773,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Barn Swallows may visit the nest 400 times per day"
             }
           ],
-          "prompt": "أبو وأم السنونو رايحين جايين يأكّلون فراخهم، باليوم الواحد توصل الوجبات لين كم مرة؟",
+          "prompt": "كم مرة ياكل فراخ السنونو في اليوم؟",
           "correctValue": 400,
           "slider": {
             "min": 0,
@@ -1803,7 +1803,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "can cross 800 km (500 mi) of the Gulf of Mexico on a nonstop flight"
             }
           ],
-          "prompt": "الطنّان بحجم الإصبع ويعبر خليج المكسيك بدون ولا وقفة، كم كيلو تقريبًا؟",
+          "prompt": "كم كيلو يطير الطنّان بدون وقفة؟",
           "correctValue": 800,
           "slider": {
             "min": 0,
@@ -1834,7 +1834,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "They can travel approximately 600 km (373 miles) in one night"
             }
           ],
-          "prompt": "سرب الفلامنجو يحب يسافر بالليل، بالليلة الواحدة يقطع لين كم كيلو تقريبًا؟",
+          "prompt": "كم كيلو يقطع سرب الفلامنجو في الليلة؟",
           "correctValue": 600,
           "slider": {
             "min": 0,
@@ -1864,7 +1864,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "heard up to 1.2 miles (2 kilometers) away"
             }
           ],
-          "prompt": "صوت الإيمو يطلع زي الطبل من كيس هوا برقبته، ينسمع من بُعد يوصل لين كم متر؟",
+          "prompt": "من كم متر ينسمع صوت الإيمو؟",
           "correctValue": 2000,
           "slider": {
             "min": 0,
@@ -1938,7 +1938,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "“milking” their father’s belly feathers for water they so desperately need"
             }
           ],
-          "prompt": "فراخ القطا بالصحرا ما تقدر تطير للماي، كيف يوصّله لهم أبوهم؟",
+          "prompt": "كيف يوصّل أبو القطا الماي لفراخه؟",
           "options": [
             "ينقع ريش بطنه ويعصرونه",
             "يخزّنه بحوصلته ويرجّعه",
@@ -1972,7 +1972,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "held together with spider web"
             }
           ],
-          "prompt": "عش الطنّان صغير مرة ومتماسك، بإيش يمسك أجزاءه ببعض؟",
+          "prompt": "بإيش يمسك الطنّان أجزاء عشه ببعض؟",
           "options": [
             "خيوط عنكبوت",
             "لعاب لزج",
@@ -2006,7 +2006,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "the young cuckoo chicks remove the host species’ eggs and nestlings from the nest"
             }
           ],
-          "prompt": "فرخ الوقواق يفقس بعش طيور غيره، وش أول شي يسويه ببيضهم؟",
+          "prompt": "وش يسوي فرخ الوقواق ببيض أصحاب العش؟",
           "options": [
             "يدفّه برّا العش",
             "يكسره ويشربه",
@@ -2040,7 +2040,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "they’ll turn their tails to face their enemy and squirt liquid feces in its general direction"
             }
           ],
-          "prompt": "لو حيوان قرّب من عش الهدهد، فراخه كيف يدافعون عن نفسهم؟",
+          "prompt": "كيف يدافع فراخ الهدهد عن نفسهم؟",
           "options": [
             "يرشّونه بفضلاتهم",
             "يرمون عليه الحصى",
@@ -2074,7 +2074,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "storks can deliberately excrete onto their legs when exposed to increasing environmental temperatures"
             }
           ],
-          "prompt": "اللقلق بعزّ الحر وما عنده عرق، وش يسوي بأرجوله عشان يبرد؟",
+          "prompt": "كيف يبرّد اللقلق أرجوله في الحر؟",
           "options": [
             "يطلّع فضلاته عليها",
             "يدفنها بالرمل",
@@ -2143,7 +2143,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "roost in trees to sleep at night"
             }
           ],
-          "prompt": "الديك الرومي البرّي جسمه ثقيل ويمشي طول النهار، وين ينام بالليل؟",
+          "prompt": "وين ينام الديك الرومي البرّي بالليل؟",
           "options": [
             "فوق الشجر",
             "وسط الشجيرات",
@@ -2178,7 +2178,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "will readily steal from their neighbours"
             }
           ],
-          "prompt": "بطريق أديلي يبني عشه من حصى، وإذا ما لقى يكفيه وش يسوي كثير؟",
+          "prompt": "من وين يجيب بطريق أديلي حصى زيادة لعشه؟",
           "options": [
             "يسرق من عش جاره",
             "يكسّر حصى كبيرة",
@@ -2213,7 +2213,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "moving through the water using an avian-style butterfly stroke"
             }
           ],
-          "prompt": "النسر الأصلع إذا طاح بالماي مع سمكة ثقيلة وما قدر يطير، كيف يرجع للشاطي؟",
+          "prompt": "كيف يرجع النسر الأصلع للشاطي إذا طاح بالماي؟",
           "options": [
             "يجدّف بجناحينه",
             "يرفس برجوله",
@@ -2248,7 +2248,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The huddle “looks like one large life form that’s constantly moving,”"
             }
           ],
-          "prompt": "بطاريق الإمبراطور تتلاصق بالبرد، واللي بالطرف ياكل الهوا. كيف يحلّونها؟",
+          "prompt": "كيف يدفّون كل بطاريق الإمبراطور وهم متلاصقين؟",
           "options": [
             "يتبادلون الأماكن",
             "يحطّون الصغار بالطرف",
@@ -2282,7 +2282,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "the super salty waste fluid flows down through the nostrils"
             }
           ],
-          "prompt": "النورس يشرب ماي البحر عادي، وين يطلع الملح الزايد من جسمه؟",
+          "prompt": "من وين يطلّع النورس ملح البحر الزايد؟",
           "options": [
             "من فتحات خشمه",
             "من دموع عيونه",
@@ -2316,7 +2316,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "When retracted, their tongues will wrap around their skulls."
             }
           ],
-          "prompt": "لسان نقّار الخشب طويل مرة، وين يروح لما يدخّله؟",
+          "prompt": "وين يروح لسان نقّار الخشب لما يدخّله؟",
           "options": [
             "يلتفّ حول جمجمته",
             "ينطوي داخل فمه",
@@ -2351,7 +2351,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Parents may lose some of their pink coloration while raising young."
             }
           ],
-          "prompt": "أبو وأم الفلامنجو وهم يربّون فرخهم، وش يصير لشكلهم؟",
+          "prompt": "وش يصير للفلامنجو وهم يربّون فرخهم؟",
           "options": [
             "يبهت لونهم الوردي",
             "يغمق لون منقارهم",
@@ -2386,7 +2386,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Lacking teeth, they swallow pebbles that act as gastroliths to grind food in the gizzard."
             }
           ],
-          "prompt": "النعامة تبلع حصى وهي تاكل، وش فايدته؟",
+          "prompt": "وش فايدة الحصى اللي تبلعه النعامة؟",
           "options": [
             "يطحن الأكل ببطنها",
             "يثقّلها ضد الريح",
@@ -2421,7 +2421,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "creates a rudder-like effect and helps the ostrich change direction at high speed"
             }
           ],
-          "prompt": "النعامة ما تطير، ليش تفرد جناحها وهي تركض بسرعة؟",
+          "prompt": "ليش تفرد النعامة جناحها وهي تركض؟",
           "options": [
             "عشان تتوازن وهي تلفّ",
             "عشان تندفع أسرع قدام",
@@ -2455,7 +2455,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Birds that stay north for the winter experience a nightly \"mini-hibernation,\""
             }
           ],
-          "prompt": "الطنّان يحرق طاقته بسرعة وياكل كل شوي، كيف يمشّي الليل بدون أكل؟",
+          "prompt": "كيف يمشّي الطنّان الليل بدون أكل؟",
           "options": [
             "يدخل سبات لين الصبح",
             "يخزّن رحيق بمنقاره",
@@ -2489,7 +2489,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "enabling the albatross to fly in any direction, even against the wind, with hardly any effort"
             }
           ],
-          "prompt": "القطرس يقعد ساعات فوق البحر بدون ما يرفرف رفّة وحدة، على إيش معتمد؟",
+          "prompt": "على إيش يعتمد القطرس وهو يطير بدون رفرفة؟",
           "options": [
             "هوا البحر القوي",
             "ريشه المليان هوا",
@@ -2524,7 +2524,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "if a chicken’s earlobes are white, the eggs it lays tend to be white"
             }
           ],
-          "prompt": "جزء براس الدجاجة لونه يدل غالبًا على لون بيضها، وش هو؟",
+          "prompt": "وش اللي لونه يدل على لون بيض الدجاجة؟",
           "options": [
             "شحمة أذنها",
             "عرفها",
@@ -2559,7 +2559,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "That classic screech is actually the sound of another raptor: the red-tailed hawk."
             }
           ],
-          "prompt": "صرخة النسر الأصلع اللي تسمعها بالأفلام أغلبها مو صوته، حق مين؟",
+          "prompt": "صرخة النسر الأصلع في الأفلام صوت مين؟",
           "options": [
             "الصقر أحمر الذيل",
             "البومة القرناء",
@@ -2594,7 +2594,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The highest-ranking penguin is Sir Nils Olav III, a male king penguin"
             }
           ],
-          "prompt": "طائر بحديقة حيوان إدنبرة عنده رتبة لواء بالحرس الملكي النرويجي، وش نوعه؟",
+          "prompt": "أي طائر رتبته لواء بالحرس الملكي النرويجي؟",
           "options": [
             "بطريق",
             "نعامة",
@@ -2628,7 +2628,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "very tiny feet which only allow them to kind-of scoot along a perch"
             }
           ],
-          "prompt": "مين من هالطيور رجوله قصيرة لدرجة إنه ما يعرف يمشي عليها؟",
+          "prompt": "أي طائر ما يعرف يمشي على رجوله؟",
           "options": [
             "الطنّان",
             "البطريق",
@@ -2662,7 +2662,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "are the only birds with nostrils at the end of their long beaks"
             }
           ],
-          "prompt": "طائر خشمه بطرف منقاره، يدخّله بالتراب ويشمّ الأكل. مين؟",
+          "prompt": "أي طائر خشمه بطرف منقاره؟",
           "options": [
             "الكيوي",
             "الهدهد",
@@ -2696,7 +2696,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Egyptian vultures have been known to hurl stones at ostrich eggs to crack them open"
             }
           ],
-          "prompt": "مين الطائر اللي يكسر بيضة النعامة القاسية بإنه يرمي عليها حجر؟",
+          "prompt": "أي طائر يكسر بيض النعام بالحجر؟",
           "options": [
             "الرخمة",
             "البومة",
@@ -2730,7 +2730,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The drumming sound probably serves as a territory announcement"
             }
           ],
-          "prompt": "مين الطائر اللي يمسك عود ويطبّل فيه على الشجر عشان يوصّل رسالة؟",
+          "prompt": "أي طائر يطبّل على الشجر بعود؟",
           "options": [
             "كوكاتو النخيل",
             "نقّار الخشب",
@@ -2764,7 +2764,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "female cuckoo chuckle calls share several acoustic features with those of sparrowhawks"
             }
           ],
-          "prompt": "الوقواق يبي أصحاب العش يخافون ويبعدون، فيتشبّه بمين؟",
+          "prompt": "بأي طائر يتشبّه الوقواق عشان يخوّف غيره؟",
           "options": [
             "الصقر",
             "البومة",
@@ -2798,7 +2798,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "making birdsong impossible"
             }
           ],
-          "prompt": "طائر كبير شبه أخرس، يسلّم على شريكه بإنه يطقطق منقاره. مين؟",
+          "prompt": "أي طائر يسلّم على شريكه بطقطقة منقاره؟",
           "options": [
             "اللقلق",
             "الفلامنجو",
@@ -2869,7 +2869,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "They have been observed to slide down snowbanks, apparently purely for fun."
             }
           ],
-          "prompt": "غربان بألاسكا تطلع فوق سطوح مليانة ثلج. وش تسوي هناك وتعيدها كل شوي؟",
+          "prompt": "وش تسوي غربان ألاسكا فوق السطوح المثلجة؟",
           "options": [
             "تتزحلق لتحت",
             "تكوّر الثلج",
@@ -2903,7 +2903,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "if they were the first moving object seen by newborn chicks, the young birds would soon follow them around devotedly"
             }
           ],
-          "prompt": "عالم خلّى بيض إوز يفقس قدامه بدون الأم، وصارت الفراخ تمشي وراه بكل مكان. ليش؟",
+          "prompt": "ليش تمشي فراخ الإوز ورا إنسان؟",
           "options": [
             "لأنه أول شي متحرك شافوه",
             "لأنه كان يأكّلهم بيده",
@@ -2938,7 +2938,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Caged birds seem more susceptible to the effects of avocado"
             }
           ],
-          "prompt": "عندك ببغاء وقطّعت له فواكه. أي وحدة لازم تبعدها عنه؟",
+          "prompt": "أي فاكهة خطر على الببغاء؟",
           "options": [
             "الأفوكادو",
             "المانجو",
@@ -2972,7 +2972,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "most bird parents are unlikely to abandon their chicks over a little human fiddling"
             }
           ],
-          "prompt": "لقيت فرخ طايح من عشه ورجّعته بيدك، وش غالبًا بيسوي أهله؟",
+          "prompt": "وش يسوون أهل الفرخ لو لمسته ورجّعته؟",
           "options": [
             "يكمّلون تربيته عادي",
             "يتركون العش كله",
@@ -3007,7 +3007,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "the colorization is a result of the micro-structure of the feathers"
             }
           ],
-          "prompt": "ريش الطاووس الأزرق والأخضر، وش اللي يطلّع لونه فعلًا؟",
+          "prompt": "من وين يجي لون ريش الطاووس الأزرق؟",
           "options": [
             "تركيب الريشة مع الضوء",
             "صبغة زرقا بالريش",
@@ -3041,7 +3041,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Among mallards, it's only the females that quack."
             }
           ],
-          "prompt": "صوت «كواك كواك» المشهور عند البط البرّي، مين اللي يطلّعه؟",
+          "prompt": "مين يقول «كواك كواك» عند البط البرّي؟",
           "options": [
             "الأنثى بس",
             "الذكر بس",
@@ -3075,7 +3075,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Their pouch, which they use as a dip net"
             }
           ],
-          "prompt": "الكيس اللي تحت منقار البجع، وش يستخدمه له وهو يصيد؟",
+          "prompt": "وش فايدة كيس منقار البجع وهو يصيد؟",
           "options": [
             "شبكة يغرف فيها السمك",
             "مخزن أكل لبعدين",
@@ -3110,7 +3110,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The ear tufts of some owls, such as the great horned and long-eared owls, have nothing to do with hearing."
             }
           ],
-          "prompt": "بعض البوم لها شي زي القرون فوق راسها، وش هي بالضبط؟",
+          "prompt": "وش القرون اللي فوق راس البومة؟",
           "options": [
             "ريش عادي",
             "آذانها",
@@ -3145,7 +3145,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Barn Owls do not hoot"
             }
           ],
-          "prompt": "بومة الحظيرة (أم وجه أبيض زي القلب) وش صوتها المعروف بالليل؟",
+          "prompt": "وش صوت بومة الحظيرة بالليل؟",
           "options": [
             "صرخة حادّة",
             "هوو هوو هادية",
@@ -3180,7 +3180,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Although they can’t move their large eyes"
             }
           ],
-          "prompt": "البومة تلفّ راسها كثير لأن فيه شي ما تقدر تسويه، وش هو؟",
+          "prompt": "وش اللي ما تقدر تسويه البومة؟",
           "options": [
             "تحرّك عيونها",
             "تسكّر جفونها",
@@ -3215,7 +3215,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Over one hundred feathers can be collected from a single peacock when it molts"
             }
           ],
-          "prompt": "ذيل الطاووس الطويل اللي يتباهى فيه، وش يصير له بعد موسم التزاوج؟",
+          "prompt": "وش يصير لذيل الطاووس بعد موسم التزاوج؟",
           "options": [
             "يطيح وينبت غيره",
             "يبهت لونه ويبقى",

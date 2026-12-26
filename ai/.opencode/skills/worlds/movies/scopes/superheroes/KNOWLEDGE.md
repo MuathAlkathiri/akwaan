@@ -115,122 +115,119 @@ unstable claim. Arabic fandom spellings must match established usage.
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «Spider-Man: Homecoming»، ليش تومز ترك شغله وصار الشرير «فولتشر»؟ | أخذوا منه عقد التنظيف | طردوه من شركة ستارك · خسر بيته في المعركة · سجنوا واحد من عياله |
-| في «Spider-Man: No Way Home»، وش اللي خلّى بيتر يروح لدكتور سترينج يطلب التعويذة؟ | أصحابه انرفضوا من الجامعة | عمته انطردت من شغلها · المدرسة فصلته من الدراسة · الشرطة حكمت عليه بالسجن |
-| في «Spider-Man (2002)»، ليش بيتر ترك الحرامي يهرب قدامه عند المصعد؟ | صاحب الفلوس كان غاشّه | خاف أحد يكشف قوته · ظنّه واحد من الموظفين · الحرامي هدده بالسلاح |
-| في «Spider-Man (2002)»، وش كان بيتر ناوي يشتري بفلوس المصارعة؟ | سيارة تعجب ماري جين | كاميرا جديدة للجريدة · بدلة أقوى لسبايدرمان · علاج لعمته المريضة |
-| في «Batman Begins»، ليش بروس الصغير طلب من أهله يطلعون من المسرح؟ | الممثلين ذكّروه بالخفافيش | شاف رجّال يراقب أمه · حس بالملل من الغناء · تعب من ريحة الدخان |
-| في «Logan»، ليش لوغان يجمع فلوس عشان يشتري قارب؟ | يبعد تشارلز عن الناس | يهرّب لورا لدولة ثانية · يشتغل بصيد السمك · يوصل جزيرة فيها علاج |
-| في «Aquaman»، وش سبب كره مانتا لأكوامان؟ | رفض ينقذ أبوه | سرق منه الغواصة · سلّمه لجيش أتلانتس · طرده من القراصنة |
-| في «Shazam!»، ليش بيلي حبس الشرطة داخل المحل أول الفيلم؟ | يدوّر عن أمه بكمبيوترهم | يسرق سلاح من سيارتهم · يهرّب صديقه من السجن · يصوّر مقلب مع فريدي |
-| في «Avengers: Age of Ultron»، وش اللي خلّى ألترون يعصّب ويقطع يد المهرب كلاو؟ | شبّهه بتوني ستارك | رفض يبيع المعدن · بلّغ عنه الأفنجرز · حاول يطفّيه بجهاز |
-| في «Superman (1978)»، ليش ليكس لوثر يبي يغرّق الساحل الغربي؟ | تصير أراضيه على البحر | يغرق مخبأ سوبرمان · ينتقم من سجن قديم · يطلّع كنز تحت الأرض |
+| ليش صار تومز الشرير «فولتشر» في «Spider-Man: Homecoming»؟ | أخذوا منه عقد التنظيف | طردوه من شركة ستارك · خسر بيته في المعركة · سجنوا واحد من عياله |
+| ليش طلب بيتر التعويذة في «Spider-Man: No Way Home»؟ | أصحابه انرفضوا من الجامعة | عمته انطردت من شغلها · المدرسة فصلته من الدراسة · الشرطة حكمت عليه بالسجن |
+| ليش ترك بيتر الحرامي يهرب في «Spider-Man (2002)»؟ | صاحب الفلوس كان غاشّه | خاف أحد يكشف قوته · ظنّه واحد من الموظفين · الحرامي هدده بالسلاح |
+| وش كان بيتر يبي بفلوس المصارعة في «Spider-Man (2002)»؟ | سيارة تعجب ماري جين | كاميرا جديدة للجريدة · بدلة أقوى لسبايدرمان · علاج لعمته المريضة |
+| ليش طلب بروس الصغير يترك المسرح في «Batman Begins»؟ | الممثلين ذكّروه بالخفافيش | شاف رجّال يراقب أمه · حس بالملل من الغناء · تعب من ريحة الدخان |
+| ليش يبي لوغان يشتري قارب في «Logan»؟ | يبعد تشارلز عن الناس | يهرّب لورا لدولة ثانية · يشتغل بصيد السمك · يوصل جزيرة فيها علاج |
+| ليش يكره مانتا أكوامان في «Aquaman»؟ | رفض ينقذ أبوه | سرق منه الغواصة · سلّمه لجيش أتلانتس · طرده من القراصنة |
+| ليش حبس بيلي الشرطة داخل المحل في «Shazam!»؟ | يدوّر عن أمه بكمبيوترهم | يسرق سلاح من سيارتهم · يهرّب صديقه من السجن · يصوّر مقلب مع فريدي |
+| ليش قطع ألترون يد كلاو في «Avengers: Age of Ultron»؟ | شبّهه بتوني ستارك | رفض يبيع المعدن · بلّغ عنه الأفنجرز · حاول يطفّيه بجهاز |
+| ليش يبي ليكس لوثر يغرّق الساحل في «Superman (1978)»؟ | تصير أراضيه على البحر | يغرق مخبأ سوبرمان · ينتقم من سجن قديم · يطلّع كنز تحت الأرض |
 
 ### ليش سواها؟ › كيف سواها؟ (`hero-why` › `plan`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «Captain America: The Winter Soldier»، وين خبّى ستيف الفلاش اللي عطاه فيوري؟ | في مكينة بيع الحلويات | تحت مقعد دراجته النارية · داخل درع كابتن أمريكا · في درج غرفة المستشفى |
-| في «Captain America: Civil War»، من أي فيلم جاب سبايدرمان فكرة تطييح آنت مان العملاق؟ | الإمبراطورية ترد الضربات | كينق كونق القديم · عودة محارب الجيداي · حديقة الديناصورات الأولى |
-| في «X2: X-Men United»، كيف طلع ماقنيتو من سجنه البلاستيك؟ | سحب حديد من جسم الحارس | ميستيك فتحت له الباب · جذب سلاح الحارس إليه · كسر الجدار بكرسي الزائر |
-| في «Aquaman»، وين تخبّى آرثر وميرا يوم هربوا من جنود أورم؟ | في فم حوت | داخل سفينة غرقانة · تحت صدفة عملاقة · بين أسنان قرش |
-| في «The Dark Knight»، وش ركب الجوكر يوم هرب من سرقة البنك؟ | باص مدرسة | سيارة إسعاف · شاحنة زبالة · سيارة شرطة |
-| في «X-Men: Days of Future Past»، وش المهمة اللي احتاجوا فيها السريع كويك سيلفر؟ | يهرّبون ماقنيتو من البنتاغون | يسرقون ملفات من تراسك · يلحقون ميستيك في باريس · ينقذون بيست من الجيش |
-| في «Superman (2025)»، وش سوّى سوبرمان يوم طاح مصاب في الثلج أول الفيلم؟ | صفّر لكلبه كريبتو | اتصل على لويس لين · حفر ملجأ بعيونه · ضغط جهاز استغاثة |
-| في «Wonder Woman»، كيف خلّوا الأمازونيات الطيار ستيف يقول الحقيقة؟ | ربطوه بحبل ديانا الذهبي | سقوه من نبع الجزيرة · هددوه بسيف الملكة · قرأوا دفتر الدكتورة السري |
+| وين خبّى ستيف الفلاش في «Captain America: The Winter Soldier»؟ | في مكينة بيع الحلويات | تحت مقعد دراجته النارية · داخل درع كابتن أمريكا · في درج غرفة المستشفى |
+| كيف طلع ماقنيتو من سجنه البلاستيك في «X2: X-Men United»؟ | سحب حديد من جسم الحارس | ميستيك فتحت له الباب · جذب سلاح الحارس إليه · كسر الجدار بكرسي الزائر |
+| وين تخبّى آرثر وميرا عن الجنود في «Aquaman»؟ | في فم حوت | داخل سفينة غرقانة · تحت صدفة عملاقة · بين أسنان قرش |
+| وش ركب الجوكر بعد سرقة البنك في «The Dark Knight»؟ | باص مدرسة | سيارة إسعاف · شاحنة زبالة · سيارة شرطة |
+| ليش احتاجوا كويك سيلفر في «X-Men: Days of Future Past»؟ | يهرّبون ماقنيتو من البنتاغون | يسرقون ملفات من تراسك · يلحقون ميستيك في باريس · ينقذون بيست من الجيش |
+| وش سوّى سوبرمان المصاب في الثلج في «Superman (2025)»؟ | صفّر لكلبه كريبتو | اتصل على لويس لين · حفر ملجأ بعيونه · ضغط جهاز استغاثة |
+| كيف خلّوا الأمازونيات ستيف يعترف في «Wonder Woman»؟ | ربطوه بحبل ديانا الذهبي | سقوه من نبع الجزيرة · هددوه بسيف الملكة · قرأوا دفتر الدكتورة السري |
 
 ### وش صار بعدها؟ › وش صار بعدها؟ (`hero-moments` › `next-move`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «Iron Man»، وش أول شي طلبه توني بعد ما رجع من الأسر؟ | برجر بالجبن | بيتزا كبيرة · قهوة ودونات · فحص بالمستشفى |
-| في «Captain America: The First Avenger»، وش سوّى ستيف النحيف يوم رمى العقيد قنبلة بين الجنود؟ | نط فوقها بجسمه | رماها بعيد عنهم · غطّاها بخوذة جندي · صرخ على الجنود يهربون |
-| في «Joker»، وش طاح من آرثر وهو يرقص للأطفال في المستشفى؟ | مسدس كان مخبّيه | علبة حبوبه النفسية · دفتر النكت حقه · بطاقة عن مرضه |
-| في «Spider-Man: Into the Spider-Verse»، وش صار يوم مايلز حط يده على كتف قوين بالمدرسة؟ | لصقت يده بشعرها | كهربها بدون قصد · اختفى من قدامها · طيّرها على الجدار |
-| في «Deadpool & Wolverine»، وش كان ويد يبي من هابي هوقان أول الفيلم؟ | ينضم لفريق الأفنجرز | يشتري بدلة من ستارك · يشتغل حارس عند بيبر · يقابل سبايدرمان شخصياً |
-| في «Avengers: Endgame»، كيف رجع سكوت لانق من العالم الكمي؟ | فأر داس على الجهاز | بنته شغّلت الجهاز · صاعقة ضربت السيارة · حارس المستودع فتحه |
-| في «Thor: Ragnarok»، طيارة الأفنجرز ما عرفت ثور. وش اللقب اللي قبلته في الأخير؟ | بوينت بريك | أقوى منتقم · ملك أسقارد · ابن أودين |
-| في بداية «Wonder Woman 1984»، ليش منعوا ديانا الصغيرة من الفوز بالسباق؟ | أخذت طريق مختصر | عمرها أصغر من المسموح · استعملت حصان غيرها · دفّت متسابقة قدامها |
+| وش أول شي طلبه توني بعد الأسر في «Iron Man»؟ | برجر بالجبن | بيتزا كبيرة · قهوة ودونات · فحص بالمستشفى |
+| وش سوّى ستيف بالقنبلة في «Captain America: The First Avenger»؟ | نط فوقها بجسمه | رماها بعيد عنهم · غطّاها بخوذة جندي · صرخ على الجنود يهربون |
+| وش طاح من آرثر قدام الأطفال في «Joker»؟ | مسدس كان مخبّيه | علبة حبوبه النفسية · دفتر النكت حقه · بطاقة عن مرضه |
+| وش صار بيد مايلز مع قوين في «Spider-Man: Into the Spider-Verse»؟ | لصقت يده بشعرها | كهربها بدون قصد · اختفى من قدامها · طيّرها على الجدار |
+| وش طلب ويد من هابي في «Deadpool & Wolverine»؟ | ينضم لفريق الأفنجرز | يشتري بدلة من ستارك · يشتغل حارس عند بيبر · يقابل سبايدرمان شخصياً |
+| كيف رجع سكوت من العالم الكمي في «Avengers: Endgame»؟ | فأر داس على الجهاز | بنته شغّلت الجهاز · صاعقة ضربت السيارة · حارس المستودع فتحه |
+| بأي لقب عرفت الطيارة ثور في «Thor: Ragnarok»؟ | بوينت بريك | أقوى منتقم · ملك أسقارد · ابن أودين |
+| ليش منعوا ديانا الصغيرة من الفوز في «Wonder Woman 1984»؟ | أخذت طريق مختصر | عمرها أصغر من المسموح · استعملت حصان غيرها · دفّت متسابقة قدامها |
 
 ### وش صار بعدها؟ › التفصيلة الغريبة (`hero-moments` › `odd-detail`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «Thor: Ragnarok»، بأي شكل تحوّل لوكي وهو صغير عشان يخدع ثور ويطعنه؟ | ثعبان عادي | ضفدع صغير · ذيب ضخم · غراب أسود |
-| في «Black Panther»، إمباكو هدد يأكّل روس لعياله. وش قال بعدها؟ | إنهم نباتيين | إن لحمه مر · إن عياله شبعانين · إنه ما عنده عيال |
-| في «Doctor Strange»، موردو عطاه ورقة مكتوب فيها «شامبالا». وش طلعت؟ | كلمة سر الواي فاي | تعويذة أول درس · اسم غرفته الجديدة · عنوان مكتبة المعبد |
-| في «Avengers: Infinity War»، دراكس مقتنع إنه يصير مخفي إذا سوّى وش؟ | وقف بدون حركة | حبس نفسه دقيقة · غمّض عيونه بقوة · لبس لون الجدار |
-| في «Avengers: Infinity War»، وش سوّى كويل من الغيرة يوم شاف ثور؟ | خشّن صوته مثله | لبس عباية تشبهه · تحداه يرفع أثقال · طلب مطرقة مثل حقته |
-| في «Thor»، وش أول شي طلبه ثور من محل الحيوانات الأليفة؟ | حصان يركبه | كلب يحرسه · صقر يدلّه · ذيب يقاتل معه |
-| في «Venom»، وين نط إيدي في المطعم عشان يبرّد جسمه؟ | في حوض اللوبستر | في ثلاجة المطبخ · في نافورة المدخل · في مغسلة الحمام |
-| في «Logan»، وين عند لورا مخالب زيادة ما هي عند لوغان؟ | في أقدامها | في أكواعها · في ركبها · في أكتافها |
-| في «Justice League»، أكوامان فجأة اعترف بكل مشاعره. وش السبب؟ | كان جالس على حبل الحقيقة | فلاش لمسه بالكهرباء · سايبورق اخترق عقله · الصندوق الأم أثّر عليه |
-| في «Deadpool»، وش نسي ديدبول في التاكسي قبل المعركة الكبيرة؟ | شنطة الأسلحة | قناع البدلة · سيوفه الثنتين · خريطة المكان |
+| بأي شكل خدع لوكي ثور وهم صغار في «Thor: Ragnarok»؟ | ثعبان عادي | ضفدع صغير · ذيب ضخم · غراب أسود |
+| وش قال إمباكو لروس بعد تهديده في «Black Panther»؟ | إنهم نباتيين | إن لحمه مر · إن عياله شبعانين · إنه ما عنده عيال |
+| وش طلعت كلمة «شامبالا» في «Doctor Strange»؟ | كلمة سر الواي فاي | تعويذة أول درس · اسم غرفته الجديدة · عنوان مكتبة المعبد |
+| كيف يحسب دراكس نفسه مخفي في «Avengers: Infinity War»؟ | وقف بدون حركة | حبس نفسه دقيقة · غمّض عيونه بقوة · لبس لون الجدار |
+| وش سوّى كويل غيرة من ثور في «Avengers: Infinity War»؟ | خشّن صوته مثله | لبس عباية تشبهه · تحداه يرفع أثقال · طلب مطرقة مثل حقته |
+| وش طلب ثور من محل الحيوانات في «Thor»؟ | حصان يركبه | كلب يحرسه · صقر يدلّه · ذيب يقاتل معه |
+| وين نط إيدي في المطعم في «Venom»؟ | في حوض اللوبستر | في ثلاجة المطبخ · في نافورة المدخل · في مغسلة الحمام |
+| وين مخالب لورا الزيادة عن لوغان في «Logan»؟ | في أقدامها | في أكواعها · في ركبها · في أكتافها |
+| ليش اعترف أكوامان بمشاعره في «Justice League»؟ | كان جالس على حبل الحقيقة | فلاش لمسه بالكهرباء · سايبورق اخترق عقله · الصندوق الأم أثّر عليه |
+| وش نسي ديدبول في التاكسي في «Deadpool»؟ | شنطة الأسلحة | قناع البدلة · سيوفه الثنتين · خريطة المكان |
 
 ### قانون الفيلم › وش القانون؟ (`hero-rules` › `world-rule`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «Black Panther»، وش لازم يسوي الملك قبل قتال التحدي على العرش؟ | يشرب شي يسحب قوته | يسلّم بدلته لخصمه · يختار مقاتل بداله · يجلس لحاله ثلاث أيام |
-| في «Avengers: Endgame»، حسب كلام بانر، وش يصير لحاضرك إذا غيّرت شي في الماضي؟ | يبقى زي ما هو | يتغير على طول · ينمحي بالكامل · يتغير شوي شوي |
-| في «Spider-Man: Into the Spider-Verse»، وش يصير للي يطوّل في عالم غير عالمه؟ | يتفكك جسمه شوي شوي | ينسى حياته القديمة · تنتقل قوته لغيره · يكبر عمره بسرعة |
-| في «Deadpool & Wolverine»، وش معنى «الكائن المرساة»؟ | شخص يمسك عالمه من الانهيار | حارس يمنع السفر بين العوالم · نسخة أصلية ينسخون منها · سجين ما يقدر يطلع |
-| في «X-Men»، وش يصير إذا روق لمست أحد بيدها؟ | تسحب طاقته وقوته | تقرأ كل أفكاره · تجمّده في مكانه · تاخذ شكله بالكامل |
+| وش يسوي الملك قبل قتال العرش في «Black Panther»؟ | يشرب شي يسحب قوته | يسلّم بدلته لخصمه · يختار مقاتل بداله · يجلس لحاله ثلاث أيام |
+| وش يصير لحاضرك لو غيّرت الماضي في «Avengers: Endgame»؟ | يبقى زي ما هو | يتغير على طول · ينمحي بالكامل · يتغير شوي شوي |
+| وش يصير للي بغير عالمه في «Spider-Man: Into the Spider-Verse»؟ | يتفكك جسمه شوي شوي | ينسى حياته القديمة · تنتقل قوته لغيره · يكبر عمره بسرعة |
+| وش معنى «الكائن المرساة» في «Deadpool & Wolverine»؟ | شخص يمسك عالمه من الانهيار | حارس يمنع السفر بين العوالم · نسخة أصلية ينسخون منها · سجين ما يقدر يطلع |
+| وش يصير للي تلمسه روق في «X-Men»؟ | تسحب طاقته وقوته | تقرأ كل أفكاره · تجمّده في مكانه · تاخذ شكله بالكامل |
 
 ### قانون الفيلم › وش سر الغرض؟ (`hero-rules` › `object-secret`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «Batman Begins»، سيارة باتمان انصنعت أصلاً للجيش. وش كانت وظيفتها؟ | تمد جسر فوق الأنهار | تفجّر ألغام الطريق · تنقل جرحى المعارك · تسحب دبابات خربانة |
-| في «The Dark Knight»، وش سر العملة اللي يقرر فيها هارفي دنت؟ | وجهينها نفس الصورة | داخلها جهاز تصنت · تميل على جهة وحدة · مسروقة من الجوكر |
-| في «The Dark Knight Rises»، وش سرقت سيلينا من قصر بروس غير عقد اللؤلؤ؟ | بصمات أصابعه | مفتاح كهف باتمان · مخطط المفاعل السري · دفتر شيكات الشركة |
-| في «The Batman»، كيف كان باتمان يشوف داخل النادي وسيلينا لحالها هناك؟ | عدسات عيون فيها كاميرا | حلق أذن فيه كاميرا · كاميرات النادي المخترقة · طيارة صغيرة فوق السقف |
-| في «Joker»، وش مكتوب في البطاقة اللي عطاها آرثر للمرأة في الباص؟ | إن ضحكه حالة مرضية | إنه مهرج للحفلات · إنه أصم ما يسمع · إنه يحتاج فلوس |
-| في «Man of Steel»، وش معنى الرمز اللي على صدر سوبرمان؟ | رمز للأمل | رمز للقوة · رمز للسلام · رمز للعدالة |
-| في «X2: X-Men United»، ليش ماقنيتو يلبس الخوذة؟ | تحميه من قراءة أفكاره | تقوّي جذبه للمعادن · تخفي جرح قديم · توصّل كلامه لأتباعه |
-| في «X-Men: Days of Future Past»، الحقنة خلّت تشارلز يمشي. وش خسر بالمقابل؟ | قدرته على قراءة الأفكار | ذكرياته مع ميستيك القديمة · نومه في الليل كله · سمعه في أذن وحدة |
-| في «Spider-Man 2»، وش كانت تسوي الشريحة اللي على رقبة أوكتافيوس قبل تنكسر؟ | تمنع الأذرع تتحكم فيه | تشحن الأذرع بالكهرباء · تبرّد المفاعل وقت التجربة · تحفظ أسرار اختراعه |
+| وش الوظيفة الأصلية لسيارة باتمان في «Batman Begins»؟ | تمد جسر فوق الأنهار | تفجّر ألغام الطريق · تنقل جرحى المعارك · تسحب دبابات خربانة |
+| وش سر عملة هارفي دنت في «The Dark Knight»؟ | وجهينها نفس الصورة | داخلها جهاز تصنت · تميل على جهة وحدة · مسروقة من الجوكر |
+| وش سرقت سيلينا غير العقد في «The Dark Knight Rises»؟ | بصمات أصابعه | مفتاح كهف باتمان · مخطط المفاعل السري · دفتر شيكات الشركة |
+| بإيش شاف باتمان داخل النادي في «The Batman»؟ | عدسات عيون فيها كاميرا | حلق أذن فيه كاميرا · كاميرات النادي المخترقة · طيارة صغيرة فوق السقف |
+| وش مكتوب في بطاقة آرثر في «Joker»؟ | إن ضحكه حالة مرضية | إنه مهرج للحفلات · إنه أصم ما يسمع · إنه يحتاج فلوس |
+| وش معنى رمز صدر سوبرمان في «Man of Steel»؟ | رمز للأمل | رمز للقوة · رمز للسلام · رمز للعدالة |
+| ليش يلبس ماقنيتو الخوذة في «X2: X-Men United»؟ | تحميه من قراءة أفكاره | تقوّي جذبه للمعادن · تخفي جرح قديم · توصّل كلامه لأتباعه |
+| وش خسر تشارلز عشان يمشي في «X-Men: Days of Future Past»؟ | قدرته على قراءة الأفكار | ذكرياته مع ميستيك القديمة · نومه في الليل كله · سمعه في أذن وحدة |
+| وش فايدة شريحة رقبة أوكتافيوس في «Spider-Man 2»؟ | تمنع الأذرع تتحكم فيه | تشحن الأذرع بالكهرباء · تبرّد المفاعل وقت التجربة · تحفظ أسرار اختراعه |
 
 ### أرقام من الشاشة › كم ساعة؟ (`hero-numbers` › `hours`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «Man of Steel»، كم ساعة عطى زود سوبرمان عشان يسلّم نفسه؟ | 24 ساعة | 0 إلى 90 |
-| في «Captain America: Civil War»، كم ساعة عطى روس توني عشان يجيب كابتن أمريكا؟ | 36 ساعة | 0 إلى 90 |
-| في «Deadpool & Wolverine»، حسب كلام بارادوكس، كم ساعة باقية قبل ينمحي عالم ويد؟ | 72 ساعة | 0 إلى 90 |
-| في «Spider-Man: No Way Home»، كم ساعة ظل سترينج معلّق فوق الوادي بسبب بيتر؟ | 12 ساعة | 0 إلى 90 |
-| في «Avengers: Endgame»، كم ساعة حس سكوت لانق إنها مرت عليه داخل العالم الكمي؟ | 5 ساعة | 0 إلى 90 |
+| كم ساعة عطى زود سوبرمان يسلّم نفسه في «Man of Steel»؟ | 24 ساعة | 0 إلى 90 |
+| كم ساعة باقية على عالم ويد في «Deadpool & Wolverine»؟ | 72 ساعة | 0 إلى 90 |
+| كم ساعة ظل سترينج معلّق في «Spider-Man: No Way Home»؟ | 12 ساعة | 0 إلى 90 |
+| كم ساعة مرت على سكوت بالعالم الكمي في «Avengers: Endgame»؟ | 5 ساعة | 0 إلى 90 |
 
 ### أرقام من الشاشة › كم سنة؟ (`hero-numbers` › `years`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «Batman Begins»، كم سنة غاب بروس عن قوثام قبل يرجع ويصير باتمان؟ | 7 سنة | 0 إلى 40 |
-| في بداية «The Dark Knight Rises»، كم سنة كان بروس معتزل باتمان وحابس نفسه بالقصر؟ | 8 سنة | 0 إلى 40 |
-| في «Spider-Man: Into the Spider-Verse»، من كم سنة وبيتر اللي درّب مايلز وهو سبايدرمان؟ | 22 سنة | 0 إلى 40 |
-| في «Superman (2025)»، قبل كم سنة وصل سوبرمان الأرض وهو رضيع؟ | 30 سنة | 0 إلى 40 |
-| في «Man of Steel»، كم سنة ظل زود يدور في الفضاء قبل يلقى الأرض؟ | 33 سنة | 0 إلى 40 |
+| كم سنة غاب بروس عن قوثام في «Batman Begins»؟ | 7 سنة | 0 إلى 40 |
+| كم سنة اعتزل باتمان في بداية «The Dark Knight Rises»؟ | 8 سنة | 0 إلى 40 |
+| كم سنة لبيتر الكبير سبايدرمان في «Spider-Man: Into the Spider-Verse»؟ | 22 سنة | 0 إلى 40 |
+| كم سنة لسوبرمان على الأرض في «Superman (2025)»؟ | 30 سنة | 0 إلى 40 |
+| كم سنة دوّر زود قبل يلقى الأرض في «Man of Steel»؟ | 33 سنة | 0 إلى 40 |
 
 ### أرقام من الشاشة › رقم صغير (`hero-numbers` › `small-count`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «Doctor Strange»، كم مسمار معدني حطوا في يدينه بعد الحادث؟ | 11 مسمار | 0 إلى 70 |
-| في «Deadpool»، كم رصاصة كانت معه في معركة الجسر أول الفيلم؟ | 12 رصاصة | 0 إلى 70 |
-| في «Guardians of the Galaxy»، كم سجن يقول روكيت إنه هرب منه؟ | 22 سجن | 0 إلى 70 |
-| في «Thor: Ragnarok»، كم دقيقة ظل لوكي يطيح جوّا بوابة دكتور سترينج؟ | 30 دقيقة | 0 إلى 70 |
-| في «Spider-Man 2»، كم بلوك كان لازم بيتر يقطع عشان توصل البيتزا على الوقت؟ | 42 بلوك | 0 إلى 70 |
-| في «The Dark Knight»، كم دقيقة مهلة عطاها الجوكر للناس قبل يفجّر مستشفى؟ | 60 دقيقة | 0 إلى 70 |
+| كم مسمار حطوا في يدين سترينج في «Doctor Strange»؟ | 11 مسمار | 0 إلى 70 |
+| كم رصاصة مع ديدبول في معركة الجسر في «Deadpool»؟ | 12 رصاصة | 0 إلى 70 |
+| كم سجن هرب منه روكيت في «Guardians of the Galaxy»؟ | 22 سجن | 0 إلى 70 |
+| كم دقيقة ظل لوكي يطيح في «Thor: Ragnarok»؟ | 30 دقيقة | 0 إلى 70 |
+| كم بلوك قطع بيتر يوصّل البيتزا في «Spider-Man 2»؟ | 42 بلوك | 0 إلى 70 |
+| كم دقيقة مهلة الجوكر قبل تفجير المستشفى في «The Dark Knight»؟ | 60 دقيقة | 0 إلى 70 |
 
 ### أرقام من الشاشة › رقم كبير (`hero-numbers` › `big-count`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «Spider-Man (2002)»، كم دولار استلم بيتر فعلاً بعد ما فاز بالمصارعة؟ | 100 دولار | 0 إلى 700 |
-| في «Captain America: Civil War»، كم دولة وافقت على اتفاقية سوكوفيا؟ | 117 دولة | 0 إلى 700 |
-| في «Avengers: Infinity War»، كم قزم كانوا عايشين في المكان اللي يصنعون فيه سلاح ثور؟ | 300 قزم | 0 إلى 700 |
-| في «Captain America: The First Avenger»، كم أسير تقريباً حرّر ستيف من قاعدة هايدرا لحاله؟ | 400 أسير | 0 إلى 700 |
-| في «Spider-Man: Homecoming»، كم طريقة لإطلاق الشبكة في بدلة ستارك المتطورة؟ | 576 طريقة | 0 إلى 700 |
+| كم دولار استلم بيتر من المصارعة في «Spider-Man (2002)»؟ | 100 دولار | 0 إلى 700 |
+| كم دولة وافقت على اتفاقية سوكوفيا في «Captain America: Civil War»؟ | 117 دولة | 0 إلى 700 |
+| كم أسير حرّر ستيف من هايدرا في «Captain America: The First Avenger»؟ | 400 أسير | 0 إلى 700 |
+| كم طريقة لإطلاق الشبكة في بدلة «Spider-Man: Homecoming»؟ | 576 طريقة | 0 إلى 700 |
 
 ## Family matrix
 
@@ -1172,7 +1169,7 @@ unstable claim. Arabic fandom spellings must match established usage.
           "name": "كيف سواها؟",
           "brief": "الحيلة أو الخطة اللي طلع فيها من الموقف؛ السؤال من bank بالحرف.",
           "evidenceType": "none",
-          "capacity": 8
+          "capacity": 7
         }
       ],
       "bank": [
@@ -1196,7 +1193,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Adrian Toomes and his salvage company are contracted to clean up the city, but their operation is taken over by the Department of Damage Control"
             }
           ],
-          "prompt": "في «Spider-Man: Homecoming»، ليش تومز ترك شغله وصار الشرير «فولتشر»؟",
+          "prompt": "ليش صار تومز الشرير «فولتشر» في «Spider-Man: Homecoming»؟",
           "options": [
             "أخذوا منه عقد التنظيف",
             "طردوه من شركة ستارك",
@@ -1229,7 +1226,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "After Peter, MJ, and Ned's MIT applications are rejected, Peter goes to the New York Sanctum"
             }
           ],
-          "prompt": "في «Spider-Man: No Way Home»، وش اللي خلّى بيتر يروح لدكتور سترينج يطلب التعويذة؟",
+          "prompt": "ليش طلب بيتر التعويذة في «Spider-Man: No Way Home»؟",
           "options": [
             "أصحابه انرفضوا من الجامعة",
             "عمته انطردت من شغلها",
@@ -1263,7 +1260,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "When the wrestling organizer is robbed, a bitter Peter steps out of the way, allowing the thief to escape."
             }
           ],
-          "prompt": "في «Spider-Man (2002)»، ليش بيتر ترك الحرامي يهرب قدامه عند المصعد؟",
+          "prompt": "ليش ترك بيتر الحرامي يهرب في «Spider-Man (2002)»؟",
           "options": [
             "صاحب الفلوس كان غاشّه",
             "خاف أحد يكشف قوته",
@@ -1297,7 +1294,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Hoping to buy a car to impress Mary Jane, Peter enters an underground wrestling event and wins his match, but is swindled out of his earnings."
             }
           ],
-          "prompt": "في «Spider-Man (2002)»، وش كان بيتر ناوي يشتري بفلوس المصارعة؟",
+          "prompt": "وش كان بيتر يبي بفلوس المصارعة في «Spider-Man (2002)»؟",
           "options": [
             "سيارة تعجب ماري جين",
             "كاميرا جديدة للجريدة",
@@ -1330,7 +1327,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "One evening, Bruce visits the opera with his parents; the performers masquerading as bats upset him, and he asks to leave."
             }
           ],
-          "prompt": "في «Batman Begins»، ليش بروس الصغير طلب من أهله يطلعون من المسرح؟",
+          "prompt": "ليش طلب بروس الصغير يترك المسرح في «Batman Begins»؟",
           "options": [
             "الممثلين ذكّروه بالخفافيش",
             "شاف رجّال يراقب أمه",
@@ -1363,7 +1360,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "He plans to buy the ‘Sunseeker,’ a boat in which he and Xavier can escape to the ocean, where the seizures wouldn’t affect people."
             }
           ],
-          "prompt": "في «Logan»، ليش لوغان يجمع فلوس عشان يشتري قارب؟",
+          "prompt": "ليش يبي لوغان يشتري قارب في «Logan»؟",
           "options": [
             "يبعد تشارلز عن الناس",
             "يهرّب لورا لدولة ثانية",
@@ -1396,7 +1393,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "David desperately tries to free his father and pleads for Arthur’s help, but he refuses to save Jesse because he and his son have killed innocent people."
             }
           ],
-          "prompt": "في «Aquaman»، وش سبب كره مانتا لأكوامان؟",
+          "prompt": "ليش يكره مانتا أكوامان في «Aquaman»؟",
           "options": [
             "رفض ينقذ أبوه",
             "سرق منه الغواصة",
@@ -1429,7 +1426,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "only to lock them in the store so he can get in their car and look up information on a woman named Rachel Batson, whom he believes to be his long lost mother"
             }
           ],
-          "prompt": "في «Shazam!»، ليش بيلي حبس الشرطة داخل المحل أول الفيلم؟",
+          "prompt": "ليش حبس بيلي الشرطة داخل المحل في «Shazam!»؟",
           "options": [
             "يدوّر عن أمه بكمبيوترهم",
             "يسرق سلاح من سيارتهم",
@@ -1462,7 +1459,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Ultron cuts off Klaue’s arm in a fit of rage when the arms dealer points out his similarities to his creator, Tony Stark"
             }
           ],
-          "prompt": "في «Avengers: Age of Ultron»، وش اللي خلّى ألترون يعصّب ويقطع يد المهرب كلاو؟",
+          "prompt": "ليش قطع ألترون يد كلاو في «Avengers: Age of Ultron»؟",
           "options": [
             "شبّهه بتوني ستارك",
             "رفض يبيع المعدن",
@@ -1495,7 +1492,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Fall into the sea. Bye-bye, California. Hello, new West Coast. My West Coast."
             }
           ],
-          "prompt": "في «Superman (1978)»، ليش ليكس لوثر يبي يغرّق الساحل الغربي؟",
+          "prompt": "ليش يبي ليكس لوثر يغرّق الساحل في «Superman (1978)»؟",
           "options": [
             "تصير أراضيه على البحر",
             "يغرق مخبأ سوبرمان",
@@ -1528,7 +1525,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Steve has to hide the USB drive Fury died to protect, which he does behind a pack of Hubba Bubba in a vending machine."
             }
           ],
-          "prompt": "في «Captain America: The Winter Soldier»، وين خبّى ستيف الفلاش اللي عطاه فيوري؟",
+          "prompt": "وين خبّى ستيف الفلاش في «Captain America: The Winter Soldier»؟",
           "options": [
             "في مكينة بيع الحلويات",
             "تحت مقعد دراجته النارية",
@@ -1539,39 +1536,6 @@ unstable claim. Arabic fandom spellings must match established usage.
             "دراجته معه أغلب الوقت",
             "الدرع ما يفارقه",
             "كان بالمستشفى وقتها"
-          ]
-        },
-        {
-          "key": "civil-war-giant-man-movie-idea",
-          "variant": "plan",
-          "difficulty": "easy",
-          "brief": "Spider-Man's idea for bringing down Giant-Man comes from The Empire Strikes Back. (sources in content-sources/movies/superheroes/hero-why.json). Text question, no picture.",
-          "subject": [
-            "Captain America: Civil War"
-          ],
-          "readings": [
-            {
-              "source": "Fandom",
-              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man",
-              "quote": "Spider-Man was inspired by the movie The Empire Strikes Back and had come up with a strategy to defeat Giant-Man"
-            },
-            {
-              "source": "Scraps from the Loft (film dialogue)",
-              "url": "https://scrapsfromtheloft.com/movies/captain-america-civil-war-transcript/",
-              "quote": "Hey, guys, you ever see that really old movie, Empire Strikes Back?"
-            }
-          ],
-          "prompt": "في «Captain America: Civil War»، من أي فيلم جاب سبايدرمان فكرة تطييح آنت مان العملاق؟",
-          "options": [
-            "الإمبراطورية ترد الضربات",
-            "كينق كونق القديم",
-            "عودة محارب الجيداي",
-            "حديقة الديناصورات الأولى"
-          ],
-          "reasons": [
-            "وحش ضخم ويطيح",
-            "نفس السلسلة وفيها معارك مشاة",
-            "وحوش ضخمة تطيح وتطارد الناس"
           ]
         },
         {
@@ -1594,7 +1558,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Magneto then senses the extra iron and uses his magnetic powers to pull out the iron from the guard’s body and form three balls to destroy the prison."
             }
           ],
-          "prompt": "في «X2: X-Men United»، كيف طلع ماقنيتو من سجنه البلاستيك؟",
+          "prompt": "كيف طلع ماقنيتو من سجنه البلاستيك في «X2: X-Men United»؟",
           "options": [
             "سحب حديد من جسم الحارس",
             "ميستيك فتحت له الباب",
@@ -1627,7 +1591,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "The two hide in the mouth of a whale that Arthur summons so that it can take them somewhere safe above the surface."
             }
           ],
-          "prompt": "في «Aquaman»، وين تخبّى آرثر وميرا يوم هربوا من جنود أورم؟",
+          "prompt": "وين تخبّى آرثر وميرا عن الجنود في «Aquaman»؟",
           "options": [
             "في فم حوت",
             "داخل سفينة غرقانة",
@@ -1660,7 +1624,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "The Joker gets on the bus and drives away, pulling the pin and revealing that the grenade is a gas grenade."
             }
           ],
-          "prompt": "في «The Dark Knight»، وش ركب الجوكر يوم هرب من سرقة البنك؟",
+          "prompt": "وش ركب الجوكر بعد سرقة البنك في «The Dark Knight»؟",
           "options": [
             "باص مدرسة",
             "سيارة إسعاف",
@@ -1693,7 +1657,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "They recruit Quicksilver, a mutant who can run at superhuman speeds, and break Magneto out of the Pentagon"
             }
           ],
-          "prompt": "في «X-Men: Days of Future Past»، وش المهمة اللي احتاجوا فيها السريع كويك سيلفر؟",
+          "prompt": "ليش احتاجوا كويك سيلفر في «X-Men: Days of Future Past»؟",
           "options": [
             "يهرّبون ماقنيتو من البنتاغون",
             "يسرقون ملفات من تراسك",
@@ -1727,7 +1691,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "He whistles for Krypto The Superdog to come to his aid."
             }
           ],
-          "prompt": "في «Superman (2025)»، وش سوّى سوبرمان يوم طاح مصاب في الثلج أول الفيلم؟",
+          "prompt": "وش سوّى سوبرمان المصاب في الثلج في «Superman (2025)»؟",
           "options": [
             "صفّر لكلبه كريبتو",
             "اتصل على لويس لين",
@@ -1760,7 +1724,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Steve is interrogated with the Lasso of Hestia and reveals that a great war is consuming the outside world and that he is an Allied spy."
             }
           ],
-          "prompt": "في «Wonder Woman»، كيف خلّوا الأمازونيات الطيار ستيف يقول الحقيقة؟",
+          "prompt": "كيف خلّوا الأمازونيات ستيف يعترف في «Wonder Woman»؟",
           "options": [
             "ربطوه بحبل ديانا الذهبي",
             "سقوه من نبع الجزيرة",
@@ -1773,7 +1737,8 @@ unstable claim. Arabic fandom spellings must match established usage.
             "معه دفتر مسروق"
           ]
         }
-      ]
+      ],
+      "capacity": 17
     },
     {
       "familyKey": "hero-moments",
@@ -1830,7 +1795,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "The first is an American cheeseburger and the second one is a press conference."
             }
           ],
-          "prompt": "في «Iron Man»، وش أول شي طلبه توني بعد ما رجع من الأسر؟",
+          "prompt": "وش أول شي طلبه توني بعد الأسر في «Iron Man»؟",
           "options": [
             "برجر بالجبن",
             "بيتزا كبيرة",
@@ -1863,7 +1828,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Rogers jumped over the grenade in order to protect his fellow soldiers from the blast that never came"
             }
           ],
-          "prompt": "في «Captain America: The First Avenger»، وش سوّى ستيف النحيف يوم رمى العقيد قنبلة بين الجنود؟",
+          "prompt": "وش سوّى ستيف بالقنبلة في «Captain America: The First Avenger»؟",
           "options": [
             "نط فوقها بجسمه",
             "رماها بعيد عنهم",
@@ -1896,7 +1861,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Later, while performing at a children's hospital, Arthur's gun accidentally falls out of his pocket, resulting in him getting fired."
             }
           ],
-          "prompt": "في «Joker»، وش طاح من آرثر وهو يرقص للأطفال في المستشفى؟",
+          "prompt": "وش طاح من آرثر قدام الأطفال في «Joker»؟",
           "options": [
             "مسدس كان مخبّيه",
             "علبة حبوبه النفسية",
@@ -1929,7 +1894,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "he only gets his hand stuck on Gwen’s shoulder, and then her hair, leading them to have to go to the nurse"
             }
           ],
-          "prompt": "في «Spider-Man: Into the Spider-Verse»، وش صار يوم مايلز حط يده على كتف قوين بالمدرسة؟",
+          "prompt": "وش صار بيد مايلز مع قوين في «Spider-Man: Into the Spider-Verse»؟",
           "options": [
             "لصقت يده بشعرها",
             "كهربها بدون قصد",
@@ -1962,7 +1927,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "goes for an interview in Earth-616 with Happy Hogan (Jon Favreau) to be an Avenger"
             }
           ],
-          "prompt": "في «Deadpool & Wolverine»، وش كان ويد يبي من هابي هوقان أول الفيلم؟",
+          "prompt": "وش طلب ويد من هابي في «Deadpool & Wolverine»؟",
           "options": [
             "ينضم لفريق الأفنجرز",
             "يشتري بدلة من ستارك",
@@ -1995,7 +1960,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "a rat runs across a control panel in a warehouse and activates a machine located in a van"
             }
           ],
-          "prompt": "في «Avengers: Endgame»، كيف رجع سكوت لانق من العالم الكمي؟",
+          "prompt": "كيف رجع سكوت من العالم الكمي في «Avengers: Endgame»؟",
           "options": [
             "فأر داس على الجهاز",
             "بنته شغّلت الجهاز",
@@ -2028,7 +1993,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Thor realizes there can only be one keyword for his access: Point Break"
             }
           ],
-          "prompt": "في «Thor: Ragnarok»، طيارة الأفنجرز ما عرفت ثور. وش اللقب اللي قبلته في الأخير؟",
+          "prompt": "بأي لقب عرفت الطيارة ثور في «Thor: Ragnarok»؟",
           "options": [
             "بوينت بريك",
             "أقوى منتقم",
@@ -2061,7 +2026,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Before she can hurl her spear for the winning shot, Antiope stops her since she cheated."
             }
           ],
-          "prompt": "في بداية «Wonder Woman 1984»، ليش منعوا ديانا الصغيرة من الفوز بالسباق؟",
+          "prompt": "ليش منعوا ديانا الصغيرة من الفوز في «Wonder Woman 1984»؟",
           "options": [
             "أخذت طريق مختصر",
             "عمرها أصغر من المسموح",
@@ -2094,7 +2059,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "he transformed himself into a snake, and he knows that I love snakes"
             }
           ],
-          "prompt": "في «Thor: Ragnarok»، بأي شكل تحوّل لوكي وهو صغير عشان يخدع ثور ويطعنه؟",
+          "prompt": "بأي شكل خدع لوكي ثور وهم صغار في «Thor: Ragnarok»؟",
           "options": [
             "ثعبان عادي",
             "ضفدع صغير",
@@ -2127,7 +2092,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "M’Baku lets him in on the joke: The Jabari tribe is the opposite of cannibals; they're vegetarians."
             }
           ],
-          "prompt": "في «Black Panther»، إمباكو هدد يأكّل روس لعياله. وش قال بعدها؟",
+          "prompt": "وش قال إمباكو لروس بعد تهديده في «Black Panther»؟",
           "options": [
             "إنهم نباتيين",
             "إن لحمه مر",
@@ -2160,7 +2125,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Mordo responds, \"It's the wifi password."
             }
           ],
-          "prompt": "في «Doctor Strange»، موردو عطاه ورقة مكتوب فيها «شامبالا». وش طلعت؟",
+          "prompt": "وش طلعت كلمة «شامبالا» في «Doctor Strange»؟",
           "options": [
             "كلمة سر الواي فاي",
             "تعويذة أول درس",
@@ -2193,7 +2158,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "as long as he remains entirely still, he becomes invisible to the naked eye"
             }
           ],
-          "prompt": "في «Avengers: Infinity War»، دراكس مقتنع إنه يصير مخفي إذا سوّى وش؟",
+          "prompt": "كيف يحسب دراكس نفسه مخفي في «Avengers: Infinity War»؟",
           "options": [
             "وقف بدون حركة",
             "حبس نفسه دقيقة",
@@ -2226,7 +2191,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Uh… Quill, are you making your voice deeper?"
             }
           ],
-          "prompt": "في «Avengers: Infinity War»، وش سوّى كويل من الغيرة يوم شاف ثور؟",
+          "prompt": "وش سوّى كويل غيرة من ثور في «Avengers: Infinity War»؟",
           "options": [
             "خشّن صوته مثله",
             "لبس عباية تشبهه",
@@ -2259,7 +2224,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Kyle, the employee, quickly tells Thor that they don’t sell horses."
             }
           ],
-          "prompt": "في «Thor»، وش أول شي طلبه ثور من محل الحيوانات الأليفة؟",
+          "prompt": "وش طلب ثور من محل الحيوانات في «Thor»؟",
           "options": [
             "حصان يركبه",
             "كلب يحرسه",
@@ -2292,7 +2257,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "his body temperature begins to rise, and he submerges himself in a fish tank housing live lobsters to cool off"
             }
           ],
-          "prompt": "في «Venom»، وين نط إيدي في المطعم عشان يبرّد جسمه؟",
+          "prompt": "وين نط إيدي في المطعم في «Venom»؟",
           "options": [
             "في حوض اللوبستر",
             "في ثلاجة المطبخ",
@@ -2325,7 +2290,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Laura has been created from Wolverine’s DNA and has Adamantium claws and foot blades."
             }
           ],
-          "prompt": "في «Logan»، وين عند لورا مخالب زيادة ما هي عند لوغان؟",
+          "prompt": "وين مخالب لورا الزيادة عن لوغان في «Logan»؟",
           "options": [
             "في أقدامها",
             "في أكواعها",
@@ -2358,7 +2323,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "when he shifts in his seat to reveal that the Lasso of Truth was behind it all"
             }
           ],
-          "prompt": "في «Justice League»، أكوامان فجأة اعترف بكل مشاعره. وش السبب؟",
+          "prompt": "ليش اعترف أكوامان بمشاعره في «Justice League»؟",
           "options": [
             "كان جالس على حبل الحقيقة",
             "فلاش لمسه بالكهرباء",
@@ -2391,7 +2356,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Deadpool realizes he forgot his bag of weapons and only has 12 rounds in his guns."
             }
           ],
-          "prompt": "في «Deadpool»، وش نسي ديدبول في التاكسي قبل المعركة الكبيرة؟",
+          "prompt": "وش نسي ديدبول في التاكسي في «Deadpool»؟",
           "options": [
             "شنطة الأسلحة",
             "قناع البدلة",
@@ -2461,7 +2426,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "gives T’Challa a drink that removes the power of the Black Panther"
             }
           ],
-          "prompt": "في «Black Panther»، وش لازم يسوي الملك قبل قتال التحدي على العرش؟",
+          "prompt": "وش يسوي الملك قبل قتال العرش في «Black Panther»؟",
           "options": [
             "يشرب شي يسحب قوته",
             "يسلّم بدلته لخصمه",
@@ -2494,7 +2459,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "And your former present becomes the past, which can't now be changed by your new future!"
             }
           ],
-          "prompt": "في «Avengers: Endgame»، حسب كلام بانر، وش يصير لحاضرك إذا غيّرت شي في الماضي؟",
+          "prompt": "وش يصير لحاضرك لو غيّرت الماضي في «Avengers: Endgame»؟",
           "options": [
             "يبقى زي ما هو",
             "يتغير على طول",
@@ -2527,7 +2492,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "atoms were deteriorating since he wasn't in his home dimension"
             }
           ],
-          "prompt": "في «Spider-Man: Into the Spider-Verse»، وش يصير للي يطوّل في عالم غير عالمه؟",
+          "prompt": "وش يصير للي بغير عالمه في «Spider-Man: Into the Spider-Verse»؟",
           "options": [
             "يتفكك جسمه شوي شوي",
             "ينسى حياته القديمة",
@@ -2560,7 +2525,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "is an individual who acts as the central force in maintaining a universe's equilibrium"
             }
           ],
-          "prompt": "في «Deadpool & Wolverine»، وش معنى «الكائن المرساة»؟",
+          "prompt": "وش معنى «الكائن المرساة» في «Deadpool & Wolverine»؟",
           "options": [
             "شخص يمسك عالمه من الانهيار",
             "حارس يمنع السفر بين العوالم",
@@ -2593,7 +2558,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "because of her mutant ability to absorb the life force and powers of others"
             }
           ],
-          "prompt": "في «X-Men»، وش يصير إذا روق لمست أحد بيدها؟",
+          "prompt": "وش يصير للي تلمسه روق في «X-Men»؟",
           "options": [
             "تسحب طاقته وقوته",
             "تقرأ كل أفكاره",
@@ -2626,7 +2591,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "She was built as a bridging vehicle."
             }
           ],
-          "prompt": "في «Batman Begins»، سيارة باتمان انصنعت أصلاً للجيش. وش كانت وظيفتها؟",
+          "prompt": "وش الوظيفة الأصلية لسيارة باتمان في «Batman Begins»؟",
           "options": [
             "تمد جسر فوق الأنهار",
             "تفجّر ألغام الطريق",
@@ -2659,7 +2624,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "not knowing that the coin is double-headed"
             }
           ],
-          "prompt": "في «The Dark Knight»، وش سر العملة اللي يقرر فيها هارفي دنت؟",
+          "prompt": "وش سر عملة هارفي دنت في «The Dark Knight»؟",
           "options": [
             "وجهينها نفس الصورة",
             "داخلها جهاز تصنت",
@@ -2692,7 +2657,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Selina informs him that she sold Wayne's fingerprints to Daggett"
             }
           ],
-          "prompt": "في «The Dark Knight Rises»، وش سرقت سيلينا من قصر بروس غير عقد اللؤلؤ؟",
+          "prompt": "وش سرقت سيلينا غير العقد في «The Dark Knight Rises»؟",
           "options": [
             "بصمات أصابعه",
             "مفتاح كهف باتمان",
@@ -2725,7 +2690,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "After ensuring that Kyle had equipped contact lenses correctly, Batman sent her into the club."
             }
           ],
-          "prompt": "في «The Batman»، كيف كان باتمان يشوف داخل النادي وسيلينا لحالها هناك؟",
+          "prompt": "بإيش شاف باتمان داخل النادي في «The Batman»؟",
           "options": [
             "عدسات عيون فيها كاميرا",
             "حلق أذن فيه كاميرا",
@@ -2758,7 +2723,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "explains that his condition causes him to have sudden, uncontrollable bouts of laughter"
             }
           ],
-          "prompt": "في «Joker»، وش مكتوب في البطاقة اللي عطاها آرثر للمرأة في الباص؟",
+          "prompt": "وش مكتوب في بطاقة آرثر في «Joker»؟",
           "options": [
             "إن ضحكه حالة مرضية",
             "إنه مهرج للحفلات",
@@ -2791,7 +2756,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "In the 2013 film Man of Steel, Jor-El mentions that the symbol represents the House of El and means \"hope\""
             }
           ],
-          "prompt": "في «Man of Steel»، وش معنى الرمز اللي على صدر سوبرمان؟",
+          "prompt": "وش معنى رمز صدر سوبرمان في «Man of Steel»؟",
           "options": [
             "رمز للأمل",
             "رمز للقوة",
@@ -2824,7 +2789,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Magneto's helmet protects him from psychic attacks, as it is able to completely negate the telepathic abilities."
             }
           ],
-          "prompt": "في «X2: X-Men United»، ليش ماقنيتو يلبس الخوذة؟",
+          "prompt": "ليش يلبس ماقنيتو الخوذة في «X2: X-Men United»؟",
           "options": [
             "تحميه من قراءة أفكاره",
             "تقوّي جذبه للمعادن",
@@ -2857,7 +2822,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "uses a serum that allows him to walk, but at the cost of his telepathic abilities"
             }
           ],
-          "prompt": "في «X-Men: Days of Future Past»، الحقنة خلّت تشارلز يمشي. وش خسر بالمقابل؟",
+          "prompt": "وش خسر تشارلز عشان يمشي في «X-Men: Days of Future Past»؟",
           "options": [
             "قدرته على قراءة الأفكار",
             "ذكرياته مع ميستيك القديمة",
@@ -2890,7 +2855,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "the tentacles, having gained sapience without the inhibitor chip, kill the crew"
             }
           ],
-          "prompt": "في «Spider-Man 2»، وش كانت تسوي الشريحة اللي على رقبة أوكتافيوس قبل تنكسر؟",
+          "prompt": "وش فايدة شريحة رقبة أوكتافيوس في «Spider-Man 2»؟",
           "options": [
             "تمنع الأذرع تتحكم فيه",
             "تشحن الأذرع بالكهرباء",
@@ -2931,7 +2896,7 @@ unstable claim. Arabic fandom spellings must match established usage.
           "brief": "مهلة أو وقت بالساعات انقال في الفيلم؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 4
         },
         {
           "key": "years",
@@ -2955,7 +2920,7 @@ unstable claim. Arabic fandom spellings must match established usage.
           "brief": "رقم كبير انقال في مشهد؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 4
         }
       ],
       "bank": [
@@ -2979,37 +2944,8 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "if Earth does not turn him over within 24 hours, they will suffer consequences"
             }
           ],
-          "prompt": "في «Man of Steel»، كم ساعة عطى زود سوبرمان عشان يسلّم نفسه؟",
+          "prompt": "كم ساعة عطى زود سوبرمان يسلّم نفسه في «Man of Steel»؟",
           "correctValue": 24,
-          "slider": {
-            "min": 0,
-            "max": 90,
-            "step": 1,
-            "unit": "ساعة"
-          }
-        },
-        {
-          "key": "ross-deadline-hours",
-          "variant": "hours",
-          "difficulty": "medium",
-          "brief": "Ross gives Stark 36 hours to bring in Captain America's side. (sources in content-sources/movies/superheroes/hero-numbers.json). Text question, no picture.",
-          "subject": [
-            "Captain America: Civil War"
-          ],
-          "readings": [
-            {
-              "source": "Fandom",
-              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
-              "quote": "Stark convinces Ross to give him thirty-six hours to bring his renegade comrades in"
-            },
-            {
-              "source": "Scraps from the Loft (film dialogue)",
-              "url": "https://scrapsfromtheloft.com/movies/captain-america-civil-war-transcript/",
-              "quote": "Ross gave me 36 hours to bring you in."
-            }
-          ],
-          "prompt": "في «Captain America: Civil War»، كم ساعة عطى روس توني عشان يجيب كابتن أمريكا؟",
-          "correctValue": 36,
           "slider": {
             "min": 0,
             "max": 90,
@@ -3037,7 +2973,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Paradox creates a machine that will prune the universe in less than 72 hours"
             }
           ],
-          "prompt": "في «Deadpool & Wolverine»، حسب كلام بارادوكس، كم ساعة باقية قبل ينمحي عالم ويد؟",
+          "prompt": "كم ساعة باقية على عالم ويد في «Deadpool & Wolverine»؟",
           "correctValue": 72,
           "slider": {
             "min": 0,
@@ -3066,7 +3002,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "I've been hanging over the Grand Canyon for TWELVE HOURS!"
             }
           ],
-          "prompt": "في «Spider-Man: No Way Home»، كم ساعة ظل سترينج معلّق فوق الوادي بسبب بيتر؟",
+          "prompt": "كم ساعة ظل سترينج معلّق في «Spider-Man: No Way Home»؟",
           "correctValue": 12,
           "slider": {
             "min": 0,
@@ -3095,7 +3031,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "he informs Rogers and Romanoff that he experienced only five hours while trapped"
             }
           ],
-          "prompt": "في «Avengers: Endgame»، كم ساعة حس سكوت لانق إنها مرت عليه داخل العالم الكمي؟",
+          "prompt": "كم ساعة مرت على سكوت بالعالم الكمي في «Avengers: Endgame»؟",
           "correctValue": 5,
           "slider": {
             "min": 0,
@@ -3124,7 +3060,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Bruce spends the next seven years traveling the world, training in combat, and immersing himself in the criminal underworld"
             }
           ],
-          "prompt": "في «Batman Begins»، كم سنة غاب بروس عن قوثام قبل يرجع ويصير باتمان؟",
+          "prompt": "كم سنة غاب بروس عن قوثام في «Batman Begins»؟",
           "correctValue": 7,
           "slider": {
             "min": 0,
@@ -3153,7 +3089,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Set eight years after the events of The Dark Knight, it follows a retired Wayne being forced to resume his role as Batman"
             }
           ],
-          "prompt": "في بداية «The Dark Knight Rises»، كم سنة كان بروس معتزل باتمان وحابس نفسه بالقصر؟",
+          "prompt": "كم سنة اعتزل باتمان في بداية «The Dark Knight Rises»؟",
           "correctValue": 8,
           "slider": {
             "min": 0,
@@ -3182,7 +3118,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "And for the last 22 years, I thought I was the one and only Spider-Man."
             }
           ],
-          "prompt": "في «Spider-Man: Into the Spider-Verse»، من كم سنة وبيتر اللي درّب مايلز وهو سبايدرمان؟",
+          "prompt": "كم سنة لبيتر الكبير سبايدرمان في «Spider-Man: Into the Spider-Verse»؟",
           "correctValue": 22,
           "slider": {
             "min": 0,
@@ -3212,7 +3148,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "30 years ago, Jonathan and Martha Kent (Pruitt Taylor Vince and Neva Howell) found a baby, Kal-El"
             }
           ],
-          "prompt": "في «Superman (2025)»، قبل كم سنة وصل سوبرمان الأرض وهو رضيع؟",
+          "prompt": "كم سنة لسوبرمان على الأرض في «Superman (2025)»؟",
           "correctValue": 30,
           "slider": {
             "min": 0,
@@ -3241,7 +3177,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "For 33 years, we prepared, until finally we detected a distress beacon"
             }
           ],
-          "prompt": "في «Man of Steel»، كم سنة ظل زود يدور في الفضاء قبل يلقى الأرض؟",
+          "prompt": "كم سنة دوّر زود قبل يلقى الأرض في «Man of Steel»؟",
           "correctValue": 33,
           "slider": {
             "min": 0,
@@ -3270,7 +3206,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Eleven stainless steel pins in the bones."
             }
           ],
-          "prompt": "في «Doctor Strange»، كم مسمار معدني حطوا في يدينه بعد الحادث؟",
+          "prompt": "كم مسمار حطوا في يدين سترينج في «Doctor Strange»؟",
           "correctValue": 11,
           "slider": {
             "min": 0,
@@ -3299,7 +3235,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "He counts up his bullets—he has a dozen—and decides he can make it."
             }
           ],
-          "prompt": "في «Deadpool»، كم رصاصة كانت معه في معركة الجسر أول الفيلم؟",
+          "prompt": "كم رصاصة مع ديدبول في معركة الجسر في «Deadpool»؟",
           "correctValue": 12,
           "slider": {
             "min": 0,
@@ -3328,7 +3264,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "I've escaped 22 prisons.This one's no different."
             }
           ],
-          "prompt": "في «Guardians of the Galaxy»، كم سجن يقول روكيت إنه هرب منه؟",
+          "prompt": "كم سجن هرب منه روكيت في «Guardians of the Galaxy»؟",
           "correctValue": 22,
           "slider": {
             "min": 0,
@@ -3357,7 +3293,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "I have been falling for thirty minutes!"
             }
           ],
-          "prompt": "في «Thor: Ragnarok»، كم دقيقة ظل لوكي يطيح جوّا بوابة دكتور سترينج؟",
+          "prompt": "كم دقيقة ظل لوكي يطيح في «Thor: Ragnarok»؟",
           "correctValue": 30,
           "slider": {
             "min": 0,
@@ -3386,7 +3322,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Peter finds himself facing the daunting—impossible—task of traversing 42 giant Manhattan blocks in only eight minutes"
             }
           ],
-          "prompt": "في «Spider-Man 2»، كم بلوك كان لازم بيتر يقطع عشان توصل البيتزا على الوقت؟",
+          "prompt": "كم بلوك قطع بيتر يوصّل البيتزا في «Spider-Man 2»؟",
           "correctValue": 42,
           "slider": {
             "min": 0,
@@ -3415,7 +3351,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "If Coleman Reese isn't dead in sixty minutes"
             }
           ],
-          "prompt": "في «The Dark Knight»، كم دقيقة مهلة عطاها الجوكر للناس قبل يفجّر مستشفى؟",
+          "prompt": "كم دقيقة مهلة الجوكر قبل تفجير المستشفى في «The Dark Knight»؟",
           "correctValue": 60,
           "slider": {
             "min": 0,
@@ -3445,7 +3381,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "For that, I gave you a $100, and you're lucky to get that."
             }
           ],
-          "prompt": "في «Spider-Man (2002)»، كم دولار استلم بيتر فعلاً بعد ما فاز بالمصارعة؟",
+          "prompt": "كم دولار استلم بيتر من المصارعة في «Spider-Man (2002)»؟",
           "correctValue": 100,
           "slider": {
             "min": 0,
@@ -3474,42 +3410,13 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "117 countries want to sign this."
             }
           ],
-          "prompt": "في «Captain America: Civil War»، كم دولة وافقت على اتفاقية سوكوفيا؟",
+          "prompt": "كم دولة وافقت على اتفاقية سوكوفيا في «Captain America: Civil War»؟",
           "correctValue": 117,
           "slider": {
             "min": 0,
             "max": 700,
             "step": 1,
             "unit": "دولة"
-          }
-        },
-        {
-          "key": "nidavellir-dwarves",
-          "variant": "big-count",
-          "difficulty": "hard",
-          "brief": "Eitri says 300 dwarves lived on the ring of Nidavellir. (sources in content-sources/movies/superheroes/hero-numbers.json). Text question, no picture.",
-          "subject": [
-            "Avengers: Infinity War"
-          ],
-          "readings": [
-            {
-              "source": "Fandom",
-              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Eitri",
-              "quote": "Three hundred Dwarves lived on this ring."
-            },
-            {
-              "source": "Scraps from the Loft (film dialogue)",
-              "url": "https://scrapsfromtheloft.com/movies/avengers-infinity-war-transcript/",
-              "quote": "300 dwarves lived on this ring."
-            }
-          ],
-          "prompt": "في «Avengers: Infinity War»، كم قزم كانوا عايشين في المكان اللي يصنعون فيه سلاح ثور؟",
-          "correctValue": 300,
-          "slider": {
-            "min": 0,
-            "max": 700,
-            "step": 1,
-            "unit": "قزم"
           }
         },
         {
@@ -3532,7 +3439,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Then, with no apparent combat training but a roadshow-bred sense of showmanship, he mobilizes a rescue mission to liberate his best friend, Bucky (Sebastian Stan), and incidentally frees 400 Allied soldiers for good measure"
             }
           ],
-          "prompt": "في «Captain America: The First Avenger»، كم أسير تقريباً حرّر ستيف من قاعدة هايدرا لحاله؟",
+          "prompt": "كم أسير حرّر ستيف من هايدرا في «Captain America: The First Avenger»؟",
           "correctValue": 400,
           "slider": {
             "min": 0,
@@ -3561,7 +3468,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Good evening Peter, you have 576 possible web-shooter combinations"
             }
           ],
-          "prompt": "في «Spider-Man: Homecoming»، كم طريقة لإطلاق الشبكة في بدلة ستارك المتطورة؟",
+          "prompt": "كم طريقة لإطلاق الشبكة في بدلة «Spider-Man: Homecoming»؟",
           "correctValue": 576,
           "slider": {
             "min": 0,
@@ -3570,7 +3477,8 @@ unstable claim. Arabic fandom spellings must match established usage.
             "unit": "طريقة"
           }
         }
-      ]
+      ],
+      "capacity": 19
     },
     {
       "familyKey": "who-said",

@@ -1185,7 +1185,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The dromedary has 22 milk teeth, which are eventually replaced by 34 permanent teeth."
             }
           ],
-          "prompt": "افتح فم الجمل البالغ وعدّ أسنانه. كم يطلع عندك؟",
+          "prompt": "كم سن عند الجمل البالغ؟",
           "correctValue": 34,
           "slider": {
             "min": 0,
@@ -1226,7 +1226,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "There are 24 teeth adapted for chewing"
             }
           ],
-          "prompt": "الفحل البالغ من الخيل عنده أسنان أكثر من الفرس. كم سن عنده؟",
+          "prompt": "كم سن عند الحصان الفحل؟",
           "correctValue": 40,
           "slider": {
             "min": 0,
@@ -1256,7 +1256,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "2 compound eyes made up of thousands of tiny lenses (one on each side of the head), 3 simple eyes on the top of the head"
             }
           ],
-          "prompt": "النحلة عيونها مو ثنتين وبس. كم عين عندها؟",
+          "prompt": "كم عين عند النحلة؟",
           "correctValue": 5,
           "slider": {
             "min": 0,
@@ -1287,7 +1287,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "from six to twelve eyes, depending on the species"
             }
           ],
-          "prompt": "العقرب نظره ضعيف مع إن عيونه كثيرة. أكثر الأنواع عيون، كم عين عنده؟",
+          "prompt": "كم أكثر عدد عيون عند العقرب؟",
           "correctValue": 12,
           "slider": {
             "min": 0,
@@ -1317,7 +1317,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Camel spiders have eight legs and two pedipalps"
             }
           ],
-          "prompt": "أبو شبث شكله يخدع وتحسب رجوله أكثر من الصدق. كم رجل عنده فعلًا؟",
+          "prompt": "كم رجل عند أبو شبث؟",
           "correctValue": 8,
           "slider": {
             "min": 0,
@@ -1348,7 +1348,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "camels have fat pads on their two-toed feet"
             }
           ],
-          "prompt": "لو عدّينا أصابع الجمل في رجوله الأربع كلها، كم المجموع؟",
+          "prompt": "كم إصبع في أرجل الجمل الأربع؟",
           "correctValue": 8,
           "slider": {
             "min": 0,
@@ -1378,7 +1378,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "( I 0/4, C 0/0, P 3/3, M 3/3 ) = 32"
             }
           ],
-          "prompt": "معزة بالغة قاعدة تمضغ قدامك. كم سن عندها بالمجموع؟",
+          "prompt": "كم سن عند المعزة البالغة؟",
           "correctValue": 32,
           "slider": {
             "min": 0,
@@ -1408,7 +1408,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Adult Dog = 42 Permanent Teeth"
             }
           ],
-          "prompt": "السلوقي البالغ أسنانه أكثر من أسنان الإنسان. كم سن عنده؟",
+          "prompt": "كم سن عند الكلب السلوقي؟",
           "correctValue": 42,
           "slider": {
             "min": 0,
@@ -1439,7 +1439,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "they can maintain a speed of 40 km/h (11 m/s; 25 mph) for an hour"
             }
           ],
-          "prompt": "الجمل يقدر يثبت على سرعة وحدة قريب الساعة وهو يركض. كم سرعته تقريبًا؟",
+          "prompt": "كم سرعة الجمل إذا ركض ساعة كاملة؟",
           "correctValue": 40,
           "slider": {
             "min": 0,
@@ -1469,7 +1469,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The jerboa can move 15 to 16 miles per hour."
             }
           ],
-          "prompt": "الجربوع بحجم اليد ويهرب على رجلين. سرعته توصل لين كم تقريبًا؟",
+          "prompt": "كم أقصى سرعة للجربوع؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -1499,7 +1499,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "a bee's flight speed averages about 15 miles per hour"
             }
           ],
-          "prompt": "لو سابقت نحلة عسل بالسيكل، هي تطير بسرعة كم تقريبًا؟",
+          "prompt": "كم سرعة نحلة العسل وهي تطير؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -1560,7 +1560,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "to a whopping 690 breaths/minute"
             }
           ],
-          "prompt": "الفنك في عز الحر يلهث عشان يبرد. كم نفس ياخذ في الدقيقة لين أقصى حد؟",
+          "prompt": "كم نفس ياخذ الفنك بالدقيقة وهو يلهث؟",
           "correctValue": 690,
           "slider": {
             "min": 0,
@@ -1591,7 +1591,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "females can give birth to up to 100 offspring"
             }
           ],
-          "prompt": "كم صغير ممكن يطلع للعقربة دفعة وحدة، كحد أقصى تقريبًا؟",
+          "prompt": "كم أكثر عدد صغار تولدهم العقربة مرة وحدة؟",
           "correctValue": 100,
           "slider": {
             "min": 0,
@@ -1622,7 +1622,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "A sheep said to be the most expensive in the world has sold for £367,500"
             }
           ],
-          "prompt": "سنة 2020 انباع خروف في اسكتلندا بسعر قياسي عالمي. كم ألف جنيه إسترليني تقريبًا؟",
+          "prompt": "بكم ألف جنيه انباع أغلى خروف سنة 2020؟",
           "correctValue": 368,
           "slider": {
             "min": 0,
@@ -1695,7 +1695,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "A very thirsty animal can drink 30 gallons of water in only 13 minutes."
             }
           ],
-          "prompt": "جمل عطشان حيل قدامه 113 لتر ماي. في كم دقيقة يقدر يخلصها؟",
+          "prompt": "في كم دقيقة يشرب الجمل 113 لتر ماي؟",
           "correctValue": 13,
           "slider": {
             "min": 0,
@@ -1726,7 +1726,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "gestation period of about 18 months"
             }
           ],
-          "prompt": "الحمل عند بعض العقارب أطول من حمل الناقة. يوصل لين كم شهر؟",
+          "prompt": "كم شهر أطول حمل عند العقارب؟",
           "correctValue": 18,
           "slider": {
             "min": 0,
@@ -1756,7 +1756,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Typically, it takes a queen 16 days to reach adulthood"
             }
           ],
-          "prompt": "ملكة النحل تكبر أسرع من باقي الخلية. من بيضة لين ملكة كاملة، كم يوم؟",
+          "prompt": "كم يوم تاخذ ملكة النحل لين تكبر؟",
           "correctValue": 16,
           "slider": {
             "min": 0,
@@ -1787,7 +1787,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "After dodging the shearer’s blades for six years"
             }
           ],
-          "prompt": "خروف في نيوزيلندا هرب من الجزّ وعاش في الكهوف لين صار كورة صوف، وسموه «شريك». كم سنة قعد هارب؟",
+          "prompt": "كم سنة هرب الخروف «شريك» من الجزّ؟",
           "correctValue": 6,
           "slider": {
             "min": 0,
@@ -1817,7 +1817,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "These quills can grow up to 51 cm (20 in) long"
             }
           ],
-          "prompt": "أطول شوكة في ظهر النيص توصل لين كم سنتي تقريبًا؟",
+          "prompt": "كم سنتي أطول شوكة في ظهر النيص؟",
           "correctValue": 50,
           "slider": {
             "min": 0,
@@ -1847,7 +1847,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Can leap horizontally about 1.2 m (4 ft)"
             }
           ],
-          "prompt": "الفنك أصغر ثعلب وحجمه أصغر من القطو. نطّته لقدام توصل لين كم سنتي تقريبًا؟",
+          "prompt": "كم سنتي يقطع الفنك في نطّة وحدة؟",
           "correctValue": 120,
           "slider": {
             "min": 0,
@@ -1877,7 +1877,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "perhaps ten feet in length"
             }
           ],
-          "prompt": "لو خاف الجربوع ونطّ أقوى نطّة عنده، يقطع لين كم سنتي تقريبًا؟",
+          "prompt": "كم سنتي يقطع الجربوع في نطّة وحدة؟",
           "correctValue": 300,
           "slider": {
             "min": 0,
@@ -1946,7 +1946,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The condition makes fainting goats collapse on the ground with their bodies stiff and rigid."
             }
           ],
-          "prompt": "فيه نوع معز مشهور إنه يطيح لو ارتاع. وش يصير له فعلًا؟",
+          "prompt": "وش يصير للمعز اللي يطيح إذا ارتاع؟",
           "options": [
             "عضلاته تتيبّس وهو صاحي",
             "يغمى عليه كم ثانية",
@@ -1981,7 +1981,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Once a day for the first four weeks of their lives, the leverets gather at sunset to be fed"
             }
           ],
-          "prompt": "الأرنبة البرية تخلي عيالها في العشب وتروح عنهم. كم مرة ترجع ترضعهم في اليوم؟",
+          "prompt": "كم مرة ترضع الأرنبة البرية عيالها في اليوم؟",
           "options": [
             "مرة وحدة",
             "4 مرات",
@@ -2015,7 +2015,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "If that doesn't work, they may charge backwards into the predator."
             }
           ],
-          "prompt": "النيص هزّ شوكه يحذّر، والعدو ما راح. وش حركته الجاية؟",
+          "prompt": "وش يسوي النيص إذا ما خاف عدوه؟",
           "options": [
             "يهجم عليه بظهره",
             "يرمي عليه الشوك من بعيد",
@@ -2049,7 +2049,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Instead of reacting quickly like a flighty horse, a donkey stops to assess a situation before moving forward."
             }
           ],
-          "prompt": "الحصان لو ارتاع يهج. والحمار غالبًا وش يسوي؟",
+          "prompt": "وش يسوي الحمار إذا ارتاع؟",
           "options": [
             "يوقف مكانه ويفكر",
             "يهج أسرع من الحصان",
@@ -2083,7 +2083,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "its loose skin enables it to twist round and bite its attacker"
             }
           ],
-          "prompt": "وحش مسك غرير العسل من قفا رقبته. كيف يفلت؟",
+          "prompt": "كيف يفلت غرير العسل إذا انمسك من رقبته؟",
           "options": [
             "يلف داخل جلده ويعضه",
             "يترك له جلده ويهرب",
@@ -2118,7 +2118,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "this rubbing produces a rasping noise"
             }
           ],
-          "prompt": "الأفعى أم قرون تطلع صوت تحذير قبل ما تلدغ. من وين يجي الصوت؟",
+          "prompt": "من وين يجي صوت تحذير الأفعى أم قرون؟",
           "options": [
             "من حكّ جسمها ببعضه",
             "من جرس في آخر ذيلها",
@@ -2152,7 +2152,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "it will lick and bite the source, then form a scented froth in its mouth and paste it on its spines with its tongue"
             }
           ],
-          "prompt": "القنفذ شم ريحة جديدة وغريبة عليه. وش الحركة العجيبة اللي يسويها؟",
+          "prompt": "وش يسوي القنفذ إذا شم ريحة جديدة؟",
           "options": [
             "يغطي شوكه برغوة من فمه",
             "يدفن نفسه في الرمل",
@@ -2186,7 +2186,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Locusts can even change color and body shape when they move into this phase."
             }
           ],
-          "prompt": "الجراد لو ازدحم وصار سرب، وش يتغير فيه غير تصرفاته؟",
+          "prompt": "وش يتغير في الجراد إذا صار سرب؟",
           "options": [
             "لون جسمه",
             "عدد رجوله",
@@ -2220,7 +2220,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "it digs shallow depressions in the soft ground under shrubs or trees for resting"
             }
           ],
-          "prompt": "المها تعبانة من الحر وتبي ترتاح. وش تسوي بالأرض؟",
+          "prompt": "كيف ترتاح المها من الحر؟",
           "options": [
             "تحفر حفرة بسيطة وتنسدح",
             "تفرش شجر وتنام فوقه",
@@ -2254,7 +2254,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "recycle the amino acids that make up the silk proteins by ingesting the silk"
             }
           ],
-          "prompt": "عناكب كثيرة تبدّل بيتها كل ليلة. وش تسوي بخيوط البيت القديم؟",
+          "prompt": "وش تسوي العناكب بخيوط بيتها القديم؟",
           "options": [
             "تاكلها",
             "تخزنها في جحرها",
@@ -2288,7 +2288,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "On warm days with rising air currents, the spiderlings are lifted into the air and carried away."
             }
           ],
-          "prompt": "العنكبوت الصغير يبي ينتقل لمكان بعيد وما عنده أجنحة. كيف يسافر؟",
+          "prompt": "كيف يسافر العنكبوت الصغير لمكان بعيد؟",
           "options": [
             "يطلّع خيط ويشيله الهوا",
             "يتعلق في ريش الطيور",
@@ -2323,7 +2323,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "mouth is lined with raised, cone-shaped structures called papillae"
             }
           ],
-          "prompt": "الجمل ياكل الشوك كأنه بطاطس. لو فتحت فمه، وش تلقى على جوانبه من داخل؟",
+          "prompt": "وش اللي يحمي فم الجمل من الشوك؟",
           "options": [
             "نتوءات لحم مثل الأصابع",
             "جلد أملس مثل البلاستيك",
@@ -2358,7 +2358,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "the camel’s thick fur, which provides an insulating layer that slows down the blazing sun’s heating impact"
             }
           ],
-          "prompt": "واحد حلق وبر جمله في عز الصيف يبي يريحه. وش يصير للجمل وهو واقف في الشمس؟",
+          "prompt": "وش يصير للجمل لو حلقوا وبره بالصيف؟",
           "options": [
             "يعرق أكثر",
             "يبرد ويقل عرقه",
@@ -2393,7 +2393,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "moisture in its breath condenses in the turbinates and the camel exhales dry air"
             }
           ],
-          "prompt": "الجمل يوفّر الماي بطريقة ما تخطر على البال مع كل نفس. وش يسوي خشمه؟",
+          "prompt": "كيف يوفّر خشم الجمل الماي؟",
           "options": [
             "يرجّع الماي اللي في نفَسه",
             "يشرب الندى من الهوا",
@@ -2428,7 +2428,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Red blood cells are oval (round in other mammals)"
             }
           ],
-          "prompt": "دم الجمل فيه شي غريب يساعده وقت العطش. وش الغريب في خلاياه الحمرا؟",
+          "prompt": "وش الغريب في خلايا دم الجمل الحمرا؟",
           "options": [
             "شكلها بيضاوي مو مدوّر",
             "لونها أغمق من المعتاد",
@@ -2463,7 +2463,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "dromedaries move both legs on one side of the body at the same time"
             }
           ],
-          "prompt": "قلّد مشية الجمل: أي رجلين تتحرك مع بعض؟",
+          "prompt": "أي رجلين يحركها الجمل مع بعض وهو يمشي؟",
           "options": [
             "اللي في نفس الجهة",
             "الأمامية مع الخلفية بالعكس",
@@ -2497,7 +2497,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "which serve to dissipate heat and listen for underground prey"
             }
           ],
-          "prompt": "أذان الفنك كبيرة على جسمه. غير السمع، بوش تفيده؟",
+          "prompt": "وش فايدة أذان الفنك الكبيرة غير السمع؟",
           "options": [
             "تبرّد جسمه",
             "تغطي عيونه من الغبار",
@@ -2531,7 +2531,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "protecting them from the desert's hot surfaces"
             }
           ],
-          "prompt": "قط الرمال يمشي على رمل حار ولا يهتم. وش السر؟",
+          "prompt": "وش يحمي قط الرمال من الرمل الحار؟",
           "options": [
             "شعر كثيف تحت رجوله",
             "جلد سميك مثل الخف",
@@ -2565,7 +2565,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The soles of their feet are rubber-like and are kept moist by a glandular secretion."
             }
           ],
-          "prompt": "الوبر يتسلق الصخر الأملس وما يزلق. لو شفت بطن رجله، كيف تلقاه؟",
+          "prompt": "كيف بطن رجل الوبر؟",
           "options": [
             "رطب ومطاطي",
             "خشن مثل المبرد",
@@ -2599,7 +2599,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "depending on its food to meet its need for water. It may never actually drink free water throughout its life."
             }
           ],
-          "prompt": "الجربوع يعيش في البر وما يشرب ماي. من وين يجيه الماي؟",
+          "prompt": "من وين يجي الماي للجربوع؟",
           "options": [
             "من الأكل اللي ياكله",
             "من ندى يلحسه عن الصخر",
@@ -2633,7 +2633,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "dark gray to nearly black at low temperatures"
             }
           ],
-          "prompt": "ضب طلع من جحره ولونه غامق قريب الأسود. وش حالته؟",
+          "prompt": "وش حالة الضب إذا صار لونه غامق؟",
           "options": [
             "بردان",
             "جوعان",
@@ -2667,7 +2667,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "which they keep clean by licking it with their tongues"
             }
           ],
-          "prompt": "الوزغ ما يقدر يرمش. كيف ينظف عيونه؟",
+          "prompt": "كيف ينظف الوزغ عيونه؟",
           "options": [
             "يلحسها بلسانه",
             "يمسحها برجله",
@@ -2741,7 +2741,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The behavior facilitates the transfer of pheromones and other scents into the vomeronasal organ"
             }
           ],
-          "prompt": "حصان رفع راسه وشفته كأنه يضحك للكاميرا. وش يسوي فعلًا؟",
+          "prompt": "وش يسوي الحصان لما يرفع شفته كأنه يضحك؟",
           "options": [
             "يركز في ريحة",
             "يهدد اللي قدامه",
@@ -2775,7 +2775,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "they are seeking out shade to hide in"
             }
           ],
-          "prompt": "أبو شبث يلحقك في البر وأنت تركض. وش يبي منك؟",
+          "prompt": "وش يبي منك أبو شبث وهو يلحقك؟",
           "options": [
             "ظلّك",
             "دمّك",
@@ -2844,7 +2844,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The boxing usually occurs when a male is being too persistent with a female"
             }
           ],
-          "prompt": "أرنبين بر واقفين ويتلاكمون مثل حلبة. غالبًا وش السالفة؟",
+          "prompt": "ليش تتلاكم أرانب البر؟",
           "options": [
             "أنثى تصد ذكر لحوح",
             "ذكرين يتهاوشون على أنثى",
@@ -2878,7 +2878,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Each locust can eat its weight in plants each day"
             }
           ],
-          "prompt": "الجرادة الوحدة كم تاكل في اليوم من الأخضر تقريبًا؟",
+          "prompt": "كم تاكل الجرادة في اليوم؟",
           "options": [
             "قد وزنها كامل",
             "عُشر وزنها بس",
@@ -2912,7 +2912,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "If a chameleon’s tail is severed, it won’t grow a replacement."
             }
           ],
-          "prompt": "الوزغ لو راح ذيله طلع له غيره. والحرباء لو راح ذيلها؟",
+          "prompt": "وش يصير للحرباء لو راح ذيلها؟",
           "options": [
             "ما يطلع لها غيره أبد",
             "يطلع لها واحد أقصر",
@@ -2947,7 +2947,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "an inflatable diverticulum on the palate"
             }
           ],
-          "prompt": "البالون الوردي اللي يطلعه فحل الإبل من فمه عشان يستعرض، وش هو فعلًا؟",
+          "prompt": "وش البالون الوردي اللي يطلع من فم الجمل؟",
           "options": [
             "جزء من سقف حلقه",
             "طرف لسانه",
@@ -2982,7 +2982,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "is really a combination of saliva and regurgitated stomach contents"
             }
           ],
-          "prompt": "الجمل لو عصّب وتفل عليك، وش اللي جاك أغلبه؟",
+          "prompt": "وش أغلب اللي يتفله الجمل؟",
           "options": [
             "أكل من معدته",
             "ريق صافي",
@@ -3017,7 +3017,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Newborn calves are born without humps, but smaller peaks hide under tassels of curly hair"
             }
           ],
-          "prompt": "الحوار أول ما ينولد، وش الشي اللي عند أمه وما تشوفه بارز فيه؟",
+          "prompt": "وش اللي ما يبرز في الحوار وقت ولادته؟",
           "options": [
             "السنام",
             "الرموش",
@@ -3052,7 +3052,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Horses cannot vomit"
             }
           ],
-          "prompt": "وش الشي اللي تسويه أنت وما يقدر عليه الحصان أبد؟",
+          "prompt": "وش اللي ما يقدر عليه الحصان أبد؟",
           "options": [
             "يستفرغ",
             "يعطس",
@@ -3087,7 +3087,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Grays are typically born a darker color, but their coat will be completely or almost completely white by 6-12 years of age"
             }
           ],
-          "prompt": "أغلب الخيل اللي تشوفها بيضا، كيف كان لونها يوم انولدت؟",
+          "prompt": "كيف لون أغلب الخيل البيضا وقت ولادتها؟",
           "options": [
             "غامق وفتح مع العمر",
             "أبيض من أول يوم",
@@ -3121,7 +3121,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "It is the offspring of a male donkey (a jack) and a female horse (a mare)."
             }
           ],
-          "prompt": "البغل ولد مين ومين؟ انتبه، الترتيب يفرق.",
+          "prompt": "مين أبو البغل ومين أمه؟",
           "options": [
             "أبوه حمار وأمه فرس",
             "أبوه حصان وأمه حمارة",
@@ -3156,7 +3156,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Bones in their lower jaws pick up vibrations from rodents and other scurrying animals."
             }
           ],
-          "prompt": "الحية ما لها أذان برا. وش اللي يلقط الاهتزاز من الأرض ويوصله لأذنها الداخلية؟",
+          "prompt": "بإيش تلقط الحية اهتزاز الأرض؟",
           "options": [
             "عظم فكها",
             "طرف لسانها",

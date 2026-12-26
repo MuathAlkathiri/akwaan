@@ -37,7 +37,7 @@
         "البحث عن نيمو",
         "Finding Nemo"
       ],
-      "prompt": "في «البحث عن نيمو» (Finding Nemo)، كم بيضة تقريباً كانت عند أبو نيمو وأمه بأول الفيلم؟",
+      "prompt": "كم بيضة كانت عند أهل نيمو في «Finding Nemo»؟",
       "value": 400,
       "unit": "بيضة",
       "sources": [
@@ -64,7 +64,7 @@
         "البحث عن نيمو",
         "Finding Nemo"
       ],
-      "prompt": "في «البحث عن نيمو» (Finding Nemo)، كم عمر السلحفاة كراش (كروات) على كلامه؟",
+      "prompt": "كم عمر السلحفاة كراش في «Finding Nemo»؟",
       "value": 150,
       "unit": "سنة",
       "sources": [
@@ -91,7 +91,7 @@
         "زوتوبيا",
         "Zootopia"
       ],
-      "prompt": "في «زوتوبيا»، كم أخ وأخت عند الأرنبة جودي؟",
+      "prompt": "كم أخ وأخت عند الأرنبة جودي في «Zootopia»؟",
       "value": 275,
       "unit": "أخ وأخت",
       "sources": [
@@ -118,7 +118,7 @@
         "زوتوبيا",
         "Zootopia"
       ],
-      "prompt": "في «زوتوبيا»، كم دولار باليوم يقول الثعلب نِك إنه يكسب؟",
+      "prompt": "كم دولار يكسب الثعلب نِك باليوم في «Zootopia»؟",
       "value": 200,
       "unit": "دولار",
       "sources": [
@@ -144,7 +144,7 @@
       "subject": [
         "WALL-E"
       ],
-      "prompt": "في «WALL-E»، كم سنة مرّت من يوم تركوا البشر الأرض؟",
+      "prompt": "كم سنة مرّت من تركوا البشر الأرض في «WALL-E»؟",
       "value": 700,
       "unit": "سنة",
       "sources": [
@@ -171,7 +171,7 @@
         "موانا",
         "Moana"
       ],
-      "prompt": "في «موانا»، كم سنة تقريباً بين سرقة ماوي للقلب واختيار البحر للبطلة؟",
+      "prompt": "كم سنة مرّت على سرقة ماوي للقلب في «Moana»؟",
       "value": 1000,
       "unit": "سنة",
       "sources": [
@@ -198,7 +198,7 @@
         "الجميلة والوحش",
         "Beauty and the Beast"
       ],
-      "prompt": "في «الجميلة والوحش» (Beauty and the Beast)، كم بيضة ياكل جاستون باليوم بعد ما كبر، حسب أغنيته؟",
+      "prompt": "كم بيضة ياكل جاستون باليوم في «Beauty and the Beast»؟",
       "value": 60,
       "unit": "بيضة",
       "sources": [
@@ -225,7 +225,7 @@
         "إنكانتو",
         "Encanto"
       ],
-      "prompt": "في «إنكانتو»، كم سنة مرّت على شمعة العائلة السحرية وقت القصة؟",
+      "prompt": "كم سنة عمر الشمعة السحرية في «Encanto»؟",
       "value": 50,
       "unit": "سنة",
       "sources": [
@@ -252,7 +252,7 @@
         "رالف المدمر",
         "Wreck-It Ralph"
       ],
-      "prompt": "في Wreck-It Ralph («رالف المدمر»)، كم سنة كمّلت اللعبة يوم سووا لها حفلة وما عزموا رالف؟",
+      "prompt": "كم سنة كمّلت لعبة رالف في «Wreck-It Ralph»؟",
       "value": 30,
       "unit": "سنة",
       "sources": [
@@ -279,7 +279,7 @@
         "رابونزل",
         "Tangled"
       ],
-      "prompt": "في Tangled («رابونزل»)، كم سنة تقريباً قضتها البطلة محبوسة بالبرج؟",
+      "prompt": "كم سنة قضتها رابونزل بالبرج في «Tangled»؟",
       "value": 18,
       "unit": "سنة",
       "sources": [
@@ -296,33 +296,6 @@
       ]
     },
     {
-      "key": "dp-y-supers",
-      "template": "how-years",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "The story jumps 15 years after the heroes are banned.",
-      "subject": [
-        "الخارقون",
-        "The Incredibles"
-      ],
-      "prompt": "في The Incredibles («الخارقون»)، كم سنة مرّت بين منع الأبطال وشغل بوب بالتأمين؟",
-      "value": 15,
-      "unit": "سنة",
-      "sources": [
-        {
-          "source": "Wikiquote",
-          "url": "https://en.wikiquote.org/wiki/The_Incredibles",
-          "quote": "[Title card reading: \"15 Years Later\"."
-        },
-        {
-          "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/The_Incredibles",
-          "quote": "Fifteen years later, Bob lives with Helen and their children, Violet, Dash, and baby Jack-Jack, in a quiet suburb of Metroville."
-        }
-      ]
-    },
-    {
       "key": "dp-y-aurora",
       "template": "how-years",
       "difficulty": "easy",
@@ -333,7 +306,7 @@
         "الجميلة النائمة",
         "Sleeping Beauty"
       ],
-      "prompt": "في «الجميلة النائمة» (Sleeping Beauty)، اللعنة قالت إن المغزل يصيب الأميرة بعيد ميلادها الكم؟",
+      "prompt": "بأي عمر تصيب اللعنة الأميرة في «Sleeping Beauty»؟",
       "value": 16,
       "unit": "سنة",
       "sources": [
@@ -360,7 +333,7 @@
         "حكاية لعبة 3",
         "Toy Story 3"
       ],
-      "prompt": "في «حكاية لعبة 3» (Toy Story 3)، كم عمر آندي وهو يجهز للجامعة؟",
+      "prompt": "كم عمر آندي في «Toy Story 3»؟",
       "value": 17,
       "unit": "سنة",
       "sources": [
@@ -377,60 +350,6 @@
       ]
     },
     {
-      "key": "dp-d-helium",
-      "template": "how-many",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Carl says the helium will last three days at best.",
-      "subject": [
-        "فوق",
-        "Up"
-      ],
-      "prompt": "في Up («فوق»)، كم يوم قال كارل إن الهيليوم بيصمد؟",
-      "value": 3,
-      "unit": "يوم",
-      "sources": [
-        {
-          "source": "Wikiquote",
-          "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
-          "quote": "We have three days, at best, before the helium leaks out of those balloons."
-        },
-        {
-          "source": "Pixar Wiki",
-          "url": "https://pixar.fandom.com/wiki/Carl_Fredricksen",
-          "quote": "hoping to reach the falls before the balloons deflate in what Carl predicted to be three days."
-        }
-      ]
-    },
-    {
-      "key": "dp-d-final",
-      "template": "how-many",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "The tiebreaker race is one week after the tie.",
-      "subject": [
-        "سيارات",
-        "Cars"
-      ],
-      "prompt": "في «سيارات» (Cars)، كم يوم بين سباق التعادل والسباق الفاصل بكاليفورنيا؟",
-      "value": 7,
-      "unit": "يوم",
-      "sources": [
-        {
-          "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Cars_(film)",
-          "quote": "The race ends in a three-way tie between the leaders, setting the stage for a decisive tiebreaker race at the Los Angeles International Speedway in one week."
-        },
-        {
-          "source": "Scraps from the Loft",
-          "url": "https://scrapsfromtheloft.com/movies/cars-2006-transcript/",
-          "quote": "between the three leaders will be held in California in one week."
-        }
-      ]
-    },
-    {
       "key": "dp-d-ariel",
       "template": "how-many",
       "difficulty": "easy",
@@ -441,7 +360,7 @@
         "حورية البحر",
         "The Little Mermaid"
       ],
-      "prompt": "في «حورية البحر» (The Little Mermaid)، كم يوم عطت أورسولا أرييل وهي بشرية؟",
+      "prompt": "كم يوم مهلة أرييل وهي بشرية في «The Little Mermaid»؟",
       "value": 3,
       "unit": "يوم",
       "sources": [
@@ -468,7 +387,7 @@
         "فروزن",
         "Frozen"
       ],
-      "prompt": "في «فروزن»، كم أخ أكبر من الأمير هانز؟",
+      "prompt": "كم أخ أكبر من الأمير هانز في «Frozen»؟",
       "value": 12,
       "unit": "أخ",
       "sources": [
@@ -495,7 +414,7 @@
         "سيارات",
         "Cars"
       ],
-      "prompt": "في «سيارات» (Cars)، كم مرة فاز الملك بالبطولة قبل اعتزاله؟",
+      "prompt": "كم مرة فاز الملك بالبطولة في «Cars»؟",
       "value": 7,
       "unit": "مرة",
       "sources": [
@@ -523,7 +442,7 @@
         "One Hundred and One Dalmatians",
         "101 Dalmatians"
       ],
-      "prompt": "في «101 كلب دلماسي» (‎101 Dalmatians)، كم جرو ولدت بيرديتا؟",
+      "prompt": "كم جرو ولدت بيرديتا في «‎101 Dalmatians»؟",
       "value": 15,
       "unit": "جرو",
       "sources": [
@@ -550,7 +469,7 @@
         "زوتوبيا",
         "Zootopia"
       ],
-      "prompt": "في «زوتوبيا»، كم ساعة عطى بوجو جودي عشان تحل القضية؟",
+      "prompt": "كم ساعة مهلة جودي عشان تحل القضية في «Zootopia»؟",
       "value": 48,
       "unit": "ساعة",
       "sources": [
@@ -567,33 +486,6 @@
       ]
     },
     {
-      "key": "dp-h-left",
-      "template": "how-hours",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Nick points out that ten hours are still left.",
-      "subject": [
-        "زوتوبيا",
-        "Zootopia"
-      ],
-      "prompt": "في «زوتوبيا»، كم ساعة قال نِك للمدير إنها باقية لجودي عشان تحل القضية؟",
-      "value": 10,
-      "unit": "ساعة",
-      "sources": [
-        {
-          "source": "Wikiquote",
-          "url": "https://en.wikiquote.org/wiki/Zootopia",
-          "quote": "You gave her the 48 hours, so technically we still have... [counts and holds out his paws] ten left to find our Mr. Otterton"
-        },
-        {
-          "source": "Disney Wiki",
-          "url": "https://disney.fandom.com/wiki/Nick_Wilde",
-          "quote": "noting that she still has ten hours left to solve the case."
-        }
-      ]
-    },
-    {
       "key": "dp-h-herc",
       "template": "how-hours",
       "difficulty": "medium",
@@ -604,7 +496,7 @@
         "هرقل",
         "Hercules"
       ],
-      "prompt": "في «هرقل»، كم ساعة طلب هيدز من البطل يتنازل عن قوته؟",
+      "prompt": "كم ساعة طلب هيدز من هرقل يتنازل عن قوته؟",
       "value": 24,
       "unit": "ساعة",
       "sources": [
@@ -619,39 +511,32 @@
           "quote": "manipulate him to give up his strength for twenty-four hours in return for Meg's safety."
         }
       ]
-    },
-    {
-      "key": "dp-h-bob",
-      "template": "how-hours",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Exhausted Bob sleeps 17 hours straight.",
-      "subject": [
-        "الخارقون 2",
-        "Incredibles 2"
-      ],
-      "prompt": "في Incredibles 2 («الخارقون 2»)، كم ساعة نام بوب بعد ما ترك الرضيع عند إيدنا المصممة؟",
-      "value": 17,
-      "unit": "ساعة",
-      "sources": [
-        {
-          "source": "The Ringer",
-          "url": "https://www.theringer.com/2018/06/15/movies/incredibles-2-mr-incredible-parenting-skills",
-          "quote": "Now Bob can sleep, and he does—for 17 straight hours!"
-        },
-        {
-          "source": "Movie Mistakes",
-          "url": "https://moviemistakes.com/film12345",
-          "quote": "he is woken up and Violet informs him he has slept for 17 hours."
-        }
-      ]
     }
   ],
   "withheld": [
     {
       "what": "(all withheld facts of this Scope)",
       "reason": "listed once, in dp-why.json"
+    },
+    {
+      "what": "dp-y-supers",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "dp-d-helium",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "dp-d-final",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "dp-h-left",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "dp-h-bob",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
     }
   ]
 }
