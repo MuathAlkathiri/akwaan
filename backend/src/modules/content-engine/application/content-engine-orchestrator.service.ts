@@ -73,6 +73,7 @@ import {
 } from './engine-credit-check.service';
 import { FactVerificationService } from './fact-verification.service';
 import { TravelCallPlaceService } from './travel-call-place.service';
+import { OwnerTasteService, type BatchTaste } from './owner-taste.service';
 import { placeHistory, travelCallAnswers } from '../domain/travel-call-places';
 import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
 import {
@@ -199,6 +200,8 @@ export class ContentEngineOrchestratorService {
     private readonly credits?: EngineCreditCheckService,
     @Optional()
     private readonly travelPlaces?: TravelCallPlaceService,
+    @Optional()
+    private readonly ownerTaste?: OwnerTasteService,
   ) {}
 
   /** The dish records a composed لا تحرقها item is checked against. */
@@ -728,6 +731,8 @@ export class ContentEngineOrchestratorService {
 
       // The slots as planned: the generator fills its own copy in as it goes.
       const plannedBatch = pinnedPlan ? structuredClone(pinnedPlan) : undefined;
+      // Read once for the batch and its replacement rounds.
+      let taste: BatchTaste | undefined;
       const write = async (
         over: Pick<GenerateInput, 'count' | 'generationPlan'> &
           Partial<GenerateInput>,
@@ -743,15 +748,25 @@ export class ContentEngineOrchestratorService {
             vehiclePhotoLibrary = [];
           }
         }
+        taste ??= await this.ownerTaste?.forBatch({
+          worldKey: job.worldKey,
+          mechanicKey: job.mechanicKey,
+          familyKeys: [
+            ...new Set(plannedBatch?.slots?.map((slot) => slot.familyKey)),
+          ],
+        });
+        // What the owner loved is shown to be learnt from, never copied: last
+        // in the list, where its limit cuts nothing off.
+        const loved = new Set(taste?.avoid);
         await this.generator.generate({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
           attempt: job.attempts,
           context,
-          existingPrompts,
           existingEntityIds,
           ...(triedEntityIds.length ? { triedEntityIds } : {}),
           ...(ownerRejections.length ? { ownerRejections } : {}),
+          ...(taste ? { ownerTaste: taste.taste } : {}),
           ...(answerLibrary.length ? { answerLibrary } : {}),
           ...(vehiclePhotoLibrary.length ? { vehiclePhotoLibrary } : {}),
           ...(provenance.spec
@@ -762,6 +777,12 @@ export class ContentEngineOrchestratorService {
               }
             : {}),
           ...over,
+          existingPrompts: [
+            ...(over.existingPrompts ?? existingPrompts).filter(
+              (line) => !loved.has(line),
+            ),
+            ...loved,
+          ],
         });
       };
 

@@ -33,6 +33,7 @@ export function engineRun(options: {
   mechanicKey?: string;
   env?: Record<string, string>;
   credits?: object;
+  taste?: object;
   verify?: jest.Mock;
   judge?: jest.Mock;
   enrich?: (input: Record<string, any>) => Promise<Record<string, any>> | null;
@@ -60,7 +61,7 @@ export function engineRun(options: {
     decisionLoopGuidelines: [],
     antiPatterns: [],
     correctnessRequirements: [],
-    mediaIntent: {},
+    mediaIntent: { allowedAspectRatios: [] },
     slots,
   };
   const plan = { ...base, digest: computeGenerationPlanDigest(base as never) };
@@ -256,8 +257,14 @@ export function engineRun(options: {
     { get: (key: string) => env[key] },
     { isAvailable: () => true, enrich: spy('enrich', enrich) },
   ];
-  // The credit check is the constructor's last, after six services unused here.
-  args.push(...Array.from({ length: 6 }, () => undefined), options.credits);
+  // The credit check comes after six services unused here, the owner's taste
+  // after one more.
+  args.push(
+    ...Array.from({ length: 6 }, () => undefined),
+    options.credits,
+    undefined,
+    options.taste,
+  );
   const service = new (
     ContentEngineOrchestratorService as unknown as new (
       ...input: unknown[]
