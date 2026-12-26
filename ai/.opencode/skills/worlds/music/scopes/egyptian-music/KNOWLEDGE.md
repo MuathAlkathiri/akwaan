@@ -747,8 +747,7 @@ associations are deterministic and safe for flagship material.
         {
           "key": "complete-last-word",
           "name": "الكلمة الأخيرة",
-          "brief": "العنوان ناقص كلمته الأخيرة",
-          "capacity": 12
+          "brief": "العنوان ناقص كلمته الأخيرة"
         },
         {
           "key": "complete-first-word",
@@ -756,7 +755,7 @@ associations are deterministic and safe for flagship material.
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 12,
+      "capacity": 120,
       "bank": [
         {
           "key": "tc-eg-sherine-ah-ya-leil",

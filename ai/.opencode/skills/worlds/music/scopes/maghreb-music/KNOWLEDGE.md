@@ -763,8 +763,7 @@ for flagship material.
         {
           "key": "complete-last-word",
           "name": "الكلمة الأخيرة",
-          "brief": "العنوان ناقص كلمته الأخيرة",
-          "capacity": 13
+          "brief": "العنوان ناقص كلمته الأخيرة"
         },
         {
           "key": "complete-first-word",
@@ -772,7 +771,7 @@ for flagship material.
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 13,
+      "capacity": 100,
       "bank": [
         {
           "key": "tc-ma-saad-enty-baghya",

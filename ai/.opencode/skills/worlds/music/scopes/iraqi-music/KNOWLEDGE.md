@@ -746,17 +746,15 @@ associations are deterministic and safe for flagship material.
         {
           "key": "complete-last-word",
           "name": "الكلمة الأخيرة",
-          "brief": "العنوان ناقص كلمته الأخيرة",
-          "capacity": 13
+          "brief": "العنوان ناقص كلمته الأخيرة"
         },
         {
           "key": "complete-first-word",
           "name": "الكلمة الأولى",
-          "brief": "العنوان ناقص كلمته الأولى",
-          "capacity": 1
+          "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 14,
+      "capacity": 120,
       "bank": [
         {
           "key": "tc-iq-kazem-zidini",

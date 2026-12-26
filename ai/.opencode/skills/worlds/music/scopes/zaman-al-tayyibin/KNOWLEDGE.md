@@ -1007,8 +1007,7 @@ credits, chart and view counts, anything about an artist's death.
         {
           "key": "complete-last-word",
           "name": "الكلمة الأخيرة",
-          "brief": "العنوان ناقص كلمته الأخيرة",
-          "capacity": 14
+          "brief": "العنوان ناقص كلمته الأخيرة"
         },
         {
           "key": "complete-first-word",
@@ -1021,7 +1020,7 @@ credits, chart and view counts, anything about an artist's death.
           "brief": "عنوان من 4 كلمات أو أكثر ناقص كلمة من وسطه"
         }
       ],
-      "capacity": 14,
+      "capacity": 40,
       "bank": [
         {
           "key": "tc-zt-omkalthoum-fat-almiad",

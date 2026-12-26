@@ -751,8 +751,7 @@ deterministic and safe for flagship material.
         {
           "key": "complete-last-word",
           "name": "الكلمة الأخيرة",
-          "brief": "العنوان ناقص كلمته الأخيرة",
-          "capacity": 14
+          "brief": "العنوان ناقص كلمته الأخيرة"
         },
         {
           "key": "complete-first-word",
@@ -760,7 +759,7 @@ deterministic and safe for flagship material.
           "brief": "العنوان ناقص كلمته الأولى"
         }
       ],
-      "capacity": 14,
+      "capacity": 120,
       "bank": [
         {
           "key": "tc-lv-fayrouz-nassam",
