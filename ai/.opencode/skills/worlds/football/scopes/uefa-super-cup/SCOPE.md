@@ -28,7 +28,7 @@
 | 13 | `event-year` | سنة الحدث | Text only | `closest` |
 | 14 | `goal-minute` | دقيقة الهدف | Text only | `closest` |
 | 15 | `age-at-moment` | العمر في اللحظة | Text only | `closest` |
-| 16 | `years-between` | الفارق بين حدثين | Text only | `closest` |
+| 16 | `years-between` | الفارق بين حدثين (موقوفة) | Text only | `closest` |
 | 17 | `final-attendance` | حضور المباراة | Text only | `closest` |
 | 18 | `top5-winners` | أكثر 5 تتويجًا | Text Layout | `ranking` |
 | 19 | `top5-scorers` | أفضل 5 هدافين | Text Layout | `ranking` |
@@ -40,7 +40,7 @@
 | 25 | `final-opponent` | الخصم في النهائي | Text Layout | `multiple_choice` |
 | 26 | `final-scoreline` | نتيجة النهائي | Text Layout | `multiple_choice` |
 | 27 | `final-shootout` | نتيجة الترجيح | Text Layout | `multiple_choice` |
-| 28 | `order-position` | موضعه في التسلسل | Text only | `closest` |
+| 28 | `order-position` | موضعه في التسلسل (موقوفة) | Text only | `closest` |
 | 29 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 30 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 

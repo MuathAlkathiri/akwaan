@@ -22,7 +22,7 @@
 | 4 | `weapon-or-relic` | السلاح وصاحبه | Text Layout | `multiple_choice, match` |
 | 5 | `mentor-student` | من علّم من | Text Layout | `multiple_choice, match` |
 | 6 | `faction-member` | الانتماء | Text Layout | `multiple_choice, match` |
-| 7 | `name-fragment` | إكمال الاسم | Text Layout | `multiple_choice, match` |
+| 7 | `name-fragment` | إكمال الاسم (موقوفة) | Text Layout | `multiple_choice, match` |
 | 8 | `character-to-work` | الشخصية لأي عمل | Text Layout | `multiple_choice, match` |
 | 9 | `odd-one-out` | الشاذ من أربعة | Text Layout | `multiple_choice` |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | Text Layout | `multiple_choice, match` |
@@ -37,12 +37,14 @@
 | 19 | `power-number` | رقم من العالم | Text only | `closest` |
 | 20 | `size-or-height` | الحجم أو الطول | Text only | `closest` |
 | 21 | `release-year` | سنة الصدور | Text only | `closest` |
-| 22 | `order-position` | موضعه في التسلسل | Text only | `closest` |
+| 22 | `order-position` | موضعه في التسلسل (موقوفة) | Text only | `closest` |
 | 23 | `titan-form-owner` | شكل العملاق وصاحبه | Text Layout | `multiple_choice, match` |
-| 24 | `corps-member` | الانتماء للفيلق | Text Layout | `multiple_choice, match` |
+| 24 | `corps-member` | الانتماء للفيلق (موقوفة) | Text Layout | `multiple_choice, match` |
 | 25 | `wall-order` | ترتيب الأسوار | Text only | `closest` |
 | 26 | `titan-size` | حجم العملاق | Text only | `closest` |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
 | 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 | 30 | `aot-visual-icon` | عمالقة ورموز القصة | Image | `match` |
+| 31 | `episode-number` | في أي حلقة؟ | Text only | `closest` |
+| 32 | `character-height` | كم طوله؟ | Text only | `closest` |

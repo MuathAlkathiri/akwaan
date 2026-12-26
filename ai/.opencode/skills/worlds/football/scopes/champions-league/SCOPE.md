@@ -27,7 +27,7 @@
 | 13 | `event-year` | سنة الحدث | Text only | `closest` |
 | 14 | `goal-minute` | دقيقة الهدف | Text only | `closest` |
 | 15 | `age-at-moment` | العمر في اللحظة | Text only | `closest` |
-| 16 | `years-between` | الفارق بين حدثين | Text only | `closest` |
+| 16 | `years-between` | الفارق بين حدثين (موقوفة) | Text only | `closest` |
 | 17 | `final-attendance` | حضور المباراة | Text only | `closest` |
 | 18 | `career-total` | إجمالي المسيرة | Text only | `closest` |
 | 19 | `top5-winners` | أكثر 5 تتويجًا | Text Layout | `ranking` |
@@ -45,6 +45,6 @@
 | 31 | `top5-season-wins` | أكثر 5 انتصارًا في موسم | Text Layout | `ranking` |
 | 32 | `top5-season-goals-for` | أكثر 5 تسجيلًا في موسم | Text Layout | `ranking` |
 | 33 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | Text Layout | `ranking` |
-| 34 | `order-position` | موضعه في التسلسل | Text only | `closest` |
+| 34 | `order-position` | موضعه في التسلسل (موقوفة) | Text only | `closest` |
 | 35 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 36 | `voice-mimic` | تقليد الصوت | Audio | `closest` |

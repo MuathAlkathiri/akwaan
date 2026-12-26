@@ -96,7 +96,7 @@ record the spoiler endpoint and source date with every unstable claim.
 | 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 6 | `faction-member` | الانتماء | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها منظمة لا شخصية) |
-| 7 | `name-fragment` | إكمال الاسم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها جزء اسم لا شخصية) |
+| 7 | `name-fragment` | إكمال الاسم (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها جزء اسم لا شخصية) |
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
@@ -111,14 +111,16 @@ record the spoiler endpoint and source date with every unstable claim.
 | 19 | `power-number` | رقم من العالم | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 20 | `size-or-height` | الحجم أو الطول | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 21 | `release-year` | سنة الصدور | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 22 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 23 | `devil-fruit-owner` | الفاكهة وصاحبها | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 24 | `bounty-estimate` | المكافأة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
-| 25 | `crew-member` | الطاقم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها طاقم لا شخصية) |
+| 25 | `crew-member` | الطاقم (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها طاقم لا شخصية) |
 | 26 | `haki-or-form` | الهاكي والأشكال | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
+| 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 
 ---
 
@@ -431,7 +433,6 @@ record the spoiler endpoint and source date with every unstable claim.
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "جوابها جزء اسم أو اسم عائلة أو اسم حركي وليس اسم الشخصية المعتمد في مكتبة الإكمال التلقائي للكومبو؛ تبقى نشطة في اقرأ خصمك.",
       "description": "إكمال جزء من اسم شخصية شهيرة في ون بيس أو ربط اسمها الحقيقي باسمها الحركي/المستعار (بصياغة سعودية طبيعية و4 خيارات متقاربة بدون خيارات بديهية).",
       "playerSolve": "الأسماء في ون بيس تحمل عائلات أو أسماء وسطى شهيرة أو أسماء حركية مثل وكلاء باروك ووركس.",
       "modality": "text",
@@ -468,7 +469,9 @@ record the spoiler endpoint and source date with every unstable claim.
           "brief": "الاسم الحركي أو التنكّري لشخصية (مثل مستر 0 لكروكودايل، ميس أول صنداي لروبين، سوجيكينغ لأوسوب، كوموراساكي لهيوري، كامازو لكيلر، سوباماسك/أوسوبا ماسك لسانجي — تجنّب لوسي لازدواجيته بين لوفي وسابو إلا بتحديد الآرك)"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «وش اسم العائلة؟» حفظ أسماء، مو متعة. وقبلها: جوابها جزء اسم أو اسم عائلة أو اسم حركي وليس اسم الشخصية المعتمد في مكتبة الإكمال التلقائي للكومبو؛ تبقى نشطة في اقرأ خصمك."
     },
     {
       "familyKey": "character-to-work",
@@ -1109,7 +1112,9 @@ record the spoiler endpoint and source date with every unstable claim.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: جملتها طويلة ومكانها على الخط ما أحد يعرفه بالضبط."
     },
     {
       "familyKey": "devil-fruit-owner",
@@ -1203,7 +1208,6 @@ record the spoiler endpoint and source date with every unstable claim.
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "جوابها الطبيعي اسم طاقم قراصنة وليس اسم شخصية؛ تُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات وتبقى نشطة في اقرأ خصمك.",
       "description": "شخصية وطاقم القراصنة الذي تنتمي له في أنمي ون بيس المقتبس (خاصة بقراصنة وأطقم القراصنة فقط، مع تثبيت الحقبة للعضويات المتغيّرة و4 خيارات متقاربة — البحرية والمنظمات الحكومية مكانها عائلة faction-member وفق D-114).",
       "playerSolve": "العلم، السفينة، ودور الشخصية في الآرك يربطونها بطاقم القراصنة الصحيح.",
       "modality": "text",
@@ -1242,7 +1246,9 @@ record the spoiler endpoint and source date with every unstable claim.
           "brief": "شخصية انتمت لطاقم قراصنة ثم غادرته أو انتقلت لطاقم آخر (مثل جينبي وقراصنة الشمس، تيتش وطاقم اللحية البيضاء، باغي وشانكس مع روجر، أوكيجي مع اللحية السوداء) مع تثبيت الحقبة بدقة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: نفس فكرة «الانتماء». تكفينا وحدة. وقبلها: جوابها الطبيعي اسم طاقم قراصنة وليس اسم شخصية؛ تُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات وتبقى نشطة في اقرأ خصمك."
     },
     {
       "familyKey": "haki-or-form",
@@ -1414,6 +1420,871 @@ record the spoiler endpoint and source date with every unstable claim.
         }
       ],
       "capacity": 80
+    },
+    {
+      "familyKey": "episode-number",
+      "name": "في أي حلقة؟",
+      "description": "رقم الحلقة اللي صارت فيها لحظة يعرفها كل متابع. ما ينكشف فيها موت ولا نهاية. السؤال وجوابه من bank بالحرف (content-sources/anime/one-piece/episode-number.json).",
+      "playerSolve": "كم حلقة شفت قبل ما توصلها؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "first-time",
+          "name": "أول مرة",
+          "brief": "The episode something happened in for the first time.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "big-moment",
+          "name": "لحظة كبيرة",
+          "brief": "The episode of a moment everybody remembers.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 10
+        }
+      ],
+      "capacity": 14,
+      "bank": [
+        {
+          "key": "op-ep-shanks-arm",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "خسر Shanks ذراعه في الحلقة 4 من One Piece.",
+          "subject": [
+            "Shanks",
+            "شانكس"
+          ],
+          "prompt": "في أي حلقة خسر Shanks ذراعه؟",
+          "correctValue": 4,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 1",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_1",
+              "quote": "4 4 \"The Passing Of The Hat\""
+            },
+            {
+              "source": "Onepiece Fandom: Episode 4",
+              "url": "https://onepiece.fandom.com/wiki/Episode_4",
+              "quote": "is the 4th episode of the One Piece anime … Shanks rescued Luffy, but he lost his left arm in the process"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-zoro-mihawk",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "خسر Zoro من Mihawk في الحلقة 24 من One Piece.",
+          "subject": [
+            "Mihawk",
+            "Zoro",
+            "Roronoa Zoro"
+          ],
+          "prompt": "في أي حلقة خسر Zoro من Mihawk؟",
+          "correctValue": 24,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 1",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_1",
+              "quote": "Zoro is easily outclassed by Mihawk and loses"
+            },
+            {
+              "source": "Onepiece Fandom: Episode 24",
+              "url": "https://onepiece.fandom.com/wiki/Episode_24",
+              "quote": "is the 24th episode of the One Piece anime … In defeat, Zoro allows Mihawk to slash him across the chest"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-nami-help",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "طلبت Nami المساعدة من Luffy في الحلقة 37 من One Piece.",
+          "subject": [
+            "Nami",
+            "نامي"
+          ],
+          "prompt": "في أي حلقة طلبت Nami المساعدة من Luffy؟",
+          "correctValue": 37,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 1",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_1",
+              "quote": "when she finally asks for help, Luffy puts his hat on her head"
+            },
+            {
+              "source": "Onepiece Fandom: Episode 37",
+              "url": "https://onepiece.fandom.com/wiki/Episode_37",
+              "quote": "is the 37th episode of the One Piece anime … finally requesting Luffy's help in defeating Arlong"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-crocodile",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "هزم Luffy خصمه Crocodile في الحلقة 126 من One Piece.",
+          "subject": [
+            "Crocodile",
+            "كروكودايل"
+          ],
+          "prompt": "في أي حلقة هزم Luffy خصمه Crocodile؟",
+          "correctValue": 126,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 4",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_4",
+              "quote": "Luffy finally defeats Crocodile by punching him through solid bedrock"
+            },
+            {
+              "source": "Onepiece Fandom: Episode 126",
+              "url": "https://onepiece.fandom.com/wiki/Episode_126",
+              "quote": "is the 126th episode of the One Piece anime"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-gear-2",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Gear 2 لأول مرة في الحلقة 272 من One Piece.",
+          "subject": [
+            "Gear 2",
+            "Gear Second"
+          ],
+          "prompt": "في أي حلقة ظهر Gear 2 لأول مرة؟",
+          "correctValue": 272,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 9",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_9",
+              "quote": "272 9 \"Almost to Luffy! Gather at the Courthouse Plaza!\""
+            },
+            {
+              "source": "Wikipedia: One Piece season 9",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_9",
+              "quote": "Luffy activates his newest technique, the Second Gear"
+            },
+            {
+              "source": "Onepiece Fandom: Episode 272",
+              "url": "https://onepiece.fandom.com/wiki/Episode_272",
+              "quote": "is the 272nd episode of the One Piece anime … Luffy activates \"Gear 2\" for the first time to fight against Blueno"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-robin-live",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "قالت Nico Robin إنها تبي تعيش في الحلقة 278 من One Piece.",
+          "subject": [
+            "Nico Robin",
+            "Robin",
+            "روبن"
+          ],
+          "prompt": "في أي حلقة قالت Robin إنها تبي تعيش؟",
+          "correctValue": 278,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 9",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_9",
+              "quote": "278 15 \"Say You Want to Live! We Are Your Friends!!\""
+            },
+            {
+              "source": "Onepiece Fandom: Episode 278",
+              "url": "https://onepiece.fandom.com/wiki/Episode_278",
+              "quote": "is the 278th episode of the One Piece anime … She finally wails out that she wants to live"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-merry",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "ودّع الطاقم سفينته Going Merry في الحلقة 312 من One Piece.",
+          "subject": [
+            "Going Merry",
+            "قوينق ميري"
+          ],
+          "prompt": "في أي حلقة ودّع الطاقم سفينته Going Merry؟",
+          "correctValue": 312,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 9",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_9",
+              "quote": "312 49 \"Thank You, Merry! Snow Falls over the Parting Sea!\""
+            },
+            {
+              "source": "Wikipedia: One Piece season 9",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_9",
+              "quote": "the ship bids the crew farewell and sinks into the sea"
+            },
+            {
+              "source": "Onepiece Fandom: Episode 312",
+              "url": "https://onepiece.fandom.com/wiki/Episode_312",
+              "quote": "is the 312th episode of the One Piece anime"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-zoro-nothing",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "قال Zoro «ما صار شي» في الحلقة 377 من One Piece.",
+          "subject": [
+            "Zoro",
+            "Roronoa Zoro",
+            "زورو"
+          ],
+          "prompt": "في أي حلقة قال Zoro «ما صار شي»؟",
+          "correctValue": 377,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 10",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_10",
+              "quote": "377 41 \"The Pain of My Crewmates Is My Pain! Zoro's Desperate Fight!\""
+            },
+            {
+              "source": "Onepiece Fandom: Episode 377",
+              "url": "https://onepiece.fandom.com/wiki/Episode_377",
+              "quote": "is the 377th episode of the One Piece anime … Zoro, who is covered head to toe in blood, says that nothing happened"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-charlos",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "ضرب Luffy التنين السماوي Charlos في الحلقة 396 من One Piece.",
+          "subject": [
+            "Charlos",
+            "Charloss"
+          ],
+          "prompt": "في أي حلقة ضرب Luffy التنين السماوي Charlos؟",
+          "correctValue": 396,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 11",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_11",
+              "quote": "396 15 \"The Fist Explodes! Destroy the Auction\""
+            },
+            {
+              "source": "Wikipedia: One Piece season 11",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_11",
+              "quote": "Luffy snaps and punches Charloss in the face"
+            },
+            {
+              "source": "Onepiece Fandom: Episode 396",
+              "url": "https://onepiece.fandom.com/wiki/Episode_396",
+              "quote": "is the 396th episode of the One Piece anime … Luffy snaps and punches Charlos in the face"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-ace-death",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "مات Ace في الحلقة 483 من One Piece.",
+          "subject": [
+            "Ace",
+            "Portgas D. Ace",
+            "ايس"
+          ],
+          "prompt": "في أي حلقة مات Ace؟",
+          "correctValue": 483,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 14",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_14",
+              "quote": "483 27 \"Looking for the Answer! Fire Fist Ace Dies on the Battlefield!\""
+            },
+            {
+              "source": "Wikipedia: One Piece season 14",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_14",
+              "quote": "Before Ace dies, he thanks Luffy, Whitebeard and his crewmates for loving him despite who he is"
+            },
+            {
+              "source": "Onepiece Fandom: Episode 483",
+              "url": "https://onepiece.fandom.com/wiki/Episode_483",
+              "quote": "is the 483rd episode of the One Piece anime … The Vivre Card burns out and Ace dies with a smile"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-gear-4",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Gear 4 لأول مرة في الحلقة 726 من One Piece.",
+          "subject": [
+            "Gear 4",
+            "Gear Fourth"
+          ],
+          "prompt": "في أي حلقة ظهر Gear 4 لأول مرة؟",
+          "correctValue": 726,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 17",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_17",
+              "quote": "726 98 \"Fourth Gear! The Phenomenal Bounce-man!\""
+            },
+            {
+              "source": "Wikipedia: One Piece season 17",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_17",
+              "quote": "Luffy activates Gear Fourth: Bounceman"
+            },
+            {
+              "source": "Onepiece Fandom: Episode 726",
+              "url": "https://onepiece.fandom.com/wiki/Episode_726",
+              "quote": "is the 726th episode of the One Piece anime"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-snakeman",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Snakeman لأول مرة في الحلقة 870 من One Piece.",
+          "subject": [
+            "Snakeman",
+            "Gear 4 Snakeman"
+          ],
+          "prompt": "في أي حلقة ظهر Snakeman لأول مرة؟",
+          "correctValue": 870,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 19",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_19",
+              "quote": "870 88 \"A Fist of Divine Speed! Another Fourth Gear Application Activated!\""
+            },
+            {
+              "source": "Wikipedia: One Piece season 19",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_19",
+              "quote": "Luffy activates Fourth Gear: Snakeman"
+            },
+            {
+              "source": "Onepiece Fandom: Episode 870",
+              "url": "https://onepiece.fandom.com/wiki/Episode_870",
+              "quote": "is the 870th episode of the One Piece anime … activates a form of Gear 4 known as Snakeman"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-gear-5",
+          "variant": "first-time",
+          "difficulty": "easy",
+          "brief": "ظهر Gear 5 لأول مرة في الحلقة 1071 من One Piece.",
+          "subject": [
+            "Gear 5",
+            "Gear Fifth"
+          ],
+          "prompt": "في أي حلقة ظهر Gear 5 لأول مرة؟",
+          "correctValue": 1071,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 20",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_20",
+              "quote": "1071 180 \"Luffy's Peak - Attained! Fifth Gear\""
+            },
+            {
+              "source": "Onepiece Fandom: Episode 1071",
+              "url": "https://onepiece.fandom.com/wiki/Episode_1071",
+              "quote": "is the 1071st episode of the One Piece anime … This is the first canon animated appearance of Gear 5"
+            }
+          ]
+        },
+        {
+          "key": "op-ep-kaido-falls",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "طاح Kaido من ضربة Luffy الأخيرة في الحلقة 1076 من One Piece.",
+          "subject": [
+            "Kaido",
+            "Kaidou",
+            "كايدو"
+          ],
+          "prompt": "في أي حلقة طاح Kaido من ضربة Luffy الأخيرة؟",
+          "correctValue": 1076,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 1155,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 20",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_20",
+              "quote": "1076 185 \"The World That Luffy Wants!\""
+            },
+            {
+              "source": "Wikipedia: One Piece season 20",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_20",
+              "quote": "unleashing a massive punch that sends Kaido crashing underground"
+            },
+            {
+              "source": "Onepiece Fandom: Episode 1076",
+              "url": "https://onepiece.fandom.com/wiki/Episode_1076",
+              "quote": "is the 1076th episode of the One Piece anime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-height",
+      "name": "كم طوله؟",
+      "description": "طول شخصية مشهورة بالسنتيمتر، من الرقم الرسمي بس. السؤال وجوابه من bank بالحرف (content-sources/anime/one-piece/height.json).",
+      "playerSolve": "حطه جنب واحد تعرف طوله.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "height",
+          "name": "كم طوله؟",
+          "brief": "The official height of a character everybody knows.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "op-h-luffy",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Luffy بعد القفزة هو 174 سم.",
+          "subject": [
+            "Luffy",
+            "Monkey D. Luffy",
+            "لوفي"
+          ],
+          "prompt": "كم سنتيمتر طول Luffy بعد القفزة؟",
+          "correctValue": 174,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Monkey D. Luffy",
+              "url": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+              "quote": "Height: 91 cm (3') (debut, child) 172 cm (5'8\") (pre-timeskip) 174 cm (5'9\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-zoro",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Zoro بعد القفزة هو 181 سم.",
+          "subject": [
+            "Zoro",
+            "Roronoa Zoro",
+            "زورو"
+          ],
+          "prompt": "كم سنتيمتر طول Zoro بعد القفزة؟",
+          "correctValue": 181,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Roronoa Zoro",
+              "url": "https://onepiece.fandom.com/wiki/Roronoa_Zoro",
+              "quote": "Height: 178 cm (5'10\") (debut) 181 cm (5'11\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-sanji",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Sanji بعد القفزة هو 180 سم.",
+          "subject": [
+            "Sanji",
+            "سانجي"
+          ],
+          "prompt": "كم سنتيمتر طول Sanji بعد القفزة؟",
+          "correctValue": 180,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Sanji",
+              "url": "https://onepiece.fandom.com/wiki/Sanji",
+              "quote": "Height: 177 cm (5'10\") (debut) 180 cm (5'11\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-nami",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Nami بعد القفزة هو 170 سم.",
+          "subject": [
+            "Nami",
+            "نامي"
+          ],
+          "prompt": "كم سنتيمتر طول Nami بعد القفزة؟",
+          "correctValue": 170,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Nami",
+              "url": "https://onepiece.fandom.com/wiki/Nami",
+              "quote": "Height: 169 cm (5'7\") (debut) 170 cm (5'7\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-robin",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Robin هو 188 سم.",
+          "subject": [
+            "Robin",
+            "Nico Robin",
+            "روبن"
+          ],
+          "prompt": "كم سنتيمتر طول Robin؟",
+          "correctValue": 188,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Nico Robin",
+              "url": "https://onepiece.fandom.com/wiki/Nico_Robin",
+              "quote": "Height: 188 cm (6'2\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-franky",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Franky بعد القفزة هو 240 سم.",
+          "subject": [
+            "Franky",
+            "فرانكي"
+          ],
+          "prompt": "كم سنتيمتر طول Franky بعد القفزة؟",
+          "correctValue": 240,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Franky",
+              "url": "https://onepiece.fandom.com/wiki/Franky",
+              "quote": "Height: 225 cm (7'5\") (debut) 240 cm (7'10\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-ace",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Ace هو 185 سم.",
+          "subject": [
+            "Ace",
+            "Portgas D. Ace",
+            "ايس"
+          ],
+          "prompt": "كم سنتيمتر طول Ace؟",
+          "correctValue": 185,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Portgas D. Ace",
+              "url": "https://onepiece.fandom.com/wiki/Portgas_D._Ace",
+              "quote": "Height: 185 cm (6'1\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-shanks",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Shanks هو 199 سم.",
+          "subject": [
+            "Shanks",
+            "شانكس"
+          ],
+          "prompt": "كم سنتيمتر طول Shanks؟",
+          "correctValue": 199,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Shanks",
+              "url": "https://onepiece.fandom.com/wiki/Shanks",
+              "quote": "Height: 199 cm (6'6\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-law",
+          "variant": "height",
+          "difficulty": "hard",
+          "brief": "طول Law هو 191 سم.",
+          "subject": [
+            "Law",
+            "Trafalgar D. Water Law",
+            "لاو"
+          ],
+          "prompt": "كم سنتيمتر طول Law؟",
+          "correctValue": 191,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Trafalgar D. Water Law",
+              "url": "https://onepiece.fandom.com/wiki/Trafalgar_D._Water_Law",
+              "quote": "Height: 191 cm (6'3\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-boa-hancock",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Boa Hancock هو 191 سم.",
+          "subject": [
+            "Boa Hancock",
+            "هانكوك"
+          ],
+          "prompt": "كم سنتيمتر طول Boa Hancock؟",
+          "correctValue": 191,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Boa Hancock",
+              "url": "https://onepiece.fandom.com/wiki/Boa_Hancock",
+              "quote": "Height: 191 cm (6'3\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-buggy",
+          "variant": "height",
+          "difficulty": "hard",
+          "brief": "طول Buggy هو 192 سم.",
+          "subject": [
+            "Buggy",
+            "باقي"
+          ],
+          "prompt": "كم سنتيمتر طول Buggy؟",
+          "correctValue": 192,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Buggy",
+              "url": "https://onepiece.fandom.com/wiki/Buggy",
+              "quote": "Height: 192 cm (6'4\")"
+            }
+          ]
+        },
+        {
+          "key": "op-h-rob-lucci",
+          "variant": "height",
+          "difficulty": "hard",
+          "brief": "طول Rob Lucci هو 212 سم.",
+          "subject": [
+            "Rob Lucci",
+            "لوتشي"
+          ],
+          "prompt": "كم سنتيمتر طول Rob Lucci؟",
+          "correctValue": 212,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Onepiece Fandom: Rob Lucci",
+              "url": "https://onepiece.fandom.com/wiki/Rob_Lucci",
+              "quote": "Height: 212 cm (6'11\") Blood Type"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

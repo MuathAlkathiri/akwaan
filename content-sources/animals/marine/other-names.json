@@ -1,0 +1,89 @@
+[
+  {
+    "key": "marine-name-sartan",
+    "variant": "other-name",
+    "difficulty": "easy",
+    "brief": "السرطان هو السلطعون، والبرج على اسمه.",
+    "subject": [
+      "السلطعون",
+      "Crab"
+    ],
+    "prompt": "برج «السرطان» اسم أي حيوان؟",
+    "options": [
+      "السلطعون",
+      "العقرب",
+      "الاستاكوزا",
+      "السلحفاة"
+    ],
+    "reasons": [
+      "برج ثاني لحاله",
+      "تشبهه بالكلابات",
+      "صدفتها قاسية"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%B3%D8%B1%D8%B7%D8%A7%D9%86",
+        "quote": "والسَرَطانُ من خَلْقِ الماء، وبُرجٌ في السماء"
+      }
+    ]
+  },
+  {
+    "key": "marine-name-killer-whale",
+    "variant": "other-name",
+    "difficulty": "easy",
+    "brief": "الحوت القاتل هو الأوركا.",
+    "subject": [
+      "الأوركا",
+      "Killer whale"
+    ],
+    "prompt": "«الحوت القاتل» اسم أي حيوان؟",
+    "options": [
+      "الأوركا",
+      "القرش الأبيض",
+      "حوت العنبر",
+      "الحوت الأزرق"
+    ],
+    "reasons": [
+      "أشهر قاتل بالبحر",
+      "ضخم وله أسنان",
+      "أكبر الحيتان"
+    ],
+    "readings": [
+      {
+        "source": "NOAA Fisheries",
+        "url": "https://www.fisheries.noaa.gov/species/killer-whale",
+        "quote": "The killer whale, also known as orca, is the ocean’s top predator"
+      }
+    ]
+  },
+  {
+    "key": "marine-name-sea-dog",
+    "variant": "other-name",
+    "difficulty": "medium",
+    "brief": "كلب البحر نوع من القرش.",
+    "subject": [
+      "القرش",
+      "Shark"
+    ],
+    "prompt": "«كلب البحر» اسم أي حيوان؟",
+    "options": [
+      "القرش",
+      "الدلفين",
+      "الفظ",
+      "البيلوغا"
+    ],
+    "reasons": [
+      "ذكي ويلعب مثل الكلب",
+      "وجهه وشواربه",
+      "أليف مع الناس"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D9%83%D9%84%D8%A8",
+        "quote": "كَلْبُ البَحْرِ\" : نَوْعٌ مِنْ سَمَكِ القِرْشِ"
+      }
+    ]
+  }
+]

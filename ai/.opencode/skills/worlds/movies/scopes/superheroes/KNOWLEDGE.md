@@ -239,13 +239,13 @@ unstable claim. Arabic fandom spellings must match established usage.
 | # | Family | Arabic | القطها | اقرأ خصمك | مين أقرب | القنبلة | Answer Modes |
 |---|---|---|---|---|---|---|---|
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
-| 2 | `iconic-scene-decision` | وش صار في المشهد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 3 | `prop-power-rule` | الأداة والقوة والقاعدة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 5 | `secret-identity-alias` | الهوية الحقيقية واللقب | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 5 | `secret-identity-alias` | الهوية الحقيقية واللقب (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 6 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 7 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 8 | `movie-timeline` | وين يقع على الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 8 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 9 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 10 | `movie-from-image` | وش اسم الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 11 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
@@ -256,6 +256,11 @@ unstable claim. Arabic fandom spellings must match established usage.
 | 16 | `hero-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 17 | `hero-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 18 | `hero-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 19 | `who-said` | مين قالها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 20 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 21 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 22 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 23 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 
 ## Machine-Readable Family Catalog
 
@@ -311,7 +316,8 @@ unstable claim. Arabic fandom spellings must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «وش صار بعدها؟».",
       "variants": [
         {
           "key": "what-happened",
@@ -343,7 +349,8 @@ unstable claim. Arabic fandom spellings must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قانون الفيلم».",
       "variants": [
         {
           "key": "whose-item",
@@ -402,7 +409,8 @@ unstable claim. Arabic fandom spellings must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ما تناسب إلا أفلام الأبطال، وطلعت أسئلة غريبة.",
       "variants": [
         {
           "key": "alias-to-name",
@@ -492,7 +500,8 @@ unstable claim. Arabic fandom spellings must match established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب سنوات، ومحد يحفظه.",
       "variants": [
         {
           "key": "between-movies",
@@ -3558,6 +3567,1921 @@ unstable claim. Arabic fandom spellings must match established usage.
             "step": 1,
             "unit": "طريقة"
           }
+        }
+      ]
+    },
+    {
+      "familyKey": "who-said",
+      "name": "مين قالها؟",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/superheroes/who-said.json).",
+      "playerSolve": "اسمع الجملة بصوت صاحبها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "who-said",
+          "name": "مين قالها؟",
+          "brief": "Which character said a line everybody repeats.",
+          "evidenceType": "none",
+          "capacity": 18
+        }
+      ],
+      "capacity": 18,
+      "bank": [
+        {
+          "key": "hero-said-assemble",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Captain America قال «Avengers... assemble» في «Avengers: Endgame».",
+          "subject": [
+            "Captain America",
+            "Steve Rogers",
+            "كابتن أمريكا"
+          ],
+          "prompt": "مين قال «Avengers... assemble»؟",
+          "options": [
+            "Captain America",
+            "Iron Man",
+            "Nick Fury",
+            "Thor"
+          ],
+          "reasons": [
+            "قائد ثاني في الفريق",
+            "هو اللي أسّس الفريق",
+            "واقف جنبه في نفس المعركة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Avengers:_Endgame",
+              "quote": "Captain America: Avengers... [he summons Mjolnir] ...assemble."
+            }
+          ]
+        },
+        {
+          "key": "hero-said-smash",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Captain America قال «Smash» في «The Avengers».",
+          "subject": [
+            "Captain America",
+            "Steve Rogers",
+            "كابتن أمريكا"
+          ],
+          "prompt": "مين أمر Hulk وقال له «Smash»؟",
+          "options": [
+            "Captain America",
+            "Iron Man",
+            "Black Widow",
+            "Hawkeye"
+          ],
+          "reasons": [
+            "دايم يستفز Hulk",
+            "هي اللي تعرف تهدّيه",
+            "كان معهم في نفس اللقطة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Avengers_(2012_film)",
+              "quote": "Captain America: [Points to Chitauri] Smash."
+            }
+          ]
+        },
+        {
+          "key": "hero-said-army",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Loki قال «I have an army» في «The Avengers».",
+          "subject": [
+            "Loki",
+            "لوكي"
+          ],
+          "prompt": "مين قال «I have an army»؟",
+          "options": [
+            "Loki",
+            "Thanos",
+            "Ultron",
+            "Hela"
+          ],
+          "reasons": [
+            "صاحب الجيش الأكبر",
+            "عنده جيش روبوتات",
+            "رجعت بجيش في Asgard"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Loki/Quote",
+              "quote": "I have an army."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Avengers_(2012_film)",
+              "quote": "Loki: I have an army."
+            }
+          ]
+        },
+        {
+          "key": "hero-said-puny-god",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Hulk قال «Puny god» في «The Avengers».",
+          "subject": [
+            "Hulk",
+            "هالك",
+            "Bruce Banner"
+          ],
+          "prompt": "مين قال «Puny god»؟",
+          "options": [
+            "Hulk",
+            "Thanos",
+            "Drax",
+            "Iron Man"
+          ],
+          "reasons": [
+            "يستهين بالآلهة دايم",
+            "يتكلم بكلمات قليلة",
+            "مشهور بالتعليقات الساخرة"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Hulk/Quote",
+              "quote": "\"Puny god.\" ―Hulk"
+            }
+          ]
+        },
+        {
+          "key": "hero-said-friend-from-work",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Thor قال «He's a friend from work» في «Thor: Ragnarok».",
+          "subject": [
+            "Thor",
+            "ثور"
+          ],
+          "prompt": "مين قال «He's a friend from work»؟",
+          "options": [
+            "Thor",
+            "Loki",
+            "Hulk",
+            "Star-Lord"
+          ],
+          "reasons": [
+            "كان حاضر في نفس المشهد",
+            "هو الصديق المقصود",
+            "مشهور بالنكت وقت القتال"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor/Quote",
+              "quote": "We know each other! He's a friend from work!"
+            }
+          ]
+        },
+        {
+          "key": "hero-said-over-my-head",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Drax قال «Nothing goes over my head» في «Guardians of the Galaxy».",
+          "subject": [
+            "Drax",
+            "دراكس",
+            "Drax the Destroyer"
+          ],
+          "prompt": "مين قال «Nothing goes over my head»؟",
+          "options": [
+            "Drax",
+            "Rocket",
+            "Star-Lord",
+            "Groot"
+          ],
+          "reasons": [
+            "هو اللي كان يتكلم عنه",
+            "يحب يستعرض بنفسه",
+            "من نفس الفريق"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Drax_the_Destroyer/Quote",
+              "quote": "Nothing goes over my head. My reflexes are too fast. I would catch it."
+            }
+          ]
+        },
+        {
+          "key": "hero-said-balanced",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Thanos قال «Perfectly balanced, as all things should be» في «Avengers: Infinity War».",
+          "subject": [
+            "Thanos",
+            "ثانوس"
+          ],
+          "prompt": "مين قال «Perfectly balanced, as all things should be»؟",
+          "options": [
+            "Thanos",
+            "Doctor Strange",
+            "Ultron",
+            "Vision"
+          ],
+          "reasons": [
+            "يتكلم دايم عن التوازن",
+            "يبي يصلح العالم بطريقته",
+            "كلامه فلسفي وهادي"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thanos/Quote",
+              "quote": "Perfectly balanced, as all things should be.\" ―Thanos"
+            }
+          ]
+        },
+        {
+          "key": "hero-said-endgame-now",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Doctor Strange قال «We're in the endgame now» في «Avengers: Infinity War».",
+          "subject": [
+            "Doctor Strange",
+            "دكتور سترينج"
+          ],
+          "prompt": "مين قال «We're in the endgame now»؟",
+          "options": [
+            "Doctor Strange",
+            "Iron Man",
+            "Thanos",
+            "Nick Fury"
+          ],
+          "reasons": [
+            "هو اللي سأله قبلها",
+            "كان كاسب المعركة",
+            "يحب الجمل الغامضة"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Doctor_Strange/Quote",
+              "quote": "We're in the endgame now.\" ―Doctor Strange"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Avengers:_Infinity_War",
+              "quote": "Strange: We're in the endgame now."
+            }
+          ]
+        },
+        {
+          "key": "hero-said-what-are-those",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Shuri قال «What are those?» في «Black Panther».",
+          "subject": [
+            "Shuri",
+            "شوري"
+          ],
+          "prompt": "مين قال «What are those?»؟",
+          "options": [
+            "Shuri",
+            "Okoye",
+            "Nakia",
+            "Killmonger"
+          ],
+          "reasons": [
+            "دايم قريبة من الملك",
+            "كانت معه في المهمة",
+            "أسلوبه أمريكي"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther/Quote",
+              "quote": "\"What are those?\" ―Shuri to T'Challa"
+            }
+          ]
+        },
+        {
+          "key": "hero-said-mary-poppins",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Yondu قال «I'm Mary Poppins, y'all!» في «Guardians of the Galaxy Vol. 2».",
+          "subject": [
+            "Yondu",
+            "يوندو",
+            "Yondu Udonta"
+          ],
+          "prompt": "مين قال «I'm Mary Poppins, y'all»؟",
+          "options": [
+            "Yondu",
+            "Star-Lord",
+            "Rocket",
+            "Drax"
+          ],
+          "reasons": [
+            "هو اللي شبّهه بها",
+            "يحب يمزح وهو يقاتل",
+            "ما يفهم التشبيهات"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Yondu_Udonta",
+              "quote": "I'm Mary Poppins, y'all!\" ―Star-Lord and Yondu Udonta"
+            }
+          ]
+        },
+        {
+          "key": "hero-said-without-suit",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Tony Stark قال «If you're nothing without this suit» في «Spider-Man: Homecoming».",
+          "subject": [
+            "Tony Stark",
+            "توني ستارك",
+            "Iron Man"
+          ],
+          "prompt": "مين قال «If you're nothing without this suit»؟",
+          "options": [
+            "Tony Stark",
+            "Happy Hogan",
+            "Captain America",
+            "Nick Fury"
+          ],
+          "reasons": [
+            "كان مسؤول عن Peter",
+            "يحب النصايح",
+            "يعامل الأبطال بحزم"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man/Quote",
+              "quote": "If you're nothing without this suit, then you shouldn't have it, okay?"
+            }
+          ]
+        },
+        {
+          "key": "hero-said-world-burn",
+          "variant": "who-said",
+          "difficulty": "hard",
+          "brief": "Alfred قال «Some men just want to watch the world burn» في «The Dark Knight».",
+          "subject": [
+            "Alfred",
+            "ألفرد",
+            "Alfred Pennyworth"
+          ],
+          "prompt": "مين قال «Some men just want to watch the world burn»؟",
+          "options": [
+            "Alfred",
+            "Joker",
+            "Two-Face",
+            "Batman"
+          ],
+          "reasons": [
+            "الجملة تنوصف فيه",
+            "صار يحب الفوضى",
+            "هو اللي سمعها"
+          ],
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/The_Joker_(Nolanverse)",
+              "quote": "Some men just want to watch the world burn.\" ―Alfred Pennyworth talking to Batman"
+            }
+          ]
+        },
+        {
+          "key": "hero-said-adopted-dark",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Bane قال «You merely adopted the dark» في «The Dark Knight Rises».",
+          "subject": [
+            "Bane",
+            "بين"
+          ],
+          "prompt": "مين قال «You merely adopted the dark»؟",
+          "options": [
+            "Bane",
+            "Joker",
+            "Ra's al Ghul",
+            "Batman"
+          ],
+          "reasons": [
+            "أشهر خصوم Batman",
+            "درّب Batman في الظلام",
+            "الظلام أسلوبه هو"
+          ],
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/Bane_(Nolanverse)",
+              "quote": "You merely adopted the dark, I was born in it."
+            }
+          ]
+        },
+        {
+          "key": "hero-said-complete-me",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Joker قال «You complete me» في «The Dark Knight».",
+          "subject": [
+            "Joker",
+            "الجوكر"
+          ],
+          "prompt": "مين قال «You complete me»؟",
+          "options": [
+            "Joker",
+            "Batman",
+            "Catwoman",
+            "Harvey Dent"
+          ],
+          "reasons": [
+            "كان قدامه في نفس المشهد",
+            "بينها وبينه إعجاب",
+            "من نفس الفيلم"
+          ],
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/The_Joker_(Nolanverse)",
+              "quote": "you complete me.\" ―The Joker during Batman's interrogation"
+            }
+          ]
+        },
+        {
+          "key": "hero-said-that-name",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Batman قال «Why did you say that name?» في «Batman v Superman: Dawn of Justice».",
+          "subject": [
+            "Batman",
+            "باتمان",
+            "Bruce Wayne"
+          ],
+          "prompt": "مين قال «Why did you say that name?»؟",
+          "options": [
+            "Batman",
+            "Superman",
+            "Lex Luthor",
+            "Wonder Woman"
+          ],
+          "reasons": [
+            "هو اللي نطق الاسم",
+            "خطف صاحبة الاسم",
+            "ظهرت في نفس الفيلم"
+          ],
+          "readings": [
+            {
+              "source": "dcextendeduniverse Fandom",
+              "url": "https://dcextendeduniverse.fandom.com/wiki/Martha_Wayne",
+              "quote": "Why did you say that name? WHY DID YOU SAY THAT NAME?\" ―Batman to Superman"
+            }
+          ]
+        },
+        {
+          "key": "hero-said-scientist",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Norman Osborn قال «I'm something of a scientist myself» في «Spider-Man (2002)».",
+          "subject": [
+            "Norman Osborn",
+            "نورمان أوزبورن",
+            "Green Goblin"
+          ],
+          "prompt": "مين قال «I'm something of a scientist myself»؟",
+          "options": [
+            "Norman Osborn",
+            "Otto Octavius",
+            "Tony Stark",
+            "Bruce Banner"
+          ],
+          "reasons": [
+            "عالم وخصم Spider-Man",
+            "مخترع مشهور",
+            "عالم معروف"
+          ],
+          "readings": [
+            {
+              "source": "villains Fandom",
+              "url": "https://villains.fandom.com/wiki/Green_Goblin_(Raimiverse)",
+              "quote": "You know, I'm something of a scientist myself."
+            }
+          ]
+        },
+        {
+          "key": "hero-said-tiger",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Mary Jane قال «Go get 'em, tiger» في «Spider-Man 2».",
+          "subject": [
+            "Mary Jane",
+            "ماري جين",
+            "MJ"
+          ],
+          "prompt": "مين قال «Go get 'em, tiger»؟",
+          "options": [
+            "Mary Jane",
+            "Gwen Stacy",
+            "Aunt May",
+            "Harry Osborn"
+          ],
+          "reasons": [
+            "حبيبة Peter في سلسلة ثانية",
+            "تشجعه دايم",
+            "أقرب أصحابه"
+          ],
+          "readings": [
+            {
+              "source": "hero Fandom",
+              "url": "https://hero.fandom.com/wiki/Mary_Jane_Watson_(Spider-Man_Films)",
+              "quote": "Go get 'em, tiger. „ ~ Mary Jane's famous line"
+            }
+          ]
+        },
+        {
+          "key": "hero-said-pizza-time",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Peter Parker قال «Pizza time!» في «Spider-Man 2».",
+          "subject": [
+            "Peter Parker",
+            "بيتر باركر",
+            "Spider-Man"
+          ],
+          "prompt": "مين قال «Pizza time»؟",
+          "options": [
+            "Peter Parker",
+            "Harry Osborn",
+            "J. Jonah Jameson",
+            "Ned Leeds"
+          ],
+          "reasons": [
+            "صاحبه في نفس الأفلام",
+            "كان مديره في الجريدة",
+            "صاحب Peter في أفلام ثانية"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Spider-Man_2",
+              "quote": "[drops boxes of pizza on desk] Pizza time!"
+            },
+            {
+              "source": "hero Fandom",
+              "url": "https://hero.fandom.com/wiki/Spider-Man_(Raimiverse)",
+              "quote": "Pizza time! „ ~ Peter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "which-part",
+      "name": "في أي جزء؟",
+      "description": "شي صار في سلسلة أفلام مشهورة، واللاعب يختار الجزء. ما ينكشف فيها حرق نهاية. السؤال وجوابه من bank بالحرف (content-sources/movies/superheroes/which-part.json).",
+      "playerSolve": "رتّب الأجزاء في راسك، وشوف المشهد وين يركب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-film",
+          "name": "أي فيلم؟",
+          "brief": "Which film of a series a remembered moment is in, by its title.",
+          "evidenceType": "none",
+          "capacity": 16
+        },
+        {
+          "key": "part-number",
+          "name": "أي جزء؟",
+          "brief": "Which part of a series a remembered moment is in, by its number.",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 19,
+      "bank": [
+        {
+          "key": "hero-film-iron-man-dies",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Iron Man مات في «Avengers: Endgame».",
+          "subject": [
+            "Iron Man",
+            "آيرون مان",
+            "Tony Stark"
+          ],
+          "prompt": "في أي فيلم مات Iron Man؟",
+          "options": [
+            "Avengers: Endgame",
+            "Avengers: Infinity War",
+            "Captain America: Civil War",
+            "Avengers: Age of Ultron"
+          ],
+          "reasons": [
+            "انصاب فيه إصابة قوية",
+            "انهزم في آخره",
+            "كان بطل فيه"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+              "quote": "Rogers and Thor also look mournfully on as Stark dies."
+            }
+          ]
+        },
+        {
+          "key": "hero-film-black-widow-dies",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Black Widow ضحّت بنفسها في «Avengers: Endgame».",
+          "subject": [
+            "Black Widow",
+            "بلاك ويدو",
+            "Natasha Romanoff"
+          ],
+          "prompt": "في أي فيلم ماتت Black Widow؟",
+          "options": [
+            "Avengers: Endgame",
+            "Black Widow",
+            "Avengers: Infinity War",
+            "Captain America: Civil War"
+          ],
+          "reasons": [
+            "نزل بعد موتها بس أحداثه قبل",
+            "مات فيه ناس كثير",
+            "كانت مطاردة بعده"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+              "quote": "Ultimately, Romanoff makes the jump and dies, leaving Barton with the Soul Stone."
+            }
+          ]
+        },
+        {
+          "key": "hero-film-loki-killed",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Loki قتله Thanos في «Avengers: Infinity War».",
+          "subject": [
+            "Loki",
+            "لوكي"
+          ],
+          "prompt": "في أي فيلم مات Loki على يد Thanos؟",
+          "options": [
+            "Avengers: Infinity War",
+            "Avengers: Endgame",
+            "Thor: Ragnarok",
+            "Thor: The Dark World"
+          ],
+          "reasons": [
+            "Thanos موجود فيه",
+            "ينتهي قبل موته بشوي",
+            "مثّل فيه إنه مات"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+              "quote": "Thanos effortlessly breaks Loki's neck and drops his lifeless body to the floor"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-cap-lifts-hammer",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Captain America قاتل بمطرقة Thor في «Avengers: Endgame».",
+          "subject": [
+            "Captain America",
+            "كابتن أمريكا",
+            "Steve Rogers"
+          ],
+          "prompt": "في أي فيلم قاتل Captain America بمطرقة Thor؟",
+          "options": [
+            "Avengers: Endgame",
+            "Avengers: Age of Ultron",
+            "Avengers: Infinity War",
+            "Thor: Ragnarok"
+          ],
+          "reasons": [
+            "حاول يرفعها وتحركت شوي",
+            "كانت المطرقة مكسورة",
+            "انكسرت فيه المطرقة"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+              "quote": "Rogers wields Mjølnir against the time-displaced Titan"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Mjolnir",
+              "quote": "Only Steve Rogers managed to move the hammer slightly"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-hammer-broken",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "مطرقة Thor كسرتها Hela في «Thor: Ragnarok».",
+          "subject": [
+            "مطرقة Thor",
+            "Mjolnir",
+            "ميولنير"
+          ],
+          "prompt": "في أي فيلم انكسرت مطرقة Thor؟",
+          "options": [
+            "Thor: Ragnarok",
+            "Thor: The Dark World",
+            "Avengers: Infinity War",
+            "Avengers: Age of Ultron"
+          ],
+          "reasons": [
+            "فيلم Thor اللي قبله",
+            "صنع فيه سلاح جديد",
+            "لعبوا فيه برفع المطرقة"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+              "quote": "as Thor throws Mjølnir toward her, she easily catches it with one hand and destroys it into pieces"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-holland-first",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Tom Holland لعب Spider-Man أول مرة في «Captain America: Civil War».",
+          "subject": [
+            "Tom Holland",
+            "توم هولاند"
+          ],
+          "prompt": "وش أول فيلم طلع فيه Tom Holland كـSpider-Man؟",
+          "options": [
+            "Captain America: Civil War",
+            "Spider-Man: Homecoming",
+            "Avengers: Infinity War",
+            "Avengers: Age of Ultron"
+          ],
+          "reasons": [
+            "أول فيلم باسمه هو",
+            "طلع فيه مع الفريق كله",
+            "جمع أبطال كثير"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+              "quote": "Tom Holland as Peter Parker/Spider-Man"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+              "quote": "Stark travels to New York City and meets Peter Parker, a high school student"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-hulkbuster",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Iron Man تضارب مع Hulk ببدلة Hulkbuster في «Avengers: Age of Ultron».",
+          "subject": [
+            "Hulkbuster",
+            "هالك باستر"
+          ],
+          "prompt": "في أي فيلم تضارب Iron Man مع Hulk؟",
+          "options": [
+            "Avengers: Age of Ultron",
+            "Avengers: Infinity War",
+            "Captain America: Civil War",
+            "Thor: Ragnarok"
+          ],
+          "reasons": [
+            "طلعت فيه نفس البدلة",
+            "تضارب فيه الأبطال مع بعض",
+            "تضارب فيه Hulk مع Thor"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Hulkbuster",
+              "quote": "It was used by Stark to fight Hulk in Johannesburg"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Age_of_Ultron",
+              "quote": "which deploys the Iron Man Armor: Mark XLIV armor Stark needs to defeat Hulk"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-quicksilver-dies",
+          "variant": "which-film",
+          "difficulty": "hard",
+          "brief": "Pietro أخو Wanda مات في «Avengers: Age of Ultron».",
+          "subject": [
+            "Pietro",
+            "بيترو",
+            "Quicksilver"
+          ],
+          "prompt": "في أي فيلم مات Pietro أخو Wanda؟",
+          "options": [
+            "Avengers: Age of Ultron",
+            "Captain America: Civil War",
+            "Avengers: Infinity War",
+            "Captain America: The Winter Soldier"
+          ],
+          "reasons": [
+            "طلعت فيه Wanda بدون أخوها",
+            "خسرت فيه Wanda حبيبها",
+            "ظهروا في لقطة بنهايته"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Age_of_Ultron",
+              "quote": "Ultron hijacks the Avengers' Quinjet and kills Pietro"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-joker-bank",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Joker سرق البنك في بداية «The Dark Knight».",
+          "subject": [
+            "Joker",
+            "الجوكر"
+          ],
+          "prompt": "أي فيلم بدايته سرقة Joker للبنك؟",
+          "options": [
+            "The Dark Knight",
+            "Joker: Folie à Deux",
+            "Batman Begins",
+            "Suicide Squad"
+          ],
+          "reasons": [
+            "فيلم باسم الشخصية",
+            "فيلم من نفس الثلاثية",
+            "طلع فيه جوكر ثاني"
+          ],
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/The_Dark_Knight_(film)",
+              "quote": "robbing the mob-owned Gotham National Bank"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-bane-back",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Bane كسر ظهر Batman في «The Dark Knight Rises».",
+          "subject": [
+            "Bane",
+            "بين"
+          ],
+          "prompt": "في أي فيلم كسر Bane ظهر Batman؟",
+          "options": [
+            "The Dark Knight Rises",
+            "Batman Begins",
+            "Justice League",
+            "Batman & Robin"
+          ],
+          "reasons": [
+            "أول فيلم في نفس الثلاثية",
+            "فيلم فيه Batman بدون Bane",
+            "طلع فيه Bane بشكل ثاني"
+          ],
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/Batman_(Nolanverse)",
+              "quote": "Bane breaks Batman's back over his knee"
+            },
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/Bane_(Nolanverse)",
+              "quote": "Portrayed by: Tom Hardy Appearances: The Dark Knight Rises"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-train",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Spider-Man وقّف القطار بجسمه في «Spider-Man 2».",
+          "subject": [
+            "Spider-Man",
+            "سبايدرمان"
+          ],
+          "prompt": "في أي فيلم وقّف Spider-Man القطار بنفسه؟",
+          "options": [
+            "Spider-Man 2",
+            "Spider-Man 3",
+            "The Amazing Spider-Man",
+            "Spider-Man: Homecoming"
+          ],
+          "reasons": [
+            "من نفس السلسلة",
+            "أول فيلم لـAndrew Garfield",
+            "مسك فيه سفينة انقسمت"
+          ],
+          "readings": [
+            {
+              "source": "marvel-movies Fandom",
+              "url": "https://marvel-movies.fandom.com/wiki/Spider-Man_2",
+              "quote": "Spider-Man manages to stop the train before it can plunge over the end of the track"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-sandman-venom",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Spider-Man واجه Sandman وVenom في «Spider-Man 3».",
+          "subject": [
+            "Spider-Man",
+            "سبايدرمان"
+          ],
+          "prompt": "في أي فيلم حارب Spider-Man الثنائي Sandman وVenom؟",
+          "options": [
+            "Spider-Man 3",
+            "Spider-Man 2",
+            "The Amazing Spider-Man",
+            "Spider-Man: No Way Home"
+          ],
+          "reasons": [
+            "من نفس السلسلة بس خصمه غير",
+            "خصمه فيه السحلية",
+            "رجع فيه Sandman بدون Venom"
+          ],
+          "readings": [
+            {
+              "source": "marvel-movies Fandom",
+              "url": "https://marvel-movies.fandom.com/wiki/Spider-Man_3",
+              "quote": "Topher Grace as Edward \"Eddie\" Brock, Jr./Venom Thomas Haden Church as Flint Marko/Sandman"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-gwen-dies",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Gwen Stacy ماتت في «The Amazing Spider-Man 2».",
+          "subject": [
+            "Gwen Stacy",
+            "قوين ستيسي"
+          ],
+          "prompt": "في أي فيلم ماتت Gwen حبيبة Spider-Man؟",
+          "options": [
+            "The Amazing Spider-Man 2",
+            "Spider-Man 3",
+            "Spider-Man: No Way Home",
+            "Spider-Man: Into the Spider-Verse"
+          ],
+          "reasons": [
+            "طلعت فيه Gwen ثانية",
+            "انذكر فيه موتها",
+            "طلعت فيه Gwen بطلة"
+          ],
+          "readings": [
+            {
+              "source": "marvel-movies Fandom",
+              "url": "https://marvel-movies.fandom.com/wiki/The_Amazing_Spider-Man_2",
+              "quote": "Gwen again falls, only this time Spider-Man is tragically unable to save her"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-three-spidermen",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Tobey Maguire وTom Holland اجتمعوا أول مرة في «Spider-Man: No Way Home».",
+          "subject": [
+            "Tobey Maguire",
+            "توبي ماغواير"
+          ],
+          "prompt": "وش أول فيلم جمع Tobey Maguire مع Tom Holland؟",
+          "options": [
+            "Spider-Man: No Way Home",
+            "Spider-Man: Far From Home",
+            "Spider-Man: Homecoming",
+            "Spider-Man: Into the Spider-Verse"
+          ],
+          "reasons": [
+            "الفيلم اللي قبله مباشرة",
+            "أول فيلم باسم Tom Holland",
+            "جمع أكثر من Spider-Man"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+              "quote": "Andrew Garfield as Peter Parker/Spider-Man, and Tobey Maguire as Peter Parker/Spider-Man"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-zod-neck",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Superman كسر رقبة Zod في «Man of Steel».",
+          "subject": [
+            "Superman",
+            "سوبرمان"
+          ],
+          "prompt": "في أي فيلم كسر Superman رقبة Zod؟",
+          "options": [
+            "Man of Steel",
+            "Justice League",
+            "Superman Returns",
+            "Batman v Superman: Dawn of Justice"
+          ],
+          "reasons": [
+            "نفس الممثل",
+            "فيلم أقدم للبطل",
+            "طلعت فيه جثة Zod"
+          ],
+          "readings": [
+            {
+              "source": "dcextendeduniverse Fandom",
+              "url": "https://dcextendeduniverse.fandom.com/wiki/Man_of_Steel",
+              "quote": "Clark stops Zod's violence by snapping the General's neck, killing him"
+            }
+          ]
+        },
+        {
+          "key": "hero-film-wolverine-dies",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Wolverine مات في «Logan».",
+          "subject": [
+            "Wolverine",
+            "وولفرين"
+          ],
+          "prompt": "في أي فيلم مات Wolverine؟",
+          "options": [
+            "Logan",
+            "X-Men: The Last Stand",
+            "X-Men: Apocalypse",
+            "Deadpool & Wolverine"
+          ],
+          "reasons": [
+            "مات فيه كثير من X-Men",
+            "من نفس السلسلة",
+            "انحفر فيه قبره"
+          ],
+          "readings": [
+            {
+              "source": "xmenmovies Fandom",
+              "url": "https://xmenmovies.fandom.com/wiki/Logan_(film)",
+              "quote": "After Logan succumbs to his wounds, Laura and the children bury him"
+            }
+          ]
+        },
+        {
+          "key": "hero-part-endgame",
+          "variant": "part-number",
+          "difficulty": "easy",
+          "brief": "«Avengers: Endgame» هو الرابع بين أفلام Avengers.",
+          "subject": [
+            "Avengers: Endgame",
+            "اند قيم"
+          ],
+          "prompt": "«Avengers: Endgame» الجزء الكم من أفلام Avengers؟",
+          "options": [
+            "الرابع",
+            "الثالث",
+            "الخامس",
+            "الثاني"
+          ],
+          "reasons": [
+            "الثالث هو Infinity War",
+            "الخامس هو Doomsday",
+            "الثاني هو Age of Ultron"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+              "quote": "The third film title was shortened to Avengers: Infinity War and the fourth film was simply the Untitled Avengers film"
+            }
+          ]
+        },
+        {
+          "key": "hero-part-ragnarok",
+          "variant": "part-number",
+          "difficulty": "medium",
+          "brief": "«Thor: Ragnarok» هو الثالث بين أفلام Thor.",
+          "subject": [
+            "Thor: Ragnarok",
+            "ثور راغناروك"
+          ],
+          "prompt": "«Thor: Ragnarok» الجزء الكم من أفلام Thor؟",
+          "options": [
+            "الثالث",
+            "الثاني",
+            "الرابع",
+            "الأول"
+          ],
+          "reasons": [
+            "كثير ينسون The Dark World",
+            "الرابع هو Love and Thunder",
+            "كأنه بداية جديدة للسلسلة"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+              "quote": "The film is a sequel to Thor, Thor: The Dark World, and Avengers: Age of Ultron"
+            }
+          ]
+        },
+        {
+          "key": "hero-part-winter-soldier",
+          "variant": "part-number",
+          "difficulty": "medium",
+          "brief": "«The Winter Soldier» هو الثاني بين أفلام Captain America.",
+          "subject": [
+            "The Winter Soldier",
+            "وينتر سولجر"
+          ],
+          "prompt": "«The Winter Soldier» الجزء الكم من أفلام Captain America؟",
+          "options": [
+            "الثاني",
+            "الثالث",
+            "الأول",
+            "الرابع"
+          ],
+          "reasons": [
+            "الثالث هو Civil War",
+            "الأول هو The First Avenger",
+            "الرابع هو Brave New World"
+          ],
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_The_Winter_Soldier",
+              "quote": "The film is a sequel to Captain America: The First Avenger and The Avengers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-age",
+      "name": "كم عمره في الفيلم؟",
+      "description": "عمر شخصية مشهورة وقت الفيلم، مثل ما قاله الفيلم أو صاحبه. السؤال وجوابه من bank بالحرف (content-sources/movies/superheroes/character-age.json).",
+      "playerSolve": "تخيّل شكله، وخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "character-age",
+          "name": "كم عمره؟",
+          "brief": "How old a famous character is in the film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 10
+        }
+      ],
+      "capacity": 10,
+      "bank": [
+        {
+          "key": "hero-age-peter-homecoming",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "Peter Parker عمره 15 سنة في «Spider-Man: Homecoming».",
+          "subject": [
+            "Peter Parker",
+            "بيتر باركر",
+            "Spider-Man"
+          ],
+          "prompt": "كم عمر Peter Parker في «Spider-Man: Homecoming»؟",
+          "correctValue": 15,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man/Quote",
+              "quote": "Everyone else said I was crazy to recruit a 14-year-old kid.\" \"I'm 15.\""
+            }
+          ]
+        },
+        {
+          "key": "hero-age-peter-nwh",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Peter Parker عمره 17 سنة في «Spider-Man: No Way Home».",
+          "subject": [
+            "Peter Parker",
+            "بيتر باركر",
+            "Spider-Man"
+          ],
+          "prompt": "كم عمر Peter Parker ببداية «Spider-Man: No Way Home»؟",
+          "correctValue": 17,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man/Quote",
+              "quote": "Peter Parker! A seventeen-year-old high school delinquent"
+            }
+          ]
+        },
+        {
+          "key": "hero-age-billy-shazam",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Billy Batson عمره 14 سنة في «Shazam!».",
+          "subject": [
+            "Billy Batson",
+            "بيلي باتسون",
+            "Shazam"
+          ],
+          "prompt": "كم عمر Billy اللي يتحول إلى Shazam؟",
+          "correctValue": 14,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "dcextendeduniverse Fandom",
+              "url": "https://dcextendeduniverse.fandom.com/wiki/Shazam_(film)",
+              "quote": "this streetwise 14-year-old foster kid can turn into the adult Super Hero Shazam"
+            }
+          ]
+        },
+        {
+          "key": "hero-age-star-lord-abducted",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Star-Lord انخطف من الأرض وعمره 8 سنوات.",
+          "subject": [
+            "Star-Lord",
+            "ستار لورد",
+            "Peter Quill"
+          ],
+          "prompt": "كم كان عمر Star-Lord يوم انخطف من الأرض؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Star-Lord",
+              "quote": "My mother died in front of me when I was eight years old"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Star-Lord",
+              "quote": "Directly after her death, Quill ran out of the hospital crying, and was suddenly abducted from Earth"
+            }
+          ]
+        },
+        {
+          "key": "hero-age-laura",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "Laura عمرها 11 سنة في «Logan».",
+          "subject": [
+            "Laura",
+            "لورا",
+            "X-23"
+          ],
+          "prompt": "كم عمر البنت Laura في فيلم «Logan»؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "xmenmovies Fandom",
+              "url": "https://xmenmovies.fandom.com/wiki/Logan_(film)",
+              "quote": "She later asks him to escort her and an 11-year-old girl named Laura"
+            }
+          ]
+        },
+        {
+          "key": "hero-age-tony-ceo",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Tony Stark مسك شركة أبوه وعمره 21 سنة.",
+          "subject": [
+            "Tony Stark",
+            "توني ستارك",
+            "Iron Man"
+          ],
+          "prompt": "كم كان عمر Tony Stark يوم مسك شركة أبوه؟",
+          "correctValue": 21,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man/Quote",
+              "quote": "Until at age 21, the prodigal son returns, and is anointed the new CEO of Stark Industries"
+            }
+          ]
+        },
+        {
+          "key": "hero-age-tony-mit",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "Tony Stark تخرج من جامعة MIT وعمره 17 سنة.",
+          "subject": [
+            "Tony Stark",
+            "توني ستارك",
+            "Iron Man"
+          ],
+          "prompt": "كم كان عمر Tony Stark يوم تخرج من الجامعة؟",
+          "correctValue": 17,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man/Quote",
+              "quote": "And at seventeen, he graduated Summa Cum Laude from MIT"
+            }
+          ]
+        },
+        {
+          "key": "hero-age-wanda-parents",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "Wanda ماتوا أهلها وعمرها 10 سنوات.",
+          "subject": [
+            "Wanda",
+            "واندا",
+            "Scarlet Witch"
+          ],
+          "prompt": "كم كان عمر Wanda يوم ماتوا أهلها؟",
+          "correctValue": 10,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Wanda_Maximoff",
+              "quote": "both killed during an air raid when Maximoff and her twin brother, Pietro, were ten"
+            }
+          ]
+        },
+        {
+          "key": "hero-age-spiderverse-peter",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "Peter Parker الأشقر مات وعمره 26 سنة في «Into the Spider-Verse».",
+          "subject": [
+            "Peter Parker",
+            "بيتر باركر"
+          ],
+          "prompt": "كم عمر Peter الأشقر اللي مات في «Spider-Man: Into the Spider-Verse»؟",
+          "correctValue": 26,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "intothespiderverse Fandom",
+              "url": "https://intothespiderverse.fandom.com/wiki/Peter_Parker_(Earth-1610)",
+              "quote": "Peter was reported to have died at 26 years of age"
+            }
+          ]
+        },
+        {
+          "key": "hero-age-bruce-bats",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Bruce Wayne طاح في حفرة الخفافيش وعمره 8 سنوات.",
+          "subject": [
+            "Bruce Wayne",
+            "بروس واين",
+            "Batman"
+          ],
+          "prompt": "كم كان عمر Bruce Wayne يوم طاح بين الخفافيش؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/Batman_(Nolanverse)",
+              "quote": "One day at age eight, while playing with her in the garden greenhouse, Bruce fell into a cave"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "series-count",
+      "name": "كم جزء نزل؟",
+      "description": "كم فيلم نزل من سلسلة مشهورة لين تاريخ المصدر. السؤال وجوابه من bank بالحرف (content-sources/movies/superheroes/series-count.json).",
+      "playerSolve": "عدّ اللي شفته، وزد عليه.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "series-count",
+          "name": "كم فيلم؟",
+          "brief": "How many films of a famous series are out.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 6
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "hero-count-mcu",
+          "variant": "series-count",
+          "difficulty": "hard",
+          "brief": "عالم Marvel السينمائي نزل منه 37 فيلم إلى نهاية 2025.",
+          "subject": [
+            "Marvel",
+            "مارفل",
+            "MCU"
+          ],
+          "prompt": "كم فيلم نزل من عالم Marvel لين نهاية 2025؟",
+          "correctValue": 37,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/The_Fantastic_Four:_First_Steps",
+              "quote": "it is the thirty-seventh film in the Marvel Cinematic Universe"
+            },
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_Brand_New_Day",
+              "quote": "It is the thirty-eighth film in the Marvel Cinematic Universe"
+            }
+          ]
+        },
+        {
+          "key": "hero-count-xmen",
+          "variant": "series-count",
+          "difficulty": "hard",
+          "brief": "سلسلة X-Men من Fox نزل منها 13 فيلم.",
+          "subject": [
+            "X-Men",
+            "إكس مين"
+          ],
+          "prompt": "كم فيلم في سلسلة «X-Men» مع Deadpool لين 2020؟",
+          "correctValue": 13,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "xmenmovies Fandom",
+              "url": "https://xmenmovies.fandom.com/wiki/X-Men_(film_series)",
+              "quote": "13 The New Mutants August 28, 2020"
+            },
+            {
+              "source": "xmenmovies Fandom",
+              "url": "https://xmenmovies.fandom.com/wiki/X-Men_(film_series)",
+              "quote": "The X-Men film franchise concluded with The New Mutants in 2020"
+            }
+          ]
+        },
+        {
+          "key": "hero-count-avengers",
+          "variant": "series-count",
+          "difficulty": "easy",
+          "brief": "Avengers نزل منها 4 أفلام إلى نهاية 2025.",
+          "subject": [
+            "Avengers",
+            "أفنجرز"
+          ],
+          "prompt": "كم فيلم «Avengers» نزل لين نهاية 2025؟",
+          "correctValue": 4,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Age_of_Ultron",
+              "quote": "The film spawned three sequels: Avengers: Infinity War, on April 27, 2018, Avengers: Endgame on April 26, 2019, and Avengers: Doomsday on December 18, 2026"
+            }
+          ]
+        },
+        {
+          "key": "hero-count-dceu",
+          "variant": "series-count",
+          "difficulty": "hard",
+          "brief": "عالم DC اللي بدأ بـMan of Steel نزل منه 15 فيلم.",
+          "subject": [
+            "DC",
+            "DCEU",
+            "دي سي"
+          ],
+          "prompt": "كم فيلم بعالم DC من «Man of Steel» إلى «Aquaman 2»؟",
+          "correctValue": 15,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "dcextendeduniverse Fandom",
+              "url": "https://dcextendeduniverse.fandom.com/wiki/DC_Extended_Universe",
+              "quote": "Starting with Man of Steel in July 2013, a total of fifteen films were produced by DC Films"
+            }
+          ]
+        },
+        {
+          "key": "hero-count-holland",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "Tom Holland نزل له 4 أفلام باسم Spider-Man إلى نهاية 2026.",
+          "subject": [
+            "Tom Holland",
+            "توم هولاند"
+          ],
+          "prompt": "كم فيلم باسم «Spider-Man» لـTom Holland لين نهاية 2026؟",
+          "correctValue": 4,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_Brand_New_Day",
+              "quote": "The film is a sequel to Spider-Man: Homecoming, Spider-Man: Far From Home, and Spider-Man: No Way Home"
+            }
+          ]
+        },
+        {
+          "key": "hero-count-nolan",
+          "variant": "series-count",
+          "difficulty": "easy",
+          "brief": "Christopher Nolan أخرج 3 أفلام عن Batman.",
+          "subject": [
+            "Christopher Nolan",
+            "كريستوفر نولان"
+          ],
+          "prompt": "كم فيلم «Batman» أخرج Christopher Nolan؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/The_Dark_Knight_Trilogy",
+              "quote": "It consists of three films: Batman Begins, The Dark Knight and The Dark Knight Rises"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-length",
+      "name": "كم مدته؟",
+      "description": "مدة فيلم مشهور بالدقايق. السؤال وجوابه من bank بالحرف (content-sources/movies/superheroes/film-length.json).",
+      "playerSolve": "تذكّر جلستك في السينما، قصيرة أو طوّلت.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "film-length",
+          "name": "كم دقيقة؟",
+          "brief": "The running time of a famous film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 6
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "hero-length-endgame",
+          "variant": "film-length",
+          "difficulty": "easy",
+          "brief": "«Avengers: Endgame» مدته 181 دقيقة يوم نزل في 2019.",
+          "subject": [
+            "Avengers: Endgame",
+            "اند قيم"
+          ],
+          "prompt": "كم دقيقة مدة «Avengers: Endgame» يوم نزل 2019؟",
+          "correctValue": 181,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+              "quote": "Running Time 181 minutes"
+            }
+          ]
+        },
+        {
+          "key": "hero-length-the-batman",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«The Batman» مدته 176 دقيقة.",
+          "subject": [
+            "The Batman",
+            "ذا باتمان"
+          ],
+          "prompt": "كم دقيقة مدة «The Batman»؟",
+          "correctValue": 176,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/The_Batman_(film)",
+              "quote": "Duration 176 minutes"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt1877830/",
+              "quote": "2 hr 56 min"
+            }
+          ]
+        },
+        {
+          "key": "hero-length-dark-knight-rises",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«The Dark Knight Rises» مدته 164 دقيقة.",
+          "subject": [
+            "The Dark Knight Rises",
+            "دارك نايت رايزز"
+          ],
+          "prompt": "كم دقيقة مدة «The Dark Knight Rises»؟",
+          "correctValue": 164,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "batman Fandom",
+              "url": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+              "quote": "Duration 164 mins"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt1345836/",
+              "quote": "2 hr 44 min"
+            }
+          ]
+        },
+        {
+          "key": "hero-length-wakanda-forever",
+          "variant": "film-length",
+          "difficulty": "hard",
+          "brief": "«Black Panther: Wakanda Forever» مدته 161 دقيقة.",
+          "subject": [
+            "Black Panther: Wakanda Forever",
+            "واكاندا فوريفر"
+          ],
+          "prompt": "كم دقيقة مدة «Black Panther: Wakanda Forever»؟",
+          "correctValue": 161,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther:_Wakanda_Forever",
+              "quote": "Running Time 161 minutes"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt9114286/",
+              "quote": "2 hr 41 min"
+            }
+          ]
+        },
+        {
+          "key": "hero-length-the-marvels",
+          "variant": "film-length",
+          "difficulty": "hard",
+          "brief": "«The Marvels» مدته 105 دقيقة.",
+          "subject": [
+            "The Marvels",
+            "ذا مارفلز"
+          ],
+          "prompt": "كم دقيقة مدة «The Marvels»؟",
+          "correctValue": 105,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "marvelcinematicuniverse Fandom",
+              "url": "https://marvelcinematicuniverse.fandom.com/wiki/The_Marvels",
+              "quote": "Running Time 105 minutes"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt10676048/",
+              "quote": "1 hr 45 min"
+            }
+          ]
+        },
+        {
+          "key": "hero-length-venom-carnage",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«Venom: Let There Be Carnage» مدته 97 دقيقة.",
+          "subject": [
+            "Venom: Let There Be Carnage",
+            "فينوم 2"
+          ],
+          "prompt": "كم دقيقة مدة «Venom: Let There Be Carnage»؟",
+          "correctValue": 97,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "marvel-movies Fandom",
+              "url": "https://marvel-movies.fandom.com/wiki/Venom:_Let_There_Be_Carnage",
+              "quote": "Running Time: 97 mins"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt7097896/",
+              "quote": "1 hr 37 min"
+            }
+          ]
         }
       ]
     }

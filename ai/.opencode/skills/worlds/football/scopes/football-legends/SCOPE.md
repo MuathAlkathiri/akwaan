@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 1 | `career-path` | مسار اللاعب | Text Layout | `multiple_choice` |
 | 2 | `player-nickname` | كنية اللاعب | Text Layout | `multiple_choice` |
-| 3 | `position-recall` | المركز | Text Layout | `multiple_choice` |
+| 3 | `position-recall` | المركز (موقوفة) | Text Layout | `multiple_choice` |
 | 4 | `national-team` | المنتخب | Text Layout | `multiple_choice` |
 | 5 | `ballon-dor` | الكرة الذهبية | Text Layout | `multiple_choice` |
 | 6 | `iconic-moment` | مين في اللحظة المشهورة؟ | Image | `multiple_choice, match` |
@@ -28,7 +28,7 @@
 | 14 | `event-year` | سنة الحدث | Text only | `closest` |
 | 15 | `age-at-moment` | العمر في اللحظة | Text only | `closest` |
 | 16 | `career-total` | إجمالي المسيرة | Text only | `closest` |
-| 17 | `years-between` | الفارق بين حدثين | Text only | `closest` |
+| 17 | `years-between` | الفارق بين حدثين (موقوفة) | Text only | `closest` |
 | 18 | `caps-count` | المباريات الدولية | Text only | `closest` |
 | 19 | `goal-minute` | دقيقة الهدف | Text only | `closest` |
 | 20 | `top5-scorers` | أفضل 5 هدافين | Text Layout | `ranking` |
@@ -40,10 +40,10 @@
 | 26 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
 | 27 | `trophy-photo` | أي بطولة هذا كأسها؟ | Image | `multiple_choice, match` |
 | 28 | `ballon-dor-club` | نادي صاحب الكرة الذهبية | Text Layout | `multiple_choice` |
-| 29 | `order-position` | موضعه في التسلسل | Text only | `closest` |
+| 29 | `order-position` | موضعه في التسلسل (موقوفة) | Text only | `closest` |
 | 30 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 31 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 | 32 | `legend-moments` | حكايات الأساطير | Text Layout | `multiple_choice` |
 | 33 | `legend-nicknames` | ألقاب النجوم | Text Layout | `multiple_choice` |
 | 34 | `legend-gulf` | نجوم في الخليج | Text Layout | `multiple_choice` |
-| 35 | `legend-numbers` | أرقام الأساطير | Text only | `closest` |
+| 35 | `legend-numbers` | أرقام الأساطير (موقوفة) | Text only | `closest` |

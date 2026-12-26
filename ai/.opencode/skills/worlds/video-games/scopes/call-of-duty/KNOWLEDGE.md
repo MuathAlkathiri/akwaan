@@ -1432,7 +1432,8 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رفضت 7 من 11.",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
@@ -2222,7 +2223,8 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب القصة صعب وجملته طويلة.",
       "variants": [
         {
           "key": "game",

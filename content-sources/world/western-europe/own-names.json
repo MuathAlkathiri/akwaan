@@ -1,0 +1,227 @@
+[
+ {
+  "key": "own-deutschland",
+  "variant": "own-name",
+  "difficulty": "easy",
+  "brief": "أهل ألمانيا يسمّون بلدهم «دويتشلاند».",
+  "subject": [
+   "دويتشلاند",
+   "ألمانيا",
+   "Deutschland"
+  ],
+  "prompt": "مين يسمّون بلدهم «دويتشلاند»؟",
+  "options": [
+   "ألمانيا",
+   "الدنمارك",
+   "السويد",
+   "آيسلندا"
+  ],
+  "reasons": [
+   "جارتها وتبدأ بالدال",
+   "اسم أوروبي شمالي",
+   "آخرها «لاند» بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Germany",
+    "quote": "\"Deutschland\" redirects here"
+   }
+  ]
+ },
+ {
+  "key": "own-suomi",
+  "variant": "own-name",
+  "difficulty": "medium",
+  "brief": "أهل فنلندا يسمّون بلدهم «سومي».",
+  "subject": [
+   "سومي",
+   "فنلندا",
+   "Suomi"
+  ],
+  "prompt": "مين يسمّون بلدهم «سومي»؟",
+  "options": [
+   "فنلندا",
+   "السويد",
+   "النرويج",
+   "مالطا"
+  ],
+  "reasons": [
+   "تبدأ بالسين بعد",
+   "جارتها",
+   "اسم قصير مثلها"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Finland",
+    "quote": "Finland is known by two unrelated names: Suomi (Finnish for 'Finland'), used in Finnish"
+   },
+   {
+    "source": "ويكيبيديا",
+    "url": "https://ar.wikipedia.org/wiki/%D9%81%D9%86%D9%84%D9%86%D8%AF%D8%A7",
+    "quote": "أصل التسمية سومي (بالفنلندية تعني فنلندا)"
+   }
+  ]
+ },
+ {
+  "key": "own-ellada",
+  "variant": "own-name",
+  "difficulty": "hard",
+  "brief": "أهل اليونان يسمّون بلدهم «إلادا».",
+  "subject": [
+   "إلادا",
+   "اليونان",
+   "Ellada"
+  ],
+  "prompt": "مين يسمّون بلدهم «إلادا»؟",
+  "options": [
+   "اليونان",
+   "إيطاليا",
+   "البرتغال",
+   "قبرص"
+  ],
+  "reasons": [
+   "على المتوسط بعد",
+   "اسم أوروبي جنوبي",
+   "جزيرة قريبة منها"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Greece",
+    "quote": "Greek: Ελλάδα, romanised: Helláda, IPA: [eˈlaða]; also Ελλάς (Hellás)"
+   },
+   {
+    "source": "ويكيبيديا",
+    "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%8A%D9%88%D9%86%D8%A7%D9%86",
+    "quote": "أطلقوا على البلاد هيلاس أو إلادا"
+   }
+  ]
+ },
+ {
+  "key": "own-osterreich",
+  "variant": "own-name",
+  "difficulty": "medium",
+  "brief": "أهل النمسا يسمّون بلدهم «أوستررايخ».",
+  "subject": [
+   "أوستررايخ",
+   "النمسا",
+   "Österreich"
+  ],
+  "prompt": "مين يسمّون بلدهم «أوستررايخ»؟",
+  "options": [
+   "النمسا",
+   "سويسرا",
+   "بلجيكا",
+   "لوكسمبورغ"
+  ],
+  "reasons": [
+   "ناس فيها يتكلمون ألماني",
+   "جارة ألمانيا بعد",
+   "جارة ألمانيا بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Austria",
+    "quote": "Republic of Austria Republik Österreich (German)"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Austria",
+    "quote": "\"Österreich\" redirects here. For history of the name of the country, see Name of Austria"
+   }
+  ]
+ },
+ {
+  "key": "own-sverige",
+  "variant": "own-name",
+  "difficulty": "hard",
+  "brief": "أهل السويد يسمّون بلدهم «سفيريه».",
+  "subject": [
+   "سفيريه",
+   "السويد",
+   "Sverige"
+  ],
+  "prompt": "مين يسمّون بلدهم «سفيريه»؟",
+  "options": [
+   "السويد",
+   "سويسرا",
+   "النرويج",
+   "الدنمارك"
+  ],
+  "reasons": [
+   "تبدأ بالسين بعد",
+   "جارتها ولغتها قريبة",
+   "جارتها ولغتها قريبة"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Name_of_Sweden",
+    "quote": "the name of Sweden (Swedish: Sverige"
+   }
+  ]
+ },
+ {
+  "key": "own-eire",
+  "variant": "own-name",
+  "difficulty": "medium",
+  "brief": "أهل أيرلندا يسمّون بلدهم «إيره».",
+  "subject": [
+   "إيره",
+   "أيرلندا",
+   "Éire"
+  ],
+  "prompt": "مين يسمّون بلدهم «إيره»؟",
+  "options": [
+   "أيرلندا",
+   "آيسلندا",
+   "مالطا",
+   "النرويج"
+  ],
+  "reasons": [
+   "تبدأ بنفس الصوت",
+   "جزيرة بعد",
+   "اسم من شمال أوروبا"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Republic_of_Ireland",
+    "quote": "For other uses, see Ireland (disambiguation). Ireland Éire Flag"
+   }
+  ]
+ },
+ {
+  "key": "own-nederland",
+  "variant": "own-name",
+  "difficulty": "easy",
+  "brief": "أهل هولندا يسمّون بلدهم «نيدرلاند».",
+  "subject": [
+   "نيدرلاند",
+   "هولندا",
+   "Nederland"
+  ],
+  "prompt": "مين يسمّون بلدهم «نيدرلاند»؟",
+  "options": [
+   "هولندا",
+   "بلجيكا",
+   "النرويج",
+   "فنلندا"
+  ],
+  "reasons": [
+   "جارتها وفيها ناس لغتهم مثلها",
+   "تبدأ بالنون",
+   "آخرها «لند» بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Netherlands",
+    "quote": "\"Nederland\" redirects here. For other uses, see Nederland"
+   }
+  ]
+ }
+]

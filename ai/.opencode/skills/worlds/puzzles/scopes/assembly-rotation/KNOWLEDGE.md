@@ -390,11 +390,11 @@
 | 15 | `last-pipe-piece` | القطعة الأخيرة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 pieces) |
 | 16 | `bomb-put-together` | ركّبها وسمّها | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 | 17 | `tiles-to-cover` | كم قطعة تغطي الشكل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (قطعة) |
-| 18 | `rotation-degrees` | كم درجة دارت؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (درجة) |
-| 19 | `cut-pieces` | كم قطعة تطلع؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (قطعة) |
+| 18 | `rotation-degrees` | كم درجة دارت؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (درجة) |
+| 19 | `cut-pieces` | كم قطعة تطلع؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (قطعة) |
 | 20 | `fold-line` | وين الطية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 21 | `balance-point` | وين يتزن؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
-| 22 | `whose-head` | راس مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 22 | `whose-head` | راس مين؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 
 ---
 
@@ -1095,7 +1095,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Angles that are not a plain quarter or half."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: كتبت عليها «غامض» أكثر من مرة."
     },
     {
       "familyKey": "cut-pieces",
@@ -1145,7 +1147,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Cuts that cross one another often."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: كتبت عليها «غامض» أكثر من مرة."
     },
     {
       "familyKey": "fold-line",
@@ -1279,7 +1283,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "A head and neck cut onto another body."
         }
       ],
-      "capacity": 90
+      "capacity": 90,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: شالها المالك في مراجعة العوائل."
     }
   ]
 }

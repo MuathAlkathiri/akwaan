@@ -98,7 +98,16 @@ established usage.
     "Toy Story 2",
     "Toy Story 3",
     "WALL-E",
-    "Wreck-It Ralph"
+    "Wreck-It Ralph",
+    "Cars 2",
+    "Cars 3",
+    "Frozen 2",
+    "Finding Dory",
+    "Inside Out 2",
+    "Toy Story 4",
+    "Ralph Breaks the Internet",
+    "Dumbo",
+    "Bambi"
   ]
 }
 ```
@@ -229,12 +238,12 @@ established usage.
 | # | Family | Arabic | القطها | اقرأ خصمك | مين أقرب | القنبلة | Answer Modes |
 |---|---|---|---|---|---|---|---|
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
-| 2 | `iconic-scene-decision` | وش صار في المشهد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 3 | `prop-power-rule` | الأداة والقوة والقاعدة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 5 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 6 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 7 | `movie-timeline` | وين يقع على الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 7 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 8 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 9 | `movie-from-image` | وش اسم الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 10 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
@@ -245,6 +254,10 @@ established usage.
 | 15 | `dp-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 16 | `dp-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 17 | `dp-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 18 | `who-said` | مين قالها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 19 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 20 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 21 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 
 ## Machine-Readable Family Catalog
 
@@ -300,7 +313,8 @@ established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «وش صار بعدها؟».",
       "variants": [
         {
           "key": "what-happened",
@@ -332,7 +346,8 @@ established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قانون الفيلم».",
       "variants": [
         {
           "key": "whose-item",
@@ -454,7 +469,8 @@ established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب سنوات، ومحد يحفظه.",
       "variants": [
         {
           "key": "between-movies",
@@ -3370,6 +3386,1486 @@ established usage.
             "step": 1,
             "unit": "ساعة"
           }
+        }
+      ]
+    },
+    {
+      "familyKey": "who-said",
+      "name": "مين قالها؟",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/who-said.json).",
+      "playerSolve": "اسمع الجملة بصوت صاحبها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "who-said",
+          "name": "مين قالها؟",
+          "brief": "Which character said a line everybody repeats.",
+          "evidenceType": "none",
+          "capacity": 18
+        }
+      ],
+      "capacity": 18,
+      "bank": [
+        {
+          "key": "dp-said-worth-melting",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Olaf قال «Some people are worth melting for» في «Frozen».",
+          "subject": [
+            "Olaf",
+            "أولاف"
+          ],
+          "prompt": "مين قال «Some people are worth melting for»؟",
+          "options": [
+            "Olaf",
+            "Anna",
+            "Kristoff",
+            "Elsa"
+          ],
+          "reasons": [
+            "كانت تتجمد بالقصة",
+            "يحب Anna ويبيع الثلج",
+            "بطلة الثلج نفسها"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Frozen_(2013_film)",
+              "quote": "Anna: Olaf, you're melting! Olaf: Some people are worth melting for."
+            }
+          ]
+        },
+        {
+          "key": "dp-said-the-claw",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Aliens الخضر قال «The claw is our master» في «Toy Story».",
+          "subject": [
+            "Aliens الخضر",
+            "Aliens",
+            "الفضائيين الخضر"
+          ],
+          "prompt": "مين قال «The claw is our master»؟",
+          "options": [
+            "Aliens الخضر",
+            "Buzz Lightyear",
+            "Rex",
+            "Emperor Zurg"
+          ],
+          "reasons": [
+            "كان معهم داخل اللعبة",
+            "ديناصور وعنده مخالب",
+            "فضائي وعنده جيش"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Toy_Story",
+              "quote": "Alien #1: The claw is our master. Alien #2: The claw chooses who will go"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-so-long-partner",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Woody قال «So long, partner» في «Toy Story 3».",
+          "subject": [
+            "Woody",
+            "وودي"
+          ],
+          "prompt": "مين قال «So long, partner»؟",
+          "options": [
+            "Woody",
+            "Jessie",
+            "Stinky Pete",
+            "Buzz Lightyear"
+          ],
+          "reasons": [
+            "راعية بقر مثله",
+            "من نفس مسلسل رعاة البقر",
+            "أعز أصحابه"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Woody",
+              "quote": "\"So long, partner.\" —Woody, saying his final farewell to Andy"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-no-capes",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Edna Mode قال «No capes» في «The Incredibles».",
+          "subject": [
+            "Edna Mode",
+            "إيدنا"
+          ],
+          "prompt": "مين قال «No capes»؟",
+          "options": [
+            "Edna Mode",
+            "Mr. Incredible",
+            "Elastigirl",
+            "Syndrome"
+          ],
+          "reasons": [
+            "كان يبي عباية في بدلته",
+            "تلبس من تصميمها",
+            "الشرير اللي لابس عباية"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Incredibles",
+              "quote": "Oh, the cape and the boots— Edna Mode: No capes!"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-super-suit",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Frozone قال «Where is my super suit» في «The Incredibles».",
+          "subject": [
+            "Frozone",
+            "Lucius Best"
+          ],
+          "prompt": "مين قال «Where is my super suit»؟",
+          "options": [
+            "Frozone",
+            "Mr. Incredible",
+            "Dash",
+            "Syndrome"
+          ],
+          "reasons": [
+            "بدلته أهم شي عنده",
+            "طفل متحمس للبدلة",
+            "بدلته من اختراعه"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Incredibles",
+              "quote": "Honey Best: [off-screen] What? Lucius: Where’s my supersuit? Honey Best: What? Lucius: WHERE… IS MY SUPER SUIT?!"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-squirrel",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Dug قال «Squirrel» في «Up».",
+          "subject": [
+            "Dug",
+            "دَغ"
+          ],
+          "prompt": "مين قال «Squirrel»؟",
+          "options": [
+            "Dug",
+            "Russell",
+            "Kevin الطائر",
+            "Carl"
+          ],
+          "reasons": [
+            "طفل يلاحق الحيوانات",
+            "حيوان يطارد كل شي",
+            "كان واقف معهم"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
+              "quote": "he made me this collar so that I may talk. SQUIRREL!"
+            },
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Dug",
+              "quote": "\"May I take your bird back to camp, as my prisoner?\" \"Squirrel!\""
+            }
+          ]
+        },
+        {
+          "key": "dp-said-mine",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "طيور النورس قال «Mine, mine, mine» في «Finding Nemo».",
+          "subject": [
+            "طيور النورس",
+            "Seagulls"
+          ],
+          "prompt": "مين قال «Mine, mine, mine»؟",
+          "options": [
+            "طيور النورس",
+            "أسماك القرش",
+            "السلاحف",
+            "سمك الأنقليس"
+          ],
+          "reasons": [
+            "جوعانين ويطاردون السمك",
+            "مجموعة كبيرة تتكلم سوا",
+            "يخوفون السمك الصغير"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Seagulls",
+              "quote": "they all call first dibs on it, with their endless cries of \"Mine, mine, mine!\""
+            }
+          ]
+        },
+        {
+          "key": "dp-said-fish-are-friends",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Bruce قال «Fish are friends, not food» في «Finding Nemo».",
+          "subject": [
+            "Bruce",
+            "القرش بروس"
+          ],
+          "prompt": "مين قال «Fish are friends, not food»؟",
+          "options": [
+            "Bruce",
+            "Crush",
+            "Marlin",
+            "Gill"
+          ],
+          "reasons": [
+            "كبير وطيب مع السمك",
+            "سمكة تخاف تنأكل",
+            "زعيم سمك الحوض"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Bruce",
+              "quote": "Fish are friends, not food.”—Bruce reciting the \"Fish Are Friends, Not Food\" support group slogan"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-pit-stop",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Guido قال «Pit stop» في «Cars».",
+          "subject": [
+            "Guido",
+            "غيدو"
+          ],
+          "prompt": "مين قال «Pit stop»؟",
+          "options": [
+            "Guido",
+            "Luigi",
+            "Mater",
+            "Doc Hudson"
+          ],
+          "reasons": [
+            "شريكه بمحل الكفرات",
+            "صاحب McQueen المضحك",
+            "مدرب McQueen بالسباق"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Guido",
+              "quote": "The only English words he says are \"Pit Stop!\" , \"Paparazzi\", and \"okay.\""
+            }
+          ]
+        },
+        {
+          "key": "dp-said-always-watching",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Roz قال «I'm watching you, Wazowski» في «Monsters, Inc.».",
+          "subject": [
+            "Roz",
+            "روز"
+          ],
+          "prompt": "مين قال «I'm watching you, Wazowski»؟",
+          "options": [
+            "Roz",
+            "Randall",
+            "Sulley",
+            "Mr. Waternoose"
+          ],
+          "reasons": [
+            "يراقب Mike ويكرهه",
+            "معه طول الوقت",
+            "مدير الشركة"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Roz",
+              "quote": "\"I'm watching you, Wazowski. Always watching. Always!\" \"This office is now closed!\""
+            }
+          ]
+        },
+        {
+          "key": "dp-said-kitty",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Boo قال «Kitty» في «Monsters, Inc.».",
+          "subject": [
+            "Boo",
+            "بو"
+          ],
+          "prompt": "مين قال «Kitty»؟",
+          "options": [
+            "Boo",
+            "Mike Wazowski",
+            "Celia",
+            "Randall"
+          ],
+          "reasons": [
+            "ينادي Sulley بألقاب",
+            "تعطي حبيبها أسماء دلع",
+            "يطارد البنت الصغيرة"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Boo",
+              "quote": "\"Kitty!\" —Boo, nicknaming Sulley \"Mike Wazowski!\" —Boo, reciting Mike's name"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-dishonor-cow",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Mushu قال «Dishonor on your cow» في «Mulan».",
+          "subject": [
+            "Mushu",
+            "موشو"
+          ],
+          "prompt": "مين قال «Dishonor on your cow»؟",
+          "options": [
+            "Mushu",
+            "Li Shang",
+            "Yao",
+            "Shan Yu"
+          ],
+          "reasons": [
+            "القائد الجاد مع الجنود",
+            "عصبي ويصارخ دايم",
+            "الشرير اللي يهدد الكل"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Mulan_(1998_film)",
+              "quote": "Dishonor on your whole family! [to Cri-kee] Make a note of this. Dishonor on YOU, dishonor on your COW!"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-remember-who-you-are",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Mufasa قال «Remember who you are» في «The Lion King».",
+          "subject": [
+            "Mufasa",
+            "موفاسا"
+          ],
+          "prompt": "مين قال «Remember who you are»؟",
+          "options": [
+            "Mufasa",
+            "Rafiki",
+            "Nala",
+            "Zazu"
+          ],
+          "reasons": [
+            "كان مع Simba بنفس الليلة",
+            "طلبت من Simba يرجع",
+            "ينصح Simba دايم"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+              "quote": "Mufasa's Ghost: [now fully formed in the sky] Remember who you are."
+            }
+          ]
+        },
+        {
+          "key": "dp-said-mister-pig",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Pumbaa قال «They call me Mr. Pig» في «The Lion King».",
+          "subject": [
+            "Pumbaa",
+            "بومبا"
+          ],
+          "prompt": "مين قال «They call me Mr. Pig»؟",
+          "options": [
+            "Pumbaa",
+            "Timon",
+            "Hamm",
+            "Zazu"
+          ],
+          "reasons": [
+            "صاحبه وكان معه بالمعركة",
+            "خنزير بس من Toy Story",
+            "يعصب إذا أحد أهانه"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+              "quote": "Pumbaa: THEY CALL ME MR. PIG!!!"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Pumbaa",
+              "quote": "“They call me Mr. Pig!” ―Pumbaa when being called a pig"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-cosmic-powers",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Genie قال «Phenomenal cosmic powers» في «Aladdin».",
+          "subject": [
+            "Genie",
+            "الجني"
+          ],
+          "prompt": "مين قال «Phenomenal cosmic powers»؟",
+          "options": [
+            "Genie",
+            "Jafar",
+            "Aladdin",
+            "الساحرة Ursula"
+          ],
+          "reasons": [
+            "صار جني في آخر الفيلم",
+            "كان واقف قدامه بالمشهد",
+            "عندها قوى سحرية"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Aladdin_(1992_Disney_film)",
+              "quote": "It's all part-and-parcel, the whole genie gig. [grows gigantic, voice echoes] Phenomenal cosmic powers!"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-not-fast",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Baymax قال «I am not fast» في «Big Hero 6».",
+          "subject": [
+            "Baymax",
+            "بايماكس"
+          ],
+          "prompt": "مين قال «I am not fast»؟",
+          "options": [
+            "Baymax",
+            "Flash السلوث",
+            "Sulley",
+            "Pumbaa"
+          ],
+          "reasons": [
+            "أبطأ شخصية في Zootopia",
+            "ضخم وحركته ثقيلة",
+            "ثقيل ويلهث إذا ركض"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Big_Hero_6_(film)",
+              "quote": "I cannot deactivate until you say you are satisfied with your care. [Repeated line] Oh, no. I am not fast."
+            }
+          ]
+        },
+        {
+          "key": "dp-said-wreck-it",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Ralph قال «I'm gonna wreck it» في «Wreck-It Ralph».",
+          "subject": [
+            "Ralph",
+            "رالف"
+          ],
+          "prompt": "مين قال «I'm gonna wreck it»؟",
+          "options": [
+            "Ralph",
+            "Fix-It Felix",
+            "Vanellope",
+            "King Candy"
+          ],
+          "reasons": [
+            "معه بنفس اللعبة بس يصلّح",
+            "تخرب السباقات بخللها",
+            "الشرير في الفيلم"
+          ],
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(character)",
+              "quote": "“I'm gonna wreck it!” ―Ralph's catchphrase"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-mother-knows-best",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Mother Gothel قال «Mother knows best» في «Tangled».",
+          "subject": [
+            "Mother Gothel",
+            "الأم جوثل"
+          ],
+          "prompt": "مين قال «Mother knows best»؟",
+          "options": [
+            "Mother Gothel",
+            "Lady Tremaine",
+            "Evil Queen",
+            "Ursula"
+          ],
+          "reasons": [
+            "زوجة أب Cinderella القاسية",
+            "زوجة أب Snow White",
+            "شريرة تخدع بنت صغيرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Tangled",
+              "quote": "Mother Gothel: I love you most. [singing] Don't forget it. You'll regret it. Mother knows best."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "which-part",
+      "name": "في أي جزء؟",
+      "description": "شي صار في سلسلة أفلام مشهورة، واللاعب يختار الجزء. ما ينكشف فيها حرق نهاية. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/which-part.json).",
+      "playerSolve": "رتّب الأجزاء في راسك، وشوف المشهد وين يركب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-film",
+          "name": "أي فيلم؟",
+          "brief": "Which film of a series a remembered moment is in, by its title.",
+          "evidenceType": "none",
+          "capacity": 11
+        }
+      ],
+      "capacity": 11,
+      "bank": [
+        {
+          "key": "dp-part-lotso",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Lotso أول ظهور له في Toy Story 3.",
+          "subject": [
+            "Lotso",
+            "لوتسو"
+          ],
+          "prompt": "بأي جزء من «Toy Story» ظهر الدب Lotso أول مرة؟",
+          "options": [
+            "الجزء 3",
+            "الجزء 1",
+            "الجزء 2",
+            "الجزء 4"
+          ],
+          "reasons": [
+            "الشرير فيه الولد Sid",
+            "فيه شرير لعبة ثاني",
+            "فيه لعبة شريرة ثانية"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Lots-o%27-Huggin%27_Bear",
+              "quote": "Lots-o'-Huggin' Bear (\"Lotso\" for short) is a major character in Toy Story 3"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-forky",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Forky أول ظهور له في Toy Story 4.",
+          "subject": [
+            "Forky",
+            "فوركي"
+          ],
+          "prompt": "بأي جزء من «Toy Story» ظهرت الشوكة Forky أول مرة؟",
+          "options": [
+            "الجزء 4",
+            "الجزء 1",
+            "الجزء 2",
+            "الجزء 3"
+          ],
+          "reasons": [
+            "فيه ألعاب غريبة عند Sid",
+            "فيه ألعاب جديدة كثيرة",
+            "فيه Bonnie اللي سوّت Forky"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Forky",
+              "quote": "Forky is a main character in the 2019 animated film, Toy Story 4"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-jessie",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Jessie أول ظهور لها في Toy Story 2.",
+          "subject": [
+            "Jessie",
+            "جيسي"
+          ],
+          "prompt": "بأي جزء من «Toy Story» ظهرت Jessie أول مرة؟",
+          "options": [
+            "الجزء 2",
+            "الجزء 1",
+            "الجزء 3",
+            "الجزء 4"
+          ],
+          "reasons": [
+            "أغلب الألعاب المشهورة منه",
+            "لها دور كبير فيه",
+            "موجودة فيه مع الشلة"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Jessie",
+              "quote": "First appearance Toy Story 2 Last appearance Toy Story 5 Portrayed by Joan Cusack"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-zurg-father",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Zurg طلع أبو Buzz في Toy Story 2.",
+          "subject": [
+            "Zurg",
+            "زورغ"
+          ],
+          "prompt": "بأي جزء من «Toy Story» طلع Zurg أبو Buzz؟",
+          "options": [
+            "الجزء 2",
+            "الجزء 1",
+            "الجزء 3",
+            "الجزء 4"
+          ],
+          "reasons": [
+            "ينذكر فيه اسم Zurg",
+            "يطلع فيه Zurg بالنهاية",
+            "فيه قصة عن Buzz وصوته"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+              "quote": "They learn that Zurg is Buzz's father, and Ultra Buzz stays behind to reconcile with Zurg"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-jackson-storm",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Jackson Storm خصم McQueen في Cars 3.",
+          "subject": [
+            "Jackson Storm",
+            "جاكسون ستورم"
+          ],
+          "prompt": "في أي فيلم غلب Jackson Storm البطل McQueen؟",
+          "options": [
+            "Cars 3",
+            "Cars 2",
+            "Planes",
+            "Cars الأول"
+          ],
+          "reasons": [
+            "خصمه فيه سيارة ثانية",
+            "سباقات بس بالطيارات",
+            "فيه خصوم سباق مشهورين"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Jackson_Storm",
+              "quote": "Jackson Storm is a Piston Cup racer and Lightning McQueen's main racing rival in Cars 3"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-mcqueen-tokyo",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "McQueen سابق في Tokyo في Cars 2.",
+          "subject": [
+            "McQueen",
+            "برق بنزين"
+          ],
+          "prompt": "في أي فيلم سابق McQueen في مدينة Tokyo؟",
+          "options": [
+            "Cars 2",
+            "Cars 3",
+            "Planes",
+            "Cars الأول"
+          ],
+          "reasons": [
+            "فيه سباقات كثيرة",
+            "فيه سباق حول العالم",
+            "سباقه الكبير في California"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cars_2",
+              "quote": "Sarge, depart for Tokyo, where the first race takes place"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-into-the-unknown",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Elsa غنّت «Into the Unknown» في Frozen 2.",
+          "subject": [
+            "Into the Unknown",
+            "Elsa"
+          ],
+          "prompt": "في أي فيلم غنّت Elsa «Into the Unknown»؟",
+          "options": [
+            "Frozen 2",
+            "Frozen الأول",
+            "Frozen Fever",
+            "Olaf's Frozen Adventure"
+          ],
+          "reasons": [
+            "فيه أشهر أغنية لها",
+            "فيلم قصير تغني فيه",
+            "فيلم قصير فيه أغاني"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Frozen_2",
+              "quote": "version of one of the film's songs, \"Into the Unknown\""
+            }
+          ]
+        },
+        {
+          "key": "dp-part-hank",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "الأخطبوط Hank في Finding Dory.",
+          "subject": [
+            "Hank",
+            "الأخطبوط هانك"
+          ],
+          "prompt": "في أي فيلم طلع الأخطبوط Hank؟",
+          "options": [
+            "Finding Dory",
+            "Finding Nemo",
+            "Luca",
+            "The Little Mermaid"
+          ],
+          "reasons": [
+            "نفس السلسلة وكله بحر",
+            "فيه وحوش بحر",
+            "فيه شريرة أخطبوط"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Hank",
+              "quote": "Hank is a character in Finding Dory. He is a stern but good-hearted octopus"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-anxiety",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "شخصية القلق Anxiety ظهرت في Inside Out 2.",
+          "subject": [
+            "Anxiety",
+            "القلق"
+          ],
+          "prompt": "في أي فيلم ظهرت شخصية القلق Anxiety؟",
+          "options": [
+            "Inside Out 2",
+            "Inside Out الأول",
+            "Turning Red",
+            "Elemental"
+          ],
+          "reasons": [
+            "نفس المشاعر بدونها",
+            "عن مراهقة وتوترها",
+            "شخصياته ألوان وعناصر"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Anxiety",
+              "quote": "Anxiety is a character in the 2024 film Inside Out 2"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-princesses",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "أميرات ديزني اجتمعوا في Ralph Breaks the Internet.",
+          "subject": [
+            "أميرات ديزني",
+            "Disney Princesses"
+          ],
+          "prompt": "في أي فيلم اجتمعوا أميرات ديزني كلهم؟",
+          "options": [
+            "Ralph Breaks the Internet",
+            "Wreck-It Ralph",
+            "Frozen 2",
+            "Enchanted"
+          ],
+          "reasons": [
+            "نفس الأبطال بس قبله",
+            "فيه أميرتين مشهورات",
+            "يمزح عن قصص الأميرات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Ralph_Breaks_the_Internet",
+              "quote": "Vanellope befriends the Disney Princesses, being encouraged by them"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Ralph_Breaks_the_Internet",
+              "quote": "All members of the Disney Princess line at the time appear"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-jackjack-raccoon",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Jack-Jack تهاوش مع راكون في Incredibles 2.",
+          "subject": [
+            "Jack-Jack",
+            "جاك جاك"
+          ],
+          "prompt": "في أي فيلم تهاوش الرضيع Jack-Jack مع راكون؟",
+          "options": [
+            "Incredibles 2",
+            "The Incredibles الأول",
+            "Jack-Jack Attack",
+            "Auntie Edna"
+          ],
+          "reasons": [
+            "تطلع قواه فيه آخر شي",
+            "فيلم قصير عن قواه",
+            "فيلم قصير له مع Edna"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Jack-Jack_Parr",
+              "quote": "The blob form was then used for the sequel during Jack-Jack's fight with the raccoon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-age",
+      "name": "كم عمره في الفيلم؟",
+      "description": "عمر شخصية مشهورة وقت الفيلم، مثل ما قاله الفيلم أو صاحبه. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/character-age.json).",
+      "playerSolve": "تخيّل شكله، وخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "character-age",
+          "name": "كم عمره؟",
+          "brief": "How old a famous character is in the film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 13
+        }
+      ],
+      "capacity": 13,
+      "bank": [
+        {
+          "key": "dp-age-elsa",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "عمر Elsa في «Frozen» 21 سنة.",
+          "subject": [
+            "Elsa",
+            "إلسا"
+          ],
+          "prompt": "كم عمر Elsa في «Frozen»؟",
+          "correctValue": 21,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Elsa",
+              "quote": "At 21 years of age in the original film and 24 in the sequel, Elsa is a beautiful young woman"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-anna",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Anna في «Frozen» 18 سنة.",
+          "subject": [
+            "Anna",
+            "آنا"
+          ],
+          "prompt": "كم عمر Anna في «Frozen»؟",
+          "correctValue": 18,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Anna",
+              "quote": "At 18 years of age during the original film and 21 during Frozen 2, Anna"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-ariel",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Ariel في «The Little Mermaid» 16 سنة.",
+          "subject": [
+            "Ariel",
+            "أرييل"
+          ],
+          "prompt": "كم عمر Ariel في «The Little Mermaid»؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Ariel",
+              "quote": "At the age of 16, she unexpectedly becomes deeply infatuated with a young and handsome"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-moana",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Moana في «Moana» 16 سنة.",
+          "subject": [
+            "Moana",
+            "موانا"
+          ],
+          "prompt": "كم عمر Moana في «Moana»؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Moana_(character)",
+              "quote": "At 16 years old (19 in the sequel), Moana of Motunui has a slender yet muscular"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-hiro",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Hiro في «Big Hero 6» 14 سنة.",
+          "subject": [
+            "Hiro",
+            "هيرو"
+          ],
+          "prompt": "كم عمر Hiro في «Big Hero 6»؟",
+          "correctValue": 14,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Hiro_Hamada",
+              "quote": "He is a fourteen-year-old robotics prodigy living in San Fransokyo"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-mirabel",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Mirabel في «Encanto» 15 سنة.",
+          "subject": [
+            "Mirabel",
+            "ميرابيل"
+          ],
+          "prompt": "كم عمر Mirabel في «Encanto»؟",
+          "correctValue": 15,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Mirabel_Madrigal",
+              "quote": "Mirabel is a 15-year-old Colombian girl of a 5'2\" height"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-violet",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Violet في «The Incredibles» 14 سنة.",
+          "subject": [
+            "Violet",
+            "فيوليت"
+          ],
+          "prompt": "كم عمر Violet في «The Incredibles»؟",
+          "correctValue": 14,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Violet_Parr",
+              "quote": "Violet is a 14-year-old teenage girl with a slender build"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-dash",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "عمر Dash في «The Incredibles» 10 سنة.",
+          "subject": [
+            "Dash",
+            "داش"
+          ],
+          "prompt": "كم عمر Dash في «The Incredibles»؟",
+          "correctValue": 10,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Dash_Parr",
+              "quote": "Dash is a 10-year-old boy, as described by his mother, Helen, in the movie"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-boo",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "عمر Boo في «Monsters, Inc.» 2 سنة.",
+          "subject": [
+            "Boo",
+            "بو"
+          ],
+          "prompt": "كم عمر Boo في «Monsters, Inc.»؟",
+          "correctValue": 2,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Boo",
+              "quote": "Boo is a 2-year-old human toddler and among many of Randall's potential victims"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-lilo",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Lilo في «Lilo & Stitch» 6 سنة.",
+          "subject": [
+            "Lilo",
+            "ليلو"
+          ],
+          "prompt": "كم عمر Lilo في «Lilo & Stitch»؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Lilo_Pelekai",
+              "quote": "Lilo is a six-year-old girl living on the island of Kauai with her older sister"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-judy",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "عمر Judy في «Zootopia» 24 سنة.",
+          "subject": [
+            "Judy",
+            "Judy Hopps",
+            "جودي"
+          ],
+          "prompt": "كم عمر Judy في «Zootopia»؟",
+          "correctValue": 24,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Judy_Hopps",
+              "quote": "She is 24 years old during the first film's main events"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-miguel",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "عمر Miguel في «Coco» 12 سنة.",
+          "subject": [
+            "Miguel",
+            "ميغيل"
+          ],
+          "prompt": "كم عمر Miguel في «Coco»؟",
+          "correctValue": 12,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+              "quote": "Anthony Gonzalez as Miguel, a 12-year-old aspiring musician"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-riley",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Riley في «Inside Out 2» 13 سنة.",
+          "subject": [
+            "Riley",
+            "رايلي"
+          ],
+          "prompt": "كم عمر Riley في «Inside Out 2»؟",
+          "correctValue": 13,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Riley_Andersen",
+              "quote": "In the second film, Riley is now 13 years old"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-length",
+      "name": "كم مدته؟",
+      "description": "مدة فيلم مشهور بالدقايق. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/film-length.json).",
+      "playerSolve": "تذكّر جلستك في السينما، قصيرة أو طوّلت.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "film-length",
+          "name": "كم دقيقة؟",
+          "brief": "The running time of a famous film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 6
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "dp-length-dumbo",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "مدة «Dumbo» 64 دقيقة.",
+          "subject": [
+            "Dumbo",
+            "دامبو"
+          ],
+          "prompt": "كم دقيقة مدة «Dumbo»؟",
+          "correctValue": 64,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dumbo",
+              "quote": "Running time64 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "dp-length-bambi",
+          "variant": "film-length",
+          "difficulty": "hard",
+          "brief": "مدة «Bambi» 70 دقيقة.",
+          "subject": [
+            "Bambi",
+            "بامبي"
+          ],
+          "prompt": "كم دقيقة مدة «Bambi»؟",
+          "correctValue": 70,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Bambi",
+              "quote": "Running time70 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "dp-length-snow-white",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "مدة «Snow White» 83 دقيقة.",
+          "subject": [
+            "Snow White",
+            "بياض الثلج"
+          ],
+          "prompt": "كم دقيقة مدة «Snow White»؟",
+          "correctValue": 83,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+              "quote": "Running time83 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "dp-length-toy-story",
+          "variant": "film-length",
+          "difficulty": "easy",
+          "brief": "مدة «Toy Story» 81 دقيقة.",
+          "subject": [
+            "Toy Story",
+            "حكاية لعبة"
+          ],
+          "prompt": "كم دقيقة مدة «Toy Story»؟",
+          "correctValue": 81,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story",
+              "quote": "Running time81 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "dp-length-lion-king",
+          "variant": "film-length",
+          "difficulty": "easy",
+          "brief": "مدة «The Lion King» 88 دقيقة.",
+          "subject": [
+            "The Lion King",
+            "الأسد الملك"
+          ],
+          "prompt": "كم دقيقة مدة «The Lion King»؟",
+          "correctValue": 88,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+              "quote": "Running time88 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "dp-length-incredibles-2",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "مدة «Incredibles 2» 118 دقيقة.",
+          "subject": [
+            "Incredibles 2",
+            "الخارقون 2"
+          ],
+          "prompt": "كم دقيقة مدة «Incredibles 2»؟",
+          "correctValue": 118,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Incredibles_2",
+              "quote": "Running time118 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
         }
       ]
     }

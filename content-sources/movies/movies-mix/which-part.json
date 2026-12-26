@@ -1,0 +1,410 @@
+[
+  {
+    "key": "mix-part-burj-khalifa",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Tom Cruise تسلق برج خليفة في «Mission: Impossible – Ghost Protocol».",
+    "subject": [
+      "Tom Cruise",
+      "برج خليفة",
+      "Ghost Protocol"
+    ],
+    "prompt": "في أي فيلم تسلّق Tom Cruise برج خليفة؟",
+    "options": [
+      "Ghost Protocol",
+      "Fallout",
+      "Rogue Nation",
+      "Dead Reckoning"
+    ],
+    "reasons": [
+      "فيه قفزات خطيرة من مباني",
+      "فيه تعلّق خطير برا الطيارة",
+      "مرّ على الإمارات"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Ghost_Protocol",
+        "quote": "Tom Cruise scaling the world's tallest building, the Burj Khalifa in Dubai"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-plane-hang",
+    "variant": "which-film",
+    "difficulty": "hard",
+    "brief": "Tom Cruise تعلّق برا طيارة وهي تطير في «Mission: Impossible – Rogue Nation».",
+    "subject": [
+      "Tom Cruise",
+      "Rogue Nation"
+    ],
+    "prompt": "في أي فيلم تعلّق Tom Cruise برا طيارة شحن؟",
+    "options": [
+      "Rogue Nation",
+      "Ghost Protocol",
+      "Fallout",
+      "Dead Reckoning"
+    ],
+    "reasons": [
+      "فيه تعلّق على برج خليفة",
+      "فيه مطاردة هليكوبتر",
+      "فيه قفزة دراجة من جبل"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Rogue_Nation",
+        "quote": "Ethan Hunt climbing and hanging on the outside of a flying Airbus A400M Atlas"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-abu-dhabi",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "أبطال Fast & Furious راحوا أبراج الاتحاد في أبوظبي في «Furious 7».",
+    "subject": [
+      "Fast & Furious",
+      "أبراج الاتحاد",
+      "Furious 7"
+    ],
+    "prompt": "أي فيلم «Fast & Furious» راحوا فيه أبوظبي؟",
+    "options": [
+      "Furious 7",
+      "Fast Five",
+      "F9",
+      "Fast & Furious 6"
+    ],
+    "reasons": [
+      "فيه سرقة كبيرة ومدينة مشهورة",
+      "فيه مشاهد مجنونة وسفر كثير",
+      "الفيلم اللي قبله على طول"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Furious_7",
+        "quote": "where they rescue Ramsey and leave for the Etihad Towers in Abu Dhabi"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-car-in-space",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "سيارة Tej و Roman وصلت الفضاء في «F9».",
+    "subject": [
+      "Tej و Roman",
+      "F9"
+    ],
+    "prompt": "أي فيلم «Fast & Furious» طلعت سيارتهم فيه الفضاء؟",
+    "options": [
+      "F9",
+      "Fast X",
+      "Furious 7",
+      "The Fate of the Furious"
+    ],
+    "reasons": [
+      "أحدث واحد وأكثرها مبالغة",
+      "فيه سيارات تنزل من طيارة",
+      "فيه سيارات ضد غواصة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/F9_(film)",
+        "quote": "Tej and Roman enter orbit and destroy the satellite using the rocket car"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-ivan-drago",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Ivan Drago هو خصم Rocky في «Rocky IV».",
+    "subject": [
+      "Ivan Drago",
+      "إيفان دراغو"
+    ],
+    "prompt": "في أي فيلم لاكم Rocky الروسي Ivan Drago؟",
+    "options": [
+      "Rocky IV",
+      "Rocky II",
+      "Rocky III",
+      "Rocky V"
+    ],
+    "reasons": [
+      "كان خصمه Apollo Creed",
+      "كان خصمه Clubber Lang",
+      "الفيلم اللي بعده على طول"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rocky_IV",
+        "quote": "Rocky Balboa (Stallone) confronts Ivan Drago (Lundgren), a Soviet boxer"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-han-frozen",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Han Solo تجمّد في «The Empire Strikes Back».",
+    "subject": [
+      "Han Solo",
+      "هان سولو"
+    ],
+    "prompt": "في أي فيلم «Star Wars» تجمّد Han Solo؟",
+    "options": [
+      "The Empire Strikes Back",
+      "Return of the Jedi",
+      "A New Hope",
+      "Revenge of the Sith"
+    ],
+    "reasons": [
+      "يبدأ وهو مجمّد من قبل",
+      "أول فيلم يطلع فيه Han",
+      "فيلم Darth Vader الشهير"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+        "quote": "Leia confesses her love for Han before Vader freezes him in carbonite"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-darth-maul",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Darth Maul هو الشرير في «The Phantom Menace».",
+    "subject": [
+      "Darth Maul",
+      "دارث مول"
+    ],
+    "prompt": "في أي فيلم «Star Wars» كان الشرير Darth Maul؟",
+    "options": [
+      "The Phantom Menace",
+      "Attack of the Clones",
+      "Revenge of the Sith",
+      "The Force Awakens"
+    ],
+    "reasons": [
+      "الفيلم اللي بعده على طول",
+      "فيه أشهر مبارزات السلسلة",
+      "فيه شرير ثاني بسيف غريب"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_The_Phantom_Menace",
+        "quote": "Darth Maul infiltrates the Theed Palace and engages Qui-Gon and Obi-Wan in a lightsaber duel"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-trex-san-diego",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "الـT. rex وصل مدينة San Diego في «The Lost World: Jurassic Park».",
+    "subject": [
+      "T. rex",
+      "The Lost World"
+    ],
+    "prompt": "في أي فيلم وصل الـT. rex مدينة San Diego؟",
+    "options": [
+      "The Lost World",
+      "Jurassic Park III",
+      "Jurassic World",
+      "Fallen Kingdom"
+    ],
+    "reasons": [
+      "الفيلم اللي بعده على طول",
+      "فيه ديناصورات تهرب على الناس",
+      "فيه ديناصورات تطلع من الجزيرة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Lost_World:_Jurassic_Park",
+        "quote": "the ship carrying the male Tyrannosaurus suddenly crashes into the docks"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-wick-stairs",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "John Wick قاتل على درج باريس الطويل في الجزء 4.",
+    "subject": [
+      "John Wick",
+      "Chapter 4"
+    ],
+    "prompt": "في أي جزء قاتل John Wick على درج باريس؟",
+    "options": [
+      "الجزء 4",
+      "الجزء 1",
+      "الجزء 2",
+      "الجزء 3"
+    ],
+    "reasons": [
+      "بداية القصة كلها بنيويورك",
+      "راح فيه لمدينة أوروبية ثانية",
+      "فيه قتال وسفر برا أمريكا"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/John_Wick:_Chapter_4",
+        "quote": "Fight on the 222 steps leading up to the Sacré-Cœur Basilica in Paris"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-t1000",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "T-1000 أول ظهور له في الجزء 2 من Terminator.",
+    "subject": [
+      "T-1000",
+      "تي 1000"
+    ],
+    "prompt": "بأي جزء من «Terminator» ظهر T-1000 أول مرة؟",
+    "options": [
+      "الجزء 2",
+      "الجزء 1",
+      "الجزء 3",
+      "الجزء 4"
+    ],
+    "reasons": [
+      "فيه Terminator شرير بس مو سائل",
+      "فيه روبوت متطور ثاني",
+      "فيه روبوتات كثيرة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day",
+        "quote": "Skynet sends the T-1000—an advanced, shape-shifting prototype Terminator made of virtually indestructible li"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-tokyo-drift",
+    "variant": "part-number",
+    "difficulty": "easy",
+    "brief": "«Tokyo Drift» هو الجزء 3 من Fast & Furious.",
+    "subject": [
+      "Tokyo Drift",
+      "طوكيو دريفت"
+    ],
+    "prompt": "«Tokyo Drift» الجزء الكم من «Fast & Furious»؟",
+    "options": [
+      "الجزء 3",
+      "الجزء 2",
+      "الجزء 4",
+      "الجزء 5"
+    ],
+    "reasons": [
+      "نزل قبله بسنوات قليلة",
+      "رجع فيه Dom وصار بعده",
+      "فيه Han اللي ظهر في Tokyo Drift"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Fast_and_the_Furious:_Tokyo_Drift",
+        "quote": "2 Fast 2 Furious (2003), and the third installment in the Fast & Furious franchise"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-fallout",
+    "variant": "part-number",
+    "difficulty": "hard",
+    "brief": "«Fallout» هو الجزء 6 من Mission: Impossible.",
+    "subject": [
+      "Fallout",
+      "Mission: Impossible – Fallout"
+    ],
+    "prompt": "«Fallout» الجزء الكم من «Mission: Impossible»؟",
+    "options": [
+      "الجزء 6",
+      "الجزء 4",
+      "الجزء 5",
+      "الجزء 7"
+    ],
+    "reasons": [
+      "هذا Ghost Protocol وبرج خليفة",
+      "هذا Rogue Nation ومشهد الطيارة",
+      "هذا Dead Reckoning وجا بعده"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Fallout",
+        "quote": "Rogue Nation (2015) and the sixth installment in the Mission: Impossible film series"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-dark-of-the-moon",
+    "variant": "part-number",
+    "difficulty": "medium",
+    "brief": "«Dark of the Moon» هو الجزء 3 من Transformers.",
+    "subject": [
+      "Dark of the Moon",
+      "Transformers: Dark of the Moon"
+    ],
+    "prompt": "«Dark of the Moon» الجزء الكم من «Transformers»؟",
+    "options": [
+      "الجزء 3",
+      "الجزء 2",
+      "الجزء 4",
+      "الجزء 5"
+    ],
+    "reasons": [
+      "نفس الأبطال وقبله على طول",
+      "نفس المخرج وبعده على طول",
+      "نفس المخرج وآخر أفلامه بالسلسلة"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Transformers:_Dark_of_the_Moon",
+        "quote": "Revenge of the Fallen (2009) and the third installment in the Transformers film series"
+      }
+    ]
+  },
+  {
+    "key": "mix-part-parabellum",
+    "variant": "part-number",
+    "difficulty": "medium",
+    "brief": "«Parabellum» هو الجزء 3 من John Wick.",
+    "subject": [
+      "Parabellum",
+      "John Wick: Chapter 3"
+    ],
+    "prompt": "«Parabellum» الجزء الكم من «John Wick»؟",
+    "options": [
+      "الجزء 3",
+      "الجزء 1",
+      "الجزء 2",
+      "الجزء 4"
+    ],
+    "reasons": [
+      "بداية القصة والكلب",
+      "انتهى و John مطرود ومطلوب",
+      "أطول واحد وفيه درج باريس"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/John_Wick:_Chapter_3_%E2%80%93_Parabellum",
+        "quote": "John Wick: Chapter 2 (2017) and the third installment in the John Wick film series"
+      }
+    ]
+  }
+]

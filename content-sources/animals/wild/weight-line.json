@@ -1,0 +1,306 @@
+[
+  {
+    "key": "wild-weight-wolf",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الذئب وزنه حوالي 50 كيلو، بين القط والأسد. متوسط الذكر 55 والأنثى 45، والأسد ذكر.",
+    "subject": [
+      "الذئب",
+      "Wolf"
+    ],
+    "prompt": "وين يجي الذئب بالوزن بين القط والأسد؟",
+    "correctValue": 50,
+    "answerLabel": "حوالي 50 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 5,
+      "max": 190,
+      "step": 1,
+      "leftAnchor": "القط",
+      "rightAnchor": "الأسد"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+        "quote": "Males can weigh from 30 to 80 kg, with an average of 55 kg, females can weigh from 23 to 55 kg, with an average of 45 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Felis_catus/",
+        "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+        "quote": "Adult males typically weigh 189 kg"
+      }
+    ]
+  },
+  {
+    "key": "wild-weight-panda",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الباندا وزنه حوالي 100 كيلو، بين الذئب والحصان. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "الباندا",
+      "Giant panda"
+    ],
+    "prompt": "وين يجي الباندا بالوزن بين الذئب والحصان؟",
+    "correctValue": 100,
+    "answerLabel": "حوالي 100 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 50,
+      "max": 560,
+      "step": 1,
+      "leftAnchor": "الذئب",
+      "rightAnchor": "الحصان"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+        "quote": "Range mass 80 to 125 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+        "quote": "Males can weigh from 30 to 80 kg, with an average of 55 kg, females can weigh from 23 to 55 kg, with an average of 45 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+        "quote": "Range mass 227 to 900 kg"
+      }
+    ]
+  },
+  {
+    "key": "wild-weight-gorilla",
+    "variant": "weight-line",
+    "difficulty": "hard",
+    "brief": "الغوريلا وزنها حوالي 160 كيلو، بين الذئب والأسد. الغوريلا والأسد ذكور.",
+    "subject": [
+      "الغوريلا",
+      "Gorilla"
+    ],
+    "prompt": "وين تجي الغوريلا بالوزن بين الذئب والأسد؟",
+    "correctValue": 160,
+    "answerLabel": "حوالي 160 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 50,
+      "max": 190,
+      "step": 1,
+      "leftAnchor": "الذئب",
+      "rightAnchor": "الأسد"
+    },
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/gorilla",
+        "quote": "males, 300 to 400 pounds (136 to 181 kilograms"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+        "quote": "Males can weigh from 30 to 80 kg, with an average of 55 kg, females can weigh from 23 to 55 kg, with an average of 45 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+        "quote": "Adult males typically weigh 189 kg"
+      }
+    ]
+  },
+  {
+    "key": "wild-weight-giraffe",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الزرافة وزنها حوالي 1030 كيلو، بين الحصان ووحيد القرن. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "الزرافة",
+      "Giraffe"
+    ],
+    "prompt": "وين تجي الزرافة بالوزن بين الحصان ووحيد القرن؟",
+    "correctValue": 1030,
+    "answerLabel": "حوالي 1030 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 560,
+      "max": 2300,
+      "step": 10,
+      "leftAnchor": "الحصان",
+      "rightAnchor": "وحيد القرن"
+    },
+    "readings": [
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/giraffe",
+        "quote": "Weight: 1,750 to 2,800 pounds"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+        "quote": "Range mass 227 to 900 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+        "quote": "Range mass 1000 to 3600 kg"
+      }
+    ]
+  },
+  {
+    "key": "wild-weight-rhino",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "وحيد القرن وزنه حوالي 2300 كيلو، بين الجمل والفيل. وحيد القرن الأبيض نص المدى، والفيل ذكر أفريقي.",
+    "subject": [
+      "وحيد القرن",
+      "Rhinoceros"
+    ],
+    "prompt": "وين يجي وحيد القرن بالوزن بين الجمل والفيل؟",
+    "correctValue": 2300,
+    "answerLabel": "حوالي 2300 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 500,
+      "max": 5300,
+      "step": 100,
+      "leftAnchor": "الجمل",
+      "rightAnchor": "الفيل"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+        "quote": "Range mass 1000 to 3600 kg"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/camel",
+        "quote": "weights 880 to 1,320 pounds (400 to 600 kilograms) when grown"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+        "quote": "ranging from 4,500 to 6,100kg in mass"
+      }
+    ]
+  },
+  {
+    "key": "wild-weight-zebra",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الحمار الوحشي وزنه حوالي 280 كيلو، بين الأسد والحصان. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "الحمار الوحشي",
+      "Zebra"
+    ],
+    "prompt": "وين يجي الحمار الوحشي بالوزن بين الأسد والحصان؟",
+    "correctValue": 280,
+    "answerLabel": "حوالي 280 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 190,
+      "max": 560,
+      "step": 1,
+      "leftAnchor": "الأسد",
+      "rightAnchor": "الحصان"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+        "quote": "Range mass 175 to 385 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+        "quote": "Adult males typically weigh 189 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+        "quote": "Range mass 227 to 900 kg"
+      }
+    ]
+  },
+  {
+    "key": "wild-weight-hyena",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الضبع وزنه حوالي 62 كيلو، بين الثعلب والنمر. الضبع المرقط، والرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "الضبع",
+      "Hyena"
+    ],
+    "prompt": "وين يجي الضبع بالوزن بين الثعلب والنمر؟",
+    "correctValue": 62,
+    "answerLabel": "حوالي 62 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 8,
+      "max": 200,
+      "step": 1,
+      "leftAnchor": "الثعلب",
+      "rightAnchor": "النمر"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+        "quote": "Range mass 45 to 80 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+        "quote": "weight from 3 to 14 kg"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/tiger",
+        "quote": "Weight: 165 to 716 pounds (75 to 325 kilograms"
+      }
+    ]
+  },
+  {
+    "key": "wild-weight-tiger",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "النمر وزنه حوالي 200 كيلو، بين الغزال والحمار الوحشي. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "النمر",
+      "Tiger"
+    ],
+    "prompt": "وين يجي النمر بالوزن بين الغزال والحمار الوحشي؟",
+    "correctValue": 200,
+    "answerLabel": "حوالي 200 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 16,
+      "max": 280,
+      "step": 1,
+      "leftAnchor": "الغزال",
+      "rightAnchor": "الحمار الوحشي"
+    },
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/tiger",
+        "quote": "Weight: 165 to 716 pounds (75 to 325 kilograms"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Gazella_dorcas/",
+        "quote": "Adult males average 16.5 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+        "quote": "Range mass 175 to 385 kg"
+      }
+    ]
+  }
+]

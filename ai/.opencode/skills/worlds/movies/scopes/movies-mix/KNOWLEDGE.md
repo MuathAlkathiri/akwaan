@@ -120,7 +120,19 @@ claim.
     "The Empire Strikes Back",
     "Raiders of the Lost Ark",
     "A Quiet Place",
-    "World War Z"
+    "World War Z",
+    "Saw",
+    "Captain Phillips",
+    "The Hunger Games",
+    "Léon: The Professional",
+    "The Irishman",
+    "Phone Booth",
+    "Rocky",
+    "Rambo",
+    "Final Destination",
+    "James Bond",
+    "The Phantom Menace",
+    "The Lost World: Jurassic Park"
   ]
 }
 ```
@@ -255,13 +267,13 @@ claim.
 | # | Family | Arabic | القطها | اقرأ خصمك | مين أقرب | القنبلة | Answer Modes |
 |---|---|---|---|---|---|---|---|
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
-| 2 | `iconic-scene-decision` | وش صار في المشهد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 3 | `prop-power-rule` | الأداة والقوة والقاعدة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 5 | `secret-identity-alias` | الهوية الحقيقية واللقب | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 5 | `secret-identity-alias` | الهوية الحقيقية واللقب (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 6 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 7 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 8 | `movie-timeline` | وين يقع على الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 8 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 9 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 10 | `oscar-count` | كم أوسكار؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 11 | `movie-from-image` | وش اسم الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
@@ -273,6 +285,11 @@ claim.
 | 17 | `mix-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 18 | `mix-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 19 | `mix-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 20 | `who-said` | مين قالها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 21 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 22 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 23 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 24 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 
 ## Machine-Readable Family Catalog
 
@@ -328,7 +345,8 @@ claim.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «وش صار بعدها؟».",
       "variants": [
         {
           "key": "what-happened",
@@ -360,7 +378,8 @@ claim.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قانون الفيلم».",
       "variants": [
         {
           "key": "whose-item",
@@ -419,7 +438,8 @@ claim.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ما تناسب إلا أفلام الأبطال، وطلعت أسئلة غريبة.",
       "variants": [
         {
           "key": "alias-to-name",
@@ -509,7 +529,8 @@ claim.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب سنوات، ومحد يحفظه.",
       "variants": [
         {
           "key": "between-movies",
@@ -3549,6 +3570,1924 @@ claim.
             "step": 1,
             "unit": "%"
           }
+        }
+      ]
+    },
+    {
+      "familyKey": "who-said",
+      "name": "مين قالها؟",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/who-said.json).",
+      "playerSolve": "اسمع الجملة بصوت صاحبها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "who-said",
+          "name": "مين قالها؟",
+          "brief": "Which character said a line everybody repeats.",
+          "evidenceType": "none",
+          "capacity": 18
+        }
+      ],
+      "capacity": 18,
+      "bank": [
+        {
+          "key": "mix-said-hasta-la-vista",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "The Terminator قال «Hasta la vista, baby» في «Terminator 2».",
+          "subject": [
+            "The Terminator",
+            "المدمر"
+          ],
+          "prompt": "مين قال «Hasta la vista, baby»؟",
+          "options": [
+            "The Terminator",
+            "RoboCop",
+            "Rambo",
+            "Predator"
+          ],
+          "reasons": [
+            "روبوت أكشن من نفس الجيل",
+            "بطل أكشن من نفس الجيل",
+            "خصم Arnold في فيلم ثاني"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Terminator_2:_Judgment_Day",
+              "quote": "And if you want to shine them on, it's \"Hasta la vista, baby\". Terminator: Hasta la vista, baby?"
+            }
+          ]
+        },
+        {
+          "key": "mix-said-there-is-no-try",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Yoda قال «Do or do not. There is no try» في «The Empire Strikes Back».",
+          "subject": [
+            "Yoda",
+            "يودا"
+          ],
+          "prompt": "مين قال «Do or do not. There is no try»؟",
+          "options": [
+            "Yoda",
+            "Obi-Wan Kenobi",
+            "Darth Vader",
+            "Qui-Gon Jinn"
+          ],
+          "reasons": [
+            "حكيم ومعلم Luke الأول",
+            "كلامه جاد ومختصر",
+            "معلم Jedi حكيم"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Empire_Strikes_Back",
+              "quote": "Yoda: No! Try not. Do... or do not. There is no try."
+            }
+          ]
+        },
+        {
+          "key": "mix-said-thirsty-for-more",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Kevin McCallister قال «Are you thirsty for more» في «Home Alone».",
+          "subject": [
+            "Kevin McCallister",
+            "كيفن"
+          ],
+          "prompt": "مين قال «Are you thirsty for more»؟",
+          "options": [
+            "Kevin McCallister",
+            "Harry",
+            "Marv",
+            "Buzz McCallister"
+          ],
+          "reasons": [
+            "الحرامي في نفس المشهد",
+            "الحرامي الثاني في نفس المشهد",
+            "أخوه المستفز"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Home_Alone",
+              "quote": "Come and get me! [they slip on the toy cars] You guys give up, or are you thirsty for more?"
+            }
+          ]
+        },
+        {
+          "key": "mix-said-fight-club-rule",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Tyler Durden قال «You do not talk about Fight Club» في «Fight Club».",
+          "subject": [
+            "Tyler Durden"
+          ],
+          "prompt": "مين قال «You do not talk about Fight Club»؟",
+          "options": [
+            "Tyler Durden",
+            "John Wick",
+            "Jordan Belfort",
+            "Tony Montana"
+          ],
+          "reasons": [
+            "نادي سري وضرب يشبهان عالمه",
+            "زعيم يخطب في جماعته",
+            "شخصية قوية وكلامها مشهور"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Fight_Club_(film)",
+              "quote": "The first rule of Fight Club is:You do not talk about Fight Club."
+            }
+          ]
+        },
+        {
+          "key": "mix-said-know-kung-fu",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Neo قال «I know kung fu» في «The Matrix».",
+          "subject": [
+            "Neo",
+            "نيو"
+          ],
+          "prompt": "مين قال «I know kung fu»؟",
+          "options": [
+            "Neo",
+            "Morpheus",
+            "Mr. Miyagi",
+            "John Wick"
+          ],
+          "reasons": [
+            "كان واقف قدامه بالمشهد",
+            "معلم قتال مشهور",
+            "نفس الممثل وفيلم ثاني"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Matrix_(film)",
+              "quote": "Neo: [To Morpheus leaning over him] I know Kung Fu. Morpheus: Show me."
+            }
+          ]
+        },
+        {
+          "key": "mix-said-goodbye-mr-anderson",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Agent Smith قال «Goodbye, Mr. Anderson» في «The Matrix».",
+          "subject": [
+            "Agent Smith",
+            "العميل سميث"
+          ],
+          "prompt": "مين قال «Goodbye, Mr. Anderson»؟",
+          "options": [
+            "Agent Smith",
+            "Morpheus",
+            "Cypher",
+            "The Architect"
+          ],
+          "reasons": [
+            "يعرف الاسم الحقيقي لـNeo",
+            "خان المجموعة",
+            "كلامه رسمي وبارد"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Matrix_(film)",
+              "quote": "It is the sound of your death. Goodbye, Mr. Anderson. Neo: My name... is Neo."
+            }
+          ]
+        },
+        {
+          "key": "mix-said-run-forrest",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Jenny قال «Run, Forrest, run» في «Forrest Gump».",
+          "subject": [
+            "Jenny",
+            "جيني"
+          ],
+          "prompt": "مين قال «Run, Forrest, run»؟",
+          "options": [
+            "Jenny",
+            "Bubba",
+            "Lieutenant Dan",
+            "أم Forrest"
+          ],
+          "reasons": [
+            "صاحبه في الجيش",
+            "ضابطه في الجيش",
+            "أقرب الناس له وهو صغير"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Forrest_Gump",
+              "quote": "Jenny: [when the bullies from school were chasing him] Run, Forrest! Run!"
+            }
+          ]
+        },
+        {
+          "key": "mix-said-im-flying",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Rose قال «I'm flying, Jack» في «Titanic».",
+          "subject": [
+            "Rose",
+            "روز"
+          ],
+          "prompt": "مين قال «I'm flying, Jack»؟",
+          "options": [
+            "Rose",
+            "Molly Brown",
+            "Allie",
+            "Elizabeth Swann"
+          ],
+          "reasons": [
+            "كانت صديقة Jack على السفينة",
+            "بطلة The Notebook الرومانسية",
+            "بطلة على سفينة وتعرف Jack ثاني"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Titanic_(1997_film)",
+              "quote": "Jack: Open your eyes. Rose: I'm flying, Jack."
+            }
+          ]
+        },
+        {
+          "key": "mix-said-welcome-to-jurassic-park",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "John Hammond قال «Welcome to Jurassic Park» في «Jurassic Park».",
+          "subject": [
+            "John Hammond",
+            "جون هاموند"
+          ],
+          "prompt": "مين قال «Welcome to Jurassic Park»؟",
+          "options": [
+            "John Hammond",
+            "Alan Grant",
+            "Ian Malcolm",
+            "Dennis Nedry"
+          ],
+          "reasons": [
+            "عالم الديناصورات بطل الفيلم",
+            "كلامه أشهر كلام بالفيلم",
+            "يشتغل في الحديقة"
+          ],
+          "readings": [
+            {
+              "source": "Jurassicpark Fandom",
+              "url": "https://jurassicpark.fandom.com/wiki/John_Hammond",
+              "quote": "\"There it is.\"\"Welcome to Jurassic Park\" - John Hammond"
+            }
+          ]
+        },
+        {
+          "key": "mix-said-bigger-boat",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Chief Brody قال «You're gonna need a bigger boat» في «Jaws».",
+          "subject": [
+            "Chief Brody",
+            "Martin Brody"
+          ],
+          "prompt": "مين قال «You're gonna need a bigger boat»؟",
+          "options": [
+            "Chief Brody",
+            "Quint",
+            "Matt Hooper",
+            "Jack Sparrow"
+          ],
+          "reasons": [
+            "الصياد صاحب القارب",
+            "خبير القروش معهم",
+            "قبطان مشهور"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Jaws_(film)",
+              "quote": "You're gonna need a bigger boat. ~ Martin Brody"
+            }
+          ]
+        },
+        {
+          "key": "mix-said-we-dont-need-roads",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Doc Brown قال «Where we're going, we don't need roads» في «Back to the Future».",
+          "subject": [
+            "Doc Brown",
+            "Emmett Brown"
+          ],
+          "prompt": "مين قال «Where we're going, we don't need roads»؟",
+          "options": [
+            "Doc Brown",
+            "Marty McFly",
+            "Dominic Toretto",
+            "Han Solo"
+          ],
+          "reasons": [
+            "راكب معه في نفس السيارة",
+            "ملك السيارات",
+            "يسوق مركبة طايرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Back_to_the_Future",
+              "quote": "Doc: Roads? Where we're going, we don't need roads."
+            }
+          ]
+        },
+        {
+          "key": "mix-said-autobots-roll-out",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Optimus Prime قال «Autobots, roll out» في «Transformers».",
+          "subject": [
+            "Optimus Prime",
+            "أوبتيموس برايم"
+          ],
+          "prompt": "مين قال «Autobots, roll out»؟",
+          "options": [
+            "Optimus Prime",
+            "Bumblebee",
+            "Megatron",
+            "Ironhide"
+          ],
+          "reasons": [
+            "أشهر واحد من Autobots",
+            "قائد بس للطرف الثاني",
+            "من Autobots ومقاتل قوي"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Transformers_(film)",
+              "quote": "It's been an honor serving with you all. Autobots, roll out!"
+            }
+          ]
+        },
+        {
+          "key": "mix-said-youre-my-only-hope",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Princess Leia قال «Help me, Obi-Wan Kenobi» في «Star Wars».",
+          "subject": [
+            "Princess Leia",
+            "ليا"
+          ],
+          "prompt": "مين قال «Help me, Obi-Wan Kenobi»؟",
+          "options": [
+            "Princess Leia",
+            "Luke Skywalker",
+            "Padmé Amidala",
+            "Han Solo"
+          ],
+          "reasons": [
+            "كان يتعلم عند Obi-Wan",
+            "تعرف Obi-Wan من زمان",
+            "كان معهم في نفس الفيلم"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Star_Wars_(film)",
+              "quote": "This is our most desperate hour. Help me, Obi-Wan Kenobi. You're my only hope."
+            }
+          ]
+        },
+        {
+          "key": "mix-said-thinkin-im-back",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "John Wick قال «Yeah, I'm thinkin' I'm back» في «John Wick».",
+          "subject": [
+            "John Wick",
+            "جون ويك"
+          ],
+          "prompt": "مين قال «Yeah, I'm thinkin' I'm back»؟",
+          "options": [
+            "John Wick",
+            "Ethan Hunt",
+            "Rocky Balboa",
+            "Jason Bourne"
+          ],
+          "reasons": [
+            "بطل أكشن يرجع كل مرة",
+            "رجع للحلبة أكثر من مرة",
+            "قاتل محترف انسحب ورجع"
+          ],
+          "readings": [
+            {
+              "source": "Johnwick Fandom",
+              "url": "https://johnwick.fandom.com/wiki/John_Wick",
+              "quote": "And I haven't really had an answer. But now, yeah, I'm thinkin' I'm back!"
+            }
+          ]
+        },
+        {
+          "key": "mix-said-good-night",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Truman Burbank قال «Good afternoon, good evening, and good night» في «The Truman Show».",
+          "subject": [
+            "Truman Burbank",
+            "ترومان"
+          ],
+          "prompt": "مين قال «Good afternoon, good evening, and good night»؟",
+          "options": [
+            "Truman Burbank",
+            "Forrest Gump",
+            "The Mask",
+            "Willy Wonka"
+          ],
+          "reasons": [
+            "طيب ويسلم على الكل",
+            "نفس الممثل Jim Carrey",
+            "مبتسم ويرحب بضيوفه"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Truman_Show",
+              "quote": "Good morning, and in case I don't see ya: Good afternoon, good evening, and good night!"
+            }
+          ]
+        },
+        {
+          "key": "mix-said-play-a-game",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Jigsaw قال «I want to play a game» في «Saw».",
+          "subject": [
+            "Jigsaw",
+            "جيغسو"
+          ],
+          "prompt": "مين قال «I want to play a game»؟",
+          "options": [
+            "Jigsaw",
+            "Pennywise",
+            "Ghostface",
+            "The Joker"
+          ],
+          "reasons": [
+            "يلعب بضحاياه ويضحك",
+            "يسأل ضحاياه بالتلفون",
+            "يحب الألعاب والاختبارات"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Saw_(film)",
+              "quote": "I'm sick of it all! Game over! I want to play a game."
+            }
+          ]
+        },
+        {
+          "key": "mix-said-captain-now",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "القرصان Muse قال «I'm the captain now» في «Captain Phillips».",
+          "subject": [
+            "القرصان Muse",
+            "Abduwali Muse"
+          ],
+          "prompt": "مين قال «I'm the captain now»؟",
+          "options": [
+            "القرصان Muse",
+            "Jack Sparrow",
+            "Captain Phillips",
+            "Davy Jones"
+          ],
+          "reasons": [
+            "أشهر قرصان بالأفلام",
+            "هو الكابتن الأصلي للسفينة",
+            "قبطان مرعب"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Captain_Phillips_(film)",
+              "quote": "Muse: Look at me. Capt. Phillips: Sure. Muse: I'm the captain now."
+            }
+          ]
+        },
+        {
+          "key": "mix-said-if-he-dies",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Ivan Drago قال «If he dies, he dies» في «Rocky IV».",
+          "subject": [
+            "Ivan Drago",
+            "إيفان دراغو"
+          ],
+          "prompt": "مين قال «If he dies, he dies»؟",
+          "options": [
+            "Ivan Drago",
+            "Apollo Creed",
+            "Clubber Lang",
+            "John Wick"
+          ],
+          "reasons": [
+            "كان طرف في نفس النزال",
+            "خصم Rocky الشرس قبله",
+            "قاتل بارد وقليل كلام"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Rocky_IV",
+              "quote": "[coldly interviewed about possibly having killed Apollo Creed during their fight] If he dies, he dies."
+            },
+            {
+              "source": "Rocky Fandom",
+              "url": "https://rocky.fandom.com/wiki/Ivan_Drago",
+              "quote": "as shown when he comments on Apollo Creed's death: \"If he dies, he dies\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "which-part",
+      "name": "في أي جزء؟",
+      "description": "شي صار في سلسلة أفلام مشهورة، واللاعب يختار الجزء. ما ينكشف فيها حرق نهاية. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/which-part.json).",
+      "playerSolve": "رتّب الأجزاء في راسك، وشوف المشهد وين يركب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-film",
+          "name": "أي فيلم؟",
+          "brief": "Which film of a series a remembered moment is in, by its title.",
+          "evidenceType": "none",
+          "capacity": 10
+        },
+        {
+          "key": "part-number",
+          "name": "أي جزء؟",
+          "brief": "Which part of a series a remembered moment is in, by its number.",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "capacity": 14,
+      "bank": [
+        {
+          "key": "mix-part-burj-khalifa",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Tom Cruise تسلق برج خليفة في «Mission: Impossible – Ghost Protocol».",
+          "subject": [
+            "Tom Cruise",
+            "برج خليفة",
+            "Ghost Protocol"
+          ],
+          "prompt": "في أي فيلم تسلّق Tom Cruise برج خليفة؟",
+          "options": [
+            "Ghost Protocol",
+            "Fallout",
+            "Rogue Nation",
+            "Dead Reckoning"
+          ],
+          "reasons": [
+            "فيه قفزات خطيرة من مباني",
+            "فيه تعلّق خطير برا الطيارة",
+            "مرّ على الإمارات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Ghost_Protocol",
+              "quote": "Tom Cruise scaling the world's tallest building, the Burj Khalifa in Dubai"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-plane-hang",
+          "variant": "which-film",
+          "difficulty": "hard",
+          "brief": "Tom Cruise تعلّق برا طيارة وهي تطير في «Mission: Impossible – Rogue Nation».",
+          "subject": [
+            "Tom Cruise",
+            "Rogue Nation"
+          ],
+          "prompt": "في أي فيلم تعلّق Tom Cruise برا طيارة شحن؟",
+          "options": [
+            "Rogue Nation",
+            "Ghost Protocol",
+            "Fallout",
+            "Dead Reckoning"
+          ],
+          "reasons": [
+            "فيه تعلّق على برج خليفة",
+            "فيه مطاردة هليكوبتر",
+            "فيه قفزة دراجة من جبل"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Rogue_Nation",
+              "quote": "Ethan Hunt climbing and hanging on the outside of a flying Airbus A400M Atlas"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-abu-dhabi",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "أبطال Fast & Furious راحوا أبراج الاتحاد في أبوظبي في «Furious 7».",
+          "subject": [
+            "Fast & Furious",
+            "أبراج الاتحاد",
+            "Furious 7"
+          ],
+          "prompt": "أي فيلم «Fast & Furious» راحوا فيه أبوظبي؟",
+          "options": [
+            "Furious 7",
+            "Fast Five",
+            "F9",
+            "Fast & Furious 6"
+          ],
+          "reasons": [
+            "فيه سرقة كبيرة ومدينة مشهورة",
+            "فيه مشاهد مجنونة وسفر كثير",
+            "الفيلم اللي قبله على طول"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Furious_7",
+              "quote": "where they rescue Ramsey and leave for the Etihad Towers in Abu Dhabi"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-car-in-space",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "سيارة Tej و Roman وصلت الفضاء في «F9».",
+          "subject": [
+            "Tej و Roman",
+            "F9"
+          ],
+          "prompt": "أي فيلم «Fast & Furious» طلعت سيارتهم فيه الفضاء؟",
+          "options": [
+            "F9",
+            "Fast X",
+            "Furious 7",
+            "The Fate of the Furious"
+          ],
+          "reasons": [
+            "أحدث واحد وأكثرها مبالغة",
+            "فيه سيارات تنزل من طيارة",
+            "فيه سيارات ضد غواصة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/F9_(film)",
+              "quote": "Tej and Roman enter orbit and destroy the satellite using the rocket car"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-ivan-drago",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Ivan Drago هو خصم Rocky في «Rocky IV».",
+          "subject": [
+            "Ivan Drago",
+            "إيفان دراغو"
+          ],
+          "prompt": "في أي فيلم لاكم Rocky الروسي Ivan Drago؟",
+          "options": [
+            "Rocky IV",
+            "Rocky II",
+            "Rocky III",
+            "Rocky V"
+          ],
+          "reasons": [
+            "كان خصمه Apollo Creed",
+            "كان خصمه Clubber Lang",
+            "الفيلم اللي بعده على طول"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Rocky_IV",
+              "quote": "Rocky Balboa (Stallone) confronts Ivan Drago (Lundgren), a Soviet boxer"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-han-frozen",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Han Solo تجمّد في «The Empire Strikes Back».",
+          "subject": [
+            "Han Solo",
+            "هان سولو"
+          ],
+          "prompt": "في أي فيلم «Star Wars» تجمّد Han Solo؟",
+          "options": [
+            "The Empire Strikes Back",
+            "Return of the Jedi",
+            "A New Hope",
+            "Revenge of the Sith"
+          ],
+          "reasons": [
+            "يبدأ وهو مجمّد من قبل",
+            "أول فيلم يطلع فيه Han",
+            "فيلم Darth Vader الشهير"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+              "quote": "Leia confesses her love for Han before Vader freezes him in carbonite"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-darth-maul",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Darth Maul هو الشرير في «The Phantom Menace».",
+          "subject": [
+            "Darth Maul",
+            "دارث مول"
+          ],
+          "prompt": "في أي فيلم «Star Wars» كان الشرير Darth Maul؟",
+          "options": [
+            "The Phantom Menace",
+            "Attack of the Clones",
+            "Revenge of the Sith",
+            "The Force Awakens"
+          ],
+          "reasons": [
+            "الفيلم اللي بعده على طول",
+            "فيه أشهر مبارزات السلسلة",
+            "فيه شرير ثاني بسيف غريب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_The_Phantom_Menace",
+              "quote": "Darth Maul infiltrates the Theed Palace and engages Qui-Gon and Obi-Wan in a lightsaber duel"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-trex-san-diego",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "الـT. rex وصل مدينة San Diego في «The Lost World: Jurassic Park».",
+          "subject": [
+            "T. rex",
+            "The Lost World"
+          ],
+          "prompt": "في أي فيلم وصل الـT. rex مدينة San Diego؟",
+          "options": [
+            "The Lost World",
+            "Jurassic Park III",
+            "Jurassic World",
+            "Fallen Kingdom"
+          ],
+          "reasons": [
+            "الفيلم اللي بعده على طول",
+            "فيه ديناصورات تهرب على الناس",
+            "فيه ديناصورات تطلع من الجزيرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lost_World:_Jurassic_Park",
+              "quote": "the ship carrying the male Tyrannosaurus suddenly crashes into the docks"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-wick-stairs",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "John Wick قاتل على درج باريس الطويل في الجزء 4.",
+          "subject": [
+            "John Wick",
+            "Chapter 4"
+          ],
+          "prompt": "في أي جزء قاتل John Wick على درج باريس؟",
+          "options": [
+            "الجزء 4",
+            "الجزء 1",
+            "الجزء 2",
+            "الجزء 3"
+          ],
+          "reasons": [
+            "بداية القصة كلها بنيويورك",
+            "راح فيه لمدينة أوروبية ثانية",
+            "فيه قتال وسفر برا أمريكا"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/John_Wick:_Chapter_4",
+              "quote": "Fight on the 222 steps leading up to the Sacré-Cœur Basilica in Paris"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-t1000",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "T-1000 أول ظهور له في الجزء 2 من Terminator.",
+          "subject": [
+            "T-1000",
+            "تي 1000"
+          ],
+          "prompt": "بأي جزء من «Terminator» ظهر T-1000 أول مرة؟",
+          "options": [
+            "الجزء 2",
+            "الجزء 1",
+            "الجزء 3",
+            "الجزء 4"
+          ],
+          "reasons": [
+            "فيه Terminator شرير بس مو سائل",
+            "فيه روبوت متطور ثاني",
+            "فيه روبوتات كثيرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day",
+              "quote": "Skynet sends the T-1000—an advanced, shape-shifting prototype Terminator made of virtually indestructible li"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-tokyo-drift",
+          "variant": "part-number",
+          "difficulty": "easy",
+          "brief": "«Tokyo Drift» هو الجزء 3 من Fast & Furious.",
+          "subject": [
+            "Tokyo Drift",
+            "طوكيو دريفت"
+          ],
+          "prompt": "«Tokyo Drift» الجزء الكم من «Fast & Furious»؟",
+          "options": [
+            "الجزء 3",
+            "الجزء 2",
+            "الجزء 4",
+            "الجزء 5"
+          ],
+          "reasons": [
+            "نزل قبله بسنوات قليلة",
+            "رجع فيه Dom وصار بعده",
+            "فيه Han اللي ظهر في Tokyo Drift"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Fast_and_the_Furious:_Tokyo_Drift",
+              "quote": "2 Fast 2 Furious (2003), and the third installment in the Fast & Furious franchise"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-fallout",
+          "variant": "part-number",
+          "difficulty": "hard",
+          "brief": "«Fallout» هو الجزء 6 من Mission: Impossible.",
+          "subject": [
+            "Fallout",
+            "Mission: Impossible – Fallout"
+          ],
+          "prompt": "«Fallout» الجزء الكم من «Mission: Impossible»؟",
+          "options": [
+            "الجزء 6",
+            "الجزء 4",
+            "الجزء 5",
+            "الجزء 7"
+          ],
+          "reasons": [
+            "هذا Ghost Protocol وبرج خليفة",
+            "هذا Rogue Nation ومشهد الطيارة",
+            "هذا Dead Reckoning وجا بعده"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Fallout",
+              "quote": "Rogue Nation (2015) and the sixth installment in the Mission: Impossible film series"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-dark-of-the-moon",
+          "variant": "part-number",
+          "difficulty": "medium",
+          "brief": "«Dark of the Moon» هو الجزء 3 من Transformers.",
+          "subject": [
+            "Dark of the Moon",
+            "Transformers: Dark of the Moon"
+          ],
+          "prompt": "«Dark of the Moon» الجزء الكم من «Transformers»؟",
+          "options": [
+            "الجزء 3",
+            "الجزء 2",
+            "الجزء 4",
+            "الجزء 5"
+          ],
+          "reasons": [
+            "نفس الأبطال وقبله على طول",
+            "نفس المخرج وبعده على طول",
+            "نفس المخرج وآخر أفلامه بالسلسلة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Transformers:_Dark_of_the_Moon",
+              "quote": "Revenge of the Fallen (2009) and the third installment in the Transformers film series"
+            }
+          ]
+        },
+        {
+          "key": "mix-part-parabellum",
+          "variant": "part-number",
+          "difficulty": "medium",
+          "brief": "«Parabellum» هو الجزء 3 من John Wick.",
+          "subject": [
+            "Parabellum",
+            "John Wick: Chapter 3"
+          ],
+          "prompt": "«Parabellum» الجزء الكم من «John Wick»؟",
+          "options": [
+            "الجزء 3",
+            "الجزء 1",
+            "الجزء 2",
+            "الجزء 4"
+          ],
+          "reasons": [
+            "بداية القصة والكلب",
+            "انتهى و John مطرود ومطلوب",
+            "أطول واحد وفيه درج باريس"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/John_Wick:_Chapter_3_%E2%80%93_Parabellum",
+              "quote": "John Wick: Chapter 2 (2017) and the third installment in the John Wick film series"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-age",
+      "name": "كم عمره في الفيلم؟",
+      "description": "عمر شخصية مشهورة وقت الفيلم، مثل ما قاله الفيلم أو صاحبه. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/character-age.json).",
+      "playerSolve": "تخيّل شكله، وخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "character-age",
+          "name": "كم عمره؟",
+          "brief": "How old a famous character is in the film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "mix-age-kevin",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "عمر Kevin في «Home Alone» 8 سنة.",
+          "subject": [
+            "Kevin",
+            "Kevin McCallister"
+          ],
+          "prompt": "كم عمر Kevin في «Home Alone»؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Home_Alone",
+              "quote": "the film stars Macaulay Culkin as Kevin McCallister, an eight-year-old boy who defends his suburban Chicago home"
+            }
+          ]
+        },
+        {
+          "key": "mix-age-jack",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Jack في «Titanic» 20 سنة.",
+          "subject": [
+            "Jack",
+            "Jack Dawson"
+          ],
+          "prompt": "كم عمر Jack في «Titanic»؟",
+          "correctValue": 20,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Titanic Fandom",
+              "url": "https://titanic.fandom.com/wiki/Jack_Dawson",
+              "quote": "Jack Dawson is a 20-year old man who won his and Fabrizio de Rossi's Third Class tickets"
+            }
+          ]
+        },
+        {
+          "key": "mix-age-rose",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "عمر Rose في «Titanic» 17 سنة.",
+          "subject": [
+            "Rose",
+            "Rose DeWitt Bukater"
+          ],
+          "prompt": "كم عمر Rose في «Titanic»؟",
+          "correctValue": 17,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+              "quote": "In 1912, 17-year-old Rose DeWitt Bukater boards the Titanic in Southampton"
+            }
+          ]
+        },
+        {
+          "key": "mix-age-marty",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Marty McFly في «Back to the Future» 17 سنة.",
+          "subject": [
+            "Marty McFly",
+            "مارتي"
+          ],
+          "prompt": "كم عمر Marty McFly في «Back to the Future»؟",
+          "correctValue": 17,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Backtothefuture Fandom",
+              "url": "https://backtothefuture.fandom.com/wiki/Marty_McFly",
+              "quote": "Date of birthJune 12th, 1968 Age (1985)17"
+            }
+          ]
+        },
+        {
+          "key": "mix-age-anakin",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Anakin في «The Phantom Menace» 9 سنة.",
+          "subject": [
+            "Anakin",
+            "Anakin Skywalker"
+          ],
+          "prompt": "كم عمر Anakin في «The Phantom Menace»؟",
+          "correctValue": 9,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_The_Phantom_Menace",
+              "quote": "Jake Lloyd as Anakin \"Ani\" Skywalker, a nine-year-old slave boy and a skilled pilot"
+            }
+          ]
+        },
+        {
+          "key": "mix-age-padme",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "عمر Padmé في «The Phantom Menace» 14 سنة.",
+          "subject": [
+            "Padmé",
+            "Padmé Amidala"
+          ],
+          "prompt": "كم عمر Padmé في «The Phantom Menace»؟",
+          "correctValue": 14,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_The_Phantom_Menace",
+              "quote": "Natalie Portman as Padmé Amidala, the fourteen-year-old Queen of Naboo"
+            }
+          ]
+        },
+        {
+          "key": "mix-age-katniss",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Katniss في «The Hunger Games» 16 سنة.",
+          "subject": [
+            "Katniss",
+            "Katniss Everdeen"
+          ],
+          "prompt": "كم عمر Katniss في «The Hunger Games»؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Thehungergames Fandom",
+              "url": "https://thehungergames.fandom.com/wiki/Katniss_Everdeen",
+              "quote": "When she was 16 years old, Katniss volunteered to take the place of her sister"
+            }
+          ]
+        },
+        {
+          "key": "mix-age-john-connor",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر John Connor في «Terminator 2» 10 سنة.",
+          "subject": [
+            "John Connor",
+            "جون كونور"
+          ],
+          "prompt": "كم عمر John Connor في «Terminator 2»؟",
+          "correctValue": 10,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Terminator Fandom",
+              "url": "https://terminator.fandom.com/wiki/John_Connor",
+              "quote": "shoplifting, disturbing the peace, and vandalism) by the time he was 10 years old"
+            }
+          ]
+        },
+        {
+          "key": "mix-age-rocky",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Rocky في «Rocky» 30 سنة.",
+          "subject": [
+            "Rocky",
+            "Rocky Balboa"
+          ],
+          "prompt": "كم عمر Rocky في «Rocky»؟",
+          "correctValue": 30,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Rocky Fandom",
+              "url": "https://rocky.fandom.com/wiki/Rocky_Balboa",
+              "quote": "By 1975, Rocky at 30 years old has a pretty decent record as a boxer"
+            }
+          ]
+        },
+        {
+          "key": "mix-age-neytiri",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "عمر Neytiri في «Avatar» 18 سنة.",
+          "subject": [
+            "Neytiri",
+            "نيتيري"
+          ],
+          "prompt": "كم عمر Neytiri في «Avatar»؟",
+          "correctValue": 18,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "James-camerons-avatar Fandom",
+              "url": "https://james-camerons-avatar.fandom.com/wiki/Neytiri",
+              "quote": "When Neytiri was 18 years old in 2154, she met Jake Sully in the Pandoran forest"
+            }
+          ]
+        },
+        {
+          "key": "mix-age-elliott",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Elliott في «E.T.» 10 سنة.",
+          "subject": [
+            "Elliott",
+            "إليوت"
+          ],
+          "prompt": "كم عمر Elliott في «E.T.»؟",
+          "correctValue": 10,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+              "quote": "Henry Thomas as Elliott Taylor, a 10-year-old boy who befriends E.T."
+            }
+          ]
+        },
+        {
+          "key": "mix-age-mathilda",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "عمر Mathilda في «Léon» 12 سنة.",
+          "subject": [
+            "Mathilda",
+            "ماتيلدا"
+          ],
+          "prompt": "كم عمر Mathilda في «Léon»؟",
+          "correctValue": 12,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/L%C3%A9on:_The_Professional",
+              "quote": "reluctantly takes in twelve-year-old Mathilda Lando (Portman) after her family is murdered"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "series-count",
+      "name": "كم جزء نزل؟",
+      "description": "كم فيلم نزل من سلسلة مشهورة لين تاريخ المصدر. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/series-count.json).",
+      "playerSolve": "عدّ اللي شفته، وزد عليه.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "series-count",
+          "name": "كم فيلم؟",
+          "brief": "How many films of a famous series are out.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "mix-count-bond",
+          "variant": "series-count",
+          "difficulty": "easy",
+          "brief": "أفلام James Bond الرسمية 25 لين 2021.",
+          "subject": [
+            "James Bond",
+            "جيمس بوند"
+          ],
+          "prompt": "كم فيلم «James Bond» رسمي لين 2021؟",
+          "correctValue": 25,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/List_of_James_Bond_films",
+              "quote": "The Eon series currently has twenty-five films, with the most recent, No Time to Die, released in September 2021"
+            }
+          ]
+        },
+        {
+          "key": "mix-count-star-wars",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "القصة الأساسية في Star Wars 9 أفلام لين 2019.",
+          "subject": [
+            "Star Wars",
+            "حرب النجوم"
+          ],
+          "prompt": "كم فيلم أساسي بقصة «Star Wars» لين 2019؟",
+          "correctValue": 9,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Star_Wars",
+              "quote": "centers on three sets of trilogies, the nine films of which are collectively referred to as the \"Skywalker Saga\""
+            }
+          ]
+        },
+        {
+          "key": "mix-count-fast",
+          "variant": "series-count",
+          "difficulty": "easy",
+          "brief": "أجزاء Fast & Furious الأساسية 10 لين 2023.",
+          "subject": [
+            "Fast & Furious",
+            "فاست آند فيوريس"
+          ],
+          "prompt": "كم جزء أساسي من «Fast & Furious» لين 2023؟",
+          "correctValue": 10,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Fast_%26_Furious",
+              "quote": "An eleventh and final film, Fast Forever, is set to be released in 2028"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Fast_%26_Furious",
+              "quote": "1.9 F9 (2021) 1.10 Fast X (2023) 2 Spin-off"
+            }
+          ]
+        },
+        {
+          "key": "mix-count-mission-impossible",
+          "variant": "series-count",
+          "difficulty": "easy",
+          "brief": "أفلام Mission: Impossible 8 لين 2025.",
+          "subject": [
+            "Mission: Impossible",
+            "المهمة المستحيلة"
+          ],
+          "prompt": "كم فيلم «Mission: Impossible» نزل لين 2025؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_(film_series)",
+              "quote": "the eighth film, The Final Reckoning, had its theatrical release in late May 2025"
+            }
+          ]
+        },
+        {
+          "key": "mix-count-jurassic",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "أفلام Jurassic 7 لين 2025.",
+          "subject": [
+            "Jurassic Park",
+            "Jurassic World"
+          ],
+          "prompt": "كم فيلم «Jurassic» نزل لين 2025؟",
+          "correctValue": 7,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jurassic_Park",
+              "quote": "The film spawned a multimedia franchise that includes six sequels, starting with The Lost World: Jurassic Park"
+            }
+          ]
+        },
+        {
+          "key": "mix-count-saw",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "أفلام Saw 10 لين 2023.",
+          "subject": [
+            "Saw",
+            "سو"
+          ],
+          "prompt": "كم فيلم «Saw» نزل لين 2023؟",
+          "correctValue": 10,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Saw_(franchise)",
+              "quote": "The tenth film received generally positive reviews from critics, becoming the only film in the franchise to do so. An eleventh fi"
+            }
+          ]
+        },
+        {
+          "key": "mix-count-home-alone",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "أفلام Home Alone 6 لين 2021.",
+          "subject": [
+            "Home Alone",
+            "وحدي في المنزل"
+          ],
+          "prompt": "كم فيلم «Home Alone» نزل لين 2021؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Home_Alone_(franchise)",
+              "quote": "a sixth film in the franchise was produced by the newly renamed 20th Century Studios"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Home_Alone_(franchise)",
+              "quote": "Home Sweet Home Alone (2021) Untitled seventh film (TBA)"
+            }
+          ]
+        },
+        {
+          "key": "mix-count-rocky",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "أفلام Rocky بدون Creed عددها 6.",
+          "subject": [
+            "Rocky",
+            "روكي"
+          ],
+          "prompt": "كم فيلم «Rocky» نزل بدون أفلام «Creed»؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Rocky_(franchise)",
+              "quote": "Rocky V (1990), and Rocky Balboa (2006). Stallone wrote each of the five sequels"
+            }
+          ]
+        },
+        {
+          "key": "mix-count-terminator",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "أفلام Terminator 6 لين 2019.",
+          "subject": [
+            "The Terminator",
+            "Terminator"
+          ],
+          "prompt": "كم فيلم «Terminator» نزل لين 2019؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Terminator_(franchise)",
+              "quote": "Terminator: Dark Fate is the sixth installment of the franchise and a direct sequel to Terminator 2: Judgment Day"
+            }
+          ]
+        },
+        {
+          "key": "mix-count-transformers",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "أفلام Transformers غير الكرتون 7 لين 2023.",
+          "subject": [
+            "Transformers",
+            "ترانسفورمرز"
+          ],
+          "prompt": "كم فيلم «Transformers» مو كرتون لين 2023؟",
+          "correctValue": 7,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Transformers_(film_series)",
+              "quote": "a seventh film, Rise of the Beasts, directed by Steven Caple Jr., was released in 2023"
+            }
+          ]
+        },
+        {
+          "key": "mix-count-rambo",
+          "variant": "series-count",
+          "difficulty": "hard",
+          "brief": "أفلام Rambo خمسة لين 2019.",
+          "subject": [
+            "Rambo",
+            "رامبو"
+          ],
+          "prompt": "كم فيلم «Rambo» نزل لين 2019؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Rambo_(franchise)",
+              "quote": "The five films are First Blood (1982), Rambo: First Blood Part II (1985)"
+            }
+          ]
+        },
+        {
+          "key": "mix-count-final-destination",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "أفلام Final Destination 6 لين 2025.",
+          "subject": [
+            "Final Destination",
+            "الوجهة النهائية"
+          ],
+          "prompt": "كم فيلم «Final Destination» نزل لين 2025؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Final_Destination",
+              "quote": "It includes six films, nine novels, and two comic books"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-length",
+      "name": "كم مدته؟",
+      "description": "مدة فيلم مشهور بالدقايق. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/film-length.json).",
+      "playerSolve": "تذكّر جلستك في السينما، قصيرة أو طوّلت.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "film-length",
+          "name": "كم دقيقة؟",
+          "brief": "The running time of a famous film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "mix-length-titanic",
+          "variant": "film-length",
+          "difficulty": "easy",
+          "brief": "مدة «Titanic» 195 دقيقة.",
+          "subject": [
+            "Titanic",
+            "تايتنك"
+          ],
+          "prompt": "كم دقيقة مدة «Titanic»؟",
+          "correctValue": 195,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+              "quote": "Running time195 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "mix-length-oppenheimer",
+          "variant": "film-length",
+          "difficulty": "easy",
+          "brief": "مدة «Oppenheimer» 180 دقيقة.",
+          "subject": [
+            "Oppenheimer",
+            "أوبنهايمر"
+          ],
+          "prompt": "كم دقيقة مدة «Oppenheimer»؟",
+          "correctValue": 180,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Oppenheimer_(film)",
+              "quote": "Running time180 minutesCountries United States United Kingdom"
+            }
+          ]
+        },
+        {
+          "key": "mix-length-godfather",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "مدة «The Godfather» 175 دقيقة.",
+          "subject": [
+            "The Godfather",
+            "العراب"
+          ],
+          "prompt": "كم دقيقة مدة «The Godfather»؟",
+          "correctValue": 175,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Godfather",
+              "quote": "Running time175 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "mix-length-avatar-2",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "مدة «Avatar: The Way of Water» 192 دقيقة.",
+          "subject": [
+            "Avatar: The Way of Water",
+            "أفاتار 2"
+          ],
+          "prompt": "كم دقيقة مدة «Avatar: The Way of Water»؟",
+          "correctValue": 192,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Avatar:_The_Way_of_Water",
+              "quote": "Running time192 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "mix-length-irishman",
+          "variant": "film-length",
+          "difficulty": "hard",
+          "brief": "مدة «The Irishman» 209 دقيقة.",
+          "subject": [
+            "The Irishman",
+            "الأيرلندي"
+          ],
+          "prompt": "كم دقيقة مدة «The Irishman»؟",
+          "correctValue": 209,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Irishman",
+              "quote": "Running time209 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "mix-length-interstellar",
+          "variant": "film-length",
+          "difficulty": "easy",
+          "brief": "مدة «Interstellar» 169 دقيقة.",
+          "subject": [
+            "Interstellar",
+            "إنترستيلر"
+          ],
+          "prompt": "كم دقيقة مدة «Interstellar»؟",
+          "correctValue": 169,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+              "quote": "Running time169 minutesCountries United States United Kingdom"
+            }
+          ]
+        },
+        {
+          "key": "mix-length-phone-booth",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "مدة «Phone Booth» 81 دقيقة.",
+          "subject": [
+            "Phone Booth",
+            "كابينة الهاتف"
+          ],
+          "prompt": "كم دقيقة مدة «Phone Booth»؟",
+          "correctValue": 81,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Phone_Booth_(film)",
+              "quote": "Running time81 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
         }
       ]
     }

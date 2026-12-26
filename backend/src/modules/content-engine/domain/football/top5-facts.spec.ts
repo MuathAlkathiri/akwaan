@@ -449,6 +449,11 @@ describe('the catalogue agrees with the tables it can be built from', () => {
         if (!key.startsWith('top5-')) continue;
         const composable = Boolean(top5TableFor(key, scopeKey));
         const active = family.status !== 'paused';
+        // Dropped by the owner (2026-12-26), though its table exists.
+        if (key === 'top5-stadium-size') {
+          expect(active).toBe(false);
+          continue;
+        }
         if (composable !== active) {
           wrong.push(
             `${scopeKey}/${key}: ${active ? 'active' : 'paused'} but ${composable ? 'has' : 'has no'} table`,

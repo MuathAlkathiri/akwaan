@@ -1,0 +1,205 @@
+[
+ {
+  "key": "ride-jeepney",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "الجيبني باص ملوّن مشهور في الفلبين.",
+  "subject": [
+   "الجيبني",
+   "Jeepney"
+  ],
+  "prompt": "باص «الجيبني» الملوّن مشهور في أي دولة؟",
+  "options": [
+   "الفلبين",
+   "تايلند",
+   "إندونيسيا",
+   "فيتنام"
+  ],
+  "reasons": [
+   "التوك توك فيها ملوّن بعد",
+   "دولة جزر بعد",
+   "زحمتها مشهورة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jeepney",
+    "quote": "serves as the most popular means of public transportation in the Philippines"
+   }
+  ]
+ },
+ {
+  "key": "ride-shinkansen",
+  "variant": "which-country",
+  "difficulty": "easy",
+  "brief": "شينكانسن هو قطار اليابان السريع.",
+  "subject": [
+   "شينكانسن",
+   "Shinkansen"
+  ],
+  "prompt": "قطار «شينكانسن» السريع في أي دولة؟",
+  "options": [
+   "اليابان",
+   "الصين",
+   "كوريا الجنوبية",
+   "تايلند"
+  ],
+  "reasons": [
+   "قطاراتها سريعة بعد",
+   "قطارها السريع اسمه KTX",
+   "اسم آسيوي بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shinkansen",
+    "quote": "colloquially known in English as the bullet train, is a network of primarily high-speed railway lines in Japan"
+   }
+  ]
+ },
+ {
+  "key": "ride-maglev",
+  "variant": "which-city",
+  "difficulty": "hard",
+  "brief": "قطار ماقليف في شنغهاي يمشي بالمغناطيس.",
+  "subject": [
+   "ماقليف",
+   "Shanghai maglev"
+  ],
+  "prompt": "قطار «ماقليف» الطاير بالمغناطيس في أي مدينة؟",
+  "options": [
+   "شنغهاي",
+   "بانكوك",
+   "سنغافورة",
+   "مانيلا"
+  ],
+  "reasons": [
+   "قطارها معلّق فوق الشارع",
+   "مدينة متطورة بعد",
+   "مدينة كبيرة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shanghai_maglev_train",
+    "quote": "is a magnetic levitation train (maglev) line that operates in Shanghai, China"
+   }
+  ]
+ },
+ {
+  "key": "ride-star-ferry",
+  "variant": "which-city",
+  "difficulty": "medium",
+  "brief": "عبّارة ستار فيري تمشي بين ضفتين في هونغ كونغ.",
+  "subject": [
+   "Star Ferry",
+   "ستار فيري"
+  ],
+  "prompt": "عبّارة Star Ferry مشهورة في أي مدينة؟",
+  "options": [
+   "هونغ كونغ",
+   "طوكيو",
+   "سيول",
+   "بكين"
+  ],
+  "reasons": [
+   "مدينة أبراج على البحر",
+   "فيها نهر وقوارب",
+   "مدينة صينية بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Star_Ferry",
+    "quote": "is a passenger ferry service operator and tourist attraction in Hong Kong"
+   }
+  ]
+ },
+ {
+  "key": "ride-bts-skytrain",
+  "variant": "which-city",
+  "difficulty": "medium",
+  "brief": "قطار BTS المعلّق في بانكوك، ما له علاقة بالفرقة الكورية.",
+  "subject": [
+   "قطار BTS",
+   "BTS Skytrain"
+  ],
+  "prompt": "قطار BTS المعلّق في أي مدينة؟",
+  "options": [
+   "بانكوك",
+   "سيول",
+   "طوكيو",
+   "هانوي"
+  ],
+  "reasons": [
+   "فرقة BTS كورية",
+   "قطاراتها مشهورة",
+   "جارة تايلند بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/BTS_Skytrain",
+    "quote": "Elevated rapid transit system in Bangkok, Thailand"
+   }
+  ]
+ },
+ {
+  "key": "ride-ktx",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "قطار KTX السريع في كوريا الجنوبية.",
+  "subject": [
+   "KTX",
+   "Korea Train Express"
+  ],
+  "prompt": "قطار KTX السريع في أي دولة؟",
+  "options": [
+   "كوريا الجنوبية",
+   "اليابان",
+   "الصين",
+   "ماليزيا"
+  ],
+  "reasons": [
+   "قطارها السريع أشهر",
+   "قطاراتها سريعة بعد",
+   "دولة آسيوية متطورة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Korea_Train_Express",
+    "quote": "High-speed rail system of South Korea Not to be confused with"
+   }
+  ]
+ },
+ {
+  "key": "ride-ojek",
+  "variant": "ride-name",
+  "difficulty": "hard",
+  "brief": "تاكسي الدباب في إندونيسيا اسمه أوجيك.",
+  "subject": [
+   "أوجيك",
+   "Ojek"
+  ],
+  "prompt": "وش يسمّون تاكسي الدباب في إندونيسيا؟",
+  "options": [
+   "أوجيك",
+   "جيبني",
+   "ريكشا",
+   "توك توك"
+  ],
+  "reasons": [
+   "باص في الفلبين",
+   "عربة بثلاث كفرات",
+   "عربة بثلاث كفرات"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Motorcycle_taxi",
+    "quote": "Gojek Motorcycle taxis, a variation of Ojek, the unlicensed transport in Indonesia"
+   }
+  ]
+ }
+]

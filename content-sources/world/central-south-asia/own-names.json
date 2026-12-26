@@ -1,0 +1,132 @@
+[
+  {
+    "key": "own-bharat",
+    "variant": "own-name",
+    "difficulty": "easy",
+    "brief": "أهل الهند يسمّون بلدهم «بهارات».",
+    "subject": [
+      "بهارات",
+      "الهند",
+      "Bharat"
+    ],
+    "prompt": "مين يسمّون بلدهم «بهارات»؟",
+    "options": [
+      "الهند",
+      "سريلانكا",
+      "باكستان",
+      "بنغلاديش"
+    ],
+    "reasons": [
+      "مشهورة بالبهارات",
+      "جارتها وأكلها كله بهار",
+      "جارتها وأكلها كله بهار"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Names_for_India",
+        "quote": "The Republic of India is principally known by two official short names: India and Bharat"
+      }
+    ]
+  },
+  {
+    "key": "own-sakartvelo",
+    "variant": "own-name",
+    "difficulty": "medium",
+    "brief": "أهل جورجيا يسمّون بلدهم «ساكارتفيلو».",
+    "subject": [
+      "ساكارتفيلو",
+      "جورجيا",
+      "Sakartvelo"
+    ],
+    "prompt": "مين يسمّون بلدهم «ساكارتفيلو»؟",
+    "options": [
+      "جورجيا",
+      "أرمينيا",
+      "أذربيجان",
+      "كازاخستان"
+    ],
+    "reasons": [
+      "جارتها",
+      "جارتها",
+      "اسم طويل بعد"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Georgia_(country)",
+        "quote": "The native name is Sakartvelo (საქართველო; 'land of Kartvelians')"
+      },
+      {
+        "source": "ويكيبيديا",
+        "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%88%D8%B1%D8%AC%D9%8A%D8%A7",
+        "quote": "وتعرف محلياً باسم ساكارتفيلو"
+      }
+    ]
+  },
+  {
+    "key": "own-hayastan",
+    "variant": "own-name",
+    "difficulty": "medium",
+    "brief": "أهل أرمينيا يسمّون بلدهم «هاياستان».",
+    "subject": [
+      "هاياستان",
+      "أرمينيا",
+      "Hayastan"
+    ],
+    "prompt": "مين يسمّون بلدهم «هاياستان»؟",
+    "options": [
+      "أرمينيا",
+      "أفغانستان",
+      "كازاخستان",
+      "تركيا"
+    ],
+    "reasons": [
+      "آخرها «ستان»",
+      "آخرها «ستان»",
+      "جارتها"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Armenia",
+        "quote": "\"Hayastan\" redirects here. For other uses, see Hayastan"
+      },
+      {
+        "source": "ويكيبيديا",
+        "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B1%D9%85%D9%8A%D9%86%D9%8A%D8%A7",
+        "quote": "جرى تمديد الاسم في العصور الوسطى ليصبح «هاياستان»"
+      }
+    ]
+  },
+  {
+    "key": "own-dhivehi-raajje",
+    "variant": "own-name",
+    "difficulty": "hard",
+    "brief": "أهل المالديف يسمّون بلدهم «ديفيهي راجي».",
+    "subject": [
+      "ديفيهي راجي",
+      "المالديف",
+      "Dhivehi Raajje"
+    ],
+    "prompt": "مين يسمّون بلدهم «ديفيهي راجي»؟",
+    "options": [
+      "المالديف",
+      "نيبال",
+      "سريلانكا",
+      "بنغلاديش"
+    ],
+    "reasons": [
+      "اسم قريب من لغاتهم",
+      "جزيرة قريبة منها",
+      "اسم قريب من لغاتهم"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Maldives",
+        "quote": "The local name for Maldives by the Maldivian people in Dhivehi language is Dhivehi Raajje"
+      }
+    ]
+  }
+]

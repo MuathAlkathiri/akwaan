@@ -1,0 +1,175 @@
+[
+  {
+    "key": "marine-not-fish",
+    "variant": "not-that-kind",
+    "difficulty": "easy",
+    "brief": "الدلفين ثديي مو سمكة.",
+    "subject": [
+      "الدلفين",
+      "Dolphin"
+    ],
+    "prompt": "مين مو سمكة؟",
+    "options": [
+      "الدلفين",
+      "القرش",
+      "حصان البحر",
+      "أبو سيف"
+    ],
+    "reasons": [
+      "نحسبه شي ثاني غير السمك",
+      "شكله ما يشبه السمك",
+      "اسمه غريب"
+    ],
+    "readings": [
+      {
+        "source": "NOAA Fisheries",
+        "url": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+        "quote": "Like all marine mammals, bottlenose dolphins are protected under the MMPA"
+      }
+    ]
+  },
+  {
+    "key": "marine-not-whale",
+    "variant": "not-that-kind",
+    "difficulty": "easy",
+    "brief": "قرش الحوت سمكة، مو من الحيتان.",
+    "subject": [
+      "قرش الحوت",
+      "Whale shark"
+    ],
+    "prompt": "مين مو من الحيتان؟",
+    "options": [
+      "قرش الحوت",
+      "النروال",
+      "البيلوغا",
+      "الحوت الأحدب"
+    ],
+    "reasons": [
+      "له قرن وشكله غريب",
+      "أبيض وصغير",
+      "شكله مختلف عن الأزرق"
+    ],
+    "readings": [
+      {
+        "source": "Oceana",
+        "url": "https://oceana.org/marine-life/whale-shark/",
+        "quote": "are the largest fish in the ocean"
+      }
+    ]
+  },
+  {
+    "key": "marine-not-group",
+    "variant": "cannot",
+    "difficulty": "easy",
+    "brief": "الأخطبوط يعيش لحاله.",
+    "subject": [
+      "الأخطبوط"
+    ],
+    "prompt": "مين ما يعيش في مجموعات؟",
+    "options": [
+      "الأخطبوط",
+      "الدلفين",
+      "الأوركا",
+      "الفظ"
+    ],
+    "reasons": [
+      "نشوفه لحاله بالعروض",
+      "نحسبها تصيد لحالها",
+      "ضخم وكسول"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Octopus_vulgaris/",
+        "quote": "Octopus vulgaris is normally solitary and territorial"
+      }
+    ]
+  },
+  {
+    "key": "marine-not-brain",
+    "variant": "cannot",
+    "difficulty": "easy",
+    "brief": "قنديل البحر ما عنده مخ.",
+    "subject": [
+      "قنديل البحر",
+      "Jellyfish"
+    ],
+    "prompt": "مين ما عنده مخ؟",
+    "options": [
+      "قنديل البحر",
+      "الأخطبوط",
+      "السلطعون",
+      "حصان البحر"
+    ],
+    "reasons": [
+      "شكله رخو كله",
+      "صغير وقشرته قاسية",
+      "صغير وشكله غريب"
+    ],
+    "readings": [
+      {
+        "source": "NOAA Ocean Service",
+        "url": "https://oceanservice.noaa.gov/facts/jellyfish.html",
+        "quote": "Lacking brains, blood, or even hearts, jellyfish are pretty simple critters"
+      }
+    ]
+  },
+  {
+    "key": "marine-not-south-pole",
+    "variant": "cannot",
+    "difficulty": "hard",
+    "brief": "الفظ يعيش بالقطب الشمالي بس.",
+    "subject": [
+      "الفظ",
+      "Walrus"
+    ],
+    "prompt": "مين ما يعيش بالقطب الجنوبي؟",
+    "options": [
+      "الفظ",
+      "البطريق الإمبراطور",
+      "الأوركا",
+      "فقمة الفيل"
+    ],
+    "reasons": [
+      "نخلط بين القطبين",
+      "نشوفها ببحار ثانية",
+      "تشبه الفظ"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+        "quote": "are found in Arctic regions of the world"
+      }
+    ]
+  },
+  {
+    "key": "marine-not-egg",
+    "variant": "cannot",
+    "difficulty": "easy",
+    "brief": "الفقمة تولد وما تبيض.",
+    "subject": [
+      "الفقمة",
+      "Harbor seal"
+    ],
+    "prompt": "مين ما يبيض؟",
+    "options": [
+      "الفقمة",
+      "السلحفاة",
+      "الأخطبوط",
+      "البطريق"
+    ],
+    "reasons": [
+      "تعيش بالماي أغلب وقتها",
+      "شكله ما يوحي",
+      "يشبه الفقمة بحياته"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+        "quote": "typically give birth to a single pup every season"
+      }
+    ]
+  }
+]

@@ -1,0 +1,244 @@
+[
+  {
+    "key": "wild-not-dog",
+    "variant": "not-that-kind",
+    "difficulty": "medium",
+    "brief": "الضبع مو من عيلة الكلاب، هو أقرب للقطط.",
+    "subject": [
+      "الضبع",
+      "Hyena"
+    ],
+    "prompt": "مين مو من عيلة الكلاب؟",
+    "options": [
+      "الضبع",
+      "الذئب",
+      "الثعلب",
+      "ابن آوى"
+    ],
+    "reasons": [
+      "نحسبه حيوان لحاله",
+      "أصغر وذيله كثيف",
+      "اسمه غريب"
+    ],
+    "readings": [
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/spotted-hyena",
+        "quote": "Although hyenas appear similar to dogs, they are actually more closely related to cats"
+      }
+    ]
+  },
+  {
+    "key": "wild-not-roar",
+    "variant": "cannot",
+    "difficulty": "medium",
+    "brief": "الفهد الصيّاد ما يزأر مثل الأسد والنمر.",
+    "subject": [
+      "الفهد",
+      "Cheetah"
+    ],
+    "prompt": "مين ما يزأر؟",
+    "options": [
+      "الفهد",
+      "الأسد",
+      "النمر",
+      "الجاغوار"
+    ],
+    "reasons": [
+      "أشهر زئير",
+      "نخلط بينه وبين الفهد",
+      "ما نسمع صوته كثير"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/cheetah",
+        "quote": "cheetahs cannot roar like lions or tigers do"
+      },
+      {
+        "source": "Smithsonian's National Zoo",
+        "url": "https://nationalzoo.si.edu/animals/cheetah",
+        "quote": "Cheetahs do not roar, but they make sounds including purrs, barks, growls"
+      }
+    ]
+  },
+  {
+    "key": "wild-not-hibernate",
+    "variant": "cannot",
+    "difficulty": "medium",
+    "brief": "الباندا دب بس ما يسبت بالشتاء.",
+    "subject": [
+      "الباندا",
+      "Giant panda"
+    ],
+    "prompt": "مين ما ينام الشتاء كله؟",
+    "options": [
+      "الباندا",
+      "الدب البني",
+      "القنفذ",
+      "الدب الأسود"
+    ],
+    "reasons": [
+      "يمكن نحسبه صاحي",
+      "صغير ونشوفه بالبر",
+      "أقل شهرة من البني"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+        "quote": "Unlike many other bears, A. melanoleuca does not hibernate"
+      }
+    ]
+  },
+  {
+    "key": "wild-not-africa",
+    "variant": "cannot",
+    "difficulty": "medium",
+    "brief": "النمر المخطط يعيش بآسيا، مو بأفريقيا.",
+    "subject": [
+      "النمر",
+      "Tiger"
+    ],
+    "prompt": "مين ما يعيش بأفريقيا؟",
+    "options": [
+      "النمر",
+      "الأسد",
+      "الغوريلا",
+      "وحيد القرن"
+    ],
+    "reasons": [
+      "يعيش قليل منه بالهند",
+      "ما نشوفها بالسافانا",
+      "نعرف وحيد قرن هندي"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/tiger",
+        "quote": "The different subspecies live in small areas of Asia, India, and Russia"
+      }
+    ]
+  },
+  {
+    "key": "wild-not-egg",
+    "variant": "cannot",
+    "difficulty": "easy",
+    "brief": "الكنغر يولد صغيره ويكمّل بالجراب، وما يبيض.",
+    "subject": [
+      "الكنغر",
+      "Kangaroo"
+    ],
+    "prompt": "مين ما يبيض؟",
+    "options": [
+      "الكنغر",
+      "خلد الماء",
+      "التمساح",
+      "السلحفاة"
+    ],
+    "reasons": [
+      "ثديي ويرضّع",
+      "ضخم وله أسنان",
+      "صدفتها توهم"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/kangaroo-and-wallaby",
+        "quote": "give birth to tiny, underdeveloped young, called joeys"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/platypus",
+        "quote": "platypuses (along with echidnas) lay eggs, incubate them, and nurse their young"
+      }
+    ]
+  },
+  {
+    "key": "wild-not-mammal",
+    "variant": "not-that-kind",
+    "difficulty": "easy",
+    "brief": "التمساح زاحف مو ثديي.",
+    "subject": [
+      "التمساح",
+      "Crocodile"
+    ],
+    "prompt": "مين مو ثديي؟",
+    "options": [
+      "التمساح",
+      "الخفاش",
+      "خلد الماء",
+      "الدلفين"
+    ],
+    "reasons": [
+      "يطير مثل الطيور",
+      "يبيض وله منقار",
+      "شكله سمكة"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/crocodilian",
+        "quote": "The only reptiles older than crocodilians are turtles, tortoises, and tuatara"
+      }
+    ]
+  },
+  {
+    "key": "wild-not-tail",
+    "variant": "cannot",
+    "difficulty": "medium",
+    "brief": "الشمبانزي ما عنده ذيل.",
+    "subject": [
+      "الشمبانزي",
+      "Chimpanzee"
+    ],
+    "prompt": "مين ما عنده ذيل؟",
+    "options": [
+      "الشمبانزي",
+      "البابون",
+      "الأسد",
+      "الزرافة"
+    ],
+    "reasons": [
+      "قريب منه بالشكل",
+      "ذيله بآخره خصلة",
+      "ما ننتبه لذيلها"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/chimpanzee",
+        "quote": "Unlike other primates such as monkeys and baboons, chimps and other apes don’t have a tail"
+      }
+    ]
+  },
+  {
+    "key": "wild-not-group",
+    "variant": "cannot",
+    "difficulty": "medium",
+    "brief": "الدب البني يعيش لحاله غالبًا.",
+    "subject": [
+      "الدب البني",
+      "Brown bear"
+    ],
+    "prompt": "مين ما يعيش في مجموعات؟",
+    "options": [
+      "الدب البني",
+      "الأسد",
+      "الذئب",
+      "الضبع"
+    ],
+    "reasons": [
+      "نشوفه لحاله بالصور",
+      "فيه مثل «ذئب وحيد»",
+      "نحسبه يدور لحاله"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ursus_arctos/",
+        "quote": "bears are generally solitary"
+      }
+    ]
+  }
+]

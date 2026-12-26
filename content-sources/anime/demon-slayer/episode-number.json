@@ -1,0 +1,398 @@
+[
+  {
+    "key": "ds-ep-boulder",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "قطع Tanjiro الصخرة في الحلقة 3 من Demon Slayer.",
+    "subject": [
+      "Tanjiro",
+      "Tanjiro Kamado",
+      "تانجيرو"
+    ],
+    "prompt": "في أي حلقة قطع Tanjiro الصخرة؟",
+    "correctValue": 3,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "3 3 \"Sabito and Makomo\""
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 3",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_3",
+        "quote": "is the 3rd episode of the Kimetsu no Yaiba TV anime series … has actually sliced the boulder in half"
+      }
+    ]
+  },
+  {
+    "key": "ds-ep-muzan-meet",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "قابل Tanjiro الشيطان Muzan لأول مرة في الحلقة 7 من Demon Slayer.",
+    "subject": [
+      "Muzan",
+      "Muzan Kibutsuji",
+      "موزان"
+    ],
+    "prompt": "في أي حلقة قابل Tanjiro الشيطان Muzan لأول مرة؟",
+    "correctValue": 7,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "7 7 \"Muzan Kibutsuji\""
+      },
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "He follows it to a man with his wife and daughter, who turns out to be Muzan in disguise"
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 7",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_7",
+        "quote": "is the 7th episode of the Kimetsu no Yaiba TV anime series … His wife asks if he has met Tanjiro before, but Muzan denies it"
+      }
+    ]
+  },
+  {
+    "key": "ds-ep-inosuke",
+    "variant": "first-time",
+    "difficulty": "medium",
+    "brief": "ظهر Inosuke لأول مرة في الحلقة 11 من Demon Slayer.",
+    "subject": [
+      "Inosuke",
+      "Inosuke Hashibira",
+      "اينوسكي"
+    ],
+    "prompt": "في أي حلقة ظهر Inosuke لأول مرة؟",
+    "correctValue": 11,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "11 11 \"Tsuzumi Mansion\""
+      },
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "Zenitsu and Shoichi find another Demon Slayer wearing a boar mask"
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 11",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_11",
+        "quote": "is the 11th episode of the Kimetsu no Yaiba TV anime series"
+      }
+    ]
+  },
+  {
+    "key": "ds-ep-zenitsu-sleep",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "قاتل Zenitsu وهو نايم لأول مرة في الحلقة 12 من Demon Slayer.",
+    "subject": [
+      "Zenitsu",
+      "Zenitsu Agatsuma",
+      "زينيتسو"
+    ],
+    "prompt": "في أي حلقة قاتل Zenitsu وهو نايم لأول مرة؟",
+    "correctValue": 12,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "12 12 \"The Boar Bares its Fangs, Zenitsu Sleeps\""
+      },
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "whilst asleep, he uses his Thunder Breathing to kill it"
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 12",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_12",
+        "quote": "is the 12th episode of the Kimetsu no Yaiba TV anime series … Zenitsu unsheathes his sword and uses Thunder Breathing, First Form: Thunderclap and Flash"
+      }
+    ]
+  },
+  {
+    "key": "ds-ep-hinokami",
+    "variant": "first-time",
+    "difficulty": "easy",
+    "brief": "استخدم Tanjiro الـHinokami Kagura لأول مرة في الحلقة 19 من Demon Slayer.",
+    "subject": [
+      "Hinokami Kagura",
+      "هينوكامي كاغورا"
+    ],
+    "prompt": "في أي حلقة استخدم Tanjiro الـHinokami Kagura لأول مرة؟",
+    "correctValue": 19,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "19 19 \"Hinokami\""
+      },
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "Using his father's Hinokami Kagura, he destroys Rui's attack and overwhelms him"
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 19",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_19",
+        "quote": "is the 19th episode of the Kimetsu no Yaiba TV anime series"
+      }
+    ]
+  },
+  {
+    "key": "ds-ep-rui-death",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "قتل Giyu الشيطان Rui في الحلقة 20 من Demon Slayer.",
+    "subject": [
+      "Giyu",
+      "Giyu Tomioka",
+      "قيو"
+    ],
+    "prompt": "في أي حلقة قتل Giyu الشيطان Rui؟",
+    "correctValue": 20,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "20 20 \"Pretend Family\""
+      },
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "intercepted by Giyu, who destroys his Blood Demon Art and beheads him"
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 20",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_20",
+        "quote": "is the 20th episode of the Kimetsu no Yaiba TV anime series"
+      }
+    ]
+  },
+  {
+    "key": "ds-ep-lower-moons",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "قتل Muzan شياطين الرتب السفلى (Lower Ranks) في الحلقة 26 من Demon Slayer.",
+    "subject": [
+      "Lower Ranks",
+      "Muzan",
+      "موزان"
+    ],
+    "prompt": "في أي حلقة قتل Muzan شياطين الرتب السفلى؟",
+    "correctValue": 26,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "26 26 \"New Mission\""
+      },
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+        "quote": "he kills them all but spares Lower One Enmu"
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 26",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_26",
+        "quote": "is the 26th episode of the Kimetsu no Yaiba TV anime series"
+      }
+    ]
+  },
+  {
+    "key": "ds-ep-rengoku-death",
+    "variant": "big-moment",
+    "difficulty": "easy",
+    "brief": "مات Rengoku في الحلقة 33 من Demon Slayer.",
+    "subject": [
+      "Rengoku",
+      "Kyojuro Rengoku",
+      "رينقوكو"
+    ],
+    "prompt": "في أي حلقة مات Rengoku؟",
+    "correctValue": 33,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 2",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_2",
+        "quote": "33 7 \"Set Your Heart Ablaze\""
+      },
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 2",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_2",
+        "quote": "He sees a vision of his proud mother before dying peacefully"
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 33",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_33",
+        "quote": "is the 33rd episode of the Kimetsu no Yaiba TV anime series"
+      }
+    ]
+  },
+  {
+    "key": "ds-ep-gyutaro",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "انقطعت رؤوس Daki وGyutaro سوا في الحلقة 43 من Demon Slayer.",
+    "subject": [
+      "Gyutaro",
+      "Daki",
+      "قيوتارو"
+    ],
+    "prompt": "في أي حلقة انقطعت رؤوس Daki وGyutaro سوا؟",
+    "correctValue": 43,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 2",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_2",
+        "quote": "The demons are beheaded simultaneously"
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 43",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_43",
+        "quote": "is the 43rd episode of the Kimetsu no Yaiba TV anime series"
+      }
+    ]
+  },
+  {
+    "key": "ds-ep-gyokko",
+    "variant": "big-moment",
+    "difficulty": "hard",
+    "brief": "هزم Muichiro الشيطان Gyokko في الحلقة 53 من Demon Slayer.",
+    "subject": [
+      "Muichiro",
+      "Muichiro Tokito",
+      "مويتشيرو"
+    ],
+    "prompt": "في أي حلقة هزم Muichiro الشيطان Gyokko؟",
+    "correctValue": 53,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
+        "quote": "53 9 \"Mist Hashira Muichiro Tokito\""
+      },
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
+        "quote": "Muichiro overwhelms Gyokko and beheads him"
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 53",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_53",
+        "quote": "is the 53rd episode of the Kimetsu no Yaiba TV anime series"
+      }
+    ]
+  },
+  {
+    "key": "ds-ep-nezuko-sun",
+    "variant": "big-moment",
+    "difficulty": "easy",
+    "brief": "وقفت Nezuko تحت الشمس في الحلقة 55 من Demon Slayer.",
+    "subject": [
+      "Nezuko",
+      "Nezuko Kamado",
+      "نيزكو"
+    ],
+    "prompt": "في أي حلقة وقفت Nezuko تحت الشمس؟",
+    "correctValue": 55,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 63,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
+        "quote": "55 11 \"A Connected Bond: Daybreak and First Light\""
+      },
+      {
+        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
+        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
+        "quote": "Tanjiro grieves Nezuko's death but sees she is no longer burning"
+      },
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Episode 55",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_55",
+        "quote": "is the 55th episode of the Kimetsu no Yaiba TV anime series … the reveal of Nezuko's immunity to sunlight"
+      }
+    ]
+  }
+]

@@ -1,0 +1,220 @@
+[
+  {
+    "key": "desert-not-insect",
+    "variant": "not-that-kind",
+    "difficulty": "easy",
+    "brief": "العنكبوت مو حشرة، له ثمان رجول.",
+    "subject": [
+      "العنكبوت",
+      "Spider"
+    ],
+    "prompt": "مين مو حشرة؟",
+    "options": [
+      "العنكبوت",
+      "الجراد",
+      "النحلة",
+      "الخنفساء"
+    ],
+    "reasons": [
+      "كبير على الحشرات",
+      "تعطينا العسل",
+      "قشرتها قاسية"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/spider",
+        "quote": "Spiders are not insects, and they are different in many ways"
+      }
+    ]
+  },
+  {
+    "key": "desert-not-rodent",
+    "variant": "not-that-kind",
+    "difficulty": "hard",
+    "brief": "الأرنب مو من القوارض.",
+    "subject": [
+      "الأرنب",
+      "Rabbit"
+    ],
+    "prompt": "مين مو من القوارض؟",
+    "options": [
+      "الأرنب",
+      "الجربوع",
+      "النيص",
+      "السنجاب"
+    ],
+    "reasons": [
+      "ينط مثل الأرنب",
+      "كبير وله شوك",
+      "ذيله كثيف"
+    ],
+    "readings": [
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/rabbit/",
+        "quote": "Rabbits look like rodents, act like rodents, and were once classified as rodents. So why aren't they"
+      }
+    ]
+  },
+  {
+    "key": "desert-not-venom",
+    "variant": "cannot",
+    "difficulty": "hard",
+    "brief": "أبو شبث شكله يخوّف بس ما عنده سم.",
+    "subject": [
+      "أبو شبث",
+      "Camel spider"
+    ],
+    "prompt": "مين ما عنده سم؟",
+    "options": [
+      "أبو شبث",
+      "العقرب",
+      "النحلة",
+      "الأفعى أم قرون"
+    ],
+    "reasons": [
+      "صغير بعضه",
+      "لسعتها خفيفة",
+      "نحسب قرونها سلاحها"
+    ],
+    "readings": [
+      {
+        "source": "Live Science",
+        "url": "https://www.livescience.com/40025-camel-spiders-facts.html",
+        "quote": "Camel spiders are not venomous, and though their bites are painful"
+      },
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/camel-spider/",
+        "quote": "No stinger or venom"
+      }
+    ]
+  },
+  {
+    "key": "desert-not-cud",
+    "variant": "cannot",
+    "difficulty": "medium",
+    "brief": "الحصان ما يجترّ مثل الجمل والبقرة.",
+    "subject": [
+      "الحصان",
+      "Horse"
+    ],
+    "prompt": "مين ما يجترّ أكله؟",
+    "options": [
+      "الحصان",
+      "الجمل",
+      "البقرة",
+      "الماعز"
+    ],
+    "reasons": [
+      "ما له قرون مثلهم",
+      "أكلها كله عشب",
+      "صغيرة عليهم"
+    ],
+    "readings": [
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/horse/",
+        "quote": "They use foregut fermentation, whereas horses use hindgut fermentation"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/camel",
+        "quote": "Camels are ruminants, like cows"
+      }
+    ]
+  },
+  {
+    "key": "desert-not-eight-legs",
+    "variant": "cannot",
+    "difficulty": "easy",
+    "brief": "الجراد حشرة وله ست رجول بس.",
+    "subject": [
+      "الجراد",
+      "Locust"
+    ],
+    "prompt": "مين ما عنده ثمان رجول؟",
+    "options": [
+      "الجراد",
+      "العقرب",
+      "العنكبوت",
+      "القراد"
+    ],
+    "reasons": [
+      "نعدّ كلاباته مع رجوله",
+      "نعرفه من شبكته",
+      "صغير وما نشوف رجوله"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/spider",
+        "quote": "Spiders have eight legs while insects have six"
+      },
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/scorpion",
+        "quote": "like spiders, and have eight legs"
+      }
+    ]
+  },
+  {
+    "key": "desert-not-spines",
+    "variant": "cannot",
+    "difficulty": "medium",
+    "brief": "الوبر جسمه شعر كثيف وما عليه شوك.",
+    "subject": [
+      "الوبر",
+      "Rock hyrax"
+    ],
+    "prompt": "مين ما عنده شوك؟",
+    "options": [
+      "الوبر",
+      "القنفذ",
+      "النيص",
+      "الضب"
+    ],
+    "reasons": [
+      "شوكه قصير",
+      "نحسب شوكه شعر",
+      "شوكه بذيله بس"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Procavia_capensis/",
+        "quote": "The coat of Procavia capensis is dense and rough, with a thick undercoat"
+      }
+    ]
+  },
+  {
+    "key": "desert-not-group",
+    "variant": "cannot",
+    "difficulty": "medium",
+    "brief": "القنفذ يعيش لحاله.",
+    "subject": [
+      "القنفذ",
+      "Hedgehog"
+    ],
+    "prompt": "مين ما يعيش في مجموعات؟",
+    "options": [
+      "القنفذ",
+      "الوبر",
+      "النحلة",
+      "الجمل"
+    ],
+    "reasons": [
+      "نشوفه لحاله على الصخر",
+      "نشوفها لحالها على الورد",
+      "نشوفه لحاله بالبر"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Erinaceus_europaeus/",
+        "quote": "is nocturnal, predominantly solitary, and non-territorial"
+      }
+    ]
+  }
+]

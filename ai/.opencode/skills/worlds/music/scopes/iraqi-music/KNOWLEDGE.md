@@ -1135,7 +1135,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رفضت نصها، وكتبت «ممل».",
       "variants": [
         {
           "key": "oldest-song",
@@ -1645,7 +1646,7 @@ associations are deterministic and safe for flagship material.
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
+      "pausedReason": "Owner review 2026-12-26: ثواني الأغنية رقم ما يعرفه أحد. وقبلها: أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
       "variants": [
         {
           "key": "track-length",
@@ -2211,6 +2212,134 @@ associations are deterministic and safe for flagship material.
         }
       ],
       "capacity": 5
+    },
+    {
+      "familyKey": "who-made-it",
+      "name": "لحن مين؟",
+      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/iraqi-music/who-made-it.json).",
+      "playerSolve": "كل ملحن له طعم، وكل شاعر له كلام.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "lyricist",
+          "name": "كلمات مين؟",
+          "brief": "Who wrote the words of a song everybody knows.",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "iraqi-music-lyricist-zidini-ishqan",
+          "variant": "lyricist",
+          "difficulty": "hard",
+          "brief": "نزار قباني هو اللي كتب «زيديني عشقاً» لكاظم الساهر.",
+          "subject": [
+            "نزار قباني",
+            "زيديني عشقاً"
+          ],
+          "prompt": "مين كتب «زيديني عشقاً» لكاظم الساهر؟",
+          "options": [
+            "نزار قباني",
+            "كريم العراقي",
+            "حسن المرواني",
+            "أسعد الغريري"
+          ],
+          "reasons": [
+            "كتب لكاظم الساهر أغاني كثيرة",
+            "كتب له «أنا وليلى»",
+            "كتب لكاظم الساهر أغاني ثانية"
+          ],
+          "readings": [
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/نزار_قباني",
+              "quote": "كاظم الساهر: إني خيّرتك فاختاري. زيديني عشقًا"
+            }
+          ]
+        },
+        {
+          "key": "iraqi-music-lyricist-abart-al-shat",
+          "variant": "lyricist",
+          "difficulty": "hard",
+          "brief": "عزيز الرسام هو اللي كتب «عبرت الشط» لكاظم الساهر.",
+          "subject": [
+            "عزيز الرسام",
+            "عبرت الشط"
+          ],
+          "prompt": "مين كتب «عبرت الشط» لكاظم الساهر؟",
+          "options": [
+            "عزيز الرسام",
+            "كريم العراقي",
+            "أسعد الغريري",
+            "نزار قباني"
+          ],
+          "reasons": [
+            "كتب لكاظم الساهر أغاني كثيرة",
+            "كتب لكاظم في بداياته",
+            "غنى له كاظم الساهر قصائد كثيرة"
+          ],
+          "readings": [
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/كاظم_الساهر",
+              "quote": "في أغنية «عبرت الشط» من كلمات عزيز الرسام"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/عزيز_الرسام",
+              "quote": "«شلون أودعك يالعزيز» و«عبرت الشط علي مودك»"
+            }
+          ]
+        },
+        {
+          "key": "iraqi-music-lyricist-tathakkar",
+          "variant": "lyricist",
+          "difficulty": "hard",
+          "brief": "كريم العراقي هو اللي كتب «تذكر» لكاظم الساهر.",
+          "subject": [
+            "كريم العراقي",
+            "تذكر"
+          ],
+          "prompt": "مين كتب «تذكر» لكاظم الساهر؟",
+          "options": [
+            "كريم العراقي",
+            "نزار قباني",
+            "عزيز الرسام",
+            "أسعد الغريري"
+          ],
+          "reasons": [
+            "غنى له كاظم الساهر قصائد كثيرة",
+            "كتب له «عبرت الشط»",
+            "كتب لكاظم في بداياته"
+          ],
+          "readings": [
+            {
+              "source": "emaratalyoum.com",
+              "url": "https://www.emaratalyoum.com/life/four-sides/2023-09-01-1.1779368",
+              "quote": "وحصل على جائزة منظمة اليونسيف لأفضل أغنية إنسانية عن قصيدة تذكّر التي لحنها وغناها الفنان كاظم الساهر"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/كريم_العراقي",
+              "quote": "حصل على جائزة منظمة اليونسيف لأفضل أغنية إنسانية عن قصيدة تذكّر التي لحنها وغناها الفنان كاظم الساهر"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

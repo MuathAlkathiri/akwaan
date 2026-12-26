@@ -1,0 +1,326 @@
+[
+  {
+    "key": "dp-part-lotso",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Lotso أول ظهور له في Toy Story 3.",
+    "subject": [
+      "Lotso",
+      "لوتسو"
+    ],
+    "prompt": "بأي جزء من «Toy Story» ظهر الدب Lotso أول مرة؟",
+    "options": [
+      "الجزء 3",
+      "الجزء 1",
+      "الجزء 2",
+      "الجزء 4"
+    ],
+    "reasons": [
+      "الشرير فيه الولد Sid",
+      "فيه شرير لعبة ثاني",
+      "فيه لعبة شريرة ثانية"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Lots-o%27-Huggin%27_Bear",
+        "quote": "Lots-o'-Huggin' Bear (\"Lotso\" for short) is a major character in Toy Story 3"
+      }
+    ]
+  },
+  {
+    "key": "dp-part-forky",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Forky أول ظهور له في Toy Story 4.",
+    "subject": [
+      "Forky",
+      "فوركي"
+    ],
+    "prompt": "بأي جزء من «Toy Story» ظهرت الشوكة Forky أول مرة؟",
+    "options": [
+      "الجزء 4",
+      "الجزء 1",
+      "الجزء 2",
+      "الجزء 3"
+    ],
+    "reasons": [
+      "فيه ألعاب غريبة عند Sid",
+      "فيه ألعاب جديدة كثيرة",
+      "فيه Bonnie اللي سوّت Forky"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Forky",
+        "quote": "Forky is a main character in the 2019 animated film, Toy Story 4"
+      }
+    ]
+  },
+  {
+    "key": "dp-part-jessie",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Jessie أول ظهور لها في Toy Story 2.",
+    "subject": [
+      "Jessie",
+      "جيسي"
+    ],
+    "prompt": "بأي جزء من «Toy Story» ظهرت Jessie أول مرة؟",
+    "options": [
+      "الجزء 2",
+      "الجزء 1",
+      "الجزء 3",
+      "الجزء 4"
+    ],
+    "reasons": [
+      "أغلب الألعاب المشهورة منه",
+      "لها دور كبير فيه",
+      "موجودة فيه مع الشلة"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Jessie",
+        "quote": "First appearance Toy Story 2 Last appearance Toy Story 5 Portrayed by Joan Cusack"
+      }
+    ]
+  },
+  {
+    "key": "dp-part-zurg-father",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Zurg طلع أبو Buzz في Toy Story 2.",
+    "subject": [
+      "Zurg",
+      "زورغ"
+    ],
+    "prompt": "بأي جزء من «Toy Story» طلع Zurg أبو Buzz؟",
+    "options": [
+      "الجزء 2",
+      "الجزء 1",
+      "الجزء 3",
+      "الجزء 4"
+    ],
+    "reasons": [
+      "ينذكر فيه اسم Zurg",
+      "يطلع فيه Zurg بالنهاية",
+      "فيه قصة عن Buzz وصوته"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+        "quote": "They learn that Zurg is Buzz's father, and Ultra Buzz stays behind to reconcile with Zurg"
+      }
+    ]
+  },
+  {
+    "key": "dp-part-jackson-storm",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Jackson Storm خصم McQueen في Cars 3.",
+    "subject": [
+      "Jackson Storm",
+      "جاكسون ستورم"
+    ],
+    "prompt": "في أي فيلم غلب Jackson Storm البطل McQueen؟",
+    "options": [
+      "Cars 3",
+      "Cars 2",
+      "Planes",
+      "Cars الأول"
+    ],
+    "reasons": [
+      "خصمه فيه سيارة ثانية",
+      "سباقات بس بالطيارات",
+      "فيه خصوم سباق مشهورين"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Jackson_Storm",
+        "quote": "Jackson Storm is a Piston Cup racer and Lightning McQueen's main racing rival in Cars 3"
+      }
+    ]
+  },
+  {
+    "key": "dp-part-mcqueen-tokyo",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "McQueen سابق في Tokyo في Cars 2.",
+    "subject": [
+      "McQueen",
+      "برق بنزين"
+    ],
+    "prompt": "في أي فيلم سابق McQueen في مدينة Tokyo؟",
+    "options": [
+      "Cars 2",
+      "Cars 3",
+      "Planes",
+      "Cars الأول"
+    ],
+    "reasons": [
+      "فيه سباقات كثيرة",
+      "فيه سباق حول العالم",
+      "سباقه الكبير في California"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cars_2",
+        "quote": "Sarge, depart for Tokyo, where the first race takes place"
+      }
+    ]
+  },
+  {
+    "key": "dp-part-into-the-unknown",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Elsa غنّت «Into the Unknown» في Frozen 2.",
+    "subject": [
+      "Into the Unknown",
+      "Elsa"
+    ],
+    "prompt": "في أي فيلم غنّت Elsa «Into the Unknown»؟",
+    "options": [
+      "Frozen 2",
+      "Frozen الأول",
+      "Frozen Fever",
+      "Olaf's Frozen Adventure"
+    ],
+    "reasons": [
+      "فيه أشهر أغنية لها",
+      "فيلم قصير تغني فيه",
+      "فيلم قصير فيه أغاني"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Frozen_2",
+        "quote": "version of one of the film's songs, \"Into the Unknown\""
+      }
+    ]
+  },
+  {
+    "key": "dp-part-hank",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "الأخطبوط Hank في Finding Dory.",
+    "subject": [
+      "Hank",
+      "الأخطبوط هانك"
+    ],
+    "prompt": "في أي فيلم طلع الأخطبوط Hank؟",
+    "options": [
+      "Finding Dory",
+      "Finding Nemo",
+      "Luca",
+      "The Little Mermaid"
+    ],
+    "reasons": [
+      "نفس السلسلة وكله بحر",
+      "فيه وحوش بحر",
+      "فيه شريرة أخطبوط"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Hank",
+        "quote": "Hank is a character in Finding Dory. He is a stern but good-hearted octopus"
+      }
+    ]
+  },
+  {
+    "key": "dp-part-anxiety",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "شخصية القلق Anxiety ظهرت في Inside Out 2.",
+    "subject": [
+      "Anxiety",
+      "القلق"
+    ],
+    "prompt": "في أي فيلم ظهرت شخصية القلق Anxiety؟",
+    "options": [
+      "Inside Out 2",
+      "Inside Out الأول",
+      "Turning Red",
+      "Elemental"
+    ],
+    "reasons": [
+      "نفس المشاعر بدونها",
+      "عن مراهقة وتوترها",
+      "شخصياته ألوان وعناصر"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Anxiety",
+        "quote": "Anxiety is a character in the 2024 film Inside Out 2"
+      }
+    ]
+  },
+  {
+    "key": "dp-part-princesses",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "أميرات ديزني اجتمعوا في Ralph Breaks the Internet.",
+    "subject": [
+      "أميرات ديزني",
+      "Disney Princesses"
+    ],
+    "prompt": "في أي فيلم اجتمعوا أميرات ديزني كلهم؟",
+    "options": [
+      "Ralph Breaks the Internet",
+      "Wreck-It Ralph",
+      "Frozen 2",
+      "Enchanted"
+    ],
+    "reasons": [
+      "نفس الأبطال بس قبله",
+      "فيه أميرتين مشهورات",
+      "يمزح عن قصص الأميرات"
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ralph_Breaks_the_Internet",
+        "quote": "Vanellope befriends the Disney Princesses, being encouraged by them"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ralph_Breaks_the_Internet",
+        "quote": "All members of the Disney Princess line at the time appear"
+      }
+    ]
+  },
+  {
+    "key": "dp-part-jackjack-raccoon",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Jack-Jack تهاوش مع راكون في Incredibles 2.",
+    "subject": [
+      "Jack-Jack",
+      "جاك جاك"
+    ],
+    "prompt": "في أي فيلم تهاوش الرضيع Jack-Jack مع راكون؟",
+    "options": [
+      "Incredibles 2",
+      "The Incredibles الأول",
+      "Jack-Jack Attack",
+      "Auntie Edna"
+    ],
+    "reasons": [
+      "تطلع قواه فيه آخر شي",
+      "فيلم قصير عن قواه",
+      "فيلم قصير له مع Edna"
+    ],
+    "readings": [
+      {
+        "source": "Pixar Fandom",
+        "url": "https://pixar.fandom.com/wiki/Jack-Jack_Parr",
+        "quote": "The blob form was then used for the sequel during Jack-Jack's fight with the raccoon"
+      }
+    ]
+  }
+]

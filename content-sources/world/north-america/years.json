@@ -1,0 +1,267 @@
+[
+ {
+  "key": "year-disneyland",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "أول ديزني لاند افتتحت في كاليفورنيا سنة 1955.",
+  "subject": [
+   "ديزني لاند كاليفورنيا",
+   "Disneyland"
+  ],
+  "prompt": "أي سنة افتتحوا أول ديزني لاند؟",
+  "correctValue": 1955,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1800,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Disneyland",
+    "quote": "under the direct supervision of Walt Disney, opening on July 17, 1955"
+   }
+  ]
+ },
+ {
+  "key": "year-disney-world",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "ديزني وورلد في فلوريدا افتتحت سنة 1971.",
+  "subject": [
+   "ديزني وورلد",
+   "Walt Disney World"
+  ],
+  "prompt": "أي سنة افتتحوا ديزني وورلد في فلوريدا؟",
+  "correctValue": 1971,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Walt_Disney_World",
+    "quote": "The Magic Kingdom, Polynesian Village Resort, and Contemporary Resort Hotel opened on October 1, 1971"
+   }
+  ]
+ },
+ {
+  "key": "year-statue-of-liberty",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "تمثال الحرية في نيويورك افتتح سنة 1886.",
+  "subject": [
+   "تمثال الحرية",
+   "Statue of Liberty"
+  ],
+  "prompt": "أي سنة افتتحوا تمثال الحرية؟",
+  "correctValue": 1886,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1800,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+    "quote": "New York City, U.S. History Dedicated October 28, 1886"
+   }
+  ]
+ },
+ {
+  "key": "year-golden-gate",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "جسر البوابة الذهبية افتتح سنة 1937.",
+  "subject": [
+   "جسر البوابة الذهبية",
+   "Golden Gate Bridge"
+  ],
+  "prompt": "أي سنة افتتحوا جسر البوابة الذهبية؟",
+  "correctValue": 1937,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1800,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+    "quote": "The bridge opened to the public on May 27, 1937"
+   }
+  ]
+ },
+ {
+  "key": "year-cn-tower",
+  "variant": "opened",
+  "difficulty": "hard",
+  "brief": "برج سي إن في تورنتو افتتح سنة 1976.",
+  "subject": [
+   "برج سي إن",
+   "CN Tower"
+  ],
+  "prompt": "أي سنة افتتحوا برج سي إن في تورنتو؟",
+  "correctValue": 1976,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/CN_Tower",
+    "quote": "The CN Tower opened on June 26, 1976"
+   }
+  ]
+ },
+ {
+  "key": "year-panama-canal",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "قناة بنما افتتحت سنة 1914.",
+  "subject": [
+   "قناة بنما",
+   "Panama Canal"
+  ],
+  "prompt": "أي سنة افتتحوا قناة بنما؟",
+  "correctValue": 1914,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1800,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+    "quote": "Status Opened in 1914; 112 years ago (1914); expansion opened 26 June 2016"
+   }
+  ]
+ },
+ {
+  "key": "year-maradona-hand",
+  "variant": "happened",
+  "difficulty": "medium",
+  "brief": "مارادونا سجّل هدف اليد في كأس العالم بالمكسيك سنة 1986.",
+  "subject": [
+   "مارادونا",
+   "كأس العالم 1986"
+  ],
+  "prompt": "أي سنة سجّل مارادونا هدف اليد بالمكسيك؟",
+  "correctValue": 1986,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/1986_FIFA_World_Cup",
+    "quote": "scoring his \"Hand of God\" goal, as well as another voted the \"Goal of the Century\""
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/1986_FIFA_World_Cup",
+    "quote": "It was played in Mexico from 31 May to 29 June 1986"
+   }
+  ]
+ },
+ {
+  "key": "year-moon-landing",
+  "variant": "happened",
+  "difficulty": "medium",
+  "brief": "أول إنسان نزل على القمر سنة 1969 في رحلة Apollo 11.",
+  "subject": [
+   "Apollo 11",
+   "أبولو 11"
+  ],
+  "prompt": "أي سنة نزل أول إنسان على القمر؟",
+  "correctValue": 1969,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Apollo_11",
+    "quote": "Landing date July 20, 1969, 20:17:40 UTC"
+   }
+  ]
+ },
+ {
+  "key": "year-hollywood-sign",
+  "variant": "opened",
+  "difficulty": "hard",
+  "brief": "لوحة هوليوود انحطت سنة 1923.",
+  "subject": [
+   "لوحة هوليوود",
+   "Hollywood Sign"
+  ],
+  "prompt": "أي سنة حطّوا لوحة هوليوود على الجبل؟",
+  "correctValue": 1923,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1800,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hollywood_Sign",
+    "quote": "Completed 1923; 103 years ago (1923) Renovated Repaired in 1949"
+   }
+  ]
+ },
+ {
+  "key": "year-vegas-sphere",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "كورة لاس فيغاس Sphere افتتحت سنة 2023.",
+  "subject": [
+   "Sphere",
+   "كورة لاس فيغاس"
+  ],
+  "prompt": "أي سنة افتتحوا كورة لاس فيغاس المضيئة؟",
+  "correctValue": 2023,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sphere_(venue)",
+    "quote": "Sphere opened on September 29, 2023, with a concert by Irish rock band U2"
+   }
+  ]
+ }
+]

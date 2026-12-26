@@ -35,6 +35,10 @@ changed in its list, then the script is run again.
 | `country-numbers` | أرقام الدولة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-line` | على الخط | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `word-meaning` | عندهم وش معناها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `own-name` | اسم الدولة عند أهلها | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `ride` | يتنقلون بإيش؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `what-year` | متى صارت؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-currency` | عملة الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `country-flag` | علم الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 
@@ -2248,6 +2252,887 @@ changed in its list, then the script is run again.
           "pictureHides": [
             "only the dried red threads, a spice bowl, white or yellow crocuses",
             "the flag of Saudi Arabia"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "word-meaning",
+      "name": "عندهم وش معناها؟",
+      "description": "كلمة نعرفها، ومعناها عندهم غير. الخيارات الغلط منها معناها عندنا، ولكل واحد سبب يغري. كل سؤال من القائمة بالحرف (content-sources/world/central-south-asia/meanings.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يكتشف إن الكلمة اللي يعرفها معناها عندهم شي ثاني.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "foreign-word",
+          "name": "كلمة من لغتهم",
+          "brief": "كلمة من لغتهم تشبه كلمة عندنا، ومعناها ثاني.",
+          "capacity": 9
+        }
+      ],
+      "capacity": 9,
+      "bank": [
+        {
+          "key": "mean-tr-misafir",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«مسافر» في تركيا معناها «ضيف».",
+          "subject": [
+            "مسافر",
+            "misafir"
+          ],
+          "prompt": "في تركيا، وش معنى «مسافر»؟",
+          "options": [
+            "ضيف",
+            "سائق",
+            "جار",
+            "موظف"
+          ],
+          "reasons": [
+            "يكون معك في السفر",
+            "ناس تعرفها بعد",
+            "موظف المطار مثلًا"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/misafir",
+              "quote": "synonym of konuk (“guest”)"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/misafir",
+              "quote": "Turkish"
+            }
+          ]
+        },
+        {
+          "key": "mean-tr-bir",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«بير» في تركيا معناها «واحد».",
+          "subject": [
+            "بير",
+            "bir"
+          ],
+          "prompt": "في تركيا، وش معنى «بير»؟",
+          "options": [
+            "واحد",
+            "كبير",
+            "بارد",
+            "ماء"
+          ],
+          "reasons": [
+            "نفس النغمة",
+            "موية البير باردة",
+            "البير عندنا فيه موية"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/bir",
+              "quote": "bir one Synonym: yek"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/bir",
+              "quote": "Turkish"
+            }
+          ]
+        },
+        {
+          "key": "mean-tr-sut",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«سوت» في تركيا معناها «حليب».",
+          "subject": [
+            "سوت",
+            "süt"
+          ],
+          "prompt": "في تركيا، وش معنى «سوت»؟",
+          "options": [
+            "حليب",
+            "بدلة",
+            "صوت",
+            "سكر"
+          ],
+          "reasons": [
+            "السوت بدلة بالإنجليزي",
+            "تنسمع مثلها",
+            "ينحط مع القهوة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/s%C3%BCt",
+              "quote": "süt (definite accusative sütü, plural sütler) milk"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/s%C3%BCt",
+              "quote": "Turkish"
+            }
+          ]
+        },
+        {
+          "key": "mean-ge-mama",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«ماما» في جورجيا معناها «الأب».",
+          "subject": [
+            "ماما",
+            "მამა"
+          ],
+          "prompt": "في جورجيا، وش معنى «ماما»؟",
+          "options": [
+            "الأب",
+            "الأم",
+            "الجدة",
+            "الأخت"
+          ],
+          "reasons": [
+            "ماما عندنا الأم",
+            "ناس تناديها ماما",
+            "من العائلة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%E1%83%9B%E1%83%90%E1%83%9B%E1%83%90",
+              "quote": "მამა • (mama) (plural მამები) father"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%E1%83%9B%E1%83%90%E1%83%9B%E1%83%90",
+              "quote": "Georgian"
+            }
+          ]
+        },
+        {
+          "key": "mean-ir-sib",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«سيب» في إيران معناها «تفاح».",
+          "subject": [
+            "سيب",
+            "سیب"
+          ],
+          "prompt": "في إيران، وش معنى «سيب»؟",
+          "options": [
+            "تفاح",
+            "اترك",
+            "انتظر",
+            "موز"
+          ],
+          "reasons": [
+            "سيب بالمصري اترك",
+            "كلمة أمر مثلها",
+            "فاكهة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B3%DB%8C%D8%A8",
+              "quote": "سیب • (sēb / sib) (Tajik spelling себ) apple"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B3%DB%8C%D8%A8",
+              "quote": "Persian"
+            }
+          ]
+        },
+        {
+          "key": "mean-ir-mahi",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«ماهي» في إيران معناها «سمك».",
+          "subject": [
+            "ماهي",
+            "ماهی"
+          ],
+          "prompt": "في إيران، وش معنى «ماهي»؟",
+          "options": [
+            "سمك",
+            "موية",
+            "مين",
+            "دجاج"
+          ],
+          "reasons": [
+            "تشبه «ماي» بالخليجي",
+            "تشبه «ما هي؟»",
+            "أكل بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D9%87%DB%8C",
+              "quote": "ماهی • (māhī / mâhi) (plural ماهیان (māhīyān / mâhiyân), or ماهی‌ها (māhī-hā / mâhi-hâ), Tajik spelling моҳӣ) fish"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D9%87%DB%8C",
+              "quote": "Persian"
+            }
+          ]
+        },
+        {
+          "key": "mean-ir-ruz",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«روز» في إيران معناها «يوم».",
+          "subject": [
+            "روز",
+            "روز"
+          ],
+          "prompt": "في إيران، وش معنى «روز»؟",
+          "options": [
+            "يوم",
+            "وردة",
+            "رز",
+            "شهر"
+          ],
+          "reasons": [
+            "الروز وردة بالإنجليزي",
+            "تنسمع مثلها",
+            "وقت بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B1%D9%88%D8%B2",
+              "quote": "روز • (rōz / ruz) (plural روزها (rōz-hā / ruz-hâ), or روزان (rōzān / ruzân), Tajik spelling рӯз) day"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B1%D9%88%D8%B2",
+              "quote": "Persian"
+            }
+          ]
+        },
+        {
+          "key": "mean-pk-gharib",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«غريب» في باكستان معناها «فقير».",
+          "subject": [
+            "غريب",
+            "غریب"
+          ],
+          "prompt": "في باكستان، وش معنى «غريب»؟",
+          "options": [
+            "فقير",
+            "مجنون",
+            "زعلان",
+            "بخيل"
+          ],
+          "reasons": [
+            "تصرفاته غريبة",
+            "وصف ناس بعد",
+            "وصف عن الفلوس بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%BA%D8%B1%DB%8C%D8%A8",
+              "quote": "Urdu"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%BA%D8%B1%DB%8C%D8%A8",
+              "quote": "غَرِیب • (ġarīb) (indeclinable, Gurmukhi spelling ਗ਼ਰੀਬ) poor (as opposed to rich)"
+            }
+          ]
+        },
+        {
+          "key": "mean-pk-shadi",
+          "variant": "foreign-word",
+          "difficulty": "easy",
+          "brief": "«شادي» في باكستان معناها «زواج».",
+          "subject": [
+            "شادي",
+            "شادی"
+          ],
+          "prompt": "في باكستان، وش معنى «شادي»؟",
+          "options": [
+            "زواج",
+            "مطرب",
+            "سفر",
+            "مطعم"
+          ],
+          "reasons": [
+            "الشادي عندنا يغني",
+            "شي يفرّح بعد",
+            "شي يفرّح بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%D8%AF%DB%8C",
+              "quote": "شادی • (śādī) f (Hindi spelling शादी) wedding, marriage"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%D8%AF%DB%8C",
+              "quote": "Urdu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "own-name",
+      "name": "اسم الدولة عند أهلها",
+      "description": "الاسم اللي أهل الدولة يسمّون فيه بلدهم، واللاعب يختار الدولة. كل سؤال من القائمة بالحرف (content-sources/world/central-south-asia/own-names.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يربط اسم غريب عليه بدولة يعرفها، ويتفاجأ.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "own-name",
+          "name": "مين يسمّون بلدهم؟",
+          "brief": "اسم الدولة بلغة أهلها، والجواب الدولة.",
+          "capacity": 4
+        }
+      ],
+      "capacity": 4,
+      "bank": [
+        {
+          "key": "own-bharat",
+          "variant": "own-name",
+          "difficulty": "easy",
+          "brief": "أهل الهند يسمّون بلدهم «بهارات».",
+          "subject": [
+            "بهارات",
+            "الهند",
+            "Bharat"
+          ],
+          "prompt": "مين يسمّون بلدهم «بهارات»؟",
+          "options": [
+            "الهند",
+            "سريلانكا",
+            "باكستان",
+            "بنغلاديش"
+          ],
+          "reasons": [
+            "مشهورة بالبهارات",
+            "جارتها وأكلها كله بهار",
+            "جارتها وأكلها كله بهار"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Names_for_India",
+              "quote": "The Republic of India is principally known by two official short names: India and Bharat"
+            }
+          ]
+        },
+        {
+          "key": "own-sakartvelo",
+          "variant": "own-name",
+          "difficulty": "medium",
+          "brief": "أهل جورجيا يسمّون بلدهم «ساكارتفيلو».",
+          "subject": [
+            "ساكارتفيلو",
+            "جورجيا",
+            "Sakartvelo"
+          ],
+          "prompt": "مين يسمّون بلدهم «ساكارتفيلو»؟",
+          "options": [
+            "جورجيا",
+            "أرمينيا",
+            "أذربيجان",
+            "كازاخستان"
+          ],
+          "reasons": [
+            "جارتها",
+            "جارتها",
+            "اسم طويل بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Georgia_(country)",
+              "quote": "The native name is Sakartvelo (საქართველო; 'land of Kartvelians')"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%88%D8%B1%D8%AC%D9%8A%D8%A7",
+              "quote": "وتعرف محلياً باسم ساكارتفيلو"
+            }
+          ]
+        },
+        {
+          "key": "own-hayastan",
+          "variant": "own-name",
+          "difficulty": "medium",
+          "brief": "أهل أرمينيا يسمّون بلدهم «هاياستان».",
+          "subject": [
+            "هاياستان",
+            "أرمينيا",
+            "Hayastan"
+          ],
+          "prompt": "مين يسمّون بلدهم «هاياستان»؟",
+          "options": [
+            "أرمينيا",
+            "أفغانستان",
+            "كازاخستان",
+            "تركيا"
+          ],
+          "reasons": [
+            "آخرها «ستان»",
+            "آخرها «ستان»",
+            "جارتها"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Armenia",
+              "quote": "\"Hayastan\" redirects here. For other uses, see Hayastan"
+            },
+            {
+              "source": "ويكيبيديا",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%B1%D9%85%D9%8A%D9%86%D9%8A%D8%A7",
+              "quote": "جرى تمديد الاسم في العصور الوسطى ليصبح «هاياستان»"
+            }
+          ]
+        },
+        {
+          "key": "own-dhivehi-raajje",
+          "variant": "own-name",
+          "difficulty": "hard",
+          "brief": "أهل المالديف يسمّون بلدهم «ديفيهي راجي».",
+          "subject": [
+            "ديفيهي راجي",
+            "المالديف",
+            "Dhivehi Raajje"
+          ],
+          "prompt": "مين يسمّون بلدهم «ديفيهي راجي»؟",
+          "options": [
+            "المالديف",
+            "نيبال",
+            "سريلانكا",
+            "بنغلاديش"
+          ],
+          "reasons": [
+            "اسم قريب من لغاتهم",
+            "جزيرة قريبة منها",
+            "اسم قريب من لغاتهم"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Maldives",
+              "quote": "The local name for Maldives by the Maldivian people in Dhivehi language is Dhivehi Raajje"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "ride",
+      "name": "يتنقلون بإيش؟",
+      "description": "وسيلة نقل مشهورة في بلد: وين هي، أو وش اسمها عندهم. كل سؤال من القائمة بالحرف (content-sources/world/central-south-asia/rides.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يتذكر صورة من سفره أو من الأفلام.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-city",
+          "name": "في أي مدينة؟",
+          "brief": "وسيلة نقل مشهورة، والجواب مدينتها.",
+          "capacity": 3
+        },
+        {
+          "key": "which-country",
+          "name": "في أي دولة؟",
+          "brief": "وسيلة نقل مشهورة، والجواب دولتها.",
+          "capacity": 1
+        },
+        {
+          "key": "ride-name",
+          "name": "وش يسمّونها؟",
+          "brief": "وسيلة نقل، والجواب اسمها عندهم.",
+          "capacity": 1
+        }
+      ],
+      "capacity": 5,
+      "bank": [
+        {
+          "key": "ride-dolmus",
+          "variant": "ride-name",
+          "difficulty": "medium",
+          "brief": "الباص الصغير المشترك في تركيا اسمه دولموش.",
+          "subject": [
+            "دولموش",
+            "Dolmuş"
+          ],
+          "prompt": "وش يسمّون الباص الصغير المشترك في تركيا؟",
+          "options": [
+            "دولموش",
+            "توك توك",
+            "جيبني",
+            "لواج"
+          ],
+          "reasons": [
+            "في تايلند والهند",
+            "في الفلبين",
+            "في تونس"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dolmu%C5%9F",
+              "quote": "In Turkey and Northern Cyprus, a dolmuş ( pronounced [doɫmuʃ]) is a share taxi that runs set routes"
+            }
+          ]
+        },
+        {
+          "key": "ride-istiklal-tram",
+          "variant": "which-city",
+          "difficulty": "easy",
+          "brief": "ترام شارع الاستقلال القديم يمشي في إسطنبول.",
+          "subject": [
+            "ترام الاستقلال",
+            "Istiklal tram"
+          ],
+          "prompt": "ترام شارع الاستقلال القديم في أي مدينة؟",
+          "options": [
+            "إسطنبول",
+            "أنقرة",
+            "باكو",
+            "تبليسي"
+          ],
+          "reasons": [
+            "مدينة تركية بعد",
+            "مدينة سياحية بعد",
+            "مدينة سياحية بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Istanbul_nostalgic_tramways",
+              "quote": "the Taksim-Tünel Nostalgia Tramway, operating on İstiklal Caddesi between Taksim and Tünel"
+            }
+          ]
+        },
+        {
+          "key": "ride-balloons",
+          "variant": "which-city",
+          "difficulty": "easy",
+          "brief": "رحلات المنطاد مشهورة في كابادوكيا بتركيا.",
+          "subject": [
+            "كابادوكيا",
+            "Cappadocia"
+          ],
+          "prompt": "وين تركب المنطاد فوق صخور تركيا؟",
+          "options": [
+            "كابادوكيا",
+            "طرابزون",
+            "أنطاليا",
+            "بورصة"
+          ],
+          "reasons": [
+            "جبال وسياحة بعد",
+            "مشهورة عند السياح",
+            "فيها تلفريك مشهور"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cappadocia",
+              "quote": "Hot-air ballooning is especially popular in Cappadocia, particularly around Göreme"
+            }
+          ]
+        },
+        {
+          "key": "ride-dhaka-rickshaw",
+          "variant": "which-city",
+          "difficulty": "hard",
+          "brief": "دكا عاصمة بنغلاديش لقبها مدينة الريكشا.",
+          "subject": [
+            "دكا",
+            "Dhaka"
+          ],
+          "prompt": "أي عاصمة لقبها «مدينة الريكشا»؟",
+          "options": [
+            "دكا",
+            "كاتماندو",
+            "كولومبو",
+            "كابل"
+          ],
+          "reasons": [
+            "فيها ريكشا بعد",
+            "التوك توك فيها كثير",
+            "زحمتها مشهورة بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dhaka",
+              "quote": "Nicknames: City of Mosques City of Rickshaws"
+            }
+          ]
+        },
+        {
+          "key": "ride-truck-art",
+          "variant": "which-country",
+          "difficulty": "medium",
+          "brief": "الشاحنات المزخرفة مشهورة في باكستان.",
+          "subject": [
+            "شاحنات باكستان",
+            "Pakistani truck art"
+          ],
+          "prompt": "الشاحنات المزخرفة بالألوان مشهورة في أي دولة؟",
+          "options": [
+            "باكستان",
+            "تركيا",
+            "كازاخستان",
+            "جورجيا"
+          ],
+          "reasons": [
+            "مشهورة بالزخرفة",
+            "طرقها طويلة وشاحناتها كثير",
+            "طرقها جبلية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Truck_art_in_South_Asia",
+              "quote": "trucks featuring elaborate floral patterns and calligraphy. It is especially common in Pakistan and India"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "what-year",
+      "name": "متى صارت؟",
+      "description": "سنة افتتاح معلم أو حدث مشهور في البلد يتذكره الناس، بدون حروب ولا سياسة. كل سؤال من القائمة بالحرف (content-sources/world/central-south-asia/years.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يقدّر السنة من ذكرياته، والأقرب يفوز.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opened",
+          "name": "متى افتتحوه؟",
+          "brief": "سنة افتتاح مكان مشهور.",
+          "capacity": 3
+        },
+        {
+          "key": "happened",
+          "name": "متى صار؟",
+          "brief": "سنة حدث مشهور.",
+          "capacity": 3
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "year-bosphorus-bridge",
+          "variant": "opened",
+          "difficulty": "hard",
+          "brief": "جسر البوسفور الأول في إسطنبول افتتح سنة 1973.",
+          "subject": [
+            "جسر البوسفور",
+            "Bosphorus Bridge"
+          ],
+          "prompt": "أي سنة افتتحوا جسر البوسفور الأول؟",
+          "correctValue": 1973,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Bosphorus_Bridge",
+              "quote": "The bridge was completed on 30 October 1973, one day after the 50th anniversary"
+            }
+          ]
+        },
+        {
+          "key": "year-istanbul-final",
+          "variant": "happened",
+          "difficulty": "medium",
+          "brief": "نهائي إسطنبول بين ليفربول وميلان كان سنة 2005.",
+          "subject": [
+            "نهائي إسطنبول",
+            "ليفربول وميلان"
+          ],
+          "prompt": "أي سنة كان نهائي ليفربول وميلان بإسطنبول؟",
+          "correctValue": 2005,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2005_UEFA_Champions_League_final",
+              "quote": "contested between Milan of Italy and Liverpool of England at the Atatürk Olympic Stadium in Istanbul on 25 May 2005"
+            }
+          ]
+        },
+        {
+          "key": "year-marmaray",
+          "variant": "opened",
+          "difficulty": "hard",
+          "brief": "قطار مرمراي تحت البوسفور افتتح سنة 2013.",
+          "subject": [
+            "مرمراي",
+            "Marmaray"
+          ],
+          "prompt": "أي سنة افتتحوا قطار مرمراي تحت البوسفور؟",
+          "correctValue": 2013,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Marmaray",
+              "quote": "On 29 October 2013, the first stage of the Marmaray project, the underground tunnel between Europe and Asia, was inaugurated"
+            }
+          ]
+        },
+        {
+          "key": "year-everest",
+          "variant": "happened",
+          "difficulty": "hard",
+          "brief": "أول وصول لقمة إفرست كان سنة 1953.",
+          "subject": [
+            "قمة إفرست",
+            "Mount Everest"
+          ],
+          "prompt": "أي سنة وصل أول إنسان قمة إفرست؟",
+          "correctValue": 1953,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+              "quote": "They reached the summit at 11:30 am local time on 29 May 1953"
+            }
+          ]
+        },
+        {
+          "key": "year-statue-of-unity",
+          "variant": "opened",
+          "difficulty": "hard",
+          "brief": "تمثال الوحدة في الهند، أطول تمثال في العالم، افتتح سنة 2018.",
+          "subject": [
+            "تمثال الوحدة",
+            "Statue of Unity"
+          ],
+          "prompt": "أي سنة افتتحوا أطول تمثال في العالم؟",
+          "correctValue": 2018,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Statue_of_Unity",
+              "quote": "The Statue of Unity is the world's tallest statue"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Statue_of_Unity",
+              "quote": "then Prime Minister of India, on 31 October 2018"
+            }
+          ]
+        },
+        {
+          "key": "year-galatasaray-uefa",
+          "variant": "happened",
+          "difficulty": "medium",
+          "brief": "غلطة سراي فاز بكأس الاتحاد الأوروبي سنة 2000.",
+          "subject": [
+            "غلطة سراي",
+            "Galatasaray"
+          ],
+          "prompt": "أي سنة فاز غلطة سراي بكأس الاتحاد الأوروبي؟",
+          "correctValue": 2000,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2000_UEFA_Cup_final",
+              "quote": "Galatasaray won 4–1 on penalties Date 17 May 2000"
+            }
           ]
         }
       ]

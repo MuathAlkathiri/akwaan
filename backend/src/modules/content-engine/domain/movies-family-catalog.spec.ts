@@ -62,15 +62,43 @@ const RESEARCHED: Record<string, string[]> = Object.fromEntries(
     ['why', 'moments', 'rules', 'numbers'].map((part) => `${prefix}-${part}`),
   ]),
 );
+/** The owner's new text families (2026-12-26). */
+const APPROVED_TEXT = [
+  'who-said',
+  'which-part',
+  'character-age',
+  'series-count',
+  'film-length',
+];
+/** disney-pixar has no series long enough to count. */
+const approvedText = (scope: string) =>
+  APPROVED_TEXT.filter(
+    (key) => !(scope === 'disney-pixar' && key === 'series-count'),
+  );
 const EXPECTED: Record<string, string[]> = {
-  superheroes: [...COMMON, 'secret-identity-alias', ...RESEARCHED.superheroes],
-  fantasy: [...COMMON, 'secret-identity-alias', ...RESEARCHED.fantasy],
-  'disney-pixar': [...COMMON, ...RESEARCHED['disney-pixar']],
+  superheroes: [
+    ...COMMON,
+    'secret-identity-alias',
+    ...RESEARCHED.superheroes,
+    ...approvedText('superheroes'),
+  ],
+  fantasy: [
+    ...COMMON,
+    'secret-identity-alias',
+    ...RESEARCHED.fantasy,
+    ...approvedText('fantasy'),
+  ],
+  'disney-pixar': [
+    ...COMMON,
+    ...RESEARCHED['disney-pixar'],
+    ...approvedText('disney-pixar'),
+  ],
   'movies-mix': [
     ...COMMON,
     'secret-identity-alias',
     'oscar-count',
     ...RESEARCHED['movies-mix'],
+    ...approvedText('movies-mix'),
   ],
 };
 const MECHANIC_OF: Record<string, string> = {
@@ -89,6 +117,11 @@ const MECHANIC_OF: Record<string, string> = {
   'iconic-prop': 'bomb',
   'quote-missing-word': 'bomb',
   'quote-to-movie': 'bomb',
+  'who-said': 'read-your-opponent',
+  'which-part': 'read-your-opponent',
+  'character-age': 'closest',
+  'series-count': 'closest',
+  'film-length': 'closest',
   ...Object.fromEntries(
     Object.values(RESEARCHED)
       .flat()
@@ -238,10 +271,11 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
       (f) => f.familyKey === 'secret-identity-alias',
     );
     if (scope === 'disney-pixar') expect(alias).toBeUndefined();
-    else expect(alias?.status).toBe('active');
+    // Paused in the owner's review of every family (2026-12-26).
+    else expect(alias?.status).toBe('paused');
   });
 
-  it('banks only the verified families: the timeline, the two quote cards and the researched four', () => {
+  it('banks only the verified families: the timeline, the two quote cards, the researched four and the new text families', () => {
     const banked = catalog.families
       .filter((f) => f.bank?.length)
       .map((f) => f.familyKey)
@@ -252,6 +286,7 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
         'quote-missing-word',
         'quote-to-movie',
         ...RESEARCHED[scope],
+        ...approvedText(scope),
       ].sort(),
     );
     for (const entry of family('movie-timeline').bank!) {

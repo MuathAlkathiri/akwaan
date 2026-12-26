@@ -1,0 +1,558 @@
+[
+  {
+    "key": "fan-film-sirius-dies",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Sirius Black مات في «Order of the Phoenix».",
+    "subject": [
+      "Sirius Black",
+      "سيريوس بلاك"
+    ],
+    "prompt": "في أي فيلم مات Sirius Black؟",
+    "options": [
+      "Order of the Phoenix",
+      "Goblet of Fire",
+      "Half-Blood Prince",
+      "Prisoner of Azkaban"
+    ],
+    "reasons": [
+      "مات في آخره Cedric",
+      "مات فيه Dumbledore",
+      "أول فيلم طلع فيه"
+    ],
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+        "quote": "In the film, Bellatrix Lestrange kills Sirius Black with the Killing Curse"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-dumbledore-dies",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Dumbledore مات في «Half-Blood Prince».",
+    "subject": [
+      "Dumbledore",
+      "دمبلدور"
+    ],
+    "prompt": "في أي فيلم مات Dumbledore؟",
+    "options": [
+      "Half-Blood Prince",
+      "Order of the Phoenix",
+      "Goblet of Fire",
+      "Deathly Hallows – Part 1"
+    ],
+    "reasons": [
+      "واجه فيه Voldemort",
+      "مات فيه طالب",
+      "يبدا بعد موته"
+    ],
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+        "quote": "casts the Avada Kedavra curse instead, killing Dumbledore and blasting him off the Astronomy Tower"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-dobby-dies",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Dobby مات في «Deathly Hallows – Part 1».",
+    "subject": [
+      "Dobby",
+      "دوبي"
+    ],
+    "prompt": "في أي فيلم مات Dobby؟",
+    "options": [
+      "Deathly Hallows – Part 1",
+      "Deathly Hallows – Part 2",
+      "Half-Blood Prince",
+      "Order of the Phoenix"
+    ],
+    "reasons": [
+      "نفس القصة ومات فيه كثير",
+      "مات فيه شخص ثاني",
+      "ما ظهر فيه أصلًا"
+    ],
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_1",
+        "quote": "Bellatrix kills Dobby as the prisoners Apparate to Shell Cottage"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-cedric-dies",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Cedric مات في «Goblet of Fire».",
+    "subject": [
+      "Cedric",
+      "سيدريك",
+      "Cedric Diggory"
+    ],
+    "prompt": "في أي فيلم مات Cedric؟",
+    "options": [
+      "Goblet of Fire",
+      "Order of the Phoenix",
+      "Prisoner of Azkaban",
+      "Half-Blood Prince"
+    ],
+    "reasons": [
+      "يتكلمون فيه عن موته",
+      "الفيلم اللي قبله",
+      "مات فيه شخص أهم"
+    ],
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+        "quote": "Cedric is killed by Wormtail and Harry is pinned to a statue"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-dobby-first",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Dobby ظهر أول مرة في «Chamber of Secrets».",
+    "subject": [
+      "Dobby",
+      "دوبي"
+    ],
+    "prompt": "في أي فيلم طلع Dobby أول مرة؟",
+    "options": [
+      "Chamber of Secrets",
+      "Philosopher's Stone",
+      "Prisoner of Azkaban",
+      "Goblet of Fire"
+    ],
+    "reasons": [
+      "أول فيلم في السلسلة",
+      "الفيلم اللي بعده",
+      "له دور في الكتاب بس"
+    ],
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+        "quote": "a house-elf named Dobby (Toby Jones) visits him and warns of mortal danger"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-time-turner",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Hermione وHarry رجعوا بالزمن في «Prisoner of Azkaban».",
+    "subject": [
+      "Hermione",
+      "هيرمايوني"
+    ],
+    "prompt": "في أي فيلم رجع Harry وHermione بالزمن؟",
+    "options": [
+      "Prisoner of Azkaban",
+      "Chamber of Secrets",
+      "Goblet of Fire",
+      "Order of the Phoenix"
+    ],
+    "reasons": [
+      "الفيلم اللي قبله",
+      "الفيلم اللي بعده",
+      "انكسرت فيه أشياء الوزارة"
+    ],
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+        "quote": "She and Harry travel three hours back in time"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-boromir-dies",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Boromir مات في «The Fellowship of the Ring».",
+    "subject": [
+      "Boromir",
+      "بورومير"
+    ],
+    "prompt": "في أي فيلم مات Boromir؟",
+    "options": [
+      "The Fellowship of the Ring",
+      "The Two Towers",
+      "The Return of the King",
+      "An Unexpected Journey"
+    ],
+    "reasons": [
+      "موته في الكتاب ببداية القصة الثانية",
+      "مات فيه كثير من الأبطال",
+      "من عالم الأفلام نفسه"
+    ],
+    "readings": [
+      {
+        "source": "lotr Fandom",
+        "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+        "quote": "Boromir is killed, and Aragorn, Gimli, and Legolas split off to track the Uruk-hai"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-helms-deep",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "معركة Helm's Deep صارت في «The Two Towers».",
+    "subject": [
+      "Helm's Deep",
+      "هيلمز ديب"
+    ],
+    "prompt": "في أي فيلم صارت معركة Helm's Deep؟",
+    "options": [
+      "The Two Towers",
+      "The Fellowship of the Ring",
+      "The Return of the King",
+      "The Battle of the Five Armies"
+    ],
+    "reasons": [
+      "نفس الثلاثية",
+      "فيه معركة أكبر",
+      "كله معارك"
+    ],
+    "readings": [
+      {
+        "source": "lotr Fandom",
+        "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+        "quote": "The Battle of Helm's Deep begins with a flurry of arrows from the defending archers"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-shelob",
+    "variant": "which-film",
+    "difficulty": "hard",
+    "brief": "Shelob هاجمت Frodo في «The Return of the King».",
+    "subject": [
+      "Shelob",
+      "شيلوب"
+    ],
+    "prompt": "في أي فيلم هاجمت العنكبوت العملاقة Frodo؟",
+    "options": [
+      "The Return of the King",
+      "The Two Towers",
+      "The Fellowship of the Ring",
+      "The Desolation of Smaug"
+    ],
+    "reasons": [
+      "في الكتاب صارت هنا",
+      "نفس الثلاثية",
+      "فيه عناكب كبيرة ثانية"
+    ],
+    "readings": [
+      {
+        "source": "lotr Fandom",
+        "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+        "quote": "Shelob sneakily stings Frodo and wraps him in webbing"
+      },
+      {
+        "source": "lotr Fandom",
+        "url": "https://lotr.fandom.com/wiki/Shelob",
+        "quote": "Shelob makes her first appearance in Peter Jackson's The Lord of the Rings: The Return of the King, rather than The Two Towers"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-smaug-dies",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "التنين Smaug مات في «The Battle of the Five Armies».",
+    "subject": [
+      "Smaug",
+      "سموغ"
+    ],
+    "prompt": "في أي فيلم مات التنين Smaug؟",
+    "options": [
+      "The Battle of the Five Armies",
+      "The Desolation of Smaug",
+      "An Unexpected Journey",
+      "The Return of the King"
+    ],
+    "reasons": [
+      "اسمه في العنوان بس ما مات فيه",
+      "نشوف عينه في آخره",
+      "آخر فيلم في الثلاثية الثانية"
+    ],
+    "readings": [
+      {
+        "source": "lotr Fandom",
+        "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+        "quote": "Bard breaks out of prison and kills Smaug with the black arrow"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-barrels",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Bilbo هرّب الأقزام بالبراميل في «The Desolation of Smaug».",
+    "subject": [
+      "Bilbo",
+      "بيلبو"
+    ],
+    "prompt": "في أي فيلم هرب الأقزام داخل براميل؟",
+    "options": [
+      "The Desolation of Smaug",
+      "An Unexpected Journey",
+      "The Battle of the Five Armies",
+      "The Fellowship of the Ring"
+    ],
+    "reasons": [
+      "هربوا فيه من الغيلان",
+      "نفس الأقزام",
+      "مروا فيه بنهر كبير"
+    ],
+    "readings": [
+      {
+        "source": "lotr Fandom",
+        "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+        "quote": "Bilbo helps the Dwarves to escape by using empty wine barrels"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-riddles",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Bilbo لعب الألغاز مع Gollum في «An Unexpected Journey».",
+    "subject": [
+      "Bilbo",
+      "بيلبو"
+    ],
+    "prompt": "في أي فيلم لعب Bilbo الألغاز مع Gollum؟",
+    "options": [
+      "An Unexpected Journey",
+      "The Desolation of Smaug",
+      "The Fellowship of the Ring",
+      "The Battle of the Five Armies"
+    ],
+    "reasons": [
+      "تكلم فيه مع التنين",
+      "انعرضت فيه لقطة لقاء الخاتم",
+      "نفس البطل"
+    ],
+    "readings": [
+      {
+        "source": "lotr Fandom",
+        "url": "https://lotr.fandom.com/wiki/The_Hobbit:_An_Unexpected_Journey",
+        "quote": "finds himself in a life-or-death game of riddles with Gollum"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-kraken",
+    "variant": "which-film",
+    "difficulty": "easy",
+    "brief": "Kraken سحب سفينة Jack Sparrow لقاع البحر في «Dead Man's Chest».",
+    "subject": [
+      "Kraken",
+      "الكراكن"
+    ],
+    "prompt": "في أي فيلم سحب Kraken سفينة Jack Sparrow؟",
+    "options": [
+      "Dead Man's Chest",
+      "At World's End",
+      "On Stranger Tides",
+      "The Curse of the Black Pearl"
+    ],
+    "reasons": [
+      "لقوا فيه Kraken ميت",
+      "كانت السفينة محبوسة بزجاجة",
+      "اسم السفينة في عنوانه"
+    ],
+    "readings": [
+      {
+        "source": "pirates Fandom",
+        "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+        "quote": "attacking the Kraken as the monster destroys the Black Pearl and drags her underwater"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-blackbeard",
+    "variant": "which-film",
+    "difficulty": "medium",
+    "brief": "Blackbeard ظهر في «On Stranger Tides».",
+    "subject": [
+      "Blackbeard",
+      "بلاك بيرد"
+    ],
+    "prompt": "في أي فيلم طلع القرصان Blackbeard؟",
+    "options": [
+      "On Stranger Tides",
+      "At World's End",
+      "Dead Men Tell No Tales",
+      "Dead Man's Chest"
+    ],
+    "reasons": [
+      "فيه قراصنة كثير",
+      "خصمه قبطان ثاني",
+      "خصمه Davy Jones"
+    ],
+    "readings": [
+      {
+        "source": "pirates Fandom",
+        "url": "https://pirates.fandom.com/wiki/Blackbeard",
+        "quote": "First appearance On Stranger Tides Last appearance On Stranger Tides"
+      }
+    ]
+  },
+  {
+    "key": "fan-film-bank-robbery",
+    "variant": "which-film",
+    "difficulty": "hard",
+    "brief": "Jack Sparrow حاول يسرق بنك في «Dead Men Tell No Tales».",
+    "subject": [
+      "Jack Sparrow",
+      "جاك سبارو"
+    ],
+    "prompt": "في أي فيلم حاول Jack Sparrow يسرق بنك؟",
+    "options": [
+      "Dead Men Tell No Tales",
+      "On Stranger Tides",
+      "At World's End",
+      "The Curse of the Black Pearl"
+    ],
+    "reasons": [
+      "هرب فيه بشوارع لندن",
+      "فيه سرقات كثيرة",
+      "أول فيلم وفيه كنز"
+    ],
+    "readings": [
+      {
+        "source": "pirates Fandom",
+        "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+        "quote": "Jack Sparrow and his crew attempt to rob a bank"
+      }
+    ]
+  },
+  {
+    "key": "fan-part-goblet",
+    "variant": "part-number",
+    "difficulty": "easy",
+    "brief": "«Goblet of Fire» هو الرابع في أفلام Harry Potter.",
+    "subject": [
+      "Goblet of Fire",
+      "كأس النار"
+    ],
+    "prompt": "«Goblet of Fire» الجزء الكم من Harry Potter؟",
+    "options": [
+      "الرابع",
+      "الثالث",
+      "الخامس",
+      "السادس"
+    ],
+    "reasons": [
+      "الثالث هو Prisoner of Azkaban",
+      "الخامس هو Order of the Phoenix",
+      "السادس هو Half-Blood Prince"
+    ],
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+        "quote": "is a British-American fantasy film based on the fourth novel by J. K. Rowling"
+      }
+    ]
+  },
+  {
+    "key": "fan-part-half-blood",
+    "variant": "part-number",
+    "difficulty": "medium",
+    "brief": "«Half-Blood Prince» هو السادس في أفلام Harry Potter.",
+    "subject": [
+      "Half-Blood Prince",
+      "الأمير الهجين"
+    ],
+    "prompt": "«Half-Blood Prince» الجزء الكم من Harry Potter؟",
+    "options": [
+      "السادس",
+      "الخامس",
+      "السابع",
+      "الرابع"
+    ],
+    "reasons": [
+      "الخامس هو Order of the Phoenix",
+      "السابع هو Deathly Hallows",
+      "الرابع هو Goblet of Fire"
+    ],
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+        "quote": "the sixth film was released in regular theatres on 15 July"
+      }
+    ]
+  },
+  {
+    "key": "fan-part-azkaban",
+    "variant": "part-number",
+    "difficulty": "easy",
+    "brief": "«Prisoner of Azkaban» هو الثالث في أفلام Harry Potter.",
+    "subject": [
+      "Prisoner of Azkaban",
+      "سجين أزكابان"
+    ],
+    "prompt": "«Prisoner of Azkaban» الجزء الكم من Harry Potter؟",
+    "options": [
+      "الثالث",
+      "الثاني",
+      "الرابع",
+      "الخامس"
+    ],
+    "reasons": [
+      "الثاني هو Chamber of Secrets",
+      "الرابع هو Goblet of Fire",
+      "الخامس هو Order of the Phoenix"
+    ],
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+        "quote": "is a British-American fantasy film based on the third novel by J. K. Rowling"
+      }
+    ]
+  },
+  {
+    "key": "fan-part-stranger-tides",
+    "variant": "part-number",
+    "difficulty": "hard",
+    "brief": "«On Stranger Tides» هو الرابع في أفلام Pirates of the Caribbean.",
+    "subject": [
+      "On Stranger Tides"
+    ],
+    "prompt": "«On Stranger Tides» الجزء الكم من Pirates of the Caribbean؟",
+    "options": [
+      "الرابع",
+      "الثالث",
+      "الخامس",
+      "الثاني"
+    ],
+    "reasons": [
+      "الثالث هو At World's End",
+      "الخامس هو Dead Men Tell No Tales",
+      "الثاني هو Dead Man's Chest"
+    ],
+    "readings": [
+      {
+        "source": "pirates Fandom",
+        "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+        "quote": "On Stranger Tides is the fourth installment in the Pirates of the Caribbean film series"
+      }
+    ]
+  }
+]

@@ -228,13 +228,13 @@ unstable claim. Arabic fandom spellings must match established usage
 | # | Family | Arabic | القطها | اقرأ خصمك | مين أقرب | القنبلة | Answer Modes |
 |---|---|---|---|---|---|---|---|
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
-| 2 | `iconic-scene-decision` | وش صار في المشهد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 3 | `prop-power-rule` | الأداة والقوة والقاعدة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 5 | `secret-identity-alias` | الهوية الحقيقية واللقب | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 5 | `secret-identity-alias` | الهوية الحقيقية واللقب (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 6 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 7 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 8 | `movie-timeline` | وين يقع على الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 8 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 9 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 10 | `movie-from-image` | وش اسم الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 11 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
@@ -245,6 +245,11 @@ unstable claim. Arabic fandom spellings must match established usage
 | 16 | `fan-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 17 | `fan-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 18 | `fan-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 19 | `who-said` | مين قالها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 20 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 21 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 22 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 23 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 
 ## Machine-Readable Family Catalog
 
@@ -300,7 +305,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «وش صار بعدها؟».",
       "variants": [
         {
           "key": "what-happened",
@@ -332,7 +338,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قانون الفيلم».",
       "variants": [
         {
           "key": "whose-item",
@@ -391,7 +398,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ما تناسب إلا أفلام الأبطال، وطلعت أسئلة غريبة.",
       "variants": [
         {
           "key": "alias-to-name",
@@ -481,7 +489,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب سنوات، ومحد يحفظه.",
       "variants": [
         {
           "key": "between-movies",
@@ -3773,6 +3782,1787 @@ unstable claim. Arabic fandom spellings must match established usage
             "step": 2,
             "unit": "قطعة"
           }
+        }
+      ]
+    },
+    {
+      "familyKey": "who-said",
+      "name": "مين قالها؟",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/who-said.json).",
+      "playerSolve": "اسمع الجملة بصوت صاحبها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "who-said",
+          "name": "مين قالها؟",
+          "brief": "Which character said a line everybody repeats.",
+          "evidenceType": "none",
+          "capacity": 17
+        }
+      ],
+      "capacity": 17,
+      "bank": [
+        {
+          "key": "fan-said-leviosa",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Hermione قال «It's Leviosa, not Leviosar» في «Harry Potter and the Philosopher's Stone».",
+          "subject": [
+            "Hermione",
+            "هيرمايوني",
+            "Hermione Granger"
+          ],
+          "prompt": "مين قال «It's Leviosa, not Leviosar»؟",
+          "options": [
+            "Hermione",
+            "Professor Flitwick",
+            "Ron",
+            "Professor McGonagall"
+          ],
+          "reasons": [
+            "هو أستاذ التعويذة",
+            "هو اللي غلط فيها",
+            "أستاذة صارمة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "Besides, you're saying it wrong. It's Levi-o-sa, not Leviosar."
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "she tells him the pronunciation is Leviosa and not Leviosar"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-expelled",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Hermione قال «Or worse, expelled» في «Harry Potter and the Philosopher's Stone».",
+          "subject": [
+            "Hermione",
+            "هيرمايوني",
+            "Hermione Granger"
+          ],
+          "prompt": "مين قال «Or worse, expelled»؟",
+          "options": [
+            "Hermione",
+            "Ron",
+            "Neville",
+            "Percy Weasley"
+          ],
+          "reasons": [
+            "كان معها في نفس اللقطة",
+            "يخاف من المشاكل",
+            "مهووس بالقوانين"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "come up with another clever idea to get us killed. Or worse, expelled."
+            }
+          ]
+        },
+        {
+          "key": "fan-said-shouldnt-have",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Hagrid قال «I shouldn't have said that» في «Harry Potter and the Philosopher's Stone».",
+          "subject": [
+            "Hagrid",
+            "هاغريد",
+            "Rubeus Hagrid"
+          ],
+          "prompt": "مين قال «I shouldn't have said that»؟",
+          "options": [
+            "Hagrid",
+            "Ron",
+            "Dobby",
+            "Neville"
+          ],
+          "reasons": [
+            "لسانه يسبقه",
+            "يندم كل ما تكلم",
+            "دايم متوتر"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "[Mumbles to himself] I shouldn't have said that. I should not have said that."
+            }
+          ]
+        },
+        {
+          "key": "fan-said-page-394",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Snape قال «Turn to page 394» في «Harry Potter and the Prisoner of Azkaban».",
+          "subject": [
+            "Snape",
+            "سنيب",
+            "Severus Snape"
+          ],
+          "prompt": "مين قال «Turn to page 394»؟",
+          "options": [
+            "Snape",
+            "Lupin",
+            "McGonagall",
+            "Dumbledore"
+          ],
+          "reasons": [
+            "هو أستاذ المادة الأصلي",
+            "أستاذة صارمة",
+            "مدير المدرسة"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "the book turns to page 394 (as Snape requested)"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-name-in-goblet",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Dumbledore قال «Did you put your name in the Goblet?» في «Harry Potter and the Goblet of Fire».",
+          "subject": [
+            "Dumbledore",
+            "دمبلدور",
+            "Albus Dumbledore"
+          ],
+          "prompt": "مين سأل Harry: «Did you put your name»؟",
+          "options": [
+            "Dumbledore",
+            "Snape",
+            "Ron",
+            "Mad-Eye Moody"
+          ],
+          "reasons": [
+            "دايم يشك في Harry",
+            "زعل من Harry وقتها",
+            "كان حاضر في الغرفة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Dumbledore: Harry. Did you put your name in the Goblet of Fire?"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-not-my-daughter",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Molly Weasley قال «Not my daughter» في «Harry Potter and the Deathly Hallows – Part 2».",
+          "subject": [
+            "Molly Weasley",
+            "مولي ويزلي",
+            "أم Ron"
+          ],
+          "prompt": "مين قال «Not my daughter»؟",
+          "options": [
+            "Molly Weasley",
+            "Narcissa Malfoy",
+            "Bellatrix",
+            "Professor McGonagall"
+          ],
+          "reasons": [
+            "أم تخاف على ولدها",
+            "هي اللي انقالت لها",
+            "تدافع عن الطلاب"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Molly_Weasley",
+              "quote": "favourite line in the films is \"Not my daughter, you bitch!\" from Deathly Hallows: Part 2"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-mordor",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Boromir قال «One does not simply walk into Mordor» في «The Lord of the Rings: The Fellowship of the Ring».",
+          "subject": [
+            "Boromir",
+            "بورومير"
+          ],
+          "prompt": "مين قال «One does not simply walk into Mordor»؟",
+          "options": [
+            "Boromir",
+            "Aragorn",
+            "Gandalf",
+            "Elrond"
+          ],
+          "reasons": [
+            "محارب في نفس المجلس",
+            "يحذرهم دايم",
+            "صاحب المجلس"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "\"One does not simply walk into Mordor.\" —Boromir to the Council at Rivendell"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-isengard",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Legolas قال «They're taking the Hobbits to Isengard» في «The Lord of the Rings: The Two Towers».",
+          "subject": [
+            "Legolas",
+            "ليغولاس"
+          ],
+          "prompt": "مين قال «They're taking the Hobbits to Isengard»؟",
+          "options": [
+            "Legolas",
+            "Aragorn",
+            "Gimli",
+            "Gandalf"
+          ],
+          "reasons": [
+            "هو اللي سأله وش يشوف",
+            "كان يركض معهم",
+            "يعرف كل الأخبار"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "Legolas: The Uruks turned northeast! They're taking the Hobbits to Isengard!"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-only-counts-one",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Gimli قال «That still only counts as one» في «The Lord of the Rings: The Return of the King».",
+          "subject": [
+            "Gimli",
+            "غيملي"
+          ],
+          "prompt": "مين قال «That still only counts as one»؟",
+          "options": [
+            "Gimli",
+            "Legolas",
+            "Aragorn",
+            "Merry"
+          ],
+          "reasons": [
+            "هو اللي يعد معه",
+            "محارب معهم",
+            "يحب المنافسة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "[after Legolas takes down an oliphaunt and its crew] That still only counts as one!"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-potatoes",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Sam قال «Po-ta-toes!» في «The Lord of the Rings: The Two Towers».",
+          "subject": [
+            "Sam",
+            "سام",
+            "Samwise Gamgee"
+          ],
+          "prompt": "مين قال «Po-ta-toes»؟",
+          "options": [
+            "Sam",
+            "Gollum",
+            "Frodo",
+            "Pippin"
+          ],
+          "reasons": [
+            "هو اللي سأل عنها",
+            "كان معهم في الرحلة",
+            "يحب الأكل كثير"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "Sam: Po-ta-toes! Boil em, mash em, stick 'em in a stew."
+            }
+          ]
+        },
+        {
+          "key": "fan-said-second-breakfast",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Pippin قال «What about second breakfast?» في «The Lord of the Rings: The Fellowship of the Ring».",
+          "subject": [
+            "Pippin",
+            "بيبين",
+            "Peregrin Took"
+          ],
+          "prompt": "مين قال «What about second breakfast?»؟",
+          "options": [
+            "Pippin",
+            "Merry",
+            "Sam",
+            "Bilbo"
+          ],
+          "reasons": [
+            "صاحبه اللي رد عليه",
+            "مسؤول الأكل بالرحلة",
+            "من نفس القرية ويحب الأكل"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "What about second breakfast?\" \"I don't think he knows about second breakfast Pippin.\""
+            }
+          ]
+        },
+        {
+          "key": "fan-said-carry-you",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Sam قال «I can carry you» في «The Lord of the Rings: The Return of the King».",
+          "subject": [
+            "Sam",
+            "سام",
+            "Samwise Gamgee"
+          ],
+          "prompt": "مين قال لـFrodo «I can carry you»؟",
+          "options": [
+            "Sam",
+            "Aragorn",
+            "Gandalf",
+            "Gollum"
+          ],
+          "reasons": [
+            "مستعد يضحي عشان Frodo",
+            "دايم ينقذهم",
+            "كان معهم على الجبل"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Come on, Mr. Frodo. I can't carry it for you...BUT I CAN CARRY YOU!"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-no-man",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Éowyn قال «I am no man» في «The Lord of the Rings: The Return of the King».",
+          "subject": [
+            "Éowyn",
+            "إيوين"
+          ],
+          "prompt": "مين قال «I am no man»؟",
+          "options": [
+            "Éowyn",
+            "Arwen",
+            "Galadriel",
+            "Tauriel"
+          ],
+          "reasons": [
+            "أشهر حبيبة Aragorn",
+            "ملكة قوية",
+            "محاربة من أفلام The Hobbit"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Éowyn: I am no Man."
+            }
+          ]
+        },
+        {
+          "key": "fan-said-bow-to-no-one",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Aragorn قال «You bow to no one» في «The Lord of the Rings: The Return of the King».",
+          "subject": [
+            "Aragorn",
+            "أراغورن"
+          ],
+          "prompt": "مين قال «You bow to no one»؟",
+          "options": [
+            "Aragorn",
+            "Gandalf",
+            "Elrond",
+            "Théoden"
+          ],
+          "reasons": [
+            "يحترم الهوبيت كثير",
+            "كان حاضر في التتويج",
+            "ملك ثاني"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "[last words to the four Hobbits of the Fellowship, following Mordor's defeat] My friends...you bow to no one."
+            }
+          ]
+        },
+        {
+          "key": "fan-said-rum-gone",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Jack Sparrow قال «Why is the rum gone?» في «Pirates of the Caribbean: The Curse of the Black Pearl».",
+          "subject": [
+            "Jack Sparrow",
+            "جاك سبارو"
+          ],
+          "prompt": "مين قال «Why is the rum gone?»؟",
+          "options": [
+            "Jack Sparrow",
+            "Barbossa",
+            "Will Turner",
+            "Joshamee Gibbs"
+          ],
+          "reasons": [
+            "قبطان ثاني",
+            "بطل نفس الأفلام",
+            "صاحبه اللي يحب الشرب"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Rum",
+              "quote": "But why is the rum gone?\" ―Elizabeth Swann and Jack Sparrow"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-ghost-stories",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Barbossa قال «You best start believing in ghost stories» في «Pirates of the Caribbean: The Curse of the Black Pearl».",
+          "subject": [
+            "Barbossa",
+            "باربوسا",
+            "Hector Barbossa"
+          ],
+          "prompt": "مين قال «You best start believing in ghost stories»؟",
+          "options": [
+            "Barbossa",
+            "Davy Jones",
+            "Jack Sparrow",
+            "Blackbeard"
+          ],
+          "reasons": [
+            "قبطان سفينة أشباح",
+            "قبطان ويحب التخويف",
+            "قرصان مرعب"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Hector_Barbossa",
+              "quote": "You best start believing in ghost stories, Miss Turner. You're in one!\" ―Hector Barbossa"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-fear-death",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Davy Jones قال «Do you fear death?» في «Pirates of the Caribbean: Dead Man's Chest».",
+          "subject": [
+            "Davy Jones",
+            "ديفي جونز"
+          ],
+          "prompt": "مين قال «Do you fear death?»؟",
+          "options": [
+            "Davy Jones",
+            "Barbossa",
+            "Blackbeard",
+            "Salazar"
+          ],
+          "reasons": [
+            "كان هو نفسه ملعون",
+            "قرصان مرعب",
+            "قبطان أشباح"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Davy_Jones",
+              "quote": "Do you fear death? Do you fear that dark abyss?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "which-part",
+      "name": "في أي جزء؟",
+      "description": "شي صار في سلسلة أفلام مشهورة، واللاعب يختار الجزء. ما ينكشف فيها حرق نهاية. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/which-part.json).",
+      "playerSolve": "رتّب الأجزاء في راسك، وشوف المشهد وين يركب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-film",
+          "name": "أي فيلم؟",
+          "brief": "Which film of a series a remembered moment is in, by its title.",
+          "evidenceType": "none",
+          "capacity": 15
+        },
+        {
+          "key": "part-number",
+          "name": "أي جزء؟",
+          "brief": "Which part of a series a remembered moment is in, by its number.",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "capacity": 19,
+      "bank": [
+        {
+          "key": "fan-film-sirius-dies",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Sirius Black مات في «Order of the Phoenix».",
+          "subject": [
+            "Sirius Black",
+            "سيريوس بلاك"
+          ],
+          "prompt": "في أي فيلم مات Sirius Black؟",
+          "options": [
+            "Order of the Phoenix",
+            "Goblet of Fire",
+            "Half-Blood Prince",
+            "Prisoner of Azkaban"
+          ],
+          "reasons": [
+            "مات في آخره Cedric",
+            "مات فيه Dumbledore",
+            "أول فيلم طلع فيه"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+              "quote": "In the film, Bellatrix Lestrange kills Sirius Black with the Killing Curse"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-dumbledore-dies",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Dumbledore مات في «Half-Blood Prince».",
+          "subject": [
+            "Dumbledore",
+            "دمبلدور"
+          ],
+          "prompt": "في أي فيلم مات Dumbledore؟",
+          "options": [
+            "Half-Blood Prince",
+            "Order of the Phoenix",
+            "Goblet of Fire",
+            "Deathly Hallows – Part 1"
+          ],
+          "reasons": [
+            "واجه فيه Voldemort",
+            "مات فيه طالب",
+            "يبدا بعد موته"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+              "quote": "casts the Avada Kedavra curse instead, killing Dumbledore and blasting him off the Astronomy Tower"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-dobby-dies",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Dobby مات في «Deathly Hallows – Part 1».",
+          "subject": [
+            "Dobby",
+            "دوبي"
+          ],
+          "prompt": "في أي فيلم مات Dobby؟",
+          "options": [
+            "Deathly Hallows – Part 1",
+            "Deathly Hallows – Part 2",
+            "Half-Blood Prince",
+            "Order of the Phoenix"
+          ],
+          "reasons": [
+            "نفس القصة ومات فيه كثير",
+            "مات فيه شخص ثاني",
+            "ما ظهر فيه أصلًا"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_1",
+              "quote": "Bellatrix kills Dobby as the prisoners Apparate to Shell Cottage"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-cedric-dies",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Cedric مات في «Goblet of Fire».",
+          "subject": [
+            "Cedric",
+            "سيدريك",
+            "Cedric Diggory"
+          ],
+          "prompt": "في أي فيلم مات Cedric؟",
+          "options": [
+            "Goblet of Fire",
+            "Order of the Phoenix",
+            "Prisoner of Azkaban",
+            "Half-Blood Prince"
+          ],
+          "reasons": [
+            "يتكلمون فيه عن موته",
+            "الفيلم اللي قبله",
+            "مات فيه شخص أهم"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Cedric is killed by Wormtail and Harry is pinned to a statue"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-dobby-first",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Dobby ظهر أول مرة في «Chamber of Secrets».",
+          "subject": [
+            "Dobby",
+            "دوبي"
+          ],
+          "prompt": "في أي فيلم طلع Dobby أول مرة؟",
+          "options": [
+            "Chamber of Secrets",
+            "Philosopher's Stone",
+            "Prisoner of Azkaban",
+            "Goblet of Fire"
+          ],
+          "reasons": [
+            "أول فيلم في السلسلة",
+            "الفيلم اللي بعده",
+            "له دور في الكتاب بس"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "a house-elf named Dobby (Toby Jones) visits him and warns of mortal danger"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-time-turner",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Hermione وHarry رجعوا بالزمن في «Prisoner of Azkaban».",
+          "subject": [
+            "Hermione",
+            "هيرمايوني"
+          ],
+          "prompt": "في أي فيلم رجع Harry وHermione بالزمن؟",
+          "options": [
+            "Prisoner of Azkaban",
+            "Chamber of Secrets",
+            "Goblet of Fire",
+            "Order of the Phoenix"
+          ],
+          "reasons": [
+            "الفيلم اللي قبله",
+            "الفيلم اللي بعده",
+            "انكسرت فيه أشياء الوزارة"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "She and Harry travel three hours back in time"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-boromir-dies",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Boromir مات في «The Fellowship of the Ring».",
+          "subject": [
+            "Boromir",
+            "بورومير"
+          ],
+          "prompt": "في أي فيلم مات Boromir؟",
+          "options": [
+            "The Fellowship of the Ring",
+            "The Two Towers",
+            "The Return of the King",
+            "An Unexpected Journey"
+          ],
+          "reasons": [
+            "موته في الكتاب ببداية القصة الثانية",
+            "مات فيه كثير من الأبطال",
+            "من عالم الأفلام نفسه"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Boromir is killed, and Aragorn, Gimli, and Legolas split off to track the Uruk-hai"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-helms-deep",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "معركة Helm's Deep صارت في «The Two Towers».",
+          "subject": [
+            "Helm's Deep",
+            "هيلمز ديب"
+          ],
+          "prompt": "في أي فيلم صارت معركة Helm's Deep؟",
+          "options": [
+            "The Two Towers",
+            "The Fellowship of the Ring",
+            "The Return of the King",
+            "The Battle of the Five Armies"
+          ],
+          "reasons": [
+            "نفس الثلاثية",
+            "فيه معركة أكبر",
+            "كله معارك"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "The Battle of Helm's Deep begins with a flurry of arrows from the defending archers"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-shelob",
+          "variant": "which-film",
+          "difficulty": "hard",
+          "brief": "Shelob هاجمت Frodo في «The Return of the King».",
+          "subject": [
+            "Shelob",
+            "شيلوب"
+          ],
+          "prompt": "في أي فيلم هاجمت العنكبوت العملاقة Frodo؟",
+          "options": [
+            "The Return of the King",
+            "The Two Towers",
+            "The Fellowship of the Ring",
+            "The Desolation of Smaug"
+          ],
+          "reasons": [
+            "في الكتاب صارت هنا",
+            "نفس الثلاثية",
+            "فيه عناكب كبيرة ثانية"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Shelob sneakily stings Frodo and wraps him in webbing"
+            },
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/Shelob",
+              "quote": "Shelob makes her first appearance in Peter Jackson's The Lord of the Rings: The Return of the King, rather than The Two Towers"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-smaug-dies",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "التنين Smaug مات في «The Battle of the Five Armies».",
+          "subject": [
+            "Smaug",
+            "سموغ"
+          ],
+          "prompt": "في أي فيلم مات التنين Smaug؟",
+          "options": [
+            "The Battle of the Five Armies",
+            "The Desolation of Smaug",
+            "An Unexpected Journey",
+            "The Return of the King"
+          ],
+          "reasons": [
+            "اسمه في العنوان بس ما مات فيه",
+            "نشوف عينه في آخره",
+            "آخر فيلم في الثلاثية الثانية"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+              "quote": "Bard breaks out of prison and kills Smaug with the black arrow"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-barrels",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Bilbo هرّب الأقزام بالبراميل في «The Desolation of Smaug».",
+          "subject": [
+            "Bilbo",
+            "بيلبو"
+          ],
+          "prompt": "في أي فيلم هرب الأقزام داخل براميل؟",
+          "options": [
+            "The Desolation of Smaug",
+            "An Unexpected Journey",
+            "The Battle of the Five Armies",
+            "The Fellowship of the Ring"
+          ],
+          "reasons": [
+            "هربوا فيه من الغيلان",
+            "نفس الأقزام",
+            "مروا فيه بنهر كبير"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+              "quote": "Bilbo helps the Dwarves to escape by using empty wine barrels"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-riddles",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Bilbo لعب الألغاز مع Gollum في «An Unexpected Journey».",
+          "subject": [
+            "Bilbo",
+            "بيلبو"
+          ],
+          "prompt": "في أي فيلم لعب Bilbo الألغاز مع Gollum؟",
+          "options": [
+            "An Unexpected Journey",
+            "The Desolation of Smaug",
+            "The Fellowship of the Ring",
+            "The Battle of the Five Armies"
+          ],
+          "reasons": [
+            "تكلم فيه مع التنين",
+            "انعرضت فيه لقطة لقاء الخاتم",
+            "نفس البطل"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "finds himself in a life-or-death game of riddles with Gollum"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-kraken",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Kraken سحب سفينة Jack Sparrow لقاع البحر في «Dead Man's Chest».",
+          "subject": [
+            "Kraken",
+            "الكراكن"
+          ],
+          "prompt": "في أي فيلم سحب Kraken سفينة Jack Sparrow؟",
+          "options": [
+            "Dead Man's Chest",
+            "At World's End",
+            "On Stranger Tides",
+            "The Curse of the Black Pearl"
+          ],
+          "reasons": [
+            "لقوا فيه Kraken ميت",
+            "كانت السفينة محبوسة بزجاجة",
+            "اسم السفينة في عنوانه"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "attacking the Kraken as the monster destroys the Black Pearl and drags her underwater"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-blackbeard",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Blackbeard ظهر في «On Stranger Tides».",
+          "subject": [
+            "Blackbeard",
+            "بلاك بيرد"
+          ],
+          "prompt": "في أي فيلم طلع القرصان Blackbeard؟",
+          "options": [
+            "On Stranger Tides",
+            "At World's End",
+            "Dead Men Tell No Tales",
+            "Dead Man's Chest"
+          ],
+          "reasons": [
+            "فيه قراصنة كثير",
+            "خصمه قبطان ثاني",
+            "خصمه Davy Jones"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Blackbeard",
+              "quote": "First appearance On Stranger Tides Last appearance On Stranger Tides"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-bank-robbery",
+          "variant": "which-film",
+          "difficulty": "hard",
+          "brief": "Jack Sparrow حاول يسرق بنك في «Dead Men Tell No Tales».",
+          "subject": [
+            "Jack Sparrow",
+            "جاك سبارو"
+          ],
+          "prompt": "في أي فيلم حاول Jack Sparrow يسرق بنك؟",
+          "options": [
+            "Dead Men Tell No Tales",
+            "On Stranger Tides",
+            "At World's End",
+            "The Curse of the Black Pearl"
+          ],
+          "reasons": [
+            "هرب فيه بشوارع لندن",
+            "فيه سرقات كثيرة",
+            "أول فيلم وفيه كنز"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+              "quote": "Jack Sparrow and his crew attempt to rob a bank"
+            }
+          ]
+        },
+        {
+          "key": "fan-part-goblet",
+          "variant": "part-number",
+          "difficulty": "easy",
+          "brief": "«Goblet of Fire» هو الرابع في أفلام Harry Potter.",
+          "subject": [
+            "Goblet of Fire",
+            "كأس النار"
+          ],
+          "prompt": "«Goblet of Fire» الجزء الكم من Harry Potter؟",
+          "options": [
+            "الرابع",
+            "الثالث",
+            "الخامس",
+            "السادس"
+          ],
+          "reasons": [
+            "الثالث هو Prisoner of Azkaban",
+            "الخامس هو Order of the Phoenix",
+            "السادس هو Half-Blood Prince"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "is a British-American fantasy film based on the fourth novel by J. K. Rowling"
+            }
+          ]
+        },
+        {
+          "key": "fan-part-half-blood",
+          "variant": "part-number",
+          "difficulty": "medium",
+          "brief": "«Half-Blood Prince» هو السادس في أفلام Harry Potter.",
+          "subject": [
+            "Half-Blood Prince",
+            "الأمير الهجين"
+          ],
+          "prompt": "«Half-Blood Prince» الجزء الكم من Harry Potter؟",
+          "options": [
+            "السادس",
+            "الخامس",
+            "السابع",
+            "الرابع"
+          ],
+          "reasons": [
+            "الخامس هو Order of the Phoenix",
+            "السابع هو Deathly Hallows",
+            "الرابع هو Goblet of Fire"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+              "quote": "the sixth film was released in regular theatres on 15 July"
+            }
+          ]
+        },
+        {
+          "key": "fan-part-azkaban",
+          "variant": "part-number",
+          "difficulty": "easy",
+          "brief": "«Prisoner of Azkaban» هو الثالث في أفلام Harry Potter.",
+          "subject": [
+            "Prisoner of Azkaban",
+            "سجين أزكابان"
+          ],
+          "prompt": "«Prisoner of Azkaban» الجزء الكم من Harry Potter؟",
+          "options": [
+            "الثالث",
+            "الثاني",
+            "الرابع",
+            "الخامس"
+          ],
+          "reasons": [
+            "الثاني هو Chamber of Secrets",
+            "الرابع هو Goblet of Fire",
+            "الخامس هو Order of the Phoenix"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "is a British-American fantasy film based on the third novel by J. K. Rowling"
+            }
+          ]
+        },
+        {
+          "key": "fan-part-stranger-tides",
+          "variant": "part-number",
+          "difficulty": "hard",
+          "brief": "«On Stranger Tides» هو الرابع في أفلام Pirates of the Caribbean.",
+          "subject": [
+            "On Stranger Tides"
+          ],
+          "prompt": "«On Stranger Tides» الجزء الكم من Pirates of the Caribbean؟",
+          "options": [
+            "الرابع",
+            "الثالث",
+            "الخامس",
+            "الثاني"
+          ],
+          "reasons": [
+            "الثالث هو At World's End",
+            "الخامس هو Dead Men Tell No Tales",
+            "الثاني هو Dead Man's Chest"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+              "quote": "On Stranger Tides is the fourth installment in the Pirates of the Caribbean film series"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-age",
+      "name": "كم عمره في الفيلم؟",
+      "description": "عمر شخصية مشهورة وقت الفيلم، مثل ما قاله الفيلم أو صاحبه. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/character-age.json).",
+      "playerSolve": "تخيّل شكله، وخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "character-age",
+          "name": "كم عمره؟",
+          "brief": "How old a famous character is in the film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "fan-age-harry-hagrid",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "Harry Potter كمّل 11 سنة ليلة جاه Hagrid.",
+          "subject": [
+            "Harry Potter",
+            "هاري بوتر"
+          ],
+          "prompt": "كم صار عمر Harry Potter ليلة جاه Hagrid؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter",
+              "quote": "On his eleventh birthday, Harry learned from Rubeus Hagrid that he was a wizard"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-harry-goblet",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Harry Potter دخل بطولة كأس النار وعمره 14 سنة.",
+          "subject": [
+            "Harry Potter",
+            "هاري بوتر"
+          ],
+          "prompt": "كم عمر Harry Potter في «Goblet of Fire»؟",
+          "correctValue": 14,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter",
+              "quote": "the person had to be seventeen to enter, and Harry was only fourteen"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-tom-riddle",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Tom Riddle في دفتر المذكرات عمره 16 سنة.",
+          "subject": [
+            "Tom Riddle",
+            "توم ريدل",
+            "Voldemort"
+          ],
+          "prompt": "كم عمر Tom Riddle اللي طلع من دفتر المذكرات؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Tom_Riddle's_Diary",
+              "quote": "communicate with the memory of the sixteen-year-old Tom Riddle"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-newt",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "Newt Scamander عمره 29 سنة في «Fantastic Beasts».",
+          "subject": [
+            "Newt Scamander",
+            "نيوت سكاماندر"
+          ],
+          "prompt": "كم عمر Newt في أول فيلم «Fantastic Beasts»؟",
+          "correctValue": 29,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Newton_Scamander",
+              "quote": "At age 29, even though he gave off the appearance of a slight, awkward man"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-lucy",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "Lucy عمرها 8 سنوات في أول فيلم من Narnia.",
+          "subject": [
+            "Lucy",
+            "لوسي",
+            "Lucy Pevensie"
+          ],
+          "prompt": "كم عمر Lucy في أول فيلم من «Narnia»؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "narnia Fandom",
+              "url": "https://narnia.fandom.com/wiki/Lucy_Pevensie_(Walden)",
+              "quote": "The Lion, the Witch and the Wardrobe Novel: 8 Film: 8"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-edmund",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Edmund عمره 10 سنوات في أول فيلم من Narnia.",
+          "subject": [
+            "Edmund",
+            "إدموند",
+            "Edmund Pevensie"
+          ],
+          "prompt": "كم عمر Edmund في أول فيلم من «Narnia»؟",
+          "correctValue": 10,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "narnia Fandom",
+              "url": "https://narnia.fandom.com/wiki/Edmund_Pevensie_(Walden)",
+              "quote": "The Lion, the Witch and the Wardrobe Novel: 10 Film: 10"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-alan",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Alan انحبس داخل لعبة Jumanji وعمره 12 سنة.",
+          "subject": [
+            "Alan",
+            "ألان",
+            "Alan Parrish"
+          ],
+          "prompt": "كم كان عمر Alan يوم سحبته لعبة «Jumanji»؟",
+          "correctValue": 12,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "jumanji Fandom",
+              "url": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+              "quote": "12-year-old Alan Parrish is out riding his bike"
+            },
+            {
+              "source": "hero Fandom",
+              "url": "https://hero.fandom.com/wiki/Alan_Parrish",
+              "quote": "Alan was first seen in 1969 as a 12-year-old boy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "series-count",
+      "name": "كم جزء نزل؟",
+      "description": "كم فيلم نزل من سلسلة مشهورة لين تاريخ المصدر. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/series-count.json).",
+      "playerSolve": "عدّ اللي شفته، وزد عليه.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "series-count",
+          "name": "كم فيلم؟",
+          "brief": "How many films of a famous series are out.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "capacity": 5,
+      "bank": [
+        {
+          "key": "fan-count-potter",
+          "variant": "series-count",
+          "difficulty": "easy",
+          "brief": "Harry Potter نزل منها 8 أفلام.",
+          "subject": [
+            "Harry Potter",
+            "هاري بوتر"
+          ],
+          "prompt": "كم فيلم «Harry Potter» نزل؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_(film_series)",
+              "quote": "present for the filming of all eight films"
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+              "quote": "the final film in the Harry Potter series"
+            }
+          ]
+        },
+        {
+          "key": "fan-count-potter-beasts",
+          "variant": "series-count",
+          "difficulty": "hard",
+          "brief": "Harry Potter مع Fantastic Beasts نزل منهم 11 فيلم.",
+          "subject": [
+            "Harry Potter",
+            "هاري بوتر",
+            "Fantastic Beasts"
+          ],
+          "prompt": "كم مجموع أفلام «Harry Potter» و«Fantastic Beasts»؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_(film_series)",
+              "quote": "present for the filming of all eight films"
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Fantastic_Beasts:_The_Secrets_of_Dumbledore",
+              "quote": "the third instalment of the series of films based on Fantastic Beasts and Where to Find Them"
+            }
+          ]
+        },
+        {
+          "key": "fan-count-middle-earth",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "Peter Jackson أخرج 6 أفلام من Lord of the Rings وThe Hobbit.",
+          "subject": [
+            "Peter Jackson",
+            "بيتر جاكسون"
+          ],
+          "prompt": "كم مجموع أفلام «Lord of the Rings» و«The Hobbit» لـPeter Jackson؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+              "quote": "The film is the sixth and final live-action Middle-earth film adaptation to be released"
+            }
+          ]
+        },
+        {
+          "key": "fan-count-pirates",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "Pirates of the Caribbean نزل منها 5 أفلام إلى نهاية 2025.",
+          "subject": [
+            "Pirates of the Caribbean",
+            "قراصنة الكاريبي"
+          ],
+          "prompt": "كم فيلم «Pirates of the Caribbean» نزل لين نهاية 2025؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+              "quote": "is the fifth installment in the Pirates of the Caribbean film franchise"
+            },
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean_(film_series)",
+              "quote": "A fifth film, subtitled Dead Men Tell No Tales, was released on May 26, 2017"
+            }
+          ]
+        },
+        {
+          "key": "fan-count-jumanji",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "Jumanji نزل منها 3 أفلام إلى نهاية 2025.",
+          "subject": [
+            "Jumanji",
+            "جومانجي"
+          ],
+          "prompt": "كم فيلم باسم «Jumanji» نزل لين نهاية 2025؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "jumanji Fandom",
+              "url": "https://jumanji.fandom.com/wiki/Jumanji:_The_Next_Level",
+              "quote": "It is the third film in the \"JUMANJI\" film series overall"
+            },
+            {
+              "source": "jumanji Fandom",
+              "url": "https://jumanji.fandom.com/wiki/Jumanji:_Open_World",
+              "quote": "Release Date December 25, 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-length",
+      "name": "كم مدته؟",
+      "description": "مدة فيلم مشهور بالدقايق. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/film-length.json).",
+      "playerSolve": "تذكّر جلستك في السينما، قصيرة أو طوّلت.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "film-length",
+          "name": "كم دقيقة؟",
+          "brief": "The running time of a famous film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "fan-length-return-of-the-king",
+          "variant": "film-length",
+          "difficulty": "easy",
+          "brief": "«The Lord of the Rings: The Return of the King» مدته 201 دقيقة بنسخة السينما.",
+          "subject": [
+            "The Lord of the Rings: The Return of the King",
+            "عودة الملك"
+          ],
+          "prompt": "كم دقيقة مدة «The Lord of the Rings: The Return of the King» بنسخة السينما؟",
+          "correctValue": 201,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0167260/",
+              "quote": "3 hr 21 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-fellowship",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«The Lord of the Rings: The Fellowship of the Ring» مدته 178 دقيقة بنسخة السينما.",
+          "subject": [
+            "The Lord of the Rings: The Fellowship of the Ring",
+            "رفقة الخاتم"
+          ],
+          "prompt": "كم دقيقة مدة «The Lord of the Rings: The Fellowship of the Ring» بنسخة السينما؟",
+          "correctValue": 178,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Running time 178 minutes (Theatrical)"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0120737/",
+              "quote": "2 hr 58 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-unexpected-journey",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«The Hobbit: An Unexpected Journey» مدته 169 دقيقة بنسخة السينما.",
+          "subject": [
+            "The Hobbit: An Unexpected Journey",
+            "الهوبيت 1"
+          ],
+          "prompt": "كم دقيقة مدة «The Hobbit: An Unexpected Journey» بنسخة السينما؟",
+          "correctValue": 169,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "Running time 169 minutes (Theatrical)"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0903624/",
+              "quote": "2 hr 49 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-chamber",
+          "variant": "film-length",
+          "difficulty": "hard",
+          "brief": "«Harry Potter and the Chamber of Secrets» مدته 161 دقيقة بنسخة السينما.",
+          "subject": [
+            "Harry Potter and the Chamber of Secrets",
+            "حجرة الأسرار"
+          ],
+          "prompt": "كم دقيقة مدة «Harry Potter and the Chamber of Secrets» بنسخة السينما؟",
+          "correctValue": 161,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "161 minutes"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0295297/",
+              "quote": "2 hr 41 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-hallows-2",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«Harry Potter and the Deathly Hallows – Part 2» مدته 130 دقيقة.",
+          "subject": [
+            "Harry Potter and the Deathly Hallows – Part 2",
+            "مقدسات الموت 2"
+          ],
+          "prompt": "كم دقيقة مدة «Harry Potter and the Deathly Hallows – Part 2»؟",
+          "correctValue": 130,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+              "quote": "Run-time 130 minutes"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt1201607/",
+              "quote": "2 hr 10 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-worlds-end",
+          "variant": "film-length",
+          "difficulty": "hard",
+          "brief": "«Pirates of the Caribbean: At World's End» مدته 169 دقيقة.",
+          "subject": [
+            "Pirates of the Caribbean: At World's End",
+            "قراصنة الكاريبي 3"
+          ],
+          "prompt": "كم دقيقة مدة «Pirates of the Caribbean: At World's End»؟",
+          "correctValue": 169,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+              "quote": "With a running time of 169 minutes (2 hours and 49 minutes), At World's End is the longest"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0449088/",
+              "quote": "2 hr 49 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-jumanji",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«Jumanji» مدته 104 دقيقة (فيلم 1995).",
+          "subject": [
+            "Jumanji",
+            "جومانجي"
+          ],
+          "prompt": "كم دقيقة مدة «Jumanji» القديم حق 1995؟",
+          "correctValue": 104,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0113497/",
+              "quote": "1 hr 44 min"
+            }
+          ]
         }
       ]
     }

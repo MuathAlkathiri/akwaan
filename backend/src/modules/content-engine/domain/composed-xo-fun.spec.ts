@@ -47,7 +47,7 @@ describe('the funny families of إكس أو', () => {
       expect(item.prompt.split(' ').length).toBeLessThanOrEqual(9);
       expect(item.prompt).not.toMatch(/[٠-٩]/);
       expect(item.svg).not.toContain('NaN');
-      if (family === 'picture-proverb') {
+      if (family === 'picture-proverb' || family === 'two-meanings') {
         expect(item.options).toEqual([]);
         continue;
       }

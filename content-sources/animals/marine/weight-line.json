@@ -1,0 +1,344 @@
+[
+  {
+    "key": "marine-weight-dolphin",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الدلفين وزنه حوالي 400 كيلو، بين الفقمة والفظ. متوسط الدلفين قاروري الأنف.",
+    "subject": [
+      "الدلفين",
+      "Dolphin"
+    ],
+    "prompt": "وين يجي الدلفين بالوزن بين الفقمة والفظ؟",
+    "correctValue": 400,
+    "answerLabel": "حوالي 400 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 125,
+      "max": 1000,
+      "step": 1,
+      "leftAnchor": "الفقمة",
+      "rightAnchor": "الفظ"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+        "quote": "Average mass 400 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+        "quote": "Average mass 80 to 170 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+        "quote": "Average mass 1000 kg"
+      }
+    ]
+  },
+  {
+    "key": "marine-weight-green-turtle",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "السلحفاة الخضراء وزنها حوالي 175 كيلو، بين الفقمة والدلفين. السلحفاة البحرية الخضراء، نص المدى اللي بالمصدر.",
+    "subject": [
+      "السلحفاة الخضراء",
+      "Green sea turtle"
+    ],
+    "prompt": "وين تجي السلحفاة الخضراء بالوزن بين الفقمة والدلفين؟",
+    "correctValue": 175,
+    "answerLabel": "حوالي 175 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 125,
+      "max": 400,
+      "step": 1,
+      "leftAnchor": "الفقمة",
+      "rightAnchor": "الدلفين"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Chelonia_mydas/",
+        "quote": "weigh around 150 to 200"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+        "quote": "Average mass 80 to 170 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+        "quote": "Average mass 400 kg"
+      }
+    ]
+  },
+  {
+    "key": "marine-weight-walrus",
+    "variant": "weight-line",
+    "difficulty": "hard",
+    "brief": "الفظ وزنه حوالي 1000 كيلو، بين الدلفين والأوركا. متوسط الفظ، والأوركا ذكر.",
+    "subject": [
+      "الفظ",
+      "Walrus"
+    ],
+    "prompt": "وين يجي الفظ بالوزن بين الدلفين والأوركا؟",
+    "correctValue": 1000,
+    "answerLabel": "حوالي 1000 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 400,
+      "max": 7200,
+      "step": 100,
+      "leftAnchor": "الدلفين",
+      "rightAnchor": "الأوركا"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+        "quote": "Average mass 1000 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+        "quote": "Average mass 400 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+        "quote": "The average weight for a male killer whale is 7200 kg"
+      }
+    ]
+  },
+  {
+    "key": "marine-weight-orca",
+    "variant": "weight-line",
+    "difficulty": "hard",
+    "brief": "الأوركا وزنها حوالي 7200 كيلو، بين الفيل والحوت الأحدب. متوسط ذكر الأوركا، والفيل ذكر أفريقي.",
+    "subject": [
+      "الأوركا",
+      "Killer whale"
+    ],
+    "prompt": "وين تجي الأوركا بالوزن بين الفيل والحوت الأحدب؟",
+    "correctValue": 7200,
+    "answerLabel": "حوالي 7200 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 5300,
+      "max": 30000,
+      "step": 100,
+      "leftAnchor": "الفيل",
+      "rightAnchor": "الحوت الأحدب"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+        "quote": "The average weight for a male killer whale is 7200 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+        "quote": "ranging from 4,500 to 6,100kg in mass"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Megaptera_novaeangliae/",
+        "quote": "Average mass 3e+07 g"
+      }
+    ]
+  },
+  {
+    "key": "marine-weight-humpback",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الحوت الأحدب وزنه حوالي 30 طن، بين الفيل والحوت الأزرق. متوسط الأحدب، والأزرق أكبر وزن بالمصدر.",
+    "subject": [
+      "الحوت الأحدب",
+      "Humpback whale"
+    ],
+    "prompt": "وين يجي الحوت الأحدب بالوزن بين الفيل والحوت الأزرق؟",
+    "correctValue": 30000,
+    "answerLabel": "حوالي 30 طن",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 5000,
+      "max": 150000,
+      "step": 1000,
+      "leftAnchor": "الفيل",
+      "rightAnchor": "الحوت الأزرق"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Megaptera_novaeangliae/",
+        "quote": "Average mass 3e+07 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+        "quote": "ranging from 4,500 to 6,100kg in mass"
+      },
+      {
+        "source": "NOAA Fisheries",
+        "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+        "quote": "Weight Up to 330,000 pounds"
+      }
+    ]
+  },
+  {
+    "key": "marine-weight-sperm-whale",
+    "variant": "weight-line",
+    "difficulty": "hard",
+    "brief": "حوت العنبر وزنه حوالي 42 طن، بين الأوركا والحوت الأزرق. ذكر حوت العنبر، نص المدى اللي بالمصدر.",
+    "subject": [
+      "حوت العنبر",
+      "Sperm whale"
+    ],
+    "prompt": "وين يجي حوت العنبر بالوزن بين الأوركا والحوت الأزرق؟",
+    "correctValue": 42000,
+    "answerLabel": "حوالي 42 طن",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 7000,
+      "max": 150000,
+      "step": 1000,
+      "leftAnchor": "الأوركا",
+      "rightAnchor": "الحوت الأزرق"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Physeter_catodon/",
+        "quote": "Range mass 35000 to 50000 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+        "quote": "The average weight for a male killer whale is 7200 kg"
+      },
+      {
+        "source": "NOAA Fisheries",
+        "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+        "quote": "Weight Up to 330,000 pounds"
+      }
+    ]
+  },
+  {
+    "key": "marine-weight-sea-otter",
+    "variant": "weight-line",
+    "difficulty": "hard",
+    "brief": "ثعلب البحر وزنه حوالي 29 كيلو، بين القط والفقمة. متوسط الذكور.",
+    "subject": [
+      "ثعلب البحر",
+      "Sea otter"
+    ],
+    "prompt": "وين يجي ثعلب البحر بالوزن بين القط والفقمة؟",
+    "correctValue": 29,
+    "answerLabel": "حوالي 29 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 5,
+      "max": 125,
+      "step": 1,
+      "leftAnchor": "القط",
+      "rightAnchor": "الفقمة"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Enhydra_lutris/",
+        "quote": "otters average 29 kg in mass, while females average 20 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Felis_catus/",
+        "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+        "quote": "Average mass 80 to 170 kg"
+      }
+    ]
+  },
+  {
+    "key": "marine-weight-beluga",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "البيلوغا وزنها حوالي 1500 كيلو، بين الحصان والفيل. متوسط البيلوغا، والفيل ذكر أفريقي.",
+    "subject": [
+      "البيلوغا",
+      "Beluga whale"
+    ],
+    "prompt": "وين تجي البيلوغا بالوزن بين الحصان والفيل؟",
+    "correctValue": 1500,
+    "answerLabel": "حوالي 1500 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 560,
+      "max": 5300,
+      "step": 10,
+      "leftAnchor": "الحصان",
+      "rightAnchor": "الفيل"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Delphinapterus_leucas/",
+        "quote": "Average mass 1,500 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+        "quote": "Range mass 227 to 900 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+        "quote": "ranging from 4,500 to 6,100kg in mass"
+      }
+    ]
+  },
+  {
+    "key": "marine-weight-dugong",
+    "variant": "weight-line",
+    "difficulty": "hard",
+    "brief": "الأطوم وزنه حوالي 315 كيلو، بين الفقمة والفظ. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "الأطوم",
+      "Dugong"
+    ],
+    "prompt": "وين يجي الأطوم بالوزن بين الفقمة والفظ؟",
+    "correctValue": 315,
+    "answerLabel": "حوالي 315 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 125,
+      "max": 1000,
+      "step": 1,
+      "leftAnchor": "الفقمة",
+      "rightAnchor": "الفظ"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Dugong_dugon/",
+        "quote": "Adult dugongs weigh from 230 to 400 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+        "quote": "Average mass 80 to 170 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+        "quote": "Average mass 1000 kg"
+      }
+    ]
+  }
+]

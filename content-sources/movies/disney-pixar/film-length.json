@@ -1,0 +1,158 @@
+[
+  {
+    "key": "dp-length-dumbo",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "مدة «Dumbo» 64 دقيقة.",
+    "subject": [
+      "Dumbo",
+      "دامبو"
+    ],
+    "prompt": "كم دقيقة مدة «Dumbo»؟",
+    "correctValue": 64,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dumbo",
+        "quote": "Running time64 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  },
+  {
+    "key": "dp-length-bambi",
+    "variant": "film-length",
+    "difficulty": "hard",
+    "brief": "مدة «Bambi» 70 دقيقة.",
+    "subject": [
+      "Bambi",
+      "بامبي"
+    ],
+    "prompt": "كم دقيقة مدة «Bambi»؟",
+    "correctValue": 70,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bambi",
+        "quote": "Running time70 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  },
+  {
+    "key": "dp-length-snow-white",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "مدة «Snow White» 83 دقيقة.",
+    "subject": [
+      "Snow White",
+      "بياض الثلج"
+    ],
+    "prompt": "كم دقيقة مدة «Snow White»؟",
+    "correctValue": 83,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+        "quote": "Running time83 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  },
+  {
+    "key": "dp-length-toy-story",
+    "variant": "film-length",
+    "difficulty": "easy",
+    "brief": "مدة «Toy Story» 81 دقيقة.",
+    "subject": [
+      "Toy Story",
+      "حكاية لعبة"
+    ],
+    "prompt": "كم دقيقة مدة «Toy Story»؟",
+    "correctValue": 81,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Toy_Story",
+        "quote": "Running time81 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  },
+  {
+    "key": "dp-length-lion-king",
+    "variant": "film-length",
+    "difficulty": "easy",
+    "brief": "مدة «The Lion King» 88 دقيقة.",
+    "subject": [
+      "The Lion King",
+      "الأسد الملك"
+    ],
+    "prompt": "كم دقيقة مدة «The Lion King»؟",
+    "correctValue": 88,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+        "quote": "Running time88 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  },
+  {
+    "key": "dp-length-incredibles-2",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "مدة «Incredibles 2» 118 دقيقة.",
+    "subject": [
+      "Incredibles 2",
+      "الخارقون 2"
+    ],
+    "prompt": "كم دقيقة مدة «Incredibles 2»؟",
+    "correctValue": 118,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Incredibles_2",
+        "quote": "Running time118 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  }
+]

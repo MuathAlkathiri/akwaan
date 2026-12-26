@@ -380,11 +380,11 @@
 | 15 | `quick-total` | المجموع السريع | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 16 | `gathering-pairs` | في الاستراحة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 17 | `tournament-matches` | في الدوري | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 18 | `calendar-position` | وين في السنة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 18 | `calendar-position` | وين في السنة؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 19 | `must-be-true` | لازم يكون صح | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (3 statements) |
 | 20 | `deceptive-ratio` | النسبة الخادعة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
 | 21 | `age-trap` | فخ العمر | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
-| 22 | `symbol-arithmetic` | بكم البرجر؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 numbers) |
+| 22 | `symbol-arithmetic` | بكم البرجر؟ (موقوفة) | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 numbers) |
 | 23 | `colour-pattern-position` | النمط الملوّن | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 colours/numbers) |
 | 24 | `mental-arithmetic` | حساب ذهني | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 25 | `sequence-next` | كمّل السلسلة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
@@ -395,10 +395,11 @@
 | 30 | `copy-the-mark` | انقل العلامة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Slider (Between Anchors) |
 | 31 | `colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Colour Slider |
 | 32 | `bomb-number-puzzles` | ألغاز الأرقام | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
-| 33 | `stack-height` | كم واحد بطوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 33 | `stack-height` | كم واحد بطوله؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 | 34 | `how-much-left` | كم باقي؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
-| 35 | `how-many-fill` | كم واحد يعبّيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
-| 36 | `count-the-legs` | كم رجل عندهم؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 35 | `how-many-fill` | كم واحد يعبّيه؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 36 | `count-the-legs` | كم رجل عندهم؟ (موقوفة) | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 37 | `longest-time` | أيهم أطول؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1266,7 +1267,9 @@ out of generation; `pausedReason` says why.
           "name": "أيام عالمية معروفة",
           "brief": "A fixed worldwide date ordinary people here know without looking it up. If in doubt that it is widely known, choose another template."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: شالها المالك في مراجعة العوائل."
     },
     {
       "familyKey": "must-be-true",
@@ -1474,7 +1477,9 @@ out of generation; `pausedReason` says why.
           "brief": "Two foods: the price of two of one, then of one of each."
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رفضت أربعة، وكتبت «ممل»."
     },
     {
       "familyKey": "colour-pattern-position",
@@ -1930,7 +1935,9 @@ out of generation; `pausedReason` says why.
           "brief": "A small thing beside a castle, a house, a snowman, a door or a trophy."
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: شالها المالك في مراجعة العوائل."
     },
     {
       "familyKey": "how-much-left",
@@ -2005,7 +2012,9 @@ out of generation; `pausedReason` says why.
           "brief": "Small animals that fill a box."
         }
       ],
-      "capacity": 90
+      "capacity": 90,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: شالها المالك في مراجعة العوائل."
     },
     {
       "familyKey": "count-the-legs",
@@ -2035,7 +2044,41 @@ out of generation; `pausedReason` says why.
           "brief": "The legs of four very different animals."
         }
       ],
-      "capacity": 150
+      "capacity": 150,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: شالها المالك في مراجعة العوائل."
+    },
+    {
+      "familyKey": "longest-time",
+      "name": "أيهم أطول؟",
+      "description": "أربع مدد مكتوبة بوحدات مختلفة، ووحدة بس هي الأطول.",
+      "playerSolve": "حوّلها في راسك لوحدة وحدة، واختر الأطول.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "clock",
+          "name": "ثواني ودقايق وساعات",
+          "brief": "Four lengths of time told in seconds, minutes and hours.",
+          "capacity": 40
+        },
+        {
+          "key": "calendar",
+          "name": "أيام وأسابيع وشهور",
+          "brief": "Four lengths of time told in days, weeks, months and years.",
+          "capacity": 40
+        }
+      ],
+      "capacity": 80
     }
   ]
 }

@@ -1541,7 +1541,8 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
           "brief": "وصف تفاعل بيئي يتطلب أداة معينة؛ تحديد الأداة"
         }
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رفضت 17 من 21.",
       "evidenceType": "none",
       "capacity": 14,
       "pausedFor": [
@@ -2021,7 +2022,8 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب القصة صعب وجملته طويلة.",
       "variants": [
         {
           "key": "release",

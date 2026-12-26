@@ -85,6 +85,9 @@ const dataset = (scope: string, key: string) =>
     ),
   ) as Dataset;
 
+/** Paused in the owner's review of every family (2026-12-26). */
+const DROPPED = new Set(['football-legends/legend-numbers']);
+
 describe('football researched banks (owner, 2026-12-19)', () => {
   const allocate = (
     scope: string,
@@ -117,7 +120,9 @@ describe('football researched banks (owner, 2026-12-19)', () => {
       const entry = family(scope, key);
       const bank = entry.bank!;
       expect(rows).toHaveLength(set.rows.length);
-      expect(entry.status).toBe('active');
+      expect(entry.status).toBe(
+        DROPPED.has(`${scope}/${key}`) ? 'paused' : 'active',
+      );
       expect(entry.evidenceType).toBe('none');
       for (const mechanic of MECHANICS)
         expect(entry.mechanicFit?.[mechanic]).toBe(
@@ -233,7 +238,8 @@ describe('football researched banks (owner, 2026-12-19)', () => {
     (scope, mechanicKey) => {
       const added = SCOPES[scope]
         .filter(([, mechanic]) => mechanic === mechanicKey)
-        .map(([key]) => key);
+        .map(([key]) => key)
+        .filter((key) => !DROPPED.has(`${scope}/${key}`));
       const { families } = load(scope);
       const drawn = new Set<string>();
       for (let i = 0; i < 12; i += 1) {

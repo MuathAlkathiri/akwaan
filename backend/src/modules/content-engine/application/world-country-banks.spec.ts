@@ -70,6 +70,11 @@ const LISTED: Record<string, [string, string, number[]]> = {
   'country-borders': [RYO, 'borders', [9, 10, 6, 9, 7]],
   'country-phrase': [RYO, 'phrases', [7, 7, 7, 4, 3]],
   'landmark-place': [RYO, 'landmarks', [16, 16, 15, 13, 14]],
+  // The owner's new families (2026-12-26); 0: the Scope has none.
+  'word-meaning': [RYO, 'meanings', [24, 8, 8, 9, 6]],
+  'own-name': [RYO, 'own-names', [0, 7, 4, 4, 0]],
+  ride: [RYO, 'rides', [5, 6, 7, 5, 3]],
+  'what-year': ['closest', 'years', [11, 10, 8, 6, 10]],
   'country-numbers': ['closest', 'numbers', [10, 8, 9, 6, 8]],
   'country-line': ['closest', 'line', [10, 7, 7, 6, 7]],
   'country-colour-recall': ['closest', 'colour', [8, 9, 8, 5, 8]],
@@ -210,8 +215,11 @@ describeIf('عالم الدول question families', () => {
     if (!family) throw new Error(`${scopeKey} has no ${familyKey}`);
     return family;
   };
+  const has = (scopeKey: string, familyKey: string) =>
+    !(familyKey in LISTED) ||
+    LISTED[familyKey][2][SCOPES.indexOf(scopeKey)] > 0;
   const bankOf = (scopeKey: string, familyKey: string) =>
-    familyOf(scopeKey, familyKey).bank ?? [];
+    has(scopeKey, familyKey) ? (familyOf(scopeKey, familyKey).bank ?? []) : [];
   /** The Scope's catalog with these families alone. */
   const only = (scopeKey: string, familyKeys: string[]) => {
     const catalog = catalogs.get(scopeKey)!;
@@ -413,7 +421,7 @@ describeIf('عالم الدول question families', () => {
       SCOPES.map(
         (scopeKey, index) =>
           [scopeKey, familyKey, list, counts[index]] as const,
-      ),
+      ).filter(([, , , count]) => count > 0),
   );
 
   it.each(LIST_CASES)(
@@ -563,7 +571,13 @@ describeIf('عالم الدول question families', () => {
 
   const FREE_BATCHES = SCOPES.flatMap((scopeKey) => [
     [scopeKey, RYO, ['country-capital', 'country-borders', 'country-phrase']],
+    [
+      scopeKey,
+      RYO,
+      ['word-meaning', 'own-name', 'ride'].filter((key) => has(scopeKey, key)),
+    ],
     [scopeKey, 'closest', ['country-numbers', 'country-line']],
+    [scopeKey, 'closest', ['what-year']],
     [scopeKey, 'bomb', [CURRENCY, FLAG]],
   ]) as Array<[string, string, string[]]>;
 

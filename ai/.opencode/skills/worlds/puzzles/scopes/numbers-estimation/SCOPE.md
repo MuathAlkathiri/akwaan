@@ -49,11 +49,11 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 15 | `quick-total` | المجموع السريع | Text only | `closest` |
 | 16 | `gathering-pairs` | في الاستراحة | Text only | `closest` |
 | 17 | `tournament-matches` | في الدوري | Text only | `closest` |
-| 18 | `calendar-position` | وين في السنة؟ | Text only | `closest` |
+| 18 | `calendar-position` | وين في السنة؟ (موقوفة) | Text only | `closest` |
 | 19 | `must-be-true` | لازم يكون صح | Text only | `multiple_choice` |
 | 20 | `deceptive-ratio` | النسبة الخادعة | Text only | `multiple_choice` |
 | 21 | `age-trap` | فخ العمر | Text only | `multiple_choice` |
-| 22 | `symbol-arithmetic` | بكم البرجر؟ | Composed picture | `multiple_choice` |
+| 22 | `symbol-arithmetic` | بكم البرجر؟ (موقوفة) | Composed picture | `multiple_choice` |
 | 23 | `colour-pattern-position` | النمط الملوّن | Composed picture | `multiple_choice` |
 | 24 | `mental-arithmetic` | حساب ذهني | Text only | `multiple_choice` |
 | 25 | `sequence-next` | كمّل السلسلة | Text only | `multiple_choice` |
@@ -64,10 +64,11 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 30 | `copy-the-mark` | انقل العلامة | Composed picture | `closest` |
 | 31 | `colour-recall` | تذكّر اللون | Composed picture | `closest` |
 | 32 | `bomb-number-puzzles` | ألغاز الأرقام | Composed picture | `match` |
-| 33 | `stack-height` | كم واحد بطوله؟ | Composed picture | `closest` |
+| 33 | `stack-height` | كم واحد بطوله؟ (موقوفة) | Composed picture | `closest` |
 | 34 | `how-much-left` | كم باقي؟ | Composed picture | `closest` |
-| 35 | `how-many-fill` | كم واحد يعبّيه؟ | Composed picture | `closest` |
-| 36 | `count-the-legs` | كم رجل عندهم؟ | Composed picture | `multiple_choice` |
+| 35 | `how-many-fill` | كم واحد يعبّيه؟ (موقوفة) | Composed picture | `closest` |
+| 36 | `count-the-legs` | كم رجل عندهم؟ (موقوفة) | Composed picture | `multiple_choice` |
+| 37 | `longest-time` | أيهم أطول؟ | Composed picture | `multiple_choice` |
 
 > Rows 13–23 were approved by the owner on 2026-11-24. Which families the engine generates today — and which are paused — is recorded in KNOWLEDGE.md §11–12. A row whose only answer mode is `closest` is answered on the مين أقرب slider and is not a Moving XO family.
 

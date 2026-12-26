@@ -1,0 +1,299 @@
+[
+  {
+    "key": "aot-h-levi",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Levi هو 160 سم.",
+    "subject": [
+      "Levi",
+      "Levi Ackerman",
+      "ليفاي"
+    ],
+    "prompt": "كم سنتيمتر طول Levi؟",
+    "correctValue": 160,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Levi Ackerman",
+        "url": "https://attackontitan.fandom.com/wiki/Levi_Ackerman",
+        "quote": "Height 160 cm Weight 65 kg"
+      }
+    ]
+  },
+  {
+    "key": "aot-h-erwin",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Erwin هو 188 سم.",
+    "subject": [
+      "Erwin",
+      "Erwin Smith",
+      "ايروين"
+    ],
+    "prompt": "كم سنتيمتر طول Erwin؟",
+    "correctValue": 188,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Erwin Smith",
+        "url": "https://attackontitan.fandom.com/wiki/Erwin_Smith",
+        "quote": "Height 188 cm Weight 92 kg"
+      }
+    ]
+  },
+  {
+    "key": "aot-h-bertholdt",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Bertholdt هو 192 سم.",
+    "subject": [
+      "Bertholdt",
+      "Bertolt Hoover",
+      "بيرتولدت"
+    ],
+    "prompt": "كم سنتيمتر طول Bertholdt؟",
+    "correctValue": 192,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Bertolt Hoover",
+        "url": "https://attackontitan.fandom.com/wiki/Bertolt_Hoover",
+        "quote": "Height 192 cm 60 m"
+      }
+    ]
+  },
+  {
+    "key": "aot-h-annie",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Annie هو 153 سم.",
+    "subject": [
+      "Annie",
+      "Annie Leonhart",
+      "اني"
+    ],
+    "prompt": "كم سنتيمتر طول Annie؟",
+    "correctValue": 153,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Annie Leonhart",
+        "url": "https://attackontitan.fandom.com/wiki/Annie_Leonhart",
+        "quote": "Height 153 cm 14 m"
+      }
+    ]
+  },
+  {
+    "key": "aot-h-historia",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Historia هو 145 سم.",
+    "subject": [
+      "Historia",
+      "Historia Reiss",
+      "هيستوريا"
+    ],
+    "prompt": "كم سنتيمتر طول Historia؟",
+    "correctValue": 145,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Historia Reiss",
+        "url": "https://attackontitan.fandom.com/wiki/Historia_Reiss",
+        "quote": "Height 145 cm Weight 42 kg"
+      }
+    ]
+  },
+  {
+    "key": "aot-h-hange",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Hange هو 170 سم.",
+    "subject": [
+      "Hange",
+      "Hange Zoë",
+      "هانجي"
+    ],
+    "prompt": "كم سنتيمتر طول Hange؟",
+    "correctValue": 170,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Hange Zoë",
+        "url": "https://attackontitan.fandom.com/wiki/Hange_Zo%C3%AB",
+        "quote": "Height 170 cm Weight 60 kg"
+      }
+    ]
+  },
+  {
+    "key": "aot-h-eren",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Eren وعمره 15 هو 170 سم.",
+    "subject": [
+      "Eren",
+      "Eren Jaeger",
+      "ايرين"
+    ],
+    "prompt": "كم سنتيمتر طول Eren وعمره 15؟",
+    "correctValue": 170,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Eren Jaeger",
+        "url": "https://attackontitan.fandom.com/wiki/Eren_Jaeger",
+        "quote": "Height 170 cm (850) 15 m"
+      }
+    ]
+  },
+  {
+    "key": "aot-h-mikasa",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Mikasa وعمرها 15 هو 170 سم.",
+    "subject": [
+      "Mikasa",
+      "Mikasa Ackermann",
+      "ميكاسا"
+    ],
+    "prompt": "كم سنتيمتر طول Mikasa وعمرها 15؟",
+    "correctValue": 170,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Mikasa Ackermann",
+        "url": "https://attackontitan.fandom.com/wiki/Mikasa_Ackermann",
+        "quote": "Height 170 cm (850) Weight 68"
+      }
+    ]
+  },
+  {
+    "key": "aot-h-jean",
+    "variant": "height",
+    "difficulty": "hard",
+    "brief": "طول Jean بعد القفزة الزمنية هو 190 سم.",
+    "subject": [
+      "Jean",
+      "Jean Kirstein",
+      "جان"
+    ],
+    "prompt": "كم سنتيمتر طول Jean بعد القفزة الزمنية؟",
+    "correctValue": 190,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Jean Kirstein",
+        "url": "https://attackontitan.fandom.com/wiki/Jean_Kirstein",
+        "quote": "Height 175 cm (850) 190 cm (854)"
+      }
+    ]
+  },
+  {
+    "key": "aot-h-connie",
+    "variant": "height",
+    "difficulty": "hard",
+    "brief": "طول Connie بعد القفزة الزمنية هو 180 سم.",
+    "subject": [
+      "Connie",
+      "Connie Springer",
+      "كوني"
+    ],
+    "prompt": "كم سنتيمتر طول Connie بعد القفزة الزمنية؟",
+    "correctValue": 180,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Connie Springer",
+        "url": "https://attackontitan.fandom.com/wiki/Connie_Springer",
+        "quote": "Height 158 cm (850) 180 cm (854)"
+      }
+    ]
+  },
+  {
+    "key": "aot-h-zeke",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Zeke هو 183 سم.",
+    "subject": [
+      "Zeke",
+      "Zeke Yeager",
+      "زيك"
+    ],
+    "prompt": "كم سنتيمتر طول Zeke؟",
+    "correctValue": 183,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Attackontitan Fandom: Zeke Yeager",
+        "url": "https://attackontitan.fandom.com/wiki/Zeke_Yeager",
+        "quote": "Height 183 cm 17 m"
+      }
+    ]
+  }
+]

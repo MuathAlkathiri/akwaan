@@ -457,7 +457,7 @@
 | 15 | `word-ladder-mini` | سلالم الكلمات المصغرة | **EXCELLENT** | **GOOD** | **LIMITED** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 words) |
 | 16 | `wordle-single-guess` | ووردل بتخمينة واحدة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed tiles | Multiple Choice (4 words) |
 | 17 | `alphabet-counts` | من لغتنا | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 18 | `alphabet-position` | وين في الترتيب؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 18 | `alphabet-position` | وين في الترتيب؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 19 | `classic-riddle` | فوازير | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 20 | `proverb-completion` | كمّل المثل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 21 | `word-completion` | كمّل الكلمة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
@@ -476,6 +476,7 @@
 | 34 | `word-backwards` | الكلمة المقلوبة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 | 35 | `one-word-fits` | كلمة تركب على الثلاث | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 | 36 | `picture-proverb` | المثل بالرسمات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 37 | `two-meanings` | كلمة لها معنيين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Match (typed) |
 
 ---
 
@@ -1115,7 +1116,9 @@ The block below is the structured form of the 15 canonical families approved for
           "name": "صف الكيبورد",
           "brief": "A letter along one familiar Arabic mobile keyboard row, between its first and last key."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رفضت 4 من 5."
     },
     {
       "familyKey": "classic-riddle",
@@ -6578,6 +6581,38 @@ The block below is the structured form of the 15 canonical families approved for
         }
       ],
       "capacity": 41
+    },
+    {
+      "familyKey": "two-meanings",
+      "name": "كلمة لها معنيين",
+      "description": "تلميحين لكلمة وحدة لها معنيين. اللاعب يكتبها بدون اختيارات.",
+      "playerSolve": "دوّر الكلمة اللي تركب على التلميحين مع بعض.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "body-and-home",
+          "name": "الجسم والبيت",
+          "brief": "A word with one meaning on the body or at home, and another.",
+          "capacity": 30
+        },
+        {
+          "key": "out-there",
+          "name": "برا البيت",
+          "brief": "A word with one meaning in the city, sport or nature, and another.",
+          "capacity": 42
+        }
+      ],
+      "capacity": 72
     }
   ]
 }

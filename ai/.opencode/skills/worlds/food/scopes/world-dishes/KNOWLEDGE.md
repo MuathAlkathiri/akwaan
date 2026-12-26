@@ -41,13 +41,14 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `food-photo` | وش هالأكلة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `dish-roots` | أصل الأكلة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `odd-dish-out` | الدخيلة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
-| `world-dish-country-open` | أكلة أي مطبخ؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `world-dish-country-open` | أكلة أي مطبخ؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `world-dish-main-ingredient-open` | وش المكوّن الأساسي؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `world-dish-everyday-pick-open` | مين فيهم؟ (فروقات سهلة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `food-per-capita` | نصيب الفرد | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
-| `world-dish-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `world-dish-kitchen-numbers-open` | أرقام وطبخ الأكلات العالمية | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `world-dish-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `world-dish-kitchen-numbers-open` | أرقام وطبخ الأكلات العالمية | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `goes-with` | وش يجي معها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 
 ## Machine-Readable Family Catalog
 
@@ -181,7 +182,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: قلت ما تبغى أسئلة «من أي بلد؟» في الأكل، وكتبت «ممل».",
       "variants": [
         {
           "key": "dish-to-cuisine",
@@ -295,7 +297,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: سعرات وأرقام تغذية. تحسها درس مو لعبة.",
       "variants": [
         {
           "key": "world-calories-serving",
@@ -323,7 +326,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: أرقام علمية عن الأكل، مو عن أكلنا له.",
       "variants": [
         {
           "key": "world-cooking-number",
@@ -358,6 +362,515 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "name": "لون جزء من الطبق",
           "brief": "جزء واحد مسمّى من طبق عالمي معروف، بلون مشبّع في الصورة، «في هذي الصورة»",
           "closestSliderMode": "colour-hue"
+        }
+      ]
+    },
+    {
+      "familyKey": "goes-with",
+      "name": "وش يجي معها؟",
+      "description": "وش ينحط مع الأكلة أو جواها أو فوقها. الأكلة مشهورة والاختيارات كلها تنأكل. السؤال وجوابه من bank بالحرف (content-sources/food/world-dishes/goes-with.json).",
+      "playerSolve": "تذكّر آخر مرة أكلتها وش كان معها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "sauce-or-side",
+          "name": "معها",
+          "brief": "The sauce or the side a dish is served with.",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "filling",
+          "name": "جواها",
+          "brief": "What a stuffed or rolled dish holds inside.",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "on-top",
+          "name": "فوقها",
+          "brief": "What is put on top of a dish.",
+          "evidenceType": "none",
+          "capacity": 8
+        }
+      ],
+      "capacity": 16,
+      "bank": [
+        {
+          "key": "wld-with-sushi-wasabi",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "المعجون الأخضر الحار مع السوشي هو الواسابي.",
+          "subject": [
+            "السوشي",
+            "Wasabi"
+          ],
+          "prompt": "وش المعجون الأخضر الحار مع السوشي؟",
+          "options": [
+            "واسابي",
+            "غواكامولي",
+            "بيستو",
+            "هلابينو"
+          ],
+          "reasons": [
+            "معجون أخضر بعد",
+            "أخضر ومطحون",
+            "أخضر وحار"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Wasabi",
+              "quote": "which is a pungent, spicy condiment eaten with foods like sushi"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-sushi-ginger",
+          "variant": "sauce-or-side",
+          "difficulty": "medium",
+          "brief": "الشرائح الوردية المخللة مع السوشي زنجبيل.",
+          "subject": [
+            "السوشي",
+            "Gari"
+          ],
+          "prompt": "وش المخلل الوردي اللي يجي مع السوشي؟",
+          "options": [
+            "زنجبيل",
+            "لفت",
+            "فجل",
+            "ملفوف"
+          ],
+          "reasons": [
+            "مخلل وردي عندنا",
+            "وردي وياباني",
+            "يتخلل بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gari_(ginger)",
+              "quote": "Gari is often served and eaten after sushi, and is sometimes called sushi ginger."
+            }
+          ]
+        },
+        {
+          "key": "wld-with-fish-chips-vinegar",
+          "variant": "on-top",
+          "difficulty": "hard",
+          "brief": "البريطانيين يرشون خل وملح على الفيش آند تشيبس.",
+          "subject": [
+            "فيش آند تشيبس",
+            "Fish and chips"
+          ],
+          "prompt": "وش يرش البريطانيين على الفيش آند تشيبس؟",
+          "options": [
+            "خل",
+            "صويا",
+            "دبس رمان",
+            "زيت زيتون"
+          ],
+          "reasons": [
+            "ينرش على السمك في اليابان",
+            "حامض وينرش",
+            "ينرش على أكلات كثيرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Fish_and_chips",
+              "quote": "salt and vinegar are traditionally sprinkled over fish and chips at the time it is served"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-caesar-croutons",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "القطع المقرمشة في سلطة سيزر خبز محمص.",
+          "subject": [
+            "سلطة سيزر",
+            "Caesar salad"
+          ],
+          "prompt": "وش القطع المقرمشة في سلطة سيزر؟",
+          "options": [
+            "خبز محمص",
+            "بصل مقلي",
+            "شيبس بطاطس",
+            "مكسرات"
+          ],
+          "reasons": [
+            "مقرمش وينرش",
+            "مقرمش ومالح",
+            "تنرش على السلطات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Caesar_salad",
+              "quote": "is a green salad of romaine lettuce and croutons"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-greek-feta",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "الجبن فوق السلطة اليونانية فيتا.",
+          "subject": [
+            "السلطة اليونانية",
+            "Greek salad"
+          ],
+          "prompt": "وش الجبن اللي فوق السلطة اليونانية؟",
+          "options": [
+            "فيتا",
+            "موزاريلا",
+            "بارميزان",
+            "شيدر"
+          ],
+          "reasons": [
+            "أبيض ومع الطماطم",
+            "ينحط على السلطات",
+            "أشهر جبن"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Greek_salad",
+              "quote": "made with pieces of tomatoes, cucumbers, onion, feta cheese, and olives"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-butter-chicken-naan",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "الدجاج بالزبدة يجي معه خبز نان.",
+          "subject": [
+            "الدجاج بالزبدة",
+            "Butter chicken"
+          ],
+          "prompt": "وش الخبز المشهور مع الدجاج بالزبدة؟",
+          "options": [
+            "نان",
+            "تورتيلا",
+            "باقيت",
+            "فوكاشيا"
+          ],
+          "reasons": [
+            "خبز مسطح بعد",
+            "يتغمس في الصوصات",
+            "خبز مطاعم معروف"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Butter_chicken",
+              "quote": "Butter chicken served with naan"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-biryani-raita",
+          "variant": "sauce-or-side",
+          "difficulty": "medium",
+          "brief": "الصوص الأبيض البارد مع البرياني اسمه رايتا، زبادي بالخيار.",
+          "subject": [
+            "البرياني",
+            "Raita"
+          ],
+          "prompt": "وش الصوص الأبيض البارد مع البرياني؟",
+          "options": [
+            "رايتا",
+            "تزاتزيكي",
+            "رانش",
+            "تارتار"
+          ],
+          "reasons": [
+            "زبادي بخيار بس يوناني",
+            "أبيض وبارد",
+            "أبيض بس للسمك"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Biryani",
+              "quote": "Biryani may be served with side dishes such as raita (yoghurt with cucumber, tomato, etc)"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-margherita-basil",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "الورق الأخضر فوق بيتزا مارغريتا ريحان.",
+          "subject": [
+            "بيتزا مارغريتا",
+            "Pizza Margherita"
+          ],
+          "prompt": "وش الورق الأخضر فوق بيتزا مارغريتا؟",
+          "options": [
+            "ريحان",
+            "نعناع",
+            "سبانخ",
+            "جرجير"
+          ],
+          "reasons": [
+            "ورقه يشبه الريحان",
+            "ينحط على بيتزا ثانية",
+            "ينحط على بيتزا ثانية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pizza_Margherita",
+              "quote": "fresh basil leaves, and extra virgin olive oil"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-mac-cheese-cheddar",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "جبن الماك آند تشيز الأشهر هو الشيدر.",
+          "subject": [
+            "ماك آند تشيز",
+            "Macaroni and cheese"
+          ],
+          "prompt": "وش الجبن المشهور في الماك آند تشيز؟",
+          "options": [
+            "شيدر",
+            "فيتا",
+            "حلوم",
+            "ريكوتا"
+          ],
+          "reasons": [
+            "جبن معروف في البيت",
+            "جبن معروف في المشاوي",
+            "جبن مكرونة إيطالية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Macaroni_and_cheese",
+              "quote": "macaroni covered in cheese sauce, most commonly cheddar sauce"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-spring-roll-chili",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "السبرينق رول يتغمس في صوص سويت تشيلي.",
+          "subject": [
+            "سبرينق رول",
+            "Spring roll"
+          ],
+          "prompt": "وش الصوص الأحمر الحلو مع السبرينق رول؟",
+          "options": [
+            "سويت تشيلي",
+            "سالسا",
+            "باربكيو",
+            "بافلو"
+          ],
+          "reasons": [
+            "أحمر وللتغميس",
+            "حلو وللتغميس",
+            "أحمر وفيه فلفل"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sweet_chili_sauce",
+              "quote": "egg rolls, lettuce wraps, chicken wings and spring rolls"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-taco-lime",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "التاكو ينعصر فوقه ليمون.",
+          "subject": [
+            "التاكو",
+            "Taco"
+          ],
+          "prompt": "وش يعصرون فوق التاكو؟",
+          "options": [
+            "ليمون",
+            "برتقال",
+            "رمان",
+            "أناناس"
+          ],
+          "reasons": [
+            "حمضي وينعصر",
+            "ينعصر ويعطي حموضة",
+            "معروف في المكسيك"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Taco",
+              "quote": "served with lime on the side for seasoning according to the diner's taste"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-california-roll-crab",
+          "variant": "filling",
+          "difficulty": "medium",
+          "brief": "رول كاليفورنيا حشوته كراب وأفوكادو وخيار.",
+          "subject": [
+            "رول كاليفورنيا",
+            "California roll"
+          ],
+          "prompt": "وش المأكول البحري في حشوة رول كاليفورنيا؟",
+          "options": [
+            "كراب",
+            "سلمون",
+            "تونة",
+            "روبيان"
+          ],
+          "reasons": [
+            "أشهر سمك في السوشي",
+            "سمك سوشي معروف",
+            "ينحط في رولات ثانية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/California_roll",
+              "quote": "is a type of sushi that contains imitation crab (or, rarely, real crab), avocado, and cucumber"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-fajita-peppers",
+          "variant": "filling",
+          "difficulty": "easy",
+          "brief": "الفاهيتا تنشوي مع بصل وفلفل ألوان.",
+          "subject": [
+            "الفاهيتا",
+            "Fajita"
+          ],
+          "prompt": "وش الخضار المشهورة مع لحم الفاهيتا؟",
+          "options": [
+            "فلفل ألوان وبصل",
+            "كوسا وباذنجان",
+            "جزر وبطاطس",
+            "بروكلي وذرة"
+          ],
+          "reasons": [
+            "خضار مشوية معروفة",
+            "خضار مع اللحم في الصالونة",
+            "خضار جنب الستيك"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Fajita",
+              "quote": "cooked with sauteed onions and bell peppers and served on a flour or corn tortilla"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-nachos-jalapeno",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "الشرائح الخضراء الحارة فوق الناتشوز هلابينو.",
+          "subject": [
+            "ناتشوز",
+            "Nachos"
+          ],
+          "prompt": "وش الشرائح الخضراء الحارة فوق الناتشوز؟",
+          "options": [
+            "هلابينو",
+            "خيار مخلل",
+            "زيتون أخضر",
+            "واسابي"
+          ],
+          "reasons": [
+            "شرائح خضراء بعد",
+            "شرائح خضراء تنحط فوقه",
+            "أخضر وحار"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Nachos",
+              "quote": "added shredded Colby cheese and sliced pickled jalapeño peppers"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-ramen-egg",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "الرامن ينحط فوقه بيض مسلوق.",
+          "subject": [
+            "الرامن",
+            "Ramen"
+          ],
+          "prompt": "وش ينحط مسلوق ومقسوم نصين فوق الرامن؟",
+          "options": [
+            "بيض",
+            "بطاطس",
+            "طماطم",
+            "جزر"
+          ],
+          "reasons": [
+            "تنسلق وتنقسم",
+            "تنقسم نصين",
+            "ينسلق في الشوربات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Ramen",
+              "quote": "kamaboko ('fish cakes'), nori ('seaweed'), boiled eggs, bean sprouts or black pepper"
+            }
+          ]
+        },
+        {
+          "key": "wld-with-lasagna-bechamel",
+          "variant": "filling",
+          "difficulty": "easy",
+          "brief": "الصوص الأبيض بين طبقات اللازانيا بشاميل.",
+          "subject": [
+            "اللازانيا",
+            "Lasagna"
+          ],
+          "prompt": "وش الصوص الأبيض بين طبقات اللازانيا؟",
+          "options": [
+            "بشاميل",
+            "ألفريدو",
+            "رانش",
+            "طحينة"
+          ],
+          "reasons": [
+            "أبيض وللمكرونة بعد",
+            "أبيض ومعروف",
+            "أبيض وتنخبز مع أكلات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lasagna",
+              "quote": "layered with a thick ragù and béchamel and corresponding to the most common version of the dish outside Italy"
+            }
+          ]
         }
       ]
     }

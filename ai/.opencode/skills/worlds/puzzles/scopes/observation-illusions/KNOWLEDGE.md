@@ -1898,7 +1898,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "A fence shows it in strips."
         }
       ],
-      "capacity": 90
+      "capacity": 90,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: شالها المالك في مراجعة العوائل."
     },
     {
       "familyKey": "what-joins-them",

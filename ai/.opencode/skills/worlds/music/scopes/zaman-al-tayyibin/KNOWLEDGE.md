@@ -345,7 +345,8 @@ credits, chart and view counts, anything about an artist's death.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ثواني الأغنية رقم ما يعرفه أحد.",
       "variants": [
         {
           "key": "track-length",
@@ -1400,7 +1401,8 @@ credits, chart and view counts, anything about an artist's death.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «من أي دولة؟» سهلة ومملة.",
       "variants": [
         {
           "key": "artist-to-country",

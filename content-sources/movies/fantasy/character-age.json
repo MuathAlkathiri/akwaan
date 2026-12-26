@@ -1,0 +1,193 @@
+[
+  {
+    "key": "fan-age-harry-hagrid",
+    "variant": "character-age",
+    "difficulty": "easy",
+    "brief": "Harry Potter كمّل 11 سنة ليلة جاه Hagrid.",
+    "subject": [
+      "Harry Potter",
+      "هاري بوتر"
+    ],
+    "prompt": "كم صار عمر Harry Potter ليلة جاه Hagrid؟",
+    "correctValue": 11,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter",
+        "quote": "On his eleventh birthday, Harry learned from Rubeus Hagrid that he was a wizard"
+      }
+    ]
+  },
+  {
+    "key": "fan-age-harry-goblet",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "Harry Potter دخل بطولة كأس النار وعمره 14 سنة.",
+    "subject": [
+      "Harry Potter",
+      "هاري بوتر"
+    ],
+    "prompt": "كم عمر Harry Potter في «Goblet of Fire»؟",
+    "correctValue": 14,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Harry_Potter",
+        "quote": "the person had to be seventeen to enter, and Harry was only fourteen"
+      }
+    ]
+  },
+  {
+    "key": "fan-age-tom-riddle",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "Tom Riddle في دفتر المذكرات عمره 16 سنة.",
+    "subject": [
+      "Tom Riddle",
+      "توم ريدل",
+      "Voldemort"
+    ],
+    "prompt": "كم عمر Tom Riddle اللي طلع من دفتر المذكرات؟",
+    "correctValue": 16,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Tom_Riddle's_Diary",
+        "quote": "communicate with the memory of the sixteen-year-old Tom Riddle"
+      }
+    ]
+  },
+  {
+    "key": "fan-age-newt",
+    "variant": "character-age",
+    "difficulty": "hard",
+    "brief": "Newt Scamander عمره 29 سنة في «Fantastic Beasts».",
+    "subject": [
+      "Newt Scamander",
+      "نيوت سكاماندر"
+    ],
+    "prompt": "كم عمر Newt في أول فيلم «Fantastic Beasts»؟",
+    "correctValue": 29,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "harrypotter Fandom",
+        "url": "https://harrypotter.fandom.com/wiki/Newton_Scamander",
+        "quote": "At age 29, even though he gave off the appearance of a slight, awkward man"
+      }
+    ]
+  },
+  {
+    "key": "fan-age-lucy",
+    "variant": "character-age",
+    "difficulty": "easy",
+    "brief": "Lucy عمرها 8 سنوات في أول فيلم من Narnia.",
+    "subject": [
+      "Lucy",
+      "لوسي",
+      "Lucy Pevensie"
+    ],
+    "prompt": "كم عمر Lucy في أول فيلم من «Narnia»؟",
+    "correctValue": 8,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "narnia Fandom",
+        "url": "https://narnia.fandom.com/wiki/Lucy_Pevensie_(Walden)",
+        "quote": "The Lion, the Witch and the Wardrobe Novel: 8 Film: 8"
+      }
+    ]
+  },
+  {
+    "key": "fan-age-edmund",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "Edmund عمره 10 سنوات في أول فيلم من Narnia.",
+    "subject": [
+      "Edmund",
+      "إدموند",
+      "Edmund Pevensie"
+    ],
+    "prompt": "كم عمر Edmund في أول فيلم من «Narnia»؟",
+    "correctValue": 10,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "narnia Fandom",
+        "url": "https://narnia.fandom.com/wiki/Edmund_Pevensie_(Walden)",
+        "quote": "The Lion, the Witch and the Wardrobe Novel: 10 Film: 10"
+      }
+    ]
+  },
+  {
+    "key": "fan-age-alan",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "Alan انحبس داخل لعبة Jumanji وعمره 12 سنة.",
+    "subject": [
+      "Alan",
+      "ألان",
+      "Alan Parrish"
+    ],
+    "prompt": "كم كان عمر Alan يوم سحبته لعبة «Jumanji»؟",
+    "correctValue": 12,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "jumanji Fandom",
+        "url": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+        "quote": "12-year-old Alan Parrish is out riding his bike"
+      },
+      {
+        "source": "hero Fandom",
+        "url": "https://hero.fandom.com/wiki/Alan_Parrish",
+        "quote": "Alan was first seen in 1969 as a 12-year-old boy"
+      }
+    ]
+  }
+]
