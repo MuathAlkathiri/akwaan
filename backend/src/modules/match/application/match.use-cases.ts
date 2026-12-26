@@ -1118,6 +1118,9 @@ export class MatchUseCases {
         usedContentItemIds: context.match.usedContentItemIds(
           context.occurrence.index,
         ),
+        playedChallenges: context.match.playedContentByChallenge(
+          context.occurrence.index,
+        ),
         ...(exposureScope ? { exposureScope, now } : {}),
       });
 
