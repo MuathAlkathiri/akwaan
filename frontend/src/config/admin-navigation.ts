@@ -6,6 +6,7 @@ import {
   Users,
   Network,
   Gift,
+  Heart,
   MessageSquareIcon,
   Mic,
   Music,
@@ -55,6 +56,14 @@ export const adminNavigation: AdminNavigationItem[] = [
     dashboardDescription: "مراجعة المرشحات واعتمادها كمسودات فقط.",
   },
   { label: "صندوق المراجعة", href: REVIEW_INBOX_HREF, icon: Inbox },
+  {
+    label: "ذوقي",
+    href: "/admin/taste",
+    icon: Heart,
+    showOnDashboard: true,
+    dashboardTitle: "ذوقي",
+    dashboardDescription: "ملاحظاتك لكل عالم، ووش قبلت ورفضت وعجبك.",
+  },
   {
     label: "مكتبة الأغاني",
     href: "/admin/song-library",

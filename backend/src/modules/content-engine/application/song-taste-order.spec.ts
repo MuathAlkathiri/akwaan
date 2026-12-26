@@ -20,7 +20,11 @@ const decided = (
 describe('the order a batch takes unused songs in', () => {
   const pin = (trackId: number, artistId: number, fame = 'known') => ({
     key: `${artistId}/${trackId}`,
-    artist: { artistId, name: `Singer ${artistId}`, nameAr: `مغني ${artistId}` },
+    artist: {
+      artistId,
+      name: `Singer ${artistId}`,
+      nameAr: `مغني ${artistId}`,
+    },
     trackId,
     titleAr: `أغنية ${trackId}`,
     titleStore: `Song ${trackId}`,
@@ -120,7 +124,10 @@ describe('the waiting songs in Admin', () => {
     for (const step of ['sort', 'limit', 'lean']) query[step] = () => query;
     query.exec = async () => rows;
     const service = new SongLibraryService(
-      { find: () => query, aggregate: () => ({ exec: async () => [] }) } as never,
+      {
+        find: () => query,
+        aggregate: () => ({ exec: async () => [] }),
+      } as never,
       { decided: () => songs } as never,
     );
     return (await service.list({ status })).songs.map(({ trackId }) => trackId);

@@ -540,7 +540,10 @@ describe('EngineAutopilotService', () => {
 
   it('names the families with favourites, never one that stopped', async () => {
     const loved = (familyKey: string) =>
-      decided(familyKey, 1, 1).map((one) => ({ ...one, favourite: true as const }));
+      decided(familyKey, 1, 1).map((one) => ({
+        ...one,
+        favourite: true as const,
+      }));
     const w = world({
       holds: [stoppedFamily('x')],
       decisions: { [FIRST]: [...loved('y'), ...loved('x'), ...loved('gone')] },

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
-import { Check, ExternalLink, RotateCcw, Undo2, X } from "lucide-react";
+import { Check, ExternalLink, Heart, RotateCcw, Undo2, X } from "lucide-react";
 
 import {
   AdminButton,
@@ -60,6 +60,8 @@ export function ReviewInbox() {
   const [mechanicKey, setMechanicKey] = useState("");
   /** Questions decided here and not known to be saved, by id. */
   const decided = useRef(new Map<string, { entry: InboxEntry; kind: "accept" | "reject" }>());
+  /** Questions tapped «عجبني», so a second try after a failure still says so. */
+  const favourites = useRef(new Set<string>());
   const decidedSinceLoad = useRef(false);
 
   const load = useCallback(async () => {
@@ -174,7 +176,17 @@ export function ReviewInbox() {
     decidedSinceLoad.current = true;
     setQueue((entries) => entries.filter((entry) => entry.candidateId !== current.candidateId));
     if (kind === "reject" && reason) decide({ kind, candidate: card, reason, note });
-    else decide({ kind: "accept", candidate: card });
+    else
+      decide({
+        kind: "accept",
+        candidate: card,
+        favourite: favourites.current.has(card.candidateId),
+      });
+  };
+
+  const love = () => {
+    if (current) favourites.current.add(current.candidateId);
+    take("accept");
   };
 
   const takeBack = () => {
@@ -182,6 +194,7 @@ export function ReviewInbox() {
     const back = candidate && decided.current.get(candidate.candidateId);
     if (!candidate || !back) return;
     decided.current.delete(candidate.candidateId);
+    favourites.current.delete(candidate.candidateId);
     setCards((existing) => new Map(existing).set(candidate.candidateId, candidate));
     setQueue((entries) => [back.entry, ...entries]);
     if (worldKey && back.entry.worldKey !== worldKey) setWorldKey("");
@@ -276,6 +289,7 @@ export function ReviewInbox() {
         hasDraft={Boolean(card?.publishedContentItemId)}
         hopeless={current?.section === "publish_failed" && card?.publishFailure?.retry === false}
         onAccept={() => take("accept")}
+        onLove={love}
         onReject={(reason, note) => take("reject", reason, note)}
         onUndo={held ? takeBack : undefined}
       />
@@ -386,6 +400,7 @@ function InboxBar({
   hasDraft,
   hopeless,
   onAccept,
+  onLove,
   onReject,
   onUndo,
 }: {
@@ -395,6 +410,8 @@ function InboxBar({
   /** Refused by a rule that still holds: the same accept fails again. */
   hopeless: boolean;
   onAccept: () => void;
+  /** Accepts, and marks the question as one the owner loves. */
+  onLove: () => void;
   onReject: (reason: OwnerRejectReason, note: string) => void;
   onUndo?: () => void;
 }) {
@@ -406,7 +423,7 @@ function InboxBar({
   /** The second tap of a double tap, meant for the question before this one. */
   const isSameTap = () => Date.now() - shownAt < SAME_TAP_MS;
 
-  const big = "min-h-14 flex-1 text-lead";
+  const big = "min-h-14 flex-1 px-3 text-lead";
   const openIt = entry && (
     <Link
       href={`/admin/content-engine?surface=review&${CANDIDATE_URL_PARAM}=${encodeURIComponent(entry.candidateId)}`}
@@ -459,7 +476,7 @@ function InboxBar({
             </>
           )}
           {entry && (
-            <div className="flex gap-3">
+            <div className="flex gap-2">
               {hasDraft ? (
                 openIt
               ) : (
@@ -494,6 +511,17 @@ function InboxBar({
                       قبول
                     </>
                   )}
+                </AdminButton>
+              )}
+              {entry.section === "ready" && (
+                <AdminButton
+                  className={big}
+                  onClick={() => {
+                    if (!isSameTap()) onLove();
+                  }}
+                >
+                  <Heart className="size-5" aria-hidden />
+                  عجبني
                 </AdminButton>
               )}
             </div>

@@ -68,9 +68,9 @@ describe('the taste of songs', () => {
       ...times(3, () => song('rejected', { artistId: 2 })),
       ...times(6, (n) => song('approved', { artistId: 10 + n })),
     ]);
-    expect(score(song('proposed', { artistId: 1, year: 1980 }))).toBeGreaterThan(
-      score(song('proposed', { artistId: 2 })),
-    );
+    expect(
+      score(song('proposed', { artistId: 1, year: 1980 })),
+    ).toBeGreaterThan(score(song('proposed', { artistId: 2 })));
   });
 });
 
@@ -84,9 +84,15 @@ describe('one song in four stays random', () => {
 
   it('counts on from one round to the next, and never mixes them', () => {
     const last = () => 0.999;
-    expect(weaveByTaste([[1, 2], [3, 4, 5, 6]], last)).toEqual([
-      1, 2, 3, 6, 4, 5,
-    ]);
+    expect(
+      weaveByTaste(
+        [
+          [1, 2],
+          [3, 4, 5, 6],
+        ],
+        last,
+      ),
+    ).toEqual([1, 2, 3, 6, 4, 5]);
   });
 
   it('asks for one random number in four', () => {

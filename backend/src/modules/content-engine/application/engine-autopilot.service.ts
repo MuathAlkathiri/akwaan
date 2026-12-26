@@ -495,10 +495,7 @@ export class EngineAutopilotService {
    * stopped here, and those the owner's last decisions show to be weak. And of
    * the rest, the ones with a favourite: they come up more often.
    */
-  private async families(
-    cell: CellKey,
-    round: Round,
-  ): Promise<AutomaticBatch> {
+  private async families(cell: CellKey, round: Round): Promise<AutomaticBatch> {
     const favoured: string[] = [];
     const leftOut: string[] = [...VOICE_FAMILY_KEYS];
     const { families } = this.contexts.resolveCanonicalFamiliesForScope(cell);
@@ -515,7 +512,9 @@ export class EngineAutopilotService {
         if (!isWeak(acceptance)) {
           if (
             !leftOut.includes(familyKey) &&
-            decisions.some((one) => one.familyKey === familyKey && one.favourite)
+            decisions.some(
+              (one) => one.familyKey === familyKey && one.favourite,
+            )
           )
             favoured.push(familyKey);
           continue;

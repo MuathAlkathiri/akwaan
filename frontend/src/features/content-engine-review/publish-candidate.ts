@@ -138,11 +138,21 @@ const reasonOrThrow = (error: unknown, otherwise?: string): string => {
   return refusalOfError(error, otherwise);
 };
 
-/** Accepts one question. Resolves to null, or to why it was not published, in the owner's words. */
-export async function acceptCandidate(candidate: ReviewCandidate): Promise<string | null> {
+/**
+ * Accepts one question, and marks it «عجبني» when asked to. Resolves to null,
+ * or to why it was not published, in the owner's words.
+ */
+export async function acceptCandidate(
+  candidate: ReviewCandidate,
+  favourite = false,
+): Promise<string | null> {
   try {
     const { results } = await api.bulkApproveAndPublishCandidates([
-      { ...(await prepareBulkItem(candidate)), ...warningShown(candidate) },
+      {
+        ...(await prepareBulkItem(candidate)),
+        ...warningShown(candidate),
+        ...(favourite ? { favourite: true } : {}),
+      },
     ]);
     const result = results[0];
     if (result?.status === "approved") return null;

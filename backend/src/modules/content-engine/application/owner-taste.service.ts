@@ -259,7 +259,9 @@ export class OwnerTasteService {
           : {}),
       })),
       avoid: [
-        ...new Set([...favourites, ...approvals].map(avoidLine).filter(Boolean)),
+        ...new Set(
+          [...favourites, ...approvals].map(avoidLine).filter(Boolean),
+        ),
       ],
     };
   }
@@ -353,7 +355,8 @@ export class OwnerTasteService {
           };
         })
         .filter(
-          (world) => world.text || world.saved || world.accepted || world.rejected,
+          (world) =>
+            world.text || world.saved || world.accepted || world.rejected,
         ),
     };
   }

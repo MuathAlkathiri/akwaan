@@ -80,7 +80,9 @@ describe('the taste notes', () => {
     const text = formatTasteNotes(['بدون قصة', 'اسأل عن الأكل'])!;
     expect(text).toContain('ذوق صاحب اللعبة');
     expect(text).toContain('SUBORDINATE TO CANONICAL RULES');
-    expect(text.indexOf('بدون قصة')).toBeLessThan(text.indexOf('اسأل عن الأكل'));
+    expect(text.indexOf('بدون قصة')).toBeLessThan(
+      text.indexOf('اسأل عن الأكل'),
+    );
     expect(formatTasteNotes(['  ', ''])).toBeUndefined();
   });
 
@@ -171,7 +173,12 @@ describe('the taste sections of the prompt', () => {
   });
 
   it('is today’s prompt when there is no taste to show', () => {
-    const empty = { notes: [], favourites: [], approvals: [], otherRejections: [] };
+    const empty = {
+      notes: [],
+      favourites: [],
+      approvals: [],
+      otherRejections: [],
+    };
     expect(parts({ ownerTaste: empty }).prompt).toBe(parts().prompt);
   });
 });

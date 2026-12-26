@@ -82,7 +82,9 @@ const question = (
     jobId,
     reviewStatus,
     reviewDecision: { decidedAt: new Date(clock * 1000), ...rest },
-    authoring: { assignedSlot: { familyKey, familyNameAr: `نوع ${familyKey}` } },
+    authoring: {
+      assignedSlot: { familyKey, familyNameAr: `نوع ${familyKey}` },
+    },
     draft: {
       prompt: { ar },
       answerPayload: { mode: 'match', acceptedAnswers: [`جواب ${ar}`] },
@@ -188,7 +190,11 @@ describe('what a batch is told about the owner’s taste', () => {
   });
 
   it('uses the first notes until one is saved, and never another World’s', async () => {
-    const saved = { worldKey: 'food', text: 'ملاحظة الأكل', updatedAt: new Date() };
+    const saved = {
+      worldKey: 'food',
+      text: 'ملاحظة الأكل',
+      updatedAt: new Date(),
+    };
     const { service } = setup([], [saved]);
     const footballNotes = (await service.forBatch(football())).taste.notes;
     expect(footballNotes).toEqual([
@@ -228,8 +234,9 @@ describe('the owner’s notes', () => {
     const { service, notes } = setup();
     let updatedAt: Date | null = null;
     for (let n = 1; n <= 7; n += 1) {
-      updatedAt = (await service.save('football', `نسخة ${n}`, updatedAt, 'admin'))
-        .updatedAt;
+      updatedAt = (
+        await service.save('football', `نسخة ${n}`, updatedAt, 'admin')
+      ).updatedAt;
     }
     expect((await service.forBatch(football())).taste.notes[1]).toBe('نسخة 7');
     expect(notes.rows[0].updatedBy).toBe('admin');
@@ -259,9 +266,9 @@ describe('the owner’s notes', () => {
     await expect(service.save('all', 'ثاني', null, 'x')).rejects.toThrow(
       ConflictException,
     );
-    await expect(
-      service.save('all', 'ثاني', new Date(0), 'x'),
-    ).rejects.toThrow(ConflictException);
+    await expect(service.save('all', 'ثاني', new Date(0), 'x')).rejects.toThrow(
+      ConflictException,
+    );
     await expect(
       service.save('all', 'ثاني', updatedAt, 'x'),
     ).resolves.toBeDefined();
@@ -293,7 +300,8 @@ describe('the page «ذوقي»', () => {
     ]);
     const { every, worlds } = await service.view();
     expect(every).toMatchObject({ worldKey: 'all', saved: false });
-    const of = (key: string) => worlds.find(({ worldKey }) => worldKey === key)!;
+    const of = (key: string) =>
+      worlds.find(({ worldKey }) => worldKey === key)!;
     expect(of('football')).toMatchObject({
       name: 'عالم كرة القدم',
       text: FIRST_TASTE_NOTES.football,
@@ -307,10 +315,18 @@ describe('the page «ذوقي»', () => {
         { mechanicKey: 'closest', name: 'نوع dull', rejected: 9, decided: 10 },
       ],
       recentFavourites: [
-        { candidateId: expect.any(String), question: 'يعجب', familyName: 'نوع f' },
+        {
+          candidateId: expect.any(String),
+          question: 'يعجب',
+          familyName: 'نوع f',
+        },
       ],
     });
-    expect(of('food')).toMatchObject({ accepted: 1, rejected: 0, favourites: 0 });
+    expect(of('food')).toMatchObject({
+      accepted: 1,
+      rejected: 0,
+      favourites: 0,
+    });
     // Nothing decided and no note: no card yet.
     expect(of('cars')).toBeUndefined();
   });

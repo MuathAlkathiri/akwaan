@@ -12,7 +12,7 @@ export const UNDO_MS = 5_000;
 export const SAME_TAP_MS = 500;
 
 export type InboxDecision =
-  | { kind: "accept"; candidate: ReviewCandidate }
+  | { kind: "accept"; candidate: ReviewCandidate; favourite?: boolean }
   | { kind: "reject"; candidate: ReviewCandidate; reason: OwnerRejectReason; note?: string };
 
 /**
@@ -47,7 +47,7 @@ export function useInboxDecisions(handlers: {
       try {
         refusal =
           decision.kind === "accept"
-            ? await acceptCandidate(candidate)
+            ? await acceptCandidate(candidate, decision.favourite)
             : await rejectWithReason(candidate, decision.reason, decision.note);
       } catch (error) {
         refusal = isStaleDecision(error) ? null : NOT_SAVED;

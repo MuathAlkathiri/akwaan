@@ -91,9 +91,7 @@ export class ContentEngineReviewController {
     @Param('candidateId') candidateId: string,
     @Body() dto: CandidateFavouriteDto,
   ) {
-    return envelope(
-      await this.review.setFavourite(candidateId, dto.favourite),
-    );
+    return envelope(await this.review.setFavourite(candidateId, dto.favourite));
   }
 
   @Post('candidates/:candidateId/assessment')
