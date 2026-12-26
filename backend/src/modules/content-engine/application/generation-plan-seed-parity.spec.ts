@@ -172,7 +172,9 @@ const ryoRequest = (overrides: Record<string, unknown> = {}) => ({
 });
 
 /** Admin service wired to the real planner, with mutable coverage. */
-const buildAdmin = (opts: { catalogThrows?: boolean } = {}) => {
+const buildAdmin = (
+  opts: { catalogThrows?: boolean; ownerTaste?: unknown } = {},
+) => {
   const state = {
     coverage: coverageReport({ 'anagram-rearrange': 3, 'plural-form': 1 }),
   };
@@ -216,6 +218,13 @@ const buildAdmin = (opts: { catalogThrows?: boolean } = {}) => {
     undefined,
     undefined,
     historicalCoverage as never,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    opts.ownerTaste as never,
   );
   return { service, jobs, budget, contexts, historicalCoverage, state };
 };
@@ -379,6 +388,97 @@ describe('C-9 Generation Plan Seed Parity', () => {
       );
     });
 
+    it('prices, approves and later sends one and the same taste', async () => {
+      const taste = {
+        taste: {
+          notes: ['سؤال مباشر بجملة وحدة.'],
+          favourites: [{ familyKey: 'plural-form', question: 'وش جمع باب؟' }],
+          approvals: [],
+          otherRejections: [],
+        },
+        avoid: ['وش جمع باب؟'],
+      };
+      const bare = await buildAdmin().service.preflight(ryoRequest());
+      const forBatch = jest.fn(async () => taste);
+      const { service, jobs } = buildAdmin({ ownerTaste: { forBatch } });
+      const preflight = await service.preflight(ryoRequest());
+      expect(forBatch).toHaveBeenCalledWith({
+        worldKey: WORLD,
+        mechanicKey: MECHANIC,
+        familyKeys: [
+          ...new Set(preflight.generationPlan!.slots!.map((s) => s.familyKey)),
+        ],
+      });
+      await service.submit(
+        { ...ryoRequest(), planDigest: preflight.planDigest },
+        { actorId: 'admin-1' } as never,
+      );
+      // What Submit priced is what the job keeps.
+      const approved = jobs.submit.mock.calls[0][0].approvedTaste!;
+      expect(approved).toEqual(taste);
+
+      const reserve = jest.fn(async () => ({ reservedMicros: 0 }));
+      const generator = new CandidateGeneratorService(
+        { updateOne: jest.fn(() => ({ exec: async () => ({}) })) } as never,
+        { holdsLease: jest.fn(async () => true) } as never,
+        { estimate: jest.fn(estimateFn), reserve } as never,
+        makeConfig(),
+        {
+          generateText: jest.fn(async () => {
+            throw new Error('provider not under test');
+          }),
+        } as never,
+      );
+      await generator
+        .generate({
+          jobId: 'job-taste-parity',
+          leaseEpoch: 1,
+          attempt: 1,
+          context: resolvedCtx as never,
+          count: TARGET,
+          generationPlan: preflight.generationPlan,
+          generationSpec: preflight.generationSpec,
+          ownerTaste: approved.taste,
+          existingPrompts: approved.avoid,
+        })
+        .catch(() => undefined);
+      const [{ expected }] = reserve.mock.calls[0] as unknown as [
+        { expected: { promptTokens: number; maxOutputTokens: number } },
+      ];
+      expect(preflight.generationEstimatedMicros).toBe(
+        expected.promptTokens + expected.maxOutputTokens,
+      );
+      expect(preflight.generationEstimatedMicros!).toBeGreaterThan(
+        bare.generationEstimatedMicros!,
+      );
+    });
+
+    it('asks for a new price when the taste changed before Submit', async () => {
+      let notes = ['قصير'];
+      const { service, jobs } = buildAdmin({
+        ownerTaste: {
+          forBatch: async () => ({
+            taste: {
+              notes,
+              favourites: [],
+              approvals: [],
+              otherRejections: [],
+            },
+            avoid: [],
+          }),
+        },
+      });
+      const preflight = await service.preflight(ryoRequest());
+      notes = ['ملاحظة أطول بكثير من اللي انحسب سعرها في المعاينة'];
+      await expect(
+        service.submit(
+          { ...ryoRequest(), planDigest: preflight.planDigest },
+          { actorId: 'admin-1' } as never,
+        ),
+      ).rejects.toThrow('PREFLIGHT_PLAN_DRIFT');
+      expect(jobs.submit).not.toHaveBeenCalled();
+    });
+
     it('the pre-C-9 seeds (static fallback, jobId) would not have reproduced the Preflight plan', async () => {
       const { service, contexts, historicalCoverage } = buildAdmin();
       const preflight = await service.preflight(ryoRequest());
@@ -473,13 +573,30 @@ describe('C-9 Generation Plan Seed Parity', () => {
         requestHashOf(base),
       );
 
-      const first = await jobService.submit({ ...base, approvedPlan: plan });
+      const taste = {
+        taste: {
+          notes: ['ذوق'],
+          favourites: [],
+          approvals: [],
+          otherRejections: [],
+        },
+        avoid: [],
+      };
+      expect(
+        requestHashOf({ ...base, approvedPlan: plan, approvedTaste: taste }),
+      ).toBe(requestHashOf(base));
+      const first = await jobService.submit({
+        ...base,
+        approvedPlan: plan,
+        approvedTaste: taste,
+      });
       expect(first.created).toBe(true);
       const stored = db.get(requestHashOf(base))!;
       const pending = (
         stored.stageCheckpoints as Record<string, Record<string, unknown>>
       )[APPROVED_PLAN_CHECKPOINT_STAGE];
       expect(pending.approvedPlan).toEqual(plan);
+      expect(pending.approvedTaste).toEqual(taste);
       expect(pending.generationPlanDigest).toBe(plan.digest);
       expect(pending.planSeed).toBe(computeGenerationPlanSeed(spec));
 

@@ -2333,6 +2333,19 @@ describe('automatic batches', () => {
     return { service, contexts, planned, fallback, submit };
   };
 
+  it('tells the planner which families the owner loves', async () => {
+    const { service, planned } = setUp();
+    await service.preflight(
+      automatic({
+        automatic: { leaveOutFamilyKeys: ['x'], favouredFamilyKeys: ['f'] },
+      }),
+    );
+    expect(planned.mock.calls[0][0].scopeDiversityConstraints).toMatchObject({
+      forbiddenFamilyKeys: ['x'],
+      favouredFamilyKeys: ['f'],
+    });
+  });
+
   it('plans only what was never asked', async () => {
     const { service, planned } = setUp();
     const ready = await service.preflight(automatic());

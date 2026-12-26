@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import type { BatchTaste } from './owner-taste.service';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { createHash } from 'crypto';
@@ -48,6 +49,8 @@ export interface SubmitJobInput {
    * unchanged and a deduplicated resubmission keeps the first approved plan.
    */
   approvedPlan?: GenerationPlan | null;
+  /** The owner's taste Submit priced with that plan; kept beside it. */
+  approvedTaste?: BatchTaste | null;
   createdBy?: string | null;
   createdByEmail?: string | null;
 }
@@ -60,6 +63,7 @@ export const APPROVED_PLAN_CHECKPOINT_STAGE = 'pending' as const;
 
 const initialStageCheckpoints = (
   approvedPlan: GenerationPlan | null | undefined,
+  approvedTaste: BatchTaste | null | undefined,
   now: Date,
 ): Record<string, Record<string, unknown>> =>
   approvedPlan
@@ -67,6 +71,7 @@ const initialStageCheckpoints = (
         [APPROVED_PLAN_CHECKPOINT_STAGE]: {
           completedAt: now.toISOString(),
           approvedPlan,
+          ...(approvedTaste ? { approvedTaste } : {}),
           generationPlanDigest: approvedPlan.digest,
           planSeed: approvedPlan.seed ?? null,
         },
@@ -191,6 +196,7 @@ export class GenerationJobService {
             pipelineStage: 'pending' as EnginePipelineStage,
             stageCheckpoints: initialStageCheckpoints(
               input.approvedPlan,
+              input.approvedTaste,
               new Date(),
             ),
             awaitingReviewReason: null,

@@ -150,6 +150,8 @@ export interface BulkApproveAndPublishItem {
   approveComposerMedia?: boolean;
   /** Only from a screen that drew the search's disagreement beside this tap. */
   searchContradictionShown?: boolean;
+  /** «عجبني»: only from its own tap on this question. */
+  favourite?: boolean;
 }
 
 export interface BulkApproveAndPublishItemResult {

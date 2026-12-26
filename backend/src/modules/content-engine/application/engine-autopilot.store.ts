@@ -258,13 +258,18 @@ export class EngineAutopilotStore {
           reviewStatus: 1,
           'reviewDecision.reasonCode': 1,
           'reviewDecision.decidedAt': 1,
+          'reviewDecision.favourite': 1,
           'authoring.assignedSlot.familyKey': 1,
         },
       )
       .lean<
         Array<{
           reviewStatus: string;
-          reviewDecision: { reasonCode?: string; decidedAt?: Date | string };
+          reviewDecision: {
+            reasonCode?: string;
+            decidedAt?: Date | string;
+            favourite?: boolean;
+          };
           authoring: { assignedSlot: { familyKey: string } };
         }>
       >()
@@ -273,6 +278,9 @@ export class EngineAutopilotStore {
       familyKey: authoring.assignedSlot.familyKey,
       approved: reviewStatus === 'approved',
       duplicate: reviewDecision?.reasonCode === 'DUPLICATE',
+      ...(reviewStatus === 'approved' && reviewDecision?.favourite === true
+        ? { favourite: true as const }
+        : {}),
       decidedAt: new Date(reviewDecision?.decidedAt ?? 0),
     }));
   }

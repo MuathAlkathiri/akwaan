@@ -113,7 +113,7 @@ describe('the families a batch is held to', () => {
 describe('a batch the server started by itself', () => {
   const hash = (over: Partial<GenerationSpecification> = {}) =>
     computeGenerationRequestHash(spec(over));
-  const built = (automatic?: { leaveOutFamilyKeys: string[] } | null) =>
+  const built = (automatic?: GenerationSpecification['automatic'] | null) =>
     buildGenerationSpecification({
       context: {
         worldKey: 'football',
@@ -139,6 +139,21 @@ describe('a batch the server started by itself', () => {
     expect(hash({ automatic: { leaveOutFamilyKeys: [] } })).not.toBe(hash());
     expect(hash({ automatic: { leaveOutFamilyKeys: ['a'] } })).not.toBe(
       hash({ automatic: { leaveOutFamilyKeys: [] } }),
+    );
+  });
+
+  it('carries the favoured families, and is the same request without any', () => {
+    const automatic = { leaveOutFamilyKeys: ['a'] };
+    const favoured = built({ ...automatic, favouredFamilyKeys: ['d', 'c'] });
+    expect(favoured.automatic).toEqual({
+      ...automatic,
+      favouredFamilyKeys: ['c', 'd'],
+    });
+    expect(built({ ...automatic, favouredFamilyKeys: [] }).automatic).toEqual(
+      automatic,
+    );
+    expect(hash({ automatic: favoured.automatic })).not.toBe(
+      hash({ automatic }),
     );
   });
 
