@@ -7,6 +7,7 @@ import {
   COUNTRY_FLAG_FAMILY,
   countryFlagsLeft,
 } from './composed-country-flags';
+import { drawnTitlesLeft, isInDrawingsFamily } from './composed-in-drawings';
 import { firstNoteArtistsOf } from './first-note-artists';
 import { unusedPins } from './first-note-asked-songs';
 import {
@@ -50,6 +51,11 @@ export function familyRoomLeft(input: {
   const { family, mechanicKey, used } = input;
   if (family.familyKey === COUNTRY_FLAG_FAMILY) {
     return { total: countryFlagsLeft(input.scopeKey, used) };
+  }
+  if (isInDrawingsFamily(family.familyKey)) {
+    return {
+      total: drawnTitlesLeft(family.familyKey, input.scopeKey, used),
+    };
   }
   if (mechanicKey === FIRST_NOTE_SLUG) {
     const pinned = firstNoteSongsOf(input.scopeKey, input.songPins);

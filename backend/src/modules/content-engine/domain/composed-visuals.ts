@@ -137,6 +137,8 @@ const EASED_WALKED = new Set([
   'thread-length',
   'bomb-number-puzzles',
   'structured-subitizing-count',
+  'film-in-drawings',
+  'song-in-drawings',
 ]);
 
 /** A family whose templates each walk a list, once a batch (`nextOf`). */
