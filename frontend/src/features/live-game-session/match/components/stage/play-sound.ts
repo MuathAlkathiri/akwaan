@@ -44,7 +44,10 @@ export type PlaySoundName =
   | "bell"
   | "title"
   | "roll"
-  | "fanfare";
+  | "fanfare"
+  | "draw"
+  | "clap"
+  | "cheer";
 
 type Out = AudioNode;
 
@@ -140,6 +143,56 @@ function note(
   osc(c, o, t, f, d, v);
   osc(c, o, t, f * 3.93, d * 0.28, v * 0.28);
   osc(c, o, t, f * 9.2, 0.04, v * 0.12);
+}
+
+/** A level that rises, stays and falls: a crowd, where `env` is a strike. */
+function swell(
+  c: BaseAudioContext,
+  o: Out,
+  t: number,
+  d: number,
+  v: number,
+  rise = 0.3,
+) {
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(v, t + rise);
+  g.gain.setValueAtTime(v, t + d * 0.45);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  g.connect(o);
+  return g;
+}
+
+/** Many hands: short bursts scattered through one buffer, thinning at the end. */
+function applause(
+  c: BaseAudioContext,
+  o: Out,
+  t: number,
+  d: number,
+  v: number,
+  perSecond: number,
+) {
+  const rate = c.sampleRate;
+  const n = Math.ceil(rate * d);
+  const b = c.createBuffer(1, n, rate);
+  const data = b.getChannelData(0);
+  const length = Math.floor(rate * 0.016);
+  for (let k = 0; k < d * perSecond; k += 1) {
+    const from = Math.floor(Math.random() * (n - length));
+    const loud = 0.35 + Math.random() * 0.65;
+    for (let i = 0; i < length; i += 1) {
+      data[from + i]! +=
+        (Math.random() * 2 - 1) * loud * Math.exp((-6 * i) / length);
+    }
+  }
+  const s = c.createBufferSource();
+  const q = c.createBiquadFilter();
+  s.buffer = b;
+  q.type = "bandpass";
+  q.frequency.value = 1500;
+  q.Q.value = 0.6;
+  s.connect(q).connect(swell(c, o, t, d, v));
+  s.start(t);
 }
 
 const POP_STEPS = [392, 440, 523.25, 587.33, 659.25, 783.99, 880] as const;
@@ -389,9 +442,17 @@ const RECIPES: Record<
       osc(c, o, t + d, 150, 0.04, 0.1 + i * 0.01, "triangle", 110);
     }
   },
-  /** The winner's fanfare. */
+  /** The winner's fanfare: brass over drums, with a held last chord. */
   fanfare(c, o, t) {
     osc(c, o, t, 110, 0.5, 0.6, "sine", 48);
+    [0.42, 0.78, 1, 1.5, 1.75, 2].forEach((d) => {
+      osc(c, o, t + d, 130, 0.4, 0.55, "sine", 55);
+      noise(c, o, t + d, 0.09, 0.22, "lowpass", 1400);
+    });
+    [261.63, 392, 523.25, 659.25].forEach((f) =>
+      osc(c, o, t + 2, f, 2.2, 0.15, "triangle", 0, 0.03),
+    );
+    noise(c, o, t + 2, 1.8, 0.16, "highpass", 5200);
     noise(c, o, t, 1.3, 0.2, "highpass", 4200);
     (
       [
@@ -415,6 +476,51 @@ const RECIPES: Record<
     [2093, 2637, 3136, 3520, 4186].forEach((f, i) =>
       osc(c, o, t + 1.35 + i * 0.1, f, 0.3, 0.07),
     );
+  },
+  /** Nobody took it: two level notes and a friendly close. */
+  draw(c, o, t) {
+    [0, 0.22].forEach((d) => {
+      note(c, o, t + d, 523.25, 0.3, 0.4);
+      osc(c, o, t + d, 261.63, 0.2, 0.25, "triangle");
+    });
+    [523.25, 659.25, 783.99].forEach((f, i) =>
+      note(c, o, t + 0.5 + i * 0.06, f, 0.9, 0.28),
+    );
+  },
+  /** A few seconds of clapping. */
+  clap(c, o, t) {
+    applause(c, o, t, 3.2, 0.9, 70);
+  },
+  /** The whole room on its feet: clapping, a roar and whistles (about 6 s). */
+  cheer(c, o, t) {
+    applause(c, o, t, 6, 1, 150);
+    // The roar: breath around the vowel of a shout.
+    const n = Math.ceil(c.sampleRate * 2);
+    const b = c.createBuffer(1, n, c.sampleRate);
+    const data = b.getChannelData(0);
+    for (let i = 0; i < n; i += 1) data[i] = Math.random() * 2 - 1;
+    [
+      [720, 5.2, 0.55],
+      [1180, 4.6, 0.36],
+      [2500, 3.6, 0.12],
+    ].forEach(([f, d, v]) => {
+      const s = c.createBufferSource();
+      const q = c.createBiquadFilter();
+      s.buffer = b;
+      s.loop = true;
+      q.type = "bandpass";
+      q.Q.value = 1.6;
+      q.frequency.setValueAtTime(f! * 0.8, t);
+      q.frequency.linearRampToValueAtTime(f! * 1.12, t + 0.7);
+      q.frequency.linearRampToValueAtTime(f! * 0.85, t + d!);
+      s.connect(q).connect(swell(c, o, t, d!, v!, 0.55));
+      s.start(t);
+      s.stop(t + d!);
+    });
+    [0.5, 1.7, 2.9].forEach((d, i) => {
+      osc(c, o, t + d, 1500 + i * 180, 0.22, 0.09, "sine", 2500, 0.03);
+      osc(c, o, t + d + 0.22, 2500, 0.4, 0.09, "sine", 1700 + i * 150, 0.03);
+    });
   },
 };
 
