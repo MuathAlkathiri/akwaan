@@ -154,6 +154,10 @@ export class CandidateApprovalDto {
   @IsOptional()
   @IsBoolean()
   searchContradictionShown?: boolean;
+  /** «عجبني»: a tap of its own on this question, never implied. */
+  @IsOptional()
+  @IsBoolean()
+  favourite?: boolean;
   @IsOptional()
   @IsIn(['HUMAN_DIRECT_REVIEW'])
   assessmentBasis?: 'HUMAN_DIRECT_REVIEW';
@@ -225,6 +229,10 @@ export class CreateCandidateDraftDto {
   searchContradictionShown?: boolean;
 }
 
+export class CandidateFavouriteDto {
+  @IsBoolean() favourite!: boolean;
+}
+
 export class BulkApproveAndPublishItemDto {
   @Transform(trimString)
   @IsString()
@@ -251,6 +259,10 @@ export class BulkApproveAndPublishItemDto {
   @IsOptional()
   @IsBoolean()
   searchContradictionShown?: boolean;
+  /** «عجبني»: a tap of its own on this question, never implied. */
+  @IsOptional()
+  @IsBoolean()
+  favourite?: boolean;
 }
 
 export class BulkApproveAndPublishDto {

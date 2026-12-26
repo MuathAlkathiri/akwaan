@@ -108,6 +108,9 @@ export function createDeterministicRng(seedStr: string): () => number {
   };
 }
 
+/** How much more often a family with a favourite is drawn. */
+const FAVOURED_FAMILY_WEIGHT = 1.5;
+
 /**
  * Families held to a smaller share of a batch than the ordinary cap allows.
  *
@@ -594,7 +597,12 @@ export function allocateCreativeSlots(
       config.softCapDiscount,
     );
 
-    const compositeWeight = fitMultiplier * saturationWeight;
+    const compositeWeight =
+      fitMultiplier *
+      saturationWeight *
+      (input.scopeConstraints?.favouredFamilyKeys?.includes(fam.familyKey)
+        ? FAVOURED_FAMILY_WEIGHT
+        : 1);
 
     // Determine max allowed slots for this family
     let maxAllowedSlots: number;

@@ -549,6 +549,41 @@ describe('CreativeSlotAllocator (Slice 3A)', () => {
     });
   });
 
+  describe('8c. Families the owner loves (favouredFamilyKeys)', () => {
+    /** How many slots `family-1` gets over many seeds. */
+    const slotsOfFirst = (scopeConstraints?: object) =>
+      Array.from({ length: 200 }, (_, seed) =>
+        allocateCreativeSlots({
+          worldKey: 'puzzles',
+          scopeKey: 'wordplay-letters',
+          mechanicKey: 'read-your-opponent',
+          count: 5,
+          difficultyQuotas: { medium: 5 },
+          catalog: createMockCatalog(6),
+          seed: String(seed),
+          scopeConstraints,
+        }),
+      )
+        .flatMap((plan) => plan.slots)
+        .filter((slot) => slot.familyKey === 'family-1').length;
+
+    it('come up more often, and still leave room for the others', () => {
+      const usual = slotsOfFirst();
+      const favoured = slotsOfFirst({ favouredFamilyKeys: ['family-1'] });
+      expect(favoured).toBeGreaterThan(usual * 1.1);
+      expect(favoured).toBeLessThan(1000 / 2);
+    });
+
+    it('stay out when the batch may not draw from them', () => {
+      expect(
+        slotsOfFirst({
+          favouredFamilyKeys: ['family-1'],
+          forbiddenFamilyKeys: ['family-1'],
+        }),
+      ).toBe(0);
+    });
+  });
+
   describe('8b. What each family has left (roomLeft, automatic batches)', () => {
     const plan =
       (

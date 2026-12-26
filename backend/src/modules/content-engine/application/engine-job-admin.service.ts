@@ -68,6 +68,7 @@ import {
   generationMaxOutputTokens,
   generationModelFor,
   validateTargetCount,
+  type AutomaticBatch,
 } from '../domain/generation-specification';
 import {
   resolveCanonicalWorld,
@@ -161,7 +162,7 @@ export interface PreflightRequest {
    * A batch the server starts by itself; see `AutomaticBatch`. Never on the
    * request DTOs, so no page can send it.
    */
-  automatic?: { leaveOutFamilyKeys: string[] } | null;
+  automatic?: AutomaticBatch | null;
 }
 
 export interface SubmitJobRequest extends PreflightRequest {
@@ -514,6 +515,13 @@ export class EngineJobAdminService {
               forbiddenFamilyKeys: [
                 ...generationSpec.automatic.leaveOutFamilyKeys,
               ],
+              ...(generationSpec.automatic.favouredFamilyKeys
+                ? {
+                    favouredFamilyKeys: [
+                      ...generationSpec.automatic.favouredFamilyKeys,
+                    ],
+                  }
+                : {}),
               roomLeft: this.roomLeft(generationSpec, history),
             },
           }

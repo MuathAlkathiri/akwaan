@@ -24,6 +24,7 @@ import {
   CandidateApprovalDto,
   CandidateAssessmentDto,
   CandidateEditDto,
+  CandidateFavouriteDto,
   CandidateMediaReviewDto,
   CandidateMediaRightsAcknowledgementDto,
   CandidateMediaSuggestionDto,
@@ -82,6 +83,17 @@ export class ContentEngineReviewController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return envelope(await this.review.edit(candidateId, dto, user));
+  }
+
+  /** «عجبني» on an approved question, and taking it back. */
+  @Patch('candidates/:candidateId/favourite')
+  async favourite(
+    @Param('candidateId') candidateId: string,
+    @Body() dto: CandidateFavouriteDto,
+  ) {
+    return envelope(
+      await this.review.setFavourite(candidateId, dto.favourite),
+    );
   }
 
   @Post('candidates/:candidateId/assessment')

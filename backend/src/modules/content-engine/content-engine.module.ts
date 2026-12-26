@@ -108,6 +108,7 @@ import {
   EngineTasteNoteSchema,
 } from './schemas/engine-taste-note.schema';
 import { SongLibraryFeed } from './application/song-library-feed.service';
+import { ContentEngineTasteController } from './presentation/content-engine-taste.controller';
 import { ContentEngineSongLibraryController } from './presentation/content-engine-song-library.controller';
 import {
   EngineSongLibraryDocument,
@@ -303,6 +304,7 @@ import {
     ContentEngineAutopilotController,
     ContentEngineMediaLibraryController,
     ContentEngineSongLibraryController,
+    ContentEngineTasteController,
     YoutubeProbeController,
     ContentEngineAnswerAliasController,
   ],

@@ -112,6 +112,8 @@ export const DEFAULT_PLANNER_DIVERSITY_CONFIG: Readonly<PlannerDiversityConfig> 
 export interface ScopeDiversityConstraint {
   allowedFamilyKeys?: string[];
   forbiddenFamilyKeys?: string[];
+  /** Drawn more often where several families could take a slot. */
+  favouredFamilyKeys?: string[];
   maxSlotsPerFamily?: Record<string, number>;
   exactFamilyDistribution?: Record<string, number>;
   /**
