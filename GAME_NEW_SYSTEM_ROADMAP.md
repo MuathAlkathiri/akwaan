@@ -175,6 +175,7 @@ live-game-sessions; physical-device QA (#38, #41); final `Akwaan-prd` migration.
 
 - **Shipped (2026-11-19) — المرحلة board redrawn on the approved station map ([PR #74](https://github.com/MuathAlkathiri/akwaan/pull/74)):** ✅ Design approved and merged to `main`; Vercel Production deployed. Squares became discs sized to leave the serpentine run visible between them, numerals returned to disc centres, safe tiles carry checkpoint green, and the surface gained the approved artboard's orbital ground, tactical grid, corner brackets and the printed 1 → 16 run. Routes were rebuilt as the four-layer tube (halo · navy casing · gold or red core · highlight) and now mount only where they currently mean something — a token on the source tile, or the square firing mid-replay — because eleven routes converge on five destination tiles and drawing them all at rest buried the board; the destination badge carries the route until the tube is worth seeing. The tile-face test's square assertion was updated to count discs. ⚠️ The pre-merge test run was executed from the repo root, where `@/` does not resolve, so it reported "no tests" rather than passing; the suite was re-run from `frontend/` after the merge.
 
+- **Design approved (2026-12-22) — RYO new round (§6.1, §8):** 🟡 replaces the symmetric matrix below: a correct answer and a correct read each pay +1, nothing is deducted, and a private confession and an 8-second confrontation are added. Not implemented.
 - **In progress (2026-11-19) — RYO payoff matrix made symmetric (§6.1, §8):** 🟡 Product direction approved; 🚧 backend implemented on `feat/ryo-payoff`, not yet merged or deployed. **Update 2026-11-20:** merged to `main` as PR #75 (`568e73a`) but **not deployed** — Render `b5fa23bf` runs the previous matrix; the approved design is implemented; deployment waits for the tutorial outcome derivation to be aligned with §6.1, its test updated, regressions run and an explicit backend deployment authorization (debt #49, #50). `RyoPayoffMatrixRule` now resolves one question — did the deciding team's read match the outcome — paying `+1` when it did and `−1` when it did not, and emits a second event (`ryo.trust.vindicated`) paying the answering team `+1` when it was doubted and right anyway. Existing reason codes are deliberately unchanged: `ryo-demo-scenario.ts` and the explainer suites key off them and are under concurrent authorship. ⬜ Player-facing copy — the explainer and the `شاكك فيهم`/`متأكد منهم` option descriptions in `ryo-decision.presentation.ts`, which still describe the old payoff — is owned by the concurrent tutorial workstream and is **not** covered by this change. ⬜ Backend suite not yet run (fresh worktree without `node_modules`).
 
 - **New workstream opened (2026-11-18) — Universal Interactive Mechanic Tutorials — V6 Experience Expansion (§22.1.2):** 🟡 Product direction approved; 🚧 implementation and Production publication in progress. *(Historical — superseded 2026-11-20: 19 World-specific tutorials published in Production; see §22.1.2.)* Every eligible playable mechanic will use the approved V6 stage language, canonical GSAP timeline architecture, and Admin-managed example scenarios (`worldId + challengeTypeId` → generic mechanic fallback → no tutorial) with server-derived outcomes. RYO V6 is live in Production; 10 additional mechanics already have Codex-authored GSAP explainers, scenario types, backend policies, and Admin editors on `main`, but still require V6 stage/phone alignment, `GenericV6TutorialSection` timeline-playback synchronization, `OddPieceTutorialEditor` V2 scoped authoring support, and authorized Production tutorial publication (plus `Moving XO` tutorial implementation once its final Arabic name/choreography is approved). See §22.1.2.
@@ -1254,6 +1255,7 @@ committed, pushed, or deployed.** Detail and evidence in **§22**.
 - [ ] Music `first-note` tutorial — audio asset and tutorial playback support (§19 #52)
 - [ ] Combo tutorial third-question display and stage-four label polish (§19 #53)
 - [ ] RYO (approved §6.1 payoff, merged in #75): align the tutorial outcome derivation and its test, run gameplay/scoring regressions, then deploy the backend only with explicit authorization (§19 #49, #50)
+- [ ] RYO new round (approved 2026-12-22, §6.1): confession, 8-second confrontation, no deductions. Published tutorials store outcomes from the previous rule and need an owner decision
 - [ ] Admin permanent deletion — set the operator allowlist and verify in Production (§19 #35)
 - [ ] Phase 1 Readiness / Match Parity — 📦 archived; resolve the review follow-ups before any integration (§19 #54)
 - [ ] Top 5 final-player removal race — fix with a real-Mongo regression test (§19 #51)
@@ -1400,7 +1402,7 @@ A Signature mechanic occupies a 4-slot position but **may define its own interna
 - At 2 items: item one is learning, item two is playing. **50% of the challenge is consumed by comprehension.**
 - At 3 items: item one is learning, items two and three are real play — with room for tactics to develop.
 
-RYO benefits most. A steal decision on item three is genuinely smarter than on item one, because the team has built a read on their opponent. Two items never allow that read to form.
+RYO benefits most. A read on item three is genuinely smarter than on item one, because the team has built a read on their opponent. Two items never allow that read to form.
 
 Secondary benefit: 12 transitions instead of 18, which is cleaner pacing.
 
@@ -1408,7 +1410,7 @@ Secondary benefit: 12 transitions instead of 18, which is cleaner pacing.
 
 | Family | Per-item budget |
 |---|---|
-| RYO | ~25s (10s blind window + reveal) |
+| RYO | Up to 60s question + up to 8s confrontation + reveal *(approved 2026-12-22, §6.1)* |
 | Relational | ~25s |
 | **Co-op** | **45s — reduced from 60s, see below** |
 | Signature | Mechanic-defined |
@@ -1628,34 +1630,52 @@ found in the Football wave before promotion and repaired; the wave was then re-v
 
 RYO is not a layer wrapped around questions. **It is the format that replaces them.** Wherever the legacy system had a host-judged trivia question, this system has an RYO exchange.
 
+> 🟡 **DESIGN APPROVED — NOT IMPLEMENTED (owner, 2026-12-22).** The round and points below replace the symmetric
+> matrix of 2026-11-19. Until the new round ships, the code still runs the previous rule, kept at the end of this
+> section. Reason for the change: many players did not understand the two buttons or the points, and what they enjoyed
+> was personal — what their rival was really doing, and the teasing afterwards.
+
 **Flow:**
 1. A knowledge prompt appears on the shared screen as multiple-choice (2–4 options) or numeric-estimate. **Never open free text** — this is what makes host-free judging possible.
-2. A ~10-second simultaneous blind window opens:
-   - **Answering team** privately selects their answer on their phone.
-   - **Opposing team** privately chooses **Steal** or **Trust** on their phone.
-   - Neither side receives any data about the other's in-progress state.
-3. Simultaneous reveal: answer, correctness, and the opponent's choice appear together.
-4. Score resolves automatically. No host action.
+2. **Question, 60 seconds.** Both players act from the first second; neither waits for the other.
+   - **The answerer** picks an answer, then sends it with a private confession: «أعرفها» or «بهبد».
+   - **The reader** predicts whether the answer will be right: «إيه» or «لا», and may change it until the confrontation starts or time ends.
+   - The shared screen says only that a side has finished, never what it chose. Nobody is told that a read was changed.
+3. **Confrontation, 8 seconds,** once both have finished. The screen announces the read. The reader may lock it («ثابت», which reveals at once) or flip it («غيّرت رأيي»); a flip does not extend the clock. With no press, the last read counts.
+4. **Reveal, in order:** the read, the answer, the confession, then the closing line.
+5. Score resolves automatically. No host action.
 
-**Payoff matrix (symmetric — revised 2026-11-19, do not simplify):**
+**Points:**
 
-> **Release status (2026-11-20):** this matrix is the **approved** RYO scoring design and is implemented and merged in
-> `main` (PR #75), but it is **not yet deployed** — the Production backend (`b5fa23bf`) still scores with the previous
-> matrix (`−1` on a failed steal only). Before deployment: align the tutorial outcome derivation and its test with this
-> matrix (debt #50), run the gameplay/scoring regressions, and obtain explicit backend deployment authorization.
+| Reader's choice | Answer correct | Answer wrong |
+|---|---|---|
+| **«إيه»** (`steal`) | Reader's team **+1**, answering team **+1** | — |
+| **«لا»** (`trust`) | Answering team **+1** | Reader's team **+1** |
+
+A right answer always pays the answering team; a right read always pays the reader's team. **Nothing is ever deducted, and the confession moves no points.** An item can therefore pay nobody. `steal` and `trust` remain the internal names only.
+
+**When the 60 seconds end:**
+
+| Missing | Result |
+|---|---|
+| Answer | Counts as wrong; a reader who chose «لا» still takes the point. No confrontation |
+| Read | No point for the reader's team. No confrontation |
+| Confession only | The chosen answer counts, the confession shows as «بدون اعتراف!», and the confrontation runs as usual |
+
+The answering team always wants to be right, so answering wrong on purpose never pays better. The read still turns at **p = 1/2**: «إيه» above it, «لا» below it.
+
+The solo trial takes the new buttons and points only, with no confession and no confrontation.
+
+Across 3 items, teams build a read on each other. This is why 3 items matters (§3.3).
+
+**Previous rule — still in the code until the new round ships (symmetric, 2026-11-19, PR #75):**
 
 | Opponent's choice | Answering team correct | Answering team wrong |
 |---|---|---|
 | **Steal** — «متأكد منهم» | Opponent **+1** | Opponent **−1** |
 | **Trust** — «شاكك فيهم» | Opponent **−1**, answering team **+1** | Opponent **+1** |
 
-One question decides the deciding team's payoff: **was the read right?** Right read `+1`, wrong read `−1`, in all four cells. The whole matrix states the challenge's own name.
-
-The previous matrix put the `−1` on a failed steal only, which left Trust with no losing cell at all. Its break-even sat at **p = 2/3**: Steal was worth pressing only when a team was more than two thirds sure its opponent would answer correctly, so a counting player pressed Trust every round and the decision collapsed into a free option. Making both reads cost a point moves the break-even to **p = 1/2** — above it Steal, below it Trust — which is the balance the old text was reaching for and did not have.
-
-The answering team's `+1` when doubted and right anyway is load-bearing in the other direction: without it the answering team has no stake in its own answer, and answering wrong on purpose becomes unconditionally correct play. With it, the answering team wants to be right when it reads doubt and wrong when it reads confidence — the same blind mind-game, mirrored.
-
-Across 3 items, teams build a read on each other. This is why 3 items matters (§3.3).
+Results saved under this rule keep the points they were saved with.
 
 ### 6.2 Co-op — Split Information
 
@@ -2033,15 +2053,16 @@ Related principle worth preserving: **randomness that adds reads as a gift; rand
 
 | Source | Points |
 |---|---|
-| RYO — Steal + correct (read right) | +1 opposing team |
-| RYO — Steal + wrong (read wrong) | −1 opposing team |
-| RYO — Trust + wrong (read right) | +1 opposing team |
-| RYO — Trust + correct (read wrong) | −1 opposing team, **and** +1 answering team |
+| RYO — correct answer | +1 answering team |
+| RYO — correct read | +1 reader's team |
+| RYO — wrong answer, wrong read, or nothing chosen | 0; nothing is deducted |
 | Co-op success | +1 per item |
 | Relational match/consensus | +1 per item |
 | Signature mechanic | Declared per mechanic in the scoring registry (§4.1) |
 
-**Perfect-clear bonus: +1 for clearing all 3 items of a challenge — but only for Co-op, Relational, and Signature challenges.** It does **not** apply to RYO, where the payoff matrix already supplies the tension and "perfect" is ambiguous (points there depend on the opponent's choice, not only on correctness).
+> 🟡 The RYO rows were approved 2026-12-22 and are **not implemented yet**; the code still uses the previous rule (§6.1).
+
+**Perfect-clear bonus: +1 for clearing all 3 items of a challenge — but only for Co-op, Relational, and Signature challenges.** It does **not** apply to RYO, where both teams can score on every item and "perfect" is ambiguous.
 
 **Negative totals:** clamp at 0 for display, but preserve the true signed delta in the event log — the post-match stat card needs real values.
 
