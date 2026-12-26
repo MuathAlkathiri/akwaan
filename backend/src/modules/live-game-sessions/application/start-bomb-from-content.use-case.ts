@@ -19,6 +19,7 @@ import {
   LiveGameSessionRepository,
 } from '../domain/live-game-session.repository';
 import { LiveSessionDomainError } from '../domain/live-session.errors';
+import { startingTeamOf } from '../domain/starting-team';
 import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
 import { BOMB_TEAM_CLOCK_MS } from '../domain/live-game-mode.registry';
 import { LIVE_SESSION_CLOCK, LiveSessionClock } from './live-session-clock';
@@ -155,6 +156,8 @@ export class StartBombGameplayFromContent {
     /** The team that picked this challenge, and the phone that did. */
     pickingTeamId?: string;
     pickerParticipantId?: string;
+    /** The team that goes first; the first team when nobody named one. */
+    startingTeamId?: string;
     /** Bomb challenges this Match has already played; rotates the holder. */
     holderTurn?: number;
     /** A replay plays only what the original showed, however few pictures. */
@@ -235,6 +238,7 @@ export class StartBombGameplayFromContent {
       );
     }
 
+    const startingTeamId = startingTeamOf(teams, input.startingTeamId);
     const holderSetup = initialBombHolderSetup(
       sessionState,
       teams,
@@ -293,7 +297,9 @@ export class StartBombGameplayFromContent {
     // The starting team's holder when it is already known (no captain, so the
     // rotation chose); otherwise the existing representative until the
     // captain's choice replaces it at activation.
-    const autoHolder = holderSetup.teams[0]?.holderParticipantId;
+    const autoHolder = holderSetup.teams.find(
+      (team) => team.teamId === startingTeamId,
+    )?.holderParticipantId;
     const representative =
       (autoHolder
         ? sessionState.participants.find(
@@ -301,7 +307,10 @@ export class StartBombGameplayFromContent {
               participant.id === autoHolder && participant.connected,
           )
         : undefined) ??
-      resolveUnifiedBombRepresentative(sessionState.participants, teams[0]);
+      resolveUnifiedBombRepresentative(
+        sessionState.participants,
+        startingTeamId,
+      );
     if (!representative) {
       throw new LiveSessionDomainError(
         'BOMB_REPRESENTATIVE_REQUIRED',
@@ -314,7 +323,7 @@ export class StartBombGameplayFromContent {
       commandId: randomUUID(),
       expectedSessionRevision: session.revision,
       expectedRuntimeRevision: runtime.revision,
-      activeTeamId: teams[0],
+      activeTeamId: startingTeamId,
       activeParticipantId: representative.id,
     });
 

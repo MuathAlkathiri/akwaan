@@ -1288,6 +1288,7 @@ export class MatchUseCases {
     });
     await this.recoverUnboundRuntime(match, command);
     const contentItemIds = await resolveContent({ match, occurrence, slot });
+    const pickingTeamId = command.selectingTeamId ?? match.pickingTeamId();
     const context = {
       sessionId: command.sessionId,
       actorId: command.actorId,
@@ -1304,19 +1305,12 @@ export class MatchUseCases {
       // mechanic anchored to the selecting team — اكشفني rotates its opening
       // initiative A → B → A from exactly this team — needs in order to be
       // right rather than right half the time. An explicit `startingTeamId`
-      // still wins, and a launch that names neither keeps the old fallback.
-      ...((command.startingTeamId ?? command.selectingTeamId)
-        ? {
-            startingTeamId: command.startingTeamId ?? command.selectingTeamId,
-          }
+      // still wins. A launch from the big screen names no team, so the Match
+      // itself says who picked.
+      ...((command.startingTeamId ?? pickingTeamId)
+        ? { startingTeamId: command.startingTeamId ?? pickingTeamId }
         : {}),
-      // Who picked it, from the Match itself, so a launch from the big screen
-      // that names no team still knows (closest's navigator is that team).
-      ...((command.selectingTeamId ?? match.pickingTeamId())
-        ? {
-            pickingTeamId: command.selectingTeamId ?? match.pickingTeamId(),
-          }
-        : {}),
+      ...(pickingTeamId ? { pickingTeamId } : {}),
     };
     await launcher.validateLaunch(context);
     // The World's decorative backdrop for this challenge (roadmap §30.22 Track

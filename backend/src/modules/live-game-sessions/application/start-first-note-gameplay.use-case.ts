@@ -18,6 +18,7 @@ import {
   LiveGameSessionRepository,
 } from '../domain/live-game-session.repository';
 import { LiveSessionDomainError } from '../domain/live-session.errors';
+import { teamsInPlayOrder } from '../domain/starting-team';
 import {
   assignNextTeamActionOrHold,
   buildTeamRotations,
@@ -67,6 +68,8 @@ export class StartFirstNoteGameplay {
     contentItemIds: string[];
     /** The team that picked the challenge: it moves the room past each reveal. */
     pickingTeamId?: string;
+    /** The team that bids first; the first team when nobody named one. */
+    startingTeamId?: string;
   }) {
     if (
       input.contentItemIds.length !== FIRST_NOTE_ITEM_COUNT ||
@@ -125,10 +128,11 @@ export class StartFirstNoteGameplay {
         audio: item.media!,
       });
     });
-    const teams = session
-      .serialize()
-      .teams.filter((t) => t.active)
-      .map((t) => t.id);
+    // The auctions open in this order, song by song.
+    const teams = teamsInPlayOrder(
+      sessionState.teams.filter((t) => t.active).map((t) => t.id),
+      input.startingTeamId,
+    );
     if (teams.length !== 2)
       throw new LiveSessionDomainError(
         'FIRST_NOTE_REQUIRES_TWO_TEAMS',
