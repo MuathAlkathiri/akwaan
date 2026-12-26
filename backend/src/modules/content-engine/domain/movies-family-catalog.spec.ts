@@ -71,34 +71,37 @@ const APPROVED_TEXT = [
   'film-length',
 ];
 /** disney-pixar has no series long enough to count. */
-const approvedText = (scope: string) =>
-  APPROVED_TEXT.filter(
+const approved = (scope: string) => [
+  ...APPROVED_TEXT.filter(
     (key) => !(scope === 'disney-pixar' && key === 'series-count'),
-  );
+  ),
+  'film-in-drawings',
+  'whose-shadow',
+];
 const EXPECTED: Record<string, string[]> = {
   superheroes: [
     ...COMMON,
     'secret-identity-alias',
     ...RESEARCHED.superheroes,
-    ...approvedText('superheroes'),
+    ...approved('superheroes'),
   ],
   fantasy: [
     ...COMMON,
     'secret-identity-alias',
     ...RESEARCHED.fantasy,
-    ...approvedText('fantasy'),
+    ...approved('fantasy'),
   ],
   'disney-pixar': [
     ...COMMON,
     ...RESEARCHED['disney-pixar'],
-    ...approvedText('disney-pixar'),
+    ...approved('disney-pixar'),
   ],
   'movies-mix': [
     ...COMMON,
     'secret-identity-alias',
     'oscar-count',
     ...RESEARCHED['movies-mix'],
-    ...approvedText('movies-mix'),
+    ...approved('movies-mix'),
   ],
 };
 const MECHANIC_OF: Record<string, string> = {
@@ -122,6 +125,8 @@ const MECHANIC_OF: Record<string, string> = {
   'character-age': 'closest',
   'series-count': 'closest',
   'film-length': 'closest',
+  'film-in-drawings': 'bomb',
+  'whose-shadow': 'bomb',
   ...Object.fromEntries(
     Object.values(RESEARCHED)
       .flat()
@@ -286,7 +291,9 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
         'quote-missing-word',
         'quote-to-movie',
         ...RESEARCHED[scope],
-        ...approvedText(scope),
+        ...approved(scope).filter(
+          (key) => !['film-in-drawings', 'whose-shadow'].includes(key),
+        ),
       ].sort(),
     );
     for (const entry of family('movie-timeline').bank!) {

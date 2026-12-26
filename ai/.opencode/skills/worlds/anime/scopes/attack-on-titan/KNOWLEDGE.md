@@ -120,6 +120,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 30 | `aot-visual-icon` | عمالقة ورموز القصة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 | 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 33 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -2351,6 +2352,96 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
               "quote": "Height 183 cm 17 m"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "whose-eyes",
+      "name": "عيون مين؟",
+      "description": "لقطة أنمي أصلية مقصوصة على العيون بس، لشخصية تنعرف من عيونها. الشخصيات المسموحة بس اللي في answers. الوجه كامل ما يبين، وما فيها كتابة ولا ترجمة ولا كوزبلاي. imageSubject: اسم الشخصية بالإنجليزي ثم «eyes close-up».",
+      "playerSolve": "العيون لحالها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "eyes",
+          "name": "العيون",
+          "brief": "The eyes alone filling the frame, from the anime itself.",
+          "capacity": 7,
+          "prompt": "عيون مين؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 7,
+      "answers": [
+        {
+          "answer": "Levi",
+          "accepted": [
+            "ليفاي"
+          ],
+          "search": "Levi",
+          "closeUpPart": "narrow grey tired eyes under a parted black fringe"
+        },
+        {
+          "answer": "Eren",
+          "accepted": [
+            "إيرين"
+          ],
+          "search": "Eren",
+          "closeUpPart": "large green eyes"
+        },
+        {
+          "answer": "Mikasa",
+          "accepted": [
+            "ميكاسا"
+          ],
+          "search": "Mikasa",
+          "closeUpPart": "dark grey eyes under a black fringe"
+        },
+        {
+          "answer": "Armin",
+          "accepted": [
+            "أرمين"
+          ],
+          "search": "Armin",
+          "closeUpPart": "large blue eyes under a blond fringe"
+        },
+        {
+          "answer": "Erwin",
+          "accepted": [
+            "إيروين"
+          ],
+          "search": "Erwin",
+          "closeUpPart": "blue eyes under very thick blond eyebrows"
+        },
+        {
+          "answer": "Annie",
+          "accepted": [
+            "آني"
+          ],
+          "search": "Annie",
+          "closeUpPart": "cold pale blue eyes under a blond fringe"
+        },
+        {
+          "answer": "Colossal Titan",
+          "accepted": [
+            "العملاق الضخم"
+          ],
+          "search": "Colossal Titan",
+          "closeUpPart": "small deep-set eyes in a face of bare muscle"
         }
       ]
     }

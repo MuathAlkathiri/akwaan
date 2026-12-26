@@ -21,7 +21,8 @@ See SCOPE.md for the countries.
 - Two landmarks closer than 200 km are one pin; the checker refuses the pair.
 
 ## Families
-`traveller-place` draws from the Scope's places list. The others are the lists in
+`traveller-place` draws from the Scope's places list, and `accent-mimic` waits for clips.
+The others are the lists in
 `content-sources/world/`, written here by `ai/scripts/build_country_families.py`: a question is
 changed in its list, then the script is run again.
 
@@ -40,6 +41,7 @@ changed in its list, then the script is run again.
 | `what-year` | متى صارت؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-currency` | عملة الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `country-flag` | علم الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `accent-mimic` | قلّد لهجتهم | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
 ## Machine-Readable Family Catalog
 
@@ -4939,6 +4941,37 @@ changed in its list, then the script is run again.
         }
       ],
       "capacity": 17
+    },
+    {
+      "familyKey": "accent-mimic",
+      "name": "قلّد لهجتهم",
+      "description": "مقطع قصير من ثانيتين إلى 4 ثواني لشخص حقيقي يقول كلمة أو جملة بلهجته، والفريقين يقلّدونه بالتسجيل. الجملة خفيفة وتضحك مع أهلها، وما تستهزئ بأحد.",
+      "playerSolve": "اسمع اللحن والكلمة وقلّدها.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "variants": [
+        {
+          "key": "accent",
+          "name": "جملة بلهجتهم",
+          "brief": "المصري «إيه ده يا عم»، المغربي «بزاف»، اللبناني «شو هيدا»",
+          "capacity": 10,
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 10,
+      "pausedReason": "تنتظر مقاطع صوت حقيقية يختارها المالك (2026-12-26). المصادر المقترحة في PR العائلات المرسومة والمصوّرة."
     }
   ]
 }

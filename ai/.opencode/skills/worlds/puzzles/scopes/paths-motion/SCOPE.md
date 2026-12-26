@@ -58,6 +58,8 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 24 | `hidden-line-exit` | وين بيطلع الخط؟ (موقوفة) | Composed picture | `closest` |
 | 25 | `cup-game` | لعبة الكاسات (موقوفة) | Composed picture | `multiple_choice` |
 | 26 | `odd-mover` | مين يتحرك غير؟ | Composed picture | `multiple_choice` |
+| 27 | `how-far-along` | وين واصل؟ | Composed picture | `closest` |
+| 28 | `metro-map` | خريطة المترو | Composed picture | `multiple_choice` |
 
 ---
 

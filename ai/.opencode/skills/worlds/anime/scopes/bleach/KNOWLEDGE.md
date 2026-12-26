@@ -164,6 +164,7 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -2332,6 +2333,96 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
               "quote": "Height 157 cm (5'2\") Weight 45"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "whose-eyes",
+      "name": "عيون مين؟",
+      "description": "لقطة أنمي أصلية مقصوصة على العيون بس، لشخصية تنعرف من عيونها. الشخصيات المسموحة بس اللي في answers. الوجه كامل ما يبين، وما فيها كتابة ولا ترجمة ولا كوزبلاي. imageSubject: اسم الشخصية بالإنجليزي ثم «eyes close-up».",
+      "playerSolve": "العيون لحالها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "eyes",
+          "name": "العيون",
+          "brief": "The eyes alone filling the frame, from the anime itself.",
+          "capacity": 7,
+          "prompt": "عيون مين؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 7,
+      "answers": [
+        {
+          "answer": "Ulquiorra",
+          "accepted": [
+            "أولكيورا"
+          ],
+          "search": "Ulquiorra",
+          "closeUpPart": "green eyes with green tear lines"
+        },
+        {
+          "answer": "Kenpachi",
+          "accepted": [
+            "كينباتشي"
+          ],
+          "search": "Kenpachi",
+          "closeUpPart": "a black eyepatch over one eye"
+        },
+        {
+          "answer": "Hitsugaya",
+          "accepted": [
+            "هيتسوغايا"
+          ],
+          "search": "Hitsugaya",
+          "closeUpPart": "turquoise eyes under white hair"
+        },
+        {
+          "answer": "Grimmjow",
+          "accepted": [
+            "غريمجو"
+          ],
+          "search": "Grimmjow",
+          "closeUpPart": "blue eyes with teal markings"
+        },
+        {
+          "answer": "Nel",
+          "accepted": [
+            "نيل"
+          ],
+          "search": "Nel",
+          "closeUpPart": "hazel eyes with a red line across the nose"
+        },
+        {
+          "answer": "Byakuya",
+          "accepted": [
+            "بياكويا"
+          ],
+          "search": "Byakuya",
+          "closeUpPart": "grey eyes with white hair pieces above"
+        },
+        {
+          "answer": "Ichigo",
+          "accepted": [
+            "إيتشيغو"
+          ],
+          "search": "Ichigo",
+          "closeUpPart": "brown eyes under orange hair"
         }
       ]
     }

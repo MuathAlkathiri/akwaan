@@ -21,6 +21,12 @@ import {
   thing,
 } from './composed-fun-kit';
 import { ClosestSlider } from './composed-closest-paths';
+import {
+  COLOUR_MIX_VARIANTS,
+  HOW_FAR_VARIANTS,
+  composeColourMix,
+  composeHowFar,
+} from './composed-closest-everyday';
 
 /**
  * مين أقرب, understood at a glance (owner, 2026-12-25): one picture, one short
@@ -32,6 +38,8 @@ export const FUN_CLOSEST_VARIANTS = {
   'hidden-line-exit': ['rising', 'falling', 'wide-wall'],
   'how-many-fill': ['goal', 'food-box', 'animal-box'],
   'how-tilted': ['buildings', 'nature', 'things'],
+  'how-far-along': HOW_FAR_VARIANTS,
+  'colour-mix': COLOUR_MIX_VARIANTS,
 } as const;
 
 export type FunClosestFamily = keyof typeof FUN_CLOSEST_VARIANTS;
@@ -474,6 +482,10 @@ export function composeFunClosest(
       return composeHiddenLine(seed, variantKey, place);
     case 'how-many-fill':
       return composeFill(seed, variantKey, place);
+    case 'how-far-along':
+      return composeHowFar(seed, variantKey, place);
+    case 'colour-mix':
+      return composeColourMix(seed, variantKey, place);
     default:
       return composeTilt(seed, variantKey, place);
   }

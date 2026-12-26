@@ -12,7 +12,7 @@ questions must not meet in one challenge.
 
 It writes, for the five Scopes that have lists, the «Families» section and the
 `akwaan-families` block of `KNOWLEDGE.md`, and the flag cards the engine draws.
-The family `traveller-place` is read from the block and put back untouched.
+The families in `KEPT_FAMILIES` are read from the block and put back untouched.
 
 A photo question's `search`, and a colour question's `colourName` and
 `expectedHue`, stay in the list: the engine has no use for them yet.
@@ -44,6 +44,9 @@ CHALLENGES = {
     "bomb": "القنبلة",
 }
 TRAVEL_FAMILY = "traveller-place"
+#: Written by hand in the block: the first before the lists' families, the other after them.
+VOICE_FAMILY = "accent-mimic"
+KEPT_FAMILIES = (TRAVEL_FAMILY, VOICE_FAMILY)
 SKIPPED_LEVEL = "hard"
 #: Hard flags that are still fair to ask; every other hard one is left out.
 FAIR_HARD_FLAGS = {
@@ -410,10 +413,10 @@ def catalog_family(family: Family, scope: str, asked: list[str], bank: list[Row]
 
 
 def catalog_text(text: str, families: Iterable[Row]) -> str:
-    """`KNOWLEDGE.md` with these families after its travel one."""
+    """`KNOWLEDGE.md` with these families between the two it keeps."""
     data = json.loads(BLOCK.search(text).group())
-    travel = [one for one in data["families"] if one["familyKey"] == TRAVEL_FAMILY]
-    data["families"] = [*travel, *families]
+    travel, voice = ([one for one in data["families"] if one["familyKey"] == key] for key in KEPT_FAMILIES)
+    data["families"] = [*travel, *families, *voice]
     table = "\n".join(
         [
             f"| Family | Name | {' | '.join(CHALLENGES.values())} | Answer modes | Status |",
@@ -426,7 +429,8 @@ def catalog_text(text: str, families: Iterable[Row]) -> str:
     start = text.index(FAMILIES_HEADING) + len(FAMILIES_HEADING)
     end = text.index(BLOCK_HEADING)
     section = (
-        f"`{TRAVEL_FAMILY}` draws from the Scope's places list. The others are the lists in\n"
+        f"`{TRAVEL_FAMILY}` draws from the Scope's places list, and `{VOICE_FAMILY}` waits for clips.\n"
+        "The others are the lists in\n"
         f"`{LISTS}/`, written here by `ai/scripts/build_country_families.py`: a question is\n"
         "changed in its list, then the script is run again.\n\n"
         f"{table}\n"

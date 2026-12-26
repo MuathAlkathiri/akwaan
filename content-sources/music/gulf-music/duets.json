@@ -1,0 +1,117 @@
+[
+  {
+    "key": "gulf-music-duet-ahawel",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«أحاول» هي الأغنية اللي جمعت نوال الكويتية وفضل شاكر.",
+    "subject": [
+      "أحاول",
+      "نوال الكويتية",
+      "فضل شاكر"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "أحاول",
+      "احاول",
+      "Ahawel",
+      "Ahawil",
+      "A7awel"
+    ],
+    "artists": [
+      {
+        "name": "نوال الكويتية",
+        "search": "Nawal El Kuwaitia نوال الكويتية portrait"
+      },
+      {
+        "name": "فضل شاكر",
+        "search": "Fadel Chaker فضل شاكر portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/808971",
+        "quote": "والفنان فضل شاكر على طرح أغنية عاطفية حزينة من اللون الخليجي بعنوان «أحاول»"
+      }
+    ]
+  },
+  {
+    "key": "gulf-music-duet-abi-shorak",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«أبي شورك» هي الأغنية اللي جمعت عبدالكريم عبدالقادر وراشد الماجد.",
+    "subject": [
+      "أبي شورك",
+      "عبدالكريم عبدالقادر",
+      "راشد الماجد"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "أبي شورك",
+      "ابي شورك",
+      "ابي شورج",
+      "Abi Shorak",
+      "Aby Shourak"
+    ],
+    "artists": [
+      {
+        "name": "عبدالكريم عبدالقادر",
+        "search": "Abdulkareem Abdulqader عبدالكريم عبدالقادر portrait"
+      },
+      {
+        "name": "راشد الماجد",
+        "search": "Rashed Al Majid راشد الماجد portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/808971",
+        "quote": "وجمعت الفنانين عبدالكريم عبدالقادر وراشد الماجد"
+      }
+    ]
+  },
+  {
+    "key": "gulf-music-duet-deqo-ala-khashab",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«دقوا عالخشب» هي الأغنية اللي جمعت حسين الجسمي ومروان خوري.",
+    "subject": [
+      "دقوا عالخشب",
+      "حسين الجسمي",
+      "مروان خوري"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "دقوا عالخشب",
+      "دقوا على الخشب",
+      "دقو عالخشب",
+      "دقو على الخشب",
+      "دق عالخشب",
+      "Deko Ala Khashab",
+      "Dekko Al Khashab"
+    ],
+    "artists": [
+      {
+        "name": "حسين الجسمي",
+        "search": "Hussain Al Jassmi حسين الجسمي portrait"
+      },
+      {
+        "name": "مروان خوري",
+        "search": "Marwan Khoury مروان خوري portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/981431",
+        "quote": "حسين الجسمي ومروان خوري - دقوا عالخشب"
+      },
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/deko-ala-khashab/1460099604?i=1460099666",
+        "quote": "Deko Ala Khashab by Hussain Al Jassmi & Marwan Khoury on Apple Music"
+      }
+    ]
+  }
+]

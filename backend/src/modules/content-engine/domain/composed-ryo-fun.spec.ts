@@ -59,7 +59,13 @@ describe('the funny families of اقرأ خصمك', () => {
       else if (family === 'wrong-word-proverb')
         for (const { label } of item.options)
           expect(written.join(' ').split(' ')).toContain(label);
-      else if (family !== 'symbol-arithmetic') expect(written).toEqual([]);
+      // The stations are named; the number of changes is never written.
+      else if (family === 'metro-map') {
+        if (key === 'where-to-change')
+          for (const { label } of item.options)
+            expect(written).toContain(label);
+        else expect(written).not.toContain(rightOf(item));
+      } else if (family !== 'symbol-arithmetic') expect(written).toEqual([]);
       expect(item.svg).not.toContain('NaN');
     }
   });

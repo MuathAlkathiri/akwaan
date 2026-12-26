@@ -126,6 +126,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `menu-count` | من المنيو: كم فيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `how-many-in-it` | كم وحدة فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `goes-with` | وش يجي معها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `restaurant-logo` | شعار مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `food-call-mimic` | نداءات الأكل | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
 ## Machine-Readable Family Catalog
 
@@ -2091,6 +2093,146 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           ]
         }
       ]
+    },
+    {
+      "familyKey": "restaurant-logo",
+      "name": "شعار مين؟",
+      "description": "شعار مطعم من السكوب لحاله، بدون الاسم وبدون أي حرف منه مكتوب كامل. المسموح بس القائمة في answers. ممنوع شخصيات المنتجات، وممنوع أي مطعم برا السكوب؛ الكوفيات تنسأل في حلا وقهوة. imageKind «club-or-brand-mark».",
+      "playerSolve": "الشعار يذكّرك باللوحة اللي على الشارع.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "mark",
+          "name": "الشعار بدون الاسم",
+          "brief": "The chain mark alone, with its name nowhere in the picture.",
+          "capacity": 9,
+          "prompt": "شعار أي مطعم؟"
+        }
+      ],
+      "capacity": 9,
+      "answers": [
+        {
+          "answer": "ماكدونالدز",
+          "accepted": [
+            "ماك",
+            "ماكدونالد",
+            "McDonald's",
+            "McDonalds"
+          ],
+          "search": "McDonald's golden arches logo without text"
+        },
+        {
+          "answer": "كنتاكي",
+          "accepted": [
+            "كي اف سي",
+            "KFC",
+            "Kentucky"
+          ],
+          "search": "KFC Colonel Sanders face logo without text"
+        },
+        {
+          "answer": "بيتزا هت",
+          "accepted": [
+            "بيتزاهت",
+            "Pizza Hut"
+          ],
+          "search": "Pizza Hut red roof logo without text"
+        },
+        {
+          "answer": "دومينوز",
+          "accepted": [
+            "دومينوز بيتزا",
+            "Domino's",
+            "Dominos"
+          ],
+          "search": "Domino's domino tile logo without text"
+        },
+        {
+          "answer": "تشيليز",
+          "accepted": [
+            "شيليز",
+            "Chili's",
+            "Chilis"
+          ],
+          "search": "Chili's red pepper logo without text"
+        },
+        {
+          "answer": "هارديز",
+          "accepted": [
+            "Hardee's",
+            "Hardees"
+          ],
+          "search": "Hardee's yellow star logo without text"
+        },
+        {
+          "answer": "شيك شاك",
+          "accepted": [
+            "Shake Shack"
+          ],
+          "search": "Shake Shack green burger outline logo without text"
+        },
+        {
+          "answer": "صب واي",
+          "accepted": [
+            "سبواي",
+            "صبواي",
+            "Subway"
+          ],
+          "search": "Subway yellow green S arrow logo"
+        },
+        {
+          "answer": "باسكن روبنز",
+          "accepted": [
+            "باسكن",
+            "Baskin Robbins"
+          ],
+          "search": "Baskin Robbins BR 31 logo"
+        }
+      ]
+    },
+    {
+      "familyKey": "food-call-mimic",
+      "name": "نداءات الأكل",
+      "description": "مقطع قصير من ثانيتين إلى 4 ثواني لنداء أكل حقيقي، والفريقين يقلّدونه بالتسجيل.",
+      "playerSolve": "اسمع النداء وقلّد لحنه.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "variants": [
+        {
+          "key": "call",
+          "name": "النداء",
+          "brief": "راعي الشاورما «عربي ولا عادي؟»، طلب السيارة",
+          "capacity": 10,
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 10,
+      "pausedReason": "تنتظر مقاطع صوت حقيقية يختارها المالك (2026-12-26). المصادر المقترحة في PR العائلات المرسومة والمصوّرة."
     }
   ]
 }

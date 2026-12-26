@@ -74,6 +74,10 @@ import {
   COUNTRY_FLAG_VARIANTS,
   composeCountryFlag,
 } from './composed-country-flags';
+import {
+  IN_DRAWINGS_VARIANTS,
+  composeInDrawings,
+} from './composed-in-drawings';
 
 /**
  * القنبلة in عالم الألغاز: one drawing, one typed answer, read in a glance.
@@ -110,6 +114,8 @@ export const BOMB_VARIANTS = {
   'squad-edition': SQUAD_EDITION_VARIANTS,
   'lineup-flags': LINEUP_FLAGS_VARIANTS,
   'country-flag': COUNTRY_FLAG_VARIANTS,
+  'film-in-drawings': IN_DRAWINGS_VARIANTS,
+  'song-in-drawings': IN_DRAWINGS_VARIANTS,
 } as const;
 
 export type BombFamily = keyof typeof BOMB_VARIANTS;
@@ -680,6 +686,18 @@ function drawBomb(
         );
       }
       return flags as unknown as ComposedBombItem;
+    }
+    case 'film-in-drawings':
+    case 'song-in-drawings': {
+      const title = composeInDrawings(
+        familyKey,
+        seed,
+        context.scopeKey,
+        chosen,
+        context.place,
+      );
+      if (!title) throw new Error(`${familyKey} has no title for this Scope`);
+      return title;
     }
     case 'country-flag': {
       const flag = composeCountryFlag(

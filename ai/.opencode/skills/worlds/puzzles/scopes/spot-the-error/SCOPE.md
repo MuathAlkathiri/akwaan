@@ -61,6 +61,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 27 | `who-did-it` | مين الحرامي؟ (موقوفة) | Composed picture | `multiple_choice` |
 | 28 | `odd-one-among` | مين الغريب؟ | Composed picture | `multiple_choice` |
 | 29 | `wrong-word-proverb` | الكلمة الغلط في المثل | Composed picture | `multiple_choice` |
+| 30 | `which-is-right` | أي وحدة الصح؟ | Composed picture | `multiple_choice` |
 
 ---
 

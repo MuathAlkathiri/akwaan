@@ -117,6 +117,8 @@ export interface PinnedVoiceMimicClip {
   startSeconds: number;
   /** How long the moment lasts: 2–4 seconds. */
   durationSeconds: number;
+  /** Kept for its source, and not asked until a clearer clip is chosen. */
+  awaitsClearerClip?: true;
 }
 
 /**
@@ -1273,6 +1275,7 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     },
     startSeconds: 0,
     durationSeconds: 2.5,
+    awaitsClearerClip: true,
   },
   {
     key: "vm-animal-birds-raven-caw",
@@ -1289,6 +1292,7 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     },
     startSeconds: 0,
     durationSeconds: 3.7,
+    awaitsClearerClip: true,
   },
   {
     key: "vm-animal-birds-duck-quack",
@@ -1305,6 +1309,7 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     },
     startSeconds: 0,
     durationSeconds: 3.5,
+    awaitsClearerClip: true,
   },
   {
     key: "vm-animal-birds-peacock-call",
@@ -1321,6 +1326,7 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     },
     startSeconds: 0,
     durationSeconds: 2.8,
+    awaitsClearerClip: true,
   },
   {
     key: "vm-animal-birds-seagull-call",
@@ -1337,6 +1343,7 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     },
     startSeconds: 0,
     durationSeconds: 3.6,
+    awaitsClearerClip: true,
   },
   {
     key: "vm-animal-birds-woodpecker-drum",
@@ -1353,6 +1360,7 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     },
     startSeconds: 0,
     durationSeconds: 2.5,
+    awaitsClearerClip: true,
   },
   {
     key: "vm-animal-birds-swan-call",
@@ -1369,6 +1377,7 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     },
     startSeconds: 0,
     durationSeconds: 3.1,
+    awaitsClearerClip: true,
   },
   {
     key: "vm-animal-birds-parrot-scream",
@@ -1385,6 +1394,7 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     },
     startSeconds: 0,
     durationSeconds: 3.5,
+    awaitsClearerClip: true,
   },
   {
     key: "vm-animal-birds-owl-hoot",
@@ -1401,6 +1411,7 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     },
     startSeconds: 0,
     durationSeconds: 3.5,
+    awaitsClearerClip: true,
   },
   {
     key: "vm-animal-desert-horse-neigh",
@@ -1568,7 +1579,9 @@ export function pinnedVoiceMimicClipsForScope(
   clips: readonly PinnedVoiceMimicClip[] = VOICE_MIMIC_CLIPS,
 ): PinnedVoiceMimicClip[] {
   if (validatePinnedVoiceMimicClips(clips).length) return [];
-  return clips.filter((clip) => clip.scopeKey === scopeKey);
+  return clips.filter(
+    (clip) => clip.scopeKey === scopeKey && !clip.awaitsClearerClip,
+  );
 }
 
 /** The library identity of a pinned clip, so it is never asked twice. */

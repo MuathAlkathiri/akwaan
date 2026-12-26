@@ -49,6 +49,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `world-dish-kitchen-numbers-open` | أرقام وطبخ الأكلات العالمية | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `goes-with` | وش يجي معها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `pasta-shape` | وش هالمكرونة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `food-call-mimic` | نداءات الأكل | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
 ## Machine-Readable Family Catalog
 
@@ -873,6 +875,141 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           ]
         }
       ]
+    },
+    {
+      "familyKey": "pasta-shape",
+      "name": "وش هالمكرونة؟",
+      "description": "نوع مكرونة واحد نيّ لحاله، وشكله واضح. المسموح بس القائمة في answers. ما في الصورة صوص يغطي الشكل ولا كيس عليه اسم. imageSubject من search، وimageKind «object».",
+      "playerSolve": "الشكل وحده يكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "shape",
+          "name": "الشكل",
+          "brief": "One raw pasta shape alone on a plain surface, no packet and no sauce.",
+          "capacity": 8,
+          "prompt": "وش نوع هالمكرونة؟"
+        }
+      ],
+      "capacity": 8,
+      "answers": [
+        {
+          "answer": "سباغيتي",
+          "accepted": [
+            "سباقيتي",
+            "اسباجيتي",
+            "Spaghetti"
+          ],
+          "search": "raw spaghetti pasta"
+        },
+        {
+          "answer": "بيني",
+          "accepted": [
+            "بينا",
+            "مكرونة الأقلام",
+            "Penne"
+          ],
+          "search": "raw penne pasta"
+        },
+        {
+          "answer": "فوتوتشيني",
+          "accepted": [
+            "فيتوتشيني",
+            "فتوتشيني",
+            "Fettuccine"
+          ],
+          "search": "raw fettuccine pasta nests"
+        },
+        {
+          "answer": "فارفالي",
+          "accepted": [
+            "الفراشة",
+            "مكرونة الفراشة",
+            "Farfalle"
+          ],
+          "search": "raw farfalle bow tie pasta"
+        },
+        {
+          "answer": "لازانيا",
+          "accepted": [
+            "Lasagna",
+            "Lasagne"
+          ],
+          "search": "raw lasagna sheets"
+        },
+        {
+          "answer": "فوسيلي",
+          "accepted": [
+            "اللولبية",
+            "مكرونة لولبية",
+            "Fusilli"
+          ],
+          "search": "raw fusilli spiral pasta"
+        },
+        {
+          "answer": "رافيولي",
+          "accepted": [
+            "رافيولي محشي",
+            "Ravioli"
+          ],
+          "search": "raw ravioli pasta"
+        },
+        {
+          "answer": "مكرونة الكوع",
+          "accepted": [
+            "الكوع",
+            "كوع",
+            "ماكروني",
+            "Macaroni",
+            "Elbow macaroni"
+          ],
+          "search": "raw elbow macaroni pasta"
+        }
+      ]
+    },
+    {
+      "familyKey": "food-call-mimic",
+      "name": "نداءات الأكل",
+      "description": "مقطع قصير من ثانيتين إلى 4 ثواني لنداء أكل حقيقي، والفريقين يقلّدونه بالتسجيل.",
+      "playerSolve": "اسمع النداء وقلّد لحنه.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "variants": [
+        {
+          "key": "call",
+          "name": "النداء",
+          "brief": "بيّاع البيتزا الإيطالي، بيّاع الآيسكريم التركي",
+          "capacity": 10,
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 10,
+      "pausedReason": "تنتظر مقاطع صوت حقيقية يختارها المالك (2026-12-26). المصادر المقترحة في PR العائلات المرسومة والمصوّرة."
     }
   ]
 }

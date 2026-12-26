@@ -1,0 +1,621 @@
+[
+  {
+    "key": "international-music-duet-die-with-a-smile",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«Die With a Smile» هي الأغنية اللي جمعت Lady Gaga وBruno Mars.",
+    "subject": [
+      "Die With a Smile",
+      "Lady Gaga",
+      "Bruno Mars"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Die With a Smile",
+      "داي وذ ا سمايل",
+      "داي ويذ أ سمايل"
+    ],
+    "artists": [
+      {
+        "name": "Lady Gaga",
+        "search": "Lady Gaga portrait"
+      },
+      {
+        "name": "Bruno Mars",
+        "search": "Bruno Mars portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Die_with_a_Smile",
+        "quote": "is a song by American singer-songwriters Lady Gaga and Bruno Mars"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-apt",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«APT.» هي الأغنية اللي جمعت Rosé وBruno Mars.",
+    "subject": [
+      "APT.",
+      "Rosé",
+      "Bruno Mars"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "APT.",
+      "APT",
+      "Apartment",
+      "أبت",
+      "ابتو",
+      "اباتو",
+      "أباتشو"
+    ],
+    "artists": [
+      {
+        "name": "Rosé",
+        "search": "Rosé portrait"
+      },
+      {
+        "name": "Bruno Mars",
+        "search": "Bruno Mars portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Apt._(song)",
+        "quote": "is a song by New Zealand and South Korean singer Rosé and American singer-songwriter Bruno Mars"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-shallow",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«Shallow» هي الأغنية اللي جمعت Lady Gaga وBradley Cooper.",
+    "subject": [
+      "Shallow",
+      "Lady Gaga",
+      "Bradley Cooper"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Shallow",
+      "شالو",
+      "شالوو"
+    ],
+    "artists": [
+      {
+        "name": "Lady Gaga",
+        "search": "Lady Gaga portrait"
+      },
+      {
+        "name": "Bradley Cooper",
+        "search": "Bradley Cooper portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shallow_(Lady_Gaga_and_Bradley_Cooper_song)",
+        "quote": "is a song performed by American singer Lady Gaga and American actor and filmmaker Bradley Cooper"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-stay",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«Stay» هي الأغنية اللي جمعت The Kid LAROI وJustin Bieber.",
+    "subject": [
+      "Stay",
+      "The Kid LAROI",
+      "Justin Bieber"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Stay",
+      "ستاي"
+    ],
+    "artists": [
+      {
+        "name": "The Kid LAROI",
+        "search": "The Kid LAROI portrait"
+      },
+      {
+        "name": "Justin Bieber",
+        "search": "Justin Bieber portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stay_(The_Kid_Laroi_and_Justin_Bieber_song)",
+        "quote": "is a song by Australian rapper and singer the Kid Laroi and Canadian singer Justin Bieber"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-see-you-again",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«See You Again» هي الأغنية اللي جمعت Wiz Khalifa وCharlie Puth.",
+    "subject": [
+      "See You Again",
+      "Wiz Khalifa",
+      "Charlie Puth"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "See You Again",
+      "سي يو اقين",
+      "سي يو أغين",
+      "سي يو اجين"
+    ],
+    "artists": [
+      {
+        "name": "Wiz Khalifa",
+        "search": "Wiz Khalifa portrait"
+      },
+      {
+        "name": "Charlie Puth",
+        "search": "Charlie Puth portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/See_You_Again",
+        "quote": "is a song by American rapper Wiz Khalifa featuring American singer-songwriter Charlie Puth"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-sunflower",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«Sunflower» هي الأغنية اللي جمعت Post Malone وSwae Lee.",
+    "subject": [
+      "Sunflower",
+      "Post Malone",
+      "Swae Lee"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Sunflower",
+      "سن فلاور",
+      "صن فلاور"
+    ],
+    "artists": [
+      {
+        "name": "Post Malone",
+        "search": "Post Malone portrait"
+      },
+      {
+        "name": "Swae Lee",
+        "search": "Swae Lee portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sunflower_(Post_Malone_and_Swae_Lee_song)",
+        "quote": "is a song by American musicians Post Malone and Swae Lee"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-somebody-that-i-used-to-know",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Somebody That I Used to Know» هي الأغنية اللي جمعت Gotye وKimbra.",
+    "subject": [
+      "Somebody That I Used to Know",
+      "Gotye",
+      "Kimbra"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Somebody That I Used to Know",
+      "Somebody I Used to Know",
+      "سمبدي ذات اي يوزد تو نو"
+    ],
+    "artists": [
+      {
+        "name": "Gotye",
+        "search": "Gotye portrait"
+      },
+      {
+        "name": "Kimbra",
+        "search": "Kimbra portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Somebody_That_I_Used_to_Know",
+        "quote": "singer-songwriter Gotye, featuring vocals from the New Zealand singer Kimbra"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-hips-dont-lie",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Hips Don't Lie» هي الأغنية اللي جمعت Shakira وWyclef Jean.",
+    "subject": [
+      "Hips Don't Lie",
+      "Shakira",
+      "Wyclef Jean"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Hips Don't Lie",
+      "Hips Dont Lie",
+      "هيبس دونت لاي"
+    ],
+    "artists": [
+      {
+        "name": "Shakira",
+        "search": "Shakira portrait"
+      },
+      {
+        "name": "Wyclef Jean",
+        "search": "Wyclef Jean portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hips_Don%27t_Lie",
+        "quote": "is a song by Colombian singer-songwriter Shakira, featuring Haitian rapper Wyclef Jean"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-lovely",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Lovely» هي الأغنية اللي جمعت Billie Eilish وKhalid.",
+    "subject": [
+      "Lovely",
+      "Billie Eilish",
+      "Khalid"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Lovely",
+      "لوفلي"
+    ],
+    "artists": [
+      {
+        "name": "Billie Eilish",
+        "search": "Billie Eilish portrait"
+      },
+      {
+        "name": "Khalid",
+        "search": "Khalid portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lovely_(Billie_Eilish_and_Khalid_song)",
+        "quote": "is a song by American singers Billie Eilish and Khalid"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-we-dont-talk-anymore",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«We Don't Talk Anymore» هي الأغنية اللي جمعت Charlie Puth وSelena Gomez.",
+    "subject": [
+      "We Don't Talk Anymore",
+      "Charlie Puth",
+      "Selena Gomez"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "We Don't Talk Anymore",
+      "We Dont Talk Anymore",
+      "وي دونت توك انيمور"
+    ],
+    "artists": [
+      {
+        "name": "Charlie Puth",
+        "search": "Charlie Puth portrait"
+      },
+      {
+        "name": "Selena Gomez",
+        "search": "Selena Gomez portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/We_Don%27t_Talk_Anymore_(Charlie_Puth_song)",
+        "quote": "featuring vocals from American singer Selena Gomez"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-old-town-road",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Old Town Road» هي الأغنية اللي جمعت Lil Nas X وBilly Ray Cyrus.",
+    "subject": [
+      "Old Town Road",
+      "Lil Nas X",
+      "Billy Ray Cyrus"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Old Town Road",
+      "اولد تاون رود",
+      "أولد تاون رود"
+    ],
+    "artists": [
+      {
+        "name": "Lil Nas X",
+        "search": "Lil Nas X portrait"
+      },
+      {
+        "name": "Billy Ray Cyrus",
+        "search": "Billy Ray Cyrus portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Old_Town_Road",
+        "quote": "He also recorded a remix with American country singer Billy Ray Cyrus"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-despacito",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«Despacito» هي الأغنية اللي جمعت Luis Fonsi وDaddy Yankee.",
+    "subject": [
+      "Despacito",
+      "Luis Fonsi",
+      "Daddy Yankee"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Despacito",
+      "ديسباسيتو",
+      "دسباسيتو",
+      "ديسباسيتوو"
+    ],
+    "artists": [
+      {
+        "name": "Luis Fonsi",
+        "search": "Luis Fonsi portrait"
+      },
+      {
+        "name": "Daddy Yankee",
+        "search": "Daddy Yankee portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Despacito",
+        "quote": "recorded by Puerto Rican singer Luis Fonsi, featuring Puerto Rican rapper Daddy Yankee"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-uptown-funk",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Uptown Funk» هي الأغنية اللي جمعت Mark Ronson وBruno Mars.",
+    "subject": [
+      "Uptown Funk",
+      "Mark Ronson",
+      "Bruno Mars"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Uptown Funk",
+      "اب تاون فنك",
+      "أبتاون فانك",
+      "ابتاون فنك"
+    ],
+    "artists": [
+      {
+        "name": "Mark Ronson",
+        "search": "Mark Ronson portrait"
+      },
+      {
+        "name": "Bruno Mars",
+        "search": "Bruno Mars portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Uptown_Funk",
+        "quote": "Mark Ronson featuring American singer-songwriter Bruno Mars"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-cheap-thrills",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Cheap Thrills» هي الأغنية اللي جمعت Sia وSean Paul.",
+    "subject": [
+      "Cheap Thrills",
+      "Sia",
+      "Sean Paul"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Cheap Thrills",
+      "تشيب ثريلز",
+      "شيب ثريلز"
+    ],
+    "artists": [
+      {
+        "name": "Sia",
+        "search": "Sia portrait"
+      },
+      {
+        "name": "Sean Paul",
+        "search": "Sean Paul portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cheap_Thrills_(song)",
+        "quote": "featuring Jamaican singer Sean Paul was made available for digital download on 11 February 2016"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-dusk-till-dawn",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Dusk Till Dawn» هي الأغنية اللي جمعت ZAYN وSia.",
+    "subject": [
+      "Dusk Till Dawn",
+      "ZAYN",
+      "Sia"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Dusk Till Dawn",
+      "Dusk Til Dawn",
+      "دسك تل دون",
+      "داسك تيل دون"
+    ],
+    "artists": [
+      {
+        "name": "ZAYN",
+        "search": "ZAYN portrait"
+      },
+      {
+        "name": "Sia",
+        "search": "Sia portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dusk_Till_Dawn_(Zayn_song)",
+        "quote": "Zayn featuring Australian singer-songwriter Sia"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-timber",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Timber» هي الأغنية اللي جمعت Pitbull وKesha.",
+    "subject": [
+      "Timber",
+      "Pitbull",
+      "Kesha"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Timber",
+      "تيمبر",
+      "تمبر"
+    ],
+    "artists": [
+      {
+        "name": "Pitbull",
+        "search": "Pitbull portrait"
+      },
+      {
+        "name": "Kesha",
+        "search": "Kesha portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Timber_(Pitbull_song)",
+        "quote": "American rapper Pitbull featuring American singer Kesha"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-let-me-love-you",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Let Me Love You» هي الأغنية اللي جمعت DJ Snake وJustin Bieber.",
+    "subject": [
+      "Let Me Love You",
+      "DJ Snake",
+      "Justin Bieber"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Let Me Love You",
+      "لت مي لوف يو",
+      "ليت مي لوف يو"
+    ],
+    "artists": [
+      {
+        "name": "DJ Snake",
+        "search": "DJ Snake portrait"
+      },
+      {
+        "name": "Justin Bieber",
+        "search": "Justin Bieber portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Let_Me_Love_You_(DJ_Snake_song)",
+        "quote": "DJ Snake featuring vocals from Canadian singer Justin Bieber"
+      }
+    ]
+  },
+  {
+    "key": "international-music-duet-just-give-me-a-reason",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«Just Give Me a Reason» هي الأغنية اللي جمعت P!nk وNate Ruess.",
+    "subject": [
+      "Just Give Me a Reason",
+      "P!nk",
+      "Nate Ruess"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "Just Give Me a Reason",
+      "Give Me a Reason",
+      "جست قيف مي ا ريزن",
+      "جست غيف مي أ ريزون"
+    ],
+    "artists": [
+      {
+        "name": "P!nk",
+        "search": "P!nk portrait"
+      },
+      {
+        "name": "Nate Ruess",
+        "search": "Nate Ruess portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Just_Give_Me_a_Reason",
+        "quote": "is a song recorded by American singer Pink featuring Nate Ruess of the band Fun"
+      }
+    ]
+  }
+]

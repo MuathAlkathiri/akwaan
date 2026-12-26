@@ -188,7 +188,7 @@ class BuildCountryFamiliesTests(unittest.TestCase):
                         for line in table.splitlines() if line.startswith("| `")]
                 families = families_in(text)
                 # عالم العرب and North America have no «اسم الدولة عند أهلها».
-                self.assertEqual(len(families), 13 if scope in ("arab-countries", "north-america") else 14)
+                self.assertEqual(len(families), 14 if scope in ("arab-countries", "north-america") else 15)
                 self.assertEqual(rows, [[
                     f"`{family['familyKey']}`", family["name"],
                     *(family["mechanicFit"][slug] for slug in

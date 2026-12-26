@@ -341,7 +341,9 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
           "name": "نقش الصدفة",
           "brief": "دروع صدفة السلحفاة تملأ الإطار، وحدودها باينة",
           "prompt": "وش هذا الحيوان؟",
-          "pictureFraming": "detail"
+          "pictureFraming": "detail",
+          "status": "paused",
+          "pausedReason": "صارت عائلة لحالها: «جلد مين؟» (animal-skin)، مراجعة المالك 2026-12-26"
         },
         {
           "key": "feature",
@@ -5527,6 +5529,150 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "كَلْبُ البَحْرِ\" : نَوْعٌ مِنْ سَمَكِ القِرْشِ"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "young-animal",
+      "name": "صغير مين؟",
+      "description": "صورة حقيقية لصغير حيوان لحاله، وشكله غير عن شكله وهو كبير. الحيوانات المسموحة بس: الفقمة، السلحفاة، الدلفين. الصورة فيها الصغير واضح وكامل، وما معه أمه ولا أي حيوان كبير، وما فيها كتابة. imageSubject هو اسم الصغير بالإنجليزي من search، وimageKind «other».",
+      "playerSolve": "دوّر في الصغير على شي من شكل الكبير.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "young",
+          "name": "الصغير",
+          "brief": "One young animal alone, whole and clear, with no grown one beside it.",
+          "capacity": 3,
+          "prompt": "صغير أي حيوان؟"
+        }
+      ],
+      "capacity": 3,
+      "answers": [
+        {
+          "answer": "الفقمة",
+          "accepted": [
+            "فقمة",
+            "فقمه",
+            "فقمة الميناء",
+            "Seal",
+            "Harbor seal",
+            "Harbour seal"
+          ],
+          "search": "Harp seal pup"
+        },
+        {
+          "answer": "السلحفاة",
+          "accepted": [
+            "سلحفاة",
+            "سلحفاه",
+            "سلحفة",
+            "السلحفاة البحرية",
+            "السلحفاة الخضراء",
+            "Turtle",
+            "Sea turtle",
+            "Green sea turtle"
+          ],
+          "search": "Sea turtle hatchling"
+        },
+        {
+          "answer": "الدلفين",
+          "accepted": [
+            "دلفين",
+            "دولفين",
+            "الدولفين",
+            "الدلفين قاروري الأنف",
+            "Dolphin",
+            "Bottlenose dolphin"
+          ],
+          "search": "Bottlenose dolphin calf"
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-skin",
+      "name": "جلد مين؟",
+      "description": "صورة حقيقية مقرّبة لنقشة جلد أو قشور أو صوف تملأ الإطار، وما يبين الراس. الحيوانات المسموحة بس: السلحفاة، الأخطبوط، نجم البحر. ممنوع النقشة اللي تصلح لأكثر من حيوان، مثل الفرو المنقّط. ما فيها كتابة. imageSubject: الاسم الإنجليزي من search ثم «skin close-up»، وimageKind «other».",
+      "playerSolve": "النقشة وحدها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "skin",
+          "name": "النقشة",
+          "brief": "The skin, scales or wool filling the frame, with no head in it.",
+          "capacity": 3,
+          "prompt": "جلد أي حيوان؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 3,
+      "answers": [
+        {
+          "answer": "السلحفاة",
+          "accepted": [
+            "سلحفاة",
+            "سلحفاه",
+            "سلحفة",
+            "السلحفاة البحرية",
+            "السلحفاة الخضراء",
+            "Turtle",
+            "Sea turtle",
+            "Green sea turtle"
+          ],
+          "search": "Sea turtle",
+          "closeUpPart": "the scutes of a turtle shell filling the frame"
+        },
+        {
+          "answer": "الأخطبوط",
+          "accepted": [
+            "أخطبوط",
+            "اخطبوط",
+            "الاخطبوط",
+            "Octopus"
+          ],
+          "search": "Octopus",
+          "closeUpPart": "two rows of round suckers filling the frame"
+        },
+        {
+          "answer": "نجم البحر",
+          "accepted": [
+            "نجمة البحر",
+            "نجم بحر",
+            "نجمة بحر",
+            "Starfish",
+            "Sea star"
+          ],
+          "search": "Starfish",
+          "closeUpPart": "the bumpy surface of a starfish filling the frame"
         }
       ]
     }

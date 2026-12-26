@@ -2254,6 +2254,79 @@ for flagship material.
         }
       ],
       "capacity": 5
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/maghreb-music/duets.json): سميرة سعيد والشاب مامي، الشاب خالد وديانا حداد، سعد لمجرد ومحمد رمضان، Sting والشاب مامي. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 4,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 4,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "يوم ورا يوم",
+          "accepted": [
+            "يوم ورى يوم",
+            "يوم وراء يوم",
+            "Youm Wara Youm",
+            "Yom Wara Yom"
+          ],
+          "search": "Samira Said سميرة سعيد and Cheb Mami الشاب مامي together"
+        },
+        {
+          "answer": "ماس ولولي",
+          "accepted": [
+            "ماس و لولي",
+            "الماس ولولي",
+            "Mas Wi Loli",
+            "Mas W Loly"
+          ],
+          "search": "Cheb Khaled الشاب خالد and Diana Haddad ديانا حداد together"
+        },
+        {
+          "answer": "إنساي",
+          "accepted": [
+            "انساي",
+            "أنساي",
+            "انساى",
+            "Ensay",
+            "Insay"
+          ],
+          "search": "Saad Lamjarred سعد لمجرد and Mohamed Ramadan actor محمد رمضان together"
+        },
+        {
+          "answer": "Desert Rose",
+          "accepted": [
+            "ديزرت روز",
+            "ديزيرت روز",
+            "وردة الصحراء"
+          ],
+          "search": "Sting singer and Cheb Mami الشاب مامي together"
+        }
+      ]
     }
   ]
 }

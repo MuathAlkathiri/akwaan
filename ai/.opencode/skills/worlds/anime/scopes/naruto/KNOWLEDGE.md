@@ -112,6 +112,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -2601,6 +2602,104 @@ material and licensed guides; retain Arabic and romanized accepted forms.
               "quote": "Part II: 166 cm 1.66 m"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "whose-eyes",
+      "name": "عيون مين؟",
+      "description": "لقطة أنمي أصلية مقصوصة على العيون بس، لشخصية تنعرف من عيونها. الشخصيات المسموحة بس اللي في answers. الوجه كامل ما يبين، وما فيها كتابة ولا ترجمة ولا كوزبلاي. imageSubject: اسم الشخصية بالإنجليزي ثم «eyes close-up».",
+      "playerSolve": "العيون لحالها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "eyes",
+          "name": "العيون",
+          "brief": "The eyes alone filling the frame, from the anime itself.",
+          "capacity": 8,
+          "prompt": "عيون مين؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 8,
+      "answers": [
+        {
+          "answer": "Itachi",
+          "accepted": [
+            "إيتاشي"
+          ],
+          "search": "Itachi",
+          "closeUpPart": "red Sharingan eyes with the long lines beneath them"
+        },
+        {
+          "answer": "Kakashi",
+          "accepted": [
+            "كاكاشي"
+          ],
+          "search": "Kakashi",
+          "closeUpPart": "one eye showing between the mask and the headband"
+        },
+        {
+          "answer": "Gaara",
+          "accepted": [
+            "غارا"
+          ],
+          "search": "Gaara",
+          "closeUpPart": "pale green eyes with thick black rings"
+        },
+        {
+          "answer": "Hinata",
+          "accepted": [
+            "هيناتا"
+          ],
+          "search": "Hinata",
+          "closeUpPart": "pale lavender eyes with no clear pupils"
+        },
+        {
+          "answer": "Pain",
+          "accepted": [
+            "بين"
+          ],
+          "search": "Pain",
+          "closeUpPart": "grey Rinnegan eyes with rings around the pupil"
+        },
+        {
+          "answer": "Rock Lee",
+          "accepted": [
+            "روك لي"
+          ],
+          "search": "Rock Lee",
+          "closeUpPart": "round black eyes under very thick eyebrows"
+        },
+        {
+          "answer": "Orochimaru",
+          "accepted": [
+            "أوروتشيمارو"
+          ],
+          "search": "Orochimaru",
+          "closeUpPart": "yellow snake eyes with purple markings"
+        },
+        {
+          "answer": "Sasuke",
+          "accepted": [
+            "ساسكي"
+          ],
+          "search": "Sasuke",
+          "closeUpPart": "black eyes or a red Sharingan"
         }
       ]
     }

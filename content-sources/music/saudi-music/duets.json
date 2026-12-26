@@ -1,0 +1,184 @@
+[
+  {
+    "key": "saudi-music-duet-al-gharqan",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«الغرقان» هي الأغنية اللي جمعت راشد الماجد وحسين الجسمي.",
+    "subject": [
+      "الغرقان",
+      "راشد الماجد",
+      "حسين الجسمي"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "الغرقان",
+      "غرقان",
+      "Al Gharqan",
+      "Gharqan",
+      "Elghargan"
+    ],
+    "artists": [
+      {
+        "name": "راشد الماجد",
+        "search": "Rashed Al Majid راشد الماجد portrait"
+      },
+      {
+        "name": "حسين الجسمي",
+        "search": "Hussain Al Jassmi حسين الجسمي portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/808971",
+        "quote": "في صيف 2009، طرح راشد الماجد وحسين الجسمي «دويتو» بعنوان «الغرقان» من اللون السريع"
+      }
+    ]
+  },
+  {
+    "key": "saudi-music-duet-al-mawed-al-dhaye",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«الموعد الضايع» هي الأغنية اللي جمعت راشد الماجد ويارا.",
+    "subject": [
+      "الموعد الضايع",
+      "راشد الماجد",
+      "يارا"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "الموعد الضايع",
+      "الموعد الضائع",
+      "موعد ضايع",
+      "Al Mawed Al Dayea",
+      "Elmaw3ed Elday3"
+    ],
+    "artists": [
+      {
+        "name": "راشد الماجد",
+        "search": "Rashed Al Majid راشد الماجد portrait"
+      },
+      {
+        "name": "يارا",
+        "search": "Yara Lebanese singer يارا portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/808971",
+        "quote": "عام 2010 «دويتو» بعنوان «الموعد الضايع» مع الفنان راشد الماجد"
+      }
+    ]
+  },
+  {
+    "key": "saudi-music-duet-helmna-al-wardi",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«حلمنا الوردي» هي الأغنية اللي جمعت محمد عبده وذكرى.",
+    "subject": [
+      "حلمنا الوردي",
+      "محمد عبده",
+      "ذكرى"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "حلمنا الوردي",
+      "حلمنا الوردى",
+      "Helmna Al Wardi",
+      "Holmna Elwardy"
+    ],
+    "artists": [
+      {
+        "name": "محمد عبده",
+        "search": "Mohammed Abdu محمد عبده portrait"
+      },
+      {
+        "name": "ذكرى",
+        "search": "Thekra Tunisian singer ذكرى portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/808971",
+        "quote": "جمعت هذه الأغنية الجميلة «فنان العرب» محمد عبده بالفنانة الراحلة ذكرى"
+      }
+    ]
+  },
+  {
+    "key": "saudi-music-duet-zaman-maho-zamani",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«زمن ما هو زماني» هي الأغنية اللي جمعت عبادي الجوهر ووردة.",
+    "subject": [
+      "زمن ما هو زماني",
+      "عبادي الجوهر",
+      "وردة"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "زمن ما هو زماني",
+      "زمن ماهو زماني",
+      "زمن مو زماني",
+      "Zaman Maho Zamany",
+      "Zaman Ma Hu Zamani"
+    ],
+    "artists": [
+      {
+        "name": "عبادي الجوهر",
+        "search": "Abadi Al Johar عبادي الجوهر portrait"
+      },
+      {
+        "name": "وردة",
+        "search": "Warda Al Jazairia وردة الجزائرية portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/808971",
+        "quote": "فاجأ الفنان عبادي الجوهر والفنانة الراحلة وردة الجزائرية جماهيرهما بـ«دويتو» بعنوان «زمن ما هو زماني»"
+      },
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/zaman-maho-zamany-feat-abade-al-johar/1376050813?i=1376050816",
+        "quote": "Listen to Zaman Maho Zamany (feat. Abade Al Johar) by Warda on Apple Music"
+      }
+    ]
+  },
+  {
+    "key": "saudi-music-duet-sameh",
+    "variant": "duet",
+    "difficulty": "hard",
+    "brief": "«سامح» هي الأغنية اللي جمعت أبو بكر سالم وراشد الماجد.",
+    "subject": [
+      "سامح",
+      "أبو بكر سالم",
+      "راشد الماجد"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "سامح",
+      "Sameh",
+      "Samih"
+    ],
+    "artists": [
+      {
+        "name": "أبو بكر سالم",
+        "search": "Abu Bakr Salem أبو بكر سالم portrait"
+      },
+      {
+        "name": "راشد الماجد",
+        "search": "Rashed Al Majid راشد الماجد portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/808971",
+        "quote": "عمل ثنائي، جمع الفنان الراحل أبو بكر سالم والفنان راشد الماجد"
+      }
+    ]
+  }
+]

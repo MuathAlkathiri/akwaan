@@ -532,7 +532,7 @@ describeIf(
           // Refreshed 2026-12-06: Closest SKILL.md gained voice-mimic (D-129,
           // PR #290/#292/#294); a2a9b43e… reproduces from the file before it.
           // 2026-12-26: the owner's family review paused and added families.
-          '4cc7f4269d84c68479ee55f9329c7befdcd0d789d17f51b2b0292eecaefcf107',
+          '10fd22c5eba8a8606e6593dd9e75f086b7b6b8317a035ccb26448eacef3f515c',
         );
       });
 

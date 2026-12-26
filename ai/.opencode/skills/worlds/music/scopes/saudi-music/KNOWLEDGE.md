@@ -3258,6 +3258,34 @@ must match established usage.
       "capacity": 7
     },
     {
+      "familyKey": "song-in-drawings",
+      "name": "الأغنية بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 8,
+          "prompt": "وش الأغنية؟"
+        }
+      ],
+      "capacity": 8
+    },
+    {
       "familyKey": "who-made-it",
       "name": "لحن مين؟",
       "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/saudi-music/who-made-it.json).",
@@ -3562,6 +3590,86 @@ must match established usage.
               "quote": "كتب النشيد الوطني في غضون ستة أشهر"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/saudi-music/duets.json): راشد الماجد وحسين الجسمي، راشد الماجد ويارا، محمد عبده وذكرى، عبادي الجوهر ووردة، أبو بكر سالم وراشد الماجد. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 5,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 5,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "الغرقان",
+          "accepted": [
+            "غرقان",
+            "Al Gharqan",
+            "Gharqan",
+            "Elghargan"
+          ],
+          "search": "Rashed Al Majid راشد الماجد and Hussain Al Jassmi حسين الجسمي together"
+        },
+        {
+          "answer": "الموعد الضايع",
+          "accepted": [
+            "الموعد الضائع",
+            "موعد ضايع",
+            "Al Mawed Al Dayea",
+            "Elmaw3ed Elday3"
+          ],
+          "search": "Rashed Al Majid راشد الماجد and Yara Lebanese singer يارا together"
+        },
+        {
+          "answer": "حلمنا الوردي",
+          "accepted": [
+            "حلمنا الوردى",
+            "Helmna Al Wardi",
+            "Holmna Elwardy"
+          ],
+          "search": "Mohammed Abdu محمد عبده and Thekra Tunisian singer ذكرى together"
+        },
+        {
+          "answer": "زمن ما هو زماني",
+          "accepted": [
+            "زمن ماهو زماني",
+            "زمن مو زماني",
+            "Zaman Maho Zamany",
+            "Zaman Ma Hu Zamani"
+          ],
+          "search": "Abadi Al Johar عبادي الجوهر and Warda Al Jazairia وردة الجزائرية together"
+        },
+        {
+          "answer": "سامح",
+          "accepted": [
+            "Sameh",
+            "Samih"
+          ],
+          "search": "Abu Bakr Salem أبو بكر سالم and Rashed Al Majid راشد الماجد together"
         }
       ]
     }

@@ -121,6 +121,7 @@ record the spoiler endpoint and source date with every unstable claim.
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -2283,6 +2284,96 @@ record the spoiler endpoint and source date with every unstable claim.
               "quote": "Height: 212 cm (6'11\") Blood Type"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "whose-eyes",
+      "name": "عيون مين؟",
+      "description": "لقطة أنمي أصلية مقصوصة على العيون بس، لشخصية تنعرف من عيونها. الشخصيات المسموحة بس اللي في answers. الوجه كامل ما يبين، وما فيها كتابة ولا ترجمة ولا كوزبلاي. imageSubject: اسم الشخصية بالإنجليزي ثم «eyes close-up».",
+      "playerSolve": "العيون لحالها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "eyes",
+          "name": "العيون",
+          "brief": "The eyes alone filling the frame, from the anime itself.",
+          "capacity": 7,
+          "prompt": "عيون مين؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 7,
+      "answers": [
+        {
+          "answer": "Luffy",
+          "accepted": [
+            "لوفي"
+          ],
+          "search": "Luffy",
+          "closeUpPart": "round eyes with a scar under the left one"
+        },
+        {
+          "answer": "Zoro",
+          "accepted": [
+            "زورو"
+          ],
+          "search": "Zoro",
+          "closeUpPart": "one eye closed by a vertical scar"
+        },
+        {
+          "answer": "Sanji",
+          "accepted": [
+            "سانجي"
+          ],
+          "search": "Sanji",
+          "closeUpPart": "a curled eyebrow over one eye"
+        },
+        {
+          "answer": "Mihawk",
+          "accepted": [
+            "ميهوك"
+          ],
+          "search": "Mihawk",
+          "closeUpPart": "yellow hawk eyes with rings"
+        },
+        {
+          "answer": "Shanks",
+          "accepted": [
+            "شانكس"
+          ],
+          "search": "Shanks",
+          "closeUpPart": "three scars across one eye"
+        },
+        {
+          "answer": "Doflamingo",
+          "accepted": [
+            "دوفلامينغو"
+          ],
+          "search": "Doflamingo",
+          "closeUpPart": "narrow curved sunglasses"
+        },
+        {
+          "answer": "Usopp",
+          "accepted": [
+            "يوسوب"
+          ],
+          "search": "Usopp",
+          "closeUpPart": "round eyes above a very long nose"
         }
       ]
     }

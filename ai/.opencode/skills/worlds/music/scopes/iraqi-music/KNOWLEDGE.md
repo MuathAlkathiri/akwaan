@@ -2214,6 +2214,34 @@ associations are deterministic and safe for flagship material.
       "capacity": 5
     },
     {
+      "familyKey": "song-in-drawings",
+      "name": "الأغنية بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 6,
+          "prompt": "وش الأغنية؟"
+        }
+      ],
+      "capacity": 6
+    },
+    {
       "familyKey": "who-made-it",
       "name": "لحن مين؟",
       "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/iraqi-music/who-made-it.json).",
@@ -2338,6 +2366,47 @@ associations are deterministic and safe for flagship material.
               "quote": "حصل على جائزة منظمة اليونسيف لأفضل أغنية إنسانية عن قصيدة تذكّر التي لحنها وغناها الفنان كاظم الساهر"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/iraqi-music/duets.json): سيف نبيل وبلقيس. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 1,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 1,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "ممكن",
+          "accepted": [
+            "Momken",
+            "Mumkin"
+          ],
+          "search": "Saif Nabeel سيف نبيل and Balqees Fathi بلقيس فتحي together"
         }
       ]
     }

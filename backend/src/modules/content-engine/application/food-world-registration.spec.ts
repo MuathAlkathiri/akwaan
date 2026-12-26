@@ -156,9 +156,14 @@ describeIf('Food World registration', () => {
       }
       const keys = families.map((family) => family.familyKey);
       expect(keys).not.toContain('voice-mimic');
-      expect(
-        families.some((family) => family.closestSliderMode === 'voice-mimic'),
-      ).toBe(false);
+      // «نداءات الأكل» (owner, 2026-12-26) waits for its clips.
+      for (const family of families.filter(
+        ({ closestSliderMode }) => closestSliderMode === 'voice-mimic',
+      ))
+        expect([family.familyKey, family.status]).toEqual([
+          'food-call-mimic',
+          'paused',
+        ]);
     }
   });
 

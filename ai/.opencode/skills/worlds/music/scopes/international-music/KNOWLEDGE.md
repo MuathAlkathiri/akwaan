@@ -2444,7 +2444,8 @@ time-sensitive fact. Arabic transliterations must match common usage
           "key": "album-cover",
           "name": "لون الغلاف",
           "brief": "اللون الصارخ الأساسي في غلاف ألبوم عالمي أيقوني (ممنوع الأبيض والأسود)",
-          "closestSliderMode": "colour-hue"
+          "closestSliderMode": "colour-hue",
+          "status": "paused"
         },
         {
           "key": "iconic-outfit",
@@ -3270,6 +3271,34 @@ time-sensitive fact. Arabic transliterations must match common usage
       "capacity": 5
     },
     {
+      "familyKey": "song-in-drawings",
+      "name": "الأغنية بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 12,
+          "prompt": "وش الأغنية؟"
+        }
+      ],
+      "capacity": 12
+    },
+    {
       "familyKey": "song-film",
       "name": "أغنية أي فيلم؟",
       "description": "أغنية مشهورة طلعت في فيلم، واللاعب يختار الفيلم. السؤال وجوابه من bank بالحرف (content-sources/music/international-music/song-film.json).",
@@ -3992,6 +4021,499 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Lift_Me_Up_(Rihanna_song)",
               "quote": "lead single from the soundtrack album of the 2022 superhero film Black Panther: Wakanda Forever"
             }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/international-music/duets.json): Lady Gaga وBruno Mars، Rosé وBruno Mars، Lady Gaga وBradley Cooper، The Kid LAROI وJustin Bieber، Wiz Khalifa وCharlie Puth، Post Malone وSwae Lee، Gotye وKimbra، Shakira وWyclef Jean، Billie Eilish وKhalid، Charlie Puth وSelena Gomez، Lil Nas X وBilly Ray Cyrus، Luis Fonsi وDaddy Yankee، Mark Ronson وBruno Mars، Sia وSean Paul، ZAYN وSia، Pitbull وKesha، DJ Snake وJustin Bieber، P!nk وNate Ruess. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 18,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 18,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "Die With a Smile",
+          "accepted": [
+            "داي وذ ا سمايل",
+            "داي ويذ أ سمايل"
+          ],
+          "search": "Lady Gaga and Bruno Mars together"
+        },
+        {
+          "answer": "APT.",
+          "accepted": [
+            "APT",
+            "Apartment",
+            "أبت",
+            "ابتو",
+            "اباتو",
+            "أباتشو"
+          ],
+          "search": "Rosé and Bruno Mars together"
+        },
+        {
+          "answer": "Shallow",
+          "accepted": [
+            "شالو",
+            "شالوو"
+          ],
+          "search": "Lady Gaga and Bradley Cooper together"
+        },
+        {
+          "answer": "Stay",
+          "accepted": [
+            "ستاي"
+          ],
+          "search": "The Kid LAROI and Justin Bieber together"
+        },
+        {
+          "answer": "See You Again",
+          "accepted": [
+            "سي يو اقين",
+            "سي يو أغين",
+            "سي يو اجين"
+          ],
+          "search": "Wiz Khalifa and Charlie Puth together"
+        },
+        {
+          "answer": "Sunflower",
+          "accepted": [
+            "سن فلاور",
+            "صن فلاور"
+          ],
+          "search": "Post Malone and Swae Lee together"
+        },
+        {
+          "answer": "Somebody That I Used to Know",
+          "accepted": [
+            "Somebody I Used to Know",
+            "سمبدي ذات اي يوزد تو نو"
+          ],
+          "search": "Gotye and Kimbra together"
+        },
+        {
+          "answer": "Hips Don't Lie",
+          "accepted": [
+            "Hips Dont Lie",
+            "هيبس دونت لاي"
+          ],
+          "search": "Shakira and Wyclef Jean together"
+        },
+        {
+          "answer": "Lovely",
+          "accepted": [
+            "لوفلي"
+          ],
+          "search": "Billie Eilish and Khalid together"
+        },
+        {
+          "answer": "We Don't Talk Anymore",
+          "accepted": [
+            "We Dont Talk Anymore",
+            "وي دونت توك انيمور"
+          ],
+          "search": "Charlie Puth and Selena Gomez together"
+        },
+        {
+          "answer": "Old Town Road",
+          "accepted": [
+            "اولد تاون رود",
+            "أولد تاون رود"
+          ],
+          "search": "Lil Nas X and Billy Ray Cyrus together"
+        },
+        {
+          "answer": "Despacito",
+          "accepted": [
+            "ديسباسيتو",
+            "دسباسيتو",
+            "ديسباسيتوو"
+          ],
+          "search": "Luis Fonsi and Daddy Yankee together"
+        },
+        {
+          "answer": "Uptown Funk",
+          "accepted": [
+            "اب تاون فنك",
+            "أبتاون فانك",
+            "ابتاون فنك"
+          ],
+          "search": "Mark Ronson and Bruno Mars together"
+        },
+        {
+          "answer": "Cheap Thrills",
+          "accepted": [
+            "تشيب ثريلز",
+            "شيب ثريلز"
+          ],
+          "search": "Sia and Sean Paul together"
+        },
+        {
+          "answer": "Dusk Till Dawn",
+          "accepted": [
+            "Dusk Til Dawn",
+            "دسك تل دون",
+            "داسك تيل دون"
+          ],
+          "search": "ZAYN and Sia together"
+        },
+        {
+          "answer": "Timber",
+          "accepted": [
+            "تيمبر",
+            "تمبر"
+          ],
+          "search": "Pitbull and Kesha together"
+        },
+        {
+          "answer": "Let Me Love You",
+          "accepted": [
+            "لت مي لوف يو",
+            "ليت مي لوف يو"
+          ],
+          "search": "DJ Snake and Justin Bieber together"
+        },
+        {
+          "answer": "Just Give Me a Reason",
+          "accepted": [
+            "Give Me a Reason",
+            "جست قيف مي ا ريزن",
+            "جست غيف مي أ ريزون"
+          ],
+          "search": "P!nk and Nate Ruess together"
+        }
+      ]
+    },
+    {
+      "familyKey": "cover-colour",
+      "name": "لون الغلاف",
+      "description": "غلاف ألبوم مشهور ينعرض بالألوان 3 ثواني ثم يصير أبيض وأسود، واللاعب يختار درجة لونه. المحرك يجيب الغلاف ويقيس اللون منه. الجزء اللي ينقاس مكتوب في آخر سطر السؤال: انسخه مثل ما هو في `colourTargetPart`. ممنوع اسم اللون في السؤال وفي وصف الصورة. كل سؤال من القائمة بالحرف (content-sources/music/international-music/cover-colour.json)، وممنوع أي غلاف من برا القائمة.",
+      "playerSolve": "يثبّت لون الغلاف في باله 3 ثواني، ثم يختار أقرب درجة له.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "closestSliderMode": "colour-hue",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "cover-colour",
+          "name": "لون الغلاف",
+          "brief": "The one colour of a famous album cover.",
+          "closestSliderMode": "colour-hue",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "international-music-cover-colour-brat",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «brat» لـCharli xcx لونه أخضر ليموني. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "brat",
+            "Charli xcx"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «brat»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Brat_(album)",
+              "quote": "The cover is a lime green square with the title in lowercase imposed in Arial font"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (white deluxe cover or remix album)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-multiply",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «× (Multiply)» لـEd Sheeran لونه أخضر. الجزء اللي ينقاس لونه (colourTargetPart): the painted background around the black x",
+          "subject": [
+            "× (Multiply)",
+            "Ed Sheeran"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Multiply»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/X_(Ed_Sheeran_album)",
+              "quote": "shows a large black lowercase letter x in a green background"
+            }
+          ],
+          "colourTargetPart": "the painted background around the black x",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-divide",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «÷ (Divide)» لـEd Sheeran لونه أزرق فاتح. الجزء اللي ينقاس لونه (colourTargetPart): the painted blue background",
+          "subject": [
+            "÷ (Divide)",
+            "Ed Sheeran"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Divide»",
+          "readings": [
+            {
+              "source": "cornellsun.com",
+              "url": "https://cornellsun.com/2017/03/10/test-spin-ed-sheeran-%c3%b7",
+              "quote": "The light blue turned out to correlate with the color of the album cover for his third studio album"
+            }
+          ],
+          "colourTargetPart": "the painted blue background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-subtract",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «- (Subtract)» لـEd Sheeran لونه أصفر. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "- (Subtract)",
+            "Ed Sheeran"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Subtract»",
+          "readings": [
+            {
+              "source": "bedfordshirelive.co.uk",
+              "url": "https://www.bedfordshirelive.co.uk/whats-on/music-nightlife/ed-sheeran-subtract-death-lutons-8205902",
+              "quote": "a yellow background featuring a depiction of Ed Sheeran's face"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-igor",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «IGOR» لـTyler, The Creator لونه وردي. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "IGOR",
+            "Tyler, The Creator"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «IGOR»",
+          "readings": [
+            {
+              "source": "numero.com",
+              "url": "https://numero.com/en/culture/with-igor-tyler-the-creator-signs-a-future-musical-classic/",
+              "quote": "On the pale pink album cover for Igor"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (yellow, blue or green CD versions)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-sour",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «SOUR» لـOlivia Rodrigo لونه بنفسجي. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "SOUR",
+            "Olivia Rodrigo"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «SOUR»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sour_(album)",
+              "quote": "depicts Rodrigo standing against a purple backdrop"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-changes",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Changes» لـJustin Bieber لونه أحمر. الجزء اللي ينقاس لونه (colourTargetPart): the red tint over the whole cover",
+          "subject": [
+            "Changes",
+            "Justin Bieber"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Changes»",
+          "readings": [
+            {
+              "source": "iheart.com",
+              "url": "https://iheart.com/content/2020-01-28-justin-bieber-unveils-release-date-cover-art-for-new-album-changes",
+              "quote": "the all-red cover art for the LP"
+            }
+          ],
+          "colourTargetPart": "the red tint over the whole cover",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-short-n-sweet",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Short n' Sweet» لـSabrina Carpenter لونه أزرق. الجزء اللي ينقاس لونه (colourTargetPart): the sky background",
+          "subject": [
+            "Short n' Sweet",
+            "Sabrina Carpenter"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Short n' Sweet»",
+          "readings": [
+            {
+              "source": "thetab.com",
+              "url": "https://thetab.com/uk/2024/06/05/sabrina-carpenter-slammed-for-copying-artwork-for-new-album-cover-short-n-sweet-368646",
+              "quote": "a photo of her in front of a bright blue background, looking over her shoulder"
+            }
+          ],
+          "colourTargetPart": "the sky background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (deluxe or signed versions)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-nothing-was-the-same",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Nothing Was the Same» لـDrake لونه أزرق سماوي. الجزء اللي ينقاس لونه (colourTargetPart): the blue sky",
+          "subject": [
+            "Nothing Was the Same",
+            "Drake"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Nothing Was the Same»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Nothing_Was_the_Same",
+              "quote": "Both covers are set against a blissful cloudy blue sky"
+            }
+          ],
+          "colourTargetPart": "the blue sky",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (either the child or the adult cover; both have the same sky)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-flower-boy",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Flower Boy» لـTyler, The Creator لونه برتقالي. الجزء اللي ينقاس لونه (colourTargetPart): the orange sky",
+          "subject": [
+            "Flower Boy",
+            "Tyler, The Creator"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Flower Boy»",
+          "readings": [
+            {
+              "source": "itsnicethat.com",
+              "url": "https://www.itsnicethat.com/articles/eric-white-tyler-the-creator-art-020817",
+              "quote": "tangerine skies, a field of sunflowers and a buzzing fleet of supersized bees"
+            }
+          ],
+          "colourTargetPart": "the orange sky",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (the drawn alternate cover)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-doo-wops-and-hooligans",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Doo-Wops & Hooligans» لـBruno Mars لونه أصفر. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "Doo-Wops & Hooligans",
+            "Bruno Mars"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Doo-Wops & Hooligans»",
+          "readings": [
+            {
+              "source": "peoplesgdarchive.org",
+              "url": "https://peoplesgdarchive.org/item/12822/doo-wops-and-hooligans-by-bruno-mars-album-cover",
+              "quote": "the use of yellow in color psychology often represents happiness or optimism"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-sos",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «SOS» لـSZA لونه أزرق غامق. الجزء اللي ينقاس لونه (colourTargetPart): the sea that fills the background",
+          "subject": [
+            "SOS",
+            "SZA"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «SOS»",
+          "readings": [
+            {
+              "source": "nme.com",
+              "url": "https://www.nme.com/news/music/sza-shares-moody-nobody-gets-me-video-3364418",
+              "quote": "The cover features SZA sitting on the edge of a white diving board, surrounded by deep blue water"
+            }
+          ],
+          "colourTargetPart": "the sea that fills the background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (the SOS Deluxe: LANA cover)"
           ]
         }
       ]

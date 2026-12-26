@@ -2206,6 +2206,34 @@ associations are deterministic and safe for flagship material.
       "capacity": 6
     },
     {
+      "familyKey": "song-in-drawings",
+      "name": "الأغنية بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 6,
+          "prompt": "وش الأغنية؟"
+        }
+      ],
+      "capacity": 6
+    },
+    {
       "familyKey": "song-film",
       "name": "أغنية أي فيلم؟",
       "description": "أغنية مشهورة طلعت في فيلم، واللاعب يختار الفيلم. السؤال وجوابه من bank بالحرف (content-sources/music/egyptian-music/song-film.json).",
@@ -2882,6 +2910,83 @@ associations are deterministic and safe for flagship material.
               "quote": "غنتها سعاد حسني في فيلم أميرة حبي أنا عام 1974، كلمات صلاح جاهين"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/egyptian-music/duets.json): عمرو دياب ومحمد منير، أبو ويسرا، أحمد عدوية ورامي عياش، تامر حسني والشامي. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 4,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 4,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "القاهرة",
+          "accepted": [
+            "القاهره",
+            "قاهرة",
+            "Al Qahira",
+            "El Qahera",
+            "Cairo"
+          ],
+          "search": "Amr Diab عمرو دياب and Mohamed Mounir محمد منير together"
+        },
+        {
+          "answer": "3 دقات",
+          "accepted": [
+            "ثلاث دقات",
+            "تلات دقات",
+            "ثلاثة دقات",
+            "دقات",
+            "3 Daqat",
+            "Talat Daqat"
+          ],
+          "search": "Abu Egyptian singer 3 Daqat أبو and Yousra actress يسرا together"
+        },
+        {
+          "answer": "الناس الرايقة",
+          "accepted": [
+            "الناس الرايقه",
+            "ناس رايقة",
+            "الناس الرايئة",
+            "El Nas El Rayqa",
+            "Elnas Elray2a"
+          ],
+          "search": "Ahmed Adaweya أحمد عدوية and Ramy Ayach رامي عياش together"
+        },
+        {
+          "answer": "ملكة جمال الكون",
+          "accepted": [
+            "ملكه جمال الكون",
+            "ملكة الكون",
+            "Maleket Gamal El Kon",
+            "Malket Gamal Elkon"
+          ],
+          "search": "Tamer Hosny تامر حسني and Al Shami Syrian singer الشامي together"
         }
       ]
     }

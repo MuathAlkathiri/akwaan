@@ -258,6 +258,8 @@ established usage.
 | 19 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 20 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 21 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 22 | `film-in-drawings` | الفيلم بالرسمات | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 23 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 
 ## Machine-Readable Family Catalog
 
@@ -4866,6 +4868,158 @@ established usage.
               "quote": "Running time118 minutesCountryUnited StatesLanguageEnglish"
             }
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-in-drawings",
+      "name": "الفيلم بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 16,
+          "prompt": "وش الفيلم؟"
+        }
+      ],
+      "capacity": 16
+    },
+    {
+      "familyKey": "whose-shadow",
+      "name": "ظل مين؟",
+      "description": "ظل أسود كامل لشخصية فيلم مشهورة على خلفية سادة، بدون وجه وبدون كتابة. الشخصيات المسموحة بس اللي في answers، وأسماؤهم بالإنجليزي. imageSubject من search، وimageKind «work-or-scene».",
+      "playerSolve": "الشكل من برا يكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "shadow",
+          "name": "الظل",
+          "brief": "The whole character as one black silhouette on a plain background, no face and no writing.",
+          "capacity": 12,
+          "prompt": "ظل مين هذا؟"
+        }
+      ],
+      "capacity": 12,
+      "answers": [
+        {
+          "answer": "Elsa",
+          "accepted": [
+            "إلسا"
+          ],
+          "search": "Elsa black silhouette"
+        },
+        {
+          "answer": "Simba",
+          "accepted": [
+            "سمبا",
+            "سيمبا"
+          ],
+          "search": "Simba black silhouette"
+        },
+        {
+          "answer": "Buzz Lightyear",
+          "accepted": [
+            "باز",
+            "باز لايتيير",
+            "Buzz"
+          ],
+          "search": "Buzz Lightyear black silhouette"
+        },
+        {
+          "answer": "Woody",
+          "accepted": [
+            "وودي"
+          ],
+          "search": "Woody black silhouette"
+        },
+        {
+          "answer": "WALL-E",
+          "accepted": [
+            "وول إي",
+            "والي"
+          ],
+          "search": "WALL-E black silhouette"
+        },
+        {
+          "answer": "Genie",
+          "accepted": [
+            "الجني",
+            "جيني"
+          ],
+          "search": "Genie black silhouette"
+        },
+        {
+          "answer": "Maleficent",
+          "accepted": [
+            "ماليفسنت"
+          ],
+          "search": "Maleficent black silhouette"
+        },
+        {
+          "answer": "Olaf",
+          "accepted": [
+            "أولاف"
+          ],
+          "search": "Olaf black silhouette"
+        },
+        {
+          "answer": "Baymax",
+          "accepted": [
+            "بايماكس"
+          ],
+          "search": "Baymax black silhouette"
+        },
+        {
+          "answer": "Stitch",
+          "accepted": [
+            "ستيتش"
+          ],
+          "search": "Stitch black silhouette"
+        },
+        {
+          "answer": "Mike Wazowski",
+          "accepted": [
+            "مايك وازوسكي",
+            "مايك",
+            "Mike"
+          ],
+          "search": "Mike Wazowski black silhouette"
+        },
+        {
+          "answer": "Ariel",
+          "accepted": [
+            "آرييل",
+            "أرييل"
+          ],
+          "search": "Ariel black silhouette"
         }
       ]
     }

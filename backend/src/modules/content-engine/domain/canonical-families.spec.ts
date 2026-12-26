@@ -390,7 +390,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(resolved.canonicalFamilies.version).toBe(1);
       expect(resolved.canonicalFamilies.scopeKey).toBe('wordplay-letters');
       expect(resolved.canonicalFamilies.worldKey).toBe('puzzles');
-      expect(resolved.canonicalFamilies.families).toHaveLength(37);
+      expect(resolved.canonicalFamilies.families).toHaveLength(38);
 
       const keys = resolved.canonicalFamilies.families.map((f) => f.familyKey);
       expect(keys).toEqual([
@@ -424,6 +424,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         'substitute-letter',
         'survivor-words',
         'synonym',
+        'tongue-twister',
         'two-meanings',
         'word-backwards',
         'word-completion',
@@ -471,6 +472,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'battery-level',
           'colour-recall',
           'copy-the-mark',
+          'how-far-along',
           'how-much-left',
         ]);
       });
@@ -510,6 +512,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
 
       it('the three visual Scopes draw only what the composer can draw', () => {
         expect(drawable('assembly-rotation', 'moving-xo')).toEqual([
+          'from-above',
           'missing-puzzle-piece',
         ]);
         expect(drawable('paths-motion', 'moving-xo')).toEqual([
@@ -538,17 +541,16 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
             ],
           },
           'paths-motion': {
-            'read-your-opponent': ['odd-mover'],
+            'read-your-opponent': ['metro-map', 'odd-mover'],
             bomb: ['bomb-thread-end'],
-            closest: [
-              'thread-length',
-            ],
+            closest: ['how-far-along', 'thread-length'],
           },
           'observation-illusions': {
             'read-your-opponent': ['count-changes'],
             bomb: ['bomb-what-is-it', 'ink-colour'],
             closest: [
               'clutter-count',
+              'colour-mix',
               'dots-estimate',
               'length-illusion-ratio',
               'lines-meet',
@@ -556,7 +558,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           },
         };
         others['spot-the-error'] = {
-          'moving-xo': ['broken-grid-pattern'],
+          'moving-xo': ['broken-grid-pattern', 'which-is-right'],
           'read-your-opponent': ['odd-one-among', 'wrong-word-proverb'],
           bomb: ['bomb-odd-one-out', 'what-is-missing'],
           closest: [
@@ -718,8 +720,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(report.valid).toBe(true);
       expect(report.driftCount).toBe(0);
       expect(report.tablesFound).toBe(2);
-      expect(report.authoritativeFamilyCount).toBe(37);
-      expect(report.catalogFamilyCount).toBe(37);
+      expect(report.authoritativeFamilyCount).toBe(38);
+      expect(report.catalogFamilyCount).toBe(38);
       expect(report.verifiedFields).toEqual([
         'familyKey',
         'membership',
@@ -736,8 +738,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         'KNOWLEDGE.md',
       );
 
-      expect(scopeExtracted).toHaveLength(37);
-      expect(knowledgeExtracted).toHaveLength(37);
+      expect(scopeExtracted).toHaveLength(38);
+      expect(knowledgeExtracted).toHaveLength(38);
       expect(scopeExtracted[0].familyKey).toBe('plural-form');
       expect(knowledgeExtracted[0].mechanicFit).toEqual({
         'moving-xo': 'DO_NOT_FORCE',
