@@ -1650,6 +1650,18 @@ import {
   formatOwnerRejections,
   type OwnerRejection,
 } from '../domain/owner-rejections';
+import {
+  formatOwnerExamples,
+  type OwnerExamples,
+} from '../domain/owner-favourites';
+import { formatTasteNotes } from '../domain/owner-taste-notes';
+/** What the owner enjoys, as this batch is told it. Hints only. */
+export interface OwnerTaste extends OwnerExamples {
+  /** Every World's note, then the World's own. */
+  notes: readonly string[];
+  /** Newest first, of any family of the World and challenge. */
+  otherRejections: readonly OwnerRejection[];
+}
 export interface GenerateInput {
   jobId: string;
   leaseEpoch: number;
@@ -1675,6 +1687,7 @@ export interface GenerateInput {
   triedEntityIds?: readonly string[];
   /** Recent «ممل» / «غامض» rejections; see `formatOwnerRejections`. */
   ownerRejections?: readonly OwnerRejection[];
+  ownerTaste?: OwnerTaste;
   /**
    * A replacement round: `count` candidates written after the ones the job
    * already holds. `generationPlan.slots` are the round's own, in order.
@@ -1790,6 +1803,7 @@ export function formatAnswerLibrary(
 export interface BuildPromptOptions {
   existingPrompts?: readonly string[];
   ownerRejections?: readonly OwnerRejection[];
+  ownerTaste?: OwnerTaste;
   /** من أول نغمة only: the songs this batch picks from. */
   songCatalog?: FirstNoteSongCatalog | null;
   /** من أول نغمة only: the Scope asks a closed list of cartoon themes. */
@@ -2057,6 +2071,9 @@ export function composeGenerationPromptParts(
       ? [formatAnswerLibrary(options?.answerLibrary) as string]
       : []),
   ];
+  const slotFamilies = new Set(
+    (options?.generationPlan?.slots ?? []).map((slot) => slot.familyKey),
+  );
   const batch = [
     // The families' descriptions, cut to the ones this batch was given.
     ...families,
@@ -2075,15 +2092,16 @@ export function composeGenerationPromptParts(
         ]
       : []),
     ...[
+      formatTasteNotes(options?.ownerTaste?.notes),
       formatExistingContent(
         options?.existingPrompts,
         isRecognitionMechanic(context.mechanicKey) ? 'subjects' : 'questions',
       ),
+      formatOwnerExamples(options?.ownerTaste, slotFamilies),
       formatOwnerRejections(
         options?.ownerRejections,
-        new Set(
-          (options?.generationPlan?.slots ?? []).map((slot) => slot.familyKey),
-        ),
+        slotFamilies,
+        options?.ownerTaste?.otherRejections,
       ),
     ].filter((section): section is string => Boolean(section)),
     // Last, deliberately: the instruction a generator is most likely to act
@@ -3044,6 +3062,7 @@ export class CandidateGeneratorService {
       generationPlan: promptPlan,
       existingPrompts: input.existingPrompts,
       ownerRejections: input.ownerRejections,
+      ownerTaste: input.ownerTaste,
       answerLibrary: input.answerLibrary,
       vehiclePhotoLibrary: input.vehiclePhotoLibrary,
       songCatalog,

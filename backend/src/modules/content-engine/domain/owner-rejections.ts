@@ -9,6 +9,7 @@ export const OWNER_TASTE_REASONS = ['ممل', 'غامض', 'سهل'] as const;
 export type OwnerTasteReason = (typeof OWNER_TASTE_REASONS)[number];
 
 export const MAX_OWNER_REJECTIONS_PER_FAMILY = 8;
+export const MAX_REJECTIONS_OF_OTHER_FAMILIES = 3;
 const MAX_LINE_CHARS = 160;
 
 export interface OwnerRejection {
@@ -22,39 +23,64 @@ export interface OwnerRejection {
 export const isOwnerTasteReason = (value: unknown): value is OwnerTasteReason =>
   OWNER_TASTE_REASONS.some((reason) => reason === value);
 
-const shortLine = (value: string): string => {
+/** One line, cut short: a question as the prompt shows it. */
+export const shortLine = (value: string): string => {
   const text = value.replace(/\s+/g, ' ').trim();
   return text.length > MAX_LINE_CHARS
     ? `${text.slice(0, MAX_LINE_CHARS)}…`
     : text;
 };
 
+const lineOf = ({ question, reason, note }: OwnerRejection): string => {
+  const why = shortLine(note ?? '');
+  return `  - ${shortLine(question)} — ${reason}${why ? `: ${why}` : ''}`;
+};
+
 /**
- * The prompt section, for the families this batch writes and no other.
- * Expects newest first; keeps the newest eight of each family.
+ * The prompt section, for the families this batch writes. Expects newest
+ * first; keeps the newest eight of each family. `ofTheWorld` are rejections
+ * from anywhere in the World and challenge: the newest three that belong to
+ * other families are shown apart, as a lesson about taste.
  */
 export function formatOwnerRejections(
   rejections: readonly OwnerRejection[] | undefined,
   familyKeys: ReadonlySet<string>,
+  ofTheWorld: readonly OwnerRejection[] = [],
 ): string | undefined {
   const byFamily = new Map<string, string[]>();
-  for (const { familyKey, question, reason, note } of rejections ?? []) {
-    const text = shortLine(question);
-    if (!text || !familyKeys.has(familyKey)) continue;
+  for (const rejection of rejections ?? []) {
+    const { familyKey, question } = rejection;
+    if (!shortLine(question) || !familyKeys.has(familyKey)) continue;
     const lines = byFamily.get(familyKey) ?? [];
     if (lines.length >= MAX_OWNER_REJECTIONS_PER_FAMILY) continue;
-    const why = shortLine(note ?? '');
-    byFamily.set(familyKey, [
-      ...lines,
-      `  - ${text} — ${reason}${why ? `: ${why}` : ''}`,
-    ]);
+    byFamily.set(familyKey, [...lines, lineOf(rejection)]);
   }
-  if (byFamily.size === 0) return undefined;
-  return [
-    '## رفضها صاحب اللعبة — لا تكتب مثلها',
-    ...[...byFamily].flatMap(([familyKey, lines]) => [
-      `family ${familyKey}:`,
-      ...lines,
-    ]),
-  ].join('\n');
+  const others = ofTheWorld
+    .filter(
+      ({ familyKey, question }) =>
+        shortLine(question) && !familyKeys.has(familyKey),
+    )
+    .slice(0, MAX_REJECTIONS_OF_OTHER_FAMILIES);
+  const sections = [
+    ...(byFamily.size
+      ? [
+          [
+            '## رفضها صاحب اللعبة — لا تكتب مثلها',
+            ...[...byFamily].flatMap(([familyKey, lines]) => [
+              `family ${familyKey}:`,
+              ...lines,
+            ]),
+          ].join('\n'),
+        ]
+      : []),
+    ...(others.length
+      ? [
+          [
+            '## ورفض هذي من أنواع ثانية في نفس التحدي — تجنّب عيبها',
+            ...others.map(lineOf),
+          ].join('\n'),
+        ]
+      : []),
+  ];
+  return sections.length ? sections.join('\n\n') : undefined;
 }
