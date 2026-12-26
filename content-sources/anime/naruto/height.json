@@ -1,0 +1,323 @@
+[
+  {
+    "key": "nar-h-naruto",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Naruto في Shippuden هو 166 سم.",
+    "subject": [
+      "Naruto",
+      "Naruto Uzumaki",
+      "ناروتو"
+    ],
+    "prompt": "كم سنتيمتر طول Naruto في Shippuden؟",
+    "correctValue": 166,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Naruto Uzumaki",
+        "url": "https://naruto.fandom.com/wiki/Naruto_Uzumaki",
+        "quote": "Part II: 166 cm 1.66 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-sasuke",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Sasuke في Shippuden هو 168 سم.",
+    "subject": [
+      "Sasuke",
+      "Sasuke Uchiha",
+      "ساسكي"
+    ],
+    "prompt": "كم سنتيمتر طول Sasuke في Shippuden؟",
+    "correctValue": 168,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Sasuke Uchiha",
+        "url": "https://naruto.fandom.com/wiki/Sasuke_Uchiha",
+        "quote": "Part II: 168 cm 1.68 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-sakura",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Sakura في Shippuden هو 161 سم.",
+    "subject": [
+      "Sakura",
+      "Sakura Haruno",
+      "ساكورا"
+    ],
+    "prompt": "كم سنتيمتر طول Sakura في Shippuden؟",
+    "correctValue": 161,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Sakura Haruno",
+        "url": "https://naruto.fandom.com/wiki/Sakura_Haruno",
+        "quote": "Part II: 161 cm 1.61 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-kakashi",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Kakashi هو 181 سم.",
+    "subject": [
+      "Kakashi",
+      "Kakashi Hatake",
+      "كاكاشي"
+    ],
+    "prompt": "كم سنتيمتر طول Kakashi؟",
+    "correctValue": 181,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Kakashi Hatake",
+        "url": "https://naruto.fandom.com/wiki/Kakashi_Hatake",
+        "quote": "Part I: 181 cm 1.81 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-itachi",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Itachi في Shippuden هو 178 سم.",
+    "subject": [
+      "Itachi",
+      "Itachi Uchiha",
+      "ايتاشي"
+    ],
+    "prompt": "كم سنتيمتر طول Itachi في Shippuden؟",
+    "correctValue": 178,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Itachi Uchiha",
+        "url": "https://naruto.fandom.com/wiki/Itachi_Uchiha",
+        "quote": "Part II: 178 cm 1.78 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-rock-lee",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Rock Lee في Shippuden هو 172 سم.",
+    "subject": [
+      "Rock Lee",
+      "روك لي"
+    ],
+    "prompt": "كم سنتيمتر طول Rock Lee في Shippuden؟",
+    "correctValue": 172,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Rock Lee",
+        "url": "https://naruto.fandom.com/wiki/Rock_Lee",
+        "quote": "Part II: 172 cm 1.72 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-might-guy",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Might Guy هو 184 سم.",
+    "subject": [
+      "Might Guy",
+      "قاي"
+    ],
+    "prompt": "كم سنتيمتر طول Might Guy؟",
+    "correctValue": 184,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Might Guy",
+        "url": "https://naruto.fandom.com/wiki/Might_Guy",
+        "quote": "Part I: 184 cm 1.84 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-kisame",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Kisame هو 195 سم.",
+    "subject": [
+      "Kisame",
+      "Kisame Hoshigaki",
+      "كيسامي"
+    ],
+    "prompt": "كم سنتيمتر طول Kisame؟",
+    "correctValue": 195,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Kisame Hoshigaki",
+        "url": "https://naruto.fandom.com/wiki/Kisame_Hoshigaki",
+        "quote": "Part I: 195 cm 1.95 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-hinata",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Hinata في Shippuden هو 160 سم.",
+    "subject": [
+      "Hinata",
+      "Hinata Hyūga",
+      "هيناتا"
+    ],
+    "prompt": "كم سنتيمتر طول Hinata في Shippuden؟",
+    "correctValue": 160,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Hinata Hyūga",
+        "url": "https://naruto.fandom.com/wiki/Hinata_Hy%C5%ABga",
+        "quote": "Part II: 160 cm 1.6 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-shikamaru",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Shikamaru في Shippuden هو 170 سم.",
+    "subject": [
+      "Shikamaru",
+      "Shikamaru Nara",
+      "شيكامارو"
+    ],
+    "prompt": "كم سنتيمتر طول Shikamaru في Shippuden؟",
+    "correctValue": 170,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Shikamaru Nara",
+        "url": "https://naruto.fandom.com/wiki/Shikamaru_Nara",
+        "quote": "Part II: 170 cm 1.7 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-madara",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Madara هو 179 سم.",
+    "subject": [
+      "Madara",
+      "Madara Uchiha",
+      "مادارا"
+    ],
+    "prompt": "كم سنتيمتر طول Madara؟",
+    "correctValue": 179,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Madara Uchiha",
+        "url": "https://naruto.fandom.com/wiki/Madara_Uchiha",
+        "quote": "Part II: 179 cm 1.79 m"
+      }
+    ]
+  },
+  {
+    "key": "nar-h-deidara",
+    "variant": "height",
+    "difficulty": "hard",
+    "brief": "طول Deidara هو 166 سم.",
+    "subject": [
+      "Deidara",
+      "ديدارا"
+    ],
+    "prompt": "كم سنتيمتر طول Deidara؟",
+    "correctValue": 166,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Naruto Fandom: Deidara",
+        "url": "https://naruto.fandom.com/wiki/Deidara",
+        "quote": "Part II: 166 cm 1.66 m"
+      }
+    ]
+  }
+]

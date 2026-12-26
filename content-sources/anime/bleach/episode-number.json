@@ -1,0 +1,419 @@
+[
+  {
+    "key": "bl-ep-zangetsu-name",
+    "variant": "big-moment",
+    "difficulty": "hard",
+    "brief": "عرف Ichigo إن اسم سيفه Zangetsu في الحلقة 20 من Bleach.",
+    "subject": [
+      "Zangetsu",
+      "زانقيتسو"
+    ],
+    "prompt": "في أي حلقة من Bleach عرف Ichigo اسم سيفه؟",
+    "correctValue": 20,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 366,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 1",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_1",
+        "quote": "20 20 \"Ichimaru Gin's Shadow\""
+      },
+      {
+        "source": "Wikipedia: Bleach season 1",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_1",
+        "quote": "Ichigo learns that Zangetsu is the name of his zanpakutō"
+      },
+      {
+        "source": "Bleach Fandom: Gin Ichimaru's Shadow",
+        "url": "https://bleach.fandom.com/wiki/Gin_Ichimaru's_Shadow",
+        "quote": "is the twentieth episode of the Bleach anime"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-ichigo-bankai",
+    "variant": "first-time",
+    "difficulty": "medium",
+    "brief": "أطلق Ichigo أول Bankai له، Tensa Zangetsu، في الحلقة 58 من Bleach.",
+    "subject": [
+      "Tensa Zangetsu",
+      "Ichigo Bankai"
+    ],
+    "prompt": "في أي حلقة من Bleach أطلق Ichigo أول Bankai؟",
+    "correctValue": 58,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 366,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 3",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+        "quote": "58 17 \"Unseal! The Black Blade, the Miraculous Power\""
+      },
+      {
+        "source": "Wikipedia: Bleach season 3",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+        "quote": "Ichigo uses his own bankai, Tensa Zangetsu, which makes him incredibly fast"
+      },
+      {
+        "source": "Bleach Fandom: Release! The Black Blade, the Miraculous Power",
+        "url": "https://bleach.fandom.com/wiki/Release!_The_Black_Blade,_the_Miraculous_Power",
+        "quote": "is the fifty-eighth episode of the Bleach anime"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-aizen-hinamori",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "طعن Aizen مساعدته Hinamori في الحلقة 60 من Bleach.",
+    "subject": [
+      "Aizen",
+      "Sōsuke Aizen",
+      "ايزن"
+    ],
+    "prompt": "في أي حلقة من Bleach طعن Aizen مساعدته Hinamori؟",
+    "correctValue": 60,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 366,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 3",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+        "quote": "60 19 \"Reality of the Despair, the Assassin's Dagger Is Swung\""
+      },
+      {
+        "source": "Wikipedia: Bleach season 3",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+        "quote": "Aizen impales Hinamori with his sword"
+      },
+      {
+        "source": "Bleach Fandom: Reality of the Despair, the Assassin's Dagger is Swung",
+        "url": "https://bleach.fandom.com/wiki/Reality_of_the_Despair,_the_Assassin's_Dagger_is_Swung",
+        "quote": "is the sixtieth episode of the Bleach anime"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-grimmjow",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "هزم Ichigo خصمه Grimmjow في الحلقة 167 من Bleach.",
+    "subject": [
+      "Grimmjow",
+      "قريمجو"
+    ],
+    "prompt": "في أي حلقة من Bleach هزم Ichigo خصمه Grimmjow؟",
+    "correctValue": 167,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 366,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 8",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_8",
+        "quote": "167 16 \"The Moment of Conclusion, The End of Grimmjow\""
+      },
+      {
+        "source": "Wikipedia: Bleach season 8",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_8",
+        "quote": "He uses his strongest attack on Ichigo, but Ichigo overcomes it and deals a final blow"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-nnoitra",
+    "variant": "big-moment",
+    "difficulty": "hard",
+    "brief": "هزم Kenpachi خصمه Nnoitra في الحلقة 202 من Bleach.",
+    "subject": [
+      "Nnoitra",
+      "Kenpachi vs Nnoitra"
+    ],
+    "prompt": "في أي حلقة من Bleach هزم Kenpachi خصمه Nnoitra؟",
+    "correctValue": 202,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 366,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 10",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_10",
+        "quote": "202 13 \"Fierce Fighting Conclusion! Who's the Strongest?\""
+      },
+      {
+        "source": "Wikipedia: Bleach season 10",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_10",
+        "quote": "He charges Kenpachi, who inflicts the finishing blow"
+      },
+      {
+        "source": "Bleach Fandom: Fierce Fighting Conclusion! Who's the Strongest?",
+        "url": "https://bleach.fandom.com/wiki/Fierce_Fighting_Conclusion!_Who's_the_Strongest%3F",
+        "quote": "is the two hundred second episode of the Bleach anime … Kenpachi and Nnoitra clash, resulting in Nnoitra's defeat"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-ichigo-returns",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "تحوّل Ichigo تحوله الكامل في قتال Ichigo vs Ulquiorra في الحلقة 271 من Bleach.",
+    "subject": [
+      "Ichigo vs Ulquiorra",
+      "Vasto Lorde Ichigo"
+    ],
+    "prompt": "في أي حلقة من Bleach تحوّل Ichigo ضد Ulquiorra؟",
+    "correctValue": 271,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 366,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 14",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+        "quote": "271 6 \"Ichigo Dies! Orihime, the Cry of Sorrow!\""
+      },
+      {
+        "source": "Wikipedia: Bleach season 14",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+        "quote": "Orihime's lament breakdown unexpectedly triggers Ichigo to undergo a fully hollowfication"
+      },
+      {
+        "source": "Bleach Fandom: Ichigo Dies! Orihime, the Cry of Sorrow!",
+        "url": "https://bleach.fandom.com/wiki/Ichigo_Dies!_Orihime,_the_Cry_of_Sorrow!",
+        "quote": "is the two hundred seventy first episode of the Bleach anime … As Ichigo Kurosaki's Hollow form completely takes him over, he begins battling Ulquiorra Cifer again"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-gin-death",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "مات Gin في الحلقة 308 من Bleach.",
+    "subject": [
+      "Gin",
+      "Gin Ichimaru",
+      "قين"
+    ],
+    "prompt": "في أي حلقة من Bleach مات Gin؟",
+    "correctValue": 308,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 366,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 14",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+        "quote": "308 43 \"Goodbye...Rangiku\""
+      },
+      {
+        "source": "Wikipedia: Bleach season 14",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+        "quote": "Gin, seeing the changed look in Ichigo's eyes, rests in peace"
+      },
+      {
+        "source": "Bleach Fandom: Goodbye...Rangiku",
+        "url": "https://bleach.fandom.com/wiki/Goodbye...Rangiku",
+        "quote": "is the three hundred and eighth episode of the Bleach anime"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-final-getsuga",
+    "variant": "first-time",
+    "difficulty": "easy",
+    "brief": "ظهر Final Getsuga Tensho في الحلقة 309 من Bleach.",
+    "subject": [
+      "Final Getsuga Tensho",
+      "Mugetsu"
+    ],
+    "prompt": "في أي حلقة من Bleach ظهر Final Getsuga Tensho؟",
+    "correctValue": 309,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 366,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 14",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+        "quote": "309 44 \"Fierce Fighting Conclusion! Release, the Final Getsuga Tenshō!\""
+      },
+      {
+        "source": "Wikipedia: Bleach season 14",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
+        "quote": "Ichigo then unleashes the Final Getsuga Tenshō"
+      },
+      {
+        "source": "Bleach Fandom: Fierce Fighting Conclusion! Release, the Final Getsuga Tenshō!",
+        "url": "https://bleach.fandom.com/wiki/Fierce_Fighting_Conclusion!_Release,_the_Final_Getsuga_Tensh%C5%8D!",
+        "quote": "is the three hundred ninth episode of the Bleach anime … Ichigo Kurosaki uses the Final Getsuga Tenshō against Sousuke Aizen"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-rukia-returns-power",
+    "variant": "big-moment",
+    "difficulty": "medium",
+    "brief": "رجّعت Rukia قوة Ichigo في الحلقة 361 من Bleach.",
+    "subject": [
+      "Rukia",
+      "Rukia Kuchiki",
+      "روكيا"
+    ],
+    "prompt": "في أي حلقة من Bleach رجّعت Rukia قوة Ichigo؟",
+    "correctValue": 361,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 366,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 16",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_16",
+        "quote": "361 19 \"A New Appearance! The Gotei 13 Arrives!\""
+      },
+      {
+        "source": "Wikipedia: Bleach season 16",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_16",
+        "quote": "Ichigo is then impaled by a sword held by Rukia which causes him to become a Soul Reaper once again"
+      },
+      {
+        "source": "Bleach Fandom: A New Appearance! Meet the Gotei 13!",
+        "url": "https://bleach.fandom.com/wiki/A_New_Appearance!_Meet_the_Gotei_13!",
+        "quote": "is the three hundred and sixty-first episode of the Bleach anime … is stabbed by Rukia Kuchiki and has his Shinigami powers returned to him"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-yamamoto-bankai",
+    "variant": "first-time",
+    "difficulty": "medium",
+    "brief": "أطلق Yamamoto الـBankai في الحلقة 6 من Bleach: Thousand-Year Blood War.",
+    "subject": [
+      "Yamamoto",
+      "Zanka no Tachi",
+      "ياماموتو"
+    ],
+    "prompt": "في أي حلقة من Bleach TYBW أطلق Yamamoto الـBankai؟",
+    "correctValue": 6,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+        "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+        "quote": "372 6 \"The Fire\""
+      },
+      {
+        "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+        "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+        "quote": "Yamamoto activates his Bankai, Zanka no Tachi, which causes water to evaporate"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-ichigo-two-swords",
+    "variant": "first-time",
+    "difficulty": "medium",
+    "brief": "صار لـIchigo سيفين في الحلقة 13 من Bleach: Thousand-Year Blood War.",
+    "subject": [
+      "Ichigo",
+      "Zangetsu"
+    ],
+    "prompt": "في أي حلقة من Bleach TYBW صار لـIchigo سيفين؟",
+    "correctValue": 13,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+        "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+        "quote": "379 13 \"The Blade Is Me\""
+      },
+      {
+        "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+        "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+        "quote": "Ichigo embraces both embodiments, manifesting his new dual-bladed Shikai"
+      }
+    ]
+  },
+  {
+    "key": "bl-ep-rukia-bankai",
+    "variant": "first-time",
+    "difficulty": "medium",
+    "brief": "أطلقت Rukia الـBankai، Hakka no Togame، في الحلقة 19 من Bleach: Thousand-Year Blood War.",
+    "subject": [
+      "Hakka no Togame",
+      "Rukia",
+      "روكيا"
+    ],
+    "prompt": "في أي حلقة من Bleach TYBW أطلقت Rukia الـBankai؟",
+    "correctValue": 19,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+        "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+        "quote": "385 19 \"The White Haze\""
+      },
+      {
+        "source": "Wikipedia: Bleach: Thousand-Year Blood War",
+        "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
+        "quote": "Rukia unleashes her dangerous Bankai, Hakka no Togame"
+      }
+    ]
+  }
+]

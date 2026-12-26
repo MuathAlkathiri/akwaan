@@ -1,0 +1,326 @@
+[
+  {
+    "key": "bl-h-ichigo",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Ichigo أول المسلسل هو 174 سم.",
+    "subject": [
+      "Ichigo",
+      "Ichigo Kurosaki",
+      "ايتشيقو"
+    ],
+    "prompt": "كم سنتيمتر طول Ichigo أول المسلسل؟",
+    "correctValue": 174,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Ichigo Kurosaki",
+        "url": "https://bleach.fandom.com/wiki/Ichigo_Kurosaki",
+        "quote": "Height 174 cm (5'8¾\") ( formerly)"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-rukia",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Rukia هو 144 سم.",
+    "subject": [
+      "Rukia",
+      "Rukia Kuchiki",
+      "روكيا"
+    ],
+    "prompt": "كم سنتيمتر طول Rukia؟",
+    "correctValue": 144,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Rukia Kuchiki",
+        "url": "https://bleach.fandom.com/wiki/Rukia_Kuchiki",
+        "quote": "Height 144 cm (4'9\") Weight 33"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-hitsugaya",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Hitsugaya هو 133 سم.",
+    "subject": [
+      "Hitsugaya",
+      "Tōshirō Hitsugaya",
+      "هيتسوقايا"
+    ],
+    "prompt": "كم سنتيمتر طول Hitsugaya؟",
+    "correctValue": 133,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Tōshirō Hitsugaya",
+        "url": "https://bleach.fandom.com/wiki/T%C5%8Dshir%C5%8D_Hitsugaya",
+        "quote": "Height 133 cm (4'4½\") Weight 28"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-kenpachi",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Kenpachi هو 202 سم.",
+    "subject": [
+      "Kenpachi",
+      "Kenpachi Zaraki",
+      "كينباتشي"
+    ],
+    "prompt": "كم سنتيمتر طول Kenpachi؟",
+    "correctValue": 202,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Kenpachi Zaraki",
+        "url": "https://bleach.fandom.com/wiki/Kenpachi_Zaraki",
+        "quote": "Height 202 cm (6'8\") Weight 90"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-chad",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Chad هو 197 سم.",
+    "subject": [
+      "Chad",
+      "Yasutora Sado",
+      "تشاد"
+    ],
+    "prompt": "كم سنتيمتر طول Chad؟",
+    "correctValue": 197,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Yasutora Sado",
+        "url": "https://bleach.fandom.com/wiki/Yasutora_Sado",
+        "quote": "Height 197 cm (6'6”) Weight 112"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-yoruichi",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Yoruichi هو 156 سم.",
+    "subject": [
+      "Yoruichi",
+      "Yoruichi Shihōin",
+      "يورويتشي"
+    ],
+    "prompt": "كم سنتيمتر طول Yoruichi؟",
+    "correctValue": 156,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Yoruichi Shihōin",
+        "url": "https://bleach.fandom.com/wiki/Yoruichi_Shih%C5%8Din",
+        "quote": "Height 156 cm (5'1½\") Weight 42"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-aizen",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Aizen هو 186 سم.",
+    "subject": [
+      "Aizen",
+      "Sōsuke Aizen",
+      "ايزن"
+    ],
+    "prompt": "كم سنتيمتر طول Aizen؟",
+    "correctValue": 186,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Sōsuke Aizen",
+        "url": "https://bleach.fandom.com/wiki/S%C5%8Dsuke_Aizen",
+        "quote": "Height 186 cm (6'1\") Weight 74"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-byakuya",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Byakuya هو 180 سم.",
+    "subject": [
+      "Byakuya",
+      "Byakuya Kuchiki",
+      "بياكويا"
+    ],
+    "prompt": "كم سنتيمتر طول Byakuya؟",
+    "correctValue": 180,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Byakuya Kuchiki",
+        "url": "https://bleach.fandom.com/wiki/Byakuya_Kuchiki",
+        "quote": "Height 180 cm (5'11\") Weight 64"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-renji",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Renji هو 188 سم.",
+    "subject": [
+      "Renji",
+      "Renji Abarai",
+      "رينجي"
+    ],
+    "prompt": "كم سنتيمتر طول Renji؟",
+    "correctValue": 188,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Renji Abarai",
+        "url": "https://bleach.fandom.com/wiki/Renji_Abarai",
+        "quote": "Height 188 cm (6'2\") Weight 78"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-urahara",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Urahara هو 183 سم.",
+    "subject": [
+      "Urahara",
+      "Kisuke Urahara",
+      "اوراهارا"
+    ],
+    "prompt": "كم سنتيمتر طول Urahara؟",
+    "correctValue": 183,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Kisuke Urahara",
+        "url": "https://bleach.fandom.com/wiki/Kisuke_Urahara",
+        "quote": "Height 183 cm (6'0\") Weight 69"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-ulquiorra",
+    "variant": "height",
+    "difficulty": "hard",
+    "brief": "طول Ulquiorra هو 169 سم.",
+    "subject": [
+      "Ulquiorra",
+      "Ulquiorra Cifer",
+      "اولكيورا"
+    ],
+    "prompt": "كم سنتيمتر طول Ulquiorra؟",
+    "correctValue": 169,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Ulquiorra Cifer",
+        "url": "https://bleach.fandom.com/wiki/Ulquiorra_Cifer",
+        "quote": "Height 169 cm (5'6½\") Weight 55"
+      }
+    ]
+  },
+  {
+    "key": "bl-h-orihime",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Orihime هو 157 سم.",
+    "subject": [
+      "Orihime",
+      "Orihime Inoue",
+      "اوريهيمي"
+    ],
+    "prompt": "كم سنتيمتر طول Orihime؟",
+    "correctValue": 157,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Bleach Fandom: Orihime Inoue",
+        "url": "https://bleach.fandom.com/wiki/Orihime_Inoue",
+        "quote": "Height 157 cm (5'2\") Weight 45"
+      }
+    ]
+  }
+]

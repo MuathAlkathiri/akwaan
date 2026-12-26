@@ -1,0 +1,319 @@
+[
+  {
+    "key": "op-h-luffy",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Luffy بعد القفزة هو 174 سم.",
+    "subject": [
+      "Luffy",
+      "Monkey D. Luffy",
+      "لوفي"
+    ],
+    "prompt": "كم سنتيمتر طول Luffy بعد القفزة؟",
+    "correctValue": 174,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Monkey D. Luffy",
+        "url": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+        "quote": "Height: 91 cm (3') (debut, child) 172 cm (5'8\") (pre-timeskip) 174 cm (5'9\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-zoro",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Zoro بعد القفزة هو 181 سم.",
+    "subject": [
+      "Zoro",
+      "Roronoa Zoro",
+      "زورو"
+    ],
+    "prompt": "كم سنتيمتر طول Zoro بعد القفزة؟",
+    "correctValue": 181,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Roronoa Zoro",
+        "url": "https://onepiece.fandom.com/wiki/Roronoa_Zoro",
+        "quote": "Height: 178 cm (5'10\") (debut) 181 cm (5'11\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-sanji",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Sanji بعد القفزة هو 180 سم.",
+    "subject": [
+      "Sanji",
+      "سانجي"
+    ],
+    "prompt": "كم سنتيمتر طول Sanji بعد القفزة؟",
+    "correctValue": 180,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Sanji",
+        "url": "https://onepiece.fandom.com/wiki/Sanji",
+        "quote": "Height: 177 cm (5'10\") (debut) 180 cm (5'11\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-nami",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Nami بعد القفزة هو 170 سم.",
+    "subject": [
+      "Nami",
+      "نامي"
+    ],
+    "prompt": "كم سنتيمتر طول Nami بعد القفزة؟",
+    "correctValue": 170,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Nami",
+        "url": "https://onepiece.fandom.com/wiki/Nami",
+        "quote": "Height: 169 cm (5'7\") (debut) 170 cm (5'7\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-robin",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Robin هو 188 سم.",
+    "subject": [
+      "Robin",
+      "Nico Robin",
+      "روبن"
+    ],
+    "prompt": "كم سنتيمتر طول Robin؟",
+    "correctValue": 188,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Nico Robin",
+        "url": "https://onepiece.fandom.com/wiki/Nico_Robin",
+        "quote": "Height: 188 cm (6'2\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-franky",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Franky بعد القفزة هو 240 سم.",
+    "subject": [
+      "Franky",
+      "فرانكي"
+    ],
+    "prompt": "كم سنتيمتر طول Franky بعد القفزة؟",
+    "correctValue": 240,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Franky",
+        "url": "https://onepiece.fandom.com/wiki/Franky",
+        "quote": "Height: 225 cm (7'5\") (debut) 240 cm (7'10\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-ace",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Ace هو 185 سم.",
+    "subject": [
+      "Ace",
+      "Portgas D. Ace",
+      "ايس"
+    ],
+    "prompt": "كم سنتيمتر طول Ace؟",
+    "correctValue": 185,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Portgas D. Ace",
+        "url": "https://onepiece.fandom.com/wiki/Portgas_D._Ace",
+        "quote": "Height: 185 cm (6'1\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-shanks",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Shanks هو 199 سم.",
+    "subject": [
+      "Shanks",
+      "شانكس"
+    ],
+    "prompt": "كم سنتيمتر طول Shanks؟",
+    "correctValue": 199,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Shanks",
+        "url": "https://onepiece.fandom.com/wiki/Shanks",
+        "quote": "Height: 199 cm (6'6\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-law",
+    "variant": "height",
+    "difficulty": "hard",
+    "brief": "طول Law هو 191 سم.",
+    "subject": [
+      "Law",
+      "Trafalgar D. Water Law",
+      "لاو"
+    ],
+    "prompt": "كم سنتيمتر طول Law؟",
+    "correctValue": 191,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Trafalgar D. Water Law",
+        "url": "https://onepiece.fandom.com/wiki/Trafalgar_D._Water_Law",
+        "quote": "Height: 191 cm (6'3\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-boa-hancock",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Boa Hancock هو 191 سم.",
+    "subject": [
+      "Boa Hancock",
+      "هانكوك"
+    ],
+    "prompt": "كم سنتيمتر طول Boa Hancock؟",
+    "correctValue": 191,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Boa Hancock",
+        "url": "https://onepiece.fandom.com/wiki/Boa_Hancock",
+        "quote": "Height: 191 cm (6'3\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-buggy",
+    "variant": "height",
+    "difficulty": "hard",
+    "brief": "طول Buggy هو 192 سم.",
+    "subject": [
+      "Buggy",
+      "باقي"
+    ],
+    "prompt": "كم سنتيمتر طول Buggy؟",
+    "correctValue": 192,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Buggy",
+        "url": "https://onepiece.fandom.com/wiki/Buggy",
+        "quote": "Height: 192 cm (6'4\")"
+      }
+    ]
+  },
+  {
+    "key": "op-h-rob-lucci",
+    "variant": "height",
+    "difficulty": "hard",
+    "brief": "طول Rob Lucci هو 212 سم.",
+    "subject": [
+      "Rob Lucci",
+      "لوتشي"
+    ],
+    "prompt": "كم سنتيمتر طول Rob Lucci؟",
+    "correctValue": 212,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Onepiece Fandom: Rob Lucci",
+        "url": "https://onepiece.fandom.com/wiki/Rob_Lucci",
+        "quote": "Height: 212 cm (6'11\") Blood Type"
+      }
+    ]
+  }
+]

@@ -43,3 +43,5 @@
 | 28 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
 | 29 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 30 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
+| 31 | `episode-number` | في أي حلقة؟ | Text only | `closest` |
+| 32 | `character-height` | كم طوله؟ | Text only | `closest` |
