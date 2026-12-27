@@ -46,7 +46,11 @@ export type MediaPurpose = 'gameplay' | 'decorative';
 export type MediaSlotMediaType = 'image' | 'audio';
 export type MediaAcquisition = 'retrieve' | 'generate' | 'edit' | 'upload';
 
-/** Audio-intent authoring is enabled for Marhala (D-130) and Closest voice-mimic (D-129). */
+/**
+ * Audio-intent authoring is enabled for Marhala (D-130), Closest voice-mimic
+ * (D-129) and القنبلة's three-second clips (owner, 2026-12-27; the generator
+ * writes only `BOMB_CLIP_FAMILIES`, and the screen refuses any other).
+ */
 export function canAuthorFamilyEvidence(
   evidenceType: FamilyEvidenceType | undefined,
   mechanicKey?: string,
@@ -55,6 +59,7 @@ export function canAuthorFamilyEvidence(
   return (
     evidenceType !== 'audio' ||
     mechanicKey === MARHALA_SLUG ||
+    mechanicKey === BOMB_SLUG ||
     (mechanicKey === 'closest' && closestSliderMode === 'voice-mimic')
   );
 }
@@ -276,9 +281,10 @@ const FAMILY_IMAGE_SLOT: MediaSlotRequirement = {
   aspectPolicy: 'native',
 };
 
+export const FAMILY_AUDIO_SLOT_KEY = 'item-audio';
 /** Audio evidence requires a reviewed human upload; generation stays gated separately. */
 const FAMILY_AUDIO_SLOT: MediaSlotRequirement = {
-  slotKey: 'item-audio',
+  slotKey: FAMILY_AUDIO_SLOT_KEY,
   purpose: 'gameplay',
   required: true,
   mediaType: 'audio',
@@ -391,6 +397,9 @@ export function resolveMediaRequirements(
   registry: readonly MediaRequirementEntry[] = MEDIA_REQUIREMENTS,
 ): MediaSlotRequirement[] {
   if (!target.mechanicKey) return [];
+  // A sound question of القنبلة is the clip instead of the picture.
+  if (target.mechanicKey === BOMB_SLUG && target.familyModality === 'audio')
+    return [FAMILY_AUDIO_SLOT];
   const slots: MediaSlotRequirement[] = [];
   const seen = new Set<string>();
   for (const entry of registry) {

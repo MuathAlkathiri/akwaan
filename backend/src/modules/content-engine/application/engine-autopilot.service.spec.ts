@@ -86,6 +86,8 @@ interface State {
   /** What a cell's price check answers, instead of its price. */
   price?: Record<string, (asked: number) => Price>;
   lastRound?: RoundRecord;
+  /** Families the Scopes have besides the usual three. */
+  families?: Array<{ familyKey: string; name: string }>;
   /** The Worlds cannot be read. */
   noWorlds?: boolean;
 }
@@ -194,6 +196,7 @@ function world(state: State = {}) {
         { familyKey: 'x', name: 'وين تعيش' },
         { familyKey: 'y', name: 'كم عمره' },
         { familyKey: 'z', name: 'موقوفة', pausedFor: ['closest'] },
+        ...(state.families ?? []),
       ] as unknown as CanonicalFamily[],
     }),
   };
@@ -509,6 +512,18 @@ describe('EngineAutopilotService', () => {
       ['animal-voice-mimic', 'voice-mimic', 'x'],
       ['animal-voice-mimic', 'voice-mimic'],
     ]);
+  });
+
+  it('never makes Bomb sounds by itself: the owner approves them by ear', async () => {
+    const w = world({
+      cells: [{ ...CELLS[0], mechanicKey: 'bomb' }],
+      settings: { mechanicKeys: ['bomb'] },
+      families: [{ familyKey: 'theme-clip', name: 'الشارة من أي كرتون؟' }],
+    });
+    await w.service.runRound(NOW);
+    expect(w.admin.submit.mock.calls[0][0].automatic).toEqual({
+      leaveOutFamilyKeys: ['animal-voice-mimic', 'theme-clip', 'voice-mimic'],
+    });
   });
 
   it('a weak family stops in this cell', async () => {

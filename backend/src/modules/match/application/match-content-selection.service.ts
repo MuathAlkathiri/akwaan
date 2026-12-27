@@ -299,7 +299,11 @@ export class MatchContentSelector {
     if (drawn.length < required) {
       refuse(required, drawn.length, draw(eligible).length);
     }
-    return drawn;
+    if (!cap?.oneIn) return drawn;
+    const matching = new Set(
+      playable.filter((item) => cap.predicate(item)).map((item) => item.id),
+    );
+    return mixMatchingItems(drawn, matching, cap.oneIn, required);
   }
 
   /**
@@ -583,6 +587,42 @@ export class MatchContentSelector {
     }
     return selected;
   }
+}
+
+/**
+ * The draw with its matching items standing one in `oneIn`, from the start on:
+ * a challenge that ends early has met them too. More than that share are left
+ * out, unless the challenge would fall under `minimum` without them; then they
+ * stand as far apart as they can. Each kind keeps its own drawn order.
+ */
+export function mixMatchingItems(
+  drawn: readonly string[],
+  matching: ReadonlySet<string>,
+  oneIn: number,
+  minimum: number,
+): string[] {
+  const others = drawn.filter((id) => !matching.has(id));
+  const kept = drawn
+    .filter((id) => matching.has(id))
+    .slice(
+      0,
+      Math.max(
+        Math.floor(others.length / (oneIn - 1)),
+        minimum - others.length,
+        0,
+      ),
+    );
+  if (!kept.length || !others.length) return [...others, ...kept];
+  const total = others.length + kept.length;
+  const step = Math.min(oneIn, total / kept.length);
+  const places = new Set(
+    kept.map((_id, index) => Math.ceil((index + 1) * step) - 1),
+  );
+  let nextKept = 0;
+  let nextOther = 0;
+  return Array.from({ length: total }, (_unused, place) =>
+    places.has(place) ? kept[nextKept++] : others[nextOther++],
+  );
 }
 
 /** A stored ContentItem as a launcher's `isPlayableItem` reads it. */

@@ -22,18 +22,22 @@ export const SONG_DRAW_TAG_PREFIX = 'song:';
 
 /** How a «من أول نغمة» item names its song; it carries no tag of its own. */
 const STORE_TRACK = /^itunes:track:(\d+)$/;
+/** The same for a cartoon's theme, which has no store track. */
+const THEME = /^first-note:theme:.+$/;
 
 /** The song an item is about, as tags; none for any other item. */
 export function songTagsOf(item: {
   mechanicPayload?: unknown;
   metadata?: { entityId?: unknown } | null;
 }): string[] {
-  const track = STORE_TRACK.exec(String(item.metadata?.entityId ?? ''));
+  const entityId = String(item.metadata?.entityId ?? '');
+  const track = STORE_TRACK.exec(entityId);
   return [
     ...drawTagsOf(item.mechanicPayload).filter((tag) =>
       tag.startsWith(SONG_DRAW_TAG_PREFIX),
     ),
     ...(track ? [`${SONG_DRAW_TAG_PREFIX}${track[1]}`] : []),
+    ...(THEME.test(entityId) ? [`${SONG_DRAW_TAG_PREFIX}${entityId}`] : []),
   ];
 }
 

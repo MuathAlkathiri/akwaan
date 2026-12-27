@@ -231,6 +231,8 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'expire-team',
   // Bomb's Start, offered to the host and to the phone that picked it.
   'start-bomb-challenge',
+  // The room's screen about a sound question's clip: ready, blocked, failed.
+  'report-bomb-clip',
   // Top 5.
   'decide-card',
   'skip-card',

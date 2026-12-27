@@ -6,6 +6,7 @@ import {
 } from '../../world-content/domain/world-content.constants';
 import { MatchChallengeLaunchRequirements } from './challenge-launcher.registry';
 import {
+  mixMatchingItems,
   MatchContentSelector,
   toMatchSelectable,
 } from './match-content-selection.service';
@@ -1879,5 +1880,49 @@ describe('a song is asked about once in a World of a match', () => {
     const { draw, findByIds } = selectWith(pool, [opening]);
     expect(await draw(0)).toHaveLength(3);
     expect(findByIds).not.toHaveBeenCalled();
+  });
+});
+
+describe('mixMatchingItems — sound questions through a bomb', () => {
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_unused, index) => `${prefix}${index}`);
+  const mix = (others: number, clips: number, minimum = 10) => {
+    const matching = ids('clip', clips);
+    return mixMatchingItems(
+      [...matching, ...ids('other', others)],
+      new Set(matching),
+      3,
+      minimum,
+    );
+  };
+  const clipPlaces = (order: string[]) =>
+    order.flatMap((id, place) => (id.startsWith('clip') ? [place] : []));
+
+  it('puts a clip third, sixth, ninth: one in three from the start', () => {
+    const order = mix(20, 10);
+    expect(order).toHaveLength(30);
+    expect(clipPlaces(order)).toEqual([2, 5, 8, 11, 14, 17, 20, 23, 26, 29]);
+  });
+
+  it('leaves out the clips over the share when enough others remain', () => {
+    const order = mix(12, 10);
+    expect(order).toHaveLength(18);
+    expect(clipPlaces(order)).toHaveLength(6);
+  });
+
+  it('keeps more clips only to reach the least a bomb needs, never first', () => {
+    const order = mix(5, 12);
+    expect(order).toHaveLength(10);
+    expect(clipPlaces(order)).toHaveLength(5);
+    expect(order[0]).toBe('other0');
+  });
+
+  it('keeps the drawn order of each kind, and a bomb with no clip as it was', () => {
+    expect(mix(4, 0, 4)).toEqual(ids('other', 4));
+    const order = mix(20, 4);
+    expect(order.filter((id) => id.startsWith('other'))).toEqual(
+      ids('other', 20),
+    );
+    expect(order.filter((id) => id.startsWith('clip'))).toEqual(ids('clip', 4));
   });
 });

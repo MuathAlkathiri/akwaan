@@ -309,6 +309,40 @@ export interface CandidateAudioIntent {
    * nothing and locates nothing: it cuts this window from this source.
    */
   pinnedClip?: CandidatePinnedAudioClip;
+  /**
+   * القنبلة's sound question (`bomb-clip.ts`): the approved «من أول نغمة»
+   * clip its three seconds are cut from. `avoidSungTitles` holds every
+   * accepted answer; none may be heard in the cut.
+   */
+  storedClip?: CandidateStoredClip;
+}
+
+export interface CandidateStoredClip {
+  /** The stored file («/uploads/…»). */
+  url: string;
+  /** The live question it belongs to. */
+  contentItemId: string;
+  mode: 'recognise' | 'before-word';
+  /** `before-word`: the sung line, its last word written ____. */
+  line?: string;
+}
+
+function storedClipOf(raw: unknown): CandidateStoredClip | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const clip = raw as Record<string, unknown>;
+  const url = typeof clip.url === 'string' ? clip.url.trim() : '';
+  const contentItemId =
+    typeof clip.contentItemId === 'string' ? clip.contentItemId.trim() : '';
+  const line = typeof clip.line === 'string' ? clip.line.trim() : '';
+  const { mode } = clip;
+  if (
+    !url.startsWith('/uploads/') ||
+    !contentItemId ||
+    (mode !== 'recognise' && mode !== 'before-word') ||
+    (mode === 'before-word' && !line)
+  )
+    return null;
+  return { url, contentItemId, mode, ...(line ? { line } : {}) };
 }
 
 /** A pinned clip's source and window, as the intent carries it. */
@@ -432,6 +466,7 @@ export function audioIntentOf(
   if (!subject || !cue || !sourceContext) return null;
   const songTrack = songTrackOf(intent.songTrack);
   const pinnedClip = pinnedClipOf(intent.pinnedClip);
+  const storedClip = storedClipOf(intent.storedClip);
   return {
     slotKey,
     subject,
@@ -461,6 +496,7 @@ export function audioIntentOf(
       ? { gameTitle: intent.gameTitle.trim() }
       : {}),
     ...(pinnedClip ? { pinnedClip } : {}),
+    ...(storedClip ? { storedClip } : {}),
     ...(Array.isArray(intent.avoidSungTitles) &&
     intent.avoidSungTitles.some(
       (title) => typeof title === 'string' && title.trim(),

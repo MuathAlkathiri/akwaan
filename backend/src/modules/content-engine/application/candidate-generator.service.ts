@@ -91,6 +91,12 @@ import { SourcedNumberQuestionService } from './sourced-number-question.service'
 import { BombPictureService } from './bomb-picture.service';
 import type { BombPicturePlan } from '../domain/bomb-pictures';
 import {
+  BombClipQuestionService,
+  LYRIC_LINE_FAMILY_KEY,
+  type BombClipPlan,
+} from './bomb-clip-question.service';
+import { isBombClipSlot } from '../domain/bomb-clip';
+import {
   SongLengthQuestionService,
   isSongLengthSlot,
   type SongLengthPlan,
@@ -180,10 +186,10 @@ import {
   type FirstNoteSongFame,
 } from '../domain/first-note-songs';
 import {
-  FIRST_NOTE_THEME_PROMPT_AR,
   firstNoteThemesOf,
   formatThemeBatch,
   themeAnswers,
+  themePrompt,
   themeBatchEntries,
   themeClue,
   themeEntityId,
@@ -2402,6 +2408,7 @@ export class CandidateGeneratorService {
     @Optional() private readonly recipes?: RecipeQuestionService,
     @Optional() private readonly bombPictures?: BombPictureService,
     @Optional() private readonly travelPlaces?: TravelCallPlaceService,
+    @Optional() private readonly bombClips?: BombClipQuestionService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -2556,7 +2563,8 @@ export class CandidateGeneratorService {
           (slot) =>
             (Boolean(this.composedVisuals) &&
               isComposedFamily(slot.familyKey)) ||
-            isSongLengthSlot(input.context.mechanicKey, slot.familyKey),
+            isSongLengthSlot(input.context.mechanicKey, slot.familyKey) ||
+            isBombClipSlot(input.context.mechanicKey, slot.familyKey),
         );
     // FC card questions (video-games/fifa): the engine picks each slot's
     // card and answer BEFORE the model is asked, so the model words a
@@ -2692,6 +2700,42 @@ export class CandidateGeneratorService {
         `no unused bank entry fits slot(s) ${bank.unplanned.join(', ')} — the family's bank holds no entry for the template, or the batch asks for more than it holds`,
       );
     }
+    // القنبلة's sound questions: each is written from a live «من أول نغمة»
+    // question and its approved clip. A batch the Scope cannot fill is
+    // refused here, before anything is spent.
+    const bombClipSlots = fcSlots.flatMap((slot, ordinal) =>
+      isBombClipSlot(input.context.mechanicKey, slot?.familyKey)
+        ? [{ ordinal, familyKey: slot.familyKey }]
+        : [],
+    );
+    if (bombClipSlots.length && !this.bombClips) {
+      throw new CandidateParseError(
+        'BOMB_CLIP_NOT_CONFIGURED',
+        'a Bomb sound question was planned and no clip service is bound',
+      );
+    }
+    const bombClip: {
+      plans: Map<number, BombClipPlan>;
+      unplanned: number[];
+    } =
+      bombClipSlots.length && this.bombClips
+        ? await this.bombClips.planBatch({
+            jobId: seedId,
+            worldKey: input.context.worldKey ?? '',
+            scopeKey: input.context.scopeKey,
+            slots: bombClipSlots,
+            lines: input.context.canonicalFamilies?.families?.find(
+              ({ familyKey }) => familyKey === LYRIC_LINE_FAMILY_KEY,
+            )?.bank,
+            usedEntityIds: input.existingEntityIds,
+          })
+        : { plans: new Map(), unplanned: [] };
+    if (bombClip.unplanned.length) {
+      throw new CandidateParseError(
+        'BOMB_CLIP_SOURCES_EXHAUSTED',
+        `no unused live «من أول نغمة» clip fits slot(s) ${bombClip.unplanned.join(', ')}: approve more of them in this Scope first`,
+      );
+    }
     // Bank-Direct fast path: when every slot in a Bomb text-card batch is
     // backed by a fully specified catalog bank entry (fixed variantPrompt,
     // explicit cardText, accepted answers, >= 2 sourced readings, and subject),
@@ -2707,6 +2751,7 @@ export class CandidateGeneratorService {
       fcSlots.every((slot, ordinal) => {
         if (isComposedFamily(slot?.familyKey))
           return Boolean(this.composedVisuals);
+        if (bombClip.plans.has(ordinal)) return true;
         if (slot?.evidenceType !== 'none') return false;
         if (!slot.variantPrompt?.trim()) return false;
         const banked = bank.plans.get(ordinal);
@@ -2995,6 +3040,7 @@ export class CandidateGeneratorService {
         pictures.plans.size ||
         pictures.unplanned.length ||
         songLength.plans.size ||
+        bombClip.plans.size ||
         pinnedVoice.plans.size ||
         bank.plans.size) &&
       input.generationPlan?.slots
@@ -3006,7 +3052,7 @@ export class CandidateGeneratorService {
                   ...slot,
                   creativeAngle: this.songLengths!.brief(),
                 };
-              if (pinnedVoice.plans.has(ordinal))
+              if (pinnedVoice.plans.has(ordinal) || bombClip.plans.has(ordinal))
                 return {
                   ...slot,
                   creativeAngle:
@@ -3300,7 +3346,10 @@ export class CandidateGeneratorService {
           : bankDirectBombTextCards
             ? fcSlots.map((slot, ordinal) => {
                 // Drawn below, with its own answer.
-                if (isComposedFamily(slot.familyKey))
+                if (
+                  isComposedFamily(slot.familyKey) ||
+                  bombClip.plans.has(ordinal)
+                )
                   return { draft: {}, factualClaims: [] };
                 const entry = bank.plans.get(ordinal)!.entry;
                 const cardText = bankEntryCardText(entry)!;
@@ -3346,6 +3395,7 @@ export class CandidateGeneratorService {
                     .concat([...sourced.plans.keys()])
                     .concat([...recipeSlots.plans.keys()])
                     .concat([...songLength.plans.keys()])
+                    .concat([...bombClip.plans.keys()])
                     .concat([...pinnedVoice.plans.keys()])
                     .concat([...(travelPlans ?? []).keys()]),
                 ),
@@ -3354,6 +3404,7 @@ export class CandidateGeneratorService {
                   ...sourced.plans.keys(),
                   ...recipeSlots.plans.keys(),
                   ...songLength.plans.keys(),
+                  ...bombClip.plans.keys(),
                   ...(travelPlans ?? []).keys(),
                 ]),
                 bombTextCardOrdinals: bombTextCards,
@@ -3568,6 +3619,13 @@ export class CandidateGeneratorService {
       const lengthPlan = songLength.plans.get(ordinal);
       if (lengthPlan && this.songLengths) {
         const built = await this.songLengths.build(lengthPlan);
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+      }
+      const clipPlan = bombClip.plans.get(ordinal);
+      if (clipPlan && this.bombClips) {
+        const built = this.bombClips.build(clipPlan);
         draft = built.draft;
         factualClaims = built.factualClaims;
         authoring = built.authoring as CandidateAuthoring;
@@ -4504,6 +4562,7 @@ export class CandidateGeneratorService {
       );
     }
     const { theme } = entry;
+    const channelSong = theme.kind === 'channel-song';
     const entityId = themeEntityId(batch.scopeKey, theme.key);
     const miss = picked.has(entityId) ? `${theme.titleAr} (twice)` : '';
     picked.add(entityId);
@@ -4524,7 +4583,9 @@ export class CandidateGeneratorService {
         )
       : [];
     const factualClaims = [
-      `«${theme.titleAr}» هو الاسم العربي لـ ${theme.originalTitle} كما عُرض على سبيستون`,
+      channelSong
+        ? `«${theme.titleAr}» أغنية عرضتها قناة سبيستون`
+        : `«${theme.titleAr}» هو الاسم العربي لـ ${theme.originalTitle} كما عُرض على سبيستون`,
       ...(shown.kind === 'artist'
         ? [`شارة «${theme.titleAr}» العربية بصوت ${shown.clue}`]
         : []),
@@ -4532,10 +4593,14 @@ export class CandidateGeneratorService {
     ];
     const audioIntent: CandidateAudioIntent = {
       slotKey: FIRST_NOTE_AUDIO_SLOT,
-      subject: `${theme.originalTitle} Arabic opening - Spacetoon`,
-      subjectAr: `شارة ${theme.titleAr} - ${batch.searchSuffixAr}`,
-      cue: "the original Arabic theme as aired, with no word of the cartoon's name sung",
-      sourceContext: `original Arabic Spacetoon theme of ${theme.titleAr}${theme.version ? ` (${theme.version})` : ''}; not a remake, cover, piano version or medley`,
+      subject: channelSong
+        ? `${theme.titleAr} song - Spacetoon`
+        : `${theme.originalTitle} Arabic opening - Spacetoon`,
+      subjectAr: `${channelSong ? 'أغنية' : 'شارة'} ${theme.titleAr} - ${batch.searchSuffixAr}`,
+      cue: channelSong
+        ? 'the original song as aired, with no word of its name sung'
+        : "the original Arabic theme as aired, with no word of the cartoon's name sung",
+      sourceContext: `original Arabic Spacetoon ${channelSong ? 'song' : 'theme of'} ${theme.titleAr}${theme.version ? ` (${theme.version})` : ''}; not a remake, cover, piano version or medley`,
       songPreview: true,
       openingClipSeconds: FIRST_NOTE_MAX_BID_SECONDS,
       skipStore: true,
@@ -4544,7 +4609,7 @@ export class CandidateGeneratorService {
     return {
       factualClaims,
       draft: {
-        prompt: { ar: FIRST_NOTE_THEME_PROMPT_AR },
+        prompt: { ar: themePrompt(theme) },
         answerPayload: { mode: 'match', acceptedAnswers },
         mechanicPayload: {
           variant: 'first-note',

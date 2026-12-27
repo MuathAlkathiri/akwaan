@@ -50,6 +50,7 @@ import {
   expectsGameplayPicture,
   familyModalityOf,
   isBombTextCard,
+  FAMILY_AUDIO_SLOT_KEY,
 } from '../domain/media-requirements';
 import { readTextCard, TextCardError } from '../domain/bomb-text-card';
 import {
@@ -2499,7 +2500,16 @@ export class DeterministicScreenService {
       mechanicKey: BOMB_SLUG,
       familyModality: familyModalityOf(authoring),
     });
-    if (!intent && !textCard) {
+    const sound = familyModalityOf(authoring) === 'audio';
+    if (sound && !audioIntentOf(authoring, FAMILY_AUDIO_SLOT_KEY)?.storedClip) {
+      findings.push(
+        blocking(
+          'BOMB_CLIP_SOURCE_REQUIRED',
+          'a Bomb sound question is cut from an approved «من أول نغمة» clip of its Music Scope, and this one names none',
+        ),
+      );
+    }
+    if (!intent && !textCard && !sound) {
       findings.push(
         warning(
           'BOMB_IMAGE_SUBJECT_MISSING',

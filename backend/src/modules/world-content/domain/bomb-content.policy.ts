@@ -28,6 +28,8 @@ export const BOMB_MAX_ANSWERS = 10;
  */
 export const BOMB_TEXT_CARD_MAX_ANSWERS = 80;
 export const BOMB_MAX_ANSWER_LENGTH = 120;
+/** The longest sound a question may be (Music World, owner 2026-12-27). */
+export const BOMB_MAX_CLIP_SECONDS = 3;
 
 /**
  * Bomb authored content, expressed in the canonical World Content model.

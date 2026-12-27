@@ -760,7 +760,7 @@ function MatchBench({ screen }: { screen: string }) {
   // A count is drawn from the clock; on the bench the clock stands still.
   // In the browser only: on the server this would stop the server's own clock.
   useState(() => {
-    if (typeof window !== "undefined" && /^(count|beat)/.test(variant ?? "")) {
+    if (typeof window !== "undefined" && /^(count|beat)|sound-wait$/.test(variant ?? "")) {
       const frozen = Date.parse(NOW);
       Date.now = () => frozen;
     }
