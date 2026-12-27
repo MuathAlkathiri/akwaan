@@ -128,8 +128,15 @@ describe('رسمسح lifecycle integration', () => {
     process.env[SWITCH] = 'true';
     await database.collection('content_exposures').deleteMany({});
   });
-  afterEach(() => {
+  // A Match left in the middle would play on by itself, and spend words that
+  // the next test's Match, on the same account, has drawn.
+  afterEach(async () => {
     for (const phone of phones.splice(0)) phone.socket.disconnect();
+    await wait(300);
+    await database.collection('gameplay_runtimes').deleteMany({});
+    const scheduler = app.get(GameplayDeadlineScheduler);
+    for (const id of scheduler.retainedSessionIds()) scheduler.forget(id);
+    app.get(EraserDrawingService).stop();
   });
 
   afterAll(async () => {
