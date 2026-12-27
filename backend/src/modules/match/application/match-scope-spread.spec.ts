@@ -83,10 +83,10 @@ const CLOSEST = new ClosestChallengeLauncher(
   {} as never,
   {} as never,
 ).launchRequirements;
-/** القنبلة: at least ten pictures, fifteen when it can. */
+/** القنبلة: at least ten pictures, thirty when it can. */
 const BOMB: MatchChallengeLaunchRequirements = {
   ...plain(10),
-  preferredContentItemCount: 15,
+  preferredContentItemCount: 30,
 };
 
 /** One draw. `library` holds every item, so past questions keep their Scope. */

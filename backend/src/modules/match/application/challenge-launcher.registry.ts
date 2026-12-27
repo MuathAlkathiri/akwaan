@@ -99,7 +99,7 @@ export interface MatchChallengeLaunchRequirements {
   minimumUsableContentItems?: number;
   /**
    * About how many items one play shows, for an on-demand mechanic that states
-   * no minimum. Stock planning only (the Content Engine's production list):
+   * no minimum or one that draws more than it usually shows. Stock planning only (the Content Engine's production list):
    * nothing about a launch or a draw reads it.
    */
   typicalContentItemCount?: number;

@@ -579,7 +579,7 @@ export interface GameplayModePlugin {
    * The distinction this exists to draw is that **selection is not exposure**. A
    * mechanic may draw, plan, or reserve far more content than a team reaches —
    * Combo plans eight questions for a run that may end at two, Bomb selects up to
-   * fifteen items for a clock that may expire at seven. Only what a player was
+   * thirty items for a clock that may expire at seven. Only what a player was
    * actually shown may be spent. So this returns the *cumulative* presented set
    * for the state as committed, never the plan.
    *

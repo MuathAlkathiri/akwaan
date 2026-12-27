@@ -60,7 +60,8 @@ shows the person, club or thing the prompt is about.
 
 ## Payload Contract
 `mode: 'match'`
-Run cardinality: 10–15 items per pack.
+Run cardinality: 10–30 items per run. A play shows about half; the rest stay
+unspent for that account.
 
 ## Answer Semantics
 1-10 accepted aliases. Max 120 chars each.

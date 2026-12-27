@@ -72,7 +72,7 @@ describe('Bomb in a replay (owner, 2026-12-21: «يوقف عند اللي ظهر
     );
   });
 
-  it('still needs 10–15 pictures outside a replay', async () => {
+  it('still needs 10–30 pictures outside a replay', async () => {
     expect(await code(launcher.validateLaunch(context(2)))).toBe(
       'BOMB_REQUIRES_TEN_TO_FIFTEEN_ITEMS',
     );

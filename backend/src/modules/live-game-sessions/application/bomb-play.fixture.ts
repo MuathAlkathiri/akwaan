@@ -44,7 +44,9 @@ export const bombItems = (count: number) =>
       url: `/pic-${index}.webp`,
       altText: `وصف ${index}`,
     },
-    acceptedAnswers: [`جواب${'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'[index]}`],
+    acceptedAnswers: [
+      `${index < 28 ? 'جواب' : 'كلمة'}${'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'[index % 28]}`,
+    ],
   }));
 
 export function bombPlay(

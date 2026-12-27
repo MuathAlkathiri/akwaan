@@ -2,6 +2,7 @@ import {
   BOMB_BEAT_MS,
   BOMB_BOOM_PHASE,
   BOMB_FINISH_BEAT_COMMAND,
+  BOMB_GAMEPLAY_PLUGIN,
   BOMB_LAST_BEAT_PHASE,
   BOMB_SKIP_LOCK_MS,
 } from '../domain/bomb-gameplay.plugin';
@@ -314,5 +315,46 @@ describe('the skip lock on a new القنبلة question', () => {
     expect(play.snapshot().modeState.skipOpensAt).toBe(iso(3_500));
     expect(await codeOf(play.at(3_499).skip())).toBe('BOMB_ITEM_MOVED_ON');
     expect(await codeOf(play.at(3_500).skip())).toBe('accepted');
+  });
+});
+
+/** Up to thirty questions in one run (owner, 2026-12-27). */
+describe('a القنبلة run of thirty questions', () => {
+  const presented = (play: ReturnType<typeof bombPlay>) => {
+    const state = play.runtime.serialize();
+    return BOMB_GAMEPLAY_PLUGIN.presentedContentItemIds!({
+      runtimeState: state.runtimeState,
+      roundState: state.activeRound?.modeState ?? {},
+      orderedContentItemIds: play.items.map((_, index) => `item-${index}`),
+    });
+  };
+
+  it('plays to the last one, keeps every outcome, and stays small to save', async () => {
+    const play = bombPlay({ itemCount: 30 });
+    let at = 0;
+    for (let index = 0; index < 30; index += 1) {
+      at += 1_000;
+      await play.at(at).answer(index);
+      at += BOMB_BEAT_MS;
+    }
+    expect(play.round()).toMatchObject({ phase: BOMB_LAST_BEAT_PHASE });
+    await play.fireDeadline();
+    const { runtimeState, status } = play.runtime.serialize();
+    expect(status).toBe('completed');
+    expect(bombTerminalSummary(runtimeState)).toHaveLength(30);
+    expect(play.remaining(TEAM_A)).toBe(30_000);
+    expect(play.remaining(TEAM_B)).toBe(30_000);
+    expect(presented(play)).toHaveLength(30);
+    expect(JSON.stringify(runtimeState).length).toBeLessThan(64_000);
+  });
+
+  it('leaves the questions nobody saw unspent when a clock ends it early', async () => {
+    const play = bombPlay({ itemCount: 30 });
+    await play.at(1_000).answer(0);
+    await play.at(3_000).answer(1);
+    await play.fireDeadline();
+    await play.fireDeadline();
+    expect(play.runtime.serialize().status).toBe('completed');
+    expect(presented(play)).toEqual(['item-0', 'item-1', 'item-2']);
   });
 });

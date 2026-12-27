@@ -89,7 +89,7 @@ export const MATCH_WORLD_OCCURRENCE_COUNT = 3;
  * This is intentionally a Match-layer limit, not any mechanic's cardinality:
  * launchers remain responsible for enforcing their own exact item contracts.
  */
-export const MATCH_LAUNCH_CONTENT_ITEM_MAX = 15;
+export const MATCH_LAUNCH_CONTENT_ITEM_MAX = 30;
 
 /** Item cardinality each launchable mechanic requires from content selection. */
 export const MATCH_CONTENT_CARDINALITY: Readonly<Record<string, number>> = {
