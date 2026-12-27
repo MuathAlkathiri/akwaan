@@ -28,8 +28,9 @@ describe("terminal resolution recaps", () => {
     const row = screen.getByTestId("bomb-result-item-0");
     expect(row.textContent).toContain("الحقيقة");
     expect(row.textContent).toContain("خلص الوقت");
-    // Nobody answered it, so it counts for nobody.
-    expect(screen.getByTestId("challenge-total-1").textContent).toBe("0");
+    // A result saved before the time was kept says no number at all.
+    expect(screen.queryByTestId("challenge-total-1")).toBeNull();
+    expect(screen.getByTestId("bomb-time-1").textContent).not.toMatch(/\d/);
     expect(screen.queryByRole("textbox")).toBeNull();
   });
   it("shows the right Rakkibha piece and only the supplied encountered puzzle", () => {

@@ -358,3 +358,41 @@ describe('a القنبلة run of thirty questions', () => {
     expect(presented(play)).toEqual(['item-0', 'item-1', 'item-2']);
   });
 });
+
+/** The result shows time, so the verdict keeps it (owner, 2026-12-27). */
+describe('the time each team had left, on the verdict', () => {
+  it('is what the clocks say when the questions run out', async () => {
+    const play = bombPlay({ itemCount: 2 });
+    await play.at(4_321).answer(0);
+    await play.at(4_321 + BOMB_BEAT_MS + 2_100).answer(1);
+    await play.fireDeadline();
+    expect(play.result()).toEqual({
+      winnerTeamId: TEAM_B,
+      endedBy: 'items-completed',
+      remainingMsByTeam: { [TEAM_A]: 40_679, [TEAM_B]: 42_900 },
+    });
+  });
+
+  it('is nothing for the team the bomb went off on', async () => {
+    const play = bombPlay();
+    await play.at(5_000).answer(0);
+    await play.fireDeadline();
+    await play.fireDeadline();
+    expect(play.result()).toEqual({
+      winnerTeamId: TEAM_A,
+      endedBy: 'clock-expired',
+      remainingMsByTeam: { [TEAM_A]: 40_000, [TEAM_B]: 0 },
+    });
+  });
+
+  it('is the same for both in a draw', async () => {
+    const play = bombPlay({ itemCount: 2 });
+    await play.at(3_000).answer(0);
+    await play.at(6_000 + BOMB_BEAT_MS).answer(1);
+    await play.fireDeadline();
+    expect(play.result()).toMatchObject({
+      winnerTeamId: null,
+      remainingMsByTeam: { [TEAM_A]: 42_000, [TEAM_B]: 42_000 },
+    });
+  });
+});

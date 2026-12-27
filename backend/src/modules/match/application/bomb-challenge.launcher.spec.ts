@@ -78,3 +78,41 @@ describe('Bomb in a replay (owner, 2026-12-21: «يوقف عند اللي ظهر
     );
   });
 });
+
+describe('what the Match keeps of a finished Bomb', () => {
+  const launcher = new BombChallengeLauncher(
+    new ChallengeLauncherRegistry(),
+    {} as never,
+    {} as never,
+  );
+  const detailsOf = (result: Record<string, unknown>) =>
+    launcher.buildCompletionSummary({
+      runtimeState: {
+        outcomeHistoryJson: '[]',
+        resultJson: JSON.stringify(result),
+      },
+    } as never).details;
+
+  it('carries the time each team had left', () => {
+    const remainingMsByTeam = { a: 12_300, b: 0 };
+    expect(
+      detailsOf({
+        winnerTeamId: 'a',
+        endedBy: 'clock-expired',
+        remainingMsByTeam,
+      }),
+    ).toMatchObject({ endedBy: 'clock-expired', remainingMsByTeam });
+  });
+
+  it('says nothing about time for a verdict that never kept it', () => {
+    for (const kept of [undefined, null, 'x', { a: '3' }, { a: -1 }]) {
+      expect(
+        detailsOf({
+          winnerTeamId: 'a',
+          endedBy: 'items-completed',
+          remainingMsByTeam: kept,
+        }),
+      ).not.toHaveProperty('remainingMsByTeam');
+    }
+  });
+});

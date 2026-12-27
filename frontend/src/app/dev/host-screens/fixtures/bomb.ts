@@ -197,7 +197,7 @@ const booming = withState({
 const HOLDER_ACTIONS = ["mode:submit-answer", "mode:skip"];
 
 /** The questions the bomb stopped on, the last one on a clock that ran out. */
-function bombItems(count: number) {
+function bombItems(count: number, boom = true) {
   const answers = [
     "أنفيلد",
     "أندريس إنييستا",
@@ -210,7 +210,7 @@ function bombItems(count: number) {
   ];
   return Array.from({ length: count }, (_unused, index) => {
     const outcome =
-      index === count - 1 ? "timeout" : index % 6 === 4 ? "skipped" : "correct";
+      boom && index === count - 1 ? "timeout" : index % 6 === 4 ? "skipped" : "correct";
     const correctAnswer = answers[index % answers.length]!;
     return {
       teamId: index % 2 === 0 ? "team-a" : "team-b",
@@ -221,6 +221,35 @@ function bombItems(count: number) {
     };
   });
 }
+
+/** The bomb went off on `team-a` (or `team-b` for an even count). */
+const boomResult = (count: number, winnerTeamId: string) => {
+  const items = bombItems(count);
+  items[count - 1]!.teamId = winnerTeamId === "team-a" ? "team-b" : "team-a";
+  return {
+    winnerTeamId,
+    details: {
+      endedBy: "clock-expired",
+      remainingMsByTeam: { "team-a": 0, "team-b": 0, [winnerTeamId]: 8_200 },
+      items,
+    },
+  };
+};
+
+const ranOut = (
+  count: number,
+  winnerTeamId: string | null,
+  a: number,
+  b: number,
+) => ({
+  winnerTeamId,
+  tie: winnerTeamId === null,
+  details: {
+    endedBy: "items-completed",
+    remainingMsByTeam: { "team-a": a, "team-b": b },
+    items: bombItems(count, false),
+  },
+});
 
 export const bomb: MechanicBenchFixture = {
   modeKey: "bomb",
@@ -351,6 +380,8 @@ export const bomb: MechanicBenchFixture = {
   result: {
     winnerTeamId: "team-a",
     details: {
+      endedBy: "clock-expired",
+      remainingMsByTeam: { "team-a": 17_300, "team-b": 0 },
       items: [
         {
           teamId: "team-a",
@@ -377,9 +408,21 @@ export const bomb: MechanicBenchFixture = {
     },
   },
   resultVariants: {
-    five: { winnerTeamId: "team-b", details: { items: bombItems(5) } },
-    fifteen: { winnerTeamId: "team-b", details: { items: bombItems(15) } },
-    twenty: { winnerTeamId: "team-a", details: { items: bombItems(20) } },
-    tie: { winnerTeamId: null, tie: true, details: { items: bombItems(5) } },
+    five: boomResult(5, "team-b"),
+    fifteen: boomResult(15, "team-b"),
+    twenty: boomResult(20, "team-b"),
+    // Every question played: the clocks decide, however close.
+    "ran-out": ranOut(30, "team-b", 11_400, 23_900),
+    close: ranOut(10, "team-a", 12_640, 12_180),
+    tie: ranOut(10, null, 14_000, 14_000),
+    // Saved before the time was kept.
+    "old-boom": {
+      winnerTeamId: "team-b",
+      details: { items: bombItems(5) },
+    },
+    "old-ran-out": {
+      winnerTeamId: "team-b",
+      details: { endedBy: "items-completed", items: bombItems(5, false) },
+    },
   },
 };

@@ -678,6 +678,18 @@ export class SubmitGameplayCommand {
     const state = session.serialize();
     const winnerTeamId = this.bombWinner(state, round.modeState, now);
     const expired = round.modeState.endedBy === 'clock-expired';
+    // The result shows time. A spent clock is exactly nothing, however late
+    // the server got to it.
+    const remainingMsByTeam = Object.fromEntries(
+      state.teams
+        .filter((team) => team.active)
+        .map((team) => [
+          team.id,
+          expired && team.id === state.activeTeamId
+            ? 0
+            : this.bombRemainingMs(state, team.id, now),
+        ]),
+    );
 
     // Write the verdict onto the runtime while a round is still active —
     // `applyModeState` requires one, and completing the round discards its
@@ -690,6 +702,7 @@ export class SubmitGameplayCommand {
         resultJson: JSON.stringify({
           winnerTeamId: winnerTeamId ?? null,
           endedBy: expired ? 'clock-expired' : 'items-completed',
+          remainingMsByTeam,
         }),
       },
       roundState: round.modeState,
@@ -714,6 +727,24 @@ export class SubmitGameplayCommand {
     return true;
   }
 
+  /** What is left on one team's clock at `now`, by the server's own clock. */
+  private bombRemainingMs(
+    state: ReturnType<LiveGameSession['serialize']>,
+    teamId: string,
+    now: Date,
+  ): number {
+    const team = state.teams.find((candidate) => candidate.id === teamId);
+    if (!team) return 0;
+    const elapsed =
+      team.clock.running && team.clock.startedAt
+        ? Math.max(0, now.getTime() - team.clock.startedAt.getTime())
+        : 0;
+    return Math.max(
+      0,
+      team.clock.allocatedMs - team.clock.consumedMs - elapsed,
+    );
+  }
+
   /**
    * Bomb's own verdict, unchanged from the legacy rules.
    *
@@ -731,18 +762,8 @@ export class SubmitGameplayCommand {
       const loserId = state.activeTeamId;
       return active.find((team) => team.id !== loserId)?.id ?? null;
     }
-    const remaining = (teamId: string) => {
-      const team = state.teams.find((candidate) => candidate.id === teamId);
-      if (!team) return 0;
-      const elapsed =
-        team.clock.running && team.clock.startedAt
-          ? Math.max(0, now.getTime() - team.clock.startedAt.getTime())
-          : 0;
-      return Math.max(
-        0,
-        team.clock.allocatedMs - team.clock.consumedMs - elapsed,
-      );
-    };
+    const remaining = (teamId: string) =>
+      this.bombRemainingMs(state, teamId, now);
     const ranked = [...active].sort(
       (left, right) => remaining(right.id) - remaining(left.id),
     );

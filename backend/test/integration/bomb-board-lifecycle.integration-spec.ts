@@ -1594,10 +1594,15 @@ describe('Bomb board lifecycle integration', () => {
     await lastAnswerShown(sessionId);
 
     const runtime = (await rawRuntime(sessionId))!;
-    expect(JSON.parse(String(runtime.state.runtimeState.resultJson))).toEqual({
+    const verdict = JSON.parse(String(runtime.state.runtimeState.resultJson));
+    expect(verdict).toMatchObject({
       winnerTeamId: null,
       endedBy: 'items-completed',
     });
+    // The result shows both teams' time, and a tie shows the same.
+    const left = teamIds.map((id) => verdict.remainingMsByTeam[id]);
+    expect(left[0]).toBeGreaterThan(0);
+    expect(left[1]).toBe(left[0]);
     expect(runtime.state.completedRounds).toHaveLength(1);
 
     const match = await matchSnapshot(sessionId);

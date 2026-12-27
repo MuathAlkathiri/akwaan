@@ -181,7 +181,8 @@ describe("the result explains itself", () => {
     expect(
       screen.getByTestId("challenge-result-rows").parentElement,
     ).toHaveTextContent(/وين راحت القنبلة؟ انفجرت عند/);
-    expect(within(recap).getAllByTestId("bomb-result-boom")).toHaveLength(1);
+    // On its question in the list, and on the team that lost to it.
+    expect(within(recap).getAllByTestId("bomb-result-boom")).toHaveLength(2);
   });
 
   it("does not invent an explosion for a tie", () => {

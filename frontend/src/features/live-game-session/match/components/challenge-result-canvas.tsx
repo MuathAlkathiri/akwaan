@@ -79,6 +79,7 @@ export function ChallengeResultCanvas({
   rows,
   totals,
   unit,
+  podiumOf,
   sound = true,
 }: {
   result: MatchChallengeResult;
@@ -90,6 +91,8 @@ export function ChallengeResultCanvas({
   totals?: Record<string, number>;
   /** What the count counts, under the number. */
   unit?: string;
+  /** A challenge won by something other than a count draws its own podium. */
+  podiumOf?: (teamId: string, won: boolean) => ReactNode;
   sound?: boolean;
 }) {
   const glow = useStageGlow();
@@ -312,6 +315,7 @@ export function ChallengeResultCanvas({
                     animationDelay: `${index * 120}ms`,
                   }}
                 >
+                  {podiumOf?.(team.id, won)}
                   {totals && (
                     <>
                       <strong

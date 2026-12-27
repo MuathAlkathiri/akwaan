@@ -204,6 +204,9 @@ export class BombChallengeLauncher
       mechanicSummary: winnerTeamId ? { [winnerTeamId]: 1 } : {},
       details: {
         endedBy: verdict?.endedBy ?? 'unknown',
+        ...(verdict?.remainingMsByTeam
+          ? { remainingMsByTeam: verdict.remainingMsByTeam }
+          : {}),
         items,
         tie: winnerTeamId === null,
         // Only the holder answers, so every correct answer is one answered
@@ -225,16 +228,30 @@ export class BombChallengeLauncher
     };
   }
 
-  private parseVerdict(
-    value: unknown,
-  ): { winnerTeamId: string | null; endedBy: string } | undefined {
+  private parseVerdict(value: unknown):
+    | {
+        winnerTeamId: string | null;
+        endedBy: string;
+        /** Absent on a verdict from before 2026-12-27. */
+        remainingMsByTeam?: Record<string, number>;
+      }
+    | undefined {
     if (typeof value !== 'string') return undefined;
     try {
       const parsed = JSON.parse(value) as {
         winnerTeamId?: unknown;
         endedBy?: unknown;
+        remainingMsByTeam?: unknown;
       };
+      const left = parsed.remainingMsByTeam;
+      const kept =
+        left !== null &&
+        typeof left === 'object' &&
+        Object.values(left).every(
+          (ms) => typeof ms === 'number' && Number.isFinite(ms) && ms >= 0,
+        );
       return {
+        ...(kept ? { remainingMsByTeam: left as Record<string, number> } : {}),
         winnerTeamId:
           typeof parsed.winnerTeamId === 'string' && parsed.winnerTeamId
             ? parsed.winnerTeamId
