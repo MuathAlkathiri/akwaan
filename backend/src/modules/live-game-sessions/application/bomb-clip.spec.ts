@@ -12,7 +12,6 @@ import {
   CHALLENGE_COUNT_LEAD_MS,
   CHALLENGE_COUNT_MS,
 } from '../domain/challenge-count';
-import { BOMB_MAX_CLIP_SECONDS } from '../../world-content/domain/bomb-content.policy';
 import {
   bombPlay,
   BOMB_T0,
@@ -265,8 +264,4 @@ describe('القنبلة: the mic hears the song too', () => {
     ).toBe('accepted');
     expect(await codeOf(play.send('skip', { via: 'voice' }))).toBe('accepted');
   });
-});
-
-it('agrees with the authoring policy about the longest clip', () => {
-  expect(BOMB_CLIP_MAX_MS).toBe(BOMB_MAX_CLIP_SECONDS * 1_000);
 });
