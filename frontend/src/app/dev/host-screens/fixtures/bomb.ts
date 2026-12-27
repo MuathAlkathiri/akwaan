@@ -113,6 +113,26 @@ function withState(
   } as BenchRuntime;
 }
 
+/** A sound question on `team-a`; `waiting` while the clock waits for it. */
+function sound(waiting = false): BenchRuntime {
+  const base = presenting("الشارة من أي كرتون؟", 5);
+  const audioUrl = "http://localhost:3477/tutorial-media/first-note/ala-baly-intro-15s.m4a";
+  return {
+    ...base,
+    scope: { name: "سبيستون" },
+    modeState: {
+      ...base.modeState,
+      ...(waiting ? { clipHold: true, itemVisibleFrom: at(5_000) } : {}),
+    },
+    currentItem: { ...base.currentItem, media: { type: "audio", url: audioUrl } },
+    activeRound: {
+      ...base.activeRound,
+      modeState: { ...base.activeRound.modeState, mediaType: "audio", audioUrl },
+    },
+    bench: { clocks: { a: 32, b: 38, running: waiting ? null : "team-a" } },
+  } as BenchRuntime;
+}
+
 /** The count: `step` 0..3 is «3».. «يلا», `before` the empty disc. */
 const counting = (step: number | "before") =>
   withState({
@@ -258,6 +278,9 @@ export const bomb: MechanicBenchFixture = {
   requiresPhones: true,
   challenge: {
     image: image(),
+    // A three-second clip, and the same while the clock waits for it.
+    sound: sound(),
+    "sound-wait": sound(true),
     // The last ten seconds: the bomb grows, shakes and sends out a wave.
     hurry: withState({ bench: { clocks: { a: 6, b: 38, running: "team-a" } } }),
     beat: inBeat(image(), "correct", "أنفيلد"),
@@ -308,6 +331,14 @@ export const bomb: MechanicBenchFixture = {
     holder: {
       participantId: "p-a2",
       runtime: withState({ availableActions: HOLDER_ACTIONS }),
+    },
+    "holder-sound": {
+      participantId: "p-a2",
+      runtime: { ...sound(), availableActions: HOLDER_ACTIONS },
+    },
+    "holder-sound-wait": {
+      participantId: "p-a2",
+      runtime: { ...sound(true), availableActions: HOLDER_ACTIONS },
     },
     "holder-hurry": {
       participantId: "p-a2",

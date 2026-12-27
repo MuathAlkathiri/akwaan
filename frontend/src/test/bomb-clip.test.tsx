@@ -16,6 +16,7 @@ const iso = (ms: number) => new Date(NOW + ms).toISOString();
 const mocks = vi.hoisted(() => ({
   gameplayCommand: vi.fn(),
   voice: vi.fn(),
+  listening: { value: false },
 }));
 
 const team = (id: string, name: string, running: boolean) => ({
@@ -52,7 +53,12 @@ vi.mock("@/features/live-game-session/hooks/live-session-clock-context", () => (
 vi.mock("@/features/live-game-session/hooks/use-bomb-voice-input", () => ({
   useBombVoiceInput: (input: unknown) => {
     mocks.voice(input);
-    return { state: "idle", start: vi.fn(), stop: vi.fn() };
+    return {
+      state: "idle",
+      listening: mocks.listening.value,
+      start: vi.fn(),
+      stop: vi.fn(),
+    };
   },
 }));
 
@@ -254,6 +260,18 @@ describe("القنبلة's sound question on the holder's phone", () => {
     expect(screen.getByPlaceholderText("الجواب هنا")).toBeDisabled();
     expect(screen.getByTestId("bomb-phone-skip")).toBeDisabled();
     expect(mocks.voice.mock.lastCall?.[0]).toMatchObject({ holding: true });
+  });
+
+  it("never says it is listening while the voice is held for the clip", async () => {
+    mocks.listening.value = true;
+    const { unmount } = phone(waiting("loading"));
+    await pass(0);
+    expect(screen.queryByTestId("answer-listening")).toBeNull();
+    unmount();
+    phone(open());
+    await pass(0);
+    expect(screen.getByTestId("answer-listening")).toBeInTheDocument();
+    mocks.listening.value = false;
   });
 
   it("takes them all while the clip is still playing", async () => {

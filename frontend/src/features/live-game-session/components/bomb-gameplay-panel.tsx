@@ -976,7 +976,7 @@ export function BombGameplayPanel({
             ننتظر الصوت على الشاشة…
           </AnswerNote>
         )}
-        {voice.listening && <AnswerListeningPill />}
+        {voice.listening && !clipWaiting && <AnswerListeningPill />}
         {notice && (
           <AnswerNote
             tone={rejected ? "rejected" : "info"}

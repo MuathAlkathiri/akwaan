@@ -44,9 +44,7 @@ export const bombItems = (count: number, clips: readonly number[] = []) =>
     prompt: `سؤال ${index}`,
     media: {
       type: clips.includes(index) ? ('audio' as const) : ('image' as const),
-      url: clips.includes(index)
-        ? `/clip-${index}.mp3`
-        : `/pic-${index}.webp`,
+      url: clips.includes(index) ? `/clip-${index}.mp3` : `/pic-${index}.webp`,
       altText: `وصف ${index}`,
     },
     acceptedAnswers: [
