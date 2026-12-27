@@ -1,3 +1,4 @@
+import { isBombClipSlot } from '../domain/bomb-clip';
 import {
   BadRequestException,
   ConflictException,
@@ -503,6 +504,11 @@ export class EngineAutopilotService {
     for (const family of families) {
       const { familyKey } = family;
       if (familyDrawState(family, cell.mechanicKey) !== 'open') continue;
+      // The owner approves Bomb sounds by ear, so only a person asks for them.
+      if (isBombClipSlot(cell.mechanicKey, familyKey)) {
+        leftOut.push(familyKey);
+        continue;
+      }
       const hold = round.holds.get(holdId({ ...cell, familyKey })) ?? null;
       if (hold?.state !== 'stopped') {
         const acceptance = familyAcceptance(

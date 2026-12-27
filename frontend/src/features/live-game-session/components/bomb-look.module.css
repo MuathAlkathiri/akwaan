@@ -9,3 +9,24 @@
     margin-top: 0;
   }
 }
+
+/* A sound question's bars while its clip plays. */
+.clipBar {
+  animation: clipBar 520ms ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes clipBar {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clipBar {
+    animation: none;
+  }
+}

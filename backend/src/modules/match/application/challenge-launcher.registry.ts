@@ -65,6 +65,8 @@ export interface MatchSelectableContentItem {
   textCard?: boolean;
   /** «رسالة من المسافر» only: `mechanicPayload.countryIso3`. */
   travelCallCountry?: string;
+  /** «رسمسح» only: the word, to know whether the character can draw it. */
+  eraserWord?: string;
   /**
    * «احتياطي»: drawn only when this account's unseen non-reserve items cannot
    * fill the challenge. Absent means non-reserve.
@@ -158,6 +160,12 @@ export interface MatchChallengeLaunchRequirements {
      * is available without failing.
      */
     preferAtLeast?: number;
+    /**
+     * Optional: matching items stand one in this many through the draw, the
+     * first item never one of them, and more than that share are left out
+     * while enough others remain for the challenge (`mixMatchingItems`).
+     */
+    oneIn?: number;
   };
 
   /**

@@ -28,6 +28,7 @@ import { ScopeOrbit } from "@/features/worlds/components/scope-orbit";
 import { playerCatalogKeys } from "@/features/worlds/hooks/use-player-catalog";
 import type { PlayableScope, PlayableWorld } from "@/features/worlds/types";
 import { BENCH_MECHANICS } from "./fixtures";
+import { benchDrawing } from "./fixtures/eraser";
 import { finishedBoard, matchEndBench } from "./fixtures/match-end";
 import { MatchTitlesCatalogue } from "@/features/live-game-session/match/components/match-titles-catalogue";
 import type { MechanicBenchFixture } from "./fixtures/types";
@@ -759,7 +760,7 @@ function MatchBench({ screen }: { screen: string }) {
   // A count is drawn from the clock; on the bench the clock stands still.
   // In the browser only: on the server this would stop the server's own clock.
   useState(() => {
-    if (typeof window !== "undefined" && /^(count|beat)/.test(variant ?? "")) {
+    if (typeof window !== "undefined" && /^(count|beat)|sound-wait$/.test(variant ?? "")) {
       const frozen = Date.parse(NOW);
       Date.now = () => frozen;
     }
@@ -810,11 +811,13 @@ function MatchBench({ screen }: { screen: string }) {
   // The bench's clock stands still at the snapshot's own instant, so a
   // countdown reads the same in every screenshot.
   const receivedAt = useMemo(() => Date.parse(NOW), []);
+  const [drawing] = useState(benchDrawing);
   const value = {
     snapshot,
     connection: "connected",
     snapshotReceivedAtMs: receivedAt,
     command: noop,
+    drawing,
     gameplayCommand: refuse
       ? (
           _action: string,

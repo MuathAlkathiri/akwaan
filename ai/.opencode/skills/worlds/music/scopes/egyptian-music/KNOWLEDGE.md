@@ -2917,6 +2917,34 @@ associations are deterministic and safe for flagship material.
           "search": "Tamer Hosny تامر حسني and Al Shami Syrian singer الشامي together"
         }
       ]
+    },
+    {
+      "familyKey": "song-clip",
+      "name": "وش الأغنية من 3 ثواني؟",
+      "description": "مقطع 3 ثواني بالكثير يشتغل من نفسه على شاشة المجلس، والساعة تنتظره (قرار المالك 2026-12-27، عالم الموسيقى بس). المقطع مقصوص من مقطع «من أول نغمة» معتمد ومنشور في نفس السكوب، والمحرك يسمعه مرتين: يختار أوضح 3 ثواني، ثم يسمع القصة نفسها. الجواب اسم الأغنية، والمقطع ما يكون فيه اسمها مغنّى ولا منطوق. بس الأغاني اللي تنعرف من 3 ثواني. اللي فيه شك ينرفض. المحرك يكتب السؤال والجواب بدون نموذج، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة. حصة الصوت سؤال من كل ثلاثة، وما يكون الأول.",
+      "playerSolve": "اسمع أول ما يشتغل المقطع، وقل اسم الأغنية قبل ما يخلص.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-song",
+          "name": "وش اسم الأغنية",
+          "brief": "3 ثواني من أغنية مشهورة، والجواب اسمها",
+          "prompt": "وش اسم الأغنية؟"
+        }
+      ],
+      "capacity": 57
     }
   ]
 }

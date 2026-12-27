@@ -503,3 +503,27 @@ describe('a place photo is never cleaned of its writing', () => {
     expect(reserve).not.toHaveBeenCalled();
   });
 });
+
+describe('a real logo or product (realPicture)', () => {
+  it('has only its written name painted over, and is looked at again', async () => {
+    const h = makeHarness({
+      candidates: [discovered()],
+      visualCheck: (url) =>
+        url.includes('cleaned')
+          ? { status: 'off-subject', evidence: 'redrawn' }
+          : { status: 'leaks', hasReadableText: true, depictsSubject: true },
+    });
+    const base = baseInput();
+    const outcome = await h.service.enrich({
+      ...base,
+      authoring: {
+        mediaIntent: { ...base.authoring.mediaIntent, realPicture: true },
+      },
+    });
+    expect(h.cleanLeakedText).toHaveBeenCalledWith(
+      expect.objectContaining({ nameOnly: true }),
+    );
+    // The edit changed the mark: it is not the real picture any more.
+    expect(outcome.resolved).toEqual([]);
+  });
+});

@@ -45,6 +45,7 @@ const LOOK_CHALLENGE_KEYS: ReadonlySet<string> = new Set([
   "top-5",
   "qassa-athar",
   "travel-call",
+  "eraser",
   "la-tahriqha",
 ]);
 

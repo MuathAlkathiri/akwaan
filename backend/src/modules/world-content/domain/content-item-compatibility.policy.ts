@@ -1,3 +1,4 @@
+import { validateEraserPayload } from './eraser-content.policy';
 import { Injectable } from '@nestjs/common';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
@@ -29,6 +30,7 @@ import {
   ODD_PIECE_SLUG,
   EKSHIFNI_SLUG,
   LA_TAHRIQHA_SLUG,
+  ERASER_SLUG,
   TRAVEL_CALL_SLUG,
   QASSA_ATHAR_SLUG,
   ONE_CLUE_VALUES,
@@ -68,6 +70,7 @@ import {
   FirstNotePayload,
   EkshifniPayload,
   LaTahriqhaPayload,
+  EraserPayload,
   TravelCallPayload,
   CLOSEST_COLOUR_HUE_MAX,
   CLOSEST_ANSWER_LABEL_MAX_LENGTH,
@@ -163,6 +166,7 @@ export class ContentItemCompatibilityPolicy {
     blockers.push(...this.validateEkshifniPayload(input.item, referenced));
     blockers.push(...this.validateLaTahriqhaPayload(input.item, referenced));
     blockers.push(...this.validateTravelCallPayload(input.item, referenced));
+    blockers.push(...this.validateEraserPayload(input.item, referenced));
     blockers.push(...this.validateQassaAtharPayload(input.item, referenced));
     blockers.push(...this.validateMovingXoContent(input, referenced));
     warnings.push(...this.reuseWarnings(input.item, referenced));
@@ -359,6 +363,18 @@ export class ContentItemCompatibilityPolicy {
     return validateTravelCallPayload(
       item.mechanicPayload as Partial<TravelCallPayload>,
       item.media,
+    );
+  }
+
+  /** «رسمسح»: one word, checked with the launcher's own rule. */
+  private validateEraserPayload(
+    item: ContentItemView,
+    challengeTypes: ChallengeTypeView[],
+  ): WorldContentIssue[] {
+    if (!challengeTypes.some((type) => type.slug === ERASER_SLUG)) return [];
+    return validateEraserPayload(
+      item.mechanicPayload as Partial<EraserPayload>,
+      item.prompt,
     );
   }
 
@@ -1061,6 +1077,8 @@ export class ContentItemCompatibilityPolicy {
       case ChallengeAnswerMode.LA_TAHRIQHA:
       // «رسالة من المسافر»: the position in the mechanic payload is the answer.
       case ChallengeAnswerMode.TRAVEL_CALL:
+      // «رسمسح»: so is its word.
+      case ChallengeAnswerMode.ERASER:
         return [];
       default:
         return [

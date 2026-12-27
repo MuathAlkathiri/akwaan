@@ -232,6 +232,11 @@ const handledInPlace = new Set<string>([
   "TRAVEL_CALL_NOT_MAP_HOLDER",
   "TRAVEL_CALL_NOT_TRAVELLER",
   "TRAVEL_CALL_NO_MESSAGES_LEFT",
+  // A guess or a choice that landed just after its round moved on.
+  "ERASER_STALE_ROUND",
+  "ERASER_NOT_DRAWER",
+  "ERASER_NOT_GUESSER",
+  "ERASER_TOO_FAST",
 ]);
 
 export function matchErrorIsHandledInPlace(code?: string): boolean {

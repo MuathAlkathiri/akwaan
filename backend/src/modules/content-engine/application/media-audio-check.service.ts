@@ -3,6 +3,14 @@ import { ConfigService } from '@nestjs/config';
 import { ENGINE_MEDIA_VISION_MODEL } from '../domain/content-engine.constants';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import { EnginePricingService } from '../domain/engine-pricing.service';
+import {
+  bombClipLocatePrompt,
+  bombClipVerifyPrompt,
+  chooseBombClipWindow,
+  clipIsClearOfAnswers,
+  type BombClipMode,
+  type BombClipWindow,
+} from '../domain/bomb-clip';
 import { EngineBudgetService } from './engine-budget.service';
 
 /**
@@ -514,6 +522,43 @@ export class MediaAudioCheckService {
     return start === null
       ? { status: 'title-in-clip', ...notes }
       : { status: 'located', startSeconds: start, ...notes };
+  }
+
+  /**
+   * القنبلة: the seconds of an approved clip its question plays. Unheard is
+   * refused: no window is ever guessed.
+   */
+  async locateBombClip(
+    input: ListenInput & {
+      mode: BombClipMode;
+      answers: readonly string[];
+      line?: string;
+      sourceSeconds: number;
+    },
+  ): Promise<BombClipWindow> {
+    const text = this.isAvailable()
+      ? await this.listen(
+          input,
+          bombClipLocatePrompt({ ...input, subject: input.clipTitle }),
+        )
+      : null;
+    return chooseBombClipWindow(
+      text ? parseJsonObject(text) : null,
+      input.mode,
+      input.sourceSeconds,
+    );
+  }
+
+  /** Whether no answer is heard in a finished Bomb clip; null when unheard. */
+  async bombClipIsClear(
+    input: ListenInput & { answers: readonly string[] },
+  ): Promise<boolean | null> {
+    if (!this.isAvailable()) return null;
+    const text = await this.listen(input, bombClipVerifyPrompt(input.answers));
+    return clipIsClearOfAnswers(
+      text ? parseJsonObject(text) : null,
+      input.answers,
+    );
   }
 
   private buildTitleFreePrompt(input: TitleFreeWindowInput): string {

@@ -423,6 +423,36 @@ const FIXTURES: Record<string, Fixture> = {
     open: [{ type: 'expire-travel-call', payload: {} }],
     second: { runtime: { roundIndex: 1 } },
   },
+  eraser: {
+    count: 8,
+    // Two offered in each of four rounds; only the drawn one is spent.
+    shownAtEnd: 4,
+    item: (index) => ({
+      // Never on a screen; it also may not say the word.
+      prompt: { ar: 'ارسموا' },
+      answerPayload: { mode: ChallengeAnswerMode.ERASER },
+      mechanicPayload: {
+        variant: 'eraser',
+        word: 'كلمة',
+        // The mark is on what only a word being drawn puts on a screen: the
+        // word passed over beside it is seen by one player and not spent.
+        accepted: [mark(index)],
+        difficulty: 'easy',
+      },
+    }),
+    // The first drawer chooses when the count's own clock ends.
+    open: [
+      { type: 'expire-eraser', payload: {} },
+      { type: 'pick-eraser-word', payload: { roundIndex: 0, index: 0 } },
+    ],
+    second: {
+      runtime: {
+        roundIndex: 1,
+        wordId: 'item-1',
+        resultsJson: JSON.stringify([{ contentItemId: 'item-0', points: {} }]),
+      },
+    },
+  },
 };
 
 const participants = [

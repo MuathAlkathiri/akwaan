@@ -103,7 +103,7 @@ describe.each(MUSIC_SCOPES)('Music «مين أقرب» lineup in %s', (scope) =>
     // The international Scope also asks its listed album covers (2026-12-26).
     expect(colour.map((entry) => entry.familyKey)).toEqual(
       scope === 'spacetoon'
-        ? ['character-colour-recall']
+        ? ['character-colour-recall', 'planet-colour-recall']
         : ['character-colour-recall', 'cover-colour'],
     );
     expect(colour[0]).toMatchObject({

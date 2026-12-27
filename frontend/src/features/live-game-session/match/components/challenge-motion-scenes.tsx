@@ -1080,6 +1080,95 @@ const TRAVEL_CALL: ChallengeMotion = {
   },
 };
 
+/* ── رسمسح ────────────────────────────────────────────────────────────── */
+
+/** A house in two parts, and the rubber that takes its roof. */
+const ROOF = "M74 58 L100 32 L126 58";
+const WALLS = "M80 58 V92 H120 V58 M94 92 V74 H106 V92";
+const LINE = {
+  fill: "none",
+  strokeWidth: 4,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+function Paper({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  return (
+    <rect x={x} y={y} width={w} height={h} rx={9} strokeWidth={2.5} className={cn(FILL.white, NAVY)} />
+  );
+}
+
+function RubberPiece({ x, y, a: name }: { x: number; y: number; a: string }) {
+  return (
+    <g data-a={name}>
+      <g transform={`translate(${x} ${y}) rotate(-38)`}>
+        <rect x={-16} y={-9} width={32} height={18} rx={4} strokeWidth={2.5} className={cn(FILL.t2, NAVY)} />
+        <rect x={-16} y={-9} width={12} height={18} rx={4} strokeWidth={2.5} className={cn(FILL.white, NAVY)} />
+      </g>
+    </g>
+  );
+}
+
+const ERASER: ChallengeMotion = {
+  stages: {
+    play: (
+      <Stage>
+        <Paper x={52} y={14} w={96} h={92} />
+        <path d={WALLS} {...LINE} className={NAVY} data-a="er-walls" />
+        <path d={ROOF} {...LINE} className={NAVY} data-a="er-roof" />
+        <Face x={176} y={62} r={19} team={1} a="er-draws" />
+        <RubberPiece x={34} y={48} a="er-rubber" />
+      </Stage>
+    ),
+    answer: (
+      <Stage>
+        <Phone x={64} y={6} w={72} h={108}>
+          <rect x={72} y={24} width={56} height={22} rx={7} strokeWidth={2.2} className={cn(FILL.gold, NAVY)} />
+          <Word x={100} y={41} size={15} a="er-guess">
+            بيت
+          </Word>
+          <path d="M84 82 L100 66 L116 82 M88 82 V100 H112 V82" {...LINE} strokeWidth={3} className={NAVY} />
+        </Phone>
+      </Stage>
+    ),
+    win: (
+      <Stage>
+        <Paper x={68} y={26} w={80} h={80} />
+        <g transform="translate(8 6)">
+          <path d={WALLS} {...LINE} className={NAVY} />
+          <path d={ROOF} {...LINE} className="stroke-team-2-base" data-a="er-back" />
+        </g>
+        <Tick x={150} y={30} r={13} a="er-right" />
+        <Num x={38} y={72} size={34} tone="t1" a="er-points">
+          +3
+        </Num>
+      </Stage>
+    ),
+  },
+  timeline: (tl, show) => {
+    tl.call(show(0))
+      .set([a("er-walls"), a("er-roof")], { opacity: 0 })
+      .set(a("er-rubber"), { x: 0 });
+    tl.to(a("er-walls"), { opacity: 1, duration: 0.3 }, "+=.3");
+    tl.to(a("er-roof"), { opacity: 1, duration: 0.3 }, "+=.3");
+    tl.to(a("er-rubber"), { x: 50, duration: 0.7, ease: "power2.inOut" }, "+=.4");
+    tl.to(a("er-roof"), { opacity: 0.12, duration: 0.3 }, "<.4");
+    hold(tl, 0.9);
+
+    tl.call(show(1));
+    pop(tl, a("er-guess"), "+=.5");
+    hold(tl, 1.1);
+
+    tl.call(show(2)).set([a("er-back"), a("er-right"), a("er-points")], { opacity: 0 });
+    tl.to(a("er-back"), { opacity: 1, duration: 0.5 }, "+=.3");
+    pop(tl, a("er-right"), "+=.2");
+    pop(tl, a("er-points"), "+=.2");
+    hold(tl, 0.8);
+    // The first picture at rest again, for a card that stops here.
+    tl.set(a("er-roof"), { opacity: 1 }).set(a("er-rubber"), { x: 0 });
+  },
+};
+
 /* ── المرحلة ──────────────────────────────────────────────────────────── */
 
 /** A die showing 1–6, the steps a difficulty moves you on the board. */
@@ -1661,6 +1750,7 @@ export const SCENES: Record<string, ChallengeMotion> = {
   ekshifni: EKSHIFNI,
   "la-tahriqha": LA_TAHRIQHA,
   "travel-call": TRAVEL_CALL,
+  eraser: ERASER,
   marhala: MARHALA,
   "odd-piece": ODD_PIECE,
   "qassa-athar": QASSA_ATHAR,

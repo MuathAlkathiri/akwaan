@@ -21,6 +21,7 @@ const PICTURED = [
   "ekshifni",
   "la-tahriqha",
   "travel-call",
+  "eraser",
   "marhala",
   "odd-piece",
   "qassa-athar",

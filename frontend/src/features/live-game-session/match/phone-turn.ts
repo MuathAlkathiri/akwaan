@@ -4,6 +4,7 @@ import { readEkshifniView } from "./ekshifni.presentation";
 import { readFirstNoteView } from "./first-note.presentation";
 import { readLaTahriqhaView } from "./la-tahriqha.presentation";
 import { readTravelCallView } from "./travel-call.presentation";
+import { readEraserView } from "./eraser.presentation";
 import { readLaqathaView } from "./laqatha.presentation";
 import { readMarhalaView } from "./marhala.presentation";
 import { readMovingXoView } from "./moving-xo.presentation";
@@ -95,6 +96,14 @@ export function phoneCanAct(gameplay: GameplayRuntimeSnapshot): boolean {
         view.isDishCaptain &&
         !(view.actorTeamId && view.teamStatus[view.actorTeamId]?.locked)
       );
+    }
+    case "eraser": {
+      const view = readEraserView(state);
+      return view.phase === "choosing"
+        ? view.offer.length > 0
+        : view.phase === "drawing" &&
+            view.role !== undefined &&
+            view.role !== "watcher";
     }
     case "travel-call": {
       const view = readTravelCallView(state);

@@ -1,0 +1,11 @@
+[
+  "features/live-game-session/components/eraser-gameplay-panel.tsx",
+  "features/live-game-session/eraser/eraser-board.tsx",
+  "features/live-game-session/eraser/eraser-drawer-phone.tsx",
+  "features/live-game-session/eraser/eraser-guesser-phone.tsx",
+  "features/live-game-session/eraser/eraser-phone-parts.tsx",
+  "features/live-game-session/eraser/eraser-rival-phone.tsx",
+  "features/live-game-session/eraser/eraser-tv-screen.tsx",
+  "features/live-game-session/eraser/eraser.module.css",
+  "features/live-game-session/match/components/eraser-result-recap.tsx"
+]

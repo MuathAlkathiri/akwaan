@@ -41,6 +41,12 @@ export const PERSON_PHRASES = {
   pin: "الدبوس عند",
   /** Recording the voice of «تقليد الصوت». */
   recording: "التسجيل عند",
+  /** Drawing the word of «رسمسح». */
+  drawing: "الرسم عند",
+  /** Whose guess was the word. */
+  solved: "الجواب من عند",
+  /** Holding the rival's eraser of «رسمسح». */
+  rubber: "الممحاة عند",
   /** Holding the bomb. */
   bomb: "القنبلة عند",
 } as const;

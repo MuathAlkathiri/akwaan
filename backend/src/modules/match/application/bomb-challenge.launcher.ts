@@ -35,6 +35,9 @@ import {
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
 
+/** One question in this many may be a sound. */
+export const BOMB_CLIP_ONE_IN = 3;
+
 /**
  * "القنبلة" as a board Challenge.
  *
@@ -74,6 +77,14 @@ export class BombChallengeLauncher
     isPlayableItem: (item: MatchSelectableContentItem) =>
       item.answerMode === ChallengeAnswerMode.MATCH &&
       readBombItem(item as unknown as BombAuthoredItem, 1).value !== null,
+    // A sound question is one in three of a bomb, never the first (owner,
+    // 2026-12-27): the room hears the songs among its pictures, not only songs.
+    maxMatchingItems: {
+      predicate: (item: MatchSelectableContentItem) =>
+        (item.media as { type?: unknown } | undefined)?.type === 'audio',
+      max: BOMB_ITEM_COUNT / BOMB_CLIP_ONE_IN,
+      oneIn: BOMB_CLIP_ONE_IN,
+    },
     // A close-up and a full photo of one animal are two questions, but never
     // both in one bomb (owner, animals/wild, 2026-12-11). Only items whose
     // Scope declared a presentation are guarded; every other bomb draws as

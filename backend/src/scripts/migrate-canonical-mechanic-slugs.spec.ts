@@ -23,6 +23,7 @@ import { EKSHIFNI_MODE_KEY } from '../modules/live-game-sessions/domain/ekshifni
 import { LA_TAHRIQHA_MODE_KEY } from '../modules/live-game-sessions/domain/la-tahriqha-gameplay.plugin';
 import { MOVING_XO_MODE_KEY } from '../modules/live-game-sessions/domain/moving-xo-board';
 import { QASSA_ATHAR_MODE_KEY } from '../modules/live-game-sessions/domain/qassa-athar-gameplay.plugin';
+import { ERASER_MODE_KEY } from '../modules/live-game-sessions/domain/eraser-gameplay.plugin';
 import { TRAVEL_CALL_MODE_KEY } from '../modules/live-game-sessions/domain/travel-call-gameplay.plugin';
 
 /**
@@ -114,6 +115,7 @@ describe('canonical mechanic slug migration', () => {
       MOVING_XO_MODE_KEY,
       QASSA_ATHAR_MODE_KEY,
       TRAVEL_CALL_MODE_KEY,
+      ERASER_MODE_KEY,
     ];
     for (const entry of CANONICAL_MECHANICS) {
       expect(launcherKeys).toContain(entry.slug);

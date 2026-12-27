@@ -664,7 +664,10 @@ describe('approved Video Games family catalogs', () => {
           if (
             family.closestSliderMode === 'colour-hue' &&
             // Album covers from a list, beside the Scope's own (2026-12-26).
-            `${world}/${family.familyKey}` !== 'music/cover-colour'
+            // Two listed-picture families of Music keep their own keys.
+            !['music/cover-colour', 'music/planet-colour-recall'].includes(
+              `${world}/${family.familyKey}`,
+            )
           ) {
             expect([world, scope, family.familyKey]).toEqual([
               world,
@@ -672,6 +675,9 @@ describe('approved Video Games family catalogs', () => {
               {
                 animals: 'animal-colour-recall',
                 world: 'country-colour-recall',
+                // Logos and app icons, not characters (2026-12-27).
+                kashkool:
+                  scope === 'tech' ? 'app-colour-recall' : 'logo-colour-recall',
               }[world] ?? 'character-colour-recall',
             ]);
             checked += 1;

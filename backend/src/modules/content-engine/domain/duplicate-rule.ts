@@ -3,6 +3,7 @@ import {
   BOMB_SLUG,
   COMBO_SLUG,
   EKSHIFNI_SLUG,
+  ERASER_SLUG,
   FIRST_NOTE_SLUG,
   LAQATHA_SLUG,
   MARHALA_SLUG,
@@ -40,6 +41,7 @@ export const RECOGNITION_MECHANICS: readonly string[] = [
   LAQATHA_SLUG,
   QASSA_ATHAR_SLUG,
   TRAVEL_CALL_SLUG,
+  ERASER_SLUG,
 ];
 
 /** Challenges that ask a written question: the same answer is allowed. */

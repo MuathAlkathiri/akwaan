@@ -6,6 +6,7 @@ import {
   isVoiceClipIntent,
   CandidateMediaIntent,
   CandidatePinnedAudioClip,
+  CandidateStoredClip,
   mediaIntentOf,
 } from '../domain/candidate-media-intent';
 import {
@@ -60,7 +61,11 @@ import {
   ITUNES_SONG_PREVIEW_PROVIDER,
   ItunesSongPreviewDiscoveryProvider,
 } from '../infrastructure/itunes-song-preview.discovery';
-import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
+import { BOMB_MAX_CLIP_SECONDS } from '../../world-content/domain/bomb-content.policy';
+import {
+  AudioTrimmerService,
+  SilentClipError,
+} from '../infrastructure/audio-trimmer.service';
 import {
   clearYoutubeLead,
   rankVoiceVideos,
@@ -634,6 +639,7 @@ export class CandidateMediaEnrichmentService {
                       : intent.photographOnly
                         ? { photographOnly: true }
                         : {}),
+                    ...(intent.realPicture ? { realPicture: true } : {}),
                     ...(intent.placePhoto ? { realPhoto: true } : {}),
                     ...(intent.partFillsFrame ? { partFillsFrame: true } : {}),
                     ...(intent.closeUp ? { closeUp: true } : {}),
@@ -748,10 +754,14 @@ export class CandidateMediaEnrichmentService {
         // reach an entry holds it.
         if (!this.claimEntry(input.check, owned.id)) continue;
         tried.add(url);
+        // The owner's own upload is the owner's word that it is the real one.
+        // A picture kept from another question was never asked.
+        const askIfReal = Boolean(intent.realPicture && owned.approval);
         const clean =
           owned.approval &&
           !colourTargetPart &&
           !ownLook &&
+          !askIfReal &&
           verdictStillHolds(owned.visualCheck, owned.approval.context, asked)
             ? owned.visualCheck
             : undefined;
@@ -765,6 +775,7 @@ export class CandidateMediaEnrichmentService {
                 url,
                 // Approved for a looser family, it is asked what this one asks.
                 !ownLook &&
+                  !askIfReal &&
                   (!owned.approval ||
                     owned.approval.context.photographOnly ||
                     !asked.photographOnly),
@@ -773,7 +784,7 @@ export class CandidateMediaEnrichmentService {
         const usableOwned =
           seen?.status !== 'leaks' &&
           seen?.status !== 'off-subject' &&
-          (!ownLook || seen?.status === 'clear') &&
+          (!(ownLook || askIfReal) || seen?.status === 'clear') &&
           (!colourTargetPart ||
             !isPublic ||
             typeof seen?.extractedHue === 'number');
@@ -1121,10 +1132,14 @@ export class CandidateMediaEnrichmentService {
       // A «which place, which dish?» picture is looked at before it is
       // attached, even when its title names the place: prod 6b2961cc
       // attached a Papa John's banner and a Hardee's sign unseen
-      // (Food, 2026-12-21).
+      // (Food, 2026-12-21). A logo's file name says whose logo it is, never
+      // that it is the real one.
       await tryAttach(
         pool,
-        guessed || strict || Boolean(intent.distinctiveOf),
+        guessed ||
+          strict ||
+          Boolean(intent.distinctiveOf) ||
+          intent.realPicture === true,
         () => [...pool, ...others],
       );
       // Every file named after the subject was refused for what it shows. The
@@ -1233,6 +1248,7 @@ export class CandidateMediaEnrichmentService {
                         ...(input.check?.acceptedAnswers ?? []),
                       ],
                       leakedEvidence: leakingSeen?.evidence,
+                      ...(intent.realPicture ? { nameOnly: true } : {}),
                     }),
                 );
                 const cleanedIngested = await this.ingestion.ingestBytes({
@@ -1397,6 +1413,16 @@ export class CandidateMediaEnrichmentService {
   } | null> {
     const intent = audioIntentOf(input.authoring, requirement.slotKey);
     if (!intent) return null;
+    if (intent.storedClip) {
+      return this.offerBombClip(
+        input,
+        requirement,
+        plan,
+        revision,
+        intent,
+        intent.storedClip,
+      );
+    }
     // A pinned «تقليد الصوت» clip: a person chose the recording and the
     // second. Nothing is searched and nothing is located, by ear or by model.
     if (intent.pinnedClip) {
@@ -1458,6 +1484,116 @@ export class CandidateMediaEnrichmentService {
           pendingFetch: heard.pendingFetch,
         }
       : { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' };
+  }
+
+  /**
+   * القنبلة's three seconds, cut from the clip a person approved for the same
+   * song's «من أول نغمة» question. Heard twice: once to choose the window,
+   * once on the finished clip, so no answer is sung in what the room hears.
+   * Anything unheard or doubtful gets no clip, and the question is dropped.
+   */
+  private async offerBombClip(
+    input: MediaEnrichmentInput,
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+    source: CandidateStoredClip,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
+  }> {
+    const none = (failureReason: string) => ({
+      suggestions: [],
+      failureReason,
+    });
+    const answers = intent.avoidSungTitles ?? [];
+    if (
+      !this.trimmer?.isAvailable() ||
+      !this.audioIngestion ||
+      !this.audioCheck?.isAvailable() ||
+      !answers.length
+    ) {
+      return none('BOMB_CLIP_UNCHECKED');
+    }
+    const heard = {
+      jobId: input.check?.jobId,
+      mimetype: 'audio/mpeg' as const,
+      clipTitle: intent.subject,
+      answers,
+    };
+    const scope = `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}`;
+    let clip: Buffer;
+    let window: { startSeconds: number; seconds: number };
+    try {
+      const stored = await this.ingestion.readStoredBytes(source.url);
+      if (!stored) return none('BOMB_CLIP_SOURCE_MISSING');
+      const recording = await this.trimmer.toMp3(stored.bytes);
+      const located = await this.audioCheck.locateBombClip({
+        ...heard,
+        reservationKey: `${scope}:bomb-clip:${source.contentItemId}`,
+        audioBytes: recording,
+        mode: source.mode,
+        line: source.line,
+        sourceSeconds: await this.trimmer.durationSeconds(recording),
+      });
+      if (located.status !== 'located') return none(located.reason);
+      window = located;
+      clip = await this.trimmer.cutMp3(recording, {
+        startSeconds: located.startSeconds,
+        durationSeconds: Math.min(located.seconds, BOMB_MAX_CLIP_SECONDS),
+      });
+    } catch (error) {
+      this.logger.warn(
+        `bomb clip cut failed (${intent.subject}): ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return none(
+        error instanceof SilentClipError
+          ? 'SONG_CLIP_SILENT'
+          : 'PINNED_CLIP_CUT_FAILED',
+      );
+    }
+    const clear = await this.audioCheck.bombClipIsClear({
+      ...heard,
+      reservationKey: `${scope}:bomb-clip-clear:${source.contentItemId}`,
+      audioBytes: clip,
+    });
+    if (!clear) {
+      return none(
+        clear === null ? 'BOMB_CLIP_UNCHECKED' : 'BOMB_CLIP_ANSWER_HEARD',
+      );
+    }
+    const ingested = await this.audioIngestion.ingestBytes(clip);
+    if (ingested.status !== 'resolved') return none(ingested.failureReason);
+    const next = replaceMediaSlotAsset(
+      { mediaPlan: plan, mediaReviewRevision: revision },
+      {
+        requirement,
+        expectedMediaReviewRevision: revision,
+        asset: ingested.asset,
+        provenance: {
+          ...ingested.provenance,
+          acquisition: 'retrieve',
+          provider: 'first-note-clip',
+          licenceNote: `cut from the approved clip of question ${source.contentItemId} · ${intent.subject} · ${window.startSeconds}s +${window.seconds}s`,
+        },
+        rights: ingested.rights,
+      },
+    );
+    return {
+      suggestions: [],
+      failureReason: '',
+      attached: {
+        mediaPlan: next.mediaPlan,
+        mediaReviewRevision: next.mediaReviewRevision,
+        assetUrl: ingested.asset.url,
+      },
+    };
   }
 
   /**

@@ -5101,7 +5101,7 @@ The approved forward identity for the Music World is a **living, current catalog
 - **First Note:** Skews Current/Recent for maximum bidding tension.
 - **RYO:** Mix current culture with enduring knowledge. Opponent-reading tension is strongest with modern cultural relevance.
 - **Closest:** Avoid volatile numbers (streams, views, followers). Use durable numeric facts, allowing more historical/modern anchors, but inject enough 2024-2026 subject matter to avoid feeling like a history quiz.
-- **Bomb:** Image ONLY for forward authoring — every item carries an image, and text-only items are no longer authored (2026-11-22, §23.4; before that date this line read "Text + Image ONLY"). 🚫 **AUDIO IS BANNED** for forward Bomb gameplay due to server-authoritative team clock constraints. (Historical audio playtests and backend audio capabilities remain preserved but are SUPERSEDED/NOT ALLOWED for forward authoring).
+- **Bomb:** Image ONLY for forward authoring — every item carries an image, and text-only items are no longer authored (2026-11-22, §23.4; before that date this line read "Text + Image ONLY"). 🔊 **A SOUND IS ALLOWED IN THE MUSIC WORLD ONLY** (owner, 2026-12-27, replacing the former audio ban): 3 seconds at most, a clip people recognise from those seconds, played by itself on the shared screen, with the team clock waiting for the clip. The clip never contains the answer. Audio stays banned for Bomb in every other World.
 
 ### 25.3 Content Re-Scoping & Impact Analysis
 
@@ -5170,7 +5170,7 @@ Source: `music-first-note-playtest-wave-01.source.json` (12 local master audio c
 3. **Shared Core:** `closest` / مين أقرب
 4. **Shared Core:** `bomb` / القنبلة
    - **FORWARD BOMB MODALITY POLICY:** ✅ TEXT / ✅ IMAGE ONLY.
-   - 🚫 **AUDIO IS BANNED** for forward Bomb content due to continuous server-authoritative team clock constraints. (Historical audio playtests and the backend audio capability remain preserved but are SUPERSEDED/NOT ALLOWED for forward authoring).
+   - 🔊 **A SOUND IS ALLOWED IN THE MUSIC WORLD ONLY** (owner, 2026-12-27, replacing the former audio ban): 3 seconds at most, a clip people recognise from those seconds, played by itself on the shared screen, with the team clock waiting for the clip. The clip never contains the answer. Audio stays banned for Bomb in every other World.
 
 *(One Clue is NOT part of forward Shared Core coverage).*
 

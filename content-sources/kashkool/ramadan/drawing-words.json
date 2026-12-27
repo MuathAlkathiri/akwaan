@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "scope": "kashkool.ramadan",
+  "challenge": "رسمسح",
+  "status": "Not playable: the challenge is not in code. Nothing reads this file yet.",
+  "rule": "One thing everyone knows, drawable in 80 seconds without a letter or a number.",
+  "words": [
+    {
+      "word": "فانوس",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "هلال",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "تمر",
+      "accepted": [
+        "تمرة"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "سمبوسة",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "تلفزيون",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "قدر",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "دلة",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "نجمة",
+      "accepted": [
+        "نجوم"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "مدفع الإفطار",
+      "accepted": [
+        "مدفع رمضان",
+        "مدفع"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مسحراتي",
+      "accepted": [
+        "المسحراتي"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "قرقيعان",
+      "accepted": [
+        "سلة قرقيعان"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "زينة رمضان",
+      "accepted": [
+        "زينة"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "شوربة",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "خيمة رمضان",
+      "accepted": [
+        "خيمة"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "طبلة",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "قطايف",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "لقيمات",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "إبريق",
+      "accepted": [
+        "جك عصير"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "بخور",
+      "accepted": [
+        "مبخرة"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ساعة منبه",
+      "accepted": [
+        "منبه"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "بسطة رمضان",
+      "accepted": [
+        "بسطة"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "hard"
+    },
+    {
+      "word": "قدر ضغط",
+      "accepted": [],
+      "family": "أجواء رمضان",
+      "difficulty": "hard"
+    },
+    {
+      "word": "ثلاجة مليانة",
+      "accepted": [
+        "ثلاجة"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "hard"
+    },
+    {
+      "word": "صحن مغلف",
+      "accepted": [
+        "صحن"
+      ],
+      "family": "أجواء رمضان",
+      "difficulty": "hard"
+    },
+    {
+      "word": "سفرة الفطور",
+      "accepted": [
+        "سفرة"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "عطشان",
+      "accepted": [],
+      "family": "مواقف رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "جوعان",
+      "accepted": [],
+      "family": "مواقف رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "نايم بعد الفطور",
+      "accepted": [
+        "نايم"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "easy"
+    },
+    {
+      "word": "يطبخ للفطور",
+      "accepted": [
+        "يطبخ"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ينتظر الأذان",
+      "accepted": [
+        "ينتظر الفطور"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "يصحّي للسحور",
+      "accepted": [
+        "يصحي أحد"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "يوزع تمر",
+      "accepted": [
+        "توزيع تمر"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "يشم الأكل",
+      "accepted": [],
+      "family": "مواقف رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "يغسل الصحون",
+      "accepted": [
+        "غسيل صحون"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "شايل صحن للجيران",
+      "accepted": [
+        "صحن للجيران"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "medium"
+    },
+    {
+      "word": "يدور موقف قبل الأذان",
+      "accepted": [
+        "يدور موقف"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "hard"
+    },
+    {
+      "word": "نايم في الدوام",
+      "accepted": [],
+      "family": "مواقف رمضان",
+      "difficulty": "hard"
+    },
+    {
+      "word": "يسوق مستعجل",
+      "accepted": [
+        "مستعجل"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "hard"
+    },
+    {
+      "word": "ياكل قبل الأذان بالغلط",
+      "accepted": [
+        "ياكل بالغلط"
+      ],
+      "family": "مواقف رمضان",
+      "difficulty": "hard"
+    }
+  ],
+  "held": [
+    {
+      "word": "زحمة قبل المغرب",
+      "family": "أجواء رمضان",
+      "difficulty": "hard",
+      "reason": "جملة فيها وقت، والوقت ما ينرسم. ممكن «زحمة» بس."
+    }
+  ]
+}

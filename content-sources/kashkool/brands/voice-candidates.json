@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "scope": "kashkool.brands",
+  "status": "Candidates only: chosen by title, nobody has listened. Not pins. A clip becomes a pin in voice-mimic-clips.data.ts after the owner hears it and gives its start and length.",
+  "note": "Drinks are allowed in this voice family only (owner, 2026-12-27); the other families of the Scope still take no food or drink.",
+  "candidates": [
+    {
+      "familyKey": "ad-line-mimic",
+      "line": "ريد بُل بيعطيك جوانح",
+      "speaker": "إعلان ريد بُل",
+      "url": "https://youtu.be/a6HFEwJpv6U",
+      "verified": false
+    },
+    {
+      "familyKey": "ad-line-mimic",
+      "line": "شاني علشانك علشاني",
+      "speaker": "إعلان شاني",
+      "url": "https://youtu.be/96z0ZxA8MlU",
+      "verified": false
+    }
+  ]
+}

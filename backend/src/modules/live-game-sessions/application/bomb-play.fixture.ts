@@ -12,6 +12,7 @@ import {
 } from '../domain/live-game-session';
 import { GameplayModeRegistry } from '../domain/gameplay-mode.registry';
 import {
+  BOMB_CLIP_REPORT_COMMAND,
   BOMB_FINISH_BOOM_COMMAND,
   BOMB_GAMEPLAY_PLUGIN,
   BOMB_MODE_KEY,
@@ -38,12 +39,12 @@ export const phone = (teamId: string): LiveSessionActor => ({
   credentialVersion: 1,
 });
 
-export const bombItems = (count: number) =>
+export const bombItems = (count: number, clips: readonly number[] = []) =>
   Array.from({ length: count }, (_, index) => ({
     prompt: `سؤال ${index}`,
     media: {
-      type: 'image' as const,
-      url: `/pic-${index}.webp`,
+      type: clips.includes(index) ? ('audio' as const) : ('image' as const),
+      url: clips.includes(index) ? `/clip-${index}.mp3` : `/pic-${index}.webp`,
       altText: `وصف ${index}`,
     },
     acceptedAnswers: [
@@ -57,9 +58,11 @@ export function bombPlay(
     allocatedMs?: number;
     /** The one-time count's end; the first question appears here. */
     visibleFrom?: Date;
+    /** The questions that are sounds, by index. */
+    clips?: readonly number[];
   } = {},
 ) {
-  const items = bombItems(options.itemCount ?? 4);
+  const items = bombItems(options.itemCount ?? 4, options.clips);
   const visibleFrom = options.visibleFrom ?? BOMB_T0;
   const allocatedMs = options.allocatedMs ?? 45_000;
   const player = (teamId: string) => ({
@@ -253,6 +256,18 @@ export function bombPlay(
     answer: (index: number) =>
       send('submit-answer', { answer: items[index].acceptedAnswers[0] }),
     skip: () => send('skip'),
+    /** The room's screen, about the clip it has to play. */
+    clip: (state: 'ready' | 'blocked' | 'failed', itemIndex?: number) =>
+      send(
+        BOMB_CLIP_REPORT_COMMAND,
+        {
+          itemIndex:
+            itemIndex ??
+            Number(runtime.serialize().activeRound?.modeState.itemIndex),
+          state,
+        },
+        HOST,
+      ),
     /** The holder's mic, mid-sentence. */
     hear: (heard: string) =>
       probe.execute({

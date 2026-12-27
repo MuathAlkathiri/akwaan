@@ -37,6 +37,9 @@ export const CANONICAL_WORLD_ALIASES: Record<string, readonly string[]> = {
   // عالم الدول (owner, 2026-12-22). No runtime World exists yet; it is expected
   // to be created with the canonical slug, like Food.
   world: ['world', 'عالم الدول', 'الدول'],
+  // كشكول (owner, 2026-12-27). No runtime World exists yet; it is expected to
+  // be created with the canonical slug, like Food.
+  kashkool: ['kashkool', 'كشكول', 'عالم كشكول'],
 };
 
 export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
@@ -157,6 +160,15 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   africa: ['africa', 'أفريقيا', 'افريقيا'],
   'north-america': ['north-america', 'أمريكا الشمالية', 'امريكا الشمالية'],
   'south-america': ['south-america', 'أمريكا الجنوبية', 'امريكا الجنوبية'],
+  // كشكول — its seven Scopes (owner, 2026-12-27).
+  // kashkool-world-registration.spec.ts fails if they and the manifest drift.
+  brands: ['brands', 'ماركات'],
+  tech: ['tech', 'تقنية', 'تقنيه'],
+  inventions: ['inventions', 'اختراعات'],
+  aviation: ['aviation', 'طيران'],
+  'space-nature': ['space-nature', 'الكون والطبيعة', 'الكون والطبيعه'],
+  trends: ['trends', 'ترندات'],
+  ramadan: ['ramadan', 'رمضان'],
 };
 
 export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<

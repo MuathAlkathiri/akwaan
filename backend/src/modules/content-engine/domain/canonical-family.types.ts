@@ -75,6 +75,16 @@ export interface CanonicalFamily {
    * passed). Absent, nobody is asked, as before.
    */
   photographOnly?: boolean;
+  /**
+   * The family's pictures are of something real that has one true look: a
+   * logo, an app icon, a product, a device, an airline's tail («كشكول», owner
+   * rule 2026-12-27). The vision check refuses a generated picture and a
+   * redrawn or look-alike one, nothing is attached unless it was looked at,
+   * and the text eraser may take out a written name and nothing else.
+   * Never together with `photographOnly`, whose questions are about a live
+   * animal.
+   */
+  realPicture?: boolean;
   /** Default Closest interaction; a template can override it. */
   closestSliderMode?: ClosestSliderMode;
   /** Generation scalability tier (e.g. 'HIGH', 'MEDIUM', 'SPECIALIZED'). */

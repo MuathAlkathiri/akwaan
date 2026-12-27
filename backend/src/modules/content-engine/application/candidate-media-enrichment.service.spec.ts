@@ -2338,3 +2338,65 @@ describe('a place photo (placePhoto)', () => {
     expect(licensed.check).toHaveBeenCalledTimes(1);
   });
 });
+
+/** «كشكول»: a logo, an icon, a product or a device (realPicture). */
+describe('a real thing with one true look (realPicture)', () => {
+  const real = (over: Record<string, unknown> = {}) =>
+    input({
+      check: {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: 'شعار مين؟',
+        acceptedAnswers: ['تويتر'],
+      },
+      authoring: {
+        ...authoring,
+        mediaIntent: { ...authoring.mediaIntent, realPicture: true, ...over },
+      },
+    });
+
+  it('asks whether the picture is the real one', async () => {
+    const { service, check } = build({ looks: {} });
+    await service.enrich(real());
+    expect(check.mock.calls[0][0]).toMatchObject({
+      subject: { realPicture: true },
+    });
+  });
+
+  it('attaches nothing nobody looked at, however the file is named', async () => {
+    const unseen = build({
+      looks: { a: 'unchecked', b: 'unchecked', c: 'unchecked' },
+    });
+    expect((await unseen.service.enrich(real())).resolved).toEqual([]);
+    expect(unseen.ingestRemote).not.toHaveBeenCalled();
+    const off = build({});
+    expect((await off.service.enrich(real())).resolved).toEqual([]);
+    expect(off.ingestRemote).not.toHaveBeenCalled();
+  });
+
+  it('asks it of a picture kept from another question, not of the owner’s', async () => {
+    const url = 'https://media.example/one.jpg';
+    const context = {
+      purpose: 'gameplay',
+      realm: null,
+      framing: null,
+      photographOnly: false,
+    };
+    const kept = build({
+      held: [{ url, visualCheck: { status: 'clear' }, approval: { context } }],
+      found: [],
+      looks: { one: 'off-subject' },
+    });
+    expect((await kept.service.enrich(real())).resolved).toEqual([]);
+    expect(kept.check.mock.calls[0][0]).toMatchObject({
+      imageUrl: url,
+      subject: { realPicture: true },
+    });
+
+    const owned = build({ owned: { url }, looks: {} });
+    expect((await owned.service.enrich(real())).resolved).toEqual([
+      'item-image',
+    ]);
+    expect(owned.check.mock.calls[0][0]).not.toHaveProperty('subject');
+  });
+});

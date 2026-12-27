@@ -34,6 +34,7 @@ export const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
   "ekshifni",
   "la-tahriqha",
   "travel-call",
+  "eraser",
   "first-note",
   "read-your-opponent",
   "closest",
@@ -57,6 +58,7 @@ const ABORT_IN_TOP_ROW_MODES: ReadonlySet<string> = new Set([
   "moving-xo",
   "la-tahriqha",
   "travel-call",
+  "eraser",
   "first-note",
 ]);
 

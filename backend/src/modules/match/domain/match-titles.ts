@@ -188,6 +188,13 @@ export const MATCH_TITLE_RULES: Readonly<Record<string, TitleRule>> = {
     combine: 'sum',
     stat: (n) => `${counted(n, 'نقطة', 'نقاط')} من الرحلات`,
   },
+  eraser: {
+    key: 'eraser-artist',
+    titleAr: 'فنان الجلسة',
+    better: 'higher',
+    combine: 'sum',
+    stat: (n) => `${counted(n, 'نقطة', 'نقاط')} من الرسم والمسح`,
+  },
   'odd-piece': {
     key: 'oddpiece-sixsix',
     titleAr: 'ستة على ستة',

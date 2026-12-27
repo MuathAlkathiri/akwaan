@@ -10,6 +10,7 @@ import { MOVING_XO_GAMEPLAY_PLUGIN } from './moving-xo-gameplay.plugin';
 import { ODD_PIECE_HOTSPOT_GAMEPLAY_PLUGIN } from './odd-piece-hotspot-gameplay.plugin';
 import { ONE_CLUE_GAMEPLAY_PLUGIN } from './one-clue-gameplay.plugin';
 import { RYO_GAMEPLAY_PLUGIN } from './ryo-gameplay.plugin';
+import { ERASER_GAMEPLAY_PLUGIN } from './eraser-gameplay.plugin';
 import { TRAVEL_CALL_GAMEPLAY_PLUGIN } from './travel-call-gameplay.plugin';
 
 /**
@@ -207,6 +208,16 @@ describe('currentContentItemId', () => {
 
     it('is silent for malformed runtime', () => {
       expect(ask({ placesJson: '{', roundIndex: 0 }, {})).toBeUndefined();
+    });
+  });
+
+  describe('eraser', () => {
+    const ask = ERASER_GAMEPLAY_PLUGIN.currentContentItemId!;
+
+    it('names the word once it is being drawn, and at its reveal', () => {
+      expect(ask({ phase: 'drawing', wordId: 'b' }, {})).toBe('b');
+      expect(ask({ phase: 'revealed', wordId: 'b' }, {})).toBe('b');
+      expect(ask({ phase: 'choosing', wordId: 'b' }, {})).toBeUndefined();
     });
   });
 
