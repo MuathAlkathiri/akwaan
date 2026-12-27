@@ -1,4 +1,3 @@
-import { ERASER_ROUND_SECONDS } from '../../world-content/domain/world-content.constants';
 import { EligibleParticipant } from './team-action-assignment';
 import {
   GameplayCommandPayload,
@@ -133,11 +132,10 @@ export class EraserGame {
     return this.pick(index);
   }
 
-  /** To this many seconds into the round, the server waking when it should. */
+  /** To this many seconds into the 60, the server waking when it should. */
   at(seconds: number): this {
     const time =
-      Date.parse(String(this.runtime.endsAt)) -
-      (ERASER_ROUND_SECONDS - seconds) * 1000;
+      Date.parse(String(this.runtime.endsAt)) - (60 - seconds) * 1000;
     while (
       this.runtime.phase === 'drawing' &&
       Date.parse(String(this.runtime.deadlineAt)) < time

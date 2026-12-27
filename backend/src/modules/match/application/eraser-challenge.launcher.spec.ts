@@ -100,3 +100,23 @@ describe('EraserChallengeLauncher', () => {
     expect(summary.details.titleStat).toEqual({ a1: 3, a2: 3, b1: 1 });
   });
 });
+
+describe('the hint', () => {
+  it('is gone, places and all, when the owner switches it off', () => {
+    jest.isolateModules(() => {
+      const path = '../../world-content/domain/world-content.constants';
+      jest.doMock(path, () => ({
+        ...jest.requireActual<object>(path),
+        ERASER_LETTER_SECONDS: null,
+      }));
+      const { EraserGame } = jest.requireActual<
+        typeof import('../../live-game-sessions/domain/eraser.fixture')
+      >('../../live-game-sessions/domain/eraser.fixture');
+      const game = new EraserGame().drawing(1);
+      expect(game.runtime.deadlineAt).toBe(game.runtime.endsAt);
+      expect(game.at(59.9).view().lettersJson).toBe('[]');
+      expect(game.until('revealed').results()).toHaveLength(1);
+      jest.dontMock(path);
+    });
+  });
+});

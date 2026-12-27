@@ -235,25 +235,6 @@ describe('letters', () => {
     expect(letters(game)).toEqual(['ف', null, null, null, null]);
     expect(letters(game.at(59.9))).toEqual(['ف', null, null, null, null]);
   });
-
-  it('gives no hint at all when the owner switches it off', () => {
-    jest.isolateModules(() => {
-      const path = '../../world-content/domain/world-content.constants';
-      jest.doMock(path, () => ({
-        ...jest.requireActual<object>(path),
-        ERASER_LETTER_SECONDS: null,
-      }));
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
-      const fixture = require('./eraser.fixture') as {
-        EraserGame: typeof EraserGame;
-      };
-      const game = new fixture.EraserGame().drawing(1);
-      expect(game.runtime.deadlineAt).toBe(game.runtime.endsAt);
-      expect(letters(game.at(59.9))).toEqual([]);
-      expect(game.until('revealed').results()).toHaveLength(1);
-      jest.dontMock(path);
-    });
-  });
 });
 
 describe('who draws and who erases', () => {
