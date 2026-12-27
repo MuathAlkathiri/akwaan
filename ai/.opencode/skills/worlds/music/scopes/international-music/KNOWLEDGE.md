@@ -85,7 +85,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "artist-nickname",
       "name": "لقب الفنان",
-      "description": "لقب مشهور لـفنان أجنبي من السكوب، واللاعب يختار صاحبه من 4 فنانين («ملك البوب» → مايكل جاكسون، «ملكة البوب» → مادونا، «ملك الروك آند رول» → إلفيس بريسلي). اللقب لازم يكون لفنان واحد بس؛ لقب يتشاركه أكثر من فنان ما ينسأل إلا إذا الخيارات فيها واحد بس من أصحابه.",
+      "description": "لقب مشهور لـفنان أجنبي من السكوب، واللاعب يختار صاحبه من 4 فنانين («ملك البوب» → مايكل جاكسون، «ملكة البوب» → مادونا، «ملك الروك آند رول» → إلفيس بريسلي). اللقب لازم يكون لفنان واحد بس؛ لقب يتشاركه أكثر من فنان ما ينسأل إلا إذا الخيارات فيها واحد بس من أصحابه. بس الألقاب اللي تخلي الواحد يفكر شوي. ممنوع اللقب اللي يعرفه كل الناس مثل «كوكب الشرق»، وممنوع نسأل نفس اللقب بالعكس.",
       "playerSolve": "اربط اللقب بصاحبه، أو استبعد اللي ما ينطبق عليهم.",
       "modality": "text",
       "evidenceType": "none",
@@ -109,15 +109,16 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "artist-to-nickname",
           "name": "من الفنان للقب",
-          "brief": "اسم الفنان في السؤال والخيارات أربعة ألقاب، ثلاثة منها لفنانين آخرين من السكوب"
+          "brief": "اسم الفنان في السؤال والخيارات أربعة ألقاب، ثلاثة منها لفنانين آخرين من السكوب",
+          "status": "paused"
         }
       ],
-      "capacity": 8,
+      "capacity": 6,
       "bank": [
         {
           "key": "intl-nick-queen-of-pop",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «ملكة البوب»؟",
+          "prompt": "مين لقبها «ملكة البوب»؟",
           "brief": "تُعرف المغنية الأمريكية مادونا عالميًا بلقب «ملكة البوب» (Queen of Pop) منذ ثمانينيات القرن العشرين.",
           "subject": [
             "مادونا",
@@ -125,10 +126,10 @@ time-sensitive fact. Arabic transliterations must match common usage
             "ملكة البوب"
           ],
           "options": [
-            "مادونا",
-            "بيونسيه",
-            "ليدي غاغا",
-            "تايلور سويفت"
+            "Madonna",
+            "Beyoncé",
+            "Lady Gaga",
+            "Taylor Swift"
           ],
           "readings": [
             {
@@ -142,7 +143,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-nick-queen-bey",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «Queen Bey»؟",
+          "prompt": "مين لقبها «Queen Bey»؟",
           "brief": "تُلقّب المغنية الأمريكية بيونسيه بلقب «Queen Bey» في الإعلام وبين جمهورها حول العالم.",
           "subject": [
             "بيونسيه",
@@ -150,10 +151,10 @@ time-sensitive fact. Arabic transliterations must match common usage
             "Queen Bey"
           ],
           "options": [
-            "بيونسيه",
-            "ريهانا",
-            "أديل",
-            "شاكيرا"
+            "Beyoncé",
+            "Rihanna",
+            "Adele",
+            "Shakira"
           ],
           "readings": [
             {
@@ -167,7 +168,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-nick-princess-of-pop",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «أميرة البوب»؟",
+          "prompt": "مين لقبها «أميرة البوب»؟",
           "brief": "تُعرف المغنية الأمريكية بريتني سبيرز في الثقافة الشعبية والإعلام بلقب «أميرة البوب» (Princess of Pop).",
           "subject": [
             "بريتني سبيرز",
@@ -175,10 +176,10 @@ time-sensitive fact. Arabic transliterations must match common usage
             "أميرة البوب"
           ],
           "options": [
-            "بريتني سبيرز",
-            "تايلور سويفت",
-            "دوا ليبا",
-            "بيلي إيليش"
+            "Britney Spears",
+            "Taylor Swift",
+            "Dua Lipa",
+            "Billie Eilish"
           ],
           "readings": [
             {
@@ -192,7 +193,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-nick-mother-monster",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «Mother Monster»؟",
+          "prompt": "مين لقبها «Mother Monster»؟",
           "brief": "تُلقّب المغنية الأمريكية ليدي غاغا بلقب «Mother Monster» من قِبل جمهورها المعروف باسم «Little Monsters».",
           "subject": [
             "ليدي غاغا",
@@ -200,10 +201,10 @@ time-sensitive fact. Arabic transliterations must match common usage
             "Mother Monster"
           ],
           "options": [
-            "ليدي غاغا",
-            "لانا ديل راي",
-            "سيا",
-            "مادونا"
+            "Lady Gaga",
+            "Lana Del Rey",
+            "Sia",
+            "Madonna"
           ],
           "readings": [
             {
@@ -217,7 +218,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-nick-queen-of-latin-pop",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «ملكة اللاتين بوب»؟",
+          "prompt": "مين لقبها «ملكة اللاتين بوب»؟",
           "brief": "تُلقّب المغنية الكولومبية شاكيرا عالميًا بلقب «ملكة اللاتين بوب» (Queen of Latin Music) لدورها الكبير في نشر الموسيقى اللاتينية عالميًا.",
           "subject": [
             "شاكيرا",
@@ -225,10 +226,10 @@ time-sensitive fact. Arabic transliterations must match common usage
             "ملكة اللاتين بوب"
           ],
           "options": [
-            "شاكيرا",
-            "ريهانا",
-            "مادونا",
-            "دوا ليبا"
+            "Shakira",
+            "Rihanna",
+            "Madonna",
+            "Dua Lipa"
           ],
           "readings": [
             {
@@ -242,7 +243,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-nick-slim-shady",
           "variant": "nickname-to-artist",
-          "prompt": "مين الفنان المعروف بلقب «Slim Shady»؟",
+          "prompt": "مين لقبه «Slim Shady»؟",
           "brief": "«Slim Shady» هو اللقب والشخصية الفنية الأشهر لمغني الراب الأمريكي إيمينيم منذ ألبومه «The Slim Shady LP».",
           "subject": [
             "إيمينيم",
@@ -250,66 +251,16 @@ time-sensitive fact. Arabic transliterations must match common usage
             "Slim Shady"
           ],
           "options": [
-            "إيمينيم",
-            "دريك",
-            "ذا ويكند",
-            "برونو مارس"
+            "Eminem",
+            "Drake",
+            "The Weeknd",
+            "Bruno Mars"
           ],
           "readings": [
             {
               "source": "en.wikipedia.org",
               "url": "https://en.wikipedia.org/wiki/Eminem",
               "quote": "Slim Shady is Eminem's famous alter ego, introduced on his Slim Shady EP (1997) and featured on The Slim Shady LP (1999)."
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "key": "intl-nick-michael-jackson-king-of-pop",
-          "variant": "artist-to-nickname",
-          "prompt": "أي لقب يُعرف به مايكل جاكسون؟",
-          "brief": "يُعرف الفنان الأمريكي الراحل مايكل جاكسون عالميًا بلقب «ملك البوب» (King of Pop) لتأثيره التاريخي في الموسيقى والاستعراض.",
-          "subject": [
-            "مايكل جاكسون",
-            "Michael Jackson",
-            "ملك البوب"
-          ],
-          "options": [
-            "ملك البوب",
-            "Slim Shady",
-            "Starboy",
-            "Mother Monster"
-          ],
-          "readings": [
-            {
-              "source": "en.wikipedia.org",
-              "url": "https://en.wikipedia.org/wiki/Michael_Jackson",
-              "quote": "Michael Jackson, dubbed the King of Pop, is regarded as one of the most significant cultural figures of the 20th century."
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "key": "intl-nick-the-weeknd-starboy",
-          "variant": "artist-to-nickname",
-          "prompt": "أي لقب يُعرف به ذا ويكند؟",
-          "brief": "يشتهر المغني الكندي ذا ويكند بلقب وشخصية «Starboy» التي ارتبطت بألبومه وأغنيته الشهيرة عام 2016.",
-          "subject": [
-            "ذا ويكند",
-            "The Weeknd",
-            "Starboy"
-          ],
-          "options": [
-            "Starboy",
-            "Slim Shady",
-            "Queen Bey",
-            "Mother Monster"
-          ],
-          "readings": [
-            {
-              "source": "en.wikipedia.org",
-              "url": "https://en.wikipedia.org/wiki/Starboy_(album)",
-              "quote": "Starboy is the third studio album and signature persona era by Canadian singer-songwriter the Weeknd, released in November 2016."
             }
           ],
           "difficulty": "easy"
@@ -1453,7 +1404,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "title-completion",
       "name": "كمّل اسم الأغنية",
-      "description": "بداية عنوان أغنية مشهورة، واللاعب يختار الكلمة أو الكلمتين اللي تكمّله من 4 خيارات. عنوان الأغنية فقط وليس كلماتها، والجزء الظاهر أقصاه 4 كلمات (لا مقاطع من كلمات الأغاني). الخيارات الغلط كلمات معقولة تنفع لعنوان أغنية.",
+      "description": "بداية عنوان أغنية مشهورة، واللاعب يختار الكلمة أو الكلمتين اللي تكمّله من 4 خيارات. عنوان الأغنية فقط وليس كلماتها، والجزء الظاهر أقصاه 4 كلمات (لا مقاطع من كلمات الأغاني). الخيارات الغلط كلمات معقولة تنفع لعنوان أغنية. الكلمة الناقصة لازم تلخبط: فيه كلمتين على الأقل تركب في العنوان. ممنوع عنوان يعرفه الكل من أول كلمة.",
       "playerSolve": "اسمع العنوان في راسك وكمّله، أو استبعد اللي ما يركب على وزنه.",
       "modality": "text",
       "evidenceType": "none",
@@ -1472,20 +1423,22 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "complete-last-word",
           "name": "الكلمة الأخيرة",
-          "brief": "العنوان ناقص كلمته الأخيرة"
+          "brief": "العنوان ناقص كلمته الأخيرة",
+          "capacity": 17
         },
         {
           "key": "complete-first-word",
           "name": "الكلمة الأولى",
-          "brief": "العنوان ناقص كلمته الأولى"
+          "brief": "العنوان ناقص كلمته الأولى",
+          "capacity": 10
         }
       ],
-      "capacity": 30,
+      "capacity": 27,
       "bank": [
         {
           "key": "intl-tc-the-weeknd-blinding-lights",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية ذا ويكند (The Weeknd): «Blinding ...»",
+          "prompt": "كمّل عنوان أغنية The Weeknd: «Blinding ...»",
           "brief": "«Blinding Lights» هي أشهر أغاني ذا ويكند من ألبوم After Hours (2020) وحققت أرقاماً قياسية تاريخية في الاستماع العالمي.",
           "subject": [
             "Blinding Lights",
@@ -1509,7 +1462,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-benson-boone-beautiful-things",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية بنسون بون (Benson Boone): «Beautiful ...»",
+          "prompt": "كمّل عنوان أغنية Benson Boone: «Beautiful ...»",
           "brief": "«Beautiful Things» أغنية بنسون بون التي صدرت عام 2024 وتصدرت قائمة Billboard Global 200 وحققت انتشاراً واسعاً على تيك توك ومنصات الاستماع.",
           "subject": [
             "Beautiful Things",
@@ -1531,33 +1484,9 @@ time-sensitive fact. Arabic transliterations must match common usage
           "difficulty": "easy"
         },
         {
-          "key": "intl-tc-ed-sheeran-shape-of-you",
-          "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية إد شيران (Ed Sheeran): «Shape of ...»",
-          "brief": "«Shape of You» من أشهر أغاني إد شيران الصادرة عام 2017 ضمن ألبوم Divide، وحصدت جائزة غرامي لأفضل أداء بوب منفرد.",
-          "subject": [
-            "Shape of You",
-            "Ed Sheeran"
-          ],
-          "options": [
-            "You",
-            "Us",
-            "Home",
-            "Time"
-          ],
-          "readings": [
-            {
-              "source": "en.wikipedia.org",
-              "url": "https://en.wikipedia.org/wiki/Shape_of_You",
-              "quote": "\"Shape of You\" is a song by English singer-songwriter Ed Sheeran, released on 6 January 2017 from his third studio album, Divide."
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
           "key": "intl-tc-adele-rolling-in-the-deep",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية أديل (Adele): «Rolling in the ...»",
+          "prompt": "كمّل عنوان أغنية Adele: «Rolling in the ...»",
           "brief": "«Rolling in the Deep» هي الأغنية الافتتاحية لألبوم أديل الشهير 21، وفازت بجائزتي غرامي لتسجيل العام وأغنية العام.",
           "subject": [
             "Rolling in the Deep",
@@ -1581,7 +1510,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-eminem-lose-yourself",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية إيمينيم (Eminem): «Lose ...»",
+          "prompt": "كمّل عنوان أغنية Eminem: «Lose ...»",
           "brief": "«Lose Yourself» هي أشهر أغاني الراب لإيمينيم من فيلم 8 Mile (2002)، وهي أول أغنية راب تفوز بجائزة الأوسكار لأفضل أغنية أصلية.",
           "subject": [
             "Lose Yourself",
@@ -1605,7 +1534,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-billie-eilish-birds-of-a-feather",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية بيلي إيليش (Billie Eilish): «Birds of a ...»",
+          "prompt": "كمّل عنوان أغنية Billie Eilish: «Birds of a ...»",
           "brief": "«Birds of a Feather» من أبرز أغاني بيلي إيليش عام 2024 من ألبوم Hit Me Hard and Soft، وتصدرت قوائم الاستماع العالمية.",
           "subject": [
             "Birds of a Feather",
@@ -1629,7 +1558,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-harry-styles-watermelon-sugar",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية هاري ستايلز (Harry Styles): «Watermelon ...»",
+          "prompt": "كمّل عنوان أغنية Harry Styles: «Watermelon ...»",
           "brief": "«Watermelon Sugar» أغنية هاري ستايلز من ألبوم Fine Line، وحصلت على جائزة غرامي لأفضل أداء بوب منفرد عام 2021.",
           "subject": [
             "Watermelon Sugar",
@@ -1653,7 +1582,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-the-neighbourhood-sweater-weather",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية فرقة The Neighbourhood: «Sweater ...»",
+          "prompt": "كمّل عنوان أغنية The Neighbourhood: «Sweater ...»",
           "brief": "«Sweater Weather» هي أشهر أغاني فرقة The Neighbourhood، صدرت عام 2012 وشهدت عودة انتشار ضخمة على تيك توك وسبوتيفاي.",
           "subject": [
             "Sweater Weather",
@@ -1677,7 +1606,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-lana-del-rey-summertime-sadness",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية لانا ديل راي (Lana Del Rey): «Summertime ...»",
+          "prompt": "كمّل عنوان أغنية Lana Del Rey: «Summertime ...»",
           "brief": "«Summertime Sadness» من أشهر أغاني لانا ديل راي من ألبوم Born to Die (2012) وحققت انتشاراً عالمياً واسعاً.",
           "subject": [
             "Summertime Sadness",
@@ -1701,7 +1630,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-glass-animals-heat-waves",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية فرقة Glass Animals: «Heat ...»",
+          "prompt": "كمّل عنوان أغنية Glass Animals: «Heat ...»",
           "brief": "«Heat Waves» أغنية فرقة Glass Animals التي تحولت لظاهرة عالمية على تيك توك وتصدرت قائمة Billboard Hot 100 عام 2022.",
           "subject": [
             "Heat Waves",
@@ -1725,7 +1654,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-mark-ronson-bruno-mars-uptown-funk",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية مارك رونسون وبرونو مارس (Mark Ronson & Bruno Mars): «Uptown ...»",
+          "prompt": "كمّل عنوان أغنية Mark Ronson & Bruno Mars: «Uptown ...»",
           "brief": "«Uptown Funk» تعاون شهير بين مارك رونسون وبرونو مارس عام 2014، وفازت بجائزة غرامي لتسجيل العام.",
           "subject": [
             "Uptown Funk",
@@ -1749,7 +1678,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-bruno-mars-locked-out-of-heaven",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية برونو مارس (Bruno Mars): «Locked Out of ...»",
+          "prompt": "كمّل عنوان أغنية Bruno Mars: «Locked Out of ...»",
           "brief": "«Locked Out of Heaven» هي الأغنية الرئيسية لألبوم برونو مارس Unorthodox Jukebox (2012) وتصدرت قائمة Billboard Hot 100 لستة أسابيع.",
           "subject": [
             "Locked Out of Heaven",
@@ -1773,7 +1702,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-taylor-swift-cruel-summer",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية تايلور سويفت (Taylor Swift): «Cruel ...»",
+          "prompt": "كمّل عنوان أغنية Taylor Swift: «Cruel ...»",
           "brief": "«Cruel Summer» من ألبوم Lover (2019) لتايلور سويفت، وتصدرت قائمة Billboard Hot 100 عام 2023 بعد انتشارها الكبير في جولة The Eras Tour.",
           "subject": [
             "Cruel Summer",
@@ -1797,7 +1726,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-lady-gaga-bad-romance",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية ليدي غاغا (Lady Gaga): «Bad ...»",
+          "prompt": "كمّل عنوان أغنية Lady Gaga: «Bad ...»",
           "brief": "«Bad Romance» من أشهر أغاني ليدي غاغا وأكثرها تأثيراً، صدرت ضمن The Fame Monster (2009) وفازت بجائزتي غرامي.",
           "subject": [
             "Bad Romance",
@@ -1821,7 +1750,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-drake-gods-plan",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية دريك (Drake): «God's ...»",
+          "prompt": "كمّل عنوان أغنية Drake: «God's ...»",
           "brief": "«God's Plan» أغنية دريك الصادرة عام 2018 ضمن ألبوم Scorpion، وتصدرت قائمة Billboard Hot 100 لـ11 أسبوعاً متتالياً.",
           "subject": [
             "God's Plan",
@@ -1845,7 +1774,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-onerepublic-counting-stars",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية فرقة OneRepublic: «Counting ...»",
+          "prompt": "كمّل عنوان أغنية OneRepublic: «Counting ...»",
           "brief": "«Counting Stars» من أشهر أغاني فرقة OneRepublic من ألبوم Native (2013)، وحققت مليارات المشاهدات على يوتيوب.",
           "subject": [
             "Counting Stars",
@@ -1869,7 +1798,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-tones-and-i-dance-monkey",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية تونز آند آي (Tones and I): «Dance ...»",
+          "prompt": "كمّل عنوان أغنية Tones and I: «Dance ...»",
           "brief": "«Dance Monkey» أغنية الفنانة الأسترالية تونز آند آي الصادرة عام 2019، وتصدرت القوائم في أكثر من 30 دولة حول العالم.",
           "subject": [
             "Dance Monkey",
@@ -1893,7 +1822,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-lady-gaga-bruno-mars-die-with-a-smile",
           "variant": "complete-last-word",
-          "prompt": "كمّل عنوان أغنية ليدي غاغا وبرونو مارس (Lady Gaga & Bruno Mars): «Die With a ...»",
+          "prompt": "كمّل عنوان أغنية Lady Gaga & Bruno Mars: «Die With a ...»",
           "brief": "«Die With a Smile» دويتو غنائي بين ليدي غاغا وبرونو مارس صدر عام 2024 وحقق انتشاراً عالمياً ضخماً في صدارة القوائم.",
           "subject": [
             "Die With a Smile",
@@ -1917,7 +1846,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-adele-someone-like-you",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية أديل (Adele): «... Like You»",
+          "prompt": "كمّل عنوان أغنية Adele: «... Like You»",
           "brief": "«Someone Like You» من أشهر أغاني البالاد لأديل من ألبوم 21 (2011)، وتصدرت القوائم العالمية وفازت بجائزة غرامي.",
           "subject": [
             "Someone Like You",
@@ -1941,7 +1870,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-billie-eilish-bad-guy",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية بيلي إيليش (Billie Eilish): «... Guy»",
+          "prompt": "كمّل عنوان أغنية Billie Eilish: «... Guy»",
           "brief": "«Bad Guy» هي الأغنية التي أطلقت شهرة بيلي إيليش العالمية عام 2019، وفازت بجائزتي غرامي لتسجيل العام وأغنية العام.",
           "subject": [
             "Bad Guy",
@@ -1965,7 +1894,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-taylor-swift-love-story",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية تايلور سويفت (Taylor Swift): «... Story»",
+          "prompt": "كمّل عنوان أغنية Taylor Swift: «... Story»",
           "brief": "«Love Story» من أشهر أغاني تايلور سويفت المستوحاة من روميو وجولييت، صدرت في ألبوم Fearless وأُعيد تسجيلها عام 2021.",
           "subject": [
             "Love Story",
@@ -1989,7 +1918,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-coldplay-viva-la-vida",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية فرقة كولدبلاي (Coldplay): «... La Vida»",
+          "prompt": "كمّل عنوان أغنية Coldplay: «... La Vida»",
           "brief": "«Viva La Vida» من أبرز أغاني فرقة كولدبلاي، تصدرت القوائم في بريطانيا وأمريكا وفازت بجائزة غرامي لأغنية العام 2009.",
           "subject": [
             "Viva La Vida",
@@ -2011,33 +1940,9 @@ time-sensitive fact. Arabic transliterations must match common usage
           "difficulty": "medium"
         },
         {
-          "key": "intl-tc-lady-gaga-poker-face",
-          "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية ليدي غاغا (Lady Gaga): «... Face»",
-          "brief": "«Poker Face» من ألبوم The Fame لليدي غاغا، وتصدرت قوائم الأغاني في أكثر من 20 دولة حول العالم.",
-          "subject": [
-            "Poker Face",
-            "Lady Gaga"
-          ],
-          "options": [
-            "Poker",
-            "Silver",
-            "Broken",
-            "Hidden"
-          ],
-          "readings": [
-            {
-              "source": "en.wikipedia.org",
-              "url": "https://en.wikipedia.org/wiki/Poker_Face_(song)",
-              "quote": "\"Poker Face\" is a song by American singer Lady Gaga from her debut studio album, The Fame (2008)."
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
           "key": "intl-tc-harry-styles-as-it-was",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية هاري ستايلز (Harry Styles): «... It Was»",
+          "prompt": "كمّل عنوان أغنية Harry Styles: «... It Was»",
           "brief": "«As It Was» أغنية هاري ستايلز من ألبوم Harry's House (2022)، وكانت أكثر أغنية مبيعاً واستماعاً عالمياً في عام 2022.",
           "subject": [
             "As It Was",
@@ -2061,7 +1966,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-wiz-khalifa-charlie-puth-see-you-again",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية ويز خليفة وتشارلي بوث (Wiz Khalifa & Charlie Puth): «... You Again»",
+          "prompt": "كمّل عنوان أغنية Wiz Khalifa & Charlie Puth: «... You Again»",
           "brief": "«See You Again» أغنية فيلم Furious 7 تكريماً للممثل بول ووكر، وتُعد من أكثر الأغاني مشاهدة في تاريخ يوتيوب.",
           "subject": [
             "See You Again",
@@ -2085,7 +1990,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-lil-nas-x-old-town-road",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية ليل ناس إكس (Lil Nas X): «... Town Road»",
+          "prompt": "كمّل عنوان أغنية Lil Nas X: «... Town Road»",
           "brief": "«Old Town Road» أغنية ليل ناس إكس التي حطمت الرقم القياسي في صدارة Billboard Hot 100 لـ19 أسبوعاً متتالياً عام 2019.",
           "subject": [
             "Old Town Road",
@@ -2107,33 +2012,9 @@ time-sensitive fact. Arabic transliterations must match common usage
           "difficulty": "easy"
         },
         {
-          "key": "intl-tc-michael-jackson-billie-jean",
-          "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية مايكل جاكسون (Michael Jackson): «... Jean»",
-          "brief": "«Billie Jean» من أعظم كلاسيكيات مايكل جاكسون في ألبوم Thriller، وارتبطت بأول عرض لحركة مشية القمر (Moonwalk).",
-          "subject": [
-            "Billie Jean",
-            "Michael Jackson"
-          ],
-          "options": [
-            "Billie",
-            "Johnny",
-            "Bonnie",
-            "Charlie"
-          ],
-          "readings": [
-            {
-              "source": "en.wikipedia.org",
-              "url": "https://en.wikipedia.org/wiki/Billie_Jean",
-              "quote": "\"Billie Jean\" is a song by American singer Michael Jackson, released on January 2, 1983, as the second single from his sixth studio album, Thriller."
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
           "key": "intl-tc-michael-jackson-smooth-criminal",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية مايكل جاكسون (Michael Jackson): «... Criminal»",
+          "prompt": "كمّل عنوان أغنية Michael Jackson: «... Criminal»",
           "brief": "«Smooth Criminal» من أبرز أغاني مايكل جاكسون في ألبوم Bad، واشتهرت بحركة الميلان المضاد للجاذبية وعبارة Annie, are you OK?.",
           "subject": [
             "Smooth Criminal",
@@ -2157,7 +2038,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-queen-bohemian-rhapsody",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية فرقة كوين (Queen): «... Rhapsody»",
+          "prompt": "كمّل عنوان أغنية Queen: «... Rhapsody»",
           "brief": "«Bohemian Rhapsody» هي الأغنية الأيقونية لفرقة كوين من تأليف فريدي ميركوري عام 1975، وتُعد من أعظم أغاني الروك في التاريخ.",
           "subject": [
             "Bohemian Rhapsody",
@@ -2181,7 +2062,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         {
           "key": "intl-tc-the-weeknd-save-your-tears",
           "variant": "complete-first-word",
-          "prompt": "كمّل عنوان أغنية ذا ويكند (The Weeknd): «... Your Tears»",
+          "prompt": "كمّل عنوان أغنية The Weeknd: «... Your Tears»",
           "brief": "«Save Your Tears» من ألبوم After Hours لذا ويكند، وتصدرت قائمة Billboard Hot 100 وكانت الأغنية الأكثر مبيعاً عالمياً عام 2021.",
           "subject": [
             "Save Your Tears",
@@ -2207,7 +2088,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "release-year",
       "name": "سنة نزول الأغنية",
-      "description": "سنة نزول أغنية أو ألبوم مشهور من الأغاني الأجنبية، على مسطرة سنوات. السنة لازم تكون ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع).",
+      "description": "سنة نزول أغنية أو ألبوم مشهور من الأغاني الأجنبية، على مسطرة سنوات. السنة لازم تكون ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع). بس الأغاني اللي لها ذكرى عند الناس: ضربة موسم أو أغنية مناسبة أو أغنية مسلسل.",
       "playerSolve": "ثبّت الحقبة من صوت الأغنية وأسلوبها، وبعدها ضيّق.",
       "modality": "text",
       "evidenceType": "none",
@@ -2248,7 +2129,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "era-timeline",
       "name": "وين تقع على الخط؟",
-      "description": "موضع أغنية مشهورة من الأغاني الأجنبية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134).",
+      "description": "موضع أغنية مشهورة من الأغاني الأجنبية على خط زمني بين أغنيتين أيقونيتين من نفس السكوب، بدون أي أرقام أو سنوات في السؤال: «وين تقع أغنية [X] بين [أغنية قديمة أيقونية] و[أغنية حديثة أيقونية]؟». المرساتان يعرفهما الكل ومتباعدتان بسنين كثيرة، وأغنية المطلوبة سنة نزولها ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع) وتقع بينهما بوضوح وبعيد عن منتصف الخط. ممنوع ذكر أي سنة أو رقم، وممنوع صياغة «قبل/بعد مباشرة»، وممنوع مرساتين بينهما أقل من 8 أغاني معروفة (D-134). السؤال: «وين تقع «X» بين «A» و«B»؟». بس الأغاني اللي لها ذكرى عند الناس.",
       "playerSolve": "ثبّت المرساتين على طرفي الخط، وتذكّر حقبة المطلوبة، وبعدها حط العلامة بينهما.",
       "modality": "text",
       "evidenceType": "none",
@@ -2284,7 +2165,7 @@ time-sensitive fact. Arabic transliterations must match common usage
       "bank": [
         {
           "key": "et-int-billie-jean-1983",
-          "prompt": "وين تقع أغنية «Billie Jean» (مايكل جاكسون) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "prompt": "وين تقع «Billie Jean» بين «Bohemian Rhapsody» و«Die With A Smile»؟",
           "brief": "صدرت أغنية Billie Jean لمايكل جاكسون عام 1983 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
           "subject": [
             "Billie Jean",
@@ -2318,7 +2199,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         },
         {
           "key": "et-int-rolling-in-the-deep-2010",
-          "prompt": "وين تقع أغنية «Rolling in the Deep» (أديل) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "prompt": "وين تقع «Rolling in the Deep» بين «Bohemian Rhapsody» و«Die With A Smile»؟",
           "brief": "صدرت أغنية Rolling in the Deep لأديل عام 2010 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
           "subject": [
             "Rolling in the Deep",
@@ -2352,7 +2233,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         },
         {
           "key": "et-int-despacito-2017",
-          "prompt": "وين تقع أغنية «Despacito» (لويس فونسي) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "prompt": "وين تقع «Despacito» بين «Bohemian Rhapsody» و«Die With A Smile»؟",
           "brief": "صدرت أغنية Despacito للويس فونسي عام 2017 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
           "subject": [
             "Despacito",
@@ -2386,7 +2267,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         },
         {
           "key": "et-int-blinding-lights-2019",
-          "prompt": "وين تقع أغنية «Blinding Lights» (ذا ويكند) بين «Bohemian Rhapsody» (كوين) و«Die With A Smile» (ليدي غاغا وبرونو مارس)؟",
+          "prompt": "وين تقع «Blinding Lights» بين «Bohemian Rhapsody» و«Die With A Smile»؟",
           "brief": "صدرت أغنية Blinding Lights لذا ويكند عام 2019 بين Bohemian Rhapsody (1975) وDie With A Smile (2024).",
           "subject": [
             "Blinding Lights",
@@ -2444,7 +2325,8 @@ time-sensitive fact. Arabic transliterations must match common usage
           "key": "album-cover",
           "name": "لون الغلاف",
           "brief": "اللون الصارخ الأساسي في غلاف ألبوم عالمي أيقوني (ممنوع الأبيض والأسود)",
-          "closestSliderMode": "colour-hue"
+          "closestSliderMode": "colour-hue",
+          "status": "paused"
         },
         {
           "key": "iconic-outfit",
@@ -2496,7 +2378,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "voice-mimic",
       "name": "تقليد الصوت",
-      "description": "مقطع شهير من أغنية أجنبية معروفة (مقطع «Bohemian Rhapsody» أو صرخة مايكل جاكسون المميزة)، مدته 3–8 ثوانٍ، ويقلّد اللاعبون نفس البارت بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للحن والنبرة والكلمات (0–100%). البارت لازم يكون أيقوني ومعروف عند الكل (غالبًا الكورس، لأن معاينة الأغنية 30 ثانية من وسطها)، ومو مقطع طويل من الكلمات. المحرك يجيب المقطع بنفسه: يدوّر الأغنية في iTunes، ويسمع المعاينة ويحدد مكان البارت، ويقصّه.",
+      "description": "مقطع شهير من أغنية أجنبية معروفة (مقطع «Bohemian Rhapsody» أو صرخة مايكل جاكسون المميزة)، مدته 3–8 ثوانٍ، ويقلّد اللاعبون نفس البارت بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للحن والنبرة والكلمات (0–100%). البارت لازم يكون أيقوني ومعروف عند الكل (غالبًا الكورس، لأن معاينة الأغنية 30 ثانية من وسطها)، ومو مقطع طويل من الكلمات. المحرك يجيب المقطع بنفسه: يدوّر الأغنية في iTunes، ويسمع المعاينة ويحدد مكان البارت، ويقصّه. بس المقاطع اللي يعرفها الكل، وصوت المغني لحاله وواضح.",
       "playerSolve": "اسمع البارت المشهور وغنّه بنفس اللحن والنبرة.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -2537,7 +2419,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "artist-photo",
       "name": "مين هذا الفنان؟",
-      "description": "صورة حقيقية لـفنان أجنبي مشهور، واللاعب يقول اسمه. الصورة بدون أي كتابة تذكر اسمه (لا غلاف ألبوم ولا لافتة حفلة فيها الاسم). الفنانون في السكوب: مايكل جاكسون، مادونا، ليدي غاغا، أديل، ذا ويكند، إد شيران، تايلور سويفت، فرقة كوين، البيتلز، كولدبلاي.",
+      "description": "صورة حقيقية لـفنان أجنبي مشهور، واللاعب يقول اسمه. الصورة بدون أي كتابة تذكر اسمه (لا غلاف ألبوم ولا لافتة حفلة فيها الاسم). الفنانون في السكوب: مايكل جاكسون، مادونا، ليدي غاغا، أديل، ذا ويكند، إد شيران، تايلور سويفت، فرقة كوين، البيتلز، كولدبلاي. بس الفنانين اللي وجههم معروف لأي سعودي، وصورة قريبة وواضحة للوجه.",
       "playerSolve": "الوجه يكفي؛ قل الاسم المشهور.",
       "modality": "image",
       "evidenceType": "image",
@@ -2583,7 +2465,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "band-photo",
       "name": "وش اسم هالفرقة؟",
-      "description": "صورة حقيقية لفرقة أجنبية مشهورة (كوين، البيتلز، كولدبلاي، ABBA، ميامي ساوند ماشين…) بأعضائها، واللاعب يقول اسم الفرقة. الصورة بدون أي كتابة تذكر اسم الفرقة.",
+      "description": "صورة حقيقية لفرقة أجنبية مشهورة (كوين، البيتلز، كولدبلاي، ABBA، ميامي ساوند ماشين…) بأعضائها، واللاعب يقول اسم الفرقة. الصورة بدون أي كتابة تذكر اسم الفرقة. بس الفرق المشهورة جدًا في السعودية، مثل كوين وABBA وBTS وكولدبلاي.",
       "playerSolve": "اعرف الفرقة من أعضائها أو من شكل صورتها المشهورة.",
       "modality": "image",
       "evidenceType": "image",
@@ -2617,7 +2499,7 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "song-opening",
       "name": "من أول نغمة",
-      "description": "أغنية عالمية من فنانين اختارهم المالك، يعرفها المتابع من أول ثواني منها. المحرك يجيب قائمة أغاني حقيقية لهؤلاء الفنانين من المتجر (iTunes)، والنموذج يختار منها بس، والمقطع يُقص من نفس التسجيل (أقصاه 15 ثانية)، والمزاد يحدد كم ثانية تنسمع. قبل المزاد يظهر تلميح واحد بس (الفنان أو سنة الإصدار أو الألبوم أو الحقبة للكلاسيك) وما يكشف اسم الأغنية. الأغاني أربع شرائح: ترند (من 2024)، نجوم الصف الأول (من 2015)، شهرة وسط (من 2015)، وكلاسيك أيقوني (بلا حد سنة، ونصيبه 1% بس لأن الكلاسيكيات مكانها سكوب «زمن الطيبين»، قرار المالك 2026-12-10). التسجيل الأصلي فقط؛ لا ريمكس ولا كوفر ولا لايف.",
+      "description": "أغنية عالمية من فنانين اختارهم المالك، يعرفها المتابع من أول ثواني منها. المحرك يجيب قائمة أغاني حقيقية لهؤلاء الفنانين من المتجر (iTunes)، والنموذج يختار منها بس، والمقطع يُقص من نفس التسجيل (أقصاه 15 ثانية)، والمزاد يحدد كم ثانية تنسمع. قبل المزاد يظهر تلميح واحد بس (الفنان أو سنة الإصدار أو الألبوم أو الحقبة للكلاسيك) وما يكشف اسم الأغنية. الأغاني أربع شرائح: ترند (من 2024)، نجوم الصف الأول (من 2015)، شهرة وسط (من 2015)، وكلاسيك أيقوني (بلا حد سنة، ونصيبه 1% بس لأن الكلاسيكيات مكانها سكوب «زمن الطيبين»، قرار المالك 2026-12-10). التسجيل الأصلي فقط؛ لا ريمكس ولا كوفر ولا لايف. بس الأغاني المشهورة اللي مقدمتها واضحة ومختلفة من أول ثانيتين. ممنوع مقدمة هادية أو كلام أو صوت جمهور.",
       "playerSolve": "اسمع أقل عدد ثواني تقدر تعرف منها الأغنية، وزايد على قد ثقتك.",
       "modality": "text",
       "evidenceType": "none",
@@ -2676,7 +2558,7 @@ time-sensitive fact. Arabic transliterations must match common usage
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
+      "pausedReason": "Owner review 2026-12-26: ثواني الأغنية رقم ما يعرفه أحد. وقبلها: أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر.",
       "variants": [
         {
           "key": "track-length",
@@ -3268,6 +3150,1254 @@ time-sensitive fact. Arabic transliterations must match common usage
         }
       ],
       "capacity": 5
+    },
+    {
+      "familyKey": "song-in-drawings",
+      "name": "الأغنية بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 12,
+          "prompt": "وش الأغنية؟"
+        }
+      ],
+      "capacity": 12
+    },
+    {
+      "familyKey": "song-film",
+      "name": "أغنية أي فيلم؟",
+      "description": "أغنية مشهورة طلعت في فيلم، واللاعب يختار الفيلم. السؤال وجوابه من bank بالحرف (content-sources/music/international-music/song-film.json).",
+      "playerSolve": "الأغنية ترجّع لك المشهد.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "song-film",
+          "name": "أغنية أي فيلم؟",
+          "brief": "The film a famous song was sung in or made for.",
+          "evidenceType": "none",
+          "capacity": 24
+        }
+      ],
+      "capacity": 24,
+      "bank": [
+        {
+          "key": "international-music-song-film-see-you-again",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«See You Again» لـWiz Khalifa هي أغنية فيلم «Furious 7».",
+          "subject": [
+            "See You Again",
+            "Wiz Khalifa"
+          ],
+          "prompt": "«See You Again» أغنية أي فيلم؟",
+          "options": [
+            "Furious 7",
+            "Need for Speed",
+            "Baby Driver",
+            "Gone in 60 Seconds"
+          ],
+          "reasons": [
+            "فيلم سيارات من نفس الفترة",
+            "فيلم سيارات مشهور بأغانيه",
+            "فيلم سيارات معروف"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/See_You_Again",
+              "quote": "commissioned for the soundtrack of the 2015 film Furious 7 as a tribute to Fast & Furious actor Paul Walker"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-my-heart-will-go-on",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«My Heart Will Go On» لـCeline Dion هي أغنية فيلم «Titanic».",
+          "subject": [
+            "My Heart Will Go On",
+            "Celine Dion"
+          ],
+          "prompt": "«My Heart Will Go On» أغنية أي فيلم؟",
+          "options": [
+            "Titanic",
+            "Pearl Harbor",
+            "Ghost",
+            "The Notebook"
+          ],
+          "reasons": [
+            "قصة حب وسط كارثة",
+            "فيلم رومانسي بأغنية مشهورة",
+            "فيلم رومانسي مشهور"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/My_Heart_Will_Go_On",
+              "quote": "recorded by the Canadian singer Celine Dion as the theme for the 1997 film Titanic"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-eye-of-the-tiger",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Eye of the Tiger» لـSurvivor هي أغنية فيلم «Rocky III».",
+          "subject": [
+            "Eye of the Tiger",
+            "Survivor"
+          ],
+          "prompt": "«Eye of the Tiger» أغنية أي فيلم؟",
+          "options": [
+            "Rocky III",
+            "Raging Bull",
+            "The Karate Kid",
+            "Bloodsport"
+          ],
+          "reasons": [
+            "فيلم ملاكمة مشهور",
+            "فيلم قتال من الثمانينات",
+            "فيلم قتال من الثمانينات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Eye_of_the_Tiger",
+              "quote": "as the theme song for the 1982 film Rocky III"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-lose-yourself",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«Lose Yourself» لـEminem هي أغنية فيلم «8 Mile».",
+          "subject": [
+            "Lose Yourself",
+            "Eminem"
+          ],
+          "prompt": "«Lose Yourself» أغنية أي فيلم؟",
+          "options": [
+            "8 Mile",
+            "Creed",
+            "Straight Outta Compton",
+            "Southpaw"
+          ],
+          "reasons": [
+            "فيلم تحدي بأغاني راب",
+            "فيلم عن الراب",
+            "فيلم ملاكمة غنى فيه Eminem"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lose_Yourself",
+              "quote": "from the soundtrack to the 2002 film 8 Mile"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-shallow",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«Shallow» لـLady Gaga هي أغنية فيلم «A Star Is Born».",
+          "subject": [
+            "Shallow",
+            "Lady Gaga"
+          ],
+          "prompt": "«Shallow» أغنية أي فيلم؟",
+          "options": [
+            "A Star Is Born",
+            "La La Land",
+            "House of Gucci",
+            "Burlesque"
+          ],
+          "reasons": [
+            "فيلم موسيقي من نفس الفترة",
+            "فيلم ثاني مثلت فيه Lady Gaga",
+            "فيلم بطلته مغنية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Shallow_(Lady_Gaga_and_Bradley_Cooper_song)",
+              "quote": "lead single from the soundtrack to the 2018 musical romantic drama film A Star Is Born"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-i-will-always-love-you",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«I Will Always Love You» لـWhitney Houston هي أغنية فيلم «The Bodyguard».",
+          "subject": [
+            "I Will Always Love You",
+            "Whitney Houston"
+          ],
+          "prompt": "«I Will Always Love You» أغنية أي فيلم؟",
+          "options": [
+            "The Bodyguard",
+            "Pretty Woman",
+            "Dirty Dancing",
+            "Waiting to Exhale"
+          ],
+          "reasons": [
+            "فيلم رومانسي من التسعينات",
+            "فيلم رومانسي مشهور بأغانيه",
+            "فيلم ثاني مثلت فيه Whitney Houston"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/I_Will_Always_Love_You",
+              "quote": "Whitney Houston recorded a pop-ballad arrangement of the song for the 1992 film The Bodyguard"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-gangstas-paradise",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Gangsta's Paradise» لـCoolio هي أغنية فيلم «Dangerous Minds».",
+          "subject": [
+            "Gangsta's Paradise",
+            "Coolio"
+          ],
+          "prompt": "«Gangsta's Paradise» أغنية أي فيلم؟",
+          "options": [
+            "Dangerous Minds",
+            "Bad Boys",
+            "Dead Poets Society",
+            "Menace II Society"
+          ],
+          "reasons": [
+            "فيلم من نفس السنة",
+            "فيلم عن معلم وطلابه",
+            "فيلم عصابات من التسعينات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gangsta%27s_Paradise",
+              "quote": "soundtrack to the film of Dangerous Minds starring Michelle Pfeiffer"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-sunflower",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«Sunflower» لـPost Malone هي أغنية فيلم «Spider-Man: Into the Spider-Verse».",
+          "subject": [
+            "Sunflower",
+            "Post Malone"
+          ],
+          "prompt": "«Sunflower» أغنية أي فيلم؟",
+          "options": [
+            "Spider-Man: Into the Spider-Verse",
+            "Venom",
+            "The Amazing Spider-Man 2",
+            "Big Hero 6"
+          ],
+          "reasons": [
+            "فيلم من عالم سبايدرمان بنفس السنة",
+            "فيلم سبايدرمان ثاني",
+            "فيلم أبطال كرتوني"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sunflower_(Post_Malone_and_Swae_Lee_song)",
+              "quote": "as a single from the soundtrack to the 2018 animated film Spider-Man: Into the Spider-Verse"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-what-was-i-made-for",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«What Was I Made For?» لـBillie Eilish هي أغنية فيلم «Barbie».",
+          "subject": [
+            "What Was I Made For?",
+            "Billie Eilish"
+          ],
+          "prompt": "«What Was I Made For?» أغنية أي فيلم؟",
+          "options": [
+            "Barbie",
+            "Wicked",
+            "Turning Red",
+            "No Time to Die"
+          ],
+          "reasons": [
+            "فيلم وردي بأغاني كثيرة",
+            "فيلم شاركت Billie Eilish في أغانيه",
+            "فيلم ثاني غنت له Billie Eilish"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/What_Was_I_Made_For%3F",
+              "quote": "as the fifth single from the soundtrack to the fantasy comedy film Barbie (2023)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-happy",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Happy» لـPharrell Williams هي أغنية فيلم «Despicable Me 2».",
+          "subject": [
+            "Happy",
+            "Pharrell Williams"
+          ],
+          "prompt": "«Happy» أغنية أي فيلم؟",
+          "options": [
+            "Despicable Me 2",
+            "The Lego Movie",
+            "Sing",
+            "Hotel Transylvania"
+          ],
+          "reasons": [
+            "فيلم كرتون بأغنية مرحة",
+            "فيلم كرتون غنائي",
+            "فيلم كرتون من نفس الفترة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Happy_(Pharrell_Williams_song)",
+              "quote": "the only single from the soundtrack album for the film Despicable Me 2 (2013)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-lose-my-mind",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Lose My Mind» لـDon Toliver هي أغنية فيلم «F1».",
+          "subject": [
+            "Lose My Mind",
+            "Don Toliver"
+          ],
+          "prompt": "«Lose My Mind» أغنية أي فيلم؟",
+          "options": [
+            "F1",
+            "Rush",
+            "Ford v Ferrari",
+            "Gran Turismo"
+          ],
+          "reasons": [
+            "فيلم عن الفورمولا 1",
+            "فيلم سباقات مشهور",
+            "فيلم سباقات قريب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lose_My_Mind_(Don_Toliver_song)",
+              "quote": "as the lead single from the soundtrack album of the film F1"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-i-dont-want-to-miss-a-thing",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«I Don't Want to Miss a Thing» لـAerosmith هي أغنية فيلم «Armageddon».",
+          "subject": [
+            "I Don't Want to Miss a Thing",
+            "Aerosmith"
+          ],
+          "prompt": "«I Don't Want to Miss a Thing» أغنية أي فيلم؟",
+          "options": [
+            "Armageddon",
+            "Deep Impact",
+            "Independence Day",
+            "Con Air"
+          ],
+          "reasons": [
+            "فيلم نيزك من نفس السنة",
+            "فيلم إنقاذ الأرض من التسعينات",
+            "فيلم أكشن من التسعينات بأغنية رومانسية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/I_Don%27t_Want_to_Miss_a_Thing",
+              "quote": "served as the theme song for the 1998 science fiction disaster film Armageddon"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-hold-my-hand",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Hold My Hand» لـLady Gaga هي أغنية فيلم «Top Gun: Maverick».",
+          "subject": [
+            "Hold My Hand",
+            "Lady Gaga"
+          ],
+          "prompt": "«Hold My Hand» أغنية أي فيلم؟",
+          "options": [
+            "Top Gun: Maverick",
+            "Mission: Impossible – Fallout",
+            "House of Gucci",
+            "Joker: Folie à Deux"
+          ],
+          "reasons": [
+            "فيلم ثاني لـTom Cruise",
+            "فيلم مثلت فيه Lady Gaga",
+            "فيلم غنت فيه Lady Gaga"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hold_My_Hand_(Lady_Gaga_song)",
+              "quote": "lead single for the movie soundtrack of Top Gun: Maverick (2022)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-golden",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«Golden» لـHUNTR/X هي أغنية فيلم «KPop Demon Hunters».",
+          "subject": [
+            "Golden",
+            "HUNTR/X"
+          ],
+          "prompt": "«Golden» أغنية أي فيلم؟",
+          "options": [
+            "KPop Demon Hunters",
+            "Elio",
+            "The Mitchells vs. the Machines",
+            "Trolls Band Together"
+          ],
+          "reasons": [
+            "فيلم كرتون من نفس السنة",
+            "فيلم كرتون من نفس الاستديو",
+            "فيلم كرتون فيه فرقة غنائية"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Golden_(Huntrix_song)",
+              "quote": "Huntrix in the 2025 animated musical urban fantasy film KPop Demon Hunters"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-cant-stop-the-feeling",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«Can't Stop the Feeling» لـJustin Timberlake هي أغنية فيلم «Trolls».",
+          "subject": [
+            "Can't Stop the Feeling",
+            "Justin Timberlake"
+          ],
+          "prompt": "«Can't Stop the Feeling» أغنية أي فيلم؟",
+          "options": [
+            "Trolls",
+            "Shrek the Third",
+            "Sing",
+            "Minions"
+          ],
+          "reasons": [
+            "فيلم كرتون بصوت Justin Timberlake",
+            "فيلم كرتون غنائي من نفس السنة",
+            "فيلم كرتون مرح من نفس الفترة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Can%27t_Stop_the_Feeling!",
+              "quote": "as the lead single of the soundtrack to the film Trolls (2016)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-try-everything",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Try Everything» لـShakira هي أغنية فيلم «Zootopia».",
+          "subject": [
+            "Try Everything",
+            "Shakira"
+          ],
+          "prompt": "«Try Everything» أغنية أي فيلم؟",
+          "options": [
+            "Zootopia",
+            "Madagascar",
+            "Rio",
+            "The Secret Life of Pets"
+          ],
+          "reasons": [
+            "فيلم كرتون أبطاله حيوانات",
+            "فيلم كرتون بأغاني لاتينية",
+            "فيلم حيوانات من نفس السنة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Try_Everything",
+              "quote": "recorded by Colombian singer Shakira for the 2016 Walt Disney Animation Studios film Zootopia"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-how-far-ill-go",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«How Far I'll Go» لـAuliʻi Cravalho هي أغنية فيلم «Moana».",
+          "subject": [
+            "How Far I'll Go",
+            "Auliʻi Cravalho"
+          ],
+          "prompt": "«How Far I'll Go» أغنية أي فيلم؟",
+          "options": [
+            "Moana",
+            "Frozen",
+            "Brave",
+            "Tangled"
+          ],
+          "reasons": [
+            "فيلم أميرات بأغنية حلم مشهورة",
+            "فيلم أميرة شجاعة",
+            "فيلم أميرة تحلم تطلع"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/How_Far_I%27ll_Go",
+              "quote": "two musical numbers from Disney's 2016 animated musical feature film Moana"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-remember-me",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Remember Me» لـBenjamin Bratt هي أغنية فيلم «Coco».",
+          "subject": [
+            "Remember Me",
+            "Benjamin Bratt"
+          ],
+          "prompt": "«Remember Me» أغنية أي فيلم؟",
+          "options": [
+            "Coco",
+            "Encanto",
+            "Soul",
+            "The Book of Life"
+          ],
+          "reasons": [
+            "فيلم عائلة لاتينية بأغاني",
+            "فيلم Pixar عن الموسيقى",
+            "فيلم كرتون مكسيكي قريب"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Remember_Me_(Coco_song)",
+              "quote": "is a song from the 2017 animated Disney/Pixar film Coco"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-jai-ho",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Jai Ho» لـA. R. Rahman هي أغنية فيلم «Slumdog Millionaire».",
+          "subject": [
+            "Jai Ho",
+            "A. R. Rahman"
+          ],
+          "prompt": "«Jai Ho» أغنية أي فيلم؟",
+          "options": [
+            "Slumdog Millionaire",
+            "3 Idiots",
+            "Lagaan",
+            "Life of Pi"
+          ],
+          "reasons": [
+            "فيلم هندي مشهور من نفس الفترة",
+            "فيلم هندي لحّن أغانيه A. R. Rahman",
+            "فيلم عالمي بطله هندي"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jai_Ho_(song)",
+              "quote": "is a song composed by A.R. Rahman for the 2008 film Slumdog Millionaire"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-young-and-beautiful",
+          "variant": "song-film",
+          "difficulty": "hard",
+          "brief": "«Young and Beautiful» لـLana Del Rey هي أغنية فيلم «The Great Gatsby».",
+          "subject": [
+            "Young and Beautiful",
+            "Lana Del Rey"
+          ],
+          "prompt": "«Young and Beautiful» أغنية أي فيلم؟",
+          "options": [
+            "The Great Gatsby",
+            "Moulin Rouge!",
+            "Maleficent",
+            "Romeo + Juliet"
+          ],
+          "reasons": [
+            "فيلم فخم لنفس المخرج",
+            "فيلم ثاني غنت له Lana Del Rey",
+            "فيلم ثاني لـLeonardo DiCaprio"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Young_and_Beautiful_(Lana_Del_Rey_song)",
+              "quote": "used for the soundtrack to the drama film The Great Gatsby"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-city-of-stars",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«City of Stars» لـRyan Gosling هي أغنية فيلم «La La Land».",
+          "subject": [
+            "City of Stars",
+            "Ryan Gosling"
+          ],
+          "prompt": "«City of Stars» أغنية أي فيلم؟",
+          "options": [
+            "La La Land",
+            "The Greatest Showman",
+            "Chicago",
+            "Begin Again"
+          ],
+          "reasons": [
+            "فيلم غنائي من نفس الفترة",
+            "فيلم غنائي مشهور",
+            "فيلم رومانسي عن الموسيقى"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/City_of_Stars",
+              "quote": "performed by Ryan Gosling and Emma Stone in the Damien Chazelle directed film La La Land (2016)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-rewrite-the-stars",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Rewrite the Stars» لـZac Efron هي أغنية فيلم «The Greatest Showman».",
+          "subject": [
+            "Rewrite the Stars",
+            "Zac Efron"
+          ],
+          "prompt": "«Rewrite the Stars» أغنية أي فيلم؟",
+          "options": [
+            "The Greatest Showman",
+            "La La Land",
+            "High School Musical",
+            "Hairspray"
+          ],
+          "reasons": [
+            "فيلم غنائي عن النجوم",
+            "فيلم غنائي ثاني لـZac Efron",
+            "فيلم غنائي ثاني لـZac Efron"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Rewrite_the_Stars",
+              "quote": "performed by Zac Efron and Zendaya for the film The Greatest Showman (2017)"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-we-dont-talk-about-bruno",
+          "variant": "song-film",
+          "difficulty": "easy",
+          "brief": "«We Don't Talk About Bruno» لـCarolina Gaitán هي أغنية فيلم «Encanto».",
+          "subject": [
+            "We Don't Talk About Bruno",
+            "Carolina Gaitán"
+          ],
+          "prompt": "«We Don't Talk About Bruno» أغنية أي فيلم؟",
+          "options": [
+            "Encanto",
+            "Coco",
+            "Luca",
+            "Moana"
+          ],
+          "reasons": [
+            "فيلم عائلة لاتينية بأغاني",
+            "فيلم كرتون من نفس السنة",
+            "فيلم Disney بأغاني مشهورة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/We_Don%27t_Talk_About_Bruno",
+              "quote": "is a song from Disney's 2021 animated musical film Encanto"
+            }
+          ]
+        },
+        {
+          "key": "international-music-song-film-lift-me-up",
+          "variant": "song-film",
+          "difficulty": "medium",
+          "brief": "«Lift Me Up» لـRihanna هي أغنية فيلم «Black Panther: Wakanda Forever».",
+          "subject": [
+            "Lift Me Up",
+            "Rihanna"
+          ],
+          "prompt": "«Lift Me Up» أغنية أي فيلم؟",
+          "options": [
+            "Black Panther: Wakanda Forever",
+            "Thor: Love and Thunder",
+            "Eternals",
+            "Avengers: Endgame"
+          ],
+          "reasons": [
+            "فيلم Marvel من نفس السنة",
+            "فيلم Marvel قريب منه",
+            "فيلم Marvel حزين ومشهور"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lift_Me_Up_(Rihanna_song)",
+              "quote": "lead single from the soundtrack album of the 2022 superhero film Black Panther: Wakanda Forever"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "duet-song",
+      "name": "وش الأغنية اللي جمعتهم؟",
+      "description": "صورة حقيقية وحدة فيها المغنيين الاثنين مع بعض، واللاعب يقول الأغنية اللي جمعتهم. المسموح بس الثنائيات اللي في القائمة (content-sources/music/international-music/duets.json): Lady Gaga وBruno Mars، Rosé وBruno Mars، Lady Gaga وBradley Cooper، The Kid LAROI وJustin Bieber، Wiz Khalifa وCharlie Puth، Post Malone وSwae Lee، Gotye وKimbra، Shakira وWyclef Jean، Billie Eilish وKhalid، Charlie Puth وSelena Gomez، Lil Nas X وBilly Ray Cyrus، Luis Fonsi وDaddy Yankee، Mark Ronson وBruno Mars، Sia وSean Paul، ZAYN وSia، Pitbull وKesha، DJ Snake وJustin Bieber، P!nk وNate Ruess. لازم يبان وجه الاثنين بوضوح، وما في الصورة أي كتابة فيها اسم الأغنية أو أسماؤهم. imageSubject هو search من answers، وimageKind «person». لو ما فيه صورة تجمعهم، اترك الثنائي.",
+      "playerSolve": "تعرف الاثنين، وتتذكر وش غنّوا مع بعض.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "duet",
+          "name": "الاثنين مع بعض",
+          "brief": "One photo with both singers of a famous duet in it, faces clear, no writing.",
+          "capacity": 18,
+          "prompt": "وش أغنيتهم؟"
+        }
+      ],
+      "capacity": 18,
+      "photographOnly": true,
+      "answers": [
+        {
+          "answer": "Die With a Smile",
+          "accepted": [
+            "داي وذ ا سمايل",
+            "داي ويذ أ سمايل"
+          ],
+          "search": "Lady Gaga and Bruno Mars together"
+        },
+        {
+          "answer": "APT.",
+          "accepted": [
+            "APT",
+            "Apartment",
+            "أبت",
+            "ابتو",
+            "اباتو",
+            "أباتشو"
+          ],
+          "search": "Rosé and Bruno Mars together"
+        },
+        {
+          "answer": "Shallow",
+          "accepted": [
+            "شالو",
+            "شالوو"
+          ],
+          "search": "Lady Gaga and Bradley Cooper together"
+        },
+        {
+          "answer": "Stay",
+          "accepted": [
+            "ستاي"
+          ],
+          "search": "The Kid LAROI and Justin Bieber together"
+        },
+        {
+          "answer": "See You Again",
+          "accepted": [
+            "سي يو اقين",
+            "سي يو أغين",
+            "سي يو اجين"
+          ],
+          "search": "Wiz Khalifa and Charlie Puth together"
+        },
+        {
+          "answer": "Sunflower",
+          "accepted": [
+            "سن فلاور",
+            "صن فلاور"
+          ],
+          "search": "Post Malone and Swae Lee together"
+        },
+        {
+          "answer": "Somebody That I Used to Know",
+          "accepted": [
+            "Somebody I Used to Know",
+            "سمبدي ذات اي يوزد تو نو"
+          ],
+          "search": "Gotye and Kimbra together"
+        },
+        {
+          "answer": "Hips Don't Lie",
+          "accepted": [
+            "Hips Dont Lie",
+            "هيبس دونت لاي"
+          ],
+          "search": "Shakira and Wyclef Jean together"
+        },
+        {
+          "answer": "Lovely",
+          "accepted": [
+            "لوفلي"
+          ],
+          "search": "Billie Eilish and Khalid together"
+        },
+        {
+          "answer": "We Don't Talk Anymore",
+          "accepted": [
+            "We Dont Talk Anymore",
+            "وي دونت توك انيمور"
+          ],
+          "search": "Charlie Puth and Selena Gomez together"
+        },
+        {
+          "answer": "Old Town Road",
+          "accepted": [
+            "اولد تاون رود",
+            "أولد تاون رود"
+          ],
+          "search": "Lil Nas X and Billy Ray Cyrus together"
+        },
+        {
+          "answer": "Despacito",
+          "accepted": [
+            "ديسباسيتو",
+            "دسباسيتو",
+            "ديسباسيتوو"
+          ],
+          "search": "Luis Fonsi and Daddy Yankee together"
+        },
+        {
+          "answer": "Uptown Funk",
+          "accepted": [
+            "اب تاون فنك",
+            "أبتاون فانك",
+            "ابتاون فنك"
+          ],
+          "search": "Mark Ronson and Bruno Mars together"
+        },
+        {
+          "answer": "Cheap Thrills",
+          "accepted": [
+            "تشيب ثريلز",
+            "شيب ثريلز"
+          ],
+          "search": "Sia and Sean Paul together"
+        },
+        {
+          "answer": "Dusk Till Dawn",
+          "accepted": [
+            "Dusk Til Dawn",
+            "دسك تل دون",
+            "داسك تيل دون"
+          ],
+          "search": "ZAYN and Sia together"
+        },
+        {
+          "answer": "Timber",
+          "accepted": [
+            "تيمبر",
+            "تمبر"
+          ],
+          "search": "Pitbull and Kesha together"
+        },
+        {
+          "answer": "Let Me Love You",
+          "accepted": [
+            "لت مي لوف يو",
+            "ليت مي لوف يو"
+          ],
+          "search": "DJ Snake and Justin Bieber together"
+        },
+        {
+          "answer": "Just Give Me a Reason",
+          "accepted": [
+            "Give Me a Reason",
+            "جست قيف مي ا ريزن",
+            "جست غيف مي أ ريزون"
+          ],
+          "search": "P!nk and Nate Ruess together"
+        }
+      ]
+    },
+    {
+      "familyKey": "cover-colour",
+      "name": "لون الغلاف",
+      "description": "غلاف ألبوم مشهور ينعرض بالألوان 3 ثواني ثم يصير أبيض وأسود، واللاعب يختار درجة لونه. المحرك يجيب الغلاف ويقيس اللون منه. الجزء اللي ينقاس مكتوب في آخر سطر السؤال: انسخه مثل ما هو في `colourTargetPart`. ممنوع اسم اللون في السؤال وفي وصف الصورة. كل سؤال من القائمة بالحرف (content-sources/music/international-music/cover-colour.json)، وممنوع أي غلاف من برا القائمة.",
+      "playerSolve": "يثبّت لون الغلاف في باله 3 ثواني، ثم يختار أقرب درجة له.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "closestSliderMode": "colour-hue",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "cover-colour",
+          "name": "لون الغلاف",
+          "brief": "The one colour of a famous album cover.",
+          "closestSliderMode": "colour-hue",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "international-music-cover-colour-brat",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «brat» لـCharli xcx لونه أخضر ليموني. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "brat",
+            "Charli xcx"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «brat»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Brat_(album)",
+              "quote": "The cover is a lime green square with the title in lowercase imposed in Arial font"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (white deluxe cover or remix album)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-multiply",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «× (Multiply)» لـEd Sheeran لونه أخضر. الجزء اللي ينقاس لونه (colourTargetPart): the painted background around the black x",
+          "subject": [
+            "× (Multiply)",
+            "Ed Sheeran"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Multiply»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/X_(Ed_Sheeran_album)",
+              "quote": "shows a large black lowercase letter x in a green background"
+            }
+          ],
+          "colourTargetPart": "the painted background around the black x",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-divide",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «÷ (Divide)» لـEd Sheeran لونه أزرق فاتح. الجزء اللي ينقاس لونه (colourTargetPart): the painted blue background",
+          "subject": [
+            "÷ (Divide)",
+            "Ed Sheeran"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Divide»",
+          "readings": [
+            {
+              "source": "cornellsun.com",
+              "url": "https://cornellsun.com/2017/03/10/test-spin-ed-sheeran-%c3%b7",
+              "quote": "The light blue turned out to correlate with the color of the album cover for his third studio album"
+            }
+          ],
+          "colourTargetPart": "the painted blue background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-subtract",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «- (Subtract)» لـEd Sheeran لونه أصفر. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "- (Subtract)",
+            "Ed Sheeran"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Subtract»",
+          "readings": [
+            {
+              "source": "bedfordshirelive.co.uk",
+              "url": "https://www.bedfordshirelive.co.uk/whats-on/music-nightlife/ed-sheeran-subtract-death-lutons-8205902",
+              "quote": "a yellow background featuring a depiction of Ed Sheeran's face"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-igor",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «IGOR» لـTyler, The Creator لونه وردي. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "IGOR",
+            "Tyler, The Creator"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «IGOR»",
+          "readings": [
+            {
+              "source": "numero.com",
+              "url": "https://numero.com/en/culture/with-igor-tyler-the-creator-signs-a-future-musical-classic/",
+              "quote": "On the pale pink album cover for Igor"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (yellow, blue or green CD versions)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-sour",
+          "variant": "cover-colour",
+          "difficulty": "easy",
+          "brief": "غلاف ألبوم «SOUR» لـOlivia Rodrigo لونه بنفسجي. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "SOUR",
+            "Olivia Rodrigo"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «SOUR»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sour_(album)",
+              "quote": "depicts Rodrigo standing against a purple backdrop"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-changes",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Changes» لـJustin Bieber لونه أحمر. الجزء اللي ينقاس لونه (colourTargetPart): the red tint over the whole cover",
+          "subject": [
+            "Changes",
+            "Justin Bieber"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Changes»",
+          "readings": [
+            {
+              "source": "iheart.com",
+              "url": "https://iheart.com/content/2020-01-28-justin-bieber-unveils-release-date-cover-art-for-new-album-changes",
+              "quote": "the all-red cover art for the LP"
+            }
+          ],
+          "colourTargetPart": "the red tint over the whole cover",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-short-n-sweet",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Short n' Sweet» لـSabrina Carpenter لونه أزرق. الجزء اللي ينقاس لونه (colourTargetPart): the sky background",
+          "subject": [
+            "Short n' Sweet",
+            "Sabrina Carpenter"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Short n' Sweet»",
+          "readings": [
+            {
+              "source": "thetab.com",
+              "url": "https://thetab.com/uk/2024/06/05/sabrina-carpenter-slammed-for-copying-artwork-for-new-album-cover-short-n-sweet-368646",
+              "quote": "a photo of her in front of a bright blue background, looking over her shoulder"
+            }
+          ],
+          "colourTargetPart": "the sky background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (deluxe or signed versions)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-nothing-was-the-same",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Nothing Was the Same» لـDrake لونه أزرق سماوي. الجزء اللي ينقاس لونه (colourTargetPart): the blue sky",
+          "subject": [
+            "Nothing Was the Same",
+            "Drake"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Nothing Was the Same»",
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Nothing_Was_the_Same",
+              "quote": "Both covers are set against a blissful cloudy blue sky"
+            }
+          ],
+          "colourTargetPart": "the blue sky",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (either the child or the adult cover; both have the same sky)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-flower-boy",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Flower Boy» لـTyler, The Creator لونه برتقالي. الجزء اللي ينقاس لونه (colourTargetPart): the orange sky",
+          "subject": [
+            "Flower Boy",
+            "Tyler, The Creator"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Flower Boy»",
+          "readings": [
+            {
+              "source": "itsnicethat.com",
+              "url": "https://www.itsnicethat.com/articles/eric-white-tyler-the-creator-art-020817",
+              "quote": "tangerine skies, a field of sunflowers and a buzzing fleet of supersized bees"
+            }
+          ],
+          "colourTargetPart": "the orange sky",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (the drawn alternate cover)"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-doo-wops-and-hooligans",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «Doo-Wops & Hooligans» لـBruno Mars لونه أصفر. الجزء اللي ينقاس لونه (colourTargetPart): the plain background",
+          "subject": [
+            "Doo-Wops & Hooligans",
+            "Bruno Mars"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «Doo-Wops & Hooligans»",
+          "readings": [
+            {
+              "source": "peoplesgdarchive.org",
+              "url": "https://peoplesgdarchive.org/item/12822/doo-wops-and-hooligans-by-bruno-mars-album-cover",
+              "quote": "the use of yellow in color psychology often represents happiness or optimism"
+            }
+          ],
+          "colourTargetPart": "the plain background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover"
+          ]
+        },
+        {
+          "key": "international-music-cover-colour-sos",
+          "variant": "cover-colour",
+          "difficulty": "medium",
+          "brief": "غلاف ألبوم «SOS» لـSZA لونه أزرق غامق. الجزء اللي ينقاس لونه (colourTargetPart): the sea that fills the background",
+          "subject": [
+            "SOS",
+            "SZA"
+          ],
+          "prompt": "تذكّر لون غلاف ألبوم «SOS»",
+          "readings": [
+            {
+              "source": "nme.com",
+              "url": "https://www.nme.com/news/music/sza-shares-moody-nobody-gets-me-video-3364418",
+              "quote": "The cover features SZA sitting on the edge of a white diving board, surrounded by deep blue water"
+            }
+          ],
+          "colourTargetPart": "the sea that fills the background",
+          "pictureShows": "the album's front cover, whole",
+          "pictureHides": [
+            "another edition of the cover (the SOS Deluxe: LANA cover)"
+          ]
+        }
+      ]
     }
   ]
 }

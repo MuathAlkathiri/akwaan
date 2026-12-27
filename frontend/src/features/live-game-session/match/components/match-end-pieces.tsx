@@ -343,51 +343,107 @@ export function HolderAvatar({
   );
 }
 
-const CONFETTI = Array.from({ length: 48 }, (_, index) => {
-  // Scattered the same way every time, so a re-render moves nothing.
-  const pick = (salt: number) => ((index * 37 + salt * 53) % 101) / 101;
+// Scattered the same way every time, so a re-render moves nothing.
+const scatter = (index: number, salt: number) =>
+  ((index * 37 + salt * 53) % 101) / 101;
+const TONES = ["gold", "team", "cream", "gold", "tint"] as const;
+
+/** The rain: it starts with the crown and keeps coming for the whole cheer. */
+const RAIN = Array.from({ length: 130 }, (_, index) => {
+  const pick = (salt: number) => scatter(index, salt);
   return {
-    left: `${(index * 2.08 + pick(1) * 2).toFixed(1)}%`,
+    // Two of three fall behind the words and the numbers.
+    front: index % 3 === 0,
     style: {
+      left: `${((index * 7.7 + pick(1) * 5) % 100).toFixed(1)}%`,
       "--rest": `${Math.round(4 + pick(2) * 88)}%`,
-      "--t": `${(2.2 + pick(3) * 1.6).toFixed(2)}s`,
-      "--d": `${(pick(4) * 1.1).toFixed(2)}s`,
+      "--t": `${(3 + pick(3) * 2).toFixed(2)}s`,
+      "--d": `${((index / 130) * 6.4).toFixed(2)}s`,
       "--x": `${Math.round(pick(5) * 120 - 60)}px`,
       "--q": `${Math.round(pick(6) * 900 - 450)}deg`,
     } as CSSProperties,
-    tone: ["gold", "team", "cream", "gold", "tint"][index % 5]!,
+    tone: TONES[index % 5]!,
+  };
+});
+
+/** Two bursts from the lower corners as the crown lands. */
+const BURST = Array.from({ length: 44 }, (_, index) => {
+  const pick = (salt: number) => scatter(index, salt + 7);
+  const side = index % 2 ? 1 : -1;
+  return {
+    style: {
+      left: side > 0 ? "2%" : "98%",
+      "--bx": `${Math.round(side * (120 + pick(1) * 520))}px`,
+      "--by": `${Math.round(-260 - pick(2) * 380)}px`,
+      "--t": `${(1.9 + pick(3) * 0.9).toFixed(2)}s`,
+      "--d": `${(pick(4) * 0.25).toFixed(2)}s`,
+      "--q": `${Math.round(pick(6) * 1200 - 600)}deg`,
+    } as CSSProperties,
+    tone: TONES[index % 5]!,
   };
 });
 
 /** How long the last piece takes to leave the screen. */
-export const CONFETTI_MS = 5000;
+export const CONFETTI_MS = 11_500;
+/** A draw's few pieces are gone sooner. */
+export const DRAW_CONFETTI_MS = 6000;
 
-/** Confetti falling once, in the winner's colour, gold and cream. */
-export function EndConfetti({ slot }: { slot: TeamSlot }) {
-  return (
+function pieceTone(tone: (typeof TONES)[number], slot: TeamSlot): string {
+  if (tone === "gold") return "bg-[var(--look-gold)]";
+  if (tone === "cream") return "bg-[var(--look-cream)]";
+  return tone === "team" ? SLOT_FILL[slot] : "bg-[var(--look-lavender)]";
+}
+
+const PIECE = "absolute block h-[18px] w-[11px] rounded-[3px]";
+
+/**
+ * Confetti when the crown lands: two bursts and a long rain in the winner's
+ * colour, gold and cream. With no winner, a short light rain in both teams'.
+ */
+export function EndConfetti({ slot }: { slot?: TeamSlot }) {
+  const rain = slot ? RAIN : RAIN.slice(0, 54).filter((_, i) => i % 2 === 0);
+  const layer = (front: boolean) => (
     <span
       aria-hidden
-      data-testid="match-end-confetti"
-      className="pointer-events-none absolute inset-0 z-[4] overflow-hidden"
+      data-testid={front ? "match-end-confetti" : "match-end-confetti-back"}
+      data-draw={slot ? undefined : "true"}
+      className={cn(
+        "pointer-events-none absolute inset-0 overflow-hidden",
+        styles.confettiLayer,
+        front && "z-[4]",
+      )}
     >
-      {CONFETTI.map((piece, index) => (
-        <i
-          key={index}
-          className={cn(
-            "absolute block h-[18px] w-[11px] rounded-[3px]",
-            styles.fall,
-            piece.tone === "gold"
-              ? "bg-[var(--look-gold)]"
-              : piece.tone === "cream"
-                ? "bg-[var(--look-cream)]"
-                : piece.tone === "team"
-                  ? SLOT_FILL[slot]
-                  : "bg-[var(--look-lavender)]",
-          )}
-          style={{ left: piece.left, ...piece.style }}
-        />
-      ))}
+      {rain.map((piece, index) =>
+        piece.front === front ? (
+          <i
+            key={index}
+            className={cn(
+              PIECE,
+              styles.fall,
+              slot
+                ? pieceTone(piece.tone, slot)
+                : SLOT_FILL[index % 2 ? "1" : "2"],
+            )}
+            style={piece.style}
+          />
+        ) : null,
+      )}
+      {front &&
+        slot &&
+        BURST.map((piece, index) => (
+          <i
+            key={`burst-${index}`}
+            className={cn(PIECE, styles.burst, pieceTone(piece.tone, slot))}
+            style={piece.style}
+          />
+        ))}
     </span>
+  );
+  return (
+    <>
+      {layer(false)}
+      {layer(true)}
+    </>
   );
 }
 

@@ -236,7 +236,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
     {
       "familyKey": "animal-close-up",
       "name": "لقطة مقرّبة",
-      "description": "صورة حقيقية مكبّرة لجزء واحد مميز من حيوان من السكوب، والجزء يدل على حيوان واحد بس من حيوانات العالم كلها، ويتعرف عليه اللي يعرف الحيوان في ثانيتين إلى ثلاث. الحيوانات الستة والجزء المسموح لكل واحد: السلحفاة (راس السلحفاة الخضراء ومنقارها مع أول الصدفة، أو دروع الصدفة تملأ الإطار)، الأخطبوط (ذراع ملفوفة عليها صفين مصّاصات مدوّرة)، الحوت (ذيل الحوت الأحدب مرفوع فوق الماي بفصّيه الاثنين)، الدلفين (راس الدلفين قاروري الأنف من الجنب: المنقار والفم والعين)، حصان البحر (الراس من الجنب: الخطم الأنبوبي والتاج)، القرش (فم القرش الأبيض الكبير الحي مفتوح وصفوف الأسنان المثلثة). الفقمة وقنديل البحر ونجم البحر ما لهم لقطة مقرّبة أبدًا، والهامور ما له صورة. ممنوع: الزعنفة الظهرية بروحها فوق الماي (قرش أو دلفين)، وذيل الدلفين بروحه، والظهر الرمادي أو النافورة بروحها للحوت، والجلد أو العين بروحها، والذيل الملفوف بروحه لحصان البحر، والفك المحنّط والأسنان بروحها، والأوركا وقرش الحوت والحبار والسبيط والتنين البحري، وأي حيوان ثاني في الصورة، وأي كتابة أو لافتة أو علامة مائية (D-013). نفس الحيوان ما ينكتب مرتين في هالعائلة؛ وصورته الكاملة في «صورة كاملة» سؤال ثاني (قرار المالك). imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والجزء و«close-up» (مثل «Humpback whale tail fluke»، «Octopus arm suckers close-up»، «Green sea turtle head close-up»، «Seahorse head close-up»)، بدون وصف الإطار، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء طبيعي (فوق الماي بضوء النهار أو تحت الماي بضوء الشمس)، مو مولّدة ولا رسم ولا غامقة. صورة الحوض تنقبل بس لو ما يبين زجاج ولا انعكاس ولا طرف الحوض ولا لوحة. في «نقش الصدفة» و«عضو مميز» الجزء يملأ الإطار. altText يبدأ «لقطة مقرّبة لـ» ويسمّي الجزء، والفحص البصري يتأكد إن الجزء المكتوب في closeUpPart باين، وإلا تنرفض. السهل جدًا (راس حصان البحر) بصعوبة easy بس. acceptedAnswers: الاسم العربي والكتابات الثانية والاسم الإنجليزي الشائع من answers بالحرف، وما ينقبل أي اسم لهجي (جرجور، حمسة، فرس البحر، عجل البحر)؛ والمحرك يكتب القائمة كاملة من answers والصعوبة من veryEasy. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X».",
+      "description": "صورة حقيقية مكبّرة لجزء واحد مميز من حيوان من السكوب، والجزء يدل على حيوان واحد بس من حيوانات العالم كلها، ويتعرف عليه اللي يعرف الحيوان في ثانيتين إلى ثلاث. الحيوانات الستة والجزء المسموح لكل واحد: السلحفاة (راس السلحفاة الخضراء ومنقارها مع أول الصدفة، أو دروع الصدفة تملأ الإطار)، الأخطبوط (ذراع ملفوفة عليها صفين مصّاصات مدوّرة)، الحوت (ذيل الحوت الأحدب مرفوع فوق الماي بفصّيه الاثنين)، الدلفين (راس الدلفين قاروري الأنف من الجنب: المنقار والفم والعين)، حصان البحر (الراس من الجنب: الخطم الأنبوبي والتاج)، القرش (فم القرش الأبيض الكبير الحي مفتوح وصفوف الأسنان المثلثة). الفقمة وقنديل البحر ونجم البحر ما لهم لقطة مقرّبة أبدًا، والهامور ما له صورة. ممنوع: الزعنفة الظهرية بروحها فوق الماي (قرش أو دلفين)، وذيل الدلفين بروحه، والظهر الرمادي أو النافورة بروحها للحوت، والجلد أو العين بروحها، والذيل الملفوف بروحه لحصان البحر، والفك المحنّط والأسنان بروحها، والأوركا وقرش الحوت والحبار والسبيط والتنين البحري، وأي حيوان ثاني في الصورة، وأي كتابة أو لافتة أو علامة مائية (D-013). نفس الحيوان ما ينكتب مرتين في هالعائلة؛ وصورته الكاملة في «صورة كاملة» سؤال ثاني (قرار المالك). imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والجزء و«close-up» (مثل «Humpback whale tail fluke»، «Octopus arm suckers close-up»، «Green sea turtle head close-up»، «Seahorse head close-up»)، بدون وصف الإطار، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء طبيعي (فوق الماي بضوء النهار أو تحت الماي بضوء الشمس)، مو مولّدة ولا رسم ولا غامقة. صورة الحوض تنقبل بس لو ما يبين زجاج ولا انعكاس ولا طرف الحوض ولا لوحة. في «نقش الصدفة» و«عضو مميز» الجزء يملأ الإطار. altText يبدأ «لقطة مقرّبة لـ» ويسمّي الجزء، والفحص البصري يتأكد إن الجزء المكتوب في closeUpPart باين، وإلا تنرفض. السهل جدًا (راس حصان البحر) بصعوبة easy بس. acceptedAnswers: الاسم العربي والكتابات الثانية والاسم الإنجليزي الشائع من answers بالحرف، وما ينقبل أي اسم لهجي (جرجور، حمسة، فرس البحر، عجل البحر)؛ والمحرك يكتب القائمة كاملة من answers والصعوبة من veryEasy. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X». نوّع الحيوانات: لا ترجع لحيوان له صورة منشورة أو مرفوضة قبل ما تخلص باقي القائمة.",
       "playerSolve": "تعرّف على الحيوان من الجزء المكبّر وقل اسمه بسرعة.",
       "modality": "image",
       "evidenceType": "image",
@@ -341,7 +341,9 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
           "name": "نقش الصدفة",
           "brief": "دروع صدفة السلحفاة تملأ الإطار، وحدودها باينة",
           "prompt": "وش هذا الحيوان؟",
-          "pictureFraming": "detail"
+          "pictureFraming": "detail",
+          "status": "paused",
+          "pausedReason": "صارت عائلة لحالها: «جلد مين؟» (animal-skin)، مراجعة المالك 2026-12-26"
         },
         {
           "key": "feature",
@@ -362,7 +364,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
     {
       "familyKey": "animal-full-photo",
       "name": "صورة كاملة",
-      "description": "صورة حقيقية واضحة لحيوان واحد من السكوب بدون تكبير، والحيوان كله داخل الإطار. الحيوانات التسعة والنوع الثابت لكل واحد: السلحفاة (السلحفاة الخضراء البحرية)، الحوت (الحوت الأحدب بس)، نجم البحر (نجم بخمس أذرع)، قنديل البحر (قنديل القمر)، الأخطبوط (أخطبوط حقيقي، يُفضّل الشائع)، الدلفين (قاروري الأنف)، الفقمة (فقمة الميناء)، حصان البحر، القرش (القرش الأبيض الكبير). الهامور ما له صورة. ممنوع في الصورة: الحوت الأزرق والأوركا وقرش الحوت والبيلوغا والنروال، وخنزير البحر، وأبو مطرقة، والحبار والسبيط، والسلحفاة البرية والنهرية، وأسد البحر والفظ وفيل البحر، والبرتغالي الحربي، والنجم الهش ونجم تاج الشوك وقنفذ البحر، والتنين البحري والسمكة الأنبوبية، وقضبان قفص الغوص، وأي حيوان ميت أو ناشف أو في صحن أو سوق، وعروض الحدائق فيها ناس أو كتابة. نفس الحيوان ما ينكتب مرتين في هالعائلة؛ ولقطته المقرّبة في «لقطة مقرّبة» سؤال ثاني (قرار المالك). الصعوبة تجي من الحركة أو الوضعية، مو من صورة باهتة أو مظلمة أو ماي عكر: الحوت والقرش والسلحفاة والدلفين يجون «في حركة» قبل «بوضعية واضحة». الصورة البديهية لقنديل البحر ونجم البحر وحصان البحر والدلفين بصعوبة easy بس. وقالب «بوضعية واضحة» سؤال واحد بالكثير في الدفعة من ثلاث. بورتريه الراس أو الراس والكتف ما ينفع. imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والوضعية (مثل «Humpback whale breaching»، «Green sea turtle swimming»، «Harbor seal on rocks»، «Moon jellyfish swimming»)، بدون وصف الإطار ولا المكان، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء طبيعي (فوق الماي بضوء النهار أو تحت الماي بضوء الشمس)، مو مولّدة ولا رسم ولا غامقة. صورة الحوض تنقبل بس لو ما يبين زجاج ولا انعكاس ولا طرف الحوض ولا لوحة. altText يقول «الجسم كله داخل الإطار»، لأن الفحص البصري يقارن الإطار بالصورة. acceptedAnswers: الاسم العربي والكتابات الثانية والاسم الإنجليزي الشائع من answers بالحرف، وما ينقبل أي اسم لهجي (جرجور، حمسة، فرس البحر، عجل البحر)؛ والمحرك يكتب القائمة كاملة من answers والصعوبة من veryEasy. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X».",
+      "description": "صورة حقيقية واضحة لحيوان واحد من السكوب بدون تكبير، والحيوان كله داخل الإطار. الحيوانات التسعة والنوع الثابت لكل واحد: السلحفاة (السلحفاة الخضراء البحرية)، الحوت (الحوت الأحدب بس)، نجم البحر (نجم بخمس أذرع)، قنديل البحر (قنديل القمر)، الأخطبوط (أخطبوط حقيقي، يُفضّل الشائع)، الدلفين (قاروري الأنف)، الفقمة (فقمة الميناء)، حصان البحر، القرش (القرش الأبيض الكبير). الهامور ما له صورة. ممنوع في الصورة: الحوت الأزرق والأوركا وقرش الحوت والبيلوغا والنروال، وخنزير البحر، وأبو مطرقة، والحبار والسبيط، والسلحفاة البرية والنهرية، وأسد البحر والفظ وفيل البحر، والبرتغالي الحربي، والنجم الهش ونجم تاج الشوك وقنفذ البحر، والتنين البحري والسمكة الأنبوبية، وقضبان قفص الغوص، وأي حيوان ميت أو ناشف أو في صحن أو سوق، وعروض الحدائق فيها ناس أو كتابة. نفس الحيوان ما ينكتب مرتين في هالعائلة؛ ولقطته المقرّبة في «لقطة مقرّبة» سؤال ثاني (قرار المالك). الصعوبة تجي من الحركة أو الوضعية، مو من صورة باهتة أو مظلمة أو ماي عكر: الحوت والقرش والسلحفاة والدلفين يجون «في حركة» قبل «بوضعية واضحة». الصورة البديهية لقنديل البحر ونجم البحر وحصان البحر والدلفين بصعوبة easy بس. وقالب «بوضعية واضحة» سؤال واحد بالكثير في الدفعة من ثلاث. بورتريه الراس أو الراس والكتف ما ينفع. imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والوضعية (مثل «Humpback whale breaching»، «Green sea turtle swimming»، «Harbor seal on rocks»، «Moon jellyfish swimming»)، بدون وصف الإطار ولا المكان، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء طبيعي (فوق الماي بضوء النهار أو تحت الماي بضوء الشمس)، مو مولّدة ولا رسم ولا غامقة. صورة الحوض تنقبل بس لو ما يبين زجاج ولا انعكاس ولا طرف الحوض ولا لوحة. altText يقول «الجسم كله داخل الإطار»، لأن الفحص البصري يقارن الإطار بالصورة. acceptedAnswers: الاسم العربي والكتابات الثانية والاسم الإنجليزي الشائع من answers بالحرف، وما ينقبل أي اسم لهجي (جرجور، حمسة، فرس البحر، عجل البحر)؛ والمحرك يكتب القائمة كاملة من answers والصعوبة من veryEasy. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X». نوّع الحيوانات: لا ترجع لحيوان له صورة منشورة أو مرفوضة قبل ما تخلص باقي القائمة.",
       "playerSolve": "شوف الحيوان وقل اسمه بسرعة.",
       "modality": "image",
       "evidenceType": "image",
@@ -1393,7 +1395,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Blue whale calves measure about 7 m (23 ft.) in length."
             }
           ],
-          "prompt": "صغير الحوت الأزرق يوم ينولد، كم طوله تقريبًا؟",
+          "prompt": "كم متر طول صغير الحوت الأزرق وقت ولادته؟",
           "correctValue": 7.0,
           "slider": {
             "min": 0,
@@ -1423,7 +1425,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Newborn calves are 13 feet long and weigh about a ton."
             }
           ],
-          "prompt": "حوت العنبر توّه مولود، كم طوله تقريبًا؟",
+          "prompt": "كم متر طول صغير حوت العنبر وقت ولادته؟",
           "correctValue": 4.0,
           "slider": {
             "min": 0,
@@ -1453,7 +1455,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "are about 2.4 m (7 ft 10 in) long"
             }
           ],
-          "prompt": "كم طول صغير الأوركا أول ما يطلع من بطن أمه تقريبًا؟",
+          "prompt": "كم متر طول صغير الأوركا وقت ولادته؟",
           "correctValue": 2.4,
           "slider": {
             "min": 0,
@@ -1483,7 +1485,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Calves are approximately 5 feet in length"
             }
           ],
-          "prompt": "النروال هو الحوت اللي له ناب طويل قدّامه. المولود منه كم طوله تقريبًا؟",
+          "prompt": "كم متر طول صغير النروال وقت ولادته؟",
           "correctValue": 1.5,
           "slider": {
             "min": 0,
@@ -1513,7 +1515,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Reaching a height of up to 1.8 m (6 ft.) in a large adult male"
             }
           ],
-          "prompt": "الزعنفة الواقفة على ظهر ذكر الأوركا، لين كم يوصل ارتفاعها تقريبًا؟",
+          "prompt": "كم متر ارتفاع زعنفة ظهر ذكر الأوركا؟",
           "correctValue": 1.8,
           "slider": {
             "min": 0,
@@ -1543,7 +1545,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "swordlike, spiral tusk up to 10 feet long"
             }
           ],
-          "prompt": "لو قست أطول ناب عند النروال، كم متر يطلع معك تقريبًا؟",
+          "prompt": "كم متر أطول ناب عند النروال؟",
           "correctValue": 3.0,
           "slider": {
             "min": 0,
@@ -1573,7 +1575,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "which can grow up to 1m long"
             }
           ],
-          "prompt": "ذكر الفظ أنيابه طويلة بشكل مبالغ فيه. أقصى طول للناب الواحد كم تقريبًا؟",
+          "prompt": "كم متر أطول ناب عند الفظ؟",
           "correctValue": 1.0,
           "slider": {
             "min": 0,
@@ -1603,7 +1605,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "spanning up to 12.5 feet from the tip of one front claw to the other"
             }
           ],
-          "prompt": "أكبر سلطعون في العالم لو فرد أرجله، كم متر من طرف لطرف تقريبًا؟",
+          "prompt": "كم متر أكبر سلطعون في العالم بأرجله المفرودة؟",
           "correctValue": 3.7,
           "slider": {
             "min": 0,
@@ -1633,7 +1635,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "It can grow up to 20 feet in length"
             }
           ],
-          "prompt": "قرش المطرقة الكبير، أطول واحد فيهم كم متر تقريبًا؟",
+          "prompt": "كم متر أطول قرش مطرقة؟",
           "correctValue": 6.0,
           "slider": {
             "min": 0,
@@ -1663,7 +1665,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "these fish can grow to 4.45 meters (14.6 feet) long"
             }
           ],
-          "prompt": "لو مدّدت أكبر سمكة أبو سيف مع سيفها، كم طولها تقريبًا؟",
+          "prompt": "كم متر أكبر سمكة أبو سيف مع سيفها؟",
           "correctValue": 4.5,
           "slider": {
             "min": 0,
@@ -1694,7 +1696,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "growing up to seven feet long"
             }
           ],
-          "prompt": "السلحفاة الجلدية أكبر سلحفاة عايشة. الكبيرة منها في العادة يوصل طولها لين كم تقريبًا؟",
+          "prompt": "كم متر طول السلحفاة الجلدية الكبيرة؟",
           "correctValue": 2.1,
           "slider": {
             "min": 0,
@@ -1724,7 +1726,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "can reach 10 feet in length"
             }
           ],
-          "prompt": "قنديل البحر الصندوقي جسمه قد الراس. أطول خيط من خيوطه اللاسعة كم متر تقريبًا؟",
+          "prompt": "كم متر أطول خيط في قنديل البحر الصندوقي؟",
           "correctValue": 3.0,
           "slider": {
             "min": 0,
@@ -1754,7 +1756,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "referring to the four teeth of the type genus"
             }
           ],
-          "prompt": "السمكة المنفوخة لها فم كأنه منقار. هالمنقار مكوّن من كم سن؟",
+          "prompt": "كم سن في منقار السمكة المنفوخة؟",
           "correctValue": 4,
           "slider": {
             "min": 0,
@@ -1784,7 +1786,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "There are five teeth in most sea urchins"
             }
           ],
-          "prompt": "قنفذ البحر كله شوك وما يبان له فم، بس عنده أسنان. كم سن؟",
+          "prompt": "كم سن عند قنفذ البحر؟",
           "correctValue": 5,
           "slider": {
             "min": 0,
@@ -1814,7 +1816,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "they have eight arms and two longer feeding tentacles"
             }
           ],
-          "prompt": "الحبار عنده أذرع قصيرة ومعها لوامس طويلة. كم المجموع؟",
+          "prompt": "كم ذراع ولامسة عند الحبار بالمجموع؟",
           "correctValue": 10,
           "slider": {
             "min": 0,
@@ -1844,7 +1846,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "And not just one or two eyes, but 24 in total."
             }
           ],
-          "prompt": "قنديل البحر الصندوقي شكله كيس شفاف، بس له عيون! كم عين؟",
+          "prompt": "كم عين عند قنديل البحر الصندوقي؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -1874,7 +1876,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "It has fifteen to twenty-four arms"
             }
           ],
-          "prompt": "نجم البحر المعروف له 5 أذرع. بس فيه نوع اسمه نجم دوّار الشمس، لين كم ذراع يوصل؟",
+          "prompt": "كم أكثر عدد أذرع عند نجم دوّار الشمس؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -1904,7 +1906,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "(40 to 56 teeth total)"
             }
           ],
-          "prompt": "افتح فم الأوركا وعدّ أسنانها. أكثر عدد ممكن تلقاه كم سن؟",
+          "prompt": "كم أكثر عدد أسنان عند الأوركا؟",
           "correctValue": 56,
           "slider": {
             "min": 0,
@@ -1934,7 +1936,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Three of their five pairs of legs have claws"
             }
           ],
-          "prompt": "الاستاكوزا كم رجل لها، لو حسبنا المقصّين الكبار معها؟",
+          "prompt": "كم رجل عند الاستاكوزا مع المقصّين؟",
           "correctValue": 10,
           "slider": {
             "min": 0,
@@ -1964,7 +1966,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "90 percent of that time is spent underwater"
             }
           ],
-          "prompt": "فقمة الفيل تتنفس هوا مثلنا. وهي في البحر، كم بالمية من وقتها تقضيه تحت الماي تقريبًا؟",
+          "prompt": "كم بالمية من وقتها تقضي فقمة الفيل تحت الماي؟",
           "correctValue": 90,
           "slider": {
             "min": 0,
@@ -1995,7 +1997,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "40% of all shark species lay eggs"
             }
           ],
-          "prompt": "فيه قروش تبيض وقروش تولد. كم بالمية من أنواع القرش تبيض تقريبًا؟",
+          "prompt": "كم بالمية من أنواع القرش تبيض؟",
           "correctValue": 40,
           "slider": {
             "min": 0,
@@ -2025,7 +2027,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "is about a third the length of their body"
             }
           ],
-          "prompt": "حوت العنبر مشهور براسه الضخم. راسه كم بالمية من طول جسمه تقريبًا؟",
+          "prompt": "كم بالمية ياخذ راس حوت العنبر من طوله؟",
           "correctValue": 33,
           "slider": {
             "min": 0,
@@ -2055,7 +2057,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Parrotfish spend 90 percent of their time feeding"
             }
           ],
-          "prompt": "سمكة الببغاء لا صحت بدت تاكل. كم بالمية من يومها رايح في الأكل تقريبًا؟",
+          "prompt": "كم بالمية من يومها تاكل سمكة الببغاء؟",
           "correctValue": 90,
           "slider": {
             "min": 0,
@@ -2085,7 +2087,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "supporting about 25 percent of all marine creatures"
             }
           ],
-          "prompt": "الشعاب المرجانية ما تغطي حتى 1% من قاع البحر. بس كم بالمية من كائنات البحر تعتمد عليها تقريبًا؟",
+          "prompt": "كم بالمية من كائنات البحر تعتمد على المرجان؟",
           "correctValue": 25,
           "slider": {
             "min": 0,
@@ -2166,7 +2168,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "with a top speed of up to 35km/h"
             }
           ],
-          "prompt": "الفظ شكله ثقيل وكسلان. لو شد حيله في السباحة، كم سرعته تقريبًا؟",
+          "prompt": "كم أقصى سرعة للفظ وهو يسبح؟",
           "correctValue": 35,
           "slider": {
             "min": 0,
@@ -2196,7 +2198,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "is capable of speeds of up to 9 kilometres per hour"
             }
           ],
-          "prompt": "ثعلب البحر وهو غاطس يسبح، كم أقصى سرعته تقريبًا؟",
+          "prompt": "كم أقصى سرعة لثعلب البحر وهو غاطس؟",
           "correctValue": 9,
           "slider": {
             "min": 0,
@@ -2226,7 +2228,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "evidence suggests they can live over 200 years"
             }
           ],
-          "prompt": "فيه حوت في القطب الشمالي يعتبرونه أطول الثدييات عمر. العلماء يقولون إنه ممكن يعدّي كم سنة؟",
+          "prompt": "كم سنة ممكن يعيش حوت القطب الشمالي؟",
           "correctValue": 200,
           "slider": {
             "min": 0,
@@ -2256,7 +2258,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "it is believed they may live to be 100 years old"
             }
           ],
-          "prompt": "يتوقعون إن الاستاكوزا الأمريكية ممكن تعمّر لين كم سنة تقريبًا؟",
+          "prompt": "كم سنة ممكن تعيش الاستاكوزا الأمريكية؟",
           "correctValue": 100,
           "slider": {
             "min": 0,
@@ -2286,7 +2288,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The maximum lifespan of female orcas in the wild is believed to be 80 to 90 years"
             }
           ],
-          "prompt": "جدّة الأوركا تقود العيلة سنين. العلماء يقدّرون إنها ممكن تعيش لين كم سنة تقريبًا؟",
+          "prompt": "كم سنة ممكن تعيش أنثى الأوركا؟",
           "correctValue": 90,
           "slider": {
             "min": 0,
@@ -2316,7 +2318,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "dugongs may live up to 70 years"
             }
           ],
-          "prompt": "الأطوم، بقرة البحر اللي عندنا في البحر الأحمر والخليج، لين كم سنة ممكن يعيش تقريبًا؟",
+          "prompt": "كم سنة ممكن يعيش الأطوم، بقرة البحر؟",
           "correctValue": 70,
           "slider": {
             "min": 0,
@@ -2346,7 +2348,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The average lifespan of a walrus is up to 40 years"
             }
           ],
-          "prompt": "الفظ في الطبيعة، يعيش عادة لين كم سنة تقريبًا؟",
+          "prompt": "كم سنة يعيش الفظ في الطبيعة؟",
           "correctValue": 40,
           "slider": {
             "min": 0,
@@ -2376,7 +2378,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "occupy depths from the surface to 1000 meters"
             }
           ],
-          "prompt": "التونة زرقاء الزعنفة تغوص كثير تدوّر أكلها. لين كم متر توصل غوصاتها العادية تقريبًا؟",
+          "prompt": "لين كم متر تغوص التونة زرقاء الزعنفة عادة؟",
           "correctValue": 1000,
           "slider": {
             "min": 0,
@@ -2406,7 +2408,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Belugas can reach depths of 3,300 ft."
             }
           ],
-          "prompt": "البيلوغا، الحوت الأبيض اللي كأنه يبتسم، لين كم متر يقدر ينزل تحت الماي تقريبًا؟",
+          "prompt": "لين كم متر ينزل البيلوغا، الحوت الأبيض؟",
           "correctValue": 1000,
           "slider": {
             "min": 0,
@@ -2436,7 +2438,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "They are found between 1 to 300 meters"
             }
           ],
-          "prompt": "قرش المطرقة الكبير يحب الماي القريب من السطح. أعمق شي ينزل له كم متر تقريبًا؟",
+          "prompt": "كم متر أعمق مكان ينزل له قرش المطرقة؟",
           "correctValue": 300,
           "slider": {
             "min": 0,
@@ -2513,7 +2515,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Pufferfish inflate by rapidly pumping water into their stomach."
             }
           ],
-          "prompt": "السمكة المنفوخة إذا خافت تصير كورة. بإيش تنفخ نفسها؟",
+          "prompt": "بإيش تنفخ السمكة المنفوخة نفسها؟",
           "options": [
             "ماي تبلعه بسرعة",
             "غاز يطلع من دمها",
@@ -2547,7 +2549,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "when they have to protect themselves, they turn themselves inside out and eject their intestines"
             }
           ],
-          "prompt": "خيار البحر شكله ما يقدر يدافع عن نفسه. وش ممكن يسوي إذا هجموا عليه؟",
+          "prompt": "كيف يدافع خيار البحر عن نفسه؟",
           "options": [
             "يرمي شي من أعضاء بطنه",
             "يطلع صوت عالي يخرّع",
@@ -2581,7 +2583,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "they swim backward quickly when they flee by curling and uncurling their abdomens"
             }
           ],
-          "prompt": "الاستاكوزا تمشي قدّام على مهلها. إذا انخرعت كيف تهرب؟",
+          "prompt": "كيف تهرب الاستاكوزا إذا انخرعت؟",
           "options": [
             "تسبح على ورا بضربات ذيلها",
             "تركض على جنبها مثل السلطعون",
@@ -2616,7 +2618,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "to interfere with the attacker's sense of smell"
             }
           ],
-          "prompt": "حبر الأخطبوط يغطي على نظر المفترس. وش بعد يخرّب عليه؟",
+          "prompt": "وش يعطّل حبر الأخطبوط عند عدوه غير النظر؟",
           "options": [
             "حاسة الشم",
             "السمع",
@@ -2651,7 +2653,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "extends the other two to resemble a venomous sea snake"
             }
           ],
-          "prompt": "الأخطبوط المقلّد يدخل في حفرة ويطلّع ذراعين مخططة بس، كل وحدة في جهة. مين يقلّد؟",
+          "prompt": "مين يقلّد الأخطبوط لما يطلّع ذراعين مخططة بس؟",
           "options": [
             "ثعبان البحر",
             "نجم البحر",
@@ -2685,7 +2687,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The primary functions of the tusks are establishing social dominance and hauling out onto ice or rocky shores."
             }
           ],
-          "prompt": "الفظ ما يستعمل أنيابه للتهديد بس. وش بعد يسوي فيها؟",
+          "prompt": "وش يسوي الفظ بأنيابه غير التهديد؟",
           "options": [
             "يغرزها في الجليد ويسحب جسمه فوق",
             "ينبش فيها القاع عن المحار",
@@ -2719,7 +2721,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "enhances the shark's ability to detect prey through specialized sensory organs"
             }
           ],
-          "prompt": "راس قرش المطرقة ليش عريض؟ وش أكثر شي يفيده؟",
+          "prompt": "وش فايدة راس قرش المطرقة العريض؟",
           "options": [
             "يوزّع حسّاساته فيلقى الفريسة أسهل",
             "يخزّن فيه دهون للشتا",
@@ -2753,7 +2755,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The suction disc is actually a highly modified fin"
             }
           ],
-          "prompt": "الريمورا هي السمكة اللي تلزق في القرش بلزّاقة فوق راسها. هاللزّاقة وش أصلها؟",
+          "prompt": "وش أصل اللزّاقة اللي فوق راس سمكة الريمورا؟",
           "options": [
             "زعنفة الظهر وتغيّر شكلها",
             "شفايفها لفّت لفوق",
@@ -2787,7 +2789,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "store them in their underarm pockets"
             }
           ],
-          "prompt": "ثعلب البحر عنده جيب من جلده تحت إبطه. وش يحط فيه؟",
+          "prompt": "وش يحط ثعلب البحر في جيبه تحت إبطه؟",
           "options": [
             "أكله وحجر يكسر فيه الصدف",
             "صغيره إذا تعب من السباحة",
@@ -2822,7 +2824,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "backwards-pointing spines to help keep their soft-bodied prey down"
             }
           ],
-          "prompt": "افتح فم السلحفاة الجلدية تلقى حلقها كله أشواك. وش فايدتها؟",
+          "prompt": "وش فايدة الأشواك في حلق السلحفاة الجلدية؟",
           "options": [
             "تمسك قنديل البحر لا ينزلق برا",
             "تطحن قشور السلطعون",
@@ -2856,7 +2858,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Male narwhals have a tooth that grows into a long"
             }
           ],
-          "prompt": "النروال يسمونه يونيكورن البحر. القرن اللي في وجهه وش هو في الحقيقة؟",
+          "prompt": "وش القرن اللي في وجه النروال؟",
           "options": [
             "سن طال لين طلع برا",
             "عظم نابت من جمجمته",
@@ -2890,7 +2892,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "the swordfish slashes larger prey with its distinctive, swordlike bill"
             }
           ],
-          "prompt": "أبو سيف كيف يستعمل سيفه مع السمك اللي يصيده؟",
+          "prompt": "كيف يصيد أبو سيف السمك بسيفه؟",
           "options": [
             "يضرب فيه يمين ويسار",
             "يشكّ السمكة ويرفعها",
@@ -2924,7 +2926,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The ability of clownfish to avoid being stung is attributed to their mucus coating."
             }
           ],
-          "prompt": "شقائق البحر تلسع السمك، بس سمكة المهرج (نيمو) ساكنة داخلها. وش اللي يحميها؟",
+          "prompt": "وش يحمي سمكة المهرج من لسعة شقائق البحر؟",
           "options": [
             "طبقة مخاط على جلدها",
             "قشور سميكة مثل الدرع",
@@ -2958,7 +2960,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "fasten them to hooked bristles, called setae, on the back of its shell"
             }
           ],
-          "prompt": "فيه سلطعون يزيّن ظهره بأعشاب وإسفنج عشان يتخبّى. كيف يثبّتها عليه؟",
+          "prompt": "كيف يثبّت السلطعون الأعشاب على ظهره؟",
           "options": [
             "شعيرات معقوفة على ظهره",
             "صمغ يطلع من فمه",
@@ -2992,7 +2994,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "basically a pole with a light bulb on its end, where bioluminescent bacteria live"
             }
           ],
-          "prompt": "سمكة الأعماق اللي قدّام وجهها لمبة، وطلعت في فيلم نيمو. الضو من وين يجي؟",
+          "prompt": "من وين يجي ضو سمكة الأعماق في «Finding Nemo»؟",
           "options": [
             "بكتيريا مضيئة ساكنة فيها",
             "كهربا تطلع من عضلاتها",
@@ -3026,7 +3028,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Thresher sharks use their long tails to smack and stun fish"
             }
           ],
-          "prompt": "فيه قرش ذيله طويل قريب من نص طوله. وش يسوي فيه إذا لقى سمك؟",
+          "prompt": "وش يسوي قرش الدرّاس بذيله الطويل؟",
           "options": [
             "يجلده فيه مثل السوط",
             "يلفّه عليه مثل الحبل",
@@ -3060,7 +3062,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "in which they entangle themselves to provide anchorage"
             }
           ],
-          "prompt": "ثعلب البحر ينام وهو طافي على ظهره. كيف يضمن إن الموج ما ياخذه؟",
+          "prompt": "كيف ينام ثعلب البحر بدون ما ياخذه الموج؟",
           "options": [
             "يلفّ على نفسه أعشاب البحر",
             "يحط حجر ثقيل على بطنه",
@@ -3094,7 +3096,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "wrapping themselves in a safety cocoon made of mucus"
             }
           ],
-          "prompt": "فيه أنواع من سمكة الببغاء قبل النوم تجهّز لها فراش كل ليلة. وش هو؟",
+          "prompt": "في وش تنام بعض أنواع سمكة الببغاء؟",
           "options": [
             "كيس مخاط تلفّه على نفسها",
             "حفرة رمل على قدّها",
@@ -3128,7 +3130,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "through their acute sense of smell"
             }
           ],
-          "prompt": "السلمون يرجع من البحر لنفس النهر اللي انولد فيه. وش أكثر شي يدلّه إذا قرّب؟",
+          "prompt": "وش يدلّ السلمون على نهره إذا قرّب؟",
           "options": [
             "ريحة ماي النهر",
             "صوت الشلالات",
@@ -3162,7 +3164,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "hermit crabs will form a line, biggest to smallest"
             }
           ],
-          "prompt": "السلطعون الناسك يسكن صدف غيره. إذا لقت شلّة منهم صدفة كبيرة فاضية، وش ممكن يسوون؟",
+          "prompt": "وش يسوي السلطعون الناسك وربعه عند صدفة كبيرة؟",
           "options": [
             "يصفّون بالحجم ويتبادلون",
             "يكسرونها ويتقاسمون القطع",
@@ -3232,7 +3234,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "males will compose intricate songs"
             }
           ],
-          "prompt": "الحوت الأحدب مشهور بأغانيه الطويلة. مين اللي يغني؟",
+          "prompt": "مين اللي يغني عند الحوت الأحدب؟",
           "options": [
             "الذكور",
             "الإناث لصغارها",
@@ -3266,7 +3268,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The immortal jelly can regress from a medusa back into a polyp, restarting its lifecycle from the beginning."
             }
           ],
-          "prompt": "فيه قنديل بحر صغير يسمونه الخالد. وش يسوي إذا تعب أو كبر؟",
+          "prompt": "وش يسوي قنديل البحر الخالد إذا كبر؟",
           "options": [
             "يرجع لمرحلة طفولته ويبدأ من جديد",
             "ينام في الجليد مئات السنين",
@@ -3300,7 +3302,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "parrotfish create the very sand on our beaches"
             }
           ],
-          "prompt": "رمل أبيض ناعم على شواطئ الجزر، جزء كبير منه يجي من سمكة الببغاء. كيف؟",
+          "prompt": "كيف تطلّع سمكة الببغاء رمل أبيض؟",
           "options": [
             "تاكل المرجان ويطلع منها رمل",
             "تحتّ قشورها على الصخور",
@@ -3441,7 +3443,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Red pigmented eye spots are found on the end of each arm."
             }
           ],
-          "prompt": "نجم البحر له عيون بسيطة. وين مكانها؟",
+          "prompt": "وين عيون نجم البحر؟",
           "options": [
             "في أطراف أذرعه",
             "حول فمه من تحت",
@@ -3475,7 +3477,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "eversion of their stomachs"
             }
           ],
-          "prompt": "نجم البحر فمه صغير، بس ياكل محار أكبر من فمه. كيف؟",
+          "prompt": "كيف ياكل نجم البحر محار أكبر من فمه؟",
           "options": [
             "يطلّع معدته برا ويهضم",
             "يكسره بضربات أذرعه",
@@ -3509,7 +3511,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The mouth is at the base of the animal"
             }
           ],
-          "prompt": "قنفذ البحر كورة شوك. وين فمه؟",
+          "prompt": "وين فم قنفذ البحر؟",
           "options": [
             "من تحت، لازق بالقاع",
             "فوق في القمة",
@@ -3543,7 +3545,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "designed to protect the oyster from a parasite or an injury (not just a grain of sand as is commonly believed)"
             }
           ],
-          "prompt": "اللؤلؤة الطبيعية غالبًا تبدأ من إيش داخل المحارة؟",
+          "prompt": "من إيش تبدأ أغلب اللؤلؤ الطبيعي؟",
           "options": [
             "كائن طفيلي دخل عليها",
             "حبة رمل دخلت بالغلط",
@@ -3578,7 +3580,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "an ambush predator that lies on the seabed, use buccal (mouth) pumping"
             }
           ],
-          "prompt": "يقولون القرش لو وقف عن السباحة يموت. وش الصح؟",
+          "prompt": "القرش يموت لو وقف عن السباحة، صح؟",
           "options": [
             "فيه أنواع ترتاح على القاع عادي",
             "صح على كل القروش",
@@ -3612,7 +3614,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "condenses upon contact with the colder outside air and forms a cloud"
             }
           ],
-          "prompt": "النافورة اللي تطلع من ظهر الحوت الأزرق، وش هي في الأساس؟",
+          "prompt": "وش النافورة اللي تطلع من ظهر الحوت؟",
           "options": [
             "نفَسه الدافي لا لقى هوا بارد",
             "ماي بلعه ويرجّعه",
@@ -3646,7 +3648,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "a single opening for eating and expelling waste"
             }
           ],
-          "prompt": "قنديل البحر بعد ما يهضم أكله، من وين يطلّع الفضلات؟",
+          "prompt": "من وين يطلّع قنديل البحر فضلاته؟",
           "options": [
             "من نفس فمه",
             "من أطراف أذرعه",
@@ -3681,7 +3683,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "which is the only hard part of their body"
             }
           ],
-          "prompt": "الأخطبوط يمر من فتحات صغيرة ما تصدقها. وش الشي الوحيد القاسي فيه اللي يحدد له الفتحة؟",
+          "prompt": "وش الشي القاسي الوحيد في جسم الأخطبوط؟",
           "options": [
             "منقاره",
             "أضلاعه",
@@ -3715,7 +3717,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "even though they're colorblind"
             }
           ],
-          "prompt": "السبيدج (الحبار أبو عظمة) أستاذ في تغيير ألوانه. وش الغريب في نظره؟",
+          "prompt": "وش الغريب في نظر السبيدج؟",
           "options": [
             "ما يميّز الألوان",
             "ما يشوف إلا في الليل",
@@ -3749,7 +3751,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "extremely simple digestive systems that lack a stomach"
             }
           ],
-          "prompt": "حصان البحر ياكل طول اليوم تقريبًا وما يشبع. ليش؟",
+          "prompt": "ليش ياكل حصان البحر طول اليوم؟",
           "options": [
             "ما عنده معدة تخزّن الأكل",
             "يطعم صغاره من فمه",
@@ -3783,7 +3785,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "One of the dugong’s closest land relatives is the elephant."
             }
           ],
-          "prompt": "الأطوم (بقرة البحر)، مين أقرب قريب له من هالأربعة؟",
+          "prompt": "مين أقرب قريب للأطوم، بقرة البحر؟",
           "options": [
             "الفيل",
             "البقرة",
@@ -3817,7 +3819,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The skull contains the largest brain of any animal in the world"
             }
           ],
-          "prompt": "مين عنده أكبر مخ من بين كل الحيوانات؟",
+          "prompt": "مين عنده أكبر مخ؟",
           "options": [
             "حوت العنبر",
             "الحوت الأزرق",
@@ -3919,7 +3921,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The loudest sounds made by an animal are unidirectional clicks produced by sperm whales"
             }
           ],
-          "prompt": "مين من هالأربعة سجّلوا له أعلى صوت بالديسيبل؟",
+          "prompt": "مين صوته أعلى بالديسيبل؟",
           "options": [
             "حوت العنبر",
             "الأسد",
@@ -3953,7 +3955,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Atlantic bluefins are warm-blooded, a rare trait among fish"
             }
           ],
-          "prompt": "أغلب السمك حرارته من حرارة الماي. مين من هالسمك جسمه يدفّي نفسه؟",
+          "prompt": "أي سمكة جسمها يدفّي نفسه؟",
           "options": [
             "التونة زرقاء الزعنفة",
             "الهامور",
@@ -3988,7 +3990,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "Their flippers, neck, and head are not retractile."
             }
           ],
-          "prompt": "مين من هالأربعة ما يقدر يدخل كله داخل صدفته؟",
+          "prompt": "مين ما يقدر يدخل كله داخل صدفته؟",
           "options": [
             "السلحفاة البحرية",
             "سلحفاة البر",
@@ -4022,7 +4024,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "are closely related to spiders and scorpions"
             }
           ],
-          "prompt": "سلطعون حدوة الحصان شكله خوذة تمشي. مين أقرب له من هالأربعة؟",
+          "prompt": "مين أقرب قريب لسلطعون حدوة الحصان؟",
           "options": [
             "العنكبوت",
             "السلطعون العادي",
@@ -4040,7 +4042,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
     {
       "familyKey": "animal-clue-card",
       "name": "عرفه من تلميح",
-      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «بحرية»: الكائنات والحيوانات البحرية (ثدييات بحرية، أسماك، قروش، رخويات، قشريات، سلاحف بحرية، شعاب وقناديل). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الطيور البحرية مثل البطريق والنورس (تنتمي لسكوب طيور)، والسلحفاة البرّية. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`).",
+      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «بحرية»: الكائنات والحيوانات البحرية (ثدييات بحرية، أسماك، قروش، رخويات، قشريات، سلاحف بحرية، شعاب وقناديل). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الطيور البحرية مثل البطريق والنورس (تنتمي لسكوب طيور)، والسلحفاة البرّية. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`). التلميح صفة وحدة يعرفها أغلب الناس وتنطبق على حيوان واحد بس، مثل «رقبته أطول رقبة». ممنوع التلميح اللي يحتمل حيوانين أو يحتاج معلومة علمية.",
       "playerSolve": "اقرأ التلميح السريع واربط الصفة المميزة بالحيوان الواحد الذي تنطبق عليه.",
       "modality": "text",
       "evidenceType": "none",
@@ -4123,7 +4125,8 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "ندمجت مع «قدرات جسدية عجيبة» (body-superpowers): نفس الفكرة (مراجعة المالك 2026-12-26).",
       "variants": [
         {
           "key": "defense-trick",
@@ -4140,7 +4143,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
     {
       "familyKey": "body-superpowers",
       "name": "قدرات جسدية عجيبة",
-      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «بحرية». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الطيور البحرية مثل البطريق والنورس (تنتمي لسكوب طيور)، والسلحفاة البرّية.",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «بحرية». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الطيور البحرية مثل البطريق والنورس (تنتمي لسكوب طيور)، والسلحفاة البرّية. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. وتشمل بعد حيل الدفاع والصيد والهروب (كانت عائلة «حيل البقاء والدفاع»).",
       "playerSolve": "ميّز القدرة الجسدية الحقيقية بين 4 احتمالات منطقية.",
       "modality": "text",
       "evidenceType": "none",
@@ -4216,7 +4219,8 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «خرافة وإلا حقيقة».",
       "variants": [
         {
           "key": "common-myth",
@@ -4242,7 +4246,8 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: درس علوم أكثر من لعبة.",
       "variants": [
         {
           "key": "environment-adaptation",
@@ -4274,7 +4279,8 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قدّر رقم الحيوان».",
       "variants": [
         {
           "key": "top-speed",
@@ -4296,7 +4302,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
     {
       "familyKey": "life-cycle-numbers",
       "name": "أرقام دورة الحياة",
-      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «بحرية» (مدة الحمل أو فقس البيض، عدد البيض في العش، أو مدة حبس النفس بالدقائق.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`.",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «بحرية» (مدة الحمل أو فقس البيض، عدد البيض في العش، أو مدة حبس النفس بالدقائق.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اختر رقم يفاجئ الناس، مو رقم متوقع.",
       "playerSolve": "قارن الرقم بمرجع مألوف (مثل حمل الإنسان 9 شهور أو نوم الإنسان 8 ساعات) وقدّر الأقرب.",
       "modality": "text",
       "evidenceType": "none",
@@ -4333,7 +4339,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
     {
       "familyKey": "body-counts-open",
       "name": "أرقام في جسمه",
-      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «بحرية» (عدد القلوب، الأذرع، العيون، الأسنان، أو الأرجل في الكائن البحري.). يتحقق المحرك من الرقم عبر `fact-verify`.",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «بحرية» (عدد القلوب، الأذرع، العيون، الأسنان، أو الأرجل في الكائن البحري.). يتحقق المحرك من الرقم عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اختر رقم يفاجئ الناس، مو رقم متوقع.",
       "playerSolve": "توقّع العدد التشريحي المفاجئ على المؤشّر.",
       "modality": "text",
       "evidenceType": "none",
@@ -4365,7 +4371,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
     {
       "familyKey": "animal-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل سمكة المهرج البرتقالية، أو سمكة التانغ الزرقاء، أو نجم البحر الأحمر أو الأزرق أو البرتقالي، أو سمكة الببغاء التركوازية/الخضراء، أو الشعاب المرجانية الملونة، أو السلطعون الأحمر.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل سمكة المهرج البرتقالية، أو سمكة التانغ الزرقاء، أو نجم البحر الأحمر أو الأزرق أو البرتقالي، أو سمكة الببغاء التركوازية/الخضراء، أو الشعاب المرجانية الملونة، أو السلطعون الأحمر.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134). المطلوب لون الحيوان نفسه: جلده أو ريشه أو فروه. ممنوع لون العين أو الثمرة أو الأكل أو الخلفية.",
       "playerSolve": "ثبّت لون الجزء الملوّن خلال 3 ثوانٍ ثم اختر أقرب درجة له على الدائرة.",
       "modality": "image",
       "evidenceType": "image",
@@ -4389,6 +4395,1285 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
           "name": "لون جزء مميّز",
           "brief": "جزء ملوّن بلون مشبّع واضح في صورة حقيقية لحيوان من السكوب (مثل سمكة المهرج البرتقالية، أو سمكة التانغ الزرقاء، أو نجم البحر الأحمر أو الأزرق أو البرتقالي، أو سمكة الببغاء التركوازية/الخضراء، أو الشعاب المرجانية الملونة، أو السلطعون الأحمر.) — بدون بني أو رمادي أو أبيض أو أسود.",
           "closestSliderMode": "colour-hue"
+        }
+      ]
+    },
+    {
+      "familyKey": "weight-line",
+      "name": "وين يجي بالوزن؟",
+      "description": "حيوان بين حيوانين، واللاعب يحط العلامة وين يجي وزنه بينهم. الأوزان من نفس نوع المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/weight-line.json).",
+      "playerSolve": "قارنه بالاثنين: أقرب للخفيف أو للثقيل؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "weight-line",
+          "name": "بين حيوانين",
+          "brief": "Where an animal's weight falls between two others.",
+          "closestSliderMode": "between-anchors",
+          "evidenceType": "none",
+          "capacity": 9
+        }
+      ],
+      "capacity": 9,
+      "bank": [
+        {
+          "key": "marine-weight-dolphin",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الدلفين وزنه حوالي 400 كيلو، بين الفقمة والفظ. متوسط الدلفين قاروري الأنف.",
+          "subject": [
+            "الدلفين",
+            "Dolphin"
+          ],
+          "prompt": "وين يجي الدلفين بالوزن بين الفقمة والفظ؟",
+          "correctValue": 400,
+          "answerLabel": "حوالي 400 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 125,
+            "max": 1000,
+            "step": 1,
+            "leftAnchor": "الفقمة",
+            "rightAnchor": "الفظ"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+              "quote": "Average mass 400 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+              "quote": "Average mass 80 to 170 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "Average mass 1000 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-green-turtle",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "السلحفاة الخضراء وزنها حوالي 175 كيلو، بين الفقمة والدلفين. السلحفاة البحرية الخضراء، نص المدى اللي بالمصدر.",
+          "subject": [
+            "السلحفاة الخضراء",
+            "Green sea turtle"
+          ],
+          "prompt": "وين تجي السلحفاة الخضراء بالوزن بين الفقمة والدلفين؟",
+          "correctValue": 175,
+          "answerLabel": "حوالي 175 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 125,
+            "max": 400,
+            "step": 1,
+            "leftAnchor": "الفقمة",
+            "rightAnchor": "الدلفين"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Chelonia_mydas/",
+              "quote": "weigh around 150 to 200"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+              "quote": "Average mass 80 to 170 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+              "quote": "Average mass 400 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-walrus",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الفظ وزنه حوالي 1000 كيلو، بين الدلفين والأوركا. متوسط الفظ، والأوركا ذكر.",
+          "subject": [
+            "الفظ",
+            "Walrus"
+          ],
+          "prompt": "وين يجي الفظ بالوزن بين الدلفين والأوركا؟",
+          "correctValue": 1000,
+          "answerLabel": "حوالي 1000 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 400,
+            "max": 7200,
+            "step": 100,
+            "leftAnchor": "الدلفين",
+            "rightAnchor": "الأوركا"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "Average mass 1000 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+              "quote": "Average mass 400 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+              "quote": "The average weight for a male killer whale is 7200 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-orca",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الأوركا وزنها حوالي 7200 كيلو، بين الفيل والحوت الأحدب. متوسط ذكر الأوركا، والفيل ذكر أفريقي.",
+          "subject": [
+            "الأوركا",
+            "Killer whale"
+          ],
+          "prompt": "وين تجي الأوركا بالوزن بين الفيل والحوت الأحدب؟",
+          "correctValue": 7200,
+          "answerLabel": "حوالي 7200 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5300,
+            "max": 30000,
+            "step": 100,
+            "leftAnchor": "الفيل",
+            "rightAnchor": "الحوت الأحدب"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+              "quote": "The average weight for a male killer whale is 7200 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+              "quote": "ranging from 4,500 to 6,100kg in mass"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Megaptera_novaeangliae/",
+              "quote": "Average mass 3e+07 g"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-humpback",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الحوت الأحدب وزنه حوالي 30 طن، بين الفيل والحوت الأزرق. متوسط الأحدب، والأزرق أكبر وزن بالمصدر.",
+          "subject": [
+            "الحوت الأحدب",
+            "Humpback whale"
+          ],
+          "prompt": "وين يجي الحوت الأحدب بالوزن بين الفيل والحوت الأزرق؟",
+          "correctValue": 30000,
+          "answerLabel": "حوالي 30 طن",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5000,
+            "max": 150000,
+            "step": 1000,
+            "leftAnchor": "الفيل",
+            "rightAnchor": "الحوت الأزرق"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Megaptera_novaeangliae/",
+              "quote": "Average mass 3e+07 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+              "quote": "ranging from 4,500 to 6,100kg in mass"
+            },
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+              "quote": "Weight Up to 330,000 pounds"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-sperm-whale",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "حوت العنبر وزنه حوالي 42 طن، بين الأوركا والحوت الأزرق. ذكر حوت العنبر، نص المدى اللي بالمصدر.",
+          "subject": [
+            "حوت العنبر",
+            "Sperm whale"
+          ],
+          "prompt": "وين يجي حوت العنبر بالوزن بين الأوركا والحوت الأزرق؟",
+          "correctValue": 42000,
+          "answerLabel": "حوالي 42 طن",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 7000,
+            "max": 150000,
+            "step": 1000,
+            "leftAnchor": "الأوركا",
+            "rightAnchor": "الحوت الأزرق"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Physeter_catodon/",
+              "quote": "Range mass 35000 to 50000 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+              "quote": "The average weight for a male killer whale is 7200 kg"
+            },
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+              "quote": "Weight Up to 330,000 pounds"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-sea-otter",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "ثعلب البحر وزنه حوالي 29 كيلو، بين القط والفقمة. متوسط الذكور.",
+          "subject": [
+            "ثعلب البحر",
+            "Sea otter"
+          ],
+          "prompt": "وين يجي ثعلب البحر بالوزن بين القط والفقمة؟",
+          "correctValue": 29,
+          "answerLabel": "حوالي 29 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5,
+            "max": 125,
+            "step": 1,
+            "leftAnchor": "القط",
+            "rightAnchor": "الفقمة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Enhydra_lutris/",
+              "quote": "otters average 29 kg in mass, while females average 20 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Felis_catus/",
+              "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+              "quote": "Average mass 80 to 170 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-beluga",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "البيلوغا وزنها حوالي 1500 كيلو، بين الحصان والفيل. متوسط البيلوغا، والفيل ذكر أفريقي.",
+          "subject": [
+            "البيلوغا",
+            "Beluga whale"
+          ],
+          "prompt": "وين تجي البيلوغا بالوزن بين الحصان والفيل؟",
+          "correctValue": 1500,
+          "answerLabel": "حوالي 1500 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 560,
+            "max": 5300,
+            "step": 10,
+            "leftAnchor": "الحصان",
+            "rightAnchor": "الفيل"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Delphinapterus_leucas/",
+              "quote": "Average mass 1,500 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "Range mass 227 to 900 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+              "quote": "ranging from 4,500 to 6,100kg in mass"
+            }
+          ]
+        },
+        {
+          "key": "marine-weight-dugong",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الأطوم وزنه حوالي 315 كيلو، بين الفقمة والفظ. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الأطوم",
+            "Dugong"
+          ],
+          "prompt": "وين يجي الأطوم بالوزن بين الفقمة والفظ؟",
+          "correctValue": 315,
+          "answerLabel": "حوالي 315 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 125,
+            "max": 1000,
+            "step": 1,
+            "leftAnchor": "الفقمة",
+            "rightAnchor": "الفظ"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Dugong_dugon/",
+              "quote": "Adult dugongs weigh from 230 to 400 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+              "quote": "Average mass 80 to 170 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "Average mass 1000 kg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "strongest",
+      "name": "مين الأقوى فيهم؟",
+      "description": "أربع حيوانات، ووحد منهم الأثقل أو الأسرع أو الأطول عمر أو الأطول. الفرق واضح في المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/strongest.json).",
+      "playerSolve": "رتّبهم في راسك، والجواب مو دايم الأشهر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "heaviest",
+          "name": "الأثقل",
+          "brief": "The heaviest of four animals.",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "fastest",
+          "name": "الأسرع",
+          "brief": "The fastest of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "longest-lived",
+          "name": "الأطول عمر",
+          "brief": "The longest-lived of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "tallest-or-longest",
+          "name": "الأطول",
+          "brief": "The tallest or the longest of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        }
+      ],
+      "capacity": 11,
+      "bank": [
+        {
+          "key": "marine-strongest-sperm-whale-shark",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "حوت العنبر أثقل من قرش الحوت.",
+          "subject": [
+            "حوت العنبر",
+            "Sperm whale"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "حوت العنبر",
+            "قرش الحوت",
+            "الأوركا",
+            "القرش الأبيض"
+          ],
+          "reasons": [
+            "اسمه حوت وهو أكبر سمكة",
+            "يسمونها الحوت القاتل",
+            "أشهر قرش بالأفلام"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Physeter_catodon/",
+              "quote": "Range mass 35000 to 50000 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Rhincodon_typus/",
+              "quote": "Range mass 30844 (high) kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-elephant-seal",
+          "variant": "heaviest",
+          "difficulty": "hard",
+          "brief": "ذكر فقمة الفيل أثقل من الفظ والدب القطبي.",
+          "subject": [
+            "فقمة الفيل",
+            "Elephant seal"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "فقمة الفيل",
+            "الفظ",
+            "الدب القطبي",
+            "الدلفين"
+          ],
+          "reasons": [
+            "أنيابه وجسمه كبير",
+            "أضخم الدببة",
+            "يبان كبير بالعروض"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Mirounga_leonina/",
+              "quote": "Males can grow up to 6 m long and weigh more than 3,700 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "up to 1200 to 1500 kg and can be as long as 320 cm"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-orca-hippo",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "ذكر الأوركا أثقل من فرس النهر ووحيد القرن.",
+          "subject": [
+            "الأوركا",
+            "Killer whale"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الأوركا",
+            "فرس النهر",
+            "وحيد القرن",
+            "الزرافة"
+          ],
+          "reasons": [
+            "من أثقل حيوانات البر",
+            "جسمه كأنه دبابة",
+            "أطول حيوان"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Orcinus_orca/",
+              "quote": "The average weight for a male killer whale is 7200 kg"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/hippo",
+              "quote": "Females, 3,000 pounds (1,400 kilograms) average; males, 3,500 to 9,920 pounds (1,600 to 4,500 kilograms"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+              "quote": "Range mass 1000 to 3600 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-walrus-polar-bear",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "ذكر الفظ أثقل من الدب القطبي.",
+          "subject": [
+            "الفظ",
+            "Walrus"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الفظ",
+            "الدب القطبي",
+            "الدلفين",
+            "الغوريلا"
+          ],
+          "reasons": [
+            "أضخم الدببة",
+            "أكبر مما نتوقع",
+            "عضلاته كبيرة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "up to 1200 to 1500 kg and can be as long as 320 cm"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ursus_maritimus/",
+              "quote": "Adult males weigh between 300-800 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-turtle-panda",
+          "variant": "heaviest",
+          "difficulty": "hard",
+          "brief": "السلحفاة البحرية الخضراء أثقل من الباندا.",
+          "subject": [
+            "السلحفاة الخضراء",
+            "Green sea turtle"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "السلحفاة الخضراء",
+            "الباندا",
+            "الكنغر",
+            "الضبع"
+          ],
+          "reasons": [
+            "شكلها مدوّر وثقيل",
+            "عضلاته كبيرة",
+            "أكتافه عريضة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Chelonia_mydas/",
+              "quote": "weigh around 150 to 200"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+              "quote": "Range mass 80 to 125 kg"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-swordfish-speed",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "أبو سيف يسبح أسرع من القرش الأبيض.",
+          "subject": [
+            "أبو سيف",
+            "Swordfish"
+          ],
+          "prompt": "مين الأسرع بالسباحة؟",
+          "options": [
+            "أبو سيف",
+            "القرش الأبيض",
+            "الدلفين",
+            "الحوت الأحدب"
+          ],
+          "reasons": [
+            "صيّاد وينطلق بقوة",
+            "نشوفه يسابق القوارب",
+            "ذيله ضخم"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/swordfish/",
+              "quote": "swimming up to 80 kilometers per hour (50 miles per hour"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
+              "quote": "propel them through the water at up to 35 miles per hour"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-white-shark-speed",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "القرش الأبيض يسبح أسرع من الدلفين.",
+          "subject": [
+            "القرش الأبيض",
+            "Great white shark"
+          ],
+          "prompt": "مين الأسرع بالسباحة؟",
+          "options": [
+            "القرش الأبيض",
+            "الدلفين",
+            "الحوت الأحدب",
+            "البطريق الإمبراطور"
+          ],
+          "reasons": [
+            "نشوفه يسابق القوارب",
+            "ذيله ضخم",
+            "يطير تحت الماي"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/great-white-shark",
+              "quote": "propel them through the water at up to 35 miles per hour"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tursiops_truncatus/",
+              "quote": "can swim up to speeds of 30 km/hr"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-blue-whale-life",
+          "variant": "longest-lived",
+          "difficulty": "easy",
+          "brief": "الحوت الأزرق يعيش أكثر من الدلفين والفظ.",
+          "subject": [
+            "الحوت الأزرق",
+            "Blue whale"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الحوت الأزرق",
+            "الدلفين",
+            "الفظ",
+            "الفقمة"
+          ],
+          "reasons": [
+            "ذكي وعمره طويل",
+            "ضخم ويعيش بالبرد",
+            "جسمها يتحمّل البرد"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/blue-whale",
+              "quote": "average lifespan is estimated at around 80 to 90 years"
+            },
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+              "quote": "Lifespan 40 to 60 years"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-turtle-life",
+          "variant": "longest-lived",
+          "difficulty": "easy",
+          "brief": "السلحفاة البحرية الخضراء تعيش أكثر من الفظ والفقمة.",
+          "subject": [
+            "السلحفاة الخضراء",
+            "Green sea turtle"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "السلحفاة الخضراء",
+            "الفظ",
+            "الفقمة",
+            "الأخطبوط"
+          ],
+          "reasons": [
+            "ضخم ويعيش بالبرد",
+            "جسمها يتحمّل البرد",
+            "أذكى واحد فيهم"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/green-turtle",
+              "quote": "Green turtles are long-lived and could live for at least 70 years or more"
+            },
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/facts/mammals/walrus/",
+              "quote": "Life Span Up to 40 years"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-whale-shark-length",
+          "variant": "tallest-or-longest",
+          "difficulty": "easy",
+          "brief": "قرش الحوت أطول من الأوركا والقرش الأبيض.",
+          "subject": [
+            "قرش الحوت",
+            "Whale shark"
+          ],
+          "prompt": "مين الأطول فيهم؟",
+          "options": [
+            "قرش الحوت",
+            "الأوركا",
+            "القرش الأبيض",
+            "الدلفين"
+          ],
+          "reasons": [
+            "يسمونها الحوت القاتل",
+            "أشهر قرش بالأفلام",
+            "جسمه طويل ونحيف"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/whale-shark/",
+              "quote": "can grow to lengths approaching 19.8 meters (65 feet"
+            },
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/killer-whale/",
+              "quote": "up to 9.8 meters (32 feet) in length"
+            }
+          ]
+        },
+        {
+          "key": "marine-strongest-orca-length",
+          "variant": "tallest-or-longest",
+          "difficulty": "medium",
+          "brief": "الأوركا أطول من القرش الأبيض.",
+          "subject": [
+            "الأوركا",
+            "Killer whale"
+          ],
+          "prompt": "مين الأطول فيهم؟",
+          "options": [
+            "الأوركا",
+            "القرش الأبيض",
+            "الفظ",
+            "الدلفين"
+          ],
+          "reasons": [
+            "نحسبه أكبر مفترس بالبحر",
+            "جسمه ضخم",
+            "جسمه طويل ونحيف"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/killer-whale/",
+              "quote": "up to 9.8 meters (32 feet) in length"
+            },
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/great-white-shark/",
+              "quote": "thought to be able to grow up to 6 meters (20 feet) long"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-one-of-them",
+      "name": "مين مو منهم؟",
+      "description": "أربع حيوانات، ثلاثة منهم من عايلة أو يقدرون على شي، والرابع لا. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/not-one-of-them.json).",
+      "playerSolve": "لا يغرّك الشكل، فيهم واحد دخيل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-that-kind",
+          "name": "مو من نفس النوع",
+          "brief": "The one of four animals that is not of the kind named.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "cannot",
+          "name": "ما يقدر",
+          "brief": "The one of four animals that cannot do what the rest can.",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "marine-not-fish",
+          "variant": "not-that-kind",
+          "difficulty": "easy",
+          "brief": "الدلفين ثديي مو سمكة.",
+          "subject": [
+            "الدلفين",
+            "Dolphin"
+          ],
+          "prompt": "مين مو سمكة؟",
+          "options": [
+            "الدلفين",
+            "القرش",
+            "حصان البحر",
+            "أبو سيف"
+          ],
+          "reasons": [
+            "نحسبه شي ثاني غير السمك",
+            "شكله ما يشبه السمك",
+            "اسمه غريب"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+              "quote": "Like all marine mammals, bottlenose dolphins are protected under the MMPA"
+            }
+          ]
+        },
+        {
+          "key": "marine-not-whale",
+          "variant": "not-that-kind",
+          "difficulty": "easy",
+          "brief": "قرش الحوت سمكة، مو من الحيتان.",
+          "subject": [
+            "قرش الحوت",
+            "Whale shark"
+          ],
+          "prompt": "مين مو من الحيتان؟",
+          "options": [
+            "قرش الحوت",
+            "النروال",
+            "البيلوغا",
+            "الحوت الأحدب"
+          ],
+          "reasons": [
+            "له قرن وشكله غريب",
+            "أبيض وصغير",
+            "شكله مختلف عن الأزرق"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/whale-shark/",
+              "quote": "are the largest fish in the ocean"
+            }
+          ]
+        },
+        {
+          "key": "marine-not-group",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "الأخطبوط يعيش لحاله.",
+          "subject": [
+            "الأخطبوط"
+          ],
+          "prompt": "مين ما يعيش في مجموعات؟",
+          "options": [
+            "الأخطبوط",
+            "الدلفين",
+            "الأوركا",
+            "الفظ"
+          ],
+          "reasons": [
+            "نشوفه لحاله بالعروض",
+            "نحسبها تصيد لحالها",
+            "ضخم وكسول"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Octopus_vulgaris/",
+              "quote": "Octopus vulgaris is normally solitary and territorial"
+            }
+          ]
+        },
+        {
+          "key": "marine-not-brain",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "قنديل البحر ما عنده مخ.",
+          "subject": [
+            "قنديل البحر",
+            "Jellyfish"
+          ],
+          "prompt": "مين ما عنده مخ؟",
+          "options": [
+            "قنديل البحر",
+            "الأخطبوط",
+            "السلطعون",
+            "حصان البحر"
+          ],
+          "reasons": [
+            "شكله رخو كله",
+            "صغير وقشرته قاسية",
+            "صغير وشكله غريب"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Ocean Service",
+              "url": "https://oceanservice.noaa.gov/facts/jellyfish.html",
+              "quote": "Lacking brains, blood, or even hearts, jellyfish are pretty simple critters"
+            }
+          ]
+        },
+        {
+          "key": "marine-not-south-pole",
+          "variant": "cannot",
+          "difficulty": "hard",
+          "brief": "الفظ يعيش بالقطب الشمالي بس.",
+          "subject": [
+            "الفظ",
+            "Walrus"
+          ],
+          "prompt": "مين ما يعيش بالقطب الجنوبي؟",
+          "options": [
+            "الفظ",
+            "البطريق الإمبراطور",
+            "الأوركا",
+            "فقمة الفيل"
+          ],
+          "reasons": [
+            "نخلط بين القطبين",
+            "نشوفها ببحار ثانية",
+            "تشبه الفظ"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "are found in Arctic regions of the world"
+            }
+          ]
+        },
+        {
+          "key": "marine-not-egg",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "الفقمة تولد وما تبيض.",
+          "subject": [
+            "الفقمة",
+            "Harbor seal"
+          ],
+          "prompt": "مين ما يبيض؟",
+          "options": [
+            "الفقمة",
+            "السلحفاة",
+            "الأخطبوط",
+            "البطريق"
+          ],
+          "reasons": [
+            "تعيش بالماي أغلب وقتها",
+            "شكله ما يوحي",
+            "يشبه الفقمة بحياته"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoca_vitulina/",
+              "quote": "typically give birth to a single pup every season"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "other-names",
+      "name": "اسمه الثاني",
+      "description": "اسم ثاني للحيوان أو اسم صغيره، مثل ما يعرفه الناس. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/other-names.json).",
+      "playerSolve": "سمعته من كبارك أو في مثل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "other-name",
+          "name": "اسم ثاني",
+          "brief": "The animal another well-known name belongs to.",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "marine-name-sartan",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "السرطان هو السلطعون، والبرج على اسمه.",
+          "subject": [
+            "السلطعون",
+            "Crab"
+          ],
+          "prompt": "برج «السرطان» اسم أي حيوان؟",
+          "options": [
+            "السلطعون",
+            "العقرب",
+            "الاستاكوزا",
+            "السلحفاة"
+          ],
+          "reasons": [
+            "برج ثاني لحاله",
+            "تشبهه بالكلابات",
+            "صدفتها قاسية"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B3%D8%B1%D8%B7%D8%A7%D9%86",
+              "quote": "والسَرَطانُ من خَلْقِ الماء، وبُرجٌ في السماء"
+            }
+          ]
+        },
+        {
+          "key": "marine-name-killer-whale",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "الحوت القاتل هو الأوركا.",
+          "subject": [
+            "الأوركا",
+            "Killer whale"
+          ],
+          "prompt": "«الحوت القاتل» اسم أي حيوان؟",
+          "options": [
+            "الأوركا",
+            "القرش الأبيض",
+            "حوت العنبر",
+            "الحوت الأزرق"
+          ],
+          "reasons": [
+            "أشهر قاتل بالبحر",
+            "ضخم وله أسنان",
+            "أكبر الحيتان"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/killer-whale",
+              "quote": "The killer whale, also known as orca, is the ocean’s top predator"
+            }
+          ]
+        },
+        {
+          "key": "marine-name-sea-dog",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "كلب البحر نوع من القرش.",
+          "subject": [
+            "القرش",
+            "Shark"
+          ],
+          "prompt": "«كلب البحر» اسم أي حيوان؟",
+          "options": [
+            "القرش",
+            "الدلفين",
+            "الفظ",
+            "البيلوغا"
+          ],
+          "reasons": [
+            "ذكي ويلعب مثل الكلب",
+            "وجهه وشواربه",
+            "أليف مع الناس"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D9%83%D9%84%D8%A8",
+              "quote": "كَلْبُ البَحْرِ\" : نَوْعٌ مِنْ سَمَكِ القِرْشِ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "young-animal",
+      "name": "صغير مين؟",
+      "description": "صورة حقيقية لصغير حيوان لحاله، وشكله غير عن شكله وهو كبير. الحيوانات المسموحة بس: الفقمة، السلحفاة، الدلفين. الصورة فيها الصغير واضح وكامل، وما معه أمه ولا أي حيوان كبير، وما فيها كتابة. imageSubject هو اسم الصغير بالإنجليزي من search، وimageKind «other».",
+      "playerSolve": "دوّر في الصغير على شي من شكل الكبير.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "young",
+          "name": "الصغير",
+          "brief": "One young animal alone, whole and clear, with no grown one beside it.",
+          "capacity": 3,
+          "prompt": "صغير أي حيوان؟"
+        }
+      ],
+      "capacity": 3,
+      "answers": [
+        {
+          "answer": "الفقمة",
+          "accepted": [
+            "فقمة",
+            "فقمه",
+            "فقمة الميناء",
+            "Seal",
+            "Harbor seal",
+            "Harbour seal"
+          ],
+          "search": "Harp seal pup"
+        },
+        {
+          "answer": "السلحفاة",
+          "accepted": [
+            "سلحفاة",
+            "سلحفاه",
+            "سلحفة",
+            "السلحفاة البحرية",
+            "السلحفاة الخضراء",
+            "Turtle",
+            "Sea turtle",
+            "Green sea turtle"
+          ],
+          "search": "Sea turtle hatchling"
+        },
+        {
+          "answer": "الدلفين",
+          "accepted": [
+            "دلفين",
+            "دولفين",
+            "الدولفين",
+            "الدلفين قاروري الأنف",
+            "Dolphin",
+            "Bottlenose dolphin"
+          ],
+          "search": "Bottlenose dolphin calf"
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-skin",
+      "name": "جلد مين؟",
+      "description": "صورة حقيقية مقرّبة لنقشة جلد أو قشور أو صوف تملأ الإطار، وما يبين الراس. الحيوانات المسموحة بس: السلحفاة، الأخطبوط، نجم البحر. ممنوع النقشة اللي تصلح لأكثر من حيوان، مثل الفرو المنقّط. ما فيها كتابة. imageSubject: الاسم الإنجليزي من search ثم «skin close-up»، وimageKind «other».",
+      "playerSolve": "النقشة وحدها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "skin",
+          "name": "النقشة",
+          "brief": "The skin, scales or wool filling the frame, with no head in it.",
+          "capacity": 3,
+          "prompt": "جلد أي حيوان؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 3,
+      "answers": [
+        {
+          "answer": "السلحفاة",
+          "accepted": [
+            "سلحفاة",
+            "سلحفاه",
+            "سلحفة",
+            "السلحفاة البحرية",
+            "السلحفاة الخضراء",
+            "Turtle",
+            "Sea turtle",
+            "Green sea turtle"
+          ],
+          "search": "Sea turtle",
+          "closeUpPart": "the scutes of a turtle shell filling the frame"
+        },
+        {
+          "answer": "الأخطبوط",
+          "accepted": [
+            "أخطبوط",
+            "اخطبوط",
+            "الاخطبوط",
+            "Octopus"
+          ],
+          "search": "Octopus",
+          "closeUpPart": "two rows of round suckers filling the frame"
+        },
+        {
+          "answer": "نجم البحر",
+          "accepted": [
+            "نجمة البحر",
+            "نجم بحر",
+            "نجمة بحر",
+            "Starfish",
+            "Sea star"
+          ],
+          "search": "Starfish",
+          "closeUpPart": "the bumpy surface of a starfish filling the frame"
         }
       ]
     }

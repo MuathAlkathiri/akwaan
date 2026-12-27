@@ -21,7 +21,8 @@ See SCOPE.md for the countries.
 - Two landmarks closer than 300 km are one pin; the checker refuses the pair.
 
 ## Families
-`traveller-place` draws from the Scope's places list. The others are the lists in
+`traveller-place` draws from the Scope's places list, and `accent-mimic` waits for clips.
+The others are the lists in
 `content-sources/world/`, written here by `ai/scripts/build_country_families.py`: a question is
 changed in its list, then the script is run again.
 
@@ -35,8 +36,12 @@ changed in its list, then the script is run again.
 | `country-numbers` | أرقام الدولة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-line` | على الخط | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `word-meaning` | عندهم وش معناها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `ride` | يتنقلون بإيش؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `what-year` | متى صارت؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `country-currency` | عملة الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `country-flag` | علم الدولة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `accent-mimic` | قلّد لهجتهم | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
 ## Machine-Readable Family Catalog
 
@@ -68,7 +73,7 @@ changed in its list, then the script is run again.
     {
       "familyKey": "country-capital",
       "name": "وش العاصمة؟",
-      "description": "سؤال مباشر عن عاصمة دولة معروفة. الخيارات الغلط مدن أشهر من العاصمة أو عواصم قريبة منها، ولكل واحد سبب يغري. كل سؤال من القائمة بالحرف (content-sources/world/north-america/capitals.json)، وممنوع أي سؤال من برا القائمة.",
+      "description": "سؤال مباشر عن عاصمة دولة معروفة. الخيارات الغلط مدن أشهر من العاصمة أو عواصم قريبة منها، ولكل واحد سبب يغري. صياغة السؤال تتنوّع من سكوب لسكوب. كل سؤال من القائمة بالحرف (content-sources/world/north-america/capitals.json)، وممنوع أي سؤال من برا القائمة.",
       "playerSolve": "يختار العاصمة بين أربع مدن يعرفها، والخصم يقرأ تردده.",
       "modality": "text",
       "evidenceType": "none",
@@ -178,7 +183,7 @@ changed in its list, then the script is run again.
             "مكسيكو سيتي",
             "Mexico City"
           ],
-          "prompt": "أي مدينة من هذي عاصمة دولة؟",
+          "prompt": "وين العاصمة بين هالمدن؟",
           "options": [
             "مكسيكو سيتي",
             "ميامي",
@@ -266,7 +271,7 @@ changed in its list, then the script is run again.
             "كانكون",
             "Cancun"
           ],
-          "prompt": "أي مدينة من هذي مو عاصمة دولة؟",
+          "prompt": "أي وحدة فيهم مدينة عادية؟",
           "options": [
             "كانكون",
             "كينغستون",
@@ -2075,7 +2080,7 @@ changed in its list, then the script is run again.
     {
       "familyKey": "country-colour-recall",
       "name": "تذكّر اللون",
-      "description": "صورة حقيقية لشي لونه مشهور في البلد. تنعرض بالألوان 3 ثواني ثم تصير أبيض وأسود، واللاعب يختار درجة اللون. المحرك يجيب الصورة ويقيس اللون منها. الجزء اللي ينقاس مكتوب في آخر سطر السؤال: انسخه مثل ما هو في `colourTargetPart`. وممنوع اسم اللون في السؤال وفي وصف الصورة. كل سؤال من القائمة بالحرف (content-sources/world/north-america/colour.json)، وممنوع أي سؤال من برا القائمة.",
+      "description": "صورة حقيقية لشي لونه مشهور في البلد. تنعرض بالألوان 3 ثواني ثم تصير أبيض وأسود، واللاعب يختار درجة اللون. المحرك يجيب الصورة ويقيس اللون منها. الجزء اللي ينقاس مكتوب في آخر سطر السؤال: انسخه مثل ما هو في `colourTargetPart`. وممنوع اسم اللون في السؤال وفي وصف الصورة. بس الأماكن والأشياء اللي يعرفها الكل، ولون القطعة المطلوبة واحد وواضح. كل سؤال من القائمة بالحرف (content-sources/world/north-america/colour.json)، وممنوع أي سؤال من برا القائمة.",
       "playerSolve": "يثبّت اللون في باله 3 ثواني، ثم يختار أقرب درجة له على الدائرة.",
       "modality": "image",
       "evidenceType": "image",
@@ -2317,6 +2322,671 @@ changed in its list, then the script is run again.
           "pictureHides": [
             "a dry or brown pond, sunset light, a strongly edited photo",
             "the flag of Saudi Arabia"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "word-meaning",
+      "name": "عندهم وش معناها؟",
+      "description": "كلمة نعرفها، ومعناها عندهم غير. الخيارات الغلط منها معناها عندنا، ولكل واحد سبب يغري. كل سؤال من القائمة بالحرف (content-sources/world/north-america/meanings.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يكتشف إن الكلمة اللي يعرفها معناها عندهم شي ثاني.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "foreign-word",
+          "name": "كلمة من لغتهم",
+          "brief": "كلمة من لغتهم تشبه كلمة عندنا، ومعناها ثاني.",
+          "capacity": 6
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "mean-mx-torta",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«تورتة» في المكسيك معناها «ساندويتش».",
+          "subject": [
+            "تورتة",
+            "torta"
+          ],
+          "prompt": "في المكسيك، وش معنى «تورتة»؟",
+          "options": [
+            "ساندويتش",
+            "كيكة",
+            "فطيرة",
+            "آيسكريم"
+          ],
+          "reasons": [
+            "التورتة عندنا كيكة",
+            "قريبة من الكيك",
+            "حلا بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/torta",
+              "quote": "(Mexico, Guatemala) submarine sandwich"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/torta",
+              "quote": "Spanish"
+            }
+          ]
+        },
+        {
+          "key": "mean-ca-loonie",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«لوني» في كندا معناها «دولار».",
+          "subject": [
+            "لوني",
+            "loonie"
+          ],
+          "prompt": "في كندا، وش معنى «لوني»؟",
+          "options": [
+            "دولار",
+            "صبغة",
+            "طاقية",
+            "قهوة"
+          ],
+          "reasons": [
+            "تشبه «لون»",
+            "يلبسونها في البرد",
+            "مشهورة في كندا"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/loonie",
+              "quote": "The Canadian dollar coin in common circulation since 1987"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/loonie",
+              "quote": "English"
+            }
+          ]
+        },
+        {
+          "key": "mean-ca-toonie",
+          "variant": "foreign-word",
+          "difficulty": "hard",
+          "brief": "«توني» في كندا معناها «دولارين».",
+          "subject": [
+            "توني",
+            "toonie"
+          ],
+          "prompt": "في كندا، وش معنى «توني»؟",
+          "options": [
+            "دولارين",
+            "قبعة",
+            "كوبين",
+            "دقيقتين"
+          ],
+          "reasons": [
+            "يلبسونها في البرد",
+            "فيها معنى اثنين",
+            "توّني يعني قبل شوي"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/toonie",
+              "quote": "(Canada, informal) A Canadian two-dollar coin"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/toonie",
+              "quote": "English"
+            }
+          ]
+        },
+        {
+          "key": "mean-us-gas",
+          "variant": "foreign-word",
+          "difficulty": "easy",
+          "brief": "«قاز» في أمريكا معناها «بنزين».",
+          "subject": [
+            "قاز",
+            "gas"
+          ],
+          "prompt": "في أمريكا، وش معنى «قاز»؟",
+          "options": [
+            "بنزين",
+            "كيروسين",
+            "فحم",
+            "كهرباء"
+          ],
+          "reasons": [
+            "القاز عندنا كيروسين",
+            "وقود بعد",
+            "تشغّل السيارات بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/gas",
+              "quote": "(uncountable, Canada, US, New Zealand, Philippines) Gasoline, a light derivative of petroleum"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/gas",
+              "quote": "English"
+            }
+          ]
+        },
+        {
+          "key": "mean-cu-guagua",
+          "variant": "foreign-word",
+          "difficulty": "medium",
+          "brief": "«واوا» في كوبا معناها «باص».",
+          "subject": [
+            "واوا",
+            "guagua"
+          ],
+          "prompt": "في كوبا، وش معنى «واوا»؟",
+          "options": [
+            "باص",
+            "جرح",
+            "كلب",
+            "مستشفى"
+          ],
+          "reasons": [
+            "الواوا عندنا تعويرة",
+            "يشبه صوته",
+            "مكان الواوا"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/guagua",
+              "quote": "(Caribbean, Canary Islands, Guatemala, Equatorial Guinea) bus"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/guagua",
+              "quote": "Spanish"
+            }
+          ]
+        },
+        {
+          "key": "mean-us-biscuit",
+          "variant": "foreign-word",
+          "difficulty": "hard",
+          "brief": "«بسكوت» في أمريكا معناها «خبز».",
+          "subject": [
+            "بسكوت",
+            "biscuit"
+          ],
+          "prompt": "في أمريكا، وش معنى «بسكوت»؟",
+          "options": [
+            "خبز",
+            "كيك",
+            "شوكولاتة",
+            "فطيرة"
+          ],
+          "reasons": [
+            "يتاكل مع الشاهي بعد",
+            "تجي مع البسكوت",
+            "معجنات بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/biscuit",
+              "quote": "(chiefly Canada, US, rare in Scotland and Guernsey) A small, usually soft and flaky bread, generally made with baking soda, which is similar in texture to a scone but wh"
+            },
+            {
+              "source": "Wiktionary",
+              "url": "https://en.wiktionary.org/wiki/biscuit",
+              "quote": "English"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "ride",
+      "name": "يتنقلون بإيش؟",
+      "description": "وسيلة نقل مشهورة في بلد: وين هي، أو وش اسمها عندهم. كل سؤال من القائمة بالحرف (content-sources/world/north-america/rides.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يتذكر صورة من سفره أو من الأفلام.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-city",
+          "name": "في أي مدينة؟",
+          "brief": "وسيلة نقل مشهورة، والجواب مدينتها.",
+          "capacity": 1
+        },
+        {
+          "key": "which-country",
+          "name": "في أي دولة؟",
+          "brief": "وسيلة نقل مشهورة، والجواب دولتها.",
+          "capacity": 1
+        },
+        {
+          "key": "ride-name",
+          "name": "وش يسمّونها؟",
+          "brief": "وسيلة نقل، والجواب اسمها عندهم.",
+          "capacity": 1
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "ride-cable-car",
+          "variant": "which-city",
+          "difficulty": "medium",
+          "brief": "الكيبل كار القديم يطلع تلال سان فرانسيسكو.",
+          "subject": [
+            "الكيبل كار",
+            "San Francisco cable car"
+          ],
+          "prompt": "«الكيبل كار» القديم مشهور في أي مدينة؟",
+          "options": [
+            "سان فرانسيسكو",
+            "ميامي",
+            "لاس فيغاس",
+            "نيويورك"
+          ],
+          "reasons": [
+            "مدينة سياحية بعد",
+            "مدينة سياحية بعد",
+            "مشهورة بالمترو والتاكسي"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/San_Francisco_cable_car_system",
+              "quote": "Historic cable car system in San Francisco, California"
+            }
+          ]
+        },
+        {
+          "key": "ride-coco-taxi",
+          "variant": "which-country",
+          "difficulty": "hard",
+          "brief": "الكوكو تاكسي عربة مدوّرة في كوبا.",
+          "subject": [
+            "كوكو تاكسي",
+            "Coco taxi"
+          ],
+          "prompt": "«كوكو تاكسي» مشهور في أي دولة؟",
+          "options": [
+            "كوبا",
+            "جامايكا",
+            "المكسيك",
+            "بنما"
+          ],
+          "reasons": [
+            "جزيرة قريبة منها",
+            "ألوانها كثيرة بعد",
+            "اسم من نفس المنطقة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Coco_taxi",
+              "quote": "Coco-taxi is an auto rickshaw-type taxi vehicle in Cuba"
+            }
+          ]
+        },
+        {
+          "key": "ride-subway",
+          "variant": "ride-name",
+          "difficulty": "easy",
+          "brief": "مترو نيويورك اسمه السبواي.",
+          "subject": [
+            "السبواي",
+            "New York City Subway"
+          ],
+          "prompt": "وش يسمّون المترو في نيويورك؟",
+          "options": [
+            "السبواي",
+            "التيوب",
+            "الترام",
+            "الكيبل"
+          ],
+          "reasons": [
+            "اسمه في لندن",
+            "يمشي على سكة بعد",
+            "اسم مواصلات بعد"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/New_York_City_Subway",
+              "quote": "The New York City Subway is a rapid transit system"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "what-year",
+      "name": "متى صارت؟",
+      "description": "سنة افتتاح معلم أو حدث مشهور في البلد يتذكره الناس، بدون حروب ولا سياسة. كل سؤال من القائمة بالحرف (content-sources/world/north-america/years.json)، وممنوع أي سؤال من برا القائمة.",
+      "playerSolve": "يقدّر السنة من ذكرياته، والأقرب يفوز.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opened",
+          "name": "متى افتتحوه؟",
+          "brief": "سنة افتتاح مكان مشهور.",
+          "capacity": 8
+        },
+        {
+          "key": "happened",
+          "name": "متى صار؟",
+          "brief": "سنة حدث مشهور.",
+          "capacity": 2
+        }
+      ],
+      "capacity": 10,
+      "bank": [
+        {
+          "key": "year-disneyland",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "أول ديزني لاند افتتحت في كاليفورنيا سنة 1955.",
+          "subject": [
+            "ديزني لاند كاليفورنيا",
+            "Disneyland"
+          ],
+          "prompt": "أي سنة افتتحوا أول ديزني لاند؟",
+          "correctValue": 1955,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Disneyland",
+              "quote": "under the direct supervision of Walt Disney, opening on July 17, 1955"
+            }
+          ]
+        },
+        {
+          "key": "year-disney-world",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "ديزني وورلد في فلوريدا افتتحت سنة 1971.",
+          "subject": [
+            "ديزني وورلد",
+            "Walt Disney World"
+          ],
+          "prompt": "أي سنة افتتحوا ديزني وورلد في فلوريدا؟",
+          "correctValue": 1971,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Walt_Disney_World",
+              "quote": "The Magic Kingdom, Polynesian Village Resort, and Contemporary Resort Hotel opened on October 1, 1971"
+            }
+          ]
+        },
+        {
+          "key": "year-statue-of-liberty",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "تمثال الحرية في نيويورك افتتح سنة 1886.",
+          "subject": [
+            "تمثال الحرية",
+            "Statue of Liberty"
+          ],
+          "prompt": "أي سنة افتتحوا تمثال الحرية؟",
+          "correctValue": 1886,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+              "quote": "New York City, U.S. History Dedicated October 28, 1886"
+            }
+          ]
+        },
+        {
+          "key": "year-golden-gate",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "جسر البوابة الذهبية افتتح سنة 1937.",
+          "subject": [
+            "جسر البوابة الذهبية",
+            "Golden Gate Bridge"
+          ],
+          "prompt": "أي سنة افتتحوا جسر البوابة الذهبية؟",
+          "correctValue": 1937,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+              "quote": "The bridge opened to the public on May 27, 1937"
+            }
+          ]
+        },
+        {
+          "key": "year-cn-tower",
+          "variant": "opened",
+          "difficulty": "hard",
+          "brief": "برج سي إن في تورنتو افتتح سنة 1976.",
+          "subject": [
+            "برج سي إن",
+            "CN Tower"
+          ],
+          "prompt": "أي سنة افتتحوا برج سي إن في تورنتو؟",
+          "correctValue": 1976,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/CN_Tower",
+              "quote": "The CN Tower opened on June 26, 1976"
+            }
+          ]
+        },
+        {
+          "key": "year-panama-canal",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "قناة بنما افتتحت سنة 1914.",
+          "subject": [
+            "قناة بنما",
+            "Panama Canal"
+          ],
+          "prompt": "أي سنة افتتحوا قناة بنما؟",
+          "correctValue": 1914,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+              "quote": "Status Opened in 1914; 112 years ago (1914); expansion opened 26 June 2016"
+            }
+          ]
+        },
+        {
+          "key": "year-maradona-hand",
+          "variant": "happened",
+          "difficulty": "medium",
+          "brief": "مارادونا سجّل هدف اليد في كأس العالم بالمكسيك سنة 1986.",
+          "subject": [
+            "مارادونا",
+            "كأس العالم 1986"
+          ],
+          "prompt": "أي سنة سجّل مارادونا هدف اليد بالمكسيك؟",
+          "correctValue": 1986,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1986_FIFA_World_Cup",
+              "quote": "scoring his \"Hand of God\" goal, as well as another voted the \"Goal of the Century\""
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1986_FIFA_World_Cup",
+              "quote": "It was played in Mexico from 31 May to 29 June 1986"
+            }
+          ]
+        },
+        {
+          "key": "year-moon-landing",
+          "variant": "happened",
+          "difficulty": "medium",
+          "brief": "أول إنسان نزل على القمر سنة 1969 في رحلة Apollo 11.",
+          "subject": [
+            "Apollo 11",
+            "أبولو 11"
+          ],
+          "prompt": "أي سنة نزل أول إنسان على القمر؟",
+          "correctValue": 1969,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Apollo_11",
+              "quote": "Landing date July 20, 1969, 20:17:40 UTC"
+            }
+          ]
+        },
+        {
+          "key": "year-hollywood-sign",
+          "variant": "opened",
+          "difficulty": "hard",
+          "brief": "لوحة هوليوود انحطت سنة 1923.",
+          "subject": [
+            "لوحة هوليوود",
+            "Hollywood Sign"
+          ],
+          "prompt": "أي سنة حطّوا لوحة هوليوود على الجبل؟",
+          "correctValue": 1923,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1800,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hollywood_Sign",
+              "quote": "Completed 1923; 103 years ago (1923) Renovated Repaired in 1949"
+            }
+          ]
+        },
+        {
+          "key": "year-vegas-sphere",
+          "variant": "opened",
+          "difficulty": "medium",
+          "brief": "كورة لاس فيغاس Sphere افتتحت سنة 2023.",
+          "subject": [
+            "Sphere",
+            "كورة لاس فيغاس"
+          ],
+          "prompt": "أي سنة افتتحوا كورة لاس فيغاس المضيئة؟",
+          "correctValue": 2023,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1960,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sphere_(venue)",
+              "quote": "Sphere opened on September 29, 2023, with a concert by Irish rock band U2"
+            }
           ]
         }
       ]
@@ -2677,6 +3347,37 @@ changed in its list, then the script is run again.
         }
       ],
       "capacity": 6
+    },
+    {
+      "familyKey": "accent-mimic",
+      "name": "قلّد لهجتهم",
+      "description": "مقطع قصير من ثانيتين إلى 4 ثواني لشخص حقيقي يقول كلمة أو جملة بلهجته، والفريقين يقلّدونه بالتسجيل. الجملة خفيفة وتضحك مع أهلها، وما تستهزئ بأحد.",
+      "playerSolve": "اسمع اللحن والكلمة وقلّدها.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "travel-call": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "variants": [
+        {
+          "key": "accent",
+          "name": "جملة بلهجتهم",
+          "brief": "الأمريكي الجنوبي والمكسيكي في جملة يومية",
+          "capacity": 6,
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 6,
+      "pausedReason": "تنتظر مقاطع صوت حقيقية يختارها المالك (2026-12-26). المصادر المقترحة في PR العائلات المرسومة والمصوّرة."
     }
   ]
 }

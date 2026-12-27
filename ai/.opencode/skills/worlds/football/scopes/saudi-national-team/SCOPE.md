@@ -28,9 +28,9 @@
 | 13 | `event-year` | سنة الحدث | Text only | `closest` |
 | 14 | `goal-minute` | دقيقة الهدف | Text only | `closest` |
 | 15 | `age-at-moment` | العمر في اللحظة | Text only | `closest` |
-| 16 | `years-between` | الفارق بين حدثين | Text only | `closest` |
+| 16 | `years-between` | الفارق بين حدثين (موقوفة) | Text only | `closest` |
 | 17 | `caps-count` | المباريات الدولية | Text only | `closest` |
-| 18 | `stadium-capacity` | سعة الملعب | Text only | `closest` |
+| 18 | `stadium-capacity` | سعة الملعب (موقوفة) | Text only | `closest` |
 | 19 | `top5-scorers` | أفضل 5 هدافين | Text Layout | `ranking` |
 | 20 | `top5-caps` | أكثر 5 مشاركة | Text Layout | `ranking` |
 | 21 | `top5-coaches` | أكثر 5 مدربين | Text Layout | `ranking` |
@@ -39,6 +39,6 @@
 | 24 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 25 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
 | 26 | `match-scoreline` | نتيجة مباراة | Text Layout | `multiple_choice` |
-| 27 | `order-position` | موضعه في التسلسل | Text only | `closest` |
+| 27 | `order-position` | موضعه في التسلسل (موقوفة) | Text only | `closest` |
 | 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |

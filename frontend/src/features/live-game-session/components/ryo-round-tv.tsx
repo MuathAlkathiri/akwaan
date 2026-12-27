@@ -25,7 +25,7 @@ import { TeamMascot } from "../match/components/stage/team-mascot";
 import { PointChip } from "../match/components/stage/teams-stage";
 import { personPhrase } from "../match/person-phrases";
 import type { RyoDecision } from "../match/ryo-decision.presentation";
-import { ryoCall, ryoTitleSize } from "./ryo-round-copy";
+import { ryoCall, ryoTitleSize, type RyoEarned } from "./ryo-round-copy";
 import { RyoTopRow } from "./ryo-tv-screen";
 import type { RyoItem } from "./ryo-view-model";
 
@@ -262,6 +262,34 @@ function RevealCard({
   );
 }
 
+/** A team, what it did, and the point it took for it. */
+function EarnedPill({
+  entry,
+  slot,
+}: {
+  entry: RyoEarned & { team: string };
+  slot: TeamSlot;
+}) {
+  return (
+    <span
+      data-testid={`ryo-tv-earned-${entry.side}`}
+      className={cn(
+        "inline-flex min-w-0 max-w-[590px] items-center gap-3 rounded-full py-1.5 pe-2 ps-5 text-[26px] font-bold leading-[42px]",
+        slot === "1"
+          ? "bg-team-1-fill text-team-1-fill-foreground"
+          : "bg-team-2-fill text-team-2-fill-foreground",
+        styles.ryoPop,
+      )}
+    >
+      <span className="min-w-0 truncate">
+        <bdi>{entry.team}</bdi>
+      </span>
+      <span className="flex-none">{entry.text}</span>
+      <PointChip delta={entry.delta} size="lg" />
+    </span>
+  );
+}
+
 const STAMP =
   "inline-block whitespace-nowrap rounded-[20px] px-7 text-[46px] font-normal leading-[84px] [font-family:var(--look-title-font)]";
 const slotColor = (slot: TeamSlot) => `hsl(var(--team-${slot}-base))`;
@@ -280,6 +308,7 @@ export function RyoTvReveal({
   secretStamp,
   ending,
   deltas,
+  earned,
   shown,
   rayColor,
   lastItem,
@@ -300,6 +329,8 @@ export function RyoTvReveal({
   secretStamp: string;
   ending: string;
   deltas: { reader: number; answerer: number };
+  /** The points of this question, said in words under its last line. */
+  earned: Array<RyoEarned & { team: string }>;
   shown: { call: boolean; answer: boolean; secret: boolean; ending: boolean };
   rayColor: string;
   lastItem: boolean;
@@ -310,6 +341,9 @@ export function RyoTvReveal({
 }) {
   const said = useHasDeciderSlot();
   const [endingRest, endingWord] = splitKeyWord(ending);
+  // A point said in words under the last line is not drawn twice.
+  const saidBelow = (side: RyoEarned["side"]) =>
+    earned.some((entry) => entry.side === side);
   const answer = selectedAnswer ?? "ما فيه جواب";
   const next = lastItem ? "شوفوا النتيجة" : `السؤال ${itemIndex + 2}`;
   const nextClass =
@@ -324,7 +358,7 @@ export function RyoTvReveal({
         <HeaderPlayer
           player={reader}
           part="الإحساس"
-          delta={deltas.reader}
+          delta={saidBelow("reader") ? 0 : deltas.reader}
           scored={shown.ending}
         />
         <div className="min-w-0 flex-1">
@@ -333,7 +367,7 @@ export function RyoTvReveal({
         <HeaderPlayer
           player={answerer}
           part="الجواب"
-          delta={deltas.answerer}
+          delta={saidBelow("answerer") ? 0 : deltas.answerer}
           scored={shown.ending}
           end
         />
@@ -416,11 +450,11 @@ export function RyoTvReveal({
           </span>
         </RevealCard>
       </div>
-      <div className="mx-auto box-border flex w-full max-w-[1312px] flex-1 flex-col items-center justify-center px-8 py-2">
+      <div className="mx-auto box-border flex w-full max-w-[1312px] flex-1 flex-col items-center justify-center gap-3 px-8 py-2">
         {shown.ending && (
           <h1
             data-testid="ryo-tv-ending"
-            style={{ fontSize: ryoTitleSize(ending, 1180, 92) }}
+            style={{ fontSize: ryoTitleSize(ending, 1180, 66) }}
             className={cn(
               look.call,
               "m-0 max-w-full text-center leading-[1.35] [overflow-wrap:anywhere]",
@@ -430,6 +464,20 @@ export function RyoTvReveal({
             {endingRest}
             <UnderlinedWord>{endingWord}</UnderlinedWord>
           </h1>
+        )}
+        {shown.ending && earned.length > 0 && (
+          <div
+            data-testid="ryo-tv-earned"
+            className="flex max-w-full items-center justify-center gap-4"
+          >
+            {earned.map((entry) => (
+              <EarnedPill
+                key={entry.side}
+                entry={entry}
+                slot={(entry.side === "reader" ? reader : answerer).slot}
+              />
+            ))}
+          </div>
         )}
       </div>
       {/* Its room is kept from the first beat, so nothing jumps at the last. */}

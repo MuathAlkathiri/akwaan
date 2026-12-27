@@ -23,6 +23,7 @@ import {
   LiveGameSessionRepository,
 } from '../domain/live-game-session.repository';
 import { LiveSessionDomainError } from '../domain/live-session.errors';
+import { startingTeamOf } from '../domain/starting-team';
 import {
   CLOSEST_ITEM_COUNT,
   CLOSEST_MODE_KEY,
@@ -122,6 +123,8 @@ export class StartClosestGameplay {
      * players, in turn) moves the room past each reveal.
      */
     pickingTeamId?: string;
+    /** The team that goes first; the first team when nobody named one. */
+    startingTeamId?: string;
   }) {
     if (
       input.contentItemIds.length !== CLOSEST_ITEM_COUNT ||
@@ -190,6 +193,7 @@ export class StartClosestGameplay {
         'Closest requires exactly two active teams',
       );
     }
+    const startingTeamId = startingTeamOf(teams, input.startingTeamId);
     const participants = eligibleParticipantsOf(sessionState);
     let assignments = createTeamActionAssignmentState(
       buildTeamRotations({
@@ -245,6 +249,9 @@ export class StartClosestGameplay {
         slotKey: input.slotKey,
         itemsJson: JSON.stringify(runtimeItems),
         teamIdsJson: JSON.stringify(teams),
+        // Records first in «تقليد الصوت». Kept beside the team list, whose order
+        // is where each estimate stands on screen.
+        startingTeamId,
         currentItemIndex: 0,
         phase: 'collecting',
         answersJson: '{}',
@@ -273,7 +280,7 @@ export class StartClosestGameplay {
       commandId: randomUUID(),
       expectedSessionRevision: session.revision,
       expectedRuntimeRevision: runtime.revision,
-      activeTeamId: teams[0],
+      activeTeamId: startingTeamId,
     });
     runtime = (await this.runtimes.findBySessionId(input.sessionId))!;
     const roundId = runtime.serialize().activeRound!.id;

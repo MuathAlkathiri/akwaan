@@ -69,6 +69,8 @@ export interface FamilyDecision {
   approved: boolean;
   /** Turned down as «مكرر»: it says nothing about the family. */
   duplicate: boolean;
+  /** Marked «عجبني». Absent when it was not. */
+  favourite?: true;
   decidedAt: Date;
 }
 

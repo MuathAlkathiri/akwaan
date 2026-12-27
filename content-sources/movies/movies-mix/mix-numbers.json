@@ -36,7 +36,7 @@
       "subject": [
         "Forrest Gump"
       ],
-      "prompt": "في «Forrest Gump»، كم قارورة «دكتور بيبر» شرب فورست قبل ما يقابل الرئيس؟",
+      "prompt": "كم قارورة شرب فورست عند الرئيس في «Forrest Gump»؟",
       "value": 15,
       "unit": "قارورة",
       "sources": [
@@ -62,7 +62,7 @@
       "subject": [
         "Home Alone"
       ],
-      "prompt": "في «Home Alone»، كم شخص كان بالبيت ليلة السفر على كلام الأم؟",
+      "prompt": "كم شخص كان بالبيت ليلة السفر في «Home Alone»؟",
       "value": 15,
       "unit": "شخص",
       "sources": [
@@ -79,32 +79,6 @@
       ]
     },
     {
-      "key": "mix-dune-crew",
-      "template": "how-many",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "The harvester that Leto rescues from the worm carries a crew of 21.",
-      "subject": [
-        "Dune"
-      ],
-      "prompt": "في «Dune»، الدودة قربت من الحصّادة والدوق يبي ينقذ طاقمها. كم واحد كانوا؟",
-      "value": 21,
-      "unit": "شخص",
-      "sources": [
-        {
-          "source": "Fandom",
-          "url": "https://dune.fandom.com/wiki/Dune_(2021_film)",
-          "quote": "Leto orders that the crew of 21 aboard be evacuated by transferring to Leto's small squadron of ornithopters."
-        },
-        {
-          "source": "imsdb.com",
-          "url": "https://imsdb.com/scripts/Dune-Part-One.html",
-          "quote": "How many men on that crawler? KYNES Crew of twenty-one."
-        }
-      ]
-    },
-    {
       "key": "mix-jaws-length",
       "template": "how-many",
       "difficulty": "medium",
@@ -114,7 +88,7 @@
       "subject": [
         "Jaws"
       ],
-      "prompt": "في «Jaws»، كم قدم قدّر الصياد كوينت طول القرش أول ما طلع جنب القارب؟",
+      "prompt": "كم قدم طول القرش في «Jaws»؟",
       "value": 25,
       "unit": "قدم",
       "sources": [
@@ -140,7 +114,7 @@
       "subject": [
         "The Shawshank Redemption"
       ],
-      "prompt": "في «The Shawshank Redemption»، كم سنة ظل آندي يرسل خطابات لين جته كتب المكتبة؟",
+      "prompt": "كم سنة ظل آندي يرسل خطابات في «The Shawshank Redemption»؟",
       "value": 6,
       "unit": "سنة",
       "sources": [
@@ -166,7 +140,7 @@
       "subject": [
         "Interstellar"
       ],
-      "prompt": "في «Interstellar»، نزلوا كوكب الموج فترة قصيرة. كم سنة مرت على زميلهم بالمركبة؟",
+      "prompt": "كم سنة ضاعت على كوكب الموج في «Interstellar»؟",
       "value": 23,
       "unit": "سنة",
       "sources": [
@@ -192,7 +166,7 @@
       "subject": [
         "The Truman Show"
       ],
-      "prompt": "في «The Truman Show»، كم سنة لهم يصورون ترومان بدون ما يدري؟",
+      "prompt": "كم سنة صوّروا ترومان بدون علمه في «The Truman Show»؟",
       "value": 30,
       "unit": "سنة",
       "sources": [
@@ -218,7 +192,7 @@
       "subject": [
         "The Shawshank Redemption"
       ],
-      "prompt": "في «The Shawshank Redemption»، كم سنة لأمين المكتبة العجوز بروكس بالسجن على كلام ريد؟",
+      "prompt": "كم سنة قضاها بروكس بالسجن في «The Shawshank Redemption»؟",
       "value": 50,
       "unit": "سنة",
       "sources": [
@@ -244,7 +218,7 @@
       "subject": [
         "Titanic"
       ],
-      "prompt": "في «Titanic»، كم سنة مرت على الغرق لما روز العجوز حكت القصة؟",
+      "prompt": "كم سنة بين الغرق وقصة روز العجوز في «Titanic»؟",
       "value": 84,
       "unit": "سنة",
       "sources": [
@@ -270,7 +244,7 @@
       "subject": [
         "World War Z"
       ],
-      "prompt": "في «World War Z»، جيري عدّ بأول الفيلم كم ياخذ المعضوض لين يتحول. كم ثانية؟",
+      "prompt": "كم ثانية ياخذ المعضوض لين يتحول في «World War Z»؟",
       "value": 12,
       "unit": "ثانية",
       "sources": [
@@ -287,58 +261,6 @@
       ]
     },
     {
-      "key": "mix-martian-days",
-      "template": "how-days-hours",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "The Ares III mission and its habitat were planned for 31 days on Mars.",
-      "subject": [
-        "The Martian"
-      ],
-      "prompt": "في «The Martian»، كم يوم كان مخطط للمهمة على سطح المريخ قبل العاصفة؟",
-      "value": 31,
-      "unit": "يوم",
-      "sources": [
-        {
-          "source": "Fandom",
-          "url": "https://hero.fandom.com/wiki/Mark_Watney",
-          "quote": "the crew of the Ares III manned mission to Mars is exploring the Acidalia Planitia on Martian solar day (sol) 18 of their 31-sol expedition."
-        },
-        {
-          "source": "imsdb.com",
-          "url": "https://imsdb.com/scripts/Martian,-The.html",
-          "quote": "And I'm in a Hab designed to last thirty-one days."
-        }
-      ]
-    },
-    {
-      "key": "mix-jp-coolant",
-      "template": "how-days-hours",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "The smuggling container keeps the embryos alive for 36 hours.",
-      "subject": [
-        "Jurassic Park"
-      ],
-      "prompt": "في «Jurassic Park»، كم ساعة تقدر حافظة نيدري تبرّد الأجنة المسروقة؟",
-      "value": 36,
-      "unit": "ساعة",
-      "sources": [
-        {
-          "source": "Wikiquote",
-          "url": "https://en.wikiquote.org/wiki/Jurassic_Park_(film)",
-          "quote": "There's enough coolant inside for thirty-six hours."
-        },
-        {
-          "source": "filmsite.org",
-          "url": "https://www.filmsite.org/jurassicpark.html",
-          "quote": "he was to deliver the embryos within 36 hours"
-        }
-      ]
-    },
-    {
       "key": "mix-quiet-day",
       "template": "how-days-hours",
       "difficulty": "hard",
@@ -348,7 +270,7 @@
       "subject": [
         "A Quiet Place"
       ],
-      "prompt": "في «A Quiet Place»، أول مشهد بالبقالة المهجورة كان باليوم كم من الكارثة؟",
+      "prompt": "كم يوم مر على الكارثة بأول مشهد في «A Quiet Place»؟",
       "value": 89,
       "unit": "يوم",
       "sources": [
@@ -374,7 +296,7 @@
       "subject": [
         "Taken"
       ],
-      "prompt": "في «Taken»، كم ساعة قالوا لبراين إن قدامه عشان يلقى بنته؟",
+      "prompt": "كم ساعة قدام براين عشان يلقى بنته في «Taken»؟",
       "value": 96,
       "unit": "ساعة",
       "sources": [
@@ -391,32 +313,6 @@
       ]
     },
     {
-      "key": "mix-gladiator-games",
-      "template": "how-days-hours",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Commodus orders 150 days of games in Rome in honour of his father.",
-      "subject": [
-        "Gladiator"
-      ],
-      "prompt": "في «Gladiator»، كم يوم ألعاب أمر فيها الإمبراطور الجديد كومودوس بروما؟",
-      "value": 150,
-      "unit": "يوم",
-      "sources": [
-        {
-          "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
-          "quote": "Commodus organizes 150 days of gladiatorial games to commemorate his father and win the approval of the Roman public."
-        },
-        {
-          "source": "Wikiquote",
-          "url": "https://en.wikiquote.org/wiki/Gladiator_(2000_film)",
-          "quote": "Games. One hundred and fifty days of games."
-        }
-      ]
-    },
-    {
       "key": "mix-titanic-reward",
       "template": "how-far-much",
       "difficulty": "medium",
@@ -426,7 +322,7 @@
       "subject": [
         "Titanic"
       ],
-      "prompt": "في «Titanic»، كم دولار كان كال بيعطي جاك أول شي لأنه أنقذ روز؟",
+      "prompt": "كم دولار عرض كال على جاك للإنقاذ في «Titanic»؟",
       "value": 20,
       "unit": "دولار",
       "sources": [
@@ -452,7 +348,7 @@
       "subject": [
         "Titanic"
       ],
-      "prompt": "في «Titanic»، كم قيراط كانت الألماسة الزرقاء اللي أهداها كال لروز؟",
+      "prompt": "كم قيراط ألماسة روز الزرقاء في «Titanic»؟",
       "value": 56,
       "unit": "قيراط",
       "sources": [
@@ -478,7 +374,7 @@
       "subject": [
         "Forrest Gump"
       ],
-      "prompt": "في «Forrest Gump»، كم كانت درجة ذكاء فورست يوم أمه سجلته بالمدرسة؟",
+      "prompt": "كم درجة ذكاء فورست في «Forrest Gump»؟",
       "value": 75,
       "unit": "درجة",
       "sources": [
@@ -504,7 +400,7 @@
       "subject": [
         "Interstellar"
       ],
-      "prompt": "في «Interstellar»، كوبر سأل الروبوت تارس أول مرة عن نسبة صراحته. كم بالمية قال؟",
+      "prompt": "كم بالمية نسبة صراحة تارس في «Interstellar»؟",
       "value": 90,
       "unit": "%",
       "sources": [
@@ -525,6 +421,22 @@
     {
       "what": "(all withheld facts of this Scope)",
       "reason": "listed once, in mix-why.json"
+    },
+    {
+      "what": "mix-dune-crew",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "mix-martian-days",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "mix-jp-coolant",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "mix-gladiator-games",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
     }
   ]
 }

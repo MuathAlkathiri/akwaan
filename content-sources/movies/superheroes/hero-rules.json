@@ -14,7 +14,7 @@
       "subject": [
         "Black Panther"
       ],
-      "prompt": "في «Black Panther»، وش لازم يسوي الملك قبل قتال التحدي على العرش؟",
+      "prompt": "وش يسوي الملك قبل قتال العرش في «Black Panther»؟",
       "options": [
         "يشرب شي يسحب قوته",
         "يسلّم بدلته لخصمه",
@@ -63,7 +63,7 @@
       "subject": [
         "Avengers: Endgame"
       ],
-      "prompt": "في «Avengers: Endgame»، حسب كلام بانر، وش يصير لحاضرك إذا غيّرت شي في الماضي؟",
+      "prompt": "وش يصير لحاضرك لو غيّرت الماضي في «Avengers: Endgame»؟",
       "options": [
         "يبقى زي ما هو",
         "يتغير على طول",
@@ -112,7 +112,7 @@
       "subject": [
         "Spider-Man: Into the Spider-Verse"
       ],
-      "prompt": "في «Spider-Man: Into the Spider-Verse»، وش يصير للي يطوّل في عالم غير عالمه؟",
+      "prompt": "وش يصير للي بغير عالمه في «Spider-Man: Into the Spider-Verse»؟",
       "options": [
         "يتفكك جسمه شوي شوي",
         "ينسى حياته القديمة",
@@ -161,7 +161,7 @@
       "subject": [
         "Deadpool & Wolverine"
       ],
-      "prompt": "في «Deadpool & Wolverine»، وش معنى «الكائن المرساة»؟",
+      "prompt": "وش معنى «الكائن المرساة» في «Deadpool & Wolverine»؟",
       "options": [
         "شخص يمسك عالمه من الانهيار",
         "حارس يمنع السفر بين العوالم",
@@ -210,7 +210,7 @@
       "subject": [
         "X-Men"
       ],
-      "prompt": "في «X-Men»، وش يصير إذا روق لمست أحد بيدها؟",
+      "prompt": "وش يصير للي تلمسه روق في «X-Men»؟",
       "options": [
         "تسحب طاقته وقوته",
         "تقرأ كل أفكاره",
@@ -259,7 +259,7 @@
       "subject": [
         "Batman Begins"
       ],
-      "prompt": "في «Batman Begins»، سيارة باتمان انصنعت أصلاً للجيش. وش كانت وظيفتها؟",
+      "prompt": "وش الوظيفة الأصلية لسيارة باتمان في «Batman Begins»؟",
       "options": [
         "تمد جسر فوق الأنهار",
         "تفجّر ألغام الطريق",
@@ -308,7 +308,7 @@
       "subject": [
         "The Dark Knight"
       ],
-      "prompt": "في «The Dark Knight»، وش سر العملة اللي يقرر فيها هارفي دنت؟",
+      "prompt": "وش سر عملة هارفي دنت في «The Dark Knight»؟",
       "options": [
         "وجهينها نفس الصورة",
         "داخلها جهاز تصنت",
@@ -357,7 +357,7 @@
       "subject": [
         "The Dark Knight Rises"
       ],
-      "prompt": "في «The Dark Knight Rises»، وش سرقت سيلينا من قصر بروس غير عقد اللؤلؤ؟",
+      "prompt": "وش سرقت سيلينا غير العقد في «The Dark Knight Rises»؟",
       "options": [
         "بصمات أصابعه",
         "مفتاح كهف باتمان",
@@ -406,7 +406,7 @@
       "subject": [
         "The Batman"
       ],
-      "prompt": "في «The Batman»، كيف كان باتمان يشوف داخل النادي وسيلينا لحالها هناك؟",
+      "prompt": "بإيش شاف باتمان داخل النادي في «The Batman»؟",
       "options": [
         "عدسات عيون فيها كاميرا",
         "حلق أذن فيه كاميرا",
@@ -455,7 +455,7 @@
       "subject": [
         "Joker"
       ],
-      "prompt": "في «Joker»، وش مكتوب في البطاقة اللي عطاها آرثر للمرأة في الباص؟",
+      "prompt": "وش مكتوب في بطاقة آرثر في «Joker»؟",
       "options": [
         "إن ضحكه حالة مرضية",
         "إنه مهرج للحفلات",
@@ -504,7 +504,7 @@
       "subject": [
         "Man of Steel"
       ],
-      "prompt": "في «Man of Steel»، وش معنى الرمز اللي على صدر سوبرمان؟",
+      "prompt": "وش معنى رمز صدر سوبرمان في «Man of Steel»؟",
       "options": [
         "رمز للأمل",
         "رمز للقوة",
@@ -553,7 +553,7 @@
       "subject": [
         "X2: X-Men United"
       ],
-      "prompt": "في «X2: X-Men United»، ليش ماقنيتو يلبس الخوذة؟",
+      "prompt": "ليش يلبس ماقنيتو الخوذة في «X2: X-Men United»؟",
       "options": [
         "تحميه من قراءة أفكاره",
         "تقوّي جذبه للمعادن",
@@ -602,7 +602,7 @@
       "subject": [
         "X-Men: Days of Future Past"
       ],
-      "prompt": "في «X-Men: Days of Future Past»، الحقنة خلّت تشارلز يمشي. وش خسر بالمقابل؟",
+      "prompt": "وش خسر تشارلز عشان يمشي في «X-Men: Days of Future Past»؟",
       "options": [
         "قدرته على قراءة الأفكار",
         "ذكرياته مع ميستيك القديمة",
@@ -651,7 +651,7 @@
       "subject": [
         "Spider-Man 2"
       ],
-      "prompt": "في «Spider-Man 2»، وش كانت تسوي الشريحة اللي على رقبة أوكتافيوس قبل تنكسر؟",
+      "prompt": "وش فايدة شريحة رقبة أوكتافيوس في «Spider-Man 2»؟",
       "options": [
         "تمنع الأذرع تتحكم فيه",
         "تشحن الأذرع بالكهرباء",

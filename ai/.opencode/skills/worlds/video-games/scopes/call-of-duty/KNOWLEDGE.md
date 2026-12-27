@@ -214,7 +214,7 @@ publisher material, supported by reliable gameplay evidence when needed.
     {
       "familyKey": "place-and-map",
       "name": "اعرف المكان والخريطة",
-      "description": "لقطة واضحة من خريطة Multiplayer أو Warzone؛ تحديد اسم الخريطة/المنطقة",
+      "description": "لقطة واضحة من خريطة Multiplayer أو Warzone؛ تحديد اسم الخريطة/المنطقة بس الأماكن اللي تنعرف من نظرة، والمعلم نفسه يملأ الصورة.",
       "playerSolve": "لقطة واضحة من خريطة Multiplayer أو Warzone؛ تحديد اسم الخريطة/المنطقة",
       "modality": "image",
       "mechanicFit": {
@@ -240,7 +240,7 @@ publisher material, supported by reliable gameplay evidence when needed.
     {
       "familyKey": "recognize-sound",
       "name": "اعرف الصوت",
-      "description": "صوت سلاح أو شخصية أو Killstreak معروف من مقطع قصير",
+      "description": "صوت سلاح أو شخصية أو Killstreak معروف من مقطع قصير بس الأصوات المشهورة اللي يعرفها أي لاعب، والمقطع واضح بدون موسيقى ولا كلام فوقه.",
       "playerSolve": "صوت سلاح أو شخصية أو Killstreak معروف من مقطع قصير",
       "modality": "audio",
       "mechanicFit": {
@@ -268,7 +268,7 @@ publisher material, supported by reliable gameplay evidence when needed.
     {
       "familyKey": "visual-recognition",
       "name": "التعرف البصري على الشخصية والقدرة والعنصر",
-      "description": "أيقونات معدات أو Perks أو عناصر معروفة؛ تعرف فوري",
+      "description": "أيقونات معدات أو Perks أو عناصر معروفة؛ تعرف فوري كل سؤال عن نوع واحد مكتوب في السؤال: «وش هالسلاح؟» أو «مين هالشخصية؟» أو «وش هالقدرة؟». ممنوع «وش هذا؟».",
       "playerSolve": "أيقونات معدات أو Perks أو عناصر معروفة؛ تعرف فوري",
       "modality": "image",
       "mechanicFit": {
@@ -294,7 +294,7 @@ publisher material, supported by reliable gameplay evidence when needed.
     {
       "familyKey": "gameplay-numbers",
       "name": "أرقام اللعب وخصائصه",
-      "description": "ضرر ومدى وسعة مخزن وأرقام Warzone/Zombies؛ يشمل مراجع `between-two-anchors`",
+      "description": "ضرر ومدى وسعة مخزن وأرقام Warzone/Zombies؛ يشمل مراجع `between-two-anchors` بس الأرقام اللي عاشها اللاعب وهو يلعب. ممنوع عدد التروفيات والغربان والمقتنيات والإنجازات.",
       "playerSolve": "ضرر ومدى وسعة مخزن وأرقام Warzone/Zombies؛ يشمل مراجع `between-two-anchors`",
       "modality": "numeric",
       "mechanicFit": {
@@ -341,7 +341,7 @@ publisher material, supported by reliable gameplay evidence when needed.
     {
       "familyKey": "weapon-from-image",
       "name": "اعرف السلاح من الصورة",
-      "description": "صورة حقيقية لسلاح داخل اللعبة، دون اسمه؛ تحديد اسم السلاح",
+      "description": "صورة حقيقية لسلاح داخل اللعبة، دون اسمه؛ تحديد اسم السلاح الصورة: السلاح كامل من الجنب وعلى خلفية نظيفة، مو في يد لاعب ولا لقطة مظلمة.",
       "playerSolve": "صورة حقيقية لسلاح داخل اللعبة، دون اسمه؛ تحديد اسم السلاح",
       "modality": "image",
       "mechanicFit": {
@@ -367,7 +367,7 @@ publisher material, supported by reliable gameplay evidence when needed.
     {
       "familyKey": "killstreak-recognition",
       "name": "Killstreaks",
-      "description": "صورة أو أيقونة أو لقطة تشغيل Killstreak؛ تحديد اسمه. وفي اقرأ خصمك (بيت ثانٍ، D-114): الجزء وعدد القتلات مكتوبين والجواب الـKillstreak اللي يحتاجه، أو الـKillstreak مكتوب والجواب عدد قتلاته؛ من bank فقط.",
+      "description": "صورة أو أيقونة أو لقطة تشغيل Killstreak؛ تحديد اسمه. وفي اقرأ خصمك (بيت ثانٍ، D-114): الجزء وعدد القتلات مكتوبين والجواب الـKillstreak اللي يحتاجه، أو الـKillstreak مكتوب والجواب عدد قتلاته؛ من bank فقط. الصورة واضحة وكبيرة للشي نفسه، مو أيقونة صغيرة ولا لقطة بعيدة.",
       "playerSolve": "صورة أو أيقونة أو لقطة تشغيل Killstreak؛ تحديد اسمه",
       "modality": "image",
       "mechanicFit": {
@@ -437,7 +437,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "UAV / 3 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 3 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 3 قتلات في «Modern Warfare 2 (2009)»؟",
           "options": [
             "UAV",
             "Care Package",
@@ -470,7 +470,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "Care Package / 4 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 4 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 4 قتلات في «Modern Warfare 2 (2009)»؟",
           "options": [
             "Care Package",
             "UAV",
@@ -503,7 +503,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "Counter-UAV / 4 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: الـCounter-UAV كم قتلة ورا بعض يبي؟",
+          "prompt": "كم قتلة يبي الـCounter-UAV في «Modern Warfare 2 (2009)»؟",
           "options": [
             "4",
             "3",
@@ -536,7 +536,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "Sentry Gun / 5 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: الـSentry Gun كم قتلة ورا بعض يبي؟",
+          "prompt": "كم قتلة يبي الـSentry Gun في «Modern Warfare 2 (2009)»؟",
           "options": [
             "5",
             "4",
@@ -574,7 +574,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "Predator Missile / 5 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 5 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 5 قتلات في «Modern Warfare 2 (2009)»؟",
           "options": [
             "Predator Missile",
             "Counter-UAV",
@@ -607,7 +607,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "Precision Airstrike / 6 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 6 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 6 قتلات في «Modern Warfare 2 (2009)»؟",
           "options": [
             "Precision Airstrike",
             "Predator Missile",
@@ -645,7 +645,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "Harrier Strike / 7 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 7 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 7 قتلات في «Modern Warfare 2 (2009)»؟",
           "options": [
             "Harrier Strike",
             "Precision Airstrike",
@@ -683,7 +683,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "Attack Helicopter / 7 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: الـAttack Helicopter كم قتلة ورا بعض يبي؟",
+          "prompt": "كم قتلة يبي الـAttack Helicopter في «Modern Warfare 2 (2009)»؟",
           "options": [
             "7",
             "5",
@@ -721,7 +721,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "Emergency Airdrop / 8 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 8 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 8 قتلات في «Modern Warfare 2 (2009)»؟",
           "options": [
             "Emergency Airdrop",
             "Care Package",
@@ -759,7 +759,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "Pave Low / 9 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 9 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 9 قتلات في «Modern Warfare 2 (2009)»؟",
           "options": [
             "Pave Low",
             "Attack Helicopter",
@@ -792,7 +792,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "Chopper Gunner / 11 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: الـChopper Gunner كم قتلة ورا بعض يبي؟",
+          "prompt": "كم قتلة يبي الـChopper Gunner في «Modern Warfare 2 (2009)»؟",
           "options": [
             "11",
             "7",
@@ -830,7 +830,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "AC-130 / 11 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 11 قتلة ورا بعض؟",
+          "prompt": "أي Killstreak يبي 11 قتلة في «Modern Warfare 2 (2009)»؟",
           "options": [
             "AC130",
             "Harrier Strike",
@@ -863,7 +863,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "EMP / 15 Kills to Activate"
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 15 قتلة ورا بعض؟",
+          "prompt": "أي Killstreak يبي 15 قتلة في «Modern Warfare 2 (2009)»؟",
           "options": [
             "EMP",
             "Stealth Bomber",
@@ -901,7 +901,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "6,nuke,KILLSTREAKS_TACTICAL_NUKE,KILLSTREAKS_TACTICAL_NUKE_DESC,25,..."
             }
           ],
-          "prompt": "في Modern Warfare 2 (2009)، بدون Hardline: أي Killstreak يبي 25 قتلة ورا بعض؟",
+          "prompt": "أي Killstreak يبي 25 قتلة في «Modern Warfare 2 (2009)»؟",
           "options": [
             "Tactical Nuke",
             "EMP",
@@ -939,7 +939,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "3 Kills - Spy Plane"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: الـSpy Plane كم قتلة ورا بعض يبي؟",
+          "prompt": "كم قتلة يبي الـSpy Plane في «Black Ops (2010)»؟",
           "options": [
             "3",
             "4",
@@ -977,7 +977,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "3 Kills - RC-XD"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: أي Killstreak يبي 3 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 3 قتلات في «Black Ops (2010)»؟",
           "options": [
             "RC-XD",
             "SAM Turret",
@@ -1020,7 +1020,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "4 Kills - Counter-Spy Plane"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: أي Killstreak يبي 4 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 4 قتلات في «Black Ops (2010)»؟",
           "options": [
             "Counter-Spy Plane",
             "RC-XD",
@@ -1063,7 +1063,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "5 Kills - Care Package"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: الـCare Package كم قتلة ورا بعض يبي؟",
+          "prompt": "كم قتلة يبي الـCare Package في «Black Ops (2010)»؟",
           "options": [
             "5",
             "3",
@@ -1106,7 +1106,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "5 Kills - Napalm Strike"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: أي Killstreak يبي 5 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 5 قتلات في «Black Ops (2010)»؟",
           "options": [
             "Napalm Strike",
             "Counter-Spy Plane",
@@ -1149,7 +1149,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "6 Kills - Sentry Gun"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: أي Killstreak يبي 6 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 6 قتلات في «Black Ops (2010)»؟",
           "options": [
             "Sentry Gun",
             "SAM Turret",
@@ -1192,7 +1192,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "7 Kills - Valkyrie Rockets"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: أي Killstreak يبي 7 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 7 قتلات في «Black Ops (2010)»؟",
           "options": [
             "Valkyrie Rockets",
             "Mortar Team",
@@ -1230,7 +1230,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "8 Kills - Blackbird"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: الـBlackbird كم قتلة ورا بعض يبي؟",
+          "prompt": "كم قتلة يبي الـBlackbird في «Black Ops (2010)»؟",
           "options": [
             "8",
             "3",
@@ -1273,7 +1273,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "8 Kills - \"Rolling Thunder\""
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: أي Killstreak يبي 8 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 8 قتلات في «Black Ops (2010)»؟",
           "options": [
             "Rolling Thunder",
             "Napalm Strike",
@@ -1316,7 +1316,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "9 Kills - Chopper Gunner"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: أي Killstreak يبي 9 قتلات ورا بعض؟",
+          "prompt": "أي Killstreak يبي 9 قتلات في «Black Ops (2010)»؟",
           "options": [
             "Chopper Gunner",
             "Attack Helicopter",
@@ -1359,7 +1359,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "11 Kills - Attack Dogs"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: أي Killstreak يبي 11 قتلة ورا بعض؟",
+          "prompt": "أي Killstreak يبي 11 قتلة في «Black Ops (2010)»؟",
           "options": [
             "Attack Dogs",
             "Attack Helicopter",
@@ -1402,7 +1402,7 @@ publisher material, supported by reliable gameplay evidence when needed.
               "quote": "11 Kills - Gunship"
             }
           ],
-          "prompt": "في Black Ops (2010)، بدون Hardline: الـGunship كم قتلة ورا بعض يبي؟",
+          "prompt": "كم قتلة يبي الـGunship في «Black Ops (2010)»؟",
           "options": [
             "11",
             "7",
@@ -1432,7 +1432,8 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رفضت 7 من 11.",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
@@ -2222,7 +2223,8 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب القصة صعب وجملته طويلة.",
       "variants": [
         {
           "key": "game",
@@ -5155,7 +5157,7 @@ publisher material, supported by reliable gameplay evidence when needed.
     {
       "familyKey": "vg-which-one-open",
       "name": "مين فيهم؟",
-      "description": "سؤال «اقرأ خصمك» يعرض 4 أسلحة أو خرائط أو شخصيات أو أجزاء من Call of Duty، وواحد فقط منها تنطبق عليه المعلومة أو السبق أو الاستثناء المذكور في السؤال. الخيارات متقاربة ومقنعة، ويتحقق المحرك عبر `fact-verify`.",
+      "description": "سؤال «اقرأ خصمك» يعرض 4 أسلحة أو خرائط أو شخصيات أو أجزاء من Call of Duty، وواحد فقط منها تنطبق عليه المعلومة أو السبق أو الاستثناء المذكور في السؤال. الخيارات متقاربة ومقنعة، ويتحقق المحرك عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. السؤال عن لحظة لعب عاشها اللاعب، مو تاريخ إصدار ولا كواليس.",
       "playerSolve": "قارن بين الخيارات الأربعة المتقاربة واصطد الوحيد الذي تنطبق عليه المعلومة.",
       "modality": "text",
       "evidenceType": "none",
@@ -5186,7 +5188,7 @@ publisher material, supported by reliable gameplay evidence when needed.
     {
       "familyKey": "vg-myth-or-fact-open",
       "name": "خرافة وإلا حقيقة",
-      "description": "سؤال «اقرأ خصمك» من 4 خيارات يصحّح معلومة شائعة أو يكشف حقيقة غير متوقعة بين لاعبي كول أوف ديوتي (كواليس تطوير، قاعدة لعب، أو تفصيل مخفي)، ويتحقق المحرك عبر `fact-verify`.",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات يصحّح معلومة شائعة أو يكشف حقيقة غير متوقعة بين لاعبي كول أوف ديوتي (كواليس تطوير، قاعدة لعب، أو تفصيل مخفي)، ويتحقق المحرك عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. السؤال عن لحظة لعب عاشها اللاعب، مو كواليس التطوير.",
       "playerSolve": "لا تنخدع بالمتداول بين اللاعبين واختر الحقيقة المؤكدة.",
       "modality": "text",
       "evidenceType": "none",

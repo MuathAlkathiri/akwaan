@@ -202,11 +202,16 @@ export interface MatchChallengeLaunchContext {
   challengeTypeId: string;
   challengeTypeSlug: string;
   contentItemIds: string[];
+  /**
+   * The team that goes first where one team has to. It is the team that picked
+   * the position (owner, 2026-12-26) unless a launch names another; absent only
+   * when the Match knows no picking team, and then the first team opens.
+   */
   startingTeamId?: string;
   /**
    * The team that picked this position on the board, whoever pressed launch —
-   * a phone or the big screen. Always filled from the Match when it knows;
-   * unlike `startingTeamId`, it never changes who opens a mechanic.
+   * a phone or the big screen. Always filled from the Match when it knows.
+   * It moves the room past held reveals; `startingTeamId` says who opens.
    */
   pickingTeamId?: string;
   /**

@@ -110,7 +110,7 @@ export interface ClosestRuntimeItem {
 export function closestItemTimerSeconds(
   item?: Partial<ClosestRuntimeItem> | null,
 ): number {
-  // A voice question listens to its clip first; the 20 recording seconds
+  // A voice question listens to its clip first; the recording seconds
   // start only once it has played.
   return item?.slider?.mode === 'voice-mimic'
     ? closestVoiceMimicListenSeconds(item.slider.clipSeconds) +
@@ -150,10 +150,15 @@ function isVoiceItem(runtime: GameplayModeState): boolean {
   );
 }
 
-/** Who records first and second on this item; alternates item by item. */
+/**
+ * Who records first and second on this item: the team that picked the
+ * challenge opens, then it alternates item by item.
+ */
 function voiceTurnOrder(runtime: GameplayModeState): [string, string] {
   const teams = teamsOf(runtime);
-  const first = Number(runtime.currentItemIndex) % 2;
+  // A runtime from before `startingTeamId` opened with its first team.
+  const opener = Math.max(0, teams.indexOf(String(runtime.startingTeamId)));
+  const first = (opener + Number(runtime.currentItemIndex)) % 2;
   return [teams[first], teams[1 - first]];
 }
 

@@ -269,10 +269,9 @@ describe('First Note answer, privacy, and progression', () => {
   });
 });
 
-// Owner decision 2026-12-15: the answer and the steal have no clock. The one
-// answer rule stays — a wrong owner answer opens the steal, a wrong steal ends
-// the song with no point — but nothing ever times either out.
-describe('First Note open-ended answer', () => {
+// Owner decision 2026-12-26: a minute to answer, from the end of the clip the
+// answering team played. The same again for a steal, from its own clip.
+describe('First Note one-minute answer clock', () => {
   const answering = () =>
     run(
       run(
@@ -285,14 +284,25 @@ describe('First Note open-ended answer', () => {
       'pass-first-note-bid',
       'p1',
     ).runtimeState;
+  const play = (state: GameplayModeState, participantId: string, at: string) =>
+    run(state, 'play-first-note-clip', participantId, {}, new Date(at))
+      .runtimeState;
+  const expire = (state: GameplayModeState, at: string) =>
+    run(state, 'expire-first-note-answer', 'host', {}, new Date(at))
+      .runtimeState;
+  /** t2 played its four seconds at :10, so its minute ends at 1:14. */
+  const played = () => play(answering(), 'p2', '2026-01-01T00:00:10.000Z');
+  const stealing = () => expire(played(), '2026-01-01T00:01:14.000Z');
 
-  it('arms only the reveal hold and keeps the fair-start barrier', () => {
-    // The one declared clock is the hold between songs; neither the answer nor
-    // the steal is an armed phase.
+  it('arms the answer, the steal and the reveal hold, and keeps the fair-start barrier', () => {
     expect(FIRST_NOTE_GAMEPLAY_PLUGIN.deadline).toEqual({
       source: 'runtime-state',
       commandType: 'advance-first-note',
       activePhases: ['resolved'],
+      commandTypeByPhase: {
+        answering: 'expire-first-note-answer',
+        steal: 'expire-first-note-answer',
+      },
     });
     expect(
       FIRST_NOTE_GAMEPLAY_PLUGIN.requiredPresentationSurfaces?.({
@@ -302,22 +312,101 @@ describe('First Note open-ended answer', () => {
     ).toEqual([{ capability: 'shared' }]);
   });
 
-  it('writes no deadline when the auction ends or the steal opens', () => {
+  it('runs no clock until somebody plays the clip', () => {
     const owner = answering();
     expect(owner.phase).toBe('answering');
-    expect(owner).not.toHaveProperty('deadlineAt');
+    expect(owner.deadlineAt ?? null).toBeNull();
     const steal = run(owner, 'submit-first-note-answer', 'p2', {
       answer: 'خطأ',
     }).runtimeState;
     expect(steal.phase).toBe('steal');
-    expect(steal).not.toHaveProperty('deadlineAt');
+    expect(steal.deadlineAt ?? null).toBeNull();
     for (const state of [owner, steal])
       expect(
         FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(state),
-      ).not.toHaveProperty('deadlineAt');
+      ).toMatchObject({ answerDeadlineAt: null, answerSeconds: 60 });
   });
 
-  it('accepts the owner answer long after any old window would have closed', () => {
+  it('gives a minute from the end of the clip, and tells every screen when it ends', () => {
+    const state = played();
+    expect(state.deadlineAt).toBe('2026-01-01T00:01:14.000Z');
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(state).answerDeadlineAt,
+    ).toBe('2026-01-01T00:01:14.000Z');
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(state, {
+        controller: false,
+        participantId: 'p1',
+        teamId: 't1',
+      }).answerDeadlineAt,
+    ).toBe('2026-01-01T00:01:14.000Z');
+  });
+
+  it('is not restarted by playing the clip again', () => {
+    const again = play(played(), 'p2', '2026-01-01T00:00:50.000Z');
+    expect(again.clipPlaySequence).toBe(2);
+    expect(again.deadlineAt).toBe('2026-01-01T00:01:14.000Z');
+  });
+
+  it('treats a run-out answer as a wrong one: the steal opens, with no clock yet', () => {
+    const steal = stealing();
+    expect(steal).toMatchObject({ phase: 'steal', answerOwnerTeamId: 't1' });
+    expect(steal.deadlineAt ?? null).toBeNull();
+    // Nothing was answered, so nothing is quoted to the room.
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(steal).wrongAnswerJson,
+    ).toBe('null');
+  });
+
+  it('gives the steal its own minute after its own clip', () => {
+    // t1's own last bid was nine seconds.
+    const state = play(stealing(), 'p1', '2026-01-01T00:02:00.000Z');
+    expect(state.deadlineAt).toBe('2026-01-01T00:03:09.000Z');
+  });
+
+  it('ends the song with no point when the steal runs out', () => {
+    const state = expire(
+      play(stealing(), 'p1', '2026-01-01T00:02:00.000Z'),
+      '2026-01-01T00:03:09.000Z',
+    );
+    expect(state.phase).toBe('resolved');
+    expect(JSON.parse(String(state.resultsJson))[0]).toMatchObject({
+      winnerTeamId: null,
+      stolen: true,
+      answers: { t1: null, t2: null },
+      points: { t1: 0, t2: 0 },
+    });
+    // The instant is the reveal hold's from here.
+    expect(state.deadlineAt).toBe(
+      new Date(
+        Date.parse('2026-01-01T00:03:09.000Z') +
+          FIRST_NOTE_REVEAL_HOLD_SECONDS * 1000,
+      ).toISOString(),
+    );
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(state).answerDeadlineAt,
+    ).toBeNull();
+  });
+
+  it('refuses to end a minute early, before any clip, or outside an answer', () => {
+    expect(() => expire(played(), '2026-01-01T00:01:13.999Z')).toThrow(
+      expect.objectContaining({ code: 'FIRST_NOTE_ANSWER_NOT_EXPIRED' }),
+    );
+    expect(() => expire(answering(), '2026-01-01T09:00:00.000Z')).toThrow(
+      expect.objectContaining({ code: 'FIRST_NOTE_ANSWER_NOT_EXPIRED' }),
+    );
+    expect(() => expire(auction(), '2026-01-01T09:00:00.000Z')).toThrow(
+      expect.objectContaining({ code: 'FIRST_NOTE_ANSWER_NOT_EXPIRED' }),
+    );
+  });
+
+  it('is the server to end, never a phone', () => {
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.command('expire-first-note-answer'),
+    ).toMatchObject({ authorization: 'controller' });
+  });
+
+  it('accepts an answer whenever it comes while no clip has been played', () => {
     const later = new Date('2026-01-01T01:00:00Z');
     const state = run(
       answering(),
@@ -347,13 +436,7 @@ describe('First Note open-ended answer', () => {
     });
   });
 
-  it('no longer knows the old expiry command', () => {
-    expect(
-      FIRST_NOTE_GAMEPLAY_PLUGIN.command('expire-first-note-answer'),
-    ).toBeUndefined();
-  });
-
-  it('keeps a runtime started before the change playable', () => {
+  it('keeps a runtime from before any clock playable', () => {
     // The shape a Match in progress at deploy time still holds: the old window
     // length and an answer instant that has long since passed.
     const legacy = {

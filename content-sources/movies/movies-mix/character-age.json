@@ -1,0 +1,314 @@
+[
+  {
+    "key": "mix-age-kevin",
+    "variant": "character-age",
+    "difficulty": "easy",
+    "brief": "عمر Kevin في «Home Alone» 8 سنة.",
+    "subject": [
+      "Kevin",
+      "Kevin McCallister"
+    ],
+    "prompt": "كم عمر Kevin في «Home Alone»؟",
+    "correctValue": 8,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Home_Alone",
+        "quote": "the film stars Macaulay Culkin as Kevin McCallister, an eight-year-old boy who defends his suburban Chicago home"
+      }
+    ]
+  },
+  {
+    "key": "mix-age-jack",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Jack في «Titanic» 20 سنة.",
+    "subject": [
+      "Jack",
+      "Jack Dawson"
+    ],
+    "prompt": "كم عمر Jack في «Titanic»؟",
+    "correctValue": 20,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Titanic Fandom",
+        "url": "https://titanic.fandom.com/wiki/Jack_Dawson",
+        "quote": "Jack Dawson is a 20-year old man who won his and Fabrizio de Rossi's Third Class tickets"
+      }
+    ]
+  },
+  {
+    "key": "mix-age-rose",
+    "variant": "character-age",
+    "difficulty": "easy",
+    "brief": "عمر Rose في «Titanic» 17 سنة.",
+    "subject": [
+      "Rose",
+      "Rose DeWitt Bukater"
+    ],
+    "prompt": "كم عمر Rose في «Titanic»؟",
+    "correctValue": 17,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+        "quote": "In 1912, 17-year-old Rose DeWitt Bukater boards the Titanic in Southampton"
+      }
+    ]
+  },
+  {
+    "key": "mix-age-marty",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Marty McFly في «Back to the Future» 17 سنة.",
+    "subject": [
+      "Marty McFly",
+      "مارتي"
+    ],
+    "prompt": "كم عمر Marty McFly في «Back to the Future»؟",
+    "correctValue": 17,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Backtothefuture Fandom",
+        "url": "https://backtothefuture.fandom.com/wiki/Marty_McFly",
+        "quote": "Date of birthJune 12th, 1968 Age (1985)17"
+      }
+    ]
+  },
+  {
+    "key": "mix-age-anakin",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Anakin في «The Phantom Menace» 9 سنة.",
+    "subject": [
+      "Anakin",
+      "Anakin Skywalker"
+    ],
+    "prompt": "كم عمر Anakin في «The Phantom Menace»؟",
+    "correctValue": 9,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_The_Phantom_Menace",
+        "quote": "Jake Lloyd as Anakin \"Ani\" Skywalker, a nine-year-old slave boy and a skilled pilot"
+      }
+    ]
+  },
+  {
+    "key": "mix-age-padme",
+    "variant": "character-age",
+    "difficulty": "hard",
+    "brief": "عمر Padmé في «The Phantom Menace» 14 سنة.",
+    "subject": [
+      "Padmé",
+      "Padmé Amidala"
+    ],
+    "prompt": "كم عمر Padmé في «The Phantom Menace»؟",
+    "correctValue": 14,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_The_Phantom_Menace",
+        "quote": "Natalie Portman as Padmé Amidala, the fourteen-year-old Queen of Naboo"
+      }
+    ]
+  },
+  {
+    "key": "mix-age-katniss",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Katniss في «The Hunger Games» 16 سنة.",
+    "subject": [
+      "Katniss",
+      "Katniss Everdeen"
+    ],
+    "prompt": "كم عمر Katniss في «The Hunger Games»؟",
+    "correctValue": 16,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Thehungergames Fandom",
+        "url": "https://thehungergames.fandom.com/wiki/Katniss_Everdeen",
+        "quote": "When she was 16 years old, Katniss volunteered to take the place of her sister"
+      }
+    ]
+  },
+  {
+    "key": "mix-age-john-connor",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر John Connor في «Terminator 2» 10 سنة.",
+    "subject": [
+      "John Connor",
+      "جون كونور"
+    ],
+    "prompt": "كم عمر John Connor في «Terminator 2»؟",
+    "correctValue": 10,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Terminator Fandom",
+        "url": "https://terminator.fandom.com/wiki/John_Connor",
+        "quote": "shoplifting, disturbing the peace, and vandalism) by the time he was 10 years old"
+      }
+    ]
+  },
+  {
+    "key": "mix-age-rocky",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Rocky في «Rocky» 30 سنة.",
+    "subject": [
+      "Rocky",
+      "Rocky Balboa"
+    ],
+    "prompt": "كم عمر Rocky في «Rocky»؟",
+    "correctValue": 30,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Rocky Fandom",
+        "url": "https://rocky.fandom.com/wiki/Rocky_Balboa",
+        "quote": "By 1975, Rocky at 30 years old has a pretty decent record as a boxer"
+      }
+    ]
+  },
+  {
+    "key": "mix-age-neytiri",
+    "variant": "character-age",
+    "difficulty": "hard",
+    "brief": "عمر Neytiri في «Avatar» 18 سنة.",
+    "subject": [
+      "Neytiri",
+      "نيتيري"
+    ],
+    "prompt": "كم عمر Neytiri في «Avatar»؟",
+    "correctValue": 18,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "James-camerons-avatar Fandom",
+        "url": "https://james-camerons-avatar.fandom.com/wiki/Neytiri",
+        "quote": "When Neytiri was 18 years old in 2154, she met Jake Sully in the Pandoran forest"
+      }
+    ]
+  },
+  {
+    "key": "mix-age-elliott",
+    "variant": "character-age",
+    "difficulty": "medium",
+    "brief": "عمر Elliott في «E.T.» 10 سنة.",
+    "subject": [
+      "Elliott",
+      "إليوت"
+    ],
+    "prompt": "كم عمر Elliott في «E.T.»؟",
+    "correctValue": 10,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+        "quote": "Henry Thomas as Elliott Taylor, a 10-year-old boy who befriends E.T."
+      }
+    ]
+  },
+  {
+    "key": "mix-age-mathilda",
+    "variant": "character-age",
+    "difficulty": "hard",
+    "brief": "عمر Mathilda في «Léon» 12 سنة.",
+    "subject": [
+      "Mathilda",
+      "ماتيلدا"
+    ],
+    "prompt": "كم عمر Mathilda في «Léon»؟",
+    "correctValue": 12,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "سنة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/L%C3%A9on:_The_Professional",
+        "quote": "reluctantly takes in twelve-year-old Mathilda Lando (Portman) after her family is murdered"
+      }
+    ]
+  }
+]

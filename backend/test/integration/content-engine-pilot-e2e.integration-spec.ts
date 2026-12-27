@@ -679,7 +679,15 @@ describe('Content Engine pilot — fake end-to-end over Admin HTTP', () => {
       ).toBe(0);
     });
 
-    it('made no paid call — every generation went through the fake provider', () => {
+    it('made no paid call — every generation went through the fake provider', async () => {
+      // The queue runs the batch behind the response: from here on it is over.
+      const deadline = Date.now() + 10_000;
+      const running = { status: { $in: ['queued', 'leased'] } };
+      while (
+        (await database.collection('engine_jobs').countDocuments(running)) &&
+        Date.now() < deadline
+      )
+        await new Promise((resolve) => setTimeout(resolve, 5));
       expect(fake.calls.length).toBeGreaterThan(0);
       expect(fake.calls[0].prompt).toContain(
         'MECHANIC PROFILE (read-your-opponent)',

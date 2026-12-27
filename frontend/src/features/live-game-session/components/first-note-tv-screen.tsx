@@ -7,6 +7,7 @@ import look from "@/components/look/look.module.css";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { UnderlinedWord } from "../match/components/key-word-title";
+import { RingTimer } from "../match/components/stage/ring-timer";
 import { UnderlinedTitle } from "../match/components/underlined-title";
 import {
   FieldTurnStatus,
@@ -360,12 +361,15 @@ export function FirstNoteBidCenter({
 /** Answering or stealing: the clue, the steal's call, the bought seconds, and the prize. */
 export function FirstNotePlayCenter({
   clue,
+  clock,
   call,
   filled,
   live,
   line,
 }: {
   clue: ReactNode;
+  /** The minute, once the clip has been played. */
+  clock?: { seconds: number; fraction: number };
   /** «الفريق الثاني يسرقونها؟», on a steal. */
   call?: ReactNode;
   filled: number;
@@ -380,7 +384,15 @@ export function FirstNotePlayCenter({
         call ? "gap-2" : "gap-3.5",
       )}
     >
-      {clue}
+      {/* Beside the plate, out of the column: it may not push the counter down. */}
+      <div className="relative flex max-w-full justify-center">
+        {clue}
+        {clock && (
+          <span className="absolute start-full top-1/2 ms-6 -translate-y-1/2">
+            <RingTimer size="tv-md" {...clock} />
+          </span>
+        )}
+      </div>
       {call}
       <FirstNoteCounter
         seconds={filled}

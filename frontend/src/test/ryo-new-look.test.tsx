@@ -137,6 +137,46 @@ describe("a reload in the middle lands on the current step", () => {
   });
 });
 
+describe("a right read is a point the room sees", () => {
+  it("the big screen names the reading team beside its point", () => {
+    tv("reveal");
+    const earned = screen.getByTestId("ryo-tv-earned");
+    expect(within(earned).getAllByTestId(/^ryo-tv-earned-/)).toHaveLength(1);
+    const reader = within(earned).getByTestId("ryo-tv-earned-reader");
+    expect(reader).toHaveTextContent(/صقور الرياض.*توقعوها!/);
+    expect(within(reader).getByTestId("point-chip")).toHaveAttribute(
+      "data-delta",
+      "1",
+    );
+  });
+
+  it("keeps it for the last beat", () => {
+    tv("reveal-secret");
+    expect(screen.queryByTestId("ryo-tv-earned-reader")).toBeNull();
+  });
+
+  it("the team that answered wrong reads who took the point", () => {
+    phone("after-read-against");
+    expect(screen.getByTestId("ryo-phone-after")).toHaveTextContent(
+      /توقعوها، ونقطة لهم/,
+    );
+  });
+
+  it("the result marks a right read, and only a right one", () => {
+    open("screen=result");
+    expect(screen.getByTestId("ryo-result-read-2")).toHaveTextContent(
+      "توقعوها",
+    );
+    expect(screen.getByTestId("ryo-result-read-2")).toHaveAttribute(
+      "data-right",
+      "true",
+    );
+    expect(screen.getByTestId("ryo-result-read-1")).not.toHaveTextContent(
+      "توقعوها",
+    );
+  });
+});
+
 describe("the room's phone", () => {
   it("makes everyone smaller once a team is crowded", () => {
     open("screen=waiting&surface=phone&as=p-a2&room=full");

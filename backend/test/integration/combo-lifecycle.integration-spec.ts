@@ -14,6 +14,7 @@ import {
 } from '../fixtures/integration.fixture';
 import { productionMechanicFixture } from '../fixtures/production-mechanic.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { coinTossGoesTo } from '../helpers/coin-toss';
 import { giveMatchTokens } from '../helpers/match-tokens';
 import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
 import {
@@ -90,6 +91,9 @@ type MatchBearingSnapshot = LiveGameSessionSnapshot & {
 const COMBO_SLOT = WorldChallengeSlotKey.SLOT_1;
 
 describe('combo lifecycle integration', () => {
+  // Every script below is «team one, then team two».
+  beforeEach(() => coinTossGoesTo(0));
+
   let app: INestApplication;
   let database: Connection;
   let token: string;
@@ -869,6 +873,19 @@ describe('combo lifecycle integration', () => {
       expect(state.runIndex).toBe(1);
       // The recap carries its own clock so the host cannot strand it.
       expect(typeof state.deadlineAt).toBe('string');
+    });
+
+    it('opens with the team that picked, when that is the second one', async () => {
+      coinTossGoesTo(1);
+      const { sessionId, participants, teamIds } = await launchedCombo();
+      expect(
+        JSON.parse(String((await runtimeStateOf(sessionId)).teamIdsJson)),
+      ).toEqual([teamIds[1], teamIds[0]]);
+      await expect(
+        answerCurrent(sessionId, participants[0]),
+      ).rejects.toBeDefined();
+      await answerCurrent(sessionId, participants[1]);
+      expect((await runtimeStateOf(sessionId)).phase).toBe('decision');
     });
 
     it('lets the controller advance the hand-over deliberately', async () => {

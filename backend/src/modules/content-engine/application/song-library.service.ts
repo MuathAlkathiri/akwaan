@@ -6,6 +6,9 @@ import {
   type SongLibraryRecord,
   type SongLibraryStatus,
 } from '../domain/song-library';
+import { riyadhDayStart } from '../../admin-overview/domain/overview';
+import { createDeterministicRng } from '../domain/creative-slot-allocator';
+import { songTaste, weaveByTaste } from '../domain/song-taste';
 import { SongLibraryFeed } from './song-library-feed.service';
 import { EngineSongLibraryDocument } from '../schemas/engine-song-library.schema';
 import { CANONICAL_SCOPE_ALIASES } from './authoring-target-aliases';
@@ -37,16 +40,18 @@ export class SongLibraryService {
     status: SongLibraryStatus;
     scopeKey?: string;
   }): Promise<{ songs: SongLibraryView[]; scopes: SongLibraryScopeCount[] }> {
+    // Waiting songs come in the order of the owner's taste, which only all of
+    // them together can say.
+    const taste =
+      filter.status === 'proposed' ? (this.feed?.decided() ?? []) : [];
+    const found = this.songs
+      .find({
+        status: filter.status,
+        ...(filter.scopeKey ? { scopeKey: filter.scopeKey } : {}),
+      })
+      .sort({ scopeKey: 1, 'fame.days': -1, trackId: 1 });
     const [rows, counts] = await Promise.all([
-      this.songs
-        .find({
-          status: filter.status,
-          ...(filter.scopeKey ? { scopeKey: filter.scopeKey } : {}),
-        })
-        .sort({ scopeKey: 1, 'fame.days': -1, trackId: 1 })
-        .limit(LIST_LIMIT)
-        .lean()
-        .exec(),
+      (taste.length ? found : found.limit(LIST_LIMIT)).lean().exec(),
       this.songs
         .aggregate<{
           _id: { scopeKey: string; status: SongLibraryStatus };
@@ -74,7 +79,9 @@ export class SongLibraryService {
       scopes.set(_id.scopeKey, scope);
     }
     return {
-      songs: rows.map((row) => this.view(row)),
+      songs: (taste.length ? byTaste(rows, taste) : rows)
+        .slice(0, LIST_LIMIT)
+        .map((row) => this.view(row)),
       scopes: [...scopes.values()].sort((a, b) =>
         a.name.localeCompare(b.name, 'ar'),
       ),
@@ -139,6 +146,31 @@ export class SongLibraryService {
       previewUrl: row.previewUrl ?? null,
     };
   }
+}
+
+/**
+ * Scope by Scope, the likeliest first and one in four at random. The draw is
+ * the same all day, so a list read again does not move under the owner.
+ */
+function byTaste<T extends SongLibraryRecord>(
+  rows: readonly T[],
+  decided: readonly SongLibraryRecord[],
+): T[] {
+  const score = songTaste(decided);
+  const today = riyadhDayStart(new Date()).toISOString();
+  return [...new Set(rows.map(({ scopeKey }) => scopeKey))].flatMap(
+    (scopeKey) =>
+      weaveByTaste(
+        [
+          rows
+            .filter((row) => row.scopeKey === scopeKey)
+            .map((row) => ({ row, score: score(row) }))
+            .sort((a, b) => b.score - a.score)
+            .map(({ row }) => row),
+        ],
+        createDeterministicRng(`${scopeKey}/${today}`),
+      ),
+  );
 }
 
 const scopeName = (scopeKey: string): string =>

@@ -88,6 +88,9 @@ export class MarhalaChallengeLauncher
       actorId: context.actorId,
       worldId: context.worldId,
       slotKey: context.slotKey,
+      ...(context.startingTeamId
+        ? { startingTeamId: context.startingTeamId }
+        : {}),
     });
     const runtime = await this.runtimes.findBySessionId(context.sessionId);
     if (!runtime) {

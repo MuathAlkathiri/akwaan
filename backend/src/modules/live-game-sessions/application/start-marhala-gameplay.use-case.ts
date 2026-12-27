@@ -12,6 +12,7 @@ import {
   LiveGameSessionRepository,
 } from '../domain/live-game-session.repository';
 import { LiveSessionDomainError } from '../domain/live-session.errors';
+import { startingTeamOf } from '../domain/starting-team';
 import {
   MARHALA_DIFFICULTIES,
   MARHALA_MODE_KEY,
@@ -67,6 +68,8 @@ export class StartMarhalaGameplay {
     slotKey: WorldChallengeSlotKey;
     /** Accepted and asserted empty: Marhala draws nothing at launch. */
     contentItemIds?: string[];
+    /** The team that goes first; the first team when nobody named one. */
+    startingTeamId?: string;
   }) {
     if (input.contentItemIds?.length) {
       throw new LiveSessionDomainError(
@@ -113,6 +116,8 @@ export class StartMarhalaGameplay {
       );
     }
 
+    const startingTeamId = startingTeamOf(teams, input.startingTeamId);
+
     /**
      * Which teammate's phone carries each turn: the lobby captain while
      * connected, otherwise the team's whole roster in turn, from the top of the
@@ -130,7 +135,7 @@ export class StartMarhalaGameplay {
         }),
       ),
       {
-        teamId: teams[0],
+        teamId: startingTeamId,
         action: MARHALA_TURN_ACTION,
         participants,
         now: new Date(),
@@ -150,12 +155,11 @@ export class StartMarhalaGameplay {
         worldId: input.worldId,
         slotKey: input.slotKey,
         teamIdsJson: JSON.stringify(teams),
-        // Both tokens on the same opening tile; the coin toss already decided
-        // which team the Match considers first, and that order is preserved here.
+        // Both tokens on the same opening tile, in the session's team order.
         positionsJson: JSON.stringify(
           Object.fromEntries(teams.map((id) => [id, MARHALA_START_POSITION])),
         ),
-        activeTeamIndex: 0,
+        activeTeamIndex: teams.indexOf(startingTeamId),
         turnsJson: '[]',
         phase: 'difficulty-choice',
         // Optimistic until the supplier has looked: a difficulty the catalog

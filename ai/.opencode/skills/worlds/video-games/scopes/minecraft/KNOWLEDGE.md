@@ -77,7 +77,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "place-and-map",
       "name": "اعرف المكان والخريطة",
-      "description": "صورة Biome أو Dimension أو بنية معروفة؛ تحديد الاسم",
+      "description": "صورة Biome أو Dimension أو بنية معروفة؛ تحديد الاسم بس الأماكن اللي تنعرف من نظرة، والمعلم نفسه يملأ الصورة.",
       "playerSolve": "صورة Biome أو Dimension أو بنية معروفة؛ تحديد الاسم. Ask it the way players say it: «وين هذا المكان؟», «وش هذا الـBiome؟», «وش اسم هذا الـStructure؟». Answer = the English in-game name (\"Woodland Mansion\", \"Nether Fortress\"). Wording (D-126): natural Saudi gamer speech, the way players talk, never a literal translation of English; keep the game terms players say in English (Mob, Crafting, Furnace, Drop, Biome, Block). Names (D-124): the answer is the English in-game name exactly as the game writes it (\"Blaze Rod\"), never an Arabic translation and never «English · Arabic»; acceptedAnswers may add Arabic-letter spellings of the English name («بليز رود») but never a translation («قضيب البليز»).",
       "modality": "image",
       "mechanicFit": {
@@ -100,7 +100,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "recognize-sound",
       "name": "اعرف الصوت",
-      "description": "صوت موب مميز من ثانية أو ثانيتين، والسؤال «الصوت هذا لأي موب؟». الإجابة اسم الموب (D-133).",
+      "description": "صوت موب مميز من ثانية أو ثانيتين، والسؤال «الصوت هذا لأي موب؟». الإجابة اسم الموب (D-133). بس الأصوات المشهورة اللي يعرفها أي لاعب، والمقطع واضح بدون موسيقى ولا كلام فوقه.",
       "playerSolve": "صوت موب معروف من داخل اللعبة (مثل فحيح الـCreeper قبل ما ينفجر، أو صوت الـEnderman، أو عواء الـWolf، أو صوت الـGhast)، والسؤال «الصوت هذا لأي موب؟». الإجابة اسم الموب بالإنجليزي كما يقوله القيمرز (D-124، D-126)، والخيارات الثلاثة الباقية موبات من نفس النوع (عدائية مع عدائية، مسالمة مع مسالمة). تجنّب الموبات اللي أصواتها شبه بعض (Zombie وHusk وDrowned، أو Skeleton وStray) في نفس السؤال. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي ماينكرافت ويعرضه على المراجع. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Mob> idle1» أو «<Mob> hurt1» أو «<Mob> death»، مثل «Enderman idle1» أو «Wolf howl1» أو «Creeper fuse» (D-133).",
       "modality": "audio",
       "mechanicFit": {
@@ -121,7 +121,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "visual-recognition",
       "name": "التعرف البصري على الشخصية والقدرة والعنصر",
-      "description": "لقطة Block أو Item أو Mob؛ تحديد الاسم",
+      "description": "لقطة Block أو Item أو Mob؛ تحديد الاسم كل سؤال عن نوع واحد مكتوب في السؤال: «وش هالسلاح؟» أو «مين هالشخصية؟» أو «وش هالقدرة؟». ممنوع «وش هذا؟».",
       "playerSolve": "لقطة Block أو Item أو Mob؛ تحديد الاسم. Ask it the way players say it: «وش هذا الـBlock؟», «وش اسم هذا الموب؟», «وش هذا الآيتم؟». Answer = the English in-game name (\"Enderman\", \"Totem of Undying\"). Wording (D-126): natural Saudi gamer speech, the way players talk, never a literal translation of English; keep the game terms players say in English (Mob, Crafting, Furnace, Drop, Biome, Block). Names (D-124): the answer is the English in-game name exactly as the game writes it (\"Blaze Rod\"), never an Arabic translation and never «English · Arabic»; acceptedAnswers may add Arabic-letter spellings of the English name («بليز رود») but never a translation («قضيب البليز»).",
       "modality": "image",
       "mechanicFit": {
@@ -144,7 +144,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "gameplay-numbers",
       "name": "أرقام اللعب وخصائصه",
-      "description": "أرقام قلوب وضرر ومدد وارتفاعات ومسافات؛ تثبيت شروط Java",
+      "description": "أرقام قلوب وضرر ومدد وارتفاعات ومسافات؛ تثبيت شروط Java بس الأرقام اللي عاشها اللاعب وهو يلعب. ممنوع عدد التروفيات والغربان والمقتنيات والإنجازات.",
       "playerSolve": "أرقام قلوب وضرر ومدد وارتفاعات ومسافات؛ تثبيت شروط Java",
       "modality": "numeric",
       "mechanicFit": {
@@ -231,7 +231,8 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رفضت كل اللي طلع منها، وكتبت «ممل».",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
@@ -369,12 +370,14 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       ],
       "pausedFor": [
         "read-your-opponent"
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رقم حفظ، والخيارات قليلة."
     },
     {
       "familyKey": "voice-mimic",
       "name": "تقليد الصوت",
-      "description": "مقطع صوتي قصير (3–8 ثوانٍ) من ماينكرافت، ويقلّده اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والأداء (0–100%). أصوات الموبات ممتعة للتقليد (مثل فحيح الـCreeper، أو صرخة الـGhast، أو «همم» الـVillager، أو عواء الـWolf). (D-129، D-134).",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) من ماينكرافت، ويقلّده اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والأداء (0–100%). أصوات الموبات ممتعة للتقليد (مثل فحيح الـCreeper، أو صرخة الـGhast، أو «همم» الـVillager، أو عواء الـWolf). (D-129، D-134). بس الأصوات الواضحة: صوت الشخصية لحاله بدون موسيقى ولا طلقات.",
       "playerSolve": "اسمع نبرة المقطع الأصلي وإيقاعه وقلّده بأقرب إحساس. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي اللعبة ويعرضه على المراجع. نوع المقطع sound-effect. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Mob> idle1» أو «Creeper fuse» أو «Wolf howl1» (D-133).",
       "modality": "audio",
       "evidenceType": "audio",
@@ -403,7 +406,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض لقطة أصلية من ماينكرافت فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة بلوك أو عنصر أو موب لونه ثابت في اللعبة (مثل الـCreeper الأخضر، أو الدايموند، أو الزمرد، أو الريدستون، أو اللابيس، أو الأميثيست). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "description": "تُعرض لقطة أصلية من ماينكرافت فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة بلوك أو عنصر أو موب لونه ثابت في اللعبة (مثل الـCreeper الأخضر، أو الدايموند، أو الزمرد، أو الريدستون، أو اللابيس، أو الأميثيست). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي). اختر صورة رسمية إضاءتها واضحة، والقطعة المطلوبة كبيرة ولونها واحد.",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان. السؤال بكلام القيمرز، وأسماء البلوكات والموبات بالإنجليزي (D-124، D-126).",
       "modality": "image",
       "evidenceType": "image",
@@ -454,7 +457,8 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب القصة صعب وجملته طويلة.",
       "variants": [
         {
           "key": "mob",
@@ -567,7 +571,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "vg-which-one-open",
       "name": "مين فيهم؟",
-      "description": "سؤال «اقرأ خصمك» يعرض 4 موبات أو بلوكات أو بيئات (Biomes) أو أدوات في Minecraft، وواحد فقط منها تنطبق عليه المعلومة أو السبق أو الاستثناء المذكور في السؤال. الخيارات متقاربة ومقنعة، ويتحقق المحرك عبر `fact-verify`.",
+      "description": "سؤال «اقرأ خصمك» يعرض 4 موبات أو بلوكات أو بيئات (Biomes) أو أدوات في Minecraft، وواحد فقط منها تنطبق عليه المعلومة أو السبق أو الاستثناء المذكور في السؤال. الخيارات متقاربة ومقنعة، ويتحقق المحرك عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. السؤال عن لحظة لعب عاشها اللاعب، مو تاريخ إصدار ولا كواليس.",
       "playerSolve": "قارن بين الخيارات الأربعة المتقاربة واصطد الوحيد الذي تنطبق عليه المعلومة.",
       "modality": "text",
       "evidenceType": "none",
@@ -598,7 +602,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "vg-myth-or-fact-open",
       "name": "خرافة وإلا حقيقة",
-      "description": "سؤال «اقرأ خصمك» من 4 خيارات يصحّح معلومة شائعة أو يكشف حقيقة غير متوقعة بين لاعبي ماينكرافت (كواليس تطوير، قاعدة لعب، أو تفصيل مخفي)، ويتحقق المحرك عبر `fact-verify`.",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات يصحّح معلومة شائعة أو يكشف حقيقة غير متوقعة بين لاعبي ماينكرافت (كواليس تطوير، قاعدة لعب، أو تفصيل مخفي)، ويتحقق المحرك عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. السؤال عن لحظة لعب عاشها اللاعب، مو كواليس التطوير.",
       "playerSolve": "لا تنخدع بالمتداول بين اللاعبين واختر الحقيقة المؤكدة.",
       "modality": "text",
       "evidenceType": "none",

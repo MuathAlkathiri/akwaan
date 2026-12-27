@@ -84,6 +84,13 @@ export type ClosestSlider =
       unit?: string;
     }
   | {
+      mode: 'colour-hue';
+      min: 0;
+      max: 360;
+      step: 1;
+      revealSeconds: number;
+    }
+  | {
       mode: 'between-anchors';
       min: number;
       max: number;

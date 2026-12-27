@@ -507,7 +507,7 @@ function composeProportion(
       familyKey: 'proportion-estimate',
       variantKey,
       variant: `${variantKey}:${pct}`,
-      prompt: `كم النسبة المئوية التقريبية للجزء المظلل باللون ${accent.name} في هذا القرص؟`,
+      prompt: 'كم بالمية الجزء الملوّن؟',
       options,
       correctOptionId,
       distractorRationale: sameReason(
@@ -544,7 +544,7 @@ function composeProportion(
       familyKey: 'proportion-estimate',
       variantKey,
       variant: `${variantKey}:${pct}`,
-      prompt: `كم النسبة المئوية التقريبية لامتلاء هذا الكوب بالسائل ${accent.name}؟`,
+      prompt: 'كم بالمية ممتلي الكوب؟',
       options,
       correctOptionId,
       distractorRationale: sameReason(
@@ -585,7 +585,7 @@ function composeProportion(
     familyKey: 'proportion-estimate',
     variantKey,
     variant: `${variantKey}:${pct}`,
-    prompt: `كم النسبة المئوية للمربعات المظللة باللون ${accent.name} من كامل الشبكة؟`,
+    prompt: 'كم بالمية من المربعات ملوّن؟',
     options,
     correctOptionId,
     distractorRationale: sameReason(
@@ -939,7 +939,7 @@ function composeSubitizing(
     familyKey: 'structured-subitizing-count',
     variantKey,
     variant: `${variantKey}:${groups}x${perGroup}+${extra}=${total}`,
-    prompt: 'كم نقطة في الصورة؟',
+    prompt: 'كم نقطة؟',
     options,
     correctOptionId,
     distractorRationale: sameReason(
@@ -1031,7 +1031,7 @@ function composeQuantityEstimate(
       familyKey: 'visual-quantity-estimate',
       variantKey,
       variant: `${variantKey}:${count}`,
-      prompt: 'كم نجمة ذهبية تظهر في هذه السماء تقريباً؟',
+      prompt: 'كم نجمة تقريبًا؟',
       options,
       correctOptionId,
       distractorRationale: sameReason(
@@ -1062,7 +1062,7 @@ function composeQuantityEstimate(
       familyKey: 'visual-quantity-estimate',
       variantKey,
       variant: `${variantKey}:${count}`,
-      prompt: 'كم قطعة نقدية ذهبية مبعثرة على هذه الطاولة تقريباً؟',
+      prompt: 'كم عملة تقريبًا؟',
       options,
       correctOptionId,
       distractorRationale: sameReason(
@@ -1098,7 +1098,7 @@ function composeQuantityEstimate(
     familyKey: 'visual-quantity-estimate',
     variantKey,
     variant: `${variantKey}:${count}`,
-    prompt: 'كم كرة ملونة داخل هذا البرطمان تقريباً؟',
+    prompt: 'كم كرة في البرطمان تقريبًا؟',
     options,
     correctOptionId,
     distractorRationale: sameReason(

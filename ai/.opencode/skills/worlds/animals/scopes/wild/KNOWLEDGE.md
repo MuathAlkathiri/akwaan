@@ -240,7 +240,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "animal-close-up",
       "name": "لقطة مقرّبة",
-      "description": "صورة حقيقية مكبّرة لجزء واحد مميز من حيوان من السكوب، والجزء يدل على حيوان واحد بس من حيوانات العالم كلها، ويتعرف عليه اللي يعرف الحيوان في ثانيتين إلى ثلاث. الحيوانات التسعة والجزء المسموح لكل واحد: الحمار الوحشي (خطوط الرقبة أو المؤخرة)، الزرافة (نقش الجلد الشبكي)، النمر (العين مع الفرو البرتقالي والخطوط، أو الخطوط على الجنب؛ نمر برتقالي، أبدًا مو نمر أبيض)، الأسد (عين الذكر وأنفه واللبدة حولهم)، الفيل (طرف الخرطوم أو الناب مع أصل الخرطوم)، وحيد القرن (القرن على الخطم)، الكنغر (راس الصغير طالع من الجراب)، الباندا (بقعة العين أو الكف ماسكة خيزران)، التمساح (الأسنان على الفك المسكّر أو العين والمنخر فوق الماي). الذئب والدب والثعلب والضبع والغوريلا والقرد والغزال ما لهم لقطة مقرّبة أبدًا (أي جزء منهم يحتمل جواب ثاني)، والفهد وفرس النهر ما لهم صورة. ممنوع: الفرو المنقّط، وملمس الجلد بدون عضو، والحراشف بدون راس، واللبدة بدون وجه، ووجه اللبوة، وأي حيوان ثاني في الصورة، وأي كتابة أو لافتة أو علامة مائية (D-013). نفس الحيوان ما ينكتب مرتين في هالعائلة؛ وصورته الكاملة في «صورة كاملة» سؤال ثاني (قرار المالك). imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والجزء و«close-up» (مثل «Plains zebra stripes close-up»، «Bengal tiger eye close-up»، «Red kangaroo joey pouch close-up»)، بدون وصف الإطار، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار، مو مولّدة ولا رسم. في «نقش الجلد» و«عضو مميز» الجزء يملأ الإطار وما يبين الراس أو الوجه كامل. altText يبدأ «لقطة مقرّبة لـ» ويسمّي الجزء، لأن الفحص البصري يقارن الإطار بالصورة. السهل جدًا (خطوط الحمار الوحشي، وجه الباندا، طرف خرطوم الفيل) بصعوبة easy بس. acceptedAnswers: الاسم العربي، والأسماء البديلة، والاسم الإنجليزي الشائع من «الأسماء المقبولة في القنبلة»، والمحرك يكتب القائمة كاملة من answers والصعوبة من veryEasy. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X».",
+      "description": "صورة حقيقية مكبّرة لجزء واحد مميز من حيوان من السكوب، والجزء يدل على حيوان واحد بس من حيوانات العالم كلها، ويتعرف عليه اللي يعرف الحيوان في ثانيتين إلى ثلاث. الحيوانات التسعة والجزء المسموح لكل واحد: الحمار الوحشي (خطوط الرقبة أو المؤخرة)، الزرافة (نقش الجلد الشبكي)، النمر (العين مع الفرو البرتقالي والخطوط، أو الخطوط على الجنب؛ نمر برتقالي، أبدًا مو نمر أبيض)، الأسد (عين الذكر وأنفه واللبدة حولهم)، الفيل (طرف الخرطوم أو الناب مع أصل الخرطوم)، وحيد القرن (القرن على الخطم)، الكنغر (راس الصغير طالع من الجراب)، الباندا (بقعة العين أو الكف ماسكة خيزران)، التمساح (الأسنان على الفك المسكّر أو العين والمنخر فوق الماي). الذئب والدب والثعلب والضبع والغوريلا والقرد والغزال ما لهم لقطة مقرّبة أبدًا (أي جزء منهم يحتمل جواب ثاني)، والفهد وفرس النهر ما لهم صورة. ممنوع: الفرو المنقّط، وملمس الجلد بدون عضو، والحراشف بدون راس، واللبدة بدون وجه، ووجه اللبوة، وأي حيوان ثاني في الصورة، وأي كتابة أو لافتة أو علامة مائية (D-013). نفس الحيوان ما ينكتب مرتين في هالعائلة؛ وصورته الكاملة في «صورة كاملة» سؤال ثاني (قرار المالك). imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والجزء و«close-up» (مثل «Plains zebra stripes close-up»، «Bengal tiger eye close-up»، «Red kangaroo joey pouch close-up»)، بدون وصف الإطار، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار، مو مولّدة ولا رسم. في «نقش الجلد» و«عضو مميز» الجزء يملأ الإطار وما يبين الراس أو الوجه كامل. altText يبدأ «لقطة مقرّبة لـ» ويسمّي الجزء، لأن الفحص البصري يقارن الإطار بالصورة. السهل جدًا (خطوط الحمار الوحشي، وجه الباندا، طرف خرطوم الفيل) بصعوبة easy بس. acceptedAnswers: الاسم العربي، والأسماء البديلة، والاسم الإنجليزي الشائع من «الأسماء المقبولة في القنبلة»، والمحرك يكتب القائمة كاملة من answers والصعوبة من veryEasy. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X». نوّع الحيوانات: لا ترجع لحيوان له صورة منشورة أو مرفوضة قبل ما تخلص باقي القائمة.",
       "playerSolve": "تعرّف على الحيوان من الجزء المكبّر وقل اسمه بسرعة.",
       "modality": "image",
       "evidenceType": "image",
@@ -375,7 +375,9 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
           "name": "نقش الجلد",
           "brief": "النقش يملأ الإطار: خطوط الحمار الوحشي، نقش الزرافة، خطوط النمر البرتقالية على الجنب",
           "prompt": "وش هذا الحيوان؟",
-          "pictureFraming": "detail"
+          "pictureFraming": "detail",
+          "status": "paused",
+          "pausedReason": "صارت عائلة لحالها: «جلد مين؟» (animal-skin)، مراجعة المالك 2026-12-26"
         },
         {
           "key": "feature",
@@ -396,7 +398,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "animal-full-photo",
       "name": "صورة كاملة",
-      "description": "صورة حقيقية واضحة لحيوان واحد من السكوب بدون تكبير، والحيوان كله داخل الإطار. الحيوانات الستة عشر: الذئب، الدب (دب بني بس)، الثعلب (ثعلب أحمر)، الضبع (ضبع مرقط)، الغوريلا (ذكر بظهر فضي)، القرد (شمبانزي)، الغزال (من جنس Gazella، مو إمبالا ولا سبرينغبوك ولا مها ولا وعل ولا أيل)، والتسعة اللي لهم لقطة مقرّبة: الأسد (ذكر بلبدة)، النمر (برتقالي مخطط، أبدًا مو نمر أبيض)، الفيل الأفريقي، الزرافة، الحمار الوحشي، وحيد القرن الأبيض، الكنغر، الباندا العملاقة، تمساح النيل. الفهد وفرس النهر ما لهم صورة، وما فيه قط منقّط جواب صورة. نفس الحيوان ما ينكتب مرتين في هالعائلة؛ ولقطته المقرّبة في «لقطة مقرّبة» سؤال ثاني (قرار المالك). الصعوبة تجي من الوضعية أو الحركة، مو من صورة باهتة أو مظلمة: الحيوان اللي له لقطة مقرّبة يجي «في حركة» أو بوضعية تاخذ ثانيتين، والصورة الواقفة البديهية للأسد والفيل والزرافة والحمار الوحشي والباندا والغوريلا بصعوبة easy بس. وقالب «بالغ بوضعية واضحة» سؤال واحد بالكثير في الدفعة من ثلاث، و«في حركة» يجي قبله. ممنوع الكرتون والكتابة واللافتات والعلامة المائية، وممنوع حيوان ثاني يشبهه في نفس الصورة. بورتريه الراس أو الراس والكتف ما ينفع. imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والوضعية (مثل «Grey wolf howling»، «Red kangaroo jumping»)، بدون وصف الإطار ولا المكان، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار، مو مولّدة ولا رسم. altText يقول «الجسم كله داخل الإطار»، لأن الفحص البصري يقارن الإطار بالصورة. acceptedAnswers: الاسم العربي، والأسماء البديلة، والاسم الإنجليزي الشائع من «الأسماء المقبولة في القنبلة»، والمحرك يكتب القائمة كاملة من answers والصعوبة من veryEasy؛ و«قرد» ما ينقبل للغوريلا، و«دب» ما ينقبل للباندا. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X».",
+      "description": "صورة حقيقية واضحة لحيوان واحد من السكوب بدون تكبير، والحيوان كله داخل الإطار. الحيوانات الستة عشر: الذئب، الدب (دب بني بس)، الثعلب (ثعلب أحمر)، الضبع (ضبع مرقط)، الغوريلا (ذكر بظهر فضي)، القرد (شمبانزي)، الغزال (من جنس Gazella، مو إمبالا ولا سبرينغبوك ولا مها ولا وعل ولا أيل)، والتسعة اللي لهم لقطة مقرّبة: الأسد (ذكر بلبدة)، النمر (برتقالي مخطط، أبدًا مو نمر أبيض)، الفيل الأفريقي، الزرافة، الحمار الوحشي، وحيد القرن الأبيض، الكنغر، الباندا العملاقة، تمساح النيل. الفهد وفرس النهر ما لهم صورة، وما فيه قط منقّط جواب صورة. نفس الحيوان ما ينكتب مرتين في هالعائلة؛ ولقطته المقرّبة في «لقطة مقرّبة» سؤال ثاني (قرار المالك). الصعوبة تجي من الوضعية أو الحركة، مو من صورة باهتة أو مظلمة: الحيوان اللي له لقطة مقرّبة يجي «في حركة» أو بوضعية تاخذ ثانيتين، والصورة الواقفة البديهية للأسد والفيل والزرافة والحمار الوحشي والباندا والغوريلا بصعوبة easy بس. وقالب «بالغ بوضعية واضحة» سؤال واحد بالكثير في الدفعة من ثلاث، و«في حركة» يجي قبله. ممنوع الكرتون والكتابة واللافتات والعلامة المائية، وممنوع حيوان ثاني يشبهه في نفس الصورة. بورتريه الراس أو الراس والكتف ما ينفع. imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والوضعية (مثل «Grey wolf howling»، «Red kangaroo jumping»)، بدون وصف الإطار ولا المكان، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار، مو مولّدة ولا رسم. altText يقول «الجسم كله داخل الإطار»، لأن الفحص البصري يقارن الإطار بالصورة. acceptedAnswers: الاسم العربي، والأسماء البديلة، والاسم الإنجليزي الشائع من «الأسماء المقبولة في القنبلة»، والمحرك يكتب القائمة كاملة من answers والصعوبة من veryEasy؛ و«قرد» ما ينقبل للغوريلا، و«دب» ما ينقبل للباندا. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X». نوّع الحيوانات: لا ترجع لحيوان له صورة منشورة أو مرفوضة قبل ما تخلص باقي القائمة.",
       "playerSolve": "شوف الحيوان وقل اسمه بسرعة.",
       "modality": "image",
       "evidenceType": "image",
@@ -1549,7 +1551,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "animal-clue-card",
       "name": "عرفه من تلميح",
-      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «برّية»: الحيوانات البرّية (السافانا والغابات والجبال والقطب: ثدييات وزواحف كبيرة معروفة). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الحيوانات البحرية، الطيور، وحيوانات البادية/الصحراء العربية الخاصة بسكوب صحراوية. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`).",
+      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «برّية»: الحيوانات البرّية (السافانا والغابات والجبال والقطب: ثدييات وزواحف كبيرة معروفة). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الحيوانات البحرية، الطيور، وحيوانات البادية/الصحراء العربية الخاصة بسكوب صحراوية. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`). التلميح صفة وحدة يعرفها أغلب الناس وتنطبق على حيوان واحد بس، مثل «رقبته أطول رقبة». ممنوع التلميح اللي يحتمل حيوانين أو يحتاج معلومة علمية.",
       "playerSolve": "اقرأ التلميح السريع واربط الصفة المميزة بالحيوان الواحد الذي تنطبق عليه.",
       "modality": "text",
       "evidenceType": "none",
@@ -1663,7 +1665,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "ندمجت مع «قدرات جسدية عجيبة» (body-superpowers): نفس الفكرة (مراجعة المالك 2026-12-26).",
       "variants": [
         {
           "key": "defense-trick",
@@ -1680,7 +1683,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "body-superpowers",
       "name": "قدرات جسدية عجيبة",
-      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «برّية». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الحيوانات البحرية، الطيور، وحيوانات البادية/الصحراء العربية الخاصة بسكوب صحراوية.",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «برّية». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الحيوانات البحرية، الطيور، وحيوانات البادية/الصحراء العربية الخاصة بسكوب صحراوية. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. وتشمل بعد حيل الدفاع والصيد والهروب (كانت عائلة «حيل البقاء والدفاع»).",
       "playerSolve": "ميّز القدرة الجسدية الحقيقية بين 4 احتمالات منطقية.",
       "modality": "text",
       "evidenceType": "none",
@@ -1756,7 +1759,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «خرافة وإلا حقيقة».",
       "variants": [
         {
           "key": "common-myth",
@@ -1782,7 +1786,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: درس علوم أكثر من لعبة.",
       "variants": [
         {
           "key": "environment-adaptation",
@@ -1814,7 +1819,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قدّر رقم الحيوان».",
       "variants": [
         {
           "key": "top-speed",
@@ -1836,7 +1842,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "life-cycle-numbers",
       "name": "أرقام دورة الحياة",
-      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «برّية» (مدة الحمل بالشهور أو الأيام، عدد الصغار في البطن، وساعات النوم اليومية.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`.",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «برّية» (مدة الحمل بالشهور أو الأيام، عدد الصغار في البطن، وساعات النوم اليومية.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اختر رقم يفاجئ الناس، مو رقم متوقع.",
       "playerSolve": "قارن الرقم بمرجع مألوف (مثل حمل الإنسان 9 شهور أو نوم الإنسان 8 ساعات) وقدّر الأقرب.",
       "modality": "text",
       "evidenceType": "none",
@@ -1873,7 +1879,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "body-counts-open",
       "name": "أرقام في جسمه",
-      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «برّية» (عدد الأسنان، فقرات الرقبة، الأصابع، أو طول اللسان بالسنتيمتر.). يتحقق المحرك من الرقم عبر `fact-verify`.",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «برّية» (عدد الأسنان، فقرات الرقبة، الأصابع، أو طول اللسان بالسنتيمتر.). يتحقق المحرك من الرقم عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اختر رقم يفاجئ الناس، مو رقم متوقع.",
       "playerSolve": "توقّع العدد التشريحي المفاجئ على المؤشّر.",
       "modality": "text",
       "evidenceType": "none",
@@ -1905,7 +1911,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "animal-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل فرو النمر البرتقالي الفاقع، أو الضفدع السام الأزرق/الأصفر/الأحمر، أو الحرباء الخضراء، أو عيون البومة/النمر الصفراء أو الخضراء الواضحة، أو لسان الزرافة البنفسجي/الأزرق الغامق.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل فرو النمر البرتقالي الفاقع، أو الضفدع السام الأزرق/الأصفر/الأحمر، أو الحرباء الخضراء، أو عيون البومة/النمر الصفراء أو الخضراء الواضحة، أو لسان الزرافة البنفسجي/الأزرق الغامق.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134). المطلوب لون الحيوان نفسه: جلده أو ريشه أو فروه. ممنوع لون العين أو الثمرة أو الأكل أو الخلفية.",
       "playerSolve": "ثبّت لون الجزء الملوّن خلال 3 ثوانٍ ثم اختر أقرب درجة له على الدائرة.",
       "modality": "image",
       "evidenceType": "image",
@@ -1929,6 +1935,1535 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
           "name": "لون جزء مميّز",
           "brief": "جزء ملوّن بلون مشبّع واضح في صورة حقيقية لحيوان من السكوب (مثل فرو النمر البرتقالي الفاقع، أو الضفدع السام الأزرق/الأصفر/الأحمر، أو الحرباء الخضراء، أو عيون البومة/النمر الصفراء أو الخضراء الواضحة، أو لسان الزرافة البنفسجي/الأزرق الغامق.) — بدون بني أو رمادي أو أبيض أو أسود.",
           "closestSliderMode": "colour-hue"
+        }
+      ]
+    },
+    {
+      "familyKey": "weight-line",
+      "name": "وين يجي بالوزن؟",
+      "description": "حيوان بين حيوانين، واللاعب يحط العلامة وين يجي وزنه بينهم. الأوزان من نفس نوع المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/wild/weight-line.json).",
+      "playerSolve": "قارنه بالاثنين: أقرب للخفيف أو للثقيل؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "weight-line",
+          "name": "بين حيوانين",
+          "brief": "Where an animal's weight falls between two others.",
+          "closestSliderMode": "between-anchors",
+          "evidenceType": "none",
+          "capacity": 8
+        }
+      ],
+      "capacity": 8,
+      "bank": [
+        {
+          "key": "wild-weight-wolf",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الذئب وزنه حوالي 50 كيلو، بين القط والأسد. متوسط الذكر 55 والأنثى 45، والأسد ذكر.",
+          "subject": [
+            "الذئب",
+            "Wolf"
+          ],
+          "prompt": "وين يجي الذئب بالوزن بين القط والأسد؟",
+          "correctValue": 50,
+          "answerLabel": "حوالي 50 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5,
+            "max": 190,
+            "step": 1,
+            "leftAnchor": "القط",
+            "rightAnchor": "الأسد"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+              "quote": "Males can weigh from 30 to 80 kg, with an average of 55 kg, females can weigh from 23 to 55 kg, with an average of 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Felis_catus/",
+              "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+              "quote": "Adult males typically weigh 189 kg"
+            }
+          ]
+        },
+        {
+          "key": "wild-weight-panda",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الباندا وزنه حوالي 100 كيلو، بين الذئب والحصان. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الباندا",
+            "Giant panda"
+          ],
+          "prompt": "وين يجي الباندا بالوزن بين الذئب والحصان؟",
+          "correctValue": 100,
+          "answerLabel": "حوالي 100 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 50,
+            "max": 560,
+            "step": 1,
+            "leftAnchor": "الذئب",
+            "rightAnchor": "الحصان"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+              "quote": "Range mass 80 to 125 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+              "quote": "Males can weigh from 30 to 80 kg, with an average of 55 kg, females can weigh from 23 to 55 kg, with an average of 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "Range mass 227 to 900 kg"
+            }
+          ]
+        },
+        {
+          "key": "wild-weight-gorilla",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الغوريلا وزنها حوالي 160 كيلو، بين الذئب والأسد. الغوريلا والأسد ذكور.",
+          "subject": [
+            "الغوريلا",
+            "Gorilla"
+          ],
+          "prompt": "وين تجي الغوريلا بالوزن بين الذئب والأسد؟",
+          "correctValue": 160,
+          "answerLabel": "حوالي 160 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 50,
+            "max": 190,
+            "step": 1,
+            "leftAnchor": "الذئب",
+            "rightAnchor": "الأسد"
+          },
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/gorilla",
+              "quote": "males, 300 to 400 pounds (136 to 181 kilograms"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+              "quote": "Males can weigh from 30 to 80 kg, with an average of 55 kg, females can weigh from 23 to 55 kg, with an average of 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+              "quote": "Adult males typically weigh 189 kg"
+            }
+          ]
+        },
+        {
+          "key": "wild-weight-giraffe",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الزرافة وزنها حوالي 1030 كيلو، بين الحصان ووحيد القرن. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الزرافة",
+            "Giraffe"
+          ],
+          "prompt": "وين تجي الزرافة بالوزن بين الحصان ووحيد القرن؟",
+          "correctValue": 1030,
+          "answerLabel": "حوالي 1030 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 560,
+            "max": 2300,
+            "step": 10,
+            "leftAnchor": "الحصان",
+            "rightAnchor": "وحيد القرن"
+          },
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/giraffe",
+              "quote": "Weight: 1,750 to 2,800 pounds"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "Range mass 227 to 900 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+              "quote": "Range mass 1000 to 3600 kg"
+            }
+          ]
+        },
+        {
+          "key": "wild-weight-rhino",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "وحيد القرن وزنه حوالي 2300 كيلو، بين الجمل والفيل. وحيد القرن الأبيض نص المدى، والفيل ذكر أفريقي.",
+          "subject": [
+            "وحيد القرن",
+            "Rhinoceros"
+          ],
+          "prompt": "وين يجي وحيد القرن بالوزن بين الجمل والفيل؟",
+          "correctValue": 2300,
+          "answerLabel": "حوالي 2300 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 500,
+            "max": 5300,
+            "step": 100,
+            "leftAnchor": "الجمل",
+            "rightAnchor": "الفيل"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+              "quote": "Range mass 1000 to 3600 kg"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/camel",
+              "quote": "weights 880 to 1,320 pounds (400 to 600 kilograms) when grown"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+              "quote": "ranging from 4,500 to 6,100kg in mass"
+            }
+          ]
+        },
+        {
+          "key": "wild-weight-zebra",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الحمار الوحشي وزنه حوالي 280 كيلو، بين الأسد والحصان. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الحمار الوحشي",
+            "Zebra"
+          ],
+          "prompt": "وين يجي الحمار الوحشي بالوزن بين الأسد والحصان؟",
+          "correctValue": 280,
+          "answerLabel": "حوالي 280 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 190,
+            "max": 560,
+            "step": 1,
+            "leftAnchor": "الأسد",
+            "rightAnchor": "الحصان"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+              "quote": "Range mass 175 to 385 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+              "quote": "Adult males typically weigh 189 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "Range mass 227 to 900 kg"
+            }
+          ]
+        },
+        {
+          "key": "wild-weight-hyena",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الضبع وزنه حوالي 62 كيلو، بين الثعلب والنمر. الضبع المرقط، والرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الضبع",
+            "Hyena"
+          ],
+          "prompt": "وين يجي الضبع بالوزن بين الثعلب والنمر؟",
+          "correctValue": 62,
+          "answerLabel": "حوالي 62 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 8,
+            "max": 200,
+            "step": 1,
+            "leftAnchor": "الثعلب",
+            "rightAnchor": "النمر"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+              "quote": "Range mass 45 to 80 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+              "quote": "weight from 3 to 14 kg"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/tiger",
+              "quote": "Weight: 165 to 716 pounds (75 to 325 kilograms"
+            }
+          ]
+        },
+        {
+          "key": "wild-weight-tiger",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "النمر وزنه حوالي 200 كيلو، بين الغزال والحمار الوحشي. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "النمر",
+            "Tiger"
+          ],
+          "prompt": "وين يجي النمر بالوزن بين الغزال والحمار الوحشي؟",
+          "correctValue": 200,
+          "answerLabel": "حوالي 200 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 16,
+            "max": 280,
+            "step": 1,
+            "leftAnchor": "الغزال",
+            "rightAnchor": "الحمار الوحشي"
+          },
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/tiger",
+              "quote": "Weight: 165 to 716 pounds (75 to 325 kilograms"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gazella_dorcas/",
+              "quote": "Adult males average 16.5 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+              "quote": "Range mass 175 to 385 kg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "strongest",
+      "name": "مين الأقوى فيهم؟",
+      "description": "أربع حيوانات، ووحد منهم الأثقل أو الأسرع أو الأطول عمر أو الأطول. الفرق واضح في المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/wild/strongest.json).",
+      "playerSolve": "رتّبهم في راسك، والجواب مو دايم الأشهر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "heaviest",
+          "name": "الأثقل",
+          "brief": "The heaviest of four animals.",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "fastest",
+          "name": "الأسرع",
+          "brief": "The fastest of four animals.",
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "longest-lived",
+          "name": "الأطول عمر",
+          "brief": "The longest-lived of four animals.",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "wild-strongest-hippo-giraffe",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "فرس النهر أثقل من الزرافة مع إنه أقصر منها بكثير.",
+          "subject": [
+            "فرس النهر",
+            "Hippopotamus"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "فرس النهر",
+            "الزرافة",
+            "الدب القطبي",
+            "الحمار الوحشي"
+          ],
+          "reasons": [
+            "طولها يوهم إنها الأثقل",
+            "أضخم الدببة",
+            "جسمه مليان"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/hippo",
+              "quote": "Females, 3,000 pounds (1,400 kilograms) average; males, 3,500 to 9,920 pounds (1,600 to 4,500 kilograms"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/giraffe",
+              "quote": "Weight: 1,750 to 2,800 pounds"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ursus_maritimus/",
+              "quote": "Adult males weigh between 300-800 kg"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-giraffe-horse",
+          "variant": "heaviest",
+          "difficulty": "easy",
+          "brief": "الزرافة أثقل من الحصان والدب البني مع إن شكلها نحيف.",
+          "subject": [
+            "الزرافة",
+            "Giraffe"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الزرافة",
+            "الحصان",
+            "الدب البني",
+            "الغوريلا"
+          ],
+          "reasons": [
+            "نعرفه ثقيل",
+            "شكله أضخم",
+            "عضلاته كبيرة"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/giraffe",
+              "quote": "Weight: 1,750 to 2,800 pounds"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "Range mass 227 to 900 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ursus_arctos/",
+              "quote": "average 389 kg and females average 207 kg"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-gorilla-panda",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "ذكر الغوريلا أثقل من الباندا.",
+          "subject": [
+            "الغوريلا",
+            "Gorilla"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الغوريلا",
+            "الباندا",
+            "الكنغر",
+            "الفهد"
+          ],
+          "reasons": [
+            "شكلها مدوّر وثقيل",
+            "عضلاته كبيرة",
+            "من القطط الكبيرة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gorilla_gorilla/",
+              "quote": "In the wild, male gorillas average 180 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+              "quote": "Range mass 80 to 125 kg"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-panda-hyena",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "الباندا أثقل من الضبع والذئب والفهد.",
+          "subject": [
+            "الباندا",
+            "Giant panda"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الباندا",
+            "الضبع",
+            "الذئب",
+            "الفهد"
+          ],
+          "reasons": [
+            "أكتافه عريضة",
+            "شكله كبير بالأفلام",
+            "من القطط الكبيرة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+              "quote": "Range mass 80 to 125 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+              "quote": "Range mass 45 to 80 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+              "quote": "The weights of cheetahs range from 21 to 72 kg"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-bear-lion",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "ذكر الدب البني أثقل من الأسد والحمار الوحشي.",
+          "subject": [
+            "الدب البني",
+            "Brown bear"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الدب البني",
+            "الأسد",
+            "الغوريلا",
+            "الحمار الوحشي"
+          ],
+          "reasons": [
+            "ملك الغابة",
+            "عضلاته كبيرة",
+            "قريب من الحصان"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ursus_arctos/",
+              "quote": "average 389 kg and females average 207 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+              "quote": "Range mass 175 to 385 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+              "quote": "Adult males typically weigh 189 kg"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-bear-run",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "الدب البني يركض أسرع من فرس النهر والفيل.",
+          "subject": [
+            "الدب البني",
+            "Brown bear"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الدب البني",
+            "فرس النهر",
+            "الفيل",
+            "التمساح"
+          ],
+          "reasons": [
+            "يركض أسرع من شكله",
+            "خطوته كبيرة",
+            "ينطلق فجأة"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+              "quote": "having been clocked at speeds of 30 miles per hour"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+              "quote": "hippos can reach speeds of up to 22 miles per hour on land"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-giraffe-run",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "الزرافة تركض أسرع من وحيد القرن.",
+          "subject": [
+            "الزرافة",
+            "Giraffe"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الزرافة",
+            "وحيد القرن",
+            "فرس النهر",
+            "الفيل"
+          ],
+          "reasons": [
+            "هجمته سريعة",
+            "يركض أسرع من شكله",
+            "خطوته كبيرة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+              "quote": "speeds from 32 to 60 km/h"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+              "quote": "can reach up to 40 km/hr for short periods of time"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-zebra-run",
+          "variant": "fastest",
+          "difficulty": "easy",
+          "brief": "الحمار الوحشي يركض أسرع من الدب البني والقط.",
+          "subject": [
+            "الحمار الوحشي",
+            "Zebra"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الحمار الوحشي",
+            "الدب البني",
+            "وحيد القرن",
+            "القط"
+          ],
+          "reasons": [
+            "يلحق فريسته بسرعة",
+            "هجمته سريعة",
+            "خفيف وينطلق فجأة"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/zebra",
+              "quote": "can run more than 40 miles per hour (64 kilometers per hour"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+              "quote": "having been clocked at speeds of 30 miles per hour"
+            },
+            {
+              "source": "Speed of Animals",
+              "url": "https://www.speedofanimals.com/animals/domestic_cat",
+              "quote": "domestic cat Felis catus top speed 48 km/h"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-wolf-run",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "الذئب يركض أسرع من الدب البني والقط.",
+          "subject": [
+            "الذئب",
+            "Wolf"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الذئب",
+            "الدب البني",
+            "القط",
+            "فرس النهر"
+          ],
+          "reasons": [
+            "ضخم بس سريع",
+            "خفيف وينطلق فجأة",
+            "يركض أسرع من شكله"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/wolf",
+              "quote": "wolves can spring up to 38 miles per hour (61 kilometers per hour"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+              "quote": "having been clocked at speeds of 30 miles per hour"
+            },
+            {
+              "source": "Speed of Animals",
+              "url": "https://www.speedofanimals.com/animals/domestic_cat",
+              "quote": "domestic cat Felis catus top speed 48 km/h"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-elephant-life",
+          "variant": "longest-lived",
+          "difficulty": "easy",
+          "brief": "الفيل الأفريقي يعيش أكثر من وحيد القرن وفرس النهر.",
+          "subject": [
+            "الفيل",
+            "Elephant"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الفيل",
+            "وحيد القرن",
+            "فرس النهر",
+            "الأسد"
+          ],
+          "reasons": [
+            "ضخم وجلده سميك",
+            "ضخم وقليل الحركة",
+            "ملك الغابة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+              "quote": "In the wild, African elephants live for an average of 60-70 years"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+              "quote": "The average lifespan of both males and females in the wild is 46 to 50 years"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-gorilla-life",
+          "variant": "longest-lived",
+          "difficulty": "medium",
+          "brief": "الغوريلا تعيش بالطبيعة أكثر من الزرافة والأسد.",
+          "subject": [
+            "الغوريلا",
+            "Gorilla"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الغوريلا",
+            "الزرافة",
+            "الأسد",
+            "الذئب"
+          ],
+          "reasons": [
+            "أكبر منها بالحجم",
+            "ملك الغابة",
+            "قوي ويتحمّل"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gorilla_gorilla/",
+              "quote": "Range lifespan Status: wild 35 to 40 years"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/giraffe",
+              "quote": "Average Life Span In The Wild: 25 years"
+            }
+          ]
+        },
+        {
+          "key": "wild-strongest-hippo-life",
+          "variant": "longest-lived",
+          "difficulty": "medium",
+          "brief": "فرس النهر يعيش أكثر من الحصان والزرافة.",
+          "subject": [
+            "فرس النهر",
+            "Hippopotamus"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "فرس النهر",
+            "الحصان",
+            "الزرافة",
+            "النمر"
+          ],
+          "reasons": [
+            "نعرف خيل عمرها كبير",
+            "كبيرة الحجم",
+            "قوي وما أحد يقدر عليه"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+              "quote": "Average Life Span In The Wild: Up to 40 years"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "domestic horses have a lifespan of 25 to 30 years"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/giraffe",
+              "quote": "Average Life Span In The Wild: 25 years"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-one-of-them",
+      "name": "مين مو منهم؟",
+      "description": "أربع حيوانات، ثلاثة منهم من عايلة أو يقدرون على شي، والرابع لا. السؤال وجوابه من bank بالحرف (content-sources/animals/wild/not-one-of-them.json).",
+      "playerSolve": "لا يغرّك الشكل، فيهم واحد دخيل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-that-kind",
+          "name": "مو من نفس النوع",
+          "brief": "The one of four animals that is not of the kind named.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "cannot",
+          "name": "ما يقدر",
+          "brief": "The one of four animals that cannot do what the rest can.",
+          "evidenceType": "none",
+          "capacity": 6
+        }
+      ],
+      "capacity": 8,
+      "bank": [
+        {
+          "key": "wild-not-dog",
+          "variant": "not-that-kind",
+          "difficulty": "medium",
+          "brief": "الضبع مو من عيلة الكلاب، هو أقرب للقطط.",
+          "subject": [
+            "الضبع",
+            "Hyena"
+          ],
+          "prompt": "مين مو من عيلة الكلاب؟",
+          "options": [
+            "الضبع",
+            "الذئب",
+            "الثعلب",
+            "ابن آوى"
+          ],
+          "reasons": [
+            "نحسبه حيوان لحاله",
+            "أصغر وذيله كثيف",
+            "اسمه غريب"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/spotted-hyena",
+              "quote": "Although hyenas appear similar to dogs, they are actually more closely related to cats"
+            }
+          ]
+        },
+        {
+          "key": "wild-not-roar",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الفهد الصيّاد ما يزأر مثل الأسد والنمر.",
+          "subject": [
+            "الفهد",
+            "Cheetah"
+          ],
+          "prompt": "مين ما يزأر؟",
+          "options": [
+            "الفهد",
+            "الأسد",
+            "النمر",
+            "الجاغوار"
+          ],
+          "reasons": [
+            "أشهر زئير",
+            "نخلط بينه وبين الفهد",
+            "ما نسمع صوته كثير"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/cheetah",
+              "quote": "cheetahs cannot roar like lions or tigers do"
+            },
+            {
+              "source": "Smithsonian's National Zoo",
+              "url": "https://nationalzoo.si.edu/animals/cheetah",
+              "quote": "Cheetahs do not roar, but they make sounds including purrs, barks, growls"
+            }
+          ]
+        },
+        {
+          "key": "wild-not-hibernate",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الباندا دب بس ما يسبت بالشتاء.",
+          "subject": [
+            "الباندا",
+            "Giant panda"
+          ],
+          "prompt": "مين ما ينام الشتاء كله؟",
+          "options": [
+            "الباندا",
+            "الدب البني",
+            "القنفذ",
+            "الدب الأسود"
+          ],
+          "reasons": [
+            "يمكن نحسبه صاحي",
+            "صغير ونشوفه بالبر",
+            "أقل شهرة من البني"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+              "quote": "Unlike many other bears, A. melanoleuca does not hibernate"
+            }
+          ]
+        },
+        {
+          "key": "wild-not-africa",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "النمر المخطط يعيش بآسيا، مو بأفريقيا.",
+          "subject": [
+            "النمر",
+            "Tiger"
+          ],
+          "prompt": "مين ما يعيش بأفريقيا؟",
+          "options": [
+            "النمر",
+            "الأسد",
+            "الغوريلا",
+            "وحيد القرن"
+          ],
+          "reasons": [
+            "يعيش قليل منه بالهند",
+            "ما نشوفها بالسافانا",
+            "نعرف وحيد قرن هندي"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/tiger",
+              "quote": "The different subspecies live in small areas of Asia, India, and Russia"
+            }
+          ]
+        },
+        {
+          "key": "wild-not-egg",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "الكنغر يولد صغيره ويكمّل بالجراب، وما يبيض.",
+          "subject": [
+            "الكنغر",
+            "Kangaroo"
+          ],
+          "prompt": "مين ما يبيض؟",
+          "options": [
+            "الكنغر",
+            "خلد الماء",
+            "التمساح",
+            "السلحفاة"
+          ],
+          "reasons": [
+            "ثديي ويرضّع",
+            "ضخم وله أسنان",
+            "صدفتها توهم"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/kangaroo-and-wallaby",
+              "quote": "give birth to tiny, underdeveloped young, called joeys"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/platypus",
+              "quote": "platypuses (along with echidnas) lay eggs, incubate them, and nurse their young"
+            }
+          ]
+        },
+        {
+          "key": "wild-not-mammal",
+          "variant": "not-that-kind",
+          "difficulty": "easy",
+          "brief": "التمساح زاحف مو ثديي.",
+          "subject": [
+            "التمساح",
+            "Crocodile"
+          ],
+          "prompt": "مين مو ثديي؟",
+          "options": [
+            "التمساح",
+            "الخفاش",
+            "خلد الماء",
+            "الدلفين"
+          ],
+          "reasons": [
+            "يطير مثل الطيور",
+            "يبيض وله منقار",
+            "شكله سمكة"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/crocodilian",
+              "quote": "The only reptiles older than crocodilians are turtles, tortoises, and tuatara"
+            }
+          ]
+        },
+        {
+          "key": "wild-not-tail",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الشمبانزي ما عنده ذيل.",
+          "subject": [
+            "الشمبانزي",
+            "Chimpanzee"
+          ],
+          "prompt": "مين ما عنده ذيل؟",
+          "options": [
+            "الشمبانزي",
+            "البابون",
+            "الأسد",
+            "الزرافة"
+          ],
+          "reasons": [
+            "قريب منه بالشكل",
+            "ذيله بآخره خصلة",
+            "ما ننتبه لذيلها"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/chimpanzee",
+              "quote": "Unlike other primates such as monkeys and baboons, chimps and other apes don’t have a tail"
+            }
+          ]
+        },
+        {
+          "key": "wild-not-group",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الدب البني يعيش لحاله غالبًا.",
+          "subject": [
+            "الدب البني",
+            "Brown bear"
+          ],
+          "prompt": "مين ما يعيش في مجموعات؟",
+          "options": [
+            "الدب البني",
+            "الأسد",
+            "الذئب",
+            "الضبع"
+          ],
+          "reasons": [
+            "نشوفه لحاله بالصور",
+            "فيه مثل «ذئب وحيد»",
+            "نحسبه يدور لحاله"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ursus_arctos/",
+              "quote": "bears are generally solitary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "other-names",
+      "name": "اسمه الثاني",
+      "description": "اسم ثاني للحيوان أو اسم صغيره، مثل ما يعرفه الناس. السؤال وجوابه من bank بالحرف (content-sources/animals/wild/other-names.json).",
+      "playerSolve": "سمعته من كبارك أو في مثل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "other-name",
+          "name": "اسم ثاني",
+          "brief": "The animal another well-known name belongs to.",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "young-name",
+          "name": "اسم الصغير",
+          "brief": "What the young of an animal is called.",
+          "evidenceType": "none",
+          "capacity": 1
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "wild-name-hamza",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "حمزة من أسماء الأسد، سمّوه كذا لشدته.",
+          "subject": [
+            "الأسد",
+            "Lion"
+          ],
+          "prompt": "«حمزة» اسم أي حيوان؟",
+          "options": [
+            "الأسد",
+            "الفهد",
+            "الصقر",
+            "الحصان"
+          ],
+          "reasons": [
+            "اسم قوة مثله",
+            "اسم شجاعة",
+            "رمز الشجاعة عند العرب"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%AD%D9%85%D8%B2%D8%A9",
+              "quote": "الحَمْزَةُ ): الأسد؛ لشدَّته وصلابته"
+            }
+          ]
+        },
+        {
+          "key": "wild-name-aws",
+          "variant": "other-name",
+          "difficulty": "hard",
+          "brief": "أوس من أسماء الذئب.",
+          "subject": [
+            "الذئب",
+            "Wolf"
+          ],
+          "prompt": "«أوس» اسم أي حيوان؟",
+          "options": [
+            "الذئب",
+            "النمر",
+            "الصقر",
+            "الغزال"
+          ],
+          "reasons": [
+            "قوي ومفترس",
+            "اسم ولد مثله",
+            "اسمه خفيف"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A3%D9%88%D8%B3",
+              "quote": "الأَوْس : الذِّئْب وبه سُمِّي الرجلُ"
+            }
+          ]
+        },
+        {
+          "key": "wild-name-sirhan",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "سرحان من أسماء الذئب.",
+          "subject": [
+            "الذئب",
+            "Wolf"
+          ],
+          "prompt": "«سرحان» اسم أي حيوان؟",
+          "options": [
+            "الذئب",
+            "القرد",
+            "الثعلب",
+            "الجمل"
+          ],
+          "reasons": [
+            "يسرح ويمرح",
+            "يسرح بالليل",
+            "يسرح بالمرعى"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B3%D8%B1%D8%AD%D8%A7%D9%86",
+              "quote": "والسِّرْحانُ الذِّئبُ والجمع سَراحٍ"
+            }
+          ]
+        },
+        {
+          "key": "wild-name-reem",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "الريم هو الغزال الأبيض.",
+          "subject": [
+            "الغزال",
+            "Gazelle"
+          ],
+          "prompt": "«الريم» اسم أي حيوان؟",
+          "options": [
+            "الغزال",
+            "الأرنب",
+            "الزرافة",
+            "الحمامة"
+          ],
+          "reasons": [
+            "أبيض وناعم",
+            "طويلة وجميلة",
+            "اسم بنت وناعم"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B1%D9%8A%D9%85",
+              "quote": "والرِّيمُ الظَّبْيُ الأَبيض الخالص البياض"
+            }
+          ]
+        },
+        {
+          "key": "wild-name-umm-amer",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "أم عامر كنية الضبع عند العرب.",
+          "subject": [
+            "الضبع",
+            "Hyena"
+          ],
+          "prompt": "«أم عامر» كنية أي حيوان؟",
+          "options": [
+            "الضبع",
+            "الدجاجة",
+            "الناقة",
+            "القطة"
+          ],
+          "reasons": [
+            "بيتها دايم عامر",
+            "العرب يكنّون الإبل",
+            "أليفة بالبيوت"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A3%D9%85_%D8%B9%D8%A7%D9%85%D8%B1",
+              "quote": "يقال للضبع أُمّ عامر"
+            }
+          ]
+        },
+        {
+          "key": "wild-name-rasha",
+          "variant": "young-name",
+          "difficulty": "medium",
+          "brief": "الرشا هو ولد الغزال إذا قوي ومشى مع أمه.",
+          "subject": [
+            "الغزال",
+            "Gazelle"
+          ],
+          "prompt": "«الرشا» صغير أي حيوان؟",
+          "options": [
+            "الغزال",
+            "الحصان",
+            "الزرافة",
+            "الأرنب"
+          ],
+          "reasons": [
+            "رشيق وسريع",
+            "رشيقة",
+            "ناعم وصغير"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B1%D8%B4%D8%A3",
+              "quote": "الرَّشَأُ ): ولد الظّبي"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "young-animal",
+      "name": "صغير مين؟",
+      "description": "صورة حقيقية لصغير حيوان لحاله، وشكله غير عن شكله وهو كبير. الحيوانات المسموحة بس: الأسد، الدب، الذئب، الثعلب، الفيل، التمساح، الباندا، الغوريلا، وحيد القرن. الصورة فيها الصغير واضح وكامل، وما معه أمه ولا أي حيوان كبير، وما فيها كتابة. imageSubject هو اسم الصغير بالإنجليزي من search، وimageKind «other».",
+      "playerSolve": "دوّر في الصغير على شي من شكل الكبير.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "young",
+          "name": "الصغير",
+          "brief": "One young animal alone, whole and clear, with no grown one beside it.",
+          "capacity": 9,
+          "prompt": "صغير أي حيوان؟"
+        }
+      ],
+      "capacity": 9,
+      "answers": [
+        {
+          "answer": "الأسد",
+          "accepted": [
+            "أسد",
+            "Lion"
+          ],
+          "search": "Lion cub"
+        },
+        {
+          "answer": "الدب",
+          "accepted": [
+            "دب",
+            "الدب البني",
+            "Bear",
+            "Brown bear"
+          ],
+          "search": "Brown bear cub"
+        },
+        {
+          "answer": "الذئب",
+          "accepted": [
+            "ذئب",
+            "ذيب",
+            "الذيب",
+            "الذئب الرمادي",
+            "Wolf"
+          ],
+          "search": "Grey wolf pup"
+        },
+        {
+          "answer": "الثعلب",
+          "accepted": [
+            "ثعلب",
+            "الحصني",
+            "الثعلب الأحمر",
+            "Fox",
+            "Red fox"
+          ],
+          "search": "Red fox kit"
+        },
+        {
+          "answer": "الفيل",
+          "accepted": [
+            "فيل",
+            "الفيل الأفريقي",
+            "Elephant",
+            "African elephant"
+          ],
+          "search": "African elephant calf"
+        },
+        {
+          "answer": "التمساح",
+          "accepted": [
+            "تمساح",
+            "تمساح النيل",
+            "Crocodile"
+          ],
+          "search": "Crocodile hatchling"
+        },
+        {
+          "answer": "الباندا",
+          "accepted": [
+            "باندا",
+            "دب الباندا",
+            "الباندا العملاقة",
+            "Panda",
+            "Giant panda"
+          ],
+          "search": "Giant panda cub"
+        },
+        {
+          "answer": "الغوريلا",
+          "accepted": [
+            "غوريلا",
+            "قوريلا",
+            "الغوريلا الغربية",
+            "Gorilla"
+          ],
+          "search": "Baby gorilla"
+        },
+        {
+          "answer": "وحيد القرن",
+          "accepted": [
+            "وحيد القرن الأبيض",
+            "Rhino",
+            "Rhinoceros",
+            "White rhino"
+          ],
+          "search": "White rhinoceros calf"
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-skin",
+      "name": "جلد مين؟",
+      "description": "صورة حقيقية مقرّبة لنقشة جلد أو قشور أو صوف تملأ الإطار، وما يبين الراس. الحيوانات المسموحة بس: الحمار الوحشي، الزرافة، النمر، التمساح، الفيل. ممنوع النقشة اللي تصلح لأكثر من حيوان، مثل الفرو المنقّط. ما فيها كتابة. imageSubject: الاسم الإنجليزي من search ثم «skin close-up»، وimageKind «other».",
+      "playerSolve": "النقشة وحدها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "skin",
+          "name": "النقشة",
+          "brief": "The skin, scales or wool filling the frame, with no head in it.",
+          "capacity": 5,
+          "prompt": "جلد أي حيوان؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 5,
+      "answers": [
+        {
+          "answer": "الحمار الوحشي",
+          "accepted": [
+            "حمار وحشي",
+            "زيبرا",
+            "الزيبرا",
+            "Zebra"
+          ],
+          "search": "Plains zebra",
+          "closeUpPart": "black-and-white stripes filling the frame"
+        },
+        {
+          "answer": "الزرافة",
+          "accepted": [
+            "زرافة",
+            "Giraffe"
+          ],
+          "search": "Giraffe",
+          "closeUpPart": "the giraffe's net-like patchwork coat filling the frame"
+        },
+        {
+          "answer": "النمر",
+          "accepted": [
+            "نمر",
+            "التايغر",
+            "تايقر",
+            "ببر",
+            "النمر البنغالي",
+            "Tiger"
+          ],
+          "search": "Bengal tiger",
+          "closeUpPart": "orange fur with black stripes filling the frame"
+        },
+        {
+          "answer": "التمساح",
+          "accepted": [
+            "تمساح",
+            "تمساح النيل",
+            "Crocodile"
+          ],
+          "search": "Nile crocodile",
+          "closeUpPart": "rows of square armoured scales on the back filling the frame"
+        },
+        {
+          "answer": "الفيل",
+          "accepted": [
+            "فيل",
+            "الفيل الأفريقي",
+            "Elephant",
+            "African elephant"
+          ],
+          "search": "African bush elephant",
+          "closeUpPart": "deeply wrinkled grey skin filling the frame"
         }
       ]
     }

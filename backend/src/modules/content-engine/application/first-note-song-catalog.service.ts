@@ -24,6 +24,8 @@ import {
 } from '../domain/first-note-songs';
 import { askedSongs, unusedPins } from '../domain/first-note-asked-songs';
 import { showsLatinSingers } from '../domain/first-note-latin-singers';
+import type { SongLibraryRecord } from '../domain/song-library';
+import { songTaste, weaveByTaste } from '../domain/song-taste';
 import { FIRST_NOTE_SONG_REGISTRY } from '../domain/first-note-songs.data';
 import type {
   ArtistSong,
@@ -67,6 +69,11 @@ export interface FirstNoteSongCatalogOptions {
    * states a Scope with no pins here. A function is asked every batch.
    */
   pinnedSongs?: FirstNoteSongRegistry | (() => FirstNoteSongRegistry);
+  /**
+   * The songs the owner approved or turned down, asked every batch: unused
+   * pins then come in the order of their taste (`song-taste.ts`).
+   */
+  decidedSongs?: () => readonly SongLibraryRecord[];
 }
 
 /** Songs offered per artist: the store ranks them, so the first are the known ones. */
@@ -109,6 +116,7 @@ export class FirstNoteSongCatalogService {
   private readonly now: () => number;
   private readonly random: () => number;
   private readonly readPins: () => FirstNoteSongRegistry;
+  private readonly decidedSongs: () => readonly SongLibraryRecord[];
 
   constructor(
     private readonly store: Pick<
@@ -122,6 +130,7 @@ export class FirstNoteSongCatalogService {
   ) {
     const pins = options.pinnedSongs ?? FIRST_NOTE_SONG_REGISTRY;
     this.readPins = typeof pins === 'function' ? pins : () => pins;
+    this.decidedSongs = options.decidedSongs ?? (() => []);
     this.spacingMs = options.spacingMs ?? 3_200;
     this.cacheTtlMs = options.cacheTtlMs ?? 6 * 60 * 60 * 1000;
     this.sleep =
@@ -337,24 +346,21 @@ export class FirstNoteSongCatalogService {
     for (const fame of FIRST_NOTE_SONG_FAMES) {
       needed[fame] = (needed[fame] ?? 0) + untiered;
     }
+    const ordered = this.orderOf(input.scopeKey);
     const chosen: FirstNotePinnedSong[] = [];
     for (const fame of FIRST_NOTE_SONG_FAMES) {
       const want = needed[fame] ?? 0;
       if (!want) continue;
       chosen.push(
-        ...singersFirst(
-          this.shuffle(unused.filter((song) => song.fame === fame)),
-        ).slice(0, want + PINNED_SPARE_PER_FAME),
+        ...ordered(unused.filter((song) => song.fame === fame)).slice(
+          0,
+          want + PINNED_SPARE_PER_FAME,
+        ),
       );
     }
     if (chosen.length < input.count) {
       const rest = unused.filter((song) => !chosen.includes(song));
-      chosen.push(
-        ...singersFirst(this.shuffle(rest)).slice(
-          0,
-          input.count - chosen.length,
-        ),
-      );
+      chosen.push(...ordered(rest).slice(0, input.count - chosen.length));
     }
     if (!chosen.length) return { songs: [] };
     const { tracks, storeRefused } = await this.lookupPinned(
@@ -513,6 +519,38 @@ export class FirstNoteSongCatalogService {
     return songs;
   }
 
+  /**
+   * How a batch orders a Scope's unused pins: a singer once before any twice,
+   * and in each round the songs the owner is likely to enjoy first.
+   */
+  private orderOf(
+    scopeKey: string,
+  ): (songs: readonly FirstNotePinnedSong[]) => FirstNotePinnedSong[] {
+    const decided = this.decidedSongs();
+    if (!decided.length) return (songs) => singersFirst(this.shuffle(songs));
+    const score = songTaste(decided);
+    const fameOf = new Map(
+      decided
+        .filter((song) => song.scopeKey === scopeKey)
+        .map((song) => [song.trackId, song.fame]),
+    );
+    return (songs) => {
+      const best = this.shuffle(songs)
+        .map((song) => ({
+          song,
+          score: score({
+            scopeKey,
+            artistId: song.artist.artistId,
+            year: song.originalYear?.year ?? null,
+            fame: fameOf.get(song.trackId) ?? { source: 'owner-list' },
+          }),
+        }))
+        .sort((a, b) => b.score - a.score)
+        .map(({ song }) => song);
+      return weaveByTaste(singerRounds(best), this.random);
+    };
+  }
+
   private shuffle<T>(items: readonly T[]): T[] {
     const copy = [...items];
     for (let i = copy.length - 1; i > 0; i -= 1) {
@@ -543,22 +581,22 @@ const latinSingerOf = (
  * singer, then each singer's second, and so on. A singer repeats only once
  * every singer has a song, and no song twice.
  */
-export function singersFirst<T extends Pick<FirstNotePinnedSong, 'artist'>>(
+export const singersFirst = <T extends Pick<FirstNotePinnedSong, 'artist'>>(
   songs: readonly T[],
-): T[] {
-  const bySinger = new Map<number, T[]>();
+): T[] => singerRounds(songs).flat();
+
+/** Every singer's first song, then every singer's second, and so on. */
+function singerRounds<T extends Pick<FirstNotePinnedSong, 'artist'>>(
+  songs: readonly T[],
+): T[][] {
+  const rounds: T[][] = [];
+  const taken = new Map<number, number>();
   for (const song of songs) {
-    const list = bySinger.get(song.artist.artistId) ?? [];
-    list.push(song);
-    bySinger.set(song.artist.artistId, list);
+    const round = taken.get(song.artist.artistId) ?? 0;
+    taken.set(song.artist.artistId, round + 1);
+    (rounds[round] ??= []).push(song);
   }
-  const ordered: T[] = [];
-  for (let round = 0; ordered.length < songs.length; round += 1) {
-    for (const list of bySinger.values()) {
-      if (list[round]) ordered.push(list[round]);
-    }
-  }
-  return ordered;
+  return rounds;
 }
 
 /** The catalog as the model reads it, grouped by tier. */

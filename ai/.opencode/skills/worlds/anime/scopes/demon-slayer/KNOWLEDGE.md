@@ -82,7 +82,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
 | 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 6 | `faction-member` | الانتماء | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 7 | `name-fragment` | إكمال الاسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 7 | `name-fragment` | إكمال الاسم (موقوفة) | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Paused (single-anime scope) |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
@@ -97,7 +97,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
 | 19 | `power-number` | رقم من العالم | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | Paused (no numeric power system) |
 | 20 | `size-or-height` | الحجم أو الطول | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | Paused (moved to `anime-estimation`) |
 | 21 | `release-year` | سنة الصدور | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | Paused (narrow 2019–2024 range) |
-| 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 22 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 23 | `breathing-style` | أسلوب التنفس | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 24 | `hashira-rank` | رتبة الهاشيرا | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 25 | `demon-moon-rank` | أقمار الشياطين | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
@@ -105,6 +105,9 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
+| 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -296,7 +299,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
     {
       "familyKey": "quote-speaker",
       "name": "من قال هذي الجملة",
-      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي قاتل الشياطين (المواسم 1–4) بصياغة عربية مألوفة للمتابعين، والإجابة دائمًا اسم شخصية فقط (بـ 4 خيارات متكافئة وبلا جمل من المانجا غير المقتبسة).",
+      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي قاتل الشياطين (المواسم 1–4) بصياغة عربية مألوفة للمتابعين، والإجابة دائمًا اسم شخصية فقط (بـ 4 خيارات متكافئة وبلا جمل من المانجا غير المقتبسة). بس الجمل اللي يعرفها أي متابع للأنمي، حتى اللي ما حفظ الحلقات. لو الجملة تحتاج تتذكر مشهد بعينه، اتركها.",
       "playerSolve": "نبرة الجملة وموقفها العاطفي أو القتالي يدلان على قائلها فورًا.",
       "modality": "text",
       "scalability": "HIGH",
@@ -498,7 +501,9 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           "brief": "اسم تنكّري ظهر في الأنمي المقتبس (مثل وارابيهيمي لداكي في حي الترفيه، سوميكو/زينكو/إينوكو لتنكّر الثلاثي في حي الترفيه، أو السيد أوياكاتا لكاغايا)"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «وش اسم العائلة؟» حفظ أسماء، مو متعة."
     },
     {
       "familyKey": "character-to-work",
@@ -546,7 +551,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
     {
       "familyKey": "odd-one-out",
       "name": "الشاذ من أربعة",
-      "description": "أربع شخصيات أو عناصر من أنمي قاتل الشياطين (المواسم 1–4) تجمعها صفة واضحة وحاسمة إلا واحدًا بـ 4 خيارات من نفس الطبقة — ممنوع تمامًا الاعتماد على وفيات أو علامات آرك القلعة اللانهائية غير المقتبسة.",
+      "description": "أربع شخصيات أو عناصر من أنمي قاتل الشياطين (المواسم 1–4) تجمعها صفة واضحة وحاسمة إلا واحدًا بـ 4 خيارات من نفس الطبقة — ممنوع تمامًا الاعتماد على وفيات أو علامات آرك القلعة اللانهائية غير المقتبسة. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اسأل بالإثبات: «مين فيهم عملاق؟» بدل «أي واحد من هذولا ليس…؟». ممنوع النفي في السؤال.",
       "playerSolve": "اكتشف القاسم المشترك بين ثلاثة (نوع التنفس، الرتبة، القوس، السلاح، المصير المؤكّد) ثم استبعد الرابع.",
       "modality": "text",
       "scalability": "HIGH",
@@ -628,7 +633,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
     {
       "familyKey": "first-appearance-order",
       "name": "أيهم ظهر أولًا",
-      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي قاتل الشياطين (دائمًا 4 خيارات متنافية — ممنوع خيارين نهائيًا وفق D-043)، واللاعب يحدد أيهم ظهر أو وقع أولًا على الشاشة في المواسم 1–4 (ظهور فعلي لا مجرد ذكر بالاسم أو ظل غامض).",
+      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي قاتل الشياطين (دائمًا 4 خيارات متنافية — ممنوع خيارين نهائيًا وفق D-043)، واللاعب يحدد أيهم ظهر أو وقع أولًا على الشاشة في المواسم 1–4 (ظهور فعلي لا مجرد ذكر بالاسم أو ظل غامض). الخيارات الأربعة شخصيات بس. ممنوع التقنيات والأماكن والأحداث. السؤال: «مين ظهر أول؟».",
       "playerSolve": "اربط كل خيار بالقوس الذي ظهر فيه فعليًا في الأنمي، ثم قارن الترتيب الزمني للأحداث.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1130,7 +1135,9 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: جملتها طويلة ومكانها على الخط ما أحد يعرفه بالضبط."
     },
     {
       "familyKey": "breathing-style",
@@ -1299,7 +1306,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
     {
       "familyKey": "anime-estimation",
       "name": "تقديرات من عالم الأنمي",
-      "description": "أرقام تقديرية موثّقة وثابتة من عالم أنمي قاتل الشياطين (المواسم 1–4 والكتاب الرسمي) بمؤشر يحمل مرساتين رقميتين مرجعيتين واضحتين (حد أدنى وأعلى) — تشمل حلقات الأقواس المكتملة، أرقام ومدد القصة الرسمية، أعداد حركات التنفس والرتب، والأطوال/الأعمار الموثّقة بمقارنة مرجعية.",
+      "description": "أرقام تقديرية موثّقة وثابتة من عالم أنمي قاتل الشياطين (المواسم 1–4 والكتاب الرسمي) بمؤشر يحمل مرساتين رقميتين مرجعيتين واضحتين (حد أدنى وأعلى) — تشمل حلقات الأقواس المكتملة، أرقام ومدد القصة الرسمية، أعداد حركات التنفس والرتب، والأعمار الموثّقة بمقارنة مرجعية. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. بس الأرقام المشهورة اللي يتكلم عنها المتابعين. ممنوع رقم انذكر مرة في بطاقة معلومات.",
       "playerSolve": "استعن بالمرجعين الرقميين على طرفي المؤشر وحدسك بأحداث القصة ومقاييس الشخصيات.",
       "modality": "text",
       "closestSliderMode": "numeric-references",
@@ -1334,8 +1341,8 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
         },
         {
           "key": "canon-profile-scale",
-          "name": "أطوال وأعمار رسمية بمرجعين",
-          "brief": "طول بالسنتيمتر أو عمر موثّق من الكتاب الرسمي (Fanbook) مع مرساتين مرجعيتين (الطول: غيومي 220 سم، تينغن 198، رينغوكو 177، غيو 176، ميتسوري 167، تانجيرو 165، مويتشيرو 160، شينوبو 151 سم؛ العمر: غيومي 27، تينغن 23، رينغوكو 20، ميتسوري 19، شينوبو 18، تانجيرو 15 بعد التدريب، مويتشيرو 14)",
+          "name": "أعمار رسمية بمرجعين",
+          "brief": "عمر موثّق من الكتاب الرسمي (Fanbook) مع مرساتين مرجعيتين، والأطوال لها عائلتها «كم طوله؟» (العمر: غيومي 27، تينغن 23، رينغوكو 20، ميتسوري 19، شينوبو 18، تانجيرو 15 بعد التدريب، مويتشيرو 14)",
           "closestSliderMode": "numeric-references"
         }
       ],
@@ -1344,7 +1351,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض لقطة أنمي أصلية لشخصية من قاتل الشياطين بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (هاوري، كيمونو، شعر، خيزران، جواهر) على دائرة الألوان 0..360°. ممنوع تمامًا الأسود أو الأبيض أو الرمادي أو البني، وممنوع ذكر اسم اللون في السؤال، وممنوع الكوسبلاي والمانجا. المحرك يقيس درجة اللون الدقيقة تلقائيًا من الصورة.",
+      "description": "تُعرض لقطة أنمي أصلية لشخصية من قاتل الشياطين بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (هاوري، كيمونو، شعر، خيزران، جواهر) على دائرة الألوان 0..360°. ممنوع تمامًا الأسود أو الأبيض أو الرمادي أو البني، وممنوع ذكر اسم اللون في السؤال، وممنوع الكوسبلاي والمانجا. المحرك يقيس درجة اللون الدقيقة تلقائيًا من الصورة. اختر لقطة إضاءتها طبيعية والقطعة المطلوبة كبيرة وواضحة ولونها واحد. ممنوع اللقطات الليلية أو اللي عليها فلتر لون.",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
@@ -1385,7 +1392,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
     {
       "familyKey": "voice-mimic",
       "name": "تقليد الصوت",
-      "description": "مقطع صوتي قصير (3–8 ثوانٍ) لصرخة تنفس أو جملة أيقونية أو ضحكة مميّزة من أنمي قاتل الشياطين (المواسم 1–4)، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). قاتل الشياطين مليء بأشهر الصرخات الصوتية في الأنمي الحديث (تانجيرو «هينوكامي كاغورا!»، زينيتسو «كاميناري نو كوكيو: إيتشي نو كاتا!»، إينوسكي «كامابوكو غونباتشيرو!»، رينغوكو «أوماي!» و«كوكورو وو موياسي!»، تينغن «هادي ني!»، نيزوكو «ممم-همم!»). يُرفق المقطع الصوتي من شاشة المراجعة.",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) لصرخة تنفس أو جملة أيقونية أو ضحكة مميّزة من أنمي قاتل الشياطين (المواسم 1–4)، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). قاتل الشياطين مليء بأشهر الصرخات الصوتية في الأنمي الحديث (تانجيرو «هينوكامي كاغورا!»، زينيتسو «كاميناري نو كوكيو: إيتشي نو كاتا!»، إينوسكي «كامابوكو غونباتشيرو!»، رينغوكو «أوماي!» و«كوكورو وو موياسي!»، تينغن «هادي ني!»، نيزوكو «ممم-همم!»). يُرفق المقطع الصوتي من شاشة المراجعة. بس الصرخات اللي يعرفها الكل، وصوت الشخصية لحاله وواضح بدون موسيقى عالية ولا أصوات ثانية.",
       "playerSolve": "اسمع نبرة الشخصية وإيقاع صرختها في المقطع الأصلي وقلّدها بأقرب حماس وطريقة أداء.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1421,6 +1428,870 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
         }
       ],
       "capacity": 80
+    },
+    {
+      "familyKey": "episode-number",
+      "name": "في أي حلقة؟",
+      "description": "رقم الحلقة اللي صارت فيها لحظة يعرفها كل متابع. ما ينكشف فيها موت ولا نهاية. السؤال وجوابه من bank بالحرف (content-sources/anime/demon-slayer/episode-number.json).",
+      "playerSolve": "كم حلقة شفت قبل ما توصلها؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "first-time",
+          "name": "أول مرة",
+          "brief": "The episode something happened in for the first time.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "big-moment",
+          "name": "لحظة كبيرة",
+          "brief": "The episode of a moment everybody remembers.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 9
+        }
+      ],
+      "capacity": 11,
+      "bank": [
+        {
+          "key": "ds-ep-boulder",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "قطع Tanjiro الصخرة في الحلقة 3 من Demon Slayer.",
+          "subject": [
+            "Tanjiro",
+            "Tanjiro Kamado",
+            "تانجيرو"
+          ],
+          "prompt": "في أي حلقة قطع Tanjiro الصخرة؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "3 3 \"Sabito and Makomo\""
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 3",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_3",
+              "quote": "is the 3rd episode of the Kimetsu no Yaiba TV anime series … has actually sliced the boulder in half"
+            }
+          ]
+        },
+        {
+          "key": "ds-ep-muzan-meet",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "قابل Tanjiro الشيطان Muzan لأول مرة في الحلقة 7 من Demon Slayer.",
+          "subject": [
+            "Muzan",
+            "Muzan Kibutsuji",
+            "موزان"
+          ],
+          "prompt": "في أي حلقة قابل Tanjiro الشيطان Muzan لأول مرة؟",
+          "correctValue": 7,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "7 7 \"Muzan Kibutsuji\""
+            },
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "He follows it to a man with his wife and daughter, who turns out to be Muzan in disguise"
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 7",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_7",
+              "quote": "is the 7th episode of the Kimetsu no Yaiba TV anime series … His wife asks if he has met Tanjiro before, but Muzan denies it"
+            }
+          ]
+        },
+        {
+          "key": "ds-ep-inosuke",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Inosuke لأول مرة في الحلقة 11 من Demon Slayer.",
+          "subject": [
+            "Inosuke",
+            "Inosuke Hashibira",
+            "اينوسكي"
+          ],
+          "prompt": "في أي حلقة ظهر Inosuke لأول مرة؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "11 11 \"Tsuzumi Mansion\""
+            },
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "Zenitsu and Shoichi find another Demon Slayer wearing a boar mask"
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 11",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_11",
+              "quote": "is the 11th episode of the Kimetsu no Yaiba TV anime series"
+            }
+          ]
+        },
+        {
+          "key": "ds-ep-zenitsu-sleep",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "قاتل Zenitsu وهو نايم لأول مرة في الحلقة 12 من Demon Slayer.",
+          "subject": [
+            "Zenitsu",
+            "Zenitsu Agatsuma",
+            "زينيتسو"
+          ],
+          "prompt": "في أي حلقة قاتل Zenitsu وهو نايم لأول مرة؟",
+          "correctValue": 12,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "12 12 \"The Boar Bares its Fangs, Zenitsu Sleeps\""
+            },
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "whilst asleep, he uses his Thunder Breathing to kill it"
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 12",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_12",
+              "quote": "is the 12th episode of the Kimetsu no Yaiba TV anime series … Zenitsu unsheathes his sword and uses Thunder Breathing, First Form: Thunderclap and Flash"
+            }
+          ]
+        },
+        {
+          "key": "ds-ep-hinokami",
+          "variant": "first-time",
+          "difficulty": "easy",
+          "brief": "استخدم Tanjiro الـHinokami Kagura لأول مرة في الحلقة 19 من Demon Slayer.",
+          "subject": [
+            "Hinokami Kagura",
+            "هينوكامي كاغورا"
+          ],
+          "prompt": "في أي حلقة استخدم Tanjiro الـHinokami Kagura لأول مرة؟",
+          "correctValue": 19,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "19 19 \"Hinokami\""
+            },
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "Using his father's Hinokami Kagura, he destroys Rui's attack and overwhelms him"
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 19",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_19",
+              "quote": "is the 19th episode of the Kimetsu no Yaiba TV anime series"
+            }
+          ]
+        },
+        {
+          "key": "ds-ep-rui-death",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "قتل Giyu الشيطان Rui في الحلقة 20 من Demon Slayer.",
+          "subject": [
+            "Giyu",
+            "Giyu Tomioka",
+            "قيو"
+          ],
+          "prompt": "في أي حلقة قتل Giyu الشيطان Rui؟",
+          "correctValue": 20,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "20 20 \"Pretend Family\""
+            },
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "intercepted by Giyu, who destroys his Blood Demon Art and beheads him"
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 20",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_20",
+              "quote": "is the 20th episode of the Kimetsu no Yaiba TV anime series"
+            }
+          ]
+        },
+        {
+          "key": "ds-ep-lower-moons",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "قتل Muzan شياطين الرتب السفلى (Lower Ranks) في الحلقة 26 من Demon Slayer.",
+          "subject": [
+            "Lower Ranks",
+            "Muzan",
+            "موزان"
+          ],
+          "prompt": "في أي حلقة قتل Muzan شياطين الرتب السفلى؟",
+          "correctValue": 26,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "26 26 \"New Mission\""
+            },
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
+              "quote": "he kills them all but spares Lower One Enmu"
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 26",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_26",
+              "quote": "is the 26th episode of the Kimetsu no Yaiba TV anime series"
+            }
+          ]
+        },
+        {
+          "key": "ds-ep-rengoku-death",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "مات Rengoku في الحلقة 33 من Demon Slayer.",
+          "subject": [
+            "Rengoku",
+            "Kyojuro Rengoku",
+            "رينقوكو"
+          ],
+          "prompt": "في أي حلقة مات Rengoku؟",
+          "correctValue": 33,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 2",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_2",
+              "quote": "33 7 \"Set Your Heart Ablaze\""
+            },
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 2",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_2",
+              "quote": "He sees a vision of his proud mother before dying peacefully"
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 33",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_33",
+              "quote": "is the 33rd episode of the Kimetsu no Yaiba TV anime series"
+            }
+          ]
+        },
+        {
+          "key": "ds-ep-gyutaro",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "انقطعت رؤوس Daki وGyutaro سوا في الحلقة 43 من Demon Slayer.",
+          "subject": [
+            "Gyutaro",
+            "Daki",
+            "قيوتارو"
+          ],
+          "prompt": "في أي حلقة انقطعت رؤوس Daki وGyutaro سوا؟",
+          "correctValue": 43,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 2",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_2",
+              "quote": "The demons are beheaded simultaneously"
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 43",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_43",
+              "quote": "is the 43rd episode of the Kimetsu no Yaiba TV anime series"
+            }
+          ]
+        },
+        {
+          "key": "ds-ep-gyokko",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "هزم Muichiro الشيطان Gyokko في الحلقة 53 من Demon Slayer.",
+          "subject": [
+            "Muichiro",
+            "Muichiro Tokito",
+            "مويتشيرو"
+          ],
+          "prompt": "في أي حلقة هزم Muichiro الشيطان Gyokko؟",
+          "correctValue": 53,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
+              "quote": "53 9 \"Mist Hashira Muichiro Tokito\""
+            },
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
+              "quote": "Muichiro overwhelms Gyokko and beheads him"
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 53",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_53",
+              "quote": "is the 53rd episode of the Kimetsu no Yaiba TV anime series"
+            }
+          ]
+        },
+        {
+          "key": "ds-ep-nezuko-sun",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "وقفت Nezuko تحت الشمس في الحلقة 55 من Demon Slayer.",
+          "subject": [
+            "Nezuko",
+            "Nezuko Kamado",
+            "نيزكو"
+          ],
+          "prompt": "في أي حلقة وقفت Nezuko تحت الشمس؟",
+          "correctValue": 55,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 63,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
+              "quote": "55 11 \"A Connected Bond: Daybreak and First Light\""
+            },
+            {
+              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
+              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
+              "quote": "Tanjiro grieves Nezuko's death but sees she is no longer burning"
+            },
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Episode 55",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_55",
+              "quote": "is the 55th episode of the Kimetsu no Yaiba TV anime series … the reveal of Nezuko's immunity to sunlight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-height",
+      "name": "كم طوله؟",
+      "description": "طول شخصية مشهورة بالسنتيمتر، من الرقم الرسمي بس. السؤال وجوابه من bank بالحرف (content-sources/anime/demon-slayer/height.json).",
+      "playerSolve": "حطه جنب واحد تعرف طوله.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "height",
+          "name": "كم طوله؟",
+          "brief": "The official height of a character everybody knows.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 11
+        }
+      ],
+      "capacity": 11,
+      "bank": [
+        {
+          "key": "ds-h-tanjiro",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Tanjiro هو 165 سم.",
+          "subject": [
+            "Tanjiro",
+            "Tanjiro Kamado",
+            "تانجيرو"
+          ],
+          "prompt": "كم سنتيمتر طول Tanjiro؟",
+          "correctValue": 165,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Tanjiro Kamado",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Tanjiro_Kamado",
+              "quote": "Height 165 cm (5'5\") Weight 61"
+            }
+          ]
+        },
+        {
+          "key": "ds-h-inosuke",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Inosuke هو 164 سم.",
+          "subject": [
+            "Inosuke",
+            "Inosuke Hashibira",
+            "اينوسكي"
+          ],
+          "prompt": "كم سنتيمتر طول Inosuke؟",
+          "correctValue": 164,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Inosuke Hashibira",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Inosuke_Hashibira",
+              "quote": "Height 164 cm (5'4½\") Weight 63"
+            }
+          ]
+        },
+        {
+          "key": "ds-h-giyu",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Giyu هو 176 سم.",
+          "subject": [
+            "Giyu",
+            "Giyu Tomioka",
+            "قيو"
+          ],
+          "prompt": "كم سنتيمتر طول Giyu؟",
+          "correctValue": 176,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Giyu Tomioka",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Giyu_Tomioka",
+              "quote": "Height 176 cm (5'9¼\") Weight 69"
+            }
+          ]
+        },
+        {
+          "key": "ds-h-rengoku",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Rengoku هو 177 سم.",
+          "subject": [
+            "Rengoku",
+            "Kyojuro Rengoku",
+            "رينقوكو"
+          ],
+          "prompt": "كم سنتيمتر طول Rengoku؟",
+          "correctValue": 177,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Kyojuro Rengoku",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Kyojuro_Rengoku",
+              "quote": "Height 177 cm (5'9¾\") Weight 72"
+            }
+          ]
+        },
+        {
+          "key": "ds-h-tengen",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Tengen هو 198 سم.",
+          "subject": [
+            "Tengen",
+            "Tengen Uzui",
+            "تينقن"
+          ],
+          "prompt": "كم سنتيمتر طول Tengen؟",
+          "correctValue": 198,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Tengen Uzui",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Tengen_Uzui",
+              "quote": "Height 198 cm (6'6\") Weight 95"
+            }
+          ]
+        },
+        {
+          "key": "ds-h-shinobu",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Shinobu هو 151 سم.",
+          "subject": [
+            "Shinobu",
+            "Shinobu Kocho",
+            "شينوبو"
+          ],
+          "prompt": "كم سنتيمتر طول Shinobu؟",
+          "correctValue": 151,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Shinobu Kocho",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Shinobu_Kocho",
+              "quote": "Height 151 cm (4'11½\") Weight 37"
+            }
+          ]
+        },
+        {
+          "key": "ds-h-gyomei",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Gyomei هو 220 سم.",
+          "subject": [
+            "Gyomei",
+            "Gyomei Himejima",
+            "قيومي"
+          ],
+          "prompt": "كم سنتيمتر طول Gyomei؟",
+          "correctValue": 220,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Gyomei Himejima",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Gyomei_Himejima",
+              "quote": "Height 220 cm (7'2½\") Weight 130"
+            }
+          ]
+        },
+        {
+          "key": "ds-h-muichiro",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Muichiro هو 160 سم.",
+          "subject": [
+            "Muichiro",
+            "Muichiro Tokito",
+            "مويتشيرو"
+          ],
+          "prompt": "كم سنتيمتر طول Muichiro؟",
+          "correctValue": 160,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Muichiro Tokito",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Muichiro_Tokito",
+              "quote": "Height 160 cm (5'3\") Weight 56"
+            }
+          ]
+        },
+        {
+          "key": "ds-h-mitsuri",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Mitsuri هو 167 سم.",
+          "subject": [
+            "Mitsuri",
+            "Mitsuri Kanroji",
+            "ميتسوري"
+          ],
+          "prompt": "كم سنتيمتر طول Mitsuri؟",
+          "correctValue": 167,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Mitsuri Kanroji",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Mitsuri_Kanroji",
+              "quote": "Height 167 cm (5'6\") Weight 56"
+            }
+          ]
+        },
+        {
+          "key": "ds-h-obanai",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Obanai هو 162 سم.",
+          "subject": [
+            "Obanai",
+            "Obanai Iguro",
+            "اوباناي"
+          ],
+          "prompt": "كم سنتيمتر طول Obanai؟",
+          "correctValue": 162,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Obanai Iguro",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Obanai_Iguro",
+              "quote": "Height 162 cm (5'3¾\") Weight 53"
+            }
+          ]
+        },
+        {
+          "key": "ds-h-akaza",
+          "variant": "height",
+          "difficulty": "hard",
+          "brief": "طول Akaza هو 173 سم.",
+          "subject": [
+            "Akaza",
+            "اكازا"
+          ],
+          "prompt": "كم سنتيمتر طول Akaza؟",
+          "correctValue": 173,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Kimetsu-no-yaiba Fandom: Akaza",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Akaza",
+              "quote": "Height 173 cm (5'8\") Weight 74"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "whose-eyes",
+      "name": "عيون مين؟",
+      "description": "لقطة أنمي أصلية مقصوصة على العيون بس، لشخصية تنعرف من عيونها. الشخصيات المسموحة بس اللي في answers. الوجه كامل ما يبين، وما فيها كتابة ولا ترجمة ولا كوزبلاي. imageSubject: اسم الشخصية بالإنجليزي ثم «eyes close-up».",
+      "playerSolve": "العيون لحالها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "eyes",
+          "name": "العيون",
+          "brief": "The eyes alone filling the frame, from the anime itself.",
+          "capacity": 8,
+          "prompt": "عيون مين؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 8,
+      "answers": [
+        {
+          "answer": "Tanjiro",
+          "accepted": [
+            "تانجيرو"
+          ],
+          "search": "Tanjiro",
+          "closeUpPart": "dark red eyes with a scar above"
+        },
+        {
+          "answer": "Nezuko",
+          "accepted": [
+            "نيزوكو"
+          ],
+          "search": "Nezuko",
+          "closeUpPart": "large pale pink eyes"
+        },
+        {
+          "answer": "Rengoku",
+          "accepted": [
+            "رينغوكو"
+          ],
+          "search": "Rengoku",
+          "closeUpPart": "wide gold and red eyes under forked eyebrows"
+        },
+        {
+          "answer": "Obanai",
+          "accepted": [
+            "أوباناي"
+          ],
+          "search": "Obanai",
+          "closeUpPart": "one yellow eye and one turquoise eye"
+        },
+        {
+          "answer": "Kokushibo",
+          "accepted": [
+            "كوكوشيبو"
+          ],
+          "search": "Kokushibo",
+          "closeUpPart": "six eyes in three rows"
+        },
+        {
+          "answer": "Muzan",
+          "accepted": [
+            "موزان"
+          ],
+          "search": "Muzan",
+          "closeUpPart": "red eyes with slit pupils"
+        },
+        {
+          "answer": "Shinobu",
+          "accepted": [
+            "شينوبو"
+          ],
+          "search": "Shinobu",
+          "closeUpPart": "large purple eyes with no pupils"
+        },
+        {
+          "answer": "Akaza",
+          "accepted": [
+            "أكازا"
+          ],
+          "search": "Akaza",
+          "closeUpPart": "yellow eyes with blue lines on the face"
+        }
+      ]
     }
   ]
 }

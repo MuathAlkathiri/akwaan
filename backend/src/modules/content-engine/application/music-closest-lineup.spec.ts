@@ -7,9 +7,9 @@ import type { CanonicalFamilyCatalog } from '../domain/canonical-family.types';
 
 /**
  * The Music World's «مين أقرب» lineup (owner, 2026-12-14): the dry numbers
- * are paused, «كم مدة الأغنية؟» stays only where lengths really differ, the
- * release year is asked between two named reference songs, every Scope gets
- * a position line between two songs, and two Scopes get colour recall.
+ * are paused, and «كم مدة الأغنية؟» with them (2026-12-26), the release year
+ * is asked between two named reference songs, every Scope gets a position line
+ * between two songs, and two Scopes get colour recall.
  */
 
 const SCOPES_DIR = join(
@@ -50,15 +50,13 @@ describe.each(MUSIC_SCOPES)('Music «مين أقرب» lineup in %s', (scope) =>
     }
   });
 
-  it('keeps song length only in زمن الطيبين', () => {
+  it('asks no song length', () => {
     const length = family('song-length');
     if (scope === 'spacetoon') {
       expect(length).toBeUndefined();
       return;
     }
-    expect(length?.status).toBe(
-      scope === 'zaman-al-tayyibin' ? 'active' : 'paused',
-    );
+    expect(length?.status).toBe('paused');
   });
 
   it('asks the release year between two named reference songs', () => {
@@ -102,7 +100,12 @@ describe.each(MUSIC_SCOPES)('Music «مين أقرب» lineup in %s', (scope) =>
       expect(colour).toEqual([]);
       return;
     }
-    expect(colour).toHaveLength(1);
+    // The international Scope also asks its listed album covers (2026-12-26).
+    expect(colour.map((entry) => entry.familyKey)).toEqual(
+      scope === 'spacetoon'
+        ? ['character-colour-recall']
+        : ['character-colour-recall', 'cover-colour'],
+    );
     expect(colour[0]).toMatchObject({
       familyKey: 'character-colour-recall',
       status: 'active',

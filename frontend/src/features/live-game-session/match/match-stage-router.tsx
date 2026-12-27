@@ -133,7 +133,9 @@ export function MatchStageRouter({
     content = isPhone ? (
       <JoinWait {...(participantId ? { participantId } : {})} />
     ) : (
-      <WaitingRoom />
+      <RoomScreen>
+        <WaitingRoom />
+      </RoomScreen>
     );
   } else if (!isMatchStageKey(stage)) {
     content = (
@@ -196,7 +198,9 @@ export function MatchStageRouter({
         {...(participantId ? { participantId } : {})}
       />
     ) : (
-      <UnifiedMatchComplete actor={actor} />
+      <RoomScreen>
+        <UnifiedMatchComplete actor={actor} />
+      </RoomScreen>
     );
   }
 
@@ -586,6 +590,18 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
         <QuestionRevealLayer runtime={runtime} />
       </CountdownSurfaceProvider>
     </WaitingForNextQuestionProvider>
+  );
+}
+
+/**
+ * A screen the whole room shares, outside a challenge: the lobby and the end of
+ * the Match. Without it their sounds land on the default, silent surface.
+ */
+function RoomScreen({ children }: { children: React.ReactNode }) {
+  return (
+    <CountdownSurfaceProvider surface="stage">
+      {children}
+    </CountdownSurfaceProvider>
   );
 }
 

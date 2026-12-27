@@ -20,6 +20,7 @@ import {
 } from '../fixtures/integration.fixture';
 import { productionMechanicFixture } from '../fixtures/production-mechanic.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { coinTossGoesTo } from '../helpers/coin-toss';
 import { giveMatchTokens } from '../helpers/match-tokens';
 import {
   BOMB_SLUG,
@@ -96,6 +97,9 @@ const MARHALA_SLOT = WorldChallengeSlotKey.SLOT_1;
 const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 
 describe('marhala lifecycle integration', () => {
+  // Every script below is «team one, then team two».
+  beforeEach(() => coinTossGoesTo(0));
+
   let app: INestApplication;
   let database: Connection;
   let token: string;
@@ -1546,6 +1550,19 @@ describe('marhala lifecycle integration', () => {
       );
       expect(after.teams[1].captainParticipantId).toBe(
         session.teams[1].phones[0].participantId,
+      );
+    });
+
+    it('opens with the team that picked, when that is the second one', async () => {
+      coinTossGoesTo(1);
+      const session = await startTeamSession({ captains: [1, 0] });
+      const [alpha, beta] = session.teams;
+      expect((await turnHolder(session.sessionId)).participantId).toBe(
+        beta.phones[0].participantId,
+      );
+      await playTurn(session, beta.phones[0]);
+      expect((await turnHolder(session.sessionId)).participantId).toBe(
+        alpha.phones[1].participantId,
       );
     });
 

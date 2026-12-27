@@ -66,9 +66,9 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
 | 13 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 14 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 15 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 16 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 16 | `years-between` | الفارق بين حدثين (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 17 | `caps-count` | المباريات الدولية | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 18 | `stadium-capacity` | سعة الملعب | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 18 | `stadium-capacity` | سعة الملعب (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 19 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 20 | `top5-caps` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 21 | `top5-coaches` | أكثر 5 مدربين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
@@ -77,7 +77,7 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
 | 24 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 25 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 26 | `match-scoreline` | نتيجة مباراة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 27 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 27 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 
@@ -214,7 +214,7 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
     {
       "familyKey": "kit-colours",
       "name": "القميص",
-      "description": "قميص المنتخب في حقبة أو بطولة.",
+      "description": "قميص المنتخب في حقبة أو بطولة. بس القمصان المشهورة اللي ارتبطت ببطولة أو هدف يتذكره الناس.",
       "playerSolve": "اللون والتفاصيل تميّز كل حقبة.",
       "modality": "image",
       "scalability": "HIGH",
@@ -253,7 +253,7 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
     {
       "familyKey": "name-fragment",
       "name": "جزء من الاسم",
-      "description": "جزء من اسم لاعب أو مدرب، واللاعب يكمّله.",
+      "description": "جزء من اسم لاعب أو مدرب، واللاعب يكمّله. الجزء اللي نسأل عنه يكون اسم ما ينقال كثير لنجم الكل يعرفه، مثل الاسم الكامل لبيليه. ممنوع «وش اسمه الأول؟» للاعب اسمه الأول مشهور.",
       "playerSolve": "الاسم الشهير بين الجماهير هو المطلوب غالبًا.",
       "modality": "text",
       "scalability": "HIGH",
@@ -270,7 +270,8 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
         {
           "key": "first-name",
           "name": "الاسم الأول",
-          "brief": "اللقب معطى"
+          "brief": "اللقب معطى",
+          "status": "paused"
         },
         {
           "key": "surname",
@@ -285,7 +286,8 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
         {
           "key": "initials",
           "name": "الحروف الأولى",
-          "brief": "حروف الاسم"
+          "brief": "حروف الاسم",
+          "status": "paused"
         }
       ],
       "capacity": 200
@@ -373,7 +375,7 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
     {
       "familyKey": "odd-player-out",
       "name": "اللاعب الشاذ",
-      "description": "أربعة لاعبين تجمعهم صفة إلا واحدًا.",
+      "description": "أربعة لاعبين تجمعهم صفة إلا واحدًا. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. الشكل: «مين فيهم ما فاز بكأس العالم؟».",
       "playerSolve": "استنتج الصفة من ثلاثة ثم امشِ على الرابع.",
       "modality": "text",
       "scalability": "HIGH",
@@ -493,7 +495,7 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
     {
       "familyKey": "title-count-choice",
       "name": "كم بطولة",
-      "description": "عدد ألقاب المنتخب أو مشاركاته، بأربعة خيارات.",
+      "description": "عدد ألقاب المنتخب أو مشاركاته، بأربعة خيارات. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. الشكل: «كم مرة أخذ ريال مدريد دوري الأبطال؟». ممنوع الشروط الإضافية.",
       "playerSolve": "قرّب العدد من بطولة تعرف رصيده فيها ثم عدّل.",
       "modality": "text",
       "scalability": "HIGH",
@@ -516,17 +518,20 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
         {
           "key": "world-cups",
           "name": "المونديال",
-          "brief": "عدد المشاركات في كأس العالم"
+          "brief": "عدد المشاركات في كأس العالم",
+          "status": "paused"
         },
         {
           "key": "asia",
           "name": "آسيا",
-          "brief": "عدد المشاركات القارية"
+          "brief": "عدد المشاركات القارية",
+          "status": "paused"
         },
         {
           "key": "finals",
           "name": "النهائيات",
-          "brief": "عدد النهائيات المبلوغة"
+          "brief": "عدد النهائيات المبلوغة",
+          "status": "paused"
         }
       ],
       "capacity": 200
@@ -730,7 +735,9 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
           "brief": "سنوات انتظار تأهل"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: وقّفت مثلها في الأغاني لأنها رقم جاف."
     },
     {
       "familyKey": "caps-count",
@@ -810,12 +817,14 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
           "brief": "ملعب استضاف مباراة مشهورة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رقم جاف، ومحد يتذكر سعة ملعب."
     },
     {
       "familyKey": "top5-scorers",
       "name": "أفضل 5 هدافين",
-      "description": "قائمة أكثر خمسة لاعبين تسجيلًا للمنتخب.",
+      "description": "قائمة أكثر خمسة لاعبين تسجيلًا للمنتخب. ثبّت القائمة على موسم محدد أو نسخة محددة، ومكتوب في السؤال: «أكثر 5 هدافين في موسم 2023-24». ممنوع «تاريخ الدوري». والمركز الخامس لازم يكون لحاله.",
       "playerSolve": "ابدأ بالمعاصرين ثم ارجع للتاريخ.",
       "modality": "text",
       "scalability": "HIGH",
@@ -832,22 +841,26 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
         {
           "key": "all-time",
           "name": "عبر التاريخ",
-          "brief": "هدافو المنتخب"
+          "brief": "هدافو المنتخب",
+          "status": "paused"
         },
         {
           "key": "tournaments",
           "name": "في البطولات",
-          "brief": "هدافو البطولات الكبرى"
+          "brief": "هدافو البطولات الكبرى",
+          "status": "paused"
         },
         {
           "key": "era",
           "name": "حقبة",
-          "brief": "هدافو حقبة"
+          "brief": "هدافو حقبة",
+          "status": "paused"
         },
         {
           "key": "position",
           "name": "بالمركز",
-          "brief": "الهدافون من مركز"
+          "brief": "الهدافون من مركز",
+          "status": "paused"
         }
       ],
       "capacity": 200,
@@ -1170,7 +1183,8 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: جملتها طويلة ولازم تنقرا مرتين.",
       "variants": [
         {
           "key": "event",
@@ -1190,7 +1204,7 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض لقطة أصلية من المنتخب السعودي فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص منتخب الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "description": "تُعرض لقطة أصلية من المنتخب السعودي فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص منتخب الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي). بس قميص لونه واحد وواضح في الصورة، مثل أحمر ليفربول. ممنوع القمصان المخططة والشعارات اللي فيها أكثر من لون.",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",

@@ -17,7 +17,7 @@
         "هاري بوتر 2",
         "Chamber of Secrets"
       ],
-      "prompt": "في «هاري بوتر 2» (Chamber of Secrets)، ليش تجمد ضحايا الوحش بدل ما يموتون؟",
+      "prompt": "ليش تجمد ضحايا الوحش وما ماتوا في «Harry Potter 2»؟",
       "options": [
         "ما طاحت عينهم بعينه مباشرة",
         "كانوا لابسين تمايم حماية",
@@ -69,7 +69,7 @@
         "هاري بوتر 5",
         "Order of the Phoenix"
       ],
-      "prompt": "في «هاري بوتر 5» (Order of the Phoenix)، مين يقدر يشوف الخيول السودا اللي تجر العربات؟",
+      "prompt": "مين يشوف الخيول اللي تجر العربات في «Harry Potter 5»؟",
       "options": [
         "اللي شاف أحد يموت",
         "اللي عمره فوق سبعطعش",
@@ -121,7 +121,7 @@
         "قراصنة الكاريبي 1",
         "The Curse of the Black Pearl"
       ],
-      "prompt": "في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)، متى يبان شكل طاقم باربوسا الحقيقي؟",
+      "prompt": "متى يبان شكل طاقم باربوسا الحقيقي في «Pirates of the Caribbean 1»؟",
       "options": [
         "إذا وقفوا تحت القمر",
         "إذا انجرحوا بالسيف",
@@ -173,7 +173,7 @@
         "قراصنة الكاريبي 3",
         "At World's End"
       ],
-      "prompt": "في «قراصنة الكاريبي 3» (At World's End)، ليش كان شبه مستحيل إن أسياد القراصنة يختارون ملك لهم؟",
+      "prompt": "ليش صعب يختار القراصنة ملك في «Pirates of the Caribbean 3»؟",
       "options": [
         "كل واحد يصوت لنفسه",
         "لازم يوافق ديفي جونز",
@@ -225,7 +225,7 @@
         "سيد الخواتم 3",
         "The Return of the King"
       ],
-      "prompt": "في «سيد الخواتم 3» (The Return of the King)، ليش انلعن جيش الأموات اللي بالجبل؟",
+      "prompt": "ليش انلعن جيش الأموات في «The Return of the King»؟",
       "options": [
         "هربوا بعد ما عاهدوا الملك",
         "سرقوا كنز ملوك غوندور",
@@ -277,7 +277,7 @@
         "نارنيا 1",
         "The Lion, the Witch and the Wardrobe"
       ],
-      "prompt": "في «نارنيا 1» (The Lion, the Witch and the Wardrobe)، رجعت لوسي بعد ساعات عند تومنوس، كم مر وقت ببيت البروفيسور؟",
+      "prompt": "كم غابت لوسي بوقت بيتهم أول مرة في «Narnia 1»؟",
       "options": [
         "لحظات ما تنحسب",
         "ساعات بنفس المدة",
@@ -327,7 +327,7 @@
         "جومانجي",
         "Jumanji"
       ],
-      "prompt": "في «جومانجي» الأول، وش كان لازم يصير عشان يطلع ألان من الغابة؟",
+      "prompt": "وش اللي يطلّع ألان من الغابة في «Jumanji» الأول؟",
       "options": [
         "النرد يوقف على 5 أو 8",
         "النرد يوقف على 6 أو 12",
@@ -378,7 +378,7 @@
         "Jumanji: Welcome to the Jungle",
         "Welcome to the Jungle"
       ],
-      "prompt": "في «جومانجي» (Welcome to the Jungle)، وش من نقاط ضعف فينبار القصير، شخصية كيفن هارت؟",
+      "prompt": "وش نقطة ضعف شخصية كيفن هارت في «Welcome to the Jungle»؟",
       "options": [
         "أكل الكيك",
         "قرصة بعوضة",
@@ -418,57 +418,6 @@
       ]
     },
     {
-      "key": "j3-milo",
-      "template": "world-rule",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Milo, as the zoologist Finbar, cannot pass on information quickly, which costs the team lives.",
-      "subject": [
-        "جومانجي: المرحلة التالية",
-        "Jumanji: The Next Level",
-        "The Next Level"
-      ],
-      "prompt": "في «جومانجي» (The Next Level)، وش كانت مشكلة مايلو يوم صار هو خبير الحيوانات؟",
-      "options": [
-        "يطول لين يقول المعلومة",
-        "يخاف من كل الحيوانات",
-        "يلخبط بين أسماء الحيوانات",
-        "يرفض يساعد صديقه إيدي"
-      ],
-      "reasons": [
-        "الحيوانات كلها خطيرة عليهم",
-        "هو كبير سن وجديد على الألعاب",
-        "بينه وبين إيدي زعل قديم"
-      ],
-      "wrongOptions": [
-        {
-          "option": "يخاف من كل الحيوانات",
-          "basis": "He is calm, which is the problem"
-        },
-        {
-          "option": "يلخبط بين أسماء الحيوانات",
-          "basis": "His facts are right but late"
-        },
-        {
-          "option": "يرفض يساعد صديقه إيدي",
-          "basis": "He argues with Eddie but still helps"
-        }
-      ],
-      "sources": [
-        {
-          "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
-          "quote": "with Milo not being able to relay information quickly, and Eddie's volatile carelessness costing them several lives."
-        },
-        {
-          "source": "Jumanji Wiki (Fandom)",
-          "url": "https://jumanji.fandom.com/wiki/Milo_Walker",
-          "quote": "his casual attitude kept him from revealing key info in a timely manner, which ended up costing lives during the journey."
-        }
-      ]
-    },
-    {
       "key": "hp5-quill",
       "template": "object-secret",
       "difficulty": "easy",
@@ -481,7 +430,7 @@
         "هاري بوتر 5",
         "Order of the Phoenix"
       ],
-      "prompt": "في «هاري بوتر 5» (Order of the Phoenix)، وش سر الريشة اللي عاقبت بها أمبريدج هاري؟",
+      "prompt": "وش سر ريشة عقاب أمبريدج في «Harry Potter 5»؟",
       "options": [
         "تحفر الكلام على يده",
         "تصحح كلامه من نفسها",
@@ -533,7 +482,7 @@
         "هاري بوتر 4",
         "Goblet of Fire"
       ],
-      "prompt": "في «هاري بوتر 4» (Goblet of Fire)، وين لازم تنفتح البيضة الذهبية عشان ينفهم لغزها؟",
+      "prompt": "وين تنفتح البيضة الذهبية عشان ينفهم لغزها في «Harry Potter 4»؟",
       "options": [
         "تحت الموية",
         "فوق النار",
@@ -585,7 +534,7 @@
         "هاري بوتر 7",
         "Deathly Hallows Part 1"
       ],
-      "prompt": "في «هاري بوتر 7» (Deathly Hallows Part 1)، وش اللي دل رون على مكان هاري وهيرميون بعد ما تركهم؟",
+      "prompt": "وش دل رون على هاري وهيرميون في «Harry Potter 7»؟",
       "options": [
         "مطفئ أنوار ديمبلدور",
         "خريطة المدرسة القديمة",
@@ -637,7 +586,7 @@
         "قراصنة الكاريبي 2",
         "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، وين تأشر بوصلة جاك سبارو؟",
+      "prompt": "وين تأشر بوصلة جاك سبارو في «Pirates of the Caribbean 2»؟",
       "options": [
         "لأكثر شي يتمناه ماسكها",
         "لأقرب كنز مدفون",
@@ -689,7 +638,7 @@
         "قراصنة الكاريبي 2",
         "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، ليش عطت تيا دالما جاك برطمان تراب يشيله معه؟",
+      "prompt": "ليش شال جاك برطمان تراب في «Pirates of the Caribbean 2»؟",
       "options": [
         "جونز ما يقدر يدوس اليابسة",
         "التراب يطفي علامة يده",
@@ -733,6 +682,10 @@
     {
       "what": "(all withheld facts of this Scope)",
       "reason": "listed once, in fan-why.json"
+    },
+    {
+      "what": "j3-milo",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
     }
   ]
 }

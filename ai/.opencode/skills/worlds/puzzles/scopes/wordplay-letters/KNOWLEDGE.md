@@ -457,7 +457,7 @@
 | 15 | `word-ladder-mini` | سلالم الكلمات المصغرة | **EXCELLENT** | **GOOD** | **LIMITED** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 words) |
 | 16 | `wordle-single-guess` | ووردل بتخمينة واحدة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed tiles | Multiple Choice (4 words) |
 | 17 | `alphabet-counts` | من لغتنا | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 18 | `alphabet-position` | وين في الترتيب؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 18 | `alphabet-position` | وين في الترتيب؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 19 | `classic-riddle` | فوازير | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 20 | `proverb-completion` | كمّل المثل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 21 | `word-completion` | كمّل الكلمة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
@@ -476,6 +476,8 @@
 | 34 | `word-backwards` | الكلمة المقلوبة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 | 35 | `one-word-fits` | كلمة تركب على الثلاث | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 | 36 | `picture-proverb` | المثل بالرسمات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 37 | `two-meanings` | كلمة لها معنيين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 38 | `tongue-twister` | قولها بدون ما تغلط | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
 
 ---
 
@@ -667,7 +669,7 @@ The block below is the structured form of the 15 canonical families approved for
     {
       "familyKey": "plural-form",
       "name": "مفرد وجمع الكلمات",
-      "description": "بطاقة مرسومة على نفس قالب الكلمات المقلوبة وبدون نقاط: تظهر كلمة عربية والمطلوب كتابة جمعها أو مفردها في القنبلة.",
+      "description": "بطاقة مرسومة على نفس قالب الكلمات المقلوبة وبدون نقاط: تظهر كلمة عربية والمطلوب كتابة جمعها أو مفردها في القنبلة. بس الجموع اللي تلخبط، مثل «دلو» و«إمبراطور». ممنوع «مدينة» و«مدن».",
       "playerSolve": "قراءة الكلمة في البطاقة وكتابة جمعها أو مفردها الصحيح بسرعة.",
       "modality": "composed-visual",
       "scalability": "HIGH",
@@ -1115,7 +1117,9 @@ The block below is the structured form of the 15 canonical families approved for
           "name": "صف الكيبورد",
           "brief": "A letter along one familiar Arabic mobile keyboard row, between its first and last key."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: رفضت 4 من 5."
     },
     {
       "familyKey": "classic-riddle",
@@ -4663,7 +4667,7 @@ The block below is the structured form of the 15 canonical families approved for
     {
       "familyKey": "antonym",
       "name": "وش عكسها؟",
-      "description": "كلمة يومية والمطلوب عكسها في المعنى.",
+      "description": "كلمة يومية والمطلوب عكسها في المعنى. بس الكلمات اللي تلخبط شوي. ممنوع عكس يعرفه كل طفل مثل «شرق» و«غرب».",
       "playerSolve": "استحضار ضد كلمة مألوفة.",
       "modality": "antonym-recall",
       "scalability": "HIGH",
@@ -4681,142 +4685,30 @@ The block below is the structured form of the 15 canonical families approved for
           "key": "describing-words",
           "name": "صفات",
           "brief": "The opposite of an everyday describing word.",
-          "capacity": 20
+          "capacity": 14
         },
         {
           "key": "doing-words",
           "name": "أفعال",
           "brief": "The opposite of an everyday verb.",
-          "capacity": 14
+          "capacity": 8
         },
         {
           "key": "feelings",
           "name": "مشاعر",
           "brief": "The opposite of a feeling.",
-          "capacity": 8
+          "capacity": 5
         },
         {
           "key": "place-and-time",
           "name": "مكان ووقت",
           "brief": "The opposite of a word of place or time.",
-          "capacity": 5
+          "capacity": 3
         }
       ],
-      "capacity": 47,
+      "capacity": 30,
       "evidenceType": "none",
       "bank": [
-        {
-          "key": "opposite-stingy",
-          "variant": "describing-words",
-          "difficulty": "easy",
-          "brief": "عكس «بخيل» هو «كريم».",
-          "subject": [
-            "بخيل",
-            "كريم"
-          ],
-          "prompt": "وش عكس «بخيل»؟",
-          "options": [
-            "كريم",
-            "فقير",
-            "ذكي",
-            "طويل"
-          ],
-          "reasons": [
-            "«فقير» مو عكس «بخيل»",
-            "«ذكي» مو عكس «بخيل»",
-            "«طويل» مو عكس «بخيل»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "بخيل: عكسها كريم"
-            }
-          ]
-        },
-        {
-          "key": "opposite-brave",
-          "variant": "describing-words",
-          "difficulty": "easy",
-          "brief": "عكس «شجاع» هو «جبان».",
-          "subject": [
-            "شجاع",
-            "جبان"
-          ],
-          "prompt": "وش عكس «شجاع»؟",
-          "options": [
-            "جبان",
-            "ضعيف",
-            "كبير",
-            "سريع"
-          ],
-          "reasons": [
-            "«ضعيف» مو عكس «شجاع»",
-            "«كبير» مو عكس «شجاع»",
-            "«سريع» مو عكس «شجاع»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "شجاع: عكسها جبان"
-            }
-          ]
-        },
-        {
-          "key": "opposite-lazy",
-          "variant": "describing-words",
-          "difficulty": "easy",
-          "brief": "عكس «كسول» هو «نشيط».",
-          "subject": [
-            "كسول",
-            "نشيط"
-          ],
-          "prompt": "وش عكس «كسول»؟",
-          "options": [
-            "نشيط",
-            "نايم",
-            "جوعان",
-            "قصير"
-          ],
-          "reasons": [
-            "«نايم» مو عكس «كسول»",
-            "«جوعان» مو عكس «كسول»",
-            "«قصير» مو عكس «كسول»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "كسول: عكسها نشيط"
-            }
-          ]
-        },
-        {
-          "key": "opposite-rough",
-          "variant": "describing-words",
-          "difficulty": "easy",
-          "brief": "عكس «خشن» هو «ناعم».",
-          "subject": [
-            "خشن",
-            "ناعم"
-          ],
-          "prompt": "وش عكس «خشن»؟",
-          "options": [
-            "ناعم",
-            "قاسي",
-            "بارد",
-            "ثقيل"
-          ],
-          "reasons": [
-            "«قاسي» مو عكس «خشن»",
-            "«بارد» مو عكس «خشن»",
-            "«ثقيل» مو عكس «خشن»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "خشن: عكسها ناعم"
-            }
-          ]
-        },
         {
           "key": "opposite-chatty",
           "variant": "describing-words",
@@ -5014,34 +4906,6 @@ The block below is the structured form of the 15 canonical families approved for
           ]
         },
         {
-          "key": "opposite-famous",
-          "variant": "describing-words",
-          "difficulty": "easy",
-          "brief": "عكس «مشهور» هو «مجهول».",
-          "subject": [
-            "مشهور",
-            "مجهول"
-          ],
-          "prompt": "وش عكس «مشهور»؟",
-          "options": [
-            "مجهول",
-            "غني",
-            "محبوب",
-            "كبير"
-          ],
-          "reasons": [
-            "«غني» مو عكس «مشهور»",
-            "«محبوب» مو عكس «مشهور»",
-            "«كبير» مو عكس «مشهور»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "مشهور: عكسها مجهول"
-            }
-          ]
-        },
-        {
           "key": "opposite-original",
           "variant": "describing-words",
           "difficulty": "easy",
@@ -5122,34 +4986,6 @@ The block below is the structured form of the 15 canonical families approved for
             {
               "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
               "quote": "مزدحم: عكسها فاضي"
-            }
-          ]
-        },
-        {
-          "key": "opposite-noisy",
-          "variant": "describing-words",
-          "difficulty": "easy",
-          "brief": "عكس «مزعج» هو «هادي».",
-          "subject": [
-            "مزعج",
-            "هادي"
-          ],
-          "prompt": "وش عكس «مزعج»؟",
-          "options": [
-            "هادي",
-            "بعيد",
-            "حزين",
-            "سريع"
-          ],
-          "reasons": [
-            "«بعيد» مو عكس «مزعج»",
-            "«حزين» مو عكس «مزعج»",
-            "«سريع» مو عكس «مزعج»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "مزعج: عكسها هادي"
             }
           ]
         },
@@ -5294,118 +5130,6 @@ The block below is the structured form of the 15 canonical families approved for
           ]
         },
         {
-          "key": "opposite-build",
-          "variant": "doing-words",
-          "difficulty": "easy",
-          "brief": "عكس «يبني» هو «يهدم».",
-          "subject": [
-            "يبني",
-            "يهدم"
-          ],
-          "prompt": "وش عكس «يبني»؟",
-          "options": [
-            "يهدم",
-            "يرسم",
-            "ينقل",
-            "يسكن"
-          ],
-          "reasons": [
-            "«يرسم» مو عكس «يبني»",
-            "«ينقل» مو عكس «يبني»",
-            "«يسكن» مو عكس «يبني»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "يبني: عكسها يهدم"
-            }
-          ]
-        },
-        {
-          "key": "opposite-win",
-          "variant": "doing-words",
-          "difficulty": "easy",
-          "brief": "عكس «يكسب» هو «يخسر».",
-          "subject": [
-            "يكسب",
-            "يخسر"
-          ],
-          "prompt": "وش عكس «يكسب»؟",
-          "options": [
-            "يخسر",
-            "يلعب",
-            "يتعب",
-            "يشارك"
-          ],
-          "reasons": [
-            "«يلعب» مو عكس «يكسب»",
-            "«يتعب» مو عكس «يكسب»",
-            "«يشارك» مو عكس «يكسب»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "يكسب: عكسها يخسر"
-            }
-          ]
-        },
-        {
-          "key": "opposite-remember",
-          "variant": "doing-words",
-          "difficulty": "easy",
-          "brief": "عكس «يتذكر» هو «ينسى».",
-          "subject": [
-            "يتذكر",
-            "ينسى"
-          ],
-          "prompt": "وش عكس «يتذكر»؟",
-          "options": [
-            "ينسى",
-            "يفكر",
-            "يحلم",
-            "يسأل"
-          ],
-          "reasons": [
-            "«يفكر» مو عكس «يتذكر»",
-            "«يحلم» مو عكس «يتذكر»",
-            "«يسأل» مو عكس «يتذكر»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "يتذكر: عكسها ينسى"
-            }
-          ]
-        },
-        {
-          "key": "opposite-pull",
-          "variant": "doing-words",
-          "difficulty": "easy",
-          "brief": "عكس «يسحب» هو «يدفع».",
-          "subject": [
-            "يسحب",
-            "يدفع"
-          ],
-          "prompt": "وش عكس «يسحب»؟",
-          "options": [
-            "يدفع",
-            "يرفع",
-            "يمسك",
-            "يربط"
-          ],
-          "reasons": [
-            "«يرفع» مو عكس «يسحب»",
-            "«يمسك» مو عكس «يسحب»",
-            "«يربط» مو عكس «يسحب»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "يسحب: عكسها يدفع"
-            }
-          ]
-        },
-        {
           "key": "opposite-praise",
           "variant": "doing-words",
           "difficulty": "easy",
@@ -5546,34 +5270,6 @@ The block below is the structured form of the 15 canonical families approved for
           ]
         },
         {
-          "key": "opposite-agree",
-          "variant": "doing-words",
-          "difficulty": "easy",
-          "brief": "عكس «يوافق» هو «يرفض».",
-          "subject": [
-            "يوافق",
-            "يرفض"
-          ],
-          "prompt": "وش عكس «يوافق»؟",
-          "options": [
-            "يرفض",
-            "يفكر",
-            "ينتظر",
-            "يسأل"
-          ],
-          "reasons": [
-            "«يفكر» مو عكس «يوافق»",
-            "«ينتظر» مو عكس «يوافق»",
-            "«يسأل» مو عكس «يوافق»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "يوافق: عكسها يرفض"
-            }
-          ]
-        },
-        {
           "key": "opposite-tie",
           "variant": "doing-words",
           "difficulty": "easy",
@@ -5630,34 +5326,6 @@ The block below is the structured form of the 15 canonical families approved for
           ]
         },
         {
-          "key": "opposite-raise",
-          "variant": "doing-words",
-          "difficulty": "easy",
-          "brief": "عكس «يرفع» هو «ينزّل».",
-          "subject": [
-            "يرفع",
-            "ينزّل"
-          ],
-          "prompt": "وش عكس «يرفع»؟",
-          "options": [
-            "ينزّل",
-            "يمسك",
-            "يفتح",
-            "يدور"
-          ],
-          "reasons": [
-            "«يمسك» مو عكس «يرفع»",
-            "«يفتح» مو عكس «يرفع»",
-            "«يدور» مو عكس «يرفع»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "يرفع: عكسها ينزّل"
-            }
-          ]
-        },
-        {
           "key": "opposite-excited",
           "variant": "feelings",
           "difficulty": "easy",
@@ -5710,62 +5378,6 @@ The block below is the structured form of the 15 canonical families approved for
             {
               "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
               "quote": "خجول: عكسها جريء"
-            }
-          ]
-        },
-        {
-          "key": "opposite-optimist",
-          "variant": "feelings",
-          "difficulty": "easy",
-          "brief": "عكس «متفائل» هو «متشائم».",
-          "subject": [
-            "متفائل",
-            "متشائم"
-          ],
-          "prompt": "وش عكس «متفائل»؟",
-          "options": [
-            "متشائم",
-            "متحمس",
-            "حزين",
-            "واثق"
-          ],
-          "reasons": [
-            "«متحمس» مو عكس «متفائل»",
-            "«حزين» مو عكس «متفائل»",
-            "«واثق» مو عكس «متفائل»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "متفائل: عكسها متشائم"
-            }
-          ]
-        },
-        {
-          "key": "opposite-hungry",
-          "variant": "feelings",
-          "difficulty": "easy",
-          "brief": "عكس «جوعان» هو «شبعان».",
-          "subject": [
-            "جوعان",
-            "شبعان"
-          ],
-          "prompt": "وش عكس «جوعان»؟",
-          "options": [
-            "شبعان",
-            "عطشان",
-            "تعبان",
-            "زعلان"
-          ],
-          "reasons": [
-            "«عطشان» مو عكس «جوعان»",
-            "«تعبان» مو عكس «جوعان»",
-            "«زعلان» مو عكس «جوعان»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "جوعان: عكسها شبعان"
             }
           ]
         },
@@ -5854,62 +5466,6 @@ The block below is the structured form of the 15 canonical families approved for
           ]
         },
         {
-          "key": "opposite-love",
-          "variant": "feelings",
-          "difficulty": "easy",
-          "brief": "عكس «الحب» هو «الكره».",
-          "subject": [
-            "الحب",
-            "الكره"
-          ],
-          "prompt": "وش عكس «الحب»؟",
-          "options": [
-            "الكره",
-            "الخوف",
-            "الحزن",
-            "الغيرة"
-          ],
-          "reasons": [
-            "«الخوف» مو عكس «الحب»",
-            "«الحزن» مو عكس «الحب»",
-            "«الغيرة» مو عكس «الحب»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "الحب: عكسها الكره"
-            }
-          ]
-        },
-        {
-          "key": "opposite-sunrise",
-          "variant": "place-and-time",
-          "difficulty": "easy",
-          "brief": "عكس «الشروق» هو «الغروب».",
-          "subject": [
-            "الشروق",
-            "الغروب"
-          ],
-          "prompt": "وش عكس «الشروق»؟",
-          "options": [
-            "الغروب",
-            "الظهر",
-            "الفجر",
-            "العصر"
-          ],
-          "reasons": [
-            "«الظهر» مو عكس «الشروق»",
-            "«الفجر» مو عكس «الشروق»",
-            "«العصر» مو عكس «الشروق»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "الشروق: عكسها الغروب"
-            }
-          ]
-        },
-        {
           "key": "opposite-peak",
           "variant": "place-and-time",
           "difficulty": "easy",
@@ -5962,34 +5518,6 @@ The block below is the structured form of the 15 canonical families approved for
             {
               "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
               "quote": "مؤقت: عكسها دايم"
-            }
-          ]
-        },
-        {
-          "key": "opposite-past-time",
-          "variant": "place-and-time",
-          "difficulty": "easy",
-          "brief": "عكس «الماضي» هو «المستقبل».",
-          "subject": [
-            "الماضي",
-            "المستقبل"
-          ],
-          "prompt": "وش عكس «الماضي»؟",
-          "options": [
-            "المستقبل",
-            "الحاضر",
-            "التاريخ",
-            "أمس"
-          ],
-          "reasons": [
-            "«الحاضر» مو عكس «الماضي»",
-            "«التاريخ» مو عكس «الماضي»",
-            "«أمس» مو عكس «الماضي»"
-          ],
-          "readings": [
-            {
-              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
-              "quote": "الماضي: عكسها المستقبل"
             }
           ]
         },
@@ -6578,6 +6106,69 @@ The block below is the structured form of the 15 canonical families approved for
         }
       ],
       "capacity": 41
+    },
+    {
+      "familyKey": "two-meanings",
+      "name": "كلمة لها معنيين",
+      "description": "تلميحين لكلمة وحدة لها معنيين. اللاعب يكتبها بدون اختيارات.",
+      "playerSolve": "دوّر الكلمة اللي تركب على التلميحين مع بعض.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "body-and-home",
+          "name": "الجسم والبيت",
+          "brief": "A word with one meaning on the body or at home, and another.",
+          "capacity": 30
+        },
+        {
+          "key": "out-there",
+          "name": "برا البيت",
+          "brief": "A word with one meaning in the city, sport or nature, and another.",
+          "capacity": 42
+        }
+      ],
+      "capacity": 72
+    },
+    {
+      "familyKey": "tongue-twister",
+      "name": "قولها بدون ما تغلط",
+      "description": "جملة عربية يصعب نطقها بسرعة. يسمعها الفريقين بصوت واضح ثم يقولونها بنفس السرعة.",
+      "playerSolve": "خذ نفس وقولها بدون ما تتلخبط.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "variants": [
+        {
+          "key": "twister",
+          "name": "جملة تلخبط اللسان",
+          "brief": "خيط حرير على حيط خليل، قميص نفيسة نفيس",
+          "capacity": 30,
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 30,
+      "pausedReason": "تنتظر تسجيل واضح لكل جملة وتجربة الحكم الصوتي عليها (2026-12-26)."
     }
   ]
 }

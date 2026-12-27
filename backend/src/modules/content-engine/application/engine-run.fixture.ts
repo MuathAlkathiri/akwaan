@@ -33,6 +33,9 @@ export function engineRun(options: {
   mechanicKey?: string;
   env?: Record<string, string>;
   credits?: object;
+  taste?: object;
+  /** The taste Submit priced and stored with the job. */
+  approvedTaste?: object;
   verify?: jest.Mock;
   judge?: jest.Mock;
   enrich?: (input: Record<string, any>) => Promise<Record<string, any>> | null;
@@ -60,14 +63,19 @@ export function engineRun(options: {
     decisionLoopGuidelines: [],
     antiPatterns: [],
     correctnessRequirements: [],
-    mediaIntent: {},
+    mediaIntent: { allowedAspectRatios: [] },
     slots,
   };
   const plan = { ...base, digest: computeGenerationPlanDigest(base as never) };
   const rows: HarnessRow[] = [];
   const events: string[] = [];
   const stored: Record<string, any> = {
-    stageCheckpoints: { context_resolved: { pinnedPlan: plan } },
+    stageCheckpoints: {
+      context_resolved: { pinnedPlan: plan },
+      ...(options.approvedTaste
+        ? { pending: { approvedTaste: options.approvedTaste } }
+        : {}),
+    },
   };
   const ledger: string[] = [];
   let leaseHeld = true;
@@ -256,8 +264,14 @@ export function engineRun(options: {
     { get: (key: string) => env[key] },
     { isAvailable: () => true, enrich: spy('enrich', enrich) },
   ];
-  // The credit check is the constructor's last, after six services unused here.
-  args.push(...Array.from({ length: 6 }, () => undefined), options.credits);
+  // The credit check comes after six services unused here, the owner's taste
+  // after one more.
+  args.push(
+    ...Array.from({ length: 6 }, () => undefined),
+    options.credits,
+    undefined,
+    options.taste,
+  );
   const service = new (
     ContentEngineOrchestratorService as unknown as new (
       ...input: unknown[]

@@ -1,0 +1,298 @@
+[
+  {
+    "key": "ds-h-tanjiro",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Tanjiro هو 165 سم.",
+    "subject": [
+      "Tanjiro",
+      "Tanjiro Kamado",
+      "تانجيرو"
+    ],
+    "prompt": "كم سنتيمتر طول Tanjiro؟",
+    "correctValue": 165,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Tanjiro Kamado",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Tanjiro_Kamado",
+        "quote": "Height 165 cm (5'5\") Weight 61"
+      }
+    ]
+  },
+  {
+    "key": "ds-h-inosuke",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Inosuke هو 164 سم.",
+    "subject": [
+      "Inosuke",
+      "Inosuke Hashibira",
+      "اينوسكي"
+    ],
+    "prompt": "كم سنتيمتر طول Inosuke؟",
+    "correctValue": 164,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Inosuke Hashibira",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Inosuke_Hashibira",
+        "quote": "Height 164 cm (5'4½\") Weight 63"
+      }
+    ]
+  },
+  {
+    "key": "ds-h-giyu",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Giyu هو 176 سم.",
+    "subject": [
+      "Giyu",
+      "Giyu Tomioka",
+      "قيو"
+    ],
+    "prompt": "كم سنتيمتر طول Giyu؟",
+    "correctValue": 176,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Giyu Tomioka",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Giyu_Tomioka",
+        "quote": "Height 176 cm (5'9¼\") Weight 69"
+      }
+    ]
+  },
+  {
+    "key": "ds-h-rengoku",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Rengoku هو 177 سم.",
+    "subject": [
+      "Rengoku",
+      "Kyojuro Rengoku",
+      "رينقوكو"
+    ],
+    "prompt": "كم سنتيمتر طول Rengoku؟",
+    "correctValue": 177,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Kyojuro Rengoku",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Kyojuro_Rengoku",
+        "quote": "Height 177 cm (5'9¾\") Weight 72"
+      }
+    ]
+  },
+  {
+    "key": "ds-h-tengen",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Tengen هو 198 سم.",
+    "subject": [
+      "Tengen",
+      "Tengen Uzui",
+      "تينقن"
+    ],
+    "prompt": "كم سنتيمتر طول Tengen؟",
+    "correctValue": 198,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Tengen Uzui",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Tengen_Uzui",
+        "quote": "Height 198 cm (6'6\") Weight 95"
+      }
+    ]
+  },
+  {
+    "key": "ds-h-shinobu",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Shinobu هو 151 سم.",
+    "subject": [
+      "Shinobu",
+      "Shinobu Kocho",
+      "شينوبو"
+    ],
+    "prompt": "كم سنتيمتر طول Shinobu؟",
+    "correctValue": 151,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Shinobu Kocho",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Shinobu_Kocho",
+        "quote": "Height 151 cm (4'11½\") Weight 37"
+      }
+    ]
+  },
+  {
+    "key": "ds-h-gyomei",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Gyomei هو 220 سم.",
+    "subject": [
+      "Gyomei",
+      "Gyomei Himejima",
+      "قيومي"
+    ],
+    "prompt": "كم سنتيمتر طول Gyomei؟",
+    "correctValue": 220,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Gyomei Himejima",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Gyomei_Himejima",
+        "quote": "Height 220 cm (7'2½\") Weight 130"
+      }
+    ]
+  },
+  {
+    "key": "ds-h-muichiro",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Muichiro هو 160 سم.",
+    "subject": [
+      "Muichiro",
+      "Muichiro Tokito",
+      "مويتشيرو"
+    ],
+    "prompt": "كم سنتيمتر طول Muichiro؟",
+    "correctValue": 160,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Muichiro Tokito",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Muichiro_Tokito",
+        "quote": "Height 160 cm (5'3\") Weight 56"
+      }
+    ]
+  },
+  {
+    "key": "ds-h-mitsuri",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Mitsuri هو 167 سم.",
+    "subject": [
+      "Mitsuri",
+      "Mitsuri Kanroji",
+      "ميتسوري"
+    ],
+    "prompt": "كم سنتيمتر طول Mitsuri؟",
+    "correctValue": 167,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Mitsuri Kanroji",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Mitsuri_Kanroji",
+        "quote": "Height 167 cm (5'6\") Weight 56"
+      }
+    ]
+  },
+  {
+    "key": "ds-h-obanai",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Obanai هو 162 سم.",
+    "subject": [
+      "Obanai",
+      "Obanai Iguro",
+      "اوباناي"
+    ],
+    "prompt": "كم سنتيمتر طول Obanai؟",
+    "correctValue": 162,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Obanai Iguro",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Obanai_Iguro",
+        "quote": "Height 162 cm (5'3¾\") Weight 53"
+      }
+    ]
+  },
+  {
+    "key": "ds-h-akaza",
+    "variant": "height",
+    "difficulty": "hard",
+    "brief": "طول Akaza هو 173 سم.",
+    "subject": [
+      "Akaza",
+      "اكازا"
+    ],
+    "prompt": "كم سنتيمتر طول Akaza؟",
+    "correctValue": 173,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Kimetsu-no-yaiba Fandom: Akaza",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Akaza",
+        "quote": "Height 173 cm (5'8\") Weight 74"
+      }
+    ]
+  }
+]

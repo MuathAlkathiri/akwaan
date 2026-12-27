@@ -1,0 +1,150 @@
+[
+  {
+    "key": "egyptian-music-duet-al-qahira",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«القاهرة» هي الأغنية اللي جمعت عمرو دياب ومحمد منير.",
+    "subject": [
+      "القاهرة",
+      "عمرو دياب",
+      "محمد منير"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "القاهرة",
+      "القاهره",
+      "قاهرة",
+      "Al Qahira",
+      "El Qahera",
+      "Cairo"
+    ],
+    "artists": [
+      {
+        "name": "عمرو دياب",
+        "search": "Amr Diab عمرو دياب portrait"
+      },
+      {
+        "name": "محمد منير",
+        "search": "Mohamed Mounir محمد منير portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/al-qahira-feat-mohamed-mounir/1775897046?i=1775897050",
+        "quote": "Listen to Al Qahira (feat. Mohamed Mounir) by Amr Diab on Apple Music"
+      }
+    ]
+  },
+  {
+    "key": "egyptian-music-duet-3-daqat",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«3 دقات» هي الأغنية اللي جمعت أبو ويسرا.",
+    "subject": [
+      "3 دقات",
+      "أبو",
+      "يسرا"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "3 دقات",
+      "ثلاث دقات",
+      "تلات دقات",
+      "ثلاثة دقات",
+      "دقات",
+      "3 Daqat",
+      "Talat Daqat"
+    ],
+    "artists": [
+      {
+        "name": "أبو",
+        "search": "Abu Egyptian singer 3 Daqat أبو portrait"
+      },
+      {
+        "name": "يسرا",
+        "search": "Yousra actress يسرا portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/3-daqat-feat-yousra/1295176476?i=1295177332",
+        "quote": "Listen to 3 Daqat (feat. Yousra) by Abu on Apple Music"
+      }
+    ]
+  },
+  {
+    "key": "egyptian-music-duet-el-nas-el-rayqa",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«الناس الرايقة» هي الأغنية اللي جمعت أحمد عدوية ورامي عياش.",
+    "subject": [
+      "الناس الرايقة",
+      "أحمد عدوية",
+      "رامي عياش"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "الناس الرايقة",
+      "الناس الرايقه",
+      "ناس رايقة",
+      "الناس الرايئة",
+      "El Nas El Rayqa",
+      "Elnas Elray2a"
+    ],
+    "artists": [
+      {
+        "name": "أحمد عدوية",
+        "search": "Ahmed Adaweya أحمد عدوية portrait"
+      },
+      {
+        "name": "رامي عياش",
+        "search": "Ramy Ayach رامي عياش portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "ويكيبيديا",
+        "url": "https://ar.wikipedia.org/wiki/أحمد_عدوية",
+        "quote": "شارك المطرب اللبناني رامي عياش في أغنية «الناس الرايقة»"
+      }
+    ]
+  },
+  {
+    "key": "egyptian-music-duet-maleket-gamal-el-kon",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«ملكة جمال الكون» هي الأغنية اللي جمعت تامر حسني والشامي.",
+    "subject": [
+      "ملكة جمال الكون",
+      "تامر حسني",
+      "الشامي"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "ملكة جمال الكون",
+      "ملكه جمال الكون",
+      "ملكة الكون",
+      "Maleket Gamal El Kon",
+      "Malket Gamal Elkon"
+    ],
+    "artists": [
+      {
+        "name": "تامر حسني",
+        "search": "Tamer Hosny تامر حسني portrait"
+      },
+      {
+        "name": "الشامي",
+        "search": "Al Shami Syrian singer الشامي portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/maleket-gamal-el-kon/1816235223?i=1816235224",
+        "quote": "Maleket Gamal El Kon by AL SHAMI & Tamer Hosny on Apple Music"
+      }
+    ]
+  }
+]

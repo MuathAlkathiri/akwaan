@@ -1,0 +1,184 @@
+[
+  {
+    "key": "mix-length-titanic",
+    "variant": "film-length",
+    "difficulty": "easy",
+    "brief": "مدة «Titanic» 195 دقيقة.",
+    "subject": [
+      "Titanic",
+      "تايتنك"
+    ],
+    "prompt": "كم دقيقة مدة «Titanic»؟",
+    "correctValue": 195,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+        "quote": "Running time195 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  },
+  {
+    "key": "mix-length-oppenheimer",
+    "variant": "film-length",
+    "difficulty": "easy",
+    "brief": "مدة «Oppenheimer» 180 دقيقة.",
+    "subject": [
+      "Oppenheimer",
+      "أوبنهايمر"
+    ],
+    "prompt": "كم دقيقة مدة «Oppenheimer»؟",
+    "correctValue": 180,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Oppenheimer_(film)",
+        "quote": "Running time180 minutesCountries United States United Kingdom"
+      }
+    ]
+  },
+  {
+    "key": "mix-length-godfather",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "مدة «The Godfather» 175 دقيقة.",
+    "subject": [
+      "The Godfather",
+      "العراب"
+    ],
+    "prompt": "كم دقيقة مدة «The Godfather»؟",
+    "correctValue": 175,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Godfather",
+        "quote": "Running time175 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  },
+  {
+    "key": "mix-length-avatar-2",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "مدة «Avatar: The Way of Water» 192 دقيقة.",
+    "subject": [
+      "Avatar: The Way of Water",
+      "أفاتار 2"
+    ],
+    "prompt": "كم دقيقة مدة «Avatar: The Way of Water»؟",
+    "correctValue": 192,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Avatar:_The_Way_of_Water",
+        "quote": "Running time192 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  },
+  {
+    "key": "mix-length-irishman",
+    "variant": "film-length",
+    "difficulty": "hard",
+    "brief": "مدة «The Irishman» 209 دقيقة.",
+    "subject": [
+      "The Irishman",
+      "الأيرلندي"
+    ],
+    "prompt": "كم دقيقة مدة «The Irishman»؟",
+    "correctValue": 209,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Irishman",
+        "quote": "Running time209 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  },
+  {
+    "key": "mix-length-interstellar",
+    "variant": "film-length",
+    "difficulty": "easy",
+    "brief": "مدة «Interstellar» 169 دقيقة.",
+    "subject": [
+      "Interstellar",
+      "إنترستيلر"
+    ],
+    "prompt": "كم دقيقة مدة «Interstellar»؟",
+    "correctValue": 169,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+        "quote": "Running time169 minutesCountries United States United Kingdom"
+      }
+    ]
+  },
+  {
+    "key": "mix-length-phone-booth",
+    "variant": "film-length",
+    "difficulty": "medium",
+    "brief": "مدة «Phone Booth» 81 دقيقة.",
+    "subject": [
+      "Phone Booth",
+      "كابينة الهاتف"
+    ],
+    "prompt": "كم دقيقة مدة «Phone Booth»؟",
+    "correctValue": 81,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 60,
+      "max": 240,
+      "step": 1,
+      "unit": "دقيقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Phone_Booth_(film)",
+        "quote": "Running time81 minutesCountryUnited StatesLanguageEnglish"
+      }
+    ]
+  }
+]

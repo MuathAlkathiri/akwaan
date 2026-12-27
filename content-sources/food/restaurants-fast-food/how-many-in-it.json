@@ -1,0 +1,138 @@
+[
+  {
+    "key": "rff-many-kfc-spices",
+    "variant": "in-the-dish",
+    "difficulty": "medium",
+    "brief": "خلطة كنتاكي السرية فيها 11 نوع من الأعشاب والبهارات.",
+    "subject": [
+      "كنتاكي",
+      "KFC"
+    ],
+    "prompt": "كم نوع بهار وعشب في خلطة كنتاكي السرية؟",
+    "correctValue": 11,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "نوع"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/KFC",
+        "quote": "seasoned with Colonel Harland Sanders' \"Original Recipe\" of 11 herbs and spices"
+      }
+    ]
+  },
+  {
+    "key": "rff-many-nugget-shapes",
+    "variant": "in-the-dish",
+    "difficulty": "hard",
+    "brief": "ماك ناجتس له 4 أشكال ثابتة: الجرس والكورة والجزمة والفيونكة.",
+    "subject": [
+      "ماك ناجتس",
+      "Chicken McNuggets"
+    ],
+    "prompt": "كم شكل مختلف لحبات ماك ناجتس؟",
+    "correctValue": 4,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "شكل"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Chicken_McNuggets",
+        "quote": "the nuggets come in four shapes: the bell, the bone (or the bow-tie), the ball and the boot"
+      }
+    ]
+  },
+  {
+    "key": "rff-many-big-mac-bun",
+    "variant": "in-the-dish",
+    "difficulty": "easy",
+    "brief": "البيج ماك فيه 3 قطع خبز.",
+    "subject": [
+      "بيج ماك",
+      "Big Mac"
+    ],
+    "prompt": "كم قطعة خبز في البيج ماك؟",
+    "correctValue": 3,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "قطعة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Big_Mac",
+        "quote": "The Big Mac features a three-slice sesame-seed bun containing two beef patties"
+      }
+    ]
+  },
+  {
+    "key": "rff-many-crazy-bread",
+    "variant": "in-the-pack",
+    "difficulty": "medium",
+    "brief": "طلب كريزي بريد من ليتل سيزرز فيه 8 أصابع خبز.",
+    "subject": [
+      "كريزي بريد",
+      "Crazy Bread",
+      "Little Caesars"
+    ],
+    "prompt": "كم صباع في طلب كريزي بريد من ليتل سيزرز؟",
+    "correctValue": 8,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "صباع"
+    },
+    "readings": [
+      {
+        "source": "mashed.com",
+        "url": "https://www.mashed.com/741663/little-caesars-crazy-bread-what-to-know-before-ordering",
+        "quote": "an order of Crazy Bread, which includes eight breadsticks"
+      }
+    ]
+  },
+  {
+    "key": "rff-many-five-guys-toppings",
+    "variant": "in-the-dish",
+    "difficulty": "hard",
+    "brief": "فايف قايز يخليك تختار من 15 إضافة مجانية للبرجر.",
+    "subject": [
+      "فايف قايز",
+      "Five Guys"
+    ],
+    "prompt": "كم إضافة مجانية تختار منها في فايف قايز؟",
+    "correctValue": 15,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "إضافة"
+    },
+    "readings": [
+      {
+        "source": "fiveguys.com",
+        "url": "https://www.fiveguys.com/support-hub/faqs/",
+        "quote": "Choose from 15 free toppings"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Five_Guys",
+        "quote": "Customers may select from 15 toppings at no charge."
+      }
+    ]
+  }
+]

@@ -41,7 +41,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 |---|---|---|---|---|---|---|---|
 | `dish-ingredients` | لا تحرقها: مكوّنات الطبق | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | la_tahriqha | paused |
 | `food-photo` | وش هالحلا أو الكافيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
-| `date-photo` | وش هالتمر؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `date-photo` | وش هالتمر؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
 | `name-story` | الاسم وش قصته؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `coffee-build` | وش في الكوب؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `coffee-drink-easy-open` | وش في مشروب القهوة؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
@@ -49,10 +49,12 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `sweet-coffee-everyday-pick-open` | مين فيهم؟ (فروقات الكافيه والحلا) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `order-position` | بين مرجعين | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
-| `sweet-coffee-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `coffee-caffeine-and-brew-open` | أرقام الكافيه والقهوة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `sweet-coffee-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `coffee-caffeine-and-brew-open` | أرقام الكافيه والقهوة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `menu-inside` | من المنيو: وش فيه؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `how-many-in-it` | كم وحدة فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `food-call-mimic` | نداءات الأكل | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
 ## Machine-Readable Family Catalog
 
@@ -138,7 +140,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: خمسة من ثمانية كانت غلط، والتمور متشابهة في الصورة.",
       "variants": [
         {
           "key": "date",
@@ -218,7 +221,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
     {
       "familyKey": "coffee-drink-easy-open",
       "name": "وش في مشروب القهوة؟",
-      "description": "سؤال سهل وبسيط جداً عن المكوّن الواضح اللي يميّز مشروب كافيه مشهور في السعودية (مثل: الموكا فيها شوكولاتة، السبانش لاتيه يتميّز بالحليب المكثف المحلى، الأمريكانو إسبريسو مع ماء، الماتشا أصلاً شاي أخضر ياباني، القهوة السعودية المشهورة بالهيل والزعفران). ممنوع فروقات الباريستا الدقيقة والمعقدة؛ المطلوب معرفة كافيه يومية سهلة يعرفها أغلب اللاعبين.",
+      "description": "سؤال سهل وبسيط جداً عن المكوّن الواضح اللي يميّز مشروب كافيه مشهور في السعودية (مثل: الموكا فيها شوكولاتة، السبانش لاتيه يتميّز بالحليب المكثف المحلى، الأمريكانو إسبريسو مع ماء، الماتشا أصلاً شاي أخضر ياباني، القهوة السعودية المشهورة بالهيل والزعفران). ممنوع فروقات الباريستا الدقيقة والمعقدة؛ المطلوب معرفة كافيه يومية سهلة يعرفها أغلب اللاعبين. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. السؤال عن فرق نحس فيه بالطعم أو الشكل، والجواب واحد واضح. ممنوع سؤال جوابه في اسم المشروب.",
       "playerSolve": "تذكّر منيو الكافيه اليومي واختر المكوّن أو المشروب الصح.",
       "modality": "text",
       "evidenceType": "none",
@@ -244,7 +247,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
     {
       "familyKey": "sweet-main-flavor-open",
       "name": "وش أساس الحلا؟",
-      "description": "سؤال سهل ومباشر عن النكهة أو المكوّن الرئيسي في حلا عربي أو عالمي مشهور في السعودية (مثل: التيراميسو ← قهوة وبسكويت، البراونيز ← شوكولاتة، الكنافة ← جبن أو قشطة، البقلاوة ← فستق أو مكسرات وشيرة، أم علي ← رقائق عجين وحليب ومكسرات، البسبوسة ← سميد). إجابة واحدة صحيحة وواضحة بلا خلاف.",
+      "description": "سؤال سهل ومباشر عن النكهة أو المكوّن الرئيسي في حلا عربي أو عالمي مشهور في السعودية (مثل: التيراميسو ← قهوة وبسكويت، البراونيز ← شوكولاتة، الكنافة ← جبن أو قشطة، البقلاوة ← فستق أو مكسرات وشيرة، أم علي ← رقائق عجين وحليب ومكسرات، البسبوسة ← سميد). إجابة واحدة صحيحة وواضحة بلا خلاف. السؤال عن الطعم اللي نحس فيه أو المكوّن اللي نشوفه. ممنوع كيمياء الطبخ وطريقة التحضير.",
       "playerSolve": "تذكّر طعم الحلا ومكوّنه الأساسي واختر الجواب الصح.",
       "modality": "text",
       "evidenceType": "none",
@@ -270,7 +273,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
     {
       "familyKey": "sweet-coffee-everyday-pick-open",
       "name": "مين فيهم؟ (فروقات الكافيه والحلا)",
-      "description": "مقارنة سهلة ومباشرة بين 4 حلويات أو مشروبات قهوة معروفة في السعودية، وواحد بس ينطبق عليه الوصف اليومي البسيط (مثل: أي كيكة مشهورة بلونها الأحمر؟ ← ريد فيلفت؛ أي أداة قهوة مشهورة بالتقطير اليدوي؟ ← V60؛ أي حلا يُقدّم عادةً ساخن ومغمّس بالشيرة أو الدبس؟ ← لقيمات؛ أي حلا مشهور بسطحه المحمّر الكريمي؟ ← سان سباستيان).",
+      "description": "مقارنة سهلة ومباشرة بين 4 حلويات أو مشروبات قهوة معروفة في السعودية، وواحد بس ينطبق عليه الوصف اليومي البسيط (مثل: أي كيكة مشهورة بلونها الأحمر؟ ← ريد فيلفت؛ أي أداة قهوة مشهورة بالتقطير اليدوي؟ ← V60؛ أي حلا يُقدّم عادةً ساخن ومغمّس بالشيرة أو الدبس؟ ← لقيمات؛ أي حلا مشهور بسطحه المحمّر الكريمي؟ ← سان سباستيان). السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. الشكل: «مين فيهم…؟».",
       "playerSolve": "فرّق بين الحلويات والمشروبات المعروفة واختر الإجابة الواضحة.",
       "modality": "text",
       "evidenceType": "none",
@@ -342,7 +345,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "البيانات ما تكفي لعبة وحدة متنوعة: 5 سنوات مؤكدة بس في content-sources/food/sweets-coffee/facts-dates.json، منها نسكافيه 1938 وكوكيز 1938 (نفس السنة)، وV60 2005، وسينابون 1985 (سلسلة، مكانها مطاعمنا)، وإدراج القهوة السعودية في اليونسكو 2015 (مو سنة نزول). ترجع لما يجمع Data سنوات مؤكدة أكثر.",
+      "pausedReason": "Owner review 2026-12-26: خط زمني، وكنت حاذفه من تصميم الأكل. وقبلها: البيانات ما تكفي لعبة وحدة متنوعة: 5 سنوات مؤكدة بس في content-sources/food/sweets-coffee/facts-dates.json، منها نسكافيه 1938 وكوكيز 1938 (نفس السنة)، وV60 2005، وسينابون 1985 (سلسلة، مكانها مطاعمنا)، وإدراج القهوة السعودية في اليونسكو 2015 (مو سنة نزول). ترجع لما يجمع Data سنوات مؤكدة أكثر.",
       "variants": [
         {
           "key": "year-between-anchors",
@@ -371,7 +374,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: سعرات وأرقام تغذية. تحسها درس مو لعبة.",
       "variants": [
         {
           "key": "sweet-drink-calories",
@@ -399,7 +403,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: أرقام علمية عن الأكل، مو عن أكلنا له.",
       "variants": [
         {
           "key": "caffeine-and-brew",
@@ -675,6 +680,200 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           ]
         }
       ]
+    },
+    {
+      "familyKey": "how-many-in-it",
+      "name": "كم وحدة فيها؟",
+      "description": "كم حبة في العلبة أو كم مكوّن في الأكلة. رقم صغير يتخيله اللاعب، مو سعرات ولا سنوات. السؤال وجوابه من bank بالحرف (content-sources/food/sweets-coffee/how-many-in-it.json).",
+      "playerSolve": "تخيّل العلبة مفتوحة قدامك وعدّ.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "in-the-dish",
+          "name": "في الأكلة",
+          "brief": "How many of something a well-known dish or drink holds.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "capacity": 5,
+      "bank": [
+        {
+          "key": "swc-many-v60-hole",
+          "variant": "in-the-dish",
+          "difficulty": "medium",
+          "brief": "قمع V60 فيه فتحة وحدة كبيرة تحت.",
+          "subject": [
+            "V60",
+            "Hario V60"
+          ],
+          "prompt": "كم فتحة تحت في قمع V60؟",
+          "correctValue": 1,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فتحة"
+          },
+          "readings": [
+            {
+              "source": "global.hario.com",
+              "url": "https://global.hario.com/sp_v60series.html",
+              "quote": "With its conical shape, rib that creates air passages, and a single large hole"
+            }
+          ]
+        },
+        {
+          "key": "swc-many-mille-feuille",
+          "variant": "in-the-dish",
+          "difficulty": "medium",
+          "brief": "الميلفيه اسمها «ألف ورقة» وهي 3 طبقات عجين بينها كريمة.",
+          "subject": [
+            "ميلفيه",
+            "Mille-feuille"
+          ],
+          "prompt": "كم طبقة عجين في قطعة الميلفيه؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "طبقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mille-feuille",
+              "quote": "Traditionally, a mille-feuille is made up of three layers of puff pastry and two layers of crème pâtissière."
+            }
+          ]
+        },
+        {
+          "key": "swc-many-tres-leches",
+          "variant": "in-the-dish",
+          "difficulty": "medium",
+          "brief": "كيكة الحليب (تريس ليتشيز) تنسقى بـ 3 أنواع حليب.",
+          "subject": [
+            "كيكة الحليب",
+            "Tres leches cake"
+          ],
+          "prompt": "كم نوع حليب تنسقى فيه كيكة الحليب؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "نوع"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Tres_leches_cake",
+              "quote": "soaked in evaporated milk, condensed milk and whole milk"
+            }
+          ]
+        },
+        {
+          "key": "swc-many-pound-cake",
+          "variant": "in-the-dish",
+          "difficulty": "hard",
+          "brief": "الباوند كيك التقليدي من 4 مكونات: دقيق وبيض وزبدة وسكر.",
+          "subject": [
+            "باوند كيك",
+            "Pound cake"
+          ],
+          "prompt": "كم مكوّن في الباوند كيك التقليدي؟",
+          "correctValue": 4,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "مكوّن"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pound_cake",
+              "quote": "traditionally made with a pound each of four ingredients: flour, eggs, butter and sugar"
+            }
+          ]
+        },
+        {
+          "key": "swc-many-muffin-tin",
+          "variant": "in-the-dish",
+          "difficulty": "easy",
+          "brief": "صينية المافن العادية تطلع 12 حبة.",
+          "subject": [
+            "مافن",
+            "Muffin tin"
+          ],
+          "prompt": "كم حبة تطلع من صينية المافن العادية؟",
+          "correctValue": 12,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "حبة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Muffin_tin",
+              "quote": "most often has room for 12 muffins"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "food-call-mimic",
+      "name": "نداءات الأكل",
+      "description": "مقطع قصير من ثانيتين إلى 4 ثواني لنداء أكل حقيقي، والفريقين يقلّدونه بالتسجيل.",
+      "playerSolve": "اسمع النداء وقلّد لحنه.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "variants": [
+        {
+          "key": "call",
+          "name": "النداء",
+          "brief": "الباريستا ينادي الاسم، بيّاع غزل البنات",
+          "capacity": 10,
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 10,
+      "pausedReason": "تنتظر مقاطع صوت حقيقية يختارها المالك (2026-12-26). المصادر المقترحة في PR العائلات المرسومة والمصوّرة."
     }
   ]
 }

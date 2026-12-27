@@ -26,11 +26,21 @@ import {
   standing,
   thing,
 } from './composed-fun-kit';
+import { FROM_ABOVE_VARIANTS, composeFromAbove } from './composed-from-above';
 import { PROVERB_VARIANTS, composeProverb } from './composed-proverbs';
+import {
+  TWO_MEANINGS_VARIANTS,
+  composeTwoMeanings,
+} from './composed-word-games';
+import {
+  WHICH_IS_RIGHT_VARIANTS,
+  composeWhichIsRight,
+} from './composed-which-is-right';
 
 /**
  * إكس أو, funny and understood at a glance (owner, 2026-12-25). Four choices
- * everywhere but «وش المثل؟», which is typed and judged by its key words.
+ * everywhere but «وش المثل؟», which is typed and judged by its key words, and
+ * «وش الكلمة؟», which is one typed word.
  */
 export const FUN_XO_VARIANTS = {
   'what-joins-them': ['what-they-do', 'what-they-have', 'what-they-are'],
@@ -38,6 +48,9 @@ export const FUN_XO_VARIANTS = {
   'who-did-it': ['two-clues', 'three-clues'],
   'cup-game': ['three-swaps', 'four-swaps'],
   'picture-proverb': PROVERB_VARIANTS,
+  'two-meanings': TWO_MEANINGS_VARIANTS,
+  'which-is-right': WHICH_IS_RIGHT_VARIANTS,
+  'from-above': FROM_ABOVE_VARIANTS,
 } as const;
 
 export type FunXoFamily = keyof typeof FUN_XO_VARIANTS;
@@ -785,5 +798,11 @@ export function composeFunXo(
   if (familyKey === 'who-did-it')
     return composeWhoDidIt(seed, variantKey, place);
   if (familyKey === 'cup-game') return composeCups(seed, variantKey, place);
+  if (familyKey === 'two-meanings')
+    return composeTwoMeanings(seed, variantKey, place);
+  if (familyKey === 'which-is-right')
+    return composeWhichIsRight(seed, variantKey, place);
+  if (familyKey === 'from-above')
+    return composeFromAbove(seed, variantKey, place);
   return composeProverb(seed, variantKey, place);
 }

@@ -1,0 +1,344 @@
+[
+  {
+    "key": "desert-weight-camel",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الجمل وزنه حوالي 500 كيلو، بين الماعز ووحيد القرن. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "الجمل",
+      "Camel"
+    ],
+    "prompt": "وين يجي الجمل بالوزن بين الماعز ووحيد القرن؟",
+    "correctValue": 500,
+    "answerLabel": "حوالي 500 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 45,
+      "max": 2300,
+      "step": 5,
+      "leftAnchor": "الماعز",
+      "rightAnchor": "وحيد القرن"
+    },
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/camel",
+        "quote": "weights 880 to 1,320 pounds (400 to 600 kilograms) when grown"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Capra_hircus/",
+        "quote": "Average mass 45 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+        "quote": "Range mass 1000 to 3600 kg"
+      }
+    ]
+  },
+  {
+    "key": "desert-weight-horse",
+    "variant": "weight-line",
+    "difficulty": "hard",
+    "brief": "الحصان وزنه حوالي 560 كيلو، بين الحمار والبقرة. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "الحصان",
+      "Horse"
+    ],
+    "prompt": "وين يجي الحصان بالوزن بين الحمار والبقرة؟",
+    "correctValue": 560,
+    "answerLabel": "حوالي 560 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 250,
+      "max": 725,
+      "step": 1,
+      "leftAnchor": "الحمار",
+      "rightAnchor": "البقرة"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+        "quote": "Range mass 227 to 900 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+        "quote": "Average mass 250000 g"
+      },
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/cow/",
+        "quote": "Weight 1600 lbs"
+      }
+    ]
+  },
+  {
+    "key": "desert-weight-donkey",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الحمار وزنه حوالي 250 كيلو، بين الغزال والبقرة. متوسط الحمار، والغزال ذكر.",
+    "subject": [
+      "الحمار",
+      "Donkey"
+    ],
+    "prompt": "وين يجي الحمار بالوزن بين الغزال والبقرة؟",
+    "correctValue": 250,
+    "answerLabel": "حوالي 250 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 16,
+      "max": 725,
+      "step": 1,
+      "leftAnchor": "الغزال",
+      "rightAnchor": "البقرة"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+        "quote": "Average mass 250000 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Gazella_dorcas/",
+        "quote": "Adult males average 16.5 kg"
+      },
+      {
+        "source": "A-Z Animals",
+        "url": "https://a-z-animals.com/animals/cow/",
+        "quote": "Weight 1600 lbs"
+      }
+    ]
+  },
+  {
+    "key": "desert-weight-goat",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الماعز وزنه حوالي 45 كيلو، بين الأرنب البري والحمار. متوسط الماعز.",
+    "subject": [
+      "الماعز",
+      "Goat"
+    ],
+    "prompt": "وين يجي الماعز بالوزن بين الأرنب البري والحمار؟",
+    "correctValue": 45,
+    "answerLabel": "حوالي 45 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 4.5,
+      "max": 250,
+      "step": 0.5,
+      "leftAnchor": "الأرنب البري",
+      "rightAnchor": "الحمار"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Capra_hircus/",
+        "quote": "Average mass 45 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Lepus_capensis/",
+        "quote": "Range mass 4 to 5 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+        "quote": "Average mass 250000 g"
+      }
+    ]
+  },
+  {
+    "key": "desert-weight-hedgehog",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "القنفذ وزنه حوالي كيلو، بين الجربوع والقط. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "القنفذ",
+      "Hedgehog"
+    ],
+    "prompt": "وين يجي القنفذ بالوزن بين الجربوع والقط؟",
+    "correctValue": 1,
+    "answerLabel": "حوالي كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 0.1,
+      "max": 4.8,
+      "step": 0.1,
+      "leftAnchor": "الجربوع",
+      "rightAnchor": "القط"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Erinaceus_europaeus/",
+        "quote": "Range mass 800 to 1200 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
+        "quote": "Average mass 55 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Felis_catus/",
+        "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+      }
+    ]
+  },
+  {
+    "key": "desert-weight-fennec",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "الفنك وزنه حوالي 1.2 كيلو، بين الجربوع والثعلب. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "الفنك",
+      "Fennec fox"
+    ],
+    "prompt": "وين يجي الفنك بالوزن بين الجربوع والثعلب؟",
+    "correctValue": 1.2,
+    "answerLabel": "حوالي 1.2 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 0.1,
+      "max": 8.5,
+      "step": 0.1,
+      "leftAnchor": "الجربوع",
+      "rightAnchor": "الثعلب"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Vulpes_zerda/",
+        "quote": "Range mass 0.8 to 1.5 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
+        "quote": "Average mass 55 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+        "quote": "weight from 3 to 14 kg"
+      }
+    ]
+  },
+  {
+    "key": "desert-weight-porcupine",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "النيص وزنه حوالي 14.5 كيلو، بين القط والماعز. النيص الهندي اللي يعيش بالجزيرة، نص المدى.",
+    "subject": [
+      "النيص",
+      "Porcupine"
+    ],
+    "prompt": "وين يجي النيص بالوزن بين القط والماعز؟",
+    "correctValue": 14.5,
+    "answerLabel": "حوالي 14.5 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 5,
+      "max": 45,
+      "step": 0.5,
+      "leftAnchor": "القط",
+      "rightAnchor": "الماعز"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Hystrix_indica/",
+        "quote": "Range mass 11 to 18 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Felis_catus/",
+        "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Capra_hircus/",
+        "quote": "Average mass 45 kg"
+      }
+    ]
+  },
+  {
+    "key": "desert-weight-hyrax",
+    "variant": "weight-line",
+    "difficulty": "hard",
+    "brief": "الوبر وزنه حوالي 3.8 كيلو، بين القنفذ والثعلب. متوسط الوبر.",
+    "subject": [
+      "الوبر",
+      "Rock hyrax"
+    ],
+    "prompt": "وين يجي الوبر بالوزن بين القنفذ والثعلب؟",
+    "correctValue": 3.8,
+    "answerLabel": "حوالي 3.8 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 1,
+      "max": 8.5,
+      "step": 0.1,
+      "leftAnchor": "القنفذ",
+      "rightAnchor": "الثعلب"
+    },
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Procavia_capensis/",
+        "quote": "Average mass 3.8 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Erinaceus_europaeus/",
+        "quote": "Range mass 800 to 1200 g"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+        "quote": "weight from 3 to 14 kg"
+      }
+    ]
+  },
+  {
+    "key": "desert-weight-saluki",
+    "variant": "weight-line",
+    "difficulty": "medium",
+    "brief": "السلوقي وزنه حوالي 24 كيلو، بين القط والضبع. الرقم نص المدى اللي بالمصدر.",
+    "subject": [
+      "السلوقي",
+      "Saluki"
+    ],
+    "prompt": "وين يجي السلوقي بالوزن بين القط والضبع؟",
+    "correctValue": 24,
+    "answerLabel": "حوالي 24 كيلو",
+    "slider": {
+      "mode": "between-anchors",
+      "min": 5,
+      "max": 62,
+      "step": 1,
+      "leftAnchor": "القط",
+      "rightAnchor": "الضبع"
+    },
+    "readings": [
+      {
+        "source": "American Kennel Club",
+        "url": "https://www.akc.org/dog-breeds/saluki/",
+        "quote": "Weight: 40-65 pounds"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Felis_catus/",
+        "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+        "quote": "Range mass 45 to 80 kg"
+      }
+    ]
+  }
+]

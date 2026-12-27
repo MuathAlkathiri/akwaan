@@ -59,11 +59,11 @@ FIFA sources and authoritative match records; label the exact edition.
 | 12 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 13 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 14 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 15 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 15 | `years-between` | الفارق بين حدثين (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 16 | `final-attendance` | حضور المباراة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 17 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 18 | `top5-winners` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 19 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 19 | `top5-scorers` | أفضل 5 هدافين (موقوفة) | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 20 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 21 | `top5-biggest-wins` | أكبر 5 انتصارات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 22 | `top5-host-cities` | أكثر 5 استضافة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
@@ -75,15 +75,15 @@ FIFA sources and authoritative match records; label the exact edition.
 | 28 | `shootout-score` | نتيجة الترجيح | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 29 | `edition-winner` | بطل المونديال | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 30 | `group-qualifiers` | المتأهل من المجموعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 31 | `group-missing-side` | الناقص من الجدول | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 31 | `group-missing-side` | الناقص من الجدول | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 | 32 | `squad-edition` | هذي التشكيلة من أي مونديال؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
-| 33 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 33 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 34 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 35 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 36 | `cup-moments` | لحظات المونديال | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 37 | `cup-arab` | العرب في المونديال | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 38 | `cup-symbols` | تمائم وأغاني | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 39 | `cup-2026` | مونديال 2026 | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 39 | `cup-2026` | مونديال 2026 | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 40 | `cup-numbers` | أرقام المونديال | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 
 ---
@@ -241,35 +241,28 @@ FIFA sources and authoritative match records; label the exact edition.
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| مين سجل هدف فوز إسبانيا على الأرجنتين في نهائي 2026؟ | فيران توريس | ميكيل ميرينو، لامين يامال، أويارزابال |
-| أي لاعب إسباني نزل احتياط في 2026 وسجل هدف الفوز آخر الوقت مرتين ورا بعض؟ | ميكيل ميرينو | فيران توريس، نيكو ويليامز، داني أولمو |
-| مين اللي طلع له الأحمر من الأرجنتين وهم يلعبون نهائي 2026 قدام إسبانيا؟ | إنزو فرنانديز | دي بول، روميرو، ماك أليستر |
-| الحارس «فوزينيا»، عمره 40 وصار نجم السوشال في مونديال 2026. مع أي منتخب؟ | الرأس الأخضر | كوراساو، باراغواي، الكونغو الديمقراطية |
-| مين سجل هدف مصر الثاني لما تقدمت 2-0 على الأرجنتين في 2026؟ | مصطفى زيكو | محمد صلاح، عمر مرموش، تريزيغيه |
-| مين كان أصغر لاعب في مونديال 2026، عمره 17 سنة؟ | جيلبرتو مورا | لامين يامال، إستيفاو، باو كوبارسي |
-| أي مهاجم أمريكي أخذ كرت أحمر في 2026 والفيفا سمحت له يلعب المباراة اللي بعدها؟ | بالوغون | بوليسيك، تيموثي ويا، ريكاردو بيبي |
+| مين سجل هدف فوز إسبانيا في نهائي 2026؟ | فيران توريس | ميكيل ميرينو، لامين يامال، أويارزابال |
+| أي بديل إسباني سجل هدف الفوز مرتين في مونديال 2026؟ | ميكيل ميرينو | فيران توريس، نيكو ويليامز، داني أولمو |
+| مين انطرد من الأرجنتين في نهائي 2026؟ | إنزو فرنانديز | دي بول، روميرو، ماك أليستر |
+| مع أي منتخب لعب الحارس «فوزينيا» في مونديال 2026؟ | الرأس الأخضر | كوراساو، باراغواي، الكونغو الديمقراطية |
+| مين سجل هدف مصر الثاني على الأرجنتين في 2026؟ | مصطفى زيكو | محمد صلاح، عمر مرموش، تريزيغيه |
+| مين كان أصغر لاعب في مونديال 2026؟ | جيلبرتو مورا | لامين يامال، إستيفاو، باو كوبارسي |
+| أي مهاجم أمريكي أخذ كرت أحمر في مونديال 2026؟ | بالوغون | بوليسيك، تيموثي ويا، ريكاردو بيبي |
 
 ### مونديال 2026 › وش صار؟ (`cup-2026` › `wc26-what`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| مبابي سجل أول أهدافه في 2026 واحتفل كأنه يعزف على آلة. وش هي؟ | ناي (فلوت) | كمان، بيانو، طبلة |
-| جمهور النرويج في 2026 اشتهر بحركة جماعية في المدرجات. وش كانوا يسوون؟ | يجدّفون | يصفقون فوق روسهم، ينطون وظهورهم للملعب، يلوّحون بالمناديل |
-| طفل صغير خطف الكاميرات في مدرجات مونديال 2026 وهو يشجع أخوه. مين أخوه؟ | لامين يامال | نيكو ويليامز، كيليان مبابي، جود بيلينغهام |
-| أي أغنية صارت نشيد جمهور أمريكا في مونديال 2026؟ | Country Roads | Sweet Caroline، YMCA، Seven Nation Army |
-| «ميرلين» صار ترند في مونديال 2026. وش هو؟ | بطة | أخطبوط، كلب، قطة |
-| هندرسون ما لعب ولا دقيقة قدام المكسيك في 2026، ومع كذا انكسرت يده بعد المباراة. كيف؟ | طاح وهو ينط لوحات الإعلان | ضربته كرة وهو على الدكة، تزحلق في غرفة الملابس، انصدم بحارس المرمى وهو يحتفل |
-| وش الشي اللي صار لأول مرة في نهائي مونديال 2026؟ | حفلة غنائية بين الشوطين | الحسم بركلات ترجيح، استخدام الـVAR، طرد لاعب |
 
 ### مونديال 2026 › على مين؟ (`cup-2026` › `wc26-against`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| كريستيانو صاح للكاميرا «أنا رجعت» بعد ما سجل في 2026. على مين؟ | أوزبكستان | كولومبيا، الكونغو الديمقراطية، كرواتيا |
-| لامين يامال سجل أول هدف له في كأس العالم سنة 2026. على مين؟ | السعودية | الرأس الأخضر، أوروغواي، النمسا |
-| هالاند سجل هدفين آخر المباراة وطلّع منتخب كبير من مونديال 2026. مين هو؟ | البرازيل | إنجلترا، فرنسا، ألمانيا |
-| مصر في 2026 فازت بركلات الترجيح في أول دور إقصائي. على مين؟ | أستراليا | إيران، بلجيكا، الأرجنتين |
-| المغرب في 2026 طلّع منتخب أوروبي كبير بركلات الترجيح. مين هو؟ | هولندا | إسبانيا، البرتغال، ألمانيا |
+| على مين سجل كريستيانو وصاح «أنا رجعت» في 2026؟ | أوزبكستان | كولومبيا، الكونغو الديمقراطية، كرواتيا |
+| على مين سجل لامين يامال أول أهدافه المونديالية في 2026؟ | السعودية | الرأس الأخضر، أوروغواي، النمسا |
+| أي منتخب كبير طلّعه هالاند بهدفين من مونديال 2026؟ | البرازيل | إنجلترا، فرنسا، ألمانيا |
+| على مين فازت مصر بركلات الترجيح في مونديال 2026؟ | أستراليا | إيران، بلجيكا، الأرجنتين |
+| أي منتخب أوروبي طلّعه المغرب بركلات الترجيح في 2026؟ | هولندا | إسبانيا، البرتغال، ألمانيا |
 
 ### أرقام المونديال › رقم القميص (`cup-numbers` › `shirt`)
 
@@ -428,7 +421,7 @@ FIFA sources and authoritative match records; label the exact edition.
     {
       "familyKey": "career-path",
       "name": "مسار اللاعب",
-      "description": "سلسلة محطات لاعب في البطولة، واللاعب يعرف من هو.",
+      "description": "سلسلة محطات لاعب في البطولة، واللاعب يعرف من هو. بس لاعبين يعرفهم أي مشجع: نجوم منتخبات كبيرة أو فايزين بالكرة الذهبية أو هدافين مشهورين.",
       "playerSolve": "ابدأ من أول محطة؛ هي أضيق مفتاح.",
       "modality": "text",
       "scalability": "HIGH",
@@ -553,7 +546,7 @@ FIFA sources and authoritative match records; label the exact edition.
     {
       "familyKey": "odd-one-out",
       "name": "الشاذ من أربعة",
-      "description": "أربعة تجمعها صفة إلا واحدًا.",
+      "description": "أربعة تجمعها صفة إلا واحدًا. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. الشكل: «مين فيهم ما فاز بدوري الأبطال؟».",
       "playerSolve": "استنتج الصفة من ثلاثة ثم امشِ على الرابع.",
       "modality": "text",
       "scalability": "HIGH",
@@ -633,7 +626,7 @@ FIFA sources and authoritative match records; label the exact edition.
     {
       "familyKey": "name-fragment",
       "name": "جزء من الاسم",
-      "description": "جزء من اسم لاعب أو مدرب، واللاعب يكمّله.",
+      "description": "جزء من اسم لاعب أو مدرب، واللاعب يكمّله. الجزء اللي نسأل عنه يكون اسم ما ينقال كثير لنجم الكل يعرفه، مثل الاسم الكامل لبيليه. ممنوع «وش اسمه الأول؟» للاعب اسمه الأول مشهور.",
       "playerSolve": "الاسم الشهير بين الجماهير هو المطلوب غالبًا.",
       "modality": "text",
       "scalability": "HIGH",
@@ -650,7 +643,8 @@ FIFA sources and authoritative match records; label the exact edition.
         {
           "key": "first-name",
           "name": "الاسم الأول",
-          "brief": "اللقب معطى"
+          "brief": "اللقب معطى",
+          "status": "paused"
         },
         {
           "key": "surname",
@@ -665,7 +659,8 @@ FIFA sources and authoritative match records; label the exact edition.
         {
           "key": "initials",
           "name": "الحروف الأولى",
-          "brief": "حروف الاسم"
+          "brief": "حروف الاسم",
+          "status": "paused"
         }
       ],
       "capacity": 200
@@ -713,7 +708,7 @@ FIFA sources and authoritative match records; label the exact edition.
     {
       "familyKey": "title-count-choice",
       "name": "كم بطولة",
-      "description": "عدد ألقاب فريق في البطولة، بأربعة خيارات.",
+      "description": "عدد ألقاب فريق في البطولة، بأربعة خيارات. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. الشكل: «كم مرة أخذ ريال مدريد دوري الأبطال؟». ممنوع الشروط الإضافية.",
       "playerSolve": "قرّب العدد من فريق تعرف رصيده ثم عدّل.",
       "modality": "text",
       "scalability": "HIGH",
@@ -736,17 +731,20 @@ FIFA sources and authoritative match records; label the exact edition.
         {
           "key": "finals",
           "name": "النهائيات",
-          "brief": "عدد النهائيات المبلوغة"
+          "brief": "عدد النهائيات المبلوغة",
+          "status": "paused"
         },
         {
           "key": "semis",
           "name": "نصف النهائي",
-          "brief": "عدد مرات بلوغ نصف النهائي"
+          "brief": "عدد مرات بلوغ نصف النهائي",
+          "status": "paused"
         },
         {
           "key": "appearances",
           "name": "المشاركات",
-          "brief": "عدد المشاركات"
+          "brief": "عدد المشاركات",
+          "status": "paused"
         }
       ],
       "capacity": 200
@@ -950,12 +948,14 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "سنوات انتظار أول لقب"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: وقّفت مثلها في الأغاني لأنها رقم جاف."
     },
     {
       "familyKey": "final-attendance",
       "name": "حضور المباراة",
-      "description": "عدد من حضر مباراة من البطولة.",
+      "description": "عدد من حضر مباراة من البطولة. بس النهائيات المشهورة اللي يتذكرها الناس، مثل نهائي إسطنبول 2005 أو نهائي قطر 2022.",
       "playerSolve": "قدّر من سعة الملعب لا من شهرة المباراة.",
       "modality": "text",
       "scalability": "HIGH",
@@ -977,17 +977,20 @@ FIFA sources and authoritative match records; label the exact edition.
         {
           "key": "record",
           "name": "الرقم القياسي",
-          "brief": "أعلى حضور في البطولة"
+          "brief": "أعلى حضور في البطولة",
+          "status": "paused"
         },
         {
           "key": "smallest",
           "name": "الأقل",
-          "brief": "أقل حضور في نهائي"
+          "brief": "أقل حضور في نهائي",
+          "status": "paused"
         },
         {
           "key": "average",
           "name": "المعدل",
-          "brief": "معدل حضور نسخة"
+          "brief": "معدل حضور نسخة",
+          "status": "paused"
         }
       ],
       "capacity": 200
@@ -995,7 +998,7 @@ FIFA sources and authoritative match records; label the exact edition.
     {
       "familyKey": "career-total",
       "name": "إجمالي المسيرة",
-      "description": "حصيلة لاعب في البطولة عبر مشاركاته.",
+      "description": "حصيلة لاعب في البطولة عبر مشاركاته. الأهداف والبطولات بس. ممنوع المباريات والتمريرات الحاسمة وعدد النسخ.",
       "playerSolve": "اضرب معدّل النسخة في عدد النسخ التي شارك فيها.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1017,17 +1020,20 @@ FIFA sources and authoritative match records; label the exact edition.
         {
           "key": "appearances",
           "name": "المباريات",
-          "brief": "عدد المباريات"
+          "brief": "عدد المباريات",
+          "status": "paused"
         },
         {
           "key": "assists",
           "name": "الصناعات",
-          "brief": "صناعات البطولة"
+          "brief": "صناعات البطولة",
+          "status": "paused"
         },
         {
           "key": "editions",
           "name": "النسخ",
-          "brief": "عدد النسخ التي شارك فيها"
+          "brief": "عدد النسخ التي شارك فيها",
+          "status": "paused"
         }
       ],
       "capacity": 200
@@ -1035,7 +1041,7 @@ FIFA sources and authoritative match records; label the exact edition.
     {
       "familyKey": "top5-winners",
       "name": "أكثر 5 تتويجًا",
-      "description": "قائمة أكثر خمسة فرق تتويجًا.",
+      "description": "قائمة أكثر خمسة فرق تتويجًا. لازم المركز الخامس لحاله: لو تعادل الخامس والسادس، اترك القائمة.",
       "playerSolve": "الأسماء الكبيرة أولًا، والخامس هو موضع الخلاف.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1075,7 +1081,7 @@ FIFA sources and authoritative match records; label the exact edition.
     {
       "familyKey": "top5-scorers",
       "name": "أفضل 5 هدافين",
-      "description": "قائمة أكثر خمسة لاعبين تسجيلًا في البطولة.",
+      "description": "قائمة أكثر خمسة لاعبين تسجيلًا في البطولة. ثبّت القائمة على موسم محدد أو نسخة محددة، ومكتوب في السؤال: «أكثر 5 هدافين في موسم 2023-24». ممنوع «تاريخ الدوري». والمركز الخامس لازم يكون لحاله.",
       "playerSolve": "ابدأ بالمعاصرين ثم ارجع للتاريخ.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1092,7 +1098,8 @@ FIFA sources and authoritative match records; label the exact edition.
         {
           "key": "all-time",
           "name": "عبر التاريخ",
-          "brief": "هدافو البطولة"
+          "brief": "هدافو البطولة",
+          "status": "paused"
         },
         {
           "key": "one-edition",
@@ -1102,20 +1109,24 @@ FIFA sources and authoritative match records; label the exact edition.
         {
           "key": "finals",
           "name": "في النهائيات",
-          "brief": "من سجّل في النهائيات"
+          "brief": "من سجّل في النهائيات",
+          "status": "paused"
         },
         {
           "key": "country",
           "name": "من دولة",
-          "brief": "هدافو دولة"
+          "brief": "هدافو دولة",
+          "status": "paused"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "موقوفة: جدولها الوحيد «عبر التاريخ»، والمالك يبي موسم أو نسخة محددة (2026-12-26). ترجع لما يصير لها جدول موسم."
     },
     {
       "familyKey": "top5-appearances",
       "name": "أكثر 5 مشاركة",
-      "description": "قائمة أكثر خمسة لاعبين خوضًا للمباريات.",
+      "description": "قائمة أكثر خمسة لاعبين خوضًا للمباريات. لازم المركز الخامس لحاله: لو تعادل الخامس والسادس، اترك القائمة.",
       "playerSolve": "طول المسيرة أهم من المستوى هنا.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1443,7 +1454,7 @@ FIFA sources and authoritative match records; label the exact edition.
     {
       "familyKey": "shootout-score",
       "name": "نتيجة الترجيح",
-      "description": "ركلات ترجيح حسمت مباراة محددة، واللاعب يحدد نتيجتها.",
+      "description": "ركلات ترجيح حسمت مباراة محددة، واللاعب يحدد نتيجتها. نفس فكرة «نتيجة الترجيح» في دوري الأبطال، والسكوب الواحد فيه وحدة بس. بس المباريات اللي يتذكرها الناس.",
       "playerSolve": "عدد الركلات الضائعة هو ما يحدد الفارق، لا عدد المسجّلة.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1562,22 +1573,23 @@ FIFA sources and authoritative match records; label the exact edition.
     },
     {
       "familyKey": "group-missing-side",
-      "pausedFor": ["read-your-opponent"],
+      "pausedFor": [
+        "read-your-opponent"
+      ],
       "pausedReason": "تُخرج هذي العائلة نمط `match` — إجابة مكتوبة — و«اقرأ خصمك» تقبل `ryo` أو `multiple_choice` أو `closest` فقط، فيُرفض كل مرشّح منها آليًا مئة بالمئة قبل أن يراه أحد. وبقية العوائل المركّبة تُخرج اختيارًا من متعدد وتخدم الميكانيكا بلا مشكلة؛ هذي وحدها لا. موقوفة لهذي الميكانيكا حتى يُخرج المركّب لها أربعة خيارات — لا لعيب في العائلة.",
       "name": "الناقص من الجدول",
-      "description": "جدول مجموعة مرسوم وفيه صف واحد مخفي، واللاعب يحدد المنتخب الناقص.",
+      "description": "جدول مجموعة مرسوم وفيه صف واحد مخفي، واللاعب يحدد المنتخب الناقص. لـ«اقرأ خصمك» بس: الجدول ما ينقرا بسرعة القنبلة.",
       "playerSolve": "اقرأ النقاط والفوارق المعروضة: الصف المخفي له موقع واحد يصح فيه.",
       "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice",
-        "match"
+        "multiple_choice"
       ],
       "variants": [
         {
@@ -1650,7 +1662,8 @@ FIFA sources and authoritative match records; label the exact edition.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: جملتها طويلة ولازم تنقرا مرتين.",
       "variants": [
         {
           "key": "event",
@@ -1670,7 +1683,7 @@ FIFA sources and authoritative match records; label the exact edition.
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض لقطة أصلية من كأس العالم فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص منتخب الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "description": "تُعرض لقطة أصلية من كأس العالم فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص منتخب الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي). بس قميص لونه واحد وواضح في الصورة، مثل أحمر ليفربول. ممنوع القمصان المخططة والشعارات اللي فيها أكثر من لون.",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
@@ -5969,13 +5982,6 @@ FIFA sources and authoritative match records; label the exact edition.
           "capacity": 7
         },
         {
-          "key": "wc26-what",
-          "name": "وش صار؟",
-          "brief": "حكاية من مدرجات 2026 أو ملاعبها؛ السؤال والخيارات من bank بالحرف.",
-          "evidenceType": "none",
-          "capacity": 7
-        },
-        {
           "key": "wc26-against",
           "name": "على مين؟",
           "brief": "خصم لحظة مشهورة في 2026؛ السؤال والخيارات من bank بالحرف.",
@@ -6005,7 +6011,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "The reigning European champions took down the reigning world champion, when Ferran Torres scored in the 106th minute of the final to beat Argentina."
             }
           ],
-          "prompt": "مين سجل هدف فوز إسبانيا على الأرجنتين في نهائي 2026؟",
+          "prompt": "مين سجل هدف فوز إسبانيا في نهائي 2026؟",
           "options": [
             "فيران توريس",
             "ميكيل ميرينو",
@@ -6044,7 +6050,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "Mikel Merino Delivers Late Winners For Spain"
             }
           ],
-          "prompt": "أي لاعب إسباني نزل احتياط في 2026 وسجل هدف الفوز آخر الوقت مرتين ورا بعض؟",
+          "prompt": "أي بديل إسباني سجل هدف الفوز مرتين في مونديال 2026؟",
           "options": [
             "ميكيل ميرينو",
             "فيران توريس",
@@ -6078,7 +6084,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "Enzo Fernandez was sent off for a second yellow card after a poor tackle on Pau Cubarsi."
             }
           ],
-          "prompt": "مين اللي طلع له الأحمر من الأرجنتين وهم يلعبون نهائي 2026 قدام إسبانيا؟",
+          "prompt": "مين انطرد من الأرجنتين في نهائي 2026؟",
           "options": [
             "إنزو فرنانديز",
             "دي بول",
@@ -6117,7 +6123,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "Vozinha, Cape Verde's 40-year-old goalkeeper, leapt to his left to slap away Lionel Messi's quick free kick in the 73rd minute that was headed to the upper corner, keeping the score 1-1."
             }
           ],
-          "prompt": "الحارس «فوزينيا»، عمره 40 وصار نجم السوشال في مونديال 2026. مع أي منتخب؟",
+          "prompt": "مع أي منتخب لعب الحارس «فوزينيا» في مونديال 2026؟",
           "options": [
             "الرأس الأخضر",
             "كوراساو",
@@ -6151,7 +6157,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "In the 67th minute Ziko made it 2–0 when he finished from six yards out after a low cross from Haissem Hassan from the right."
             }
           ],
-          "prompt": "مين سجل هدف مصر الثاني لما تقدمت 2-0 على الأرجنتين في 2026؟",
+          "prompt": "مين سجل هدف مصر الثاني على الأرجنتين في 2026؟",
           "options": [
             "مصطفى زيكو",
             "محمد صلاح",
@@ -6190,7 +6196,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "Mora became the youngest player for Mexico since Manuel \"Chaquetas\" Rosas, who represented the team at the inaugural World Cup in the 1930 World Cup."
             }
           ],
-          "prompt": "مين كان أصغر لاعب في مونديال 2026، عمره 17 سنة؟",
+          "prompt": "مين كان أصغر لاعب في مونديال 2026؟",
           "options": [
             "جيلبرتو مورا",
             "لامين يامال",
@@ -6224,7 +6230,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "Days later, FIFA lifted the ban after reports emerged that President Donald Trump had called FIFA president Gianni Infantino to request a review of Balogun's red card."
             }
           ],
-          "prompt": "أي مهاجم أمريكي أخذ كرت أحمر في 2026 والفيفا سمحت له يلعب المباراة اللي بعدها؟",
+          "prompt": "أي مهاجم أمريكي أخذ كرت أحمر في مونديال 2026؟",
           "options": [
             "بالوغون",
             "بوليسيك",
@@ -6235,259 +6241,6 @@ FIFA sources and authoritative match records; label the exact edition.
             "نجم أمريكا الأول في نفس البطولة",
             "جناح أمريكا وولد النجم جورج ويا",
             "مهاجم أمريكا الثاني"
-          ]
-        },
-        {
-          "key": "c26-flute",
-          "variant": "wc26-what",
-          "difficulty": "medium",
-          "brief": "Mbappé mimed playing a flute after his first goal in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
-          "subject": [
-            "Kylian Mbappé",
-            "2026"
-          ],
-          "readings": [
-            {
-              "source": "ESPN",
-              "url": "https://africa.espn.com/football/story/_/id/49094331/how-james-corden-inspired-kylian-mbappe-new-celebration",
-              "quote": "Corden then pulled out a flute as Mbappé was challenged to show off his skills."
-            },
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/person/player/kylian-mbappes-unusual-celebration-for-france-against-senegal-explained",
-              "quote": "Corden then pulled out a flute for Mbappe, with the former Paris Saint-Germain striker playing a couple of notes."
-            },
-            {
-              "source": "FOX Sports",
-              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
-              "quote": "After finding the back of the net, Mbappé ran to the corner flag and started playing an imaginary flute with his hands, which made the rounds on social media afterward."
-            }
-          ],
-          "prompt": "مبابي سجل أول أهدافه في 2026 واحتفل كأنه يعزف على آلة. وش هي؟",
-          "options": [
-            "ناي (فلوت)",
-            "كمان",
-            "بيانو",
-            "طبلة"
-          ],
-          "reasons": [
-            "احتفال مشهور للاعبين ثانيين",
-            "آلة معروفة، بس مو اللي قلّدها",
-            "آلة الجماهير، بس مو اللي قلّدها"
-          ]
-        },
-        {
-          "key": "c26-viking",
-          "variant": "wc26-what",
-          "difficulty": "easy",
-          "brief": "Norway's fans did the Viking row in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
-          "subject": [
-            "Norway",
-            "Viking row",
-            "2026"
-          ],
-          "readings": [
-            {
-              "source": "FOX Sports",
-              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
-              "quote": "Fans also brought the Viking row to New York City’s Times Square."
-            },
-            {
-              "source": "The Star (Malaysia)",
-              "url": "https://www.thestar.com.my/starpicks/2026/07/20/fifa-world-cup-highlights-the-biggest-moments-from-the-tournament",
-              "quote": "Norway’s fans brought a little Viking magic to the World Cup with their iconic “Viking Row” celebration."
-            }
-          ],
-          "prompt": "جمهور النرويج في 2026 اشتهر بحركة جماعية في المدرجات. وش كانوا يسوون؟",
-          "options": [
-            "يجدّفون",
-            "يصفقون فوق روسهم",
-            "ينطون وظهورهم للملعب",
-            "يلوّحون بالمناديل"
-          ],
-          "reasons": [
-            "تصفيق جمهور آيسلندا المشهور",
-            "احتفال جمهور مانشستر سيتي",
-            "عادة جماهير إسبانيا"
-          ]
-        },
-        {
-          "key": "c26-keyne",
-          "variant": "wc26-what",
-          "difficulty": "medium",
-          "brief": "Lamine Yamal's little brother Keyne became a star of the stands in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
-          "subject": [
-            "Keyne Yamal",
-            "2026"
-          ],
-          "readings": [
-            {
-              "source": "ESPN",
-              "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
-              "quote": "While Lamine Yamal was busy turning heads for Spain on the pitch, it was his younger brother, Keyne, who stole the show while cheering his elder sibling on from the stands."
-            },
-            {
-              "source": "FOX Sports",
-              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
-              "quote": "Keyne Yamal became a popular figure on social media during Spain's World Cup campaign with his great reactions in the stands and interactions with big brother’s teammates on the pitch."
-            }
-          ],
-          "prompt": "طفل صغير خطف الكاميرات في مدرجات مونديال 2026 وهو يشجع أخوه. مين أخوه؟",
-          "options": [
-            "لامين يامال",
-            "نيكو ويليامز",
-            "كيليان مبابي",
-            "جود بيلينغهام"
-          ],
-          "reasons": [
-            "أخوه المشهور إنياكي لاعب",
-            "أخوه إيثان لاعب",
-            "أخوه جوب لاعب"
-          ]
-        },
-        {
-          "key": "c26-roads",
-          "variant": "wc26-what",
-          "difficulty": "medium",
-          "brief": "Country Roads became the American fans' anthem in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
-          "subject": [
-            "USA",
-            "2026"
-          ],
-          "readings": [
-            {
-              "source": "FOX Sports",
-              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
-              "quote": "As the full-time whistle blew at Seattle Stadium confirming that the U.S. had clinched a spot in the 2026 World Cup knockout rounds, John Denver’s \"Take Me Home, Country Roads\" sounded."
-            },
-            {
-              "source": "Sports Illustrated",
-              "url": "https://www.si.com/soccer/top-moments-2026-world-cup-ranked",
-              "quote": "The noise throughout the two games, including the round of 16, was a constant introduction of “Country Roads” as a victory song brought a college football vibe to U.S. soccer support, which finally seemed to break out at this tournament."
-            }
-          ],
-          "prompt": "أي أغنية صارت نشيد جمهور أمريكا في مونديال 2026؟",
-          "options": [
-            "Country Roads",
-            "Sweet Caroline",
-            "YMCA",
-            "Seven Nation Army"
-          ],
-          "reasons": [
-            "نشيد جمهور إنجلترا",
-            "تنلعب في ملاعب أمريكا كثير",
-            "نشيد جماهير أوروبا"
-          ]
-        },
-        {
-          "key": "c26-merlin",
-          "variant": "wc26-what",
-          "difficulty": "hard",
-          "brief": "Merlin the duck was a viral star of the 2026 World Cup. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
-          "subject": [
-            "Merlin",
-            "2026"
-          ],
-          "readings": [
-            {
-              "source": "Gulf News",
-              "url": "https://gulfnews.com/sport/football/world-cup/meet-merlin-the-duck-the-unexpected-star-of-fifa-world-cup-2026-in-mexico-1.500575943",
-              "quote": "Meet Merlin: a two-year-old duck, World Cup superfan, and the internet’s new favourite football sensation."
-            },
-            {
-              "source": "PBS",
-              "url": "https://pbs.org/newshour/world/meet-merlin-the-duck-a-mexico-city-streetside-regular-turned-world-cup-mascot",
-              "quote": "A duck named Merlin wears a Mexico national soccer team jersey, during the World Cup in Mexico City on Monday."
-            },
-            {
-              "source": "ESPN",
-              "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
-              "quote": "Ranking the 2026 World Cup's best viral moments, from Merlin the Duck to the Viking Row"
-            }
-          ],
-          "prompt": "«ميرلين» صار ترند في مونديال 2026. وش هو؟",
-          "options": [
-            "بطة",
-            "أخطبوط",
-            "كلب",
-            "قطة"
-          ],
-          "reasons": [
-            "أشهر أخطبوط، بول، كان في 2010",
-            "بيكلز لقى الكأس في 1966",
-            "قطة «أخيل» توقعت نتائج 2018"
-          ]
-        },
-        {
-          "key": "c26-henderson",
-          "variant": "wc26-what",
-          "difficulty": "medium",
-          "brief": "Jordan Henderson broke his wrist jumping the boards after beating Mexico in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
-          "subject": [
-            "Jordan Henderson",
-            "England 2026"
-          ],
-          "readings": [
-            {
-              "source": "FourFourTwo",
-              "url": "https://www.fourfourtwo.com/features/footballers-who-suffered-ridiculous-injuries",
-              "quote": "After joining his team-mates in a rendition of 'Wonderwall' in front of the travelling England supporters, Henderson vaulted the advertising boards to return to the dressing room but slipped on landing and fell awkwardly on his wrist."
-            },
-            {
-              "source": "ESPN",
-              "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
-              "quote": "There were questions asked when Thomas Tuchel deigned to include Jordan Henderson in his England World Cup squad but few can argue with the impact the 36-year-old Brentford midfielder had on the tournament -- specifically the impact he made just beside the advertising boards at the Azteca Stadium."
-            }
-          ],
-          "prompt": "هندرسون ما لعب ولا دقيقة قدام المكسيك في 2026، ومع كذا انكسرت يده بعد المباراة. كيف؟",
-          "options": [
-            "طاح وهو ينط لوحات الإعلان",
-            "ضربته كرة وهو على الدكة",
-            "تزحلق في غرفة الملابس",
-            "انصدم بحارس المرمى وهو يحتفل"
-          ],
-          "reasons": [
-            "كان على الدكة فعلًا، بس مو هذا السبب",
-            "كان راجع للغرفة وما وصلها",
-            "انصاب بعد الاحتفال، بس لحاله"
-          ]
-        },
-        {
-          "key": "c26-halftime",
-          "variant": "wc26-what",
-          "difficulty": "medium",
-          "brief": "The 2026 final was the first with a half-time show. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
-          "subject": [
-            "2026 final"
-          ],
-          "readings": [
-            {
-              "source": "Al Jazeera",
-              "url": "https://www.aljazeera.com/amp/sports/2026/7/20/key-takeaways-from-the-world-cup-2026-final-as-spain-beat-argentina",
-              "quote": "Then, there was the overblown final, presented with two hydration breaks, plus a 27-minute half-time show – delays that could only take away from the drama."
-            },
-            {
-              "source": "ESPN",
-              "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
-              "quote": "The first-ever World Cup final halftime show flagrantly infringed FIFA's own laws of the game by extending well beyond the regulation 15 minutes allowed for halftime, with the 11-minute extravaganza squeezing in performances by Madonna, Justin Bieber, BTS, Shakira, Coldplay and even The Muppets."
-            },
-            {
-              "source": "Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
-              "quote": "The final match featured the first-ever Super Bowl–style halftime show in FIFA World Cup history."
-            }
-          ],
-          "prompt": "وش الشي اللي صار لأول مرة في نهائي مونديال 2026؟",
-          "options": [
-            "حفلة غنائية بين الشوطين",
-            "الحسم بركلات ترجيح",
-            "استخدام الـVAR",
-            "طرد لاعب"
-          ],
-          "reasons": [
-            "صار في نهائيات قبله، آخرها 2022",
-            "بدأ من مونديال 2018",
-            "زيدان انطرد في نهائي 2006"
           ]
         },
         {
@@ -6516,7 +6269,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "After the game, the 41-year-old global star told a TV camera, \"I’m back,\" to show he was looking to keep up with the game’s best attackers."
             }
           ],
-          "prompt": "كريستيانو صاح للكاميرا «أنا رجعت» بعد ما سجل في 2026. على مين؟",
+          "prompt": "على مين سجل كريستيانو وصاح «أنا رجعت» في 2026؟",
           "options": [
             "أوزبكستان",
             "كولومبيا",
@@ -6550,7 +6303,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "Lamine Yamal needed just over 10 minutes to opening the scoring in Spain’s Group H encounter with Saudi Arabia, adding himself to the history books in the process."
             }
           ],
-          "prompt": "لامين يامال سجل أول هدف له في كأس العالم سنة 2026. على مين؟",
+          "prompt": "على مين سجل لامين يامال أول أهدافه المونديالية في 2026؟",
           "options": [
             "السعودية",
             "الرأس الأخضر",
@@ -6584,7 +6337,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "Schjelderup delivered both crosses for Haaland's two goals, and Bobb's north-south running stretched Brazil on the other flank."
             }
           ],
-          "prompt": "هالاند سجل هدفين آخر المباراة وطلّع منتخب كبير من مونديال 2026. مين هو؟",
+          "prompt": "أي منتخب كبير طلّعه هالاند بهدفين من مونديال 2026؟",
           "options": [
             "البرازيل",
             "إنجلترا",
@@ -6618,7 +6371,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "Egypt has qualified for the FIFA World Cup on four occasions: in 1934, where it became the first Middle Eastern and African team to play in the World Cup, 1990, 2018, and 2026. they have produced 5 draws, 6 losses, and 2 wins in the competition, beating New Zealand and Australia via penalties in the knockouts during the 2026 World Cup."
             }
           ],
-          "prompt": "مصر في 2026 فازت بركلات الترجيح في أول دور إقصائي. على مين؟",
+          "prompt": "على مين فازت مصر بركلات الترجيح في مونديال 2026؟",
           "options": [
             "أستراليا",
             "إيران",
@@ -6652,7 +6405,7 @@ FIFA sources and authoritative match records; label the exact edition.
               "quote": "The Netherlands became yet another major European power to crash out of the 2026 FIFA World Cup when it was eliminated by Morocco in a shootout after a 1-1 draw."
             }
           ],
-          "prompt": "المغرب في 2026 طلّع منتخب أوروبي كبير بركلات الترجيح. مين هو؟",
+          "prompt": "أي منتخب أوروبي طلّعه المغرب بركلات الترجيح في 2026؟",
           "options": [
             "هولندا",
             "إسبانيا",
@@ -6665,7 +6418,8 @@ FIFA sources and authoritative match records; label the exact edition.
             "طلّعتها باراغواي بالترجيح في 2026"
           ]
         }
-      ]
+      ],
+      "capacity": 12
     },
     {
       "familyKey": "cup-numbers",

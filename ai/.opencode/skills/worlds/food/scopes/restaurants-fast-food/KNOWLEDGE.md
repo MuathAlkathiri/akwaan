@@ -112,18 +112,22 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 |---|---|---|---|---|---|---|---|
 | `dish-ingredients` | لا تحرقها: مكوّنات الطبق | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | la_tahriqha | paused |
 | `food-photo` | وش هالمطعم أو الوجبة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
-| `chain-history` | أول فرع وين؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `chain-history` | أول فرع وين؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `restaurant-signature-item-open` | الوجبة من أي مطعم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `restaurant-specialty-open` | وش تخصص المطعم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `restaurant-brand-look-open` | لون الشعار والعلبة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `restaurant-everyday-pick-open` | مين فيهم؟ (فروقات سهلة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
-| `big-mac-index` | مؤشر البيق ماك | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `big-mac-index` | مؤشر البيق ماك | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `order-position` | بين مرجعين | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
-| `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `restaurant-calories-open` | كم سعرة في وجبة المطعم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `restaurant-calories-open` | كم سعرة في وجبة المطعم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `character-colour-recall` | لون الغلاف / الكوب | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `menu-inside` | من المنيو: وش فيه؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `menu-count` | من المنيو: كم فيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `how-many-in-it` | كم وحدة فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `goes-with` | وش يجي معها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `restaurant-logo` | شعار مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `food-call-mimic` | نداءات الأكل | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
 ## Machine-Readable Family Catalog
 
@@ -209,7 +213,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: كتبت «ممل»، ومدينة أول فرع ما تهم أحد.",
       "variants": [
         {
           "key": "first-branch",
@@ -284,7 +289,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
     {
       "familyKey": "restaurant-brand-look-open",
       "name": "لون الشعار والعلبة",
-      "description": "سؤال سهل وبصري من الذاكرة اليومية عن لون شعار أو علامة مميّزة واضحة لسلسلة مطاعم معروفة في السعودية (مثل: التاج في شعار برجر كنج، حرف M الذهبي في ماكدونالدز، الرقم 31 في شعار باسكن روبنز، ألوان شعار دانكن البرتقالي والوردي). ممنوع أسئلة شخصيات المطاعم (المسكوت) لأنها محذوفة من التصميم، وبحياد تام بدون مقاطعة أو سياسة.",
+      "description": "سؤال سهل وبصري من الذاكرة اليومية عن لون شعار أو علامة مميّزة واضحة لسلسلة مطاعم معروفة في السعودية (مثل: التاج في شعار برجر كنج، حرف M الذهبي في ماكدونالدز، الرقم 31 في شعار باسكن روبنز، ألوان شعار دانكن البرتقالي والوردي). ممنوع أسئلة شخصيات المطاعم (المسكوت) لأنها محذوفة من التصميم، وبحياد تام بدون مقاطعة أو سياسة. ارفع الصعوبة شوي: ممنوع لون شعار يعرفه كل طفل مثل ماكدونالدز. اسأل عن تفصيلة نشوفها كثير وما ننتبه لها، مثل اللون الثاني في الشعار أو شكله.",
       "playerSolve": "تخيّل لوحة المطعم أو علبته واختر التفاصيل الصح.",
       "modality": "text",
       "evidenceType": "none",
@@ -310,7 +315,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
     {
       "familyKey": "restaurant-everyday-pick-open",
       "name": "مين فيهم؟ (فروقات سهلة)",
-      "description": "مقارنة سهلة وممتعة بين 4 سلاسل مطاعم أو قهوة تعمل في السعودية، وواحدة بس ينطبق عليها الوصف اليومي البسيط (مثل: أي مطعم من هذولا سعودي الأصل؟ ← البيك أو هرفي أو كودو أو الطازج؛ أي سلسلة قهوة كندية الأصل؟ ← تيم هورتنز؛ أي مطعم مشهور بإنك تختار خبزك وإضافاتك بنفسك؟ ← صب واي). ممنوع عدد الفروع أو الأسعار المتغيرة أو أي سياق مقاطعة أو سياسة.",
+      "description": "مقارنة سهلة وممتعة بين 4 سلاسل مطاعم أو قهوة تعمل في السعودية، وواحدة بس ينطبق عليها الوصف اليومي البسيط (مثل: أي مطعم من هذولا سعودي الأصل؟ ← البيك أو هرفي أو كودو أو الطازج؛ أي سلسلة قهوة كندية الأصل؟ ← تيم هورتنز؛ أي مطعم مشهور بإنك تختار خبزك وإضافاتك بنفسك؟ ← صب واي). ممنوع عدد الفروع أو الأسعار المتغيرة أو أي سياق مقاطعة أو سياسة. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. الشكل: «مين فيهم…؟».",
       "playerSolve": "فرّق بين السلاسل المعروفة واختر المطعم الوحيد اللي ينطبق عليه الوصف.",
       "modality": "text",
       "evidenceType": "none",
@@ -351,7 +356,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: تخمين أسعار بس.",
       "variants": [
         {
           "key": "price-in-country",
@@ -410,7 +416,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: خط زمني، وكنت حاذفه من تصميم الأكل.",
       "variants": [
         {
           "key": "year-between-anchors",
@@ -439,7 +446,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: سعرات وأرقام تغذية. تحسها درس مو لعبة.",
       "variants": [
         {
           "key": "menu-item-calories",
@@ -1451,6 +1459,780 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           }
         }
       ]
+    },
+    {
+      "familyKey": "how-many-in-it",
+      "name": "كم وحدة فيها؟",
+      "description": "كم حبة في العلبة أو كم مكوّن في الأكلة. رقم صغير يتخيله اللاعب، مو سعرات ولا سنوات. السؤال وجوابه من bank بالحرف (content-sources/food/restaurants-fast-food/how-many-in-it.json).",
+      "playerSolve": "تخيّل العلبة مفتوحة قدامك وعدّ.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "in-the-pack",
+          "name": "في العلبة",
+          "brief": "How many pieces come in a pack everybody has opened.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 1
+        },
+        {
+          "key": "in-the-dish",
+          "name": "في الأكلة",
+          "brief": "How many of something a well-known dish or drink holds.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "capacity": 5,
+      "bank": [
+        {
+          "key": "rff-many-kfc-spices",
+          "variant": "in-the-dish",
+          "difficulty": "medium",
+          "brief": "خلطة كنتاكي السرية فيها 11 نوع من الأعشاب والبهارات.",
+          "subject": [
+            "كنتاكي",
+            "KFC"
+          ],
+          "prompt": "كم نوع بهار وعشب في خلطة كنتاكي السرية؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "نوع"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/KFC",
+              "quote": "seasoned with Colonel Harland Sanders' \"Original Recipe\" of 11 herbs and spices"
+            }
+          ]
+        },
+        {
+          "key": "rff-many-nugget-shapes",
+          "variant": "in-the-dish",
+          "difficulty": "hard",
+          "brief": "ماك ناجتس له 4 أشكال ثابتة: الجرس والكورة والجزمة والفيونكة.",
+          "subject": [
+            "ماك ناجتس",
+            "Chicken McNuggets"
+          ],
+          "prompt": "كم شكل مختلف لحبات ماك ناجتس؟",
+          "correctValue": 4,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "شكل"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Chicken_McNuggets",
+              "quote": "the nuggets come in four shapes: the bell, the bone (or the bow-tie), the ball and the boot"
+            }
+          ]
+        },
+        {
+          "key": "rff-many-big-mac-bun",
+          "variant": "in-the-dish",
+          "difficulty": "easy",
+          "brief": "البيج ماك فيه 3 قطع خبز.",
+          "subject": [
+            "بيج ماك",
+            "Big Mac"
+          ],
+          "prompt": "كم قطعة خبز في البيج ماك؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "قطعة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Big_Mac",
+              "quote": "The Big Mac features a three-slice sesame-seed bun containing two beef patties"
+            }
+          ]
+        },
+        {
+          "key": "rff-many-crazy-bread",
+          "variant": "in-the-pack",
+          "difficulty": "medium",
+          "brief": "طلب كريزي بريد من ليتل سيزرز فيه 8 أصابع خبز.",
+          "subject": [
+            "كريزي بريد",
+            "Crazy Bread",
+            "Little Caesars"
+          ],
+          "prompt": "كم صباع في طلب كريزي بريد من ليتل سيزرز؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "صباع"
+          },
+          "readings": [
+            {
+              "source": "mashed.com",
+              "url": "https://www.mashed.com/741663/little-caesars-crazy-bread-what-to-know-before-ordering",
+              "quote": "an order of Crazy Bread, which includes eight breadsticks"
+            }
+          ]
+        },
+        {
+          "key": "rff-many-five-guys-toppings",
+          "variant": "in-the-dish",
+          "difficulty": "hard",
+          "brief": "فايف قايز يخليك تختار من 15 إضافة مجانية للبرجر.",
+          "subject": [
+            "فايف قايز",
+            "Five Guys"
+          ],
+          "prompt": "كم إضافة مجانية تختار منها في فايف قايز؟",
+          "correctValue": 15,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "إضافة"
+          },
+          "readings": [
+            {
+              "source": "fiveguys.com",
+              "url": "https://www.fiveguys.com/support-hub/faqs/",
+              "quote": "Choose from 15 free toppings"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Five_Guys",
+              "quote": "Customers may select from 15 toppings at no charge."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "goes-with",
+      "name": "وش يجي معها؟",
+      "description": "وش ينحط مع الأكلة أو جواها أو فوقها. الأكلة مشهورة والاختيارات كلها تنأكل. السؤال وجوابه من bank بالحرف (content-sources/food/restaurants-fast-food/goes-with.json).",
+      "playerSolve": "تذكّر آخر مرة أكلتها وش كان معها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "sauce-or-side",
+          "name": "معها",
+          "brief": "The sauce or the side a dish is served with.",
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "filling",
+          "name": "جواها",
+          "brief": "What a stuffed or rolled dish holds inside.",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "on-top",
+          "name": "فوقها",
+          "brief": "What is put on top of a dish.",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "capacity": 14,
+      "bank": [
+        {
+          "key": "rff-with-albaik-garlic",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "الصوص المشهور مع وجبة البيك هو الثوم.",
+          "subject": [
+            "البيك",
+            "Albaik"
+          ],
+          "prompt": "وش الصوص المشهور مع وجبة البيك؟",
+          "options": [
+            "ثوم",
+            "رانش",
+            "باربكيو",
+            "هني ماسترد"
+          ],
+          "reasons": [
+            "صوص دجاج معروف في مطاعم ثانية",
+            "يجي مع الناجتس في مطاعم ثانية",
+            "صوص دجاج منتشر"
+          ],
+          "readings": [
+            {
+              "source": "albaik.com",
+              "url": "https://www.albaik.com/menu",
+              "quote": "Fries with Garlic Sauce"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D9%83",
+              "quote": "صلصة ثوم البيك"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-filet-o-fish-tartar",
+          "variant": "filling",
+          "difficulty": "medium",
+          "brief": "الصوص داخل فيليه أو فيش من ماكدونالدز هو التارتار.",
+          "subject": [
+            "فيليه أو فيش",
+            "Filet-O-Fish"
+          ],
+          "prompt": "وش الصوص اللي داخل برجر «فيليه أو فيش»؟",
+          "options": [
+            "تارتار",
+            "باربكيو",
+            "هني ماسترد",
+            "ثوم"
+          ],
+          "reasons": [
+            "من صوصات ماكدونالدز المعروفة",
+            "صوص ساندوتشات معروف",
+            "موجود في ماك أرابيا"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Filet-O-Fish",
+              "quote": "a fried breaded fish fillet, a steamed bun, tartar sauce, and pasteurized American cheese"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-kfc-coleslaw",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "السلطة المشهورة جنب دجاج كنتاكي هي الكول سلو.",
+          "subject": [
+            "كنتاكي",
+            "KFC"
+          ],
+          "prompt": "وش السلطة المشهورة جنب دجاج كنتاكي؟",
+          "options": [
+            "كول سلو",
+            "تبولة",
+            "فتوش",
+            "سلطة يونانية"
+          ],
+          "reasons": [
+            "سلطة مفرومة بعد",
+            "سلطة معروفة على سفرتنا",
+            "سلطة مطاعم معروفة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/KFC",
+              "quote": "Side dishes often include French fries, coleslaw, barbecue baked beans, corn on the cob"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-papa-johns-garlic",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "بابا جونز مشهور بصوص الثوم اللي تغمس فيه أطراف البيتزا.",
+          "subject": [
+            "بابا جونز",
+            "Papa Johns"
+          ],
+          "prompt": "وش صوص التغميس المشهور مع بيتزا بابا جونز؟",
+          "options": [
+            "ثوم",
+            "طحينة",
+            "تارتار",
+            "ترياكي"
+          ],
+          "reasons": [
+            "صوص أبيض معروف عندنا",
+            "صوص أبيض للتغميس",
+            "صوص مطاعم معروف"
+          ],
+          "readings": [
+            {
+              "source": "papajohns.sa",
+              "url": "https://www.papajohns.sa/ingredients",
+              "quote": "perfect for dipping into our delicious Special Garlic Sauce"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-whopper-mayo",
+          "variant": "filling",
+          "difficulty": "medium",
+          "brief": "الصوص الأبيض في وبر برجر كنج هو المايونيز.",
+          "subject": [
+            "وبر",
+            "Whopper"
+          ],
+          "prompt": "وش الصوص الأبيض اللي داخل برجر «وبر»؟",
+          "options": [
+            "مايونيز",
+            "رانش",
+            "تارتار",
+            "طحينة"
+          ],
+          "reasons": [
+            "أبيض ومعروف في البرجر",
+            "أبيض بس للسمك",
+            "أبيض بس للشاورما والفلافل"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Whopper",
+              "quote": "sesame seed bun, mayonnaise, lettuce, tomato, pickles, ketchup, and sliced onion"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-big-mac-sesame",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "خبز البيج ماك فوقه سمسم.",
+          "subject": [
+            "بيج ماك",
+            "Big Mac"
+          ],
+          "prompt": "وش الحبوب اللي فوق خبز البيج ماك؟",
+          "options": [
+            "سمسم",
+            "حبة البركة",
+            "شوفان",
+            "بذور الشيا"
+          ],
+          "reasons": [
+            "تنرش على الفطاير والخبز",
+            "ينرش على خبز البر",
+            "بذور صغيرة معروفة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Big_Mac",
+              "quote": "The Big Mac features a three-slice sesame-seed bun"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-popeyes-pickles",
+          "variant": "filling",
+          "difficulty": "medium",
+          "brief": "ساندوتش الدجاج المشهور من بوبايز فيه مخلل مع المايونيز.",
+          "subject": [
+            "بوبايز",
+            "Popeyes"
+          ],
+          "prompt": "وش يحطون مع الدجاج في ساندوتش بوبايز المشهور؟",
+          "options": [
+            "مخلل خيار",
+            "حلقات أناناس",
+            "زيتون أسود",
+            "ذرة"
+          ],
+          "reasons": [
+            "إضافة برجر معروفة",
+            "إضافة ساندوتشات معروفة",
+            "جنب الدجاج مو داخله"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Popeyes",
+              "quote": "made of buttermilk-battered white meat on a brioche bun along with pickles and mayonnaise"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-mcflurry-oreo",
+          "variant": "on-top",
+          "difficulty": "easy",
+          "brief": "أشهر بسكويت مع ماك فلوري هو أوريو، وهو أول نكهة نزلت.",
+          "subject": [
+            "ماك فلوري",
+            "McFlurry"
+          ],
+          "prompt": "وش البسكويت المشهور مع ماك فلوري؟",
+          "options": [
+            "أوريو",
+            "دايجستف",
+            "بسكويت الشاي",
+            "أبو ولد"
+          ],
+          "reasons": [
+            "بسكويت حلا معروف",
+            "بسكويت كل بيت",
+            "بسكويت بقالة مشهور"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/McFlurry",
+              "quote": "The first McFlurry, which was Oreo-flavored, was sold on June 7, 1995."
+            }
+          ]
+        },
+        {
+          "key": "rff-with-meat-shawarma-tahini",
+          "variant": "sauce-or-side",
+          "difficulty": "easy",
+          "brief": "شاورما اللحم يجي معها صوص الطحينة.",
+          "subject": [
+            "شاورما اللحم",
+            "Beef shawarma"
+          ],
+          "prompt": "وش الصوص المشهور مع شاورما اللحم؟",
+          "options": [
+            "طحينة",
+            "رانش",
+            "باربكيو",
+            "هني ماسترد"
+          ],
+          "reasons": [
+            "صوص أبيض بعد",
+            "صوص لحم معروف",
+            "صوص ساندوتشات معروف"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Shawarma",
+              "quote": "Tarator sauce is made from garlic, tahini sauce, lemon, and water, and is served with beef shawarma"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-crazy-bread-parmesan",
+          "variant": "on-top",
+          "difficulty": "medium",
+          "brief": "كريزي بريد من ليتل سيزرز ينرش فوقه جبن بارميزان.",
+          "subject": [
+            "كريزي بريد",
+            "Crazy Bread"
+          ],
+          "prompt": "وش الجبن اللي ينرش فوق كريزي بريد؟",
+          "options": [
+            "بارميزان",
+            "فيتا",
+            "حلوم",
+            "شيدر"
+          ],
+          "reasons": [
+            "جبن يتفتت فوق الأكل",
+            "جبن معروف مع الخبز",
+            "أشهر جبن مبشور"
+          ],
+          "readings": [
+            {
+              "source": "mashed.com",
+              "url": "https://www.mashed.com/741663/little-caesars-crazy-bread-what-to-know-before-ordering",
+              "quote": "covered in garlic butter and Parmesan cheese, and served with sauce for dipping"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-texas-biscuit-honey",
+          "variant": "on-top",
+          "difficulty": "medium",
+          "brief": "بسكويت تكساس تشيكن مشهور بزبدة العسل.",
+          "subject": [
+            "تكساس تشيكن",
+            "Texas Chicken"
+          ],
+          "prompt": "وش الطعم الحلو المشهور في بسكويت تكساس تشيكن؟",
+          "options": [
+            "عسل",
+            "كراميل",
+            "شوكولاتة",
+            "فراولة"
+          ],
+          "reasons": [
+            "طعم حلا معروف",
+            "أشهر طعم للبسكويت",
+            "طعم مربى معروف"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Texas_Chicken",
+              "quote": "most known for its fried chicken, honey-butter biscuits and jalapenos"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-boston-kreme-custard",
+          "variant": "filling",
+          "difficulty": "medium",
+          "brief": "دونات بوسطن كريم من دانكن محشية كاسترد وفوقها شوكولاتة.",
+          "subject": [
+            "بوسطن كريم",
+            "Boston Kreme"
+          ],
+          "prompt": "وش حشوة دونات «بوسطن كريم» من دانكن؟",
+          "options": [
+            "كاسترد",
+            "مربى فراولة",
+            "كراميل",
+            "زبدة فول سوداني"
+          ],
+          "reasons": [
+            "حشوة دونات معروفة",
+            "حشوة حلا معروفة",
+            "حشوة أمريكية معروفة"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Boston_cream_doughnut",
+              "quote": "is a doughnut filled with vanilla custard or crème pâtissière and topped with icing made from chocolate"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-pizza-hut-crust",
+          "variant": "filling",
+          "difficulty": "easy",
+          "brief": "ستفد كرست من بيتزا هت أطرافها ملفوفة على جبن موزاريلا.",
+          "subject": [
+            "بيتزا هت",
+            "Pizza Hut",
+            "Stuffed crust"
+          ],
+          "prompt": "وش حشوة أطراف بيتزا هت «ستفد كرست»؟",
+          "options": [
+            "جبن موزاريلا",
+            "بطاطس مهروسة",
+            "زيتون أخضر",
+            "صوص ثوم"
+          ],
+          "reasons": [
+            "حشوة عجين معروفة",
+            "من إضافات البيتزا",
+            "مشهور مع أطراف البيتزا"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pizza_Hut",
+              "quote": "Stuffed crust pizza, with the outermost edge wrapped around a cylinder of mozzarella cheese"
+            }
+          ]
+        },
+        {
+          "key": "rff-with-caramel-pecanbon",
+          "variant": "on-top",
+          "difficulty": "hard",
+          "brief": "رول الكراميل من سينابون فوقه مكسرات بيكان.",
+          "subject": [
+            "رول الكراميل من سينابون",
+            "Caramel PecanBon"
+          ],
+          "prompt": "وش المكسرات فوق رول الكراميل من سينابون؟",
+          "options": [
+            "بيكان",
+            "فستق",
+            "كاجو",
+            "لوز"
+          ],
+          "reasons": [
+            "مشهور فوق الحلا عندنا",
+            "مكسرات معروفة مع الكراميل",
+            "ينرش على الحلا كثير"
+          ],
+          "readings": [
+            {
+              "source": "cinnabon-ksa.com",
+              "url": "https://cinnabon-ksa.com/bakery-menu/",
+              "quote": "Sprinkled with a splash of pecans"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "restaurant-logo",
+      "name": "شعار مين؟",
+      "description": "شعار مطعم من السكوب لحاله، بدون الاسم وبدون أي حرف منه مكتوب كامل. المسموح بس القائمة في answers. ممنوع شخصيات المنتجات، وممنوع أي مطعم برا السكوب؛ الكوفيات تنسأل في حلا وقهوة. imageKind «club-or-brand-mark».",
+      "playerSolve": "الشعار يذكّرك باللوحة اللي على الشارع.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "mark",
+          "name": "الشعار بدون الاسم",
+          "brief": "The chain mark alone, with its name nowhere in the picture.",
+          "capacity": 9,
+          "prompt": "شعار أي مطعم؟"
+        }
+      ],
+      "capacity": 9,
+      "answers": [
+        {
+          "answer": "ماكدونالدز",
+          "accepted": [
+            "ماك",
+            "ماكدونالد",
+            "McDonald's",
+            "McDonalds"
+          ],
+          "search": "McDonald's golden arches logo without text"
+        },
+        {
+          "answer": "كنتاكي",
+          "accepted": [
+            "كي اف سي",
+            "KFC",
+            "Kentucky"
+          ],
+          "search": "KFC Colonel Sanders face logo without text"
+        },
+        {
+          "answer": "بيتزا هت",
+          "accepted": [
+            "بيتزاهت",
+            "Pizza Hut"
+          ],
+          "search": "Pizza Hut red roof logo without text"
+        },
+        {
+          "answer": "دومينوز",
+          "accepted": [
+            "دومينوز بيتزا",
+            "Domino's",
+            "Dominos"
+          ],
+          "search": "Domino's domino tile logo without text"
+        },
+        {
+          "answer": "تشيليز",
+          "accepted": [
+            "شيليز",
+            "Chili's",
+            "Chilis"
+          ],
+          "search": "Chili's red pepper logo without text"
+        },
+        {
+          "answer": "هارديز",
+          "accepted": [
+            "Hardee's",
+            "Hardees"
+          ],
+          "search": "Hardee's yellow star logo without text"
+        },
+        {
+          "answer": "شيك شاك",
+          "accepted": [
+            "Shake Shack"
+          ],
+          "search": "Shake Shack green burger outline logo without text"
+        },
+        {
+          "answer": "صب واي",
+          "accepted": [
+            "سبواي",
+            "صبواي",
+            "Subway"
+          ],
+          "search": "Subway yellow green S arrow logo"
+        },
+        {
+          "answer": "باسكن روبنز",
+          "accepted": [
+            "باسكن",
+            "Baskin Robbins"
+          ],
+          "search": "Baskin Robbins BR 31 logo"
+        }
+      ]
+    },
+    {
+      "familyKey": "food-call-mimic",
+      "name": "نداءات الأكل",
+      "description": "مقطع قصير من ثانيتين إلى 4 ثواني لنداء أكل حقيقي، والفريقين يقلّدونه بالتسجيل.",
+      "playerSolve": "اسمع النداء وقلّد لحنه.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "variants": [
+        {
+          "key": "call",
+          "name": "النداء",
+          "brief": "راعي الشاورما «عربي ولا عادي؟»، طلب السيارة",
+          "capacity": 10,
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 10,
+      "pausedReason": "تنتظر مقاطع صوت حقيقية يختارها المالك (2026-12-26). المصادر المقترحة في PR العائلات المرسومة والمصوّرة."
     }
   ]
 }

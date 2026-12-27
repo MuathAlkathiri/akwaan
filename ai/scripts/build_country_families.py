@@ -12,7 +12,7 @@ questions must not meet in one challenge.
 
 It writes, for the five Scopes that have lists, the «Families» section and the
 `akwaan-families` block of `KNOWLEDGE.md`, and the flag cards the engine draws.
-The family `traveller-place` is read from the block and put back untouched.
+The families in `KEPT_FAMILIES` are read from the block and put back untouched.
 
 A photo question's `search`, and a colour question's `colourName` and
 `expectedHue`, stay in the list: the engine has no use for them yet.
@@ -44,6 +44,9 @@ CHALLENGES = {
     "bomb": "القنبلة",
 }
 TRAVEL_FAMILY = "traveller-place"
+#: Written by hand in the block: the first before the lists' families, the other after them.
+VOICE_FAMILY = "accent-mimic"
+KEPT_FAMILIES = (TRAVEL_FAMILY, VOICE_FAMILY)
 SKIPPED_LEVEL = "hard"
 #: Hard flags that are still fair to ask; every other hard one is left out.
 FAIR_HARD_FLAGS = {
@@ -83,7 +86,8 @@ PHOTO = {"evidenceType": "image", "imageAcquisition": "retrieve", "photographOnl
 FAMILIES = (
     Family(
         "country-capital", "وش العاصمة؟", "read-your-opponent", "multiple_choice", "{scope}/capitals.json",
-        "سؤال مباشر عن عاصمة دولة معروفة. الخيارات الغلط مدن أشهر من العاصمة أو عواصم قريبة منها، ولكل واحد سبب يغري.",
+        "سؤال مباشر عن عاصمة دولة معروفة. الخيارات الغلط مدن أشهر من العاصمة أو عواصم قريبة منها، ولكل واحد سبب يغري. "
+        "صياغة السؤال تتنوّع من سكوب لسكوب.",
         "يختار العاصمة بين أربع مدن يعرفها، والخصم يقرأ تردده.",
         "text",
         {
@@ -174,7 +178,8 @@ FAMILIES = (
         "country-colour-recall", "تذكّر اللون", "closest", "closest", "{scope}/colour.json",
         "صورة حقيقية لشي لونه مشهور في البلد. تنعرض بالألوان 3 ثواني ثم تصير أبيض وأسود، واللاعب يختار درجة اللون. "
         "المحرك يجيب الصورة ويقيس اللون منها. الجزء اللي ينقاس مكتوب في آخر سطر السؤال: انسخه مثل ما هو في "
-        "`colourTargetPart`. وممنوع اسم اللون في السؤال وفي وصف الصورة.",
+        "`colourTargetPart`. وممنوع اسم اللون في السؤال وفي وصف الصورة. "
+        "بس الأماكن والأشياء اللي يعرفها الكل، ولون القطعة المطلوبة واحد وواضح.",
         "يثبّت اللون في باله 3 ثواني، ثم يختار أقرب درجة له على الدائرة.",
         "image",
         {
@@ -185,6 +190,48 @@ FAMILIES = (
             "thing": Template("لون شي مشهور", "لون شي مشهور في شوارع البلد أو مناسباته."),
         },
         {**PHOTO, "closestSliderMode": "colour-hue"},
+    ),
+    Family(
+        "word-meaning", "عندهم وش معناها؟", "read-your-opponent", "multiple_choice", "{scope}/meanings.json",
+        "كلمة نعرفها، ومعناها عندهم غير. الخيارات الغلط منها معناها عندنا، ولكل واحد سبب يغري.",
+        "يكتشف إن الكلمة اللي يعرفها معناها عندهم شي ثاني.",
+        "text",
+        {
+            "arab-word": Template("كلمة عربية", "كلمة عربية معناها في الدولة غير معناها عندنا."),
+            "foreign-word": Template("كلمة من لغتهم", "كلمة من لغتهم تشبه كلمة عندنا، ومعناها ثاني."),
+        },
+        TEXT,
+    ),
+    Family(
+        "own-name", "اسم الدولة عند أهلها", "read-your-opponent", "multiple_choice", "{scope}/own-names.json",
+        "الاسم اللي أهل الدولة يسمّون فيه بلدهم، واللاعب يختار الدولة.",
+        "يربط اسم غريب عليه بدولة يعرفها، ويتفاجأ.",
+        "text",
+        {"own-name": Template("مين يسمّون بلدهم؟", "اسم الدولة بلغة أهلها، والجواب الدولة.")},
+        TEXT,
+    ),
+    Family(
+        "ride", "يتنقلون بإيش؟", "read-your-opponent", "multiple_choice", "{scope}/rides.json",
+        "وسيلة نقل مشهورة في بلد: وين هي، أو وش اسمها عندهم.",
+        "يتذكر صورة من سفره أو من الأفلام.",
+        "text",
+        {
+            "which-city": Template("في أي مدينة؟", "وسيلة نقل مشهورة، والجواب مدينتها."),
+            "which-country": Template("في أي دولة؟", "وسيلة نقل مشهورة، والجواب دولتها."),
+            "ride-name": Template("وش يسمّونها؟", "وسيلة نقل، والجواب اسمها عندهم."),
+        },
+        TEXT,
+    ),
+    Family(
+        "what-year", "متى صارت؟", "closest", "closest", "{scope}/years.json",
+        "سنة افتتاح معلم أو حدث مشهور في البلد يتذكره الناس، بدون حروب ولا سياسة.",
+        "يقدّر السنة من ذكرياته، والأقرب يفوز.",
+        "numeric-estimation",
+        {
+            "opened": Template("متى افتتحوه؟", "سنة افتتاح مكان مشهور."),
+            "happened": Template("متى صار؟", "سنة حدث مشهور."),
+        },
+        {**TEXT, "closestSliderMode": "numeric-range"},
     ),
     Family(
         "country-currency", "عملة الدولة", "bomb", "match", "currencies.json, currency-cards.json",
@@ -368,10 +415,10 @@ def catalog_family(family: Family, scope: str, asked: list[str], bank: list[Row]
 
 
 def catalog_text(text: str, families: Iterable[Row]) -> str:
-    """`KNOWLEDGE.md` with these families after its travel one."""
+    """`KNOWLEDGE.md` with these families between the two it keeps."""
     data = json.loads(BLOCK.search(text).group())
-    travel = [one for one in data["families"] if one["familyKey"] == TRAVEL_FAMILY]
-    data["families"] = [*travel, *families]
+    travel, voice = ([one for one in data["families"] if one["familyKey"] == key] for key in KEPT_FAMILIES)
+    data["families"] = [*travel, *families, *voice]
     table = "\n".join(
         [
             f"| Family | Name | {' | '.join(CHALLENGES.values())} | Answer modes | Status |",
@@ -384,7 +431,8 @@ def catalog_text(text: str, families: Iterable[Row]) -> str:
     start = text.index(FAMILIES_HEADING) + len(FAMILIES_HEADING)
     end = text.index(BLOCK_HEADING)
     section = (
-        f"`{TRAVEL_FAMILY}` draws from the Scope's places list. The others are the lists in\n"
+        f"`{TRAVEL_FAMILY}` draws from the Scope's places list, and `{VOICE_FAMILY}` waits for clips.\n"
+        "The others are the lists in\n"
         f"`{LISTS}/`, written here by `ai/scripts/build_country_families.py`: a question is\n"
         "changed in its list, then the script is run again.\n\n"
         f"{table}\n"
@@ -459,6 +507,9 @@ def build(root: Path) -> dict[Path, str]:
             if family.key == "country-currency":
                 bank = [*(country_entry(row) for row in countries if row["scope"] == scope),
                         *(currency_entry(card) for card in cards if card["scope"] == scope)]
+            elif not (root / LISTS / family.source.format(scope=scope)).exists():
+                # Not every Scope has questions for every idea.
+                continue
             else:
                 bank = [question_entry(row, named) for row in read(family.source.format(scope=scope))]
             known.update(entry["key"] for entry in bank)

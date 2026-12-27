@@ -82,7 +82,7 @@ franchise wikis when needed.
     {
       "familyKey": "place-and-map",
       "name": "اعرف المكان والخريطة",
-      "description": "لقطة من معلم أو شارع أو حي؛ تحديد المكان والجزء المقصود",
+      "description": "لقطة من معلم أو شارع أو حي؛ تحديد المكان والجزء المقصود بس الأماكن اللي تنعرف من نظرة، والمعلم نفسه يملأ الصورة.",
       "playerSolve": "لقطة من معلم أو شارع أو حي؛ تحديد المكان والجزء المقصود",
       "modality": "image",
       "mechanicFit": {
@@ -106,7 +106,7 @@ franchise wikis when needed.
     {
       "familyKey": "recognize-sound",
       "name": "اعرف الصوت",
-      "description": "جملة قصيرة لشخصية أو صوت عنصر مميز من جزء محدد",
+      "description": "جملة قصيرة لشخصية أو صوت عنصر مميز من جزء محدد بس الأصوات المشهورة اللي يعرفها أي لاعب، والمقطع واضح بدون موسيقى ولا كلام فوقه.",
       "playerSolve": "جملة قصيرة لشخصية أو صوت عنصر مميز من جزء محدد",
       "modality": "audio",
       "mechanicFit": {
@@ -128,7 +128,7 @@ franchise wikis when needed.
     {
       "familyKey": "visual-recognition",
       "name": "التعرف البصري على الشخصية والقدرة والعنصر",
-      "description": "صورة شخصية أو مركبة أو سلاح أو عنصر معروف؛ تحديد الاسم",
+      "description": "صورة شخصية أو مركبة أو سلاح أو عنصر معروف؛ تحديد الاسم كل سؤال عن نوع واحد مكتوب في السؤال: «وش هالسلاح؟» أو «مين هالشخصية؟» أو «وش هالقدرة؟». ممنوع «وش هذا؟».",
       "playerSolve": "صورة شخصية أو مركبة أو سلاح أو عنصر معروف؛ تحديد الاسم",
       "modality": "image",
       "mechanicFit": {
@@ -152,7 +152,7 @@ franchise wikis when needed.
     {
       "familyKey": "gameplay-numbers",
       "name": "أرقام اللعب وخصائصه",
-      "description": "أسعار وسرعات وقياسات وإحصاءات داخل جزء محدد",
+      "description": "أسعار وسرعات وقياسات وإحصاءات داخل جزء محدد بس الأرقام اللي عاشها اللاعب وهو يلعب. ممنوع عدد التروفيات والغربان والمقتنيات والإنجازات.",
       "playerSolve": "أسعار وسرعات وقياسات وإحصاءات داخل جزء محدد",
       "modality": "numeric",
       "mechanicFit": {
@@ -193,7 +193,7 @@ franchise wikis when needed.
     {
       "familyKey": "mission-memory",
       "name": "ذاكرة المهمات",
-      "description": "لقطة مهمة أو هدف بارز؛ تحديد اسم المهمة. وفي اقرأ خصمك (بيت ثانٍ، D-114): اسم مهمة قصة مشهورة والجزء مكتوبين، والجواب الشخصية اللي تعطيها، من bank فقط.",
+      "description": "لقطة مهمة أو هدف بارز؛ تحديد اسم المهمة. وفي اقرأ خصمك (بيت ثانٍ، D-114): اسم مهمة قصة مشهورة والجزء مكتوبين، والجواب الشخصية اللي تعطيها، من bank فقط. بس المهمات اللي يحكي عنها اللاعبين، مثل القطار مع Big Smoke. ممنوع مهمة ما يتذكرها أحد باسمها.",
       "playerSolve": "لقطة مهمة أو هدف بارز؛ تحديد اسم المهمة أو الشخصية المرتبطة بها",
       "modality": "image",
       "mechanicFit": {
@@ -236,76 +236,10 @@ franchise wikis when needed.
           "pausedFor": [
             "marhala"
           ],
-          "capacity": 28
+          "capacity": 12
         }
       ],
       "bank": [
-        {
-          "key": "gta3-bomb-da-base-act-2",
-          "variant": "mission-giver",
-          "brief": "GTA III: مهمة القصة «Bomb Da Base: Act II» يعطيها 8-Ball (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA III",
-            "Bomb Da Base: Act II"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Bomb_Da_Base:_Act_II",
-              "quote": "Bomb Da Base: Act II is a mission in [game] given to protagonist Claude by explosives expert 8-Ball from his shop in Harwood, Portland, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Bomb_Da_Base_Act_II",
-              "quote": "Bomb Da Base Act II is a mission in Grand Theft Auto III given to protagonist Claude by explosives expert 8-Ball from his shop in Saint Mark's, Portland, Liberty City."
-            }
-          ],
-          "prompt": "في GTA III، مين يعطيك مهمة «Bomb Da Base: Act II»؟",
-          "options": [
-            "8-Ball",
-            "Salvatore Leone",
-            "Joey Leone",
-            "Luigi Goterelli"
-          ],
-          "reasons": [
-            "هو اللي عطاك الجزء الأول (Act I) من نفس المهمة",
-            "من عائلة ليون وله كراج يعطيك منه مهام",
-            "يعطيك مهام من ناديه بحي الرد لايت"
-          ]
-        },
-        {
-          "key": "gta3-drive-misty-for-me",
-          "variant": "mission-giver",
-          "brief": "GTA III: مهمة القصة «Drive Misty For Me» يعطيها Luigi Goterelli (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA III",
-            "Drive Misty For Me"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Drive_Misty_For_Me",
-              "quote": "Drive Misty For Me is a mission in Grand Theft Auto III given to protagonist Claude by Luigi Goterelli from Luigi's Sex Club 7 bar in the Red Light District of Portland, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Drive_Misty_For_Me",
-              "quote": "Drive Misty For Me\" is a mission in Grand Theft Auto III given to protagonist Claude by Luigi Goterelli from Sex Club Seven bar in the Red Light District of Portland, Liberty City."
-            }
-          ],
-          "prompt": "في GTA III، مين يعطيك مهمة «Drive Misty For Me»؟",
-          "options": [
-            "Luigi Goterelli",
-            "Joey Leone",
-            "Salvatore Leone",
-            "Asuka Kasen"
-          ],
-          "reasons": [
-            "من عائلة ليون وله كراج يعطيك منه مهام",
-            "دون عائلة ليون",
-            "زعيمة الياكوزا"
-          ]
-        },
         {
           "key": "gta3-sayonara-salvatore",
           "variant": "mission-giver",
@@ -326,7 +260,7 @@ franchise wikis when needed.
               "quote": "Sayonara Salvatore is a mission in Grand Theft Auto III, given to protagonist Claude by Yakuza co-leader Asuka Kasen from her condominium in the Newport district of Staunton Island, Liberty City"
             }
           ],
-          "prompt": "في GTA III، مين يعطيك مهمة «Sayonara Salvatore»؟",
+          "prompt": "مين يعطيك مهمة «Sayonara Salvatore» في GTA III؟",
           "options": [
             "Asuka Kasen",
             "Ray Machowski",
@@ -337,39 +271,6 @@ franchise wikis when needed.
             "الشرطي الفاسد اللي يعطيك مهام من التلفون",
             "قطب إعلام ورجل أعمال يعطيك مهام كبيرة",
             "زعيم عصابة اليارديز"
-          ]
-        },
-        {
-          "key": "gtavc-four-iron",
-          "variant": "mission-giver",
-          "brief": "GTA Vice City: مهمة القصة «Four Iron» يعطيها Avery Carrington (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA Vice City",
-            "Four Iron"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Four_Iron",
-              "quote": "Four Iron is the first mission in [game] given to protagonist Tommy Vercetti by property developer Avery Carrington from his limo in his construction site in Vice Point, Vice City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Four_Iron",
-              "quote": "Four Iron is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by property developer Avery Carrington from his construction site in Vice Point, Vice City."
-            }
-          ],
-          "prompt": "في GTA Vice City، مين يعطيك مهمة «Four Iron»؟",
-          "options": [
-            "Avery Carrington",
-            "Colonel Cortez",
-            "Ricardo Diaz",
-            "Ken Rosenberg"
-          ],
-          "reasons": [
-            "العقيد المتقاعد",
-            "بارون المخدرات",
-            "المحامي اللي يمشي أمورك"
           ]
         },
         {
@@ -392,7 +293,7 @@ franchise wikis when needed.
               "quote": "Demolition Man is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Texas property developer Avery Carrington from his construction site in Vice Point, Vice City."
             }
           ],
-          "prompt": "في GTA Vice City، مين يعطيك مهمة «Demolition Man»؟",
+          "prompt": "مين يعطيك مهمة «Demolition Man» في GTA Vice City؟",
           "options": [
             "Avery Carrington",
             "Phil Cassidy",
@@ -425,7 +326,7 @@ franchise wikis when needed.
               "quote": "The Party is a mission in Grand Theft Auto: Vice City given to the protagonist Tommy Vercetti by lawyer Ken Rosenberg from his office in Washington Beach, Vice City."
             }
           ],
-          "prompt": "في GTA Vice City، مين يعطيك مهمة «The Party»؟",
+          "prompt": "مين يعطيك مهمة «The Party» في GTA Vice City؟",
           "options": [
             "Ken Rosenberg",
             "Colonel Cortez",
@@ -436,138 +337,6 @@ franchise wikis when needed.
             "العقيد المتقاعد",
             "تاجر السلاح",
             "مطوّر عقاري يعطيك مهام تخريب"
-          ]
-        },
-        {
-          "key": "gtavc-mall-shootout",
-          "variant": "mission-giver",
-          "brief": "GTA Vice City: مهمة القصة «Mall Shootout» يعطيها Colonel Cortez (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA Vice City",
-            "Mall Shootout"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Mall_Shootout",
-              "quote": "Mall Shootout is a mission in [game] given to protagonist Tommy Vercetti by retired army colonel Juan Cortez from his yacht docked in Ocean Bay Marina in Ocean Beach, Vice City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Mall_Shootout",
-              "quote": "Mall Shootout is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Juan Cortez from his yacht in Ocean Beach/Viceport, Vice City."
-            }
-          ],
-          "prompt": "في GTA Vice City، مين يعطيك مهمة «Mall Shootout»؟",
-          "options": [
-            "Colonel Cortez",
-            "Ricardo Diaz",
-            "Avery Carrington",
-            "Phil Cassidy"
-          ],
-          "reasons": [
-            "بارون المخدرات",
-            "مطوّر عقاري يعطيك مهام تخريب",
-            "تاجر السلاح"
-          ]
-        },
-        {
-          "key": "gtavc-sir-yes-sir",
-          "variant": "mission-giver",
-          "brief": "GTA Vice City: مهمة القصة «Sir, Yes Sir!» يعطيها Colonel Cortez (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA Vice City",
-            "Sir, Yes Sir!"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Sir,_Yes_Sir!",
-              "quote": "Sir, Yes, Sir! is a mission in [game] given to protagonist Tommy Vercetti by retired army colonel Juan Cortez from his yacht docked in the Ocean Bay Marina in Ocean Beach, Vice City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Sir,_Yes_Sir!",
-              "quote": "Sir, Yes, Sir! is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by retired army colonel Juan Cortez from his yacht docked in the Ocean Bay Marina in Ocean Beach/Viceport, Vice City."
-            }
-          ],
-          "prompt": "في GTA Vice City، مين يعطيك مهمة «Sir, Yes Sir!»؟",
-          "options": [
-            "Colonel Cortez",
-            "Phil Cassidy",
-            "Ricardo Diaz",
-            "Mitch Baker"
-          ],
-          "reasons": [
-            "تاجر السلاح",
-            "بارون المخدرات",
-            "زعيم عصابة الدراجات"
-          ]
-        },
-        {
-          "key": "gtavc-phnom-penh-86",
-          "variant": "mission-giver",
-          "brief": "GTA Vice City: مهمة القصة «Phnom Penh '86» يعطيها Ricardo Diaz (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA Vice City",
-            "Phnom Penh '86"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Phnom_Penh_'86",
-              "quote": "Phnom Penh '86 is a mission in [game] given to protagonist Tommy Vercetti by drug baron Ricardo Diaz from his mansion on Starfish Island, Vice City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Phnom_Penh_'86",
-              "quote": "Phnom Penh '86 is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by drug baron Ricardo Diaz from his mansion on Starfish Island, Vice City."
-            }
-          ],
-          "prompt": "في GTA Vice City، مين يعطيك مهمة «Phnom Penh '86»؟",
-          "options": [
-            "Ricardo Diaz",
-            "Colonel Cortez",
-            "Umberto Robina",
-            "Phil Cassidy"
-          ],
-          "reasons": [
-            "العقيد المتقاعد",
-            "زعيم الكوبيين",
-            "تاجر السلاح وماضيه بالحرب"
-          ]
-        },
-        {
-          "key": "gtavc-trojan-voodoo",
-          "variant": "mission-giver",
-          "brief": "GTA Vice City: مهمة القصة «Trojan Voodoo» يعطيها Umberto Robina (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA Vice City",
-            "Trojan Voodoo"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Trojan_Voodoo",
-              "quote": "Trojan Voodoo is the final mission in [game] given to protagonist Tommy Vercetti by Cubans leader Umberto Robina from his father's café in Little Havana, Vice City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Trojan_Voodoo",
-              "quote": "Trojan Voodoo is a mission in Grand Theft Auto: Vice City given to protagonist Tommy Vercetti by Cubans leader Umberto Robina from his father's café in Little Havana, Vice City."
-            }
-          ],
-          "prompt": "في GTA Vice City، مين يعطيك مهمة «Trojan Voodoo»؟",
-          "options": [
-            "Umberto Robina",
-            "Auntie Poulet",
-            "Ricardo Diaz",
-            "Colonel Cortez"
-          ],
-          "reasons": [
-            "زعيمة الهايتيين",
-            "بارون المخدرات",
-            "العقيد المتقاعد"
           ]
         },
         {
@@ -590,7 +359,7 @@ franchise wikis when needed.
               "quote": "Wrong Side of the Tracks is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by secondary antagonist and high-ranking Grove Street Families member Melvin \"Big Smoke\" Harris, under inspiration from the primarily antagonistic C.R.A.S.H. team, from his house in Idlewood, Los Santos."
             }
           ],
-          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Wrong Side of the Tracks»؟",
+          "prompt": "مين يعطيك مهمة «Wrong Side of the Tracks» في GTA San Andreas؟",
           "options": [
             "Big Smoke",
             "Sweet",
@@ -623,7 +392,7 @@ franchise wikis when needed.
               "quote": "Drive-Thru is the fifth storyline mission and third central storyline mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by his brother, deuteragonist and Grove Street Families leader Sean \"Sweet\" Johnson from his house in the Grove Street cul-de-sac in Ganton, Los Santos, San Andreas."
             }
           ],
-          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Drive-Thru»؟",
+          "prompt": "مين يعطيك مهمة «Drive-Thru» في GTA San Andreas؟",
           "options": [
             "Sweet",
             "Big Smoke",
@@ -656,7 +425,7 @@ franchise wikis when needed.
               "quote": "Reuniting the Families is the twenty-sixth storyline mission and the twenty-fourth central storyline mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by his brother, deueragonist and Grove Street Families leader Sean \"Sweet\" Johnson from his house in Ganton, Los Santos, San Andreas."
             }
           ],
-          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Reuniting the Families»؟",
+          "prompt": "مين يعطيك مهمة «Reuniting the Families» في GTA San Andreas؟",
           "options": [
             "Sweet",
             "Cesar Vialpando",
@@ -667,138 +436,6 @@ franchise wikis when needed.
             "زعيم لوس أزتيكاس",
             "صاحبك بالعصابة",
             "الهبي صاحب المزرعة"
-          ]
-        },
-        {
-          "key": "gtasa-body-harvest",
-          "variant": "mission-giver",
-          "brief": "GTA San Andreas: مهمة القصة «Body Harvest» يعطيها The Truth (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA San Andreas",
-            "Body Harvest"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Body_Harvest",
-              "quote": "Body Harvest is a mission in [game] given to protagonist Carl Johnson by pot-growing hippie The Truth from the U Get Inn Motel in the town of Angel Pine in Whetstone, San Andreas."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Body_Harvest",
-              "quote": "Body Harvest is the thirtieth storyline mission, the twenty-eighth central storyline mission and the third exile chapter mission in Grand Theft Auto: San Andreas, given to protagonist Carl \"CJ\" Johnson by pot-growing hippie The Truth from the U Get Inn Motel in the town of Angel Pine in Whetstone, San Andreas."
-            }
-          ],
-          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Body Harvest»؟",
-          "options": [
-            "The Truth",
-            "Mike Toreno",
-            "Zero",
-            "Woozie"
-          ],
-          "reasons": [
-            "العميل الحكومي",
-            "صاحب متجر الإلكترونيات",
-            "زعيم التراياد"
-          ]
-        },
-        {
-          "key": "gtasa-freefall",
-          "variant": "mission-giver",
-          "brief": "GTA San Andreas: مهمة القصة «Freefall» يعطيها Salvatore Leone (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA San Andreas",
-            "Freefall"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Freefall",
-              "quote": "Freefall is a mission in Grand Theft Auto: San Andreas given to protagonist Carl Johnson by Leone Family Don Salvatore Leone from the Caligula's Palace, a casino located along The Strip in Las Venturas, San Andreas."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Freefall",
-              "quote": "Freefall is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by Leone Family don Salvatore from the office in Caligula's Palace, a casino located along The Strip in Las Venturas, San Andreas."
-            }
-          ],
-          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Freefall»؟",
-          "options": [
-            "Salvatore Leone",
-            "Woozie",
-            "Mike Toreno",
-            "Zero"
-          ],
-          "reasons": [
-            "زعيم التراياد",
-            "العميل الحكومي",
-            "صاحب متجر الإلكترونيات"
-          ]
-        },
-        {
-          "key": "gtasa-air-raid",
-          "variant": "mission-giver",
-          "brief": "GTA San Andreas: مهمة القصة «Air Raid» يعطيها Zero (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA San Andreas",
-            "Air Raid"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Air_Raid",
-              "quote": "Air Raid is a mission in [game] given to protagonist Carl Johnson by electronics expert Zero from his store in Garcia, San Fierro, San Andreas."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Air_Raid",
-              "quote": "Air Raid is a playably voluntary but canonically mandatory storyline mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by electronics expert Zero from his RC store in the Garcia district of San Fierro, San Andreas."
-            }
-          ],
-          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Air Raid»؟",
-          "options": [
-            "Zero",
-            "Mike Toreno",
-            "Woozie",
-            "The Truth"
-          ],
-          "reasons": [
-            "العميل الحكومي",
-            "زعيم التراياد",
-            "الهبي صاحب المزرعة"
-          ]
-        },
-        {
-          "key": "gtasa-tanker-commander",
-          "variant": "mission-giver",
-          "brief": "GTA San Andreas: مهمة القصة «Tanker Commander» يعطيها Catalina (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA San Andreas",
-            "Tanker Commander"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Tanker_Commander",
-              "quote": "Tanker Commander is a mission in [game] given to protagonist Carl Johnson by Catalina from the Gasso filling station in the town of Dillimore in Red County, San Andreas."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Tanker_Commander",
-              "quote": "Tanker Commander is a mission in Grand Theft Auto: San Andreas given to protagonist Carl \"CJ\" Johnson by countryside criminal Catalina from the Gasso filling station in the town of Dillimore in Red County, San Andreas."
-            }
-          ],
-          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Tanker Commander»؟",
-          "options": [
-            "Catalina",
-            "Ryder",
-            "Cesar Vialpando",
-            "Woozie"
-          ],
-          "reasons": [
-            "من شلة الجروف",
-            "زعيم لوس أزتيكاس وكان معك بالريف",
-            "زعيم التراياد"
           ]
         },
         {
@@ -821,7 +458,7 @@ franchise wikis when needed.
               "quote": "Are You Going to San Fierro? is the thirty-seventh storyline mission, thirty-fifth central storyline mission and tenth exile chapter mission in Grand Theft Auto: San Andreas, given to protagonist Carl \"CJ\" Johnson by aging hippie The Truth from his farm in the Leafy Hollow area of Flint County, San Andreas."
             }
           ],
-          "prompt": "في GTA San Andreas، مين يعطيك مهمة «Are You Going to San Fierro?»؟",
+          "prompt": "مين يعطيك مهمة «Are You Going to San Fierro?» في GTA San Andreas؟",
           "options": [
             "The Truth",
             "Cesar Vialpando",
@@ -854,7 +491,7 @@ franchise wikis when needed.
               "quote": "Three Leaf Clover is the third and final mission offered by Patrick McReary in Grand Theft Auto IV."
             }
           ],
-          "prompt": "في GTA IV، مين يعطيك مهمة «Three Leaf Clover»؟",
+          "prompt": "مين يعطيك مهمة «Three Leaf Clover» في GTA IV؟",
           "options": [
             "Packie",
             "Derrick",
@@ -865,105 +502,6 @@ franchise wikis when needed.
             "من عائلة ماكريري ويشارك بالسرقة",
             "نائب مفوض الشرطة",
             "ابن عمك"
-          ]
-        },
-        {
-          "key": "gta4-museum-piece",
-          "variant": "mission-giver",
-          "brief": "GTA IV: مهمة القصة «Museum Piece» يعطيها Ray Boccino (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA IV",
-            "Museum Piece"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Museum_Piece",
-              "quote": "Museum Piece is a mission in [game] given to protagonist Niko Bellic by Italian mobster Ray Boccino from the Drusilla's restaurant in Little Italy, Algonquin, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Museum_Piece",
-              "quote": "Museum Piece is a mission given to Niko Bellic by Ray Boccino in Grand Theft Auto IV."
-            }
-          ],
-          "prompt": "في GTA IV، مين يعطيك مهمة «Museum Piece»؟",
-          "options": [
-            "Ray Boccino",
-            "Phil Bell",
-            "Jimmy Pegorino",
-            "Dimitri"
-          ],
-          "reasons": [
-            "من عائلة بيجورينو",
-            "زعيم عائلة بيجورينو",
-            "المجرم الروسي"
-          ]
-        },
-        {
-          "key": "gta4-the-master-and-the-molotov",
-          "variant": "mission-giver",
-          "brief": "GTA IV: مهمة القصة «The Master and the Molotov» يعطيها Dimitri (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA IV",
-            "The Master and the Molotov"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/The_Master_and_the_Molotov",
-              "quote": "The Master and the Molotov is a mission in [game] given to protagonist Niko Bellic by Russian mobster Dimitri Rascalov from the Funland in Firefly Island, Broker, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/The_Master_and_the_Molotov",
-              "quote": "The Master and the Molotov is a mission in Grand Theft Auto IV, given to protagonist Niko Bellic by Dimitri Rascalov from the Hove Beach district of Broker, Liberty City."
-            }
-          ],
-          "prompt": "في GTA IV، مين يعطيك مهمة «The Master and the Molotov»؟",
-          "options": [
-            "Dimitri",
-            "Vlad",
-            "Mikhail Faustin",
-            "Roman"
-          ],
-          "reasons": [
-            "المرابي الروسي",
-            "زعيم المافيا الروسية",
-            "ابن عمك"
-          ]
-        },
-        {
-          "key": "gta4-uncle-vlad",
-          "variant": "mission-giver",
-          "brief": "GTA IV: مهمة القصة «Uncle Vlad» يعطيها Roman (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA IV",
-            "Uncle Vlad"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Uncle_Vlad",
-              "quote": "Uncle Vlad is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by his cousin Roman Bellic from his taxi depot office in Hove Beach, Broker, Liberty City."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Uncle_Vlad",
-              "quote": "Uncle Vlad is a mission in Grand Theft Auto IV given to protagonist Niko Bellic by his cousin Roman Bellic from his cab depot."
-            }
-          ],
-          "prompt": "في GTA IV، مين يعطيك مهمة «Uncle Vlad»؟",
-          "options": [
-            "Roman",
-            "Brucie",
-            "Dimitri",
-            "Little Jacob"
-          ],
-          "reasons": [
-            "تاجر السيارات الفاخرة",
-            "المجرم الروسي",
-            "الجامايكي صاحبك"
           ]
         },
         {
@@ -986,7 +524,7 @@ franchise wikis when needed.
               "quote": "(intro sentence names no giver) [mission infobox 'for' field: Simeon Yetarian]"
             }
           ],
-          "prompt": "في GTA V، مين يعطيك مهمة «Franklin and Lamar»؟",
+          "prompt": "مين يعطيك مهمة «Franklin and Lamar» في GTA V؟",
           "options": [
             "Simeon",
             "Lamar",
@@ -1019,7 +557,7 @@ franchise wikis when needed.
               "quote": "Repossession is a mission in Grand Theft Auto V, given by Simeon Yetarian to Franklin Clinton."
             }
           ],
-          "prompt": "في GTA V، مين يعطيك مهمة «Repossession»؟",
+          "prompt": "مين يعطيك مهمة «Repossession» في GTA V؟",
           "options": [
             "Simeon",
             "Lamar",
@@ -1052,7 +590,7 @@ franchise wikis when needed.
               "quote": "Hood Safari is a mission in Grand Theft Auto V given to protagonist Franklin Clinton, later joined by Trevor Philips, by Lamar Davis from the Strawberry safehouse in Strawberry, Los Santos."
             }
           ],
-          "prompt": "في GTA V، مين يعطيك مهمة «Hood Safari»؟",
+          "prompt": "مين يعطيك مهمة «Hood Safari» في GTA V؟",
           "options": [
             "Lamar",
             "Simeon",
@@ -1085,7 +623,7 @@ franchise wikis when needed.
               "quote": "Chop is a mission in Grand Theft Auto V given to Franklin Clinton by Lamar Davis from the Strawberry safehouse on Forum Dr in Strawberry, Los Santos."
             }
           ],
-          "prompt": "في GTA V، مين يعطيك مهمة «Chop»؟",
+          "prompt": "مين يعطيك مهمة «Chop» في GTA V؟",
           "options": [
             "Lamar",
             "Simeon",
@@ -1097,74 +635,9 @@ franchise wikis when needed.
             "عميل FIB الفاسد",
             "مخطط السرقات"
           ]
-        },
-        {
-          "key": "gta5-by-the-book",
-          "variant": "mission-giver",
-          "brief": "GTA V: مهمة القصة «By the Book» يعطيها Steve Haines (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA V",
-            "By the Book"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/By_the_Book",
-              "quote": "By the Book is a mission in [game], given by FIB agent Steve Haines to protagonists Michael De Santa and Trevor Philips at the Walker & Sons Warehouse, on Dutch London Street in Banning, South Los Santos, San Andreas."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/By_the_Book",
-              "quote": "By the Book is a mission in Grand Theft Auto V given to protagonists Michael De Santa and Trevor Philips by corrupt FIB agent Steve Haines from a warehouse along Dutch London St in Banning, Los Santos."
-            }
-          ],
-          "prompt": "في GTA V، مين يعطيك مهمة «By the Book»؟",
-          "options": [
-            "Steve Haines",
-            "Dave Norton",
-            "Lester",
-            "Martin Madrazo"
-          ],
-          "reasons": [
-            "شريك هاينز في FIB، يمشي مع مايكل من أول القصة",
-            "مخطط السرقات",
-            "زعيم الكارتل"
-          ]
-        },
-        {
-          "key": "gta5-friend-request",
-          "variant": "mission-giver",
-          "brief": "GTA V: مهمة القصة «Friend Request» يعطيها Lester (GTA Wiki ومصدر ثانٍ).",
-          "subject": [
-            "GTA V",
-            "Friend Request"
-          ],
-          "readings": [
-            {
-              "source": "GTA Wiki (Fandom)",
-              "url": "https://gta.fandom.com/wiki/Friend_Request",
-              "quote": "Friend Request is the first mission in [game] given to protagonist Michael De Santa by Lester Crest."
-            },
-            {
-              "source": "Grand Theft Wiki",
-              "url": "https://www.grandtheftwiki.com/Friend_Request",
-              "quote": "Friend Request is a mission in Grand Theft Auto V, given by Lester Crest to Michael De Santa."
-            }
-          ],
-          "prompt": "في GTA V، مين يعطيك مهمة «Friend Request»؟",
-          "options": [
-            "Lester",
-            "Solomon Richards",
-            "Dave Norton",
-            "Devin Weston"
-          ],
-          "reasons": [
-            "منتج الأفلام",
-            "عميل FIB الفاسد",
-            "رجل الأعمال"
-          ]
         }
-      ]
+      ],
+      "capacity": 12
     },
     {
       "familyKey": "gangs-and-neighborhoods",
@@ -1287,7 +760,7 @@ franchise wikis when needed.
     {
       "familyKey": "cheat-codes",
       "name": "شفرات الغش",
-      "description": "إكمال/تمييز شفرة مشهورة من جزء محدد؛ عدد أسئلة محدود",
+      "description": "إكمال/تمييز شفرة مشهورة من جزء محدد؛ عدد أسئلة محدود بس أشهر الشفرات: الأسلحة والصحة والدبابة ومستوى الشرطة.",
       "playerSolve": "إكمال/تمييز شفرة مشهورة من جزء محدد؛ عدد أسئلة محدود",
       "modality": "image",
       "mechanicFit": {
@@ -1324,7 +797,8 @@ franchise wikis when needed.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب القصة صعب وجملته طويلة.",
       "variants": [
         {
           "key": "release",
@@ -1344,7 +818,7 @@ franchise wikis when needed.
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض لقطة أصلية من GTA فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون ثابت ومعروف في اللعبة (مثل لون عصابة Grove Street الأخضر، أو Ballas البنفسجي، أو Vagos الأصفر). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "description": "تُعرض لقطة أصلية من GTA فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون ثابت ومعروف في اللعبة (مثل لون عصابة Grove Street الأخضر، أو Ballas البنفسجي، أو Vagos الأصفر). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي). اختر صورة رسمية إضاءتها واضحة، والقطعة المطلوبة كبيرة ولونها واحد.",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
@@ -1374,7 +848,7 @@ franchise wikis when needed.
     {
       "familyKey": "which-entry",
       "name": "أي جزء هذا؟",
-      "description": "لقطة من داخل GTA تبيّن واجهة اللعب (HUD) أو شاشة الخسارة كما ترسمها اللعبة؛ تحديد الجزء. الجواب والخيارات من بنك أجزاء السلسلة، والمشتتات أجزاء حقيقية ثانية. الأجزاء اللي شاشتها تميّزها فقط: III، Vice City، San Andreas، IV، V (يتحقق Data إن III وVice City يتفرقون). مستبعد: Liberty City Stories وVice City Stories وEpisodes from Liberty City (نفس واجهة أجزاء ثانية)، وGTA Online.",
+      "description": "لقطة من داخل GTA تبيّن واجهة اللعب (HUD) أو شاشة الخسارة كما ترسمها اللعبة؛ تحديد الجزء. الجواب والخيارات من بنك أجزاء السلسلة، والمشتتات أجزاء حقيقية ثانية. الأجزاء اللي شاشتها تميّزها فقط: III، Vice City، San Andreas، IV، V (يتحقق Data إن III وVice City يتفرقون). مستبعد: Liberty City Stories وVice City Stories وEpisodes from Liberty City (نفس واجهة أجزاء ثانية)، وGTA Online. بس الأجزاء اللي واجهتها مختلفة من نظرة. لو جزأين يتشابهون، اترك السؤال.",
       "playerSolve": "اللاعب يقرأ الشاشة (مكان الصحة والرادار والذخيرة، أو شكل شاشة الخسارة) ويعرف الجزء اللي قضى فيه ساعات. السؤال ثابت «أي جزء هذا؟»، والخيارات أسماء الأجزاء الرسمية بالإنجليزي (D-124). الصورة لقطة مختارة مثبّتة على صف البنك، لا من البحث: ممنوع شعار أو عنوان أو علامة مائية أو نص يسمّي الجزء. كل صف يحمل ادّعاءً مكتوبًا بما تعرضه الصورة ويُراجع قبل الاعتماد (D-116). جزءان بشاشة شبه متطابقة ما يجتمعان في سؤال واحد، والجزء اللي شاشته ما تتميّز ما يدخل البنك. قاعدة الاختيار: اللي يحسم الجواب لازم يكون الواجهة أو جيل الرسوم، بلا شخصية ولا زعيم ولا مكان مشهور في اللقطة (وإلا صار السؤال «مين هذي الشخصية»).",
       "modality": "image",
       "mechanicFit": {
@@ -1416,7 +890,7 @@ franchise wikis when needed.
     {
       "familyKey": "character-face",
       "name": "وجه الشخصية",
-      "description": "الصورة الرسمية لشخصية من GTA (صورة صندوق الشخصية في GTA Fandom أو رسمة Rockstar الرسمية)؛ «في GTA، مين هذي الشخصية؟» والجواب يُكتب بسرعة: اسمها كما تكتبه اللعبة، ويُقبل الاسم الكامل أو الأول أو اللقب المعروف أو كتابته بالعربي (CJ / Carl Johnson / سي جي). السؤال والأجوبة المقبولة من bank بالحرف (content-sources/video-games/gta/characters.json). اسم عائلة يشترك فيه اثنين (Leone، Bellic، Cipriani، De Santa، Cassidy، Johnson، Vance) ما يُقبل لحاله.",
+      "description": "الصورة الرسمية لشخصية من GTA (صورة صندوق الشخصية في GTA Fandom أو رسمة Rockstar الرسمية)؛ «في GTA، مين هذي الشخصية؟» والجواب يُكتب بسرعة: اسمها كما تكتبه اللعبة، ويُقبل الاسم الكامل أو الأول أو اللقب المعروف أو كتابته بالعربي (CJ / Carl Johnson / سي جي). السؤال والأجوبة المقبولة من bank بالحرف (content-sources/video-games/gta/characters.json). اسم عائلة يشترك فيه اثنين (Leone، Bellic، Cipriani، De Santa، Cassidy، Johnson، Vance) ما يُقبل لحاله. بس الشخصيات الرئيسية المشهورة، والوجه قريب وواضح.",
       "playerSolve": "تشوف وجه الشخصية وتكتب اسمها بسرعة قبل ما تنفجر القنبلة",
       "modality": "image",
       "mechanicFit": {
@@ -3088,7 +2562,7 @@ franchise wikis when needed.
     {
       "familyKey": "entry-from-cover-or-map",
       "name": "الجزء من غلافه أو خريطته",
-      "description": "غلاف جزء من GTA أو خريطة مدينته. الغلاف في القنبلة: «أي جزء من GTA هذا الغلاف؟» والجواب اسم الجزء يُكتب بسرعة (San Andreas / GTA SA / سان أندرياس). الخريطة في المرحلة: «أي جزء من GTA؟» والخيارات أجزاء قريبة منه. السؤال والأجوبة والخيارات من bank بالحرف (content-sources/video-games/gta/entries.json): سؤال واحد لكل غلاف وواحد لكل خريطة.",
+      "description": "غلاف جزء من GTA أو خريطة مدينته. الغلاف في القنبلة: «أي جزء من GTA هذا الغلاف؟» والجواب اسم الجزء يُكتب بسرعة (San Andreas / GTA SA / سان أندرياس). الخريطة في المرحلة: «أي جزء من GTA؟» والخيارات أجزاء قريبة منه. السؤال والأجوبة والخيارات من bank بالحرف (content-sources/video-games/gta/entries.json): سؤال واحد لكل غلاف وواحد لكل خريطة. ممنوع أي صورة يظهر فيها اسم الجزء أو رقمه، حتى لو صغير.",
       "playerSolve": "تشوف الغلاف وتكتب الجزء بسرعة، أو تشوف خريطة المدينة وتختار الجزء",
       "modality": "image",
       "mechanicFit": {
@@ -4931,7 +4405,7 @@ franchise wikis when needed.
     {
       "familyKey": "district-from-map",
       "name": "الحي من الخريطة",
-      "description": "خريطة المدينة والحي المطلوب مظلّل عليها (خريطة الموقع من صفحة الحي في GTA Fandom)؛ «في <الجزء>، وش اسم هذا الحي؟» والجواب اسم الحي يُكتب بسرعة. السؤال والأجوبة المقبولة من bank بالحرف (content-sources/video-games/gta/districts.json): أحياء مشهورة فقط، وخريطة ما يُكتب عليها اسم الحي (أو تنقص لين يختفي). زاوية غير place-and-map: هناك لقطة من الشارع، هنا موقع الحي على الخريطة.",
+      "description": "خريطة المدينة والحي المطلوب مظلّل عليها (خريطة الموقع من صفحة الحي في GTA Fandom)؛ «في <الجزء>، وش اسم هذا الحي؟» والجواب اسم الحي يُكتب بسرعة. السؤال والأجوبة المقبولة من bank بالحرف (content-sources/video-games/gta/districts.json): أحياء مشهورة فقط، وخريطة ما يُكتب عليها اسم الحي (أو تنقص لين يختفي). زاوية غير place-and-map: هناك لقطة من الشارع، هنا موقع الحي على الخريطة. بس الأحياء اللي صارت فيها أحداث القصة ويعرفها كل لاعب.",
       "playerSolve": "تشوف وين الحي المظلل على خريطة المدينة وتكتب اسمه بسرعة",
       "modality": "image",
       "mechanicFit": {
@@ -6027,7 +5501,7 @@ franchise wikis when needed.
     {
       "familyKey": "vg-which-one-open",
       "name": "مين فيهم؟",
-      "description": "سؤال «اقرأ خصمك» يعرض 4 شخصيات أو مدن أو عصابات أو أجزاء من سلسلة GTA، وواحد فقط منها تنطبق عليه المعلومة أو السبق أو الاستثناء المذكور في السؤال. الخيارات متقاربة ومقنعة، ويتحقق المحرك عبر `fact-verify`.",
+      "description": "سؤال «اقرأ خصمك» يعرض 4 شخصيات أو مدن أو عصابات أو أجزاء من سلسلة GTA، وواحد فقط منها تنطبق عليه المعلومة أو السبق أو الاستثناء المذكور في السؤال. الخيارات متقاربة ومقنعة، ويتحقق المحرك عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. السؤال عن لحظة لعب عاشها اللاعب، مو تاريخ إصدار ولا كواليس.",
       "playerSolve": "قارن بين الخيارات الأربعة المتقاربة واصطد الوحيد الذي تنطبق عليه المعلومة.",
       "modality": "text",
       "evidenceType": "none",
@@ -6058,7 +5532,7 @@ franchise wikis when needed.
     {
       "familyKey": "vg-myth-or-fact-open",
       "name": "خرافة وإلا حقيقة",
-      "description": "سؤال «اقرأ خصمك» من 4 خيارات يصحّح معلومة شائعة أو يكشف حقيقة غير متوقعة بين لاعبي قراند (GTA) (كواليس تطوير، قاعدة لعب، أو تفصيل مخفي)، ويتحقق المحرك عبر `fact-verify`.",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات يصحّح معلومة شائعة أو يكشف حقيقة غير متوقعة بين لاعبي قراند (GTA) (كواليس تطوير، قاعدة لعب، أو تفصيل مخفي)، ويتحقق المحرك عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. السؤال عن لحظة لعب عاشها اللاعب، مو كواليس التطوير.",
       "playerSolve": "لا تنخدع بالمتداول بين اللاعبين واختر الحقيقة المؤكدة.",
       "modality": "text",
       "evidenceType": "none",

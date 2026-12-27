@@ -156,9 +156,14 @@ describeIf('Food World registration', () => {
       }
       const keys = families.map((family) => family.familyKey);
       expect(keys).not.toContain('voice-mimic');
-      expect(
-        families.some((family) => family.closestSliderMode === 'voice-mimic'),
-      ).toBe(false);
+      // «نداءات الأكل» (owner, 2026-12-26) waits for its clips.
+      for (const family of families.filter(
+        ({ closestSliderMode }) => closestSliderMode === 'voice-mimic',
+      ))
+        expect([family.familyKey, family.status]).toEqual([
+          'food-call-mimic',
+          'paused',
+        ]);
     }
   });
 
@@ -307,13 +312,13 @@ describeIf('Food World registration', () => {
    * entry stays but the family is paused.
    */
   it('opens food-per-capita and big-mac-index only where the engine sources their numbers', () => {
-    const expected: Record<string, string[]> = {
-      'restaurants-fast-food': ['big-mac-index'],
-    };
+    const expected: Record<string, string[]> = {};
     const pausedButSourced: Record<string, string[]> = {
       'arab-cuisine': ['food-per-capita'],
       'saudi-gulf-dishes': ['food-per-capita'],
       'world-dishes': ['food-per-capita'],
+      // Dropped in the owner's family review, 2026-12-26.
+      'restaurants-fast-food': ['big-mac-index'],
     };
     for (const scopeKey of foodScopes) {
       const families = service.resolveCanonicalFamiliesForScope({

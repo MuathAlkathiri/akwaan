@@ -1,0 +1,236 @@
+[
+  {
+    "key": "db-h-goku",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Goku وهو كبير هو 175 سم.",
+    "subject": [
+      "Goku",
+      "قوكو"
+    ],
+    "prompt": "كم سنتيمتر طول Goku وهو كبير؟",
+    "correctValue": 175,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Dragonball Fandom: Goku",
+        "url": "https://dragonball.fandom.com/wiki/Goku",
+        "quote": "Height 175 cm (5'9\") \" adult"
+      }
+    ]
+  },
+  {
+    "key": "db-h-vegeta",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Vegeta هو 164 سم.",
+    "subject": [
+      "Vegeta",
+      "فيجيتا"
+    ],
+    "prompt": "كم سنتيمتر طول Vegeta؟",
+    "correctValue": 164,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Dragonball Fandom: Vegeta",
+        "url": "https://dragonball.fandom.com/wiki/Vegeta",
+        "quote": "Height 164 cm (5'4\") Weight 56"
+      }
+    ]
+  },
+  {
+    "key": "db-h-krillin",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Krillin هو 153 سم.",
+    "subject": [
+      "Krillin",
+      "كريلين"
+    ],
+    "prompt": "كم سنتيمتر طول Krillin؟",
+    "correctValue": 153,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Dragonball Fandom: Krillin",
+        "url": "https://dragonball.fandom.com/wiki/Krillin",
+        "quote": "Height 153 cm (5'0\") Weight 45"
+      }
+    ]
+  },
+  {
+    "key": "db-h-piccolo",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Piccolo هو 226 سم.",
+    "subject": [
+      "Piccolo",
+      "بيكولو"
+    ],
+    "prompt": "كم سنتيمتر طول Piccolo؟",
+    "correctValue": 226,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Dragonball Fandom: Piccolo",
+        "url": "https://dragonball.fandom.com/wiki/Piccolo",
+        "quote": "Height 226 cm (7'5\") Weight 116"
+      }
+    ]
+  },
+  {
+    "key": "db-h-bulma",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Bulma وهي كبيرة هو 165 سم.",
+    "subject": [
+      "Bulma",
+      "بولما"
+    ],
+    "prompt": "كم سنتيمتر طول Bulma وهي كبيرة؟",
+    "correctValue": 165,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Dragonball Fandom: Bulma",
+        "url": "https://dragonball.fandom.com/wiki/Bulma",
+        "quote": "Height 163 cm (5'4\") \"teen\" 165 cm (5'5\")"
+      }
+    ]
+  },
+  {
+    "key": "db-h-master-roshi",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Master Roshi هو 165 سم.",
+    "subject": [
+      "Master Roshi",
+      "السلحفاة العبقري"
+    ],
+    "prompt": "كم سنتيمتر طول Master Roshi؟",
+    "correctValue": 165,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Dragonball Fandom: Master Roshi",
+        "url": "https://dragonball.fandom.com/wiki/Master_Roshi",
+        "quote": "Height 165 cm (5'5\") Weight 44"
+      }
+    ]
+  },
+  {
+    "key": "db-h-tien-shinhan",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Tien Shinhan هو 187 سم.",
+    "subject": [
+      "Tien Shinhan",
+      "تينشينهان"
+    ],
+    "prompt": "كم سنتيمتر طول Tien Shinhan؟",
+    "correctValue": 187,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Dragonball Fandom: Tien Shinhan",
+        "url": "https://dragonball.fandom.com/wiki/Tien_Shinhan",
+        "quote": "Height 187 cm (6'2\") Weight 75"
+      }
+    ]
+  },
+  {
+    "key": "db-h-chiaotzu",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Chiaotzu هو 138 سم.",
+    "subject": [
+      "Chiaotzu",
+      "تشاوزو"
+    ],
+    "prompt": "كم سنتيمتر طول Chiaotzu؟",
+    "correctValue": 138,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Dragonball Fandom: Chiaotzu",
+        "url": "https://dragonball.fandom.com/wiki/Chiaotzu",
+        "quote": "Height 138 cm (4'6\") Weight 33"
+      }
+    ]
+  },
+  {
+    "key": "db-h-mr-satan",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Mr. Satan هو 188 سم.",
+    "subject": [
+      "Mr. Satan",
+      "مستر ساتان"
+    ],
+    "prompt": "كم سنتيمتر طول Mr. Satan؟",
+    "correctValue": 188,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Dragonball Fandom: Mr. Satan",
+        "url": "https://dragonball.fandom.com/wiki/Mr._Satan",
+        "quote": "Height 188 cm (6'2\") Weight 94"
+      }
+    ]
+  }
+]

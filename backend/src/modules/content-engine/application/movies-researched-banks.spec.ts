@@ -21,26 +21,26 @@ const BANKS: Record<string, Record<string, [string, number]>> = {
   'movies-mix': {
     'mix-why': ['read-your-opponent', 27],
     'mix-moments': ['read-your-opponent', 12],
-    'mix-rules': ['read-your-opponent', 11],
-    'mix-numbers': ['closest', 19],
+    'mix-rules': ['read-your-opponent', 10],
+    'mix-numbers': ['closest', 15],
   },
   'disney-pixar': {
     'dp-why': ['read-your-opponent', 18],
     'dp-moments': ['read-your-opponent', 13],
     'dp-rules': ['read-your-opponent', 11],
-    'dp-numbers': ['closest', 23],
+    'dp-numbers': ['closest', 18],
   },
   superheroes: {
-    'hero-why': ['read-your-opponent', 18],
+    'hero-why': ['read-your-opponent', 17],
     'hero-moments': ['read-your-opponent', 18],
     'hero-rules': ['read-your-opponent', 14],
-    'hero-numbers': ['closest', 21],
+    'hero-numbers': ['closest', 19],
   },
   fantasy: {
     'fan-why': ['read-your-opponent', 16],
     'fan-moments': ['read-your-opponent', 20],
-    'fan-rules': ['read-your-opponent', 14],
-    'fan-numbers': ['closest', 22],
+    'fan-rules': ['read-your-opponent', 13],
+    'fan-numbers': ['closest', 17],
   },
 };
 
@@ -277,6 +277,15 @@ describeIf('Movies researched banks (2026-12-20)', () => {
       }
     },
   );
+
+  /** Owner, 2026-12-26: one short sentence, and foreign titles in English. */
+  it.each(CASES)('%s/%s asks in nine words at most', (scope, key) => {
+    const long = data(scope, key).rows.filter(({ prompt }) => {
+      const words = prompt.replace(/«[^»]*[A-Za-z][^»]*»/g, 'T').split(' ');
+      return words.length > 9 || /[.،]/.test(words.join(' '));
+    });
+    expect(long.map((row) => row.prompt)).toEqual([]);
+  });
 
   it('asks no question twice in the four Movies Scopes', () => {
     const prompts = Object.keys(BANKS).flatMap((scope) =>

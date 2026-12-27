@@ -538,6 +538,23 @@ describe('EngineAutopilotService', () => {
     });
   });
 
+  it('names the families with favourites, never one that stopped', async () => {
+    const loved = (familyKey: string) =>
+      decided(familyKey, 1, 1).map((one) => ({
+        ...one,
+        favourite: true as const,
+      }));
+    const w = world({
+      holds: [stoppedFamily('x')],
+      decisions: { [FIRST]: [...loved('y'), ...loved('x'), ...loved('gone')] },
+    });
+    await w.service.runRound(NOW);
+    expect(w.admin.submit.mock.calls[0][0].automatic).toEqual({
+      leaveOutFamilyKeys: ['animal-voice-mimic', 'voice-mimic', 'x'],
+      favouredFamilyKeys: ['y'],
+    });
+  });
+
   it('counts a family again from when the owner brought it back', async () => {
     const back: Hold = {
       ...stoppedFamily('x'),

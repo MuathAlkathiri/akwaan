@@ -51,7 +51,21 @@ describe('the funny families of اقرأ خصمك', () => {
       );
       if (family === 'word-completion')
         expect(written.join('')).not.toBe(rightOf(item));
-      else if (family !== 'symbol-arithmetic') expect(written).toEqual([]);
+      // Every choice is written in the picture, so none of them stands out.
+      else if (family === 'longest-time')
+        expect(written).toEqual(
+          item.options.map(({ label }) => `\u200F${label}`),
+        );
+      else if (family === 'wrong-word-proverb')
+        for (const { label } of item.options)
+          expect(written.join(' ').split(' ')).toContain(label);
+      // The stations are named; the number of changes is never written.
+      else if (family === 'metro-map') {
+        if (key === 'where-to-change')
+          for (const { label } of item.options)
+            expect(written).toContain(label);
+        else expect(written).not.toContain(rightOf(item));
+      } else if (family !== 'symbol-arithmetic') expect(written).toEqual([]);
       expect(item.svg).not.toContain('NaN');
     }
   });

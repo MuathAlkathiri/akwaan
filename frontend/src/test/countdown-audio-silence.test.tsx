@@ -326,8 +326,7 @@ describe("unchanged silence elsewhere", () => {
     expect(source("use-ryo-tv-sounds.ts")).toContain(
       "if (audioItem || seconds > TICK_FROM_SECONDS) return;",
     );
-    // من أول نغمة has no answer clock at all (owner decision 2026-12-15), so
-    // there is no countdown left to silence.
+    // من أول نغمة counts its minute on the ring, and ticks only between clips.
     expect(source("first-note-gameplay-panel.tsx")).not.toContain(
       "ChallengeCountdown",
     );

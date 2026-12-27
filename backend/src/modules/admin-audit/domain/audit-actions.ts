@@ -88,6 +88,7 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   'ContentEngineReviewController.edit': engine('عدّل سؤال من المحرك'),
   'ContentEngineReviewController.assess': engine('سجّل تقييمه لسؤال'),
   'ContentEngineReviewController.approve': engine('اعتمد سؤال'),
+  'ContentEngineReviewController.favourite': engine('علّم سؤال «عجبني»'),
   'ContentEngineReviewController.reject': engine('رفض سؤال'),
   'ContentEngineReviewController.rescreen': engine('أعاد فحص سؤال'),
   'ContentEngineReviewController.createDraft': engine('حوّل سؤال لمسودة'),
@@ -134,6 +135,7 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   'ContentEngineSongLibraryController.decide': engine(
     'قرّر في أغنية من المكتبة',
   ),
+  'ContentEngineTasteController.save': engine('عدّل ملاحظة ذوق'),
   'ContentEngineAnswerAliasController.create': engine('أضاف إجابة بديلة'),
   'ContentEngineAnswerAliasController.update': engine('عدّل إجابة بديلة'),
   'ContentEngineAnswerAliasController.remove': engine('حذف إجابة بديلة'),

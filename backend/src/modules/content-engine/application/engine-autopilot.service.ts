@@ -50,6 +50,7 @@ import type {
   RoundStop,
 } from '../domain/autopilot.types';
 import { sarToMicros } from '../domain/content-engine.constants';
+import type { AutomaticBatch } from '../domain/generation-specification';
 import { familyDrawState } from '../domain/creative-slot-allocator';
 import {
   type EngineJobExplanation,
@@ -389,7 +390,7 @@ export class EngineAutopilotService {
         .update(id)
         .digest('hex')
         .slice(0, 8)}`,
-      automatic: { leaveOutFamilyKeys: await this.leftOut(cell, round) },
+      automatic: await this.families(cell, round),
     };
     let targetCount = batchSize(round.questions, missing);
     const retried = new Set<string>();
@@ -491,9 +492,11 @@ export class EngineAutopilotService {
 
   /**
    * The families a cell's batch may not draw from: the voice ones, those that
-   * stopped here, and those the owner's last decisions show to be weak.
+   * stopped here, and those the owner's last decisions show to be weak. And of
+   * the rest, the ones with a favourite: they come up more often.
    */
-  private async leftOut(cell: CellKey, round: Round): Promise<string[]> {
+  private async families(cell: CellKey, round: Round): Promise<AutomaticBatch> {
+    const favoured: string[] = [];
     const leftOut: string[] = [...VOICE_FAMILY_KEYS];
     const { families } = this.contexts.resolveCanonicalFamiliesForScope(cell);
     const decisions = await this.store.decisions(cell);
@@ -506,7 +509,16 @@ export class EngineAutopilotService {
           decisions.filter((one) => one.familyKey === familyKey),
           hold?.clearedAt ?? null,
         );
-        if (!isWeak(acceptance)) continue;
+        if (!isWeak(acceptance)) {
+          if (
+            !leftOut.includes(familyKey) &&
+            decisions.some(
+              (one) => one.familyKey === familyKey && one.favourite,
+            )
+          )
+            favoured.push(familyKey);
+          continue;
+        }
         await this.keep(
           stopFamily(hold, cell, family, acceptance),
           round.holds,
@@ -514,7 +526,10 @@ export class EngineAutopilotService {
       }
       leftOut.push(familyKey);
     }
-    return leftOut.sort();
+    return {
+      leaveOutFamilyKeys: leftOut.sort(),
+      ...(favoured.length ? { favouredFamilyKeys: favoured.sort() } : {}),
+    };
   }
 
   private passOver(cell: CellKey, reason: string): void {

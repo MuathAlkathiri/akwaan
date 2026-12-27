@@ -205,7 +205,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "animal-close-up",
       "name": "لقطة مقرّبة",
-      "description": "صورة حقيقية مكبّرة لجزء واحد مسمّى من حيوان من السكوب، والجزء يدل على حيوان واحد بس من حيوانات العالم كلها، ويتعرف عليه اللي يعرف الحيوان في ثانيتين إلى ثلاث. الحيوانات الستة والجزء المسموح لكل واحد (ANGLES نسخة 2): الجمل (الخف العريض بأصبعينه، أو البوز بشفته الفوقانية المشقوقة وفتحات الخشم؛ جمل بسنام واحد، أبدًا مو جمل بسنامين ولا لاما)، المها (الراس بالقرنين الطويلين المستقيمين والقناع الأسود على الوجه الأبيض مع بعض؛ المها العربي بس، مو المها الأفريقي ولا أبو حراب ولا الأداكس ولا غزال)، الضب (الذيل الغليظ بحلقات الشوك، ومعه أصله من الجسم؛ ضب Uromastyx aegyptia، أبدًا مو ورل ولا الضب الملوّن الصغير)، القنفذ (الخطم المدبّب والوجه وسط الشوك؛ قنفذ الصحراء)، العقرب (الذيل المعقوف فوق الظهر وفي طرفه الإبرة؛ العقرب الأسود السميك الذيل Androctonus crassicauda، أبدًا مو العقرب الإمبراطور ولا العقرب الأصفر)، الأفعى (الراس بالقرنين فوق العيون؛ الأفعى القرناء Cerastes cerastes، والقرنين لازم يبينون). الأرنب والحصان والماعز والخروف والجراد ما لهم لقطة مقرّبة أبدًا (الأذون تنقرا فنك، والحافر والعرف تنقرا حمار، ووجه الماعز ينقرا خروف، والصوف وبر بس، وراس الجرادة ينقرا صرصور). ممنوع: السنام بروحه، والعين والرموش، والوبر أو الصوف أو الحراشف أو الشوك بدون العضو المسمّى، والكلّابات بدون الذيل، وقرون المها بدون الوجه، وأي حيوان ثاني في الصورة، وأي كتابة أو لافتة أو علامة مائية (D-013). نفس الحيوان ما ينكتب مرتين في هالعائلة؛ وصورته الكاملة في «صورة كاملة» سؤال ثاني (قرار المالك). imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: اسم النوع (من search في answers) والجزء و«close-up» (مثل «Dromedary foot close-up»، «Uromastyx aegyptia tail close-up»، «Cerastes cerastes head close-up»)، بدون وصف الإطار، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار، مو مولّدة ولا رسم. في «عضو مميز» الجزء يملأ الإطار وما يبين الحيوان كامل. altText يبدأ «لقطة مقرّبة لـ» ويسمّي الجزء، لأن الفحص البصري يقارن الإطار بالصورة (closeUpPart). السهل جدًا (ذيل العقرب بإبرته) بصعوبة easy بس. acceptedAnswers: المحرك يكتبها كاملة من answers، والصعوبة من veryEasy. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X».",
+      "description": "صورة حقيقية مكبّرة لجزء واحد مسمّى من حيوان من السكوب، والجزء يدل على حيوان واحد بس من حيوانات العالم كلها، ويتعرف عليه اللي يعرف الحيوان في ثانيتين إلى ثلاث. الحيوانات الستة والجزء المسموح لكل واحد (ANGLES نسخة 2): الجمل (الخف العريض بأصبعينه، أو البوز بشفته الفوقانية المشقوقة وفتحات الخشم؛ جمل بسنام واحد، أبدًا مو جمل بسنامين ولا لاما)، المها (الراس بالقرنين الطويلين المستقيمين والقناع الأسود على الوجه الأبيض مع بعض؛ المها العربي بس، مو المها الأفريقي ولا أبو حراب ولا الأداكس ولا غزال)، الضب (الذيل الغليظ بحلقات الشوك، ومعه أصله من الجسم؛ ضب Uromastyx aegyptia، أبدًا مو ورل ولا الضب الملوّن الصغير)، القنفذ (الخطم المدبّب والوجه وسط الشوك؛ قنفذ الصحراء)، العقرب (الذيل المعقوف فوق الظهر وفي طرفه الإبرة؛ العقرب الأسود السميك الذيل Androctonus crassicauda، أبدًا مو العقرب الإمبراطور ولا العقرب الأصفر)، الأفعى (الراس بالقرنين فوق العيون؛ الأفعى القرناء Cerastes cerastes، والقرنين لازم يبينون). الأرنب والحصان والماعز والخروف والجراد ما لهم لقطة مقرّبة أبدًا (الأذون تنقرا فنك، والحافر والعرف تنقرا حمار، ووجه الماعز ينقرا خروف، والصوف وبر بس، وراس الجرادة ينقرا صرصور). ممنوع: السنام بروحه، والعين والرموش، والوبر أو الصوف أو الحراشف أو الشوك بدون العضو المسمّى، والكلّابات بدون الذيل، وقرون المها بدون الوجه، وأي حيوان ثاني في الصورة، وأي كتابة أو لافتة أو علامة مائية (D-013). نفس الحيوان ما ينكتب مرتين في هالعائلة؛ وصورته الكاملة في «صورة كاملة» سؤال ثاني (قرار المالك). imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: اسم النوع (من search في answers) والجزء و«close-up» (مثل «Dromedary foot close-up»، «Uromastyx aegyptia tail close-up»، «Cerastes cerastes head close-up»)، بدون وصف الإطار، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار، مو مولّدة ولا رسم. في «عضو مميز» الجزء يملأ الإطار وما يبين الحيوان كامل. altText يبدأ «لقطة مقرّبة لـ» ويسمّي الجزء، لأن الفحص البصري يقارن الإطار بالصورة (closeUpPart). السهل جدًا (ذيل العقرب بإبرته) بصعوبة easy بس. acceptedAnswers: المحرك يكتبها كاملة من answers، والصعوبة من veryEasy. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X». نوّع الحيوانات: لا ترجع لحيوان له صورة منشورة أو مرفوضة قبل ما تخلص باقي القائمة.",
       "playerSolve": "تعرّف على الحيوان من الجزء المكبّر وقل اسمه بسرعة.",
       "modality": "image",
       "evidenceType": "image",
@@ -311,7 +311,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "animal-full-photo",
       "name": "صورة كاملة",
-      "description": "صورة حقيقية واضحة لحيوان واحد من السكوب بدون تكبير، والحيوان كله داخل الإطار. الحيوانات الأحد عشر (ANGLES نسخة 2): الجمل (الجمل العربي بسنام واحد، أبدًا مو جمل بسنامين ولا لاما)، المها (المها العربي الأبيض بس)، الضب (Uromastyx aegyptia، والذيل الشوكي يبين؛ أبدًا مو ورل)، القنفذ (قنفذ الصحراء، والوجه يبين؛ أبدًا مو نيص)، العقرب (Androctonus crassicauda الأسود السميك الذيل، والذيل يبين؛ أبدًا مو الإمبراطور ولا الأصفر، وأبدًا مو أنثى شايلة صغارها على ظهرها لأنها تعطي جواب سؤال في «خرافة وإلا حقيقة»)، الأفعى (Cerastes cerastes والقرنين يبينون)، الأرنب (الأرنب البري Lepus capensis، بالغ؛ أبدًا مو أرنب أليف ولا صغير)، الحصان (الحصان العربي، بالغ، بدون خيّال)، الماعز (ماعز أليف بلحية أو قرون؛ أبدًا مو وعل ولا ماعز جبلي بري)، الخروف (خروف أليف بصوف واضح، يُفضّل خروف بإلية؛ أبدًا مو محلوق ولا خروف شعر يشبه الماعز)، الجراد (جرادة صحراوية Schistocerca gregaria بالغة وحدة، بلون الطور السربي الأصفر أو الوردي اللي يعرفه الناس؛ أبدًا مو سرب، ولا جندب أخضر من نوع ثاني). نفس الحيوان ما ينكتب مرتين في هالعائلة؛ ولقطته المقرّبة في «لقطة مقرّبة» سؤال ثاني (قرار المالك). الصعوبة تجي من الوضعية أو الحركة، مو من صورة باهتة أو مظلمة: الصورة الواقفة البديهية للجمل والحصان والماعز والخروف والأرنب والعقرب بصعوبة easy بس، وقالب «بالغ بوضعية واضحة» سؤال واحد بالكثير في الدفعة من ثلاث، و«في حركة» يجي قبله. ممنوع الكرتون والكتابة واللافتات والعلامة المائية، وممنوع حيوان ثاني في نفس الصورة. بورتريه الراس أو الراس والكتف ما ينفع. imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: اسم النوع (من search في answers) والوضعية (مثل «Dromedary kneeling»، «Goat climbing tree»، «Cerastes cerastes sidewinding»)، بدون وصف الإطار ولا المكان، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار، مو مولّدة ولا رسم. altText يقول «الجسم كله داخل الإطار»، لأن الفحص البصري يقارن الإطار بالصورة. acceptedAnswers: المحرك يكتبها كاملة من answers، والصعوبة من veryEasy. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X».",
+      "description": "صورة حقيقية واضحة لحيوان واحد من السكوب بدون تكبير، والحيوان كله داخل الإطار. الحيوانات الأحد عشر (ANGLES نسخة 2): الجمل (الجمل العربي بسنام واحد، أبدًا مو جمل بسنامين ولا لاما)، المها (المها العربي الأبيض بس)، الضب (Uromastyx aegyptia، والذيل الشوكي يبين؛ أبدًا مو ورل)، القنفذ (قنفذ الصحراء، والوجه يبين؛ أبدًا مو نيص)، العقرب (Androctonus crassicauda الأسود السميك الذيل، والذيل يبين؛ أبدًا مو الإمبراطور ولا الأصفر، وأبدًا مو أنثى شايلة صغارها على ظهرها لأنها تعطي جواب سؤال في «خرافة وإلا حقيقة»)، الأفعى (Cerastes cerastes والقرنين يبينون)، الأرنب (الأرنب البري Lepus capensis، بالغ؛ أبدًا مو أرنب أليف ولا صغير)، الحصان (الحصان العربي، بالغ، بدون خيّال)، الماعز (ماعز أليف بلحية أو قرون؛ أبدًا مو وعل ولا ماعز جبلي بري)، الخروف (خروف أليف بصوف واضح، يُفضّل خروف بإلية؛ أبدًا مو محلوق ولا خروف شعر يشبه الماعز)، الجراد (جرادة صحراوية Schistocerca gregaria بالغة وحدة، بلون الطور السربي الأصفر أو الوردي اللي يعرفه الناس؛ أبدًا مو سرب، ولا جندب أخضر من نوع ثاني). نفس الحيوان ما ينكتب مرتين في هالعائلة؛ ولقطته المقرّبة في «لقطة مقرّبة» سؤال ثاني (قرار المالك). الصعوبة تجي من الوضعية أو الحركة، مو من صورة باهتة أو مظلمة: الصورة الواقفة البديهية للجمل والحصان والماعز والخروف والأرنب والعقرب بصعوبة easy بس، وقالب «بالغ بوضعية واضحة» سؤال واحد بالكثير في الدفعة من ثلاث، و«في حركة» يجي قبله. ممنوع الكرتون والكتابة واللافتات والعلامة المائية، وممنوع حيوان ثاني في نفس الصورة. بورتريه الراس أو الراس والكتف ما ينفع. imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: اسم النوع (من search في answers) والوضعية (مثل «Dromedary kneeling»، «Goat climbing tree»، «Cerastes cerastes sidewinding»)، بدون وصف الإطار ولا المكان، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار، مو مولّدة ولا رسم. altText يقول «الجسم كله داخل الإطار»، لأن الفحص البصري يقارن الإطار بالصورة. acceptedAnswers: المحرك يكتبها كاملة من answers، والصعوبة من veryEasy. factualClaims حقيقة عن الحيوان، مو «الحيوان اللي في الصورة هو X». نوّع الحيوانات: لا ترجع لحيوان له صورة منشورة أو مرفوضة قبل ما تخلص باقي القائمة.",
       "playerSolve": "شوف الحيوان وقل اسمه بسرعة.",
       "modality": "image",
       "evidenceType": "image",
@@ -1185,7 +1185,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The dromedary has 22 milk teeth, which are eventually replaced by 34 permanent teeth."
             }
           ],
-          "prompt": "افتح فم الجمل البالغ وعدّ أسنانه. كم يطلع عندك؟",
+          "prompt": "كم سن عند الجمل البالغ؟",
           "correctValue": 34,
           "slider": {
             "min": 0,
@@ -1226,7 +1226,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "There are 24 teeth adapted for chewing"
             }
           ],
-          "prompt": "الفحل البالغ من الخيل عنده أسنان أكثر من الفرس. كم سن عنده؟",
+          "prompt": "كم سن عند الحصان الفحل؟",
           "correctValue": 40,
           "slider": {
             "min": 0,
@@ -1256,7 +1256,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "2 compound eyes made up of thousands of tiny lenses (one on each side of the head), 3 simple eyes on the top of the head"
             }
           ],
-          "prompt": "النحلة عيونها مو ثنتين وبس. كم عين عندها؟",
+          "prompt": "كم عين عند النحلة؟",
           "correctValue": 5,
           "slider": {
             "min": 0,
@@ -1287,7 +1287,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "from six to twelve eyes, depending on the species"
             }
           ],
-          "prompt": "العقرب نظره ضعيف مع إن عيونه كثيرة. أكثر الأنواع عيون، كم عين عنده؟",
+          "prompt": "كم أكثر عدد عيون عند العقرب؟",
           "correctValue": 12,
           "slider": {
             "min": 0,
@@ -1317,7 +1317,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Camel spiders have eight legs and two pedipalps"
             }
           ],
-          "prompt": "أبو شبث شكله يخدع وتحسب رجوله أكثر من الصدق. كم رجل عنده فعلًا؟",
+          "prompt": "كم رجل عند أبو شبث؟",
           "correctValue": 8,
           "slider": {
             "min": 0,
@@ -1348,7 +1348,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "camels have fat pads on their two-toed feet"
             }
           ],
-          "prompt": "لو عدّينا أصابع الجمل في رجوله الأربع كلها، كم المجموع؟",
+          "prompt": "كم إصبع في أرجل الجمل الأربع؟",
           "correctValue": 8,
           "slider": {
             "min": 0,
@@ -1378,7 +1378,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "( I 0/4, C 0/0, P 3/3, M 3/3 ) = 32"
             }
           ],
-          "prompt": "معزة بالغة قاعدة تمضغ قدامك. كم سن عندها بالمجموع؟",
+          "prompt": "كم سن عند المعزة البالغة؟",
           "correctValue": 32,
           "slider": {
             "min": 0,
@@ -1408,7 +1408,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Adult Dog = 42 Permanent Teeth"
             }
           ],
-          "prompt": "السلوقي البالغ أسنانه أكثر من أسنان الإنسان. كم سن عنده؟",
+          "prompt": "كم سن عند الكلب السلوقي؟",
           "correctValue": 42,
           "slider": {
             "min": 0,
@@ -1439,7 +1439,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "they can maintain a speed of 40 km/h (11 m/s; 25 mph) for an hour"
             }
           ],
-          "prompt": "الجمل يقدر يثبت على سرعة وحدة قريب الساعة وهو يركض. كم سرعته تقريبًا؟",
+          "prompt": "كم سرعة الجمل إذا ركض ساعة كاملة؟",
           "correctValue": 40,
           "slider": {
             "min": 0,
@@ -1469,7 +1469,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The jerboa can move 15 to 16 miles per hour."
             }
           ],
-          "prompt": "الجربوع بحجم اليد ويهرب على رجلين. سرعته توصل لين كم تقريبًا؟",
+          "prompt": "كم أقصى سرعة للجربوع؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -1499,7 +1499,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "a bee's flight speed averages about 15 miles per hour"
             }
           ],
-          "prompt": "لو سابقت نحلة عسل بالسيكل، هي تطير بسرعة كم تقريبًا؟",
+          "prompt": "كم سرعة نحلة العسل وهي تطير؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -1560,7 +1560,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "to a whopping 690 breaths/minute"
             }
           ],
-          "prompt": "الفنك في عز الحر يلهث عشان يبرد. كم نفس ياخذ في الدقيقة لين أقصى حد؟",
+          "prompt": "كم نفس ياخذ الفنك بالدقيقة وهو يلهث؟",
           "correctValue": 690,
           "slider": {
             "min": 0,
@@ -1591,7 +1591,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "females can give birth to up to 100 offspring"
             }
           ],
-          "prompt": "كم صغير ممكن يطلع للعقربة دفعة وحدة، كحد أقصى تقريبًا؟",
+          "prompt": "كم أكثر عدد صغار تولدهم العقربة مرة وحدة؟",
           "correctValue": 100,
           "slider": {
             "min": 0,
@@ -1622,7 +1622,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "A sheep said to be the most expensive in the world has sold for £367,500"
             }
           ],
-          "prompt": "سنة 2020 انباع خروف في اسكتلندا بسعر قياسي عالمي. كم ألف جنيه إسترليني تقريبًا؟",
+          "prompt": "بكم ألف جنيه انباع أغلى خروف سنة 2020؟",
           "correctValue": 368,
           "slider": {
             "min": 0,
@@ -1695,7 +1695,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "A very thirsty animal can drink 30 gallons of water in only 13 minutes."
             }
           ],
-          "prompt": "جمل عطشان حيل قدامه 113 لتر ماي. في كم دقيقة يقدر يخلصها؟",
+          "prompt": "في كم دقيقة يشرب الجمل 113 لتر ماي؟",
           "correctValue": 13,
           "slider": {
             "min": 0,
@@ -1726,7 +1726,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "gestation period of about 18 months"
             }
           ],
-          "prompt": "الحمل عند بعض العقارب أطول من حمل الناقة. يوصل لين كم شهر؟",
+          "prompt": "كم شهر أطول حمل عند العقارب؟",
           "correctValue": 18,
           "slider": {
             "min": 0,
@@ -1756,7 +1756,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Typically, it takes a queen 16 days to reach adulthood"
             }
           ],
-          "prompt": "ملكة النحل تكبر أسرع من باقي الخلية. من بيضة لين ملكة كاملة، كم يوم؟",
+          "prompt": "كم يوم تاخذ ملكة النحل لين تكبر؟",
           "correctValue": 16,
           "slider": {
             "min": 0,
@@ -1787,7 +1787,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "After dodging the shearer’s blades for six years"
             }
           ],
-          "prompt": "خروف في نيوزيلندا هرب من الجزّ وعاش في الكهوف لين صار كورة صوف، وسموه «شريك». كم سنة قعد هارب؟",
+          "prompt": "كم سنة هرب الخروف «شريك» من الجزّ؟",
           "correctValue": 6,
           "slider": {
             "min": 0,
@@ -1817,7 +1817,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "These quills can grow up to 51 cm (20 in) long"
             }
           ],
-          "prompt": "أطول شوكة في ظهر النيص توصل لين كم سنتي تقريبًا؟",
+          "prompt": "كم سنتي أطول شوكة في ظهر النيص؟",
           "correctValue": 50,
           "slider": {
             "min": 0,
@@ -1847,7 +1847,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Can leap horizontally about 1.2 m (4 ft)"
             }
           ],
-          "prompt": "الفنك أصغر ثعلب وحجمه أصغر من القطو. نطّته لقدام توصل لين كم سنتي تقريبًا؟",
+          "prompt": "كم سنتي يقطع الفنك في نطّة وحدة؟",
           "correctValue": 120,
           "slider": {
             "min": 0,
@@ -1877,7 +1877,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "perhaps ten feet in length"
             }
           ],
-          "prompt": "لو خاف الجربوع ونطّ أقوى نطّة عنده، يقطع لين كم سنتي تقريبًا؟",
+          "prompt": "كم سنتي يقطع الجربوع في نطّة وحدة؟",
           "correctValue": 300,
           "slider": {
             "min": 0,
@@ -1946,7 +1946,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The condition makes fainting goats collapse on the ground with their bodies stiff and rigid."
             }
           ],
-          "prompt": "فيه نوع معز مشهور إنه يطيح لو ارتاع. وش يصير له فعلًا؟",
+          "prompt": "وش يصير للمعز اللي يطيح إذا ارتاع؟",
           "options": [
             "عضلاته تتيبّس وهو صاحي",
             "يغمى عليه كم ثانية",
@@ -1981,7 +1981,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Once a day for the first four weeks of their lives, the leverets gather at sunset to be fed"
             }
           ],
-          "prompt": "الأرنبة البرية تخلي عيالها في العشب وتروح عنهم. كم مرة ترجع ترضعهم في اليوم؟",
+          "prompt": "كم مرة ترضع الأرنبة البرية عيالها في اليوم؟",
           "options": [
             "مرة وحدة",
             "4 مرات",
@@ -2015,7 +2015,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "If that doesn't work, they may charge backwards into the predator."
             }
           ],
-          "prompt": "النيص هزّ شوكه يحذّر، والعدو ما راح. وش حركته الجاية؟",
+          "prompt": "وش يسوي النيص إذا ما خاف عدوه؟",
           "options": [
             "يهجم عليه بظهره",
             "يرمي عليه الشوك من بعيد",
@@ -2049,7 +2049,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Instead of reacting quickly like a flighty horse, a donkey stops to assess a situation before moving forward."
             }
           ],
-          "prompt": "الحصان لو ارتاع يهج. والحمار غالبًا وش يسوي؟",
+          "prompt": "وش يسوي الحمار إذا ارتاع؟",
           "options": [
             "يوقف مكانه ويفكر",
             "يهج أسرع من الحصان",
@@ -2083,7 +2083,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "its loose skin enables it to twist round and bite its attacker"
             }
           ],
-          "prompt": "وحش مسك غرير العسل من قفا رقبته. كيف يفلت؟",
+          "prompt": "كيف يفلت غرير العسل إذا انمسك من رقبته؟",
           "options": [
             "يلف داخل جلده ويعضه",
             "يترك له جلده ويهرب",
@@ -2118,7 +2118,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "this rubbing produces a rasping noise"
             }
           ],
-          "prompt": "الأفعى أم قرون تطلع صوت تحذير قبل ما تلدغ. من وين يجي الصوت؟",
+          "prompt": "من وين يجي صوت تحذير الأفعى أم قرون؟",
           "options": [
             "من حكّ جسمها ببعضه",
             "من جرس في آخر ذيلها",
@@ -2152,7 +2152,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "it will lick and bite the source, then form a scented froth in its mouth and paste it on its spines with its tongue"
             }
           ],
-          "prompt": "القنفذ شم ريحة جديدة وغريبة عليه. وش الحركة العجيبة اللي يسويها؟",
+          "prompt": "وش يسوي القنفذ إذا شم ريحة جديدة؟",
           "options": [
             "يغطي شوكه برغوة من فمه",
             "يدفن نفسه في الرمل",
@@ -2186,7 +2186,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Locusts can even change color and body shape when they move into this phase."
             }
           ],
-          "prompt": "الجراد لو ازدحم وصار سرب، وش يتغير فيه غير تصرفاته؟",
+          "prompt": "وش يتغير في الجراد إذا صار سرب؟",
           "options": [
             "لون جسمه",
             "عدد رجوله",
@@ -2220,7 +2220,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "it digs shallow depressions in the soft ground under shrubs or trees for resting"
             }
           ],
-          "prompt": "المها تعبانة من الحر وتبي ترتاح. وش تسوي بالأرض؟",
+          "prompt": "كيف ترتاح المها من الحر؟",
           "options": [
             "تحفر حفرة بسيطة وتنسدح",
             "تفرش شجر وتنام فوقه",
@@ -2254,7 +2254,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "recycle the amino acids that make up the silk proteins by ingesting the silk"
             }
           ],
-          "prompt": "عناكب كثيرة تبدّل بيتها كل ليلة. وش تسوي بخيوط البيت القديم؟",
+          "prompt": "وش تسوي العناكب بخيوط بيتها القديم؟",
           "options": [
             "تاكلها",
             "تخزنها في جحرها",
@@ -2288,7 +2288,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "On warm days with rising air currents, the spiderlings are lifted into the air and carried away."
             }
           ],
-          "prompt": "العنكبوت الصغير يبي ينتقل لمكان بعيد وما عنده أجنحة. كيف يسافر؟",
+          "prompt": "كيف يسافر العنكبوت الصغير لمكان بعيد؟",
           "options": [
             "يطلّع خيط ويشيله الهوا",
             "يتعلق في ريش الطيور",
@@ -2323,7 +2323,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "mouth is lined with raised, cone-shaped structures called papillae"
             }
           ],
-          "prompt": "الجمل ياكل الشوك كأنه بطاطس. لو فتحت فمه، وش تلقى على جوانبه من داخل؟",
+          "prompt": "وش اللي يحمي فم الجمل من الشوك؟",
           "options": [
             "نتوءات لحم مثل الأصابع",
             "جلد أملس مثل البلاستيك",
@@ -2358,7 +2358,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "the camel’s thick fur, which provides an insulating layer that slows down the blazing sun’s heating impact"
             }
           ],
-          "prompt": "واحد حلق وبر جمله في عز الصيف يبي يريحه. وش يصير للجمل وهو واقف في الشمس؟",
+          "prompt": "وش يصير للجمل لو حلقوا وبره بالصيف؟",
           "options": [
             "يعرق أكثر",
             "يبرد ويقل عرقه",
@@ -2393,7 +2393,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "moisture in its breath condenses in the turbinates and the camel exhales dry air"
             }
           ],
-          "prompt": "الجمل يوفّر الماي بطريقة ما تخطر على البال مع كل نفس. وش يسوي خشمه؟",
+          "prompt": "كيف يوفّر خشم الجمل الماي؟",
           "options": [
             "يرجّع الماي اللي في نفَسه",
             "يشرب الندى من الهوا",
@@ -2428,7 +2428,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Red blood cells are oval (round in other mammals)"
             }
           ],
-          "prompt": "دم الجمل فيه شي غريب يساعده وقت العطش. وش الغريب في خلاياه الحمرا؟",
+          "prompt": "وش الغريب في خلايا دم الجمل الحمرا؟",
           "options": [
             "شكلها بيضاوي مو مدوّر",
             "لونها أغمق من المعتاد",
@@ -2463,7 +2463,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "dromedaries move both legs on one side of the body at the same time"
             }
           ],
-          "prompt": "قلّد مشية الجمل: أي رجلين تتحرك مع بعض؟",
+          "prompt": "أي رجلين يحركها الجمل مع بعض وهو يمشي؟",
           "options": [
             "اللي في نفس الجهة",
             "الأمامية مع الخلفية بالعكس",
@@ -2497,7 +2497,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "which serve to dissipate heat and listen for underground prey"
             }
           ],
-          "prompt": "أذان الفنك كبيرة على جسمه. غير السمع، بوش تفيده؟",
+          "prompt": "وش فايدة أذان الفنك الكبيرة غير السمع؟",
           "options": [
             "تبرّد جسمه",
             "تغطي عيونه من الغبار",
@@ -2531,7 +2531,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "protecting them from the desert's hot surfaces"
             }
           ],
-          "prompt": "قط الرمال يمشي على رمل حار ولا يهتم. وش السر؟",
+          "prompt": "وش يحمي قط الرمال من الرمل الحار؟",
           "options": [
             "شعر كثيف تحت رجوله",
             "جلد سميك مثل الخف",
@@ -2565,7 +2565,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The soles of their feet are rubber-like and are kept moist by a glandular secretion."
             }
           ],
-          "prompt": "الوبر يتسلق الصخر الأملس وما يزلق. لو شفت بطن رجله، كيف تلقاه؟",
+          "prompt": "كيف بطن رجل الوبر؟",
           "options": [
             "رطب ومطاطي",
             "خشن مثل المبرد",
@@ -2599,7 +2599,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "depending on its food to meet its need for water. It may never actually drink free water throughout its life."
             }
           ],
-          "prompt": "الجربوع يعيش في البر وما يشرب ماي. من وين يجيه الماي؟",
+          "prompt": "من وين يجي الماي للجربوع؟",
           "options": [
             "من الأكل اللي ياكله",
             "من ندى يلحسه عن الصخر",
@@ -2633,7 +2633,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "dark gray to nearly black at low temperatures"
             }
           ],
-          "prompt": "ضب طلع من جحره ولونه غامق قريب الأسود. وش حالته؟",
+          "prompt": "وش حالة الضب إذا صار لونه غامق؟",
           "options": [
             "بردان",
             "جوعان",
@@ -2667,7 +2667,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "which they keep clean by licking it with their tongues"
             }
           ],
-          "prompt": "الوزغ ما يقدر يرمش. كيف ينظف عيونه؟",
+          "prompt": "كيف ينظف الوزغ عيونه؟",
           "options": [
             "يلحسها بلسانه",
             "يمسحها برجله",
@@ -2741,7 +2741,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The behavior facilitates the transfer of pheromones and other scents into the vomeronasal organ"
             }
           ],
-          "prompt": "حصان رفع راسه وشفته كأنه يضحك للكاميرا. وش يسوي فعلًا؟",
+          "prompt": "وش يسوي الحصان لما يرفع شفته كأنه يضحك؟",
           "options": [
             "يركز في ريحة",
             "يهدد اللي قدامه",
@@ -2775,7 +2775,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "they are seeking out shade to hide in"
             }
           ],
-          "prompt": "أبو شبث يلحقك في البر وأنت تركض. وش يبي منك؟",
+          "prompt": "وش يبي منك أبو شبث وهو يلحقك؟",
           "options": [
             "ظلّك",
             "دمّك",
@@ -2844,7 +2844,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "The boxing usually occurs when a male is being too persistent with a female"
             }
           ],
-          "prompt": "أرنبين بر واقفين ويتلاكمون مثل حلبة. غالبًا وش السالفة؟",
+          "prompt": "ليش تتلاكم أرانب البر؟",
           "options": [
             "أنثى تصد ذكر لحوح",
             "ذكرين يتهاوشون على أنثى",
@@ -2878,7 +2878,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Each locust can eat its weight in plants each day"
             }
           ],
-          "prompt": "الجرادة الوحدة كم تاكل في اليوم من الأخضر تقريبًا؟",
+          "prompt": "كم تاكل الجرادة في اليوم؟",
           "options": [
             "قد وزنها كامل",
             "عُشر وزنها بس",
@@ -2912,7 +2912,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "If a chameleon’s tail is severed, it won’t grow a replacement."
             }
           ],
-          "prompt": "الوزغ لو راح ذيله طلع له غيره. والحرباء لو راح ذيلها؟",
+          "prompt": "وش يصير للحرباء لو راح ذيلها؟",
           "options": [
             "ما يطلع لها غيره أبد",
             "يطلع لها واحد أقصر",
@@ -2947,7 +2947,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "an inflatable diverticulum on the palate"
             }
           ],
-          "prompt": "البالون الوردي اللي يطلعه فحل الإبل من فمه عشان يستعرض، وش هو فعلًا؟",
+          "prompt": "وش البالون الوردي اللي يطلع من فم الجمل؟",
           "options": [
             "جزء من سقف حلقه",
             "طرف لسانه",
@@ -2982,7 +2982,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "is really a combination of saliva and regurgitated stomach contents"
             }
           ],
-          "prompt": "الجمل لو عصّب وتفل عليك، وش اللي جاك أغلبه؟",
+          "prompt": "وش أغلب اللي يتفله الجمل؟",
           "options": [
             "أكل من معدته",
             "ريق صافي",
@@ -3017,7 +3017,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Newborn calves are born without humps, but smaller peaks hide under tassels of curly hair"
             }
           ],
-          "prompt": "الحوار أول ما ينولد، وش الشي اللي عند أمه وما تشوفه بارز فيه؟",
+          "prompt": "وش اللي ما يبرز في الحوار وقت ولادته؟",
           "options": [
             "السنام",
             "الرموش",
@@ -3052,7 +3052,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Horses cannot vomit"
             }
           ],
-          "prompt": "وش الشي اللي تسويه أنت وما يقدر عليه الحصان أبد؟",
+          "prompt": "وش اللي ما يقدر عليه الحصان أبد؟",
           "options": [
             "يستفرغ",
             "يعطس",
@@ -3087,7 +3087,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Grays are typically born a darker color, but their coat will be completely or almost completely white by 6-12 years of age"
             }
           ],
-          "prompt": "أغلب الخيل اللي تشوفها بيضا، كيف كان لونها يوم انولدت؟",
+          "prompt": "كيف لون أغلب الخيل البيضا وقت ولادتها؟",
           "options": [
             "غامق وفتح مع العمر",
             "أبيض من أول يوم",
@@ -3121,7 +3121,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "It is the offspring of a male donkey (a jack) and a female horse (a mare)."
             }
           ],
-          "prompt": "البغل ولد مين ومين؟ انتبه، الترتيب يفرق.",
+          "prompt": "مين أبو البغل ومين أمه؟",
           "options": [
             "أبوه حمار وأمه فرس",
             "أبوه حصان وأمه حمارة",
@@ -3156,7 +3156,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "Bones in their lower jaws pick up vibrations from rodents and other scurrying animals."
             }
           ],
-          "prompt": "الحية ما لها أذان برا. وش اللي يلقط الاهتزاز من الأرض ويوصله لأذنها الداخلية؟",
+          "prompt": "بإيش تلقط الحية اهتزاز الأرض؟",
           "options": [
             "عظم فكها",
             "طرف لسانها",
@@ -3174,7 +3174,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "animal-clue-card",
       "name": "عرفه من تلميح",
-      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «صحراوية»: حيوانات الصحراء والبادية والحلال في الجزيرة العربية وما حولها (الجمل، المها، الوعل، الضب، الجربوع، الفنك، قط الرمال، العقرب، الأفعى، القنفذ، الأرنب البري، الخيل، الماعز، الخروف، السلوقي، الجراد، النحل…). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الطيور الصحراوية مثل القطا والرخمة والصقر (تنتمي لسكوب طيور)، وحيوانات السافانا/الغابات المحفوظة لسكوب برّية. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`).",
+      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «صحراوية»: حيوانات الصحراء والبادية والحلال في الجزيرة العربية وما حولها (الجمل، المها، الوعل، الضب، الجربوع، الفنك، قط الرمال، العقرب، الأفعى، القنفذ، الأرنب البري، الخيل، الماعز، الخروف، السلوقي، الجراد، النحل…). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الطيور الصحراوية مثل القطا والرخمة والصقر (تنتمي لسكوب طيور)، وحيوانات السافانا/الغابات المحفوظة لسكوب برّية. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`). التلميح صفة وحدة يعرفها أغلب الناس وتنطبق على حيوان واحد بس، مثل «رقبته أطول رقبة». ممنوع التلميح اللي يحتمل حيوانين أو يحتاج معلومة علمية.",
       "playerSolve": "اقرأ التلميح السريع واربط الصفة المميزة بالحيوان الواحد الذي تنطبق عليه.",
       "modality": "text",
       "evidenceType": "none",
@@ -3288,7 +3288,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "ندمجت مع «قدرات جسدية عجيبة» (body-superpowers): نفس الفكرة (مراجعة المالك 2026-12-26).",
       "variants": [
         {
           "key": "defense-trick",
@@ -3305,7 +3306,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "body-superpowers",
       "name": "قدرات جسدية عجيبة",
-      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «صحراوية». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الطيور الصحراوية مثل القطا والرخمة والصقر (تنتمي لسكوب طيور)، وحيوانات السافانا/الغابات المحفوظة لسكوب برّية.",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «صحراوية». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الطيور الصحراوية مثل القطا والرخمة والصقر (تنتمي لسكوب طيور)، وحيوانات السافانا/الغابات المحفوظة لسكوب برّية. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. وتشمل بعد حيل الدفاع والصيد والهروب (كانت عائلة «حيل البقاء والدفاع»).",
       "playerSolve": "ميّز القدرة الجسدية الحقيقية بين 4 احتمالات منطقية.",
       "modality": "text",
       "evidenceType": "none",
@@ -3381,7 +3382,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «خرافة وإلا حقيقة».",
       "variants": [
         {
           "key": "common-myth",
@@ -3407,7 +3409,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: درس علوم أكثر من لعبة.",
       "variants": [
         {
           "key": "environment-adaptation",
@@ -3439,7 +3442,8 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قدّر رقم الحيوان».",
       "variants": [
         {
           "key": "top-speed",
@@ -3461,7 +3465,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "life-cycle-numbers",
       "name": "أرقام دورة الحياة",
-      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «صحراوية» (مدة الحمل بالشهور أو الأيام، عدد الصغار، أو مدة البيات/الاختباء.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`.",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «صحراوية» (مدة الحمل بالشهور أو الأيام، عدد الصغار، أو مدة البيات/الاختباء.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اختر رقم يفاجئ الناس، مو رقم متوقع.",
       "playerSolve": "قارن الرقم بمرجع مألوف (مثل حمل الإنسان 9 شهور أو نوم الإنسان 8 ساعات) وقدّر الأقرب.",
       "modality": "text",
       "evidenceType": "none",
@@ -3498,7 +3502,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "body-counts-open",
       "name": "أرقام في جسمه",
-      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «صحراوية» (عدد الأجفان أو الرموش، عدد الأرجل أو العيون، عدد الأسنان، أو كمية الماء التي يشربها باللتر.). يتحقق المحرك من الرقم عبر `fact-verify`.",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «صحراوية» (عدد الأجفان أو الرموش، عدد الأرجل أو العيون، عدد الأسنان، أو كمية الماء التي يشربها باللتر.). يتحقق المحرك من الرقم عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اختر رقم يفاجئ الناس، مو رقم متوقع.",
       "playerSolve": "توقّع العدد التشريحي المفاجئ على المؤشّر.",
       "modality": "text",
       "evidenceType": "none",
@@ -3530,7 +3534,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "animal-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل الحرباء الخضراء/الصفراء، أو العظاءة الزرقاء (الحرذون السينائي)، أو الأفعى الخضراء، أو النحل الأصفر، أو الخنافس/الجراد الأخضر أو البرتقالي الواضح، أو عيون الحيوانات الصحراوية الذهبية/الصفراء الساطعة.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل الحرباء الخضراء/الصفراء، أو العظاءة الزرقاء (الحرذون السينائي)، أو الأفعى الخضراء، أو النحل الأصفر، أو الخنافس/الجراد الأخضر أو البرتقالي الواضح، أو عيون الحيوانات الصحراوية الذهبية/الصفراء الساطعة.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134). المطلوب لون الحيوان نفسه: جلده أو ريشه أو فروه. ممنوع لون العين أو الثمرة أو الأكل أو الخلفية.",
       "playerSolve": "ثبّت لون الجزء الملوّن خلال 3 ثوانٍ ثم اختر أقرب درجة له على الدائرة.",
       "modality": "image",
       "evidenceType": "image",
@@ -3554,6 +3558,1349 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
           "name": "لون جزء مميّز",
           "brief": "جزء ملوّن بلون مشبّع واضح في صورة حقيقية لحيوان من السكوب (مثل الحرباء الخضراء/الصفراء، أو العظاءة الزرقاء (الحرذون السينائي)، أو الأفعى الخضراء، أو النحل الأصفر، أو الخنافس/الجراد الأخضر أو البرتقالي الواضح، أو عيون الحيوانات الصحراوية الذهبية/الصفراء الساطعة.) — بدون بني أو رمادي أو أبيض أو أسود.",
           "closestSliderMode": "colour-hue"
+        }
+      ]
+    },
+    {
+      "familyKey": "weight-line",
+      "name": "وين يجي بالوزن؟",
+      "description": "حيوان بين حيوانين، واللاعب يحط العلامة وين يجي وزنه بينهم. الأوزان من نفس نوع المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/weight-line.json).",
+      "playerSolve": "قارنه بالاثنين: أقرب للخفيف أو للثقيل؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "weight-line",
+          "name": "بين حيوانين",
+          "brief": "Where an animal's weight falls between two others.",
+          "closestSliderMode": "between-anchors",
+          "evidenceType": "none",
+          "capacity": 9
+        }
+      ],
+      "capacity": 9,
+      "bank": [
+        {
+          "key": "desert-weight-camel",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الجمل وزنه حوالي 500 كيلو، بين الماعز ووحيد القرن. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الجمل",
+            "Camel"
+          ],
+          "prompt": "وين يجي الجمل بالوزن بين الماعز ووحيد القرن؟",
+          "correctValue": 500,
+          "answerLabel": "حوالي 500 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 45,
+            "max": 2300,
+            "step": 5,
+            "leftAnchor": "الماعز",
+            "rightAnchor": "وحيد القرن"
+          },
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/camel",
+              "quote": "weights 880 to 1,320 pounds (400 to 600 kilograms) when grown"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Capra_hircus/",
+              "quote": "Average mass 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+              "quote": "Range mass 1000 to 3600 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-horse",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الحصان وزنه حوالي 560 كيلو، بين الحمار والبقرة. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الحصان",
+            "Horse"
+          ],
+          "prompt": "وين يجي الحصان بالوزن بين الحمار والبقرة؟",
+          "correctValue": 560,
+          "answerLabel": "حوالي 560 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 250,
+            "max": 725,
+            "step": 1,
+            "leftAnchor": "الحمار",
+            "rightAnchor": "البقرة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "Range mass 227 to 900 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+              "quote": "Average mass 250000 g"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/cow/",
+              "quote": "Weight 1600 lbs"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-donkey",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الحمار وزنه حوالي 250 كيلو، بين الغزال والبقرة. متوسط الحمار، والغزال ذكر.",
+          "subject": [
+            "الحمار",
+            "Donkey"
+          ],
+          "prompt": "وين يجي الحمار بالوزن بين الغزال والبقرة؟",
+          "correctValue": 250,
+          "answerLabel": "حوالي 250 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 16,
+            "max": 725,
+            "step": 1,
+            "leftAnchor": "الغزال",
+            "rightAnchor": "البقرة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+              "quote": "Average mass 250000 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gazella_dorcas/",
+              "quote": "Adult males average 16.5 kg"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/cow/",
+              "quote": "Weight 1600 lbs"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-goat",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الماعز وزنه حوالي 45 كيلو، بين الأرنب البري والحمار. متوسط الماعز.",
+          "subject": [
+            "الماعز",
+            "Goat"
+          ],
+          "prompt": "وين يجي الماعز بالوزن بين الأرنب البري والحمار؟",
+          "correctValue": 45,
+          "answerLabel": "حوالي 45 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 4.5,
+            "max": 250,
+            "step": 0.5,
+            "leftAnchor": "الأرنب البري",
+            "rightAnchor": "الحمار"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Capra_hircus/",
+              "quote": "Average mass 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Lepus_capensis/",
+              "quote": "Range mass 4 to 5 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+              "quote": "Average mass 250000 g"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-hedgehog",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "القنفذ وزنه حوالي كيلو، بين الجربوع والقط. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "القنفذ",
+            "Hedgehog"
+          ],
+          "prompt": "وين يجي القنفذ بالوزن بين الجربوع والقط؟",
+          "correctValue": 1,
+          "answerLabel": "حوالي كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.1,
+            "max": 4.8,
+            "step": 0.1,
+            "leftAnchor": "الجربوع",
+            "rightAnchor": "القط"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Erinaceus_europaeus/",
+              "quote": "Range mass 800 to 1200 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
+              "quote": "Average mass 55 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Felis_catus/",
+              "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-fennec",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الفنك وزنه حوالي 1.2 كيلو، بين الجربوع والثعلب. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الفنك",
+            "Fennec fox"
+          ],
+          "prompt": "وين يجي الفنك بالوزن بين الجربوع والثعلب؟",
+          "correctValue": 1.2,
+          "answerLabel": "حوالي 1.2 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.1,
+            "max": 8.5,
+            "step": 0.1,
+            "leftAnchor": "الجربوع",
+            "rightAnchor": "الثعلب"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Vulpes_zerda/",
+              "quote": "Range mass 0.8 to 1.5 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Jaculus_jaculus/",
+              "quote": "Average mass 55 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+              "quote": "weight from 3 to 14 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-porcupine",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "النيص وزنه حوالي 14.5 كيلو، بين القط والماعز. النيص الهندي اللي يعيش بالجزيرة، نص المدى.",
+          "subject": [
+            "النيص",
+            "Porcupine"
+          ],
+          "prompt": "وين يجي النيص بالوزن بين القط والماعز؟",
+          "correctValue": 14.5,
+          "answerLabel": "حوالي 14.5 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5,
+            "max": 45,
+            "step": 0.5,
+            "leftAnchor": "القط",
+            "rightAnchor": "الماعز"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Hystrix_indica/",
+              "quote": "Range mass 11 to 18 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Felis_catus/",
+              "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Capra_hircus/",
+              "quote": "Average mass 45 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-hyrax",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الوبر وزنه حوالي 3.8 كيلو، بين القنفذ والثعلب. متوسط الوبر.",
+          "subject": [
+            "الوبر",
+            "Rock hyrax"
+          ],
+          "prompt": "وين يجي الوبر بالوزن بين القنفذ والثعلب؟",
+          "correctValue": 3.8,
+          "answerLabel": "حوالي 3.8 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 1,
+            "max": 8.5,
+            "step": 0.1,
+            "leftAnchor": "القنفذ",
+            "rightAnchor": "الثعلب"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Procavia_capensis/",
+              "quote": "Average mass 3.8 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Erinaceus_europaeus/",
+              "quote": "Range mass 800 to 1200 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+              "quote": "weight from 3 to 14 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-weight-saluki",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "السلوقي وزنه حوالي 24 كيلو، بين القط والضبع. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "السلوقي",
+            "Saluki"
+          ],
+          "prompt": "وين يجي السلوقي بالوزن بين القط والضبع؟",
+          "correctValue": 24,
+          "answerLabel": "حوالي 24 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 5,
+            "max": 62,
+            "step": 1,
+            "leftAnchor": "القط",
+            "rightAnchor": "الضبع"
+          },
+          "readings": [
+            {
+              "source": "American Kennel Club",
+              "url": "https://www.akc.org/dog-breeds/saluki/",
+              "quote": "Weight: 40-65 pounds"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Felis_catus/",
+              "quote": "from 4.1 to 5.4 kg, and average length is 76.2 cm"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+              "quote": "Range mass 45 to 80 kg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "strongest",
+      "name": "مين الأقوى فيهم؟",
+      "description": "أربع حيوانات، ووحد منهم الأثقل أو الأسرع أو الأطول عمر أو الأطول. الفرق واضح في المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/strongest.json).",
+      "playerSolve": "رتّبهم في راسك، والجواب مو دايم الأشهر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "heaviest",
+          "name": "الأثقل",
+          "brief": "The heaviest of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "fastest",
+          "name": "الأسرع",
+          "brief": "The fastest of four animals.",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "longest-lived",
+          "name": "الأطول عمر",
+          "brief": "The longest-lived of four animals.",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 8,
+      "bank": [
+        {
+          "key": "desert-strongest-camel-lion",
+          "variant": "heaviest",
+          "difficulty": "easy",
+          "brief": "الجمل أثقل من الحمار والأسد.",
+          "subject": [
+            "الجمل",
+            "Camel"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الجمل",
+            "الأسد",
+            "الحمار",
+            "الغوريلا"
+          ],
+          "reasons": [
+            "ملك الغابة",
+            "يشيل أحمال ثقيلة",
+            "عضلاته كبيرة"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/camel",
+              "quote": "weights 880 to 1,320 pounds (400 to 600 kilograms) when grown"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_asinus/",
+              "quote": "Average mass 250000 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+              "quote": "Adult males typically weigh 189 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-porcupine-fox",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "النيص أثقل من الثعلب.",
+          "subject": [
+            "النيص",
+            "Porcupine"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "النيص",
+            "الثعلب",
+            "القط",
+            "الوبر"
+          ],
+          "reasons": [
+            "أطول منه بالنظر",
+            "نشوف قطط سمينة",
+            "جسمه مدوّر"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Hystrix_indica/",
+              "quote": "Range mass 11 to 18 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+              "quote": "weight from 3 to 14 kg"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-horse-run",
+          "variant": "fastest",
+          "difficulty": "easy",
+          "brief": "أسرع حصان ينطلق أسرع من السلوقي والجمل.",
+          "subject": [
+            "الحصان",
+            "Horse"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الحصان",
+            "السلوقي",
+            "الجمل",
+            "الذئب"
+          ],
+          "reasons": [
+            "كلب سباقات",
+            "له سباقات مشهورة",
+            "صيّاد سريع"
+          ],
+          "readings": [
+            {
+              "source": "Speed of Animals",
+              "url": "https://www.speedofanimals.com/animals/horse",
+              "quote": "The world record for a horse galloping over a short, sprint distance is 88 kilometres per hour"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/camel/",
+              "quote": "Top Speed 40 mph"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/saluki/",
+              "quote": "Top Speed 40 mph running"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-hare-run",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "الأرنب البري يركض أسرع من الزرافة والدب البني.",
+          "subject": [
+            "الأرنب البري",
+            "Hare"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الأرنب البري",
+            "الزرافة",
+            "الدب البني",
+            "القط"
+          ],
+          "reasons": [
+            "خطوتها كبيرة",
+            "سريع رغم وزنه",
+            "خفيف وينطلق فجأة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Lepus_capensis/",
+              "quote": "They can run at speeds up to 48 miles per hour"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+              "quote": "speeds from 32 to 60 km/h"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-camel-run",
+          "variant": "fastest",
+          "difficulty": "hard",
+          "brief": "الجمل يركض أسرع من الدب البني والقط.",
+          "subject": [
+            "الجمل",
+            "Camel"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الجمل",
+            "الدب البني",
+            "القط",
+            "فرس النهر"
+          ],
+          "reasons": [
+            "سريع رغم وزنه",
+            "خفيف وينطلق فجأة",
+            "يركض أسرع من شكله"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/camel/",
+              "quote": "Top Speed 40 mph"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+              "quote": "having been clocked at speeds of 30 miles per hour"
+            },
+            {
+              "source": "Speed of Animals",
+              "url": "https://www.speedofanimals.com/animals/domestic_cat",
+              "quote": "domestic cat Felis catus top speed 48 km/h"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-camel-life",
+          "variant": "longest-lived",
+          "difficulty": "easy",
+          "brief": "الجمل يعيش أكثر من الحصان والبقرة.",
+          "subject": [
+            "الجمل",
+            "Camel"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الجمل",
+            "الحصان",
+            "البقرة",
+            "الأسد"
+          ],
+          "reasons": [
+            "نعرف خيل عمرها كبير",
+            "حجمها كبير",
+            "ملك الغابة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Camelus_dromedarius/",
+              "quote": "have a lifespan of about 40-50 years"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "domestic horses have a lifespan of 25 to 30 years"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-donkey-life",
+          "variant": "longest-lived",
+          "difficulty": "medium",
+          "brief": "الحمار يعيش أكثر من الخروف والماعز.",
+          "subject": [
+            "الحمار",
+            "Donkey"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الحمار",
+            "الخروف",
+            "الماعز",
+            "الأرنب"
+          ],
+          "reasons": [
+            "نربّيه بالحوش",
+            "تتحمّل كل شي",
+            "صغير وصحته قوية"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/donkey/",
+              "quote": "Typical captive/domestic lifespan is ~25-30 years, with reports of individuals reaching ~40+ years"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/sheep/",
+              "quote": "Lifespan commonly ~10-12 years; individuals may reach ~20 years with good care"
+            }
+          ]
+        },
+        {
+          "key": "desert-strongest-horse-life",
+          "variant": "longest-lived",
+          "difficulty": "medium",
+          "brief": "الحصان يعيش أكثر من البقرة والماعز.",
+          "subject": [
+            "الحصان",
+            "Horse"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الحصان",
+            "البقرة",
+            "الماعز",
+            "القط"
+          ],
+          "reasons": [
+            "حجمها كبير",
+            "تتحمّل كل شي",
+            "يقولون بسبع أرواح"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "domestic horses have a lifespan of 25 to 30 years"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/cow/",
+              "quote": "often live about 15–20 years with low-intensity care"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-one-of-them",
+      "name": "مين مو منهم؟",
+      "description": "أربع حيوانات، ثلاثة منهم من عايلة أو يقدرون على شي، والرابع لا. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/not-one-of-them.json).",
+      "playerSolve": "لا يغرّك الشكل، فيهم واحد دخيل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-that-kind",
+          "name": "مو من نفس النوع",
+          "brief": "The one of four animals that is not of the kind named.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "cannot",
+          "name": "ما يقدر",
+          "brief": "The one of four animals that cannot do what the rest can.",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "desert-not-insect",
+          "variant": "not-that-kind",
+          "difficulty": "easy",
+          "brief": "العنكبوت مو حشرة، له ثمان رجول.",
+          "subject": [
+            "العنكبوت",
+            "Spider"
+          ],
+          "prompt": "مين مو حشرة؟",
+          "options": [
+            "العنكبوت",
+            "الجراد",
+            "النحلة",
+            "الخنفساء"
+          ],
+          "reasons": [
+            "كبير على الحشرات",
+            "تعطينا العسل",
+            "قشرتها قاسية"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/spider",
+              "quote": "Spiders are not insects, and they are different in many ways"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-rodent",
+          "variant": "not-that-kind",
+          "difficulty": "hard",
+          "brief": "الأرنب مو من القوارض.",
+          "subject": [
+            "الأرنب",
+            "Rabbit"
+          ],
+          "prompt": "مين مو من القوارض؟",
+          "options": [
+            "الأرنب",
+            "الجربوع",
+            "النيص",
+            "السنجاب"
+          ],
+          "reasons": [
+            "ينط مثل الأرنب",
+            "كبير وله شوك",
+            "ذيله كثيف"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/rabbit/",
+              "quote": "Rabbits look like rodents, act like rodents, and were once classified as rodents. So why aren't they"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-venom",
+          "variant": "cannot",
+          "difficulty": "hard",
+          "brief": "أبو شبث شكله يخوّف بس ما عنده سم.",
+          "subject": [
+            "أبو شبث",
+            "Camel spider"
+          ],
+          "prompt": "مين ما عنده سم؟",
+          "options": [
+            "أبو شبث",
+            "العقرب",
+            "النحلة",
+            "الأفعى أم قرون"
+          ],
+          "reasons": [
+            "صغير بعضه",
+            "لسعتها خفيفة",
+            "نحسب قرونها سلاحها"
+          ],
+          "readings": [
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/40025-camel-spiders-facts.html",
+              "quote": "Camel spiders are not venomous, and though their bites are painful"
+            },
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/camel-spider/",
+              "quote": "No stinger or venom"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-cud",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الحصان ما يجترّ مثل الجمل والبقرة.",
+          "subject": [
+            "الحصان",
+            "Horse"
+          ],
+          "prompt": "مين ما يجترّ أكله؟",
+          "options": [
+            "الحصان",
+            "الجمل",
+            "البقرة",
+            "الماعز"
+          ],
+          "reasons": [
+            "ما له قرون مثلهم",
+            "أكلها كله عشب",
+            "صغيرة عليهم"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/horse/",
+              "quote": "They use foregut fermentation, whereas horses use hindgut fermentation"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/camel",
+              "quote": "Camels are ruminants, like cows"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-eight-legs",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "الجراد حشرة وله ست رجول بس.",
+          "subject": [
+            "الجراد",
+            "Locust"
+          ],
+          "prompt": "مين ما عنده ثمان رجول؟",
+          "options": [
+            "الجراد",
+            "العقرب",
+            "العنكبوت",
+            "القراد"
+          ],
+          "reasons": [
+            "نعدّ كلاباته مع رجوله",
+            "نعرفه من شبكته",
+            "صغير وما نشوف رجوله"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/spider",
+              "quote": "Spiders have eight legs while insects have six"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/scorpion",
+              "quote": "like spiders, and have eight legs"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-spines",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الوبر جسمه شعر كثيف وما عليه شوك.",
+          "subject": [
+            "الوبر",
+            "Rock hyrax"
+          ],
+          "prompt": "مين ما عنده شوك؟",
+          "options": [
+            "الوبر",
+            "القنفذ",
+            "النيص",
+            "الضب"
+          ],
+          "reasons": [
+            "شوكه قصير",
+            "نحسب شوكه شعر",
+            "شوكه بذيله بس"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Procavia_capensis/",
+              "quote": "The coat of Procavia capensis is dense and rough, with a thick undercoat"
+            }
+          ]
+        },
+        {
+          "key": "desert-not-group",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "القنفذ يعيش لحاله.",
+          "subject": [
+            "القنفذ",
+            "Hedgehog"
+          ],
+          "prompt": "مين ما يعيش في مجموعات؟",
+          "options": [
+            "القنفذ",
+            "الوبر",
+            "النحلة",
+            "الجمل"
+          ],
+          "reasons": [
+            "نشوفه لحاله على الصخر",
+            "نشوفها لحالها على الورد",
+            "نشوفه لحاله بالبر"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Erinaceus_europaeus/",
+              "quote": "is nocturnal, predominantly solitary, and non-territorial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "other-names",
+      "name": "اسمه الثاني",
+      "description": "اسم ثاني للحيوان أو اسم صغيره، مثل ما يعرفه الناس. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/other-names.json).",
+      "playerSolve": "سمعته من كبارك أو في مثل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "other-name",
+          "name": "اسم ثاني",
+          "brief": "The animal another well-known name belongs to.",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "young-name",
+          "name": "اسم الصغير",
+          "brief": "What the young of an animal is called.",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "desert-name-arqam",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "الأرقم نوع من الحيّات.",
+          "subject": [
+            "الأفعى",
+            "Snake"
+          ],
+          "prompt": "«الأرقم» اسم أي حيوان؟",
+          "options": [
+            "الأفعى",
+            "الحصان",
+            "الضب",
+            "الذئب"
+          ],
+          "reasons": [
+            "العرب يسمّون خيلهم",
+            "جلده منقوش",
+            "اسم قوي يناسبه"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A3%D8%B1%D9%82%D9%85",
+              "quote": "الأَرْقَمُ أَخبث الحيات وأَطلبها للناس"
+            }
+          ]
+        },
+        {
+          "key": "desert-name-jundub",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "الجندب نوع من الجراد.",
+          "subject": [
+            "الجراد",
+            "Locust"
+          ],
+          "prompt": "«جندب» اسم أي حيوان؟",
+          "options": [
+            "الجراد",
+            "العقرب",
+            "الضب",
+            "الجربوع"
+          ],
+          "reasons": [
+            "صغير ويخوّف",
+            "من حيوانات البر",
+            "ينط وصغير"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%AC%D9%86%D8%AF%D8%A8",
+              "quote": "نوع من الجراد يَصِرُّ ويقفز ويطير"
+            }
+          ]
+        },
+        {
+          "key": "desert-name-bakr",
+          "variant": "young-name",
+          "difficulty": "medium",
+          "brief": "البَكر هو الفتي من الإبل.",
+          "subject": [
+            "الجمل",
+            "Camel"
+          ],
+          "prompt": "«البَكْر» الصغير من أي حيوان؟",
+          "options": [
+            "الجمل",
+            "الحصان",
+            "الخروف",
+            "الأرنب"
+          ],
+          "reasons": [
+            "العرب يهتمون بصغاره",
+            "صغيره بكل بيت",
+            "يولد كثير"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A8%D9%83%D8%B1",
+              "quote": "والبَكْرُ: الفَتيُّ من الإِبل، والأنثى بِكْرَةٌ"
+            }
+          ]
+        },
+        {
+          "key": "desert-name-jahsh",
+          "variant": "young-name",
+          "difficulty": "easy",
+          "brief": "الجحش هو ولد الحمار.",
+          "subject": [
+            "الحمار",
+            "Donkey"
+          ],
+          "prompt": "«الجحش» صغير أي حيوان؟",
+          "options": [
+            "الحمار",
+            "الجمل",
+            "البقرة",
+            "الماعز"
+          ],
+          "reasons": [
+            "يشيل أحمال مثله",
+            "كبيرة وبالمزرعة",
+            "صغيرها عنيد"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%AC%D8%AD%D8%B4",
+              "quote": "الجَحْشُ ولدُ الحمار"
+            }
+          ]
+        },
+        {
+          "key": "desert-name-sakhla",
+          "variant": "young-name",
+          "difficulty": "easy",
+          "brief": "السخلة ولد الماعز أول ما ينولد.",
+          "subject": [
+            "الماعز",
+            "Goat"
+          ],
+          "prompt": "«السخلة» صغير أي حيوان؟",
+          "options": [
+            "الماعز",
+            "الناقة",
+            "البقرة",
+            "الأرنب"
+          ],
+          "reasons": [
+            "من حلال البدو",
+            "بالمزرعة مثلها",
+            "صغير وناعم"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B3%D8%AE%D9%84%D8%A9",
+              "quote": "السَّخْلَةُ ولد الشاة من المَعَز والضَّأْن"
+            }
+          ]
+        },
+        {
+          "key": "desert-name-adham",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "الأدهم هو الحصان الأسود، ومنه حصان عنترة.",
+          "subject": [
+            "الحصان",
+            "Horse"
+          ],
+          "prompt": "«الأدهم» اسم أي حيوان؟",
+          "options": [
+            "الحصان",
+            "الأسد",
+            "الصقر",
+            "الذئب"
+          ],
+          "reasons": [
+            "اسم قوة يناسبه",
+            "رمز الشجاعة",
+            "لونه غامق"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A3%D8%AF%D9%87%D9%85",
+              "quote": "فرس أَدْهَمُ بَهِيمٌ إذا كان أَسود لا شِيَةَ فيه"
+            },
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A3%D8%AF%D9%87%D9%85",
+              "quote": "والأَدْهَمُ فرس عَنْتَرَةَ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "young-animal",
+      "name": "صغير مين؟",
+      "description": "صورة حقيقية لصغير حيوان لحاله، وشكله غير عن شكله وهو كبير. الحيوانات المسموحة بس: الجمل، الحصان، الماعز، الخروف، القنفذ، الأرنب، المها. الصورة فيها الصغير واضح وكامل، وما معه أمه ولا أي حيوان كبير، وما فيها كتابة. imageSubject هو اسم الصغير بالإنجليزي من search، وimageKind «other».",
+      "playerSolve": "دوّر في الصغير على شي من شكل الكبير.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "young",
+          "name": "الصغير",
+          "brief": "One young animal alone, whole and clear, with no grown one beside it.",
+          "capacity": 7,
+          "prompt": "صغير أي حيوان؟"
+        }
+      ],
+      "capacity": 7,
+      "answers": [
+        {
+          "answer": "الجمل",
+          "accepted": [
+            "جمل",
+            "بعير",
+            "ناقة",
+            "إبل",
+            "Camel",
+            "Dromedary",
+            "حوار"
+          ],
+          "search": "Dromedary camel calf"
+        },
+        {
+          "answer": "الحصان",
+          "accepted": [
+            "حصان",
+            "Horse"
+          ],
+          "search": "Horse foal"
+        },
+        {
+          "answer": "الماعز",
+          "accepted": [
+            "ماعز",
+            "Goat"
+          ],
+          "search": "Goat kid"
+        },
+        {
+          "answer": "الخروف",
+          "accepted": [
+            "خروف",
+            "غنم",
+            "Sheep"
+          ],
+          "search": "Lamb"
+        },
+        {
+          "answer": "القنفذ",
+          "accepted": [
+            "قنفذ",
+            "Hedgehog"
+          ],
+          "search": "Hedgehog hoglet"
+        },
+        {
+          "answer": "الأرنب",
+          "accepted": [
+            "أرنب",
+            "Hare",
+            "Rabbit"
+          ],
+          "search": "Baby rabbit"
+        },
+        {
+          "answer": "المها",
+          "accepted": [
+            "مها",
+            "Oryx",
+            "Arabian oryx"
+          ],
+          "search": "Arabian oryx calf"
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-skin",
+      "name": "جلد مين؟",
+      "description": "صورة حقيقية مقرّبة لنقشة جلد أو قشور أو صوف تملأ الإطار، وما يبين الراس. الحيوانات المسموحة بس: الأفعى، القنفذ، الخروف. ممنوع النقشة اللي تصلح لأكثر من حيوان، مثل الفرو المنقّط. ما فيها كتابة. imageSubject: الاسم الإنجليزي من search ثم «skin close-up»، وimageKind «other».",
+      "playerSolve": "النقشة وحدها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "skin",
+          "name": "النقشة",
+          "brief": "The skin, scales or wool filling the frame, with no head in it.",
+          "capacity": 3,
+          "prompt": "جلد أي حيوان؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 3,
+      "answers": [
+        {
+          "answer": "الأفعى",
+          "accepted": [
+            "أفعى",
+            "حية",
+            "ثعبان",
+            "Snake",
+            "Viper"
+          ],
+          "search": "Snake",
+          "closeUpPart": "overlapping scales of a snake filling the frame"
+        },
+        {
+          "answer": "القنفذ",
+          "accepted": [
+            "قنفذ",
+            "Hedgehog"
+          ],
+          "search": "Hedgehog",
+          "closeUpPart": "dense banded spines filling the frame"
+        },
+        {
+          "answer": "الخروف",
+          "accepted": [
+            "خروف",
+            "غنم",
+            "Sheep"
+          ],
+          "search": "Sheep",
+          "closeUpPart": "curly wool filling the frame"
         }
       ]
     }

@@ -1,10 +1,5 @@
 export const FIRST_NOTE_MODE_KEY = "first-note";
 export const FIRST_NOTE_NAME = "من أول نغمة";
-/**
- * Shown on the TV and the phones while a team answers or steals. There is no
- * answer clock (owner decision 2026-12-15), so the room is told so in words.
- */
-export const FIRST_NOTE_OPEN_ANSWER_LABEL = "وقت الإجابة مفتوح";
 /** Mirrors the server's floor on an opening bid; the server is the authority. */
 export const FIRST_NOTE_OPENING_MIN_BID = 8;
 /**
@@ -48,6 +43,13 @@ export interface FirstNoteView {
   bids: Array<{ teamId: string; seconds: number }>;
   /** In a steal: what the owning team answered, already judged wrong. */
   wrongAnswer?: { teamId: string; answer: string };
+  /**
+   * When the answering team's minute ends: the server's instant, one minute
+   * after its clip. Absent until somebody plays the clip.
+   */
+  answerDeadlineAt?: string;
+  /** The whole of that minute, for the ring. */
+  answerSeconds: number;
   /** While a reveal holds: when the room moves on by itself. */
   advanceAt?: string;
   /**
@@ -131,6 +133,10 @@ export function readFirstNoteView(
             : {};
         })()
       : {}),
+    ...(typeof state.answerDeadlineAt === "string"
+      ? { answerDeadlineAt: state.answerDeadlineAt }
+      : {}),
+    answerSeconds: Number(state.answerSeconds ?? 60) || 60,
     ...(typeof state.advanceAt === "string"
       ? { advanceAt: state.advanceAt }
       : {}),
@@ -189,6 +195,8 @@ export const FIRST_NOTE_COPY = {
     `${team} يعرفونها من ${firstNoteSecondsLabel(seconds)}!`,
   passed: (team: string) => `${team} انسحبوا`,
   stealTitle: "غلط! فرصة سرقة",
+  /** The steal opened because the owner's minute ran out. */
+  stealTimeUpTitle: "خلص الوقت! فرصة سرقة",
   saidQuoted: (team: string, answer: string) => `${team} قالوا «${answer}»`,
   stealStamp: (team: string) => `${team} يسرقونها؟`,
   stealLine: (seconds: number) =>
@@ -208,6 +216,7 @@ export const FIRST_NOTE_COPY = {
   stoleFrom: (team: string) => `سرقوها من ${team}`,
   knewIn: (seconds: number) => `عرفوها من ${firstNoteSecondsLabel(seconds)}`,
   withdrew: "انسحبوا",
+  ranOut: "خلص وقتهم",
   waiting: "ينتظرون",
   nextSong: (n: number) => `الأغنية ${n}`,
   toResult: "النتيجة",

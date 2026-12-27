@@ -14,7 +14,7 @@
       "subject": [
         "The Matrix"
       ],
-      "prompt": "في «The Matrix»، نيو شاف نفس القطة تمر مرتين. وش يعني هذا عندهم؟",
+      "prompt": "وش معنى القطة اللي تمر مرتين في «The Matrix»؟",
       "options": [
         "المصفوفة تغيّر فيها شي",
         "أحد يراقبهم من بعيد",
@@ -63,7 +63,7 @@
       "subject": [
         "John Wick"
       ],
-      "prompt": "في «John Wick»، وش أهم قانون بفندق الكونتيننتال؟",
+      "prompt": "وش أهم قانون بفندق الكونتيننتال في «John Wick»؟",
       "options": [
         "ممنوع أي شغل اغتيال داخله",
         "ممنوع تدخل بسلاحك",
@@ -112,7 +112,7 @@
       "subject": [
         "The Terminator"
       ],
-      "prompt": "في «The Terminator»، ليش اللي يسافر بالزمن يوصل بدون ملابس ولا سلاح؟",
+      "prompt": "ليش يوصل المسافر بالزمن بدون ملابس في «The Terminator»؟",
       "options": [
         "الآلة تنقل الأنسجة الحية بس",
         "الحرارة تحرق أي شي معه",
@@ -162,7 +162,7 @@
         "Terminator 2",
         "Terminator 2: Judgment Day"
       ],
-      "prompt": "في «Terminator 2»، الروبوت السائل يتشكل بأي شي تقريباً. وش اللي ما يقدر يصيره؟",
+      "prompt": "وش اللي ما يقدر يصيره الروبوت السائل في «Terminator 2»؟",
       "options": [
         "آلة فيها قطع متحركة",
         "شخص لمسه قبل شوي",
@@ -211,7 +211,7 @@
       "subject": [
         "Dune"
       ],
-      "prompt": "في «Dune»، كيف لازم تمشي بالصحراء عشان ما تجيك الدودة؟",
+      "prompt": "كيف تمشي بالصحراء بدون ما تجيك الدودة في «Dune»؟",
       "options": [
         "بخطوات ما لها إيقاع",
         "بخطوات سريعة وخفيفة",
@@ -260,7 +260,7 @@
       "subject": [
         "Night at the Museum"
       ],
-      "prompt": "في «Night at the Museum»، وش يصير للمعروض لو طلعت عليه الشمس وهو برا المتحف؟",
+      "prompt": "وش يصير للمعروض بالشمس برا المتحف في «Night at the Museum»؟",
       "options": [
         "يتحول لغبار",
         "يرجع تمثال مكانه",
@@ -309,7 +309,7 @@
       "subject": [
         "Inception"
       ],
-      "prompt": "في «Inception»، الموت بالحلم يصحّيك. بس وش يصير لو أنت تحت المخدر القوي؟",
+      "prompt": "وش يصير لو متّ تحت المخدر القوي في «Inception»؟",
       "options": [
         "تنزل لعالم أعمق وتضيع",
         "تموت بالواقع بعد",
@@ -349,57 +349,6 @@
       ]
     },
     {
-      "key": "mix-raiders-medal",
-      "template": "object-secret",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "The Nazis copied only one side of the medallion, so their staff was too long and they dug in the wrong place.",
-      "subject": [
-        "Raiders of the Lost Ark",
-        "إنديانا جونز",
-        "Indiana Jones"
-      ],
-      "prompt": "في أول فيلم «Indiana Jones»، وش الغلط بنسخة الميدالية اللي مع الألمان؟",
-      "options": [
-        "ناقصها كلام الوجه الثاني",
-        "منقوشة بالمقلوب",
-        "أصغر من الأصلية",
-        "حجرها ما يعكس ضوء الشمس"
-      ],
-      "reasons": [
-        "أخذوها من حرق بالكف",
-        "النسخ عادة ما تضبط",
-        "الضوء هو اللي يكشف المكان"
-      ],
-      "wrongOptions": [
-        {
-          "option": "منقوشة بالمقلوب",
-          "basis": "The marks are right but incomplete."
-        },
-        {
-          "option": "أصغر من الأصلية",
-          "basis": "Size is not the problem; the staff length is."
-        },
-        {
-          "option": "حجرها ما يعكس ضوء الشمس",
-          "basis": "The crystal works; the height is wrong."
-        }
-      ],
-      "sources": [
-        {
-          "source": "spoilertown.com",
-          "url": "https://spoilertown.com/raiders-of-the-lost-ark-1981",
-          "quote": "Toht’s burned palm copied only one side, while the other side tells seekers to shorten the staff out of respect for God. So the Nazis built their staff too long. They are digging in the wrong place."
-        },
-        {
-          "source": "filmsite.org",
-          "url": "https://www.filmsite.org/raid2.html",
-          "quote": "You said their headpiece only had markings on one side. Are you absolutely sure? (Sallah nods.) Belloq's staff is too long. Sallah and Jones: They're digging in the wrong place!"
-        }
-      ]
-    },
-    {
       "key": "mix-transformers-glasses",
       "template": "object-secret",
       "difficulty": "medium",
@@ -409,7 +358,7 @@
       "subject": [
         "Transformers"
       ],
-      "prompt": "في «Transformers»، ليش الروبوتات كلها تبي نظارة جد سام؟",
+      "prompt": "وش سر نظارة جد سام في «Transformers»؟",
       "options": [
         "انطبع عليها مكان المكعب",
         "عدستها تكشف المتخفين",
@@ -458,7 +407,7 @@
       "subject": [
         "Mission: Impossible"
       ],
-      "prompt": "في أول «Mission: Impossible»، وش سر العلكة اللي مع إيثان هنت؟",
+      "prompt": "وش سر علكة إيثان هنت في أول «Mission: Impossible»؟",
       "options": [
         "متفجرات مخفية",
         "جهاز تنصت صغير",
@@ -507,7 +456,7 @@
       "subject": [
         "Dune"
       ],
-      "prompt": "في «Dune»، وش أهم وظيفة لبدلة أهل الصحراء؟",
+      "prompt": "وش أهم وظيفة لبدلة أهل الصحراء في «Dune»؟",
       "options": [
         "ترجّع عرقك موية تشربها",
         "تخفي صوتك عن ديدان الرمل",
@@ -551,6 +500,10 @@
     {
       "what": "(all withheld facts of this Scope)",
       "reason": "listed once, in mix-why.json"
+    },
+    {
+      "what": "mix-raiders-medal",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
     }
   ]
 }

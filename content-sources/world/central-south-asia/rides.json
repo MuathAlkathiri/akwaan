@@ -1,0 +1,147 @@
+[
+ {
+  "key": "ride-dolmus",
+  "variant": "ride-name",
+  "difficulty": "medium",
+  "brief": "الباص الصغير المشترك في تركيا اسمه دولموش.",
+  "subject": [
+   "دولموش",
+   "Dolmuş"
+  ],
+  "prompt": "وش يسمّون الباص الصغير المشترك في تركيا؟",
+  "options": [
+   "دولموش",
+   "توك توك",
+   "جيبني",
+   "لواج"
+  ],
+  "reasons": [
+   "في تايلند والهند",
+   "في الفلبين",
+   "في تونس"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dolmu%C5%9F",
+    "quote": "In Turkey and Northern Cyprus, a dolmuş ( pronounced [doɫmuʃ]) is a share taxi that runs set routes"
+   }
+  ]
+ },
+ {
+  "key": "ride-istiklal-tram",
+  "variant": "which-city",
+  "difficulty": "easy",
+  "brief": "ترام شارع الاستقلال القديم يمشي في إسطنبول.",
+  "subject": [
+   "ترام الاستقلال",
+   "Istiklal tram"
+  ],
+  "prompt": "ترام شارع الاستقلال القديم في أي مدينة؟",
+  "options": [
+   "إسطنبول",
+   "أنقرة",
+   "باكو",
+   "تبليسي"
+  ],
+  "reasons": [
+   "مدينة تركية بعد",
+   "مدينة سياحية بعد",
+   "مدينة سياحية بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Istanbul_nostalgic_tramways",
+    "quote": "the Taksim-Tünel Nostalgia Tramway, operating on İstiklal Caddesi between Taksim and Tünel"
+   }
+  ]
+ },
+ {
+  "key": "ride-balloons",
+  "variant": "which-city",
+  "difficulty": "easy",
+  "brief": "رحلات المنطاد مشهورة في كابادوكيا بتركيا.",
+  "subject": [
+   "كابادوكيا",
+   "Cappadocia"
+  ],
+  "prompt": "وين تركب المنطاد فوق صخور تركيا؟",
+  "options": [
+   "كابادوكيا",
+   "طرابزون",
+   "أنطاليا",
+   "بورصة"
+  ],
+  "reasons": [
+   "جبال وسياحة بعد",
+   "مشهورة عند السياح",
+   "فيها تلفريك مشهور"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cappadocia",
+    "quote": "Hot-air ballooning is especially popular in Cappadocia, particularly around Göreme"
+   }
+  ]
+ },
+ {
+  "key": "ride-dhaka-rickshaw",
+  "variant": "which-city",
+  "difficulty": "hard",
+  "brief": "دكا عاصمة بنغلاديش لقبها مدينة الريكشا.",
+  "subject": [
+   "دكا",
+   "Dhaka"
+  ],
+  "prompt": "أي عاصمة لقبها «مدينة الريكشا»؟",
+  "options": [
+   "دكا",
+   "كاتماندو",
+   "كولومبو",
+   "كابل"
+  ],
+  "reasons": [
+   "فيها ريكشا بعد",
+   "التوك توك فيها كثير",
+   "زحمتها مشهورة بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dhaka",
+    "quote": "Nicknames: City of Mosques City of Rickshaws"
+   }
+  ]
+ },
+ {
+  "key": "ride-truck-art",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "الشاحنات المزخرفة مشهورة في باكستان.",
+  "subject": [
+   "شاحنات باكستان",
+   "Pakistani truck art"
+  ],
+  "prompt": "الشاحنات المزخرفة بالألوان مشهورة في أي دولة؟",
+  "options": [
+   "باكستان",
+   "تركيا",
+   "كازاخستان",
+   "جورجيا"
+  ],
+  "reasons": [
+   "مشهورة بالزخرفة",
+   "طرقها طويلة وشاحناتها كثير",
+   "طرقها جبلية"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Truck_art_in_South_Asia",
+    "quote": "trucks featuring elaborate floral patterns and calligraphy. It is especially common in Pakistan and India"
+   }
+  ]
+ }
+]

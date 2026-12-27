@@ -1668,6 +1668,7 @@ export class ContentEngineReviewService {
                   ),
                   reviewDecision: {
                     ...decision,
+                    ...(dto.favourite === true ? { favourite: true } : {}),
                     overlapAcknowledgments,
                     // R4-C: what this human approval verified, so a later
                     // automated re-screen can prove nothing changed.
@@ -2843,6 +2844,8 @@ export class ContentEngineReviewService {
         const resuming =
           current.reviewStatus === 'approved' &&
           this.hasReadyPublicationAuthorization(current);
+        if (resuming && item.favourite)
+          await this.setFavourite(item.candidateId, true);
         if (
           resuming &&
           current.publishedContentItemId &&
@@ -2909,6 +2912,7 @@ export class ContentEngineReviewService {
                 assessmentBasis: 'HUMAN_DIRECT_REVIEW',
                 readyPublicationAuthorized: true,
                 searchContradictionShown: item.searchContradictionShown,
+                ...(item.favourite === true ? { favourite: true } : {}),
               },
               actor,
             );
@@ -2975,6 +2979,29 @@ export class ContentEngineReviewService {
     }
 
     return { results, approvedCount, failedCount };
+  }
+
+  /**
+   * «عجبني» on an approved question, or taken back. It teaches the next
+   * batches and says nothing about the question itself, so it changes neither
+   * the approval nor its revision.
+   */
+  async setFavourite(
+    candidateId: string,
+    favourite: boolean,
+  ): Promise<{ candidateId: string; favourite: boolean }> {
+    const { matchedCount } = await this.candidates
+      .updateOne(
+        { candidateId, reviewStatus: 'approved' },
+        { $set: { 'reviewDecision.favourite': favourite } },
+      )
+      .exec();
+    if (!matchedCount)
+      throw new ConflictException({
+        code: 'FAVOURITE_NEEDS_APPROVAL',
+        message: 'السؤال مو مقبول، فما ينحفظ مع اللي عجبوك.',
+      });
+    return { candidateId, favourite };
   }
 
   /** The candidate's real revision, when `error` is a revision conflict. */

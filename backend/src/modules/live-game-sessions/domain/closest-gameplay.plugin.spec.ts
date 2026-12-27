@@ -704,7 +704,8 @@ describe('Closest gameplay', () => {
       };
     };
 
-    it('listens to the clip before the 20 recording seconds start', () => {
+    it('gives forty recording seconds, after the clip', () => {
+      expect(CLOSEST_VOICE_MIMIC_TIMER_SECONDS).toBe(40);
       // An unmeasured clip is given the 4 s a clip may play, plus 1 s to load it.
       expect(closestItemTimerSeconds(voiceItem())).toBe(
         5 + CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
@@ -729,7 +730,7 @@ describe('Closest gameplay', () => {
           { ...item, id: 'item-2' },
           { ...item, id: 'item-3' },
         ]),
-        deadlineAt: '2026-01-01T00:01:29.000Z',
+        deadlineAt: '2026-01-01T00:01:49.000Z',
       };
       expect(
         CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(state as never)
@@ -743,7 +744,7 @@ describe('Closest gameplay', () => {
       ).toBeNull();
     });
 
-    it('arms the listening window plus 20 seconds on activatePresentation and advance-closest-item', () => {
+    it('arms the listening window plus 40 seconds on activatePresentation and advance-closest-item', () => {
       expect(closestItemTimerSeconds(item)).toBe(CLOSEST_TIMER_SECONDS);
 
       const activateAt = new Date('2026-01-01T00:01:00.000Z');
@@ -758,11 +759,11 @@ describe('Closest gameplay', () => {
         {} as never,
       ) as Record<string, unknown>;
       // The first question opens after the one-time count (1.2 s + 2.65 s),
-      // and the clip's listening window plus 20 s start there.
+      // and the clip's listening window plus 40 s start there.
       expect(activated.visibleFrom).toBe('2026-01-01T00:01:03.850Z');
-      expect(activated.deadlineAt).toBe('2026-01-01T00:01:28.850Z');
+      expect(activated.deadlineAt).toBe('2026-01-01T00:01:48.850Z');
 
-      // Advancing from a numeric item (index 0) into a voice-mimic item (index 1) arms 5 + 20 s.
+      // Advancing from a numeric item (index 0) into a voice-mimic item (index 1) arms 5 + 40 s.
       const revealedNumeric = {
         ...buildAssignedRuntime(
           [{ ...item, id: 'item-1' }, voiceItem('voice-1'), { ...item, id: 'item-3' }],
@@ -787,7 +788,7 @@ describe('Closest gameplay', () => {
         },
       );
       expect(advancedToVoice.runtimeState.deadlineAt).toBe(
-        '2026-01-01T00:02:25.000Z',
+        '2026-01-01T00:02:45.000Z',
       );
 
       // Advancing from the voice-mimic item (index 1) back to a numeric item (index 2) arms 45s.
@@ -1163,9 +1164,9 @@ describe('Closest gameplay', () => {
         const ended =
           how === 'skipped'
             ? skip(state, 20, 'b1')
-            : run(state, 'expire-closest-item', 35);
+            : run(state, 'expire-closest-item', 55);
         expect(ended.eventType).toBe('closest-voice-judging');
-        const done = verdict(ended.runtimeState, 37, 'a', 'clip-a', 55);
+        const done = verdict(ended.runtimeState, 57, 'a', 'clip-a', 55);
         expect(resultOf(done.runtimeState)).toMatchObject({
           answers: { a: 55, b: how === 'skipped' ? 0 : null },
           winnerTeamId: 'a',

@@ -1,0 +1,181 @@
+[
+  {
+    "key": "desert-name-arqam",
+    "variant": "other-name",
+    "difficulty": "medium",
+    "brief": "الأرقم نوع من الحيّات.",
+    "subject": [
+      "الأفعى",
+      "Snake"
+    ],
+    "prompt": "«الأرقم» اسم أي حيوان؟",
+    "options": [
+      "الأفعى",
+      "الحصان",
+      "الضب",
+      "الذئب"
+    ],
+    "reasons": [
+      "العرب يسمّون خيلهم",
+      "جلده منقوش",
+      "اسم قوي يناسبه"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%A3%D8%B1%D9%82%D9%85",
+        "quote": "الأَرْقَمُ أَخبث الحيات وأَطلبها للناس"
+      }
+    ]
+  },
+  {
+    "key": "desert-name-jundub",
+    "variant": "other-name",
+    "difficulty": "medium",
+    "brief": "الجندب نوع من الجراد.",
+    "subject": [
+      "الجراد",
+      "Locust"
+    ],
+    "prompt": "«جندب» اسم أي حيوان؟",
+    "options": [
+      "الجراد",
+      "العقرب",
+      "الضب",
+      "الجربوع"
+    ],
+    "reasons": [
+      "صغير ويخوّف",
+      "من حيوانات البر",
+      "ينط وصغير"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%AC%D9%86%D8%AF%D8%A8",
+        "quote": "نوع من الجراد يَصِرُّ ويقفز ويطير"
+      }
+    ]
+  },
+  {
+    "key": "desert-name-bakr",
+    "variant": "young-name",
+    "difficulty": "medium",
+    "brief": "البَكر هو الفتي من الإبل.",
+    "subject": [
+      "الجمل",
+      "Camel"
+    ],
+    "prompt": "«البَكْر» الصغير من أي حيوان؟",
+    "options": [
+      "الجمل",
+      "الحصان",
+      "الخروف",
+      "الأرنب"
+    ],
+    "reasons": [
+      "العرب يهتمون بصغاره",
+      "صغيره بكل بيت",
+      "يولد كثير"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%A8%D9%83%D8%B1",
+        "quote": "والبَكْرُ: الفَتيُّ من الإِبل، والأنثى بِكْرَةٌ"
+      }
+    ]
+  },
+  {
+    "key": "desert-name-jahsh",
+    "variant": "young-name",
+    "difficulty": "easy",
+    "brief": "الجحش هو ولد الحمار.",
+    "subject": [
+      "الحمار",
+      "Donkey"
+    ],
+    "prompt": "«الجحش» صغير أي حيوان؟",
+    "options": [
+      "الحمار",
+      "الجمل",
+      "البقرة",
+      "الماعز"
+    ],
+    "reasons": [
+      "يشيل أحمال مثله",
+      "كبيرة وبالمزرعة",
+      "صغيرها عنيد"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%AC%D8%AD%D8%B4",
+        "quote": "الجَحْشُ ولدُ الحمار"
+      }
+    ]
+  },
+  {
+    "key": "desert-name-sakhla",
+    "variant": "young-name",
+    "difficulty": "easy",
+    "brief": "السخلة ولد الماعز أول ما ينولد.",
+    "subject": [
+      "الماعز",
+      "Goat"
+    ],
+    "prompt": "«السخلة» صغير أي حيوان؟",
+    "options": [
+      "الماعز",
+      "الناقة",
+      "البقرة",
+      "الأرنب"
+    ],
+    "reasons": [
+      "من حلال البدو",
+      "بالمزرعة مثلها",
+      "صغير وناعم"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%B3%D8%AE%D9%84%D8%A9",
+        "quote": "السَّخْلَةُ ولد الشاة من المَعَز والضَّأْن"
+      }
+    ]
+  },
+  {
+    "key": "desert-name-adham",
+    "variant": "other-name",
+    "difficulty": "easy",
+    "brief": "الأدهم هو الحصان الأسود، ومنه حصان عنترة.",
+    "subject": [
+      "الحصان",
+      "Horse"
+    ],
+    "prompt": "«الأدهم» اسم أي حيوان؟",
+    "options": [
+      "الحصان",
+      "الأسد",
+      "الصقر",
+      "الذئب"
+    ],
+    "reasons": [
+      "اسم قوة يناسبه",
+      "رمز الشجاعة",
+      "لونه غامق"
+    ],
+    "readings": [
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%A3%D8%AF%D9%87%D9%85",
+        "quote": "فرس أَدْهَمُ بَهِيمٌ إذا كان أَسود لا شِيَةَ فيه"
+      },
+      {
+        "source": "معاجم (maajim.com)",
+        "url": "https://www.maajim.com/dictionary/%D8%A3%D8%AF%D9%87%D9%85",
+        "quote": "والأَدْهَمُ فرس عَنْتَرَةَ"
+      }
+    ]
+  }
+]

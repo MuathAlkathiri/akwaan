@@ -35,6 +35,7 @@ import {
 import type { FieldTeam } from "../match/components/stage/play-field";
 import { FieldMascot, TeamDot } from "../match/components/stage/play-field";
 import { PlayerLine } from "../match/components/stage/player-badge";
+import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { usePlaySound } from "../match/components/stage/play-sound";
 import { useStageRayColor } from "../match/components/stage/stage-context";
 import type { LookPose } from "@/components/look/look-character";
@@ -59,6 +60,8 @@ import { readNavigator } from "./closest-view-model";
 
 const PLAY_CLIP = "play-first-note-clip";
 const ADVANCE = "advance-first-note";
+/** The last seconds of the minute, ticked aloud on the room's screen. */
+const TICK_FROM_SECONDS = 5;
 
 /**
  * «من أول نغمة», on every surface.
@@ -69,7 +72,8 @@ const ADVANCE = "advance-first-note";
  * that team bought. Every decision is on a phone: the bid and the withdrawal,
  * the clip and the answer by the team's captain (or the rotation's holder),
  * and the way on after a reveal by the navigator. The answer and the steal
- * have no clock (owner decision 2026-12-15); only the reveal holds, 20 s.
+ * each have a minute from the end of the clip (owner decision 2026-12-26);
+ * the server owns that instant, and no clock shows until the clip is played.
  */
 export function FirstNoteGameplayPanel({
   runtime,
@@ -169,12 +173,31 @@ export function FirstNoteGameplayPanel({
     };
   }, [audioRef, answeringPhase, masterUrl]);
 
+  // ── The minute ───────────────────────────────────────────────────────────
+  // The instant is a minute past the END of the clip, so while the clip plays
+  // the ring waits full; then it counts.
+  const answerMsLeft = useInteractionDeadline(
+    view.answerDeadlineAt,
+    !answeringPhase,
+  );
+  const clock =
+    answerMsLeft === undefined
+      ? undefined
+      : {
+          seconds: Math.min(
+            view.answerSeconds,
+            Math.ceil(answerMsLeft / 1000),
+          ),
+          fraction: Math.min(1, answerMsLeft / (view.answerSeconds * 1000)),
+        };
+
   // ── The room's cues ──────────────────────────────────────────────────────
   const play = usePlaySound();
   const cueRef = useRef<{
     phase: string;
     song: number;
     bids: number;
+    owner?: string;
   } | null>(null);
   useEffect(() => {
     if (phone) return;
@@ -182,6 +205,7 @@ export function FirstNoteGameplayPanel({
       phase: view.phase,
       song: view.songIndex,
       bids: view.bids.length,
+      owner: view.answerOwnerTeamId,
     };
     const before = cueRef.current;
     cueRef.current = now;
@@ -197,14 +221,21 @@ export function FirstNoteGameplayPanel({
       play("bid", Math.min(2, now.bids - 1));
     }
     if (before.phase === "answering" && now.phase === "steal" && quiet()) {
-      play("wrong");
+      // No answer to call wrong: the minute ran out.
+      play(view.wrongAnswer ? "wrong" : "timeup");
       const timer = setTimeout(() => {
         if (quiet()) play("steal");
       }, 650);
       return () => clearTimeout(timer);
     }
     if (now.phase === "resolved" && before.phase !== "resolved") {
-      play(view.reveal?.winnerTeamId ? "right" : "wrong");
+      const ranOut =
+        before.phase === "steal" &&
+        before.owner !== undefined &&
+        !view.reveal?.answers?.[before.owner];
+      play(
+        view.reveal?.winnerTeamId ? "right" : ranOut ? "timeup" : "wrong",
+      );
     }
     return undefined;
   }, [
@@ -212,10 +243,25 @@ export function FirstNoteGameplayPanel({
     phone,
     play,
     view.bids.length,
+    view.answerOwnerTeamId,
     view.phase,
+    view.reveal?.answers,
     view.reveal?.winnerTeamId,
     view.songIndex,
+    view.wrongAnswer,
   ]);
+  const secondRef = useRef<number | undefined>(undefined);
+  const secondsLeft = clock?.seconds;
+  useEffect(() => {
+    const before = secondRef.current;
+    secondRef.current = secondsLeft;
+    if (phone || before === undefined || secondsLeft === undefined) return;
+    if (secondsLeft >= before || secondsLeft > TICK_FROM_SECONDS) return;
+    // A replay is still the room's to hear.
+    if (secondsLeft > 0 && (audioRef.current?.paused ?? true)) {
+      play("tick", secondsLeft % 2);
+    }
+  }, [audioRef, phone, play, secondsLeft]);
 
   // ── Commands ─────────────────────────────────────────────────────────────
   const [bid, setBid] = useState<number | undefined>();
@@ -497,13 +543,16 @@ export function FirstNoteGameplayPanel({
       center = (
         <FirstNotePlayCenter
           clue={clueChip}
+          {...(clock ? { clock } : {})}
           filled={view.finalBidSeconds ?? 0}
           live={clipPlaying}
           line={FIRST_NOTE_COPY.ifRight(view.finalBidSeconds ?? 0)}
         />
       );
     } else if (view.phase === "steal" && stealer && missedTeam) {
-      title = FIRST_NOTE_COPY.stealTitle;
+      title = view.wrongAnswer
+        ? FIRST_NOTE_COPY.stealTitle
+        : FIRST_NOTE_COPY.stealTimeUpTitle;
       subtitle = view.wrongAnswer
         ? FIRST_NOTE_COPY.saidQuoted(
             teamName(missedTeam),
@@ -526,6 +575,7 @@ export function FirstNoteGameplayPanel({
       center = (
         <FirstNotePlayCenter
           clue={clueChip}
+          {...(clock ? { clock } : {})}
           call={
             <FirstNoteStamp>
               {FIRST_NOTE_COPY.stealStamp(teamName(stealer))}
@@ -559,6 +609,10 @@ export function FirstNoteGameplayPanel({
           <span className="line-clamp-2 [overflow-wrap:anywhere]">
             {FIRST_NOTE_COPY.said(said)}
           </span>
+        ) : // Once the steal was reached both teams had their turn, so silence
+        // is a minute that ran out, not a withdrawal.
+        reveal.stolen ? (
+          FIRST_NOTE_COPY.ranOut
         ) : (
           FIRST_NOTE_COPY.withdrew
         );
@@ -735,6 +789,7 @@ export function FirstNoteGameplayPanel({
       return (
         <FirstNotePhoneAnswer
           clue={clueChip}
+          {...(clock ? { clock } : {})}
           seconds={seconds}
           prize={FIRST_NOTE_COPY.ifRightYou(seconds)}
           onPlay={playClip}
@@ -758,6 +813,7 @@ export function FirstNoteGameplayPanel({
       return (
         <FirstNotePhoneWait
           clue={clueChip}
+          {...(clock ? { clock } : {})}
           slot={slotOf(owner)}
           testId="first-note-answer-waiting"
           {...(clipSeconds ? { seconds: clipSeconds } : {})}
@@ -771,6 +827,7 @@ export function FirstNoteGameplayPanel({
     return (
       <FirstNotePhoneWait
         clue={clueChip}
+        {...(clock ? { clock } : {})}
         slot={slotOf(owner)}
         testId="first-note-answer-waiting"
         {...(clipSeconds ? { seconds: clipSeconds } : {})}

@@ -1357,6 +1357,46 @@ describe('a closest entry with a plural unit, or its answer in words (عالم �
     ).toContain('answerLabel');
   });
 
+  it('reads a year on a line with no unit, and stores it as a year', () => {
+    const year = {
+      ...numbers,
+      prompt: 'متى انفتح نفق المانش؟',
+      correctValue: 1994,
+      slider: {
+        min: 1960,
+        max: 2026,
+        step: 1,
+        displayFormat: 'calendar-year',
+      },
+    };
+    const parsed = entryOf(year);
+    expect(parsed.slider).toEqual(year.slider);
+    expect(isClosestBankDirectEntry(parsed)).toBe(true);
+    expect(familyBankClosestSlider(parsed.slider!)).toEqual({
+      mode: 'numeric-range',
+      ...year.slider,
+    });
+    expect(
+      errorOf({ ...year, slider: { ...year.slider, unit: 'سنة' } }),
+    ).toContain('displayFormat');
+    expect(
+      errorOf({ ...year, slider: { ...year.slider, displayFormat: 'date' } }),
+    ).toContain('displayFormat');
+    expect(
+      errorOf({
+        ...line,
+        slider: { ...line.slider, displayFormat: 'calendar-year' },
+      }),
+    ).toContain('displayFormat');
+    expect(
+      errorOf({
+        ...year,
+        correctValue: 1994.5,
+        slider: { ...year.slider, step: 0.5 },
+      }),
+    ).toContain('whole number');
+  });
+
   it('refuses a plural with no unit, a long one, and one on a bare line', () => {
     expect(
       errorOf({ ...numbers, slider: { ...numbers.slider, unit: undefined } }),

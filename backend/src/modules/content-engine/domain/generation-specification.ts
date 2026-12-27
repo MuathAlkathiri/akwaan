@@ -253,6 +253,8 @@ export interface GenerationSpecification {
 export interface AutomaticBatch {
   /** Families it may not draw from: turned down too often, or never by itself. */
   readonly leaveOutFamilyKeys: readonly string[];
+  /** Families with questions the owner loves: drawn more often. Or absent. */
+  readonly favouredFamilyKeys?: readonly string[];
 }
 
 /** At most this many families may be named for one batch. */
@@ -524,6 +526,13 @@ export const resolveOutputTokensPerCandidate = (
 const automaticBatch = (automatic: AutomaticBatch): AutomaticBatch =>
   Object.freeze({
     leaveOutFamilyKeys: Object.freeze([...automatic.leaveOutFamilyKeys].sort()),
+    ...(automatic.favouredFamilyKeys?.length
+      ? {
+          favouredFamilyKeys: Object.freeze(
+            [...automatic.favouredFamilyKeys].sort(),
+          ),
+        }
+      : {}),
   });
 
 export const freezeGenerationSpecification = (

@@ -196,6 +196,10 @@ describe("من أول نغمة", () => {
             phase: "steal",
             answerOwnerTeamId: "team-b",
             finalBidSeconds: 3,
+            wrongAnswerJson: JSON.stringify({
+              teamId: "team-a",
+              answer: "ابعتذر",
+            }),
             audioJson: JSON.stringify({
               type: "audio",
               assets: [{ url: "https://cdn/song.mp3" }],

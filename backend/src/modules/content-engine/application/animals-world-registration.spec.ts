@@ -206,12 +206,18 @@ describeIf('Animals World registration', () => {
       'animal-clue-card': 'active',
       'animal-photo-open': 'active',
       'animal-arabic-names': 'active',
-      'survival-and-defense': 'active',
+      'survival-and-defense': 'paused',
       'body-superpowers': 'active',
       'which-animal-can': 'active',
-      'myth-buster-open': 'active',
-      'habitat-and-life': 'active',
-      'natural-records-open': 'active',
+      'myth-buster-open': 'paused',
+      'habitat-and-life': 'paused',
+      'natural-records-open': 'paused',
+      'weight-line': 'active',
+      strongest: 'active',
+      'not-one-of-them': 'active',
+      'other-names': 'active',
+      'young-animal': 'active',
+      'animal-skin': 'active',
       'life-cycle-numbers': 'active',
       'body-counts-open': 'active',
       'animal-colour-recall': 'active',
@@ -306,13 +312,17 @@ describeIf('Animals World registration', () => {
       'التمساح',
     ];
 
-    it('declares two different presentations', () => {
+    it('declares its presentations', () => {
+      expect(family('animal-skin')?.subjectPresentation).toBe('close-up');
       expect(family('animal-close-up')?.subjectPresentation).toBe('close-up');
       expect(family('animal-full-photo')?.subjectPresentation).toBe(
         'full-photo',
       );
       for (const f of wild().families.filter(
-        (x) => !['animal-close-up', 'animal-full-photo'].includes(x.familyKey),
+        (x) =>
+          !['animal-close-up', 'animal-full-photo', 'animal-skin'].includes(
+            x.familyKey,
+          ),
       ))
         expect(f.subjectPresentation).toBeUndefined();
     });
@@ -863,10 +873,12 @@ describeIf('Animals World registration', () => {
           'animal-photo-open',
           'animal-clue-card',
           'animal-arabic-names',
+          'young-animal',
+          'animal-skin',
         ]).toContain(slot.familyKey);
         if (
-          ['animal-close-up', 'animal-full-photo', 'animal-photo-open'].includes(
-            slot.familyKey,
+          !['animal-clue-card', 'animal-arabic-names'].includes(
+            slot.familyKey ?? '',
           )
         ) {
           expect(slot.imageAcquisition).toBe('retrieve');
@@ -892,8 +904,9 @@ describeIf('Animals World registration', () => {
           'survival-and-defense',
           'body-superpowers',
           'which-animal-can',
-          'myth-buster-open',
-          'habitat-and-life',
+          'strongest',
+          'not-one-of-them',
+          'other-names',
         ]).toContain(slot.familyKey);
       }
     });
@@ -905,14 +918,16 @@ describeIf('Animals World registration', () => {
         expect([
           'animal-stat-estimate',
           'animal-colour-recall',
-          'natural-records-open',
+          'weight-line',
           'life-cycle-numbers',
           'body-counts-open',
         ]).toContain(slot.familyKey);
         expect(slot.closestSliderMode).toBe(
           slot.familyKey === 'animal-colour-recall'
             ? 'colour-hue'
-            : 'numeric-range',
+            : slot.familyKey === 'weight-line'
+              ? 'between-anchors'
+              : 'numeric-range',
         );
       }
     });

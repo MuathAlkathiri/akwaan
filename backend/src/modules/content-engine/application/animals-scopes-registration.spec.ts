@@ -53,15 +53,26 @@ interface ScopeCase {
 const SHARED_OPEN_FAMILIES = [
   'animal-clue-card',
   'animal-photo-open',
-  'survival-and-defense',
   'body-superpowers',
   'which-animal-can',
-  'myth-buster-open',
-  'habitat-and-life',
-  'natural-records-open',
   'life-cycle-numbers',
   'body-counts-open',
   'animal-colour-recall',
+  // The owner's new families (2026-12-26).
+  'weight-line',
+  'strongest',
+  'not-one-of-them',
+  'other-names',
+  'young-animal',
+];
+
+/** Dropped by the owner (2026-12-26). */
+const DROPPED = [
+  'myth-buster-open',
+  'habitat-and-life',
+  'natural-records-open',
+  // Merged into `body-superpowers`: the same idea.
+  'survival-and-defense',
 ];
 
 const CASES: ScopeCase[] = [
@@ -120,7 +131,7 @@ const CASES: ScopeCase[] = [
       'sea-tricks',
       'sea-surprises',
     ],
-    openFamilies: SHARED_OPEN_FAMILIES,
+    openFamilies: [...SHARED_OPEN_FAMILIES, 'animal-skin'],
   },
   {
     scopeKey: 'birds',
@@ -233,7 +244,11 @@ const CASES: ScopeCase[] = [
       'desert-tricks',
       'desert-truth',
     ],
-    openFamilies: [...SHARED_OPEN_FAMILIES, 'animal-arabic-names'],
+    openFamilies: [
+      ...SHARED_OPEN_FAMILIES,
+      'animal-arabic-names',
+      'animal-skin',
+    ],
   },
 ];
 
@@ -319,10 +334,12 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
         'myth-or-fact': 'active',
         'animal-stat-estimate': 'active',
         'animal-lookalike': 'paused',
-        'animal-voice-mimic': 'paused',
+        // The rooster has a clear clip; the others wait for one.
+        'animal-voice-mimic': scope.scopeKey === 'birds' ? 'active' : 'paused',
         'qassa-athar-animals': 'active',
         ...Object.fromEntries(scope.researched.map((key) => [key, 'active'])),
         ...Object.fromEntries(scope.openFamilies.map((key) => [key, 'active'])),
+        ...Object.fromEntries(DROPPED.map((key) => [key, 'paused'])),
       });
       for (const f of catalog().families.filter((x) => x.status === 'paused'))
         expect(f.pausedReason).toBeTruthy();

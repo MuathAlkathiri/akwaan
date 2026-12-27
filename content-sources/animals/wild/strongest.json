@@ -1,0 +1,445 @@
+[
+  {
+    "key": "wild-strongest-hippo-giraffe",
+    "variant": "heaviest",
+    "difficulty": "medium",
+    "brief": "فرس النهر أثقل من الزرافة مع إنه أقصر منها بكثير.",
+    "subject": [
+      "فرس النهر",
+      "Hippopotamus"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "فرس النهر",
+      "الزرافة",
+      "الدب القطبي",
+      "الحمار الوحشي"
+    ],
+    "reasons": [
+      "طولها يوهم إنها الأثقل",
+      "أضخم الدببة",
+      "جسمه مليان"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/hippo",
+        "quote": "Females, 3,000 pounds (1,400 kilograms) average; males, 3,500 to 9,920 pounds (1,600 to 4,500 kilograms"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/giraffe",
+        "quote": "Weight: 1,750 to 2,800 pounds"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ursus_maritimus/",
+        "quote": "Adult males weigh between 300-800 kg"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-giraffe-horse",
+    "variant": "heaviest",
+    "difficulty": "easy",
+    "brief": "الزرافة أثقل من الحصان والدب البني مع إن شكلها نحيف.",
+    "subject": [
+      "الزرافة",
+      "Giraffe"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "الزرافة",
+      "الحصان",
+      "الدب البني",
+      "الغوريلا"
+    ],
+    "reasons": [
+      "نعرفه ثقيل",
+      "شكله أضخم",
+      "عضلاته كبيرة"
+    ],
+    "readings": [
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/giraffe",
+        "quote": "Weight: 1,750 to 2,800 pounds"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+        "quote": "Range mass 227 to 900 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ursus_arctos/",
+        "quote": "average 389 kg and females average 207 kg"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-gorilla-panda",
+    "variant": "heaviest",
+    "difficulty": "medium",
+    "brief": "ذكر الغوريلا أثقل من الباندا.",
+    "subject": [
+      "الغوريلا",
+      "Gorilla"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "الغوريلا",
+      "الباندا",
+      "الكنغر",
+      "الفهد"
+    ],
+    "reasons": [
+      "شكلها مدوّر وثقيل",
+      "عضلاته كبيرة",
+      "من القطط الكبيرة"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Gorilla_gorilla/",
+        "quote": "In the wild, male gorillas average 180 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+        "quote": "Range mass 80 to 125 kg"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-panda-hyena",
+    "variant": "heaviest",
+    "difficulty": "medium",
+    "brief": "الباندا أثقل من الضبع والذئب والفهد.",
+    "subject": [
+      "الباندا",
+      "Giant panda"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "الباندا",
+      "الضبع",
+      "الذئب",
+      "الفهد"
+    ],
+    "reasons": [
+      "أكتافه عريضة",
+      "شكله كبير بالأفلام",
+      "من القطط الكبيرة"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+        "quote": "Range mass 80 to 125 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+        "quote": "Range mass 45 to 80 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+        "quote": "The weights of cheetahs range from 21 to 72 kg"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-bear-lion",
+    "variant": "heaviest",
+    "difficulty": "medium",
+    "brief": "ذكر الدب البني أثقل من الأسد والحمار الوحشي.",
+    "subject": [
+      "الدب البني",
+      "Brown bear"
+    ],
+    "prompt": "مين الأثقل فيهم؟",
+    "options": [
+      "الدب البني",
+      "الأسد",
+      "الغوريلا",
+      "الحمار الوحشي"
+    ],
+    "reasons": [
+      "ملك الغابة",
+      "عضلاته كبيرة",
+      "قريب من الحصان"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ursus_arctos/",
+        "quote": "average 389 kg and females average 207 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+        "quote": "Range mass 175 to 385 kg"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+        "quote": "Adult males typically weigh 189 kg"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-bear-run",
+    "variant": "fastest",
+    "difficulty": "medium",
+    "brief": "الدب البني يركض أسرع من فرس النهر والفيل.",
+    "subject": [
+      "الدب البني",
+      "Brown bear"
+    ],
+    "prompt": "مين الأسرع بالركض؟",
+    "options": [
+      "الدب البني",
+      "فرس النهر",
+      "الفيل",
+      "التمساح"
+    ],
+    "reasons": [
+      "يركض أسرع من شكله",
+      "خطوته كبيرة",
+      "ينطلق فجأة"
+    ],
+    "readings": [
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+        "quote": "having been clocked at speeds of 30 miles per hour"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+        "quote": "hippos can reach speeds of up to 22 miles per hour on land"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-giraffe-run",
+    "variant": "fastest",
+    "difficulty": "medium",
+    "brief": "الزرافة تركض أسرع من وحيد القرن.",
+    "subject": [
+      "الزرافة",
+      "Giraffe"
+    ],
+    "prompt": "مين الأسرع بالركض؟",
+    "options": [
+      "الزرافة",
+      "وحيد القرن",
+      "فرس النهر",
+      "الفيل"
+    ],
+    "reasons": [
+      "هجمته سريعة",
+      "يركض أسرع من شكله",
+      "خطوته كبيرة"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+        "quote": "speeds from 32 to 60 km/h"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+        "quote": "can reach up to 40 km/hr for short periods of time"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-zebra-run",
+    "variant": "fastest",
+    "difficulty": "easy",
+    "brief": "الحمار الوحشي يركض أسرع من الدب البني والقط.",
+    "subject": [
+      "الحمار الوحشي",
+      "Zebra"
+    ],
+    "prompt": "مين الأسرع بالركض؟",
+    "options": [
+      "الحمار الوحشي",
+      "الدب البني",
+      "وحيد القرن",
+      "القط"
+    ],
+    "reasons": [
+      "يلحق فريسته بسرعة",
+      "هجمته سريعة",
+      "خفيف وينطلق فجأة"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/zebra",
+        "quote": "can run more than 40 miles per hour (64 kilometers per hour"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+        "quote": "having been clocked at speeds of 30 miles per hour"
+      },
+      {
+        "source": "Speed of Animals",
+        "url": "https://www.speedofanimals.com/animals/domestic_cat",
+        "quote": "domestic cat Felis catus top speed 48 km/h"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-wolf-run",
+    "variant": "fastest",
+    "difficulty": "medium",
+    "brief": "الذئب يركض أسرع من الدب البني والقط.",
+    "subject": [
+      "الذئب",
+      "Wolf"
+    ],
+    "prompt": "مين الأسرع بالركض؟",
+    "options": [
+      "الذئب",
+      "الدب البني",
+      "القط",
+      "فرس النهر"
+    ],
+    "reasons": [
+      "ضخم بس سريع",
+      "خفيف وينطلق فجأة",
+      "يركض أسرع من شكله"
+    ],
+    "readings": [
+      {
+        "source": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/wolf",
+        "quote": "wolves can spring up to 38 miles per hour (61 kilometers per hour"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+        "quote": "having been clocked at speeds of 30 miles per hour"
+      },
+      {
+        "source": "Speed of Animals",
+        "url": "https://www.speedofanimals.com/animals/domestic_cat",
+        "quote": "domestic cat Felis catus top speed 48 km/h"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-elephant-life",
+    "variant": "longest-lived",
+    "difficulty": "easy",
+    "brief": "الفيل الأفريقي يعيش أكثر من وحيد القرن وفرس النهر.",
+    "subject": [
+      "الفيل",
+      "Elephant"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "الفيل",
+      "وحيد القرن",
+      "فرس النهر",
+      "الأسد"
+    ],
+    "reasons": [
+      "ضخم وجلده سميك",
+      "ضخم وقليل الحركة",
+      "ملك الغابة"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+        "quote": "In the wild, African elephants live for an average of 60-70 years"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+        "quote": "The average lifespan of both males and females in the wild is 46 to 50 years"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-gorilla-life",
+    "variant": "longest-lived",
+    "difficulty": "medium",
+    "brief": "الغوريلا تعيش بالطبيعة أكثر من الزرافة والأسد.",
+    "subject": [
+      "الغوريلا",
+      "Gorilla"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "الغوريلا",
+      "الزرافة",
+      "الأسد",
+      "الذئب"
+    ],
+    "reasons": [
+      "أكبر منها بالحجم",
+      "ملك الغابة",
+      "قوي ويتحمّل"
+    ],
+    "readings": [
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Gorilla_gorilla/",
+        "quote": "Range lifespan Status: wild 35 to 40 years"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/giraffe",
+        "quote": "Average Life Span In The Wild: 25 years"
+      }
+    ]
+  },
+  {
+    "key": "wild-strongest-hippo-life",
+    "variant": "longest-lived",
+    "difficulty": "medium",
+    "brief": "فرس النهر يعيش أكثر من الحصان والزرافة.",
+    "subject": [
+      "فرس النهر",
+      "Hippopotamus"
+    ],
+    "prompt": "مين يعيش أكثر؟",
+    "options": [
+      "فرس النهر",
+      "الحصان",
+      "الزرافة",
+      "النمر"
+    ],
+    "reasons": [
+      "نعرف خيل عمرها كبير",
+      "كبيرة الحجم",
+      "قوي وما أحد يقدر عليه"
+    ],
+    "readings": [
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+        "quote": "Average Life Span In The Wild: Up to 40 years"
+      },
+      {
+        "source": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+        "quote": "domestic horses have a lifespan of 25 to 30 years"
+      },
+      {
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/giraffe",
+        "quote": "Average Life Span In The Wild: 25 years"
+      }
+    ]
+  }
+]

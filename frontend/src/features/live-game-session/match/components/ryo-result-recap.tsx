@@ -15,6 +15,10 @@ import {
   ryoNoPoints,
   ryoPointsOf,
 } from "../../components/ryo-view-model";
+import {
+  ryoReadWasRight,
+  ryoRoundOutcome,
+} from "../../components/ryo-round-copy";
 import { CrossIcon, NextArrow, TickIcon } from "./stage/drawn-phone";
 import { Confetti, Crown, WinSound } from "./stage/celebration";
 import { UnderlinedWord } from "./key-word-title";
@@ -66,6 +70,20 @@ export interface RyoResultDetails {
   /** The challenge's own signed totals, e.g. `{ teamA: 2, teamB: -1 }`. */
   mechanicTotals?: Record<string, number>;
   tie?: boolean;
+}
+
+/** A small tick or cross beside what a team did. */
+function Mark({ right }: { right: boolean }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex size-5 flex-none items-center justify-center rounded-full text-[color:var(--look-ink)]",
+        right ? "bg-sem-success" : "bg-sem-error",
+      )}
+    >
+      {right ? <TickIcon size={12} /> : <CrossIcon size={11} />}
+    </span>
+  );
 }
 
 /**
@@ -179,6 +197,10 @@ export function RyoResultRecap({
               const answered = ryoAnswered(
                 item as unknown as Record<string, unknown>,
               );
+              const outcome = ryoRoundOutcome(
+                item as unknown as Record<string, unknown>,
+              );
+              const readRight = ryoReadWasRight(outcome);
               // In the Match's own team order, the first team's chip first.
               const order = (teamId: string) => {
                 const at = teams.findIndex((team) => team.id === teamId);
@@ -216,18 +238,7 @@ export function RyoResultRecap({
                         {answered ? (
                           <>
                             {item.correct ? "جاوبوا صح" : "جاوبوا غلط"}
-                            <span
-                              className={cn(
-                                "inline-flex size-5 items-center justify-center rounded-full text-[color:var(--look-ink)]",
-                                item.correct ? "bg-sem-success" : "bg-sem-error",
-                              )}
-                            >
-                              {item.correct ? (
-                                <TickIcon size={12} />
-                              ) : (
-                                <CrossIcon size={11} />
-                              )}
-                            </span>
+                            <Mark right={item.correct === true} />
                           </>
                         ) : (
                           "ما جاوبوا"
@@ -236,12 +247,15 @@ export function RyoResultRecap({
                       <span
                         className="inline-flex items-center gap-1.5 whitespace-nowrap"
                         data-testid={`ryo-result-read-${index}`}
+                        data-right={outcome.read ? readRight : undefined}
                       >
                         <TeamDot slot={opposingSlot} size={14} />
                         <span className="sr-only">
                           {teamName(snapshot, item.opposingTeamId)}
                         </span>
+                        {readRight && "توقعوها: "}
                         {ryoDecisionText(item.decision, item.decisionSubmitted)}
+                        {outcome.read && <Mark right={readRight} />}
                       </span>
                     </span>
                   </div>

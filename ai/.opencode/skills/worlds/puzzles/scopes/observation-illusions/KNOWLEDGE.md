@@ -1783,7 +1783,7 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
     {
       "familyKey": "lines-meet",
       "name": "وين يتقاطعون؟",
-      "description": "خطين مايلين مرسومين جزئيًا، واللاعب يعلّم وين بيتقاطعون لو كمّلناهم.",
+      "description": "خطين مايلين مرسومين جزئيًا، واللاعب يعلّم وين بيتقاطعون لو كمّلناهم. أغلب الخط مرسوم، والناقص قريب من التقاطع.",
       "playerSolve": "تابع ميل كل خط بعد ما يوقف وشوف وين يلتقي الثاني.",
       "modality": "composed-visual",
       "scalability": "HIGH",
@@ -1898,7 +1898,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "A fence shows it in strips."
         }
       ],
-      "capacity": 90
+      "capacity": 90,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: شالها المالك في مراجعة العوائل."
     },
     {
       "familyKey": "what-joins-them",
@@ -1934,6 +1936,35 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         }
       ],
       "capacity": 41
+    },
+    {
+      "familyKey": "colour-mix",
+      "name": "وش يطلع لو خلطناهم؟",
+      "description": "لونين قدامك، واللاعب يحط على دايرة الألوان اللون اللي يطلع لو انخلطوا.",
+      "playerSolve": "تخيّل الدهان يختلط وحط لونه.",
+      "modality": "composed-visual",
+      "closestSliderMode": "colour-hue",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "two-paints",
+          "name": "دهانين",
+          "brief": "Two pots of paint and the colour they make together.",
+          "capacity": 9,
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 9
     }
   ]
 }

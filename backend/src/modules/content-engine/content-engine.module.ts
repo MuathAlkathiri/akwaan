@@ -102,7 +102,13 @@ import { CandidateMediaReviewService } from './application/candidate-media-revie
 import { MediaDiscoveryService } from './application/media-discovery.service';
 import { MediaLibraryService } from './application/media-library.service';
 import { SongLibraryService } from './application/song-library.service';
+import { OwnerTasteService } from './application/owner-taste.service';
+import {
+  EngineTasteNoteDocument,
+  EngineTasteNoteSchema,
+} from './schemas/engine-taste-note.schema';
 import { SongLibraryFeed } from './application/song-library-feed.service';
+import { ContentEngineTasteController } from './presentation/content-engine-taste.controller';
 import { ContentEngineSongLibraryController } from './presentation/content-engine-song-library.controller';
 import {
   EngineSongLibraryDocument,
@@ -254,6 +260,7 @@ import {
         name: EngineSongLibraryDocument.name,
         schema: EngineSongLibrarySchema,
       },
+      { name: EngineTasteNoteDocument.name, schema: EngineTasteNoteSchema },
       {
         name: EngineDifferenceSceneDocument.name,
         schema: EngineDifferenceSceneSchema,
@@ -297,6 +304,7 @@ import {
     ContentEngineAutopilotController,
     ContentEngineMediaLibraryController,
     ContentEngineSongLibraryController,
+    ContentEngineTasteController,
     YoutubeProbeController,
     ContentEngineAnswerAliasController,
   ],
@@ -597,6 +605,7 @@ import {
         store
           ? new FirstNoteSongCatalogService(store, {
               pinnedSongs: () => library.firstNotePins(),
+              decidedSongs: () => library.decided(),
             })
           : null,
     },
@@ -619,6 +628,7 @@ import {
     MediaLibraryService,
     SongLibraryService,
     SongLibraryFeed,
+    OwnerTasteService,
     CandidateMediaEnrichmentService,
     GEMINI_IMAGE_TEXT_CLEANER_PROVIDER,
     ENGINE_CREDIT_CHECK_PROVIDER,

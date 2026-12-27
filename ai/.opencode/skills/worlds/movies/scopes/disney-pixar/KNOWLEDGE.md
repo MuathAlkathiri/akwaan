@@ -98,7 +98,16 @@ established usage.
     "Toy Story 2",
     "Toy Story 3",
     "WALL-E",
-    "Wreck-It Ralph"
+    "Wreck-It Ralph",
+    "Cars 2",
+    "Cars 3",
+    "Frozen 2",
+    "Finding Dory",
+    "Inside Out 2",
+    "Toy Story 4",
+    "Ralph Breaks the Internet",
+    "Dumbo",
+    "Bambi"
   ]
 }
 ```
@@ -111,116 +120,111 @@ established usage.
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في The Incredibles («الخارقون»)، ليش انفجر بوب على مديره القصير ورماه عبر الجدران؟ | منعه ينقذ رجال ينسرق | كشف سره قدام الموظفين · خصم من راتبه غيابه · رفض تعويض عجوز مسكينة |
-| في «حكاية لعبة 2» (Toy Story 2)، ليش خاطر وودي وطلع لبيع الأغراض المستعملة قدام البيت؟ | ينقذ البطريق ويزي | يرجّع قبعته الضايعة · يصلح ذراعه المقطوعة · يجيب صاحبته بو بيب |
-| في Up («فوق»)، ليش ضرب كارل عامل البناء قدام بيته؟ | خرّب صندوق بريده | هدم سور حديقته · فرقع بالوناته الملونة · سخر من زوجته |
-| في Tangled («رابونزل»)، ليش وافق فلين ياخذها تشوف الأنوار؟ | خبّت عنه شنطة التاج | هددته تسلمه للحرس · وعدته بجايزة من الملك · أنقذته من الغرق |
-| في «مولان»، الأجداد اختاروا التنين الحجري لمولان، ليش راح موشو بداله؟ | كسر التمثال وهو يصحّيه | التنين رفض يترك المعبد · سبق التنين عشان الشهرة · مولان دعت باسمه |
-| في «الجميلة النائمة» (Sleeping Beauty)، ليش عصّبت ماليفسنت ولعنت الأميرة الرضيعة؟ | ما عزموها على الحفل | الملك سرق أرضها · رفضوا هديتها للأميرة · غارت من جمال الأميرة |
-| في «شركة المرعبين المحدودة» (Monsters, Inc)، ليش كان شلبي لحاله بصالة الرعب بعد الدوام؟ | يخلّص أوراق صاحبه مارد | يتدرب على رقم جديد · يراقب خصمه راندل · يدوّر خوذته الضايعة |
-| في Wreck-It Ralph («رالف المدمر»)، ليش أخذت فانيلوبي ميدالية رالف؟ | تدفعها عشان تدخل السباق | تشتري فيها محرك جديد · تنتقم من إزعاجه لها · تثبت إنها بطلة اللعبة |
-| في «زوتوبيا»، كان مستر بيج بيرمي جودي بالموية المثلجة، ليش غيّر رأيه؟ | أنقذت بنته قبلها بيوم | نِك سدّد دينه القديم · طلعت تعرف جدته · خاف من انتقام الشرطة |
-| في The Incredibles («الخارقون»)، ليش مصممة البدلات إيدنا ترفض أي بدلة فيها عباءة؟ | أبطال راحوا ضحيتها | تبطّئ البطل بالجري · صارت موضة قديمة · تحترق بسرعة |
+| ليش رمى بوب مديره على الجدران في «The Incredibles»؟ | منعه ينقذ رجال ينسرق | كشف سره قدام الموظفين · خصم من راتبه غيابه · رفض تعويض عجوز مسكينة |
+| ليش طلع وودي لبيع الأغراض المستعملة في «Toy Story 2»؟ | ينقذ البطريق ويزي | يرجّع قبعته الضايعة · يصلح ذراعه المقطوعة · يجيب صاحبته بو بيب |
+| ليش ضرب كارل عامل البناء في «Up»؟ | خرّب صندوق بريده | هدم سور حديقته · فرقع بالوناته الملونة · سخر من زوجته |
+| ليش وافق فلين ياخذ رابونزل تشوف الأنوار في «Tangled»؟ | خبّت عنه شنطة التاج | هددته تسلمه للحرس · وعدته بجايزة من الملك · أنقذته من الغرق |
+| ليش راح موشو مع مولان بدل التنين الحجري؟ | كسر التمثال وهو يصحّيه | التنين رفض يترك المعبد · سبق التنين عشان الشهرة · مولان دعت باسمه |
+| ليش لعنت ماليفسنت الأميرة الرضيعة في «Sleeping Beauty»؟ | ما عزموها على الحفل | الملك سرق أرضها · رفضوا هديتها للأميرة · غارت من جمال الأميرة |
+| ليش كان شلبي لحاله بصالة الرعب في «Monsters, Inc»؟ | يخلّص أوراق صاحبه مارد | يتدرب على رقم جديد · يراقب خصمه راندل · يدوّر خوذته الضايعة |
+| ليش أخذت فانيلوبي ميدالية رالف في «Wreck-It Ralph»؟ | تدفعها عشان تدخل السباق | تشتري فيها محرك جديد · تنتقم من إزعاجه لها · تثبت إنها بطلة اللعبة |
+| ليش عفا مستر بيج عن جودي في «Zootopia»؟ | أنقذت بنته قبلها بيوم | نِك سدّد دينه القديم · طلعت تعرف جدته · خاف من انتقام الشرطة |
+| ليش ترفض إيدنا العباءات في «The Incredibles»؟ | أبطال راحوا ضحيتها | تبطّئ البطل بالجري · صارت موضة قديمة · تحترق بسرعة |
 
 ### ليش سواها؟ › كيف سواها؟ (`dp-why` › `plan`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «حكاية لعبة 2» (Toy Story 2)، كيف قطعت الألعاب الشارع المزدحم؟ | تحت أقماع المرور | على ظهر الكلب · داخل ماسورة كبيرة · تحت شاحنة بيتزا |
-| في «البحث عن نيمو» (Finding Nemo)، وش طلب جيل زعيم الحوض من نيمو عشان يتوسخ الماء؟ | يسد الفلتر بحصاة | يقطع سلك المضخة · يكب علبة الأكل · يكسر مصباح الحوض |
-| في «علاء الدين»، كيف طلع علاء الدين من الكهف بدون ما يخسر أمنية؟ | استفز الجني بكلامه | وعد الجني بالحرية · طار من الفتحة بالبساط · خلّى عبو يفرك المصباح |
-| في Tangled («رابونزل»)، وش طلبت البطلة من جوثل عشان تبعد عن البرج كم يوم؟ | ألوان رسم جديدة | فستان من المدينة · دواء لمرضها · كتب من السوق |
-| في «زوتوبيا»، كيف أجبرت جودي الثعلب نِك يساعدها بالقضية؟ | سجّلت كلامه بقلمها | صوّرته وهو يسرق · حبست صاحبه الصغير · أخذت مفاتيح سيارته |
-| في Ratatouille («الفأر الطباخ»)، كيف كان الفأر يحرك لينجويني وهو يطبخ؟ | يشد شعره | يهمس بأذنه · يدق على راسه · يسحب ياقته |
-| في «مولان»، وش سوّت البطلة بآخر صاروخ عشان توقف جيش الهون؟ | أسقطت عليهم الثلج | صوّبته على قائدهم · فجّرت فيه الجسر · حرقت خيام الجيش |
-| في «الأسد الملك» (The Lion King)، كيف ألهى تيمون وبومبا الضباع عشان يمر سيمبا؟ | رقصوا رقصة هاواي | قلّدوا صوت سكار · رموا عليهم حشرات · تظاهروا إنهم أموات |
+| كيف قطعت الألعاب الشارع في «Toy Story 2»؟ | تحت أقماع المرور | على ظهر الكلب · داخل ماسورة كبيرة · تحت شاحنة بيتزا |
+| كيف وسّخ نيمو ماء الحوض في «Finding Nemo»؟ | يسد الفلتر بحصاة | يقطع سلك المضخة · يكب علبة الأكل · يكسر مصباح الحوض |
+| كيف وفّر علاء الدين أمنية طلعته من الكهف؟ | استفز الجني بكلامه | وعد الجني بالحرية · طار من الفتحة بالبساط · خلّى عبو يفرك المصباح |
+| وش طلبت رابونزل من جوثل عشان تبعدها في «Tangled»؟ | ألوان رسم جديدة | فستان من المدينة · دواء لمرضها · كتب من السوق |
+| كيف أجبرت جودي نِك يساعدها في «Zootopia»؟ | سجّلت كلامه بقلمها | صوّرته وهو يسرق · حبست صاحبه الصغير · أخذت مفاتيح سيارته |
+| كيف يحرّك الفأر لينجويني وهو يطبخ في «Ratatouille»؟ | يشد شعره | يهمس بأذنه · يدق على راسه · يسحب ياقته |
+| وش سوّت مولان بآخر صاروخ ضد جيش الهون؟ | أسقطت عليهم الثلج | صوّبته على قائدهم · فجّرت فيه الجسر · حرقت خيام الجيش |
+| كيف ألهى تيمون وبومبا الضباع في «The Lion King»؟ | رقصوا رقصة هاواي | قلّدوا صوت سكار · رموا عليهم حشرات · تظاهروا إنهم أموات |
 
 ### وش صار بعدها؟ › وش صار بعدها؟ (`dp-moments` › `next-move`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «حكاية لعبة 3» (Toy Story 3)، حاولوا يصلحون باز، وش صار له؟ | صار يتكلم إسباني | انطفى وما اشتغل · صار صوته بطيء · علق على جملة وحدة |
-| في «حكاية لعبة» (Toy Story)، وش شاف باز ببيت سيد وخلّاه يصدق إنه لعبة؟ | إعلان بالتلفزيون | نسخة ثانية منه · كرتونته الأصلية · رسالة من آندي |
-| في «طرزان»، وش صار يوم حاول طرزان الصغير يسحب شعرة فيل؟ | هجّت الفيلة على الغوريلات | طاح بفخ صيادين · رماه الفيل فوق شجرة · طلعت له نمرة جايعة |
-| في «علاء الدين»، وش سوّى القرد عبو وخلّى الكهف ينهار؟ | لمس جوهرة ممنوعة | فرك المصباح بالغلط · كسر باب الكنز · سرق البساط الطاير |
+| وش صار لباز بعد ما حاولوا يصلحونه في «Toy Story 3»؟ | صار يتكلم إسباني | انطفى وما اشتغل · صار صوته بطيء · علق على جملة وحدة |
+| وش خلّى باز يصدق إنه لعبة في «Toy Story»؟ | إعلان بالتلفزيون | نسخة ثانية منه · كرتونته الأصلية · رسالة من آندي |
+| وش صار يوم سحب طرزان الصغير شعرة فيل؟ | هجّت الفيلة على الغوريلات | طاح بفخ صيادين · رماه الفيل فوق شجرة · طلعت له نمرة جايعة |
+| وش سوّى القرد عبو وانهار الكهف في «Aladdin»؟ | لمس جوهرة ممنوعة | فرك المصباح بالغلط · كسر باب الكنز · سرق البساط الطاير |
 
 ### وش صار بعدها؟ › التفصيلة الغريبة (`dp-moments` › `odd-detail`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «شركة المرعبين المحدودة» (Monsters, Inc)، وش كان لاصق بظهر الوحش جورج يوم صرخوا 2319؟ | جورب طفل | لعبة قطن · مصاصة رضيع · شريطة شعر |
-| في «حكاية لعبة 3» (Toy Story 3)، أستاذ بطاطس راح جسمه، وش أول شي ركّب عليه عيونه وأطرافه؟ | خبزة تورتيلا | شريحة بيتزا · كرة مطاط · علبة كرتون |
-| في Inside Out («قلباً وقالباً»)، وش ينزل من عيون بينج بونج إذا بكى؟ | حبات حلوى | فقاعات صابون · قطرات ألوان · حبات لؤلؤ |
-| في Up («فوق»)، وش المضحك بألفا زعيم الكلاب أول ما تكلم؟ | صوته رفيع مرة | يتكلم بالمقلوب · يتلعثم كثير · يكرر آخر كلمة |
-| في «سيارات» (Cars)، وش سر كشافات برق بنزين (ماكوين) الأمامية؟ | مجرد ملصقات | مكسورة من الحادث · تشتغل بالنهار بس · مسروقة من سيارة |
-| في «سندريلا»، وش صار الحصان بسحر العرابة ليلة الحفلة؟ | سائق العربة | خادم الباب · عازف الحفلة · حارس القصر |
-| في «بياض الثلج» (Snow White)، وش جاب الصياد للملكة عشان يخدعها؟ | قلب خنزير | قلب غزال · قلب ذئب · قلب أرنب |
-| في «حورية البحر» (The Little Mermaid)، وش سوّت أرييل بالشوكة على العشاء؟ | مشّطت شعرها | عزفت عليها موسيقى · حكّت ظهر سيباستيان · علّقتها بأذنها |
-| في «WALL-E»، وين حط الروبوت النبتة الصغيرة اللي لقاها؟ | جزمة قديمة | خوذة عامل · علبة معدن · كوب مكسور |
+| وش كان لاصق بظهر جورج في «Monsters, Inc»؟ | جورب طفل | لعبة قطن · مصاصة رضيع · شريطة شعر |
+| على إيش ركّب أستاذ بطاطس عيونه في «Toy Story 3»؟ | خبزة تورتيلا | شريحة بيتزا · كرة مطاط · علبة كرتون |
+| وش ينزل من عيون بينج بونج في «Inside Out»؟ | حبات حلوى | فقاعات صابون · قطرات ألوان · حبات لؤلؤ |
+| وش المضحك بألفا زعيم الكلاب في «Up»؟ | صوته رفيع مرة | يتكلم بالمقلوب · يتلعثم كثير · يكرر آخر كلمة |
+| وش سر كشافات برق بنزين في «Cars»؟ | مجرد ملصقات | مكسورة من الحادث · تشتغل بالنهار بس · مسروقة من سيارة |
+| وش صار الحصان بسحر العرابة في «Cinderella»؟ | سائق العربة | خادم الباب · عازف الحفلة · حارس القصر |
+| وش جاب الصياد للملكة عشان يخدعها في «Snow White»؟ | قلب خنزير | قلب غزال · قلب ذئب · قلب أرنب |
+| وش سوّت أرييل بالشوكة في «The Little Mermaid»؟ | مشّطت شعرها | عزفت عليها موسيقى · حكّت ظهر سيباستيان · علّقتها بأذنها |
+| وين حط الروبوت النبتة في «WALL-E»؟ | جزمة قديمة | خوذة عامل · علبة معدن · كوب مكسور |
 
 ### قانون الفيلم › وش القانون؟ (`dp-rules` › `world-rule`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «البحث عن نيمو» (Finding Nemo)، كيف كان أبو نيمو ودوري يتفادون لسع القناديل؟ | ينطّون على ظهورها | يسبحون من تحتها · يثبتون بدون حركة · يتخبون ورا صدفة |
-| في «كوكو»، وش يصير لميجيل لو طلعت الشمس قبل يرجع؟ | يعلق بعالم الأموات | ينسى أهله كلهم · يضيع صوته للأبد · يرجع رجال عجوز |
-| في «كوكو»، وش يحتاج الميت عشان يقدر يزور أهله؟ | صورته عند أهله | شمعة على قبره · أغنية من حفيده · ورد من بيته |
-| في Wreck-It Ralph («رالف المدمر»)، وش يصير للشخصية لو ماتت برّا لعبتها؟ | تروح وما ترجع | ترجع لأول مرحلة · تصير شخصية شريرة · تعلق بين الألعاب |
-| في «Big Hero 6»، متى يرضى بيماكس يوقف ويرجع لصندوقه؟ | إذا أعلن المريض رضاه | إذا نام المريض · إذا نزلت حرارة المريض · إذا ضغطوا زر صدره |
-| في Inside Out («قلباً وقالباً»)، متى يوقف قطار الأفكار براس رايلي؟ | وقت نومها | وقت زعلها · وقت المدرسة · وقت اللعب |
-| في «ليلو وستيتش»، وش الشي اللي ستيتش ما يقدر عليه أبداً؟ | الطفو على الماء | تسلق الجدران · رفع الأشياء الثقيلة · الشوف بالظلام |
+| كيف تفادى مارلن ودوري لسع القناديل في «Finding Nemo»؟ | ينطّون على ظهورها | يسبحون من تحتها · يثبتون بدون حركة · يتخبون ورا صدفة |
+| وش يصير لميجيل لو طلعت الشمس في «Coco»؟ | يعلق بعالم الأموات | ينسى أهله كلهم · يضيع صوته للأبد · يرجع رجال عجوز |
+| وش يحتاج الميت عشان يزور أهله في «Coco»؟ | صورته عند أهله | شمعة على قبره · أغنية من حفيده · ورد من بيته |
+| وش يصير للشخصية لو ماتت برّا لعبتها في «Wreck-It Ralph»؟ | تروح وما ترجع | ترجع لأول مرحلة · تصير شخصية شريرة · تعلق بين الألعاب |
+| متى يرجع بيماكس لصندوقه في «Big Hero 6»؟ | إذا أعلن المريض رضاه | إذا نام المريض · إذا نزلت حرارة المريض · إذا ضغطوا زر صدره |
+| متى يوقف قطار الأفكار في «Inside Out»؟ | وقت نومها | وقت زعلها · وقت المدرسة · وقت اللعب |
+| وش اللي ما يقدر عليه ستيتش في «Lilo & Stitch»؟ | الطفو على الماء | تسلق الجدران · رفع الأشياء الثقيلة · الشوف بالظلام |
 
 ### قانون الفيلم › وش سر الغرض؟ (`dp-rules` › `object-secret`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «حورية البحر» (The Little Mermaid)، وين حبست أورسولا صوت أرييل؟ | صدفة حول رقبتها | قارورة بكهفها · لؤلؤة بتاجها · كرة زجاج بيدها |
-| في «هرقل»، شرب الرضيع جرعة هيدز، ليش ما راحت قوته؟ | ما شرب آخر قطرة | الجرعة كانت قديمة · أبوه زيوس حماه · رجّعها من بطنه |
-| في «إنكانتو»، وش العلاج السحري عند جولييتا أم ميرابيل؟ | أكل من يدها | دموع من عينها · زهور من حديقتها · أغنية بصوتها |
-| في Tangled («رابونزل»)، وش يصير للشعر السحري إذا انقص؟ | يروح سحره | يطول أسرع · يصير ذهب · يلتصق من جديد |
+| وين حبست أورسولا صوت أرييل في «The Little Mermaid»؟ | صدفة حول رقبتها | قارورة بكهفها · لؤلؤة بتاجها · كرة زجاج بيدها |
+| ليش ما راحت قوة هرقل بعد جرعة هيدز؟ | ما شرب آخر قطرة | الجرعة كانت قديمة · أبوه زيوس حماه · رجّعها من بطنه |
+| وش العلاج السحري عند جولييتا في «Encanto»؟ | أكل من يدها | دموع من عينها · زهور من حديقتها · أغنية بصوتها |
+| وش يصير لشعر رابونزل إذا انقص في «Tangled»؟ | يروح سحره | يطول أسرع · يصير ذهب · يلتصق من جديد |
 
 ### أرقام من الشاشة › أرقام كبيرة (`dp-numbers` › `how-big`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «البحث عن نيمو» (Finding Nemo)، كم بيضة تقريباً كانت عند أبو نيمو وأمه بأول الفيلم؟ | 400 بيضة | 0 إلى 1100 |
-| في «البحث عن نيمو» (Finding Nemo)، كم عمر السلحفاة كراش (كروات) على كلامه؟ | 150 سنة | 0 إلى 1100 |
-| في «زوتوبيا»، كم أخ وأخت عند الأرنبة جودي؟ | 275 أخ وأخت | 0 إلى 1100 |
-| في «زوتوبيا»، كم دولار باليوم يقول الثعلب نِك إنه يكسب؟ | 200 دولار | 0 إلى 1100 |
-| في «WALL-E»، كم سنة مرّت من يوم تركوا البشر الأرض؟ | 700 سنة | 0 إلى 1100 |
-| في «موانا»، كم سنة تقريباً بين سرقة ماوي للقلب واختيار البحر للبطلة؟ | 1000 سنة | 0 إلى 1100 |
-| في «الجميلة والوحش» (Beauty and the Beast)، كم بيضة ياكل جاستون باليوم بعد ما كبر، حسب أغنيته؟ | 60 بيضة | 0 إلى 1100 |
+| كم بيضة كانت عند أهل نيمو في «Finding Nemo»؟ | 400 بيضة | 0 إلى 1100 |
+| كم عمر السلحفاة كراش في «Finding Nemo»؟ | 150 سنة | 0 إلى 1100 |
+| كم أخ وأخت عند الأرنبة جودي في «Zootopia»؟ | 275 أخ وأخت | 0 إلى 1100 |
+| كم دولار يكسب الثعلب نِك باليوم في «Zootopia»؟ | 200 دولار | 0 إلى 1100 |
+| كم سنة مرّت من تركوا البشر الأرض في «WALL-E»؟ | 700 سنة | 0 إلى 1100 |
+| كم سنة مرّت على سرقة ماوي للقلب في «Moana»؟ | 1000 سنة | 0 إلى 1100 |
+| كم بيضة ياكل جاستون باليوم في «Beauty and the Beast»؟ | 60 بيضة | 0 إلى 1100 |
 
 ### أرقام من الشاشة › كم سنة؟ (`dp-numbers` › `how-years`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «إنكانتو»، كم سنة مرّت على شمعة العائلة السحرية وقت القصة؟ | 50 سنة | 0 إلى 90 |
-| في Wreck-It Ralph («رالف المدمر»)، كم سنة كمّلت اللعبة يوم سووا لها حفلة وما عزموا رالف؟ | 30 سنة | 0 إلى 90 |
-| في Tangled («رابونزل»)، كم سنة تقريباً قضتها البطلة محبوسة بالبرج؟ | 18 سنة | 0 إلى 90 |
-| في The Incredibles («الخارقون»)، كم سنة مرّت بين منع الأبطال وشغل بوب بالتأمين؟ | 15 سنة | 0 إلى 90 |
-| في «الجميلة النائمة» (Sleeping Beauty)، اللعنة قالت إن المغزل يصيب الأميرة بعيد ميلادها الكم؟ | 16 سنة | 0 إلى 90 |
-| في «حكاية لعبة 3» (Toy Story 3)، كم عمر آندي وهو يجهز للجامعة؟ | 17 سنة | 0 إلى 90 |
+| كم سنة عمر الشمعة السحرية في «Encanto»؟ | 50 سنة | 0 إلى 90 |
+| كم سنة كمّلت لعبة رالف في «Wreck-It Ralph»؟ | 30 سنة | 0 إلى 90 |
+| كم سنة قضتها رابونزل بالبرج في «Tangled»؟ | 18 سنة | 0 إلى 90 |
+| بأي عمر تصيب اللعنة الأميرة في «Sleeping Beauty»؟ | 16 سنة | 0 إلى 90 |
+| كم عمر آندي في «Toy Story 3»؟ | 17 سنة | 0 إلى 90 |
 
 ### أرقام من الشاشة › كم العدد؟ (`dp-numbers` › `how-many`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في Up («فوق»)، كم يوم قال كارل إن الهيليوم بيصمد؟ | 3 يوم | 0 إلى 20 |
-| في «سيارات» (Cars)، كم يوم بين سباق التعادل والسباق الفاصل بكاليفورنيا؟ | 7 يوم | 0 إلى 20 |
-| في «حورية البحر» (The Little Mermaid)، كم يوم عطت أورسولا أرييل وهي بشرية؟ | 3 يوم | 0 إلى 20 |
-| في «فروزن»، كم أخ أكبر من الأمير هانز؟ | 12 أخ | 0 إلى 20 |
-| في «سيارات» (Cars)، كم مرة فاز الملك بالبطولة قبل اعتزاله؟ | 7 مرة | 0 إلى 20 |
-| في «101 كلب دلماسي» (‎101 Dalmatians)، كم جرو ولدت بيرديتا؟ | 15 جرو | 0 إلى 20 |
+| كم يوم مهلة أرييل وهي بشرية في «The Little Mermaid»؟ | 3 يوم | 0 إلى 20 |
+| كم أخ أكبر من الأمير هانز في «Frozen»؟ | 12 أخ | 0 إلى 20 |
+| كم مرة فاز الملك بالبطولة في «Cars»؟ | 7 مرة | 0 إلى 20 |
+| كم جرو ولدت بيرديتا في «‎101 Dalmatians»؟ | 15 جرو | 0 إلى 20 |
 
 ### أرقام من الشاشة › كم ساعة؟ (`dp-numbers` › `how-hours`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «زوتوبيا»، كم ساعة عطى بوجو جودي عشان تحل القضية؟ | 48 ساعة | 0 إلى 72 |
-| في «زوتوبيا»، كم ساعة قال نِك للمدير إنها باقية لجودي عشان تحل القضية؟ | 10 ساعة | 0 إلى 72 |
-| في «هرقل»، كم ساعة طلب هيدز من البطل يتنازل عن قوته؟ | 24 ساعة | 0 إلى 72 |
-| في Incredibles 2 («الخارقون 2»)، كم ساعة نام بوب بعد ما ترك الرضيع عند إيدنا المصممة؟ | 17 ساعة | 0 إلى 72 |
+| كم ساعة مهلة جودي عشان تحل القضية في «Zootopia»؟ | 48 ساعة | 0 إلى 72 |
+| كم ساعة طلب هيدز من هرقل يتنازل عن قوته؟ | 24 ساعة | 0 إلى 72 |
 
 ## Family matrix
 
@@ -229,12 +233,12 @@ established usage.
 | # | Family | Arabic | القطها | اقرأ خصمك | مين أقرب | القنبلة | Answer Modes |
 |---|---|---|---|---|---|---|---|
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
-| 2 | `iconic-scene-decision` | وش صار في المشهد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 3 | `prop-power-rule` | الأداة والقوة والقاعدة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 5 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 6 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 7 | `movie-timeline` | وين يقع على الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 7 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 8 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 9 | `movie-from-image` | وش اسم الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 10 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
@@ -245,6 +249,12 @@ established usage.
 | 15 | `dp-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 16 | `dp-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 17 | `dp-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 18 | `who-said` | مين قالها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 19 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 20 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 21 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 22 | `film-in-drawings` | الفيلم بالرسمات | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 23 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 
 ## Machine-Readable Family Catalog
 
@@ -300,7 +310,8 @@ established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «وش صار بعدها؟».",
       "variants": [
         {
           "key": "what-happened",
@@ -332,7 +343,8 @@ established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قانون الفيلم».",
       "variants": [
         {
           "key": "whose-item",
@@ -454,7 +466,8 @@ established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب سنوات، ومحد يحفظه.",
       "variants": [
         {
           "key": "between-movies",
@@ -640,7 +653,7 @@ established usage.
     {
       "familyKey": "voice-mimic",
       "name": "تقليد الصوت",
-      "description": "جملة أو صرخة أيقونية من أفلام الأنيميشن من ديزني وبيكسار مدتها 3–4 ثوانٍ، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). جملة يعرفها الكل، مو حوار عادي. المقطع من مصدر مسجّل.",
+      "description": "جملة أو صرخة أيقونية من أفلام الأنيميشن من ديزني وبيكسار مدتها 3–4 ثوانٍ، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). جملة يعرفها الكل، مو حوار عادي. المقطع من مصدر مسجّل. بس الجمل اللي يعرفها حتى اللي ما شاف الفيلم، والصوت واضح بدون موسيقى عالية.",
       "playerSolve": "اسمع الجملة وقلّدها بنفس النبرة.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1143,7 +1156,7 @@ established usage.
               "quote": "Huph furiously stops Bob from going to the victim's aid, angrily threatening to fire him, and the mugger escapes."
             }
           ],
-          "prompt": "في The Incredibles («الخارقون»)، ليش انفجر بوب على مديره القصير ورماه عبر الجدران؟",
+          "prompt": "ليش رمى بوب مديره على الجدران في «The Incredibles»؟",
           "options": [
             "منعه ينقذ رجال ينسرق",
             "كشف سره قدام الموظفين",
@@ -1177,7 +1190,7 @@ established usage.
               "quote": "Woody calls Andy's dog Buster and rides on him to get to the yard sale to save Wheezy."
             }
           ],
-          "prompt": "في «حكاية لعبة 2» (Toy Story 2)، ليش خاطر وودي وطلع لبيع الأغراض المستعملة قدام البيت؟",
+          "prompt": "ليش طلع وودي لبيع الأغراض المستعملة في «Toy Story 2»؟",
           "options": [
             "ينقذ البطريق ويزي",
             "يرجّع قبعته الضايعة",
@@ -1211,7 +1224,7 @@ established usage.
               "quote": "After striking a construction worker with his cane over the accidental damaging of his mailbox, the court labeled Carl as a public menace"
             }
           ],
-          "prompt": "في Up («فوق»)، ليش ضرب كارل عامل البناء قدام بيته؟",
+          "prompt": "ليش ضرب كارل عامل البناء في «Up»؟",
           "options": [
             "خرّب صندوق بريده",
             "هدم سور حديقته",
@@ -1245,7 +1258,7 @@ established usage.
               "quote": "When he wakes up, Rapunzel makes a deal with Flynn, promising to return the satchel with the crown to him if he escorts her to see the floating lights"
             }
           ],
-          "prompt": "في Tangled («رابونزل»)، ليش وافق فلين ياخذها تشوف الأنوار؟",
+          "prompt": "ليش وافق فلين ياخذ رابونزل تشوف الأنوار في «Tangled»؟",
           "options": [
             "خبّت عنه شنطة التاج",
             "هددته تسلمه للحرس",
@@ -1279,7 +1292,7 @@ established usage.
               "quote": "After several unsuccessful attempts at waking the dragon, he ends up accidentally destroying the dragon statue."
             }
           ],
-          "prompt": "في «مولان»، الأجداد اختاروا التنين الحجري لمولان، ليش راح موشو بداله؟",
+          "prompt": "ليش راح موشو مع مولان بدل التنين الحجري؟",
           "options": [
             "كسر التمثال وهو يصحّيه",
             "التنين رفض يترك المعبد",
@@ -1313,7 +1326,7 @@ established usage.
               "quote": "Insulted by her lack of invitation from the kingdom, Maleficent curses the baby, Aurora"
             }
           ],
-          "prompt": "في «الجميلة النائمة» (Sleeping Beauty)، ليش عصّبت ماليفسنت ولعنت الأميرة الرضيعة؟",
+          "prompt": "ليش لعنت ماليفسنت الأميرة الرضيعة في «Sleeping Beauty»؟",
           "options": [
             "ما عزموها على الحفل",
             "الملك سرق أرضها",
@@ -1348,7 +1361,7 @@ established usage.
               "quote": "In order to allow Mike to take out his girlfriend, Sulley agrees to stay at work late and turn in his paperwork."
             }
           ],
-          "prompt": "في «شركة المرعبين المحدودة» (Monsters, Inc)، ليش كان شلبي لحاله بصالة الرعب بعد الدوام؟",
+          "prompt": "ليش كان شلبي لحاله بصالة الرعب في «Monsters, Inc»؟",
           "options": [
             "يخلّص أوراق صاحبه مارد",
             "يتدرب على رقم جديد",
@@ -1382,7 +1395,7 @@ established usage.
               "quote": "he meets Vanellope von Schweetz, a glitchy character who makes off with the medal, planning to use it to buy entry into an after-hours race."
             }
           ],
-          "prompt": "في Wreck-It Ralph («رالف المدمر»)، ليش أخذت فانيلوبي ميدالية رالف؟",
+          "prompt": "ليش أخذت فانيلوبي ميدالية رالف في «Wreck-It Ralph»؟",
           "options": [
             "تدفعها عشان تدخل السباق",
             "تشتري فيها محرك جديد",
@@ -1416,7 +1429,7 @@ established usage.
               "quote": "Big spares their lives after learning that Judy had rescued his daughter Fru Fru from being crushed by a donut sign"
             }
           ],
-          "prompt": "في «زوتوبيا»، كان مستر بيج بيرمي جودي بالموية المثلجة، ليش غيّر رأيه؟",
+          "prompt": "ليش عفا مستر بيج عن جودي في «Zootopia»؟",
           "options": [
             "أنقذت بنته قبلها بيوم",
             "نِك سدّد دينه القديم",
@@ -1450,7 +1463,7 @@ established usage.
               "quote": "because while capes may look cool, they serve no practical purpose and have proven hazardous in the past."
             }
           ],
-          "prompt": "في The Incredibles («الخارقون»)، ليش مصممة البدلات إيدنا ترفض أي بدلة فيها عباءة؟",
+          "prompt": "ليش ترفض إيدنا العباءات في «The Incredibles»؟",
           "options": [
             "أبطال راحوا ضحيتها",
             "تبطّئ البطل بالجري",
@@ -1484,7 +1497,7 @@ established usage.
               "quote": "They cross the road by walking while underneath traffic cones, dropping when cars come near."
             }
           ],
-          "prompt": "في «حكاية لعبة 2» (Toy Story 2)، كيف قطعت الألعاب الشارع المزدحم؟",
+          "prompt": "كيف قطعت الألعاب الشارع في «Toy Story 2»؟",
           "options": [
             "تحت أقماع المرور",
             "على ظهر الكلب",
@@ -1518,7 +1531,7 @@ established usage.
               "quote": "Learning that because Nemo is a young fish who can fit through small tubes, Gill immediately put together a plan to have him use a pebble to stop the aquarium filter."
             }
           ],
-          "prompt": "في «البحث عن نيمو» (Finding Nemo)، وش طلب جيل زعيم الحوض من نيمو عشان يتوسخ الماء؟",
+          "prompt": "كيف وسّخ نيمو ماء الحوض في «Finding Nemo»؟",
           "options": [
             "يسد الفلتر بحصاة",
             "يقطع سلك المضخة",
@@ -1552,7 +1565,7 @@ established usage.
               "quote": "To ensure he doesn't waste any wishes, Aladdin tricks Genie into freeing him and Abu from the cave, which Genie, in a fit of prideful rage, falls for"
             }
           ],
-          "prompt": "في «علاء الدين»، كيف طلع علاء الدين من الكهف بدون ما يخسر أمنية؟",
+          "prompt": "كيف وفّر علاء الدين أمنية طلعته من الكهف؟",
           "options": [
             "استفز الجني بكلامه",
             "وعد الجني بالحرية",
@@ -1586,7 +1599,7 @@ established usage.
               "quote": "Rapunzel comes up with a plan to send her \"mother\" away for three days, asking for new paint as a birthday gift instead."
             }
           ],
-          "prompt": "في Tangled («رابونزل»)، وش طلبت البطلة من جوثل عشان تبعد عن البرج كم يوم؟",
+          "prompt": "وش طلبت رابونزل من جوثل عشان تبعدها في «Tangled»؟",
           "options": [
             "ألوان رسم جديدة",
             "فستان من المدينة",
@@ -1620,7 +1633,7 @@ established usage.
               "quote": "coerces him to assist her with the investigation lest he be charged with tax evasion, which he openly admitted and Judy recorded with her carrot pen"
             }
           ],
-          "prompt": "في «زوتوبيا»، كيف أجبرت جودي الثعلب نِك يساعدها بالقضية؟",
+          "prompt": "كيف أجبرت جودي نِك يساعدها في «Zootopia»؟",
           "options": [
             "سجّلت كلامه بقلمها",
             "صوّرته وهو يسرق",
@@ -1654,7 +1667,7 @@ established usage.
               "quote": "There Remy learns a way to work with Linguini to cook while Remy can remain covertly hidden which is to use Linguini's hair to control Linguini like a puppet."
             }
           ],
-          "prompt": "في Ratatouille («الفأر الطباخ»)، كيف كان الفأر يحرك لينجويني وهو يطبخ؟",
+          "prompt": "كيف يحرّك الفأر لينجويني وهو يطبخ في «Ratatouille»؟",
           "options": [
             "يشد شعره",
             "يهمس بأذنه",
@@ -1688,7 +1701,7 @@ established usage.
               "quote": "she was able to quickly think of using the last cannon to cause an avalanche on the entire Hun army"
             }
           ],
-          "prompt": "في «مولان»، وش سوّت البطلة بآخر صاروخ عشان توقف جيش الهون؟",
+          "prompt": "وش سوّت مولان بآخر صاروخ ضد جيش الهون؟",
           "options": [
             "أسقطت عليهم الثلج",
             "صوّبته على قائدهم",
@@ -1722,7 +1735,7 @@ established usage.
               "quote": "At Pride Rock, he and Pumbaa dance the hula to distract the hyenas so that Simba and Nala can get by."
             }
           ],
-          "prompt": "في «الأسد الملك» (The Lion King)، كيف ألهى تيمون وبومبا الضباع عشان يمر سيمبا؟",
+          "prompt": "كيف ألهى تيمون وبومبا الضباع في «The Lion King»؟",
           "options": [
             "رقصوا رقصة هاواي",
             "قلّدوا صوت سكار",
@@ -1793,7 +1806,7 @@ established usage.
               "quote": "That attraction intensifies when Buzz’s computer processor is accidentally switched to Spanish."
             }
           ],
-          "prompt": "في «حكاية لعبة 3» (Toy Story 3)، حاولوا يصلحون باز، وش صار له؟",
+          "prompt": "وش صار لباز بعد ما حاولوا يصلحونه في «Toy Story 3»؟",
           "options": [
             "صار يتكلم إسباني",
             "انطفى وما اشتغل",
@@ -1827,7 +1840,7 @@ established usage.
               "quote": "While the duo split up to hide from Scud, Buzz watches a TV commercial for the line of toys of himself"
             }
           ],
-          "prompt": "في «حكاية لعبة» (Toy Story)، وش شاف باز ببيت سيد وخلّاه يصدق إنه لعبة؟",
+          "prompt": "وش خلّى باز يصدق إنه لعبة في «Toy Story»؟",
           "options": [
             "إعلان بالتلفزيون",
             "نسخة ثانية منه",
@@ -1861,7 +1874,7 @@ established usage.
               "quote": "Eventually, he gets the hair, but his actions cause all the elephants (except Tantor) to stampede right towards the gorillas"
             }
           ],
-          "prompt": "في «طرزان»، وش صار يوم حاول طرزان الصغير يسحب شعرة فيل؟",
+          "prompt": "وش صار يوم سحب طرزان الصغير شعرة فيل؟",
           "options": [
             "هجّت الفيلة على الغوريلات",
             "طاح بفخ صيادين",
@@ -1895,7 +1908,7 @@ established usage.
               "quote": "Abu, overcome with greed, seizes one of the forbidden treasures, causing the cave to shake more in violence"
             }
           ],
-          "prompt": "في «علاء الدين»، وش سوّى القرد عبو وخلّى الكهف ينهار؟",
+          "prompt": "وش سوّى القرد عبو وانهار الكهف في «Aladdin»؟",
           "options": [
             "لمس جوهرة ممنوعة",
             "فرك المصباح بالغلط",
@@ -1930,7 +1943,7 @@ established usage.
               "quote": "When he comes out of his doors one day, he has a child's sock on his back"
             }
           ],
-          "prompt": "في «شركة المرعبين المحدودة» (Monsters, Inc)، وش كان لاصق بظهر الوحش جورج يوم صرخوا 2319؟",
+          "prompt": "وش كان لاصق بظهر جورج في «Monsters, Inc»؟",
           "options": [
             "جورب طفل",
             "لعبة قطن",
@@ -1964,7 +1977,7 @@ established usage.
               "quote": "After his hand grabs hold of the tortilla, he sticks his parts into it, turning himself into \"Mr. Tortilla Head\"."
             }
           ],
-          "prompt": "في «حكاية لعبة 3» (Toy Story 3)، أستاذ بطاطس راح جسمه، وش أول شي ركّب عليه عيونه وأطرافه؟",
+          "prompt": "على إيش ركّب أستاذ بطاطس عيونه في «Toy Story 3»؟",
           "options": [
             "خبزة تورتيلا",
             "شريحة بيتزا",
@@ -1998,7 +2011,7 @@ established usage.
               "quote": "He cried candy when he was sad."
             }
           ],
-          "prompt": "في Inside Out («قلباً وقالباً»)، وش ينزل من عيون بينج بونج إذا بكى؟",
+          "prompt": "وش ينزل من عيون بينج بونج في «Inside Out»؟",
           "options": [
             "حبات حلوى",
             "فقاعات صابون",
@@ -2032,7 +2045,7 @@ established usage.
               "quote": "Alpha has a problem with his collar which makes his voice high-pitched (like a chipmunk)."
             }
           ],
-          "prompt": "في Up («فوق»)، وش المضحك بألفا زعيم الكلاب أول ما تكلم؟",
+          "prompt": "وش المضحك بألفا زعيم الكلاب في «Up»؟",
           "options": [
             "صوته رفيع مرة",
             "يتكلم بالمقلوب",
@@ -2066,7 +2079,7 @@ established usage.
               "quote": "Until Cars 2, Lightning had no headlights, just stickers in place of them, like most other stock cars."
             }
           ],
-          "prompt": "في «سيارات» (Cars)، وش سر كشافات برق بنزين (ماكوين) الأمامية؟",
+          "prompt": "وش سر كشافات برق بنزين في «Cars»؟",
           "options": [
             "مجرد ملصقات",
             "مكسورة من الحادث",
@@ -2100,7 +2113,7 @@ established usage.
               "quote": "She then turns Cinderella's horse, Major, into a coachman, and her dog Bruno into a footman."
             }
           ],
-          "prompt": "في «سندريلا»، وش صار الحصان بسحر العرابة ليلة الحفلة؟",
+          "prompt": "وش صار الحصان بسحر العرابة في «Cinderella»؟",
           "options": [
             "سائق العربة",
             "خادم الباب",
@@ -2135,7 +2148,7 @@ established usage.
               "quote": "the Huntsman has decieved her by bringing her a pig's heart."
             }
           ],
-          "prompt": "في «بياض الثلج» (Snow White)، وش جاب الصياد للملكة عشان يخدعها؟",
+          "prompt": "وش جاب الصياد للملكة عشان يخدعها في «Snow White»؟",
           "options": [
             "قلب خنزير",
             "قلب غزال",
@@ -2169,7 +2182,7 @@ established usage.
               "quote": "At dinner, Ariel notices a fork and uses it to comb her hair, leaving Eric and his servants dumbfounded."
             }
           ],
-          "prompt": "في «حورية البحر» (The Little Mermaid)، وش سوّت أرييل بالشوكة على العشاء؟",
+          "prompt": "وش سوّت أرييل بالشوكة في «The Little Mermaid»؟",
           "options": [
             "مشّطت شعرها",
             "عزفت عليها موسيقى",
@@ -2202,7 +2215,7 @@ established usage.
               "quote": "he carefully pots it in an old boot he had collected earlier in the day."
             }
           ],
-          "prompt": "في «WALL-E»، وين حط الروبوت النبتة الصغيرة اللي لقاها؟",
+          "prompt": "وين حط الروبوت النبتة في «WALL-E»؟",
           "options": [
             "جزمة قديمة",
             "خوذة عامل",
@@ -2273,7 +2286,7 @@ established usage.
               "quote": "Luckily, the tops of the jellyfish don't sting, so they treated it like a game."
             }
           ],
-          "prompt": "في «البحث عن نيمو» (Finding Nemo)، كيف كان أبو نيمو ودوري يتفادون لسع القناديل؟",
+          "prompt": "كيف تفادى مارلن ودوري لسع القناديل في «Finding Nemo»؟",
           "options": [
             "ينطّون على ظهورها",
             "يسبحون من تحتها",
@@ -2307,7 +2320,7 @@ established usage.
               "quote": "he must receive a family blessing to return to the living world before sunrise or he will remain in the Land of the Dead forever."
             }
           ],
-          "prompt": "في «كوكو»، وش يصير لميجيل لو طلعت الشمس قبل يرجع؟",
+          "prompt": "وش يصير لميجيل لو طلعت الشمس في «Coco»؟",
           "options": [
             "يعلق بعالم الأموات",
             "ينسى أهله كلهم",
@@ -2341,7 +2354,7 @@ established usage.
               "quote": "Taking him back with them, they realize Imelda cannot visit since Miguel removed her photo from the ofrenda."
             }
           ],
-          "prompt": "في «كوكو»، وش يحتاج الميت عشان يقدر يزور أهله؟",
+          "prompt": "وش يحتاج الميت عشان يزور أهله في «Coco»؟",
           "options": [
             "صورته عند أهله",
             "شمعة على قبره",
@@ -2375,7 +2388,7 @@ established usage.
               "quote": "Because video game characters who die outside their own game are unable to ever regenerate"
             }
           ],
-          "prompt": "في Wreck-It Ralph («رالف المدمر»)، وش يصير للشخصية لو ماتت برّا لعبتها؟",
+          "prompt": "وش يصير للشخصية لو ماتت برّا لعبتها في «Wreck-It Ralph»؟",
           "options": [
             "تروح وما ترجع",
             "ترجع لأول مرحلة",
@@ -2408,7 +2421,7 @@ established usage.
               "quote": "Baymax is instantly summoned by the sound of distress, and can only deactivate once his current patient states"
             }
           ],
-          "prompt": "في «Big Hero 6»، متى يرضى بيماكس يوقف ويرجع لصندوقه؟",
+          "prompt": "متى يرجع بيماكس لصندوقه في «Big Hero 6»؟",
           "options": [
             "إذا أعلن المريض رضاه",
             "إذا نام المريض",
@@ -2442,7 +2455,7 @@ established usage.
               "quote": "Joy, Sadness, and Bing Bong arrive at the loading dock for the Train of Thought, only to realize the train does not run during nighttime."
             }
           ],
-          "prompt": "في Inside Out («قلباً وقالباً»)، متى يوقف قطار الأفكار براس رايلي؟",
+          "prompt": "متى يوقف قطار الأفكار في «Inside Out»؟",
           "options": [
             "وقت نومها",
             "وقت زعلها",
@@ -2476,7 +2489,7 @@ established usage.
               "quote": "Stitch's greatest weakness is his inability to float, let alone swim, in water due to his molecular structure being much denser than the average human or animal."
             }
           ],
-          "prompt": "في «ليلو وستيتش»، وش الشي اللي ستيتش ما يقدر عليه أبداً؟",
+          "prompt": "وش اللي ما يقدر عليه ستيتش في «Lilo & Stitch»؟",
           "options": [
             "الطفو على الماء",
             "تسلق الجدران",
@@ -2510,7 +2523,7 @@ established usage.
               "quote": "the spell took Ariel's voice out of her throat and into Ursula's necklace."
             }
           ],
-          "prompt": "في «حورية البحر» (The Little Mermaid)، وين حبست أورسولا صوت أرييل؟",
+          "prompt": "وين حبست أورسولا صوت أرييل في «The Little Mermaid»؟",
           "options": [
             "صدفة حول رقبتها",
             "قارورة بكهفها",
@@ -2544,7 +2557,7 @@ established usage.
               "quote": "he retains his superhuman strength (for the potion to fully work, Hercules had to drink every last drop, but missed one when they were interrupted"
             }
           ],
-          "prompt": "في «هرقل»، شرب الرضيع جرعة هيدز، ليش ما راحت قوته؟",
+          "prompt": "ليش ما راحت قوة هرقل بعد جرعة هيدز؟",
           "options": [
             "ما شرب آخر قطرة",
             "الجرعة كانت قديمة",
@@ -2578,7 +2591,7 @@ established usage.
               "quote": "A nurturing caretaker, Julieta was gifted with the power to cook healing foods."
             }
           ],
-          "prompt": "في «إنكانتو»، وش العلاج السحري عند جولييتا أم ميرابيل؟",
+          "prompt": "وش العلاج السحري عند جولييتا في «Encanto»؟",
           "options": [
             "أكل من يدها",
             "دموع من عينها",
@@ -2612,7 +2625,7 @@ established usage.
               "quote": "Gothel sneaks into the castle and discovers that Rapunzel's hair has inherited the healing power of the flower, but loses it as soon as it is cut off."
             }
           ],
-          "prompt": "في Tangled («رابونزل»)، وش يصير للشعر السحري إذا انقص؟",
+          "prompt": "وش يصير لشعر رابونزل إذا انقص في «Tangled»؟",
           "options": [
             "يروح سحره",
             "يطول أسرع",
@@ -2661,7 +2674,7 @@ established usage.
           "brief": "عمر أو سنين تنذكر بالفيلم. المؤشر من 0 إلى 90؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 6
+          "capacity": 5
         },
         {
           "key": "how-many",
@@ -2669,7 +2682,7 @@ established usage.
           "brief": "عدد صغير أو أيام تنذكر بالفيلم. المؤشر من 0 إلى 20؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 6
+          "capacity": 4
         },
         {
           "key": "how-hours",
@@ -2677,7 +2690,7 @@ established usage.
           "brief": "مدة بالساعات تنذكر بالفيلم. المؤشر من 0 إلى 72؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 4
+          "capacity": 2
         }
       ],
       "bank": [
@@ -2702,7 +2715,7 @@ established usage.
               "quote": "They are expecting 400 children, which are due to hatch soon."
             }
           ],
-          "prompt": "في «البحث عن نيمو» (Finding Nemo)، كم بيضة تقريباً كانت عند أبو نيمو وأمه بأول الفيلم؟",
+          "prompt": "كم بيضة كانت عند أهل نيمو في «Finding Nemo»؟",
           "correctValue": 400,
           "slider": {
             "min": 0,
@@ -2732,7 +2745,7 @@ established usage.
               "quote": "The 150-year-old sea turtle is young at heart with a laid-back surfer dude attitude that lets him go with the flow."
             }
           ],
-          "prompt": "في «البحث عن نيمو» (Finding Nemo)، كم عمر السلحفاة كراش (كروات) على كلامه؟",
+          "prompt": "كم عمر السلحفاة كراش في «Finding Nemo»؟",
           "correctValue": 150,
           "slider": {
             "min": 0,
@@ -2762,7 +2775,7 @@ established usage.
               "quote": "275 unnamed siblings"
             }
           ],
-          "prompt": "في «زوتوبيا»، كم أخ وأخت عند الأرنبة جودي؟",
+          "prompt": "كم أخ وأخت عند الأرنبة جودي في «Zootopia»؟",
           "correctValue": 275,
           "slider": {
             "min": 0,
@@ -2792,7 +2805,7 @@ established usage.
               "quote": "claiming to have made $200 on a daily basis since the age of twelve"
             }
           ],
-          "prompt": "في «زوتوبيا»، كم دولار باليوم يقول الثعلب نِك إنه يكسب؟",
+          "prompt": "كم دولار يكسب الثعلب نِك باليوم في «Zootopia»؟",
           "correctValue": 200,
           "slider": {
             "min": 0,
@@ -2821,7 +2834,7 @@ established usage.
               "quote": "Humanity was evacuated to space by the megacorporation Buy n Large on giant spaceships 700 years earlier"
             }
           ],
-          "prompt": "في «WALL-E»، كم سنة مرّت من يوم تركوا البشر الأرض؟",
+          "prompt": "كم سنة مرّت من تركوا البشر الأرض في «WALL-E»؟",
           "correctValue": 700,
           "slider": {
             "min": 0,
@@ -2851,7 +2864,7 @@ established usage.
               "quote": "A thousand years after Maui's disappearance, Tala's granddaughter, Moana, was chosen by the ocean"
             }
           ],
-          "prompt": "في «موانا»، كم سنة تقريباً بين سرقة ماوي للقلب واختيار البحر للبطلة؟",
+          "prompt": "كم سنة مرّت على سرقة ماوي للقلب في «Moana»؟",
           "correctValue": 1000,
           "slider": {
             "min": 0,
@@ -2881,7 +2894,7 @@ established usage.
               "quote": "Gaston's significant strength is attributed to his daily consumption of five dozen eggs."
             }
           ],
-          "prompt": "في «الجميلة والوحش» (Beauty and the Beast)، كم بيضة ياكل جاستون باليوم بعد ما كبر، حسب أغنيته؟",
+          "prompt": "كم بيضة ياكل جاستون باليوم في «Beauty and the Beast»؟",
           "correctValue": 60,
           "slider": {
             "min": 0,
@@ -2911,7 +2924,7 @@ established usage.
               "quote": "Fifty years later, a new village thrives under the candle's protection"
             }
           ],
-          "prompt": "في «إنكانتو»، كم سنة مرّت على شمعة العائلة السحرية وقت القصة؟",
+          "prompt": "كم سنة عمر الشمعة السحرية في «Encanto»؟",
           "correctValue": 50,
           "slider": {
             "min": 0,
@@ -2941,7 +2954,7 @@ established usage.
               "quote": "Skrillex makes a cameo in Fix-it Felix's penthouse, during the 30th-anniversary party."
             }
           ],
-          "prompt": "في Wreck-It Ralph («رالف المدمر»)، كم سنة كمّلت اللعبة يوم سووا لها حفلة وما عزموا رالف؟",
+          "prompt": "كم سنة كمّلت لعبة رالف في «Wreck-It Ralph»؟",
           "correctValue": 30,
           "slider": {
             "min": 0,
@@ -2971,38 +2984,8 @@ established usage.
               "quote": "Rapunzel was abducted by Mother Gothel and locked away in a remote tower for eighteen years"
             }
           ],
-          "prompt": "في Tangled («رابونزل»)، كم سنة تقريباً قضتها البطلة محبوسة بالبرج؟",
+          "prompt": "كم سنة قضتها رابونزل بالبرج في «Tangled»؟",
           "correctValue": 18,
-          "slider": {
-            "min": 0,
-            "max": 90,
-            "step": 1,
-            "unit": "سنة"
-          }
-        },
-        {
-          "key": "dp-y-supers",
-          "variant": "how-years",
-          "difficulty": "medium",
-          "brief": "The story jumps 15 years after the heroes are banned. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
-          "subject": [
-            "الخارقون",
-            "The Incredibles"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/The_Incredibles",
-              "quote": "[Title card reading: \"15 Years Later\"."
-            },
-            {
-              "source": "Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/The_Incredibles",
-              "quote": "Fifteen years later, Bob lives with Helen and their children, Violet, Dash, and baby Jack-Jack, in a quiet suburb of Metroville."
-            }
-          ],
-          "prompt": "في The Incredibles («الخارقون»)، كم سنة مرّت بين منع الأبطال وشغل بوب بالتأمين؟",
-          "correctValue": 15,
           "slider": {
             "min": 0,
             "max": 90,
@@ -3031,7 +3014,7 @@ established usage.
               "quote": "to prick her finger on a spinning wheel's spindle before the sun sets on her 16th birthday"
             }
           ],
-          "prompt": "في «الجميلة النائمة» (Sleeping Beauty)، اللعنة قالت إن المغزل يصيب الأميرة بعيد ميلادها الكم؟",
+          "prompt": "بأي عمر تصيب اللعنة الأميرة في «Sleeping Beauty»؟",
           "correctValue": 16,
           "slider": {
             "min": 0,
@@ -3061,73 +3044,13 @@ established usage.
               "quote": "Alas, however, 17-year-olds like Andy aren’t often in the playing mood."
             }
           ],
-          "prompt": "في «حكاية لعبة 3» (Toy Story 3)، كم عمر آندي وهو يجهز للجامعة؟",
+          "prompt": "كم عمر آندي في «Toy Story 3»؟",
           "correctValue": 17,
           "slider": {
             "min": 0,
             "max": 90,
             "step": 1,
             "unit": "سنة"
-          }
-        },
-        {
-          "key": "dp-d-helium",
-          "variant": "how-many",
-          "difficulty": "medium",
-          "brief": "Carl says the helium will last three days at best. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
-          "subject": [
-            "فوق",
-            "Up"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
-              "quote": "We have three days, at best, before the helium leaks out of those balloons."
-            },
-            {
-              "source": "Pixar Wiki",
-              "url": "https://pixar.fandom.com/wiki/Carl_Fredricksen",
-              "quote": "hoping to reach the falls before the balloons deflate in what Carl predicted to be three days."
-            }
-          ],
-          "prompt": "في Up («فوق»)، كم يوم قال كارل إن الهيليوم بيصمد؟",
-          "correctValue": 3,
-          "slider": {
-            "min": 0,
-            "max": 20,
-            "step": 1,
-            "unit": "يوم"
-          }
-        },
-        {
-          "key": "dp-d-final",
-          "variant": "how-many",
-          "difficulty": "medium",
-          "brief": "The tiebreaker race is one week after the tie. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
-          "subject": [
-            "سيارات",
-            "Cars"
-          ],
-          "readings": [
-            {
-              "source": "Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/Cars_(film)",
-              "quote": "The race ends in a three-way tie between the leaders, setting the stage for a decisive tiebreaker race at the Los Angeles International Speedway in one week."
-            },
-            {
-              "source": "Scraps from the Loft",
-              "url": "https://scrapsfromtheloft.com/movies/cars-2006-transcript/",
-              "quote": "between the three leaders will be held in California in one week."
-            }
-          ],
-          "prompt": "في «سيارات» (Cars)، كم يوم بين سباق التعادل والسباق الفاصل بكاليفورنيا؟",
-          "correctValue": 7,
-          "slider": {
-            "min": 0,
-            "max": 20,
-            "step": 1,
-            "unit": "يوم"
           }
         },
         {
@@ -3151,7 +3074,7 @@ established usage.
               "quote": "Ursula makes a deal with Ariel to transform her into a human for three days in exchange for Ariel's voice"
             }
           ],
-          "prompt": "في «حورية البحر» (The Little Mermaid)، كم يوم عطت أورسولا أرييل وهي بشرية؟",
+          "prompt": "كم يوم مهلة أرييل وهي بشرية في «The Little Mermaid»؟",
           "correctValue": 3,
           "slider": {
             "min": 0,
@@ -3181,7 +3104,7 @@ established usage.
               "quote": "Hans openly relates to this by mentioning three of his twelve older brothers"
             }
           ],
-          "prompt": "في «فروزن»، كم أخ أكبر من الأمير هانز؟",
+          "prompt": "كم أخ أكبر من الأمير هانز في «Frozen»؟",
           "correctValue": 12,
           "slider": {
             "min": 0,
@@ -3211,7 +3134,7 @@ established usage.
               "quote": "The King is rumored to be hanging up his tires after this season, having already secured seven Piston Cups to his illustrious name."
             }
           ],
-          "prompt": "في «سيارات» (Cars)، كم مرة فاز الملك بالبطولة قبل اعتزاله؟",
+          "prompt": "كم مرة فاز الملك بالبطولة في «Cars»؟",
           "correctValue": 7,
           "slider": {
             "min": 0,
@@ -3242,7 +3165,7 @@ established usage.
               "quote": "To add to the happiness Pongo and his mate, Perdita become the proud parents of 15 puppies."
             }
           ],
-          "prompt": "في «101 كلب دلماسي» (‎101 Dalmatians)، كم جرو ولدت بيرديتا؟",
+          "prompt": "كم جرو ولدت بيرديتا في «‎101 Dalmatians»؟",
           "correctValue": 15,
           "slider": {
             "min": 0,
@@ -3272,38 +3195,8 @@ established usage.
               "quote": "However, Bogo gets Judy to agree to resign if she cannot solve the case within 48 hours."
             }
           ],
-          "prompt": "في «زوتوبيا»، كم ساعة عطى بوجو جودي عشان تحل القضية؟",
+          "prompt": "كم ساعة مهلة جودي عشان تحل القضية في «Zootopia»؟",
           "correctValue": 48,
-          "slider": {
-            "min": 0,
-            "max": 72,
-            "step": 1,
-            "unit": "ساعة"
-          }
-        },
-        {
-          "key": "dp-h-left",
-          "variant": "how-hours",
-          "difficulty": "hard",
-          "brief": "Nick points out that ten hours are still left. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
-          "subject": [
-            "زوتوبيا",
-            "Zootopia"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/Zootopia",
-              "quote": "You gave her the 48 hours, so technically we still have... [counts and holds out his paws] ten left to find our Mr. Otterton"
-            },
-            {
-              "source": "Disney Wiki",
-              "url": "https://disney.fandom.com/wiki/Nick_Wilde",
-              "quote": "noting that she still has ten hours left to solve the case."
-            }
-          ],
-          "prompt": "في «زوتوبيا»، كم ساعة قال نِك للمدير إنها باقية لجودي عشان تحل القضية؟",
-          "correctValue": 10,
           "slider": {
             "min": 0,
             "max": 72,
@@ -3332,7 +3225,7 @@ established usage.
               "quote": "manipulate him to give up his strength for twenty-four hours in return for Meg's safety."
             }
           ],
-          "prompt": "في «هرقل»، كم ساعة طلب هيدز من البطل يتنازل عن قوته؟",
+          "prompt": "كم ساعة طلب هيدز من هرقل يتنازل عن قوته؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -3340,36 +3233,1639 @@ established usage.
             "step": 1,
             "unit": "ساعة"
           }
-        },
+        }
+      ],
+      "capacity": 18
+    },
+    {
+      "familyKey": "who-said",
+      "name": "مين قالها؟",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/who-said.json).",
+      "playerSolve": "اسمع الجملة بصوت صاحبها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
         {
-          "key": "dp-h-bob",
-          "variant": "how-hours",
-          "difficulty": "medium",
-          "brief": "Exhausted Bob sleeps 17 hours straight. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "key": "who-said",
+          "name": "مين قالها؟",
+          "brief": "Which character said a line everybody repeats.",
+          "evidenceType": "none",
+          "capacity": 18
+        }
+      ],
+      "capacity": 18,
+      "bank": [
+        {
+          "key": "dp-said-worth-melting",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Olaf قال «Some people are worth melting for» في «Frozen».",
           "subject": [
-            "الخارقون 2",
-            "Incredibles 2"
+            "Olaf",
+            "أولاف"
+          ],
+          "prompt": "مين قال «Some people are worth melting for»؟",
+          "options": [
+            "Olaf",
+            "Anna",
+            "Kristoff",
+            "Elsa"
+          ],
+          "reasons": [
+            "كانت تتجمد بالقصة",
+            "يحب Anna ويبيع الثلج",
+            "بطلة الثلج نفسها"
           ],
           "readings": [
             {
-              "source": "The Ringer",
-              "url": "https://www.theringer.com/2018/06/15/movies/incredibles-2-mr-incredible-parenting-skills",
-              "quote": "Now Bob can sleep, and he does—for 17 straight hours!"
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Frozen_(2013_film)",
+              "quote": "Anna: Olaf, you're melting! Olaf: Some people are worth melting for."
+            }
+          ]
+        },
+        {
+          "key": "dp-said-the-claw",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Aliens الخضر قال «The claw is our master» في «Toy Story».",
+          "subject": [
+            "Aliens الخضر",
+            "Aliens",
+            "الفضائيين الخضر"
+          ],
+          "prompt": "مين قال «The claw is our master»؟",
+          "options": [
+            "Aliens الخضر",
+            "Buzz Lightyear",
+            "Rex",
+            "Emperor Zurg"
+          ],
+          "reasons": [
+            "كان معهم داخل اللعبة",
+            "ديناصور وعنده مخالب",
+            "فضائي وعنده جيش"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Toy_Story",
+              "quote": "Alien #1: The claw is our master. Alien #2: The claw chooses who will go"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-so-long-partner",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Woody قال «So long, partner» في «Toy Story 3».",
+          "subject": [
+            "Woody",
+            "وودي"
+          ],
+          "prompt": "مين قال «So long, partner»؟",
+          "options": [
+            "Woody",
+            "Jessie",
+            "Stinky Pete",
+            "Buzz Lightyear"
+          ],
+          "reasons": [
+            "راعية بقر مثله",
+            "من نفس مسلسل رعاة البقر",
+            "أعز أصحابه"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Woody",
+              "quote": "\"So long, partner.\" —Woody, saying his final farewell to Andy"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-no-capes",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Edna Mode قال «No capes» في «The Incredibles».",
+          "subject": [
+            "Edna Mode",
+            "إيدنا"
+          ],
+          "prompt": "مين قال «No capes»؟",
+          "options": [
+            "Edna Mode",
+            "Mr. Incredible",
+            "Elastigirl",
+            "Syndrome"
+          ],
+          "reasons": [
+            "كان يبي عباية في بدلته",
+            "تلبس من تصميمها",
+            "الشرير اللي لابس عباية"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Incredibles",
+              "quote": "Oh, the cape and the boots— Edna Mode: No capes!"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-super-suit",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Frozone قال «Where is my super suit» في «The Incredibles».",
+          "subject": [
+            "Frozone",
+            "Lucius Best"
+          ],
+          "prompt": "مين قال «Where is my super suit»؟",
+          "options": [
+            "Frozone",
+            "Mr. Incredible",
+            "Dash",
+            "Syndrome"
+          ],
+          "reasons": [
+            "بدلته أهم شي عنده",
+            "طفل متحمس للبدلة",
+            "بدلته من اختراعه"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Incredibles",
+              "quote": "Honey Best: [off-screen] What? Lucius: Where’s my supersuit? Honey Best: What? Lucius: WHERE… IS MY SUPER SUIT?!"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-squirrel",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Dug قال «Squirrel» في «Up».",
+          "subject": [
+            "Dug",
+            "دَغ"
+          ],
+          "prompt": "مين قال «Squirrel»؟",
+          "options": [
+            "Dug",
+            "Russell",
+            "Kevin الطائر",
+            "Carl"
+          ],
+          "reasons": [
+            "طفل يلاحق الحيوانات",
+            "حيوان يطارد كل شي",
+            "كان واقف معهم"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
+              "quote": "he made me this collar so that I may talk. SQUIRREL!"
             },
             {
-              "source": "Movie Mistakes",
-              "url": "https://moviemistakes.com/film12345",
-              "quote": "he is woken up and Violet informs him he has slept for 17 hours."
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Dug",
+              "quote": "\"May I take your bird back to camp, as my prisoner?\" \"Squirrel!\""
             }
+          ]
+        },
+        {
+          "key": "dp-said-mine",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "طيور النورس قال «Mine, mine, mine» في «Finding Nemo».",
+          "subject": [
+            "طيور النورس",
+            "Seagulls"
           ],
-          "prompt": "في Incredibles 2 («الخارقون 2»)، كم ساعة نام بوب بعد ما ترك الرضيع عند إيدنا المصممة؟",
-          "correctValue": 17,
+          "prompt": "مين قال «Mine, mine, mine»؟",
+          "options": [
+            "طيور النورس",
+            "أسماك القرش",
+            "السلاحف",
+            "سمك الأنقليس"
+          ],
+          "reasons": [
+            "جوعانين ويطاردون السمك",
+            "مجموعة كبيرة تتكلم سوا",
+            "يخوفون السمك الصغير"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Seagulls",
+              "quote": "they all call first dibs on it, with their endless cries of \"Mine, mine, mine!\""
+            }
+          ]
+        },
+        {
+          "key": "dp-said-fish-are-friends",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Bruce قال «Fish are friends, not food» في «Finding Nemo».",
+          "subject": [
+            "Bruce",
+            "القرش بروس"
+          ],
+          "prompt": "مين قال «Fish are friends, not food»؟",
+          "options": [
+            "Bruce",
+            "Crush",
+            "Marlin",
+            "Gill"
+          ],
+          "reasons": [
+            "كبير وطيب مع السمك",
+            "سمكة تخاف تنأكل",
+            "زعيم سمك الحوض"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Bruce",
+              "quote": "Fish are friends, not food.”—Bruce reciting the \"Fish Are Friends, Not Food\" support group slogan"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-pit-stop",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Guido قال «Pit stop» في «Cars».",
+          "subject": [
+            "Guido",
+            "غيدو"
+          ],
+          "prompt": "مين قال «Pit stop»؟",
+          "options": [
+            "Guido",
+            "Luigi",
+            "Mater",
+            "Doc Hudson"
+          ],
+          "reasons": [
+            "شريكه بمحل الكفرات",
+            "صاحب McQueen المضحك",
+            "مدرب McQueen بالسباق"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Guido",
+              "quote": "The only English words he says are \"Pit Stop!\" , \"Paparazzi\", and \"okay.\""
+            }
+          ]
+        },
+        {
+          "key": "dp-said-always-watching",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Roz قال «I'm watching you, Wazowski» في «Monsters, Inc.».",
+          "subject": [
+            "Roz",
+            "روز"
+          ],
+          "prompt": "مين قال «I'm watching you, Wazowski»؟",
+          "options": [
+            "Roz",
+            "Randall",
+            "Sulley",
+            "Mr. Waternoose"
+          ],
+          "reasons": [
+            "يراقب Mike ويكرهه",
+            "معه طول الوقت",
+            "مدير الشركة"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Roz",
+              "quote": "\"I'm watching you, Wazowski. Always watching. Always!\" \"This office is now closed!\""
+            }
+          ]
+        },
+        {
+          "key": "dp-said-kitty",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Boo قال «Kitty» في «Monsters, Inc.».",
+          "subject": [
+            "Boo",
+            "بو"
+          ],
+          "prompt": "مين قال «Kitty»؟",
+          "options": [
+            "Boo",
+            "Mike Wazowski",
+            "Celia",
+            "Randall"
+          ],
+          "reasons": [
+            "ينادي Sulley بألقاب",
+            "تعطي حبيبها أسماء دلع",
+            "يطارد البنت الصغيرة"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Boo",
+              "quote": "\"Kitty!\" —Boo, nicknaming Sulley \"Mike Wazowski!\" —Boo, reciting Mike's name"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-dishonor-cow",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Mushu قال «Dishonor on your cow» في «Mulan».",
+          "subject": [
+            "Mushu",
+            "موشو"
+          ],
+          "prompt": "مين قال «Dishonor on your cow»؟",
+          "options": [
+            "Mushu",
+            "Li Shang",
+            "Yao",
+            "Shan Yu"
+          ],
+          "reasons": [
+            "القائد الجاد مع الجنود",
+            "عصبي ويصارخ دايم",
+            "الشرير اللي يهدد الكل"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Mulan_(1998_film)",
+              "quote": "Dishonor on your whole family! [to Cri-kee] Make a note of this. Dishonor on YOU, dishonor on your COW!"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-remember-who-you-are",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Mufasa قال «Remember who you are» في «The Lion King».",
+          "subject": [
+            "Mufasa",
+            "موفاسا"
+          ],
+          "prompt": "مين قال «Remember who you are»؟",
+          "options": [
+            "Mufasa",
+            "Rafiki",
+            "Nala",
+            "Zazu"
+          ],
+          "reasons": [
+            "كان مع Simba بنفس الليلة",
+            "طلبت من Simba يرجع",
+            "ينصح Simba دايم"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+              "quote": "Mufasa's Ghost: [now fully formed in the sky] Remember who you are."
+            }
+          ]
+        },
+        {
+          "key": "dp-said-mister-pig",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Pumbaa قال «They call me Mr. Pig» في «The Lion King».",
+          "subject": [
+            "Pumbaa",
+            "بومبا"
+          ],
+          "prompt": "مين قال «They call me Mr. Pig»؟",
+          "options": [
+            "Pumbaa",
+            "Timon",
+            "Hamm",
+            "Zazu"
+          ],
+          "reasons": [
+            "صاحبه وكان معه بالمعركة",
+            "خنزير بس من Toy Story",
+            "يعصب إذا أحد أهانه"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lion_King",
+              "quote": "Pumbaa: THEY CALL ME MR. PIG!!!"
+            },
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Pumbaa",
+              "quote": "“They call me Mr. Pig!” ―Pumbaa when being called a pig"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-cosmic-powers",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Genie قال «Phenomenal cosmic powers» في «Aladdin».",
+          "subject": [
+            "Genie",
+            "الجني"
+          ],
+          "prompt": "مين قال «Phenomenal cosmic powers»؟",
+          "options": [
+            "Genie",
+            "Jafar",
+            "Aladdin",
+            "الساحرة Ursula"
+          ],
+          "reasons": [
+            "صار جني في آخر الفيلم",
+            "كان واقف قدامه بالمشهد",
+            "عندها قوى سحرية"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Aladdin_(1992_Disney_film)",
+              "quote": "It's all part-and-parcel, the whole genie gig. [grows gigantic, voice echoes] Phenomenal cosmic powers!"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-not-fast",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Baymax قال «I am not fast» في «Big Hero 6».",
+          "subject": [
+            "Baymax",
+            "بايماكس"
+          ],
+          "prompt": "مين قال «I am not fast»؟",
+          "options": [
+            "Baymax",
+            "Flash السلوث",
+            "Sulley",
+            "Pumbaa"
+          ],
+          "reasons": [
+            "أبطأ شخصية في Zootopia",
+            "ضخم وحركته ثقيلة",
+            "ثقيل ويلهث إذا ركض"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Big_Hero_6_(film)",
+              "quote": "I cannot deactivate until you say you are satisfied with your care. [Repeated line] Oh, no. I am not fast."
+            }
+          ]
+        },
+        {
+          "key": "dp-said-wreck-it",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Ralph قال «I'm gonna wreck it» في «Wreck-It Ralph».",
+          "subject": [
+            "Ralph",
+            "رالف"
+          ],
+          "prompt": "مين قال «I'm gonna wreck it»؟",
+          "options": [
+            "Ralph",
+            "Fix-It Felix",
+            "Vanellope",
+            "King Candy"
+          ],
+          "reasons": [
+            "معه بنفس اللعبة بس يصلّح",
+            "تخرب السباقات بخللها",
+            "الشرير في الفيلم"
+          ],
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(character)",
+              "quote": "“I'm gonna wreck it!” ―Ralph's catchphrase"
+            }
+          ]
+        },
+        {
+          "key": "dp-said-mother-knows-best",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Mother Gothel قال «Mother knows best» في «Tangled».",
+          "subject": [
+            "Mother Gothel",
+            "الأم جوثل"
+          ],
+          "prompt": "مين قال «Mother knows best»؟",
+          "options": [
+            "Mother Gothel",
+            "Lady Tremaine",
+            "Evil Queen",
+            "Ursula"
+          ],
+          "reasons": [
+            "زوجة أب Cinderella القاسية",
+            "زوجة أب Snow White",
+            "شريرة تخدع بنت صغيرة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Tangled",
+              "quote": "Mother Gothel: I love you most. [singing] Don't forget it. You'll regret it. Mother knows best."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "which-part",
+      "name": "في أي جزء؟",
+      "description": "شي صار في سلسلة أفلام مشهورة، واللاعب يختار الجزء. ما ينكشف فيها حرق نهاية. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/which-part.json).",
+      "playerSolve": "رتّب الأجزاء في راسك، وشوف المشهد وين يركب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-film",
+          "name": "أي فيلم؟",
+          "brief": "Which film of a series a remembered moment is in, by its title.",
+          "evidenceType": "none",
+          "capacity": 11
+        }
+      ],
+      "capacity": 11,
+      "bank": [
+        {
+          "key": "dp-part-lotso",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Lotso أول ظهور له في Toy Story 3.",
+          "subject": [
+            "Lotso",
+            "لوتسو"
+          ],
+          "prompt": "بأي جزء من «Toy Story» ظهر الدب Lotso أول مرة؟",
+          "options": [
+            "الجزء 3",
+            "الجزء 1",
+            "الجزء 2",
+            "الجزء 4"
+          ],
+          "reasons": [
+            "الشرير فيه الولد Sid",
+            "فيه شرير لعبة ثاني",
+            "فيه لعبة شريرة ثانية"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Lots-o%27-Huggin%27_Bear",
+              "quote": "Lots-o'-Huggin' Bear (\"Lotso\" for short) is a major character in Toy Story 3"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-forky",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Forky أول ظهور له في Toy Story 4.",
+          "subject": [
+            "Forky",
+            "فوركي"
+          ],
+          "prompt": "بأي جزء من «Toy Story» ظهرت الشوكة Forky أول مرة؟",
+          "options": [
+            "الجزء 4",
+            "الجزء 1",
+            "الجزء 2",
+            "الجزء 3"
+          ],
+          "reasons": [
+            "فيه ألعاب غريبة عند Sid",
+            "فيه ألعاب جديدة كثيرة",
+            "فيه Bonnie اللي سوّت Forky"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Forky",
+              "quote": "Forky is a main character in the 2019 animated film, Toy Story 4"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-jessie",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Jessie أول ظهور لها في Toy Story 2.",
+          "subject": [
+            "Jessie",
+            "جيسي"
+          ],
+          "prompt": "بأي جزء من «Toy Story» ظهرت Jessie أول مرة؟",
+          "options": [
+            "الجزء 2",
+            "الجزء 1",
+            "الجزء 3",
+            "الجزء 4"
+          ],
+          "reasons": [
+            "أغلب الألعاب المشهورة منه",
+            "لها دور كبير فيه",
+            "موجودة فيه مع الشلة"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Jessie",
+              "quote": "First appearance Toy Story 2 Last appearance Toy Story 5 Portrayed by Joan Cusack"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-zurg-father",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Zurg طلع أبو Buzz في Toy Story 2.",
+          "subject": [
+            "Zurg",
+            "زورغ"
+          ],
+          "prompt": "بأي جزء من «Toy Story» طلع Zurg أبو Buzz؟",
+          "options": [
+            "الجزء 2",
+            "الجزء 1",
+            "الجزء 3",
+            "الجزء 4"
+          ],
+          "reasons": [
+            "ينذكر فيه اسم Zurg",
+            "يطلع فيه Zurg بالنهاية",
+            "فيه قصة عن Buzz وصوته"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+              "quote": "They learn that Zurg is Buzz's father, and Ultra Buzz stays behind to reconcile with Zurg"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-jackson-storm",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Jackson Storm خصم McQueen في Cars 3.",
+          "subject": [
+            "Jackson Storm",
+            "جاكسون ستورم"
+          ],
+          "prompt": "في أي فيلم غلب Jackson Storm البطل McQueen؟",
+          "options": [
+            "Cars 3",
+            "Cars 2",
+            "Planes",
+            "Cars الأول"
+          ],
+          "reasons": [
+            "خصمه فيه سيارة ثانية",
+            "سباقات بس بالطيارات",
+            "فيه خصوم سباق مشهورين"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Jackson_Storm",
+              "quote": "Jackson Storm is a Piston Cup racer and Lightning McQueen's main racing rival in Cars 3"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-mcqueen-tokyo",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "McQueen سابق في Tokyo في Cars 2.",
+          "subject": [
+            "McQueen",
+            "برق بنزين"
+          ],
+          "prompt": "في أي فيلم سابق McQueen في مدينة Tokyo؟",
+          "options": [
+            "Cars 2",
+            "Cars 3",
+            "Planes",
+            "Cars الأول"
+          ],
+          "reasons": [
+            "فيه سباقات كثيرة",
+            "فيه سباق حول العالم",
+            "سباقه الكبير في California"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cars_2",
+              "quote": "Sarge, depart for Tokyo, where the first race takes place"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-into-the-unknown",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Elsa غنّت «Into the Unknown» في Frozen 2.",
+          "subject": [
+            "Into the Unknown",
+            "Elsa"
+          ],
+          "prompt": "في أي فيلم غنّت Elsa «Into the Unknown»؟",
+          "options": [
+            "Frozen 2",
+            "Frozen الأول",
+            "Frozen Fever",
+            "Olaf's Frozen Adventure"
+          ],
+          "reasons": [
+            "فيه أشهر أغنية لها",
+            "فيلم قصير تغني فيه",
+            "فيلم قصير فيه أغاني"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Frozen_2",
+              "quote": "version of one of the film's songs, \"Into the Unknown\""
+            }
+          ]
+        },
+        {
+          "key": "dp-part-hank",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "الأخطبوط Hank في Finding Dory.",
+          "subject": [
+            "Hank",
+            "الأخطبوط هانك"
+          ],
+          "prompt": "في أي فيلم طلع الأخطبوط Hank؟",
+          "options": [
+            "Finding Dory",
+            "Finding Nemo",
+            "Luca",
+            "The Little Mermaid"
+          ],
+          "reasons": [
+            "نفس السلسلة وكله بحر",
+            "فيه وحوش بحر",
+            "فيه شريرة أخطبوط"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Hank",
+              "quote": "Hank is a character in Finding Dory. He is a stern but good-hearted octopus"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-anxiety",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "شخصية القلق Anxiety ظهرت في Inside Out 2.",
+          "subject": [
+            "Anxiety",
+            "القلق"
+          ],
+          "prompt": "في أي فيلم ظهرت شخصية القلق Anxiety؟",
+          "options": [
+            "Inside Out 2",
+            "Inside Out الأول",
+            "Turning Red",
+            "Elemental"
+          ],
+          "reasons": [
+            "نفس المشاعر بدونها",
+            "عن مراهقة وتوترها",
+            "شخصياته ألوان وعناصر"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Anxiety",
+              "quote": "Anxiety is a character in the 2024 film Inside Out 2"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-princesses",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "أميرات ديزني اجتمعوا في Ralph Breaks the Internet.",
+          "subject": [
+            "أميرات ديزني",
+            "Disney Princesses"
+          ],
+          "prompt": "في أي فيلم اجتمعوا أميرات ديزني كلهم؟",
+          "options": [
+            "Ralph Breaks the Internet",
+            "Wreck-It Ralph",
+            "Frozen 2",
+            "Enchanted"
+          ],
+          "reasons": [
+            "نفس الأبطال بس قبله",
+            "فيه أميرتين مشهورات",
+            "يمزح عن قصص الأميرات"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Ralph_Breaks_the_Internet",
+              "quote": "Vanellope befriends the Disney Princesses, being encouraged by them"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Ralph_Breaks_the_Internet",
+              "quote": "All members of the Disney Princess line at the time appear"
+            }
+          ]
+        },
+        {
+          "key": "dp-part-jackjack-raccoon",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Jack-Jack تهاوش مع راكون في Incredibles 2.",
+          "subject": [
+            "Jack-Jack",
+            "جاك جاك"
+          ],
+          "prompt": "في أي فيلم تهاوش الرضيع Jack-Jack مع راكون؟",
+          "options": [
+            "Incredibles 2",
+            "The Incredibles الأول",
+            "Jack-Jack Attack",
+            "Auntie Edna"
+          ],
+          "reasons": [
+            "تطلع قواه فيه آخر شي",
+            "فيلم قصير عن قواه",
+            "فيلم قصير له مع Edna"
+          ],
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Jack-Jack_Parr",
+              "quote": "The blob form was then used for the sequel during Jack-Jack's fight with the raccoon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-age",
+      "name": "كم عمره في الفيلم؟",
+      "description": "عمر شخصية مشهورة وقت الفيلم، مثل ما قاله الفيلم أو صاحبه. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/character-age.json).",
+      "playerSolve": "تخيّل شكله، وخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "character-age",
+          "name": "كم عمره؟",
+          "brief": "How old a famous character is in the film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 13
+        }
+      ],
+      "capacity": 13,
+      "bank": [
+        {
+          "key": "dp-age-elsa",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "عمر Elsa في «Frozen» 21 سنة.",
+          "subject": [
+            "Elsa",
+            "إلسا"
+          ],
+          "prompt": "كم عمر Elsa في «Frozen»؟",
+          "correctValue": 21,
           "slider": {
+            "mode": "numeric-range",
             "min": 0,
-            "max": 72,
+            "max": 60,
             "step": 1,
-            "unit": "ساعة"
-          }
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Elsa",
+              "quote": "At 21 years of age in the original film and 24 in the sequel, Elsa is a beautiful young woman"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-anna",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Anna في «Frozen» 18 سنة.",
+          "subject": [
+            "Anna",
+            "آنا"
+          ],
+          "prompt": "كم عمر Anna في «Frozen»؟",
+          "correctValue": 18,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Anna",
+              "quote": "At 18 years of age during the original film and 21 during Frozen 2, Anna"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-ariel",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Ariel في «The Little Mermaid» 16 سنة.",
+          "subject": [
+            "Ariel",
+            "أرييل"
+          ],
+          "prompt": "كم عمر Ariel في «The Little Mermaid»؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Ariel",
+              "quote": "At the age of 16, she unexpectedly becomes deeply infatuated with a young and handsome"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-moana",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Moana في «Moana» 16 سنة.",
+          "subject": [
+            "Moana",
+            "موانا"
+          ],
+          "prompt": "كم عمر Moana في «Moana»؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Moana_(character)",
+              "quote": "At 16 years old (19 in the sequel), Moana of Motunui has a slender yet muscular"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-hiro",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Hiro في «Big Hero 6» 14 سنة.",
+          "subject": [
+            "Hiro",
+            "هيرو"
+          ],
+          "prompt": "كم عمر Hiro في «Big Hero 6»؟",
+          "correctValue": 14,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Hiro_Hamada",
+              "quote": "He is a fourteen-year-old robotics prodigy living in San Fransokyo"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-mirabel",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Mirabel في «Encanto» 15 سنة.",
+          "subject": [
+            "Mirabel",
+            "ميرابيل"
+          ],
+          "prompt": "كم عمر Mirabel في «Encanto»؟",
+          "correctValue": 15,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Mirabel_Madrigal",
+              "quote": "Mirabel is a 15-year-old Colombian girl of a 5'2\" height"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-violet",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Violet في «The Incredibles» 14 سنة.",
+          "subject": [
+            "Violet",
+            "فيوليت"
+          ],
+          "prompt": "كم عمر Violet في «The Incredibles»؟",
+          "correctValue": 14,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Violet_Parr",
+              "quote": "Violet is a 14-year-old teenage girl with a slender build"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-dash",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "عمر Dash في «The Incredibles» 10 سنة.",
+          "subject": [
+            "Dash",
+            "داش"
+          ],
+          "prompt": "كم عمر Dash في «The Incredibles»؟",
+          "correctValue": 10,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Dash_Parr",
+              "quote": "Dash is a 10-year-old boy, as described by his mother, Helen, in the movie"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-boo",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "عمر Boo في «Monsters, Inc.» 2 سنة.",
+          "subject": [
+            "Boo",
+            "بو"
+          ],
+          "prompt": "كم عمر Boo في «Monsters, Inc.»؟",
+          "correctValue": 2,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Boo",
+              "quote": "Boo is a 2-year-old human toddler and among many of Randall's potential victims"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-lilo",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Lilo في «Lilo & Stitch» 6 سنة.",
+          "subject": [
+            "Lilo",
+            "ليلو"
+          ],
+          "prompt": "كم عمر Lilo في «Lilo & Stitch»؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Lilo_Pelekai",
+              "quote": "Lilo is a six-year-old girl living on the island of Kauai with her older sister"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-judy",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "عمر Judy في «Zootopia» 24 سنة.",
+          "subject": [
+            "Judy",
+            "Judy Hopps",
+            "جودي"
+          ],
+          "prompt": "كم عمر Judy في «Zootopia»؟",
+          "correctValue": 24,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Disney Fandom",
+              "url": "https://disney.fandom.com/wiki/Judy_Hopps",
+              "quote": "She is 24 years old during the first film's main events"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-miguel",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "عمر Miguel في «Coco» 12 سنة.",
+          "subject": [
+            "Miguel",
+            "ميغيل"
+          ],
+          "prompt": "كم عمر Miguel في «Coco»؟",
+          "correctValue": 12,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+              "quote": "Anthony Gonzalez as Miguel, a 12-year-old aspiring musician"
+            }
+          ]
+        },
+        {
+          "key": "dp-age-riley",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "عمر Riley في «Inside Out 2» 13 سنة.",
+          "subject": [
+            "Riley",
+            "رايلي"
+          ],
+          "prompt": "كم عمر Riley في «Inside Out 2»؟",
+          "correctValue": 13,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "Pixar Fandom",
+              "url": "https://pixar.fandom.com/wiki/Riley_Andersen",
+              "quote": "In the second film, Riley is now 13 years old"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-length",
+      "name": "كم مدته؟",
+      "description": "مدة فيلم مشهور بالدقايق. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/film-length.json).",
+      "playerSolve": "تذكّر جلستك في السينما، قصيرة أو طوّلت.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "film-length",
+          "name": "كم دقيقة؟",
+          "brief": "The running time of a famous film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 6
+        }
+      ],
+      "capacity": 6,
+      "bank": [
+        {
+          "key": "dp-length-dumbo",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "مدة «Dumbo» 64 دقيقة.",
+          "subject": [
+            "Dumbo",
+            "دامبو"
+          ],
+          "prompt": "كم دقيقة مدة «Dumbo»؟",
+          "correctValue": 64,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dumbo",
+              "quote": "Running time64 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "dp-length-bambi",
+          "variant": "film-length",
+          "difficulty": "hard",
+          "brief": "مدة «Bambi» 70 دقيقة.",
+          "subject": [
+            "Bambi",
+            "بامبي"
+          ],
+          "prompt": "كم دقيقة مدة «Bambi»؟",
+          "correctValue": 70,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Bambi",
+              "quote": "Running time70 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "dp-length-snow-white",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "مدة «Snow White» 83 دقيقة.",
+          "subject": [
+            "Snow White",
+            "بياض الثلج"
+          ],
+          "prompt": "كم دقيقة مدة «Snow White»؟",
+          "correctValue": 83,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+              "quote": "Running time83 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "dp-length-toy-story",
+          "variant": "film-length",
+          "difficulty": "easy",
+          "brief": "مدة «Toy Story» 81 دقيقة.",
+          "subject": [
+            "Toy Story",
+            "حكاية لعبة"
+          ],
+          "prompt": "كم دقيقة مدة «Toy Story»؟",
+          "correctValue": 81,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story",
+              "quote": "Running time81 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "dp-length-lion-king",
+          "variant": "film-length",
+          "difficulty": "easy",
+          "brief": "مدة «The Lion King» 88 دقيقة.",
+          "subject": [
+            "The Lion King",
+            "الأسد الملك"
+          ],
+          "prompt": "كم دقيقة مدة «The Lion King»؟",
+          "correctValue": 88,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+              "quote": "Running time88 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        },
+        {
+          "key": "dp-length-incredibles-2",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "مدة «Incredibles 2» 118 دقيقة.",
+          "subject": [
+            "Incredibles 2",
+            "الخارقون 2"
+          ],
+          "prompt": "كم دقيقة مدة «Incredibles 2»؟",
+          "correctValue": 118,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Incredibles_2",
+              "quote": "Running time118 minutesCountryUnited StatesLanguageEnglish"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-in-drawings",
+      "name": "الفيلم بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 16,
+          "prompt": "وش الفيلم؟"
+        }
+      ],
+      "capacity": 16
+    },
+    {
+      "familyKey": "whose-shadow",
+      "name": "ظل مين؟",
+      "description": "ظل أسود كامل لشخصية فيلم مشهورة على خلفية سادة، بدون وجه وبدون كتابة. الشخصيات المسموحة بس اللي في answers، وأسماؤهم بالإنجليزي. imageSubject من search، وimageKind «work-or-scene».",
+      "playerSolve": "الشكل من برا يكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "shadow",
+          "name": "الظل",
+          "brief": "The whole character as one black silhouette on a plain background, no face and no writing.",
+          "capacity": 12,
+          "prompt": "ظل مين هذا؟"
+        }
+      ],
+      "capacity": 12,
+      "answers": [
+        {
+          "answer": "Elsa",
+          "accepted": [
+            "إلسا"
+          ],
+          "search": "Elsa black silhouette"
+        },
+        {
+          "answer": "Simba",
+          "accepted": [
+            "سمبا",
+            "سيمبا"
+          ],
+          "search": "Simba black silhouette"
+        },
+        {
+          "answer": "Buzz Lightyear",
+          "accepted": [
+            "باز",
+            "باز لايتيير",
+            "Buzz"
+          ],
+          "search": "Buzz Lightyear black silhouette"
+        },
+        {
+          "answer": "Woody",
+          "accepted": [
+            "وودي"
+          ],
+          "search": "Woody black silhouette"
+        },
+        {
+          "answer": "WALL-E",
+          "accepted": [
+            "وول إي",
+            "والي"
+          ],
+          "search": "WALL-E black silhouette"
+        },
+        {
+          "answer": "Genie",
+          "accepted": [
+            "الجني",
+            "جيني"
+          ],
+          "search": "Genie black silhouette"
+        },
+        {
+          "answer": "Maleficent",
+          "accepted": [
+            "ماليفسنت"
+          ],
+          "search": "Maleficent black silhouette"
+        },
+        {
+          "answer": "Olaf",
+          "accepted": [
+            "أولاف"
+          ],
+          "search": "Olaf black silhouette"
+        },
+        {
+          "answer": "Baymax",
+          "accepted": [
+            "بايماكس"
+          ],
+          "search": "Baymax black silhouette"
+        },
+        {
+          "answer": "Stitch",
+          "accepted": [
+            "ستيتش"
+          ],
+          "search": "Stitch black silhouette"
+        },
+        {
+          "answer": "Mike Wazowski",
+          "accepted": [
+            "مايك وازوسكي",
+            "مايك",
+            "Mike"
+          ],
+          "search": "Mike Wazowski black silhouette"
+        },
+        {
+          "answer": "Ariel",
+          "accepted": [
+            "آرييل",
+            "أرييل"
+          ],
+          "search": "Ariel black silhouette"
         }
       ]
     }

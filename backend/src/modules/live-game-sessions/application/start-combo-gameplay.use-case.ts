@@ -26,6 +26,7 @@ import {
   LiveGameSessionRepository,
 } from '../domain/live-game-session.repository';
 import { LiveSessionDomainError } from '../domain/live-session.errors';
+import { teamsInPlayOrder } from '../domain/starting-team';
 import {
   COMBO_MODE_KEY,
   COMBO_QUESTION_SECONDS,
@@ -89,6 +90,8 @@ export class StartComboGameplay {
      * question is free text, exactly as before answer autocomplete existed.
      */
     answerLibrary?: readonly AnswerLibraryEntry[];
+    /** The team that goes first; the first team when nobody named one. */
+    startingTeamId?: string;
   }) {
     if (
       input.contentItemIds.length !== COMBO_ITEM_COUNT ||
@@ -173,9 +176,11 @@ export class StartComboGameplay {
         ]),
       ),
     );
-    const teams = sessionState.teams
-      .filter((team) => team.active)
-      .map((team) => team.id);
+    // The Runs are played in this order.
+    const teams = teamsInPlayOrder(
+      sessionState.teams.filter((team) => team.active).map((team) => team.id),
+      input.startingTeamId,
+    );
     if (teams.length !== 2) {
       throw new LiveSessionDomainError(
         'COMBO_REQUIRES_TWO_TEAMS',

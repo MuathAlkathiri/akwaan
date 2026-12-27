@@ -1,0 +1,188 @@
+[
+  {
+    "key": "levantine-music-duet-min-habibi-ana",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«مين حبيبي أنا» هي الأغنية اللي جمعت وائل كفوري ونوال الزغبي.",
+    "subject": [
+      "مين حبيبي أنا",
+      "وائل كفوري",
+      "نوال الزغبي"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "مين حبيبي أنا",
+      "مين حبيبي انا",
+      "مين حبيبي",
+      "Min Habibi Ana",
+      "Meen Habibi Ana"
+    ],
+    "artists": [
+      {
+        "name": "وائل كفوري",
+        "search": "Wael Kfoury وائل كفوري portrait"
+      },
+      {
+        "name": "نوال الزغبي",
+        "search": "Nawal Al Zoghbi نوال الزغبي portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/487691",
+        "quote": "\"الديو\" الشهير بين الفنان وائل كفوري والفنانة نوال الزغبي"
+      }
+    ]
+  },
+  {
+    "key": "levantine-music-duet-khedni-maak",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«خدني معك» هي الأغنية اللي جمعت فضل شاكر ويارا.",
+    "subject": [
+      "خدني معك",
+      "فضل شاكر",
+      "يارا"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "خدني معك",
+      "خذني معك",
+      "آخدني معك",
+      "اخدني معك",
+      "خدني معاك",
+      "Khedni Maak",
+      "Akhedni Maak"
+    ],
+    "artists": [
+      {
+        "name": "فضل شاكر",
+        "search": "Fadel Chaker فضل شاكر portrait"
+      },
+      {
+        "name": "يارا",
+        "search": "Yara Lebanese singer يارا portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "sayidaty.net",
+        "url": "https://www.sayidaty.net/node/487691",
+        "quote": "نجاح النجمين فضل شاكر ويارا في تقديم كليب \"خذني معك\""
+      }
+    ]
+  },
+  {
+    "key": "levantine-music-duet-ya-rab",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«يا رب» هي الأغنية اللي جمعت مروان خوري وكارول سماحة.",
+    "subject": [
+      "يا رب",
+      "مروان خوري",
+      "كارول سماحة"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "يا رب",
+      "يارب",
+      "Ya Rab",
+      "Ya Rabb"
+    ],
+    "artists": [
+      {
+        "name": "مروان خوري",
+        "search": "Marwan Khoury مروان خوري portrait"
+      },
+      {
+        "name": "كارول سماحة",
+        "search": "Carole Samaha كارول سماحة portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/ya-rabb-feat-carol-samaha/582329455?i=582330097",
+        "quote": "Listen to Ya Rabb (feat. Carol Samaha) by Marwan Khoury on Apple Music"
+      }
+    ]
+  },
+  {
+    "key": "levantine-music-duet-min-awel-dekika",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«من أول دقيقة» هي الأغنية اللي جمعت إليسا وسعد لمجرد.",
+    "subject": [
+      "من أول دقيقة",
+      "إليسا",
+      "سعد لمجرد"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "من أول دقيقة",
+      "من اول دقيقة",
+      "من اول دقيقه",
+      "أول دقيقة",
+      "Min Awel Dekika",
+      "Men Awel De2e2a"
+    ],
+    "artists": [
+      {
+        "name": "إليسا",
+        "search": "Elissa Lebanese singer إليسا portrait"
+      },
+      {
+        "name": "سعد لمجرد",
+        "search": "Saad Lamjarred سعد لمجرد portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/min-awel-dekika/1622348359?i=1622348360",
+        "quote": "Listen to Min Awel Dekika by Elissa & Saad Lamjarred on Apple Music"
+      }
+    ]
+  },
+  {
+    "key": "levantine-music-duet-sah-sah",
+    "variant": "duet",
+    "difficulty": "medium",
+    "brief": "«صح صح» هي الأغنية اللي جمعت نانسي عجرم وMarshmello.",
+    "subject": [
+      "صح صح",
+      "نانسي عجرم",
+      "Marshmello"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "صح صح",
+      "صح",
+      "Sah Sah",
+      "Sa7 Sa7"
+    ],
+    "artists": [
+      {
+        "name": "نانسي عجرم",
+        "search": "Nancy Ajram نانسي عجرم portrait"
+      },
+      {
+        "name": "Marshmello",
+        "search": "Marshmello DJ portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/sah-sah/1632288401?i=1632288405",
+        "quote": "Listen to Sah Sah by Nancy Ajram & Marshmello on Apple Music"
+      },
+      {
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Nancy_Ajram",
+        "quote": "Billboard's Dance/Electronic Songs featuring American DJ Marshmello"
+      }
+    ]
+  }
+]

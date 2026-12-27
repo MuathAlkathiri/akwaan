@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import look from "@/components/look/look.module.css";
 import sideways from "../match/components/phone-sideways.module.css";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
+import { RingTimer } from "../match/components/stage/ring-timer";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import {
   FIRST_NOTE_COPY,
@@ -300,6 +301,11 @@ function PlayGlyph() {
   );
 }
 
+interface PhoneClock {
+  seconds: number;
+  fraction: number;
+}
+
 /**
  * The answer, on the phone that holds it: the clue, the bought seconds and the
  * prize, «شغّلوا المقطع» that plays them on the room's screen (as often as the
@@ -307,6 +313,7 @@ function PlayGlyph() {
  */
 export function FirstNotePhoneAnswer({
   clue,
+  clock,
   seconds,
   prize,
   onPlay,
@@ -320,6 +327,8 @@ export function FirstNotePhoneAnswer({
   readOnlyLine,
 }: {
   clue?: ReactNode;
+  /** The minute, once the clip has been played. */
+  clock?: PhoneClock;
   /** The seconds the clip runs for this team. */
   seconds: number;
   prize: string;
@@ -348,14 +357,17 @@ export function FirstNotePhoneAnswer({
         <div className={COLUMN}>
           {clue}
           <div className={SPREAD}>
-            <h1
-              className={cn(
-                PHONE_TITLE,
-                "text-[clamp(25px,4.2dvh,34px)] leading-[1.4]",
-              )}
-            >
-              {FIRST_NOTE_COPY.songTitle}
-            </h1>
+            <div className="flex items-center justify-center gap-4">
+              <h1
+                className={cn(
+                  PHONE_TITLE,
+                  "text-[clamp(25px,4.2dvh,34px)] leading-[1.4]",
+                )}
+              >
+                {FIRST_NOTE_COPY.songTitle}
+              </h1>
+              {clock && <RingTimer size="phone-sm" {...clock} />}
+            </div>
             <PhonePanel>
               <FirstNoteCounter
                 size="phone"
@@ -422,6 +434,7 @@ export function FirstNotePhoneAnswer({
  */
 export function FirstNotePhoneWait({
   clue,
+  clock,
   slot,
   title,
   line,
@@ -429,6 +442,8 @@ export function FirstNotePhoneWait({
   testId = "first-note-phone-wait",
 }: {
   clue?: ReactNode;
+  /** That team's minute, once its clip has been played. */
+  clock?: PhoneClock;
   /** The team being waited on. */
   slot: TeamSlot;
   title: ReactNode;
@@ -442,8 +457,11 @@ export function FirstNotePhoneWait({
       <main data-testid={testId} className={cn(PAGE, sideways.page)}>
         {clue}
         <div className={cn(SPREAD, "!justify-center", sideways.press)}>
-          <span className="block size-[clamp(72px,17dvh,132px)]">
-            <TeamMascot slot={slot} className="size-full" />
+          <span className="flex items-center justify-center gap-4">
+            <span className="block size-[clamp(72px,17dvh,132px)]">
+              <TeamMascot slot={slot} className="size-full" />
+            </span>
+            {clock && <RingTimer size="phone-sm" {...clock} />}
           </span>
           <h1
             className={cn(

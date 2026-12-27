@@ -1269,3 +1269,59 @@ describe('replacing the Scopes of one World occurrence', () => {
     });
   });
 });
+
+describe('what each challenge of a World asked', () => {
+  const finish = (
+    match: Match,
+    slotKey: WorldChallengeSlotKey,
+    contentItemIds: string[],
+    presentedContentItemIds?: string[],
+  ) => {
+    const runtimeId = `asked-${slotKey}`;
+    match.launchChallenge({
+      commandId: `launch-${runtimeId}`,
+      now: NOW,
+      occurrenceIndex: 0,
+      slotKey,
+      challengeKey: 'mechanic',
+      runtimeId,
+      contentItemIds,
+      launchability: MatchSlotLaunchability.LAUNCHABLE,
+    });
+    match.completeChallenge({
+      commandId: `complete-${runtimeId}`,
+      now: NOW,
+      runtimeId,
+      events: [],
+      ...(presentedContentItemIds ? { presentedContentItemIds } : {}),
+    });
+    match.continueFromChallengeResult({
+      commandId: `continue-${runtimeId}`,
+      now: NOW,
+    });
+  };
+
+  it('lists the questions shown, one list per challenge, in this occurrence only', () => {
+    const match = unifiedMatch();
+    expect(match.playedContentByChallenge(0)).toEqual([]);
+    // A bomb that ended early showed two of its pictures.
+    finish(
+      match,
+      WorldChallengeSlotKey.SLOT_2,
+      ['b1', 'b2', 'b3'],
+      ['b1', 'b2'],
+    );
+    // A per-turn mechanic binds no deck; only its result knows its questions.
+    finish(match, WorldChallengeSlotKey.SLOT_1, [], ['m1', 'm2']);
+    // Stored before shown questions were recorded: the deck is what we know.
+    finish(match, WorldChallengeSlotKey.SLOT_3, ['c1']);
+
+    expect(
+      match
+        .playedContentByChallenge(0)
+        .map((ids) => ids.join())
+        .sort(),
+    ).toEqual(['b1,b2', 'c1', 'm1,m2']);
+    expect(match.playedContentByChallenge(2)).toEqual([]);
+  });
+});

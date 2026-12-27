@@ -58,8 +58,10 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 24 | `shadow-break` | وين الظل الغلط؟ | Composed picture | `closest` |
 | 25 | `how-tilted` | كم مايل؟ | Composed picture | `closest` |
 | 26 | `what-is-missing` | وش الناقص؟ | Composed picture | `match` |
-| 27 | `who-did-it` | مين الحرامي؟ | Composed picture | `multiple_choice` |
+| 27 | `who-did-it` | مين الحرامي؟ (موقوفة) | Composed picture | `multiple_choice` |
 | 28 | `odd-one-among` | مين الغريب؟ | Composed picture | `multiple_choice` |
+| 29 | `wrong-word-proverb` | الكلمة الغلط في المثل | Composed picture | `multiple_choice` |
+| 30 | `which-is-right` | أي وحدة الصح؟ | Composed picture | `multiple_choice` |
 
 ---
 

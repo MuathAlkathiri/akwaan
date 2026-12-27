@@ -1,0 +1,137 @@
+[
+  {
+    "key": "jjk-h-yuji",
+    "variant": "height",
+    "difficulty": "easy",
+    "brief": "طول Yuji هو 173 سم.",
+    "subject": [
+      "Yuji",
+      "Yuji Itadori",
+      "يوجي"
+    ],
+    "prompt": "كم سنتيمتر طول Yuji؟",
+    "correctValue": 173,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Jujutsu-kaisen Fandom: Yuji Itadori",
+        "url": "https://jujutsu-kaisen.fandom.com/wiki/Yuji_Itadori",
+        "quote": "Height 173 cm (5'8\") Weight 80"
+      }
+    ]
+  },
+  {
+    "key": "jjk-h-megumi",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Megumi هو 175 سم.",
+    "subject": [
+      "Megumi",
+      "Megumi Fushiguro",
+      "ميقومي"
+    ],
+    "prompt": "كم سنتيمتر طول Megumi؟",
+    "correctValue": 175,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Jujutsu-kaisen Fandom: Megumi Fushiguro",
+        "url": "https://jujutsu-kaisen.fandom.com/wiki/Megumi_Fushiguro",
+        "quote": "Height 175 cm (5'9\") Weight 60"
+      }
+    ]
+  },
+  {
+    "key": "jjk-h-nobara",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Nobara هو 160 سم.",
+    "subject": [
+      "Nobara",
+      "Nobara Kugisaki",
+      "نوبارا"
+    ],
+    "prompt": "كم سنتيمتر طول Nobara؟",
+    "correctValue": 160,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Jujutsu-kaisen Fandom: Nobara Kugisaki",
+        "url": "https://jujutsu-kaisen.fandom.com/wiki/Nobara_Kugisaki",
+        "quote": "Height 160 cm (5'3\") Hair Color"
+      }
+    ]
+  },
+  {
+    "key": "jjk-h-nanami",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Nanami هو 184 سم.",
+    "subject": [
+      "Nanami",
+      "Kento Nanami",
+      "نانامي"
+    ],
+    "prompt": "كم سنتيمتر طول Nanami؟",
+    "correctValue": 184,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Jujutsu-kaisen Fandom: Kento Nanami",
+        "url": "https://jujutsu-kaisen.fandom.com/wiki/Kento_Nanami",
+        "quote": "Height 184 cm (6'0½\") Hair Color"
+      }
+    ]
+  },
+  {
+    "key": "jjk-h-maki",
+    "variant": "height",
+    "difficulty": "medium",
+    "brief": "طول Maki هو 170 سم.",
+    "subject": [
+      "Maki",
+      "Maki Zenin",
+      "ماكي"
+    ],
+    "prompt": "كم سنتيمتر طول Maki؟",
+    "correctValue": 170,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "unit": "سم"
+    },
+    "readings": [
+      {
+        "source": "Jujutsu-kaisen Fandom: Maki Zenin",
+        "url": "https://jujutsu-kaisen.fandom.com/wiki/Maki_Zenin",
+        "quote": "Height 170 cm (5'7\") Hair Color"
+      }
+    ]
+  }
+]

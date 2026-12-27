@@ -18,6 +18,7 @@ import {
   LiveGameSessionRepository,
 } from '../domain/live-game-session.repository';
 import { LiveSessionDomainError } from '../domain/live-session.errors';
+import { teamsInPlayOrder } from '../domain/starting-team';
 import {
   assignNextTeamActionOrHold,
   buildTeamRotations,
@@ -67,6 +68,8 @@ export class StartFirstNoteGameplay {
     contentItemIds: string[];
     /** The team that picked the challenge: it moves the room past each reveal. */
     pickingTeamId?: string;
+    /** The team that bids first; the first team when nobody named one. */
+    startingTeamId?: string;
   }) {
     if (
       input.contentItemIds.length !== FIRST_NOTE_ITEM_COUNT ||
@@ -125,10 +128,11 @@ export class StartFirstNoteGameplay {
         audio: item.media!,
       });
     });
-    const teams = session
-      .serialize()
-      .teams.filter((t) => t.active)
-      .map((t) => t.id);
+    // The auctions open in this order, song by song.
+    const teams = teamsInPlayOrder(
+      sessionState.teams.filter((t) => t.active).map((t) => t.id),
+      input.startingTeamId,
+    );
     if (teams.length !== 2)
       throw new LiveSessionDomainError(
         'FIRST_NOTE_REQUIRES_TWO_TEAMS',
@@ -160,8 +164,8 @@ export class StartFirstNoteGameplay {
         ...(input.pickingTeamId && teams.includes(input.pickingTeamId)
           ? { pickingTeamId: input.pickingTeamId }
           : {}),
-        // No answer window: the answer and the steal are open-ended (owner
-        // decision 2026-12-15), so the runtime carries no clock at all.
+        // No instant here: the answer clock starts when a team's own clip
+        // ends, so nothing is running until somebody plays one.
         // One phone per team moment, from the opening bid onward. Without this
         // the auction accepts a bid from any of the team's phones and the room
         // argues about which one counted.

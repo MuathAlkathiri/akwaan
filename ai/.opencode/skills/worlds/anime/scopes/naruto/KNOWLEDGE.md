@@ -87,7 +87,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 6 | `faction-member` | الانتماء | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها منظمة/فريق لا شخصية) |
-| 7 | `name-fragment` | إكمال الاسم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها جزء اسم لا شخصية) |
+| 7 | `name-fragment` | إكمال الاسم (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها جزء اسم لا شخصية) |
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
@@ -102,14 +102,17 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 19 | `power-number` | رقم من العالم | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 20 | `size-or-height` | الحجم أو الطول | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 21 | `release-year` | سنة الصدور | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 22 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 23 | `jutsu-owner` | الجيتسو وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 24 | `village-symbol` | رمز القرية | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 25 | `hokage-order` | ترتيب الهوكاجي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 26 | `clan-member` | العشيرة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها عشيرة لا شخصية) |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 26 | `clan-member` | العشيرة (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها عشيرة لا شخصية) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
+| 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -218,7 +221,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "quote-speaker",
       "name": "من قال هذي الجملة",
-      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي ناروتو أو شيبودن الكنسي (بصياغة عربية دقيقة ومألوفة للمتابعين، و4 خيارات متقاربة بدون جمل ردّدها أكثر من شخص مثل جملة «من يتخلى عن رفاقه أسوأ من الحثالة» المشتركة بين أوبيتو وكاكاشي). في الكومبو الجواب دائمًا اسم الشخصية القائل من مكتبة الإكمال التلقائي.",
+      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي ناروتو أو شيبودن الكنسي (بصياغة عربية دقيقة ومألوفة للمتابعين، و4 خيارات متقاربة بدون جمل ردّدها أكثر من شخص مثل جملة «من يتخلى عن رفاقه أسوأ من الحثالة» المشتركة بين أوبيتو وكاكاشي). في الكومبو الجواب دائمًا اسم الشخصية القائل من مكتبة الإكمال التلقائي. بس الجمل اللي يعرفها أي متابع للأنمي، حتى اللي ما حفظ الحلقات. لو الجملة تحتاج تتذكر مشهد بعينه، اتركها.",
       "playerSolve": "نبرة الجملة وفلسفة صاحبها وموقفها العاطفي تدل على قائلها فورًا.",
       "modality": "text",
       "scalability": "HIGH",
@@ -395,7 +398,6 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "جوابها جزء اسم أو لقب عائلي أو اسم مستعار وليس اسم الشخصية المعتمد في مكتبة الإكمال التلقائي للكومبو؛ تبقى نشطة في اقرأ خصمك.",
       "description": "إكمال جزء من اسم شخصية شهيرة في أنمي ناروتو أو شيبودن الكنسي أو ربط اسمها الحقيقي باسمها الحركي/المستعار (بصياغة سعودية طبيعية و4 خيارات متقاربة بدون خيارات بديهية).",
       "playerSolve": "كثير من شخصيات ناروتو تُعرف بلقبها أو باسمها الأول فقط، بينما اسم عائلتها أو اسمها الحقيقي يكشفه المتابع المتعمق.",
       "modality": "text",
@@ -432,7 +434,9 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "brief": "الاسم الحركي أو التنكّري لشخصية في القصة (مثل تينزو لياماتو، توبي لأوبيتو، باين/تندو لناغاتو وياهيكو، ساي كاسم حركي من دانزو) بـ 4 خيارات plausible"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «وش اسم العائلة؟» حفظ أسماء، مو متعة. وقبلها: جوابها جزء اسم أو لقب عائلي أو اسم مستعار وليس اسم الشخصية المعتمد في مكتبة الإكمال التلقائي للكومبو؛ تبقى نشطة في اقرأ خصمك."
     },
     {
       "familyKey": "character-to-work",
@@ -480,7 +484,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "odd-one-out",
       "name": "الشاذ من أربعة",
-      "description": "أربع شخصيات أو عناصر من أنمي ناروتو أو شيبودن الكنسي تجمعها صفة واضحة وحاسمة إلا واحدًا (لا بد أن تكون الـ 4 خيارات من نفس الطبقة وبنسبة شك حقيقية 40–80% — ممنوع البديهيات مثل 3 من عشيرة هيوغا مع ساسكي، وممنوع أخطاء المصير مثل الزعم بنجاة كونان أو الخلط بين الإحياء المؤقت بالإيدو تينسي والنجاة الحقيقية).",
+      "description": "أربع شخصيات أو عناصر من أنمي ناروتو أو شيبودن الكنسي تجمعها صفة واضحة وحاسمة إلا واحدًا (لا بد أن تكون الـ 4 خيارات من نفس الطبقة وبنسبة شك حقيقية 40–80% — ممنوع البديهيات مثل 3 من عشيرة هيوغا مع ساسكي، وممنوع أخطاء المصير مثل الزعم بنجاة كونان أو الخلط بين الإحياء المؤقت بالإيدو تينسي والنجاة الحقيقية). السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اسأل بالإثبات: «مين فيهم عملاق؟» بدل «أي واحد من هذولا ليس…؟». ممنوع النفي في السؤال.",
       "playerSolve": "اكتشف القاسم المشترك بين ثلاثة (القرية، التنظيم، القدرة أو الجينشوريكي، المصير المؤكّد) ثم استبعد الرابع.",
       "modality": "text",
       "scalability": "HIGH",
@@ -571,7 +575,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "first-appearance-order",
       "name": "أيهم ظهر أولًا",
-      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي ناروتو وناروتو شيبودن الكنسي (دائمًا 4 خيارات متنافية التزامًا بـ D-043 — ممنوع سؤال خيارين فقط، وممنوع الفيلر وبوروتو، وممنوع الظهور كظل أو مجرد ذكر بالاسم أو بديهية زابوزا مقابل خصوم متأخرين جدًا).",
+      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي ناروتو وناروتو شيبودن الكنسي (دائمًا 4 خيارات متنافية التزامًا بـ D-043 — ممنوع سؤال خيارين فقط، وممنوع الفيلر وبوروتو، وممنوع الظهور كظل أو مجرد ذكر بالاسم أو بديهية زابوزا مقابل خصوم متأخرين جدًا). الخيارات الأربعة شخصيات بس. ممنوع التقنيات والأماكن والأحداث. السؤال: «مين ظهر أول؟».",
       "playerSolve": "اربط كل واحد من الأربعة بالقوس الذي ظهر فيه فعليًا على الشاشة في الأنمي ثم اختر الأسبق.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1073,7 +1077,9 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: جملتها طويلة ومكانها على الخط ما أحد يعرفه بالضبط."
     },
     {
       "familyKey": "jutsu-owner",
@@ -1211,7 +1217,6 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "جوابها الطبيعي اسم عشيرة وليس اسم شخصية؛ تُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات وتبقى نشطة في اقرأ خصمك.",
       "description": "شخصية أو قدرة وراثية وعشيرتها في أنمي ناروتو أو شيبودن الكنسي (بصياغة سعودية طبيعية و4 عشائر متقاربة بدون أسئلة بديهية وبدون عشائر الفيلر أو بوروتو — هذه العائلة مخصصة للعشائر فقط، أما الفرق والتنظيمات فمكانها faction-member وفق D-114).",
       "playerSolve": "الدوجيتسو أو الكيكي غينكاي أو التقنية السرية تقودك مباشرة للعشيرة الصحيحة.",
       "modality": "text",
@@ -1248,12 +1253,14 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "brief": "شخصية استخدمت عينًا أو قدرة وراثية لعشيرة لا تنتمي لها بالنسب (مثل كاكاشي ودانزو بالشارينغان، آو بالبياكوغان، ياماتو بأسلوب الخشب، ناغاتو برينيغان مادارا) بـ 4 خيارات من نفس المستوى"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: نفس فكرة «الانتماء». تكفينا وحدة. وقبلها: جوابها الطبيعي اسم عشيرة وليس اسم شخصية؛ تُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات وتبقى نشطة في اقرأ خصمك."
     },
     {
       "familyKey": "anime-estimation",
       "name": "تقديرات من عالم الأنمي",
-      "description": "أرقام تقديرية ممتعة وموثّقة من ناروتو وشيبودن بنمط numeric-references (إلزامي وضع مرجعين حقيقيين من نفس الوحدة عند min و max مثل طول قوسين مختلفين أو جيشين/رقمين معروفين، وكتابة 3 factualClaims بالإنجليزية للطرفين والهدف). ممنوع الأعداد الصغيرة أقل من 15 (مثل عدد الهوكاجي 7)، وممنوع تكرار نفس رقم الحلقات/المجلدات الكلي في أكثر من سؤال.",
+      "description": "أرقام تقديرية ممتعة وموثّقة من ناروتو وشيبودن بنمط numeric-references (إلزامي وضع مرجعين حقيقيين من نفس الوحدة عند min و max مثل طول قوسين مختلفين أو جيشين/رقمين معروفين، وكتابة 3 factualClaims بالإنجليزية للطرفين والهدف). ممنوع الأعداد الصغيرة أقل من 15 (مثل عدد الهوكاجي 7)، وممنوع تكرار نفس رقم الحلقات/المجلدات الكلي في أكثر من سؤال. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. بس الأرقام المشهورة اللي يتكلم عنها المتابعين. ممنوع رقم انذكر مرة في بطاقة معلومات.",
       "playerSolve": "استعن بالمرجعين الحقيقيين على طرفي المؤشر لتقدير حجم القوس أو المعركة أو الرقم في ناروتو.",
       "modality": "text",
       "closestSliderMode": "numeric-references",
@@ -1296,307 +1303,10 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "capacity": 200,
       "bank": [
         {
-          "key": "naruto-shippuden-s1-kazekage-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الأول من ناروتو شيبودن (إنقاذ الكازيكاجي) = 32 حلقة بين الموسم السابع (8) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم الأول من ناروتو شيبودن (مهمة إنقاذ الكازيكاجي)؟",
-          "correctValue": 32,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 8,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع في شيبودن (8)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 7 (2010): 8 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 1 (2007): 32 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s8-pain-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الثامن من ناروتو شيبودن (هجوم باين) = 24 حلقة بين الموسم السابع (8) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم الثامن من ناروتو شيبودن (آرك هجوم باين)؟",
-          "correctValue": 24,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 8,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع في شيبودن (8)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 7 (2010): 8 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 8 (2010): 24 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s4-hidan-kakuzu-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الرابع من ناروتو شيبودن (هيدان وكاكوزو) = 17 حلقة بين الموسم السابع (8) والموسم السادس (31)",
-          "prompt": "كم عدد حلقات الموسم الرابع من ناروتو شيبودن (مواجهة هيدان وكاكوزو)؟",
-          "correctValue": 17,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 8,
-            "max": 31,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع في شيبودن (8)",
-            "rightAnchor": "الموسم السادس في شيبودن (31)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 7 (2010): 8 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 6 (2009–10): 31 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 4 (2008): 17 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s6-itachi-sasuke-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم السادس من ناروتو شيبودن (قتال إيتاتشي وساسكي) = 31 حلقة بين الموسم السادس عشر (13) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم السادس من ناروتو شيبودن (آرك نبوءة المعلم وانتقام ساسكي)؟",
-          "correctValue": 31,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 13,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السادس عشر في شيبودن (13)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 16 (2014): 13 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 6 (2009–10): 31 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s10-five-kage-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم العاشر من ناروتو شيبودن (قمة الكاجي الخمسة) = 25 حلقة بين الموسم السابع عشر (11) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم العاشر من ناروتو شيبودن (آرك قمة الكاجي الخمسة)؟",
-          "correctValue": 25,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 11,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع عشر في شيبودن (11)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 17 (2014): 11 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 10 (2011): 25 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s12-nine-tails-taming-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الثاني عشر من ناروتو شيبودن (ترويض الكيوبي) = 33 حلقة بين الموسم السادس عشر (13) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم الثاني عشر من ناروتو شيبودن (ترويض الكيوبي وبداية الحرب)؟",
-          "correctValue": 33,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 13,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السادس عشر في شيبودن (13)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 16 (2014): 13 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 12 (2012): 33 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-shippuden-s15-war-climax-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الخامس عشر من ناروتو شيبودن (ذروة الحرب الرابعة) = 28 حلقة بين الموسم السابع عشر (11) والموسم العشرين (45)",
-          "prompt": "كم عدد حلقات الموسم الخامس عشر من ناروتو شيبودن (ذروة حرب النينجا العظمى الرابعة)؟",
-          "correctValue": 28,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 11,
-            "max": 45,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع عشر في شيبودن (11)",
-            "rightAnchor": "الموسم العشرون في شيبودن (45)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 17 (2014): 11 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 20 (2015–16): 45 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 15 (2013–14): 28 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-og-s1-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الأول من ناروتو الجزء الأول = 35 حلقة بين الموسم السابع في شيبودن (8) والموسم الثاني في الجزء الأول (48)",
-          "prompt": "كم عدد حلقات الموسم الأول من أنمي ناروتو (الجزء الأول)؟",
-          "correctValue": 35,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 8,
-            "max": 48,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم السابع في شيبودن (8)",
-            "rightAnchor": "الموسم الثاني في الجزء الأول (48)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto: Shippuden episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto:_Shippuden_episodes",
-              "quote": "Season 7 (2010): 8 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto_episodes",
-              "quote": "Season 2 (2003–04): 48 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto_episodes",
-              "quote": "Season 1 (2002–03): 35 episodes."
-            }
-          ]
-        },
-        {
-          "key": "naruto-og-s5-episodes",
-          "variant": "arc-length",
-          "brief": "عدد حلقات الموسم الخامس والأخير من ناروتو الجزء الأول = 41 حلقة بين الموسم الأول (35) والموسم الرابع (48)",
-          "prompt": "كم عدد حلقات الموسم الخامس والأخير من أنمي ناروتو (الجزء الأول)؟",
-          "correctValue": 41,
-          "slider": {
-            "mode": "numeric-references",
-            "min": 35,
-            "max": 48,
-            "step": 1,
-            "unit": "حلقة",
-            "leftAnchor": "الموسم الأول في الجزء الأول (35)",
-            "rightAnchor": "الموسم الرابع في الجزء الأول (48)"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia — List of Naruto episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto_episodes",
-              "quote": "Season 1 (2002–03): 35 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto_episodes",
-              "quote": "Season 4 (2005–06): 48 episodes."
-            },
-            {
-              "source": "Wikipedia — List of Naruto episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Naruto_episodes",
-              "quote": "Season 5 (2006–07): 41 episodes."
-            }
-          ]
-        },
-        {
           "key": "naruto-part1-chapters",
           "variant": "milestones",
           "brief": "عدد فصول الجزء الأول من مانجا ناروتو (مع كاكاشي غايدن) = 244 فصلًا بين 72 مجلدًا و700 فصل للمانجا كاملة",
-          "prompt": "كم عدد فصول الجزء الأول من مانجا ناروتو (حتى نهاية كاكاشي غايدن)؟",
+          "prompt": "كم فصل في مانجا Naruto الأولى قبل شيبودن؟",
           "correctValue": 244,
           "slider": {
             "mode": "numeric-references",
@@ -1629,7 +1339,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "key": "naruto-part1-episodes-total",
           "variant": "milestones",
           "brief": "إجمالي حلقات أنمي ناروتو الجزء الأول = 220 حلقة بين 72 مجلدًا و500 حلقة لشيبودن",
-          "prompt": "كم إجمالي عدد حلقات أنمي ناروتو (الجزء الأول قبل شيبودن)؟",
+          "prompt": "كم حلقة في أنمي Naruto الأول قبل شيبودن؟",
           "correctValue": 220,
           "slider": {
             "mode": "numeric-references",
@@ -1662,7 +1372,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "key": "naruto-shippuden-seasons-count",
           "variant": "milestones",
           "brief": "عدد مواسم ناروتو شيبودن = 22 موسمًا بين مواسم الجزء الأول (5) وإجمالي مجلدات المانجا (72)",
-          "prompt": "كم عدد مواسم أنمي ناروتو شيبودن الكامل (من 2007 حتى 2017)؟",
+          "prompt": "كم موسم في أنمي Naruto Shippuden كله؟",
           "correctValue": 22,
           "slider": {
             "mode": "numeric-references",
@@ -1696,7 +1406,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض لقطة أنمي أصلية لشخصية من ناروتو بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (ملابس، شعر، عباءة، غيوم أكاتسوكي، ربطة أو جرة) على دائرة الألوان 0..360°. ممنوع تمامًا السؤال عن الأسود أو الأبيض أو الرمادي أو البني الباهت، وممنوع ذكر اسم اللون في السؤال. المحرك يقيس درجة اللون الدقيقة تلقائيًا من الصورة المجلوبة.",
+      "description": "تُعرض لقطة أنمي أصلية لشخصية من ناروتو بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (ملابس، شعر، عباءة، غيوم أكاتسوكي، ربطة أو جرة) على دائرة الألوان 0..360°. ممنوع تمامًا السؤال عن الأسود أو الأبيض أو الرمادي أو البني الباهت، وممنوع ذكر اسم اللون في السؤال. المحرك يقيس درجة اللون الدقيقة تلقائيًا من الصورة المجلوبة. اختر لقطة إضاءتها طبيعية والقطعة المطلوبة كبيرة وواضحة ولونها واحد. ممنوع اللقطات الليلية أو اللي عليها فلتر لون.",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
@@ -1737,7 +1447,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "voice-mimic",
       "name": "تقليد الصوت",
-      "description": "مقطع صوتي قصير (3–8 ثوانٍ) لصرخة أو جملة أو ضحكة شهيرة من أنمي ناروتو، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). اختر لحظات صوتية أيقونية وممتعة للتقليد في المجلس (مثل «راسينغان!»، «داتيبايو!»، «شينرا تينسي!»، «ساسكييي!»، ضحكة مادارا أو أوروتشيمارو). يُرفق المقطع الصوتي من شاشة المراجعة.",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) لصرخة أو جملة أو ضحكة شهيرة من أنمي ناروتو، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). اختر لحظات صوتية أيقونية وممتعة للتقليد في المجلس (مثل «راسينغان!»، «داتيبايو!»، «شينرا تينسي!»، «ساسكييي!»، ضحكة مادارا أو أوروتشيمارو). يُرفق المقطع الصوتي من شاشة المراجعة. بس الصرخات اللي يعرفها الكل، وصوت الشخصية لحاله وواضح بدون موسيقى عالية ولا أصوات ثانية.",
       "playerSolve": "اسمع نبرة الشخصية وإيقاعها في المقطع الأصلي وقلّدها بأقرب إحساس ونبرة.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1773,6 +1483,928 @@ material and licensed guides; retain Arabic and romanized accepted forms.
         }
       ],
       "capacity": 80
+    },
+    {
+      "familyKey": "episode-number",
+      "name": "في أي حلقة؟",
+      "description": "رقم الحلقة اللي صارت فيها لحظة يعرفها كل متابع. ما ينكشف فيها موت ولا نهاية. السؤال وجوابه من bank بالحرف (content-sources/anime/naruto/episode-number.json).",
+      "playerSolve": "كم حلقة شفت قبل ما توصلها؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "big-moment",
+          "name": "لحظة كبيرة",
+          "brief": "The episode of a moment everybody remembers.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "nar-ep-zabuza-death",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "مات Zabuza في الحلقة 19 من Naruto.",
+          "subject": [
+            "Zabuza",
+            "Zabuza Momochi",
+            "زابوزا"
+          ],
+          "prompt": "في أي حلقة من Naruto مات Zabuza؟",
+          "correctValue": 19,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 220,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto season 1",
+              "url": "https://en.wikipedia.org/wiki/Naruto_season_1",
+              "quote": "19 19 \"The Demon in the Snow\""
+            },
+            {
+              "source": "Wikipedia: Naruto season 1",
+              "url": "https://en.wikipedia.org/wiki/Naruto_season_1",
+              "quote": "Honouring Zabuza's dying wish to place him beside Haku"
+            },
+            {
+              "source": "Naruto Fandom: The Demon in the Snow",
+              "url": "https://naruto.fandom.com/wiki/The_Demon_in_the_Snow",
+              "quote": "is episode 19 of the original Naruto anime"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-lee-weights",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "رمى Rock Lee أوزانه في الحلقة 48 من Naruto.",
+          "subject": [
+            "Rock Lee",
+            "روك لي"
+          ],
+          "prompt": "في أي حلقة من Naruto رمى Rock Lee أوزانه؟",
+          "correctValue": 48,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 220,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto season 2",
+              "url": "https://en.wikipedia.org/wiki/Naruto_season_2",
+              "quote": "48 13 \"Gaara vs. Rock Lee: The Power of Youth Explodes!\""
+            },
+            {
+              "source": "Wikipedia: Naruto season 2",
+              "url": "https://en.wikipedia.org/wiki/Naruto_season_2",
+              "quote": "Lee then removes the heavy leg weights he was wearing, drastically increasing his speed"
+            },
+            {
+              "source": "Naruto Fandom: Gaara vs. Rock Lee: The Power of Youth Explodes!",
+              "url": "https://naruto.fandom.com/wiki/Gaara_vs._Rock_Lee:_The_Power_of_Youth_Explodes!",
+              "quote": "is episode 48 of the original Naruto anime … he has been wearing heavy leg weights and removes them"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-chidori-gaara",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "استخدم Sasuke أول Chidori في الحلقة 67 من Naruto.",
+          "subject": [
+            "Chidori",
+            "تشيدوري"
+          ],
+          "prompt": "في أي حلقة من Naruto استخدم Sasuke أول Chidori؟",
+          "correctValue": 67,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 220,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto season 2",
+              "url": "https://en.wikipedia.org/wiki/Naruto_season_2",
+              "quote": "67 32 \"Late for the Show, but Ready to Go! The Ultimate Secret Technique Is Born!\""
+            },
+            {
+              "source": "Wikipedia: Naruto season 2",
+              "url": "https://en.wikipedia.org/wiki/Naruto_season_2",
+              "quote": "Sasuke uses his new and powerful jutsu that Kakashi learned in his training, Chidori"
+            },
+            {
+              "source": "Naruto Fandom: Late for the Show, but Ready to Go! The Ultimate Secret Technique is Born!",
+              "url": "https://naruto.fandom.com/wiki/Late_for_the_Show,_but_Ready_to_Go!_The_Ultimate_Secret_Technique_is_Born!",
+              "quote": "is episode 67 of the original Naruto anime … Sasuke decides to use his new technique: Chidori"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-rasengan-kabuto",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "انضرب Kabuto بالـRasengan في الحلقة 94 من Naruto.",
+          "subject": [
+            "Rasengan",
+            "راسنقان"
+          ],
+          "prompt": "في أي حلقة من Naruto انضرب Kabuto بالـRasengan؟",
+          "correctValue": 94,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 220,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto season 3",
+              "url": "https://en.wikipedia.org/wiki/Naruto_season_3",
+              "quote": "94 11 \"Attack! Fury of the Rasengan!\""
+            },
+            {
+              "source": "Wikipedia: Naruto season 3",
+              "url": "https://en.wikipedia.org/wiki/Naruto_season_3",
+              "quote": "creating a shadow clone and pulling off a complete Rasengan and manages to defeat Kabuto"
+            },
+            {
+              "source": "Naruto Fandom: Attack! Fury of the Rasengan!",
+              "url": "https://naruto.fandom.com/wiki/Attack!_Fury_of_the_Rasengan!",
+              "quote": "is episode 94 of the original Naruto anime … Naruto creates and delivers a perfect Rasengan to Kabuto's stomach"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-valley-end",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "انتهى قتال Naruto vs Sasuke في Valley of the End في الحلقة 134 من Naruto.",
+          "subject": [
+            "Naruto vs Sasuke",
+            "Valley of the End"
+          ],
+          "prompt": "في أي حلقة من Naruto انتهى قتال Naruto وSasuke؟",
+          "correctValue": 134,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 220,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto season 4",
+              "url": "https://en.wikipedia.org/wiki/Naruto_season_4",
+              "quote": "134 3 \"The End of Tears\""
+            },
+            {
+              "source": "Wikipedia: Naruto season 4",
+              "url": "https://en.wikipedia.org/wiki/Naruto_season_4",
+              "quote": "The dome disappears and Sasuke stands over Naruto in victory"
+            },
+            {
+              "source": "Naruto Fandom: The End of Tears",
+              "url": "https://naruto.fandom.com/wiki/The_End_of_Tears",
+              "quote": "is episode 134 of the original Naruto anime … revealing that Sasuke has emerged as the victor in their fight"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-gaara-death",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "مات Gaara في الحلقة 17 من Naruto Shippuden.",
+          "subject": [
+            "Gaara",
+            "قارا"
+          ],
+          "prompt": "في أي حلقة من Naruto Shippuden مات Gaara؟",
+          "correctValue": 17,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 500,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 1",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_1",
+              "quote": "17 17 \"The Death of Gaara!\""
+            },
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 1",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_1",
+              "quote": "The Akatsuki finishes the sealing of Shukaku into the Gedo Statue which apparently kills Gaara"
+            },
+            {
+              "source": "Naruto Fandom: The Death of Gaara!",
+              "url": "https://naruto.fandom.com/wiki/The_Death_of_Gaara!",
+              "quote": "is episode 17 of the Naruto: Shippūden anime"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-jiraiya-death",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "مات Jiraiya في الحلقة 133 من Naruto Shippuden.",
+          "subject": [
+            "Jiraiya",
+            "جيرايا"
+          ],
+          "prompt": "في أي حلقة من Naruto Shippuden مات Jiraiya؟",
+          "correctValue": 133,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 500,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 6",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_6",
+              "quote": "133 21 \"The Tale of Jiraiya the Gallant\""
+            },
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 6",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_6",
+              "quote": "Pain then blasts him into the ocean, where Jiraiya dies happy"
+            },
+            {
+              "source": "Naruto Fandom: The Tale of Jiraiya the Gallant (episode)",
+              "url": "https://naruto.fandom.com/wiki/The_Tale_of_Jiraiya_the_Gallant_(episode)",
+              "quote": "is episode 133 of the Naruto: Shippūden anime"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-itachi-death",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "مات Itachi في الحلقة 138 من Naruto Shippuden.",
+          "subject": [
+            "Itachi",
+            "Itachi Uchiha",
+            "ايتاشي"
+          ],
+          "prompt": "في أي حلقة من Naruto Shippuden مات Itachi؟",
+          "correctValue": 138,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 500,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 6",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_6",
+              "quote": "138 26 \"The End\""
+            },
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 6",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_6",
+              "quote": "Itachi taps Sasuke on his forehead and collapses onto the ground, dead"
+            },
+            {
+              "source": "Naruto Fandom: The End",
+              "url": "https://naruto.fandom.com/wiki/The_End",
+              "quote": "is episode 138 of the Naruto: Shippūden anime … proceeds to poke his forehead before collapsing down to the floor, dead"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-pain-village",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "دمّر Pain القرية في الحلقة 162 من Naruto Shippuden.",
+          "subject": [
+            "Pain",
+            "بين"
+          ],
+          "prompt": "في أي حلقة من Naruto Shippuden دمّر Pain القرية؟",
+          "correctValue": 162,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 500,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 8",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_8",
+              "quote": "162 11 \"Pain to the World\""
+            },
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 8",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_8",
+              "quote": "uses his gravity-manipulating Deva Path ability to completely destroy the Hidden Leaf Village"
+            },
+            {
+              "source": "Naruto Fandom: Pain to the World",
+              "url": "https://naruto.fandom.com/wiki/Pain_to_the_World",
+              "quote": "is episode 162 of the Naruto: Shippūden anime"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-hinata-love",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "اعترفت Hinata بحبها في الحلقة 166 من Naruto Shippuden.",
+          "subject": [
+            "Hinata",
+            "Hinata Hyūga",
+            "هيناتا"
+          ],
+          "prompt": "في أي حلقة من Naruto Shippuden اعترفت Hinata بحبها؟",
+          "correctValue": 166,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 500,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 8",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_8",
+              "quote": "166 15 \"Confessions\""
+            },
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 8",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_8",
+              "quote": "finally admitting her love for Naruto as she fights a losing battle against Pain"
+            },
+            {
+              "source": "Naruto Fandom: Confessions",
+              "url": "https://naruto.fandom.com/wiki/Confessions",
+              "quote": "She tells Naruto that she loves him"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-tobi-mask",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "انكسر قناع Tobi في الحلقة 343 من Naruto Shippuden.",
+          "subject": [
+            "Tobi",
+            "Obito Uchiha",
+            "توبي"
+          ],
+          "prompt": "في أي حلقة من Naruto Shippuden انكسر قناع Tobi؟",
+          "correctValue": 343,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 500,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 15",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_15",
+              "quote": "343 23 \"Who Are You?\""
+            },
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 15",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_15",
+              "quote": "the Rasengan shatters his mask"
+            },
+            {
+              "source": "Naruto Fandom: Who Are You?",
+              "url": "https://naruto.fandom.com/wiki/Who_Are_You%3F",
+              "quote": "is episode 343 of the Naruto: Shippūden anime"
+            }
+          ]
+        },
+        {
+          "key": "nar-ep-neji-death",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "مات Neji في الحلقة 364 من Naruto Shippuden.",
+          "subject": [
+            "Neji",
+            "Neji Hyūga",
+            "نيجي"
+          ],
+          "prompt": "في أي حلقة من Naruto Shippuden مات Neji؟",
+          "correctValue": 364,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 500,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 17",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_17",
+              "quote": "364 3 \"The Ties That Bind\""
+            },
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 17",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_17",
+              "quote": "including Neji, who dies saving Naruto and Hinata"
+            },
+            {
+              "source": "Naruto Fandom: The Ties That Bind",
+              "url": "https://naruto.fandom.com/wiki/The_Ties_That_Bind",
+              "quote": "is episode 364 of the Naruto: Shippūden anime … Neji succumbs to his wounds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-height",
+      "name": "كم طوله؟",
+      "description": "طول شخصية مشهورة بالسنتيمتر، من الرقم الرسمي بس. السؤال وجوابه من bank بالحرف (content-sources/anime/naruto/height.json).",
+      "playerSolve": "حطه جنب واحد تعرف طوله.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "height",
+          "name": "كم طوله؟",
+          "brief": "The official height of a character everybody knows.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 12
+        }
+      ],
+      "capacity": 12,
+      "bank": [
+        {
+          "key": "nar-h-naruto",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Naruto في Shippuden هو 166 سم.",
+          "subject": [
+            "Naruto",
+            "Naruto Uzumaki",
+            "ناروتو"
+          ],
+          "prompt": "كم سنتيمتر طول Naruto في Shippuden؟",
+          "correctValue": 166,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Naruto Uzumaki",
+              "url": "https://naruto.fandom.com/wiki/Naruto_Uzumaki",
+              "quote": "Part II: 166 cm 1.66 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-sasuke",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Sasuke في Shippuden هو 168 سم.",
+          "subject": [
+            "Sasuke",
+            "Sasuke Uchiha",
+            "ساسكي"
+          ],
+          "prompt": "كم سنتيمتر طول Sasuke في Shippuden؟",
+          "correctValue": 168,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Sasuke Uchiha",
+              "url": "https://naruto.fandom.com/wiki/Sasuke_Uchiha",
+              "quote": "Part II: 168 cm 1.68 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-sakura",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Sakura في Shippuden هو 161 سم.",
+          "subject": [
+            "Sakura",
+            "Sakura Haruno",
+            "ساكورا"
+          ],
+          "prompt": "كم سنتيمتر طول Sakura في Shippuden؟",
+          "correctValue": 161,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Sakura Haruno",
+              "url": "https://naruto.fandom.com/wiki/Sakura_Haruno",
+              "quote": "Part II: 161 cm 1.61 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-kakashi",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Kakashi هو 181 سم.",
+          "subject": [
+            "Kakashi",
+            "Kakashi Hatake",
+            "كاكاشي"
+          ],
+          "prompt": "كم سنتيمتر طول Kakashi؟",
+          "correctValue": 181,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Kakashi Hatake",
+              "url": "https://naruto.fandom.com/wiki/Kakashi_Hatake",
+              "quote": "Part I: 181 cm 1.81 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-itachi",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Itachi في Shippuden هو 178 سم.",
+          "subject": [
+            "Itachi",
+            "Itachi Uchiha",
+            "ايتاشي"
+          ],
+          "prompt": "كم سنتيمتر طول Itachi في Shippuden؟",
+          "correctValue": 178,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Itachi Uchiha",
+              "url": "https://naruto.fandom.com/wiki/Itachi_Uchiha",
+              "quote": "Part II: 178 cm 1.78 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-rock-lee",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Rock Lee في Shippuden هو 172 سم.",
+          "subject": [
+            "Rock Lee",
+            "روك لي"
+          ],
+          "prompt": "كم سنتيمتر طول Rock Lee في Shippuden؟",
+          "correctValue": 172,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Rock Lee",
+              "url": "https://naruto.fandom.com/wiki/Rock_Lee",
+              "quote": "Part II: 172 cm 1.72 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-might-guy",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Might Guy هو 184 سم.",
+          "subject": [
+            "Might Guy",
+            "قاي"
+          ],
+          "prompt": "كم سنتيمتر طول Might Guy؟",
+          "correctValue": 184,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Might Guy",
+              "url": "https://naruto.fandom.com/wiki/Might_Guy",
+              "quote": "Part I: 184 cm 1.84 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-kisame",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Kisame هو 195 سم.",
+          "subject": [
+            "Kisame",
+            "Kisame Hoshigaki",
+            "كيسامي"
+          ],
+          "prompt": "كم سنتيمتر طول Kisame؟",
+          "correctValue": 195,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Kisame Hoshigaki",
+              "url": "https://naruto.fandom.com/wiki/Kisame_Hoshigaki",
+              "quote": "Part I: 195 cm 1.95 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-hinata",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Hinata في Shippuden هو 160 سم.",
+          "subject": [
+            "Hinata",
+            "Hinata Hyūga",
+            "هيناتا"
+          ],
+          "prompt": "كم سنتيمتر طول Hinata في Shippuden؟",
+          "correctValue": 160,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Hinata Hyūga",
+              "url": "https://naruto.fandom.com/wiki/Hinata_Hy%C5%ABga",
+              "quote": "Part II: 160 cm 1.6 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-shikamaru",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Shikamaru في Shippuden هو 170 سم.",
+          "subject": [
+            "Shikamaru",
+            "Shikamaru Nara",
+            "شيكامارو"
+          ],
+          "prompt": "كم سنتيمتر طول Shikamaru في Shippuden؟",
+          "correctValue": 170,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Shikamaru Nara",
+              "url": "https://naruto.fandom.com/wiki/Shikamaru_Nara",
+              "quote": "Part II: 170 cm 1.7 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-madara",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Madara هو 179 سم.",
+          "subject": [
+            "Madara",
+            "Madara Uchiha",
+            "مادارا"
+          ],
+          "prompt": "كم سنتيمتر طول Madara؟",
+          "correctValue": 179,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Madara Uchiha",
+              "url": "https://naruto.fandom.com/wiki/Madara_Uchiha",
+              "quote": "Part II: 179 cm 1.79 m"
+            }
+          ]
+        },
+        {
+          "key": "nar-h-deidara",
+          "variant": "height",
+          "difficulty": "hard",
+          "brief": "طول Deidara هو 166 سم.",
+          "subject": [
+            "Deidara",
+            "ديدارا"
+          ],
+          "prompt": "كم سنتيمتر طول Deidara؟",
+          "correctValue": 166,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Naruto Fandom: Deidara",
+              "url": "https://naruto.fandom.com/wiki/Deidara",
+              "quote": "Part II: 166 cm 1.66 m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "whose-eyes",
+      "name": "عيون مين؟",
+      "description": "لقطة أنمي أصلية مقصوصة على العيون بس، لشخصية تنعرف من عيونها. الشخصيات المسموحة بس اللي في answers. الوجه كامل ما يبين، وما فيها كتابة ولا ترجمة ولا كوزبلاي. imageSubject: اسم الشخصية بالإنجليزي ثم «eyes close-up».",
+      "playerSolve": "العيون لحالها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "eyes",
+          "name": "العيون",
+          "brief": "The eyes alone filling the frame, from the anime itself.",
+          "capacity": 8,
+          "prompt": "عيون مين؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 8,
+      "answers": [
+        {
+          "answer": "Itachi",
+          "accepted": [
+            "إيتاشي"
+          ],
+          "search": "Itachi",
+          "closeUpPart": "red Sharingan eyes with the long lines beneath them"
+        },
+        {
+          "answer": "Kakashi",
+          "accepted": [
+            "كاكاشي"
+          ],
+          "search": "Kakashi",
+          "closeUpPart": "one eye showing between the mask and the headband"
+        },
+        {
+          "answer": "Gaara",
+          "accepted": [
+            "غارا"
+          ],
+          "search": "Gaara",
+          "closeUpPart": "pale green eyes with thick black rings"
+        },
+        {
+          "answer": "Hinata",
+          "accepted": [
+            "هيناتا"
+          ],
+          "search": "Hinata",
+          "closeUpPart": "pale lavender eyes with no clear pupils"
+        },
+        {
+          "answer": "Pain",
+          "accepted": [
+            "بين"
+          ],
+          "search": "Pain",
+          "closeUpPart": "grey Rinnegan eyes with rings around the pupil"
+        },
+        {
+          "answer": "Rock Lee",
+          "accepted": [
+            "روك لي"
+          ],
+          "search": "Rock Lee",
+          "closeUpPart": "round black eyes under very thick eyebrows"
+        },
+        {
+          "answer": "Orochimaru",
+          "accepted": [
+            "أوروتشيمارو"
+          ],
+          "search": "Orochimaru",
+          "closeUpPart": "yellow snake eyes with purple markings"
+        },
+        {
+          "answer": "Sasuke",
+          "accepted": [
+            "ساسكي"
+          ],
+          "search": "Sasuke",
+          "closeUpPart": "black eyes or a red Sharingan"
+        }
+      ]
     }
   ]
 }

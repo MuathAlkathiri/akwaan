@@ -103,123 +103,117 @@ unstable claim. Arabic fandom spellings must match established usage
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «هاري بوتر 2» (Chamber of Secrets)، ليش سحر دوبي الكرة المجنونة اللي كسرت ذراع هاري؟ | يبيه يترك المدرسة ويرجع | أمره سيده لوسيوس يأذيه · يبي يوقف المباراة لدراكو · يبي يكشف كذب لوكهارت |
-| في «هاري بوتر 5» (Order of the Phoenix)، ليش صار سنيب يعطي هاري دروس خاصة لحاله؟ | يتعلم يقفل عقله عن فولدمورت | يتعلم وصفات تنجحه بالاختبار · يتعلم يبارز أتباع فولدمورت · يتعلم يخبي جيشه عن أمبريدج |
-| في «وحوش مذهلة» (Fantastic Beasts)، ليش كان جيكوب في البنك يوم قابل نيوت؟ | يبي قرض يفتح به مخبز | يبي وظيفة حارس هناك · يبي يبيع خاتم جدته · يبي يصرف راتب المصنع |
-| في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)، ليش اقتنع باربوسا إن إليزابيث هي اللي يحتاجها لفك اللعنة؟ | قالت إن اسم عائلتها ترنر | عرفت تقرا نقوش القلادة · قالت إنها بنت جاك سبارو · سمعها تغني أغنية القراصنة |
-| في «نارنيا 1» (The Lion, the Witch and the Wardrobe)، ليش دخل الإخوة الأربعة كلهم الدولاب مع بعض؟ | كسروا نافذة وانحاشوا من المربية | كانوا يلعبون الغميضة بالمطر · سمعوا صوت الطيارات فوقهم · لوسي تحدتهم يدخلون معها |
-| في «نارنيا 1» (The Lion, the Witch and the Wardrobe)، وش كان قصد تومنوس يوم عزف الناي للوسي في بيته؟ | ينومها ويسلمها للساحرة | ينسيها طريق الرجعة لبيتها · ينادي أصحابه يشوفون البشرية · يخبي صوتها عن الذيابة |
-| في «نارنيا 2» (Prince Caspian)، وش الحدث اللي خلى حياة كاسبيان بخطر وهربه من القصر بالليل؟ | زوجة عمه ولدت ولد | عمه مات فجأة بفراشه · البوق السحري انسرق منه · أهل نارنيا هجموا على القصر |
-| في «نارنيا 2» (Prince Caspian)، جيش ميراز أكبر بكثير، فليش وافق يبارز بيتر لحاله؟ | خاف يطلع جبان قدام رجاله | يبي يوفر جنوده لحرب ثانية · بيتر وعده يسلم له كاسبيان · كان يظن إن بيتر مصاب |
-| في «نارنيا 3» (The Voyage of the Dawn Treader)، ليش خطفت المخلوقات المخفية لوسي من المخيم؟ | تقرا لهم تعويذة تظهرهم | تعالج ملكهم بقارورتها السحرية · تدلهم على مكان السيوف · تصير خادمة عند الساحر |
-| في «جومانجي» (Welcome to the Jungle)، ليش تحولت جومانجي من لعبة لوح إلى لعبة فيديو؟ | أليكس ما اهتم بألعاب اللوح | أليكس كسر اللوح بالغلط · أبو أليكس رماها بالبحر · النرد ضاع بين الرمل |
-| في «جومانجي» (The Next Level)، ليش رجع سبنسر للعبة بإرادته؟ | اشتاق يحس إنه قوي | نسي جوهرة ثمينة هناك · يبي ينقذ جده المخطوف · تحداه أصحابه يرجع |
+| ليش سحر دوبي الكرة ضد هاري في «Harry Potter 2»؟ | يبيه يترك المدرسة ويرجع | أمره سيده لوسيوس يأذيه · يبي يوقف المباراة لدراكو · يبي يكشف كذب لوكهارت |
+| ليش أخذ هاري دروس خاصة عند سنيب في «Harry Potter 5»؟ | يتعلم يقفل عقله عن فولدمورت | يتعلم وصفات تنجحه بالاختبار · يتعلم يبارز أتباع فولدمورت · يتعلم يخبي جيشه عن أمبريدج |
+| ليش كان جيكوب في البنك في «Fantastic Beasts»؟ | يبي قرض يفتح به مخبز | يبي وظيفة حارس هناك · يبي يبيع خاتم جدته · يبي يصرف راتب المصنع |
+| ليش حسب باربوسا إليزابيث تفك اللعنة في «Pirates of the Caribbean 1»؟ | قالت إن اسم عائلتها ترنر | عرفت تقرا نقوش القلادة · قالت إنها بنت جاك سبارو · سمعها تغني أغنية القراصنة |
+| ليش دخل الإخوة الأربعة الدولاب مع بعض في «Narnia 1»؟ | كسروا نافذة وانحاشوا من المربية | كانوا يلعبون الغميضة بالمطر · سمعوا صوت الطيارات فوقهم · لوسي تحدتهم يدخلون معها |
+| ليش عزف تومنوس الناي للوسي في «Narnia 1»؟ | ينومها ويسلمها للساحرة | ينسيها طريق الرجعة لبيتها · ينادي أصحابه يشوفون البشرية · يخبي صوتها عن الذيابة |
+| وش الحدث اللي خلى كاسبيان يهرب في «Narnia 2»؟ | زوجة عمه ولدت ولد | عمه مات فجأة بفراشه · البوق السحري انسرق منه · أهل نارنيا هجموا على القصر |
+| ليش وافق ميراز يبارز بيتر في «Narnia 2»؟ | خاف يطلع جبان قدام رجاله | يبي يوفر جنوده لحرب ثانية · بيتر وعده يسلم له كاسبيان · كان يظن إن بيتر مصاب |
+| ليش خطفت المخلوقات المخفية لوسي في «Narnia 3»؟ | تقرا لهم تعويذة تظهرهم | تعالج ملكهم بقارورتها السحرية · تدلهم على مكان السيوف · تصير خادمة عند الساحر |
+| ليش صارت جومانجي لعبة فيديو في «Welcome to the Jungle»؟ | أليكس ما اهتم بألعاب اللوح | أليكس كسر اللوح بالغلط · أبو أليكس رماها بالبحر · النرد ضاع بين الرمل |
+| ليش رجع سبنسر للعبة في «Jumanji: The Next Level»؟ | اشتاق يحس إنه قوي | نسي جوهرة ثمينة هناك · يبي ينقذ جده المخطوف · تحداه أصحابه يرجع |
 
 ### ليش سواها؟ › كيف سواها؟ (`fan-why` › `plan`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «هاري بوتر 1» (Philosopher's Stone)، كيف غطت هيرميون على هاري ورون قدام الأساتذة بعد هجوم الترول؟ | قالت إنها راحت تدور عليه | قالت إنها ضاعت بالممرات · قالت إن نيفل طلب مساعدتها · قالت إن سنيب أرسلها هناك |
-| في «سيد الخواتم 1» (The Fellowship of the Ring)، كيف طلب غاندالف النجدة وهو محبوس فوق برج سارومان؟ | همس لفراشة صغيرة | ولع نار فوق البرج · صفر لحصانه الأبيض · رمى عصاه من فوق |
-| في «سيد الخواتم 3» (The Return of the King)، كيف خلى غولوم فرودو يطرد سام؟ | اتهمه إنه أكل خبزهم | خبى الخاتم في شنطته · قال إنه باعهم للأورك · سرق سيف فرودو باسمه |
-| في «الهوبيت 1» (An Unexpected Journey)، كيف نجا الأقزام من الترول الثلاثة اللي كانوا بيطبخونهم؟ | بيلبو شغلهم لين طلع الفجر | بيلبو لبس الخاتم وفكهم · ثورين غلبهم بسيفه الجديد · النسور شالتهم من فوق النار |
-| في «قراصنة الكاريبي 3» (At World's End)، كيف طلعت السفينة من عالم ديفي جونز؟ | قلبوها وقت الغروب | نزلوا بها من شلال · حرقوا أشرعتها كلها · جروها وسط الرمل |
+| وش كذبت هيرميون بعد هجوم الترول في «Harry Potter 1»؟ | قالت إنها راحت تدور عليه | قالت إنها ضاعت بالممرات · قالت إن نيفل طلب مساعدتها · قالت إن سنيب أرسلها هناك |
+| كيف طلب غاندالف النجدة من البرج في «The Fellowship of the Ring»؟ | همس لفراشة صغيرة | ولع نار فوق البرج · صفر لحصانه الأبيض · رمى عصاه من فوق |
+| كيف خلى غولوم فرودو يطرد سام في «The Return of the King»؟ | اتهمه إنه أكل خبزهم | خبى الخاتم في شنطته · قال إنه باعهم للأورك · سرق سيف فرودو باسمه |
+| كيف نجا الأقزام من الترول الثلاثة في «The Hobbit 1»؟ | بيلبو شغلهم لين طلع الفجر | بيلبو لبس الخاتم وفكهم · ثورين غلبهم بسيفه الجديد · النسور شالتهم من فوق النار |
+| كيف طلعت السفينة من عالم ديفي جونز في «Pirates of the Caribbean 3»؟ | قلبوها وقت الغروب | نزلوا بها من شلال · حرقوا أشرعتها كلها · جروها وسط الرمل |
 
 ### وش صار بعدها؟ › وش صار بعدها؟ (`fan-moments` › `next-move`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «هاري بوتر 6» (Half-Blood Prince)، وش سوى دراكو يوم كشف هاري يتجسس عليه بالقطار؟ | كسر خشمه وغطاه بالعباءة | سرق عباءته ورماه برا · بلغ سنيب وسلمه له · حبسه بصندوق ملابسه |
-| في «هاري بوتر 4» (Goblet of Fire)، وش سوى مودي بدراكو يوم رفع عصاه على هاري من ورا؟ | حوله إلى نمس صغير | حوله إلى ضفدع كبير · علقه من رجله بالهوا · لصقه على جدار الساحة |
-| في «هاري بوتر 5» (Order of the Phoenix)، كيف ودع التوأم فريد وجورج المدرسة قدام أمبريدج؟ | فجروا ألعاب نارية وقت الاختبار | ملوا مكتبها بالضفادع الحية · خلوا كراسي الصالة تطير · أطلقوا ترول بصالة الطعام |
-| في «سيد الخواتم 1» (The Fellowship of the Ring)، وش صار يوم ضرب غيملي الخاتم بفأسه؟ | تكسر الفأس والخاتم سليم | انشق الخاتم ورجع التحم · طار الخاتم لين فرودو · وقف الفأس قبل يلمسه |
-| في «سيد الخواتم 1» (The Fellowship of the Ring)، وش سبب الضجة اللي كشفت مكانهم داخل مناجم موريا؟ | بيبين طيح هيكل عظمي بالبير | غيملي صاح عند قبر قريبه · سام كسر قدوره على الدرج · بورومير دق الباب بدرعه |
-| في «سيد الخواتم 3» (The Return of the King)، وش شاف بيبين يوم لمس كرة سارومان السحرية بالليل؟ | شجرة بيضا وسط النار | قرية الهوبيت وهي تحترق · فرودو مربوط عند البركان · جيش الأموات يطلع من الجبل |
-| في «قراصنة الكاريبي 5» (Dead Men Tell No Tales)، وش الغلطة اللي فكت حبس سالازار وطاقمه الأشباح؟ | جاك تنازل عن بوصلته | هنري فتح صندوق جونز · كارينا حلت خريطة النجوم · باربوسا غرق سفينتهم القديمة |
-| في «جومانجي» الأول، ليش تحول بيتر الصغير إلى قرد؟ | حاول يغش بالنرد | أكل من نبتة غريبة · قرود المطبخ عضته · رمى النرد بغير دوره |
+| وش سوى دراكو بهاري في القطار في «Harry Potter 6»؟ | كسر خشمه وغطاه بالعباءة | سرق عباءته ورماه برا · بلغ سنيب وسلمه له · حبسه بصندوق ملابسه |
+| وش سوى مودي بدراكو في «Harry Potter 4»؟ | حوله إلى نمس صغير | حوله إلى ضفدع كبير · علقه من رجله بالهوا · لصقه على جدار الساحة |
+| كيف ودّع فريد وجورج المدرسة في «Harry Potter 5»؟ | فجروا ألعاب نارية وقت الاختبار | ملوا مكتبها بالضفادع الحية · خلوا كراسي الصالة تطير · أطلقوا ترول بصالة الطعام |
+| وش صار يوم ضرب غيملي الخاتم في «The Fellowship of the Ring»؟ | تكسر الفأس والخاتم سليم | انشق الخاتم ورجع التحم · طار الخاتم لين فرودو · وقف الفأس قبل يلمسه |
+| وش سبب الضجة داخل مناجم موريا في «The Fellowship of the Ring»؟ | بيبين طيح هيكل عظمي بالبير | غيملي صاح عند قبر قريبه · سام كسر قدوره على الدرج · بورومير دق الباب بدرعه |
+| وش شاف بيبين بالكرة السحرية في «The Return of the King»؟ | شجرة بيضا وسط النار | قرية الهوبيت وهي تحترق · فرودو مربوط عند البركان · جيش الأموات يطلع من الجبل |
+| وش فك حبس سالازار وطاقمه في «Pirates of the Caribbean 5»؟ | جاك تنازل عن بوصلته | هنري فتح صندوق جونز · كارينا حلت خريطة النجوم · باربوسا غرق سفينتهم القديمة |
+| ليش تحول بيتر إلى قرد في «Jumanji» الأول؟ | حاول يغش بالنرد | أكل من نبتة غريبة · قرود المطبخ عضته · رمى النرد بغير دوره |
 
 ### وش صار بعدها؟ › التفصيلة الغريبة (`fan-moments` › `odd-detail`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)، ليش أغمي على إليزابيث وطاحت من القلعة بالبحر؟ | مشد فستانها كتم نفسها | شافت سفينة القراصنة تقرب · ما أكلت شي من الصبح · القلادة سحبتها للموية |
-| في «هاري بوتر 2» (Chamber of Secrets)، وش الغلطة اللي خربت تنكر هيرميون بالشراب؟ | الشعرة طلعت شعرة قطة | شربت نصف الكمية بس · الشراب كان منتهي وقديم · حطت شعرتين من شخصين |
-| في «هاري بوتر 6» (Half-Blood Prince)، على أي هيئة كان سلغهورن متخفي يوم زاره ديمبلدور وهاري؟ | كنبة داخل الصالة | ساعة جدارية كبيرة · قطة نايمة بالزاوية · لوحة فوق المدفأة |
-| في «هاري بوتر 6» (Half-Blood Prince)، وش سر تألق رون بالمباراة بعد ما شرب كاسه؟ | هاري أوهمه إن فيه جرعة حظ | هاري حط له جرعة حظ · هيرميون سحرت مضربه بالسر · سلغهورن أعطاه جرعة شجاعة |
-| في «هاري بوتر 6» (Half-Blood Prince)، ليش صار رون فجأة يهذي بحب روميلدا؟ | أكل شوكولاتة جاية لهاري | شم عطر بمحل أخوانه · شرب من كأس لافندر · قرا رسالة حب مسحورة |
-| في «وحوش مذهلة» (Fantastic Beasts)، كيف وصلت شنطة وحوش نيوت لبيت جيكوب؟ | تبدلت شنطهم بالغلط | سرقها من البنك · نيوت خباها عنده · لقاها على رصيف الميناء |
-| في «الهوبيت 2» (The Desolation of Smaug)، مين طلع الدب الضخم اللي طارد الأقزام لين البيت؟ | صاحب البيت نفسه | حارس ملك الجان · ساحر صديق غاندالف · وحش أرسله الأورك |
-| في «قراصنة الكاريبي 3» (At World's End)، وش اللي شال سفينة جاك من وسط الصحراء لين البحر؟ | آلاف السلطعونات الصغيرة | نسخ جاك الكثيرة · موجة رمل عملاقة · طاقم من الهياكل العظمية |
-| في «قراصنة الكاريبي 4» (On Stranger Tides)، وش صار في سفينة اللؤلؤة السوداء؟ | انحبست مصغرة داخل قارورة | غرقت قدام شاطئ الحوريات · صارت سفينة ملك بريطانيا · اندفنت تحت رمل جزيرة |
-| في «نارنيا 3» (The Voyage of the Dawn Treader)، كيف وصلوا لوسي وإدموند ويوستاس إلى نارنيا؟ | موية طلعت من لوحة | باب انفتح بمحطة القطار · دولاب ببيت خالتهم · بوق نفخه كاسبيان |
-| في «جومانجي» (Welcome to the Jungle)، كم كان أليكس يظن إنه صار له داخل اللعبة؟ | كم شهر بس | كم يوم بس · سنتين تقريباً · عشر سنين تقريباً |
-| في «سيد الخواتم 2» (The Two Towers)، وش نقطة ضعف قلعة هيلم اللي عرفها سارومان؟ | فتحة تصريف تحت السور | بوابة خشب بلا حراس · نفق قديم للأقزام · برج مهدوم من الخلف |
+| ليش طاحت إليزابيث من القلعة في «Pirates of the Caribbean 1»؟ | مشد فستانها كتم نفسها | شافت سفينة القراصنة تقرب · ما أكلت شي من الصبح · القلادة سحبتها للموية |
+| وش خرّب تنكر هيرميون في «Harry Potter 2»؟ | الشعرة طلعت شعرة قطة | شربت نصف الكمية بس · الشراب كان منتهي وقديم · حطت شعرتين من شخصين |
+| وش كان سلغهورن متنكر فيه في «Harry Potter 6»؟ | كنبة داخل الصالة | ساعة جدارية كبيرة · قطة نايمة بالزاوية · لوحة فوق المدفأة |
+| وش سر تألق رون بالمباراة في «Harry Potter 6»؟ | هاري أوهمه إن فيه جرعة حظ | هاري حط له جرعة حظ · هيرميون سحرت مضربه بالسر · سلغهورن أعطاه جرعة شجاعة |
+| ليش صار رون يهذي بحب روميلدا في «Harry Potter 6»؟ | أكل شوكولاتة جاية لهاري | شم عطر بمحل أخوانه · شرب من كأس لافندر · قرا رسالة حب مسحورة |
+| كيف وصلت شنطة الوحوش لجيكوب في «Fantastic Beasts»؟ | تبدلت شنطهم بالغلط | سرقها من البنك · نيوت خباها عنده · لقاها على رصيف الميناء |
+| مين الدب اللي طارد الأقزام في «The Hobbit 2»؟ | صاحب البيت نفسه | حارس ملك الجان · ساحر صديق غاندالف · وحش أرسله الأورك |
+| وش شال سفينة جاك من الصحراء في «Pirates of the Caribbean 3»؟ | آلاف السلطعونات الصغيرة | نسخ جاك الكثيرة · موجة رمل عملاقة · طاقم من الهياكل العظمية |
+| وش صار بسفينة اللؤلؤة السوداء في «Pirates of the Caribbean 4»؟ | انحبست مصغرة داخل قارورة | غرقت قدام شاطئ الحوريات · صارت سفينة ملك بريطانيا · اندفنت تحت رمل جزيرة |
+| كيف دخلت لوسي وإدموند ويوستاس نارنيا في «Narnia 3»؟ | موية طلعت من لوحة | باب انفتح بمحطة القطار · دولاب ببيت خالتهم · بوق نفخه كاسبيان |
+| كم كان أليكس يحسب له باللعبة في «Welcome to the Jungle»؟ | كم شهر بس | كم يوم بس · سنتين تقريباً · عشر سنين تقريباً |
+| وش نقطة ضعف قلعة هيلم في «The Two Towers»؟ | فتحة تصريف تحت السور | بوابة خشب بلا حراس · نفق قديم للأقزام · برج مهدوم من الخلف |
 
 ### قانون الفيلم › وش القانون؟ (`fan-rules` › `world-rule`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «هاري بوتر 2» (Chamber of Secrets)، ليش تجمد ضحايا الوحش بدل ما يموتون؟ | ما طاحت عينهم بعينه مباشرة | كانوا لابسين تمايم حماية · الوحش كان ضعيف وصغير · دوبي خفف السحر عنهم |
-| في «هاري بوتر 5» (Order of the Phoenix)، مين يقدر يشوف الخيول السودا اللي تجر العربات؟ | اللي شاف أحد يموت | اللي عمره فوق سبعطعش · اللي من عائلة سحرة · اللي ما يخاف منها |
-| في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)، متى يبان شكل طاقم باربوسا الحقيقي؟ | إذا وقفوا تحت القمر | إذا انجرحوا بالسيف · إذا لمسوا ذهب الصندوق · إذا طلعت عليهم الشمس |
-| في «قراصنة الكاريبي 3» (At World's End)، ليش كان شبه مستحيل إن أسياد القراصنة يختارون ملك لهم؟ | كل واحد يصوت لنفسه | لازم يوافق ديفي جونز · الكتاب القديم ضاع منهم · شرطه يغلب الكل بالسيف |
-| في «سيد الخواتم 3» (The Return of the King)، ليش انلعن جيش الأموات اللي بالجبل؟ | هربوا بعد ما عاهدوا الملك | سرقوا كنز ملوك غوندور · حاربوا مع جيش ساورون · قتلوا ملكهم وهو نايم |
-| في «نارنيا 1» (The Lion, the Witch and the Wardrobe)، رجعت لوسي بعد ساعات عند تومنوس، كم مر وقت ببيت البروفيسور؟ | لحظات ما تنحسب | ساعات بنفس المدة · ليلة كاملة وصباحها · أسبوع وهم يدورونها |
-| في «جومانجي» الأول، وش كان لازم يصير عشان يطلع ألان من الغابة؟ | النرد يوقف على 5 أو 8 | النرد يوقف على 6 أو 12 · أحد يلعب الدور بداله · القطعة ترجع لأول اللوح |
-| في «جومانجي» (Welcome to the Jungle)، وش من نقاط ضعف فينبار القصير، شخصية كيفن هارت؟ | أكل الكيك | قرصة بعوضة · سم أفعى · ريحة الورد |
-| في «جومانجي» (The Next Level)، وش كانت مشكلة مايلو يوم صار هو خبير الحيوانات؟ | يطول لين يقول المعلومة | يخاف من كل الحيوانات · يلخبط بين أسماء الحيوانات · يرفض يساعد صديقه إيدي |
+| ليش تجمد ضحايا الوحش وما ماتوا في «Harry Potter 2»؟ | ما طاحت عينهم بعينه مباشرة | كانوا لابسين تمايم حماية · الوحش كان ضعيف وصغير · دوبي خفف السحر عنهم |
+| مين يشوف الخيول اللي تجر العربات في «Harry Potter 5»؟ | اللي شاف أحد يموت | اللي عمره فوق سبعطعش · اللي من عائلة سحرة · اللي ما يخاف منها |
+| متى يبان شكل طاقم باربوسا الحقيقي في «Pirates of the Caribbean 1»؟ | إذا وقفوا تحت القمر | إذا انجرحوا بالسيف · إذا لمسوا ذهب الصندوق · إذا طلعت عليهم الشمس |
+| ليش صعب يختار القراصنة ملك في «Pirates of the Caribbean 3»؟ | كل واحد يصوت لنفسه | لازم يوافق ديفي جونز · الكتاب القديم ضاع منهم · شرطه يغلب الكل بالسيف |
+| ليش انلعن جيش الأموات في «The Return of the King»؟ | هربوا بعد ما عاهدوا الملك | سرقوا كنز ملوك غوندور · حاربوا مع جيش ساورون · قتلوا ملكهم وهو نايم |
+| كم غابت لوسي بوقت بيتهم أول مرة في «Narnia 1»؟ | لحظات ما تنحسب | ساعات بنفس المدة · ليلة كاملة وصباحها · أسبوع وهم يدورونها |
+| وش اللي يطلّع ألان من الغابة في «Jumanji» الأول؟ | النرد يوقف على 5 أو 8 | النرد يوقف على 6 أو 12 · أحد يلعب الدور بداله · القطعة ترجع لأول اللوح |
+| وش نقطة ضعف شخصية كيفن هارت في «Welcome to the Jungle»؟ | أكل الكيك | قرصة بعوضة · سم أفعى · ريحة الورد |
 
 ### قانون الفيلم › وش سر الغرض؟ (`fan-rules` › `object-secret`)
 
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
-| في «هاري بوتر 5» (Order of the Phoenix)، وش سر الريشة اللي عاقبت بها أمبريدج هاري؟ | تحفر الكلام على يده | تصحح كلامه من نفسها · تكتب اعترافه غصب عنه · يختفي حبرها كل سطر |
-| في «هاري بوتر 4» (Goblet of Fire)، وين لازم تنفتح البيضة الذهبية عشان ينفهم لغزها؟ | تحت الموية | فوق النار · بضوء القمر · بغرفة مظلمة |
-| في «هاري بوتر 7» (Deathly Hallows Part 1)، وش اللي دل رون على مكان هاري وهيرميون بعد ما تركهم؟ | مطفئ أنوار ديمبلدور | خريطة المدرسة القديمة · بومة هاري البيضا · المراية المكسورة |
-| في «قراصنة الكاريبي 2» (Dead Man's Chest)، وين تأشر بوصلة جاك سبارو؟ | لأكثر شي يتمناه ماسكها | لأقرب كنز مدفون · لمكان سفينته السودا · لأقرب يابسة حوله |
-| في «قراصنة الكاريبي 2» (Dead Man's Chest)، ليش عطت تيا دالما جاك برطمان تراب يشيله معه؟ | جونز ما يقدر يدوس اليابسة | التراب يطفي علامة يده · التراب ينوم وحش البحر · داخله مفتاح الصندوق |
+| وش سر ريشة عقاب أمبريدج في «Harry Potter 5»؟ | تحفر الكلام على يده | تصحح كلامه من نفسها · تكتب اعترافه غصب عنه · يختفي حبرها كل سطر |
+| وين تنفتح البيضة الذهبية عشان ينفهم لغزها في «Harry Potter 4»؟ | تحت الموية | فوق النار · بضوء القمر · بغرفة مظلمة |
+| وش دل رون على هاري وهيرميون في «Harry Potter 7»؟ | مطفئ أنوار ديمبلدور | خريطة المدرسة القديمة · بومة هاري البيضا · المراية المكسورة |
+| وين تأشر بوصلة جاك سبارو في «Pirates of the Caribbean 2»؟ | لأكثر شي يتمناه ماسكها | لأقرب كنز مدفون · لمكان سفينته السودا · لأقرب يابسة حوله |
+| ليش شال جاك برطمان تراب في «Pirates of the Caribbean 2»؟ | جونز ما يقدر يدوس اليابسة | التراب يطفي علامة يده · التراب ينوم وحش البحر · داخله مفتاح الصندوق |
 
 ### أرقام من الشاشة › كم سنة؟ (`fan-numbers` › `how-old-long`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| كم صار عمر بيلبو في حفلة ميلاده ببداية «سيد الخواتم 1» (The Fellowship of the Ring)؟ | 111 سنة | 0 إلى 150 |
-| في «هاري بوتر 2» (Chamber of Secrets)، قبل كم سنة انفتحت الحجرة آخر مرة؟ | 50 سنة | 0 إلى 150 |
-| كم سنة قعد سيريوس بلاك مسجون قبل ما يهرب في «هاري بوتر 3» (Prisoner of Azkaban)؟ | 12 سنة | 0 إلى 150 |
-| كم سنة قعد ألان محبوس داخل اللعبة في «جومانجي» الأول؟ | 26 سنة | 0 إلى 150 |
-| في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم سنة عطى ديفي جونز جاك يكون قبطان قبل ما يطالبه بالدين؟ | 13 سنة | 0 إلى 150 |
-| في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم سنة خدمة يعرضها ديفي جونز على البحارة بدل الموت؟ | 100 سنة | 0 إلى 150 |
-| في «قراصنة الكاريبي 2» (Dead Man's Chest)، كل كم سنة يقدر ديفي جونز ينزل اليابسة مرة وحدة؟ | 10 سنة | 0 إلى 150 |
-| كم سنة والشتا مخيم على نارنيا لما وصلتها لوسي في «نارنيا 1» (The Lion, the Witch and the Wardrobe)؟ | 100 سنة | 0 إلى 150 |
+| كم صار عمر بيلبو في حفلته بـ«The Fellowship of the Ring»؟ | 111 سنة | 0 إلى 150 |
+| قبل كم سنة انفتحت الحجرة أول مرة في «Harry Potter 2»؟ | 50 سنة | 0 إلى 150 |
+| كم سنة انسجن سيريوس بلاك في «Harry Potter 3»؟ | 12 سنة | 0 إلى 150 |
+| كم سنة قعد ألان محبوس باللعبة في «Jumanji» الأول؟ | 26 سنة | 0 إلى 150 |
+| كم سنة عطى جونز جاك يكون قبطان في «Pirates of the Caribbean 2»؟ | 13 سنة | 0 إلى 150 |
+| كم سنة خدمة يطلبها ديفي جونز في «Pirates of the Caribbean 2»؟ | 100 سنة | 0 إلى 150 |
+| كل كم سنة ينزل ديفي جونز اليابسة في «Pirates of the Caribbean 2»؟ | 10 سنة | 0 إلى 150 |
+| كم سنة استمر شتا نارنيا في «Narnia 1»؟ | 100 سنة | 0 إلى 150 |
 
 ### أرقام من الشاشة › كم واحد؟ (`fan-numbers` › `how-many`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| كم هدية جت دادلي بعيد ميلاده وزعل إنها قليلة في «هاري بوتر 1» (Philosopher's Stone)؟ | 36 هدية | 0 إلى 40 |
-| في «سيد الخواتم 2» (The Two Towers)، قال غيملي «عندي 2!» بمعركة قلعة هيلم، كم كان عداد ليغولاس وقتها؟ | 17 خصم | 0 إلى 40 |
-| كم واحد من الناس العاديين شاف السيارة الطايرة في «هاري بوتر 2» (Chamber of Secrets) حسب كلام سنيب؟ | 7 شخص | 0 إلى 40 |
-| كم سيد من أسياد القراصنة لازم يجتمعون بالمجلس في «قراصنة الكاريبي 3» (At World's End)؟ | 9 سيد | 0 إلى 40 |
-| كم لورد ضايع طلع كاسبيان يدور عليهم بالبحر في «نارنيا 3» (The Voyage of the Dawn Treader)؟ | 7 لورد | 0 إلى 40 |
+| كم هدية جت دادلي بعيد ميلاده في «Harry Potter 1»؟ | 36 هدية | 0 إلى 40 |
+| كم عدد أسياد القراصنة في «Pirates of the Caribbean 3»؟ | 9 سيد | 0 إلى 40 |
+| كم لورد ضايع يدور عليهم كاسبيان في «Narnia 3»؟ | 7 لورد | 0 إلى 40 |
 
 ### أرقام من الشاشة › كم يوم؟ (`fan-numbers` › `how-days-hours`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «سيد الخواتم 2» (The Two Towers)، غاندالف قال لأراغورن ينتظره مع الفجر، فجر اليوم رقم كم؟ | 5 يوم | 0 إلى 14 |
-| بعد ما انطعن فرودو في «سيد الخواتم 1» (The Fellowship of the Ring)، كم يوم قال سام إن المسافة لين ريفنديل؟ | 6 يوم | 0 إلى 14 |
-| كم يوم قعد جاك فعلاً على الجزيرة المهجورة أول مرة حسب اعترافه في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)؟ | 3 يوم | 0 إلى 14 |
-| في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم يوم عطى ديفي جونز جاك يجمع له 100 روح؟ | 3 يوم | 0 إلى 14 |
+| كم يوم قعد جاك بالجزيرة المهجورة في «Pirates of the Caribbean 1»؟ | 3 يوم | 0 إلى 14 |
 
 ### أرقام من الشاشة › الرقم الكبير (`fan-numbers` › `how-far-much`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| كم مقاتل تقريباً أرسل سارومان على قلعة هيلم في «سيد الخواتم 2» (The Two Towers)؟ | 10000 مقاتل | 0 إلى 11000 |
-| كم فارس جمع الملك ثيودن قبل ما يطلع لنجدة غوندور في «سيد الخواتم 3» (The Return of the King)؟ | 6000 فارس | 0 إلى 11000 |
-| كم سنة ضاع الخاتم قبل ما يوصل لغولوم في «سيد الخواتم 1» (The Fellowship of the Ring)؟ | 2500 سنة | 0 إلى 11000 |
-| كم سنة مرت على نارنيا لما رجع لها الإخوة الأربعة في «نارنيا 2» (Prince Caspian)؟ | 1300 سنة | 0 إلى 11000 |
-| كم قطعة ذهب ملعونة كانت بالصندوق كامل في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)؟ | 882 قطعة | 0 إلى 11000 |
+| كم مقاتل أرسل سارومان على قلعة هيلم في «The Two Towers»؟ | 10000 مقاتل | 0 إلى 11000 |
+| كم فارس جمع ثيودن لنجدة غوندور في «The Return of the King»؟ | 6000 فارس | 0 إلى 11000 |
+| كم سنة ضاع الخاتم قبل غولوم في «The Fellowship of the Ring»؟ | 2500 سنة | 0 إلى 11000 |
+| كم سنة مرت على نارنيا لما رجعوا في «Narnia 2»؟ | 1300 سنة | 0 إلى 11000 |
+| كم قطعة ذهب ملعونة بالصندوق في «Pirates of the Caribbean 1»؟ | 882 قطعة | 0 إلى 11000 |
 
 ## Family matrix
 
@@ -228,13 +222,13 @@ unstable claim. Arabic fandom spellings must match established usage
 | # | Family | Arabic | القطها | اقرأ خصمك | مين أقرب | القنبلة | Answer Modes |
 |---|---|---|---|---|---|---|---|
 | 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
-| 2 | `iconic-scene-decision` | وش صار في المشهد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 3 | `prop-power-rule` | الأداة والقوة والقاعدة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 2 | `iconic-scene-decision` | وش صار في المشهد؟ (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 3 | `prop-power-rule` | الأداة والقوة والقاعدة (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
-| 5 | `secret-identity-alias` | الهوية الحقيقية واللقب | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 5 | `secret-identity-alias` | الهوية الحقيقية واللقب (موقوفة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 6 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 7 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
-| 8 | `movie-timeline` | وين يقع على الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 8 | `movie-timeline` | وين يقع على الخط؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 9 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 | 10 | `movie-from-image` | وش اسم الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 | 11 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
@@ -245,6 +239,13 @@ unstable claim. Arabic fandom spellings must match established usage
 | 16 | `fan-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 17 | `fan-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
 | 18 | `fan-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 19 | `who-said` | مين قالها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 20 | `which-part` | في أي جزء؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 21 | `character-age` | كم عمره في الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 22 | `series-count` | كم جزء نزل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 23 | `film-length` | كم مدته؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 24 | `film-in-drawings` | الفيلم بالرسمات | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 25 | `whose-shadow` | ظل مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
 
 ## Machine-Readable Family Catalog
 
@@ -300,7 +301,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «وش صار بعدها؟».",
       "variants": [
         {
           "key": "what-happened",
@@ -332,7 +334,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قانون الفيلم».",
       "variants": [
         {
           "key": "whose-item",
@@ -391,7 +394,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ما تناسب إلا أفلام الأبطال، وطلعت أسئلة غريبة.",
       "variants": [
         {
           "key": "alias-to-name",
@@ -481,7 +485,8 @@ unstable claim. Arabic fandom spellings must match established usage
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: ترتيب سنوات، ومحد يحفظه.",
       "variants": [
         {
           "key": "between-movies",
@@ -666,7 +671,7 @@ unstable claim. Arabic fandom spellings must match established usage
     {
       "familyKey": "voice-mimic",
       "name": "تقليد الصوت",
-      "description": "جملة أو صرخة أيقونية من أفلام الفانتازيا والسحر (هاري بوتر، سيد الخواتم والهوبيت، قراصنة الكاريبي، نارنيا، جومانجي) مدتها 3–4 ثوانٍ، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). جملة يعرفها الكل، مو حوار عادي. المقطع من مصدر مسجّل.",
+      "description": "جملة أو صرخة أيقونية من أفلام الفانتازيا والسحر (هاري بوتر، سيد الخواتم والهوبيت، قراصنة الكاريبي، نارنيا، جومانجي) مدتها 3–4 ثوانٍ، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). جملة يعرفها الكل، مو حوار عادي. المقطع من مصدر مسجّل. بس الجمل اللي يعرفها حتى اللي ما شاف الفيلم، والصوت واضح بدون موسيقى عالية.",
       "playerSolve": "اسمع الجملة وقلّدها بنفس النبرة.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1174,7 +1179,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Dobby thought his Bludger would be enough to make Harry Potter see"
             }
           ],
-          "prompt": "في «هاري بوتر 2» (Chamber of Secrets)، ليش سحر دوبي الكرة المجنونة اللي كسرت ذراع هاري؟",
+          "prompt": "ليش سحر دوبي الكرة ضد هاري في «Harry Potter 2»؟",
           "options": [
             "يبيه يترك المدرسة ويرجع",
             "أمره سيده لوسيوس يأذيه",
@@ -1210,7 +1215,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Professor Snape was instructed by Dumbledore to give Occlumency lessons to Harry to shield him from the telepathic \"connection between the Dark Lord's mind\" and his own."
             }
           ],
-          "prompt": "في «هاري بوتر 5» (Order of the Phoenix)، ليش صار سنيب يعطي هاري دروس خاصة لحاله؟",
+          "prompt": "ليش أخذ هاري دروس خاصة عند سنيب في «Harry Potter 5»؟",
           "options": [
             "يتعلم يقفل عقله عن فولدمورت",
             "يتعلم وصفات تنجحه بالاختبار",
@@ -1246,7 +1251,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Newt bumps into Jacob Kowalski, a No-Maj who is trying to get a bank loan to open a bakery."
             }
           ],
-          "prompt": "في «وحوش مذهلة» (Fantastic Beasts)، ليش كان جيكوب في البنك يوم قابل نيوت؟",
+          "prompt": "ليش كان جيكوب في البنك في «Fantastic Beasts»؟",
           "options": [
             "يبي قرض يفتح به مخبز",
             "يبي وظيفة حارس هناك",
@@ -1282,7 +1287,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "No! She had the medallion. She was the proper age! Ragetti: She said her name was Turner."
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)، ليش اقتنع باربوسا إن إليزابيث هي اللي يحتاجها لفك اللعنة؟",
+          "prompt": "ليش حسب باربوسا إليزابيث تفك اللعنة في «Pirates of the Caribbean 1»؟",
           "options": [
             "قالت إن اسم عائلتها ترنر",
             "عرفت تقرا نقوش القلادة",
@@ -1318,7 +1323,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "During an outdoor game of cricket, the four siblings accidentally shattered a window, and hid from the angry housekeeper Mrs. Macready (Elizabeth Hawthorne) by entering the wardrobe"
             }
           ],
-          "prompt": "في «نارنيا 1» (The Lion, the Witch and the Wardrobe)، ليش دخل الإخوة الأربعة كلهم الدولاب مع بعض؟",
+          "prompt": "ليش دخل الإخوة الأربعة الدولاب مع بعض في «Narnia 1»؟",
           "options": [
             "كسروا نافذة وانحاشوا من المربية",
             "كانوا يلعبون الغميضة بالمطر",
@@ -1354,7 +1359,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Playing his flute for her, the \"terrible faun\" hypnotized her and informed her she was being kidnapped."
             }
           ],
-          "prompt": "في «نارنيا 1» (The Lion, the Witch and the Wardrobe)، وش كان قصد تومنوس يوم عزف الناي للوسي في بيته؟",
+          "prompt": "ليش عزف تومنوس الناي للوسي في «Narnia 1»؟",
           "options": [
             "ينومها ويسلمها للساحرة",
             "ينسيها طريق الرجعة لبيتها",
@@ -1390,7 +1395,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Because his uncle Miraz now has an heir, he can get rid of his nephew."
             }
           ],
-          "prompt": "في «نارنيا 2» (Prince Caspian)، وش الحدث اللي خلى حياة كاسبيان بخطر وهربه من القصر بالليل؟",
+          "prompt": "وش الحدث اللي خلى كاسبيان يهرب في «Narnia 2»؟",
           "options": [
             "زوجة عمه ولدت ولد",
             "عمه مات فجأة بفراشه",
@@ -1426,7 +1431,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Miraz, who can't afford to look cowardly in the face of his army, accepts the challenge."
             }
           ],
-          "prompt": "في «نارنيا 2» (Prince Caspian)، جيش ميراز أكبر بكثير، فليش وافق يبارز بيتر لحاله؟",
+          "prompt": "ليش وافق ميراز يبارز بيتر في «Narnia 2»؟",
           "options": [
             "خاف يطلع جبان قدام رجاله",
             "يبي يوفر جنوده لحرب ثانية",
@@ -1462,7 +1467,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "She had been ordered by the illiterate Dufflepuds to recite a spell of visibility"
             }
           ],
-          "prompt": "في «نارنيا 3» (The Voyage of the Dawn Treader)، ليش خطفت المخلوقات المخفية لوسي من المخيم؟",
+          "prompt": "ليش خطفت المخلوقات المخفية لوسي في «Narnia 3»؟",
           "options": [
             "تقرا لهم تعويذة تظهرهم",
             "تعالج ملكهم بقارورتها السحرية",
@@ -1497,7 +1502,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "when Alex rejects the game, it magically morphs into a video game cartridge."
             }
           ],
-          "prompt": "في «جومانجي» (Welcome to the Jungle)، ليش تحولت جومانجي من لعبة لوح إلى لعبة فيديو؟",
+          "prompt": "ليش صارت جومانجي لعبة فيديو في «Welcome to the Jungle»؟",
           "options": [
             "أليكس ما اهتم بألعاب اللوح",
             "أليكس كسر اللوح بالغلط",
@@ -1532,7 +1537,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "his experiences in Jumanji are what truly made him feel alive, prompting him to seek a way back into the game."
             }
           ],
-          "prompt": "في «جومانجي» (The Next Level)، ليش رجع سبنسر للعبة بإرادته؟",
+          "prompt": "ليش رجع سبنسر للعبة في «Jumanji: The Next Level»؟",
           "options": [
             "اشتاق يحس إنه قوي",
             "نسي جوهرة ثمينة هناك",
@@ -1568,7 +1573,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "I went looking for the troll. I thought I could handle it."
             }
           ],
-          "prompt": "في «هاري بوتر 1» (Philosopher's Stone)، كيف غطت هيرميون على هاري ورون قدام الأساتذة بعد هجوم الترول؟",
+          "prompt": "وش كذبت هيرميون بعد هجوم الترول في «Harry Potter 1»؟",
           "options": [
             "قالت إنها راحت تدور عليه",
             "قالت إنها ضاعت بالممرات",
@@ -1604,7 +1609,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "SNATCHES THE MOTH. Gandalf brings his hand close to his face and opens it. The moth sits on the palm of his hand as Gandalf mutter strange words in a foreign tongue."
             }
           ],
-          "prompt": "في «سيد الخواتم 1» (The Fellowship of the Ring)، كيف طلب غاندالف النجدة وهو محبوس فوق برج سارومان؟",
+          "prompt": "كيف طلب غاندالف النجدة من البرج في «The Fellowship of the Ring»؟",
           "options": [
             "همس لفراشة صغيرة",
             "ولع نار فوق البرج",
@@ -1640,7 +1645,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Crumbs on his jacketses! He took it! He took it! I've seen him."
             }
           ],
-          "prompt": "في «سيد الخواتم 3» (The Return of the King)، كيف خلى غولوم فرودو يطرد سام؟",
+          "prompt": "كيف خلى غولوم فرودو يطرد سام في «The Return of the King»؟",
           "options": [
             "اتهمه إنه أكل خبزهم",
             "خبى الخاتم في شنطته",
@@ -1676,7 +1681,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "In the book, it was Gandalf that stalled the trolls until they turned into stone. This was done by Bilbo in the film."
             }
           ],
-          "prompt": "في «الهوبيت 1» (An Unexpected Journey)، كيف نجا الأقزام من الترول الثلاثة اللي كانوا بيطبخونهم؟",
+          "prompt": "كيف نجا الأقزام من الترول الثلاثة في «The Hobbit 1»؟",
           "options": [
             "بيلبو شغلهم لين طلع الفجر",
             "بيلبو لبس الخاتم وفكهم",
@@ -1712,7 +1717,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Jack uncovers a clue that the only way to escape the Locker is to capsize the Black Pearl. As they execute this daring plan at sunset"
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 3» (At World's End)، كيف طلعت السفينة من عالم ديفي جونز؟",
+          "prompt": "كيف طلعت السفينة من عالم ديفي جونز في «Pirates of the Caribbean 3»؟",
           "options": [
             "قلبوها وقت الغروب",
             "نزلوا بها من شلال",
@@ -1785,7 +1790,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "He pulls off the cloak and stomps on Harry's nose, breaking it."
             }
           ],
-          "prompt": "في «هاري بوتر 6» (Half-Blood Prince)، وش سوى دراكو يوم كشف هاري يتجسس عليه بالقطار؟",
+          "prompt": "وش سوى دراكو بهاري في القطار في «Harry Potter 6»؟",
           "options": [
             "كسر خشمه وغطاه بالعباءة",
             "سرق عباءته ورماه برا",
@@ -1821,7 +1826,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "transfigures Draco into a ferret] I'll teach you to curse someone when their back is turned!"
             }
           ],
-          "prompt": "في «هاري بوتر 4» (Goblet of Fire)، وش سوى مودي بدراكو يوم رفع عصاه على هاري من ورا؟",
+          "prompt": "وش سوى مودي بدراكو في «Harry Potter 4»؟",
           "options": [
             "حوله إلى نمس صغير",
             "حوله إلى ضفدع كبير",
@@ -1857,7 +1862,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "During an examination, the Weasley twins revolt and set off assorted fireworks in the Great Hall"
             }
           ],
-          "prompt": "في «هاري بوتر 5» (Order of the Phoenix)، كيف ودع التوأم فريد وجورج المدرسة قدام أمبريدج؟",
+          "prompt": "كيف ودّع فريد وجورج المدرسة في «Harry Potter 5»؟",
           "options": [
             "فجروا ألعاب نارية وقت الاختبار",
             "ملوا مكتبها بالضفادع الحية",
@@ -1893,7 +1898,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "He swings his axe down on the ring. The axe shatters with a deafening crack!"
             }
           ],
-          "prompt": "في «سيد الخواتم 1» (The Fellowship of the Ring)، وش صار يوم ضرب غيملي الخاتم بفأسه؟",
+          "prompt": "وش صار يوم ضرب غيملي الخاتم في «The Fellowship of the Ring»؟",
           "options": [
             "تكسر الفأس والخاتم سليم",
             "انشق الخاتم ورجع التحم",
@@ -1929,7 +1934,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "The Fellowship freeze in stunned silence as the armored skeleton clatters down the deep well...echoing loudly!"
             }
           ],
-          "prompt": "في «سيد الخواتم 1» (The Fellowship of the Ring)، وش سبب الضجة اللي كشفت مكانهم داخل مناجم موريا؟",
+          "prompt": "وش سبب الضجة داخل مناجم موريا في «The Fellowship of the Ring»؟",
           "options": [
             "بيبين طيح هيكل عظمي بالبير",
             "غيملي صاح عند قبر قريبه",
@@ -1965,7 +1970,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "he saw a dead, white tree in a courtyard of stone, with the city around it in flames."
             }
           ],
-          "prompt": "في «سيد الخواتم 3» (The Return of the King)، وش شاف بيبين يوم لمس كرة سارومان السحرية بالليل؟",
+          "prompt": "وش شاف بيبين بالكرة السحرية في «The Return of the King»؟",
           "options": [
             "شجرة بيضا وسط النار",
             "قرية الهوبيت وهي تحترق",
@@ -2001,7 +2006,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "he trades his magical compass for a drink, unwittingly causing the Devil’s Triangle barrier to fall, thereby freeing Salazar"
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 5» (Dead Men Tell No Tales)، وش الغلطة اللي فكت حبس سالازار وطاقمه الأشباح؟",
+          "prompt": "وش فك حبس سالازار وطاقمه في «Pirates of the Caribbean 5»؟",
           "options": [
             "جاك تنازل عن بوصلته",
             "هنري فتح صندوق جونز",
@@ -2035,7 +2040,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Peter often resorts to cheating whilst playing the game, giving \"Jumanji\" reason to pick on him by transforming him into an animal"
             }
           ],
-          "prompt": "في «جومانجي» الأول، ليش تحول بيتر الصغير إلى قرد؟",
+          "prompt": "ليش تحول بيتر إلى قرد في «Jumanji» الأول؟",
           "options": [
             "حاول يغش بالنرد",
             "أكل من نبتة غريبة",
@@ -2071,7 +2076,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Elizabeth faints—though less through shock at James' words, and more because of the tightness of her corset"
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)، ليش أغمي على إليزابيث وطاحت من القلعة بالبحر؟",
+          "prompt": "ليش طاحت إليزابيث من القلعة في «Pirates of the Caribbean 1»؟",
           "options": [
             "مشد فستانها كتم نفسها",
             "شافت سفينة القراصنة تقرب",
@@ -2107,7 +2112,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "the hair that Hermione took from Millicent Bulstrode's uniform was from a cat"
             }
           ],
-          "prompt": "في «هاري بوتر 2» (Chamber of Secrets)، وش الغلطة اللي خربت تنكر هيرميون بالشراب؟",
+          "prompt": "وش خرّب تنكر هيرميون في «Harry Potter 2»؟",
           "options": [
             "الشعرة طلعت شعرة قطة",
             "شربت نصف الكمية بس",
@@ -2143,7 +2148,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "was hiding out from the Death Eaters in a Muggle home, disguised in an arm chair."
             }
           ],
-          "prompt": "في «هاري بوتر 6» (Half-Blood Prince)، على أي هيئة كان سلغهورن متخفي يوم زاره ديمبلدور وهاري؟",
+          "prompt": "وش كان سلغهورن متنكر فيه في «Harry Potter 6»؟",
           "options": [
             "كنبة داخل الصالة",
             "ساعة جدارية كبيرة",
@@ -2179,7 +2184,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Luna Lovegood, rather than Hermione, notices Harry faking to slip Felix Felicis into Ron's drink."
             }
           ],
-          "prompt": "في «هاري بوتر 6» (Half-Blood Prince)، وش سر تألق رون بالمباراة بعد ما شرب كاسه؟",
+          "prompt": "وش سر تألق رون بالمباراة في «Harry Potter 6»؟",
           "options": [
             "هاري أوهمه إن فيه جرعة حظ",
             "هاري حط له جرعة حظ",
@@ -2215,7 +2220,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Harry found that friend Ron had consumed candy (placed on Harry's bed in a box intended for him) with the love potion Amortentia put in it, by classmate Romilda Vane"
             }
           ],
-          "prompt": "في «هاري بوتر 6» (Half-Blood Prince)، ليش صار رون فجأة يهذي بحب روميلدا؟",
+          "prompt": "ليش صار رون يهذي بحب روميلدا في «Harry Potter 6»؟",
           "options": [
             "أكل شوكولاتة جاية لهاري",
             "شم عطر بمحل أخوانه",
@@ -2251,7 +2256,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "When parting ways, Jacob and Newt swap suitcases"
             }
           ],
-          "prompt": "في «وحوش مذهلة» (Fantastic Beasts)، كيف وصلت شنطة وحوش نيوت لبيت جيكوب؟",
+          "prompt": "كيف وصلت شنطة الوحوش لجيكوب في «Fantastic Beasts»؟",
           "options": [
             "تبدلت شنطهم بالغلط",
             "سرقها من البنك",
@@ -2287,7 +2292,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Upon their arrival, they are attacked by the bear but manage to repel it by barring the door to the house. Gandalf reveals that it is the home of Beorn"
             }
           ],
-          "prompt": "في «الهوبيت 2» (The Desolation of Smaug)، مين طلع الدب الضخم اللي طارد الأقزام لين البيت؟",
+          "prompt": "مين الدب اللي طارد الأقزام في «The Hobbit 2»؟",
           "options": [
             "صاحب البيت نفسه",
             "حارس ملك الجان",
@@ -2323,7 +2328,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Mysterious crab-like creatures, likely sent by Tia Dalma, ferry the Pearl to an ocean shore"
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 3» (At World's End)، وش اللي شال سفينة جاك من وسط الصحراء لين البحر؟",
+          "prompt": "وش شال سفينة جاك من الصحراء في «Pirates of the Caribbean 3»؟",
           "options": [
             "آلاف السلطعونات الصغيرة",
             "نسخ جاك الكثيرة",
@@ -2359,7 +2364,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Angelica shows Jack a cabinet filled with ships in a bottle—with the Black Pearl among them"
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 4» (On Stranger Tides)، وش صار في سفينة اللؤلؤة السوداء؟",
+          "prompt": "وش صار بسفينة اللؤلؤة السوداء في «Pirates of the Caribbean 4»؟",
           "options": [
             "انحبست مصغرة داخل قارورة",
             "غرقت قدام شاطئ الحوريات",
@@ -2395,7 +2400,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "As they admire it, the scene begins to shift, and water starts to seep into the room."
             }
           ],
-          "prompt": "في «نارنيا 3» (The Voyage of the Dawn Treader)، كيف وصلوا لوسي وإدموند ويوستاس إلى نارنيا؟",
+          "prompt": "كيف دخلت لوسي وإدموند ويوستاس نارنيا في «Narnia 3»؟",
           "options": [
             "موية طلعت من لوحة",
             "باب انفتح بمحطة القطار",
@@ -2430,7 +2435,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Alex thinks only four months have passed since he got sucked into the game in 1996."
             }
           ],
-          "prompt": "في «جومانجي» (Welcome to the Jungle)، كم كان أليكس يظن إنه صار له داخل اللعبة؟",
+          "prompt": "كم كان أليكس يحسب له باللعبة في «Welcome to the Jungle»؟",
           "options": [
             "كم شهر بس",
             "كم يوم بس",
@@ -2466,7 +2471,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "the walls of Helm's Deep were scaled with ladders and then destroyed with explosives in the area of the sewer drain opening."
             }
           ],
-          "prompt": "في «سيد الخواتم 2» (The Two Towers)، وش نقطة ضعف قلعة هيلم اللي عرفها سارومان؟",
+          "prompt": "وش نقطة ضعف قلعة هيلم في «The Two Towers»؟",
           "options": [
             "فتحة تصريف تحت السور",
             "بوابة خشب بلا حراس",
@@ -2505,7 +2510,7 @@ unstable claim. Arabic fandom spellings must match established usage
           "name": "وش القانون؟",
           "brief": "قاعدة من قواعد عالم الفيلم مثل ما شرحها الفيلم نفسه؛ السؤال من bank بالحرف.",
           "evidenceType": "none",
-          "capacity": 9
+          "capacity": 8
         },
         {
           "key": "object-secret",
@@ -2539,7 +2544,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "causing the petrification (but not death) of three students, because none of them had looked directly into its eye."
             }
           ],
-          "prompt": "في «هاري بوتر 2» (Chamber of Secrets)، ليش تجمد ضحايا الوحش بدل ما يموتون؟",
+          "prompt": "ليش تجمد ضحايا الوحش وما ماتوا في «Harry Potter 2»؟",
           "options": [
             "ما طاحت عينهم بعينه مباشرة",
             "كانوا لابسين تمايم حماية",
@@ -2575,7 +2580,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "They can only be seen by people who've seen death. Harry: So... you've known someone who's died?"
             }
           ],
-          "prompt": "في «هاري بوتر 5» (Order of the Phoenix)، مين يقدر يشوف الخيول السودا اللي تجر العربات؟",
+          "prompt": "مين يشوف الخيول اللي تجر العربات في «Harry Potter 5»؟",
           "options": [
             "اللي شاف أحد يموت",
             "اللي عمره فوق سبعطعش",
@@ -2611,7 +2616,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "moonlight reveals this fact, showing the pirates in its glare to be living, rotting skeletons"
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)، متى يبان شكل طاقم باربوسا الحقيقي؟",
+          "prompt": "متى يبان شكل طاقم باربوسا الحقيقي في «Pirates of the Caribbean 1»؟",
           "options": [
             "إذا وقفوا تحت القمر",
             "إذا انجرحوا بالسيف",
@@ -2647,7 +2652,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Jack calls for a vote, upon which each Pirate Lord votes for him or herself"
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 3» (At World's End)، ليش كان شبه مستحيل إن أسياد القراصنة يختارون ملك لهم؟",
+          "prompt": "ليش صعب يختار القراصنة ملك في «Pirates of the Caribbean 3»؟",
           "options": [
             "كل واحد يصوت لنفسه",
             "لازم يوافق ديفي جونز",
@@ -2683,7 +2688,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Long ago the Men of the Mountain swore an oath to the last King of Condor - to come to his aid, to fight, but when the time came, when Condor's need was dire, they fled"
             }
           ],
-          "prompt": "في «سيد الخواتم 3» (The Return of the King)، ليش انلعن جيش الأموات اللي بالجبل؟",
+          "prompt": "ليش انلعن جيش الأموات في «The Return of the King»؟",
           "options": [
             "هربوا بعد ما عاهدوا الملك",
             "سرقوا كنز ملوك غوندور",
@@ -2719,7 +2724,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "When she returned, hardly any time had passed in the normal world during her stay."
             }
           ],
-          "prompt": "في «نارنيا 1» (The Lion, the Witch and the Wardrobe)، رجعت لوسي بعد ساعات عند تومنوس، كم مر وقت ببيت البروفيسور؟",
+          "prompt": "كم غابت لوسي بوقت بيتهم أول مرة في «Narnia 1»؟",
           "options": [
             "لحظات ما تنحسب",
             "ساعات بنفس المدة",
@@ -2753,7 +2758,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "he must wait until a player rolls a five or eight."
             }
           ],
-          "prompt": "في «جومانجي» الأول، وش كان لازم يصير عشان يطلع ألان من الغابة؟",
+          "prompt": "وش اللي يطلّع ألان من الغابة في «Jumanji» الأول؟",
           "options": [
             "النرد يوقف على 5 أو 8",
             "النرد يوقف على 6 أو 12",
@@ -2788,7 +2793,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Consuming cake causes him to explode."
             }
           ],
-          "prompt": "في «جومانجي» (Welcome to the Jungle)، وش من نقاط ضعف فينبار القصير، شخصية كيفن هارت؟",
+          "prompt": "وش نقطة ضعف شخصية كيفن هارت في «Welcome to the Jungle»؟",
           "options": [
             "أكل الكيك",
             "قرصة بعوضة",
@@ -2799,41 +2804,6 @@ unstable claim. Arabic fandom spellings must match established usage
             "البعوض نقطة ضعف الطيار",
             "السم نقطة ضعف روبي",
             "الورد نقطة ضعف شخصية بالجزء اللي بعده"
-          ]
-        },
-        {
-          "key": "j3-milo",
-          "variant": "world-rule",
-          "difficulty": "medium",
-          "brief": "Milo, as the zoologist Finbar, cannot pass on information quickly, which costs the team lives. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
-          "subject": [
-            "جومانجي: المرحلة التالية",
-            "Jumanji: The Next Level",
-            "The Next Level"
-          ],
-          "readings": [
-            {
-              "source": "Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
-              "quote": "with Milo not being able to relay information quickly, and Eddie's volatile carelessness costing them several lives."
-            },
-            {
-              "source": "Jumanji Wiki (Fandom)",
-              "url": "https://jumanji.fandom.com/wiki/Milo_Walker",
-              "quote": "his casual attitude kept him from revealing key info in a timely manner, which ended up costing lives during the journey."
-            }
-          ],
-          "prompt": "في «جومانجي» (The Next Level)، وش كانت مشكلة مايلو يوم صار هو خبير الحيوانات؟",
-          "options": [
-            "يطول لين يقول المعلومة",
-            "يخاف من كل الحيوانات",
-            "يلخبط بين أسماء الحيوانات",
-            "يرفض يساعد صديقه إيدي"
-          ],
-          "reasons": [
-            "الحيوانات كلها خطيرة عليهم",
-            "هو كبير سن وجديد على الألعاب",
-            "بينه وبين إيدي زعل قديم"
           ]
         },
         {
@@ -2859,7 +2829,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "using one of her special quills without ink (the phrase painfully appeared in blood on the back of his left hand, creating a scar)"
             }
           ],
-          "prompt": "في «هاري بوتر 5» (Order of the Phoenix)، وش سر الريشة اللي عاقبت بها أمبريدج هاري؟",
+          "prompt": "وش سر ريشة عقاب أمبريدج في «Harry Potter 5»؟",
           "options": [
             "تحفر الكلام على يده",
             "تصحح كلامه من نفسها",
@@ -2895,7 +2865,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "to take the egg to the Prefect's Fifth Floor Bathroom and open the egg underwater while taking a bath, to hear the musical clue"
             }
           ],
-          "prompt": "في «هاري بوتر 4» (Goblet of Fire)، وين لازم تنفتح البيضة الذهبية عشان ينفهم لغزها؟",
+          "prompt": "وين تنفتح البيضة الذهبية عشان ينفهم لغزها في «Harry Potter 4»؟",
           "options": [
             "تحت الموية",
             "فوق النار",
@@ -2931,7 +2901,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "he heard Hermione's voice emanating from the Deluminator, functioning as a homing device."
             }
           ],
-          "prompt": "في «هاري بوتر 7» (Deathly Hallows Part 1)، وش اللي دل رون على مكان هاري وهيرميون بعد ما تركهم؟",
+          "prompt": "وش دل رون على هاري وهيرميون في «Harry Potter 7»؟",
           "options": [
             "مطفئ أنوار ديمبلدور",
             "خريطة المدرسة القديمة",
@@ -2967,7 +2937,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Jack's compass pointed to what the owner wanted most, rather than mere magnetic north."
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، وين تأشر بوصلة جاك سبارو؟",
+          "prompt": "وين تأشر بوصلة جاك سبارو في «Pirates of the Caribbean 2»؟",
           "options": [
             "لأكثر شي يتمناه ماسكها",
             "لأقرب كنز مدفون",
@@ -3003,7 +2973,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Davy Jones cannot make port. Cannot step on land but once every ten years. Land is where you are safe, Jack Sparrow, and so you will carry land with you."
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، ليش عطت تيا دالما جاك برطمان تراب يشيله معه؟",
+          "prompt": "ليش شال جاك برطمان تراب في «Pirates of the Caribbean 2»؟",
           "options": [
             "جونز ما يقدر يدوس اليابسة",
             "التراب يطفي علامة يده",
@@ -3016,7 +2986,8 @@ unstable claim. Arabic fandom spellings must match established usage
             "كلهم يدورون المفتاح بهالجزء"
           ]
         }
-      ]
+      ],
+      "capacity": 13
     },
     {
       "familyKey": "fan-numbers",
@@ -3052,7 +3023,7 @@ unstable claim. Arabic fandom spellings must match established usage
           "brief": "أعداد صغيرة انقالت أو انعدت في الفيلم؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 3
         },
         {
           "key": "how-days-hours",
@@ -3060,7 +3031,7 @@ unstable claim. Arabic fandom spellings must match established usage
           "brief": "مدد بالأيام انقالت في الفيلم؛ السؤال من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 4
+          "capacity": 1
         },
         {
           "key": "how-far-much",
@@ -3095,7 +3066,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Bilbo was celebrating his \"eleventy-first\" (111th) birthday."
             }
           ],
-          "prompt": "كم صار عمر بيلبو في حفلة ميلاده ببداية «سيد الخواتم 1» (The Fellowship of the Ring)؟",
+          "prompt": "كم صار عمر بيلبو في حفلته بـ«The Fellowship of the Ring»؟",
           "correctValue": 111,
           "slider": {
             "min": 0,
@@ -3127,7 +3098,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "were told about how the Chamber of Secrets was opened 50 years earlier, and a Mudblood died."
             }
           ],
-          "prompt": "في «هاري بوتر 2» (Chamber of Secrets)، قبل كم سنة انفتحت الحجرة آخر مرة؟",
+          "prompt": "قبل كم سنة انفتحت الحجرة أول مرة في «Harry Potter 2»؟",
           "correctValue": 50,
           "slider": {
             "min": 0,
@@ -3159,7 +3130,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "who escapes from the Wizarding prison Azkaban after serving twelve years there"
             }
           ],
-          "prompt": "كم سنة قعد سيريوس بلاك مسجون قبل ما يهرب في «هاري بوتر 3» (Prisoner of Azkaban)؟",
+          "prompt": "كم سنة انسجن سيريوس بلاك في «Harry Potter 3»؟",
           "correctValue": 12,
           "slider": {
             "min": 0,
@@ -3189,7 +3160,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "the four continue to play the game that the adults previously started 26 years ago"
             }
           ],
-          "prompt": "كم سنة قعد ألان محبوس داخل اللعبة في «جومانجي» الأول؟",
+          "prompt": "كم سنة قعد ألان محبوس باللعبة في «Jumanji» الأول؟",
           "correctValue": 26,
           "slider": {
             "min": 0,
@@ -3221,7 +3192,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Captain of the Black Pearl fer thirteen years. That was our agreement!"
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم سنة عطى ديفي جونز جاك يكون قبطان قبل ما يطالبه بالدين؟",
+          "prompt": "كم سنة عطى جونز جاك يكون قبطان في «Pirates of the Caribbean 2»؟",
           "correctValue": 13,
           "slider": {
             "min": 0,
@@ -3253,7 +3224,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Join my crew, and postpone the judgment. One hundred years before the mast."
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم سنة خدمة يعرضها ديفي جونز على البحارة بدل الموت؟",
+          "prompt": "كم سنة خدمة يطلبها ديفي جونز في «Pirates of the Caribbean 2»؟",
           "correctValue": 100,
           "slider": {
             "min": 0,
@@ -3285,7 +3256,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "charged Davy Jones with guiding the souls of those who died at sea to the next world; every ten years he could come ashore to be with the woman he loved"
             }
           ],
-          "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كل كم سنة يقدر ديفي جونز ينزل اليابسة مرة وحدة؟",
+          "prompt": "كل كم سنة ينزل ديفي جونز اليابسة في «Pirates of the Caribbean 2»؟",
           "correctValue": 10,
           "slider": {
             "min": 0,
@@ -3317,7 +3288,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "who explained that the White Witch cursed Narnia, and it had been winter for a century."
             }
           ],
-          "prompt": "كم سنة والشتا مخيم على نارنيا لما وصلتها لوسي في «نارنيا 1» (The Lion, the Witch and the Wardrobe)؟",
+          "prompt": "كم سنة استمر شتا نارنيا في «Narnia 1»؟",
           "correctValue": 100,
           "slider": {
             "min": 0,
@@ -3349,77 +3320,13 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "the count remains at 36, Dudley had 37 presents last year"
             }
           ],
-          "prompt": "كم هدية جت دادلي بعيد ميلاده وزعل إنها قليلة في «هاري بوتر 1» (Philosopher's Stone)؟",
+          "prompt": "كم هدية جت دادلي بعيد ميلاده في «Harry Potter 1»؟",
           "correctValue": 36,
           "slider": {
             "min": 0,
             "max": 40,
             "step": 1,
             "unit": "هدية"
-          }
-        },
-        {
-          "key": "legolas-kills",
-          "variant": "how-many",
-          "difficulty": "hard",
-          "brief": "At Helm's Deep Gimli boasts of two kills and Legolas says he is on seventeen. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
-          "subject": [
-            "سيد الخواتم: البرجان",
-            "The Lord of the Rings: The Two Towers",
-            "سيد الخواتم 2",
-            "The Two Towers"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
-              "quote": "Gimli: Legolas! Two already! Legolas: I'm on seventeen!"
-            },
-            {
-              "source": "IMSDb",
-              "url": "https://imsdb.com/scripts/Lord-of-the-Rings-The-Two-Towers.html",
-              "quote": "Legolas, two already! [Holding up two fingers] LEGOLAS I�m on seventeen!"
-            }
-          ],
-          "prompt": "في «سيد الخواتم 2» (The Two Towers)، قال غيملي «عندي 2!» بمعركة قلعة هيلم، كم كان عداد ليغولاس وقتها؟",
-          "correctValue": 17,
-          "slider": {
-            "min": 0,
-            "max": 40,
-            "step": 1,
-            "unit": "خصم"
-          }
-        },
-        {
-          "key": "car-witnesses",
-          "variant": "how-many",
-          "difficulty": "hard",
-          "brief": "Seven Muggles saw the flying car. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
-          "subject": [
-            "هاري بوتر وحجرة الأسرار",
-            "Harry Potter and the Chamber of Secrets",
-            "هاري بوتر 2",
-            "Chamber of Secrets"
-          ],
-          "readings": [
-            {
-              "source": "Filmsite",
-              "url": "https://www.filmsite.org/series-harrypotter2.html",
-              "quote": "for being seen by seven Muggles (non-magical folk) during their car misadventure"
-            },
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
-              "quote": "You were seen! By no less than seven Muggles!"
-            }
-          ],
-          "prompt": "كم واحد من الناس العاديين شاف السيارة الطايرة في «هاري بوتر 2» (Chamber of Secrets) حسب كلام سنيب؟",
-          "correctValue": 7,
-          "slider": {
-            "min": 0,
-            "max": 40,
-            "step": 1,
-            "unit": "شخص"
           }
         },
         {
@@ -3445,7 +3352,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "the nine pirate lords present their nine pieces of eight"
             }
           ],
-          "prompt": "كم سيد من أسياد القراصنة لازم يجتمعون بالمجلس في «قراصنة الكاريبي 3» (At World's End)؟",
+          "prompt": "كم عدد أسياد القراصنة في «Pirates of the Caribbean 3»؟",
           "correctValue": 9,
           "slider": {
             "min": 0,
@@ -3477,77 +3384,13 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "who reveals his mission to rescue the Seven Lost Lords of Narnia."
             }
           ],
-          "prompt": "كم لورد ضايع طلع كاسبيان يدور عليهم بالبحر في «نارنيا 3» (The Voyage of the Dawn Treader)؟",
+          "prompt": "كم لورد ضايع يدور عليهم كاسبيان في «Narnia 3»؟",
           "correctValue": 7,
           "slider": {
             "min": 0,
             "max": 40,
             "step": 1,
             "unit": "لورد"
-          }
-        },
-        {
-          "key": "gandalf-return",
-          "variant": "how-days-hours",
-          "difficulty": "medium",
-          "brief": "Gandalf tells Aragorn to look for him at first light on the fifth day. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
-          "subject": [
-            "سيد الخواتم: البرجان",
-            "The Lord of the Rings: The Two Towers",
-            "سيد الخواتم 2",
-            "The Two Towers"
-          ],
-          "readings": [
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
-              "quote": "Look to my coming at first light on the fifth day. At dawn, look to the East."
-            },
-            {
-              "source": "Filmsite",
-              "url": "https://www.filmsite.org/series-lordoftherings2.html",
-              "quote": "and promised to return within 5 days."
-            }
-          ],
-          "prompt": "في «سيد الخواتم 2» (The Two Towers)، غاندالف قال لأراغورن ينتظره مع الفجر، فجر اليوم رقم كم؟",
-          "correctValue": 5,
-          "slider": {
-            "min": 0,
-            "max": 14,
-            "step": 1,
-            "unit": "يوم"
-          }
-        },
-        {
-          "key": "rivendell-days",
-          "variant": "how-days-hours",
-          "difficulty": "hard",
-          "brief": "After Frodo is stabbed, Sam says they are six days from Rivendell. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
-          "subject": [
-            "سيد الخواتم: زمالة الخاتم",
-            "The Lord of the Rings: The Fellowship of the Ring",
-            "سيد الخواتم 1",
-            "The Fellowship of the Ring"
-          ],
-          "readings": [
-            {
-              "source": "Film transcript (UMass)",
-              "url": "https://people.cs.umass.edu/~brenocon/cs490a_f21/hw1/lotr_script.txt",
-              "quote": "We are six days from Rivendell."
-            },
-            {
-              "source": "Filmsite",
-              "url": "https://www.filmsite.org/series-lordoftherings.html",
-              "quote": "proceeded to Rivendell, where after a six days journey"
-            }
-          ],
-          "prompt": "بعد ما انطعن فرودو في «سيد الخواتم 1» (The Fellowship of the Ring)، كم يوم قال سام إن المسافة لين ريفنديل؟",
-          "correctValue": 6,
-          "slider": {
-            "min": 0,
-            "max": 14,
-            "step": 1,
-            "unit": "يوم"
           }
         },
         {
@@ -3573,39 +3416,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Last time, I was here a grand total of three days."
             }
           ],
-          "prompt": "كم يوم قعد جاك فعلاً على الجزيرة المهجورة أول مرة حسب اعترافه في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)؟",
-          "correctValue": 3,
-          "slider": {
-            "min": 0,
-            "max": 14,
-            "step": 1,
-            "unit": "يوم"
-          }
-        },
-        {
-          "key": "jones-deadline",
-          "variant": "how-days-hours",
-          "difficulty": "medium",
-          "brief": "Davy Jones gives Jack three days to bring one hundred souls. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
-          "subject": [
-            "قراصنة الكاريبي: صندوق الرجل الميت",
-            "Pirates of the Caribbean: Dead Man's Chest",
-            "قراصنة الكاريبي 2",
-            "Dead Man's Chest"
-          ],
-          "readings": [
-            {
-              "source": "Pirates Wiki (Fandom)",
-              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
-              "quote": "Jack negotiates with Davy Jones, and is given three days to find one hundred souls to serve Jones"
-            },
-            {
-              "source": "Wikiquote",
-              "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
-              "quote": "Davy Jones: One hundred souls, three days."
-            }
-          ],
-          "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم يوم عطى ديفي جونز جاك يجمع له 100 روح؟",
+          "prompt": "كم يوم قعد جاك بالجزيرة المهجورة في «Pirates of the Caribbean 1»؟",
           "correctValue": 3,
           "slider": {
             "min": 0,
@@ -3637,7 +3448,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Three hundred... against ten thousand?"
             }
           ],
-          "prompt": "كم مقاتل تقريباً أرسل سارومان على قلعة هيلم في «سيد الخواتم 2» (The Two Towers)؟",
+          "prompt": "كم مقاتل أرسل سارومان على قلعة هيلم في «The Two Towers»؟",
           "correctValue": 10000,
           "slider": {
             "min": 0,
@@ -3669,7 +3480,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "by gathering their Rohirrim horse-warriors and others (6,000 strong) within two days at Dunharrow."
             }
           ],
-          "prompt": "كم فارس جمع الملك ثيودن قبل ما يطلع لنجدة غوندور في «سيد الخواتم 3» (The Return of the King)؟",
+          "prompt": "كم فارس جمع ثيودن لنجدة غوندور في «The Return of the King»؟",
           "correctValue": 6000,
           "slider": {
             "min": 0,
@@ -3701,7 +3512,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "For 2,500 years, \"the ring passed out of all knowledge\" until acquired by the creature Gollum"
             }
           ],
-          "prompt": "كم سنة ضاع الخاتم قبل ما يوصل لغولوم في «سيد الخواتم 1» (The Fellowship of the Ring)؟",
+          "prompt": "كم سنة ضاع الخاتم قبل غولوم في «The Fellowship of the Ring»؟",
           "correctValue": 2500,
           "slider": {
             "min": 0,
@@ -3733,7 +3544,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "They found themselves on the beach below the ruins of the castle Cair Paravel, where they had ruled 1,300 years (Narnia time) earlier."
             }
           ],
-          "prompt": "كم سنة مرت على نارنيا لما رجع لها الإخوة الأربعة في «نارنيا 2» (Prince Caspian)؟",
+          "prompt": "كم سنة مرت على نارنيا لما رجعوا في «Narnia 2»؟",
           "correctValue": 1300,
           "slider": {
             "min": 0,
@@ -3765,7 +3576,7 @@ unstable claim. Arabic fandom spellings must match established usage
               "quote": "Aztec gold, one of 882 identical pieces they delivered in a stone chest to Cortes himself."
             }
           ],
-          "prompt": "كم قطعة ذهب ملعونة كانت بالصندوق كامل في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)؟",
+          "prompt": "كم قطعة ذهب ملعونة بالصندوق في «Pirates of the Caribbean 1»؟",
           "correctValue": 882,
           "slider": {
             "min": 0,
@@ -3773,6 +3584,1910 @@ unstable claim. Arabic fandom spellings must match established usage
             "step": 2,
             "unit": "قطعة"
           }
+        }
+      ],
+      "capacity": 17
+    },
+    {
+      "familyKey": "who-said",
+      "name": "مين قالها؟",
+      "description": "جملة مشهورة من فيلم، واللاعب يختار الشخصية اللي قالتها. الاختيارات من نفس الفيلم أو من أفلام تشبهه. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/who-said.json).",
+      "playerSolve": "اسمع الجملة بصوت صاحبها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "who-said",
+          "name": "مين قالها؟",
+          "brief": "Which character said a line everybody repeats.",
+          "evidenceType": "none",
+          "capacity": 17
+        }
+      ],
+      "capacity": 17,
+      "bank": [
+        {
+          "key": "fan-said-leviosa",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Hermione قال «It's Leviosa, not Leviosar» في «Harry Potter and the Philosopher's Stone».",
+          "subject": [
+            "Hermione",
+            "هيرمايوني",
+            "Hermione Granger"
+          ],
+          "prompt": "مين قال «It's Leviosa, not Leviosar»؟",
+          "options": [
+            "Hermione",
+            "Professor Flitwick",
+            "Ron",
+            "Professor McGonagall"
+          ],
+          "reasons": [
+            "هو أستاذ التعويذة",
+            "هو اللي غلط فيها",
+            "أستاذة صارمة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "Besides, you're saying it wrong. It's Levi-o-sa, not Leviosar."
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "she tells him the pronunciation is Leviosa and not Leviosar"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-expelled",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Hermione قال «Or worse, expelled» في «Harry Potter and the Philosopher's Stone».",
+          "subject": [
+            "Hermione",
+            "هيرمايوني",
+            "Hermione Granger"
+          ],
+          "prompt": "مين قال «Or worse, expelled»؟",
+          "options": [
+            "Hermione",
+            "Ron",
+            "Neville",
+            "Percy Weasley"
+          ],
+          "reasons": [
+            "كان معها في نفس اللقطة",
+            "يخاف من المشاكل",
+            "مهووس بالقوانين"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "come up with another clever idea to get us killed. Or worse, expelled."
+            }
+          ]
+        },
+        {
+          "key": "fan-said-shouldnt-have",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Hagrid قال «I shouldn't have said that» في «Harry Potter and the Philosopher's Stone».",
+          "subject": [
+            "Hagrid",
+            "هاغريد",
+            "Rubeus Hagrid"
+          ],
+          "prompt": "مين قال «I shouldn't have said that»؟",
+          "options": [
+            "Hagrid",
+            "Ron",
+            "Dobby",
+            "Neville"
+          ],
+          "reasons": [
+            "لسانه يسبقه",
+            "يندم كل ما تكلم",
+            "دايم متوتر"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "[Mumbles to himself] I shouldn't have said that. I should not have said that."
+            }
+          ]
+        },
+        {
+          "key": "fan-said-page-394",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Snape قال «Turn to page 394» في «Harry Potter and the Prisoner of Azkaban».",
+          "subject": [
+            "Snape",
+            "سنيب",
+            "Severus Snape"
+          ],
+          "prompt": "مين قال «Turn to page 394»؟",
+          "options": [
+            "Snape",
+            "Lupin",
+            "McGonagall",
+            "Dumbledore"
+          ],
+          "reasons": [
+            "هو أستاذ المادة الأصلي",
+            "أستاذة صارمة",
+            "مدير المدرسة"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "the book turns to page 394 (as Snape requested)"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-name-in-goblet",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Dumbledore قال «Did you put your name in the Goblet?» في «Harry Potter and the Goblet of Fire».",
+          "subject": [
+            "Dumbledore",
+            "دمبلدور",
+            "Albus Dumbledore"
+          ],
+          "prompt": "مين سأل Harry: «Did you put your name»؟",
+          "options": [
+            "Dumbledore",
+            "Snape",
+            "Ron",
+            "Mad-Eye Moody"
+          ],
+          "reasons": [
+            "دايم يشك في Harry",
+            "زعل من Harry وقتها",
+            "كان حاضر في الغرفة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Dumbledore: Harry. Did you put your name in the Goblet of Fire?"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-not-my-daughter",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Molly Weasley قال «Not my daughter» في «Harry Potter and the Deathly Hallows – Part 2».",
+          "subject": [
+            "Molly Weasley",
+            "مولي ويزلي",
+            "أم Ron"
+          ],
+          "prompt": "مين قال «Not my daughter»؟",
+          "options": [
+            "Molly Weasley",
+            "Narcissa Malfoy",
+            "Bellatrix",
+            "Professor McGonagall"
+          ],
+          "reasons": [
+            "أم تخاف على ولدها",
+            "هي اللي انقالت لها",
+            "تدافع عن الطلاب"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Molly_Weasley",
+              "quote": "favourite line in the films is \"Not my daughter, you bitch!\" from Deathly Hallows: Part 2"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-mordor",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Boromir قال «One does not simply walk into Mordor» في «The Lord of the Rings: The Fellowship of the Ring».",
+          "subject": [
+            "Boromir",
+            "بورومير"
+          ],
+          "prompt": "مين قال «One does not simply walk into Mordor»؟",
+          "options": [
+            "Boromir",
+            "Aragorn",
+            "Gandalf",
+            "Elrond"
+          ],
+          "reasons": [
+            "محارب في نفس المجلس",
+            "يحذرهم دايم",
+            "صاحب المجلس"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "\"One does not simply walk into Mordor.\" —Boromir to the Council at Rivendell"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-isengard",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Legolas قال «They're taking the Hobbits to Isengard» في «The Lord of the Rings: The Two Towers».",
+          "subject": [
+            "Legolas",
+            "ليغولاس"
+          ],
+          "prompt": "مين قال «They're taking the Hobbits to Isengard»؟",
+          "options": [
+            "Legolas",
+            "Aragorn",
+            "Gimli",
+            "Gandalf"
+          ],
+          "reasons": [
+            "هو اللي سأله وش يشوف",
+            "كان يركض معهم",
+            "يعرف كل الأخبار"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "Legolas: The Uruks turned northeast! They're taking the Hobbits to Isengard!"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-only-counts-one",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Gimli قال «That still only counts as one» في «The Lord of the Rings: The Return of the King».",
+          "subject": [
+            "Gimli",
+            "غيملي"
+          ],
+          "prompt": "مين قال «That still only counts as one»؟",
+          "options": [
+            "Gimli",
+            "Legolas",
+            "Aragorn",
+            "Merry"
+          ],
+          "reasons": [
+            "هو اللي يعد معه",
+            "محارب معهم",
+            "يحب المنافسة"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "[after Legolas takes down an oliphaunt and its crew] That still only counts as one!"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-potatoes",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Sam قال «Po-ta-toes!» في «The Lord of the Rings: The Two Towers».",
+          "subject": [
+            "Sam",
+            "سام",
+            "Samwise Gamgee"
+          ],
+          "prompt": "مين قال «Po-ta-toes»؟",
+          "options": [
+            "Sam",
+            "Gollum",
+            "Frodo",
+            "Pippin"
+          ],
+          "reasons": [
+            "هو اللي سأل عنها",
+            "كان معهم في الرحلة",
+            "يحب الأكل كثير"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "Sam: Po-ta-toes! Boil em, mash em, stick 'em in a stew."
+            }
+          ]
+        },
+        {
+          "key": "fan-said-second-breakfast",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Pippin قال «What about second breakfast?» في «The Lord of the Rings: The Fellowship of the Ring».",
+          "subject": [
+            "Pippin",
+            "بيبين",
+            "Peregrin Took"
+          ],
+          "prompt": "مين قال «What about second breakfast?»؟",
+          "options": [
+            "Pippin",
+            "Merry",
+            "Sam",
+            "Bilbo"
+          ],
+          "reasons": [
+            "صاحبه اللي رد عليه",
+            "مسؤول الأكل بالرحلة",
+            "من نفس القرية ويحب الأكل"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "What about second breakfast?\" \"I don't think he knows about second breakfast Pippin.\""
+            }
+          ]
+        },
+        {
+          "key": "fan-said-carry-you",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Sam قال «I can carry you» في «The Lord of the Rings: The Return of the King».",
+          "subject": [
+            "Sam",
+            "سام",
+            "Samwise Gamgee"
+          ],
+          "prompt": "مين قال لـFrodo «I can carry you»؟",
+          "options": [
+            "Sam",
+            "Aragorn",
+            "Gandalf",
+            "Gollum"
+          ],
+          "reasons": [
+            "مستعد يضحي عشان Frodo",
+            "دايم ينقذهم",
+            "كان معهم على الجبل"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Come on, Mr. Frodo. I can't carry it for you...BUT I CAN CARRY YOU!"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-no-man",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Éowyn قال «I am no man» في «The Lord of the Rings: The Return of the King».",
+          "subject": [
+            "Éowyn",
+            "إيوين"
+          ],
+          "prompt": "مين قال «I am no man»؟",
+          "options": [
+            "Éowyn",
+            "Arwen",
+            "Galadriel",
+            "Tauriel"
+          ],
+          "reasons": [
+            "أشهر حبيبة Aragorn",
+            "ملكة قوية",
+            "محاربة من أفلام The Hobbit"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Éowyn: I am no Man."
+            }
+          ]
+        },
+        {
+          "key": "fan-said-bow-to-no-one",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Aragorn قال «You bow to no one» في «The Lord of the Rings: The Return of the King».",
+          "subject": [
+            "Aragorn",
+            "أراغورن"
+          ],
+          "prompt": "مين قال «You bow to no one»؟",
+          "options": [
+            "Aragorn",
+            "Gandalf",
+            "Elrond",
+            "Théoden"
+          ],
+          "reasons": [
+            "يحترم الهوبيت كثير",
+            "كان حاضر في التتويج",
+            "ملك ثاني"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "[last words to the four Hobbits of the Fellowship, following Mordor's defeat] My friends...you bow to no one."
+            }
+          ]
+        },
+        {
+          "key": "fan-said-rum-gone",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Jack Sparrow قال «Why is the rum gone?» في «Pirates of the Caribbean: The Curse of the Black Pearl».",
+          "subject": [
+            "Jack Sparrow",
+            "جاك سبارو"
+          ],
+          "prompt": "مين قال «Why is the rum gone?»؟",
+          "options": [
+            "Jack Sparrow",
+            "Barbossa",
+            "Will Turner",
+            "Joshamee Gibbs"
+          ],
+          "reasons": [
+            "قبطان ثاني",
+            "بطل نفس الأفلام",
+            "صاحبه اللي يحب الشرب"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Rum",
+              "quote": "But why is the rum gone?\" ―Elizabeth Swann and Jack Sparrow"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-ghost-stories",
+          "variant": "who-said",
+          "difficulty": "medium",
+          "brief": "Barbossa قال «You best start believing in ghost stories» في «Pirates of the Caribbean: The Curse of the Black Pearl».",
+          "subject": [
+            "Barbossa",
+            "باربوسا",
+            "Hector Barbossa"
+          ],
+          "prompt": "مين قال «You best start believing in ghost stories»؟",
+          "options": [
+            "Barbossa",
+            "Davy Jones",
+            "Jack Sparrow",
+            "Blackbeard"
+          ],
+          "reasons": [
+            "قبطان سفينة أشباح",
+            "قبطان ويحب التخويف",
+            "قرصان مرعب"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Hector_Barbossa",
+              "quote": "You best start believing in ghost stories, Miss Turner. You're in one!\" ―Hector Barbossa"
+            }
+          ]
+        },
+        {
+          "key": "fan-said-fear-death",
+          "variant": "who-said",
+          "difficulty": "easy",
+          "brief": "Davy Jones قال «Do you fear death?» في «Pirates of the Caribbean: Dead Man's Chest».",
+          "subject": [
+            "Davy Jones",
+            "ديفي جونز"
+          ],
+          "prompt": "مين قال «Do you fear death?»؟",
+          "options": [
+            "Davy Jones",
+            "Barbossa",
+            "Blackbeard",
+            "Salazar"
+          ],
+          "reasons": [
+            "كان هو نفسه ملعون",
+            "قرصان مرعب",
+            "قبطان أشباح"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Davy_Jones",
+              "quote": "Do you fear death? Do you fear that dark abyss?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "which-part",
+      "name": "في أي جزء؟",
+      "description": "شي صار في سلسلة أفلام مشهورة، واللاعب يختار الجزء. ما ينكشف فيها حرق نهاية. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/which-part.json).",
+      "playerSolve": "رتّب الأجزاء في راسك، وشوف المشهد وين يركب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-film",
+          "name": "أي فيلم؟",
+          "brief": "Which film of a series a remembered moment is in, by its title.",
+          "evidenceType": "none",
+          "capacity": 15
+        },
+        {
+          "key": "part-number",
+          "name": "أي جزء؟",
+          "brief": "Which part of a series a remembered moment is in, by its number.",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "capacity": 19,
+      "bank": [
+        {
+          "key": "fan-film-sirius-dies",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Sirius Black مات في «Order of the Phoenix».",
+          "subject": [
+            "Sirius Black",
+            "سيريوس بلاك"
+          ],
+          "prompt": "في أي فيلم مات Sirius Black؟",
+          "options": [
+            "Order of the Phoenix",
+            "Goblet of Fire",
+            "Half-Blood Prince",
+            "Prisoner of Azkaban"
+          ],
+          "reasons": [
+            "مات في آخره Cedric",
+            "مات فيه Dumbledore",
+            "أول فيلم طلع فيه"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+              "quote": "In the film, Bellatrix Lestrange kills Sirius Black with the Killing Curse"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-dumbledore-dies",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Dumbledore مات في «Half-Blood Prince».",
+          "subject": [
+            "Dumbledore",
+            "دمبلدور"
+          ],
+          "prompt": "في أي فيلم مات Dumbledore؟",
+          "options": [
+            "Half-Blood Prince",
+            "Order of the Phoenix",
+            "Goblet of Fire",
+            "Deathly Hallows – Part 1"
+          ],
+          "reasons": [
+            "واجه فيه Voldemort",
+            "مات فيه طالب",
+            "يبدا بعد موته"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+              "quote": "casts the Avada Kedavra curse instead, killing Dumbledore and blasting him off the Astronomy Tower"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-dobby-dies",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Dobby مات في «Deathly Hallows – Part 1».",
+          "subject": [
+            "Dobby",
+            "دوبي"
+          ],
+          "prompt": "في أي فيلم مات Dobby؟",
+          "options": [
+            "Deathly Hallows – Part 1",
+            "Deathly Hallows – Part 2",
+            "Half-Blood Prince",
+            "Order of the Phoenix"
+          ],
+          "reasons": [
+            "نفس القصة ومات فيه كثير",
+            "مات فيه شخص ثاني",
+            "ما ظهر فيه أصلًا"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_1",
+              "quote": "Bellatrix kills Dobby as the prisoners Apparate to Shell Cottage"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-cedric-dies",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Cedric مات في «Goblet of Fire».",
+          "subject": [
+            "Cedric",
+            "سيدريك",
+            "Cedric Diggory"
+          ],
+          "prompt": "في أي فيلم مات Cedric؟",
+          "options": [
+            "Goblet of Fire",
+            "Order of the Phoenix",
+            "Prisoner of Azkaban",
+            "Half-Blood Prince"
+          ],
+          "reasons": [
+            "يتكلمون فيه عن موته",
+            "الفيلم اللي قبله",
+            "مات فيه شخص أهم"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Cedric is killed by Wormtail and Harry is pinned to a statue"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-dobby-first",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Dobby ظهر أول مرة في «Chamber of Secrets».",
+          "subject": [
+            "Dobby",
+            "دوبي"
+          ],
+          "prompt": "في أي فيلم طلع Dobby أول مرة؟",
+          "options": [
+            "Chamber of Secrets",
+            "Philosopher's Stone",
+            "Prisoner of Azkaban",
+            "Goblet of Fire"
+          ],
+          "reasons": [
+            "أول فيلم في السلسلة",
+            "الفيلم اللي بعده",
+            "له دور في الكتاب بس"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "a house-elf named Dobby (Toby Jones) visits him and warns of mortal danger"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-time-turner",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Hermione وHarry رجعوا بالزمن في «Prisoner of Azkaban».",
+          "subject": [
+            "Hermione",
+            "هيرمايوني"
+          ],
+          "prompt": "في أي فيلم رجع Harry وHermione بالزمن؟",
+          "options": [
+            "Prisoner of Azkaban",
+            "Chamber of Secrets",
+            "Goblet of Fire",
+            "Order of the Phoenix"
+          ],
+          "reasons": [
+            "الفيلم اللي قبله",
+            "الفيلم اللي بعده",
+            "انكسرت فيه أشياء الوزارة"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "She and Harry travel three hours back in time"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-boromir-dies",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Boromir مات في «The Fellowship of the Ring».",
+          "subject": [
+            "Boromir",
+            "بورومير"
+          ],
+          "prompt": "في أي فيلم مات Boromir؟",
+          "options": [
+            "The Fellowship of the Ring",
+            "The Two Towers",
+            "The Return of the King",
+            "An Unexpected Journey"
+          ],
+          "reasons": [
+            "موته في الكتاب ببداية القصة الثانية",
+            "مات فيه كثير من الأبطال",
+            "من عالم الأفلام نفسه"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Boromir is killed, and Aragorn, Gimli, and Legolas split off to track the Uruk-hai"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-helms-deep",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "معركة Helm's Deep صارت في «The Two Towers».",
+          "subject": [
+            "Helm's Deep",
+            "هيلمز ديب"
+          ],
+          "prompt": "في أي فيلم صارت معركة Helm's Deep؟",
+          "options": [
+            "The Two Towers",
+            "The Fellowship of the Ring",
+            "The Return of the King",
+            "The Battle of the Five Armies"
+          ],
+          "reasons": [
+            "نفس الثلاثية",
+            "فيه معركة أكبر",
+            "كله معارك"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "The Battle of Helm's Deep begins with a flurry of arrows from the defending archers"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-shelob",
+          "variant": "which-film",
+          "difficulty": "hard",
+          "brief": "Shelob هاجمت Frodo في «The Return of the King».",
+          "subject": [
+            "Shelob",
+            "شيلوب"
+          ],
+          "prompt": "في أي فيلم هاجمت العنكبوت العملاقة Frodo؟",
+          "options": [
+            "The Return of the King",
+            "The Two Towers",
+            "The Fellowship of the Ring",
+            "The Desolation of Smaug"
+          ],
+          "reasons": [
+            "في الكتاب صارت هنا",
+            "نفس الثلاثية",
+            "فيه عناكب كبيرة ثانية"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Shelob sneakily stings Frodo and wraps him in webbing"
+            },
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/Shelob",
+              "quote": "Shelob makes her first appearance in Peter Jackson's The Lord of the Rings: The Return of the King, rather than The Two Towers"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-smaug-dies",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "التنين Smaug مات في «The Battle of the Five Armies».",
+          "subject": [
+            "Smaug",
+            "سموغ"
+          ],
+          "prompt": "في أي فيلم مات التنين Smaug؟",
+          "options": [
+            "The Battle of the Five Armies",
+            "The Desolation of Smaug",
+            "An Unexpected Journey",
+            "The Return of the King"
+          ],
+          "reasons": [
+            "اسمه في العنوان بس ما مات فيه",
+            "نشوف عينه في آخره",
+            "آخر فيلم في الثلاثية الثانية"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+              "quote": "Bard breaks out of prison and kills Smaug with the black arrow"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-barrels",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Bilbo هرّب الأقزام بالبراميل في «The Desolation of Smaug».",
+          "subject": [
+            "Bilbo",
+            "بيلبو"
+          ],
+          "prompt": "في أي فيلم هرب الأقزام داخل براميل؟",
+          "options": [
+            "The Desolation of Smaug",
+            "An Unexpected Journey",
+            "The Battle of the Five Armies",
+            "The Fellowship of the Ring"
+          ],
+          "reasons": [
+            "هربوا فيه من الغيلان",
+            "نفس الأقزام",
+            "مروا فيه بنهر كبير"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+              "quote": "Bilbo helps the Dwarves to escape by using empty wine barrels"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-riddles",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Bilbo لعب الألغاز مع Gollum في «An Unexpected Journey».",
+          "subject": [
+            "Bilbo",
+            "بيلبو"
+          ],
+          "prompt": "في أي فيلم لعب Bilbo الألغاز مع Gollum؟",
+          "options": [
+            "An Unexpected Journey",
+            "The Desolation of Smaug",
+            "The Fellowship of the Ring",
+            "The Battle of the Five Armies"
+          ],
+          "reasons": [
+            "تكلم فيه مع التنين",
+            "انعرضت فيه لقطة لقاء الخاتم",
+            "نفس البطل"
+          ],
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "finds himself in a life-or-death game of riddles with Gollum"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-kraken",
+          "variant": "which-film",
+          "difficulty": "easy",
+          "brief": "Kraken سحب سفينة Jack Sparrow لقاع البحر في «Dead Man's Chest».",
+          "subject": [
+            "Kraken",
+            "الكراكن"
+          ],
+          "prompt": "في أي فيلم سحب Kraken سفينة Jack Sparrow؟",
+          "options": [
+            "Dead Man's Chest",
+            "At World's End",
+            "On Stranger Tides",
+            "The Curse of the Black Pearl"
+          ],
+          "reasons": [
+            "لقوا فيه Kraken ميت",
+            "كانت السفينة محبوسة بزجاجة",
+            "اسم السفينة في عنوانه"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "attacking the Kraken as the monster destroys the Black Pearl and drags her underwater"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-blackbeard",
+          "variant": "which-film",
+          "difficulty": "medium",
+          "brief": "Blackbeard ظهر في «On Stranger Tides».",
+          "subject": [
+            "Blackbeard",
+            "بلاك بيرد"
+          ],
+          "prompt": "في أي فيلم طلع القرصان Blackbeard؟",
+          "options": [
+            "On Stranger Tides",
+            "At World's End",
+            "Dead Men Tell No Tales",
+            "Dead Man's Chest"
+          ],
+          "reasons": [
+            "فيه قراصنة كثير",
+            "خصمه قبطان ثاني",
+            "خصمه Davy Jones"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Blackbeard",
+              "quote": "First appearance On Stranger Tides Last appearance On Stranger Tides"
+            }
+          ]
+        },
+        {
+          "key": "fan-film-bank-robbery",
+          "variant": "which-film",
+          "difficulty": "hard",
+          "brief": "Jack Sparrow حاول يسرق بنك في «Dead Men Tell No Tales».",
+          "subject": [
+            "Jack Sparrow",
+            "جاك سبارو"
+          ],
+          "prompt": "في أي فيلم حاول Jack Sparrow يسرق بنك؟",
+          "options": [
+            "Dead Men Tell No Tales",
+            "On Stranger Tides",
+            "At World's End",
+            "The Curse of the Black Pearl"
+          ],
+          "reasons": [
+            "هرب فيه بشوارع لندن",
+            "فيه سرقات كثيرة",
+            "أول فيلم وفيه كنز"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+              "quote": "Jack Sparrow and his crew attempt to rob a bank"
+            }
+          ]
+        },
+        {
+          "key": "fan-part-goblet",
+          "variant": "part-number",
+          "difficulty": "easy",
+          "brief": "«Goblet of Fire» هو الرابع في أفلام Harry Potter.",
+          "subject": [
+            "Goblet of Fire",
+            "كأس النار"
+          ],
+          "prompt": "«Goblet of Fire» الجزء الكم من Harry Potter؟",
+          "options": [
+            "الرابع",
+            "الثالث",
+            "الخامس",
+            "السادس"
+          ],
+          "reasons": [
+            "الثالث هو Prisoner of Azkaban",
+            "الخامس هو Order of the Phoenix",
+            "السادس هو Half-Blood Prince"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "is a British-American fantasy film based on the fourth novel by J. K. Rowling"
+            }
+          ]
+        },
+        {
+          "key": "fan-part-half-blood",
+          "variant": "part-number",
+          "difficulty": "medium",
+          "brief": "«Half-Blood Prince» هو السادس في أفلام Harry Potter.",
+          "subject": [
+            "Half-Blood Prince",
+            "الأمير الهجين"
+          ],
+          "prompt": "«Half-Blood Prince» الجزء الكم من Harry Potter؟",
+          "options": [
+            "السادس",
+            "الخامس",
+            "السابع",
+            "الرابع"
+          ],
+          "reasons": [
+            "الخامس هو Order of the Phoenix",
+            "السابع هو Deathly Hallows",
+            "الرابع هو Goblet of Fire"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+              "quote": "the sixth film was released in regular theatres on 15 July"
+            }
+          ]
+        },
+        {
+          "key": "fan-part-azkaban",
+          "variant": "part-number",
+          "difficulty": "easy",
+          "brief": "«Prisoner of Azkaban» هو الثالث في أفلام Harry Potter.",
+          "subject": [
+            "Prisoner of Azkaban",
+            "سجين أزكابان"
+          ],
+          "prompt": "«Prisoner of Azkaban» الجزء الكم من Harry Potter؟",
+          "options": [
+            "الثالث",
+            "الثاني",
+            "الرابع",
+            "الخامس"
+          ],
+          "reasons": [
+            "الثاني هو Chamber of Secrets",
+            "الرابع هو Goblet of Fire",
+            "الخامس هو Order of the Phoenix"
+          ],
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "is a British-American fantasy film based on the third novel by J. K. Rowling"
+            }
+          ]
+        },
+        {
+          "key": "fan-part-stranger-tides",
+          "variant": "part-number",
+          "difficulty": "hard",
+          "brief": "«On Stranger Tides» هو الرابع في أفلام Pirates of the Caribbean.",
+          "subject": [
+            "On Stranger Tides"
+          ],
+          "prompt": "«On Stranger Tides» الجزء الكم من Pirates of the Caribbean؟",
+          "options": [
+            "الرابع",
+            "الثالث",
+            "الخامس",
+            "الثاني"
+          ],
+          "reasons": [
+            "الثالث هو At World's End",
+            "الخامس هو Dead Men Tell No Tales",
+            "الثاني هو Dead Man's Chest"
+          ],
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+              "quote": "On Stranger Tides is the fourth installment in the Pirates of the Caribbean film series"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-age",
+      "name": "كم عمره في الفيلم؟",
+      "description": "عمر شخصية مشهورة وقت الفيلم، مثل ما قاله الفيلم أو صاحبه. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/character-age.json).",
+      "playerSolve": "تخيّل شكله، وخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "character-age",
+          "name": "كم عمره؟",
+          "brief": "How old a famous character is in the film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "fan-age-harry-hagrid",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "Harry Potter كمّل 11 سنة ليلة جاه Hagrid.",
+          "subject": [
+            "Harry Potter",
+            "هاري بوتر"
+          ],
+          "prompt": "كم صار عمر Harry Potter ليلة جاه Hagrid؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter",
+              "quote": "On his eleventh birthday, Harry learned from Rubeus Hagrid that he was a wizard"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-harry-goblet",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Harry Potter دخل بطولة كأس النار وعمره 14 سنة.",
+          "subject": [
+            "Harry Potter",
+            "هاري بوتر"
+          ],
+          "prompt": "كم عمر Harry Potter في «Goblet of Fire»؟",
+          "correctValue": 14,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter",
+              "quote": "the person had to be seventeen to enter, and Harry was only fourteen"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-tom-riddle",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Tom Riddle في دفتر المذكرات عمره 16 سنة.",
+          "subject": [
+            "Tom Riddle",
+            "توم ريدل",
+            "Voldemort"
+          ],
+          "prompt": "كم عمر Tom Riddle اللي طلع من دفتر المذكرات؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Tom_Riddle's_Diary",
+              "quote": "communicate with the memory of the sixteen-year-old Tom Riddle"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-newt",
+          "variant": "character-age",
+          "difficulty": "hard",
+          "brief": "Newt Scamander عمره 29 سنة في «Fantastic Beasts».",
+          "subject": [
+            "Newt Scamander",
+            "نيوت سكاماندر"
+          ],
+          "prompt": "كم عمر Newt في أول فيلم «Fantastic Beasts»؟",
+          "correctValue": 29,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Newton_Scamander",
+              "quote": "At age 29, even though he gave off the appearance of a slight, awkward man"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-lucy",
+          "variant": "character-age",
+          "difficulty": "easy",
+          "brief": "Lucy عمرها 8 سنوات في أول فيلم من Narnia.",
+          "subject": [
+            "Lucy",
+            "لوسي",
+            "Lucy Pevensie"
+          ],
+          "prompt": "كم عمر Lucy في أول فيلم من «Narnia»؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "narnia Fandom",
+              "url": "https://narnia.fandom.com/wiki/Lucy_Pevensie_(Walden)",
+              "quote": "The Lion, the Witch and the Wardrobe Novel: 8 Film: 8"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-edmund",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Edmund عمره 10 سنوات في أول فيلم من Narnia.",
+          "subject": [
+            "Edmund",
+            "إدموند",
+            "Edmund Pevensie"
+          ],
+          "prompt": "كم عمر Edmund في أول فيلم من «Narnia»؟",
+          "correctValue": 10,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "narnia Fandom",
+              "url": "https://narnia.fandom.com/wiki/Edmund_Pevensie_(Walden)",
+              "quote": "The Lion, the Witch and the Wardrobe Novel: 10 Film: 10"
+            }
+          ]
+        },
+        {
+          "key": "fan-age-alan",
+          "variant": "character-age",
+          "difficulty": "medium",
+          "brief": "Alan انحبس داخل لعبة Jumanji وعمره 12 سنة.",
+          "subject": [
+            "Alan",
+            "ألان",
+            "Alan Parrish"
+          ],
+          "prompt": "كم كان عمر Alan يوم سحبته لعبة «Jumanji»؟",
+          "correctValue": 12,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سنة"
+          },
+          "readings": [
+            {
+              "source": "jumanji Fandom",
+              "url": "https://jumanji.fandom.com/wiki/Jumanji_(film)/Plot",
+              "quote": "12-year-old Alan Parrish is out riding his bike"
+            },
+            {
+              "source": "hero Fandom",
+              "url": "https://hero.fandom.com/wiki/Alan_Parrish",
+              "quote": "Alan was first seen in 1969 as a 12-year-old boy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "series-count",
+      "name": "كم جزء نزل؟",
+      "description": "كم فيلم نزل من سلسلة مشهورة لين تاريخ المصدر. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/series-count.json).",
+      "playerSolve": "عدّ اللي شفته، وزد عليه.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "series-count",
+          "name": "كم فيلم؟",
+          "brief": "How many films of a famous series are out.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "capacity": 5,
+      "bank": [
+        {
+          "key": "fan-count-potter",
+          "variant": "series-count",
+          "difficulty": "easy",
+          "brief": "Harry Potter نزل منها 8 أفلام.",
+          "subject": [
+            "Harry Potter",
+            "هاري بوتر"
+          ],
+          "prompt": "كم فيلم «Harry Potter» نزل؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_(film_series)",
+              "quote": "present for the filming of all eight films"
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+              "quote": "the final film in the Harry Potter series"
+            }
+          ]
+        },
+        {
+          "key": "fan-count-potter-beasts",
+          "variant": "series-count",
+          "difficulty": "hard",
+          "brief": "Harry Potter مع Fantastic Beasts نزل منهم 11 فيلم.",
+          "subject": [
+            "Harry Potter",
+            "هاري بوتر",
+            "Fantastic Beasts"
+          ],
+          "prompt": "كم مجموع أفلام «Harry Potter» و«Fantastic Beasts»؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_(film_series)",
+              "quote": "present for the filming of all eight films"
+            },
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Fantastic_Beasts:_The_Secrets_of_Dumbledore",
+              "quote": "the third instalment of the series of films based on Fantastic Beasts and Where to Find Them"
+            }
+          ]
+        },
+        {
+          "key": "fan-count-middle-earth",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "Peter Jackson أخرج 6 أفلام من Lord of the Rings وThe Hobbit.",
+          "subject": [
+            "Peter Jackson",
+            "بيتر جاكسون"
+          ],
+          "prompt": "كم مجموع أفلام «Lord of the Rings» و«The Hobbit» لـPeter Jackson؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Battle_of_the_Five_Armies",
+              "quote": "The film is the sixth and final live-action Middle-earth film adaptation to be released"
+            }
+          ]
+        },
+        {
+          "key": "fan-count-pirates",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "Pirates of the Caribbean نزل منها 5 أفلام إلى نهاية 2025.",
+          "subject": [
+            "Pirates of the Caribbean",
+            "قراصنة الكاريبي"
+          ],
+          "prompt": "كم فيلم «Pirates of the Caribbean» نزل لين نهاية 2025؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+              "quote": "is the fifth installment in the Pirates of the Caribbean film franchise"
+            },
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean_(film_series)",
+              "quote": "A fifth film, subtitled Dead Men Tell No Tales, was released on May 26, 2017"
+            }
+          ]
+        },
+        {
+          "key": "fan-count-jumanji",
+          "variant": "series-count",
+          "difficulty": "medium",
+          "brief": "Jumanji نزل منها 3 أفلام إلى نهاية 2025.",
+          "subject": [
+            "Jumanji",
+            "جومانجي"
+          ],
+          "prompt": "كم فيلم باسم «Jumanji» نزل لين نهاية 2025؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "فيلم"
+          },
+          "readings": [
+            {
+              "source": "jumanji Fandom",
+              "url": "https://jumanji.fandom.com/wiki/Jumanji:_The_Next_Level",
+              "quote": "It is the third film in the \"JUMANJI\" film series overall"
+            },
+            {
+              "source": "jumanji Fandom",
+              "url": "https://jumanji.fandom.com/wiki/Jumanji:_Open_World",
+              "quote": "Release Date December 25, 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-length",
+      "name": "كم مدته؟",
+      "description": "مدة فيلم مشهور بالدقايق. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/film-length.json).",
+      "playerSolve": "تذكّر جلستك في السينما، قصيرة أو طوّلت.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "film-length",
+          "name": "كم دقيقة؟",
+          "brief": "The running time of a famous film.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "fan-length-return-of-the-king",
+          "variant": "film-length",
+          "difficulty": "easy",
+          "brief": "«The Lord of the Rings: The Return of the King» مدته 201 دقيقة بنسخة السينما.",
+          "subject": [
+            "The Lord of the Rings: The Return of the King",
+            "عودة الملك"
+          ],
+          "prompt": "كم دقيقة مدة «The Lord of the Rings: The Return of the King» بنسخة السينما؟",
+          "correctValue": 201,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0167260/",
+              "quote": "3 hr 21 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-fellowship",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«The Lord of the Rings: The Fellowship of the Ring» مدته 178 دقيقة بنسخة السينما.",
+          "subject": [
+            "The Lord of the Rings: The Fellowship of the Ring",
+            "رفقة الخاتم"
+          ],
+          "prompt": "كم دقيقة مدة «The Lord of the Rings: The Fellowship of the Ring» بنسخة السينما؟",
+          "correctValue": 178,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Running time 178 minutes (Theatrical)"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0120737/",
+              "quote": "2 hr 58 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-unexpected-journey",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«The Hobbit: An Unexpected Journey» مدته 169 دقيقة بنسخة السينما.",
+          "subject": [
+            "The Hobbit: An Unexpected Journey",
+            "الهوبيت 1"
+          ],
+          "prompt": "كم دقيقة مدة «The Hobbit: An Unexpected Journey» بنسخة السينما؟",
+          "correctValue": 169,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "lotr Fandom",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "Running time 169 minutes (Theatrical)"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0903624/",
+              "quote": "2 hr 49 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-chamber",
+          "variant": "film-length",
+          "difficulty": "hard",
+          "brief": "«Harry Potter and the Chamber of Secrets» مدته 161 دقيقة بنسخة السينما.",
+          "subject": [
+            "Harry Potter and the Chamber of Secrets",
+            "حجرة الأسرار"
+          ],
+          "prompt": "كم دقيقة مدة «Harry Potter and the Chamber of Secrets» بنسخة السينما؟",
+          "correctValue": 161,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "161 minutes"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0295297/",
+              "quote": "2 hr 41 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-hallows-2",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«Harry Potter and the Deathly Hallows – Part 2» مدته 130 دقيقة.",
+          "subject": [
+            "Harry Potter and the Deathly Hallows – Part 2",
+            "مقدسات الموت 2"
+          ],
+          "prompt": "كم دقيقة مدة «Harry Potter and the Deathly Hallows – Part 2»؟",
+          "correctValue": 130,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "harrypotter Fandom",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Deathly_Hallows:_Part_2",
+              "quote": "Run-time 130 minutes"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt1201607/",
+              "quote": "2 hr 10 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-worlds-end",
+          "variant": "film-length",
+          "difficulty": "hard",
+          "brief": "«Pirates of the Caribbean: At World's End» مدته 169 دقيقة.",
+          "subject": [
+            "Pirates of the Caribbean: At World's End",
+            "قراصنة الكاريبي 3"
+          ],
+          "prompt": "كم دقيقة مدة «Pirates of the Caribbean: At World's End»؟",
+          "correctValue": 169,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "pirates Fandom",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+              "quote": "With a running time of 169 minutes (2 hours and 49 minutes), At World's End is the longest"
+            },
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0449088/",
+              "quote": "2 hr 49 min"
+            }
+          ]
+        },
+        {
+          "key": "fan-length-jumanji",
+          "variant": "film-length",
+          "difficulty": "medium",
+          "brief": "«Jumanji» مدته 104 دقيقة (فيلم 1995).",
+          "subject": [
+            "Jumanji",
+            "جومانجي"
+          ],
+          "prompt": "كم دقيقة مدة «Jumanji» القديم حق 1995؟",
+          "correctValue": 104,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 60,
+            "max": 240,
+            "step": 1,
+            "unit": "دقيقة"
+          },
+          "readings": [
+            {
+              "source": "Box Office Mojo",
+              "url": "https://www.boxofficemojo.com/title/tt0113497/",
+              "quote": "1 hr 44 min"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "film-in-drawings",
+      "name": "الفيلم بالرسمات",
+      "description": "رسمتين أو ثلاث يرسمها المحرك تدل على اسم مشهور. كل اسم من القائمة بالحرف (backend/src/modules/content-engine/domain/drawn-titles.data.ts)، وينسأل مرة وحدة.",
+      "playerSolve": "اجمع الرسمات مع بعض وقل الاسم.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drawings",
+          "name": "الرسمات",
+          "brief": "Two or three drawings that say the title.",
+          "capacity": 6,
+          "prompt": "وش الفيلم؟"
+        }
+      ],
+      "capacity": 6
+    },
+    {
+      "familyKey": "whose-shadow",
+      "name": "ظل مين؟",
+      "description": "ظل أسود كامل لشخصية فيلم مشهورة على خلفية سادة، بدون وجه وبدون كتابة. الشخصيات المسموحة بس اللي في answers، وأسماؤهم بالإنجليزي. imageSubject من search، وimageKind «work-or-scene».",
+      "playerSolve": "الشكل من برا يكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "shadow",
+          "name": "الظل",
+          "brief": "The whole character as one black silhouette on a plain background, no face and no writing.",
+          "capacity": 8,
+          "prompt": "ظل مين هذا؟"
+        }
+      ],
+      "capacity": 8,
+      "answers": [
+        {
+          "answer": "Gandalf",
+          "accepted": [
+            "غاندالف",
+            "قاندالف"
+          ],
+          "search": "Gandalf black silhouette"
+        },
+        {
+          "answer": "Harry Potter",
+          "accepted": [
+            "هاري بوتر",
+            "هاري"
+          ],
+          "search": "Harry Potter black silhouette"
+        },
+        {
+          "answer": "Jack Sparrow",
+          "accepted": [
+            "جاك سبارو",
+            "Captain Jack Sparrow"
+          ],
+          "search": "Jack Sparrow black silhouette"
+        },
+        {
+          "answer": "Gollum",
+          "accepted": [
+            "غولوم",
+            "قولم"
+          ],
+          "search": "Gollum black silhouette"
+        },
+        {
+          "answer": "Dobby",
+          "accepted": [
+            "دوبي"
+          ],
+          "search": "Dobby black silhouette"
+        },
+        {
+          "answer": "Hagrid",
+          "accepted": [
+            "هاغريد",
+            "هاقريد"
+          ],
+          "search": "Hagrid black silhouette"
+        },
+        {
+          "answer": "Legolas",
+          "accepted": [
+            "ليغولاس",
+            "ليقولاس"
+          ],
+          "search": "Legolas black silhouette"
+        },
+        {
+          "answer": "Davy Jones",
+          "accepted": [
+            "ديفي جونز"
+          ],
+          "search": "Davy Jones black silhouette"
         }
       ]
     }

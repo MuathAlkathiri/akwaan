@@ -16,6 +16,7 @@ import {
 } from '../fixtures/integration.fixture';
 import { productionMechanicFixture } from '../fixtures/production-mechanic.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { coinTossGoesTo } from '../helpers/coin-toss';
 import { giveMatchTokens } from '../helpers/match-tokens';
 import {
   ChallengeAnswerMode,
@@ -67,6 +68,9 @@ type MatchBearingSnapshot = LiveGameSessionSnapshot & {
 };
 
 describe('voice-mimic background judging integration', () => {
+  // Every script below is «team one, then team two».
+  beforeEach(() => coinTossGoesTo(0));
+
   /** Judge calls waiting for the test to answer them, oldest first. */
   type Call = {
     attempt: string;

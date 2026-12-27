@@ -2251,6 +2251,7 @@ describe('«مو مكرر»: quick approval that acknowledges an overlap', () =>
   const approveNotDuplicate = (
     service: ContentEngineReviewService,
     fingerprint = FP,
+    over: object = {},
   ) =>
     service.approve(
       'candidate-1',
@@ -2258,9 +2259,31 @@ describe('«مو مكرر»: quick approval that acknowledges an overlap', () =>
         expectedRevision: 1,
         assessmentBasis: 'HUMAN_DIRECT_REVIEW',
         overlapAcknowledgments: [{ fingerprint }],
+        ...over,
       },
       actor,
     );
+
+  it.each([
+    [{ favourite: true }, true],
+    [{ favourite: false }, undefined],
+    [{}, undefined],
+  ])('keeps «عجبني» with the approval only when tapped: %p', async (over, kept) => {
+    const { service, candidates } = build({
+      current: quick([overlap()]),
+      screen: { passed: true, findings: [overlap()] },
+    });
+    jest
+      .spyOn(service as never, 'canonicalDto' as never)
+      .mockResolvedValue({} as never);
+    await approveNotDuplicate(service, FP, over);
+    const [, update] = candidates.findOneAndUpdate.mock
+      .calls[0] as unknown as [
+      unknown,
+      { $set: { reviewDecision: { favourite?: boolean } } },
+    ];
+    expect(update.$set.reviewDecision.favourite).toBe(kept);
+  });
 
   it('offers the button with the overlapping question beside it', async () => {
     const { service } = build({
@@ -3070,16 +3093,53 @@ describe('ContentEngineReviewService.bulkApproveAndPublish', () => {
           doc.reviewRevision = (doc.reviewRevision as number) + 1;
           return { id: 'item-1' } as never;
         });
-      const run = async (expectedRevision: number) =>
+      const run = async (expectedRevision: number, over: object = {}) =>
         (
           await service.bulkApproveAndPublish(
-            { candidates: [{ candidateId: 'c', expectedRevision }] },
+            { candidates: [{ candidateId: 'c', expectedRevision, ...over }] },
             actor,
             harness.mediaReview,
           )
         ).results[0];
-      return { doc, approve, createDraft, publishReady, run };
+      return { service, doc, approve, createDraft, publishReady, run };
     };
+
+    it('passes «عجبني» on with the approval, and never adds it by itself', async () => {
+      const loved = setup(pending());
+      await loved.run(1, { favourite: true });
+      expect(loved.approve.mock.calls[0][1]).toMatchObject({ favourite: true });
+      const plain = setup(pending());
+      await plain.run(1);
+      expect(plain.approve.mock.calls[0][1]).not.toHaveProperty('favourite');
+    });
+
+    it('marks one that was accepted before and only publishes now', async () => {
+      const t = setup(accepted());
+      const mark = jest.spyOn(t.service, 'setFavourite');
+      await t.run(2, { favourite: true });
+      expect(mark).toHaveBeenCalledWith('c', true);
+      expect(t.approve).not.toHaveBeenCalled();
+      const plain = setup(accepted());
+      const untouched = jest.spyOn(plain.service, 'setFavourite');
+      await plain.run(2);
+      expect(untouched).not.toHaveBeenCalled();
+    });
+
+    it('takes «عجبني» back without touching the approval', async () => {
+      const { service, store } = makeHarness([accepted()], textJob);
+      expect(await service.setFavourite('c', false)).toEqual({
+        candidateId: 'c',
+        favourite: false,
+      });
+      expect(store.get('c')).toMatchObject({
+        reviewStatus: 'approved',
+        reviewRevision: 2,
+        'reviewDecision.favourite': false,
+      });
+      await expect(service.setFavourite('gone', true)).rejects.toThrow(
+        ConflictException,
+      );
+    });
 
     it('publishes a question accepted before without approving it again', async () => {
       const t = setup(accepted());

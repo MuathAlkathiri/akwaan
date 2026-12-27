@@ -35,9 +35,12 @@ import type {
   MatchTitleHolder,
   MatchTitles,
 } from "../types";
+import { useAudioLocked } from "./countdown-sound";
+import { SoundPrompt } from "./question-reveal-layer";
 import { KeyWordTitle, UnderlinedWord } from "./key-word-title";
 import {
   CONFETTI_MS,
+  DRAW_CONFETTI_MS,
   CrownedMascot,
   EndArt,
   EndConfetti,
@@ -112,6 +115,8 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
   );
   const onTitles = withTitles && elapsed >= titlesFrom;
   const awardedCount = titles?.awarded.length ?? 0;
+  const drawn = !match?.result?.winnerTeamId || match.result.tie;
+  const audioLocked = useAudioLocked();
 
   const cues = useMemo<EndCue[]>(() => {
     const list: EndCue[] = [];
@@ -124,7 +129,13 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
       });
     }
     list.push({ id: "roll", at: timeline.rollAt, sound: "roll" });
-    list.push({ id: "fanfare", at: timeline.crownAt, sound: "fanfare" });
+    if (drawn) {
+      list.push({ id: "draw", at: timeline.crownAt, sound: "draw" });
+      list.push({ id: "crowd", at: timeline.crownAt + CROWD_AFTER, sound: "clap" });
+    } else {
+      list.push({ id: "fanfare", at: timeline.crownAt, sound: "fanfare" });
+      list.push({ id: "crowd", at: timeline.crownAt + CROWD_AFTER, sound: "cheer" });
+    }
     if (withTitles) {
       const beats = titlesTimeline(awardedCount);
       for (let index = 0; index < awardedCount; index += 1) {
@@ -138,10 +149,23 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
       if (titles?.mvp) {
         list.push({ id: "mvp-roll", at: titlesFrom + beats.mvpRollAt, sound: "roll" });
         list.push({ id: "mvp-fanfare", at: titlesFrom + beats.mvpAt, sound: "fanfare" });
+        list.push({
+          id: "mvp-crowd",
+          at: titlesFrom + beats.mvpAt + CROWD_AFTER,
+          sound: "clap",
+        });
       }
     }
     return list;
-  }, [worldCount, timeline, withTitles, awardedCount, titlesFrom, titles?.mvp]);
+  }, [
+    worldCount,
+    timeline,
+    drawn,
+    withTitles,
+    awardedCount,
+    titlesFrom,
+    titles?.mvp,
+  ]);
   useEndCues(cues, elapsed);
 
   // Once for the Match, from the host's own screen; a refresh of the end does
@@ -220,6 +244,13 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
       )}
     >
       {slot && createPortal(<EndLights lights={lights} />, slot)}
+      {/* A reload locks the page's sound until a tap, here as in a challenge.
+          In the top corner: the bottom one is the way on. */}
+      {audioLocked && (
+        <div className="pointer-events-none absolute start-0 top-0 z-30 h-14 w-60">
+          <SoundPrompt />
+        </div>
+      )}
       {onTitles && titles ? (
         <EndTitlesScreen
           actor={actor}
@@ -272,6 +303,9 @@ function EndLights({ lights }: { lights: Light[] }) {
 
 type EndTeam = MatchTeamStanding & { slot: TeamSlot };
 type EndWorld = WorldTally & { look: { color: string; planet?: string } };
+
+/** The crowd comes in under the fanfare's last notes, not over its first. */
+const CROWD_AFTER = 500;
 
 /** A beat this old is drawn still: the screen came back after it. */
 const FRESH_MS = 1500;
@@ -353,9 +387,10 @@ function EndResultScreen({
 
   return (
     <>
-      {winner && elapsed - timeline.crownAt < CONFETTI_MS && (
-        <EndConfetti slot={winner.slot} />
-      )}
+      {crowned &&
+        elapsed - timeline.crownAt < (winner ? CONFETTI_MS : DRAW_CONFETTI_MS) && (
+          <EndConfetti {...(winner ? { slot: winner.slot } : {})} />
+        )}
       <div className="relative mx-auto box-border flex w-full max-w-[1240px] flex-1 flex-col px-4">
         <header
           data-testid="match-end-title"
@@ -445,6 +480,10 @@ function EndResultScreen({
                 }
                 won={winner?.teamId === team.teamId}
                 lost={Boolean(winner) && winner?.teamId !== team.teamId}
+                drawn={crowned && !winner}
+                {...(crowned
+                  ? { celebrating: elapsed - timeline.crownAt < CONFETTI_MS }
+                  : {})}
                 rolling={rolling}
                 fresh={elapsed - timeline.crownAt < FRESH_MS}
               />
@@ -548,6 +587,8 @@ function Podium({
   height,
   won,
   lost,
+  drawn,
+  celebrating = false,
   rolling,
   fresh: justCrowned,
 }: {
@@ -556,6 +597,10 @@ function Podium({
   height: number;
   won: boolean;
   lost: boolean;
+  /** Nobody took it: both sides cheer, once and lightly. */
+  drawn: boolean;
+  /** The result is new: the winner is still jumping. */
+  celebrating?: boolean;
   rolling: boolean;
   fresh: boolean;
 }) {
@@ -568,12 +613,17 @@ function Podium({
         rolling && endStyles.wob,
       )}
     >
+      {won && <span aria-hidden className={endStyles.halo} />}
       <CrownedMascot
         slot={team.slot}
-        pose={won ? "cheer" : lost ? "sad" : "stand"}
+        pose={won || drawn ? "cheer" : lost ? "sad" : "stand"}
         crowned={won}
         {...(justCrowned ? { crownClassName: endStyles.crown } : {})}
-        className="-mb-0.5 h-[214px] flex-none"
+        className={cn(
+          "-mb-0.5 h-[214px] flex-none",
+          celebrating && won && endStyles.jump,
+          celebrating && drawn && endStyles.hop,
+        )}
       />
       <div
         className={cn(

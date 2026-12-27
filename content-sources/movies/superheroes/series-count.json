@@ -1,0 +1,170 @@
+[
+  {
+    "key": "hero-count-mcu",
+    "variant": "series-count",
+    "difficulty": "hard",
+    "brief": "عالم Marvel السينمائي نزل منه 37 فيلم إلى نهاية 2025.",
+    "subject": [
+      "Marvel",
+      "مارفل",
+      "MCU"
+    ],
+    "prompt": "كم فيلم نزل من عالم Marvel لين نهاية 2025؟",
+    "correctValue": 37,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/The_Fantastic_Four:_First_Steps",
+        "quote": "it is the thirty-seventh film in the Marvel Cinematic Universe"
+      },
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_Brand_New_Day",
+        "quote": "It is the thirty-eighth film in the Marvel Cinematic Universe"
+      }
+    ]
+  },
+  {
+    "key": "hero-count-xmen",
+    "variant": "series-count",
+    "difficulty": "hard",
+    "brief": "سلسلة X-Men من Fox نزل منها 13 فيلم.",
+    "subject": [
+      "X-Men",
+      "إكس مين"
+    ],
+    "prompt": "كم فيلم في سلسلة «X-Men» مع Deadpool لين 2020؟",
+    "correctValue": 13,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "xmenmovies Fandom",
+        "url": "https://xmenmovies.fandom.com/wiki/X-Men_(film_series)",
+        "quote": "13 The New Mutants August 28, 2020"
+      },
+      {
+        "source": "xmenmovies Fandom",
+        "url": "https://xmenmovies.fandom.com/wiki/X-Men_(film_series)",
+        "quote": "The X-Men film franchise concluded with The New Mutants in 2020"
+      }
+    ]
+  },
+  {
+    "key": "hero-count-avengers",
+    "variant": "series-count",
+    "difficulty": "easy",
+    "brief": "Avengers نزل منها 4 أفلام إلى نهاية 2025.",
+    "subject": [
+      "Avengers",
+      "أفنجرز"
+    ],
+    "prompt": "كم فيلم «Avengers» نزل لين نهاية 2025؟",
+    "correctValue": 4,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Age_of_Ultron",
+        "quote": "The film spawned three sequels: Avengers: Infinity War, on April 27, 2018, Avengers: Endgame on April 26, 2019, and Avengers: Doomsday on December 18, 2026"
+      }
+    ]
+  },
+  {
+    "key": "hero-count-dceu",
+    "variant": "series-count",
+    "difficulty": "hard",
+    "brief": "عالم DC اللي بدأ بـMan of Steel نزل منه 15 فيلم.",
+    "subject": [
+      "DC",
+      "DCEU",
+      "دي سي"
+    ],
+    "prompt": "كم فيلم بعالم DC من «Man of Steel» إلى «Aquaman 2»؟",
+    "correctValue": 15,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "dcextendeduniverse Fandom",
+        "url": "https://dcextendeduniverse.fandom.com/wiki/DC_Extended_Universe",
+        "quote": "Starting with Man of Steel in July 2013, a total of fifteen films were produced by DC Films"
+      }
+    ]
+  },
+  {
+    "key": "hero-count-holland",
+    "variant": "series-count",
+    "difficulty": "medium",
+    "brief": "Tom Holland نزل له 4 أفلام باسم Spider-Man إلى نهاية 2026.",
+    "subject": [
+      "Tom Holland",
+      "توم هولاند"
+    ],
+    "prompt": "كم فيلم باسم «Spider-Man» لـTom Holland لين نهاية 2026؟",
+    "correctValue": 4,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "marvelcinematicuniverse Fandom",
+        "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_Brand_New_Day",
+        "quote": "The film is a sequel to Spider-Man: Homecoming, Spider-Man: Far From Home, and Spider-Man: No Way Home"
+      }
+    ]
+  },
+  {
+    "key": "hero-count-nolan",
+    "variant": "series-count",
+    "difficulty": "easy",
+    "brief": "Christopher Nolan أخرج 3 أفلام عن Batman.",
+    "subject": [
+      "Christopher Nolan",
+      "كريستوفر نولان"
+    ],
+    "prompt": "كم فيلم «Batman» أخرج Christopher Nolan؟",
+    "correctValue": 3,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "فيلم"
+    },
+    "readings": [
+      {
+        "source": "batman Fandom",
+        "url": "https://batman.fandom.com/wiki/The_Dark_Knight_Trilogy",
+        "quote": "It consists of three films: Batman Begins, The Dark Knight and The Dark Knight Rises"
+      }
+    ]
+  }
+]

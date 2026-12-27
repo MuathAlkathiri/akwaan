@@ -208,6 +208,41 @@ describe("a phone opened late shows the result at once", () => {
   });
 });
 
+describe("the ending is a celebration", () => {
+  const mascot = (slot: "1" | "2") =>
+    screen
+      .getByTestId(`match-end-podium-${slot}`)
+      .querySelector("[data-pose]")!;
+
+  it("rains for as long as the crowd cheers, then stops", () => {
+    const view = at(T.crownAt, tv);
+    const pieces = () =>
+      screen.getByTestId("match-end-confetti").childElementCount +
+      screen.getByTestId("match-end-confetti-back").childElementCount;
+    expect(pieces()).toBeGreaterThan(150);
+    view.go(T.crownAt + 10_000);
+    expect(pieces()).toBeGreaterThan(150);
+    view.go(T.crownAt + 12_000);
+    expect(screen.queryByTestId("match-end-confetti")).toBeNull();
+    expect(mascot("1")).toHaveAttribute("data-pose", "cheer");
+    expect(mascot("2")).toHaveAttribute("data-pose", "sad");
+  });
+
+  it("gives a draw a lighter one, for both sides", () => {
+    at(T.crownAt, tv, snapshot({ winner: null, totals: [5, 5] }));
+    const front = screen.getByTestId("match-end-confetti");
+    expect(front).toHaveAttribute("data-draw", "true");
+    expect(
+      front.childElementCount +
+        screen.getByTestId("match-end-confetti-back").childElementCount,
+    ).toBeLessThan(40);
+    expect(screen.queryByTestId("match-end-crown")).toBeNull();
+    for (const slot of ["1", "2"] as const) {
+      expect(mascot(slot)).toHaveAttribute("data-pose", "cheer");
+    }
+  });
+});
+
 describe("titles follow the server", () => {
   const titles = snapshot().match.titles!;
   const beats = titlesTimeline(titles.awarded.length);

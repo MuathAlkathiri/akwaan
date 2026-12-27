@@ -39,7 +39,7 @@
         "سيد الخواتم 1",
         "The Fellowship of the Ring"
       ],
-      "prompt": "كم صار عمر بيلبو في حفلة ميلاده ببداية «سيد الخواتم 1» (The Fellowship of the Ring)؟",
+      "prompt": "كم صار عمر بيلبو في حفلته بـ«The Fellowship of the Ring»؟",
       "value": 111,
       "unit": "سنة",
       "sources": [
@@ -68,7 +68,7 @@
         "هاري بوتر 2",
         "Chamber of Secrets"
       ],
-      "prompt": "في «هاري بوتر 2» (Chamber of Secrets)، قبل كم سنة انفتحت الحجرة آخر مرة؟",
+      "prompt": "قبل كم سنة انفتحت الحجرة أول مرة في «Harry Potter 2»؟",
       "value": 50,
       "unit": "سنة",
       "sources": [
@@ -97,7 +97,7 @@
         "هاري بوتر 3",
         "Prisoner of Azkaban"
       ],
-      "prompt": "كم سنة قعد سيريوس بلاك مسجون قبل ما يهرب في «هاري بوتر 3» (Prisoner of Azkaban)؟",
+      "prompt": "كم سنة انسجن سيريوس بلاك في «Harry Potter 3»؟",
       "value": 12,
       "unit": "سنة",
       "sources": [
@@ -124,7 +124,7 @@
         "جومانجي",
         "Jumanji"
       ],
-      "prompt": "كم سنة قعد ألان محبوس داخل اللعبة في «جومانجي» الأول؟",
+      "prompt": "كم سنة قعد ألان محبوس باللعبة في «Jumanji» الأول؟",
       "value": 26,
       "unit": "سنة",
       "sources": [
@@ -153,7 +153,7 @@
         "قراصنة الكاريبي 2",
         "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم سنة عطى ديفي جونز جاك يكون قبطان قبل ما يطالبه بالدين؟",
+      "prompt": "كم سنة عطى جونز جاك يكون قبطان في «Pirates of the Caribbean 2»؟",
       "value": 13,
       "unit": "سنة",
       "sources": [
@@ -182,7 +182,7 @@
         "قراصنة الكاريبي 2",
         "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم سنة خدمة يعرضها ديفي جونز على البحارة بدل الموت؟",
+      "prompt": "كم سنة خدمة يطلبها ديفي جونز في «Pirates of the Caribbean 2»؟",
       "value": 100,
       "unit": "سنة",
       "sources": [
@@ -211,7 +211,7 @@
         "قراصنة الكاريبي 2",
         "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كل كم سنة يقدر ديفي جونز ينزل اليابسة مرة وحدة؟",
+      "prompt": "كل كم سنة ينزل ديفي جونز اليابسة في «Pirates of the Caribbean 2»؟",
       "value": 10,
       "unit": "سنة",
       "sources": [
@@ -240,7 +240,7 @@
         "نارنيا 1",
         "The Lion, the Witch and the Wardrobe"
       ],
-      "prompt": "كم سنة والشتا مخيم على نارنيا لما وصلتها لوسي في «نارنيا 1» (The Lion, the Witch and the Wardrobe)؟",
+      "prompt": "كم سنة استمر شتا نارنيا في «Narnia 1»؟",
       "value": 100,
       "unit": "سنة",
       "sources": [
@@ -269,7 +269,7 @@
         "هاري بوتر 1",
         "Philosopher's Stone"
       ],
-      "prompt": "كم هدية جت دادلي بعيد ميلاده وزعل إنها قليلة في «هاري بوتر 1» (Philosopher's Stone)؟",
+      "prompt": "كم هدية جت دادلي بعيد ميلاده في «Harry Potter 1»؟",
       "value": 36,
       "unit": "هدية",
       "sources": [
@@ -286,64 +286,6 @@
       ]
     },
     {
-      "key": "legolas-kills",
-      "template": "how-many",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "At Helm's Deep Gimli boasts of two kills and Legolas says he is on seventeen.",
-      "subject": [
-        "سيد الخواتم: البرجان",
-        "The Lord of the Rings: The Two Towers",
-        "سيد الخواتم 2",
-        "The Two Towers"
-      ],
-      "prompt": "في «سيد الخواتم 2» (The Two Towers)، قال غيملي «عندي 2!» بمعركة قلعة هيلم، كم كان عداد ليغولاس وقتها؟",
-      "value": 17,
-      "unit": "خصم",
-      "sources": [
-        {
-          "source": "Wikiquote",
-          "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
-          "quote": "Gimli: Legolas! Two already! Legolas: I'm on seventeen!"
-        },
-        {
-          "source": "IMSDb",
-          "url": "https://imsdb.com/scripts/Lord-of-the-Rings-The-Two-Towers.html",
-          "quote": "Legolas, two already! [Holding up two fingers] LEGOLAS I�m on seventeen!"
-        }
-      ]
-    },
-    {
-      "key": "car-witnesses",
-      "template": "how-many",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Seven Muggles saw the flying car.",
-      "subject": [
-        "هاري بوتر وحجرة الأسرار",
-        "Harry Potter and the Chamber of Secrets",
-        "هاري بوتر 2",
-        "Chamber of Secrets"
-      ],
-      "prompt": "كم واحد من الناس العاديين شاف السيارة الطايرة في «هاري بوتر 2» (Chamber of Secrets) حسب كلام سنيب؟",
-      "value": 7,
-      "unit": "شخص",
-      "sources": [
-        {
-          "source": "Filmsite",
-          "url": "https://www.filmsite.org/series-harrypotter2.html",
-          "quote": "for being seen by seven Muggles (non-magical folk) during their car misadventure"
-        },
-        {
-          "source": "Wikiquote",
-          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
-          "quote": "You were seen! By no less than seven Muggles!"
-        }
-      ]
-    },
-    {
       "key": "pirate-lords",
       "template": "how-many",
       "difficulty": "medium",
@@ -356,7 +298,7 @@
         "قراصنة الكاريبي 3",
         "At World's End"
       ],
-      "prompt": "كم سيد من أسياد القراصنة لازم يجتمعون بالمجلس في «قراصنة الكاريبي 3» (At World's End)؟",
+      "prompt": "كم عدد أسياد القراصنة في «Pirates of the Caribbean 3»؟",
       "value": 9,
       "unit": "سيد",
       "sources": [
@@ -385,7 +327,7 @@
         "نارنيا 3",
         "The Voyage of the Dawn Treader"
       ],
-      "prompt": "كم لورد ضايع طلع كاسبيان يدور عليهم بالبحر في «نارنيا 3» (The Voyage of the Dawn Treader)؟",
+      "prompt": "كم لورد ضايع يدور عليهم كاسبيان في «Narnia 3»؟",
       "value": 7,
       "unit": "لورد",
       "sources": [
@@ -402,64 +344,6 @@
       ]
     },
     {
-      "key": "gandalf-return",
-      "template": "how-days-hours",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Gandalf tells Aragorn to look for him at first light on the fifth day.",
-      "subject": [
-        "سيد الخواتم: البرجان",
-        "The Lord of the Rings: The Two Towers",
-        "سيد الخواتم 2",
-        "The Two Towers"
-      ],
-      "prompt": "في «سيد الخواتم 2» (The Two Towers)، غاندالف قال لأراغورن ينتظره مع الفجر، فجر اليوم رقم كم؟",
-      "value": 5,
-      "unit": "يوم",
-      "sources": [
-        {
-          "source": "Wikiquote",
-          "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
-          "quote": "Look to my coming at first light on the fifth day. At dawn, look to the East."
-        },
-        {
-          "source": "Filmsite",
-          "url": "https://www.filmsite.org/series-lordoftherings2.html",
-          "quote": "and promised to return within 5 days."
-        }
-      ]
-    },
-    {
-      "key": "rivendell-days",
-      "template": "how-days-hours",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "After Frodo is stabbed, Sam says they are six days from Rivendell.",
-      "subject": [
-        "سيد الخواتم: زمالة الخاتم",
-        "The Lord of the Rings: The Fellowship of the Ring",
-        "سيد الخواتم 1",
-        "The Fellowship of the Ring"
-      ],
-      "prompt": "بعد ما انطعن فرودو في «سيد الخواتم 1» (The Fellowship of the Ring)، كم يوم قال سام إن المسافة لين ريفنديل؟",
-      "value": 6,
-      "unit": "يوم",
-      "sources": [
-        {
-          "source": "Film transcript (UMass)",
-          "url": "https://people.cs.umass.edu/~brenocon/cs490a_f21/hw1/lotr_script.txt",
-          "quote": "We are six days from Rivendell."
-        },
-        {
-          "source": "Filmsite",
-          "url": "https://www.filmsite.org/series-lordoftherings.html",
-          "quote": "proceeded to Rivendell, where after a six days journey"
-        }
-      ]
-    },
-    {
       "key": "jack-island",
       "template": "how-days-hours",
       "difficulty": "medium",
@@ -472,7 +356,7 @@
         "قراصنة الكاريبي 1",
         "The Curse of the Black Pearl"
       ],
-      "prompt": "كم يوم قعد جاك فعلاً على الجزيرة المهجورة أول مرة حسب اعترافه في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)؟",
+      "prompt": "كم يوم قعد جاك بالجزيرة المهجورة في «Pirates of the Caribbean 1»؟",
       "value": 3,
       "unit": "يوم",
       "sources": [
@@ -489,35 +373,6 @@
       ]
     },
     {
-      "key": "jones-deadline",
-      "template": "how-days-hours",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Davy Jones gives Jack three days to bring one hundred souls.",
-      "subject": [
-        "قراصنة الكاريبي: صندوق الرجل الميت",
-        "Pirates of the Caribbean: Dead Man's Chest",
-        "قراصنة الكاريبي 2",
-        "Dead Man's Chest"
-      ],
-      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم يوم عطى ديفي جونز جاك يجمع له 100 روح؟",
-      "value": 3,
-      "unit": "يوم",
-      "sources": [
-        {
-          "source": "Pirates Wiki (Fandom)",
-          "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
-          "quote": "Jack negotiates with Davy Jones, and is given three days to find one hundred souls to serve Jones"
-        },
-        {
-          "source": "Wikiquote",
-          "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
-          "quote": "Davy Jones: One hundred souls, three days."
-        }
-      ]
-    },
-    {
       "key": "uruk-army",
       "template": "how-far-much",
       "difficulty": "medium",
@@ -530,7 +385,7 @@
         "سيد الخواتم 2",
         "The Two Towers"
       ],
-      "prompt": "كم مقاتل تقريباً أرسل سارومان على قلعة هيلم في «سيد الخواتم 2» (The Two Towers)؟",
+      "prompt": "كم مقاتل أرسل سارومان على قلعة هيلم في «The Two Towers»؟",
       "value": 10000,
       "unit": "مقاتل",
       "sources": [
@@ -559,7 +414,7 @@
         "سيد الخواتم 3",
         "The Return of the King"
       ],
-      "prompt": "كم فارس جمع الملك ثيودن قبل ما يطلع لنجدة غوندور في «سيد الخواتم 3» (The Return of the King)؟",
+      "prompt": "كم فارس جمع ثيودن لنجدة غوندور في «The Return of the King»؟",
       "value": 6000,
       "unit": "فارس",
       "sources": [
@@ -588,7 +443,7 @@
         "سيد الخواتم 1",
         "The Fellowship of the Ring"
       ],
-      "prompt": "كم سنة ضاع الخاتم قبل ما يوصل لغولوم في «سيد الخواتم 1» (The Fellowship of the Ring)؟",
+      "prompt": "كم سنة ضاع الخاتم قبل غولوم في «The Fellowship of the Ring»؟",
       "value": 2500,
       "unit": "سنة",
       "sources": [
@@ -617,7 +472,7 @@
         "نارنيا 2",
         "Prince Caspian"
       ],
-      "prompt": "كم سنة مرت على نارنيا لما رجع لها الإخوة الأربعة في «نارنيا 2» (Prince Caspian)؟",
+      "prompt": "كم سنة مرت على نارنيا لما رجعوا في «Narnia 2»؟",
       "value": 1300,
       "unit": "سنة",
       "sources": [
@@ -646,7 +501,7 @@
         "قراصنة الكاريبي 1",
         "The Curse of the Black Pearl"
       ],
-      "prompt": "كم قطعة ذهب ملعونة كانت بالصندوق كامل في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)؟",
+      "prompt": "كم قطعة ذهب ملعونة بالصندوق في «Pirates of the Caribbean 1»؟",
       "value": 882,
       "unit": "قطعة",
       "sources": [
@@ -667,6 +522,26 @@
     {
       "what": "(all withheld facts of this Scope)",
       "reason": "listed once, in fan-why.json"
+    },
+    {
+      "what": "legolas-kills",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "car-witnesses",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "gandalf-return",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "rivendell-days",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
+    },
+    {
+      "what": "jones-deadline",
+      "reason": "verified, but too small a detail to be fun (owner review, 2026-12-26)"
     }
   ]
 }

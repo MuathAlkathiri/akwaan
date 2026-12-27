@@ -1,0 +1,293 @@
+[
+ {
+  "key": "year-burj-khalifa",
+  "variant": "opened",
+  "difficulty": "easy",
+  "brief": "برج خليفة افتتح في يناير 2010.",
+  "subject": [
+   "برج خليفة",
+   "Burj Khalifa"
+  ],
+  "prompt": "أي سنة افتتحوا برج خليفة؟",
+  "correctValue": 2010,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "The building officially opened on 4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "year-dubai-metro",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "مترو دبي اشتغل يوم 9 سبتمبر 2009.",
+  "subject": [
+   "مترو دبي",
+   "Dubai Metro"
+  ],
+  "prompt": "أي سنة افتتحوا مترو دبي؟",
+  "correctValue": 2009,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dubai_Metro",
+    "quote": "Began operation 9 September 2009"
+   }
+  ]
+ },
+ {
+  "key": "year-burj-al-arab",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "برج العرب افتتح في ديسمبر 1999.",
+  "subject": [
+   "برج العرب",
+   "Burj Al Arab"
+  ],
+  "prompt": "أي سنة افتتحوا برج العرب في دبي؟",
+  "correctValue": 1999,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+    "quote": "The building opened on 1 December 1999"
+   }
+  ]
+ },
+ {
+  "key": "year-king-fahd-causeway",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "جسر الملك فهد افتتح في نوفمبر 1986.",
+  "subject": [
+   "جسر الملك فهد",
+   "King Fahd Causeway"
+  ],
+  "prompt": "أي سنة افتتحوا جسر الملك فهد؟",
+  "correctValue": 1986,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/King_Fahd_Causeway",
+    "quote": "On 26 November 1986, the causeway was officially inaugurated"
+   }
+  ]
+ },
+ {
+  "key": "year-riyadh-metro",
+  "variant": "opened",
+  "difficulty": "easy",
+  "brief": "مترو الرياض بدأ في ديسمبر 2024.",
+  "subject": [
+   "مترو الرياض",
+   "Riyadh Metro"
+  ],
+  "prompt": "أي سنة افتتحوا مترو الرياض؟",
+  "correctValue": 2024,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Riyadh_Metro",
+    "quote": "featuring Lines 1, 4, and 6 – took place on 1 December 2024"
+   }
+  ]
+ },
+ {
+  "key": "year-haramain-train",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "قطار الحرمين افتتح سنة 2018.",
+  "subject": [
+   "قطار الحرمين",
+   "Haramain High Speed Railway"
+  ],
+  "prompt": "أي سنة افتتحوا قطار الحرمين؟",
+  "correctValue": 2018,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Haramain_High_Speed_Railway",
+    "quote": "officially inaugurated on 25 September 2018, opening to the public on 11 October 2018"
+   }
+  ]
+ },
+ {
+  "key": "year-louvre-abu-dhabi",
+  "variant": "opened",
+  "difficulty": "medium",
+  "brief": "اللوفر أبوظبي افتتح في نوفمبر 2017.",
+  "subject": [
+   "اللوفر أبوظبي",
+   "Louvre Abu Dhabi"
+  ],
+  "prompt": "أي سنة افتتحوا متحف اللوفر أبوظبي؟",
+  "correctValue": 2017,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Louvre_Abu_Dhabi",
+    "quote": "The museum was eventually inaugurated on 8 November 2017"
+   }
+  ]
+ },
+ {
+  "key": "year-riyadh-season",
+  "variant": "happened",
+  "difficulty": "easy",
+  "brief": "أول نسخة من موسم الرياض كانت في أكتوبر 2019.",
+  "subject": [
+   "موسم الرياض",
+   "Riyadh Season"
+  ],
+  "prompt": "أي سنة كان أول موسم رياض؟",
+  "correctValue": 2019,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Riyadh_Season",
+    "quote": "Country Saudi Arabia Founded October 11, 2019"
+   }
+  ]
+ },
+ {
+  "key": "year-iraq-asian-cup",
+  "variant": "happened",
+  "difficulty": "medium",
+  "brief": "العراق فاز بكأس آسيا سنة 2007.",
+  "subject": [
+   "العراق",
+   "كأس آسيا 2007"
+  ],
+  "prompt": "أي سنة فاز العراق بكأس آسيا؟",
+  "correctValue": 2007,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2007_AFC_Asian_Cup",
+    "quote": "Iraq won the continental title for the first time after defeating three-time champion Saudi Arabia"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2007_AFC_Asian_Cup",
+    "quote": "alkeeper Noor Sabri Fair play award Japan ← 2004 2011 → The 2007 AFC Asian Cup was the 14th edition of the men's AFC Asian Cup"
+   }
+  ]
+ },
+ {
+  "key": "year-saudi-first-world-cup",
+  "variant": "happened",
+  "difficulty": "easy",
+  "brief": "أول كأس عالم لعبته السعودية كان سنة 1994.",
+  "subject": [
+   "السعودية",
+   "المنتخب السعودي"
+  ],
+  "prompt": "أي سنة لعبت السعودية أول كأس عالم؟",
+  "correctValue": 1994,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1960,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Saudi_Arabia_national_football_team",
+    "quote": "World Cup Appearances 7 (first in 1994)"
+   }
+  ]
+ },
+ {
+  "key": "year-saudi-oil",
+  "variant": "happened",
+  "difficulty": "medium",
+  "brief": "النفط اكتشف في بئر الدمام رقم 7 سنة 1938.",
+  "subject": [
+   "بئر الدمام رقم 7",
+   "Dammam No. 7"
+  ],
+  "prompt": "أي سنة اكتشفوا النفط في السعودية؟",
+  "correctValue": 1938,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 1800,
+   "max": 2026,
+   "step": 1,
+   "displayFormat": "calendar-year"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dammam_No._7",
+    "quote": "commercial quantities of oil were first discovered in the country on March 3, 1938"
+   }
+  ]
+ }
+]

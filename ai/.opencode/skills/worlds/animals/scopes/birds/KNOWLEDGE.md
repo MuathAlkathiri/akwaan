@@ -190,7 +190,7 @@ The two picture families declare `subjectPresentation`.
     {
       "familyKey": "animal-close-up",
       "name": "لقطة مقرّبة",
-      "description": "صورة حقيقية مكبّرة لجزء واحد مميز من طير من السكوب، والجزء يدل على طير واحد بس من حيوانات العالم كلها، ويتعرف عليه اللي يعرف الطير في ثانيتين إلى ثلاث. الطيور الاثنعش والجزء المسموح لكل واحد: الطاووس (عين ريشة الذيل تملأ الإطار، من ذكر الطاووس الهندي)، الهدهد (الراس والتاج مرفوع والمنقار الطويل المعكوف)، الفلامنجو (الراس والمنقار الوردي المثني وطرفه أسود)، الببغاء (راس الماكاو القرمزي: بقعة الوجه البيضا والمنقار المعقوف)، البومة (وجه بومة الحظائر الأبيض اللي على شكل قلب والعيون الثنتين)، الديك (العرف والدلايات والمنقار)، البطة (راس ذكر البط البري الأخضر والطوق الأبيض والمنقار الأصفر)، الصقر (وجه الشاهين: الشنب الأسود تحت العين وحلقة العين الصفرا والمنقار المعقوف)، النسر (راس العقاب الأصلع البالغ الأبيض والمنقار الأصفر)، البطريق (راس البطريق الإمبراطور ورقبته والبقعة الصفرا البرتقالية)، النعامة (العين الكبيرة بالرموش والمنقار العريض)، نقّار الخشب (الراس والأحمر باين على التاج أو القفا، والمنقار على لحا الجذع). الحمامة والغراب والنورس ما لهم لقطة مقرّبة أبدًا. ممنوع: ريش بدون عضو، والرجل المكففة، والمخالب، وراس جارح بدون الشنب، وراس الإيمو، والطاووس الأبيض، والبرقع وأي أداة صقارة أو يد إنسان، وأي طير ثاني في الصورة، وأي كتابة أو لافتة أو علامة مائية (D-013). نفس الطير ما ينكتب مرتين في هالعائلة؛ وصورته الكاملة سؤال ثاني ما يجي معه في نفس القنبلة (قرار المالك). imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والجزء و«close-up» (مثل «Hoopoe crest close-up»، «Bald eagle head close-up»، «Peacock feather eye close-up»)، بدون وصف الإطار، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار، مو مولّدة ولا رسم. altText يبدأ «لقطة مقرّبة لـ» ويسمّي الجزء، لأن الفحص البصري يقارن الإطار بالصورة ويرفضها لو الجزء ما بان. acceptedAnswers والصعوبة من answers. factualClaims حقيقة عن الطير، مو «الطير اللي في الصورة هو X».",
+      "description": "صورة حقيقية مكبّرة لجزء واحد مميز من طير من السكوب، والجزء يدل على طير واحد بس من حيوانات العالم كلها، ويتعرف عليه اللي يعرف الطير في ثانيتين إلى ثلاث. الطيور الاثنعش والجزء المسموح لكل واحد: الطاووس (عين ريشة الذيل تملأ الإطار، من ذكر الطاووس الهندي)، الهدهد (الراس والتاج مرفوع والمنقار الطويل المعكوف)، الفلامنجو (الراس والمنقار الوردي المثني وطرفه أسود)، الببغاء (راس الماكاو القرمزي: بقعة الوجه البيضا والمنقار المعقوف)، البومة (وجه بومة الحظائر الأبيض اللي على شكل قلب والعيون الثنتين)، الديك (العرف والدلايات والمنقار)، البطة (راس ذكر البط البري الأخضر والطوق الأبيض والمنقار الأصفر)، الصقر (وجه الشاهين: الشنب الأسود تحت العين وحلقة العين الصفرا والمنقار المعقوف)، النسر (راس العقاب الأصلع البالغ الأبيض والمنقار الأصفر)، البطريق (راس البطريق الإمبراطور ورقبته والبقعة الصفرا البرتقالية)، النعامة (العين الكبيرة بالرموش والمنقار العريض)، نقّار الخشب (الراس والأحمر باين على التاج أو القفا، والمنقار على لحا الجذع). الحمامة والغراب والنورس ما لهم لقطة مقرّبة أبدًا. ممنوع: ريش بدون عضو، والرجل المكففة، والمخالب، وراس جارح بدون الشنب، وراس الإيمو، والطاووس الأبيض، والبرقع وأي أداة صقارة أو يد إنسان، وأي طير ثاني في الصورة، وأي كتابة أو لافتة أو علامة مائية (D-013). نفس الطير ما ينكتب مرتين في هالعائلة؛ وصورته الكاملة سؤال ثاني ما يجي معه في نفس القنبلة (قرار المالك). imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والجزء و«close-up» (مثل «Hoopoe crest close-up»، «Bald eagle head close-up»، «Peacock feather eye close-up»)، بدون وصف الإطار، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار، مو مولّدة ولا رسم. altText يبدأ «لقطة مقرّبة لـ» ويسمّي الجزء، لأن الفحص البصري يقارن الإطار بالصورة ويرفضها لو الجزء ما بان. acceptedAnswers والصعوبة من answers. factualClaims حقيقة عن الطير، مو «الطير اللي في الصورة هو X». نوّع الحيوانات: لا ترجع لحيوان له صورة منشورة أو مرفوضة قبل ما تخلص باقي القائمة.",
       "playerSolve": "تعرّف على الطير من الجزء المكبّر وقل اسمه بسرعة.",
       "modality": "image",
       "evidenceType": "image",
@@ -376,7 +376,7 @@ The two picture families declare `subjectPresentation`.
     {
       "familyKey": "animal-full-photo",
       "name": "صورة كاملة",
-      "description": "صورة حقيقية واضحة لطير واحد من السكوب بدون تكبير، والطير كله داخل الإطار. الطيور الـ15 والشكل المثبّت لكل واحد: الصقر (شاهين بالغ واقف على صخرة أو حافة أو غصن، أبدًا مو طاير)، النسر (عقاب أصلع بالغ، الراس والذيل أبيض)، البومة (بومة الحظائر بوجهها الأبيض اللي على شكل قلب)، الطاووس (ذكر الطاووس الهندي الأزرق)، النعامة (النعامة الشائعة، مو إيمو)، البطريق (الإمبراطور، والملكي بس لو ما فيه إمبراطور)، الببغاء (الماكاو القرمزي بس)، الحمامة (حمام المدن الرمادي بالخطين السود على الجناح)، الهدهد، الفلامنجو (الكبير الوردي، والكاريبي الأحمر مقبول)، الديك (ديك بالغ بعرف أحمر، مو ديك رومي)، البطة (ذكر البط البري بالراس الأخضر)، الغراب (غراب أسود كامل من جنس Corvus)، نقّار الخشب (أسود وأبيض وفيه أحمر باين على الراس، متشبّث بجذع شجرة: نقار الخشب الكبير المرقط، أو الأسود المتوّج)، النورس (نورس بالغ أبيض ورمادي، منقاره أصفر فيه نقطة حمرا). القوالب لكل طير: الصقر والغراب «بالغ بوضعية واضحة» بس؛ نقّار الخشب «في حركة» بس (ينقر الجذع)؛ البقية حسب الجدول في ANGLES §2.2 (البطريق يتزحلق، النعامة تركض، الديك يصيح، الفلامنجو ياكل وراسه مقلوب، الطاووس يمشي وذيله مقفّل، الهدهد يدوّر أكل في الأرض، النسر ينقض على سمكة؛ وطاير والراس باين للنسر والبومة والببغاء والحمامة والفلامنجو والبطة والنورس). الصعوبة تجي من الوضعية أو الحركة، مو من صورة باهتة أو مظلمة. وقالب «بالغ بوضعية واضحة» سؤال واحد بالكثير في الدفعة من ثلاث، و«في حركة» و«في الطيران» يجون قبله. ممنوع: النسور الجيّافة، والعقاب الصغير البني الراس، والوز والبط الأبيض وأنثى البط، واليمام والقمري، والدرّة والبادجي، والطاووس الأبيض، والإيمو، والبفن، والخرشنة، والديك الرومي، وأي أداة صقارة أو يد إنسان، وأي طير ثاني يشبهه في الصورة، والكرتون والرسم والصورة المولّدة والكتابة والعلامة المائية. بورتريه الراس ما ينفع. imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والوضعية (مثل «Emperor penguin tobogganing»، «Ostrich running»، «Peregrine falcon perched»)، بدون وصف الإطار، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار. altText يقول «الجسم كله داخل الإطار». نفس الطير ما ينكتب مرتين في هالعائلة؛ ولقطته المقرّبة سؤال ثاني ما يجي معه في نفس القنبلة. acceptedAnswers والصعوبة من answers. factualClaims حقيقة عن الطير، مو «الطير اللي في الصورة هو X».",
+      "description": "صورة حقيقية واضحة لطير واحد من السكوب بدون تكبير، والطير كله داخل الإطار. الطيور الـ15 والشكل المثبّت لكل واحد: الصقر (شاهين بالغ واقف على صخرة أو حافة أو غصن، أبدًا مو طاير)، النسر (عقاب أصلع بالغ، الراس والذيل أبيض)، البومة (بومة الحظائر بوجهها الأبيض اللي على شكل قلب)، الطاووس (ذكر الطاووس الهندي الأزرق)، النعامة (النعامة الشائعة، مو إيمو)، البطريق (الإمبراطور، والملكي بس لو ما فيه إمبراطور)، الببغاء (الماكاو القرمزي بس)، الحمامة (حمام المدن الرمادي بالخطين السود على الجناح)، الهدهد، الفلامنجو (الكبير الوردي، والكاريبي الأحمر مقبول)، الديك (ديك بالغ بعرف أحمر، مو ديك رومي)، البطة (ذكر البط البري بالراس الأخضر)، الغراب (غراب أسود كامل من جنس Corvus)، نقّار الخشب (أسود وأبيض وفيه أحمر باين على الراس، متشبّث بجذع شجرة: نقار الخشب الكبير المرقط، أو الأسود المتوّج)، النورس (نورس بالغ أبيض ورمادي، منقاره أصفر فيه نقطة حمرا). القوالب لكل طير: الصقر والغراب «بالغ بوضعية واضحة» بس؛ نقّار الخشب «في حركة» بس (ينقر الجذع)؛ البقية حسب الجدول في ANGLES §2.2 (البطريق يتزحلق، النعامة تركض، الديك يصيح، الفلامنجو ياكل وراسه مقلوب، الطاووس يمشي وذيله مقفّل، الهدهد يدوّر أكل في الأرض، النسر ينقض على سمكة؛ وطاير والراس باين للنسر والبومة والببغاء والحمامة والفلامنجو والبطة والنورس). الصعوبة تجي من الوضعية أو الحركة، مو من صورة باهتة أو مظلمة. وقالب «بالغ بوضعية واضحة» سؤال واحد بالكثير في الدفعة من ثلاث، و«في حركة» و«في الطيران» يجون قبله. ممنوع: النسور الجيّافة، والعقاب الصغير البني الراس، والوز والبط الأبيض وأنثى البط، واليمام والقمري، والدرّة والبادجي، والطاووس الأبيض، والإيمو، والبفن، والخرشنة، والديك الرومي، وأي أداة صقارة أو يد إنسان، وأي طير ثاني يشبهه في الصورة، والكرتون والرسم والصورة المولّدة والكتابة والعلامة المائية. بورتريه الراس ما ينفع. imageSubject عبارة بحث قصيرة بالإنجليزي من كلمتين إلى خمس: النوع والوضعية (مثل «Emperor penguin tobogganing»، «Ostrich running»، «Peregrine falcon perched»)، بدون وصف الإطار، وimageKind «other». الصورة فوتوغرافية حقيقية حادة بضوء النهار. altText يقول «الجسم كله داخل الإطار». نفس الطير ما ينكتب مرتين في هالعائلة؛ ولقطته المقرّبة سؤال ثاني ما يجي معه في نفس القنبلة. acceptedAnswers والصعوبة من answers. factualClaims حقيقة عن الطير، مو «الطير اللي في الصورة هو X». نوّع الحيوانات: لا ترجع لحيوان له صورة منشورة أو مرفوضة قبل ما تخلص باقي القائمة.",
       "playerSolve": "شوف الطير وقل اسمه بسرعة.",
       "modality": "image",
       "evidenceType": "image",
@@ -1287,7 +1287,7 @@ The two picture families declare `subjectPresentation`.
     {
       "familyKey": "animal-voice-mimic",
       "name": "قلّد الحيوان",
-      "description": "مقطع صوت حيوان حقيقي من السكوب بمدة 2 إلى 4 ثوانٍ كحد أقصى (قرار المالك 2026-12-20)، من مصدر مفتوح الرخصة (Wikimedia Commons أو Freesound: PD / CC0 / CC BY / CC BY-SA)، والفريقان يقلّدونه بالتسجيل في «مين أقرب» (D-129) بنوع `sound-effect` و`maxRecordSeconds: 5`. المقاطع المختارة ومصادرها في `content-sources/animals/voice-mimic-clips.json`: صياح الديك، أذان الديك السريع، صرخة النسر، نعيب الغراب، بطبطة البطة، صيحة الطاووس، صياح النورس، نقر نقّار الخشب، نداء البجع، صيحة الببغاء، نعيق البومة.",
+      "description": "صياح الديك بس: هو المقطع الوحيد الواضح (مراجعة المالك 2026-12-26). مقطع حقيقي من ثانيتين إلى 4 ثواني من مصدر مفتوح الرخصة، والفريقان يقلّدونه بالتسجيل في «مين أقرب» (D-129) بنوع `sound-effect` و`maxRecordSeconds: 5`. باقي الطيور تنتظر مقاطع أوضح: مقاطعهم في `voice-mimic-clips.data.ts` عليها `awaitsClearerClip`.",
       "playerSolve": "اسمع النبرة والإيقاع، وقلّدها بأقرب إحساس.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1302,23 +1302,25 @@ The two picture families declare `subjectPresentation`.
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
+      "status": "active",
       "variants": [
         {
           "key": "classic-bird-call",
-          "name": "صياح ونداء مشهور",
-          "brief": "صياح الديك أو نعيب الغراب أو بطبطة البطة أو نعيق البومة أو صيحة الطاووس (2–4 ثوانٍ، sound-effect)",
-          "closestSliderMode": "voice-mimic"
+          "name": "صياح الديك",
+          "brief": "صياح الديك بس (2–4 ثوانٍ، sound-effect)",
+          "closestSliderMode": "voice-mimic",
+          "capacity": 2
         },
         {
           "key": "sharp-or-rhythmic",
           "name": "صرخة أو إيقاع طائر",
           "brief": "صرخة النسر أو صياح النورس أو صيحة الببغاء أو نداء البجع أو نقر نقّار الخشب (2–4 ثوانٍ، sound-effect)",
-          "closestSliderMode": "voice-mimic"
+          "closestSliderMode": "voice-mimic",
+          "status": "paused",
+          "pausedReason": "تنتظر مقاطع أوضح (مراجعة المالك 2026-12-26)"
         }
       ],
-      "capacity": 11,
-      "pausedReason": "موقوفة مؤقتًا بقرار المالك (2026-12-20) لحين اختيار لقطات صوتية بجودة أعلى"
+      "capacity": 2
     },
     {
       "familyKey": "qassa-athar-animals",
@@ -1407,7 +1409,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "each one of which weighs as much as two dozen chicken eggs"
             }
           ],
-          "prompt": "حط بيضة نعامة بكفّة ميزان، كم بيضة دجاج تقريبًا تحتاج بالكفّة الثانية عشان تتعادل؟",
+          "prompt": "كم بيضة دجاج توزن بيضة نعامة وحدة؟",
           "correctValue": 24,
           "slider": {
             "min": 0,
@@ -1438,7 +1440,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "They are capable of reaching speeds up to 36 km (about 22 miles) per hour"
             }
           ],
-          "prompt": "بطريق الجنتو أسرع البطاريق بالسباحة، سرعته تحت الماي توصل لين كم كيلو بالساعة تقريبًا؟",
+          "prompt": "كم أقصى سرعة لبطريق الجنتو تحت الماي؟",
           "correctValue": 36,
           "slider": {
             "min": 0,
@@ -1469,7 +1471,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "the egg enters the shell gland where the shell forms over about 20 hours"
             }
           ],
-          "prompt": "البيضة وهي تتكوّن داخل الدجاجة، القشرة لحالها تاخذ كم ساعة تقريبًا؟",
+          "prompt": "كم ساعة تاخذ قشرة البيضة وهي تتكوّن؟",
           "correctValue": 20,
           "slider": {
             "min": 0,
@@ -1499,7 +1501,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The American white pelican can hold some 3 gallons of water in its bill."
             }
           ],
-          "prompt": "البجع الأبيض الأمريكي لو عبّيت جيب منقاره ماي، ياخذ لين كم لتر تقريبًا؟",
+          "prompt": "كم لتر ماي يشيل جيب منقار البجع؟",
           "correctValue": 11,
           "slider": {
             "min": 0,
@@ -1529,7 +1531,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "when necessary can sprint at 48 km/h (30 mph)"
             }
           ],
-          "prompt": "الإيمو ما يطير بس رجوله تعوّضه، إذا انطلق ركض يوصل لين كم كيلو بالساعة تقريبًا؟",
+          "prompt": "كم أقصى سرعة للإيمو وهو يركض؟",
           "correctValue": 48,
           "slider": {
             "min": 0,
@@ -1559,7 +1561,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The Ruby-throated Hummingbird beats its wings an average of 53 times per second."
             }
           ],
-          "prompt": "الطنّان ياقوتي الحلق وهو واقف بالهوا قدام الوردة، كم مرة يرفرف تقريبًا بالثانية؟",
+          "prompt": "كم مرة يرفرف الطنّان في الثانية؟",
           "correctValue": 53,
           "slider": {
             "min": 0,
@@ -1590,7 +1592,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "A flamingo has 19 elongated cervical (neck) vertebrae"
             }
           ],
-          "prompt": "رقبتنا فيها 7 فقرات بس، ورقبة الفلامنجو الملتوية كم فقرة فيها؟",
+          "prompt": "كم فقرة في رقبة الفلامنجو؟",
           "correctValue": 19,
           "slider": {
             "min": 0,
@@ -1620,7 +1622,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Turkeys have been recorded flying at 88.5 km/h."
             }
           ],
-          "prompt": "الديك الرومي البرّي ثقيل بس يطير مسافات قصيرة بسرعة، يوصل لين كم كيلو بالساعة تقريبًا؟",
+          "prompt": "كم أقصى سرعة للديك الرومي البرّي وهو طاير؟",
           "correctValue": 88,
           "slider": {
             "min": 0,
@@ -1650,7 +1652,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "leaves the male to incubate them for about eight weeks"
             }
           ],
-          "prompt": "أبو الإيمو يجلس على البيض لين يفقس، بدون أكل ولا شرب. كم يوم تقريبًا؟",
+          "prompt": "كم يوم يصوم أبو الإيمو على البيض؟",
           "correctValue": 56,
           "slider": {
             "min": 0,
@@ -1680,7 +1682,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "A female may visit up to 50 nests during a breeding season."
             }
           ],
-          "prompt": "أنثى الوقواق تدور على أعشاش غيرها عشان تدسّ بيضها، بالموسم الواحد ممكن تزور لين كم عش؟",
+          "prompt": "كم عش تزور أنثى الوقواق في الموسم؟",
           "correctValue": 50,
           "slider": {
             "min": 0,
@@ -1711,7 +1713,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "These chicks grow quickly—about one foot each month"
             }
           ],
-          "prompt": "فرخ النعامة يطوّل بسرعة تخوّف، كم سنتي تقريبًا يزيد طوله كل شهر وهو صغير؟",
+          "prompt": "كم سنتي يطوّل فرخ النعامة كل شهر؟",
           "correctValue": 30,
           "slider": {
             "min": 0,
@@ -1741,7 +1743,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "About 80% of the song consists of expert mimicry"
             }
           ],
-          "prompt": "طائر القيثارة الأسترالي يقلّد كل شي يسمعه، حتى المنشار ومحرّك السيارة. كم بالمية تقريبًا من غناه تقليد؟",
+          "prompt": "كم بالمية من غنا طائر القيثارة تقليد؟",
           "correctValue": 80,
           "slider": {
             "min": 0,
@@ -1771,7 +1773,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Barn Swallows may visit the nest 400 times per day"
             }
           ],
-          "prompt": "أبو وأم السنونو رايحين جايين يأكّلون فراخهم، باليوم الواحد توصل الوجبات لين كم مرة؟",
+          "prompt": "كم مرة ياكل فراخ السنونو في اليوم؟",
           "correctValue": 400,
           "slider": {
             "min": 0,
@@ -1801,7 +1803,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "can cross 800 km (500 mi) of the Gulf of Mexico on a nonstop flight"
             }
           ],
-          "prompt": "الطنّان بحجم الإصبع ويعبر خليج المكسيك بدون ولا وقفة، كم كيلو تقريبًا؟",
+          "prompt": "كم كيلو يطير الطنّان بدون وقفة؟",
           "correctValue": 800,
           "slider": {
             "min": 0,
@@ -1832,7 +1834,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "They can travel approximately 600 km (373 miles) in one night"
             }
           ],
-          "prompt": "سرب الفلامنجو يحب يسافر بالليل، بالليلة الواحدة يقطع لين كم كيلو تقريبًا؟",
+          "prompt": "كم كيلو يقطع سرب الفلامنجو في الليلة؟",
           "correctValue": 600,
           "slider": {
             "min": 0,
@@ -1862,7 +1864,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "heard up to 1.2 miles (2 kilometers) away"
             }
           ],
-          "prompt": "صوت الإيمو يطلع زي الطبل من كيس هوا برقبته، ينسمع من بُعد يوصل لين كم متر؟",
+          "prompt": "من كم متر ينسمع صوت الإيمو؟",
           "correctValue": 2000,
           "slider": {
             "min": 0,
@@ -1936,7 +1938,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "“milking” their father’s belly feathers for water they so desperately need"
             }
           ],
-          "prompt": "فراخ القطا بالصحرا ما تقدر تطير للماي، كيف يوصّله لهم أبوهم؟",
+          "prompt": "كيف يوصّل أبو القطا الماي لفراخه؟",
           "options": [
             "ينقع ريش بطنه ويعصرونه",
             "يخزّنه بحوصلته ويرجّعه",
@@ -1970,7 +1972,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "held together with spider web"
             }
           ],
-          "prompt": "عش الطنّان صغير مرة ومتماسك، بإيش يمسك أجزاءه ببعض؟",
+          "prompt": "بإيش يمسك الطنّان أجزاء عشه ببعض؟",
           "options": [
             "خيوط عنكبوت",
             "لعاب لزج",
@@ -2004,7 +2006,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "the young cuckoo chicks remove the host species’ eggs and nestlings from the nest"
             }
           ],
-          "prompt": "فرخ الوقواق يفقس بعش طيور غيره، وش أول شي يسويه ببيضهم؟",
+          "prompt": "وش يسوي فرخ الوقواق ببيض أصحاب العش؟",
           "options": [
             "يدفّه برّا العش",
             "يكسره ويشربه",
@@ -2038,7 +2040,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "they’ll turn their tails to face their enemy and squirt liquid feces in its general direction"
             }
           ],
-          "prompt": "لو حيوان قرّب من عش الهدهد، فراخه كيف يدافعون عن نفسهم؟",
+          "prompt": "كيف يدافع فراخ الهدهد عن نفسهم؟",
           "options": [
             "يرشّونه بفضلاتهم",
             "يرمون عليه الحصى",
@@ -2072,7 +2074,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "storks can deliberately excrete onto their legs when exposed to increasing environmental temperatures"
             }
           ],
-          "prompt": "اللقلق بعزّ الحر وما عنده عرق، وش يسوي بأرجوله عشان يبرد؟",
+          "prompt": "كيف يبرّد اللقلق أرجوله في الحر؟",
           "options": [
             "يطلّع فضلاته عليها",
             "يدفنها بالرمل",
@@ -2141,7 +2143,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "roost in trees to sleep at night"
             }
           ],
-          "prompt": "الديك الرومي البرّي جسمه ثقيل ويمشي طول النهار، وين ينام بالليل؟",
+          "prompt": "وين ينام الديك الرومي البرّي بالليل؟",
           "options": [
             "فوق الشجر",
             "وسط الشجيرات",
@@ -2176,7 +2178,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "will readily steal from their neighbours"
             }
           ],
-          "prompt": "بطريق أديلي يبني عشه من حصى، وإذا ما لقى يكفيه وش يسوي كثير؟",
+          "prompt": "من وين يجيب بطريق أديلي حصى زيادة لعشه؟",
           "options": [
             "يسرق من عش جاره",
             "يكسّر حصى كبيرة",
@@ -2211,7 +2213,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "moving through the water using an avian-style butterfly stroke"
             }
           ],
-          "prompt": "النسر الأصلع إذا طاح بالماي مع سمكة ثقيلة وما قدر يطير، كيف يرجع للشاطي؟",
+          "prompt": "كيف يرجع النسر الأصلع للشاطي إذا طاح بالماي؟",
           "options": [
             "يجدّف بجناحينه",
             "يرفس برجوله",
@@ -2246,7 +2248,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The huddle “looks like one large life form that’s constantly moving,”"
             }
           ],
-          "prompt": "بطاريق الإمبراطور تتلاصق بالبرد، واللي بالطرف ياكل الهوا. كيف يحلّونها؟",
+          "prompt": "كيف يدفّون كل بطاريق الإمبراطور وهم متلاصقين؟",
           "options": [
             "يتبادلون الأماكن",
             "يحطّون الصغار بالطرف",
@@ -2280,7 +2282,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "the super salty waste fluid flows down through the nostrils"
             }
           ],
-          "prompt": "النورس يشرب ماي البحر عادي، وين يطلع الملح الزايد من جسمه؟",
+          "prompt": "من وين يطلّع النورس ملح البحر الزايد؟",
           "options": [
             "من فتحات خشمه",
             "من دموع عيونه",
@@ -2314,7 +2316,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "When retracted, their tongues will wrap around their skulls."
             }
           ],
-          "prompt": "لسان نقّار الخشب طويل مرة، وين يروح لما يدخّله؟",
+          "prompt": "وين يروح لسان نقّار الخشب لما يدخّله؟",
           "options": [
             "يلتفّ حول جمجمته",
             "ينطوي داخل فمه",
@@ -2349,7 +2351,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Parents may lose some of their pink coloration while raising young."
             }
           ],
-          "prompt": "أبو وأم الفلامنجو وهم يربّون فرخهم، وش يصير لشكلهم؟",
+          "prompt": "وش يصير للفلامنجو وهم يربّون فرخهم؟",
           "options": [
             "يبهت لونهم الوردي",
             "يغمق لون منقارهم",
@@ -2384,7 +2386,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Lacking teeth, they swallow pebbles that act as gastroliths to grind food in the gizzard."
             }
           ],
-          "prompt": "النعامة تبلع حصى وهي تاكل، وش فايدته؟",
+          "prompt": "وش فايدة الحصى اللي تبلعه النعامة؟",
           "options": [
             "يطحن الأكل ببطنها",
             "يثقّلها ضد الريح",
@@ -2419,7 +2421,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "creates a rudder-like effect and helps the ostrich change direction at high speed"
             }
           ],
-          "prompt": "النعامة ما تطير، ليش تفرد جناحها وهي تركض بسرعة؟",
+          "prompt": "ليش تفرد النعامة جناحها وهي تركض؟",
           "options": [
             "عشان تتوازن وهي تلفّ",
             "عشان تندفع أسرع قدام",
@@ -2453,7 +2455,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Birds that stay north for the winter experience a nightly \"mini-hibernation,\""
             }
           ],
-          "prompt": "الطنّان يحرق طاقته بسرعة وياكل كل شوي، كيف يمشّي الليل بدون أكل؟",
+          "prompt": "كيف يمشّي الطنّان الليل بدون أكل؟",
           "options": [
             "يدخل سبات لين الصبح",
             "يخزّن رحيق بمنقاره",
@@ -2487,7 +2489,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "enabling the albatross to fly in any direction, even against the wind, with hardly any effort"
             }
           ],
-          "prompt": "القطرس يقعد ساعات فوق البحر بدون ما يرفرف رفّة وحدة، على إيش معتمد؟",
+          "prompt": "على إيش يعتمد القطرس وهو يطير بدون رفرفة؟",
           "options": [
             "هوا البحر القوي",
             "ريشه المليان هوا",
@@ -2522,7 +2524,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "if a chicken’s earlobes are white, the eggs it lays tend to be white"
             }
           ],
-          "prompt": "جزء براس الدجاجة لونه يدل غالبًا على لون بيضها، وش هو؟",
+          "prompt": "وش اللي لونه يدل على لون بيض الدجاجة؟",
           "options": [
             "شحمة أذنها",
             "عرفها",
@@ -2557,7 +2559,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "That classic screech is actually the sound of another raptor: the red-tailed hawk."
             }
           ],
-          "prompt": "صرخة النسر الأصلع اللي تسمعها بالأفلام أغلبها مو صوته، حق مين؟",
+          "prompt": "صرخة النسر الأصلع في الأفلام صوت مين؟",
           "options": [
             "الصقر أحمر الذيل",
             "البومة القرناء",
@@ -2592,7 +2594,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The highest-ranking penguin is Sir Nils Olav III, a male king penguin"
             }
           ],
-          "prompt": "طائر بحديقة حيوان إدنبرة عنده رتبة لواء بالحرس الملكي النرويجي، وش نوعه؟",
+          "prompt": "أي طائر رتبته لواء بالحرس الملكي النرويجي؟",
           "options": [
             "بطريق",
             "نعامة",
@@ -2626,7 +2628,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "very tiny feet which only allow them to kind-of scoot along a perch"
             }
           ],
-          "prompt": "مين من هالطيور رجوله قصيرة لدرجة إنه ما يعرف يمشي عليها؟",
+          "prompt": "أي طائر ما يعرف يمشي على رجوله؟",
           "options": [
             "الطنّان",
             "البطريق",
@@ -2660,7 +2662,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "are the only birds with nostrils at the end of their long beaks"
             }
           ],
-          "prompt": "طائر خشمه بطرف منقاره، يدخّله بالتراب ويشمّ الأكل. مين؟",
+          "prompt": "أي طائر خشمه بطرف منقاره؟",
           "options": [
             "الكيوي",
             "الهدهد",
@@ -2694,7 +2696,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Egyptian vultures have been known to hurl stones at ostrich eggs to crack them open"
             }
           ],
-          "prompt": "مين الطائر اللي يكسر بيضة النعامة القاسية بإنه يرمي عليها حجر؟",
+          "prompt": "أي طائر يكسر بيض النعام بالحجر؟",
           "options": [
             "الرخمة",
             "البومة",
@@ -2728,7 +2730,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The drumming sound probably serves as a territory announcement"
             }
           ],
-          "prompt": "مين الطائر اللي يمسك عود ويطبّل فيه على الشجر عشان يوصّل رسالة؟",
+          "prompt": "أي طائر يطبّل على الشجر بعود؟",
           "options": [
             "كوكاتو النخيل",
             "نقّار الخشب",
@@ -2762,7 +2764,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "female cuckoo chuckle calls share several acoustic features with those of sparrowhawks"
             }
           ],
-          "prompt": "الوقواق يبي أصحاب العش يخافون ويبعدون، فيتشبّه بمين؟",
+          "prompt": "بأي طائر يتشبّه الوقواق عشان يخوّف غيره؟",
           "options": [
             "الصقر",
             "البومة",
@@ -2796,7 +2798,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "making birdsong impossible"
             }
           ],
-          "prompt": "طائر كبير شبه أخرس، يسلّم على شريكه بإنه يطقطق منقاره. مين؟",
+          "prompt": "أي طائر يسلّم على شريكه بطقطقة منقاره؟",
           "options": [
             "اللقلق",
             "الفلامنجو",
@@ -2867,7 +2869,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "They have been observed to slide down snowbanks, apparently purely for fun."
             }
           ],
-          "prompt": "غربان بألاسكا تطلع فوق سطوح مليانة ثلج. وش تسوي هناك وتعيدها كل شوي؟",
+          "prompt": "وش تسوي غربان ألاسكا فوق السطوح المثلجة؟",
           "options": [
             "تتزحلق لتحت",
             "تكوّر الثلج",
@@ -2901,7 +2903,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "if they were the first moving object seen by newborn chicks, the young birds would soon follow them around devotedly"
             }
           ],
-          "prompt": "عالم خلّى بيض إوز يفقس قدامه بدون الأم، وصارت الفراخ تمشي وراه بكل مكان. ليش؟",
+          "prompt": "ليش تمشي فراخ الإوز ورا إنسان؟",
           "options": [
             "لأنه أول شي متحرك شافوه",
             "لأنه كان يأكّلهم بيده",
@@ -2936,7 +2938,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Caged birds seem more susceptible to the effects of avocado"
             }
           ],
-          "prompt": "عندك ببغاء وقطّعت له فواكه. أي وحدة لازم تبعدها عنه؟",
+          "prompt": "أي فاكهة خطر على الببغاء؟",
           "options": [
             "الأفوكادو",
             "المانجو",
@@ -2970,7 +2972,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "most bird parents are unlikely to abandon their chicks over a little human fiddling"
             }
           ],
-          "prompt": "لقيت فرخ طايح من عشه ورجّعته بيدك، وش غالبًا بيسوي أهله؟",
+          "prompt": "وش يسوون أهل الفرخ لو لمسته ورجّعته؟",
           "options": [
             "يكمّلون تربيته عادي",
             "يتركون العش كله",
@@ -3005,7 +3007,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "the colorization is a result of the micro-structure of the feathers"
             }
           ],
-          "prompt": "ريش الطاووس الأزرق والأخضر، وش اللي يطلّع لونه فعلًا؟",
+          "prompt": "من وين يجي لون ريش الطاووس الأزرق؟",
           "options": [
             "تركيب الريشة مع الضوء",
             "صبغة زرقا بالريش",
@@ -3039,7 +3041,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Among mallards, it's only the females that quack."
             }
           ],
-          "prompt": "صوت «كواك كواك» المشهور عند البط البرّي، مين اللي يطلّعه؟",
+          "prompt": "مين يقول «كواك كواك» عند البط البرّي؟",
           "options": [
             "الأنثى بس",
             "الذكر بس",
@@ -3073,7 +3075,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Their pouch, which they use as a dip net"
             }
           ],
-          "prompt": "الكيس اللي تحت منقار البجع، وش يستخدمه له وهو يصيد؟",
+          "prompt": "وش فايدة كيس منقار البجع وهو يصيد؟",
           "options": [
             "شبكة يغرف فيها السمك",
             "مخزن أكل لبعدين",
@@ -3108,7 +3110,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "The ear tufts of some owls, such as the great horned and long-eared owls, have nothing to do with hearing."
             }
           ],
-          "prompt": "بعض البوم لها شي زي القرون فوق راسها، وش هي بالضبط؟",
+          "prompt": "وش القرون اللي فوق راس البومة؟",
           "options": [
             "ريش عادي",
             "آذانها",
@@ -3143,7 +3145,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Barn Owls do not hoot"
             }
           ],
-          "prompt": "بومة الحظيرة (أم وجه أبيض زي القلب) وش صوتها المعروف بالليل؟",
+          "prompt": "وش صوت بومة الحظيرة بالليل؟",
           "options": [
             "صرخة حادّة",
             "هوو هوو هادية",
@@ -3178,7 +3180,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Although they can’t move their large eyes"
             }
           ],
-          "prompt": "البومة تلفّ راسها كثير لأن فيه شي ما تقدر تسويه، وش هو؟",
+          "prompt": "وش اللي ما تقدر تسويه البومة؟",
           "options": [
             "تحرّك عيونها",
             "تسكّر جفونها",
@@ -3213,7 +3215,7 @@ The two picture families declare `subjectPresentation`.
               "quote": "Over one hundred feathers can be collected from a single peacock when it molts"
             }
           ],
-          "prompt": "ذيل الطاووس الطويل اللي يتباهى فيه، وش يصير له بعد موسم التزاوج؟",
+          "prompt": "وش يصير لذيل الطاووس بعد موسم التزاوج؟",
           "options": [
             "يطيح وينبت غيره",
             "يبهت لونه ويبقى",
@@ -3231,7 +3233,7 @@ The two picture families declare `subjectPresentation`.
     {
       "familyKey": "animal-clue-card",
       "name": "عرفه من تلميح",
-      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «طيور»: الطيور بجميع بيئاتها (الجوارح، الطيور البحرية مثل البطريق والنورس، الطيور الصحراوية، طيور المزارع والزينة والغابات). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الخفاش (ثديي وليس طائرًا) وباقي الحيوانات غير الطائرة. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`).",
+      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «طيور»: الطيور بجميع بيئاتها (الجوارح، الطيور البحرية مثل البطريق والنورس، الطيور الصحراوية، طيور المزارع والزينة والغابات). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الخفاش (ثديي وليس طائرًا) وباقي الحيوانات غير الطائرة. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`). التلميح صفة وحدة يعرفها أغلب الناس وتنطبق على حيوان واحد بس، مثل «رقبته أطول رقبة». ممنوع التلميح اللي يحتمل حيوانين أو يحتاج معلومة علمية.",
       "playerSolve": "اقرأ التلميح السريع واربط الصفة المميزة بالحيوان الواحد الذي تنطبق عليه.",
       "modality": "text",
       "evidenceType": "none",
@@ -3345,7 +3347,8 @@ The two picture families declare `subjectPresentation`.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "ندمجت مع «قدرات جسدية عجيبة» (body-superpowers): نفس الفكرة (مراجعة المالك 2026-12-26).",
       "variants": [
         {
           "key": "defense-trick",
@@ -3362,7 +3365,7 @@ The two picture families declare `subjectPresentation`.
     {
       "familyKey": "body-superpowers",
       "name": "قدرات جسدية عجيبة",
-      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «طيور». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الخفاش (ثديي وليس طائرًا) وباقي الحيوانات غير الطائرة.",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «طيور». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الخفاش (ثديي وليس طائرًا) وباقي الحيوانات غير الطائرة. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. وتشمل بعد حيل الدفاع والصيد والهروب (كانت عائلة «حيل البقاء والدفاع»).",
       "playerSolve": "ميّز القدرة الجسدية الحقيقية بين 4 احتمالات منطقية.",
       "modality": "text",
       "evidenceType": "none",
@@ -3438,7 +3441,8 @@ The two picture families declare `subjectPresentation`.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «خرافة وإلا حقيقة».",
       "variants": [
         {
           "key": "common-myth",
@@ -3464,7 +3468,8 @@ The two picture families declare `subjectPresentation`.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: درس علوم أكثر من لعبة.",
       "variants": [
         {
           "key": "environment-adaptation",
@@ -3496,7 +3501,8 @@ The two picture families declare `subjectPresentation`.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: مكررة مع «قدّر رقم الحيوان».",
       "variants": [
         {
           "key": "top-speed",
@@ -3518,7 +3524,7 @@ The two picture families declare `subjectPresentation`.
     {
       "familyKey": "life-cycle-numbers",
       "name": "أرقام دورة الحياة",
-      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «طيور» (مدة حضانة البيض بالأيام، عدد البيض في العش، أو عمر الطائر بالسنوات.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`.",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «طيور» (مدة حضانة البيض بالأيام، عدد البيض في العش، أو عمر الطائر بالسنوات.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اختر رقم يفاجئ الناس، مو رقم متوقع.",
       "playerSolve": "قارن الرقم بمرجع مألوف (مثل حمل الإنسان 9 شهور أو نوم الإنسان 8 ساعات) وقدّر الأقرب.",
       "modality": "text",
       "evidenceType": "none",
@@ -3555,7 +3561,7 @@ The two picture families declare `subjectPresentation`.
     {
       "familyKey": "body-counts-open",
       "name": "أرقام في جسمه",
-      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «طيور» (عدد فقرات الرقبة، زاوية دوران الرأس، عدد نقرات المنقار في الثانية، أو نبضات القلب في الدقيقة.). يتحقق المحرك من الرقم عبر `fact-verify`.",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «طيور» (عدد فقرات الرقبة، زاوية دوران الرأس، عدد نقرات المنقار في الثانية، أو نبضات القلب في الدقيقة.). يتحقق المحرك من الرقم عبر `fact-verify`. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اختر رقم يفاجئ الناس، مو رقم متوقع.",
       "playerSolve": "توقّع العدد التشريحي المفاجئ على المؤشّر.",
       "modality": "text",
       "evidenceType": "none",
@@ -3587,7 +3593,7 @@ The two picture families declare `subjectPresentation`.
     {
       "familyKey": "animal-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل ريش الفلامنجو الوردي، أو الببغاء الماكاو الأحمر/الأزرق/الأصفر، أو ريش الطاووس الأزرق/الأخضر الزمردي، أو منقار الطوقان البرتقالي/الأصفر، أو عرف الديك الأحمر، أو طائر الرفراف الأزرق، أو الكناري الأصفر.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل ريش الفلامنجو الوردي، أو الببغاء الماكاو الأحمر/الأزرق/الأصفر، أو ريش الطاووس الأزرق/الأخضر الزمردي، أو منقار الطوقان البرتقالي/الأصفر، أو عرف الديك الأحمر، أو طائر الرفراف الأزرق، أو الكناري الأصفر.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134). المطلوب لون الحيوان نفسه: جلده أو ريشه أو فروه. ممنوع لون العين أو الثمرة أو الأكل أو الخلفية.",
       "playerSolve": "ثبّت لون الجزء الملوّن خلال 3 ثوانٍ ثم اختر أقرب درجة له على الدائرة.",
       "modality": "image",
       "evidenceType": "image",
@@ -3611,6 +3617,1342 @@ The two picture families declare `subjectPresentation`.
           "name": "لون جزء مميّز",
           "brief": "جزء ملوّن بلون مشبّع واضح في صورة حقيقية لحيوان من السكوب (مثل ريش الفلامنجو الوردي، أو الببغاء الماكاو الأحمر/الأزرق/الأصفر، أو ريش الطاووس الأزرق/الأخضر الزمردي، أو منقار الطوقان البرتقالي/الأصفر، أو عرف الديك الأحمر، أو طائر الرفراف الأزرق، أو الكناري الأصفر.) — بدون بني أو رمادي أو أبيض أو أسود.",
           "closestSliderMode": "colour-hue"
+        }
+      ]
+    },
+    {
+      "familyKey": "weight-line",
+      "name": "وين يجي بالوزن؟",
+      "description": "حيوان بين حيوانين، واللاعب يحط العلامة وين يجي وزنه بينهم. الأوزان من نفس نوع المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/weight-line.json).",
+      "playerSolve": "قارنه بالاثنين: أقرب للخفيف أو للثقيل؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "weight-line",
+          "name": "بين حيوانين",
+          "brief": "Where an animal's weight falls between two others.",
+          "closestSliderMode": "between-anchors",
+          "evidenceType": "none",
+          "capacity": 10
+        }
+      ],
+      "capacity": 10,
+      "bank": [
+        {
+          "key": "birds-weight-ostrich",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "النعامة وزنها حوالي 110 كيلو، بين البطريق الإمبراطور والحصان. بين متوسط الذكر والأنثى.",
+          "subject": [
+            "النعامة",
+            "Ostrich"
+          ],
+          "prompt": "وين تجي النعامة بالوزن بين البطريق الإمبراطور والحصان؟",
+          "correctValue": 110,
+          "answerLabel": "حوالي 110 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 35,
+            "max": 560,
+            "step": 1,
+            "leftAnchor": "البطريق الإمبراطور",
+            "rightAnchor": "الحصان"
+          },
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/ostrich",
+              "quote": "Female, 198 to 242 pounds (90 to 110 kilograms); male, 220 to 287 pounds (100 to 130 kilograms"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+              "quote": "Range mass 25 to 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Equus_caballus/",
+              "quote": "Range mass 227 to 900 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-emperor-penguin",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "البطريق الإمبراطور وزنه حوالي 35 كيلو، بين الدجاجة والنعامة. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "البطريق الإمبراطور",
+            "Emperor penguin"
+          ],
+          "prompt": "وين يجي البطريق الإمبراطور بالوزن بين الدجاجة والنعامة؟",
+          "correctValue": 35,
+          "answerLabel": "حوالي 35 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2.5,
+            "max": 110,
+            "step": 0.5,
+            "leftAnchor": "الدجاجة",
+            "rightAnchor": "النعامة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+              "quote": "Range mass 25 to 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+              "quote": "Average mass 2580.2 g"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/ostrich",
+              "quote": "Female, 198 to 242 pounds (90 to 110 kilograms); male, 220 to 287 pounds (100 to 130 kilograms"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-emu",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الإيمو وزنه حوالي 42 كيلو، بين الديك الرومي والذئب. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الإيمو",
+            "Emu"
+          ],
+          "prompt": "وين يجي الإيمو بالوزن بين الديك الرومي والذئب؟",
+          "correctValue": 42,
+          "answerLabel": "حوالي 42 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 7,
+            "max": 50,
+            "step": 1,
+            "leftAnchor": "الديك الرومي",
+            "rightAnchor": "الذئب"
+          },
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/emu",
+              "quote": "Weight: 66 to 121 pounds (30 to 55 kilograms"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+              "quote": "Range mass 3.6 to 11 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+              "quote": "Males can weigh from 30 to 80 kg, with an average of 55 kg, females can weigh from 23 to 55 kg, with an average of 45 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-peacock",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الطاووس وزنه حوالي 4 كيلو، بين الحمامة والبجع. متوسط الطاووس، والبجع الأبيض الكبير نص المدى.",
+          "subject": [
+            "الطاووس",
+            "Peafowl"
+          ],
+          "prompt": "وين يجي الطاووس بالوزن بين الحمامة والبجع؟",
+          "correctValue": 4,
+          "answerLabel": "حوالي 4 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.4,
+            "max": 10.4,
+            "step": 0.1,
+            "leftAnchor": "الحمامة",
+            "rightAnchor": "البجع"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+              "quote": "Average mass 4 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Columba_livia/",
+              "quote": "Average mass 358.7 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Pelecanus_onocrotalus/",
+              "quote": "Range mass 9.07 to 11.79 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-bald-eagle",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "النسر الأصلع وزنه حوالي 4.3 كيلو، بين الدجاجة والبجع. متوسط النسر الأصلع.",
+          "subject": [
+            "النسر الأصلع",
+            "Bald eagle"
+          ],
+          "prompt": "وين يجي النسر الأصلع بالوزن بين الدجاجة والبجع؟",
+          "correctValue": 4.3,
+          "answerLabel": "حوالي 4.3 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2.6,
+            "max": 10.4,
+            "step": 0.1,
+            "leftAnchor": "الدجاجة",
+            "rightAnchor": "البجع"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+              "quote": "Average mass 4.3 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+              "quote": "Average mass 2580.2 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Pelecanus_onocrotalus/",
+              "quote": "Range mass 9.07 to 11.79 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-raven",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الغراب وزنه حوالي 1.2 كيلو، بين الحمامة والنسر الأصلع. الغراب الأسود الكبير، نص المدى اللي بالمصدر.",
+          "subject": [
+            "الغراب",
+            "Raven"
+          ],
+          "prompt": "وين يجي الغراب بالوزن بين الحمامة والنسر الأصلع؟",
+          "correctValue": 1.2,
+          "answerLabel": "حوالي 1.2 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.4,
+            "max": 4.3,
+            "step": 0.1,
+            "leftAnchor": "الحمامة",
+            "rightAnchor": "النسر الأصلع"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Corvus_corax/",
+              "quote": "from 689 to 1625 grams in weight"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Columba_livia/",
+              "quote": "Average mass 358.7 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+              "quote": "Average mass 4.3 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-falcon",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الصقر وزنه حوالي 900 غرام، بين الحمامة والدجاجة. متوسط الشاهين.",
+          "subject": [
+            "الصقر",
+            "Falcon"
+          ],
+          "prompt": "وين يجي الصقر بالوزن بين الحمامة والدجاجة؟",
+          "correctValue": 0.9,
+          "answerLabel": "حوالي 900 غرام",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.4,
+            "max": 2.6,
+            "step": 0.1,
+            "leftAnchor": "الحمامة",
+            "rightAnchor": "الدجاجة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+              "quote": "Average mass 907 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Columba_livia/",
+              "quote": "Average mass 358.7 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+              "quote": "Average mass 2580.2 g"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-owl",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "البومة وزنها حوالي 520 غرام، بين الحمامة والبطة. بومة الحظائر، نص المدى اللي بالمصدر.",
+          "subject": [
+            "البومة",
+            "Barn owl"
+          ],
+          "prompt": "وين تجي البومة بالوزن بين الحمامة والبطة؟",
+          "correctValue": 0.52,
+          "answerLabel": "حوالي 520 غرام",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.36,
+            "max": 1.08,
+            "step": 0.01,
+            "leftAnchor": "الحمامة",
+            "rightAnchor": "البطة"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+              "quote": "Range mass 430 to 620 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Columba_livia/",
+              "quote": "Average mass 358.7 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Anas_platyrhynchos/",
+              "quote": "Average mass 1082 g"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-flamingo",
+          "variant": "weight-line",
+          "difficulty": "hard",
+          "brief": "الفلامنجو وزنه حوالي 3.1 كيلو، بين البومة والطاووس. الرقم نص المدى اللي بالمصدر.",
+          "subject": [
+            "الفلامنجو",
+            "Flamingo"
+          ],
+          "prompt": "وين يجي الفلامنجو بالوزن بين البومة والطاووس؟",
+          "correctValue": 3.1,
+          "answerLabel": "حوالي 3.1 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 0.5,
+            "max": 4,
+            "step": 0.1,
+            "leftAnchor": "البومة",
+            "rightAnchor": "الطاووس"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Phoenicopterus_ruber/",
+              "quote": "Range mass 2.1 to 4.1 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+              "quote": "Range mass 430 to 620 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+              "quote": "Average mass 4 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-weight-turkey",
+          "variant": "weight-line",
+          "difficulty": "medium",
+          "brief": "الديك الرومي وزنه حوالي 7.5 كيلو، بين الدجاجة والبطريق الإمبراطور. الديك الرومي البري، نص المدى اللي بالمصدر.",
+          "subject": [
+            "الديك الرومي",
+            "Turkey"
+          ],
+          "prompt": "وين يجي الديك الرومي بالوزن بين الدجاجة والبطريق الإمبراطور؟",
+          "correctValue": 7.5,
+          "answerLabel": "حوالي 7.5 كيلو",
+          "slider": {
+            "mode": "between-anchors",
+            "min": 2.5,
+            "max": 35,
+            "step": 0.5,
+            "leftAnchor": "الدجاجة",
+            "rightAnchor": "البطريق الإمبراطور"
+          },
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+              "quote": "Range mass 3.6 to 11 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Gallus_gallus/",
+              "quote": "Average mass 2580.2 g"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+              "quote": "Range mass 25 to 45 kg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "strongest",
+      "name": "مين الأقوى فيهم؟",
+      "description": "أربع حيوانات، ووحد منهم الأثقل أو الأسرع أو الأطول عمر أو الأطول. الفرق واضح في المصدر. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/strongest.json).",
+      "playerSolve": "رتّبهم في راسك، والجواب مو دايم الأشهر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "heaviest",
+          "name": "الأثقل",
+          "brief": "The heaviest of four animals.",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "fastest",
+          "name": "الأسرع",
+          "brief": "The fastest of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "longest-lived",
+          "name": "الأطول عمر",
+          "brief": "The longest-lived of four animals.",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "tallest-or-longest",
+          "name": "الأطول",
+          "brief": "The tallest or the longest of four animals.",
+          "evidenceType": "none",
+          "capacity": 2
+        }
+      ],
+      "capacity": 10,
+      "bank": [
+        {
+          "key": "birds-strongest-emperor-penguin",
+          "variant": "heaviest",
+          "difficulty": "easy",
+          "brief": "البطريق الإمبراطور أثقل من الديك الرومي والنسر الأصلع.",
+          "subject": [
+            "البطريق الإمبراطور",
+            "Emperor penguin"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "البطريق الإمبراطور",
+            "الديك الرومي",
+            "النسر الأصلع",
+            "الطاووس"
+          ],
+          "reasons": [
+            "جسمه مليان",
+            "جناحه ضخم",
+            "ذيله كبير"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Aptenodytes_forsteri/",
+              "quote": "Range mass 25 to 45 kg"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+              "quote": "Range mass 3.6 to 11 kg"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-pelican",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "البجع الأبيض الكبير أثقل من النسر الأصلع.",
+          "subject": [
+            "البجع",
+            "Pelican"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "البجع",
+            "النسر الأصلع",
+            "الطاووس",
+            "الفلامنجو"
+          ],
+          "reasons": [
+            "جناحه ضخم",
+            "ذيله كبير",
+            "طويل"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/pelican",
+              "quote": "great white pelican Pelecanus onocrotalus, 20 to 33 pounds (9 to 15 kilograms"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/bald-eagle",
+              "quote": "Females, 10 to 15 pounds (4.5 to 6.8 kilograms); males, 6 to 9 pounds (2.7 to 4 kilograms"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-raven",
+          "variant": "heaviest",
+          "difficulty": "medium",
+          "brief": "الغراب الأسود الكبير أثقل من بومة الحظائر.",
+          "subject": [
+            "الغراب",
+            "Raven"
+          ],
+          "prompt": "مين الأثقل فيهم؟",
+          "options": [
+            "الغراب",
+            "البومة",
+            "الحمامة",
+            "الهدهد"
+          ],
+          "reasons": [
+            "ريشها يخليها تبان ضخمة",
+            "جسمها مليان",
+            "عرفه يكبّر شكله"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Corvus_corax/",
+              "quote": "from 689 to 1625 grams in weight"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Tyto_alba/",
+              "quote": "Range mass 430 to 620 g"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-ostrich-run",
+          "variant": "fastest",
+          "difficulty": "easy",
+          "brief": "النعامة تركض أسرع من الإيمو والدب البني.",
+          "subject": [
+            "النعامة",
+            "Ostrich"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "النعامة",
+            "الإيمو",
+            "الدب البني",
+            "وحيد القرن"
+          ],
+          "reasons": [
+            "يشبه النعامة",
+            "سريع رغم وزنه",
+            "هجمته سريعة"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/ostrich",
+              "quote": "can sprint in short bursts up to 43 miles per hour (70 kilometers per hour"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/emu",
+              "quote": "can sprint at 30 miles (48 kilometers) per hour"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+              "quote": "having been clocked at speeds of 30 miles per hour"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-emu-run",
+          "variant": "fastest",
+          "difficulty": "medium",
+          "brief": "الإيمو يركض أسرع من فرس النهر والتمساح.",
+          "subject": [
+            "الإيمو",
+            "Emu"
+          ],
+          "prompt": "مين الأسرع بالركض؟",
+          "options": [
+            "الإيمو",
+            "فرس النهر",
+            "التمساح",
+            "الدجاجة"
+          ],
+          "reasons": [
+            "يركض أسرع من شكله",
+            "ينطلق فجأة",
+            "خفيفة وسريعة"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/emu",
+              "quote": "can sprint at 30 miles (48 kilometers) per hour"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+              "quote": "hippos can reach speeds of up to 22 miles per hour on land"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-macaw-life",
+          "variant": "longest-lived",
+          "difficulty": "easy",
+          "brief": "ببغاء المكاو يعيش أكثر من النسر الأصلع والصقر.",
+          "subject": [
+            "الببغاء",
+            "Macaw"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "الببغاء",
+            "النسر الأصلع",
+            "الصقر",
+            "البطة"
+          ],
+          "reasons": [
+            "قوي ومشهور بطول العمر",
+            "قوي وصيّاد",
+            "نشوفها بكل مكان"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/macaws",
+              "quote": "Average Life Span In The Wild: Up to 60 years"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/bald-eagle",
+              "quote": "Average Life Span In The Wild: 20 to 30 years"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-eagle-life",
+          "variant": "longest-lived",
+          "difficulty": "medium",
+          "brief": "النسر الأصلع يعيش بالطبيعة أكثر من الصقر الشاهين.",
+          "subject": [
+            "النسر الأصلع",
+            "Bald eagle"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "النسر الأصلع",
+            "الصقر",
+            "الديك الرومي",
+            "الطنّان"
+          ],
+          "reasons": [
+            "قوي وصيّاد",
+            "حجمه كبير",
+            "صغير وأكله خفيف"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Haliaeetus_leucocephalus/",
+              "quote": "Range lifespan Status: wild 28 (high) years"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Falco_peregrinus/",
+              "quote": "Range lifespan Status: wild 20 (high) years"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-albatross-life",
+          "variant": "longest-lived",
+          "difficulty": "medium",
+          "brief": "القطرس يعيش أكثر من النورس.",
+          "subject": [
+            "القطرس",
+            "Albatross"
+          ],
+          "prompt": "مين يعيش أكثر؟",
+          "options": [
+            "القطرس",
+            "النورس",
+            "الصقر",
+            "البطة"
+          ],
+          "reasons": [
+            "طائر بحري مثله",
+            "قوي وصيّاد",
+            "نشوفها بكل مكان"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/wandering-albatross",
+              "quote": "Average Life Span In The Wild: Up to 50 years"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Larus_argentatus/",
+              "quote": "Range lifespan Status: wild 31 (high) years"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-emu-height",
+          "variant": "tallest-or-longest",
+          "difficulty": "medium",
+          "brief": "الإيمو أطول من الفلامنجو والبطريق الإمبراطور.",
+          "subject": [
+            "الإيمو",
+            "Emu"
+          ],
+          "prompt": "مين الأطول فيهم؟",
+          "options": [
+            "الإيمو",
+            "الفلامنجو",
+            "البطريق الإمبراطور",
+            "النسر الأصلع"
+          ],
+          "reasons": [
+            "رجوله ورقبته طويلة",
+            "أطول البطاريق",
+            "جناحه يوهم إنه أطول"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/emu",
+              "quote": "Height: 4.9 to 6.2 feet (1.5 to 1.9 meters"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/flamingo",
+              "quote": "greater flamingo, 3.9 to 4.7 feet (120 to 145 centimeters"
+            }
+          ]
+        },
+        {
+          "key": "birds-strongest-albatross-wings",
+          "variant": "tallest-or-longest",
+          "difficulty": "medium",
+          "brief": "القطرس جناحه مفرود أطول من جناح النسر الأصلع.",
+          "subject": [
+            "القطرس",
+            "Albatross"
+          ],
+          "prompt": "مين جناحه أطول؟",
+          "options": [
+            "القطرس",
+            "النسر الأصلع",
+            "الفلامنجو",
+            "النورس"
+          ],
+          "reasons": [
+            "أشهر جناح بين الطيور",
+            "طويل وجناحه كبير",
+            "طائر بحري مثله"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/wandering-albatross",
+              "quote": "have the longest wingspan of any bird—up to 11 feet"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/bald-eagle",
+              "quote": "Wingspan: 5.5 to 8 feet (1.7 to 2.4 meters"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "not-one-of-them",
+      "name": "مين مو منهم؟",
+      "description": "أربع حيوانات، ثلاثة منهم من عايلة أو يقدرون على شي، والرابع لا. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/not-one-of-them.json).",
+      "playerSolve": "لا يغرّك الشكل، فيهم واحد دخيل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-that-kind",
+          "name": "مو من نفس النوع",
+          "brief": "The one of four animals that is not of the kind named.",
+          "evidenceType": "none",
+          "capacity": 1
+        },
+        {
+          "key": "cannot",
+          "name": "ما يقدر",
+          "brief": "The one of four animals that cannot do what the rest can.",
+          "evidenceType": "none",
+          "capacity": 6
+        }
+      ],
+      "capacity": 7,
+      "bank": [
+        {
+          "key": "birds-not-fly",
+          "variant": "cannot",
+          "difficulty": "easy",
+          "brief": "البطريق طائر بس ما يطير.",
+          "subject": [
+            "البطريق",
+            "Penguin"
+          ],
+          "prompt": "مين ما يطير؟",
+          "options": [
+            "البطريق",
+            "الطاووس",
+            "الديك الرومي",
+            "الفلامنجو"
+          ],
+          "reasons": [
+            "ذيله يوهم إنه ما يطير",
+            "ثقيل ونشوفه يمشي",
+            "دايم واقف بالماي"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/emperor-penguin/",
+              "quote": "It is a flightless seabird adapted for deep diving and extreme cold"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/peafowl",
+              "quote": "the peacock can fly away"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-raptor",
+          "variant": "not-that-kind",
+          "difficulty": "medium",
+          "brief": "الغراب من الطيور المغرّدة، مو من الجوارح.",
+          "subject": [
+            "الغراب",
+            "Raven"
+          ],
+          "prompt": "مين مو من الطيور الجارحة؟",
+          "options": [
+            "الغراب",
+            "البومة",
+            "النسر",
+            "الشاهين"
+          ],
+          "reasons": [
+            "تصيد بالليل وما ننتبه",
+            "ياكل الجيف أحيانًا",
+            "اسمه ما يوحي"
+          ],
+          "readings": [
+            {
+              "source": "Audubon",
+              "url": "https://www.audubon.org/field-guide/bird/common-raven",
+              "quote": "Of the birds classified as perching birds or 'songbirds,' the Common Raven is the largest"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-nest",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الوقواق ما يبني عش، يحط بيضه عند غيره.",
+          "subject": [
+            "الوقواق",
+            "Cuckoo"
+          ],
+          "prompt": "مين ما يبني عشه؟",
+          "options": [
+            "الوقواق",
+            "السنونو",
+            "اللقلق",
+            "نقّار الخشب"
+          ],
+          "reasons": [
+            "عشه من طين",
+            "عشه فوق الأبراج",
+            "يحفر بيته بالشجرة"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Cuculus_canorus/",
+              "quote": "common cuckoos do not build their own nests"
+            },
+            {
+              "source": "RSPB",
+              "url": "https://www.rspb.org.uk/birds-and-wildlife/cuckoo",
+              "quote": "they don’t build their own nests, but the female Cuckoos lay their eggs in other birds’ nests"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-australia",
+          "variant": "cannot",
+          "difficulty": "hard",
+          "brief": "نقّار الخشب ما يعيش بأستراليا.",
+          "subject": [
+            "نقّار الخشب",
+            "Woodpecker"
+          ],
+          "prompt": "مين ما يعيش بأستراليا؟",
+          "options": [
+            "نقّار الخشب",
+            "البطريق",
+            "الببغاء",
+            "الإيمو"
+          ],
+          "reasons": [
+            "نربطه بالثلج",
+            "نربطه بالأمازون",
+            "نخلطه مع النعامة"
+          ],
+          "readings": [
+            {
+              "source": "A-Z Animals",
+              "url": "https://a-z-animals.com/animals/woodpecker/",
+              "quote": "Woodpecker species live throughout the world except for the North and South poles, Australia"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-africa",
+          "variant": "cannot",
+          "difficulty": "hard",
+          "brief": "الطنّان ما يعيش إلا بالأمريكتين.",
+          "subject": [
+            "الطنّان",
+            "Hummingbird"
+          ],
+          "prompt": "مين ما يعيش بأفريقيا؟",
+          "options": [
+            "الطنّان",
+            "البطريق",
+            "الفلامنجو",
+            "النعامة"
+          ],
+          "reasons": [
+            "نربطه بالثلج",
+            "نربطه بالبحيرات والحدائق",
+            "نشوفها بحدائق كثيرة"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/hummingbird",
+              "quote": "only found in North, Central, and South America"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/african-penguin",
+              "quote": "African penguins live along the rocky shoreline of South Africa"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-migrate",
+          "variant": "cannot",
+          "difficulty": "medium",
+          "brief": "الديك الرومي البري ما يهاجر.",
+          "subject": [
+            "الديك الرومي",
+            "Turkey"
+          ],
+          "prompt": "مين ما يهاجر؟",
+          "options": [
+            "الديك الرومي",
+            "السنونو",
+            "اللقلق",
+            "الطنّان"
+          ],
+          "reasons": [
+            "صغير على السفر",
+            "كبير وثقيل",
+            "حجمه قد الإصبع"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+              "quote": "Wild turkeys are diurnal and non-migratory"
+            }
+          ]
+        },
+        {
+          "key": "birds-not-father",
+          "variant": "cannot",
+          "difficulty": "hard",
+          "brief": "ذكر البط يترك الأنثى وهي ترقد على البيض لحالها.",
+          "subject": [
+            "البطة",
+            "Mallard"
+          ],
+          "prompt": "مين أبوهم ما يرقد على البيض؟",
+          "options": [
+            "البطة",
+            "النعامة",
+            "الإيمو",
+            "البطريق الإمبراطور"
+          ],
+          "reasons": [
+            "نحسب الأم لحالها",
+            "يشبه النعامة",
+            "البرد يوهم إن الأم تتولاه"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Anas_platyrhynchos/",
+              "quote": "Mallard males leave the hen soon after mating occurs"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Dromaius_novaehollandiae/",
+              "quote": "After the males begin the incubation period"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "other-names",
+      "name": "اسمه الثاني",
+      "description": "اسم ثاني للحيوان أو اسم صغيره، مثل ما يعرفه الناس. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/other-names.json).",
+      "playerSolve": "سمعته من كبارك أو في مثل.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "other-name",
+          "name": "اسم ثاني",
+          "brief": "The animal another well-known name belongs to.",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "capacity": 4,
+      "bank": [
+        {
+          "key": "birds-name-shaheen",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "الشاهين نوع من الصقور.",
+          "subject": [
+            "الصقر",
+            "Falcon"
+          ],
+          "prompt": "«الشاهين» اسم أي حيوان؟",
+          "options": [
+            "الصقر",
+            "النسر",
+            "البومة",
+            "الغراب"
+          ],
+          "reasons": [
+            "جارح وكبير",
+            "جارحة مثله",
+            "أسود وقوي"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B4%D8%A7%D9%87%D9%8A%D9%86",
+              "quote": "طائر من جوارح الطَّيْرِ وسِبَاعِها، من جنس الصقر"
+            }
+          ]
+        },
+        {
+          "key": "birds-name-abu-jirab",
+          "variant": "other-name",
+          "difficulty": "easy",
+          "brief": "أبو جراب هو البجع، من كيس منقاره.",
+          "subject": [
+            "البجع",
+            "Pelican"
+          ],
+          "prompt": "«أبو جراب» كنية أي طائر؟",
+          "options": [
+            "البجع",
+            "النعامة",
+            "الديك الرومي",
+            "البطريق"
+          ],
+          "reasons": [
+            "كبيرة وتبلع كل شي",
+            "رقبته متدلّية",
+            "يخبّي بيضه تحته"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%A8%D8%AC%D8%B9",
+              "quote": "ويُسَمَّى أيضاً \"أبو جِرابٍ\"، وَالحَوْصَلَ"
+            }
+          ]
+        },
+        {
+          "key": "birds-name-zalim",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "الظليم هو ذكر النعام.",
+          "subject": [
+            "النعامة",
+            "Ostrich"
+          ],
+          "prompt": "«الظليم» اسم ذكر أي طائر؟",
+          "options": [
+            "النعامة",
+            "البطة",
+            "الحمامة",
+            "البومة"
+          ],
+          "reasons": [
+            "ذكره لونه مختلف",
+            "ذكره يغني لها",
+            "تطلع بالظلام"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%B8%D9%84%D9%8A%D9%85",
+              "quote": "والظَّلِيمُ الذكَرُ من النعامِ"
+            }
+          ]
+        },
+        {
+          "key": "birds-name-khuttaf",
+          "variant": "other-name",
+          "difficulty": "medium",
+          "brief": "الخطّاف هو السنونو.",
+          "subject": [
+            "السنونو"
+          ],
+          "prompt": "«الخطّاف» اسم أي حيوان؟",
+          "options": [
+            "السنونو",
+            "الصقر",
+            "النورس",
+            "الغراب"
+          ],
+          "reasons": [
+            "يخطف فريسته",
+            "يخطف الأكل",
+            "يخطف الأشياء اللامعة"
+          ],
+          "readings": [
+            {
+              "source": "معاجم (maajim.com)",
+              "url": "https://www.maajim.com/dictionary/%D8%AE%D8%B7%D8%A7%D9%81",
+              "quote": "السُّنُونو، وهو ضرب من الطيور القواطع، عريض المنقار"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "young-animal",
+      "name": "صغير مين؟",
+      "description": "صورة حقيقية لصغير حيوان لحاله، وشكله غير عن شكله وهو كبير. الحيوانات المسموحة بس: البطريق، الفلامنجو، البطة، النعامة، البومة، النسر، الحمامة، الديك. الصورة فيها الصغير واضح وكامل، وما معه أمه ولا أي حيوان كبير، وما فيها كتابة. imageSubject هو اسم الصغير بالإنجليزي من search، وimageKind «other».",
+      "playerSolve": "دوّر في الصغير على شي من شكل الكبير.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "young",
+          "name": "الصغير",
+          "brief": "One young animal alone, whole and clear, with no grown one beside it.",
+          "capacity": 8,
+          "prompt": "صغير أي حيوان؟"
+        }
+      ],
+      "capacity": 8,
+      "answers": [
+        {
+          "answer": "البطريق",
+          "accepted": [
+            "بطريق",
+            "بطاريق",
+            "البطريق الإمبراطور",
+            "Penguin",
+            "Emperor penguin"
+          ],
+          "search": "Emperor penguin chick"
+        },
+        {
+          "answer": "الفلامنجو",
+          "accepted": [
+            "فلامنجو",
+            "فلامينجو",
+            "فلامنغو",
+            "فلامينغو",
+            "فلامنقو",
+            "فلامينقو",
+            "Flamingo"
+          ],
+          "search": "Flamingo chick"
+        },
+        {
+          "answer": "البطة",
+          "accepted": [
+            "بطة",
+            "بط",
+            "Duck"
+          ],
+          "search": "Mallard duckling"
+        },
+        {
+          "answer": "النعامة",
+          "accepted": [
+            "نعامة",
+            "نعام",
+            "Ostrich"
+          ],
+          "search": "Ostrich chick"
+        },
+        {
+          "answer": "البومة",
+          "accepted": [
+            "بومة",
+            "بوم",
+            "Owl",
+            "Barn owl"
+          ],
+          "search": "Barn owl chick"
+        },
+        {
+          "answer": "النسر",
+          "accepted": [
+            "نسر",
+            "Eagle",
+            "Bald eagle"
+          ],
+          "search": "Bald eagle chick in nest"
+        },
+        {
+          "answer": "الحمامة",
+          "accepted": [
+            "حمامة",
+            "حمام",
+            "Pigeon",
+            "Dove",
+            "زغلول"
+          ],
+          "search": "Pigeon squab"
+        },
+        {
+          "answer": "الديك",
+          "accepted": [
+            "ديك",
+            "دجاجة",
+            "Rooster",
+            "Chicken",
+            "Hen",
+            "كتكوت",
+            "صوص",
+            "الدجاجة"
+          ],
+          "search": "Yellow chicken chick"
         }
       ]
     }

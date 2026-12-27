@@ -94,7 +94,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 6 | `faction-member` | الانتماء | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
-| 7 | `name-fragment` | إكمال الاسم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
+| 7 | `name-fragment` | إكمال الاسم (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · Paused |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
@@ -109,15 +109,18 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 19 | `power-number` | رقم من العالم | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider · Paused |
 | 20 | `size-or-height` | الحجم أو الطول | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider · Paused |
 | 21 | `release-year` | سنة الصدور | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider · Paused |
-| 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 22 | `order-position` | موضعه في التسلسل (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 23 | `titan-form-owner` | شكل العملاق وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
-| 24 | `corps-member` | الانتماء للفيلق | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
+| 24 | `corps-member` | الانتماء للفيلق (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
 | 25 | `wall-order` | ترتيب الأسوار | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider · Paused |
 | 26 | `titan-size` | حجم العملاق | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `aot-visual-icon` | عمالقة ورموز القصة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
+| 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 33 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -310,7 +313,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
     {
       "familyKey": "quote-speaker",
       "name": "من قال هذي الجملة",
-      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي هجوم العمالقة (بصياغة عربية دقيقة ومألوفة للمتابعين، وإجابة اسم شخصية صريح للكومبو، و4 خيارات متقاربة في اقرأ خصمك بدون شعارات جماعية).",
+      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي هجوم العمالقة (بصياغة عربية دقيقة ومألوفة للمتابعين، وإجابة اسم شخصية صريح للكومبو، و4 خيارات متقاربة في اقرأ خصمك بدون شعارات جماعية). بس الجمل اللي يعرفها أي متابع للأنمي، حتى اللي ما حفظ الحلقات. لو الجملة تحتاج تتذكر مشهد بعينه، اتركها.",
       "playerSolve": "نبرة الجملة وموقفها العاطفي أو التضحوي تقودك لقائلها مباشرة.",
       "modality": "text",
       "scalability": "HIGH",
@@ -483,7 +486,6 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "تُنتج أجزاء أسماء أو ألقاب عائلية منفردة وليست دائمًا اسم شخصية كاملًا مناسبًا للإكمال التلقائي في الكومبو؛ نشطة بالكامل في اقرأ خصمك.",
       "description": "إكمال جزء من اسم شخصية شهيرة في هجوم العمالقة أو ربط اسمها الحقيقي باسمها المستعار/الحركي في اقرأ خصمك (بصياغة سعودية طبيعية و4 خيارات متقاربة بدون خيارات بديهية).",
       "playerSolve": "الأسماء العائلية والأسماء المستعارة في هجوم العمالقة تكشف الخلفية والأصل (باراديس مقابل مارلي).",
       "modality": "text",
@@ -520,7 +522,9 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "brief": "الاسم المستعار أو التنكّري لشخصية (مثل «كريستا لينز» لهيستوريا ريس، «السيد كروغر» لإيرين ييغر في مستشفى ليبيريو، «البومة» لإيرين كروغر) بـ 4 خيارات متقاربة"
         }
       ],
-      "capacity": 140
+      "capacity": 140,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: «وش اسم العائلة؟» حفظ أسماء، مو متعة. وقبلها: تُنتج أجزاء أسماء أو ألقاب عائلية منفردة وليست دائمًا اسم شخصية كاملًا مناسبًا للإكمال التلقائي في الكومبو؛ نشطة بالكامل في اقرأ خصمك."
     },
     {
       "familyKey": "character-to-work",
@@ -568,7 +572,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
     {
       "familyKey": "odd-one-out",
       "name": "الشاذ من أربعة",
-      "description": "أربع شخصيات أو عناصر من هجوم العمالقة تجمعها صفة واضحة وحاسمة إلا واحدًا (لا بد أن تكون الـ 4 خيارات من نفس الطبقة وبنسبة شك حقيقية، مع التحقق الدقيق من الحقائق بنهاية الأنمي الكامل).",
+      "description": "أربع شخصيات أو عناصر من هجوم العمالقة تجمعها صفة واضحة وحاسمة إلا واحدًا (لا بد أن تكون الـ 4 خيارات من نفس الطبقة وبنسبة شك حقيقية، مع التحقق الدقيق من الحقائق بنهاية الأنمي الكامل). السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. اسأل بالإثبات: «مين فيهم عملاق؟» بدل «أي واحد من هذولا ليس…؟». ممنوع النفي في السؤال.",
       "playerSolve": "اكتشف القاسم المشترك بين ثلاثة (وراثة عملاق، فيلق أو أصل، دم ملكي، مصير مؤكد بنهاية الأنمي) ثم استبعد الرابع.",
       "modality": "text",
       "scalability": "HIGH",
@@ -651,7 +655,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
     {
       "familyKey": "first-appearance-order",
       "name": "أيهم ظهر أولًا",
-      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي هجوم العمالقة (دائمًا 4 خيارات متنافية — ممنوع خيارين نهائيًا وفق D-043)، واللاعب يحدد أيهم ظهر أو وقع أولًا فعليًا على الشاشة في الأنمي المقتبس (ممنوع الظهور كظل أو مجرد ذكر بالاسم).",
+      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي هجوم العمالقة (دائمًا 4 خيارات متنافية — ممنوع خيارين نهائيًا وفق D-043)، واللاعب يحدد أيهم ظهر أو وقع أولًا فعليًا على الشاشة في الأنمي المقتبس (ممنوع الظهور كظل أو مجرد ذكر بالاسم). الخيارات الأربعة شخصيات بس. ممنوع التقنيات والأماكن والأحداث. السؤال: «مين ظهر أول؟».",
       "playerSolve": "اربط كل خيار بالموسم أو المعركة التي ظهر فيها فعليًا على الشاشة، ثم قارن الترتيب الزمني.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1154,7 +1158,9 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "closestSliderMode": "between-anchors"
         }
       ],
-      "capacity": 160
+      "capacity": 160,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: جملتها طويلة ومكانها على الخط ما أحد يعرفه بالضبط."
     },
     {
       "familyKey": "titan-form-owner",
@@ -1203,7 +1209,6 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
       "pausedFor": [
         "combo"
       ],
-      "pausedReason": "جواب الانتماء للفيلق يكون اسم فيلق/فرقة أو يشترك فيه عشرات الجنود بدون خيارات؛ موقوفة للكومبو لضمان الإكمال التلقائي بأسماء الشخصيات ونشطة بالكامل في اقرأ خصمك.",
       "description": "انتماء شخصية لأحد فيالق باراديس العسكرية (فيلق الاستطلاع، فيلق الحامية، الشرطة العسكرية، الكتيبة 104، أو الوحدات الميدانية داخلها) في اقرأ خصمك مع تثبيت الحقبة لمن انتقل بين الفيلقين — التنظيمات المارلية والسياسية مكانها faction-member فقط (D-114).",
       "playerSolve": "الشعار على العباءة والدور الميداني يحددان الفيلق العسكري في باراديس وتثبّت من الحقبة.",
       "modality": "text",
@@ -1240,7 +1245,9 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "brief": "انتماء لوحدة ميدانية محددة داخل الفيالق (مثل فرقة ليفاي الأولى في الموسم الأول، فرقة ليفاي الجديدة، فرقة مايك في قلعة أوتغارد، فرقة هانجي للأبحاث) مع تثبيت الحقبة"
         }
       ],
-      "capacity": 140
+      "capacity": 140,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-26: نفس فكرة «الانتماء». تكفينا وحدة. وقبلها: جواب الانتماء للفيلق يكون اسم فيلق/فرقة أو يشترك فيه عشرات الجنود بدون خيارات؛ موقوفة للكومبو لضمان الإكمال التلقائي بأسماء الشخصيات ونشطة بالكامل في اقرأ خصمك."
     },
     {
       "familyKey": "wall-order",
@@ -1333,7 +1340,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
     {
       "familyKey": "anime-estimation",
       "name": "تقديرات من عالم الأنمي",
-      "description": "أرقام تقديرية موثّقة ومكتملة من عالم أنمي هجوم العمالقة (أبعاد الأسوار من بطاقات الأنمي، المدد التاريخية، أرقام المعارك والكتائب، ومحطات المواسم المكتملة) بمؤشر يحمل أمثلة مرجعية واضحة عند الطرفين — ممنوع أعمار وأطوال البشر، وممنوع القوائم الصغيرة 1..9.",
+      "description": "أرقام تقديرية موثّقة ومكتملة من عالم أنمي هجوم العمالقة (أبعاد الأسوار من بطاقات الأنمي، المدد التاريخية، أرقام المعارك والكتائب، ومحطات المواسم المكتملة) بمؤشر يحمل أمثلة مرجعية واضحة عند الطرفين — ممنوع أعمار وأطوال البشر، وممنوع القوائم الصغيرة 1..9. السؤال جملة وحدة مباشرة من 9 كلمات بالكثير، بدون قصة ولا مقدمة. بس الأرقام المشهورة اللي يتكلم عنها المتابعين. ممنوع رقم انذكر مرة في بطاقة معلومات.",
       "playerSolve": "استعن بالمرجعين على طرفي المؤشر وحدسك بحجم الأسوار أو المعارك أو مواسم الأنمي المكتملة.",
       "modality": "text",
       "closestSliderMode": "numeric-references",
@@ -1378,7 +1385,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض لقطة أنمي أصلية لشخصية أو عملاق من هجوم العمالقة بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (عباءة فيلق الاستطلاع الخضراء، وشاح ميكاسا الأحمر، شعر أرمين أو هيستوريا أو فلوك، عيون إيرين الخضراء أو أرمين الزرقاء، شارات الذراع في مارلي، وهج عيون العمالقة) على دائرة الألوان 0..360°. ممنوع تمامًا السؤال عن الأسود أو الأبيض أو الرمادي أو البني (بما فيها سترة الاستطلاع البنية وشعر ليفاي أو إيرين)، وممنوع ذكر اسم اللون في السؤال، وممنوع الكوسبلاي والمانجا والبوسترات.",
+      "description": "تُعرض لقطة أنمي أصلية لشخصية أو عملاق من هجوم العمالقة بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (عباءة فيلق الاستطلاع الخضراء، وشاح ميكاسا الأحمر، شعر أرمين أو هيستوريا أو فلوك، عيون إيرين الخضراء أو أرمين الزرقاء، شارات الذراع في مارلي، وهج عيون العمالقة) على دائرة الألوان 0..360°. ممنوع تمامًا السؤال عن الأسود أو الأبيض أو الرمادي أو البني (بما فيها سترة الاستطلاع البنية وشعر ليفاي أو إيرين)، وممنوع ذكر اسم اللون في السؤال، وممنوع الكوسبلاي والمانجا والبوسترات. اختر لقطة إضاءتها طبيعية والقطعة المطلوبة كبيرة وواضحة ولونها واحد. ممنوع اللقطات الليلية أو اللي عليها فلتر لون.",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
@@ -1419,7 +1426,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
     {
       "familyKey": "voice-mimic",
       "name": "تقليد الصوت",
-      "description": "مقطع صوتي قصير (4–8 ثوانٍ) لصرخة معركة أو زئير عملاق أو جملة درامية أيقونية من أنمي هجوم العمالقة، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). هجوم العمالقة غني بأشهر الصرخات في عالم الأنمي (مثل «Shinzou wo Sasageyo!» وخطاب إروين، زئير العملاق المهاجم و«Tatakae!» لإيرين، «Oi oi oi» و«Kenny!!» لليفاي، «Ereh!» لميكاسا، صرخة أرمين، وكشف راينر وبيرتولدت). يُرفق المقطع الصوتي من شاشة المراجعة.",
+      "description": "مقطع صوتي قصير (4–8 ثوانٍ) لصرخة معركة أو زئير عملاق أو جملة درامية أيقونية من أنمي هجوم العمالقة، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). هجوم العمالقة غني بأشهر الصرخات في عالم الأنمي (مثل «Shinzou wo Sasageyo!» وخطاب إروين، زئير العملاق المهاجم و«Tatakae!» لإيرين، «Oi oi oi» و«Kenny!!» لليفاي، «Ereh!» لميكاسا، صرخة أرمين، وكشف راينر وبيرتولدت). يُرفق المقطع الصوتي من شاشة المراجعة. بس الصرخات اللي يعرفها الكل، وصوت الشخصية لحاله وواضح بدون موسيقى عالية ولا أصوات ثانية.",
       "playerSolve": "اسمع نبرة الشخصية أو الزئير في المقطع الأصلي وقلّدها بأقرب حماس وإيقاع.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1459,7 +1466,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
     {
       "familyKey": "aot-visual-icon",
       "name": "عمالقة ورموز القصة",
-      "description": "لقطة أنمي أصلية نظيفة من أنمي هجوم العمالقة (Wit Studio أو MAPPA) لعنصر أيقوني قابل للتعرّف الفوري بالعين (أحد العمالقة التسعة، شعار فيلق، أداة قتالية شهيرة، أو موقع أيقوني) للقنبلة فقط — سطر السؤال مقفل لكل فرع بلا أي تلميح، وممنوع الكوسبلاي والفان آرت والمانجا والمجسمات واللايف أكشن والبوسترات.",
+      "description": "لقطة أنمي أصلية نظيفة من أنمي هجوم العمالقة (Wit Studio أو MAPPA) لعنصر أيقوني قابل للتعرّف الفوري بالعين (أحد العمالقة التسعة، شعار فيلق، أداة قتالية شهيرة، أو موقع أيقوني) للقنبلة فقط — سطر السؤال مقفل لكل فرع بلا أي تلميح، وممنوع الكوسبلاي والفان آرت والمانجا والمجسمات واللايف أكشن والبوسترات. بس العمالقة المشهورين: المهاجم، والضخم، والمدرع، والأنثى، والوحش، والفك، والعربة. ممنوع الشعارات والأدوات والمواقع الأقل شهرة.",
       "playerSolve": "اعرف العملاق أو الشعار أو الأداة أو المكان من شكله المميّز في الصورة فورًا.",
       "modality": "image",
       "evidenceType": "image",
@@ -1500,6 +1507,943 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
         }
       ],
       "capacity": 30
+    },
+    {
+      "familyKey": "episode-number",
+      "name": "في أي حلقة؟",
+      "description": "رقم الحلقة اللي صارت فيها لحظة يعرفها كل متابع. ما ينكشف فيها موت ولا نهاية. السؤال وجوابه من bank بالحرف (content-sources/anime/attack-on-titan/episode-number.json).",
+      "playerSolve": "كم حلقة شفت قبل ما توصلها؟",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "first-time",
+          "name": "أول مرة",
+          "brief": "The episode something happened in for the first time.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "big-moment",
+          "name": "لحظة كبيرة",
+          "brief": "The episode of a moment everybody remembers.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 10
+        }
+      ],
+      "capacity": 13,
+      "bank": [
+        {
+          "key": "aot-ep-eren-eaten",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "بلع العملاق Eren في الحلقة 5 من Attack on Titan.",
+          "subject": [
+            "Eren",
+            "Eren Jaeger",
+            "ايرين"
+          ],
+          "prompt": "في أي حلقة بلع العملاق Eren؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "5 5 \"First Battle: The Struggle for Trost, Part 1\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "the Bearded Titan closes its jaws, severing Eren's left arm and swallowing him"
+            },
+            {
+              "source": "Attackontitan Fandom: First Battle: The Struggle for Trost, Part 1",
+              "url": "https://attackontitan.fandom.com/wiki/First_Battle:_The_Struggle_for_Trost,_Part_1",
+              "quote": "the 5th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-eren-emerges",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "طلع Eren من رقبة Attack Titan في الحلقة 8 من Attack on Titan.",
+          "subject": [
+            "Attack Titan",
+            "Eren",
+            "Eren Jaeger"
+          ],
+          "prompt": "في أي حلقة طلع Eren من رقبة العملاق؟",
+          "correctValue": 8,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "8 8 \"I Can Hear His Heartbeat: The Struggle for Trost, Part 4\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "They watch in shock as Eren emerges from its body, alive"
+            },
+            {
+              "source": "Attackontitan Fandom: I Can Hear His Heartbeat: The Struggle for Trost, Part 4",
+              "url": "https://attackontitan.fandom.com/wiki/I_Can_Hear_His_Heartbeat:_The_Struggle_for_Trost,_Part_4",
+              "quote": "the 8th episode overall of the Attack on Titan anime … Eren Jaeger emerges unconscious from the Titan's nape"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-female-titan",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Female Titan لأول مرة في الحلقة 17 من Attack on Titan.",
+          "subject": [
+            "Female Titan",
+            "العملاق الأنثى"
+          ],
+          "prompt": "في أي حلقة ظهر Female Titan لأول مرة؟",
+          "correctValue": 17,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "17 17 \"Female Titan: The 57th Exterior Scouting Mission, Part 1\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "a Female Titan suddenly appears at high speed toward Armin's squad"
+            },
+            {
+              "source": "Attackontitan Fandom: Female Titan: The 57th Exterior Scouting Mission, Part 1",
+              "url": "https://attackontitan.fandom.com/wiki/Female_Titan:_The_57th_Exterior_Scouting_Mission,_Part_1",
+              "quote": "the 17th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-levi-female-titan",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "قطّع Levi الـFemale Titan في الحلقة 22 من Attack on Titan.",
+          "subject": [
+            "Levi",
+            "Levi Ackerman",
+            "ليفاي"
+          ],
+          "prompt": "في أي حلقة قطّع Levi الـFemale Titan؟",
+          "correctValue": 22,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "22 22 \"The Defeated: The 57th Exterior Scouting Mission, Part 6\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 1",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
+              "quote": "Levi debilitates the Female Titan at incredibly high speed"
+            },
+            {
+              "source": "Attackontitan Fandom: The Defeated: The 57th Exterior Scouting Mission, Part 6",
+              "url": "https://attackontitan.fandom.com/wiki/The_Defeated:_The_57th_Exterior_Scouting_Mission,_Part_6",
+              "quote": "the 22nd episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-beast-titan",
+          "variant": "first-time",
+          "difficulty": "medium",
+          "brief": "ظهر Beast Titan لأول مرة في الحلقة 26 من Attack on Titan.",
+          "subject": [
+            "Beast Titan",
+            "العملاق الوحش"
+          ],
+          "prompt": "في أي حلقة ظهر Beast Titan لأول مرة؟",
+          "correctValue": 26,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 2",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_2",
+              "quote": "26 1 \"Beast Titan\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 2",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_2",
+              "quote": "Miche is captured by a Beast Titan, which looks apelike and is capable of speaking"
+            },
+            {
+              "source": "Attackontitan Fandom: Beast Titan (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Beast_Titan_(Episode)",
+              "quote": "the 26th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-reiner-reveal",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "اعترف Reiner إنه Armored Titan في الحلقة 31 من Attack on Titan.",
+          "subject": [
+            "Reiner",
+            "Reiner Braun",
+            "راينر"
+          ],
+          "prompt": "في أي حلقة اعترف Reiner إنه Armored Titan؟",
+          "correctValue": 31,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 2",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_2",
+              "quote": "31 6 \"Warrior\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 2",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_2",
+              "quote": "Eren learns that Reiner and Bertholdt are the Armored Titan and Colossal Titan respectively"
+            },
+            {
+              "source": "Attackontitan Fandom: Warrior (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Warrior_(Episode)",
+              "quote": "the 31st episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-levi-beast",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "قطّع Levi الـBeast Titan (Zeke Jaeger) لأول مرة في الحلقة 54 من Attack on Titan.",
+          "subject": [
+            "Zeke Jaeger",
+            "Levi",
+            "Levi Ackerman"
+          ],
+          "prompt": "في أي حلقة قطّع Levi الـBeast Titan لأول مرة؟",
+          "correctValue": 54,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "54 17 \"Hero\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "Levi uses this distraction to incapacitate the Beast Titan"
+            },
+            {
+              "source": "Attackontitan Fandom: Hero (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Hero_(Episode)",
+              "quote": "the 54th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-erwin-death",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "مات Erwin في الحلقة 55 من Attack on Titan.",
+          "subject": [
+            "Erwin",
+            "Erwin Smith",
+            "ايروين"
+          ],
+          "prompt": "في أي حلقة مات Erwin؟",
+          "correctValue": 55,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "55 18 \"Midnight Sun\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "Levi and Hange mourn the deceased Erwin"
+            },
+            {
+              "source": "Attackontitan Fandom: Midnight Sun (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Midnight_Sun_(Episode)",
+              "quote": "the 55th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-basement",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "دخل Eren قبو أبوه (Basement) في الحلقة 56 من Attack on Titan.",
+          "subject": [
+            "Basement",
+            "Grisha Jaeger",
+            "القبو"
+          ],
+          "prompt": "في أي حلقة دخل Eren قبو أبوه؟",
+          "correctValue": 56,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "56 19 \"The Basement\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 3",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_3",
+              "quote": "Hange, Levi, Eren and Mikasa finally investigate Eren's basement"
+            },
+            {
+              "source": "Attackontitan Fandom: The Basement (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/The_Basement_(Episode)",
+              "quote": "the 56th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-declaration-war",
+          "variant": "big-moment",
+          "difficulty": "hard",
+          "brief": "أعلن Willy Tybur الحرب في الحلقة 64 من Attack on Titan.",
+          "subject": [
+            "Willy Tybur",
+            "Declaration of War"
+          ],
+          "prompt": "في أي حلقة أعلن Willy Tybur الحرب؟",
+          "correctValue": 64,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "64 5 \"Declaration of War\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "Willy announces that the Founding Titan was stolen by Eren Jaeger"
+            },
+            {
+              "source": "Attackontitan Fandom: Declaration of War (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Declaration_of_War_(Episode)",
+              "quote": "the 64th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-war-hammer",
+          "variant": "first-time",
+          "difficulty": "hard",
+          "brief": "ظهر War Hammer Titan لأول مرة في الحلقة 65 من Attack on Titan.",
+          "subject": [
+            "War Hammer Titan",
+            "عملاق المطرقة"
+          ],
+          "prompt": "في أي حلقة ظهر War Hammer Titan لأول مرة؟",
+          "correctValue": 65,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "65 6 \"The War Hammer Titan\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "Lara Tybur transforms into the War Hammer Titan and overpowers Eren"
+            },
+            {
+              "source": "Attackontitan Fandom: The War Hammer Titan (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/The_War_Hammer_Titan_(Episode)",
+              "quote": "the 65th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-sasha-death",
+          "variant": "big-moment",
+          "difficulty": "medium",
+          "brief": "ماتت Sasha في الحلقة 67 من Attack on Titan.",
+          "subject": [
+            "Sasha",
+            "Sasha Blouse",
+            "ساشا"
+          ],
+          "prompt": "في أي حلقة ماتت Sasha؟",
+          "correctValue": 67,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "67 8 \"Assassin's Bullet\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "Sasha dies, leaving the Scouts distraught"
+            },
+            {
+              "source": "Attackontitan Fandom: Assassin's Bullet (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/Assassin's_Bullet_(Episode)",
+              "quote": "the 67th episode overall of the Attack on Titan anime"
+            }
+          ]
+        },
+        {
+          "key": "aot-ep-rumbling",
+          "variant": "big-moment",
+          "difficulty": "easy",
+          "brief": "بدأ الـRumbling في الحلقة 80 من Attack on Titan.",
+          "subject": [
+            "Rumbling",
+            "The Rumbling"
+          ],
+          "prompt": "في أي حلقة بدأ الـRumbling؟",
+          "correctValue": 80,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 94,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "80 21 \"From You, 2,000 Years Ago\""
+            },
+            {
+              "source": "Wikipedia: Attack on Titan season 4",
+              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
+              "quote": "the Rumbling begins as the Walls collapse"
+            },
+            {
+              "source": "Attackontitan Fandom: From You, 2,000 Years Ago (Episode)",
+              "url": "https://attackontitan.fandom.com/wiki/From_You,_2,000_Years_Ago_(Episode)",
+              "quote": "the 80th episode overall of the Attack on Titan anime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "character-height",
+      "name": "كم طوله؟",
+      "description": "طول شخصية مشهورة بالسنتيمتر، من الرقم الرسمي بس. السؤال وجوابه من bank بالحرف (content-sources/anime/attack-on-titan/height.json).",
+      "playerSolve": "حطه جنب واحد تعرف طوله.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "height",
+          "name": "كم طوله؟",
+          "brief": "The official height of a character everybody knows.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 11
+        }
+      ],
+      "capacity": 11,
+      "bank": [
+        {
+          "key": "aot-h-levi",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Levi هو 160 سم.",
+          "subject": [
+            "Levi",
+            "Levi Ackerman",
+            "ليفاي"
+          ],
+          "prompt": "كم سنتيمتر طول Levi؟",
+          "correctValue": 160,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Levi Ackerman",
+              "url": "https://attackontitan.fandom.com/wiki/Levi_Ackerman",
+              "quote": "Height 160 cm Weight 65 kg"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-erwin",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Erwin هو 188 سم.",
+          "subject": [
+            "Erwin",
+            "Erwin Smith",
+            "ايروين"
+          ],
+          "prompt": "كم سنتيمتر طول Erwin؟",
+          "correctValue": 188,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Erwin Smith",
+              "url": "https://attackontitan.fandom.com/wiki/Erwin_Smith",
+              "quote": "Height 188 cm Weight 92 kg"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-bertholdt",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Bertholdt هو 192 سم.",
+          "subject": [
+            "Bertholdt",
+            "Bertolt Hoover",
+            "بيرتولدت"
+          ],
+          "prompt": "كم سنتيمتر طول Bertholdt؟",
+          "correctValue": 192,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Bertolt Hoover",
+              "url": "https://attackontitan.fandom.com/wiki/Bertolt_Hoover",
+              "quote": "Height 192 cm 60 m"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-annie",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Annie هو 153 سم.",
+          "subject": [
+            "Annie",
+            "Annie Leonhart",
+            "اني"
+          ],
+          "prompt": "كم سنتيمتر طول Annie؟",
+          "correctValue": 153,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Annie Leonhart",
+              "url": "https://attackontitan.fandom.com/wiki/Annie_Leonhart",
+              "quote": "Height 153 cm 14 m"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-historia",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Historia هو 145 سم.",
+          "subject": [
+            "Historia",
+            "Historia Reiss",
+            "هيستوريا"
+          ],
+          "prompt": "كم سنتيمتر طول Historia؟",
+          "correctValue": 145,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Historia Reiss",
+              "url": "https://attackontitan.fandom.com/wiki/Historia_Reiss",
+              "quote": "Height 145 cm Weight 42 kg"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-hange",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Hange هو 170 سم.",
+          "subject": [
+            "Hange",
+            "Hange Zoë",
+            "هانجي"
+          ],
+          "prompt": "كم سنتيمتر طول Hange؟",
+          "correctValue": 170,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Hange Zoë",
+              "url": "https://attackontitan.fandom.com/wiki/Hange_Zo%C3%AB",
+              "quote": "Height 170 cm Weight 60 kg"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-eren",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Eren وعمره 15 هو 170 سم.",
+          "subject": [
+            "Eren",
+            "Eren Jaeger",
+            "ايرين"
+          ],
+          "prompt": "كم سنتيمتر طول Eren وعمره 15؟",
+          "correctValue": 170,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Eren Jaeger",
+              "url": "https://attackontitan.fandom.com/wiki/Eren_Jaeger",
+              "quote": "Height 170 cm (850) 15 m"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-mikasa",
+          "variant": "height",
+          "difficulty": "easy",
+          "brief": "طول Mikasa وعمرها 15 هو 170 سم.",
+          "subject": [
+            "Mikasa",
+            "Mikasa Ackermann",
+            "ميكاسا"
+          ],
+          "prompt": "كم سنتيمتر طول Mikasa وعمرها 15؟",
+          "correctValue": 170,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Mikasa Ackermann",
+              "url": "https://attackontitan.fandom.com/wiki/Mikasa_Ackermann",
+              "quote": "Height 170 cm (850) Weight 68"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-jean",
+          "variant": "height",
+          "difficulty": "hard",
+          "brief": "طول Jean بعد القفزة الزمنية هو 190 سم.",
+          "subject": [
+            "Jean",
+            "Jean Kirstein",
+            "جان"
+          ],
+          "prompt": "كم سنتيمتر طول Jean بعد القفزة الزمنية؟",
+          "correctValue": 190,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Jean Kirstein",
+              "url": "https://attackontitan.fandom.com/wiki/Jean_Kirstein",
+              "quote": "Height 175 cm (850) 190 cm (854)"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-connie",
+          "variant": "height",
+          "difficulty": "hard",
+          "brief": "طول Connie بعد القفزة الزمنية هو 180 سم.",
+          "subject": [
+            "Connie",
+            "Connie Springer",
+            "كوني"
+          ],
+          "prompt": "كم سنتيمتر طول Connie بعد القفزة الزمنية؟",
+          "correctValue": 180,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Connie Springer",
+              "url": "https://attackontitan.fandom.com/wiki/Connie_Springer",
+              "quote": "Height 158 cm (850) 180 cm (854)"
+            }
+          ]
+        },
+        {
+          "key": "aot-h-zeke",
+          "variant": "height",
+          "difficulty": "medium",
+          "brief": "طول Zeke هو 183 سم.",
+          "subject": [
+            "Zeke",
+            "Zeke Yeager",
+            "زيك"
+          ],
+          "prompt": "كم سنتيمتر طول Zeke؟",
+          "correctValue": 183,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 100,
+            "max": 250,
+            "step": 1,
+            "unit": "سم"
+          },
+          "readings": [
+            {
+              "source": "Attackontitan Fandom: Zeke Yeager",
+              "url": "https://attackontitan.fandom.com/wiki/Zeke_Yeager",
+              "quote": "Height 183 cm 17 m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "whose-eyes",
+      "name": "عيون مين؟",
+      "description": "لقطة أنمي أصلية مقصوصة على العيون بس، لشخصية تنعرف من عيونها. الشخصيات المسموحة بس اللي في answers. الوجه كامل ما يبين، وما فيها كتابة ولا ترجمة ولا كوزبلاي. imageSubject: اسم الشخصية بالإنجليزي ثم «eyes close-up».",
+      "playerSolve": "العيون لحالها تكفي.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "close-up",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "eyes",
+          "name": "العيون",
+          "brief": "The eyes alone filling the frame, from the anime itself.",
+          "capacity": 7,
+          "prompt": "عيون مين؟",
+          "pictureFraming": "detail"
+        }
+      ],
+      "capacity": 7,
+      "answers": [
+        {
+          "answer": "Levi",
+          "accepted": [
+            "ليفاي"
+          ],
+          "search": "Levi",
+          "closeUpPart": "narrow grey tired eyes under a parted black fringe"
+        },
+        {
+          "answer": "Eren",
+          "accepted": [
+            "إيرين"
+          ],
+          "search": "Eren",
+          "closeUpPart": "large green eyes"
+        },
+        {
+          "answer": "Mikasa",
+          "accepted": [
+            "ميكاسا"
+          ],
+          "search": "Mikasa",
+          "closeUpPart": "dark grey eyes under a black fringe"
+        },
+        {
+          "answer": "Armin",
+          "accepted": [
+            "أرمين"
+          ],
+          "search": "Armin",
+          "closeUpPart": "large blue eyes under a blond fringe"
+        },
+        {
+          "answer": "Erwin",
+          "accepted": [
+            "إيروين"
+          ],
+          "search": "Erwin",
+          "closeUpPart": "blue eyes under very thick blond eyebrows"
+        },
+        {
+          "answer": "Annie",
+          "accepted": [
+            "آني"
+          ],
+          "search": "Annie",
+          "closeUpPart": "cold pale blue eyes under a blond fringe"
+        },
+        {
+          "answer": "Colossal Titan",
+          "accepted": [
+            "العملاق الضخم"
+          ],
+          "search": "Colossal Titan",
+          "closeUpPart": "small deep-set eyes in a face of bare muscle"
+        }
+      ]
     }
   ]
 }

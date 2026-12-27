@@ -113,6 +113,48 @@ describe("the review inbox", () => {
     expect(publish).toHaveBeenCalledTimes(1);
   });
 
+  it("«عجبني» accepts and marks, and «قبول» never marks", async () => {
+    await open([entry("1"), entry("2")]);
+    tap("عجبني");
+    expect(question()).toBe("سؤال 2");
+    await pass(SAME_TAP_MS);
+    tap("قبول");
+    await pass(UNDO_MS);
+    expect(publish.mock.calls[0][0][0]).toMatchObject({ candidateId: "1", favourite: true });
+    expect(publish.mock.calls[1][0][0]).toMatchObject({ candidateId: "2" });
+    expect(publish.mock.calls[1][0][0]).not.toHaveProperty("favourite");
+  });
+
+  it("forgets «عجبني» when it is undone, and keeps it for a second try", async () => {
+    await open([entry("1")]);
+    tap("عجبني");
+    tap("تراجع");
+    await pass(SAME_TAP_MS);
+    tap("قبول");
+    await pass(UNDO_MS);
+    expect(publish.mock.calls[0][0][0]).not.toHaveProperty("favourite");
+    cleanup();
+
+    publish.mockClear();
+    publish.mockResolvedValueOnce(refused("السؤال مكرر"));
+    await open([entry("1")]);
+    tap("عجبني");
+    await pass(UNDO_MS);
+    await pass(SAME_TAP_MS);
+    // One tap less to read on a question that already failed once.
+    expect(screen.queryByRole("button", { name: "عجبني" })).toBeNull();
+    tap("جرّب مرة ثانية");
+    await pass(UNDO_MS);
+    expect(publish.mock.calls[1][0][0]).toMatchObject({ candidateId: "1", favourite: true });
+  });
+
+  it("a second tap of a double tap never marks the next question", async () => {
+    await open([entry("1"), entry("2")]);
+    tap("عجبني");
+    tap("عجبني");
+    expect(question()).toBe("سؤال 2");
+  });
+
   it("asks for a reason, with a note typed before it", async () => {
     await open([entry("1"), entry("2")]);
     expect(screen.queryByRole("group", { name: "سبب الرفض" })).toBeNull();
@@ -445,7 +487,7 @@ describe("the review inbox", () => {
     await open([entry("1"), entry("2")]);
     tap("قبول");
     const names = screen.getAllByRole("button").map((button) => button.textContent);
-    expect(names.slice(-3)).toEqual(["تراجع", "رفض", "قبول"]);
+    expect(names.slice(-4)).toEqual(["تراجع", "رفض", "قبول", "عجبني"]);
   });
 
   it("undo shows the question even after the filter moved away from it", async () => {

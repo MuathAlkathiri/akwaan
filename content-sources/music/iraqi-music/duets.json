@@ -1,0 +1,41 @@
+[
+  {
+    "key": "iraqi-music-duet-momken",
+    "variant": "duet",
+    "difficulty": "easy",
+    "brief": "«ممكن» هي الأغنية اللي جمعت سيف نبيل وبلقيس.",
+    "subject": [
+      "ممكن",
+      "سيف نبيل",
+      "بلقيس"
+    ],
+    "prompt": "وش أغنيتهم؟",
+    "accepted": [
+      "ممكن",
+      "Momken",
+      "Mumkin"
+    ],
+    "artists": [
+      {
+        "name": "سيف نبيل",
+        "search": "Saif Nabeel سيف نبيل portrait"
+      },
+      {
+        "name": "بلقيس",
+        "search": "Balqees Fathi بلقيس فتحي portrait"
+      }
+    ],
+    "readings": [
+      {
+        "source": "Apple Music",
+        "url": "https://music.apple.com/sa/album/momken/1566829049?i=1566829051",
+        "quote": "Listen to Momken by Saif Nabeel & Balqees on Apple Music"
+      },
+      {
+        "source": "ويكيبيديا",
+        "url": "https://ar.wikipedia.org/wiki/بلقيس_فتحي",
+        "quote": "ممكن - بمشاركة سيف نبيل"
+      }
+    ]
+  }
+]

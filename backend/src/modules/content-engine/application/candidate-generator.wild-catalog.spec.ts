@@ -107,6 +107,9 @@ const run = async (input: {
       slots: (base.slots ?? []).map((slot) => ({
         ...slot,
         familyKey: input.familyKey,
+        evidenceType: catalog.families.find(
+          (family) => family.familyKey === input.familyKey,
+        )?.evidenceType,
         ...(input.variantKey ? { variantKey: input.variantKey } : {}),
         ...(input.difficulty ? { difficulty: input.difficulty } : {}),
       })),
