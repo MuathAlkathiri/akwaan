@@ -1,5 +1,7 @@
 import { editDistance } from './answer-matching.util';
 import { normalizeAnswer } from './answer-normalization.util';
+import { COUNTRY_NAMES } from './country-answer-names.data';
+import { GENERIC_NAME_WORDS } from './spoken-generic-words.data';
 
 /**
  * Is what a player *said* one of an item's accepted answers?
@@ -28,7 +30,13 @@ import { normalizeAnswer } from './answer-normalization.util';
  *    cost half (see `closeInside`). The answer is known, so this is matching
  *    against a closed vocabulary, not dictation.
  *
- * Passes 3 to 5 are loose, and are refused when what was heard is another
+ * 6. The whole reading is the name with its words the other way round, or a
+ *    two-consonant name that also agrees in its glides («صب واي», "Subway").
+ * 7. The whole reading is one word of a longer name that is only that name's
+ *    («ميركوري» for «فريدي ميركوري», see `distinctiveWords`). When in doubt it
+ *    is refused.
+ *
+ * Passes 3 to 7 are loose, and are refused when what was heard is another
  * answer in the same pool, or as near to one (`otherAnswers`).
  *
  * Before any of that, every word loses a leading ال (so «هذا الهلال» holds
@@ -128,6 +136,7 @@ const FILLER_WORDS = new Set([
   'ذا',
   'هو',
   'هي',
+  'the',
   // hedging and lead-ins
   'اعتقد',
   'اظن',
@@ -205,6 +214,10 @@ export function isOnlyFiller(value: string): boolean {
  * script cannot tell apart are merged, and a doubled consonant is one.
  *
  * «بورش» and "Porsche" are both B R S; «ناروتو» and "Naruto" are N R T.
+ *
+ * Two sounds stand for more than one: Q (ق, which writes both K and G) and H
+ * (the English th, heard as ت, ث, ذ or د); see `sameConsonant`. A word's last Z
+ * is an S: "Beatles" is said, and written, «بيتلز».
  */
 const LATIN_DIGRAPHS: Array<[RegExp, string]> = [
   [/sch/g, 'S'],
@@ -213,7 +226,7 @@ const LATIN_DIGRAPHS: Array<[RegExp, string]> = [
   [/kh/g, 'K'],
   [/gh/g, 'G'],
   [/ph/g, 'F'],
-  [/th/g, 'T'],
+  [/th/g, 'H'],
   [/ck/g, 'K'],
   [/qu/g, 'K'],
   [/c(?=[eiy])/g, 'S'],
@@ -252,7 +265,7 @@ const SOUND_OF: Record<string, string> = {
   ز: 'Z',
   ظ: 'Z',
   ك: 'K',
-  ق: 'K',
+  ق: 'Q',
   خ: 'K',
   ج: 'G',
   غ: 'G',
@@ -266,7 +279,10 @@ const SOUND_OF: Record<string, string> = {
 };
 
 export function soundSkeleton(value: string): string {
-  let text = value.toLowerCase().replace(/ /g, '');
+  let text = value
+    .toLowerCase()
+    .replace(/[زz](?= |$)/gu, 's')
+    .replace(/ /g, '');
   for (const [pattern, sound] of LATIN_DIGRAPHS) {
     text = text.replace(pattern, sound);
   }
@@ -288,6 +304,31 @@ export function soundSkeleton(value: string): string {
   return skeleton;
 }
 
+const SOUND_CHOICES: Record<string, string> = { Q: 'KG', H: 'TD' };
+
+function sameConsonant(left: string, right: string): boolean {
+  return (
+    left === right ||
+    Boolean(SOUND_CHOICES[left]?.includes(right)) ||
+    Boolean(SOUND_CHOICES[right]?.includes(left))
+  );
+}
+
+/** Do two skeletons agree, but for at most `differences` consonants? */
+function sameSkeleton(left: string, right: string, differences = 0): boolean {
+  if (Math.abs(left.length - right.length) > differences) return false;
+  if (!left || !right) return left.length + right.length <= differences;
+  if (sameConsonant(left[0], right[0])) {
+    if (sameSkeleton(left.slice(1), right.slice(1), differences)) return true;
+  }
+  return (
+    differences > 0 &&
+    (sameSkeleton(left.slice(1), right.slice(1), differences - 1) ||
+      sameSkeleton(left.slice(1), right, differences - 1) ||
+      sameSkeleton(left, right.slice(1), differences - 1))
+  );
+}
+
 const hasLatin = (value: string) => /[a-z]/.test(value);
 const hasArabic = (value: string) => /[\u0600-\u06ff]/u.test(value);
 /** Below this many consonants a skeleton names too many things to compare. */
@@ -295,19 +336,43 @@ const SKELETON_MIN = 3;
 /** From this many, one consonant may differ. */
 const SKELETON_FUZZY_FROM = 5;
 
+// Only across scripts: within one script the spelling passes already decide,
+// and a skeleton would only add guesses.
+const crossesScripts = (said: string, answer: string) =>
+  !hasDigit(said) &&
+  !hasDigit(answer) &&
+  ((hasLatin(answer) && hasArabic(said)) ||
+    (hasArabic(answer) && hasLatin(said)));
+
 function sameSound(said: string, answer: string): boolean {
-  // Only across scripts: within one script the spelling passes already
-  // decide, and a skeleton would only add guesses.
-  const crosses =
-    (hasLatin(answer) && hasArabic(said)) ||
-    (hasArabic(answer) && hasLatin(said));
-  if (!crosses || hasDigit(said) || hasDigit(answer)) return false;
+  if (!crossesScripts(said, answer)) return false;
   const a = soundSkeleton(said);
   const b = soundSkeleton(answer);
   if (a.length < SKELETON_MIN || b.length < SKELETON_MIN) return false;
-  if (a === b) return true;
-  if (Math.min(a.length, b.length) < SKELETON_FUZZY_FROM) return false;
-  return editDistance(a, b, 1) <= 1;
+  const fuzzy = Math.min(a.length, b.length) >= SKELETON_FUZZY_FROM;
+  return sameSkeleton(a, b, fuzzy ? 1 : 0);
+}
+
+/**
+ * A name of two consonants, too few for `sameSound`: its glides must agree as
+ * well, and make four sounds with them. «صب واي» and "Subway" are both S B W Y,
+ * while «لوفي» (L W F Y) stays apart from "Luffy" (L F Y).
+ */
+function sameShortSound(said: string, answer: string): boolean {
+  if (!crossesScripts(said, answer)) return false;
+  if (soundSkeleton(said).length !== SKELETON_MIN - 1) return false;
+  const shape = (value: string) =>
+    [...value.toLowerCase()]
+      .map((letter) =>
+        'وw'.includes(letter)
+          ? 'W'
+          : 'يy'.includes(letter)
+            ? 'Y'
+            : soundSkeleton(letter),
+      )
+      .join('');
+  const a = shape(said);
+  return a.length >= 4 && sameSkeleton(a, shape(answer));
 }
 
 /** Any run of the heard words, short enough to be an answer, that sounds like it. */
@@ -373,8 +438,13 @@ function letterCost(letter: string): number {
   return WEAK_LETTERS.has(letter) ? 0.5 : 1;
 }
 
-function swapCost(left: string, right: string): number {
+/** ق stands for both, so a foreign G comes back as ك; told in a long name only. */
+const LONG_NAME = 9;
+const isHardG = (letter: string) => letter === 'غ' || letter === 'ك';
+
+function swapCost(left: string, right: string, longName: boolean): number {
   if (left === right) return 0;
+  if (longName && isHardG(left) && isHardG(right)) return 0.5;
   if (WEAK_LETTERS.has(left) && WEAK_LETTERS.has(right)) return 0.5;
   return SWAPPED_LETTERS.some((group) => group.has(left) && group.has(right))
     ? 0.5
@@ -385,6 +455,7 @@ function swapCost(left: string, right: string): number {
 export function spokenDistance(left: string, right: string): number {
   const a = [...left];
   const b = [...right];
+  const longName = Math.min(a.length, b.length) >= LONG_NAME;
   let previous = [0];
   for (let j = 1; j <= b.length; j += 1) {
     previous[j] = previous[j - 1] + letterCost(b[j - 1]);
@@ -395,7 +466,7 @@ export function spokenDistance(left: string, right: string): number {
       row[j] = Math.min(
         previous[j] + letterCost(a[i - 1]),
         row[j - 1] + letterCost(b[j - 1]),
-        previous[j - 1] + swapCost(a[i - 1], b[j - 1]),
+        previous[j - 1] + swapCost(a[i - 1], b[j - 1], longName),
       );
     }
     previous = row;
@@ -455,6 +526,121 @@ function closeInside(
     }
   }
   return false;
+}
+
+/** The words of a name the other way round: two words, or one moved to an end. */
+function otherOrders(answer: string[]): string[][] {
+  if (answer.length < 2 || answer.length > 3) return [];
+  if (answer.some(hasDigit)) return [];
+  // Two people can share two first names in the two orders, so one of the
+  // words must be long enough to be more than a common name.
+  if (!answer.some((word) => [...word].length >= DISTINCTIVE_FROM)) return [];
+  return answer
+    .slice(1)
+    .map((_word, index) => [
+      ...answer.slice(index + 1),
+      ...answer.slice(0, index + 1),
+    ]);
+}
+
+/** Letters a word needs before it can stand for the longer name it is in. */
+const DISTINCTIVE_FROM = 5;
+const ROMAN_NUMERAL = /^[ivx]+$/;
+/** Arabic beginnings and endings: «بالدنيا», «قالوا», «يناديني», «سعوديين». */
+const ARABIC_SHAPE = /^(بال|وال)|(وا|ين|ني|ها|هم|كم)$/u;
+const LONG_VOWELS = /[اوي]/gu;
+const GENERIC = new Set(
+  [...GENERIC_NAME_WORDS, ...COUNTRY_NAMES].map((word) =>
+    normalizeSpokenAnswer(word).replace(/ /g, ''),
+  ),
+);
+const GENERIC_ARABIC = [...GENERIC].filter((word) => hasArabic(word));
+const GENERIC_LATIN = [...GENERIC].filter((word) => hasLatin(word));
+
+/** Is this word one of the generic ones, in either script or nearly so? */
+function isGeneric(word: string): boolean {
+  if (GENERIC.has(word)) return true;
+  return (hasArabic(word) ? GENERIC_ARABIC : GENERIC_LATIN).some(
+    (generic) =>
+      Math.abs(generic.length - word.length) <= 1 &&
+      spokenDistance(word, generic) <= 1,
+  );
+}
+
+/**
+ * The words of an answer that name it on their own. A word counts when it is
+ * long, is not a generic one, and is plainly a name: the item writes it in both
+ * scripts, or only has English answers, or it has three long vowels, which is
+ * how Arabic writes a foreign name («ميركوري», «سباغيتي») and rarely an ordinary
+ * word. An answer with a number in it needs the number said.
+ */
+function distinctiveWords(
+  answer: string[],
+  accepted: string[][],
+  /** Asked first: only a word that was heard is worth the rest. */
+  isNear: (word: string) => boolean,
+  /** Words written with ال, which a foreign name is not. */
+  ordinary: ReadonlySet<string>,
+): string[] {
+  if (answer.length < 2) return [];
+  if (answer.some((word) => hasDigit(word) || ROMAN_NUMERAL.test(word)))
+    return [];
+  return answer.filter((word) => {
+    if ([...word].length < DISTINCTIVE_FROM || !isNear(word)) return false;
+    // «وتميس» in «فول وتميس» is half of a pair, and «يونانيه» an adjective.
+    if (/^و|(ات|يه)$/u.test(word)) return false;
+    const inOtherScript = accepted.some((other) =>
+      other.some((name) => sameSound(word, name) && !isGeneric(name)),
+    );
+    const isName = hasLatin(word)
+      ? soundSkeleton(word).length > SKELETON_MIN &&
+        (inOtherScript ||
+          !accepted.some((other) => other.some((name) => hasArabic(name))))
+      : inOtherScript ||
+        (!ordinary.has(word) &&
+          !ARABIC_SHAPE.test(word) &&
+          (word.match(LONG_VOWELS) ?? []).length >= 3);
+    return isName && !isGeneric(word);
+  });
+}
+
+/** One word that is the other, nearly, in either script. */
+function nearWord(left: string, right: string): boolean {
+  if (hasDigit(left) || hasDigit(right)) return left === right;
+  if (!sameScript(left, right)) {
+    return (
+      Math.min(soundSkeleton(left).length, soundSkeleton(right).length) >
+        SKELETON_MIN && sameSound(left, right)
+    );
+  }
+  const letters = Math.min([...left].length, [...right].length);
+  return (
+    Math.abs([...left].length - [...right].length) <= 1 &&
+    spokenDistance(left, right) <= (letters >= 7 ? 1 : 0.5)
+  );
+}
+
+/** The whole reading as one word of the answer that is only this answer's. */
+function isDistinctiveWord(
+  heard: string,
+  answer: string[],
+  accepted: string[][],
+  otherWords: readonly string[],
+  ordinary: ReadonlySet<string>,
+): boolean {
+  if ([...heard].length < DISTINCTIVE_FROM) return false;
+  return distinctiveWords(
+    answer,
+    accepted,
+    (word) => nearWord(heard, word),
+    ordinary,
+  ).some(
+    (word) =>
+      !isGeneric(heard) &&
+      !otherWords.some(
+        (other) => nearWord(heard, other) || nearWord(word, other),
+      ),
+  );
 }
 
 function containsInOrder(heard: string[], answer: string[]): boolean {
@@ -528,8 +714,9 @@ export function matchSpokenAnswer(
     rivalNames?: readonly string[];
   } = {},
 ): { heard: string; acceptedIndex: number } | undefined {
+  // «ذا بيتلز» is "The Beatles", whose "the" `normalizeAnswer` already drops.
   const accepted = acceptedAnswers.map((answer) =>
-    normalizeSpokenAnswer(answer),
+    normalizeSpokenAnswer(answer).replace(/^ذا (?=\S{4})/u, ''),
   );
   // Spacing inside a compound name is compared with each ال kept where it
   // was: «عبد الله» and «عبدالله» are one name only before ال is folded.
@@ -548,6 +735,14 @@ export function matchSpokenAnswer(
       ...rivals.map((name) => name.join('')),
     ]),
   ].filter((other) => other && !own.has(other));
+  const ordinary = new Set(
+    acceptedAnswers
+      .flatMap((answer) =>
+        words(normalizeSpokenAnswer(` . ${answer}`, { keepArticles: true })),
+      )
+      .filter((word) => word !== withoutArticle(word))
+      .map(withoutArticle),
+  );
   const longRivals = rivals.filter(
     (name) =>
       name.length > 1 &&
@@ -574,13 +769,45 @@ export function matchSpokenAnswer(
             withinSpellingDifference(saidWords, answer),
           ),
     (_said, saidWords) =>
-      acceptedWords.findIndex((answer) =>
-        soundsInside(saidWords, answer, isAnother),
-      ),
+      isAnother(saidWords.join(''))
+        ? -1
+        : acceptedWords.findIndex((answer) =>
+            soundsInside(saidWords, answer, isAnother),
+          ),
     (_said, saidWords) =>
-      acceptedWords.findIndex((answer) =>
-        closeInside(saidWords, answer, others),
-      ),
+      isAnother(saidWords.join(''))
+        ? -1
+        : acceptedWords.findIndex((answer) =>
+            closeInside(saidWords, answer, others),
+          ),
+    (_said, saidWords) =>
+      isAnother(saidWords.join(''))
+        ? -1
+        : acceptedWords.findIndex(
+            (answer) =>
+              sameShortSound(saidWords.join(''), answer.join('')) ||
+              otherOrders(answer).some(
+                (order) =>
+                  saidWords.length === order.length &&
+                  closeInside(saidWords, order, others),
+              ),
+          ),
+    (_said, saidWords) =>
+      // A country or a currency is told apart from all of its kind by whole
+      // names only.
+      rivals.length
+        ? -1
+        : acceptedWords.findIndex((answer) =>
+            isDistinctiveWord(
+              saidWords.join(''),
+              answer,
+              acceptedWords,
+              wordsOfNames(otherAnswers)
+                .filter((other) => !own.has(other.join('')))
+                .flat(),
+              ordinary,
+            ),
+          ),
   ];
   // Every reading as it was said, then the same reading without the words
   // around the name — so «اوه هذا الهلال» is also tried as «هلال», while an
