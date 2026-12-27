@@ -65,6 +65,8 @@ export interface MatchSelectableContentItem {
   textCard?: boolean;
   /** «رسالة من المسافر» only: `mechanicPayload.countryIso3`. */
   travelCallCountry?: string;
+  /** «رسمسح» only: the word, to know whether the character can draw it. */
+  eraserWord?: string;
   /**
    * «احتياطي»: drawn only when this account's unseen non-reserve items cannot
    * fill the challenge. Absent means non-reserve.

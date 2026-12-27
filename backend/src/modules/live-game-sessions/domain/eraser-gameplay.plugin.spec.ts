@@ -78,6 +78,23 @@ describe('a «رسمسح» round', () => {
   });
 });
 
+describe('a replay', () => {
+  it('offers the one word that was drawn, each round', () => {
+    const game = new EraserGame(
+      eraserPlayers(2),
+      eraserWords().slice(0, 4),
+    ).open();
+    for (let round = 0; round < 4; round += 1) {
+      expect(JSON.parse(String(game.runtime.offerJson))).toEqual([
+        `word-${round}`,
+      ]);
+      expect(code(() => game.pick(1))).toBe('INVALID_ERASER_COMMAND');
+      game.pick(0).until('revealed').wake();
+    }
+    expect(game.runtime.phase).toBe('completed');
+  });
+});
+
 describe('points', () => {
   it.each([
     [30, 3],

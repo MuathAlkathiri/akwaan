@@ -49,11 +49,11 @@ describe('Match module architecture', () => {
     const launchers = matchFiles.filter((path) =>
       path.endsWith('.launcher.ts'),
     );
-    expect(launchers).toHaveLength(16);
+    expect(launchers).toHaveLength(17);
     for (const path of launchers) {
       const content = read(path);
       expect(content).toMatch(
-        /StartRyoGameplay|StartTop5|StartRakkibha|StartClosestGameplay|StartOneClueGameplay|StartTravelCallGameplay|StartBombGameplayFromContent|StartComboGameplay|StartMarhalaGameplay|StartOddPieceGameplay|StartLaqathaGameplay|StartFirstNoteGameplay|StartEkshifniGameplay|StartLaTahriqhaGameplay|StartMovingXoGameplay|StartQassaAtharGameplay/,
+        /StartRyoGameplay|StartTop5|StartRakkibha|StartClosestGameplay|StartOneClueGameplay|StartTravelCallGameplay|StartEraserGameplay|StartBombGameplayFromContent|StartComboGameplay|StartMarhalaGameplay|StartOddPieceGameplay|StartLaqathaGameplay|StartFirstNoteGameplay|StartEkshifniGameplay|StartLaTahriqhaGameplay|StartMovingXoGameplay|StartQassaAtharGameplay/,
       );
       // No launcher may build a runtime, a round, or an interaction itself.
       expect(content).not.toMatch(
@@ -293,6 +293,11 @@ describe('Match module architecture', () => {
       'live-game-sessions/application/start-ekshifni-gameplay.use-case',
       'live-game-sessions/application/start-la-tahriqha-gameplay.use-case',
       'live-game-sessions/application/start-travel-call-gameplay.use-case',
+      // «رسمسح»: the launcher also asks which words the character can draw, for
+      // a team of one.
+      'live-game-sessions/domain/eraser-gameplay.plugin',
+      'live-game-sessions/domain/eraser-ready-drawings',
+      'live-game-sessions/application/start-eraser-gameplay.use-case',
       // المرحلة draws on demand, so the runtime declares what it needs through a
       // registry and the Match layer registers something that can answer — the
       // same one-way pattern as the gameplay observer registry.

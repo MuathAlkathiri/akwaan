@@ -1,4 +1,4 @@
-import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { guessKey } from '../../world-content/domain/eraser-content.policy';
 import {
   ERASER_CHARACTER_READY_SECONDS,
   ERASER_CHOICE_SECONDS,
@@ -183,7 +183,9 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
   const words = wordsOf(state);
   if (
     !Array.isArray(words) ||
-    words.length !== ERASER_WORD_COUNT ||
+    // A replay holds only the words that were drawn, one a round.
+    words.length < ERASER_ROUND_COUNT ||
+    words.length > ERASER_WORD_COUNT ||
     new Set(words.map((word) => word?.id)).size !== words.length ||
     words.some(
       (word) =>
@@ -193,7 +195,9 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
         !word.accepted.every((form) => guessKey(form)),
     )
   ) {
-    return fail(`رسمسح needs ${ERASER_WORD_COUNT} complete words`);
+    return fail(
+      `رسمسح needs ${ERASER_ROUND_COUNT} to ${ERASER_WORD_COUNT} complete words`,
+    );
   }
   const teams = teamsOf(state);
   if (!Array.isArray(teams) || new Set(teams).size !== 2) {
@@ -244,23 +248,38 @@ function step(
   };
 }
 
-/**
- * How two spellings are compared: the game's own normalisation, and «ال» on any
- * word, so «نافذة طيارة» is «نافذة الطيارة».
- */
-export function guessKey(value: string): string {
-  return normalizeAnswer(value)
-    .split(' ')
-    .map((part) => part.replace(/^ال(?=[\u0600-\u06ff]{2})/u, ''))
-    .join(' ');
-}
-
 /** Milliseconds of drawing so far. A pause moves `endsAt`, so it costs none. */
 export const eraserElapsedMs = (
   runtime: GameplayModeState,
   now: Date,
 ): number =>
   Math.max(0, ROUND_MS - (Date.parse(String(runtime.endsAt)) - now.getTime()));
+
+/** What the live drawing needs to know of a round. Server only. */
+export interface EraserTurn {
+  roundIndex: number;
+  attempt: number;
+  phase: EraserPhase;
+  drawerId: string | null;
+  eraserId: string | null;
+  /** Who holds «صدّ!»: the drawer, or the one player the character draws for. */
+  guardId: string | null;
+  endsAt: string | null;
+  /** The character's drawing, when it is the one drawing. */
+  ready: string | null;
+  suspended?: boolean;
+}
+
+export const eraserTurn = (runtime: GameplayModeState): EraserTurn => ({
+  roundIndex: Number(runtime.roundIndex),
+  attempt: Number(runtime.attempt ?? 0),
+  phase: runtime.phase as EraserPhase,
+  drawerId: text(runtime.drawerId),
+  eraserId: text(runtime.eraserId),
+  guardId: text(runtime.guardId),
+  endsAt: text(runtime.endsAt),
+  ready: runtime.form === 'character' ? (wordOf(runtime)?.ready ?? null) : null,
+});
 
 /** Letters without their marks, one for each place the player sees. */
 const lettersOf = (word: string): string[] =>
@@ -608,8 +627,10 @@ function openRound(
   };
 
   if (here.length >= 2) {
-    const offer = poolOf(fresh, lonely)
-      .slice(0, ERASER_WORDS_PER_ROUND)
+    const pool = poolOf(fresh, lonely);
+    const roundsAfter = ERASER_ROUND_COUNT - 1 - roundIndex;
+    const offer = pool
+      .slice(0, Math.min(ERASER_WORDS_PER_ROUND, pool.length - roundsAfter))
       .map((word) => word.id);
     return startChoosing(
       {
@@ -786,7 +807,9 @@ function handlePick(
   ) {
     return refuse('ERASER_NOT_DRAWER', 'Only the drawer chooses the word');
   }
-  return startDrawing(runtime, offerOf(runtime)[Number(payload.index)], now);
+  const wordId = offerOf(runtime)[Number(payload.index)];
+  if (!wordId) return refuse('INVALID_ERASER_COMMAND', 'No such word');
+  return startDrawing(runtime, wordId, now);
 }
 
 /** What a player of the drawing team may do about the word. */

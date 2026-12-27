@@ -78,9 +78,8 @@ export enum ChallengeAnswerMode {
    */
   TRAVEL_CALL = 'travel_call',
   /**
-   * «كشكول» Signature «رسمسح»: one word drawn live while a rival erases it. The
-   * item keeps the MATCH answer payload, so a guess is graded like any other
-   * typed answer.
+   * «كشكول» Signature «رسمسح»: one word, drawn live while a rival erases it. The
+   * word lives in the mechanic payload, where nothing public reads it.
    */
   ERASER = 'eraser',
   /**
@@ -632,7 +631,7 @@ export const ANSWER_MODE_COMPATIBLE_ITEM_MODES: Readonly<
   [ChallengeAnswerMode.LAQATHA]: [ChallengeAnswerMode.MATCH],
   [ChallengeAnswerMode.FIRST_NOTE]: [ChallengeAnswerMode.MATCH],
   [ChallengeAnswerMode.EKSHIFNI]: [ChallengeAnswerMode.MATCH],
-  [ChallengeAnswerMode.ERASER]: [ChallengeAnswerMode.MATCH],
+  [ChallengeAnswerMode.ERASER]: [ChallengeAnswerMode.ERASER],
   // The five correct ingredients are the answer, so the item answers in its own
   // mode rather than borrowing MATCH — exactly as القطعة الدخيلة does.
   [ChallengeAnswerMode.LA_TAHRIQHA]: [ChallengeAnswerMode.LA_TAHRIQHA],
