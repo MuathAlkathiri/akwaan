@@ -57,7 +57,7 @@ is not in code (see `SCOPE.md`).
     {
       "familyKey": "planet-name",
       "name": "وش هالكوكب؟",
-      "description": "صورة حقيقية من وكالة فضاء لكوكب يعرفه الكل. الكواكب ثمانية، ومعها القمر والشمس وبلوتو، وكل واحد له أكثر من صورة. imageKind «object».",
+      "description": "صورة حقيقية من وكالة فضاء لواحد من الكواكب الثمانية. القمر والشمس وبلوتو مو كواكب، فما ينسأل عنها هنا. imageKind «object».",
       "playerSolve": "سريعة، وصورتها حلوة.",
       "modality": "image",
       "evidenceType": "image",
@@ -77,7 +77,7 @@ is not in code (see `SCOPE.md`).
         {
           "key": "whole",
           "name": "الكوكب كامل",
-          "brief": "A real space-agency image of one whole planet, the Moon, the Sun or Pluto.",
+          "brief": "A real space-agency image of one whole planet, one of the eight.",
           "prompt": "وش هالكوكب؟"
         },
         {
@@ -87,7 +87,7 @@ is not in code (see `SCOPE.md`).
           "prompt": "أي كوكب هذا؟"
         }
       ],
-      "capacity": 25
+      "capacity": 8
     },
     {
       "familyKey": "sky-earth-phenomenon",

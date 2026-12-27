@@ -146,6 +146,24 @@ describeIf('كشكول registration', () => {
     }
   });
 
+  it('keeps the owner’s answers of 2026-12-27', () => {
+    const family = (key: string) =>
+      all.find(({ familyKey }) => familyKey === key);
+    // Eight planets, so eight answers.
+    expect(family('planet-name')?.capacity).toBe(8);
+    expect(family('which-is-older')?.variants?.[0].brief).toContain('{ثالث}');
+    const { candidates } = read<{
+      candidates: { line: string; needsCut?: string }[];
+    }>(source('ramadan', 'voice-candidates.json'));
+    expect(candidates.map(({ line }) => line)).toEqual(['اصحى يا نايم']);
+    expect(candidates[0].needsCut).toBeTruthy();
+    // Hate groups have used the frog as a symbol.
+    for (const scopeKey of scopes)
+      expect(
+        readFileSync(source(scopeKey, 'drawing-words.json'), 'utf8'),
+      ).not.toContain('بيبي');
+  });
+
   it('asks in one short sentence', () => {
     for (const { variants } of all)
       for (const { prompt } of variants ?? []) {

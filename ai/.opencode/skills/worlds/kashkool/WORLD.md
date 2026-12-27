@@ -50,7 +50,8 @@ belongs to another World.
 3. **Nothing mentions Israel**: no question, option, answer, picture, airline,
    airport or brand story. Maps follow the Saudi survey authority (GEOSA).
 4. **No religious questions**, in رمضان above all.
-5. **Trends never mock an ordinary person** and never use a private minor.
+5. **Trends never mock an ordinary person** and never use a private minor. A
+   character or symbol that hate groups have used stays out of every Scope.
 6. A closest year is the year of one undisputed event. For an invention, only the
    year its patent was registered.
 7. Every fact has a source. No live, political or medical facts.

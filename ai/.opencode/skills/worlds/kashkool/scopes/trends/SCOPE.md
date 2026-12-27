@@ -11,6 +11,7 @@
   - فضيحة أو مرض أو حادث: ممنوع.
   - أغاني الفنان ومشواره: عالم الأغاني.
   - الألعاب نفسها: عالم الألعاب.
+  - شخصية أو رمز استخدمته جماعات الكراهية، مثل ضفدع الميمز المشهور: ممنوع نهائي.
 - Challenges: اقرأ خصمك، مين أقرب، القنبلة. Their families are in `KNOWLEDGE.md`.
 - «رسمسح» (approved, not in code): its families are «ارسم الترند». Words by level:
   `content-sources/kashkool/trends/drawing-words.json`. No mechanic key exists for it yet.
