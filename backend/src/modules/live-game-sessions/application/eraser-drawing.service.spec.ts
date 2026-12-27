@@ -211,9 +211,9 @@ describe('the live drawing', () => {
     expect(await table.erase(3, under(11, 2))).toBe(4);
   });
 
-  it('refuses what comes after the 80 seconds or the reveal', async () => {
+  it('refuses what comes after the 60 seconds or the reveal', async () => {
     const table = await drawing();
-    await wait(79.9);
+    await wait(59.9);
     expect(await table.send(LINE)).toBe(1);
     await wait(0.2);
     expect(await table.send(pen(2, 50))).toBeNull();

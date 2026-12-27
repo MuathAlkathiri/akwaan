@@ -480,16 +480,18 @@ export const ERASER_WORD_COUNT = ERASER_ROUND_COUNT * ERASER_WORDS_PER_ROUND;
 export const ERASER_CHOICE_SECONDS = 12;
 /** With a character drawing there is nothing to pick; the room only reads it. */
 export const ERASER_CHARACTER_READY_SECONDS = 4;
-export const ERASER_ROUND_SECONDS = 80;
+export const ERASER_ROUND_SECONDS = 60;
 /** The last second that pays 3, then 2. Later pays 1. */
-export const ERASER_THREE_POINT_SECONDS = 30;
-export const ERASER_TWO_POINT_SECONDS = 55;
-export const ERASER_LETTER_SECONDS = [45, 60] as const;
-/** A word this short or shorter gives only its first letter. */
-export const ERASER_SHORT_WORD_LETTERS = 3;
+export const ERASER_THREE_POINT_SECONDS = 25;
+export const ERASER_TWO_POINT_SECONDS = 45;
+/**
+ * When the room sees the word's first letter and how long the word is, both
+ * for the first time. `null` gives no hint at all.
+ */
+export const ERASER_LETTER_SECONDS: number | null = 55;
 export const ERASER_TAKEOVER_SECONDS = 8;
 /** A drawer lost later than this is not replaced: the drawing goes on. */
-export const ERASER_RESTART_SECONDS = 20;
+export const ERASER_RESTART_SECONDS = 15;
 export const ERASER_REVEAL_HOLD_SECONDS = 12;
 export const ERASER_GATHER_SECONDS = 15;
 export const ERASER_GATHER_CHECK_SECONDS = 3;

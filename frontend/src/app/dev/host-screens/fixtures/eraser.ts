@@ -42,8 +42,8 @@ const base = (over: ModeState = {}): ModeState => ({
   eraserId: "p-b2",
   visibleFrom: null,
   choosingUntil: null,
-  endsAt: at(58_000),
-  roundSeconds: 80,
+  endsAt: at(43_000),
+  roundSeconds: 60,
   lettersJson: "[]",
   guessesJson: JSON.stringify([
     { by: "p-a2", text: "عصفور" },
@@ -55,17 +55,15 @@ const base = (over: ModeState = {}): ModeState => ({
   ...over,
 });
 const LATE = {
-  endsAt: at(9_000),
-  lettersJson: JSON.stringify(["ط", null, null, "ر", null]),
+  endsAt: at(4_000),
+  lettersJson: JSON.stringify(["ط", null, null, null, null]),
 };
 const LONG = {
-  endsAt: at(12_000),
+  endsAt: at(4_000),
   lettersJson: JSON.stringify([
     ..."نافذة".split("").map((letter, index) => (index ? null : letter)),
     " ",
-    ..."الطيارة"
-      .split("")
-      .map((letter, index) => (index === 4 ? letter : null)),
+    ..."الطيارة".split("").map(() => null),
   ]),
 };
 const choosing = (over: ModeState = {}) =>
