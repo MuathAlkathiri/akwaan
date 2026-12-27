@@ -58,7 +58,11 @@ import { FakeAiProvider } from '../../src/modules/content-engine/testing/fake-ai
 import { ENGINE_AI_PROVIDER } from '../../src/modules/content-engine/domain/content-engine.constants';
 import { EngineJobQueueService } from '../../src/modules/content-engine/application/engine-job-queue.service';
 import { FOOD_PANTRY_PATH } from '../../src/modules/content-engine/domain/food-pantry';
-import { isLaTahriqhaStapleKey } from '../../src/modules/world-content/domain/la-tahriqha-content.policy';
+import {
+  isLaTahriqhaNearSame,
+  isLaTahriqhaStapleKey,
+  laTahriqhaDistinctKeys,
+} from '../../src/modules/world-content/domain/la-tahriqha-content.policy';
 import { dishRecordsPath } from '../../src/modules/content-engine/domain/la-tahriqha-dishes';
 
 /**
@@ -574,7 +578,9 @@ describe('لا تحرقها typed lifecycle integration', () => {
   const dishKeys = async (sessionId: string) => {
     const dish = await currentDish(sessionId);
     return {
-      correct: dish.ingredients.map((ingredient) => ingredient.localId),
+      correct: laTahriqhaDistinctKeys(
+        dish.ingredients.map((ingredient) => ingredient.localId),
+      ),
       nameKeys: ((dish as { nameKeys?: string[] }).nameKeys ?? []).map(
         normalizeAnswer,
       ),
@@ -689,7 +695,16 @@ describe('لا تحرقها typed lifecycle integration', () => {
       'select-la-tahriqha-ingredient',
       normalizeAnswer('ملح'),
       'LA_TAHRIQHA_INGREDIENT_STAPLE',
-      'هذا من المكونات الأساسية، اختر غيره',
+      'هذا يدخل في أطباق كثيرة، اختر غيره',
+    );
+    // A common spice reads exactly like a staple, whatever the dish.
+    await refusal(
+      session.sessionId,
+      captainA1,
+      'select-la-tahriqha-ingredient',
+      normalizeAnswer('قرفة'),
+      'LA_TAHRIQHA_INGREDIENT_STAPLE',
+      'هذا يدخل في أطباق كثيرة، اختر غيره',
     );
     for (const nameKey of one.nameKeys) {
       await refusal(
@@ -736,6 +751,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
       (key) =>
         !two.correct.includes(key) &&
         !two.nameKeys.includes(key) &&
+        !two.correct.some((held) => isLaTahriqhaNearSame(held, key)) &&
         !isLaTahriqhaStapleKey(key),
     )!;
     const burnPicks = [...two.correct.slice(0, 4), outsider];

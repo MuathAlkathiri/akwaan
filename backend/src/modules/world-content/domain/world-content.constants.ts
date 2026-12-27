@@ -358,7 +358,7 @@ export const LA_TAHRIQHA_DEFAULT_DISH_SECONDS = 30;
 export const LA_TAHRIQHA_TYPED_DISH_SECONDS = 60;
 
 /**
- * Kitchen staples every dish quietly assumes. Naming one proves nothing about
+ * Kitchen staples every dish quietly assumes, and the common spices. Naming one proves nothing about
  * the dish and can never be one of its five, so a typed pick of one is refused
  * rather than burned. Stored as `normalizeAnswer` forms because pantry keys
  * (the Food answer library's canonicalKeys) are compared in that form.
@@ -374,11 +374,64 @@ export const LA_TAHRIQHA_STAPLE_KEYS: readonly string[] = [
   'بهارات مشكلة',
   'بصل',
   'ثوم',
+  // Common spices and flavourings (owner, 2026-12-27): in so many dishes that
+  // one fixed set of them filled most of a Scope. Refused in every dish alike,
+  // so a refusal never says whether this dish has it.
+  'قرفة',
+  'هيل',
+  'كمون',
+  'كركم',
+  'قرنفل',
+  'زنجبيل',
+  'بابريكا',
+  'ورق غار',
+  'كزبرة',
+  'كزبرة ناشفة',
+  'فلفل حار',
+  'شطة',
+  'ليمون',
+  'مرق',
 ].map((staple) => normalizeAnswer(staple));
 
-/** Refusal copy for a staple pick. */
+/** Refusal copy for a staple or common-spice pick. */
 export const LA_TAHRIQHA_STAPLE_MESSAGE_AR =
-  'هذا من المكونات الأساسية، اختر غيره';
+  'هذا يدخل في أطباق كثيرة، اختر غيره';
+
+/**
+ * Near-same ingredients (owner, 2026-12-27): a team may hold one of a group,
+ * and the reveal shows a group once. A general word is paired with each of its
+ * kinds rather than grouped with all of them, so «جبن» is the same pick as
+ * «جبن موزاريلا» while موزاريلا and بارميزان stay two different ingredients.
+ */
+export const LA_TAHRIQHA_NEAR_SAME_GROUPS: readonly (readonly string[])[] = [
+  ['لحم', 'لحم غنم', 'لحم بقر', 'لحم مفروم', 'لحم حاشي'],
+  ['طماطم', 'صلصة طماطم'],
+  ['زبادي', 'لبن'],
+  ['دقيق', 'دقيق بر', 'دقيق ذرة', 'عجين'],
+  ['كريمة', 'قشطة'],
+  ['قمح', 'جريش'],
+  ...['رقاق', 'تورتيلا'].map((kind) => ['خبز', kind]),
+  ...[
+    'جبن موزاريلا',
+    'جبن بارميزان',
+    'جبن شيدر',
+    'جبن كريمي',
+    'جبن فيتا',
+    'جبن أبيض',
+    'جبن حلوم',
+    'جبن قشقوان',
+    'جبن جودة',
+    'جبن بري',
+    'جبن قريش',
+    'ريكوتا',
+  ].map((kind) => ['جبن', kind]),
+  ...['لوز', 'صنوبر', 'كاجو', 'جوز', 'فستق', 'بندق', 'بيكان', 'فول سوداني'].map(
+    (kind) => ['مكسرات', kind],
+  ),
+].map((group) => group.map((key) => normalizeAnswer(key)));
+
+/** Refusal copy for a pick near-same to one the team already holds. */
+export const LA_TAHRIQHA_NEAR_SAME_MESSAGE_AR = 'اخترتوا مثله، اختر غيره';
 
 /** Refusal copy for an ingredient already named in the dish title. */
 export const LA_TAHRIQHA_NAME_KEY_MESSAGE_AR = 'مذكور في اسم الطبق، اختر غيره';

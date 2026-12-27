@@ -43,7 +43,8 @@ export const laTahriqhaFlipStagger = (count: number): number =>
 
 /** The server's refusal copy, for a refusal that arrives without its message. */
 export const LA_TAHRIQHA_REFUSALS: Record<string, string> = {
-  LA_TAHRIQHA_INGREDIENT_STAPLE: "هذا من المكونات الأساسية، اختر غيره",
+  LA_TAHRIQHA_INGREDIENT_STAPLE: "هذا يدخل في أطباق كثيرة، اختر غيره",
+  LA_TAHRIQHA_INGREDIENT_NEAR_SAME: "اخترتوا مثله، اختر غيره",
   LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME: "مذكور في اسم الطبق، اختر غيره",
 };
 
@@ -146,6 +147,8 @@ export interface LaTahriqhaRevealView {
   contentItemId: string;
   dishName: string;
   correctIngredientIds: string[];
+  /** Typed: which teams wrote each of them, or its near-same word. */
+  correctTeamIds?: Record<string, string[]>;
   /** Typed: the label of every correct key. */
   correctLabels?: Record<string, string>;
   teams: LaTahriqhaTeamDishResult[];
@@ -170,7 +173,7 @@ export interface LaTahriqhaView {
   visibleFrom?: string;
   /** Typed: the whole Food pantry, the same for every dish. */
   pantry: LaTahriqhaPantryEntry[];
-  /** Typed: staple keys (refused by the server with its own copy). */
+  /** Typed: staples and common spices (refused by the server with its own copy). */
   stapleKeys: string[];
   teamIds: string[];
   teamStatus: Record<string, LaTahriqhaTeamStatus>;
@@ -312,7 +315,10 @@ export function laTahriqhaRevealSlots(view: LaTahriqhaView): {
     key,
     label: labelOf(key),
     teamIds: teamsOf
-      .filter((team) => team.selected.includes(key))
+      .filter((team) =>
+        (reveal.correctTeamIds?.[key]?.includes(team.teamId)) ??
+        team.selected.includes(key),
+      )
       .map((team) => team.teamId),
   }));
   const outside = teamsOf.flatMap((team) =>

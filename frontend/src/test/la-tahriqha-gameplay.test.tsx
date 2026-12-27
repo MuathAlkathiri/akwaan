@@ -508,7 +508,30 @@ describe("typed: the captain's phone", () => {
     fireEvent.click(screen.getByTestId("la-tahriqha-suggestion-salt"));
     expect(cmd).not.toHaveBeenCalled();
     expect(screen.getByTestId("la-tahriqha-phone-refusal")).toHaveTextContent(
-      "هذا من المكونات الأساسية، اختر غيره",
+      "هذا يدخل في أطباق كثيرة، اختر غيره",
+    );
+  });
+
+  it("shows the server's refusal for an ingredient like one already chosen", () => {
+    const cmd = vi.fn(
+      (
+        _action: string,
+        _payload: unknown,
+        delivery?: { onOutcome?: (o: unknown) => void },
+      ) =>
+        delivery?.onOutcome?.({
+          status: "rejected",
+          code: "LA_TAHRIQHA_INGREDIENT_NEAR_SAME",
+          message: "اخترتوا مثله، اختر غيره",
+        }),
+    );
+    renderPhone(typedCaptain(), undefined, cmd);
+    const input = screen.getByTestId("la-tahriqha-phone-input");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "دج" } });
+    fireEvent.click(screen.getByTestId("la-tahriqha-suggestion-chicken"));
+    expect(screen.getByTestId("la-tahriqha-phone-refusal")).toHaveTextContent(
+      "اخترتوا مثله، اختر غيره",
     );
   });
 

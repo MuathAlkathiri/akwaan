@@ -6,6 +6,10 @@ import {
   readFoodPantry,
 } from './food-pantry';
 import {
+  isLaTahriqhaNearSame,
+  laTahriqhaDistinctKeys,
+} from '../../world-content/domain/la-tahriqha-content.policy';
+import {
   composeTypedDishItem,
   dishRecordsPath,
   ingredientKey,
@@ -153,4 +157,62 @@ describe('«لا تحرقها» typed dishes', () => {
       expect(Object.keys(core).length).toBeGreaterThanOrEqual(5);
     },
   );
+
+  /**
+   * The most dishes one fixed answer fills, and that answer. A pick outside a
+   * dish burns it, so an answer fills a dish only when all of it is there; two
+   * near-same picks are one, so they never count as two.
+   */
+  const bestFixedAnswer = (scope: string, size: number) => {
+    const dishes = typed
+      .filter((entry) => entry.scope === scope)
+      .map(({ record }) => new Set(record.typedKeys));
+    const keys = [...new Set(dishes.flatMap((dish) => [...dish]))];
+    let best = { count: 0, answer: [] as string[] };
+    const extend = (from: number, left: Set<string>[], answer: string[]) => {
+      if (left.length <= best.count) return;
+      if (answer.length === size) {
+        best = { count: left.length, answer };
+        return;
+      }
+      for (let i = from; i < keys.length; i += 1) {
+        if (answer.some((held) => isLaTahriqhaNearSame(held, keys[i])))
+          continue;
+        extend(
+          i + 1,
+          left.filter((dish) => dish.has(keys[i])),
+          [...answer, keys[i]],
+        );
+      }
+    };
+    extend(0, dishes, []);
+    return best;
+  };
+
+  // Owner, 2026-12-27: before the common spices were refused, one memorised
+  // five filled 14 of 23 Saudi dishes and 9 of 24 world dishes.
+  it.each(['saudi-gulf-dishes', 'world-dishes'])(
+    '%s: no fixed answer fills many dishes',
+    (scope) => {
+      const five = bestFixedAnswer(scope, 5);
+      const three = bestFixedAnswer(scope, 3);
+      expect({ five, tooMany: five.count > 4 }).toEqual({
+        five,
+        tooMany: false,
+      });
+      expect({ three, tooMany: three.count > 8 }).toEqual({
+        three,
+        tooMany: false,
+      });
+    },
+  );
+
+  it('every dish keeps five different ingredients', () => {
+    const thin = typed
+      .filter(
+        ({ record }) => laTahriqhaDistinctKeys(record.typedKeys!).length < 5,
+      )
+      .map(({ record }) => record.dishKey);
+    expect(thin).toEqual([]);
+  });
 });

@@ -20,8 +20,8 @@ const k = (value: string) => normalizeAnswer(value);
 const PANTRY: LaTahriqhaPantryEntry[] = [
   'دجاج',
   'رز',
-  'هيل',
-  'قرفة',
+  'لوز',
+  'بطاطس',
   'لومي',
   'طماطم',
   'جزر',
@@ -34,7 +34,7 @@ function typedPayload(overrides: Record<string, unknown> = {}) {
     inputMode: 'typed',
     dishName: { ar: 'كبسة دجاج' },
     ingredients: [],
-    ingredientKeys: ['رز', 'هيل', 'قرفة', 'لومي', 'طماطم'].map(k),
+    ingredientKeys: ['رز', 'لوز', 'بطاطس', 'لومي', 'طماطم'].map(k),
     nameKeys: [k('دجاج')],
     ...overrides,
   };
@@ -139,14 +139,14 @@ describe('StartLaTahriqhaGameplay — typed', () => {
       60,
       TYPED_DISH_SECONDS,
     ]);
-        expect(dishes[0]).toMatchObject({
+    expect(dishes[0]).toMatchObject({
       id: 'item-0',
       dishName: 'كبسة دجاج',
       inputMode: 'typed',
       nameKeys: [k('دجاج')],
     });
     expect(dishes[0].ingredients).toEqual(
-      ['رز', 'هيل', 'قرفة', 'لومي', 'طماطم'].map((label) => ({
+      ['رز', 'لوز', 'بطاطس', 'لومي', 'طماطم'].map((label) => ({
         localId: k(label),
         label,
         correct: true,
@@ -162,7 +162,7 @@ describe('StartLaTahriqhaGameplay — typed', () => {
   });
 
   it('carries every key of a dish with more than five (seven) into the runtime', async () => {
-    const SEVEN = ['رز', 'هيل', 'قرفة', 'لومي', 'طماطم', 'جزر', 'زبيب'];
+    const SEVEN = ['رز', 'لوز', 'بطاطس', 'لومي', 'طماطم', 'جزر', 'زبيب'];
     const { execute, created } = harness([
       typedPayload({ ingredientKeys: SEVEN.map(k) }),
       typedPayload(),
@@ -185,7 +185,7 @@ describe('StartLaTahriqhaGameplay — typed', () => {
     const { execute, created } = harness([
       typedPayload(),
       typedPayload({
-        ingredientKeys: ['رز', 'هيل', 'قرفة', 'لومي', 'كمون'].map(k),
+        ingredientKeys: ['رز', 'لوز', 'بطاطس', 'لومي', 'خيار'].map(k),
       }),
       typedPayload(),
     ]);

@@ -2,6 +2,7 @@ import { createHash } from 'crypto';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   isLaTahriqhaStapleKey,
+  laTahriqhaDistinctKeys,
   validateLaTahriqhaPayload,
 } from '../../world-content/domain/la-tahriqha-content.policy';
 import {
@@ -751,14 +752,14 @@ export function typedDishProblems(
   }
   const keys = normalizedKeys(record?.typedKeys);
   if (
-    keys.length < LA_TAHRIQHA_CORRECT_COUNT ||
+    laTahriqhaDistinctKeys(keys).length < LA_TAHRIQHA_CORRECT_COUNT ||
     keys.some((key) => !key) ||
     new Set(keys).size !== keys.length
   ) {
     problems.push(
       problem(
         'TYPED_KEY_COUNT',
-        `a typed dish needs at least ${LA_TAHRIQHA_CORRECT_COUNT} distinct non-empty typedKeys`,
+        `a typed dish needs at least ${LA_TAHRIQHA_CORRECT_COUNT} distinct non-empty typedKeys, near-same ones counted once`,
       ),
     );
   }
@@ -775,7 +776,10 @@ export function typedDishProblems(
     }
     if (isLaTahriqhaStapleKey(key)) {
       problems.push(
-        problem('TYPED_KEY_IS_STAPLE', `«${key}» is a kitchen staple`),
+        problem(
+          'TYPED_KEY_IS_STAPLE',
+          `«${key}» is a kitchen staple or common spice`,
+        ),
       );
     }
     if (nameKeys.includes(key)) {

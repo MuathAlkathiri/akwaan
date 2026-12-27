@@ -31,7 +31,9 @@ import {
 } from './team-navigator';
 import { toSafeQuestionMedia } from './safe-question-media';
 import {
+  isLaTahriqhaNearSame,
   isLaTahriqhaStapleKey,
+  laTahriqhaDistinctKeys,
   LaTahriqhaDishGrade,
   scoreLaTahriqhaDish,
 } from '../../world-content/domain/la-tahriqha-content.policy';
@@ -43,6 +45,7 @@ import {
   LA_TAHRIQHA_MAX_SELECTION,
   LA_TAHRIQHA_MIN_SELECTION,
   LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
+  LA_TAHRIQHA_NEAR_SAME_MESSAGE_AR,
   LA_TAHRIQHA_SLUG,
   LA_TAHRIQHA_STAPLE_KEYS,
   LA_TAHRIQHA_STAPLE_MESSAGE_AR,
@@ -190,8 +193,13 @@ export interface LaTahriqhaDishResult {
   dishIndex: number;
   contentItemId: string;
   dishName: string;
-  /** Every correct ingredient, released only with the reveal. */
+  /**
+   * Every correct ingredient, released only with the reveal. Typed: a
+   * near-same group appears once, under the word a team wrote.
+   */
   correctIngredientIds: string[];
+  /** Typed only: which teams wrote each of `correctIngredientIds`. */
+  correctTeamIds?: Record<string, string[]>;
   /** Typed only: label of every correct key, so the result names them itself. */
   correctLabels?: Record<string, string>;
   teams: LaTahriqhaTeamDishResult[];
@@ -671,6 +679,33 @@ function requireSelecting(runtime: GameplayModeState): void {
 }
 
 /**
+ * The typed reveal: each different ingredient once, with the teams that wrote
+ * it or its near-same word. A slot nobody named exactly takes the word that was
+ * written («لحم» for the dish's لحم غنم), so a team finds its own pick.
+ */
+function typedRevealSlots(
+  dish: LaTahriqhaRuntimeDish,
+  graded: readonly LaTahriqhaTeamDishResult[],
+): { key: string; teamIds: string[] }[] {
+  const slots = laTahriqhaDistinctKeys(
+    dish.ingredients.map((ingredient) => ingredient.localId),
+  ).map((key) => ({ key, words: [] as string[], teamIds: [] as string[] }));
+  graded.forEach(({ teamId, correctIds }) =>
+    correctIds.forEach((pick) => {
+      const slot =
+        slots.find(({ key }) => key === pick) ??
+        slots.find(({ key }) => isLaTahriqhaNearSame(key, pick));
+      slot?.words.push(pick);
+      slot?.teamIds.push(teamId);
+    }),
+  );
+  return slots.map(({ key, words, teamIds }) => ({
+    key: words.length && !words.includes(key) ? words[0] : key,
+    teamIds,
+  }));
+}
+
+/**
  * Grades the dish in play and moves it to the reveal.
  *
  * Both teams are graded by the same function on the same instant, whether the
@@ -718,15 +753,25 @@ function resolve(
     };
   });
 
+  const slots = pantryLabels ? typedRevealSlots(dish, graded) : undefined;
   const results = [
     ...resultsOf(runtime),
     {
       dishIndex,
       contentItemId: dish.id,
       dishName: dish.dishName,
-      correctIngredientIds: dish.ingredients
-        .filter((ingredient) => ingredient.correct)
-        .map((ingredient) => ingredient.localId),
+      correctIngredientIds: slots
+        ? slots.map((slot) => slot.key)
+        : dish.ingredients
+            .filter((ingredient) => ingredient.correct)
+            .map((ingredient) => ingredient.localId),
+      ...(slots
+        ? {
+            correctTeamIds: Object.fromEntries(
+              slots.map((slot) => [slot.key, slot.teamIds]),
+            ),
+          }
+        : {}),
       ...(pantryLabels
         ? {
             correctLabels: Object.fromEntries(
@@ -849,6 +894,12 @@ function selectTyped(
     throw new LiveSessionDomainError(
       'LA_TAHRIQHA_INGREDIENT_ALREADY_CHOSEN',
       'That ingredient is already in this team’s dish',
+    );
+  }
+  if (adding && picked.some((held) => isLaTahriqhaNearSame(held, key))) {
+    throw new LiveSessionDomainError(
+      'LA_TAHRIQHA_INGREDIENT_NEAR_SAME',
+      LA_TAHRIQHA_NEAR_SAME_MESSAGE_AR,
     );
   }
   if (!adding && !picked.includes(key)) {
@@ -1196,8 +1247,10 @@ function publicState(
           pantryChoicesJson: JSON.stringify(pantryOf(valid)),
           stapleKeysJson: JSON.stringify(LA_TAHRIQHA_STAPLE_KEYS),
           // How many hidden slots the room's screen draws: the dish's count of
-          // true core ingredients (usually five), never which ones.
-          slotCount: dish.ingredients.length,
+          // different true ingredients, never which ones.
+          slotCount: laTahriqhaDistinctKeys(
+            dish.ingredients.map((ingredient) => ingredient.localId),
+          ).length,
         }
       : {}),
     phase: valid.phase,

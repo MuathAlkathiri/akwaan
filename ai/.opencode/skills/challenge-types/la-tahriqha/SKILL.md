@@ -152,12 +152,25 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
   - بسكويت ← بسكويت ليدي فنقرز
   - مخلل ← ليمون مخلل، عنبة
   - فواكه مشكلة ← تفاح، موز، فراولة، أناناس، عنب، كيوي، مانجو
-- **Staple rule:** the staples are offered like any ingredient, but a pick is
-  refused — no score, no burn, not added — with
-  «هذا من المكونات الأساسية، اختر غيره». The exact list
-  (`LA_TAHRIQHA_STAPLE_KEYS`): ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود،
-  بهارات مشكلة، بصل، ثوم. طماطم، هيل and قرفة are ordinary ingredients. A
-  staple is never one of a dish's `ingredientKeys`.
+- **Staple and common-spice rule (owner, 2026-12-27, amends §10.2):** these are
+  offered like any ingredient, but a pick is refused — no score, no burn, not
+  added — with «هذا يدخل في أطباق كثيرة، اختر غيره». The refusal is the same
+  whether or not the dish has it. The exact list (`LA_TAHRIQHA_STAPLE_KEYS`):
+  ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود، بهارات مشكلة، بصل، ثوم، قرفة، هيل،
+  كمون، كركم، قرنفل، زنجبيل، بابريكا، ورق غار، كزبرة، كزبرة ناشفة، فلفل حار،
+  شطة، ليمون، مرق. None is ever one of a dish's `ingredientKeys`. Flavours that
+  make a dish what it is stay answers: لومي، زعفران، سماق، زعتر، جرام ماسالا.
+- **Near-same rule (owner, 2026-12-27, amends §10.2):** near-same ingredients are
+  one pick (`LA_TAHRIQHA_NEAR_SAME_GROUPS`). A second one is refused with
+  «اخترتوا مثله، اختر غيره», no score, no burn, and the reveal shows the group
+  once. Groups: the red meats; طماطم/صلصة طماطم; زبادي/لبن; دقيق/دقيق بر/دقيق
+  ذرة/عجين; كريمة/قشطة; قمح/جريش. A general word pairs with each of its kinds
+  only: خبز with رقاق or تورتيلا, جبن with each cheese, مكسرات with each nut. So
+  موزاريلا and بارميزان, or لوز and صنوبر, are two ingredients. Still list every
+  accepted word in `typedKeys`; a dish needs five **different** ones.
+- **No memorised answer:** `la-tahriqha-dish-data.spec.ts` fails when one fixed
+  set of five fills more than 4 dishes of a Scope (or three, more than 8). Fix
+  the refused list or the dishes, never by adding a doubtful ingredient.
 - **Name-key rule:** an ingredient named in the dish title (دجاج in «كبسة
   دجاج») is the dish's `nameKeys`; a pick of one is refused the same way with
   «مذكور في اسم الطبق، اختر غيره». `nameKeys` never overlap `ingredientKeys`.
@@ -171,8 +184,8 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
   sources, none a staple, none in `nameKeys`; `nameKeys`; `coreCheck:
   { keys, sourceIds }` with `keys` equal to `typedKeys` as a set and at least two
   `sourceIds` from the record's `sources`. Every key must exist in the pantry.
-- **Payload:** `mechanicPayload.inputMode: 'typed'`, `ingredientKeys` (≥5,
-  distinct, pantry keys, no staple), `nameKeys`. Policy codes include
+- **Payload:** `mechanicPayload.inputMode: 'typed'`, `ingredientKeys` (≥5
+  different ones, pantry keys, no staple or common spice), `nameKeys`. Policy codes include
   `LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID`, `LA_TAHRIQHA_TYPED_KEYS_DUPLICATE`,
   `LA_TAHRIQHA_TYPED_STAPLE_KEY`, `LA_TAHRIQHA_TYPED_NAME_KEY_INVALID`,
   `LA_TAHRIQHA_TYPED_NAME_KEY_OVERLAP`, `LA_TAHRIQHA_TYPED_KEY_UNKNOWN`,
@@ -184,8 +197,8 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
   cards). With play off, a typed item is never drawn.
 - **Pantry status:** the pantry file exists in the repo but is not imported into
   any World until the owner approves it.
-- **Typed data (2026-12-27):** 47 of the 57 dishes carry `typedKeys`; the other
-  ten are left out, each with its reason. Every key's sites, the keys that only
+- **Typed data (2026-12-27):** 46 of the 57 dishes carry `typedKeys`; the other
+  eleven are left out, each with its reason. Every key's sites, the keys that only
   one site lists (`doubtful`, not accepted) and the exclusions are in
   `content-sources/food/typed-evidence.json`. A key needs two sites.
 
