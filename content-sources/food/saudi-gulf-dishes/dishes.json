@@ -34,6 +34,24 @@
           "name": "forkue.com",
           "url": "https://forkue.com/recipe/balaleet-emirati-sweet-vermicelli-and-eggs/",
           "retrieved": "2026-12-10"
+        },
+        {
+          "id": "t1",
+          "name": "sbs.com.au",
+          "url": "https://www.sbs.com.au/food/recipe/sweet-spiced-pasta-with-omelette-and-pistachios-balaleet/zrg56ke5e",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "cookingwithzahra.com",
+          "url": "https://cookingwithzahra.com/balaleet-a-sweet-and-savoury-emirati-breakfast-delight/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -153,7 +171,38 @@
       },
       "status": "approved",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "singleRecipe": true,
+      "typedKeys": [
+        "هيل",
+        "زعفران",
+        "ماء ورد",
+        "بيض",
+        "شعيريه",
+        "قرفه",
+        "كركم",
+        "فستق",
+        "مكسرات"
+      ],
+      "coreCheck": {
+        "keys": [
+          "هيل",
+          "زعفران",
+          "ماء ورد",
+          "بيض",
+          "شعيريه",
+          "قرفه",
+          "كركم",
+          "فستق",
+          "مكسرات"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "s2",
+          "t3"
+        ]
+      }
     },
     {
       "dishKey": "chicken-kabsa",
@@ -186,6 +235,60 @@
           "name": "en.wikipedia.org",
           "url": "https://en.wikipedia.org/wiki/Kabsa",
           "retrieved": "2026-12-10"
+        },
+        {
+          "id": "t1",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/كبسة-بالدجاج_349",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/saudi-arabia-al-kabsa/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "munatycooking.com",
+          "url": "https://www.munatycooking.com/chicken-kabsa-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_كبسه_لذيذة",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/الكبسة-السعودية_567",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_كبسة_الدجاج_السعودية",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "justfood.tv",
+          "url": "https://www.justfood.tv/amp/وصفات/3075/طريقة-عمل-كبسة-الدجاج-الكويتية",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t8",
+          "name": "hungrypaprikas.com",
+          "url": "https://www.hungrypaprikas.com/chicken-machboos/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t9",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/saudi-chicken-kabsa/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -295,7 +398,82 @@
       },
       "status": "approved",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "singleRecipe": true,
+      "typedKeys": [
+        "هيل",
+        "قرفه",
+        "رز",
+        "ليمون اسود",
+        "ورق غار",
+        "صلصه طماطم",
+        "قرنفل",
+        "طماطم",
+        "لوز",
+        "زبيب",
+        "مرق",
+        "جزر",
+        "كمون",
+        "كزبره ناشفه",
+        "كركم",
+        "بابريكا",
+        "صنوبر",
+        "زنجبيل",
+        "بهار حلو",
+        "جوزه الطيب",
+        "كزبره",
+        "فلفل حار",
+        "كاري",
+        "شطه",
+        "مكسرات",
+        "ليمون"
+      ],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "coreCheck": {
+        "keys": [
+          "هيل",
+          "قرفه",
+          "رز",
+          "ليمون اسود",
+          "ورق غار",
+          "صلصه طماطم",
+          "قرنفل",
+          "طماطم",
+          "لوز",
+          "زبيب",
+          "مرق",
+          "جزر",
+          "كمون",
+          "كزبره ناشفه",
+          "كركم",
+          "بابريكا",
+          "صنوبر",
+          "زنجبيل",
+          "بهار حلو",
+          "جوزه الطيب",
+          "كزبره",
+          "فلفل حار",
+          "كاري",
+          "شطه",
+          "مكسرات",
+          "ليمون"
+        ],
+        "sourceIds": [
+          "s3",
+          "s1",
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7",
+          "t8",
+          "t9"
+        ]
+      }
     },
     {
       "dishKey": "mandi-lahm",
@@ -367,6 +545,124 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Mandi_Lamb_Shank,_Lepak_@_Sultan,_62_Bussorah_St,_Singapore_(01).jpg",
         "licence": "CC BY-SA 4.0",
         "author": "Moheen Reeyad"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "edarabia.com",
+          "url": "https://www.edarabia.com/ar/?p=4470",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "hungrypaprikas.com",
+          "url": "https://www.hungrypaprikas.com/lamb-mandi/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_مندي_اللحم_بالبيت",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/yemeni-chicken-mandi/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "al-ain.com",
+          "url": "https://al-ain.com/article/secrets-mandi-meat-home",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "gulfnews.com",
+          "url": "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-yemeni-mandi-1.1609266900467",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "رز",
+        "قرفه",
+        "هيل",
+        "ورق غار",
+        "ليمون اسود",
+        "كمون",
+        "قرنفل",
+        "زبيب",
+        "زعفران",
+        "طماطم",
+        "كركم",
+        "مرق",
+        "لوز",
+        "كزبره",
+        "كزبره ناشفه",
+        "فلفل حار",
+        "بقدونس",
+        "ليمون",
+        "زنجبيل",
+        "كاري",
+        "جزر",
+        "بابريكا",
+        "مكسرات",
+        "فلفل رومي",
+        "صلصه طماطم",
+        "خل",
+        "زبادي",
+        "شطه",
+        "لبن"
+      ],
+      "nameKeys": [
+        "لحم",
+        "لحم غنم",
+        "لحم بقر",
+        "لحم مفروم",
+        "لحم حاشي"
+      ],
+      "coreCheck": {
+        "keys": [
+          "رز",
+          "قرفه",
+          "هيل",
+          "ورق غار",
+          "ليمون اسود",
+          "كمون",
+          "قرنفل",
+          "زبيب",
+          "زعفران",
+          "طماطم",
+          "كركم",
+          "مرق",
+          "لوز",
+          "كزبره",
+          "كزبره ناشفه",
+          "فلفل حار",
+          "بقدونس",
+          "ليمون",
+          "زنجبيل",
+          "كاري",
+          "جزر",
+          "بابريكا",
+          "مكسرات",
+          "فلفل رومي",
+          "صلصه طماطم",
+          "خل",
+          "زبادي",
+          "شطه",
+          "لبن"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
       }
     },
     {
@@ -436,7 +732,103 @@
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10: «لحم» صار لا يطلع بطاقة (يُطبخ بلحم أو دجاج)، وبداله «مرق» | 2026-12-10 مراجعة العدل: «دقيق» و«خبز» من القمح نفسه، ما يصيرون فخ",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
-      "imageSubject": "Jareesh Saudi dish"
+      "imageSubject": "Jareesh Saudi dish",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/الجريش-السعودي_793",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "justfood.tv",
+          "url": "https://justfood.tv/amp/وصفات/30195/طريقة-عمل-الجريش-السعودي",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "thesecretstoeffectiverecipes.blogspot.com",
+          "url": "https://thesecretstoeffectiverecipes.blogspot.com/2023/01/jareesh.html",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "prosandconsofrecipes.blogspot.com",
+          "url": "https://prosandconsofrecipes.blogspot.com/2023/05/jareesh.html",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "foodmap.in",
+          "url": "https://www.foodmap.in/saudi-arabia/jareesh",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/iraq-harees-jareesh-harissa/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "زبادي",
+        "كمون",
+        "دجاج",
+        "مرق",
+        "رز",
+        "ليمون اسود",
+        "كركم",
+        "هيل",
+        "قرفه",
+        "ليمون",
+        "كزبره",
+        "لبن",
+        "صلصه طماطم",
+        "شطه",
+        "لحم غنم",
+        "قمح",
+        "لحم",
+        "فلفل حار",
+        "كزبره ناشفه",
+        "طماطم"
+      ],
+      "nameKeys": [
+        "جريش"
+      ],
+      "coreCheck": {
+        "keys": [
+          "زبادي",
+          "كمون",
+          "دجاج",
+          "مرق",
+          "رز",
+          "ليمون اسود",
+          "كركم",
+          "هيل",
+          "قرفه",
+          "ليمون",
+          "كزبره",
+          "لبن",
+          "صلصه طماطم",
+          "شطه",
+          "لحم غنم",
+          "قمح",
+          "لحم",
+          "فلفل حار",
+          "كزبره ناشفه",
+          "طماطم"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
+      }
     },
     {
       "dishKey": "marqooq",
@@ -507,7 +899,139 @@
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» و«خبز» ما يصيرون فخ والدقيق صح",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
-      "imageSubject": "Margoog Saudi stew dish"
+      "imageSubject": "Margoog Saudi stew dish",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "foodieparmod.blogspot.com",
+          "url": "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/المرقوق-بالدجاج_869",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "arabizitranslations.com",
+          "url": "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "theodehlicious.com",
+          "url": "https://theodehlicious.com/margoog-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "butfirstchai.com",
+          "url": "https://butfirstchai.com/margooga-emirati-chicken-and-pastry/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "cookpad.com",
+          "url": "https://cookpad.com/eng/recipes/801328",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t8",
+          "name": "justfood.tv",
+          "url": "https://justfood.tv/amp/وصفات/3694/طريقة-عمل-المرقوق-بالخضار",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t9",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/مرقوق-لحم_872",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "صلصه طماطم",
+        "طماطم",
+        "جزر",
+        "كوسا",
+        "ليمون اسود",
+        "بطاطس",
+        "قرفه",
+        "باذنجان",
+        "لحم",
+        "ورق غار",
+        "كمون",
+        "دجاج",
+        "قرع",
+        "فلفل حار",
+        "عجين",
+        "دقيق بر",
+        "كزبره",
+        "كركم",
+        "كزبره ناشفه",
+        "لحم غنم",
+        "دقيق",
+        "ليمون",
+        "بقدونس",
+        "هيل",
+        "مرق",
+        "فلفل رومي",
+        "خبز",
+        "شطه",
+        "لحم بقر"
+      ],
+      "coreCheck": {
+        "keys": [
+          "صلصه طماطم",
+          "طماطم",
+          "جزر",
+          "كوسا",
+          "ليمون اسود",
+          "بطاطس",
+          "قرفه",
+          "باذنجان",
+          "لحم",
+          "ورق غار",
+          "كمون",
+          "دجاج",
+          "قرع",
+          "فلفل حار",
+          "عجين",
+          "دقيق بر",
+          "كزبره",
+          "كركم",
+          "كزبره ناشفه",
+          "لحم غنم",
+          "دقيق",
+          "ليمون",
+          "بقدونس",
+          "هيل",
+          "مرق",
+          "فلفل رومي",
+          "خبز",
+          "شطه",
+          "لحم بقر"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7",
+          "t8",
+          "t9"
+        ]
+      }
     },
     {
       "dishKey": "mataziz",
@@ -579,6 +1103,87 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:1%D9%85%D8%B7%D8%A7%D8%B2%D9%8A%D8%B2.jpg",
         "licence": "CC BY-SA 3.0",
         "author": "MrJoker07 cropped photo fom the original work by  Ali from Riyadh : )"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "sotor.com",
+          "url": "https://sotor.com/طريقة-عمل-المطازيز/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/المطازيز_769",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "munatycooking.com",
+          "url": "https://www.munatycooking.com/metazeez/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/عمل_المطازيز_السعودية",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "لحم",
+        "صلصه طماطم",
+        "ليمون اسود",
+        "طماطم",
+        "جزر",
+        "باذنجان",
+        "كوسا",
+        "كزبره",
+        "دقيق بر",
+        "عجين",
+        "قرفه",
+        "لحم غنم",
+        "فلفل حار",
+        "كمون",
+        "بطاطس",
+        "قرع",
+        "شطه",
+        "كزبره ناشفه",
+        "دقيق",
+        "ليمون",
+        "لحم بقر"
+      ],
+      "coreCheck": {
+        "keys": [
+          "لحم",
+          "صلصه طماطم",
+          "ليمون اسود",
+          "طماطم",
+          "جزر",
+          "باذنجان",
+          "كوسا",
+          "كزبره",
+          "دقيق بر",
+          "عجين",
+          "قرفه",
+          "لحم غنم",
+          "فلفل حار",
+          "كمون",
+          "بطاطس",
+          "قرع",
+          "شطه",
+          "كزبره ناشفه",
+          "دقيق",
+          "ليمون",
+          "لحم بقر"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
       }
     },
     {
@@ -645,6 +1250,70 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Armenian_Harisa.JPG",
         "licence": "CC BY-SA 4.0",
         "author": "Ketone16"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/iraq-harees-jareesh-harissa/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_هريس_كويتي",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "justfood.tv",
+          "url": "https://www.justfood.tv/amp/وصفات/28276/طريقة-عمل-الهريس-الاماراتي",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "arabizitranslations.com",
+          "url": "https://arabizitranslations.com/blog/that-translator-can-cook-harees",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "bbcgoodfoodme.com",
+          "url": "https://www.bbcgoodfoodme.com/recipes/20320-harees-meat-porridge/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "قرفه",
+        "قمح",
+        "لحم",
+        "كمون",
+        "دجاج",
+        "هيل",
+        "لحم غنم",
+        "جريش",
+        "لحم بقر"
+      ],
+      "coreCheck": {
+        "keys": [
+          "قرفه",
+          "قمح",
+          "لحم",
+          "كمون",
+          "دجاج",
+          "هيل",
+          "لحم غنم",
+          "جريش",
+          "لحم بقر"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
       }
     },
     {
@@ -783,6 +1452,79 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Murtabak.jpg",
         "licence": "CC BY-SA 4.0",
         "author": "Mojackjutaily"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "butfirstchai.com",
+          "url": "https://butfirstchai.com/saudi-mutabbaq-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "theodehlicious.com",
+          "url": "https://theodehlicious.com/mutabbaq-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "justfood.tv",
+          "url": "https://www.justfood.tv/amp/وصفات/30679/طريقة-عمل-المطبق-مثل-المطاعم",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/المطبق-بالبيض_839",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "بيض",
+        "طماطم",
+        "دقيق",
+        "لحم مفروم",
+        "عجين",
+        "بصل اخضر",
+        "كمون",
+        "جبن",
+        "كراث",
+        "كركم",
+        "جبن موزاريلا",
+        "بقدونس",
+        "دجاج",
+        "لحم",
+        "صلصه طماطم",
+        "لحم غنم",
+        "لحم بقر"
+      ],
+      "coreCheck": {
+        "keys": [
+          "بيض",
+          "طماطم",
+          "دقيق",
+          "لحم مفروم",
+          "عجين",
+          "بصل اخضر",
+          "كمون",
+          "جبن",
+          "كراث",
+          "كركم",
+          "جبن موزاريلا",
+          "بقدونس",
+          "دجاج",
+          "لحم",
+          "صلصه طماطم",
+          "لحم غنم",
+          "لحم بقر"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
       }
     },
     {
@@ -858,6 +1600,73 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Hijazi_Saleeg.jpg",
         "licence": "CC BY-SA 4.0",
         "author": "Sayom"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "middleeastmonitor.com",
+          "url": "https://www.middleeastmonitor.com/20170205-saleeg/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_السليق",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "elbalad.news",
+          "url": "https://elbalad.news/6250251",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "butfirstchai.com",
+          "url": "https://butfirstchai.com/saudi-saleeg/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "دجاج",
+        "رز",
+        "هيل",
+        "قرفه",
+        "حليب",
+        "مستكه",
+        "مرق",
+        "ورق غار",
+        "صلصه طماطم",
+        "قرنفل",
+        "طماطم",
+        "كزبره",
+        "ليمون",
+        "كزبره ناشفه"
+      ],
+      "coreCheck": {
+        "keys": [
+          "دجاج",
+          "رز",
+          "هيل",
+          "قرفه",
+          "حليب",
+          "مستكه",
+          "مرق",
+          "ورق غار",
+          "صلصه طماطم",
+          "قرنفل",
+          "طماطم",
+          "كزبره",
+          "ليمون",
+          "كزبره ناشفه"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
       }
     },
     {
@@ -925,6 +1734,69 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Yemeni_Masoob.jpg",
         "licence": "CC BY-SA 4.0",
         "author": "SharabSalam"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_المعصوب",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "edarabia.com",
+          "url": "https://www.edarabia.com/ar/?p=40274",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "sbs.com.au",
+          "url": "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/yemeni-banana-bread-masoub/ashrwuax7",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/أسهل_طريقة_للمعصوب",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "موز",
+        "عسل",
+        "قشطه",
+        "حليب",
+        "لوز",
+        "خبز",
+        "خميره",
+        "دقيق بر",
+        "تمر",
+        "كريمه",
+        "مكسرات",
+        "دقيق"
+      ],
+      "coreCheck": {
+        "keys": [
+          "موز",
+          "عسل",
+          "قشطه",
+          "حليب",
+          "لوز",
+          "خبز",
+          "خميره",
+          "دقيق بر",
+          "تمر",
+          "كريمه",
+          "مكسرات",
+          "دقيق"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
       }
     },
     {
@@ -997,6 +1869,111 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Tharid._(cropped).JPG",
         "licence": "CC0",
         "author": "Miansari66"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "thenationalnews.com",
+          "url": "https://www.thenationalnews.com/lifestyle/food/ramadan-recipe-thareed-meat-and-vegetable-stew-with-regag-bread-1.1204500",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "emaratalyoum.com",
+          "url": "https://www.emaratalyoum.com/life/four-sides/2018-05-26-1.1102626",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "gulfnews.com",
+          "url": "https://gulfnews.com/going-out/iftar-recipe-of-the-day-thareed-laham-1.1841321",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_صالونة_الثريد",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/ثريد-لحم_144",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "جزر",
+        "بطاطس",
+        "ليمون اسود",
+        "طماطم",
+        "هيل",
+        "قرفه",
+        "خبز",
+        "كزبره",
+        "كمون",
+        "صلصه طماطم",
+        "كركم",
+        "لحم غنم",
+        "لحم",
+        "كوسا",
+        "زنجبيل",
+        "مرق",
+        "ورق غار",
+        "فلفل حار",
+        "رقاق",
+        "قرع",
+        "زعفران",
+        "لحم بقر",
+        "شطه",
+        "كزبره ناشفه",
+        "ليمون",
+        "دجاج"
+      ],
+      "coreCheck": {
+        "keys": [
+          "جزر",
+          "بطاطس",
+          "ليمون اسود",
+          "طماطم",
+          "هيل",
+          "قرفه",
+          "خبز",
+          "كزبره",
+          "كمون",
+          "صلصه طماطم",
+          "كركم",
+          "لحم غنم",
+          "لحم",
+          "كوسا",
+          "زنجبيل",
+          "مرق",
+          "ورق غار",
+          "فلفل حار",
+          "رقاق",
+          "قرع",
+          "زعفران",
+          "لحم بقر",
+          "شطه",
+          "كزبره ناشفه",
+          "ليمون",
+          "دجاج"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
       }
     },
     {
@@ -1333,6 +2310,115 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Afghan_Palo.jpg",
         "licence": "CC BY-SA 1.0",
         "author": "Jost Wagner"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/أرز-بخاري_99",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "sayidaty.net",
+          "url": "https://www.sayidaty.net/node/183326",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_أرز_البخاري_بالدجاج",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "justfood.tv",
+          "url": "https://www.justfood.tv/amp/وصفات/31992/طريقة-عمل-رز-بخاري-مثل-المطاعم",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/الرز-البخاري_445",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/bukhari-rice-ruz-bukhari/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "gulfnews.com",
+          "url": "https://gulfnews.com/amp/food/cooking-cuisines/chicken-or-lamb-rice-boukari-1.1609831084007",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "دجاج",
+        "جزر",
+        "طماطم",
+        "زبيب",
+        "قرفه",
+        "هيل",
+        "صلصه طماطم",
+        "مرق",
+        "لوز",
+        "كمون",
+        "زنجبيل",
+        "قرنفل",
+        "كركم",
+        "ورق غار",
+        "صنوبر",
+        "فلفل رومي",
+        "حمص",
+        "ليمون اسود",
+        "مكسرات",
+        "ليمون",
+        "لحم",
+        "لحم غنم",
+        "لحم بقر"
+      ],
+      "nameKeys": [
+        "رز"
+      ],
+      "coreCheck": {
+        "keys": [
+          "دجاج",
+          "جزر",
+          "طماطم",
+          "زبيب",
+          "قرفه",
+          "هيل",
+          "صلصه طماطم",
+          "مرق",
+          "لوز",
+          "كمون",
+          "زنجبيل",
+          "قرنفل",
+          "كركم",
+          "ورق غار",
+          "صنوبر",
+          "فلفل رومي",
+          "حمص",
+          "ليمون اسود",
+          "مكسرات",
+          "ليمون",
+          "لحم",
+          "لحم غنم",
+          "لحم بقر"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7"
+        ]
       }
     },
     {
@@ -1394,7 +2480,85 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «زبيب» (الحشو) و«لبن» ما يصيرون فخ",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "butfirstchai.com",
+          "url": "https://butfirstchai.com/machboos-rubyan-prawns-and-rice/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "abowlofsugar.com",
+          "url": "https://www.abowlofsugar.com/post/qatari-shrimp-risotto-mashbuss-rubyan",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/مجبوس-روبيان_821",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "thebigsweettooth.com",
+          "url": "https://www.thebigsweettooth.com/wprm_print/recipe/27837",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "رز",
+        "كزبره",
+        "ليمون اسود",
+        "طماطم",
+        "زنجبيل",
+        "كركم",
+        "قرفه",
+        "هيل",
+        "كمون",
+        "صلصه طماطم",
+        "كزبره ناشفه",
+        "شطه",
+        "جرام ماسالا",
+        "فلفل رومي",
+        "مرق",
+        "قرنفل",
+        "فلفل حار",
+        "ليمون"
+      ],
+      "nameKeys": [
+        "جمبري"
+      ],
+      "coreCheck": {
+        "keys": [
+          "رز",
+          "كزبره",
+          "ليمون اسود",
+          "طماطم",
+          "زنجبيل",
+          "كركم",
+          "قرفه",
+          "هيل",
+          "كمون",
+          "صلصه طماطم",
+          "كزبره ناشفه",
+          "شطه",
+          "جرام ماسالا",
+          "فلفل رومي",
+          "مرق",
+          "قرنفل",
+          "فلفل حار",
+          "ليمون"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
+      }
     },
     {
       "dishKey": "qursan",
@@ -1455,7 +2619,91 @@
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» ما يصير فخ والخبز صح",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
-      "imageSubject": "Qursan Saudi food dish"
+      "imageSubject": "Qursan Saudi food dish",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "cookpad.com",
+          "url": "https://cookpad.com/eng/recipes/801470",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_القرصان",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "justfood.tv",
+          "url": "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "saudipedia.com",
+          "url": "https://saudipedia.com/en/al-qursan",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/القرصان_776",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "لحم",
+        "ليمون اسود",
+        "طماطم",
+        "رقاق",
+        "دقيق",
+        "قرفه",
+        "قرع",
+        "كوسا",
+        "باذنجان",
+        "صلصه طماطم",
+        "كزبره ناشفه",
+        "عجين",
+        "فاصوليا خضراء",
+        "هيل",
+        "كزبره",
+        "خبز",
+        "ليمون",
+        "لحم غنم",
+        "لحم بقر"
+      ],
+      "coreCheck": {
+        "keys": [
+          "لحم",
+          "ليمون اسود",
+          "طماطم",
+          "رقاق",
+          "دقيق",
+          "قرفه",
+          "قرع",
+          "كوسا",
+          "باذنجان",
+          "صلصه طماطم",
+          "كزبره ناشفه",
+          "عجين",
+          "فاصوليا خضراء",
+          "هيل",
+          "كزبره",
+          "خبز",
+          "ليمون",
+          "لحم غنم",
+          "لحم بقر"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
+      }
     },
     {
       "dishKey": "koshary",
@@ -1491,6 +2739,36 @@
           "name": "en.wikipedia.org",
           "url": "https://en.wikipedia.org/wiki/Koshary",
           "retrieved": "2026-12-10"
+        },
+        {
+          "id": "t1",
+          "name": "zaatarandzaytoun.com",
+          "url": "https://zaatarandzaytoun.com/koshari/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "thematbakh.com",
+          "url": "https://thematbakh.com/egyptian-recipe-for-koshari/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "hungrypaprikas.com",
+          "url": "https://www.hungrypaprikas.com/authentic-koshari/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "munatycooking.com",
+          "url": "https://www.munatycooking.com/egyptian-koshari/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "curiouscuisiniere.com",
+          "url": "https://www.curiouscuisiniere.com/kushari/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -1616,7 +2894,57 @@
       },
       "status": "approved",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "singleRecipe": true,
+      "typedKeys": [
+        "رز",
+        "عدس",
+        "معكرونه",
+        "كمون",
+        "صلصه طماطم",
+        "خل",
+        "حمص",
+        "طماطم",
+        "شطه",
+        "كزبره ناشفه",
+        "دقيق",
+        "نشا",
+        "مرق",
+        "ليمون",
+        "بابريكا",
+        "شعيريه",
+        "فلفل حار",
+        "كزبره"
+      ],
+      "coreCheck": {
+        "keys": [
+          "رز",
+          "عدس",
+          "معكرونه",
+          "كمون",
+          "صلصه طماطم",
+          "خل",
+          "حمص",
+          "طماطم",
+          "شطه",
+          "كزبره ناشفه",
+          "دقيق",
+          "نشا",
+          "مرق",
+          "ليمون",
+          "بابريكا",
+          "شعيريه",
+          "فلفل حار",
+          "كزبره"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
+      }
     },
     {
       "dishKey": "maqluba",
@@ -1681,6 +3009,125 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Makluba.JPG",
         "licence": "Public domain",
         "author": "Arafataslan"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "hungrypaprikas.com",
+          "url": "https://www.hungrypaprikas.com/maqluba/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "fufuskitchen.com",
+          "url": "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/المقلوبة_14",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "munatycooking.com",
+          "url": "https://www.munatycooking.com/maqluba/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "fufuskitchen.com",
+          "url": "https://www.fufuskitchen.com/chicken-makloubeh/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/chicken-maqluba-flipped-upside-down/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t8",
+          "name": "spinneys.com",
+          "url": "https://spinneys.com/ar-ae/recipes/lamb-maqloubeh/",
+          "retrieved": "2026-12-18"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "هيل",
+        "رز",
+        "ورق غار",
+        "بطاطس",
+        "كركم",
+        "باذنجان",
+        "قرفه",
+        "قرنبيط",
+        "طماطم",
+        "لحم غنم",
+        "دجاج",
+        "قرنفل",
+        "مرق",
+        "لحم بقر",
+        "صنوبر",
+        "لحم",
+        "بهار حلو",
+        "صلصه طماطم",
+        "بقدونس",
+        "كمون",
+        "جزر",
+        "مكسرات",
+        "فلفل رومي",
+        "لوز",
+        "كزبره ناشفه",
+        "كزبره"
+      ],
+      "coreCheck": {
+        "keys": [
+          "هيل",
+          "رز",
+          "ورق غار",
+          "بطاطس",
+          "كركم",
+          "باذنجان",
+          "قرفه",
+          "قرنبيط",
+          "طماطم",
+          "لحم غنم",
+          "دجاج",
+          "قرنفل",
+          "مرق",
+          "لحم بقر",
+          "صنوبر",
+          "لحم",
+          "بهار حلو",
+          "صلصه طماطم",
+          "بقدونس",
+          "كمون",
+          "جزر",
+          "مكسرات",
+          "فلفل رومي",
+          "لوز",
+          "كزبره ناشفه",
+          "كزبره"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7",
+          "t8"
+        ]
       }
     },
     {
@@ -1751,6 +3198,94 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Mansaf_1.jpg",
         "licence": "CC BY-SA 4.0",
         "author": "Abdulla aljammal"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "sotor.com",
+          "url": "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "e3arabi.com",
+          "url": "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "fufuskitchen.com",
+          "url": "https://www.fufuskitchen.com/mansaf-2/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/المنسف_9",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "munatycooking.com",
+          "url": "https://www.munatycooking.com/mansaf-recipe/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "ورق غار",
+        "رز",
+        "بقدونس",
+        "لحم غنم",
+        "هيل",
+        "كركم",
+        "قرفه",
+        "رقاق",
+        "خبز",
+        "زبادي",
+        "لحم",
+        "جميد",
+        "نشا",
+        "لبن",
+        "لوز",
+        "مرق",
+        "حليب",
+        "صنوبر",
+        "مكسرات",
+        "بصل اخضر",
+        "لحم بقر"
+      ],
+      "coreCheck": {
+        "keys": [
+          "ورق غار",
+          "رز",
+          "بقدونس",
+          "لحم غنم",
+          "هيل",
+          "كركم",
+          "قرفه",
+          "رقاق",
+          "خبز",
+          "زبادي",
+          "لحم",
+          "جميد",
+          "نشا",
+          "لبن",
+          "لوز",
+          "مرق",
+          "حليب",
+          "صنوبر",
+          "مكسرات",
+          "بصل اخضر",
+          "لحم بقر"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
       }
     },
     {
@@ -1816,6 +3351,120 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Dolma_food_jordan_2025_(2).jpg",
         "licence": "CC BY 4.0",
         "author": "Justwiki"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_ورق_العنب_بالزيت",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/stuffed-grape-leaves-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "hungrypaprikas.com",
+          "url": "https://www.hungrypaprikas.com/warak-enab/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "zaatarandzaytoun.com",
+          "url": "https://zaatarandzaytoun.com/grape-leaves/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/ورق-العنب_549",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "hungrypaprikas.com",
+          "url": "https://www.hungrypaprikas.com/iraqi-dolma/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "thematbakh.com",
+          "url": "https://thematbakh.com/stuffed-grape-leaves-warak-enab/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t8",
+          "name": "munatycooking.com",
+          "url": "https://www.munatycooking.com/stuffed-grape-leaves/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "رز",
+        "ليمون",
+        "بقدونس",
+        "طماطم",
+        "بهار حلو",
+        "لحم مفروم",
+        "بطاطس",
+        "نعناع",
+        "مرق",
+        "قرفه",
+        "دبس رمان",
+        "شطه",
+        "بصل اخضر",
+        "فلفل رومي",
+        "لحم غنم",
+        "صلصه طماطم",
+        "كركم",
+        "كزبره ناشفه",
+        "لحم",
+        "فلفل حار",
+        "كزبره",
+        "لحم بقر"
+      ],
+      "nameKeys": [
+        "ورق عنب"
+      ],
+      "coreCheck": {
+        "keys": [
+          "رز",
+          "ليمون",
+          "بقدونس",
+          "طماطم",
+          "بهار حلو",
+          "لحم مفروم",
+          "بطاطس",
+          "نعناع",
+          "مرق",
+          "قرفه",
+          "دبس رمان",
+          "شطه",
+          "بصل اخضر",
+          "فلفل رومي",
+          "لحم غنم",
+          "صلصه طماطم",
+          "كركم",
+          "كزبره ناشفه",
+          "لحم",
+          "فلفل حار",
+          "كزبره",
+          "لحم بقر"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7",
+          "t8"
+        ]
       }
     },
     {
@@ -1887,6 +3536,108 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Kibbeh3.jpg",
         "licence": "CC BY-SA 3.0",
         "author": "Bazel"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "cookingwithzahra.com",
+          "url": "https://cookingwithzahra.com/easy-and-tasty-kibbeh-bil-saniyeh/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/الكبة_361",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/iraq-kibbeh/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/lebanese-fried-kibbeh-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "munatycooking.com",
+          "url": "https://www.munatycooking.com/kibbeh/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_الكبة_المقلية_السورية",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "sotor.com",
+          "url": "https://sotor.com/طريقة-عمل-الكبة-المقلية/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "برغل",
+        "لحم مفروم",
+        "صنوبر",
+        "قرفه",
+        "سماق",
+        "كمون",
+        "نعناع",
+        "ليمون",
+        "لحم غنم",
+        "بقدونس",
+        "شطه",
+        "دبس رمان",
+        "جوز",
+        "لحم",
+        "سميد",
+        "كزبره ناشفه",
+        "بابريكا",
+        "فلفل حار",
+        "كزبره",
+        "مكسرات",
+        "لحم بقر"
+      ],
+      "coreCheck": {
+        "keys": [
+          "برغل",
+          "لحم مفروم",
+          "صنوبر",
+          "قرفه",
+          "سماق",
+          "كمون",
+          "نعناع",
+          "ليمون",
+          "لحم غنم",
+          "بقدونس",
+          "شطه",
+          "دبس رمان",
+          "جوز",
+          "لحم",
+          "سميد",
+          "كزبره ناشفه",
+          "بابريكا",
+          "فلفل حار",
+          "كزبره",
+          "مكسرات",
+          "لحم بقر"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7"
+        ]
       }
     },
     {
@@ -2289,6 +4040,99 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Grill_1.jpg",
         "licence": "CC BY-SA 4.0",
         "author": "Aseel zm"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "al-ain.com",
+          "url": "https://al-ain.com/article/shish-tawouk-syria-turkey",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/shish-tawook-middle-eastern-chicken-kebabs/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "sotor.com",
+          "url": "https://sotor.com/طريقة-عمل-شيش-طاووق/",
+          "retrieved": "2026-12-18"
+        },
+        {
+          "id": "t4",
+          "name": "zaatarandzaytoun.com",
+          "url": "https://zaatarandzaytoun.com/chicken-shish-tawouk-classic-lebanese-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "munatycooking.com",
+          "url": "https://www.munatycooking.com/shish-tawook/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "cosetteskitchen.com",
+          "url": "https://cosetteskitchen.com/authentic-shish-tawook-lebanese-chicken-kebabs",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "دجاج",
+        "زبادي",
+        "ليمون",
+        "بابريكا",
+        "صلصه طماطم",
+        "بقدونس",
+        "زعتر",
+        "قرفه",
+        "شطه",
+        "زنجبيل",
+        "لبن",
+        "كاتشب",
+        "فلفل رومي",
+        "خل",
+        "كركم",
+        "طماطم",
+        "كزبره ناشفه",
+        "سماق",
+        "فلفل حار",
+        "كزبره"
+      ],
+      "coreCheck": {
+        "keys": [
+          "دجاج",
+          "زبادي",
+          "ليمون",
+          "بابريكا",
+          "صلصه طماطم",
+          "بقدونس",
+          "زعتر",
+          "قرفه",
+          "شطه",
+          "زنجبيل",
+          "لبن",
+          "كاتشب",
+          "فلفل رومي",
+          "خل",
+          "كركم",
+          "طماطم",
+          "كزبره ناشفه",
+          "سماق",
+          "فلفل حار",
+          "كزبره"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
       }
     },
     {
@@ -2353,7 +4197,107 @@
       "status": "approved",
       "basis": "common-knowledge",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "healthyhorizonsjourney.blogspot.com",
+          "url": "https://healthyhorizonsjourney.blogspot.com/2025/07/arabian-madghout-rice-recipe.html",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "e3arabi.com",
+          "url": "https://e3arabi.com/فن-الطهي/طريقة-عمل-مضغوط-الدجاج/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_المضغوط",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "sotor.com",
+          "url": "https://sotor.com/طريقة-عمل-مضغوط-دجاج/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/عمل_المضغوط_السعودي",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "tefal-me.com",
+          "url": "https://www.tefal-me.com/en/recipe/329620",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "رز",
+        "صلصه طماطم",
+        "طماطم",
+        "قرفه",
+        "ورق غار",
+        "قرنفل",
+        "هيل",
+        "زبيب",
+        "لوز",
+        "كركم",
+        "كمون",
+        "بقدونس",
+        "جزر",
+        "مرق",
+        "زنجبيل",
+        "صنوبر",
+        "مكسرات",
+        "كزبره",
+        "ليمون",
+        "ليمون اسود",
+        "جوزه الطيب",
+        "كزبره ناشفه"
+      ],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "coreCheck": {
+        "keys": [
+          "رز",
+          "صلصه طماطم",
+          "طماطم",
+          "قرفه",
+          "ورق غار",
+          "قرنفل",
+          "هيل",
+          "زبيب",
+          "لوز",
+          "كركم",
+          "كمون",
+          "بقدونس",
+          "جزر",
+          "مرق",
+          "زنجبيل",
+          "صنوبر",
+          "مكسرات",
+          "كزبره",
+          "ليمون",
+          "ليمون اسود",
+          "جوزه الطيب",
+          "كزبره ناشفه"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
+      }
     },
     {
       "dishKey": "saloona-chicken",
@@ -2417,7 +4361,110 @@
       "status": "approved",
       "basis": "common-knowledge",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_صالونة_الدجاج",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "butfirstchai.com",
+          "url": "https://butfirstchai.com/dejaj-salona-emirati-chicken-stew/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "theodehlicious.com",
+          "url": "https://theodehlicious.com/chicken-salona-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%AF%D8%AC%D8%A7%D8%AC_930",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "thebigsweettooth.com",
+          "url": "https://www.thebigsweettooth.com/?p=6218",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "justfood.tv",
+          "url": "https://www.justfood.tv/amp/وصفات/4291/طريقة-عمل-صالونة-الدجاج",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/الصالونه_926",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "بطاطس",
+        "صلصه طماطم",
+        "طماطم",
+        "ليمون اسود",
+        "هيل",
+        "جزر",
+        "كزبره",
+        "كركم",
+        "زنجبيل",
+        "قرفه",
+        "بابريكا",
+        "فلفل حار",
+        "كوسا",
+        "كاري",
+        "ليمون",
+        "شطه",
+        "ورق غار",
+        "فلفل رومي",
+        "كزبره ناشفه",
+        "كمون"
+      ],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "coreCheck": {
+        "keys": [
+          "بطاطس",
+          "صلصه طماطم",
+          "طماطم",
+          "ليمون اسود",
+          "هيل",
+          "جزر",
+          "كزبره",
+          "كركم",
+          "زنجبيل",
+          "قرفه",
+          "بابريكا",
+          "فلفل حار",
+          "كوسا",
+          "كاري",
+          "ليمون",
+          "شطه",
+          "ورق غار",
+          "فلفل رومي",
+          "كزبره ناشفه",
+          "كمون"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7"
+        ]
+      }
     },
     {
       "dishKey": "musakhan",
@@ -2477,7 +4524,73 @@
       "status": "approved",
       "basis": "common-knowledge",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/musakhan/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "fufuskitchen.com",
+          "url": "https://www.fufuskitchen.com/musakhan/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_مسخن",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/traditional-palestinian-musakhan-recipe/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "سماق",
+        "خبز",
+        "صنوبر",
+        "قرفه",
+        "لوز",
+        "كمون",
+        "ليمون",
+        "هيل",
+        "بهار حلو",
+        "كزبره ناشفه",
+        "كزبره",
+        "مكسرات"
+      ],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "coreCheck": {
+        "keys": [
+          "سماق",
+          "خبز",
+          "صنوبر",
+          "قرفه",
+          "لوز",
+          "كمون",
+          "ليمون",
+          "هيل",
+          "بهار حلو",
+          "كزبره ناشفه",
+          "كزبره",
+          "مكسرات"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
+      }
     }
   ],
   "bombOnly": [

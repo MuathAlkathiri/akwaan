@@ -129,6 +129,102 @@ const BURN_B = ["rice", "tomato", "cardamom", "olive"];
 const FULL_A = [...CORE];
 const FULL_B = ["rice", "tomato"];
 
+/** The longest dish in the data: every true ingredient of a chicken biryani. */
+const BIRYANI = [
+  "كركم",
+  "رز",
+  "قرفة",
+  "هيل",
+  "كزبرة",
+  "ورق غار",
+  "زبادي",
+  "زنجبيل",
+  "شطة",
+  "قرنفل",
+  "جرام ماسالا",
+  "نعناع",
+  "كمون",
+  "زعفران",
+  "فلفل حار",
+  "ليمون",
+  "طماطم",
+  "زبيب",
+  "كزبرة ناشفة",
+  "بابريكا",
+  "جوزة الطيب",
+  "حليب",
+  "يانسون نجمي",
+  "لوز",
+  "جوز هند",
+  "كاجو",
+  "كاري",
+  "مرق",
+  "بطاطس",
+  "ورق كاري",
+  "صلصة طماطم",
+  "لبن",
+  "مكسرات",
+];
+
+/** A long dish revealed: `size` true ingredients, one team burnt or both safe. */
+const longReveal = (size: number, burnt: boolean): ModeState => {
+  const core = BIRYANI.slice(0, size);
+  const result = (teamId: string, selected: string[], captainId: string) => {
+    const correctIds = selected.filter((key) => core.includes(key));
+    const wrongIds = selected.filter((key) => !core.includes(key));
+    const perfect = !wrongIds.length && correctIds.length === 5;
+    return {
+      teamId,
+      selected,
+      correctIds,
+      wrongIds,
+      points: wrongIds.length ? 0 : perfect ? 7 : correctIds.length,
+      burned: wrongIds.length > 0,
+      perfect,
+      understaffed: false,
+      lockReason: "manual",
+      captainParticipantId: captainId,
+      selectedLabels: Object.fromEntries(selected.map((key) => [key, key])),
+    };
+  };
+  const teams = [
+    result("team-a", core.slice(0, 5), "p-a1"),
+    result(
+      "team-b",
+      burnt ? [...core.slice(3, 6), "صلصة صويا"] : core.slice(3, 7),
+      "p-b2",
+    ),
+  ];
+  const totalsAfter = {
+    "team-a": teams[0]!.points,
+    "team-b": teams[1]!.points,
+  };
+  return typed({
+    phase: "revealed",
+    currentDishIndex: 1,
+    slotCount: size,
+    currentDishJson: JSON.stringify({
+      id: "dish-biryani",
+      dishName: "برياني دجاج",
+      nameKeys: [],
+      ingredients: core.map((key) => ({ key, label: key })),
+    }),
+    deadlineAt: at(14_000),
+    totalsJson: JSON.stringify(totalsAfter),
+    revealJson: JSON.stringify({
+      dishIndex: 1,
+      contentItemId: "dish-biryani",
+      dishName: "برياني دجاج",
+      correctIngredientIds: core,
+      correctLabels: Object.fromEntries(core.map((key) => [key, key])),
+      teams,
+      totalsAfter,
+      resolutionReason: "both-locked",
+      resolvedAt: at(-6_000),
+    }),
+  });
+};
+
 const NAVIGATOR = { teamId: "team-b", participantId: "p-b2", isCaptain: false };
 const navigated = {
   availableActions: ["mode:advance-la-tahriqha"],
@@ -294,6 +390,11 @@ export const laTahriqha: MechanicBenchFixture = {
     burn: state(typedReveal(BURN_A, BURN_B), navigated),
     // All five: the first team brings the whole dish.
     full: state(typedReveal(FULL_A, FULL_B), navigated),
+    // Long dishes: the reveal on chips, at 11, 20 and the longest, 33.
+    "long-11": state(longReveal(11, true), navigated),
+    "long-20": state(longReveal(20, true), navigated),
+    "long-33": state(longReveal(33, true), navigated),
+    "long-33-safe": state(longReveal(33, false), navigated),
     // Cards (production today): the same frame, the eight cards.
     cards: state(cards()),
     "cards-revealed": state(cardsRevealed, navigated),

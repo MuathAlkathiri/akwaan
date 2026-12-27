@@ -111,9 +111,9 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
 
 - **Shown before the reveal:** the dish name only. No cards, no hint list.
 - **Input:** the قائد الطبق types and picks from the Food pantry suggestions
-  (`content-sources/food/pantry.json`, ~300 ingredients, loaded into the Food
+  (`content-sources/food/pantry.json`, 345 ingredients, loaded into the Food
   answer library as kind `ingredient`). Each pick is a removable chip; three to
-  five picks, window `LA_TAHRIQHA_TYPED_DISH_SECONDS = 45`.
+  five picks, window `LA_TAHRIQHA_TYPED_DISH_SECONDS = 60`.
 - **What counts:** a dish's `ingredientKeys` are **every** true core ingredient
   (at least five, no upper limit; protein variants included unless the dish
   name states the protein). Any of them counts as correct. Scoring is unchanged:
@@ -184,6 +184,10 @@ dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-des
   cards). With play off, a typed item is never drawn.
 - **Pantry status:** the pantry file exists in the repo but is not imported into
   any World until the owner approves it.
+- **Typed data (2026-12-27):** 47 of the 57 dishes carry `typedKeys`; the other
+  ten are left out, each with its reason. Every key's sites, the keys that only
+  one site lists (`doubtful`, not accepted) and the exclusions are in
+  `content-sources/food/typed-evidence.json`. A key needs two sites.
 
 ### Before switching on
 
@@ -203,7 +207,7 @@ is imported only after the owner approves it.
      at most 10 MB). Without `?kind=ingredient` the rows are stored as
      `character` and the launcher will not see a pantry. The Admin aliases screen
      cannot send `kind`, so this is an API call, not a screen action.
-   - Check first: (a) the Food World's current alias count plus ~300 pantry rows
+   - Check first: (a) the Food World's current alias count plus the 345 pantry rows
      stays ≤ `ANSWER_ALIAS_CATALOG_CEILING` (2000) — over it the import is refused
      (`ANSWER_ALIAS_IMPORT_CAPACITY`) and the play-time catalogue reader returns
      nothing; (b) no existing Food alias of **any kind** shares a canonical key or
@@ -211,20 +215,22 @@ is imported only after the owner approves it.
      refuses the whole file (`ANSWER_ALIAS_IMPORT_COLLISION`, with the row number).
      The import is all-or-nothing; rows identical to existing ones are skipped.
    - After: `GET /admin/content-engine/answer-aliases/<foodWorldId>?kind=ingredient`
-     should list ~300 entries.
+     should list 345 entries.
 2. **Engine switch `ENGINE_LA_TAHRIQHA_TYPED_ENABLED`** — only when:
    - approved records carry `singleRecipe`, `typedKeys`, `nameKeys` (all pantry
      keys) and `coreCheck`;
    - the batch review card shows typed dishes (it lists `ingredientKeys`, the
      name keys and «N مكوّن صحيح»);
-   - the Scope still has approved **card** records: `assertCanFill`,
-     `readiness()` and `dishCanReturn` count card dishes only, and typed dishes
-     take only the odd ordinal slots of a batch (the even slots stay cards).
+   - with the switch on, a batch takes the Scope's typed dishes first and falls
+     back to card dishes only for the slots left over, so ask for no more than
+     the typed dishes left. Composing them calls no model.
 3. **Play switch `LA_TAHRIQHA_TYPED_PLAY_ENABLED`** — only when:
    - step 1 is done on that environment (the launcher refuses every typed launch
      without a pantry, and refuses a dish whose `ingredientKeys` or `nameKeys`
      are missing from it);
    - enough typed dishes are approved and published in the Food World (with the
      switch on the launcher draws **only** typed dishes);
-   - the owner's new phone/TV typed UI has shipped. The current player panel is
-     the cards UI; do not turn this on before the typed UI is live.
+   - the typed phone and TV screens are live on that environment.
+
+The ordered production steps, what happens to the card questions and how to go
+back: `docs/content/scopes/food/LA_TAHRIQHA_TYPED_SWITCH_ON.md`.

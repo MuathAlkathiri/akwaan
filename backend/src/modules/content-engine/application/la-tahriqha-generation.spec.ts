@@ -524,10 +524,10 @@ describe('typed dishes behind ENGINE_LA_TAHRIQHA_TYPED_ENABLED', () => {
     expect(draw(bare, 1).payload.inputMode).toBeUndefined();
   });
 
-  it('switch on: a typed item accompanies the cards, with its own identity', () => {
+  it('switch on: typed dishes fill the batch first, cards only what is left', () => {
     const service = new LaTahriqhaDishService(flag(true));
-    const cards = draw(service, 0);
-    const typed = draw(service, 1);
+    const typed = draw(service, 0);
+    const cards = draw(service, 1);
     expect(cards.payload.inputMode).toBeUndefined();
     expect(typed.payload.inputMode).toBe('typed');
     expect(typed.entityId).toBe(dishEntityId(SCOPE, 'koshary', 'typed'));
@@ -545,6 +545,22 @@ describe('typed dishes behind ENGINE_LA_TAHRIQHA_TYPED_ENABLED', () => {
       usedEntityIds: [dishEntityId(SCOPE, 'koshary', 'typed')],
     });
     expect(item.payload.inputMode).toBeUndefined();
+  });
+
+  it('switch on: a batch is counted against typed dishes, not refused for used cards', () => {
+    const usedCards = [
+      dishEntityId(SCOPE, 'koshary'),
+      dishEntityId(SCOPE, 'plain'),
+    ];
+    const ask = (on: boolean, dishSlots: number) => () =>
+      new LaTahriqhaDishService(flag(on)).assertCanFill({
+        scopeKey: SCOPE,
+        dishSlots,
+        usedEntityIds: usedCards,
+      });
+    expect(ask(true, 1)).not.toThrow();
+    expect(ask(true, 2)).toThrow(/DISHES_EXHAUSTED/);
+    expect(ask(false, 1)).toThrow(/DISHES_EXHAUSTED/);
   });
 
   it.each([
@@ -565,7 +581,7 @@ describe('typed dishes behind ENGINE_LA_TAHRIQHA_TYPED_ENABLED', () => {
 
   it('checks a typed item against its record, and blocks one that drifted', () => {
     const service = new LaTahriqhaDishService(flag(true));
-    const item = draw(service, 1);
+    const item = draw(service, 0);
     const verify = (payload: unknown) =>
       service.verify({
         authoring: { laTahriqhaDish: item.stamp },
@@ -597,7 +613,7 @@ describe('typed dishes behind ENGINE_LA_TAHRIQHA_TYPED_ENABLED', () => {
       },
     ]);
     const service = new LaTahriqhaDishService(flag(true));
-    expect(draw(service, 1).payload.inputMode).toBe('typed');
-    expect(() => draw(service, 0)).toThrow(/NO_APPROVED_DISH/);
+    expect(draw(service, 0).payload.inputMode).toBe('typed');
+    expect(() => draw(service, 1)).toThrow(/NO_APPROVED_DISH/);
   });
 });

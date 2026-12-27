@@ -372,10 +372,10 @@ describe("cards: the captain's phone", () => {
 });
 
 describe("typed: the shared screen", () => {
-  it("shows the dish's name, the question and one hidden slot per true ingredient", () => {
+  it("shows the dish's name, the question and the five slots a team fills", () => {
     renderScreen(typedState());
     expect(screen.getByTestId("la-tahriqha-tv-pick")).toBeInTheDocument();
-    expect(screen.getByText("وش أهم 5 مكونات في هذا الطبق؟")).toBeInTheDocument();
+    expect(screen.getByText("اكتبوا من 3 إلى 5 مكونات في الطبق")).toBeInTheDocument();
     expect(screen.getByTestId("la-tahriqha-cover")).toBeInTheDocument();
     expect(screen.getByTestId("la-tahriqha-hidden-slots")).toHaveAttribute(
       "data-count",
@@ -384,11 +384,44 @@ describe("typed: the shared screen", () => {
     expect(screen.getByText("الكتابة عند مُعاذ")).toBeInTheDocument();
   });
 
-  it("draws as many slots as the dish has core ingredients", () => {
-    renderScreen(typedState({ slotCount: 7 }));
+  it("draws five slots however many ingredients the dish has", () => {
+    renderScreen(typedState({ slotCount: 22 }));
     expect(
       screen.getByTestId("la-tahriqha-hidden-slots").querySelectorAll("li"),
-    ).toHaveLength(7);
+    ).toHaveLength(5);
+  });
+
+  it("a long dish: every ingredient on a chip, what was written first", () => {
+    const more = Array.from({ length: 27 }, (_unused, index) => `more-${index}`);
+    const base: Record<string, unknown> = typedRevealed(
+      ["rice", "tomato", "loomi"],
+      ["rice", "tomato"],
+    );
+    const reveal = JSON.parse(String(base.revealJson));
+    renderScreen({
+      ...base,
+      revealJson: JSON.stringify({
+        ...reveal,
+        correctIngredientIds: [...more, ...CORE],
+        correctLabels: {
+          ...reveal.correctLabels,
+          ...Object.fromEntries(more.map((key) => [key, `مكون ${key}`])),
+        },
+      }),
+    });
+    const slots = screen.getByTestId("la-tahriqha-reveal-slots");
+    expect(slots).toHaveAttribute("data-layout", "chips");
+    expect(slots.querySelectorAll("li")).toHaveLength(32);
+    for (const index of [0, 1, 2]) {
+      expect(screen.getByTestId(`la-tahriqha-slot-${index}`)).toHaveAttribute(
+        "data-written",
+        "true",
+      );
+    }
+    expect(screen.getByTestId("la-tahriqha-slot-3")).toHaveAttribute(
+      "data-written",
+      "false",
+    );
   });
 
   it("burns the team that wrote an outsider and names it", () => {
@@ -399,7 +432,7 @@ describe("typed: the shared screen", () => {
       "انحرق طبق صقور الرياض!",
     );
     expect(screen.getByTestId("la-tahriqha-tv-burn")).toHaveTextContent(
-      "«زيتون» مو من الخمسة",
+      "«زيتون» مو من مكونات الطبق",
     );
     // The drawn plate, even when an old server still sends the dish's photo.
     const picture = screen.getByTestId("la-tahriqha-dish-picture");
@@ -545,7 +578,7 @@ describe("typed: the captain's phone", () => {
     );
     const burn = screen.getByTestId("la-tahriqha-phone-burn");
     expect(burn).toHaveTextContent("انحرق طبقكم!");
-    expect(burn).toHaveTextContent("«زيتون» مو من الخمسة");
+    expect(burn).toHaveTextContent("«زيتون» مو من مكونات الطبق");
     expect(burn).toHaveTextContent("3 صح، بس الغلطة تحرق الطبق كله");
   });
 });

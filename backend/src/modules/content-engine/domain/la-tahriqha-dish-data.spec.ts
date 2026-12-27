@@ -1,6 +1,17 @@
 import { existsSync, readdirSync, readFileSync } from 'fs';
 import { join, resolve } from 'path';
-import { dishRecordsPath, ingredientKey } from './la-tahriqha-dishes';
+import {
+  FOOD_PANTRY_PATH,
+  foodPantryKeys,
+  readFoodPantry,
+} from './food-pantry';
+import {
+  composeTypedDishItem,
+  dishRecordsPath,
+  ingredientKey,
+  typedDishProblems,
+  type DishRecord,
+} from './la-tahriqha-dishes';
 
 /**
  * The «لا تحرقها» dish files against the owner's Bomb picture picks
@@ -93,6 +104,53 @@ describe('«لا تحرقها» wrong cards are spread', () => {
         .filter(([, dishes]) => dishes > MAX_DISHES_PER_WRONG_CARD)
         .map(([card, dishes]) => `${card} ×${dishes}`);
       expect(overused).toEqual([]);
+    },
+  );
+});
+
+describe('«لا تحرقها» typed dishes', () => {
+  const pantry = foodPantryKeys(
+    readFoodPantry(readJson(join(ROOT, FOOD_PANTRY_PATH))),
+  );
+  const evidence = readJson<{
+    dishes: Record<string, { core: Record<string, string[]> }>;
+    excluded: Record<string, string>;
+  }>(join(FOOD, 'typed-evidence.json'));
+  const records = ['saudi-gulf-dishes', 'world-dishes'].flatMap((scope) =>
+    readJson<{ dishes: DishRecord[] }>(
+      join(ROOT, dishRecordsPath(scope)),
+    ).dishes.map((record) => ({ scope, record })),
+  );
+  const typed = records.filter(({ record }) => record.typedKeys?.length);
+
+  it('every dish is either ready to type or excluded with a reason', () => {
+    const undecided = records
+      .map(({ record }) => record.dishKey)
+      .filter(
+        (key) =>
+          !evidence.excluded[key] &&
+          !typed.some(({ record }) => record.dishKey === key),
+      );
+    expect(undecided).toEqual([]);
+  });
+
+  it.each(typed.map(({ scope, record }) => [record.dishKey, scope, record]))(
+    '%s: usable, composes, and every core key has two sites',
+    (dishKey, scope, record) => {
+      const dish = record as DishRecord;
+      expect(typedDishProblems(dish, pantry)).toEqual([]);
+      expect(
+        composeTypedDishItem(dish, 'seed', scope as string, pantry)?.payload
+          .inputMode,
+      ).toBe('typed');
+      const core = evidence.dishes[dishKey as string].core;
+      const weak = Object.entries(core)
+        .filter(
+          ([, urls]) => new Set(urls.map((u) => new URL(u).host)).size < 2,
+        )
+        .map(([key]) => key);
+      expect(weak).toEqual([]);
+      expect(Object.keys(core).length).toBeGreaterThanOrEqual(5);
     },
   );
 });
