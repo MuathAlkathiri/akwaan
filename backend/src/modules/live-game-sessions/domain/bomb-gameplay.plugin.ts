@@ -619,6 +619,19 @@ export function isBombBeat(
   return Number.isFinite(from) && now.getTime() < from;
 }
 
+/**
+ * When the question on screen may be skipped: a moment after it appeared.
+ * Undefined on a runtime that never said when that was.
+ */
+function skipOpensAt(runtimeState: GameplayModeState): Date | undefined {
+  const shown = Date.parse(
+    String(runtimeState.itemVisibleFrom ?? runtimeState.visibleFrom ?? ''),
+  );
+  return Number.isFinite(shown)
+    ? new Date(shown + BOMB_SKIP_LOCK_MS)
+    : undefined;
+}
+
 /** The team the bomb crosses to, from the setup's two teams. */
 function otherTeam(
   runtimeState: GameplayModeState,
@@ -680,6 +693,12 @@ export const BOMB_FINISH_BOOM_COMMAND = 'finish-bomb-boom';
  * at its end. The one place this length is set: screens read the instants.
  */
 export const BOMB_BEAT_MS = Number(process.env.BOMB_BEAT_MS ?? 700);
+/**
+ * How long after a question appears a skip is refused, in ms (owner,
+ * 2026-12-27), so a skip meant for the last question cannot throw away this
+ * one. Answers are never locked.
+ */
+export const BOMB_SKIP_LOCK_MS = Number(process.env.BOMB_SKIP_LOCK_MS ?? 500);
 /** The round phase while the last question's answer is on screen. */
 export const BOMB_LAST_BEAT_PHASE = 'last-beat';
 /** The server's own command that ends that beat and completes the challenge. */
@@ -1085,6 +1104,14 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         'This Bomb item is no longer active',
       );
     }
+    // Refused with the same quiet code: no message, no penalty.
+    const skippable = skipOpensAt(command.runtimeState);
+    if (command.type === 'skip' && skippable && now < skippable) {
+      throw new LiveSessionDomainError(
+        'BOMB_ITEM_MOVED_ON',
+        'This Bomb item has only just appeared',
+      );
+    }
     const mic = compactMicEvidence(command.payload.clientJson);
     const next = openBeat(
       command.runtimeState,
@@ -1317,6 +1344,8 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         typeof valid.itemVisibleFrom === 'string'
           ? valid.itemVisibleFrom
           : null,
+      // The phone keeps its skip button off until then.
+      skipOpensAt: skipOpensAt(valid)?.toISOString() ?? null,
     };
   },
   projectRoundState(state) {

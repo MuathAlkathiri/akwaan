@@ -51,6 +51,7 @@ import {
   BOMB_BEAT_MS,
   BOMB_BOOM_PHASE,
   BOMB_LAST_BEAT_PHASE,
+  BOMB_SKIP_LOCK_MS,
   BOMB_MODE_KEY,
 } from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
 import {
@@ -689,14 +690,22 @@ describe('Bomb board lifecycle integration', () => {
     );
 
   /**
+   * When the picture that appeared at `shownAt` may be skipped: every new
+   * question refuses a skip for a moment.
+   */
+  const skipOpen = (shownAt: unknown) =>
+    typeof shownAt === 'string'
+      ? new Date(Date.parse(shownAt) + BOMB_SKIP_LOCK_MS).toISOString()
+      : undefined;
+
+  /**
    * Waits out the shared count before the first picture: answers and skips
    * sent before the runtime's `visibleFrom` are refused, as on a real phone.
    */
   const firstPictureUp = async (sessionId: string) => {
     const runtime = (await runtimes().findBySessionId(sessionId))!.serialize();
-    const visibleFrom = runtime.runtimeState.visibleFrom;
     await waitForChallengeItemVisible(
-      typeof visibleFrom === 'string' ? visibleFrom : undefined,
+      skipOpen(runtime.runtimeState.visibleFrom),
     );
   };
 
@@ -706,9 +715,8 @@ describe('Bomb board lifecycle integration', () => {
    */
   const nextPictureUp = async (sessionId: string) => {
     const runtime = (await runtimes().findBySessionId(sessionId))!.serialize();
-    const { itemVisibleFrom } = runtime.runtimeState;
     await waitForChallengeItemVisible(
-      typeof itemVisibleFrom === 'string' ? itemVisibleFrom : undefined,
+      skipOpen(runtime.runtimeState.itemVisibleFrom),
     );
   };
 

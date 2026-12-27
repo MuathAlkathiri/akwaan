@@ -439,3 +439,40 @@ describe("the phones in the beat", () => {
     );
   });
 });
+
+describe("the skip lock on a new question", () => {
+  const LOCK_MS = 500;
+  const locked = (actions = ACTIONS) => {
+    const runtime = inBeat("skipped", actions);
+    return {
+      ...runtime,
+      modeState: { ...runtime.modeState, skipOpensAt: iso(BEAT_MS + LOCK_MS) },
+    } as GameplayRuntimeSnapshot;
+  };
+
+  it("keeps the button off for half a second, and the answer open", async () => {
+    const gameplayCommand = vi.fn();
+    const value = session({ gameplayCommand });
+    const view = render(phone(before(ACTIONS), "p-a", value));
+    view.rerender(phone(locked(), "p-a", value));
+    await pass(BEAT_MS);
+    const skip = screen.getByTestId("bomb-phone-skip");
+    expect(screen.getByTestId("bomb-phone-prompt")).toHaveTextContent(NEW);
+    expect(skip).toBeDisabled();
+    expect(screen.getByTestId("bomb-phone-answer")).toBeEnabled();
+    fireEvent.click(skip);
+    expect(gameplayCommand).not.toHaveBeenCalled();
+
+    await pass(LOCK_MS - 1);
+    expect(skip).toBeDisabled();
+    await pass(1);
+    expect(skip).toBeEnabled();
+    fireEvent.click(skip);
+    expect(gameplayCommand).toHaveBeenCalledTimes(1);
+  });
+
+  it("is open at once with a server that has no lock", async () => {
+    render(phone(before(ACTIONS), "p-a"));
+    expect(screen.getByTestId("bomb-phone-skip")).toBeEnabled();
+  });
+});

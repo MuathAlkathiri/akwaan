@@ -3,6 +3,7 @@ import {
   BOMB_BOOM_PHASE,
   BOMB_FINISH_BEAT_COMMAND,
   BOMB_LAST_BEAT_PHASE,
+  BOMB_SKIP_LOCK_MS,
 } from '../domain/bomb-gameplay.plugin';
 import { bombTerminalSummary } from '../domain/bomb-gameplay.plugin';
 import {
@@ -255,5 +256,63 @@ describe('the answer beat between two القنبلة questions', () => {
       const play = bombPlay({ itemCount: 1 });
       expect(play.snapshot(HOST).upcomingMedia).toBeUndefined();
     });
+  });
+});
+
+/**
+ * The skip lock (owner, 2026-12-27): a team must look at a question before it
+ * may throw it away, and a skip meant for the last one cannot land on this one.
+ */
+describe('the skip lock on a new القنبلة question', () => {
+  it('lasts 500 ms', () => {
+    expect(BOMB_SKIP_LOCK_MS).toBe(500);
+  });
+
+  it('opens half a second after the question appears, on the server clock', async () => {
+    const play = bombPlay();
+    await play.at(3_000).answer(0);
+    const shown = 3_000 + BOMB_BEAT_MS;
+    expect(play.snapshot(phone(TEAM_B)).modeState.skipOpensAt).toBe(
+      iso(shown + BOMB_SKIP_LOCK_MS),
+    );
+    const revision = play.runtime.revision;
+    for (const into of [0, 250, BOMB_SKIP_LOCK_MS - 1]) {
+      expect(await codeOf(play.at(shown + into).skip())).toBe(
+        'BOMB_ITEM_MOVED_ON',
+      );
+    }
+    // Refused without a trace: no penalty, no event, the clock simply runs on.
+    expect(play.runtime.revision).toBe(revision);
+    expect(play.round()).toMatchObject({ itemIndex: 1 });
+    expect(play.remaining(TEAM_B)).toBe(45_000 - (BOMB_SKIP_LOCK_MS - 1));
+
+    expect(await codeOf(play.at(shown + BOMB_SKIP_LOCK_MS).skip())).toBe(
+      'accepted',
+    );
+    expect(play.remaining(TEAM_B)).toBe(45_000 - BOMB_SKIP_LOCK_MS - 3_000);
+  });
+
+  it('refuses a spoken skip the same way', async () => {
+    const play = bombPlay();
+    await play.at(3_000).answer(0);
+    play.at(3_000 + BOMB_BEAT_MS + 100);
+    expect(await codeOf(play.send('skip', { via: 'voice' }))).toBe(
+      'BOMB_ITEM_MOVED_ON',
+    );
+  });
+
+  it('never locks an answer', async () => {
+    const play = bombPlay();
+    await play.at(3_000).answer(0);
+    expect(await codeOf(play.at(3_000 + BOMB_BEAT_MS).answer(1))).toBe(
+      'accepted',
+    );
+  });
+
+  it('covers the first question, from when its picture appears', async () => {
+    const play = bombPlay({ visibleFrom: new Date(BOMB_T0.getTime() + 3_000) });
+    expect(play.snapshot().modeState.skipOpensAt).toBe(iso(3_500));
+    expect(await codeOf(play.at(3_499).skip())).toBe('BOMB_ITEM_MOVED_ON');
+    expect(await codeOf(play.at(3_500).skip())).toBe('accepted');
   });
 });

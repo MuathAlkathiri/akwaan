@@ -52,6 +52,7 @@ import {
 } from '../../src/modules/live-game-sessions/domain/gameplay-runtime.repository';
 import { BOMB_MODE_KEY } from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
 import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
+import { BOMB_SKIP_LOCK_MS } from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
 import { CLOSEST_MODE_KEY } from '../../src/modules/live-game-sessions/domain/closest-gameplay.plugin';
 import { ONE_CLUE_MODE_KEY } from '../../src/modules/live-game-sessions/domain/one-clue-gameplay.plugin';
 import { RYO_MODE_KEY } from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
@@ -536,8 +537,11 @@ describe('match replay integration', () => {
     await send(sessionId, 'start-bomb-challenge');
     const { visibleFrom } = (await runtimeOf(sessionId)).serialize()
       .runtimeState;
+    // A new question refuses a skip for a moment after it appears.
     await waitForChallengeItemVisible(
-      typeof visibleFrom === 'string' ? visibleFrom : undefined,
+      new Date(
+        Date.parse(String(visibleFrom)) + BOMB_SKIP_LOCK_MS,
+      ).toISOString(),
     );
     const holder = (await runtimeOf(sessionId)).serialize().activeRound!
       .activeParticipantId;

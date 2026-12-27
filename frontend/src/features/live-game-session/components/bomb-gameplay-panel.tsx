@@ -20,7 +20,11 @@ import type {
   VoiceAttemptMeta,
   VoiceMicStatus,
 } from "../hooks/use-voice-input";
-import { useBombBeat, useBombMedia } from "../hooks/use-bomb-beat";
+import {
+  useBeforeServerInstant,
+  useBombBeat,
+  useBombMedia,
+} from "../hooks/use-bomb-beat";
 import { useTeamClockDisplay } from "../hooks/use-team-clock-display";
 import { countdownSeconds } from "../match/components/countdown-urgency";
 import { useCountdownSurface } from "../match/components/countdown-presentation";
@@ -438,19 +442,25 @@ export function BombGameplayPanel({
   );
   // The answer beat: the closed question stays on every screen, with its
   // answer, until the instant the server set for the next one.
+  const serverOffsetMs =
+    Number.isFinite(serverAnchorMs) && snapshotReceivedAtMs !== undefined
+      ? serverAnchorMs - snapshotReceivedAtMs
+      : undefined;
   const beat = useBombBeat({
     beatJson: runtimeState.beatJson,
     untilServerEnds: phase === BOMB_LAST_BEAT_PHASE,
-    serverOffsetMs:
-      Number.isFinite(serverAnchorMs) && snapshotReceivedAtMs !== undefined
-        ? serverAnchorMs - snapshotReceivedAtMs
-        : undefined,
+    serverOffsetMs,
     nextReady:
       !drawsNext ||
       next.type !== "image" ||
       !next.url ||
       isReady(getMediaUrl(next.url)),
   });
+  // A skip waits a moment on every new question; the server refuses it too.
+  const skipLocked = useBeforeServerInstant(
+    runtimeState.skipOpensAt,
+    serverOffsetMs,
+  );
   // The same urgency every countdown uses, read from the one TeamClock. Bomb's
   // clock is continuous and thirty seconds a team, so the default thresholds
   // apply; it is never turned into a per-question timer here.
@@ -782,7 +792,7 @@ export function BombGameplayPanel({
 
   const skipItem = useCallback(
     (via: "voice" | "button" = "button") => {
-      if (!canSkip || beat || connection !== "connected") return;
+      if (!canSkip || beat || skipLocked || connection !== "connected") return;
       if (sendingRef.current) {
         // A spoken «تخطي» said while the last try is still being judged waits
         // for that verdict, like a spoken answer does. If the verdict moves the
@@ -811,7 +821,17 @@ export function BombGameplayPanel({
         release("not-sent");
       }
     },
-    [beat, canSkip, connection, follow, gameplayCommand, itemIndex, roundId, release],
+    [
+      beat,
+      canSkip,
+      connection,
+      follow,
+      gameplayCommand,
+      itemIndex,
+      roundId,
+      release,
+      skipLocked,
+    ],
   );
 
   useEffect(() => {
@@ -1141,7 +1161,11 @@ export function BombGameplayPanel({
         micDisabled={!answerEnabled || sending}
         onSkip={skip}
         skipDisabled={
-          !canSkip || Boolean(beat) || sending || connection !== "connected"
+          !canSkip ||
+          Boolean(beat) ||
+          skipLocked ||
+          sending ||
+          connection !== "connected"
         }
       />
     );

@@ -143,3 +143,30 @@ export function useBombBeat(input: {
 
   return showing ? beat : undefined;
 }
+
+/**
+ * Whether the server's clock has yet to reach `at`, to the millisecond on this
+ * device's own timer. False when the server named no instant.
+ */
+export function useBeforeServerInstant(
+  at: unknown,
+  serverOffsetMs: number | undefined,
+): boolean {
+  const instant = typeof at === "string" ? Date.parse(at) : NaN;
+  const leftMs =
+    serverOffsetMs === undefined
+      ? NaN
+      : instant - serverOffsetMs - Date.now();
+  const [, repaint] = useState(0);
+  const waiting = leftMs > 0;
+  const endsAtMs = waiting ? instant - serverOffsetMs! : 0;
+  useEffect(() => {
+    if (!endsAtMs) return;
+    const timer = window.setTimeout(
+      () => repaint((count) => count + 1),
+      Math.max(0, endsAtMs - Date.now()),
+    );
+    return () => window.clearTimeout(timer);
+  }, [endsAtMs]);
+  return waiting;
+}
