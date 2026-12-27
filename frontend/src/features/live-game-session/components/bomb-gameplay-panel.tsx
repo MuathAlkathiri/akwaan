@@ -490,8 +490,20 @@ export function BombGameplayPanel({
     seconds: clockSeconds,
     audioItem,
     wrongRevision,
-    rightAt:
-      lastOutcome?.outcome === "correct" ? lastOutcome.resolvedAt : undefined,
+    // Only while its answer is in the box. A server without the beat sends
+    // none, and its right answers sound as they arrive.
+    closed:
+      lastOutcome &&
+      (lastOutcome.outcome === "correct" ||
+        (beat && lastOutcome.outcome === "skipped")) &&
+      (beat
+        ? beat.itemIndex === lastOutcome.itemIndex
+        : typeof runtimeState.beatJson !== "string")
+        ? {
+            at: lastOutcome.resolvedAt,
+            right: lastOutcome.outcome === "correct",
+          }
+        : undefined,
     boom:
       Boolean(snapshot?.bombResult) ||
       phase === "boom" ||

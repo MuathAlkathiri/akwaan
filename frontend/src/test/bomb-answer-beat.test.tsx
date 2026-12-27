@@ -42,6 +42,16 @@ vi.mock("@/features/live-game-session/hooks/use-bomb-voice-input", () => ({
     };
   },
 }));
+const sounds = vi.hoisted(() => ({ closed: [] as unknown[] }));
+vi.mock(
+  "@/features/live-game-session/components/use-bomb-tv-sounds",
+  () => ({
+    useBombTvSounds: (input: { closed: unknown }) => {
+      sounds.closed.push(input.closed);
+      return { onCountStep: () => undefined };
+    },
+  }),
+);
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
   usePathname: () => "/join/live-session/ABC123",
@@ -474,5 +484,22 @@ describe("the skip lock on a new question", () => {
   it("is open at once with a server that has no lock", async () => {
     render(phone(before(ACTIONS), "p-a"));
     expect(screen.getByTestId("bomb-phone-skip")).toBeEnabled();
+  });
+});
+
+describe("what the room's sounds are told", () => {
+  it.each([
+    ["correct", true],
+    ["skipped", false],
+  ] as const)("%s: from the frame its answer shows, until the beat ends", (outcome, right) => {
+    const view = render(tv(before()));
+    expect(sounds.closed.at(-1)).toBeUndefined();
+    view.rerender(tv(inBeat(outcome)));
+    expect(screen.getByTestId("answer-chip")).toHaveTextContent("أنفيلد");
+    expect(sounds.closed.at(-1)).toEqual({ at: iso(0), right });
+    act(() => {
+      vi.advanceTimersByTime(BEAT_MS + BOMB_PICTURE_GRACE_MS + 50);
+    });
+    expect(sounds.closed.at(-1)).toBeUndefined();
   });
 });
