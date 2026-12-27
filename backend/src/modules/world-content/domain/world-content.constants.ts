@@ -78,6 +78,12 @@ export enum ChallengeAnswerMode {
    */
   TRAVEL_CALL = 'travel_call',
   /**
+   * «كشكول» Signature «رسمسح»: one word drawn live while a rival erases it. The
+   * item keeps the MATCH answer payload, so a guess is graded like any other
+   * typed answer.
+   */
+  ERASER = 'eraser',
+  /**
    * Puzzles Signature: a 3×3 board played through puzzles. The item keeps its
    * own answer contract — the mechanic only needs a binary verdict from it.
    */
@@ -465,6 +471,38 @@ export const TRAVEL_CALL_GATHER_CHECK_SECONDS = 3;
 /** The longest the clock waits for the two travellers' photos. */
 export const TRAVEL_CALL_BRIEFING_SECONDS = 10;
 
+/** «كشكول» Signature: «رسمسح». */
+export const ERASER_SLUG = 'eraser';
+/** Teams alternate, so each draws twice. */
+export const ERASER_ROUND_COUNT = 4;
+/** The drawer picks one of two. */
+export const ERASER_WORDS_PER_ROUND = 2;
+export const ERASER_WORD_COUNT = ERASER_ROUND_COUNT * ERASER_WORDS_PER_ROUND;
+export const ERASER_CHOICE_SECONDS = 12;
+/** With a character drawing there is nothing to pick; the room only reads it. */
+export const ERASER_CHARACTER_READY_SECONDS = 4;
+export const ERASER_ROUND_SECONDS = 80;
+/** The last second that pays 3, then 2. Later pays 1. */
+export const ERASER_THREE_POINT_SECONDS = 30;
+export const ERASER_TWO_POINT_SECONDS = 55;
+export const ERASER_LETTER_SECONDS = [45, 60] as const;
+/** A word this short or shorter gives only its first letter. */
+export const ERASER_SHORT_WORD_LETTERS = 3;
+export const ERASER_TAKEOVER_SECONDS = 8;
+/** A drawer lost later than this is not replaced: the drawing goes on. */
+export const ERASER_RESTART_SECONDS = 20;
+export const ERASER_REVEAL_HOLD_SECONDS = 12;
+export const ERASER_GATHER_SECONDS = 15;
+export const ERASER_GATHER_CHECK_SECONDS = 3;
+export const ERASER_GUESS_CHARACTERS = 40;
+/** Two guesses of one player are at least this far apart. */
+export const ERASER_GUESS_GAP_MS = 400;
+/** An end found later than this means the server was away for part of it. */
+export const ERASER_INTERRUPTED_SECONDS = 5;
+export const ERASER_WORD_CHARACTERS = 30;
+export const ERASER_DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export type EraserDifficulty = (typeof ERASER_DIFFICULTIES)[number];
+
 /** Music Signature: من أول نغمة. */
 export const FIRST_NOTE_SLUG = 'first-note';
 export const FIRST_NOTE_ITEM_COUNT = 3;
@@ -507,7 +545,8 @@ export type ContentPattern =
   | 'first_note'
   | 'ekshifni'
   | 'la_tahriqha'
-  | 'travel_call';
+  | 'travel_call'
+  | 'eraser';
 
 /** Mechanic-owned authoring structure, distinct from its answer contract. */
 export function contentPatternForChallengeAnswerMode(
@@ -522,6 +561,7 @@ export function contentPatternForChallengeAnswerMode(
   if (mode === ChallengeAnswerMode.EKSHIFNI) return 'ekshifni';
   if (mode === ChallengeAnswerMode.LA_TAHRIQHA) return 'la_tahriqha';
   if (mode === ChallengeAnswerMode.TRAVEL_CALL) return 'travel_call';
+  if (mode === ChallengeAnswerMode.ERASER) return 'eraser';
   // Moving XO is deliberately absent: it owns no authoring structure. Its items
   // are ordinary match / multiple_choice content, so they stay `generic` and the
   // mechanic adds no second content shape.
@@ -592,6 +632,7 @@ export const ANSWER_MODE_COMPATIBLE_ITEM_MODES: Readonly<
   [ChallengeAnswerMode.LAQATHA]: [ChallengeAnswerMode.MATCH],
   [ChallengeAnswerMode.FIRST_NOTE]: [ChallengeAnswerMode.MATCH],
   [ChallengeAnswerMode.EKSHIFNI]: [ChallengeAnswerMode.MATCH],
+  [ChallengeAnswerMode.ERASER]: [ChallengeAnswerMode.MATCH],
   // The five correct ingredients are the answer, so the item answers in its own
   // mode rather than borrowing MATCH — exactly as القطعة الدخيلة does.
   [ChallengeAnswerMode.LA_TAHRIQHA]: [ChallengeAnswerMode.LA_TAHRIQHA],
