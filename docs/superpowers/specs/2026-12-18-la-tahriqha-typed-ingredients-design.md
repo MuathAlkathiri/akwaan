@@ -213,3 +213,12 @@ dishes whose recipes really differ beyond the protein (e.g. فلافل حمص/ف
 - Dishes with fewer than 5 core ingredients, or with recipes that differ beyond
   the protein, stay excluded.
 - The reveal lists all correct ingredients, with the captain's picks marked.
+
+### 10.3 Common spices refused, near-same counted once (owner, 2026-12-27 — amends §10.2)
+«نمنع البهارات المتكررة ونحسب المكونات المتشابهة واحد؟» — «إيه، عدّلها»
+
+One memorised five filled 14 of 23 Saudi dishes and 9 of 24 world dishes. Common
+spices now behave like staples, and near-same ingredients are one pick and one
+place in the reveal. The refused list and the groups are in
+`world-content.constants.ts`; the most one fixed five may fill is 4 dishes of a
+Scope, held by `la-tahriqha-dish-data.spec.ts`.

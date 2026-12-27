@@ -19,21 +19,32 @@ export const LA_TAHRIQHA_OUTSIDE_GAP_MS = 500;
 export const LA_TAHRIQHA_QUESTION = "وش أهم 5 مكونات في هذا الطبق؟";
 
 /**
- * The question for a dish with `count` hidden slots: the reference's own words
- * for five, and the same sentence with the dish's real count otherwise, so the
- * room never reads «5» over nine slots.
+ * The question for a typed dish. Any five of its true ingredients make the full
+ * dish, however many it has, so the room is never told to look for «the five»
+ * nor for all twenty.
  */
-export function laTahriqhaQuestion(count: number): string {
-  if (count === 5 || !Number.isFinite(count) || count < 3) {
-    return LA_TAHRIQHA_QUESTION;
-  }
-  const noun = count <= 10 ? "مكونات" : "مكوّن";
-  return `وش أهم ${count} ${noun} في هذا الطبق؟`;
-}
+export const LA_TAHRIQHA_TYPED_QUESTION = "اكتبوا من 3 إلى 5 مكونات في الطبق";
+
+/** What a typed team can fill: the slots drawn on the room's screen. */
+export const LA_TAHRIQHA_TYPED_SLOTS = 5;
+
+/** Above this many true ingredients, the reveal uses chips, not fixed boxes. */
+export const LA_TAHRIQHA_REVEAL_BOXES = 10;
+
+/** The whole reveal of a long dish turns over in about this long. */
+const LA_TAHRIQHA_REVEAL_SPREAD_MS = 2400;
+
+/** The pause between two slots turning over, shorter for a long dish. */
+export const laTahriqhaFlipStagger = (count: number): number =>
+  Math.min(
+    LA_TAHRIQHA_FLIP_STAGGER_MS,
+    Math.round(LA_TAHRIQHA_REVEAL_SPREAD_MS / Math.max(1, count)),
+  );
 
 /** The server's refusal copy, for a refusal that arrives without its message. */
 export const LA_TAHRIQHA_REFUSALS: Record<string, string> = {
-  LA_TAHRIQHA_INGREDIENT_STAPLE: "هذا من المكونات الأساسية، اختر غيره",
+  LA_TAHRIQHA_INGREDIENT_STAPLE: "هذا يدخل في أطباق كثيرة، اختر غيره",
+  LA_TAHRIQHA_INGREDIENT_NEAR_SAME: "اخترتوا مثله، اختر غيره",
   LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME: "مذكور في اسم الطبق، اختر غيره",
 };
 
@@ -136,6 +147,8 @@ export interface LaTahriqhaRevealView {
   contentItemId: string;
   dishName: string;
   correctIngredientIds: string[];
+  /** Typed: which teams wrote each of them, or its near-same word. */
+  correctTeamIds?: Record<string, string[]>;
   /** Typed: the label of every correct key. */
   correctLabels?: Record<string, string>;
   teams: LaTahriqhaTeamDishResult[];
@@ -160,7 +173,7 @@ export interface LaTahriqhaView {
   visibleFrom?: string;
   /** Typed: the whole Food pantry, the same for every dish. */
   pantry: LaTahriqhaPantryEntry[];
-  /** Typed: staple keys (refused by the server with its own copy). */
+  /** Typed: staples and common spices (refused by the server with its own copy). */
   stapleKeys: string[];
   teamIds: string[];
   teamStatus: Record<string, LaTahriqhaTeamStatus>;
@@ -302,7 +315,10 @@ export function laTahriqhaRevealSlots(view: LaTahriqhaView): {
     key,
     label: labelOf(key),
     teamIds: teamsOf
-      .filter((team) => team.selected.includes(key))
+      .filter((team) =>
+        (reveal.correctTeamIds?.[key]?.includes(team.teamId)) ??
+        team.selected.includes(key),
+      )
       .map((team) => team.teamId),
   }));
   const outside = teamsOf.flatMap((team) =>
@@ -311,7 +327,7 @@ export function laTahriqhaRevealSlots(view: LaTahriqhaView): {
   return { slots, outside };
 }
 
-/** The label of a key this team picked, for «"زيتون" مو من الخمسة». */
+/** The label of a key this team picked, for «"زيتون" مو من مكونات الطبق». */
 export function laTahriqhaPickLabel(
   view: LaTahriqhaView,
   team: LaTahriqhaTeamDishResult,

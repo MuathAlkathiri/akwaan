@@ -182,7 +182,7 @@ describe('لا تحرقها typed content contract', () => {
   it('exposes the exact constants', () => {
     expect(LA_TAHRIQHA_TYPED_DISH_SECONDS).toBe(60);
     expect(LA_TAHRIQHA_STAPLE_MESSAGE_AR).toBe(
-      'هذا من المكونات الأساسية، اختر غيره',
+      'هذا يدخل في أطباق كثيرة، اختر غيره',
     );
     expect(LA_TAHRIQHA_NAME_KEY_MESSAGE_AR).toBe(
       'مذكور في اسم الطبق، اختر غيره',
@@ -201,13 +201,29 @@ describe('لا تحرقها typed content contract', () => {
       'بهارات مشكلة',
       'بصل',
       'ثوم',
+      'قرفة',
+      'هيل',
+      'كمون',
+      'كركم',
+      'قرنفل',
+      'زنجبيل',
+      'بابريكا',
+      'ورق غار',
+      'كزبرة',
+      'كزبرة ناشفة',
+      'فلفل حار',
+      'شطة',
+      'ليمون',
+      'مرق',
     ];
-    expect(LA_TAHRIQHA_STAPLE_KEYS).toHaveLength(10);
+    expect(LA_TAHRIQHA_STAPLE_KEYS).toHaveLength(24);
     for (const staple of staples) {
       expect(LA_TAHRIQHA_STAPLE_KEYS).toContain(normalizeAnswer(staple));
       expect(isLaTahriqhaStapleKey(staple)).toBe(true);
     }
-    expect(isLaTahriqhaStapleKey('رز')).toBe(false);
+    // Flavours that make a dish what it is stay answers.
+    for (const kept of ['رز', 'لومي', 'زعفران', 'سماق', 'زعتر', 'جرام ماسالا'])
+      expect(isLaTahriqhaStapleKey(kept)).toBe(false);
   });
 
   it('reads the input mode, defaulting to cards', () => {
@@ -235,7 +251,7 @@ describe('لا تحرقها typed content contract', () => {
         'جزر',
         'زبيب',
         'لوز',
-        'قرنفل',
+        'خيار',
         'لومي',
       ],
     };
@@ -245,7 +261,7 @@ describe('لا تحرقها typed content contract', () => {
   });
 
   it('typed: any five of eight correct keys score the full dish', () => {
-    const keys = ['رز', 'دجاج', 'طماطم', 'جزر', 'زبيب', 'لوز', 'قرنفل', 'لومي'];
+    const keys = ['رز', 'دجاج', 'طماطم', 'جزر', 'زبيب', 'لوز', 'خيار', 'لومي'];
     const ingredients = keys.map((localId) => ({ localId, correct: true }));
     for (const picks of [keys.slice(0, 5), keys.slice(3, 8)]) {
       const grade = scoreLaTahriqhaDish(ingredients, picks);
@@ -260,6 +276,17 @@ describe('لا تحرقها typed content contract', () => {
     ]);
     expect(burned.points).toBe(0);
     expect(burned.burned).toBe(true);
+  });
+
+  it('typed counts near-same ingredients once towards the five', () => {
+    const payload = (last: string) => ({
+      ...typed(),
+      ingredientKeys: ['رز', 'دجاج', 'جزر', 'طماطم', last],
+    });
+    expect(tcodes(payload('صلصة طماطم'))).toContain(
+      'LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID',
+    );
+    expect(tcodes(payload('زبيب'))).toEqual([]);
   });
 
   it('typed rejects duplicate keys', () => {

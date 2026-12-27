@@ -82,8 +82,8 @@ export const CHALLENGE_CARD_CAPTIONS: Record<
     win: "كل ما انكشفت، نقصت النقاط",
   },
   "la-tahriqha": {
-    play: "ثمانية مكوّنات وطبق واحد",
-    answer: "اختاروا من 3 إلى 5",
+    play: "وش مكوّنات هذا الطبق؟",
+    answer: "حطّوا من 3 إلى 5",
     win: "وحدة غلط تحرق الطبق",
   },
   "travel-call": {
@@ -179,8 +179,8 @@ export const CHALLENGE_CARD_COPY: Record<string, ChallengeCardCopy> = {
     win: "لا تنطرون كثير، كل جزء ينكشف ينقّص من نقاطكم",
   },
   "la-tahriqha": {
-    play: "ثمانية مكوّنات وطبق واحد",
-    answer: "اختاروا من 3 إلى 5، وقائد الطبق يثبّت",
+    play: "نعطيكم اسم الطبق، وأنتم تعرفون مكوّناته",
+    answer: "حطّوا من 3 إلى 5، وقائد الطبق يثبّت",
     win: "كل مكوّن صح بنقطة، والخمسة كاملة بسبع، بس وحدة غلط تحرق الطبق",
   },
   "travel-call": {

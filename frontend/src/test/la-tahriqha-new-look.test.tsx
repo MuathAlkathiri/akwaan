@@ -125,7 +125,7 @@ describe("a wrong ingredient burns the dish", () => {
   it("on the big screen: the pick in red, and the burnt phone", () => {
     tv("burn");
     expect(screen.getByTestId("play-subtitle")).toHaveTextContent(
-      "«زيتون» مو من الخمسة",
+      "«زيتون» مو من مكونات الطبق",
     );
     const wrong = screen.getByTestId("la-tahriqha-outside-0");
     expect(wrong).toHaveTextContent("زيتون");

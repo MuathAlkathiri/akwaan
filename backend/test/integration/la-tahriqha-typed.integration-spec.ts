@@ -1,8 +1,10 @@
 import crypto from 'crypto';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import request from 'supertest';
 import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
 import { INestApplication } from '@nestjs/common';
-import { Connection, Types } from 'mongoose';
+import { Connection } from 'mongoose';
 import { normalizeAnswer } from '../../src/common/utils/answer-normalization.util';
 import { createIntegrationTestApp } from '../helpers/test-app';
 import {
@@ -52,18 +54,28 @@ import {
   LaTahriqhaRuntimeDish,
 } from '../../src/modules/live-game-sessions/domain/la-tahriqha-gameplay.plugin';
 import { MatchStage } from '../../src/modules/match/domain/match.constants';
+import { FakeAiProvider } from '../../src/modules/content-engine/testing/fake-ai.provider';
+import { ENGINE_AI_PROVIDER } from '../../src/modules/content-engine/domain/content-engine.constants';
+import { EngineJobQueueService } from '../../src/modules/content-engine/application/engine-job-queue.service';
+import { FOOD_PANTRY_PATH } from '../../src/modules/content-engine/domain/food-pantry';
+import {
+  isLaTahriqhaNearSame,
+  isLaTahriqhaStapleKey,
+  laTahriqhaDistinctKeys,
+} from '../../src/modules/world-content/domain/la-tahriqha-content.policy';
+import { dishRecordsPath } from '../../src/modules/content-engine/domain/la-tahriqha-dishes';
 
 /**
  * Typed «لا تحرقها» end to end, against a real database.
  *
  * The phone sees only the dish name; the captain picks from a Food-wide pantry.
- * This suite runs the whole authoritative path with the typed switch on: the
- * pantry is the World answer library (kind `ingredient`), the three dishes are
- * typed items the Admin accepted, a staple and a dish-name key are refused, a
- * key outside the dish burns, any five correct keys make the full dish (one
- * dish lists eight), one dish is committed by the production scheduler, and
- * nothing a phone is sent before a dish resolves lets anyone derive that
- * dish's keys.
+ * This suite runs the switch-on itself, with the repository's real pantry and
+ * dishes and both switches on: the pantry is imported through the Admin route,
+ * the engine composes typed dishes without one model call, the Admin publishes
+ * them, and a Match draws three. A staple and a dish-name key are refused, a
+ * key outside the dish burns, any five correct keys make the full dish however
+ * many it lists, one dish is committed by the production scheduler, and nothing
+ * a phone is sent before a dish resolves lets anyone derive that dish's keys.
  */
 
 type MatchSnapshot = LiveGameSessionSnapshot & {
@@ -74,29 +86,18 @@ const SLOT = WorldChallengeSlotKey.SLOT_1;
 const PER_TEAM = 3;
 const SWITCH = 'LA_TAHRIQHA_TYPED_PLAY_ENABLED';
 
-const DISHES = [
-  {
-    name: 'كبسة دجاج',
-    nameKeys: ['دجاج'],
-    // Every true core ingredient counts (spec §10.2): eight, not five.
-    keys: ['أرز', 'طماطم', 'هيل', 'لومي', 'جزر', 'قرنفل', 'قرفة', 'زبيب'],
-  },
-  {
-    name: 'مكرونة بالجبن',
-    nameKeys: ['جبن'],
-    keys: ['معكرونة', 'حليب', 'دقيق', 'قشطة', 'فطر', 'كريمة'],
-  },
-  {
-    name: 'سلطة خضار',
-    nameKeys: ['خضار'],
-    keys: ['خيار', 'خس', 'جرجير', 'ليمون', 'فجل'],
-  },
-];
-const STAPLES = ['ملح', 'ماء', 'زيت', 'سمن', 'زبدة', 'سكر', 'بصل', 'ثوم'];
-const EXTRAS = ['دجاج', 'جبن', 'خضار', 'سمك', 'باذنجان', 'تمر'];
-const PANTRY = [
-  ...new Set([...DISHES.flatMap((dish) => dish.keys), ...STAPLES, ...EXTRAS]),
-];
+const ENGINE_SWITCH = 'ENGINE_LA_TAHRIQHA_TYPED_ENABLED';
+const ROOT = join(__dirname, '../../..');
+const DISH_SCOPES = ['saudi-gulf-dishes', 'world-dishes'];
+const PER_SCOPE = 10;
+const CARD_DISH = 'طبق بطاقات';
+
+const readJson = <T>(path: string): T =>
+  JSON.parse(readFileSync(join(ROOT, path), 'utf8')) as T;
+const PANTRY_ENTRIES = readJson<{
+  entries: Array<{ canonicalKey: string; forms: string[] }>;
+}>(FOOD_PANTRY_PATH).entries;
+const PANTRY = PANTRY_ENTRIES.map((entry) => entry.canonicalKey);
 
 describe('لا تحرقها typed lifecycle integration', () => {
   let app: INestApplication;
@@ -105,12 +106,15 @@ describe('لا تحرقها typed lifecycle integration', () => {
   let controllerId: string;
   let worldId: string;
   let scopeIds: string[];
-  let previousSwitch: string | undefined;
+  let fake: FakeAiProvider;
+  const previousSwitches = new Map<string, string | undefined>();
 
   const uuid = () => crypto.randomUUID();
 
   beforeAll(async () => {
-    previousSwitch = process.env[SWITCH];
+    for (const key of [SWITCH, ENGINE_SWITCH])
+      previousSwitches.set(key, process.env[key]);
+    fake = new FakeAiProvider({ text: '{}', model: 'fake-model' });
     database = await connectTestDatabase('la-tahriqha-typed');
     await resetTestDatabase(database);
     await seedIntegrationFixtures(database);
@@ -118,7 +122,23 @@ describe('لا تحرقها typed lifecycle integration', () => {
       env: {
         MONGODB_URI: isolatedTestDatabaseUri('la-tahriqha-typed'),
         [SWITCH]: 'true',
+        [ENGINE_SWITCH]: 'true',
+        CONTENT_ENGINE_ENABLED: 'true',
+        ENGINE_AUTHORING_ROOT: ROOT,
+        ENGINE_PROVIDER_NAME: 'fake',
+        ENGINE_GENERATION_MODEL: 'fake-model',
+        ENGINE_QUALITY_MODEL: 'fake-model',
+        ENGINE_MONTHLY_CAP_SAR: '100',
+        ENGINE_BATCH_CAP_SAR: '25',
+        ENGINE_MODEL_PRICING: JSON.stringify({
+          'fake/fake-model': {
+            inputMicrosPerMillion: 1_000,
+            outputMicrosPerMillion: 2_000,
+          },
+        }),
       },
+      configure: (builder) =>
+        builder.overrideProvider(ENGINE_AI_PROVIDER).useValue(fake),
     });
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = String(
@@ -138,8 +158,10 @@ describe('لا تحرقها typed lifecycle integration', () => {
     await app?.close();
     if (database) await resetTestDatabase(database);
     await database?.close();
-    if (previousSwitch === undefined) delete process.env[SWITCH];
-    else process.env[SWITCH] = previousSwitch;
+    for (const [key, value] of previousSwitches) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
   });
 
   const http = () => request(app.getHttpServer());
@@ -165,16 +187,16 @@ describe('لا تحرقها typed lifecycle integration', () => {
     const bomb = await type(BOMB_MODE_KEY);
     const world = (
       await bearer(http().post('/admin/worlds'))
-        .send({ name: 'الأكل', slug: 'la-tahriqha-typed-food' })
+        .send({ name: 'الأكل', slug: 'food' })
         .expect(201)
     ).body.data as { id: string };
     const scopes: string[] = [];
-    for (let index = 0; index < 4; index += 1) {
+    for (const slug of [...DISH_SCOPES, 'sweets-coffee', 'snacks-baqala']) {
       const scope = (
         await bearer(http().post(`/admin/worlds/${world.id}/scopes`))
           .send({
-            name: `أكل ${index + 1}`,
-            slug: `la-tahriqha-typed-scope-${index + 1}`,
+            name: slug,
+            slug,
             status: WorldContentStatus.ACTIVE,
           })
           .expect(201)
@@ -193,48 +215,126 @@ describe('لا تحرقها typed lifecycle integration', () => {
         .send({ challengeTypeId, slotKey, isEnabled: true, sortOrder: index })
         .expect(201);
     }
-    // The pantry: World-wide answer-library entries of kind `ingredient`.
-    await database.collection('answer_aliases').insertMany(
-      PANTRY.map((word) => ({
-        worldId: new Types.ObjectId(String(world.id)),
-        canonicalKey: normalizeAnswer(word),
-        forms: [word],
-        kind: 'ingredient',
-        reviewedEquivalences: [],
-        createdBy: 'integration-test',
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      })),
+    // The pantry: World-wide answer-library entries of kind `ingredient`,
+    // through the route and the file shape the switch-on uses.
+    const imported = await bearer(
+      http().post(
+        `/admin/content-engine/answer-aliases/${world.id}/import?kind=ingredient`,
+      ),
+    ).attach(
+      'entries',
+      Buffer.from(
+        JSON.stringify(PANTRY_ENTRIES.map(({ forms }) => ({ forms }))),
+      ),
+      'pantry.json',
     );
-    // Every Scope must hold ready content, so each holds all three typed
-    // dishes; the draw picks three of them and the test reads back which.
-    for (const scopeId of scopes) {
-      for (const dish of DISHES) {
-        const created = await bearer(http().post('/admin/content-items')).send({
-          scopeId,
-          prompt: { ar: `وش مكوّنات ${dish.name}؟` },
-          compatibleChallengeTypeIds: [laTahriqha.id],
-          answerPayload: { mode: ChallengeAnswerMode.LA_TAHRIQHA },
-          mechanicPayload: {
-            variant: 'la-tahriqha',
-            inputMode: 'typed',
-            dishName: { ar: dish.name },
-            ingredientKeys: dish.keys.map(normalizeAnswer),
-            nameKeys: dish.nameKeys.map(normalizeAnswer),
-            ingredients: [],
-          },
-          status: ContentItemStatus.READY,
-        });
-        if (created.status !== 201)
-          throw new Error(
-            `typed item: ${created.status} ${JSON.stringify(created.body)}`,
-          );
-      }
+    if (imported.status !== 201)
+      throw new Error(
+        `pantry: ${imported.status} ${JSON.stringify(imported.body)}`,
+      );
+    for (const scopeKey of DISH_SCOPES) await generateAndPublish(scopeKey);
+    // Every selected Scope must hold ready content. These two hold what
+    // production has today, card dishes, which a typed launch must leave out.
+    for (const [index, scopeId] of scopes.slice(DISH_SCOPES.length).entries()) {
+      const created = await bearer(http().post('/admin/content-items')).send({
+        scopeId,
+        prompt: { ar: 'وش مكوّنات الطبق؟' },
+        compatibleChallengeTypeIds: [laTahriqha.id],
+        answerPayload: { mode: ChallengeAnswerMode.LA_TAHRIQHA },
+        mechanicPayload: {
+          variant: 'la-tahriqha',
+          dishName: { ar: `${CARD_DISH} ${index + 1}` },
+          ingredients: PANTRY_ENTRIES.slice(20, 28).map(({ forms }, card) => ({
+            localId: `card-${card + 1}`,
+            label: { ar: forms[0] },
+            correct: card < 5,
+          })),
+        },
+        status: ContentItemStatus.READY,
+      });
+      if (created.status !== 201)
+        throw new Error(
+          `card item: ${created.status} ${JSON.stringify(created.body)}`,
+        );
     }
     await bearer(http().patch(`/admin/worlds/${world.id}`))
       .send({ status: WorldContentStatus.ACTIVE })
       .expect(200);
     return { worldId: String(world.id), scopeIds: scopes };
+  };
+
+  /** One Admin batch: composed, screened, published. No model is asked. */
+  const generateAndPublish = async (scopeKey: string) => {
+    const hold = jest
+      .spyOn(app.get(EngineJobQueueService), 'startNext')
+      .mockResolvedValue(undefined);
+    const ask = {
+      mechanicKey: LA_TAHRIQHA_SLUG,
+      worldKey: 'food',
+      scopeKey,
+      targetCount: PER_SCOPE,
+    };
+    const preflight = unwrap<{ planDigest: string }>(
+      await bearer(http().post('/admin/content-engine/jobs/preflight'))
+        .send(ask)
+        .expect(201),
+    );
+    const submitted = await bearer(
+      http().post('/admin/content-engine/jobs'),
+    ).send({ ...ask, planDigest: preflight.planDigest });
+    if (submitted.status !== 201)
+      throw new Error(
+        `job: ${submitted.status} ${JSON.stringify(submitted.body)}`,
+      );
+    const { jobId } = unwrap<{ jobId: string }>(submitted);
+    await bearer(http().post(`/admin/content-engine/jobs/${jobId}/run`)).expect(
+      201,
+    );
+    hold.mockRestore();
+    const rows = await database
+      .collection('engine_candidates')
+      .find({ jobId })
+      .toArray();
+    if (rows.length !== PER_SCOPE)
+      throw new Error(`batch: ${rows.length} candidates`);
+    expect(rows.map((row) => String(row.status))).toEqual(
+      Array.from({ length: PER_SCOPE }, () => 'awaiting_review'),
+    );
+    const published = unwrap<Record<string, unknown>>(
+      await bearer(
+        http().post(
+          '/admin/content-engine/candidates/bulk-approve-and-publish',
+        ),
+      )
+        .send({
+          candidates: rows.map((row) => ({
+            candidateId: String(row.candidateId),
+            expectedRevision: Number(row.reviewRevision ?? 0),
+          })),
+        })
+        .expect(201),
+    );
+    const ready = await database
+      .collection('content_items')
+      .find({ status: ContentItemStatus.READY })
+      .toArray();
+    const known = new Set(
+      readJson<{ dishes: Array<{ dishName: { ar: string } }> }>(
+        dishRecordsPath(scopeKey),
+      ).dishes.map((dish) => dish.dishName.ar),
+    );
+    const ours = ready
+      .map(
+        (item) =>
+          item.mechanicPayload as {
+            inputMode?: string;
+            dishName: { ar: string };
+          },
+      )
+      .filter((payload) => known.has(payload.dishName.ar));
+    if (ours.length !== PER_SCOPE)
+      throw new Error(`published: ${JSON.stringify(published)}`);
+    expect(ours.every((payload) => payload.inputMode === 'typed')).toBe(true);
   };
 
   const sessionRevision = async (sessionId: string) =>
@@ -478,11 +578,13 @@ describe('لا تحرقها typed lifecycle integration', () => {
   const dishKeys = async (sessionId: string) => {
     const dish = await currentDish(sessionId);
     return {
-      correct: dish.ingredients.map((ingredient) => ingredient.localId),
+      correct: laTahriqhaDistinctKeys(
+        dish.ingredients.map((ingredient) => ingredient.localId),
+      ),
       nameKeys: ((dish as { nameKeys?: string[] }).nameKeys ?? []).map(
         normalizeAnswer,
       ),
-      dishName: (dish as { dishName: { ar: string } }).dishName.ar,
+      dishName: dish.dishName,
     };
   };
 
@@ -508,8 +610,17 @@ describe('لا تحرقها typed lifecycle integration', () => {
     ];
     for (const actor of actors) {
       const modeState = await projection(session.sessionId, actor);
-      const { pantryChoicesJson, resultsJson, ownSelectedJson, ...rest } =
-        modeState;
+      const {
+        pantryChoicesJson,
+        resultsJson,
+        ownSelectedJson,
+        currentDishJson,
+        ...rest
+      } = modeState;
+      // The dish itself carries its name and nothing else.
+      expect(
+        Object.keys(JSON.parse(String(currentDishJson)) as object).sort(),
+      ).toEqual(['dishName', 'id']);
       void pantryChoicesJson;
       void resultsJson;
       void ownSelectedJson;
@@ -563,9 +674,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
     const pantry = JSON.parse(String(shared.pantryChoicesJson)) as Array<{
       key: string;
     }>;
-    expect(pantry.map((entry) => entry.key).sort()).toEqual(
-      PANTRY.map(normalizeAnswer).sort(),
-    );
+    expect(pantry.map((entry) => entry.key).sort()).toEqual([...PANTRY].sort());
     const shown = JSON.parse(String(shared.currentDishJson)) as Record<
       string,
       unknown
@@ -586,16 +695,27 @@ describe('لا تحرقها typed lifecycle integration', () => {
       'select-la-tahriqha-ingredient',
       normalizeAnswer('ملح'),
       'LA_TAHRIQHA_INGREDIENT_STAPLE',
-      'هذا من المكونات الأساسية، اختر غيره',
+      'هذا يدخل في أطباق كثيرة، اختر غيره',
     );
+    // A common spice reads exactly like a staple, whatever the dish.
     await refusal(
       session.sessionId,
       captainA1,
       'select-la-tahriqha-ingredient',
-      one.nameKeys[0],
-      'LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME',
-      'مذكور في اسم الطبق، اختر غيره',
+      normalizeAnswer('قرفة'),
+      'LA_TAHRIQHA_INGREDIENT_STAPLE',
+      'هذا يدخل في أطباق كثيرة، اختر غيره',
     );
+    for (const nameKey of one.nameKeys) {
+      await refusal(
+        session.sessionId,
+        captainA1,
+        'select-la-tahriqha-ingredient',
+        nameKey,
+        'LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME',
+        'مذكور في اسم الطبق، اختر غيره',
+      );
+    }
     await refusal(
       session.sessionId,
       captainA1,
@@ -627,8 +747,12 @@ describe('لا تحرقها typed lifecycle integration', () => {
     await present(session.sessionId);
     const two = await dishKeys(session.sessionId);
     await assertNoLeak(session, two.correct, [[], []]);
-    const outsider = PANTRY.map(normalizeAnswer).find(
-      (key) => !two.correct.includes(key) && !two.nameKeys.includes(key),
+    const outsider = PANTRY.find(
+      (key) =>
+        !two.correct.includes(key) &&
+        !two.nameKeys.includes(key) &&
+        !two.correct.some((held) => isLaTahriqhaNearSame(held, key)) &&
+        !isLaTahriqhaStapleKey(key),
     )!;
     const burnPicks = [...two.correct.slice(0, 4), outsider];
     await typedPlay(session, teamA, burnPicks);
@@ -673,15 +797,20 @@ describe('لا تحرقها typed lifecycle integration', () => {
     expect(teamGrade(resultsThree, 2, teamB).understaffed).toBe(true);
     expect(teamGrade(resultsThree, 2, teamB).points).toBe(0);
 
-    // Each result lists every correct key of its dish, however many it has,
-    // and the dish with eight was among the three.
+    // Each result lists every correct key of its dish, however many it has.
     const played = [one, two, three];
     resultsThree.forEach((result, index) => {
       expect([...result.correctIngredientIds].sort()).toEqual(
         [...played[index].correct].sort(),
       );
     });
-    expect(played.map((dish) => dish.correct.length).sort()).toEqual([5, 6, 8]);
+    expect(new Set(played.map((dish) => dish.dishName)).size).toBe(3);
+    for (const dish of played) {
+      expect(dish.correct.length).toBeGreaterThanOrEqual(5);
+      expect(dish.dishName).not.toContain(CARD_DISH);
+    }
+    // The whole path, from import to reveal, asked no model anything.
+    expect(fake.calls).toHaveLength(0);
 
     // The reveal releases the truth, and only now.
     const reveal = JSON.parse(

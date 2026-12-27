@@ -1,0 +1,4253 @@
+{
+  "version": 1,
+  "about": "Sources behind the typed «لا تحرقها» dishes. A key counts when two sites list it; `derived` keys follow from one that does; `doubtful` keys are for the owner and are NOT accepted.",
+  "retrieved": "2026-12-27",
+  "dishes": {
+    "balaleet": {
+      "name": "بلاليط",
+      "sites": 12,
+      "core": {
+        "زعفران": [
+          "https://gulfspoon.com/recipes/emirati-balaleet/",
+          "https://eeina.com/en/recipes/balaleet.html",
+          "https://forkue.com/recipe/balaleet-emirati-sweet-vermicelli-and-eggs/",
+          "https://www.webteb.com/diet/recipes/%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7_904",
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7",
+          "https://ninefoods.com.pk/arabian-foods/emirati-foods/emirati-balaleet/"
+        ],
+        "ماء ورد": [
+          "https://gulfspoon.com/recipes/emirati-balaleet/",
+          "https://eeina.com/en/recipes/balaleet.html",
+          "https://forkue.com/recipe/balaleet-emirati-sweet-vermicelli-and-eggs/",
+          "https://www.webteb.com/diet/recipes/%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7_904",
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7",
+          "https://ninefoods.com.pk/arabian-foods/emirati-foods/emirati-balaleet/"
+        ],
+        "بيض": [
+          "https://gulfspoon.com/recipes/emirati-balaleet/",
+          "https://eeina.com/en/recipes/balaleet.html",
+          "https://forkue.com/recipe/balaleet-emirati-sweet-vermicelli-and-eggs/",
+          "https://www.webteb.com/diet/recipes/%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7_904",
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7",
+          "https://ninefoods.com.pk/arabian-foods/emirati-foods/emirati-balaleet/"
+        ],
+        "شعيريه": [
+          "https://gulfspoon.com/recipes/emirati-balaleet/",
+          "https://eeina.com/en/recipes/balaleet.html",
+          "https://forkue.com/recipe/balaleet-emirati-sweet-vermicelli-and-eggs/",
+          "https://www.webteb.com/diet/recipes/%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7_904",
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7",
+          "https://ninefoods.com.pk/arabian-foods/emirati-foods/emirati-balaleet/"
+        ],
+        "فستق": [
+          "https://www.sbs.com.au/food/recipe/sweet-spiced-pasta-with-omelette-and-pistachios-balaleet/zrg56ke5e",
+          "https://cookingwithzahra.com/balaleet-a-sweet-and-savoury-emirati-breakfast-delight/"
+        ]
+      },
+      "derived": {
+        "مكسرات": "with فستق"
+      },
+      "doubtful": {
+        "زبيب": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D9%84%D9%8A%D8%B7"
+        ],
+        "شمر": [
+          "https://www.arabizitranslations.com/blog/that-translator-can-cook-balaleet"
+        ],
+        "معكرونه": [
+          "https://www.sbs.com.au/food/recipe/sweet-spiced-pasta-with-omelette-and-pistachios-balaleet/zrg56ke5e"
+        ]
+      },
+      "leftOut": {
+        "نودلز": "نفس الشعيرية باسم ثاني",
+        "قمح": "وصف لنوع الشعيرية"
+      },
+      "note": "أكلة فطور حلوة، مو طبق رئيسي. باقية إلا إذا رفضتها"
+    },
+    "chicken-kabsa": {
+      "name": "كبسة دجاج",
+      "sites": 10,
+      "core": {
+        "رز": [
+          "https://www.manusmenu.com/chicken-kabsa",
+          "https://www.eatingheritage.com/chicken-kabsa-recipe/",
+          "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/",
+          "https://www.webteb.com/diet/recipes/الكبسة-السعودية_567",
+          "https://mawdoo3.com/طريقة_كبسة_الدجاج_السعودية",
+          "https://www.justfood.tv/amp/وصفات/3075/طريقة-عمل-كبسة-الدجاج-الكويتية"
+        ],
+        "ليمون اسود": [
+          "https://www.manusmenu.com/chicken-kabsa",
+          "https://www.eatingheritage.com/chicken-kabsa-recipe/",
+          "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/",
+          "https://www.webteb.com/diet/recipes/الكبسة-السعودية_567",
+          "https://mawdoo3.com/طريقة_كبسة_الدجاج_السعودية",
+          "https://www.justfood.tv/amp/وصفات/3075/طريقة-عمل-كبسة-الدجاج-الكويتية"
+        ],
+        "صلصه طماطم": [
+          "https://www.manusmenu.com/chicken-kabsa",
+          "https://www.eatingheritage.com/chicken-kabsa-recipe/",
+          "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/",
+          "https://mawdoo3.com/طريقة_كبسة_الدجاج_السعودية",
+          "https://www.webteb.com/diet/recipes/كبسة-بالدجاج_349",
+          "https://www.justfood.tv/amp/وصفات/3075/طريقة-عمل-كبسة-الدجاج-الكويتية"
+        ],
+        "طماطم": [
+          "https://www.manusmenu.com/chicken-kabsa",
+          "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/",
+          "https://www.webteb.com/diet/recipes/الكبسة-السعودية_567",
+          "https://mawdoo3.com/طريقة_كبسة_الدجاج_السعودية",
+          "https://www.justfood.tv/amp/وصفات/3075/طريقة-عمل-كبسة-الدجاج-الكويتية",
+          "https://www.196flavors.com/saudi-arabia-al-kabsa/"
+        ],
+        "لوز": [
+          "https://www.manusmenu.com/chicken-kabsa",
+          "https://www.eatingheritage.com/chicken-kabsa-recipe/",
+          "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/",
+          "https://www.webteb.com/diet/recipes/الكبسة-السعودية_567",
+          "https://mawdoo3.com/طريقة_كبسه_لذيذة",
+          "https://www.hungrypaprikas.com/chicken-machboos/"
+        ],
+        "زبيب": [
+          "https://www.manusmenu.com/chicken-kabsa",
+          "https://www.eatingheritage.com/chicken-kabsa-recipe/",
+          "https://www.webteb.com/diet/recipes/الكبسة-السعودية_567",
+          "https://mawdoo3.com/طريقة_كبسه_لذيذة",
+          "https://www.hungrypaprikas.com/chicken-machboos/",
+          "https://www.196flavors.com/saudi-arabia-al-kabsa/"
+        ],
+        "جزر": [
+          "https://www.manusmenu.com/chicken-kabsa",
+          "https://www.eatingheritage.com/chicken-kabsa-recipe/",
+          "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/",
+          "https://www.webteb.com/diet/recipes/الكبسة-السعودية_567",
+          "https://mawdoo3.com/طريقة_كبسه_لذيذة"
+        ],
+        "صنوبر": [
+          "https://mawdoo3.com/طريقة_كبسه_لذيذة",
+          "https://www.hungrypaprikas.com/chicken-machboos/",
+          "https://www.196flavors.com/saudi-arabia-al-kabsa/"
+        ],
+        "بهار حلو": [
+          "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/",
+          "https://www.hungrypaprikas.com/chicken-machboos/"
+        ],
+        "جوزه الطيب": [
+          "https://www.webteb.com/diet/recipes/الكبسة-السعودية_567",
+          "https://www.196flavors.com/saudi-arabia-al-kabsa/"
+        ],
+        "كاري": [
+          "https://falasteenifoodie.com/saudi-chicken-kabsa/",
+          "https://www.munatycooking.com/kabsa/"
+        ]
+      },
+      "derived": {
+        "مكسرات": "with لوز"
+      },
+      "doubtful": {
+        "زعفران": [
+          "https://www.webteb.com/diet/recipes/الكبسة-السعودية_567"
+        ],
+        "بقدونس": [
+          "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/"
+        ],
+        "فلفل رومي": [
+          "https://www.justfood.tv/amp/وصفات/3075/طريقة-عمل-كبسة-الدجاج-الكويتية"
+        ],
+        "كاجو": [
+          "https://mawdoo3.com/طريقة_كبسه_لذيذة"
+        ],
+        "حمص": [
+          "https://www.webteb.com/diet/recipes/كبسة-بالدجاج_349"
+        ]
+      },
+      "leftOut": {}
+    },
+    "mandi-lahm": {
+      "name": "مندي لحم",
+      "sites": 11,
+      "core": {
+        "رز": [
+          "https://www.webteb.com/diet/recipes/مندي-اللحم_574",
+          "https://www.hungrypaprikas.com/lamb-mandi/",
+          "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-yemeni-mandi-1.1609266900467",
+          "https://www.youm7.com/story/2023/3/14/طريقة-عمل-مندي-الدجاج-فى-أسرع-وقت-وأسهل-خطوات/6114431",
+          "https://www.justfood.tv/amp/وصفات/2223/طريقة-عمل-كبسة-دجاج-مندي",
+          "https://www.edarabia.com/ar/?p=4470"
+        ],
+        "ليمون اسود": [
+          "https://www.webteb.com/diet/recipes/مندي-اللحم_574",
+          "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-yemeni-mandi-1.1609266900467",
+          "https://www.youm7.com/story/2023/3/14/طريقة-عمل-مندي-الدجاج-فى-أسرع-وقت-وأسهل-خطوات/6114431",
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://www.justfood.tv/amp/وصفات/30664/طريقة-عمل-مندي-الدجاج-مثل-المطاعم",
+          "https://www.hungrypaprikas.com/chicken-mandi-yemeni-chicken-rice/"
+        ],
+        "زبيب": [
+          "https://www.hungrypaprikas.com/lamb-mandi/",
+          "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-yemeni-mandi-1.1609266900467",
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://www.justfood.tv/amp/وصفات/30664/طريقة-عمل-مندي-الدجاج-مثل-المطاعم",
+          "https://mawdoo3.com/طريقة_عمل_مندي_اللحم_بالبرميل",
+          "https://cookingwithzahra.com/the-classic-chicken-mandi/"
+        ],
+        "زعفران": [
+          "https://www.hungrypaprikas.com/lamb-mandi/",
+          "https://www.youm7.com/story/2023/3/14/طريقة-عمل-مندي-الدجاج-فى-أسرع-وقت-وأسهل-خطوات/6114431",
+          "https://www.justfood.tv/amp/وصفات/2223/طريقة-عمل-كبسة-دجاج-مندي",
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://mawdoo3.com/طريقة_مندي_اللحم_بالبيت",
+          "https://cookingwithzahra.com/the-classic-chicken-mandi/"
+        ],
+        "طماطم": [
+          "https://www.hungrypaprikas.com/lamb-mandi/",
+          "https://www.youm7.com/story/2023/3/14/طريقة-عمل-مندي-الدجاج-فى-أسرع-وقت-وأسهل-خطوات/6114431",
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://al-ain.com/article/secrets-mandi-meat-home",
+          "https://mawdoo3.com/طريقة_مندي_اللحم_بالبيت",
+          "https://cookingwithzahra.com/the-classic-chicken-mandi/"
+        ],
+        "لوز": [
+          "https://www.hungrypaprikas.com/lamb-mandi/",
+          "https://www.justfood.tv/amp/وصفات/2223/طريقة-عمل-كبسة-دجاج-مندي",
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://cookingwithzahra.com/the-classic-chicken-mandi/",
+          "https://falasteenifoodie.com/yemeni-chicken-mandi/",
+          "https://www.munatycooking.com/yemeni-chicken-mandi/"
+        ],
+        "بقدونس": [
+          "https://www.hungrypaprikas.com/lamb-mandi/",
+          "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-yemeni-mandi-1.1609266900467",
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://cookingwithzahra.com/the-classic-chicken-mandi/"
+        ],
+        "كاري": [
+          "https://www.youm7.com/story/2023/3/14/طريقة-عمل-مندي-الدجاج-فى-أسرع-وقت-وأسهل-خطوات/6114431",
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://mawdoo3.com/طريقة_مندي_اللحم_بالبيت"
+        ],
+        "جزر": [
+          "https://www.youm7.com/story/2023/3/14/طريقة-عمل-مندي-الدجاج-فى-أسرع-وقت-وأسهل-خطوات/6114431",
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://mawdoo3.com/طريقة_مندي_اللحم_بالبيت"
+        ],
+        "مكسرات": [
+          "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-yemeni-mandi-1.1609266900467",
+          "https://www.edarabia.com/ar/?p=4470"
+        ],
+        "فلفل رومي": [
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://falasteenifoodie.com/yemeni-chicken-mandi/"
+        ],
+        "صلصه طماطم": [
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://mawdoo3.com/طريقة_مندي_اللحم_بالبيت"
+        ],
+        "خل": [
+          "https://www.edarabia.com/ar/?p=4470",
+          "https://al-ain.com/article/secrets-mandi-meat-home"
+        ],
+        "زبادي": [
+          "https://al-ain.com/article/secrets-mandi-meat-home",
+          "https://mawdoo3.com/طريقة_مندي_اللحم_بالبيت"
+        ]
+      },
+      "derived": {
+        "لبن": "with زبادي"
+      },
+      "doubtful": {
+        "صنوبر": [
+          "https://www.edarabia.com/ar/?p=4470"
+        ],
+        "كاجو": [
+          "https://www.edarabia.com/ar/?p=4470"
+        ],
+        "جوزه الطيب": [
+          "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-yemeni-mandi-1.1609266900467"
+        ],
+        "ماء ورد": [
+          "https://www.edarabia.com/ar/?p=4470"
+        ]
+      },
+      "leftOut": {
+        "دجاج": "وصفات مندي الدجاج، والاسم يقول لحم"
+      }
+    },
+    "jareesh": {
+      "name": "جريش",
+      "sites": 9,
+      "core": {
+        "زبادي": [
+          "https://www.webteb.com/diet/recipes/الجريش-السعودي_793",
+          "https://mawdoo3.com/طريقة_عمل_الجريش_السعودي",
+          "https://justfood.tv/amp/وصفات/30195/طريقة-عمل-الجريش-السعودي",
+          "https://thesecretstoeffectiverecipes.blogspot.com/2023/01/jareesh.html",
+          "https://prosandconsofrecipes.blogspot.com/2023/05/jareesh.html",
+          "https://tomaikens.co.uk/recipe/jareesh/"
+        ],
+        "دجاج": [
+          "https://www.webteb.com/diet/recipes/الجريش-السعودي_793",
+          "https://mawdoo3.com/طريقة_عمل_الجريش_السعودي",
+          "https://justfood.tv/amp/وصفات/30195/طريقة-عمل-الجريش-السعودي",
+          "https://tomaikens.co.uk/recipe/jareesh/",
+          "https://www.thebigsweettooth.com/?p=29073",
+          "https://www.foodmap.in/saudi-arabia/jareesh"
+        ],
+        "رز": [
+          "https://www.webteb.com/diet/recipes/الجريش-السعودي_793",
+          "https://mawdoo3.com/طريقة_عمل_الجريش_السعودي",
+          "https://justfood.tv/amp/وصفات/30195/طريقة-عمل-الجريش-السعودي",
+          "https://thesecretstoeffectiverecipes.blogspot.com/2023/01/jareesh.html",
+          "https://prosandconsofrecipes.blogspot.com/2023/05/jareesh.html"
+        ],
+        "ليمون اسود": [
+          "https://www.webteb.com/diet/recipes/الجريش-السعودي_793",
+          "https://justfood.tv/amp/وصفات/30195/طريقة-عمل-الجريش-السعودي",
+          "https://thesecretstoeffectiverecipes.blogspot.com/2023/01/jareesh.html",
+          "https://prosandconsofrecipes.blogspot.com/2023/05/jareesh.html"
+        ],
+        "لبن": [
+          "https://www.webteb.com/diet/recipes/الجريش-السعودي_793",
+          "https://mawdoo3.com/طريقة_عمل_الجريش_السعودي",
+          "https://justfood.tv/amp/وصفات/30195/طريقة-عمل-الجريش-السعودي"
+        ],
+        "صلصه طماطم": [
+          "https://www.webteb.com/diet/recipes/الجريش-السعودي_793",
+          "https://justfood.tv/amp/وصفات/30195/طريقة-عمل-الجريش-السعودي"
+        ],
+        "لحم غنم": [
+          "https://www.foodmap.in/saudi-arabia/jareesh",
+          "https://www.196flavors.com/iraq-harees-jareesh-harissa/"
+        ]
+      },
+      "derived": {
+        "قمح": "الجريش نفسه قمح مجروش",
+        "لحم": "with لحم غنم",
+        "طماطم": "with صلصه طماطم"
+      },
+      "doubtful": {
+        "حليب": [
+          "https://mawdoo3.com/طريقة_عمل_الجريش_السعودي"
+        ],
+        "بقدونس": [
+          "https://tomaikens.co.uk/recipe/jareesh/"
+        ],
+        "لحم حاشي": []
+      },
+      "leftOut": {}
+    },
+    "marqooq": {
+      "name": "مرقوق",
+      "sites": 9,
+      "core": {
+        "صلصه طماطم": [
+          "https://www.webteb.com/diet/recipes/المرقوق-بالخضار_862",
+          "https://justfood.tv/amp/وصفات/3694/طريقة-عمل-المرقوق-بالخضار",
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://theodehlicious.com/margoog-recipe/",
+          "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html"
+        ],
+        "طماطم": [
+          "https://www.webteb.com/diet/recipes/المرقوق-بالخضار_862",
+          "https://justfood.tv/amp/وصفات/3694/طريقة-عمل-المرقوق-بالخضار",
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://theodehlicious.com/margoog-recipe/",
+          "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html"
+        ],
+        "جزر": [
+          "https://www.webteb.com/diet/recipes/المرقوق-بالخضار_862",
+          "https://justfood.tv/amp/وصفات/3694/طريقة-عمل-المرقوق-بالخضار",
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://theodehlicious.com/margoog-recipe/",
+          "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html"
+        ],
+        "كوسا": [
+          "https://www.webteb.com/diet/recipes/المرقوق-بالخضار_862",
+          "https://justfood.tv/amp/وصفات/3694/طريقة-عمل-المرقوق-بالخضار",
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://theodehlicious.com/margoog-recipe/",
+          "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html"
+        ],
+        "ليمون اسود": [
+          "https://www.webteb.com/diet/recipes/المرقوق-بالخضار_862",
+          "https://justfood.tv/amp/وصفات/3694/طريقة-عمل-المرقوق-بالخضار",
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://theodehlicious.com/margoog-recipe/",
+          "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "https://butfirstchai.com/margooga-emirati-chicken-and-pastry/"
+        ],
+        "بطاطس": [
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://www.webteb.com/diet/recipes/المرقوق-بالدجاج_869",
+          "https://theodehlicious.com/margoog-recipe/",
+          "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html",
+          "https://butfirstchai.com/margooga-emirati-chicken-and-pastry/"
+        ],
+        "باذنجان": [
+          "https://www.webteb.com/diet/recipes/المرقوق-بالخضار_862",
+          "https://justfood.tv/amp/وصفات/3694/طريقة-عمل-المرقوق-بالخضار",
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html",
+          "https://www.arabnews.pk/node/2284356"
+        ],
+        "لحم": [
+          "https://justfood.tv/amp/وصفات/3694/طريقة-عمل-المرقوق-بالخضار",
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://www.webteb.com/diet/recipes/مرقوق-لحم_872",
+          "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html"
+        ],
+        "دجاج": [
+          "https://www.webteb.com/diet/recipes/المرقوق-بالدجاج_869",
+          "https://mawdoo3.com/طريقة_المرقوق",
+          "https://theodehlicious.com/margoog-recipe/",
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html",
+          "https://butfirstchai.com/margooga-emirati-chicken-and-pastry/"
+        ],
+        "قرع": [
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://www.webteb.com/diet/recipes/المرقوق-بالدجاج_869",
+          "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "https://www.arabnews.pk/node/2284356"
+        ],
+        "عجين": [
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://theodehlicious.com/margoog-recipe/",
+          "https://www.arabnews.pk/node/2284356"
+        ],
+        "دقيق بر": [
+          "https://mawdoo3.com/طريقة_عمل_المرقوق_باللحم_والخضار",
+          "https://butfirstchai.com/margooga-emirati-chicken-and-pastry/",
+          "https://www.arabnews.pk/node/2284356"
+        ],
+        "لحم غنم": [
+          "https://arabizitranslations.com/blog/that-translator-can-cook-margoog",
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html",
+          "https://cookpad.com/eng/recipes/801328"
+        ],
+        "دقيق": [
+          "https://www.webteb.com/diet/recipes/المرقوق-بالخضار_862",
+          "https://justfood.tv/amp/وصفات/3694/طريقة-عمل-المرقوق-بالخضار"
+        ],
+        "بقدونس": [
+          "https://www.webteb.com/diet/recipes/المرقوق-بالدجاج_869",
+          "https://cookpad.com/eng/recipes/801328"
+        ],
+        "فلفل رومي": [
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html",
+          "https://butfirstchai.com/margooga-emirati-chicken-and-pastry/"
+        ],
+        "خبز": [
+          "https://foodieparmod.blogspot.com/2025/07/how-to-make-margooga-traditional.html",
+          "https://cookpad.com/eng/recipes/801328"
+        ]
+      },
+      "derived": {
+        "لحم بقر": "بروتين مذكور في المصادر"
+      },
+      "doubtful": {
+        "فاصوليا خضراء": [
+          "https://mawdoo3.com/طريقة_المرقوق"
+        ],
+        "باميه": [],
+        "لحم حاشي": []
+      },
+      "leftOut": {}
+    },
+    "mataziz": {
+      "name": "مطازيز",
+      "sites": 5,
+      "core": {
+        "لحم": [
+          "https://www.webteb.com/diet/recipes/المطازيز_769",
+          "https://sotor.com/طريقة-عمل-المطازيز/",
+          "https://www.munatycooking.com/metazeez/",
+          "https://saudipedia.com/en/matazeez",
+          "https://mawdoo3.com/عمل_المطازيز_السعودية"
+        ],
+        "صلصه طماطم": [
+          "https://www.webteb.com/diet/recipes/المطازيز_769",
+          "https://sotor.com/طريقة-عمل-المطازيز/",
+          "https://www.munatycooking.com/metazeez/",
+          "https://mawdoo3.com/عمل_المطازيز_السعودية"
+        ],
+        "ليمون اسود": [
+          "https://www.webteb.com/diet/recipes/المطازيز_769",
+          "https://sotor.com/طريقة-عمل-المطازيز/",
+          "https://www.munatycooking.com/metazeez/",
+          "https://mawdoo3.com/عمل_المطازيز_السعودية"
+        ],
+        "طماطم": [
+          "https://www.webteb.com/diet/recipes/المطازيز_769",
+          "https://sotor.com/طريقة-عمل-المطازيز/",
+          "https://mawdoo3.com/عمل_المطازيز_السعودية"
+        ],
+        "جزر": [
+          "https://www.webteb.com/diet/recipes/المطازيز_769",
+          "https://www.munatycooking.com/metazeez/",
+          "https://mawdoo3.com/عمل_المطازيز_السعودية"
+        ],
+        "باذنجان": [
+          "https://www.webteb.com/diet/recipes/المطازيز_769",
+          "https://sotor.com/طريقة-عمل-المطازيز/",
+          "https://mawdoo3.com/عمل_المطازيز_السعودية"
+        ],
+        "كوسا": [
+          "https://www.webteb.com/diet/recipes/المطازيز_769",
+          "https://sotor.com/طريقة-عمل-المطازيز/",
+          "https://mawdoo3.com/عمل_المطازيز_السعودية"
+        ],
+        "دقيق بر": [
+          "https://www.webteb.com/diet/recipes/المطازيز_769",
+          "https://sotor.com/طريقة-عمل-المطازيز/",
+          "https://www.munatycooking.com/metazeez/"
+        ],
+        "عجين": [
+          "https://sotor.com/طريقة-عمل-المطازيز/",
+          "https://saudipedia.com/en/matazeez",
+          "https://mawdoo3.com/عمل_المطازيز_السعودية"
+        ],
+        "لحم غنم": [
+          "https://www.webteb.com/diet/recipes/المطازيز_769",
+          "https://www.munatycooking.com/metazeez/"
+        ],
+        "بطاطس": [
+          "https://sotor.com/طريقة-عمل-المطازيز/",
+          "https://www.munatycooking.com/metazeez/"
+        ],
+        "قرع": [
+          "https://sotor.com/طريقة-عمل-المطازيز/",
+          "https://mawdoo3.com/عمل_المطازيز_السعودية"
+        ]
+      },
+      "derived": {
+        "دقيق": "with عجين",
+        "لحم بقر": "نوع من لحم"
+      },
+      "doubtful": {
+        "فلفل رومي": [
+          "https://sotor.com/طريقة-عمل-المطازيز/"
+        ],
+        "فاصوليا خضراء": [],
+        "لحم حاشي": []
+      },
+      "leftOut": {}
+    },
+    "mutabbaq": {
+      "name": "مطبق",
+      "sites": 6,
+      "core": {
+        "بيض": [
+          "https://www.justfood.tv/amp/وصفات/30679/طريقة-عمل-المطبق-مثل-المطاعم",
+          "https://www.webteb.com/diet/recipes/المطبق_838",
+          "https://butfirstchai.com/saudi-mutabbaq-recipe/",
+          "https://theodehlicious.com/mutabbaq-recipe/",
+          "https://www.arabizitranslations.com/blog/that-translator-can-cook-mutabbaq",
+          "https://www.chefadora.com/recipe/mutabbaq-ukngloe2q1"
+        ],
+        "طماطم": [
+          "https://www.webteb.com/diet/recipes/المطبق_838",
+          "https://www.justfood.tv/amp/وصفات/29935/طريقة-عمل-المطبق-بالبيض-والكراث",
+          "https://butfirstchai.com/saudi-mutabbaq-recipe/",
+          "https://theodehlicious.com/mutabbaq-recipe/",
+          "https://www.arabizitranslations.com/blog/that-translator-can-cook-mutabbaq",
+          "https://www.chefadora.com/recipe/mutabbaq-ukngloe2q1"
+        ],
+        "دقيق": [
+          "https://www.justfood.tv/amp/وصفات/30679/طريقة-عمل-المطبق-مثل-المطاعم",
+          "https://www.webteb.com/diet/recipes/المطبق_838",
+          "https://butfirstchai.com/saudi-mutabbaq-recipe/",
+          "https://www.arabizitranslations.com/blog/that-translator-can-cook-mutabbaq",
+          "https://www.chefadora.com/recipe/mutabbaq-ukngloe2q1"
+        ],
+        "لحم مفروم": [
+          "https://www.justfood.tv/amp/وصفات/30679/طريقة-عمل-المطبق-مثل-المطاعم",
+          "https://www.webteb.com/diet/recipes/المطبق_838",
+          "https://butfirstchai.com/saudi-mutabbaq-recipe/",
+          "https://www.arabizitranslations.com/blog/that-translator-can-cook-mutabbaq",
+          "https://www.chefadora.com/recipe/mutabbaq-ukngloe2q1"
+        ],
+        "عجين": [
+          "https://www.justfood.tv/amp/وصفات/30679/طريقة-عمل-المطبق-مثل-المطاعم",
+          "https://butfirstchai.com/saudi-mutabbaq-recipe/",
+          "https://theodehlicious.com/mutabbaq-recipe/",
+          "https://www.arabizitranslations.com/blog/that-translator-can-cook-mutabbaq"
+        ],
+        "بصل اخضر": [
+          "https://www.webteb.com/diet/recipes/المطبق_838",
+          "https://butfirstchai.com/saudi-mutabbaq-recipe/",
+          "https://theodehlicious.com/mutabbaq-recipe/",
+          "https://www.chefadora.com/recipe/mutabbaq-ukngloe2q1"
+        ],
+        "جبن": [
+          "https://www.webteb.com/diet/recipes/المطبق-بالبيض_839",
+          "https://butfirstchai.com/saudi-mutabbaq-recipe/",
+          "https://theodehlicious.com/mutabbaq-recipe/",
+          "https://www.arabizitranslations.com/blog/that-translator-can-cook-mutabbaq"
+        ],
+        "كراث": [
+          "https://www.justfood.tv/amp/وصفات/30679/طريقة-عمل-المطبق-مثل-المطاعم",
+          "https://www.webteb.com/diet/recipes/المطبق-بالبيض_839",
+          "https://www.arabizitranslations.com/blog/that-translator-can-cook-mutabbaq"
+        ],
+        "جبن موزاريلا": [
+          "https://www.webteb.com/diet/recipes/المطبق-بالبيض_839",
+          "https://theodehlicious.com/mutabbaq-recipe/",
+          "https://www.arabizitranslations.com/blog/that-translator-can-cook-mutabbaq"
+        ],
+        "بقدونس": [
+          "https://www.justfood.tv/amp/وصفات/30679/طريقة-عمل-المطبق-مثل-المطاعم",
+          "https://theodehlicious.com/mutabbaq-recipe/"
+        ],
+        "دجاج": [
+          "https://butfirstchai.com/saudi-mutabbaq-recipe/",
+          "https://theodehlicious.com/mutabbaq-recipe/"
+        ]
+      },
+      "derived": {
+        "لحم": "with لحم مفروم",
+        "صلصه طماطم": "with طماطم",
+        "لحم غنم": "بروتين مذكور في المصادر",
+        "لحم بقر": "نوع من لحم"
+      },
+      "doubtful": {
+        "فلفل رومي": [
+          "https://www.webteb.com/diet/recipes/المطبق-بالبيض_839"
+        ],
+        "بهار حلو": [
+          "https://www.justfood.tv/amp/وصفات/30679/طريقة-عمل-المطبق-مثل-المطاعم"
+        ]
+      },
+      "leftOut": {}
+    },
+    "saleeg": {
+      "name": "سليق",
+      "sites": 8,
+      "core": {
+        "دجاج": [
+          "https://elbalad.news/6250251",
+          "https://www.justfood.tv/amp/وصفات/25003/طريقة-عمل-السليق-بالدجاج",
+          "https://www.webteb.com/diet/recipes/السليق_645",
+          "https://mawdoo3.com/طريقة_عمل_السليق",
+          "https://butfirstchai.com/saudi-saleeg/",
+          "https://www.middleeastmonitor.com/20170205-saleeg/"
+        ],
+        "رز": [
+          "https://elbalad.news/6250251",
+          "https://www.justfood.tv/amp/وصفات/25003/طريقة-عمل-السليق-بالدجاج",
+          "https://www.webteb.com/diet/recipes/السليق_645",
+          "https://mawdoo3.com/طريقة_عمل_السليق",
+          "https://butfirstchai.com/saudi-saleeg/",
+          "https://www.middleeastmonitor.com/20170205-saleeg/"
+        ],
+        "حليب": [
+          "https://elbalad.news/6250251",
+          "https://www.webteb.com/diet/recipes/السليق_645",
+          "https://mawdoo3.com/طريقة_عمل_السليق",
+          "https://butfirstchai.com/saudi-saleeg/",
+          "https://www.middleeastmonitor.com/20170205-saleeg/",
+          "https://www.munatycooking.com/saleeg/"
+        ],
+        "مستكه": [
+          "https://elbalad.news/6250251",
+          "https://www.justfood.tv/amp/وصفات/25003/طريقة-عمل-السليق-بالدجاج",
+          "https://mawdoo3.com/طريقة_عمل_السليق",
+          "https://butfirstchai.com/saudi-saleeg/",
+          "https://www.middleeastmonitor.com/20170205-saleeg/",
+          "https://arab.news/8t3mh"
+        ],
+        "صلصه طماطم": [
+          "https://elbalad.news/6250251",
+          "https://www.justfood.tv/amp/وصفات/25003/طريقة-عمل-السليق-بالدجاج",
+          "https://www.middleeastmonitor.com/20170205-saleeg/"
+        ],
+        "طماطم": [
+          "https://mawdoo3.com/طريقة_عمل_السليق",
+          "https://www.middleeastmonitor.com/20170205-saleeg/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "زعفران": [
+          "https://www.middleeastmonitor.com/20170205-saleeg/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "masoub": {
+      "name": "معصوب",
+      "sites": 4,
+      "core": {
+        "موز": [
+          "https://www.webteb.com/diet/recipes/المعصوب_772",
+          "https://mawdoo3.com/المعصوب_السعودي_بالموز_والتمر",
+          "https://www.edarabia.com/ar/?p=40274",
+          "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/yemeni-banana-bread-masoub/ashrwuax7"
+        ],
+        "عسل": [
+          "https://www.webteb.com/diet/recipes/المعصوب_772",
+          "https://mawdoo3.com/المعصوب_السعودي_بالموز_والتمر",
+          "https://www.edarabia.com/ar/?p=40274",
+          "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/yemeni-banana-bread-masoub/ashrwuax7"
+        ],
+        "قشطه": [
+          "https://www.webteb.com/diet/recipes/المعصوب_772",
+          "https://mawdoo3.com/المعصوب_السعودي_بالموز_والتمر",
+          "https://www.edarabia.com/ar/?p=40274"
+        ],
+        "حليب": [
+          "https://www.webteb.com/diet/recipes/المعصوب_772",
+          "https://mawdoo3.com/عمل_المعصوب_السعودي",
+          "https://www.edarabia.com/ar/?p=40274"
+        ],
+        "لوز": [
+          "https://www.webteb.com/diet/recipes/المعصوب_772",
+          "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/yemeni-banana-bread-masoub/ashrwuax7",
+          "https://mawdoo3.com/أسهل_طريقة_للمعصوب"
+        ],
+        "خبز": [
+          "https://mawdoo3.com/طريقة_المعصوب",
+          "https://www.edarabia.com/ar/?p=40274",
+          "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/yemeni-banana-bread-masoub/ashrwuax7"
+        ],
+        "خميره": [
+          "https://mawdoo3.com/المعصوب_السعودي_بالموز_والتمر",
+          "https://www.edarabia.com/ar/?p=40274"
+        ],
+        "دقيق بر": [
+          "https://mawdoo3.com/المعصوب_السعودي_بالموز_والتمر",
+          "https://www.edarabia.com/ar/?p=40274"
+        ],
+        "تمر": [
+          "https://mawdoo3.com/المعصوب_السعودي_بالموز_والتمر",
+          "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/yemeni-banana-bread-masoub/ashrwuax7"
+        ],
+        "كريمه": [
+          "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/yemeni-banana-bread-masoub/ashrwuax7",
+          "https://mawdoo3.com/أسهل_طريقة_للمعصوب"
+        ]
+      },
+      "derived": {
+        "مكسرات": "with لوز",
+        "دقيق": "with دقيق بر"
+      },
+      "doubtful": {
+        "زبيب": [
+          "https://mawdoo3.com/طريقة_المعصوب"
+        ],
+        "جبن": [
+          "https://mawdoo3.com/طريقة_المعصوب"
+        ],
+        "فستق": []
+      },
+      "leftOut": {
+        "شوفان": "بديل صحي للخبز"
+      },
+      "note": "أكلة فطور حلوة، وتنعمل بخبز بر أو خبز عادي؛ حسبنا الثنتين"
+    },
+    "thareed": {
+      "name": "ثريد",
+      "sites": 7,
+      "core": {
+        "جزر": [
+          "https://www.webteb.com/diet/recipes/ثريد-لحم_144",
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://gulfnews.com/going-out/iftar-recipe-of-the-day-thareed-laham-1.1841321",
+          "https://www.thenationalnews.com/lifestyle/food/ramadan-recipe-thareed-meat-and-vegetable-stew-with-regag-bread-1.1204500",
+          "https://www.thebigsweettooth.com/?p=26863",
+          "https://spinneys.com/ar-ae/recipes/lamb-tharid/?pdf=1"
+        ],
+        "بطاطس": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://gulfnews.com/going-out/iftar-recipe-of-the-day-thareed-laham-1.1841321",
+          "https://www.thenationalnews.com/lifestyle/food/ramadan-recipe-thareed-meat-and-vegetable-stew-with-regag-bread-1.1204500",
+          "https://www.thebigsweettooth.com/?p=26863",
+          "https://www.emaratalyoum.com/life/four-sides/2018-05-26-1.1102626",
+          "https://spinneys.com/ar-ae/recipes/lamb-tharid/?pdf=1"
+        ],
+        "ليمون اسود": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://gulfnews.com/going-out/iftar-recipe-of-the-day-thareed-laham-1.1841321",
+          "https://www.thenationalnews.com/lifestyle/food/ramadan-recipe-thareed-meat-and-vegetable-stew-with-regag-bread-1.1204500",
+          "https://www.thebigsweettooth.com/?p=26863",
+          "https://www.emaratalyoum.com/life/four-sides/2018-05-26-1.1102626",
+          "https://spinneys.com/ar-ae/recipes/lamb-tharid/?pdf=1"
+        ],
+        "طماطم": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://gulfnews.com/going-out/iftar-recipe-of-the-day-thareed-laham-1.1841321",
+          "https://www.thenationalnews.com/lifestyle/food/ramadan-recipe-thareed-meat-and-vegetable-stew-with-regag-bread-1.1204500",
+          "https://www.thebigsweettooth.com/?p=26863",
+          "https://spinneys.com/ar-ae/recipes/lamb-tharid/?pdf=1"
+        ],
+        "خبز": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://gulfnews.com/going-out/iftar-recipe-of-the-day-thareed-laham-1.1841321",
+          "https://www.thenationalnews.com/lifestyle/food/ramadan-recipe-thareed-meat-and-vegetable-stew-with-regag-bread-1.1204500",
+          "https://www.emaratalyoum.com/life/four-sides/2018-05-26-1.1102626",
+          "https://spinneys.com/ar-ae/recipes/lamb-tharid/?pdf=1"
+        ],
+        "صلصه طماطم": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://www.thenationalnews.com/lifestyle/food/ramadan-recipe-thareed-meat-and-vegetable-stew-with-regag-bread-1.1204500",
+          "https://www.thebigsweettooth.com/?p=26863",
+          "https://spinneys.com/ar-ae/recipes/lamb-tharid/?pdf=1"
+        ],
+        "لحم غنم": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://gulfnews.com/going-out/iftar-recipe-of-the-day-thareed-laham-1.1841321",
+          "https://www.thenationalnews.com/lifestyle/food/ramadan-recipe-thareed-meat-and-vegetable-stew-with-regag-bread-1.1204500",
+          "https://www.thebigsweettooth.com/?p=26863"
+        ],
+        "لحم": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://www.thebigsweettooth.com/?p=26863",
+          "https://www.emaratalyoum.com/life/four-sides/2018-05-26-1.1102626",
+          "https://spinneys.com/ar-ae/recipes/lamb-tharid/?pdf=1"
+        ],
+        "كوسا": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://www.thenationalnews.com/lifestyle/food/ramadan-recipe-thareed-meat-and-vegetable-stew-with-regag-bread-1.1204500",
+          "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-thareed-or-meat-broth-1.1609266504369",
+          "https://www.emaratalyoum.com/life/four-sides/2018-05-26-1.1102626"
+        ],
+        "رقاق": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://gulfnews.com/going-out/iftar-recipe-of-the-day-thareed-laham-1.1841321",
+          "https://www.thenationalnews.com/lifestyle/food/ramadan-recipe-thareed-meat-and-vegetable-stew-with-regag-bread-1.1204500"
+        ],
+        "قرع": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF",
+          "https://gulfnews.com/going-out/iftar-recipe-of-the-day-thareed-laham-1.1841321",
+          "https://www.thebigsweettooth.com/?p=26863"
+        ],
+        "زعفران": [
+          "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-thareed-or-meat-broth-1.1609266504369",
+          "https://mawdoo3.com/طريقة_عمل_الثريد_السعودي",
+          "https://www.emaratalyoum.com/life/four-sides/2018-05-26-1.1102626"
+        ],
+        "لحم بقر": [
+          "https://www.webteb.com/diet/recipes/ثريد-لحم_144",
+          "https://mawdoo3.com/طريقة_عمل_صالونة_الثريد"
+        ]
+      },
+      "derived": {
+        "دجاج": "بروتين مذكور في المصادر"
+      },
+      "doubtful": {
+        "باذنجان": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF"
+        ],
+        "حمص": [
+          "https://mawdoo3.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D8%AB%D8%B1%D9%8A%D8%AF"
+        ],
+        "لحم حاشي": []
+      },
+      "leftOut": {},
+      "note": "يختلف من بيت لبيت (خليجي وسعودي)؛ حسبنا خضار الكل"
+    },
+    "bukhari-rice": {
+      "name": "رز بخاري",
+      "sites": 8,
+      "core": {
+        "دجاج": [
+          "https://www.webteb.com/diet/recipes/الرز-البخاري_445",
+          "https://mawdoo3.com/طريقة_أرز_البخاري_بالدجاج",
+          "https://www.justfood.tv/amp/وصفات/31992/طريقة-عمل-رز-بخاري-مثل-المطاعم",
+          "https://www.sayidaty.net/node/183326",
+          "https://falasteenifoodie.com/bukhari-rice-ruz-bukhari/",
+          "https://www.maggiarabia.com/en/recipes/roz-bokhari-with-chicken"
+        ],
+        "جزر": [
+          "https://www.webteb.com/diet/recipes/الرز-البخاري_445",
+          "https://mawdoo3.com/طريقة_أرز_البخاري_بالدجاج",
+          "https://www.justfood.tv/amp/وصفات/31992/طريقة-عمل-رز-بخاري-مثل-المطاعم",
+          "https://www.sayidaty.net/node/183326",
+          "https://falasteenifoodie.com/bukhari-rice-ruz-bukhari/",
+          "https://www.maggiarabia.com/en/recipes/roz-bokhari-with-chicken"
+        ],
+        "طماطم": [
+          "https://www.webteb.com/diet/recipes/الرز-البخاري_445",
+          "https://mawdoo3.com/طريقة_أرز_البخاري_بالدجاج",
+          "https://www.justfood.tv/amp/وصفات/31992/طريقة-عمل-رز-بخاري-مثل-المطاعم",
+          "https://www.sayidaty.net/node/183326",
+          "https://gulfnews.com/amp/food/cooking-cuisines/chicken-or-lamb-rice-boukari-1.1609831084007",
+          "https://awadnahas.com/en/?p=37787"
+        ],
+        "زبيب": [
+          "https://www.webteb.com/diet/recipes/أرز-بخاري_99",
+          "https://www.justfood.tv/amp/وصفات/31992/طريقة-عمل-رز-بخاري-مثل-المطاعم",
+          "https://www.sayidaty.net/node/183326",
+          "https://www.maggiarabia.com/en/recipes/roz-bokhari-with-chicken",
+          "https://gulfnews.com/amp/food/cooking-cuisines/chicken-or-lamb-rice-boukari-1.1609831084007",
+          "https://awadnahas.com/en/?p=37787"
+        ],
+        "صلصه طماطم": [
+          "https://www.webteb.com/diet/recipes/الرز-البخاري_445",
+          "https://www.justfood.tv/amp/وصفات/31992/طريقة-عمل-رز-بخاري-مثل-المطاعم",
+          "https://www.sayidaty.net/node/183326",
+          "https://www.maggiarabia.com/en/recipes/roz-bokhari-with-chicken",
+          "https://awadnahas.com/en/?p=37787"
+        ],
+        "لوز": [
+          "https://www.webteb.com/diet/recipes/أرز-بخاري_99",
+          "https://www.sayidaty.net/node/183326",
+          "https://www.maggiarabia.com/en/recipes/roz-bokhari-with-chicken",
+          "https://gulfnews.com/amp/food/cooking-cuisines/chicken-or-lamb-rice-boukari-1.1609831084007"
+        ],
+        "صنوبر": [
+          "https://www.sayidaty.net/node/183326",
+          "https://gulfnews.com/amp/food/cooking-cuisines/chicken-or-lamb-rice-boukari-1.1609831084007",
+          "https://awadnahas.com/en/?p=37787"
+        ],
+        "فلفل رومي": [
+          "https://www.webteb.com/diet/recipes/الرز-البخاري_445",
+          "https://mawdoo3.com/طريقة_أرز_البخاري_بالدجاج"
+        ],
+        "حمص": [
+          "https://www.webteb.com/diet/recipes/أرز-بخاري_99",
+          "https://mawdoo3.com/طريقة_أرز_البخاري_بالدجاج"
+        ],
+        "ليمون اسود": [
+          "https://www.justfood.tv/amp/وصفات/31992/طريقة-عمل-رز-بخاري-مثل-المطاعم",
+          "https://falasteenifoodie.com/bukhari-rice-ruz-bukhari/"
+        ]
+      },
+      "derived": {
+        "مكسرات": "with لوز",
+        "لحم": "بروتين مذكور في المصادر",
+        "لحم غنم": "بروتين مذكور في المصادر",
+        "لحم بقر": "بروتين مذكور في المصادر"
+      },
+      "doubtful": {
+        "زعفران": [
+          "https://falasteenifoodie.com/bukhari-rice-ruz-bukhari/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "makbous-rubyan": {
+      "name": "مكبوس ربيان",
+      "sites": 6,
+      "core": {
+        "رز": [
+          "https://www.webteb.com/diet/recipes/مجبوس-روبيان_821",
+          "https://www.thebigsweettooth.com/wprm_print/recipe/27837",
+          "https://butfirstchai.com/machboos-rubyan-prawns-and-rice/",
+          "https://www.abowlofsugar.com/post/qatari-shrimp-risotto-mashbuss-rubyan",
+          "https://mawdoo3.com/طريقة_عمل_مجبوس_الروبيان"
+        ],
+        "ليمون اسود": [
+          "https://www.webteb.com/diet/recipes/مجبوس-روبيان_821",
+          "https://www.thebigsweettooth.com/wprm_print/recipe/27837",
+          "https://butfirstchai.com/machboos-rubyan-prawns-and-rice/",
+          "https://www.abowlofsugar.com/post/qatari-shrimp-risotto-mashbuss-rubyan",
+          "https://mawdoo3.com/طريقة_عمل_مجبوس_الروبيان"
+        ],
+        "طماطم": [
+          "https://www.webteb.com/diet/recipes/مجبوس-روبيان_821",
+          "https://www.thebigsweettooth.com/wprm_print/recipe/27837",
+          "https://butfirstchai.com/machboos-rubyan-prawns-and-rice/",
+          "https://www.abowlofsugar.com/post/qatari-shrimp-risotto-mashbuss-rubyan",
+          "https://mawdoo3.com/طريقة_عمل_مجبوس_الروبيان"
+        ],
+        "صلصه طماطم": [
+          "https://www.thebigsweettooth.com/wprm_print/recipe/27837",
+          "https://www.abowlofsugar.com/post/qatari-shrimp-risotto-mashbuss-rubyan",
+          "https://mawdoo3.com/طريقة_عمل_مجبوس_الروبيان"
+        ],
+        "جرام ماسالا": [
+          "https://www.webteb.com/diet/recipes/مجبوس-روبيان_821",
+          "https://butfirstchai.com/machboos-rubyan-prawns-and-rice/"
+        ],
+        "فلفل رومي": [
+          "https://www.webteb.com/diet/recipes/مجبوس-روبيان_821",
+          "https://butfirstchai.com/machboos-rubyan-prawns-and-rice/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "جوزه الطيب": [
+          "https://www.abowlofsugar.com/post/qatari-shrimp-risotto-mashbuss-rubyan"
+        ],
+        "بطاطس": [
+          "https://mawdoo3.com/طريقة_عمل_مجبوس_الروبيان"
+        ],
+        "بقدونس": [
+          "https://www.abowlofsugar.com/post/qatari-shrimp-risotto-mashbuss-rubyan"
+        ]
+      },
+      "leftOut": {}
+    },
+    "qursan": {
+      "name": "قرصان",
+      "sites": 5,
+      "core": {
+        "لحم": [
+          "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان",
+          "https://www.webteb.com/diet/recipes/القرصان_776",
+          "https://mawdoo3.com/طريقة_عمل_القرصان",
+          "https://cookpad.com/eng/recipes/801470"
+        ],
+        "ليمون اسود": [
+          "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان",
+          "https://www.webteb.com/diet/recipes/القرصان_776",
+          "https://mawdoo3.com/طريقة_عمل_القرصان",
+          "https://cookpad.com/eng/recipes/801470"
+        ],
+        "طماطم": [
+          "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان",
+          "https://www.webteb.com/diet/recipes/القرصان_776",
+          "https://mawdoo3.com/طريقة_عمل_القرصان",
+          "https://cookpad.com/eng/recipes/801470"
+        ],
+        "رقاق": [
+          "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان",
+          "https://mawdoo3.com/طريقة_عمل_القرصان",
+          "https://cookpad.com/eng/recipes/801470",
+          "https://saudipedia.com/en/al-qursan"
+        ],
+        "دقيق": [
+          "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان",
+          "https://www.webteb.com/diet/recipes/القرصان_776",
+          "https://mawdoo3.com/طريقة_عمل_القرصان",
+          "https://cookpad.com/eng/recipes/801470"
+        ],
+        "قرع": [
+          "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان",
+          "https://mawdoo3.com/طريقة_عمل_القرصان",
+          "https://cookpad.com/eng/recipes/801470"
+        ],
+        "كوسا": [
+          "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان",
+          "https://mawdoo3.com/طريقة_عمل_القرصان",
+          "https://cookpad.com/eng/recipes/801470"
+        ],
+        "باذنجان": [
+          "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان",
+          "https://mawdoo3.com/طريقة_عمل_القرصان",
+          "https://cookpad.com/eng/recipes/801470"
+        ],
+        "صلصه طماطم": [
+          "https://www.webteb.com/diet/recipes/القرصان_776",
+          "https://mawdoo3.com/طريقة_عمل_القرصان",
+          "https://cookpad.com/eng/recipes/801470"
+        ],
+        "عجين": [
+          "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان",
+          "https://saudipedia.com/en/al-qursan"
+        ],
+        "فاصوليا خضراء": [
+          "https://www.webteb.com/diet/recipes/القرصان_776",
+          "https://cookpad.com/eng/recipes/801470"
+        ]
+      },
+      "derived": {
+        "خبز": "with رقاق",
+        "لحم غنم": "نوع من لحم",
+        "لحم بقر": "نوع من لحم"
+      },
+      "doubtful": {
+        "جزر": [
+          "https://justfood.tv/amp/وصفات/25169/طريقة-عمل-القرصان"
+        ],
+        "دقيق بر": [
+          "https://saudipedia.com/en/al-qursan"
+        ],
+        "بطاطس": [],
+        "لحم حاشي": []
+      },
+      "leftOut": {}
+    },
+    "koshary": {
+      "name": "كشري",
+      "sites": 9,
+      "core": {
+        "رز": [
+          "https://quirkyfoodster.com/recipes/koshari/",
+          "https://www.196flavors.com/egypt-koshari/",
+          "https://cookpad.com/eng/recipes/25278550",
+          "https://www.webteb.com/diet/recipes/الكشري_87",
+          "https://www.hungrypaprikas.com/authentic-koshari/",
+          "https://zaatarandzaytoun.com/koshari/"
+        ],
+        "عدس": [
+          "https://quirkyfoodster.com/recipes/koshari/",
+          "https://www.196flavors.com/egypt-koshari/",
+          "https://cookpad.com/eng/recipes/25278550",
+          "https://www.webteb.com/diet/recipes/الكشري_87",
+          "https://www.hungrypaprikas.com/authentic-koshari/",
+          "https://zaatarandzaytoun.com/koshari/"
+        ],
+        "معكرونه": [
+          "https://quirkyfoodster.com/recipes/koshari/",
+          "https://www.196flavors.com/egypt-koshari/",
+          "https://cookpad.com/eng/recipes/25278550",
+          "https://www.webteb.com/diet/recipes/الكشري_87",
+          "https://www.hungrypaprikas.com/authentic-koshari/",
+          "https://zaatarandzaytoun.com/koshari/"
+        ],
+        "صلصه طماطم": [
+          "https://quirkyfoodster.com/recipes/koshari/",
+          "https://www.196flavors.com/egypt-koshari/",
+          "https://cookpad.com/eng/recipes/25278550",
+          "https://www.webteb.com/diet/recipes/الكشري_87",
+          "https://www.hungrypaprikas.com/authentic-koshari/",
+          "https://zaatarandzaytoun.com/koshari/"
+        ],
+        "خل": [
+          "https://quirkyfoodster.com/recipes/koshari/",
+          "https://www.196flavors.com/egypt-koshari/",
+          "https://cookpad.com/eng/recipes/25278550",
+          "https://www.hungrypaprikas.com/authentic-koshari/",
+          "https://zaatarandzaytoun.com/koshari/",
+          "https://thematbakh.com/egyptian-recipe-for-koshari/"
+        ],
+        "حمص": [
+          "https://quirkyfoodster.com/recipes/koshari/",
+          "https://www.196flavors.com/egypt-koshari/",
+          "https://www.hungrypaprikas.com/authentic-koshari/",
+          "https://thematbakh.com/egyptian-recipe-for-koshari/",
+          "https://www.curiouscuisiniere.com/kushari/",
+          "https://www.munatycooking.com/egyptian-koshari/"
+        ],
+        "طماطم": [
+          "https://www.196flavors.com/egypt-koshari/",
+          "https://www.webteb.com/diet/recipes/الكشري_87",
+          "https://zaatarandzaytoun.com/koshari/",
+          "https://thematbakh.com/egyptian-recipe-for-koshari/",
+          "https://www.curiouscuisiniere.com/kushari/",
+          "https://www.munatycooking.com/egyptian-koshari/"
+        ],
+        "دقيق": [
+          "https://www.hungrypaprikas.com/authentic-koshari/",
+          "https://thematbakh.com/egyptian-recipe-for-koshari/",
+          "https://www.curiouscuisiniere.com/kushari/"
+        ],
+        "نشا": [
+          "https://www.hungrypaprikas.com/authentic-koshari/",
+          "https://zaatarandzaytoun.com/koshari/"
+        ],
+        "شعيريه": [
+          "https://zaatarandzaytoun.com/koshari/",
+          "https://www.munatycooking.com/egyptian-koshari/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "جوزه الطيب": [
+          "https://www.curiouscuisiniere.com/kushari/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "maqluba": {
+      "name": "مقلوبة",
+      "sites": 8,
+      "core": {
+        "رز": [
+          "https://www.webteb.com/diet/recipes/المقلوبة_14",
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/",
+          "https://www.196flavors.com/makluba/",
+          "https://falasteenifoodie.com/chicken-maqluba-flipped-upside-down/"
+        ],
+        "بطاطس": [
+          "https://www.webteb.com/diet/recipes/المقلوبة_14",
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/",
+          "https://falasteenifoodie.com/chicken-maqluba-flipped-upside-down/",
+          "https://www.munatycooking.com/maqluba/"
+        ],
+        "باذنجان": [
+          "https://www.webteb.com/diet/recipes/المقلوبة_14",
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/",
+          "https://www.196flavors.com/makluba/",
+          "https://spinneys.com/ar-ae/recipes/lamb-maqloubeh/"
+        ],
+        "قرنبيط": [
+          "https://www.webteb.com/diet/recipes/المقلوبة_14",
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/",
+          "https://falasteenifoodie.com/chicken-maqluba-flipped-upside-down/",
+          "https://www.munatycooking.com/maqluba/"
+        ],
+        "طماطم": [
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/",
+          "https://falasteenifoodie.com/chicken-maqluba-flipped-upside-down/",
+          "https://spinneys.com/ar-ae/recipes/lamb-maqloubeh/"
+        ],
+        "لحم غنم": [
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/",
+          "https://www.196flavors.com/makluba/",
+          "https://www.munatycooking.com/maqluba/",
+          "https://spinneys.com/ar-ae/recipes/lamb-maqloubeh/"
+        ],
+        "دجاج": [
+          "https://www.webteb.com/diet/recipes/المقلوبة_14",
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "https://falasteenifoodie.com/chicken-maqluba-flipped-upside-down/",
+          "https://www.fufuskitchen.com/chicken-makloubeh/"
+        ],
+        "لحم بقر": [
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://www.196flavors.com/makluba/",
+          "https://www.munatycooking.com/maqluba/"
+        ],
+        "صنوبر": [
+          "https://www.webteb.com/diet/recipes/المقلوبة_14",
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "https://www.hungrypaprikas.com/maqluba/"
+        ],
+        "لحم": [
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/",
+          "https://www.munatycooking.com/maqluba/"
+        ],
+        "بهار حلو": [
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/",
+          "https://www.196flavors.com/makluba/"
+        ],
+        "صلصه طماطم": [
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://www.fufuskitchen.com/chicken-makloubeh/",
+          "https://spinneys.com/ar-ae/recipes/lamb-maqloubeh/"
+        ],
+        "بقدونس": [
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/",
+          "https://www.munatycooking.com/maqluba/"
+        ],
+        "جزر": [
+          "https://www.webteb.com/diet/recipes/المقلوبة_14",
+          "https://www.fufuskitchen.com/chicken-makloubeh/"
+        ],
+        "مكسرات": [
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة",
+          "https://www.munatycooking.com/maqluba/"
+        ],
+        "فلفل رومي": [
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://spinneys.com/ar-ae/recipes/lamb-maqloubeh/"
+        ],
+        "لوز": [
+          "https://www.hungrypaprikas.com/maqluba/",
+          "https://www.fufuskitchen.com/maqluba-makloubeh-with-lamb-arabic-rice-dish/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "زبادي": [
+          "https://spinneys.com/ar-ae/recipes/lamb-maqloubeh/"
+        ],
+        "ذره": [
+          "https://mawdoo3.com/طريقة_عمل_المقلوبة"
+        ]
+      },
+      "leftOut": {}
+    },
+    "mansaf": {
+      "name": "منسف",
+      "sites": 7,
+      "core": {
+        "رز": [
+          "https://www.webteb.com/diet/recipes/المنسف_9",
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+          "https://www.hungrypaprikas.com/mansaf/",
+          "https://www.fufuskitchen.com/mansaf-2/",
+          "https://falasteenifoodie.com/authentic-mansaf/"
+        ],
+        "بقدونس": [
+          "https://www.webteb.com/diet/recipes/المنسف_9",
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+          "https://www.hungrypaprikas.com/mansaf/",
+          "https://www.fufuskitchen.com/mansaf-2/",
+          "https://www.munatycooking.com/mansaf-recipe/"
+        ],
+        "لحم غنم": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+          "https://www.hungrypaprikas.com/mansaf/",
+          "https://www.fufuskitchen.com/mansaf-2/",
+          "https://falasteenifoodie.com/authentic-mansaf/",
+          "https://www.munatycooking.com/mansaf-recipe/"
+        ],
+        "رقاق": [
+          "https://www.webteb.com/diet/recipes/المنسف_9",
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+          "https://www.hungrypaprikas.com/mansaf/",
+          "https://www.fufuskitchen.com/mansaf-2/"
+        ],
+        "خبز": [
+          "https://www.webteb.com/diet/recipes/المنسف_9",
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+          "https://www.hungrypaprikas.com/mansaf/",
+          "https://www.fufuskitchen.com/mansaf-2/"
+        ],
+        "زبادي": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+          "https://www.fufuskitchen.com/mansaf-2/",
+          "https://falasteenifoodie.com/authentic-mansaf/",
+          "https://www.munatycooking.com/mansaf-recipe/"
+        ],
+        "لحم": [
+          "https://www.webteb.com/diet/recipes/المنسف_9",
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+          "https://www.munatycooking.com/mansaf-recipe/"
+        ],
+        "جميد": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "https://www.hungrypaprikas.com/mansaf/",
+          "https://www.fufuskitchen.com/mansaf-2/",
+          "https://falasteenifoodie.com/authentic-mansaf/"
+        ],
+        "نشا": [
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+          "https://www.hungrypaprikas.com/mansaf/",
+          "https://www.fufuskitchen.com/mansaf-2/",
+          "https://www.munatycooking.com/mansaf-recipe/"
+        ],
+        "لبن": [
+          "https://www.webteb.com/diet/recipes/المنسف_9",
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/"
+        ],
+        "لوز": [
+          "https://www.webteb.com/diet/recipes/المنسف_9",
+          "https://www.hungrypaprikas.com/mansaf/",
+          "https://www.fufuskitchen.com/mansaf-2/"
+        ],
+        "حليب": [
+          "https://www.webteb.com/diet/recipes/المنسف_9",
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/"
+        ],
+        "صنوبر": [
+          "https://www.webteb.com/diet/recipes/المنسف_9",
+          "https://www.munatycooking.com/mansaf-recipe/"
+        ],
+        "مكسرات": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-منسف-اللحم/",
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/"
+        ],
+        "بصل اخضر": [
+          "https://sotor.com/طريقة-عمل-المنسف-الأردني/",
+          "https://www.fufuskitchen.com/mansaf-2/"
+        ]
+      },
+      "derived": {
+        "لحم بقر": "نوع من لحم"
+      },
+      "doubtful": {
+        "لبنه": [
+          "https://falasteenifoodie.com/authentic-mansaf/"
+        ],
+        "فستق": []
+      },
+      "leftOut": {}
+    },
+    "warak-enab": {
+      "name": "ورق عنب",
+      "sites": 10,
+      "core": {
+        "رز": [
+          "https://mawdoo3.com/طريقة_ورق_العنب_بالزيت",
+          "https://www.webteb.com/diet/recipes/ورق-العنب_549",
+          "https://specialarabia.com/ar/article/9733-طريقة-عمل-ورق-العنب",
+          "https://www.hungrypaprikas.com/warak-enab/",
+          "https://zaatarandzaytoun.com/grape-leaves/",
+          "https://www.196flavors.com/yarpaq-dolmasi-dolma/"
+        ],
+        "بقدونس": [
+          "https://mawdoo3.com/طريقة_ورق_العنب_بالزيت",
+          "https://www.webteb.com/diet/recipes/ورق-العنب_549",
+          "https://specialarabia.com/ar/article/9733-طريقة-عمل-ورق-العنب",
+          "https://zaatarandzaytoun.com/grape-leaves/",
+          "https://falasteenifoodie.com/stuffed-grape-leaves-recipe/",
+          "https://cosetteskitchen.com/grapeleaves"
+        ],
+        "طماطم": [
+          "https://mawdoo3.com/طريقة_ورق_العنب_بالزيت",
+          "https://www.webteb.com/diet/recipes/ورق-العنب_549",
+          "https://specialarabia.com/ar/article/9733-طريقة-عمل-ورق-العنب",
+          "https://thematbakh.com/stuffed-grape-leaves-warak-enab/",
+          "https://falasteenifoodie.com/stuffed-grape-leaves-recipe/",
+          "https://cosetteskitchen.com/grapeleaves"
+        ],
+        "بهار حلو": [
+          "https://mawdoo3.com/طريقة_ورق_العنب_بالزيت",
+          "https://www.hungrypaprikas.com/warak-enab/",
+          "https://thematbakh.com/stuffed-grape-leaves-warak-enab/",
+          "https://cosetteskitchen.com/grapeleaves",
+          "https://www.munatycooking.com/stuffed-grape-leaves/"
+        ],
+        "لحم مفروم": [
+          "https://specialarabia.com/ar/article/9733-طريقة-عمل-ورق-العنب",
+          "https://www.hungrypaprikas.com/warak-enab/",
+          "https://zaatarandzaytoun.com/grape-leaves/",
+          "https://www.196flavors.com/yarpaq-dolmasi-dolma/",
+          "https://thematbakh.com/stuffed-grape-leaves-warak-enab/"
+        ],
+        "بطاطس": [
+          "https://specialarabia.com/ar/article/9733-طريقة-عمل-ورق-العنب",
+          "https://www.hungrypaprikas.com/warak-enab/",
+          "https://falasteenifoodie.com/stuffed-grape-leaves-recipe/",
+          "https://cosetteskitchen.com/grapeleaves",
+          "https://www.munatycooking.com/stuffed-grape-leaves/"
+        ],
+        "نعناع": [
+          "https://mawdoo3.com/طريقة_ورق_العنب_بالزيت",
+          "https://zaatarandzaytoun.com/grape-leaves/",
+          "https://www.196flavors.com/yarpaq-dolmasi-dolma/",
+          "https://www.munatycooking.com/stuffed-grape-leaves/"
+        ],
+        "دبس رمان": [
+          "https://mawdoo3.com/طريقة_ورق_العنب_بالزيت",
+          "https://www.hungrypaprikas.com/iraqi-dolma/",
+          "https://falasteenifoodie.com/stuffed-grape-leaves-recipe/"
+        ],
+        "بصل اخضر": [
+          "https://www.webteb.com/diet/recipes/ورق-العنب_549",
+          "https://falasteenifoodie.com/stuffed-grape-leaves-recipe/"
+        ],
+        "فلفل رومي": [
+          "https://www.webteb.com/diet/recipes/ورق-العنب_549",
+          "https://www.hungrypaprikas.com/iraqi-dolma/"
+        ],
+        "لحم غنم": [
+          "https://www.hungrypaprikas.com/warak-enab/",
+          "https://thematbakh.com/stuffed-grape-leaves-warak-enab/"
+        ],
+        "صلصه طماطم": [
+          "https://www.hungrypaprikas.com/iraqi-dolma/",
+          "https://zaatarandzaytoun.com/grape-leaves/"
+        ]
+      },
+      "derived": {
+        "لحم": "with لحم غنم",
+        "لحم بقر": "بروتين مذكور في المصادر"
+      },
+      "doubtful": {
+        "كوسا": [
+          "https://www.hungrypaprikas.com/iraqi-dolma/"
+        ],
+        "شبت": [
+          "https://www.196flavors.com/yarpaq-dolmasi-dolma/"
+        ],
+        "ملح ليمون": [
+          "https://www.hungrypaprikas.com/iraqi-dolma/"
+        ],
+        "زبادي": [
+          "https://www.196flavors.com/yarpaq-dolmasi-dolma/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "kibbeh": {
+      "name": "كبة",
+      "sites": 10,
+      "core": {
+        "برغل": [
+          "https://www.webteb.com/diet/recipes/كبة-مقلية_368",
+          "https://mawdoo3.com/طريقة_عمل_الكبة_المقلية_السورية",
+          "https://sotor.com/طريقة-عمل-الكبة-المقلية/",
+          "https://www.sbs.com.au/food/recipes/kibbeh",
+          "https://zaatarandzaytoun.com/cheats-kibbeh/",
+          "https://www.196flavors.com/iraq-kibbeh/"
+        ],
+        "لحم مفروم": [
+          "https://www.webteb.com/diet/recipes/كبة-مقلية_368",
+          "https://mawdoo3.com/طريقة_عمل_الكبة_المقلية_السورية",
+          "https://sotor.com/طريقة-عمل-الكبة-المقلية/",
+          "https://www.sbs.com.au/food/recipes/kibbeh",
+          "https://zaatarandzaytoun.com/cheats-kibbeh/",
+          "https://thematbakh.com/baked-stuffed-kibbeh/"
+        ],
+        "صنوبر": [
+          "https://www.webteb.com/diet/recipes/الكبة_361",
+          "https://www.sbs.com.au/food/recipes/kibbeh",
+          "https://www.196flavors.com/iraq-kibbeh/",
+          "https://thematbakh.com/baked-stuffed-kibbeh/",
+          "https://falasteenifoodie.com/lebanese-fried-kibbeh-recipe/",
+          "https://www.munatycooking.com/kibbeh/"
+        ],
+        "سماق": [
+          "https://www.webteb.com/diet/recipes/كبة-مقلية_368",
+          "https://sotor.com/طريقة-عمل-الكبة-المقلية/",
+          "https://zaatarandzaytoun.com/cheats-kibbeh/",
+          "https://cookingwithzahra.com/easy-and-tasty-kibbeh-bil-saniyeh/",
+          "https://falasteenifoodie.com/lebanese-fried-kibbeh-recipe/"
+        ],
+        "نعناع": [
+          "https://mawdoo3.com/طريقة_عمل_الكبة_المقلية_السورية",
+          "https://www.webteb.com/diet/recipes/الكبة_361",
+          "https://thematbakh.com/baked-stuffed-kibbeh/",
+          "https://cookingwithzahra.com/easy-and-tasty-kibbeh-bil-saniyeh/"
+        ],
+        "لحم غنم": [
+          "https://mawdoo3.com/طريقة_عمل_الكبة_المقلية_السورية",
+          "https://www.196flavors.com/iraq-kibbeh/",
+          "https://cookingwithzahra.com/easy-and-tasty-kibbeh-bil-saniyeh/"
+        ],
+        "بقدونس": [
+          "https://www.webteb.com/diet/recipes/الكبة_361",
+          "https://www.sbs.com.au/food/recipes/kibbeh",
+          "https://www.196flavors.com/iraq-kibbeh/"
+        ],
+        "دبس رمان": [
+          "https://thematbakh.com/baked-stuffed-kibbeh/",
+          "https://cookingwithzahra.com/easy-and-tasty-kibbeh-bil-saniyeh/",
+          "https://falasteenifoodie.com/lebanese-fried-kibbeh-recipe/"
+        ],
+        "جوز": [
+          "https://mawdoo3.com/طريقة_عمل_الكبة_المقلية_السورية",
+          "https://cookingwithzahra.com/easy-and-tasty-kibbeh-bil-saniyeh/"
+        ],
+        "لحم": [
+          "https://sotor.com/طريقة-عمل-الكبة-المقلية/",
+          "https://www.196flavors.com/iraq-kibbeh/"
+        ],
+        "سميد": [
+          "https://www.196flavors.com/iraq-kibbeh/",
+          "https://www.munatycooking.com/kibbeh/"
+        ]
+      },
+      "derived": {
+        "مكسرات": "with صنوبر",
+        "لحم بقر": "بروتين مذكور في المصادر"
+      },
+      "doubtful": {
+        "بهار حلو": [
+          "https://thematbakh.com/baked-stuffed-kibbeh/"
+        ],
+        "ريحان": [
+          "https://thematbakh.com/baked-stuffed-kibbeh/"
+        ]
+      },
+      "leftOut": {
+        "قمح": "المقصود البرغل"
+      }
+    },
+    "shish-tawook": {
+      "name": "شيش طاووق",
+      "sites": 10,
+      "core": {
+        "دجاج": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey",
+          "https://www.edarabia.com/ar/3-طرق-لتحضير-تتبيلة-الشيش-طاووق/",
+          "https://www.hungrypaprikas.com/shish-tawook-grilled-chicken-skewers/",
+          "https://zaatarandzaytoun.com/chicken-shish-tawouk-classic-lebanese-recipe/",
+          "https://thematbakh.com/chicken-shish-tawook/",
+          "https://falasteenifoodie.com/shish-tawook-middle-eastern-chicken-kebabs/"
+        ],
+        "زبادي": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey",
+          "https://www.edarabia.com/ar/3-طرق-لتحضير-تتبيلة-الشيش-طاووق/",
+          "https://www.hungrypaprikas.com/shish-tawook-grilled-chicken-skewers/",
+          "https://zaatarandzaytoun.com/chicken-shish-tawouk-classic-lebanese-recipe/",
+          "https://thematbakh.com/chicken-shish-tawook/",
+          "https://falasteenifoodie.com/shish-tawook-middle-eastern-chicken-kebabs/"
+        ],
+        "صلصه طماطم": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey",
+          "https://www.edarabia.com/ar/3-طرق-لتحضير-تتبيلة-الشيش-طاووق/",
+          "https://www.hungrypaprikas.com/shish-tawook-grilled-chicken-skewers/",
+          "https://www.curiouscuisiniere.com/shish-tawook/",
+          "https://www.munatycooking.com/shish-tawook/",
+          "https://sotor.com/طريقة-عمل-شيش-طاووق/"
+        ],
+        "بقدونس": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey",
+          "https://falasteenifoodie.com/shish-tawook-middle-eastern-chicken-kebabs/",
+          "https://www.munatycooking.com/shish-tawook/",
+          "https://sotor.com/طريقة-عمل-شيش-طاووق/"
+        ],
+        "زعتر": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey",
+          "https://www.edarabia.com/ar/3-طرق-لتحضير-تتبيلة-الشيش-طاووق/",
+          "https://www.curiouscuisiniere.com/shish-tawook/",
+          "https://sotor.com/طريقة-عمل-شيش-طاووق/"
+        ],
+        "لبن": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey",
+          "https://www.edarabia.com/ar/3-طرق-لتحضير-تتبيلة-الشيش-طاووق/",
+          "https://sotor.com/طريقة-عمل-شيش-طاووق/"
+        ],
+        "كاتشب": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey",
+          "https://zaatarandzaytoun.com/chicken-shish-tawouk-classic-lebanese-recipe/",
+          "https://thematbakh.com/chicken-shish-tawook/"
+        ],
+        "فلفل رومي": [
+          "https://falasteenifoodie.com/shish-tawook-middle-eastern-chicken-kebabs/",
+          "https://www.munatycooking.com/shish-tawook/",
+          "https://sotor.com/طريقة-عمل-شيش-طاووق/"
+        ],
+        "خل": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey",
+          "https://zaatarandzaytoun.com/chicken-shish-tawouk-classic-lebanese-recipe/"
+        ],
+        "طماطم": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey",
+          "https://falasteenifoodie.com/shish-tawook-middle-eastern-chicken-kebabs/"
+        ],
+        "سماق": [
+          "https://cosetteskitchen.com/authentic-shish-tawook-lebanese-chicken-kebabs",
+          "https://www.munatycooking.com/shish-tawook/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "خردل": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey"
+        ],
+        "مايونيز": [
+          "https://falasteenifoodie.com/shish-tawook-middle-eastern-chicken-kebabs/"
+        ],
+        "اوريجانو": [
+          "https://al-ain.com/article/shish-tawouk-syria-turkey"
+        ],
+        "بهار حلو": [
+          "https://thematbakh.com/chicken-shish-tawook/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "madghoot-dajaj": {
+      "name": "مضغوط دجاج",
+      "sites": 5,
+      "core": {
+        "رز": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-مضغوط-الدجاج/",
+          "https://sotor.com/طريقة-عمل-مضغوط-دجاج/",
+          "https://mawdoo3.com/طريقة_عمل_مضغوط_الدجاج",
+          "https://www.tefal-me.com/en/recipe/329620",
+          "https://healthyhorizonsjourney.blogspot.com/2025/07/arabian-madghout-rice-recipe.html"
+        ],
+        "صلصه طماطم": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-مضغوط-الدجاج/",
+          "https://sotor.com/طريقة-عمل-مضغوط-دجاج/",
+          "https://mawdoo3.com/طريقة_عمل_مضغوط_الدجاج",
+          "https://www.tefal-me.com/en/recipe/329620",
+          "https://healthyhorizonsjourney.blogspot.com/2025/07/arabian-madghout-rice-recipe.html"
+        ],
+        "طماطم": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-مضغوط-الدجاج/",
+          "https://sotor.com/طريقة-عمل-مضغوط-دجاج/",
+          "https://mawdoo3.com/طريقة_عمل_مضغوط_الدجاج",
+          "https://www.tefal-me.com/en/recipe/329620",
+          "https://healthyhorizonsjourney.blogspot.com/2025/07/arabian-madghout-rice-recipe.html"
+        ],
+        "زبيب": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-مضغوط-الدجاج/",
+          "https://sotor.com/طريقة-عمل-مضغوط-دجاج/",
+          "https://mawdoo3.com/كيفية_عمل_مضغوط_الدجاج",
+          "https://www.tefal-me.com/en/recipe/329620",
+          "https://healthyhorizonsjourney.blogspot.com/2025/07/arabian-madghout-rice-recipe.html"
+        ],
+        "لوز": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-مضغوط-الدجاج/",
+          "https://sotor.com/طريقة-عمل-مضغوط-دجاج/",
+          "https://mawdoo3.com/طريقة_عمل_المضغوط",
+          "https://www.tefal-me.com/en/recipe/329620",
+          "https://healthyhorizonsjourney.blogspot.com/2025/07/arabian-madghout-rice-recipe.html"
+        ],
+        "بقدونس": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-مضغوط-الدجاج/",
+          "https://mawdoo3.com/طرق_عمل_مضغوط_الدجاج",
+          "https://www.tefal-me.com/en/recipe/329620",
+          "https://healthyhorizonsjourney.blogspot.com/2025/07/arabian-madghout-rice-recipe.html"
+        ],
+        "جزر": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-مضغوط-الدجاج/",
+          "https://mawdoo3.com/عمل_المضغوط_السعودي",
+          "https://www.tefal-me.com/en/recipe/329620"
+        ],
+        "صنوبر": [
+          "https://e3arabi.com/فن-الطهي/طريقة-عمل-مضغوط-الدجاج/",
+          "https://sotor.com/طريقة-عمل-مضغوط-دجاج/"
+        ],
+        "مكسرات": [
+          "https://sotor.com/طريقة-عمل-مضغوط-دجاج/",
+          "https://mawdoo3.com/عمل_المضغوط_السعودي"
+        ],
+        "ليمون اسود": [
+          "https://mawdoo3.com/عمل_المضغوط_السعودي",
+          "https://www.tefal-me.com/en/recipe/329620"
+        ],
+        "جوزه الطيب": [
+          "https://mawdoo3.com/طريقة_عمل_المضغوط",
+          "https://healthyhorizonsjourney.blogspot.com/2025/07/arabian-madghout-rice-recipe.html"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "بهار حلو": [
+          "https://healthyhorizonsjourney.blogspot.com/2025/07/arabian-madghout-rice-recipe.html"
+        ],
+        "كاجو": [
+          "https://sotor.com/طريقة-عمل-مضغوط-دجاج/"
+        ],
+        "بطاطس": [
+          "https://mawdoo3.com/كيفية_عمل_مضغوط_الدجاج"
+        ]
+      },
+      "leftOut": {}
+    },
+    "saloona-chicken": {
+      "name": "صالونة دجاج",
+      "sites": 7,
+      "core": {
+        "بطاطس": [
+          "https://www.webteb.com/diet/recipes/%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%AF%D8%AC%D8%A7%D8%AC_930",
+          "https://mawdoo3.com/طريقة_عمل_صالونة_الدجاج",
+          "https://www.justfood.tv/amp/وصفات/4291/طريقة-عمل-صالونة-الدجاج",
+          "https://butfirstchai.com/dejaj-salona-emirati-chicken-stew/",
+          "https://theodehlicious.com/chicken-salona-recipe/",
+          "https://www.thebigsweettooth.com/?p=6218"
+        ],
+        "صلصه طماطم": [
+          "https://www.webteb.com/diet/recipes/%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%AF%D8%AC%D8%A7%D8%AC_930",
+          "https://mawdoo3.com/طريقة_عمل_صالونة_الدجاج",
+          "https://www.justfood.tv/amp/وصفات/4291/طريقة-عمل-صالونة-الدجاج",
+          "https://butfirstchai.com/dejaj-salona-emirati-chicken-stew/",
+          "https://theodehlicious.com/chicken-salona-recipe/",
+          "https://www.thebigsweettooth.com/?p=6218"
+        ],
+        "طماطم": [
+          "https://www.webteb.com/diet/recipes/%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%AF%D8%AC%D8%A7%D8%AC_930",
+          "https://mawdoo3.com/طريقة_عمل_صالونة_الدجاج",
+          "https://www.justfood.tv/amp/وصفات/4291/طريقة-عمل-صالونة-الدجاج",
+          "https://butfirstchai.com/dejaj-salona-emirati-chicken-stew/",
+          "https://theodehlicious.com/chicken-salona-recipe/",
+          "https://sotor.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC/"
+        ],
+        "ليمون اسود": [
+          "https://www.webteb.com/diet/recipes/%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%AF%D8%AC%D8%A7%D8%AC_930",
+          "https://mawdoo3.com/طريقة_عمل_صالونة_الدجاج",
+          "https://www.justfood.tv/amp/وصفات/4291/طريقة-عمل-صالونة-الدجاج",
+          "https://butfirstchai.com/dejaj-salona-emirati-chicken-stew/",
+          "https://theodehlicious.com/chicken-salona-recipe/",
+          "https://www.thebigsweettooth.com/?p=6218"
+        ],
+        "جزر": [
+          "https://www.webteb.com/diet/recipes/%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%AF%D8%AC%D8%A7%D8%AC_930",
+          "https://www.justfood.tv/amp/وصفات/4291/طريقة-عمل-صالونة-الدجاج",
+          "https://butfirstchai.com/dejaj-salona-emirati-chicken-stew/",
+          "https://theodehlicious.com/chicken-salona-recipe/",
+          "https://www.thebigsweettooth.com/?p=6218"
+        ],
+        "كوسا": [
+          "https://mawdoo3.com/طريقة_عمل_صالونة_الدجاج",
+          "https://theodehlicious.com/chicken-salona-recipe/",
+          "https://sotor.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC/"
+        ],
+        "كاري": [
+          "https://mawdoo3.com/طريقة_عمل_صالونة_الدجاج",
+          "https://theodehlicious.com/chicken-salona-recipe/",
+          "https://sotor.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC/"
+        ],
+        "فلفل رومي": [
+          "https://mawdoo3.com/طريقة_عمل_صالونة_الدجاج",
+          "https://butfirstchai.com/dejaj-salona-emirati-chicken-stew/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "باذنجان": [
+          "https://mawdoo3.com/طريقة_طبخ_الصالونة"
+        ],
+        "فاصوليا خضراء": [
+          "https://butfirstchai.com/dejaj-salona-emirati-chicken-stew/"
+        ],
+        "قرع": []
+      },
+      "leftOut": {}
+    },
+    "musakhan": {
+      "name": "مسخن دجاج",
+      "sites": 6,
+      "core": {
+        "سماق": [
+          "https://www.webteb.com/diet/recipes/المسخن_4",
+          "https://mawdoo3.com/طريقة_عمل_مسخن",
+          "https://www.196flavors.com/musakhan/",
+          "https://www.fufuskitchen.com/musakhan/",
+          "https://falasteenifoodie.com/traditional-palestinian-musakhan-recipe/",
+          "https://www.munatycooking.com/musakhan/"
+        ],
+        "خبز": [
+          "https://www.webteb.com/diet/recipes/المسخن_4",
+          "https://mawdoo3.com/طريقة_عمل_مسخن",
+          "https://www.196flavors.com/musakhan/",
+          "https://www.fufuskitchen.com/musakhan/",
+          "https://falasteenifoodie.com/traditional-palestinian-musakhan-recipe/"
+        ],
+        "صنوبر": [
+          "https://mawdoo3.com/طريقة_عمل_مسخن",
+          "https://www.196flavors.com/musakhan/",
+          "https://www.fufuskitchen.com/musakhan/",
+          "https://falasteenifoodie.com/traditional-palestinian-musakhan-recipe/",
+          "https://www.munatycooking.com/musakhan/"
+        ],
+        "لوز": [
+          "https://www.webteb.com/diet/recipes/المسخن_4",
+          "https://mawdoo3.com/طريقة_عمل_مسخن",
+          "https://www.fufuskitchen.com/musakhan/",
+          "https://www.munatycooking.com/musakhan/"
+        ],
+        "بهار حلو": [
+          "https://www.196flavors.com/musakhan/",
+          "https://www.fufuskitchen.com/musakhan/"
+        ]
+      },
+      "derived": {
+        "مكسرات": "with لوز"
+      },
+      "doubtful": {
+        "بقدونس": [
+          "https://www.webteb.com/diet/recipes/المسخن_4"
+        ],
+        "زيتون": [],
+        "تورتيلا": [
+          "https://www.webteb.com/diet/recipes/المسخن_4"
+        ]
+      },
+      "leftOut": {}
+    },
+    "ratatouille": {
+      "name": "راتاتوي",
+      "sites": 7,
+      "core": {
+        "كوسا": [
+          "https://www.196flavors.com/ratatouille/",
+          "https://www.recipetineats.com/ratatouille/",
+          "https://quirkyfoodster.com/recipes/ratatouille/",
+          "https://www.curiouscuisiniere.com/layered-baked-ratatouille/",
+          "https://cafedelites.com/easy-ratatouille/",
+          "https://www.spendwithpennies.com/ratatouille-2/"
+        ],
+        "باذنجان": [
+          "https://www.196flavors.com/ratatouille/",
+          "https://www.recipetineats.com/ratatouille/",
+          "https://quirkyfoodster.com/recipes/ratatouille/",
+          "https://www.curiouscuisiniere.com/layered-baked-ratatouille/",
+          "https://cafedelites.com/easy-ratatouille/",
+          "https://www.spendwithpennies.com/ratatouille-2/"
+        ],
+        "فلفل رومي": [
+          "https://www.196flavors.com/ratatouille/",
+          "https://www.recipetineats.com/ratatouille/",
+          "https://quirkyfoodster.com/recipes/ratatouille/",
+          "https://www.curiouscuisiniere.com/layered-baked-ratatouille/",
+          "https://cafedelites.com/easy-ratatouille/",
+          "https://www.spendwithpennies.com/ratatouille-2/"
+        ],
+        "طماطم": [
+          "https://www.196flavors.com/ratatouille/",
+          "https://www.recipetineats.com/ratatouille/",
+          "https://quirkyfoodster.com/recipes/ratatouille/",
+          "https://cafedelites.com/easy-ratatouille/",
+          "https://www.spendwithpennies.com/ratatouille-2/",
+          "https://www.onceuponachef.com/recipes/ratatouille.html"
+        ],
+        "زعتر": [
+          "https://www.196flavors.com/ratatouille/",
+          "https://www.recipetineats.com/ratatouille/",
+          "https://www.curiouscuisiniere.com/layered-baked-ratatouille/",
+          "https://cafedelites.com/easy-ratatouille/",
+          "https://www.spendwithpennies.com/ratatouille-2/",
+          "https://www.onceuponachef.com/recipes/ratatouille.html"
+        ],
+        "ريحان": [
+          "https://www.recipetineats.com/ratatouille/",
+          "https://quirkyfoodster.com/recipes/ratatouille/",
+          "https://cafedelites.com/easy-ratatouille/",
+          "https://www.spendwithpennies.com/ratatouille-2/",
+          "https://www.onceuponachef.com/recipes/ratatouille.html"
+        ],
+        "صلصه طماطم": [
+          "https://www.curiouscuisiniere.com/layered-baked-ratatouille/",
+          "https://www.spendwithpennies.com/ratatouille-2/",
+          "https://www.onceuponachef.com/recipes/ratatouille.html"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "بقدونس": [
+          "https://www.spendwithpennies.com/ratatouille-2/"
+        ],
+        "جبن بارميزان": [
+          "https://www.curiouscuisiniere.com/layered-baked-ratatouille/"
+        ],
+        "زيتون": [
+          "https://www.recipetineats.com/ratatouille/"
+        ],
+        "اوريجانو": []
+      },
+      "leftOut": {}
+    },
+    "california-roll": {
+      "name": "رول كاليفورنيا",
+      "sites": 7,
+      "core": {
+        "كابوريا": [
+          "https://www.196flavors.com/california-roll/",
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://japan.recipetineats.com/california-rolls/",
+          "https://www.hungryhuy.com/california-roll-recipe/",
+          "https://norecipes.com/california-roll-recipe/",
+          "https://pickledplum.com/california-roll-spicy-california-roll/"
+        ],
+        "خيار": [
+          "https://www.196flavors.com/california-roll/",
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://japan.recipetineats.com/california-rolls/",
+          "https://www.hungryhuy.com/california-roll-recipe/",
+          "https://norecipes.com/california-roll-recipe/",
+          "https://pickledplum.com/california-roll-spicy-california-roll/"
+        ],
+        "افوكادو": [
+          "https://www.196flavors.com/california-roll/",
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://japan.recipetineats.com/california-rolls/",
+          "https://www.hungryhuy.com/california-roll-recipe/",
+          "https://norecipes.com/california-roll-recipe/",
+          "https://pickledplum.com/california-roll-spicy-california-roll/"
+        ],
+        "سمسم": [
+          "https://www.196flavors.com/california-roll/",
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://japan.recipetineats.com/california-rolls/",
+          "https://www.hungryhuy.com/california-roll-recipe/",
+          "https://norecipes.com/california-roll-recipe/",
+          "https://pickledplum.com/california-roll-spicy-california-roll/"
+        ],
+        "رز": [
+          "https://www.196flavors.com/california-roll/",
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://japan.recipetineats.com/california-rolls/",
+          "https://www.hungryhuy.com/california-roll-recipe/",
+          "https://norecipes.com/california-roll-recipe/",
+          "https://pickledplum.com/california-roll-spicy-california-roll/"
+        ],
+        "ورق نوري": [
+          "https://www.196flavors.com/california-roll/",
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://japan.recipetineats.com/california-rolls/",
+          "https://www.hungryhuy.com/california-roll-recipe/",
+          "https://norecipes.com/california-roll-recipe/",
+          "https://pickledplum.com/california-roll-spicy-california-roll/"
+        ],
+        "خل": [
+          "https://www.196flavors.com/california-roll/",
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://japan.recipetineats.com/california-rolls/"
+        ],
+        "وسابي": [
+          "https://www.196flavors.com/california-roll/",
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://www.hungryhuy.com/california-roll-recipe/"
+        ],
+        "صويا": [
+          "https://www.196flavors.com/california-roll/",
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://www.hungryhuy.com/california-roll-recipe/"
+        ],
+        "مايونيز": [
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://www.hungryhuy.com/california-roll-recipe/",
+          "https://pickledplum.com/california-roll-spicy-california-roll/"
+        ],
+        "مخلل": [
+          "https://www.196flavors.com/california-roll/",
+          "https://www.hungryhuy.com/california-roll-recipe/"
+        ],
+        "صلصه حاره": [
+          "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "https://pickledplum.com/california-roll-spicy-california-roll/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "سمك": [
+          "https://japan.recipetineats.com/california-rolls/"
+        ],
+        "جزر": [],
+        "جبن كريمي": []
+      },
+      "leftOut": {}
+    },
+    "margherita": {
+      "name": "بيتزا مارغريتا",
+      "sites": 9,
+      "core": {
+        "جبن موزاريلا": [
+          "https://www.onceuponachef.com/recipes/margherita-pizza.html",
+          "https://www.loveandlemons.com/margherita-pizza/",
+          "https://www.tasteofhome.com/recipes/margherita-pizza/",
+          "https://www.pbs.org/food/recipes/margherita-pizza/",
+          "https://www.wholefoodsmarket.com/recipes/pizza-margherita",
+          "https://inspiredtaste.net/61894/margherita-pizza"
+        ],
+        "ريحان": [
+          "https://www.onceuponachef.com/recipes/margherita-pizza.html",
+          "https://www.loveandlemons.com/margherita-pizza/",
+          "https://www.tasteofhome.com/recipes/margherita-pizza/",
+          "https://www.pbs.org/food/recipes/margherita-pizza/",
+          "https://www.wholefoodsmarket.com/recipes/pizza-margherita",
+          "https://inspiredtaste.net/61894/margherita-pizza"
+        ],
+        "طماطم": [
+          "https://www.onceuponachef.com/recipes/margherita-pizza.html",
+          "https://www.loveandlemons.com/margherita-pizza/",
+          "https://www.tasteofhome.com/recipes/margherita-pizza/",
+          "https://www.pbs.org/food/recipes/margherita-pizza/",
+          "https://www.wholefoodsmarket.com/recipes/pizza-margherita",
+          "https://inspiredtaste.net/61894/margherita-pizza"
+        ],
+        "دقيق": [
+          "https://www.onceuponachef.com/recipes/margherita-pizza.html",
+          "https://www.tasteofhome.com/recipes/margherita-pizza/",
+          "https://www.pbs.org/food/recipes/margherita-pizza/",
+          "https://www.wholefoodsmarket.com/recipes/pizza-margherita",
+          "https://inspiredtaste.net/61894/margherita-pizza",
+          "https://www.spendwithpennies.com/margherita-pizza/"
+        ],
+        "عجين": [
+          "https://www.onceuponachef.com/recipes/margherita-pizza.html",
+          "https://www.loveandlemons.com/margherita-pizza/",
+          "https://www.wholefoodsmarket.com/recipes/pizza-margherita",
+          "https://inspiredtaste.net/61894/margherita-pizza",
+          "https://ohsweetbasil.com/margherita-pizza/",
+          "https://www.spendwithpennies.com/margherita-pizza/"
+        ],
+        "جبن": [
+          "https://www.loveandlemons.com/margherita-pizza/",
+          "https://www.tasteofhome.com/recipes/margherita-pizza/",
+          "https://www.spendwithpennies.com/margherita-pizza/",
+          "https://en.wikipedia.org/wiki/Pizza_Margherita"
+        ],
+        "خميره": [
+          "https://www.tasteofhome.com/recipes/margherita-pizza/",
+          "https://www.pbs.org/food/recipes/margherita-pizza/",
+          "https://www.wholefoodsmarket.com/recipes/pizza-margherita",
+          "https://en.wikipedia.org/wiki/Pizza_Margherita"
+        ],
+        "دقيق ذره": [
+          "https://www.onceuponachef.com/recipes/margherita-pizza.html",
+          "https://www.loveandlemons.com/margherita-pizza/",
+          "https://www.wholefoodsmarket.com/recipes/pizza-margherita"
+        ],
+        "صلصه طماطم": [
+          "https://www.onceuponachef.com/recipes/margherita-pizza.html",
+          "https://www.spendwithpennies.com/margherita-pizza/"
+        ],
+        "جبن بارميزان": [
+          "https://www.onceuponachef.com/recipes/margherita-pizza.html",
+          "https://www.pbs.org/food/recipes/margherita-pizza/"
+        ],
+        "اوريجانو": [
+          "https://www.tasteofhome.com/recipes/margherita-pizza/",
+          "https://www.wholefoodsmarket.com/recipes/pizza-margherita"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "حليب": [
+          "https://inspiredtaste.net/61894/margherita-pizza"
+        ],
+        "زعتر": []
+      },
+      "leftOut": {}
+    },
+    "lasagna": {
+      "name": "لازانيا",
+      "sites": 7,
+      "core": {
+        "جبن بارميزان": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.sbs.com.au/food/recipes/francas-classic-lasagna-bolognese",
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "https://www.giallozafferano.com/recipes/Lasagne-alla-Bolognese.html",
+          "https://thematbakh.com/italian-lasagna-with-bechamel/",
+          "https://natashaskitchen.com/slow-cooker-lasagna-recipe/"
+        ],
+        "جزر": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.sbs.com.au/food/recipes/francas-classic-lasagna-bolognese",
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "https://www.giallozafferano.com/recipes/Lasagne-alla-Bolognese.html",
+          "https://thematbakh.com/meaty-lasagna-tomato-sauce/",
+          "https://cafedelites.com/low-carb-cabbage-lasagna/"
+        ],
+        "لحم مفروم": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.sbs.com.au/food/recipes/francas-classic-lasagna-bolognese",
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "https://thematbakh.com/meaty-lasagna-tomato-sauce/",
+          "https://natashaskitchen.com/lasagna-recipe/",
+          "https://cafedelites.com/low-carb-cabbage-lasagna/"
+        ],
+        "صلصه طماطم": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.sbs.com.au/food/recipes/francas-classic-lasagna-bolognese",
+          "https://www.giallozafferano.com/recipes/Lasagne-alla-Bolognese.html",
+          "https://thematbakh.com/meaty-lasagna-tomato-sauce/",
+          "https://natashaskitchen.com/lasagna-recipe/",
+          "https://cafedelites.com/low-carb-cabbage-lasagna/"
+        ],
+        "كرفس": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.sbs.com.au/food/recipes/francas-classic-lasagna-bolognese",
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "https://www.giallozafferano.com/recipes/Lasagne-alla-Bolognese.html",
+          "https://thematbakh.com/meaty-lasagna-tomato-sauce/"
+        ],
+        "دقيق": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.sbs.com.au/food/recipes/francas-classic-lasagna-bolognese",
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "https://www.giallozafferano.com/recipes/Lasagne-alla-Bolognese.html",
+          "https://thematbakh.com/italian-lasagna-with-bechamel/"
+        ],
+        "حليب": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.sbs.com.au/food/recipes/francas-classic-lasagna-bolognese",
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "https://www.giallozafferano.com/recipes/Lasagne-alla-Bolognese.html",
+          "https://thematbakh.com/italian-lasagna-with-bechamel/"
+        ],
+        "جوزه الطيب": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.sbs.com.au/food/recipes/francas-classic-lasagna-bolognese",
+          "https://www.giallozafferano.com/recipes/Lasagne-alla-Bolognese.html",
+          "https://thematbakh.com/italian-lasagna-with-bechamel/"
+        ],
+        "معكرونه": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "https://thematbakh.com/italian-lasagna-with-bechamel/",
+          "https://natashaskitchen.com/lasagna-recipe/"
+        ],
+        "جبن موزاريلا": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "https://natashaskitchen.com/lasagna-recipe/",
+          "https://cafedelites.com/low-carb-cabbage-lasagna/"
+        ],
+        "بيض": [
+          "https://www.sbs.com.au/food/recipes/francas-classic-lasagna-bolognese",
+          "https://www.giallozafferano.com/recipes/Lasagne-alla-Bolognese.html",
+          "https://natashaskitchen.com/lasagna-recipe/",
+          "https://cafedelites.com/low-carb-cabbage-lasagna/"
+        ],
+        "اوريجانو": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://natashaskitchen.com/slow-cooker-lasagna-recipe/",
+          "https://cafedelites.com/low-carb-cabbage-lasagna/"
+        ],
+        "جبن": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://natashaskitchen.com/lasagna-recipe/",
+          "https://cafedelites.com/low-carb-cabbage-lasagna/"
+        ],
+        "ريحان": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "https://cafedelites.com/low-carb-cabbage-lasagna/"
+        ],
+        "زعتر": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://natashaskitchen.com/lasagna-recipe/"
+        ],
+        "صلصه ورشستر": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese"
+        ],
+        "بقدونس": [
+          "https://www.recipetineats.com/lasagna/",
+          "https://natashaskitchen.com/lasagna-recipe/"
+        ],
+        "طماطم": [
+          "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "https://thematbakh.com/meaty-lasagna-tomato-sauce/"
+        ],
+        "ريكوتا": [
+          "https://natashaskitchen.com/lasagna-recipe/",
+          "https://cafedelites.com/low-carb-cabbage-lasagna/"
+        ]
+      },
+      "derived": {
+        "بشاميل": "نفس صلصة الحليب والدقيق في 5 مصادر",
+        "لحم": "with لحم مفروم",
+        "لحم بقر": "بروتين مذكور في المصادر",
+        "لحم غنم": "نوع من لحم"
+      },
+      "doubtful": {
+        "جبن شيدر": [
+          "https://www.recipetineats.com/lasagna/"
+        ],
+        "زيتون": [
+          "https://thematbakh.com/meaty-lasagna-tomato-sauce/"
+        ],
+        "سبانخ": [
+          "https://www.giallozafferano.com/recipes/Lasagne-alla-Bolognese.html"
+        ],
+        "كريمه": []
+      },
+      "leftOut": {
+        "نودلز": "المقصود شرائح اللازانيا، محسوبة معكرونة"
+      },
+      "note": "لها طريقتين (بشاميل أو ريكوتا)؛ حسبنا الثنتين"
+    },
+    "paella": {
+      "name": "باييلا",
+      "sites": 7,
+      "core": {
+        "رز": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://www.manusmenu.com/paella-mixta",
+          "https://www.196flavors.com/paella-valenciana/",
+          "https://www.curiouscuisiniere.com/easy-paella/",
+          "https://cafedelites.com/classic-spanish-paella/",
+          "https://cheflolaskitchen.com/easy-homemade-spanish-paella/"
+        ],
+        "دجاج": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://www.manusmenu.com/paella-mixta",
+          "https://www.196flavors.com/paella-valenciana/",
+          "https://www.curiouscuisiniere.com/easy-paella/",
+          "https://cafedelites.com/classic-spanish-paella/",
+          "https://cheflolaskitchen.com/easy-homemade-spanish-paella/"
+        ],
+        "زعفران": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://www.manusmenu.com/paella-mixta",
+          "https://www.196flavors.com/paella-valenciana/",
+          "https://cafedelites.com/classic-spanish-paella/",
+          "https://cheflolaskitchen.com/easy-homemade-spanish-paella/",
+          "https://www.onceuponachef.com/recipes/paella.html"
+        ],
+        "جمبري": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://www.manusmenu.com/paella-mixta",
+          "https://www.curiouscuisiniere.com/easy-paella/",
+          "https://cafedelites.com/classic-spanish-paella/",
+          "https://cheflolaskitchen.com/easy-homemade-spanish-paella/",
+          "https://www.onceuponachef.com/recipes/paella.html"
+        ],
+        "فلفل رومي": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://www.manusmenu.com/paella-mixta",
+          "https://cafedelites.com/classic-spanish-paella/",
+          "https://cheflolaskitchen.com/easy-homemade-spanish-paella/",
+          "https://www.onceuponachef.com/recipes/paella.html"
+        ],
+        "طماطم": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://www.manusmenu.com/paella-mixta",
+          "https://www.196flavors.com/paella-valenciana/",
+          "https://www.curiouscuisiniere.com/easy-paella/",
+          "https://cafedelites.com/classic-spanish-paella/"
+        ],
+        "بازلاء": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://www.manusmenu.com/paella-mixta",
+          "https://cafedelites.com/classic-spanish-paella/",
+          "https://cheflolaskitchen.com/easy-homemade-spanish-paella/",
+          "https://www.onceuponachef.com/recipes/paella.html"
+        ],
+        "محار": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://www.manusmenu.com/paella-mixta",
+          "https://cafedelites.com/classic-spanish-paella/",
+          "https://cheflolaskitchen.com/easy-homemade-spanish-paella/",
+          "https://www.onceuponachef.com/recipes/paella.html"
+        ],
+        "صلصه طماطم": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://cheflolaskitchen.com/easy-homemade-spanish-paella/",
+          "https://www.onceuponachef.com/recipes/paella.html"
+        ],
+        "بقدونس": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://cafedelites.com/classic-spanish-paella/",
+          "https://cheflolaskitchen.com/easy-homemade-spanish-paella/"
+        ],
+        "حبار": [
+          "https://www.recipetineats.com/spanish-paella/",
+          "https://cafedelites.com/classic-spanish-paella/"
+        ],
+        "فاصوليا خضراء": [
+          "https://www.manusmenu.com/paella-mixta",
+          "https://www.196flavors.com/paella-valenciana/"
+        ],
+        "روزماري": [
+          "https://www.196flavors.com/paella-valenciana/",
+          "https://www.curiouscuisiniere.com/easy-paella/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "سمك": [],
+        "فاصوليا بيضاء": [
+          "https://www.196flavors.com/paella-valenciana/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "bolognese": {
+      "name": "سباغيتي بولونيز",
+      "sites": 10,
+      "core": {
+        "لحم مفروم": [
+          "https://www.recipetineats.com/spaghetti-bolognese/",
+          "https://cafedelites.com/spaghetti-bolognese/",
+          "https://www.jocooks.com/recipes/spaghetti-bolognese/",
+          "https://www.manusmenu.com/tagliatelle-alla-bolognese",
+          "https://cookingwithzahra.com/delicious-iranian-style-spaghetti-bolognese/",
+          "https://www.curiouscuisiniere.com/authentic-bolognese-sauce/"
+        ],
+        "جبن بارميزان": [
+          "https://www.recipetineats.com/spaghetti-bolognese/",
+          "https://cafedelites.com/spaghetti-bolognese/",
+          "https://www.jocooks.com/recipes/spaghetti-bolognese/",
+          "https://www.manusmenu.com/tagliatelle-alla-bolognese",
+          "https://www.196flavors.com/tagliatelle-al-ragu-spaghetti-bolognese/",
+          "https://cookingwithzahra.com/spaghetti-bolognese/"
+        ],
+        "جزر": [
+          "https://cafedelites.com/spaghetti-bolognese/",
+          "https://www.manusmenu.com/tagliatelle-alla-bolognese",
+          "https://www.196flavors.com/tagliatelle-al-ragu-spaghetti-bolognese/",
+          "https://cookingwithzahra.com/delicious-iranian-style-spaghetti-bolognese/",
+          "https://www.curiouscuisiniere.com/authentic-bolognese-sauce/",
+          "https://thewoksoflife.com/spaghetti-bolognese/"
+        ],
+        "صلصه طماطم": [
+          "https://www.recipetineats.com/spaghetti-bolognese/",
+          "https://cafedelites.com/spaghetti-bolognese/",
+          "https://www.jocooks.com/recipes/spaghetti-bolognese/",
+          "https://cookingwithzahra.com/delicious-iranian-style-spaghetti-bolognese/",
+          "https://thewoksoflife.com/spaghetti-bolognese/",
+          "https://pinchandswirl.com/lamb-bolognese/"
+        ],
+        "كرفس": [
+          "https://www.manusmenu.com/tagliatelle-alla-bolognese",
+          "https://www.196flavors.com/tagliatelle-al-ragu-spaghetti-bolognese/",
+          "https://cookingwithzahra.com/delicious-iranian-style-spaghetti-bolognese/",
+          "https://www.curiouscuisiniere.com/authentic-bolognese-sauce/",
+          "https://thewoksoflife.com/spaghetti-bolognese/",
+          "https://pinchandswirl.com/lamb-bolognese/"
+        ],
+        "طماطم": [
+          "https://www.manusmenu.com/tagliatelle-alla-bolognese",
+          "https://www.196flavors.com/tagliatelle-al-ragu-spaghetti-bolognese/",
+          "https://cookingwithzahra.com/delicious-iranian-style-spaghetti-bolognese/",
+          "https://www.curiouscuisiniere.com/authentic-bolognese-sauce/",
+          "https://thewoksoflife.com/spaghetti-bolognese/",
+          "https://pinchandswirl.com/lamb-bolognese/"
+        ],
+        "اوريجانو": [
+          "https://www.recipetineats.com/spaghetti-bolognese/",
+          "https://cafedelites.com/spaghetti-bolognese/",
+          "https://www.jocooks.com/recipes/spaghetti-bolognese/",
+          "https://cookingwithzahra.com/spaghetti-bolognese/",
+          "https://thewoksoflife.com/spaghetti-bolognese/"
+        ],
+        "جبن": [
+          "https://www.recipetineats.com/spaghetti-bolognese/",
+          "https://cafedelites.com/spaghetti-bolognese/",
+          "https://www.jocooks.com/recipes/spaghetti-bolognese/",
+          "https://cookingwithzahra.com/zahras-kitchen-beef-bolognese-with-roasted-eggplant-and-garlic-pasta/",
+          "https://thewoksoflife.com/spaghetti-bolognese/"
+        ],
+        "لحم بقر": [
+          "https://www.recipetineats.com/spaghetti-bolognese/",
+          "https://www.196flavors.com/tagliatelle-al-ragu-spaghetti-bolognese/",
+          "https://cookingwithzahra.com/zahras-kitchen-beef-bolognese-with-roasted-eggplant-and-garlic-pasta/",
+          "https://thewoksoflife.com/spaghetti-bolognese/"
+        ],
+        "بقدونس": [
+          "https://www.recipetineats.com/spaghetti-bolognese/",
+          "https://cafedelites.com/spaghetti-bolognese/",
+          "https://cookingwithzahra.com/spaghetti-bolognese/",
+          "https://pinchandswirl.com/lamb-bolognese/"
+        ],
+        "حليب": [
+          "https://cafedelites.com/spaghetti-bolognese/",
+          "https://www.196flavors.com/tagliatelle-al-ragu-spaghetti-bolognese/",
+          "https://www.curiouscuisiniere.com/authentic-bolognese-sauce/",
+          "https://en.wikipedia.org/wiki/Bolognese_sauce"
+        ],
+        "كريمه": [
+          "https://cafedelites.com/spaghetti-bolognese/",
+          "https://www.jocooks.com/recipes/spaghetti-bolognese/",
+          "https://www.196flavors.com/tagliatelle-al-ragu-spaghetti-bolognese/",
+          "https://pinchandswirl.com/lamb-bolognese/"
+        ],
+        "زعتر": [
+          "https://www.recipetineats.com/spaghetti-bolognese/",
+          "https://cookingwithzahra.com/spaghetti-bolognese/",
+          "https://thewoksoflife.com/spaghetti-bolognese/"
+        ],
+        "ريحان": [
+          "https://www.jocooks.com/recipes/spaghetti-bolognese/",
+          "https://cookingwithzahra.com/zahras-kitchen-beef-bolognese-with-roasted-eggplant-and-garlic-pasta/",
+          "https://thewoksoflife.com/spaghetti-bolognese/"
+        ],
+        "صلصه ورشستر": [
+          "https://www.recipetineats.com/spaghetti-bolognese/",
+          "https://www.manusmenu.com/tagliatelle-alla-bolognese"
+        ],
+        "لحم": [
+          "https://www.manusmenu.com/tagliatelle-alla-bolognese",
+          "https://en.wikipedia.org/wiki/Bolognese_sauce"
+        ],
+        "روزماري": [
+          "https://cookingwithzahra.com/spaghetti-bolognese/",
+          "https://thewoksoflife.com/spaghetti-bolognese/"
+        ]
+      },
+      "derived": {
+        "قشطه": "with كريمه",
+        "لحم غنم": "نوع من لحم"
+      },
+      "doubtful": {
+        "فلفل رومي": [
+          "https://cafedelites.com/spaghetti-bolognese/"
+        ],
+        "فطر": [],
+        "جوزه الطيب": []
+      },
+      "leftOut": {
+        "بيض": "داخل عجينة المعكرونة"
+      }
+    },
+    "moussaka": {
+      "name": "موساكا",
+      "sites": 10,
+      "core": {
+        "باذنجان": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://mawdoo3.com/طريقة_عمل_المسقعة",
+          "https://www.elbalad.news/3553796",
+          "https://www.justfood.tv/amp/وصفات/6829/طريقة-عمل-مسقعة-بالبشاميل",
+          "https://www.masrawy.com/howa_w_hya/cooking-recipes/details/2014/12/9/405761/طريقة-عمل-صينية-المسقعة-باللحمة-المفرومة",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/"
+        ],
+        "صلصه طماطم": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://mawdoo3.com/طريقة_عمل_المسقعة",
+          "https://www.elbalad.news/3553796",
+          "https://www.justfood.tv/amp/وصفات/6829/طريقة-عمل-مسقعة-بالبشاميل",
+          "https://www.masrawy.com/howa_w_hya/cooking-recipes/details/2014/12/9/405761/طريقة-عمل-صينية-المسقعة-باللحمة-المفرومة",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/"
+        ],
+        "لحم مفروم": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://www.elbalad.news/3553796",
+          "https://www.justfood.tv/amp/وصفات/6829/طريقة-عمل-مسقعة-بالبشاميل",
+          "https://www.masrawy.com/howa_w_hya/cooking-recipes/details/2014/12/9/405761/طريقة-عمل-صينية-المسقعة-باللحمة-المفرومة",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/",
+          "https://www.manusmenu.com/moussaka"
+        ],
+        "حليب": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://www.elbalad.news/3553796",
+          "https://www.justfood.tv/amp/وصفات/6829/طريقة-عمل-مسقعة-بالبشاميل",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/",
+          "https://www.manusmenu.com/moussaka",
+          "https://www.196flavors.com/moussaka/"
+        ],
+        "دقيق": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://mawdoo3.com/طريقة_عمل_المسقعة",
+          "https://www.elbalad.news/3553796",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/",
+          "https://www.manusmenu.com/moussaka",
+          "https://www.196flavors.com/moussaka/"
+        ],
+        "بيض": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://www.elbalad.news/3553796",
+          "https://www.justfood.tv/amp/وصفات/6829/طريقة-عمل-مسقعة-بالبشاميل",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/",
+          "https://www.manusmenu.com/moussaka",
+          "https://www.196flavors.com/moussaka/"
+        ],
+        "طماطم": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://mawdoo3.com/طريقة_عمل_المسقعة",
+          "https://www.justfood.tv/amp/وصفات/6829/طريقة-عمل-مسقعة-بالبشاميل",
+          "https://www.elbalad.news/6850537",
+          "https://www.masrawy.com/howa_w_hya/cooking-recipes/details/2014/12/9/405761/طريقة-عمل-صينية-المسقعة-باللحمة-المفرومة",
+          "https://cookingwithzahra.com/moussaka/"
+        ],
+        "جوزه الطيب": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://www.elbalad.news/6850537",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/",
+          "https://www.196flavors.com/moussaka/",
+          "https://cookingwithzahra.com/moussaka/",
+          "https://www.onceuponachef.com/recipes/moussaka.html"
+        ],
+        "اوريجانو": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/",
+          "https://www.manusmenu.com/moussaka",
+          "https://cookingwithzahra.com/moussaka/",
+          "https://www.onceuponachef.com/recipes/moussaka.html"
+        ],
+        "بطاطس": [
+          "https://www.webteb.com/diet/recipes/المسقعة-باللحمة-المفرومة_1142",
+          "https://www.justfood.tv/amp/وصفات/6829/طريقة-عمل-مسقعة-بالبشاميل",
+          "https://www.manusmenu.com/moussaka",
+          "https://www.196flavors.com/moussaka/",
+          "https://www.onceuponachef.com/recipes/moussaka.html"
+        ],
+        "جبن بارميزان": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/",
+          "https://www.manusmenu.com/moussaka",
+          "https://www.onceuponachef.com/recipes/moussaka.html"
+        ],
+        "جبن": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://www.elbalad.news/3553796",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/",
+          "https://www.onceuponachef.com/recipes/moussaka.html"
+        ],
+        "لحم": [
+          "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "https://mawdoo3.com/طريقة_عمل_المسقعة",
+          "https://www.masrawy.com/howa_w_hya/cooking-recipes/details/2014/12/9/405761/طريقة-عمل-صينية-المسقعة-باللحمة-المفرومة"
+        ],
+        "بقدونس": [
+          "https://www.webteb.com/diet/recipes/المسقعة-باللحمة-المفرومة_1142",
+          "https://www.manusmenu.com/moussaka",
+          "https://www.196flavors.com/moussaka/"
+        ],
+        "فلفل رومي": [
+          "https://mawdoo3.com/طريقة_عمل_المسقعة",
+          "https://www.elbalad.news/3553796",
+          "https://www.masrawy.com/howa_w_hya/cooking-recipes/details/2014/12/9/405761/طريقة-عمل-صينية-المسقعة-باللحمة-المفرومة"
+        ],
+        "بقسماط": [
+          "https://www.elbalad.news/3553796",
+          "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/",
+          "https://cookingwithzahra.com/moussaka/"
+        ],
+        "زعتر": [
+          "https://www.justfood.tv/amp/وصفات/6829/طريقة-عمل-مسقعة-بالبشاميل",
+          "https://www.masrawy.com/howa_w_hya/cooking-recipes/details/2014/12/9/405761/طريقة-عمل-صينية-المسقعة-باللحمة-المفرومة",
+          "https://www.manusmenu.com/moussaka"
+        ],
+        "صنوبر": [
+          "https://mawdoo3.com/طريقة_عمل_المسقعة",
+          "https://www.masrawy.com/howa_w_hya/cooking-recipes/details/2014/12/9/405761/طريقة-عمل-صينية-المسقعة-باللحمة-المفرومة"
+        ],
+        "نشا": [
+          "https://mawdoo3.com/طريقة_عمل_المسقعة",
+          "https://www.elbalad.news/3553796"
+        ],
+        "جزر": [
+          "https://www.elbalad.news/3553796",
+          "https://cookingwithzahra.com/moussaka/"
+        ],
+        "بشاميل": [
+          "https://www.elbalad.news/3553796",
+          "https://www.justfood.tv/amp/وصفات/6829/طريقة-عمل-مسقعة-بالبشاميل"
+        ]
+      },
+      "derived": {
+        "مكسرات": "with صنوبر",
+        "لحم غنم": "نوع من لحم",
+        "لحم بقر": "نوع من لحم"
+      },
+      "doubtful": {
+        "كوسا": [
+          "https://www.manusmenu.com/moussaka"
+        ],
+        "ريحان": [
+          "https://www.manusmenu.com/moussaka"
+        ],
+        "روزماري": [
+          "https://www.manusmenu.com/moussaka"
+        ],
+        "حمص": [
+          "https://mawdoo3.com/طريقة_عمل_المسقعة"
+        ]
+      },
+      "leftOut": {},
+      "note": "اليونانية بالبشاميل والمسقعة العربية؛ حسبنا الثنتين"
+    },
+    "taco-lahm": {
+      "name": "تاكو لحم",
+      "sites": 7,
+      "core": {
+        "تورتيلا": [
+          "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+          "https://natashaskitchen.com/ground-beef-tacos/",
+          "https://www.spendwithpennies.com/easy-ground-beef-tacos/",
+          "https://cookingwithzahra.com/easy-baked-tacos-recipe-flavorful-weeknight-fiesta-for-the-whole-family/",
+          "https://falasteenifoodie.com/taco-bell-crunchwrap-supreme/",
+          "https://thewoksoflife.com/bulgogi-tacos/"
+        ],
+        "جبن": [
+          "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+          "https://natashaskitchen.com/ground-beef-tacos/",
+          "https://cookingwithzahra.com/easy-baked-tacos-recipe-flavorful-weeknight-fiesta-for-the-whole-family/",
+          "https://falasteenifoodie.com/taco-bell-crunchwrap-supreme/",
+          "https://thewoksoflife.com/bulgogi-tacos/",
+          "https://www.spendwithpennies.com/crispy-tacos/"
+        ],
+        "كريمه حامضه": [
+          "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+          "https://natashaskitchen.com/ground-beef-tacos/",
+          "https://cookingwithzahra.com/easy-baked-tacos-recipe-flavorful-weeknight-fiesta-for-the-whole-family/",
+          "https://falasteenifoodie.com/taco-bell-crunchwrap-supreme/",
+          "https://thewoksoflife.com/bulgogi-tacos/",
+          "https://pinchandswirl.com/shredded-beef-tacos/"
+        ],
+        "اوريجانو": [
+          "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+          "https://www.spendwithpennies.com/easy-ground-beef-tacos/",
+          "https://cookingwithzahra.com/easy-baked-tacos-recipe-flavorful-weeknight-fiesta-for-the-whole-family/",
+          "https://falasteenifoodie.com/taco-bell-crunchwrap-supreme/",
+          "https://pinchandswirl.com/shredded-beef-tacos/"
+        ],
+        "خس": [
+          "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+          "https://natashaskitchen.com/ground-beef-tacos/",
+          "https://cookingwithzahra.com/easy-baked-tacos-recipe-flavorful-weeknight-fiesta-for-the-whole-family/",
+          "https://falasteenifoodie.com/taco-bell-crunchwrap-supreme/",
+          "https://pinchandswirl.com/shredded-beef-tacos/"
+        ],
+        "صلصه طماطم": [
+          "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+          "https://natashaskitchen.com/ground-beef-tacos/",
+          "https://www.spendwithpennies.com/easy-ground-beef-tacos/",
+          "https://falasteenifoodie.com/taco-bell-crunchwrap-supreme/"
+        ],
+        "طماطم": [
+          "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+          "https://natashaskitchen.com/ground-beef-tacos/",
+          "https://cookingwithzahra.com/easy-baked-tacos-recipe-flavorful-weeknight-fiesta-for-the-whole-family/",
+          "https://falasteenifoodie.com/taco-bell-crunchwrap-supreme/"
+        ],
+        "صلصه مكسيكيه": [
+          "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+          "https://natashaskitchen.com/ground-beef-tacos/",
+          "https://www.spendwithpennies.com/crispy-tacos/",
+          "https://pinchandswirl.com/shredded-beef-tacos/"
+        ],
+        "صلصه حاره": [
+          "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+          "https://natashaskitchen.com/ground-beef-tacos/",
+          "https://pinchandswirl.com/shredded-beef-tacos/"
+        ],
+        "ذره": [
+          "https://thewoksoflife.com/bulgogi-tacos/",
+          "https://www.spendwithpennies.com/crispy-tacos/",
+          "https://pinchandswirl.com/shredded-beef-tacos/"
+        ],
+        "جبن شيدر": [
+          "https://natashaskitchen.com/ground-beef-tacos/",
+          "https://www.spendwithpennies.com/crispy-tacos/"
+        ],
+        "افوكادو": [
+          "https://natashaskitchen.com/ground-beef-tacos/",
+          "https://cookingwithzahra.com/easy-baked-tacos-recipe-flavorful-weeknight-fiesta-for-the-whole-family/"
+        ],
+        "برتقال": [
+          "https://www.recipetineats.com/mexican-shredded-beef-and-tacos/",
+          "https://pinchandswirl.com/shredded-beef-tacos/"
+        ],
+        "دقيق": [
+          "https://falasteenifoodie.com/taco-bell-crunchwrap-supreme/",
+          "https://www.spendwithpennies.com/crispy-tacos/"
+        ]
+      },
+      "derived": {
+        "خبز": "with تورتيلا"
+      },
+      "doubtful": {
+        "فلفل رومي": [
+          "https://www.spendwithpennies.com/crispy-tacos/"
+        ],
+        "مخلل": [
+          "https://www.recipetineats.com/ground-beef-tacos-recipe/"
+        ],
+        "ملفوف": [
+          "https://thewoksoflife.com/bulgogi-tacos/"
+        ],
+        "فاصوليا حمراء": [],
+        "صويا": [
+          "https://thewoksoflife.com/bulgogi-tacos/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "burrito": {
+      "name": "بوريتو",
+      "sites": 7,
+      "core": {
+        "دقيق": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://www.spendwithpennies.com/chicken-burritos/",
+          "https://www.196flavors.com/mexico-burritos/",
+          "https://natashaskitchen.com/beef-burrito-recipe/",
+          "https://cafedelites.com/easy-chicken-burrito-recipe/"
+        ],
+        "تورتيلا": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://www.spendwithpennies.com/chicken-burritos/",
+          "https://www.196flavors.com/mexico-burritos/",
+          "https://natashaskitchen.com/beef-burrito-recipe/",
+          "https://cafedelites.com/easy-chicken-burrito-recipe/"
+        ],
+        "جبن": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://www.spendwithpennies.com/chicken-burritos/",
+          "https://www.196flavors.com/mexico-burritos/",
+          "https://natashaskitchen.com/beef-burrito-recipe/",
+          "https://cafedelites.com/easy-chicken-burrito-recipe/"
+        ],
+        "فلفل رومي": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://cafedelites.com/easy-chicken-burrito-recipe/",
+          "https://www.spendwithpennies.com/cheesy-bean-burritos-freezer-friendly/",
+          "https://pinchandswirl.com/chorizo-burritos/"
+        ],
+        "فاصوليا حمراء": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://www.196flavors.com/mexico-burritos/",
+          "https://www.spendwithpennies.com/easy-ground-beef-burritos/",
+          "https://pinchandswirl.com/chorizo-burritos/"
+        ],
+        "صلصه مكسيكيه": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://www.spendwithpennies.com/chicken-burritos/",
+          "https://cafedelites.com/easy-burrito-recipe/",
+          "https://pinchandswirl.com/chorizo-burritos/"
+        ],
+        "اوريجانو": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://www.spendwithpennies.com/chicken-burritos/",
+          "https://www.196flavors.com/mexico-burritos/"
+        ],
+        "دجاج": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://www.spendwithpennies.com/chicken-burritos/",
+          "https://cafedelites.com/easy-chicken-burrito-recipe/"
+        ],
+        "رز": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://cafedelites.com/easy-burrito-recipe/",
+          "https://www.spendwithpennies.com/cheesy-bean-burritos-freezer-friendly/"
+        ],
+        "جبن شيدر": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://natashaskitchen.com/beef-burrito-recipe/",
+          "https://cafedelites.com/easy-chicken-burrito-recipe/"
+        ],
+        "كريمه حامضه": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://cafedelites.com/easy-chicken-burrito-recipe/",
+          "https://pinchandswirl.com/chorizo-burritos/"
+        ],
+        "طماطم": [
+          "https://www.spendwithpennies.com/chicken-burritos/",
+          "https://www.recipetineats.com/beef-burritos/",
+          "https://www.196flavors.com/mexico-burritos/",
+          "https://natashaskitchen.com/beef-burrito-recipe/"
+        ],
+        "لحم مفروم": [
+          "https://www.recipetineats.com/beef-burritos/",
+          "https://www.196flavors.com/mexico-burritos/",
+          "https://natashaskitchen.com/beef-burrito-recipe/",
+          "https://www.spendwithpennies.com/easy-ground-beef-burritos/"
+        ],
+        "ذره": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://www.jocooks.com/recipes/chicken-burritos/",
+          "https://cafedelites.com/easy-chicken-burrito-recipe/"
+        ],
+        "صلصه حاره": [
+          "https://www.spendwithpennies.com/chicken-burritos/",
+          "https://cafedelites.com/easy-chicken-burrito-recipe/",
+          "https://pinchandswirl.com/carne-asada-burrito-recipe/"
+        ],
+        "فاصوليا سوداء": [
+          "https://www.recipetineats.com/beef-burritos/",
+          "https://natashaskitchen.com/beef-burrito-recipe/",
+          "https://www.spendwithpennies.com/cheesy-bean-burritos-freezer-friendly/"
+        ],
+        "افوكادو": [
+          "https://www.recipetineats.com/chicken-burrito/",
+          "https://pinchandswirl.com/chorizo-burritos/"
+        ],
+        "ملفوف": [
+          "https://www.recipetineats.com/beef-burritos/",
+          "https://cafedelites.com/easy-burrito-recipe/"
+        ],
+        "خس": [
+          "https://www.196flavors.com/mexico-burritos/",
+          "https://cafedelites.com/easy-burrito-recipe/"
+        ],
+        "جبن موزاريلا": [
+          "https://natashaskitchen.com/beef-burrito-recipe/",
+          "https://cafedelites.com/easy-chicken-burrito-recipe/"
+        ]
+      },
+      "derived": {
+        "لحم": "with لحم مفروم",
+        "صلصه طماطم": "with طماطم",
+        "خبز": "with تورتيلا",
+        "لحم بقر": "بروتين مذكور في المصادر",
+        "جمبري": "بروتين مذكور في المصادر",
+        "لحم غنم": "نوع من لحم"
+      },
+      "doubtful": {
+        "جبن كريمي": [
+          "https://cafedelites.com/easy-chicken-burrito-recipe/"
+        ],
+        "بصل اخضر": []
+      },
+      "leftOut": {}
+    },
+    "biryani-dajaj": {
+      "name": "برياني دجاج",
+      "sites": 11,
+      "core": {
+        "رز": [
+          "https://www.recipetineats.com/biryani/",
+          "https://www.sbs.com.au/food/recipes/hyderabadi-style-chicken-biryani",
+          "https://www.196flavors.com/chicken-biryani/",
+          "https://www.finedininglovers.com/explore/recipes/chicken-biryani",
+          "https://www.hungrypaprikas.com/arabic-biryani-with-chicken/",
+          "https://www.manusmenu.com/hyderabadi-chicken-biryani"
+        ],
+        "زبادي": [
+          "https://www.recipetineats.com/biryani/",
+          "https://www.sbs.com.au/food/recipes/hyderabadi-style-chicken-biryani",
+          "https://www.196flavors.com/chicken-biryani/",
+          "https://www.manusmenu.com/hyderabadi-chicken-biryani",
+          "https://thematbakh.com/the-best-chicken-biryani-recipe/",
+          "https://cheflolaskitchen.com/chicken-biryani-recipe/"
+        ],
+        "جرام ماسالا": [
+          "https://www.sbs.com.au/food/recipes/hyderabadi-style-chicken-biryani",
+          "https://www.196flavors.com/chicken-biryani/",
+          "https://www.manusmenu.com/hyderabadi-chicken-biryani",
+          "https://thematbakh.com/the-best-chicken-biryani-recipe/",
+          "https://www.teaforturmeric.com/chicken-biryani/",
+          "https://myfoodstory.com/instant-pot-chicken-biryani/"
+        ],
+        "نعناع": [
+          "https://www.sbs.com.au/food/recipes/hyderabadi-style-chicken-biryani",
+          "https://www.196flavors.com/chicken-biryani/",
+          "https://www.manusmenu.com/hyderabadi-chicken-biryani",
+          "https://thematbakh.com/the-best-chicken-biryani-recipe/",
+          "https://www.teaforturmeric.com/chicken-biryani/",
+          "https://myfoodstory.com/instant-pot-chicken-biryani/"
+        ],
+        "زعفران": [
+          "https://www.recipetineats.com/biryani/",
+          "https://www.sbs.com.au/food/recipes/hyderabadi-style-chicken-biryani",
+          "https://www.manusmenu.com/hyderabadi-chicken-biryani",
+          "https://cheflolaskitchen.com/chicken-biryani-recipe/",
+          "https://myfoodstory.com/instant-pot-chicken-biryani/",
+          "https://ministryofcurry.com/brown-rice-chicken-biryani-instant-pot/"
+        ],
+        "طماطم": [
+          "https://thematbakh.com/the-best-chicken-biryani-recipe/",
+          "https://cheflolaskitchen.com/chicken-biryani-recipe/",
+          "https://www.teaforturmeric.com/chicken-biryani/",
+          "https://myfoodstory.com/chicken-pulao-easy/",
+          "https://ministryofcurry.com/chicken-biryani-instant-pot/"
+        ],
+        "زبيب": [
+          "https://www.196flavors.com/chicken-biryani/",
+          "https://www.finedininglovers.com/explore/recipes/chicken-biryani",
+          "https://www.hungrypaprikas.com/arabic-biryani-with-chicken/",
+          "https://thematbakh.com/the-best-chicken-biryani-recipe/"
+        ],
+        "جوزه الطيب": [
+          "https://www.hungrypaprikas.com/arabic-biryani-with-chicken/",
+          "https://www.manusmenu.com/hyderabadi-chicken-biryani",
+          "https://www.teaforturmeric.com/chicken-biryani/"
+        ],
+        "حليب": [
+          "https://www.teaforturmeric.com/chicken-biryani/",
+          "https://myfoodstory.com/instant-pot-chicken-biryani/",
+          "https://ministryofcurry.com/brown-rice-chicken-biryani-instant-pot/"
+        ],
+        "يانسون نجمي": [
+          "https://www.recipetineats.com/biryani/",
+          "https://www.teaforturmeric.com/chicken-biryani/"
+        ],
+        "لوز": [
+          "https://www.sbs.com.au/food/recipes/hyderabadi-style-chicken-biryani",
+          "https://www.hungrypaprikas.com/arabic-biryani-with-chicken/"
+        ],
+        "جوز هند": [
+          "https://www.196flavors.com/chicken-biryani/",
+          "https://myfoodstory.com/chicken-pulao-easy/"
+        ],
+        "كاجو": [
+          "https://www.196flavors.com/chicken-biryani/",
+          "https://thematbakh.com/the-best-chicken-biryani-recipe/"
+        ],
+        "كاري": [
+          "https://www.finedininglovers.com/explore/recipes/chicken-biryani",
+          "https://www.hungrypaprikas.com/arabic-biryani-with-chicken/"
+        ],
+        "بطاطس": [
+          "https://www.hungrypaprikas.com/arabic-biryani-with-chicken/",
+          "https://cheflolaskitchen.com/chicken-biryani-recipe/"
+        ],
+        "ورق كاري": [
+          "https://thematbakh.com/the-best-chicken-biryani-recipe/",
+          "https://myfoodstory.com/chicken-pulao-easy/"
+        ],
+        "صلصه طماطم": [
+          "https://cheflolaskitchen.com/chicken-biryani-recipe/",
+          "https://myfoodstory.com/instant-pot-chicken-biryani/"
+        ]
+      },
+      "derived": {
+        "لبن": "with زبادي",
+        "مكسرات": "with لوز"
+      },
+      "doubtful": {
+        "بهار حلو": [
+          "https://www.hungrypaprikas.com/arabic-biryani-with-chicken/"
+        ],
+        "كراويه": [
+          "https://www.sbs.com.au/food/recipes/hyderabadi-style-chicken-biryani"
+        ],
+        "بازلاء": [
+          "https://www.hungrypaprikas.com/arabic-biryani-with-chicken/"
+        ],
+        "ماء ورد": [],
+        "برقوق": [
+          "https://www.teaforturmeric.com/chicken-biryani/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "chicken-fajita": {
+      "name": "فاهيتا دجاج",
+      "sites": 8,
+      "core": {
+        "فلفل رومي": [
+          "https://www.recipetineats.com/chicken-fajitas/",
+          "https://natashaskitchen.com/chicken-fajitas-recipe/",
+          "https://www.onceuponachef.com/recipes/chicken-fajitas.html",
+          "https://cafedelites.com/chicken-fajitas/",
+          "https://www.fufuskitchen.com/easy-chicken-fajitas/",
+          "https://www.manusmenu.com/low-fodmap-chicken-fajitas"
+        ],
+        "تورتيلا": [
+          "https://www.recipetineats.com/chicken-fajitas/",
+          "https://natashaskitchen.com/chicken-fajitas-recipe/",
+          "https://www.onceuponachef.com/recipes/chicken-fajitas.html",
+          "https://www.manusmenu.com/low-fodmap-chicken-fajitas",
+          "https://www.spendwithpennies.com/sheet-pan-chicken-fajitas/"
+        ],
+        "افوكادو": [
+          "https://www.recipetineats.com/chicken-fajitas/",
+          "https://natashaskitchen.com/chicken-fajitas-recipe/",
+          "https://www.onceuponachef.com/recipes/chicken-fajitas.html",
+          "https://cafedelites.com/chicken-fajitas/"
+        ],
+        "كريمه حامضه": [
+          "https://www.recipetineats.com/chicken-fajitas/",
+          "https://natashaskitchen.com/chicken-fajitas-recipe/",
+          "https://www.onceuponachef.com/recipes/chicken-fajitas.html",
+          "https://www.manusmenu.com/low-fodmap-chicken-fajitas"
+        ],
+        "صلصه مكسيكيه": [
+          "https://natashaskitchen.com/chicken-fajitas-recipe/",
+          "https://www.onceuponachef.com/recipes/chicken-fajitas.html",
+          "https://cafedelites.com/twice-baked-chicken-fajita-sweet-potatoes/",
+          "https://www.spendwithpennies.com/crockpot-chicken-fajitas/"
+        ],
+        "برتقال": [
+          "https://www.recipetineats.com/chicken-fajitas/",
+          "https://natashaskitchen.com/sheet-pan-chicken-fajitas/",
+          "https://www.spendwithpennies.com/easy-chicken-fajitas/"
+        ],
+        "دقيق": [
+          "https://natashaskitchen.com/chicken-fajitas-recipe/",
+          "https://www.onceuponachef.com/recipes/chicken-fajitas.html",
+          "https://www.spendwithpennies.com/sheet-pan-chicken-fajitas/"
+        ],
+        "جبن": [
+          "https://natashaskitchen.com/chicken-fajitas-recipe/",
+          "https://www.onceuponachef.com/recipes/chicken-fajitas.html",
+          "https://cafedelites.com/twice-baked-chicken-fajita-sweet-potatoes/"
+        ],
+        "جبن شيدر": [
+          "https://natashaskitchen.com/chicken-fajitas-recipe/",
+          "https://cafedelites.com/twice-baked-chicken-fajita-sweet-potatoes/"
+        ],
+        "اوريجانو": [
+          "https://www.onceuponachef.com/recipes/chicken-fajitas.html",
+          "https://www.manusmenu.com/low-fodmap-chicken-fajitas"
+        ],
+        "ذره": [
+          "https://natashaskitchen.com/sheet-pan-chicken-fajitas/",
+          "https://www.spendwithpennies.com/grilled-chicken-fajitas/"
+        ]
+      },
+      "derived": {
+        "خبز": "with تورتيلا",
+        "طماطم": "with صلصه مكسيكيه",
+        "صلصه طماطم": "with طماطم"
+      },
+      "doubtful": {
+        "صويا": [
+          "https://www.spendwithpennies.com/grilled-chicken-fajitas/"
+        ],
+        "فطر": [],
+        "خس": []
+      },
+      "leftOut": {}
+    },
+    "chicken-tikka-masala": {
+      "name": "دجاج تكا ماسالا",
+      "sites": 11,
+      "core": {
+        "صلصه طماطم": [
+          "https://www.recipetineats.com/chicken-tikka-masala/",
+          "https://www.indianhealthyrecipes.com/chicken-tikka-masala/",
+          "https://www.onceuponachef.com/recipes/chicken-tikka-masala.html",
+          "https://cafedelites.com/chicken-tikka-masala/",
+          "https://www.manusmenu.com/chicken-tikka-masala",
+          "https://www.196flavors.com/india-chicken-tikka-masala/"
+        ],
+        "كريمه": [
+          "https://www.recipetineats.com/chicken-tikka-masala/",
+          "https://www.indianhealthyrecipes.com/chicken-tikka-masala/",
+          "https://www.onceuponachef.com/recipes/chicken-tikka-masala.html",
+          "https://cafedelites.com/chicken-tikka-masala/",
+          "https://www.manusmenu.com/chicken-tikka-masala",
+          "https://www.196flavors.com/india-chicken-tikka-masala/"
+        ],
+        "زبادي": [
+          "https://www.recipetineats.com/chicken-tikka-masala/",
+          "https://www.indianhealthyrecipes.com/chicken-tikka-masala/",
+          "https://www.onceuponachef.com/recipes/chicken-tikka-masala.html",
+          "https://cafedelites.com/chicken-tikka-masala/",
+          "https://www.196flavors.com/india-chicken-tikka-masala/",
+          "https://falasteenifoodie.com/chicken-tikka-masala/"
+        ],
+        "كاجو": [
+          "https://www.indianhealthyrecipes.com/chicken-tikka-masala/",
+          "https://www.manusmenu.com/chicken-tikka-masala",
+          "https://myfoodstory.com/instant-pot-chicken-tikka-masala/",
+          "https://ministryofcurry.com/chicken-tikka-masala/"
+        ],
+        "حلبه": [
+          "https://www.indianhealthyrecipes.com/chicken-tikka-masala/",
+          "https://myfoodstory.com/instant-pot-chicken-tikka-masala/",
+          "https://ministryofcurry.com/chicken-tikka-masala/"
+        ],
+        "طماطم": [
+          "https://www.indianhealthyrecipes.com/chicken-tikka-masala/",
+          "https://www.196flavors.com/india-chicken-tikka-masala/",
+          "https://ministryofcurry.com/chicken-tikka-masala/"
+        ],
+        "كاري": [
+          "https://www.onceuponachef.com/recipes/chicken-tikka-masala.html",
+          "https://falasteenifoodie.com/chicken-tikka-masala/"
+        ],
+        "سكر بني": [
+          "https://cafedelites.com/chicken-tikka-masala/",
+          "https://cheflolaskitchen.com/easy-way-to-make-chicken-tikka-masala/"
+        ]
+      },
+      "derived": {
+        "لبن": "with زبادي",
+        "قشطه": "with كريمه",
+        "مكسرات": "with كاجو"
+      },
+      "doubtful": {
+        "رز": [
+          "https://www.recipetineats.com/chicken-tikka-masala/"
+        ],
+        "فلفل رومي": [
+          "https://www.manusmenu.com/chicken-tikka-masala"
+        ],
+        "كاتشب": [
+          "https://myfoodstory.com/instant-pot-chicken-tikka-masala/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "butter-chicken": {
+      "name": "بتر تشكن",
+      "sites": 11,
+      "core": {
+        "جرام ماسالا": [
+          "https://www.recipetineats.com/butter-chicken/",
+          "https://www.onceuponachef.com/recipes/butter-chicken.html",
+          "https://cafedelites.com/butter-chicken/",
+          "https://www.indianhealthyrecipes.com/butter-chicken/",
+          "https://www.196flavors.com/india-butter-chicken-murgh-makhani/",
+          "https://cookingwithzahra.com/butter-chicken/"
+        ],
+        "كريمه": [
+          "https://www.recipetineats.com/butter-chicken/",
+          "https://www.onceuponachef.com/recipes/butter-chicken.html",
+          "https://cafedelites.com/butter-chicken/",
+          "https://www.indianhealthyrecipes.com/butter-chicken/",
+          "https://www.196flavors.com/india-butter-chicken-murgh-makhani/",
+          "https://cookingwithzahra.com/butter-chicken/"
+        ],
+        "زبادي": [
+          "https://www.recipetineats.com/butter-chicken/",
+          "https://cafedelites.com/butter-chicken/",
+          "https://www.indianhealthyrecipes.com/butter-chicken/",
+          "https://www.196flavors.com/india-butter-chicken-murgh-makhani/",
+          "https://cookingwithzahra.com/butter-chicken/",
+          "https://falasteenifoodie.com/restaurant-style-butter-chicken-cheat-version/"
+        ],
+        "صلصه طماطم": [
+          "https://www.recipetineats.com/butter-chicken/",
+          "https://www.onceuponachef.com/recipes/butter-chicken.html",
+          "https://cafedelites.com/butter-chicken/",
+          "https://www.indianhealthyrecipes.com/butter-chicken/",
+          "https://www.196flavors.com/india-butter-chicken-murgh-makhani/",
+          "https://cookingwithzahra.com/butter-chicken/"
+        ],
+        "حلبه": [
+          "https://cafedelites.com/butter-chicken/",
+          "https://www.indianhealthyrecipes.com/butter-chicken/",
+          "https://www.196flavors.com/india-butter-chicken-murgh-makhani/",
+          "https://cookingwithzahra.com/butter-chicken/",
+          "https://falasteenifoodie.com/restaurant-style-butter-chicken-cheat-version/",
+          "https://www.teaforturmeric.com/butter-chicken/"
+        ],
+        "كاجو": [
+          "https://www.indianhealthyrecipes.com/butter-chicken/",
+          "https://www.196flavors.com/india-butter-chicken-murgh-makhani/",
+          "https://cookingwithzahra.com/butter-chicken/",
+          "https://falasteenifoodie.com/restaurant-style-butter-chicken-cheat-version/",
+          "https://myfoodstory.com/easy-restaurant-style-butter-chicken-masala-murgh-makhani/"
+        ],
+        "طماطم": [
+          "https://www.indianhealthyrecipes.com/butter-chicken/",
+          "https://cookingwithzahra.com/butter-chicken/",
+          "https://www.teaforturmeric.com/butter-chicken/",
+          "https://myfoodstory.com/easy-restaurant-style-butter-chicken-masala-murgh-makhani/"
+        ],
+        "حليب جوز الهند": [
+          "https://www.recipetineats.com/one-pan-baked-butter-chicken/",
+          "https://falasteenifoodie.com/restaurant-style-butter-chicken-cheat-version/"
+        ]
+      },
+      "derived": {
+        "لبن": "with زبادي",
+        "قشطه": "with كريمه",
+        "مكسرات": "with كاجو"
+      },
+      "doubtful": {
+        "رز": [
+          "https://www.recipetineats.com/butter-chicken/",
+          "https://www.onceuponachef.com/recipes/butter-chicken.html"
+        ],
+        "كاري": [
+          "https://falasteenifoodie.com/restaurant-style-butter-chicken-cheat-version/"
+        ],
+        "حليب": [
+          "https://www.teaforturmeric.com/butter-chicken/"
+        ],
+        "عسل": [
+          "https://cafedelites.com/browned-butter-honey-garlic-chicken/"
+        ]
+      },
+      "leftOut": {
+        "رز": "يتقدم معه، مو من مكوناته"
+      }
+    },
+    "pad-thai": {
+      "name": "باد تاي",
+      "sites": 8,
+      "core": {
+        "نودلز": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://thewoksoflife.com/pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://www.196flavors.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://www.spendwithpennies.com/chicken-pad-thai/"
+        ],
+        "بيض": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://thewoksoflife.com/pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://www.196flavors.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://www.spendwithpennies.com/chicken-pad-thai/"
+        ],
+        "براعم فاصوليا": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://thewoksoflife.com/pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://www.196flavors.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://www.spendwithpennies.com/chicken-pad-thai/"
+        ],
+        "بصل اخضر": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://thewoksoflife.com/pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://www.196flavors.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://www.spendwithpennies.com/chicken-pad-thai/"
+        ],
+        "فول سوداني": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://thewoksoflife.com/pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://www.196flavors.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://www.spendwithpennies.com/chicken-pad-thai/"
+        ],
+        "صلصه سمك": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://thewoksoflife.com/pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://www.196flavors.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://omnivorescookbook.com/shrimp-pad-thai/"
+        ],
+        "تمر هندي": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://thewoksoflife.com/pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://www.196flavors.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://omnivorescookbook.com/shrimp-pad-thai/"
+        ],
+        "سكر بني": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://thewoksoflife.com/pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://www.196flavors.com/pad-thai/",
+          "https://omnivorescookbook.com/shrimp-pad-thai/",
+          "https://www.onceuponachef.com/recipes/pad-thai.html"
+        ],
+        "دجاج": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://thewoksoflife.com/pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://www.spendwithpennies.com/chicken-pad-thai/",
+          "https://omnivorescookbook.com/chicken-pad-thai/"
+        ],
+        "توفو": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://www.196flavors.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://thewoksoflife.com/shrimp-pad-thai/",
+          "https://omnivorescookbook.com/shrimp-pad-thai/"
+        ],
+        "جمبري": [
+          "https://thewoksoflife.com/pad-thai/",
+          "https://www.recipetineats.com/shrimp-prawn-pad-thai-spice-i-am-restaurant-easy-homestyle/",
+          "https://www.196flavors.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://omnivorescookbook.com/shrimp-pad-thai/",
+          "https://www.onceuponachef.com/recipes/pad-thai.html"
+        ],
+        "صويا": [
+          "https://thewoksoflife.com/pad-thai/",
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://omnivorescookbook.com/chicken-pad-thai/",
+          "https://www.onceuponachef.com/recipes/pad-thai.html"
+        ],
+        "صلصه محار": [
+          "https://www.recipetineats.com/chicken-pad-thai/",
+          "https://cafedelites.com/pad-thai/",
+          "https://omnivorescookbook.com/chicken-pad-thai/"
+        ],
+        "خل": [
+          "https://www.recipetineats.com/shrimp-prawn-pad-thai-spice-i-am-restaurant-easy-homestyle/",
+          "https://www.onceuponachef.com/recipes/pad-thai.html"
+        ],
+        "لفت": [
+          "https://www.196flavors.com/pad-thai/",
+          "https://thewoksoflife.com/shrimp-pad-thai/"
+        ],
+        "فلفل رومي": [
+          "https://www.curiouscuisiniere.com/pad-thai/",
+          "https://omnivorescookbook.com/chicken-pad-thai/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "جزر": [
+          "https://omnivorescookbook.com/chicken-pad-thai/"
+        ],
+        "معكرونه": [
+          "https://www.onceuponachef.com/recipes/pad-thai.html"
+        ],
+        "نشا": [
+          "https://thewoksoflife.com/pad-thai/"
+        ],
+        "رز": []
+      },
+      "leftOut": {}
+    },
+    "teriyaki-chicken": {
+      "name": "تيرياكي دجاج",
+      "sites": 8,
+      "core": {
+        "صويا": [
+          "https://www.onceuponachef.com/recipes/chicken-teriyaki.html",
+          "https://cafedelites.com/teriyaki-chicken-recipe/",
+          "https://natashaskitchen.com/easy-teriyaki-chicken/",
+          "https://www.recipetineats.com/teriyaki-chicken/",
+          "https://www.196flavors.com/japan-chicken-teriyaki/",
+          "https://thewoksoflife.com/mall-chicken-teriyaki/"
+        ],
+        "زيت سمسم": [
+          "https://www.onceuponachef.com/recipes/chicken-teriyaki.html",
+          "https://cafedelites.com/teriyaki-chicken-recipe/",
+          "https://natashaskitchen.com/easy-teriyaki-chicken/",
+          "https://www.curiouscuisiniere.com/chicken-teriyaki/",
+          "https://thewoksoflife.com/mall-chicken-teriyaki/",
+          "https://www.spendwithpennies.com/pineapple-teriyaki-chicken/"
+        ],
+        "سمسم": [
+          "https://www.onceuponachef.com/recipes/chicken-teriyaki.html",
+          "https://natashaskitchen.com/easy-teriyaki-chicken/",
+          "https://www.196flavors.com/japan-chicken-teriyaki/",
+          "https://thewoksoflife.com/teriyaki-mushroom-bento/",
+          "https://www.spendwithpennies.com/pineapple-teriyaki-chicken/"
+        ],
+        "نشا": [
+          "https://www.onceuponachef.com/recipes/chicken-teriyaki.html",
+          "https://cafedelites.com/teriyaki-chicken-recipe/",
+          "https://thewoksoflife.com/mall-chicken-teriyaki/",
+          "https://www.spendwithpennies.com/pineapple-teriyaki-chicken/"
+        ],
+        "بصل اخضر": [
+          "https://www.onceuponachef.com/recipes/chicken-teriyaki.html",
+          "https://cafedelites.com/teriyaki-chicken-recipe/",
+          "https://natashaskitchen.com/easy-teriyaki-chicken/",
+          "https://www.spendwithpennies.com/pineapple-teriyaki-chicken/"
+        ],
+        "رز": [
+          "https://cafedelites.com/teriyaki-chicken-recipe/",
+          "https://www.curiouscuisiniere.com/chicken-teriyaki/",
+          "https://thewoksoflife.com/teriyaki-mushroom-bento/"
+        ],
+        "سكر بني": [
+          "https://cafedelites.com/teriyaki-chicken-recipe/",
+          "https://thewoksoflife.com/mall-chicken-teriyaki/"
+        ],
+        "بروكلي": [
+          "https://cafedelites.com/teriyaki-chicken-recipe/",
+          "https://www.curiouscuisiniere.com/chicken-teriyaki/"
+        ],
+        "برتقال": [
+          "https://natashaskitchen.com/easy-teriyaki-chicken/",
+          "https://www.spendwithpennies.com/teriyaki-grilled-chicken-thighs/"
+        ],
+        "عسل": [
+          "https://natashaskitchen.com/easy-teriyaki-chicken/",
+          "https://www.spendwithpennies.com/pineapple-teriyaki-chicken/"
+        ],
+        "فلفل رومي": [
+          "https://www.curiouscuisiniere.com/chicken-teriyaki/",
+          "https://cafedelites.com/simple-chicken-teriyaki-stir-fry/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "خل": [
+          "https://cafedelites.com/teriyaki-chicken-recipe/"
+        ],
+        "جزر": [
+          "https://www.curiouscuisiniere.com/chicken-teriyaki/"
+        ],
+        "كاتشب": [
+          "https://www.spendwithpennies.com/pineapple-teriyaki-chicken/"
+        ],
+        "فطر": [
+          "https://thewoksoflife.com/teriyaki-mushroom-bento/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "mushroom-risotto": {
+      "name": "ريزوتو فطر",
+      "sites": 5,
+      "core": {
+        "رز": [
+          "https://www.recipetineats.com/mushroom-risotto/",
+          "https://www.spendwithpennies.com/creamy-mushroom-risotto/",
+          "https://www.loveandlemons.com/wprm_print/68443",
+          "https://www.wellplated.com/mushroom-risotto/",
+          "https://www.americastestkitchen.com/recipes/13624-mushroom-risotto"
+        ],
+        "جبن بارميزان": [
+          "https://www.recipetineats.com/mushroom-risotto/",
+          "https://www.spendwithpennies.com/creamy-mushroom-risotto/",
+          "https://www.loveandlemons.com/wprm_print/68443",
+          "https://www.wellplated.com/mushroom-risotto/",
+          "https://www.americastestkitchen.com/recipes/13624-mushroom-risotto"
+        ],
+        "جبن": [
+          "https://www.recipetineats.com/mushroom-risotto/",
+          "https://www.spendwithpennies.com/creamy-mushroom-risotto/",
+          "https://www.loveandlemons.com/wprm_print/68443",
+          "https://www.wellplated.com/mushroom-risotto/",
+          "https://www.americastestkitchen.com/recipes/13624-mushroom-risotto"
+        ],
+        "بقدونس": [
+          "https://www.recipetineats.com/mushroom-risotto/",
+          "https://www.spendwithpennies.com/creamy-mushroom-risotto/",
+          "https://www.loveandlemons.com/wprm_print/68443",
+          "https://www.americastestkitchen.com/recipes/13624-mushroom-risotto"
+        ],
+        "زعتر": [
+          "https://www.loveandlemons.com/wprm_print/68443",
+          "https://www.wellplated.com/mushroom-risotto/",
+          "https://www.americastestkitchen.com/recipes/13624-mushroom-risotto",
+          "https://www.spendwithpennies.com/instant-pot-mushroom-risotto/"
+        ]
+      },
+      "derived": {
+        "دجاج": "بروتين مذكور في المصادر"
+      },
+      "doubtful": {
+        "كريمه": [
+          "https://www.recipetineats.com/mushroom-risotto/"
+        ],
+        "زعفران": [
+          "https://www.wellplated.com/mushroom-risotto/"
+        ],
+        "بصل اخضر": [
+          "https://www.recipetineats.com/mushroom-risotto/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "fish-and-chips": {
+      "name": "فيش آند تشيبس",
+      "sites": 6,
+      "core": {
+        "دقيق": [
+          "https://www.recipetineats.com/crispy-beer-battered-fish/",
+          "https://www.jamieoliver.com/recipes/fish/fish-chips-and-mushy-peas/",
+          "https://www.196flavors.com/united-kingdom-fish-and-chips/",
+          "https://www.curiouscuisiniere.com/lightened-fish-and-chips/",
+          "https://thewoksoflife.com/beer-batter-fish-fry/"
+        ],
+        "بيكنج باودر": [
+          "https://www.recipetineats.com/crispy-beer-battered-fish/",
+          "https://www.jamieoliver.com/recipes/fish/fish-chips-and-mushy-peas/",
+          "https://www.curiouscuisiniere.com/lightened-fish-and-chips/",
+          "https://thewoksoflife.com/beer-batter-fish-fry/"
+        ],
+        "نشا": [
+          "https://www.recipetineats.com/crispy-beer-battered-fish/",
+          "https://www.196flavors.com/united-kingdom-fish-and-chips/"
+        ],
+        "صلصه تارتار": [
+          "https://www.recipetineats.com/crispy-beer-battered-fish/",
+          "https://www.curiouscuisiniere.com/lightened-fish-and-chips/"
+        ],
+        "مخلل": [
+          "https://www.jamieoliver.com/recipes/fish/easy-fish-and-chips",
+          "https://thewoksoflife.com/beer-batter-fish-fry/"
+        ],
+        "شبت": [
+          "https://www.jamieoliver.com/recipes/fish/easy-fish-and-chips",
+          "https://thewoksoflife.com/beer-batter-fish-fry/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "بيض": [
+          "https://www.spendwithpennies.com/air-fryer-fish-chips/"
+        ],
+        "خل": [
+          "https://www.curiouscuisiniere.com/lightened-fish-and-chips/"
+        ],
+        "بقسماط": [
+          "https://www.spendwithpennies.com/air-fryer-fish-chips/"
+        ],
+        "مايونيز": [
+          "https://thewoksoflife.com/beer-batter-fish-fry/"
+        ],
+        "بازلاء": [
+          "https://www.jamieoliver.com/recipes/fish/fish-chips-and-mushy-peas/"
+        ],
+        "ماء غازي": [
+          "https://www.196flavors.com/united-kingdom-fish-and-chips/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "enchilada": {
+      "name": "إنشيلادا",
+      "sites": 7,
+      "core": {
+        "جبن": [
+          "https://www.recipetineats.com/chicken-enchiladas/",
+          "https://natashaskitchen.com/chicken-enchiladas/",
+          "https://www.196flavors.com/enchiladas/",
+          "https://www.spendwithpennies.com/leftover-turkey-enchiladas/",
+          "https://pinchandswirl.com/steak-enchiladas/",
+          "https://ministryofcurry.com/instant-pot-chicken-enchilada-quinoa/"
+        ],
+        "تورتيلا": [
+          "https://www.recipetineats.com/chicken-enchiladas/",
+          "https://natashaskitchen.com/chicken-enchiladas/",
+          "https://www.196flavors.com/enchiladas/",
+          "https://www.spendwithpennies.com/leftover-turkey-enchiladas/",
+          "https://pinchandswirl.com/steak-enchiladas/",
+          "https://www.onceuponachef.com/recipes/chicken-enchiladas-with-tomatillo-sauce.html"
+        ],
+        "ذره": [
+          "https://www.recipetineats.com/chicken-enchiladas/",
+          "https://www.196flavors.com/enchiladas/",
+          "https://www.spendwithpennies.com/leftover-turkey-enchiladas/",
+          "https://pinchandswirl.com/cheese-enchiladas/",
+          "https://ministryofcurry.com/instant-pot-chicken-enchilada-quinoa/",
+          "https://www.onceuponachef.com/recipes/chicken-enchiladas-with-tomatillo-sauce.html"
+        ],
+        "دجاج": [
+          "https://www.recipetineats.com/chicken-enchiladas/",
+          "https://natashaskitchen.com/chicken-enchiladas/",
+          "https://www.196flavors.com/enchiladas/",
+          "https://www.spendwithpennies.com/leftover-turkey-enchiladas/",
+          "https://ministryofcurry.com/instant-pot-chicken-enchilada-quinoa/",
+          "https://www.onceuponachef.com/recipes/chicken-enchiladas-with-tomatillo-sauce.html"
+        ],
+        "دقيق": [
+          "https://www.recipetineats.com/chicken-enchiladas/",
+          "https://natashaskitchen.com/chicken-enchiladas/",
+          "https://www.spendwithpennies.com/leftover-turkey-enchiladas/",
+          "https://pinchandswirl.com/steak-enchiladas/"
+        ],
+        "فلفل رومي": [
+          "https://www.recipetineats.com/chicken-enchiladas/",
+          "https://www.196flavors.com/enchiladas/",
+          "https://www.spendwithpennies.com/leftover-turkey-enchiladas/",
+          "https://www.onceuponachef.com/recipes/chicken-enchiladas-with-tomatillo-sauce.html"
+        ],
+        "كريمه حامضه": [
+          "https://natashaskitchen.com/chicken-enchiladas/",
+          "https://www.spendwithpennies.com/creamy-chicken-enchiladas/",
+          "https://pinchandswirl.com/steak-enchiladas/",
+          "https://www.onceuponachef.com/recipes/chicken-enchiladas-with-tomatillo-sauce.html"
+        ],
+        "صلصه مكسيكيه": [
+          "https://natashaskitchen.com/chicken-enchiladas/",
+          "https://www.spendwithpennies.com/leftover-turkey-enchiladas/",
+          "https://pinchandswirl.com/steak-enchiladas/",
+          "https://ministryofcurry.com/instant-pot-chicken-enchilada-quinoa/"
+        ],
+        "جبن شيدر": [
+          "https://www.recipetineats.com/chicken-enchiladas/",
+          "https://pinchandswirl.com/cheese-enchiladas/",
+          "https://www.onceuponachef.com/recipes/chicken-enchiladas-with-tomatillo-sauce.html"
+        ],
+        "افوكادو": [
+          "https://pinchandswirl.com/steak-enchiladas/",
+          "https://ministryofcurry.com/instant-pot-chicken-enchilada-quinoa/",
+          "https://www.onceuponachef.com/recipes/chicken-enchiladas-with-tomatillo-sauce.html"
+        ],
+        "اوريجانو": [
+          "https://www.recipetineats.com/chicken-enchiladas/",
+          "https://pinchandswirl.com/steak-enchiladas/"
+        ],
+        "صلصه طماطم": [
+          "https://www.recipetineats.com/chicken-enchiladas/",
+          "https://pinchandswirl.com/cheese-enchiladas/"
+        ],
+        "جبن كريمي": [
+          "https://natashaskitchen.com/chicken-enchiladas/",
+          "https://www.spendwithpennies.com/creamy-chicken-enchiladas/"
+        ],
+        "فاصوليا سوداء": [
+          "https://www.recipetineats.com/beef-enchiladas/",
+          "https://ministryofcurry.com/instant-pot-chicken-enchilada-quinoa/"
+        ],
+        "طماطم": [
+          "https://www.196flavors.com/enchiladas/",
+          "https://ministryofcurry.com/instant-pot-chicken-enchilada-quinoa/"
+        ],
+        "بصل اخضر": [
+          "https://pinchandswirl.com/steak-enchiladas/",
+          "https://ministryofcurry.com/instant-pot-chicken-enchilada-quinoa/"
+        ],
+        "خس": [
+          "https://pinchandswirl.com/cheese-enchiladas/",
+          "https://www.onceuponachef.com/recipes/chicken-enchiladas-with-tomatillo-sauce.html"
+        ]
+      },
+      "derived": {
+        "خبز": "with تورتيلا",
+        "لحم بقر": "بروتين مذكور في المصادر",
+        "لحم مفروم": "بروتين مذكور في المصادر",
+        "لحم": "نوع من اللحم المذكور"
+      },
+      "doubtful": {
+        "فاصوليا حمراء": [
+          "https://www.recipetineats.com/chicken-enchiladas/"
+        ],
+        "صلصه حاره": [
+          "https://pinchandswirl.com/cheese-enchiladas/"
+        ],
+        "جبن موزاريلا": []
+      },
+      "leftOut": {}
+    },
+    "cordon-bleu": {
+      "name": "كوردون بلو",
+      "sites": 8,
+      "core": {
+        "دجاج": [
+          "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/",
+          "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+          "https://www.spendwithpennies.com/chicken-cordon-bleu/",
+          "https://www.edarabia.com/ar/?p=14163",
+          "https://www.elbalad.news/3889861",
+          "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210"
+        ],
+        "جبن": [
+          "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/",
+          "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+          "https://www.spendwithpennies.com/chicken-cordon-bleu/",
+          "https://www.elbalad.news/3889861",
+          "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210",
+          "https://www.edarabia.com/ar/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d9%83%d9%88%d8%b1%d8%af%d9%88%d9%86-%d8%a8%d9%84%d9%88-%d8%a7%d9%84%d8%af%d8%ac%d8%a7%d8%ac-2-%d8%b7%d8%b1%d9%82/"
+        ],
+        "دقيق": [
+          "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/",
+          "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+          "https://www.spendwithpennies.com/chicken-cordon-bleu/",
+          "https://www.edarabia.com/ar/?p=14163",
+          "https://www.elbalad.news/3889861",
+          "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210"
+        ],
+        "بقسماط": [
+          "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/",
+          "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+          "https://www.spendwithpennies.com/chicken-cordon-bleu/",
+          "https://www.elbalad.news/3889861",
+          "https://www.edarabia.com/ar/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d9%83%d9%88%d8%b1%d8%af%d9%88%d9%86-%d8%a8%d9%84%d9%88-%d8%a7%d9%84%d8%af%d8%ac%d8%a7%d8%ac-2-%d8%b7%d8%b1%d9%82/",
+          "https://www.196flavors.com/cordon-bleu/"
+        ],
+        "بيض": [
+          "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/",
+          "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+          "https://www.elbalad.news/3889861",
+          "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210",
+          "https://www.edarabia.com/ar/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d9%83%d9%88%d8%b1%d8%af%d9%88%d9%86-%d8%a8%d9%84%d9%88-%d8%a7%d9%84%d8%af%d8%ac%d8%a7%d8%ac-2-%d8%b7%d8%b1%d9%82/",
+          "https://www.196flavors.com/cordon-bleu/"
+        ],
+        "خردل": [
+          "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/",
+          "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+          "https://www.spendwithpennies.com/chicken-cordon-bleu/",
+          "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210",
+          "https://cafedelites.com/sheet-pan-chicken-cordon-bleu/"
+        ],
+        "حليب": [
+          "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/",
+          "https://www.spendwithpennies.com/chicken-cordon-bleu/",
+          "https://elbalad.news/7186295",
+          "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210",
+          "https://cafedelites.com/sheet-pan-chicken-cordon-bleu/"
+        ],
+        "جبن بارميزان": [
+          "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/",
+          "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+          "https://www.spendwithpennies.com/chicken-cordon-bleu/",
+          "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210",
+          "https://cafedelites.com/sheet-pan-chicken-cordon-bleu/"
+        ],
+        "كريمه": [
+          "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+          "https://www.edarabia.com/ar/?p=14163",
+          "https://elbalad.news/7186295",
+          "https://cafedelites.com/sheet-pan-chicken-cordon-bleu/"
+        ],
+        "لحم": [
+          "https://www.edarabia.com/ar/?p=14163",
+          "https://www.elbalad.news/3889861",
+          "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210",
+          "https://www.196flavors.com/cordon-bleu/"
+        ],
+        "زعتر": [
+          "https://www.onceuponachef.com/recipes/chicken-cordon-bleu.html",
+          "https://www.spendwithpennies.com/chicken-cordon-bleu/",
+          "https://elbalad.news/7186295"
+        ],
+        "ديك رومي": [
+          "https://www.edarabia.com/ar/?p=14163",
+          "https://www.elbalad.news/3889861"
+        ],
+        "نشا": [
+          "https://www.edarabia.com/ar/?p=14163",
+          "https://www.elbalad.news/3889861"
+        ],
+        "جبن شيدر": [
+          "https://www.elbalad.news/3889861",
+          "https://www.edarabia.com/ar/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d9%83%d9%88%d8%b1%d8%af%d9%88%d9%86-%d8%a8%d9%84%d9%88-%d8%a7%d9%84%d8%af%d8%ac%d8%a7%d8%ac-2-%d8%b7%d8%b1%d9%82/"
+        ],
+        "مرتديلا": [
+          "https://www.elbalad.news/3889861",
+          "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210"
+        ],
+        "جبن موزاريلا": [
+          "https://elbalad.news/7186295",
+          "https://www.edarabia.com/ar/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d9%83%d9%88%d8%b1%d8%af%d9%88%d9%86-%d8%a8%d9%84%d9%88-%d8%a7%d9%84%d8%af%d8%ac%d8%a7%d8%ac-2-%d8%b7%d8%b1%d9%82/"
+        ]
+      },
+      "derived": {
+        "قشطه": "with كريمه"
+      },
+      "doubtful": {
+        "مايونيز": [
+          "https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/"
+        ],
+        "خل": [
+          "https://www.elbalad.news/3889861"
+        ],
+        "بطاطس": [
+          "https://elbalad.news/7186295"
+        ],
+        "اوريجانو": [
+          "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210"
+        ]
+      },
+      "leftOut": {}
+    },
+    "chow-mein": {
+      "name": "تشاو مين",
+      "sites": 9,
+      "core": {
+        "نودلز": [
+          "https://www.recipetineats.com/chow-mein/",
+          "https://thewoksoflife.com/chicken-chow-mein/",
+          "https://cafedelites.com/chicken-chow-mein/",
+          "https://www.196flavors.com/chow-mein/",
+          "https://www.curiouscuisiniere.com/chow-mein/",
+          "https://natashaskitchen.com/chicken-chow-mein/"
+        ],
+        "ملفوف": [
+          "https://www.recipetineats.com/chow-mein/",
+          "https://thewoksoflife.com/chicken-chow-mein/",
+          "https://cafedelites.com/chicken-chow-mein/",
+          "https://www.196flavors.com/chow-mein/",
+          "https://www.curiouscuisiniere.com/chow-mein/",
+          "https://natashaskitchen.com/chicken-chow-mein/"
+        ],
+        "بصل اخضر": [
+          "https://www.recipetineats.com/chow-mein/",
+          "https://cafedelites.com/chicken-chow-mein/",
+          "https://www.196flavors.com/chow-mein/",
+          "https://www.curiouscuisiniere.com/chow-mein/",
+          "https://natashaskitchen.com/chicken-chow-mein/",
+          "https://thewoksoflife.com/chicken-chow-mein-2/"
+        ],
+        "صويا": [
+          "https://www.recipetineats.com/chow-mein/",
+          "https://thewoksoflife.com/chicken-chow-mein/",
+          "https://cafedelites.com/chicken-chow-mein/",
+          "https://www.196flavors.com/chow-mein/",
+          "https://www.curiouscuisiniere.com/chow-mein/",
+          "https://natashaskitchen.com/chicken-chow-mein/"
+        ],
+        "دجاج": [
+          "https://www.recipetineats.com/chow-mein/",
+          "https://thewoksoflife.com/chicken-chow-mein/",
+          "https://cafedelites.com/chicken-chow-mein/",
+          "https://www.curiouscuisiniere.com/chow-mein/",
+          "https://natashaskitchen.com/chicken-chow-mein/",
+          "https://www.spendwithpennies.com/chicken-chow-mein/"
+        ],
+        "جزر": [
+          "https://www.recipetineats.com/chow-mein/",
+          "https://cafedelites.com/chicken-chow-mein/",
+          "https://www.curiouscuisiniere.com/chow-mein/",
+          "https://natashaskitchen.com/chicken-chow-mein/",
+          "https://thewoksoflife.com/chicken-chow-mein-2/",
+          "https://www.spendwithpennies.com/easy-homemade-chow-mein/"
+        ],
+        "زيت سمسم": [
+          "https://www.recipetineats.com/chow-mein/",
+          "https://thewoksoflife.com/chicken-chow-mein/",
+          "https://cafedelites.com/chicken-chow-mein/",
+          "https://www.196flavors.com/chow-mein/",
+          "https://natashaskitchen.com/chicken-chow-mein/",
+          "https://www.spendwithpennies.com/easy-homemade-chow-mein/"
+        ],
+        "نشا": [
+          "https://thewoksoflife.com/chicken-chow-mein/",
+          "https://cafedelites.com/chicken-chow-mein/",
+          "https://www.recipetineats.com/chicken-chow-mein/",
+          "https://natashaskitchen.com/chicken-chow-mein/",
+          "https://www.spendwithpennies.com/easy-homemade-chow-mein/",
+          "https://www.teaforturmeric.com/hakka-noodles/"
+        ],
+        "صلصه محار": [
+          "https://www.recipetineats.com/chow-mein/",
+          "https://cafedelites.com/chicken-chow-mein/",
+          "https://natashaskitchen.com/chicken-chow-mein/",
+          "https://thewoksoflife.com/chicken-chow-mein-2/",
+          "https://www.spendwithpennies.com/easy-homemade-chow-mein/",
+          "https://www.teaforturmeric.com/hakka-noodles/"
+        ],
+        "براعم فاصوليا": [
+          "https://www.recipetineats.com/chow-mein/",
+          "https://thewoksoflife.com/chicken-chow-mein/",
+          "https://cafedelites.com/chicken-chow-mein/",
+          "https://www.196flavors.com/chow-mein/",
+          "https://www.spendwithpennies.com/easy-homemade-chow-mein/"
+        ],
+        "كرفس": [
+          "https://thewoksoflife.com/chicken-chow-mein/",
+          "https://www.curiouscuisiniere.com/chow-mein/"
+        ],
+        "صلصه هويسن": [
+          "https://www.recipetineats.com/chicken-chow-mein/",
+          "https://www.196flavors.com/chow-mein/"
+        ],
+        "بازلاء": [
+          "https://thewoksoflife.com/chicken-chow-mein-2/",
+          "https://www.spendwithpennies.com/chicken-chow-mein/"
+        ],
+        "خل": [
+          "https://www.teaforturmeric.com/hakka-noodles/",
+          "https://myfoodstory.com/easy-chicken-chow-mein/"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "فلفل رومي": [
+          "https://www.teaforturmeric.com/hakka-noodles/"
+        ],
+        "معكرونه": [
+          "https://www.curiouscuisiniere.com/chow-mein/"
+        ],
+        "فطر": [
+          "https://thewoksoflife.com/chicken-chow-mein/"
+        ],
+        "جمبري": [],
+        "سمسم": [
+          "https://www.spendwithpennies.com/easy-homemade-chow-mein/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "chicken-alfredo": {
+      "name": "تشكن ألفريدو",
+      "sites": 9,
+      "core": {
+        "معكرونه": [
+          "https://www.spendwithpennies.com/homemade-chicken-alfredo/",
+          "https://www.onceuponachef.com/recipes/fettuccine-alfredo.html",
+          "https://www.recipetineats.com/fettuccine-alfredo/",
+          "https://www.196flavors.com/italy-fettuccine-alfredo/",
+          "https://cookingwithzahra.com/classic-creamy-pasta-alfredo/",
+          "https://natashaskitchen.com/moms-chicken-fettuccine-alfredo/"
+        ],
+        "كريمه": [
+          "https://www.spendwithpennies.com/homemade-chicken-alfredo/",
+          "https://www.onceuponachef.com/recipes/fettuccine-alfredo.html",
+          "https://www.recipetineats.com/fettuccine-alfredo/",
+          "https://cookingwithzahra.com/classic-creamy-pasta-alfredo/",
+          "https://natashaskitchen.com/moms-chicken-fettuccine-alfredo/",
+          "https://cafedelites.com/creamy-garlic-parmesan-chicken-alfredo/"
+        ],
+        "جبن بارميزان": [
+          "https://www.spendwithpennies.com/homemade-chicken-alfredo/",
+          "https://www.onceuponachef.com/recipes/fettuccine-alfredo.html",
+          "https://www.recipetineats.com/fettuccine-alfredo/",
+          "https://www.196flavors.com/italy-fettuccine-alfredo/",
+          "https://cookingwithzahra.com/classic-creamy-pasta-alfredo/",
+          "https://cafedelites.com/creamy-garlic-parmesan-chicken-alfredo/"
+        ],
+        "بقدونس": [
+          "https://www.spendwithpennies.com/homemade-chicken-alfredo/",
+          "https://www.recipetineats.com/fettuccine-alfredo/",
+          "https://cookingwithzahra.com/classic-creamy-pasta-alfredo/",
+          "https://natashaskitchen.com/moms-chicken-fettuccine-alfredo/",
+          "https://cafedelites.com/creamy-garlic-parmesan-chicken-alfredo/",
+          "https://thewoksoflife.com/chicken-fettuccine-alfredo-roasted-garlic/"
+        ],
+        "جبن": [
+          "https://www.spendwithpennies.com/homemade-chicken-alfredo/",
+          "https://www.196flavors.com/italy-fettuccine-alfredo/",
+          "https://cookingwithzahra.com/classic-creamy-pasta-alfredo/",
+          "https://cafedelites.com/creamy-garlic-parmesan-chicken-alfredo/",
+          "https://thewoksoflife.com/chicken-fettuccine-alfredo-roasted-garlic/"
+        ],
+        "جوزه الطيب": [
+          "https://www.spendwithpennies.com/homemade-chicken-alfredo/",
+          "https://www.onceuponachef.com/recipes/fettuccine-alfredo.html",
+          "https://cookingwithzahra.com/classic-creamy-pasta-alfredo/"
+        ],
+        "حليب": [
+          "https://www.recipetineats.com/one-pot-chicken-alfredo-pasta/",
+          "https://cafedelites.com/skinny-one-pot-chicken-bacon-fettuccine-alfredo/",
+          "https://www.spendwithpennies.com/chicken-alfredo-bake/"
+        ],
+        "فطر": [
+          "https://natashaskitchen.com/moms-chicken-fettuccine-alfredo/",
+          "https://cafedelites.com/creamy-garlic-parmesan-chicken-alfredo/"
+        ],
+        "زعتر": [
+          "https://cafedelites.com/easy-brown-butter-fettuccine-alfredo/",
+          "https://cheflolaskitchen.com/creamy-chicken-alfredo-recipe/"
+        ]
+      },
+      "derived": {
+        "قشطه": "with كريمه"
+      },
+      "doubtful": {
+        "جبن كريمي": [
+          "https://www.spendwithpennies.com/crock-pot-chicken-alfredo/"
+        ],
+        "جبن موزاريلا": [
+          "https://www.spendwithpennies.com/chicken-alfredo-bake/"
+        ],
+        "بروكلي": [
+          "https://cafedelites.com/skinny-one-pot-chicken-bacon-fettuccine-alfredo/"
+        ],
+        "دقيق": [
+          "https://www.spendwithpennies.com/chicken-alfredo-bake/"
+        ],
+        "اوريجانو": [
+          "https://cookingwithzahra.com/classic-creamy-pasta-alfredo/"
+        ],
+        "بيض": [
+          "https://www.196flavors.com/italy-fettuccine-alfredo/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "katsu-curry": {
+      "name": "كاتسو كاري دجاج",
+      "sites": 8,
+      "core": {
+        "دقيق": [
+          "https://thewoksoflife.com/chicken-katsu-curry/",
+          "https://www.finedininglovers.com/explore/recipes/chicken-katsu-curry",
+          "https://greatcurryrecipes.net/2020/03/31/chicken-katsu-curry-authentic-japanese-style/",
+          "https://www.manusmenu.com/tonkatsu",
+          "https://www.196flavors.com/tonkatsu/",
+          "https://www.surlatable.com/recipe/crispy-chicken-katsu-curry/REC-514212"
+        ],
+        "بيض": [
+          "https://thewoksoflife.com/chicken-katsu-curry/",
+          "https://www.finedininglovers.com/explore/recipes/chicken-katsu-curry",
+          "https://greatcurryrecipes.net/2020/03/31/chicken-katsu-curry-authentic-japanese-style/",
+          "https://www.manusmenu.com/tonkatsu",
+          "https://www.196flavors.com/tonkatsu/",
+          "https://www.surlatable.com/recipe/crispy-chicken-katsu-curry/REC-514212"
+        ],
+        "بقسماط": [
+          "https://thewoksoflife.com/chicken-katsu-curry/",
+          "https://www.finedininglovers.com/explore/recipes/chicken-katsu-curry",
+          "https://greatcurryrecipes.net/2020/03/31/chicken-katsu-curry-authentic-japanese-style/",
+          "https://www.manusmenu.com/tonkatsu",
+          "https://www.196flavors.com/tonkatsu/",
+          "https://www.surlatable.com/recipe/crispy-chicken-katsu-curry/REC-514212"
+        ],
+        "جزر": [
+          "https://thewoksoflife.com/chicken-katsu-curry/",
+          "https://www.finedininglovers.com/explore/recipes/chicken-katsu-curry",
+          "https://japan.recipetineats.com/?p=2218",
+          "https://greatcurryrecipes.net/2020/03/31/chicken-katsu-curry-authentic-japanese-style/",
+          "https://www.surlatable.com/recipe/crispy-chicken-katsu-curry/REC-514212"
+        ],
+        "رز": [
+          "https://thewoksoflife.com/chicken-katsu-curry/",
+          "https://japan.recipetineats.com/?p=2218",
+          "https://www.surlatable.com/recipe/crispy-chicken-katsu-curry/REC-514212",
+          "https://en.wikipedia.org/wiki/Katsu_curry"
+        ],
+        "صلصه ورشستر": [
+          "https://thewoksoflife.com/chicken-katsu-curry/",
+          "https://www.manusmenu.com/tonkatsu",
+          "https://www.196flavors.com/tonkatsu/"
+        ],
+        "صويا": [
+          "https://www.finedininglovers.com/explore/recipes/chicken-katsu-curry",
+          "https://greatcurryrecipes.net/2020/03/31/chicken-katsu-curry-authentic-japanese-style/",
+          "https://www.surlatable.com/recipe/crispy-chicken-katsu-curry/REC-514212"
+        ],
+        "بطاطس": [
+          "https://thewoksoflife.com/chicken-katsu-curry/",
+          "https://japan.recipetineats.com/?p=2218"
+        ],
+        "عسل": [
+          "https://www.finedininglovers.com/explore/recipes/chicken-katsu-curry",
+          "https://greatcurryrecipes.net/2020/03/31/chicken-katsu-curry-authentic-japanese-style/"
+        ],
+        "سمسم": [
+          "https://www.finedininglovers.com/explore/recipes/chicken-katsu-curry",
+          "https://www.surlatable.com/recipe/crispy-chicken-katsu-curry/REC-514212"
+        ]
+      },
+      "derived": {},
+      "doubtful": {
+        "تفاح": [
+          "https://www.surlatable.com/recipe/crispy-chicken-katsu-curry/REC-514212"
+        ],
+        "نشا": [
+          "https://thewoksoflife.com/chicken-katsu-curry/"
+        ],
+        "ملفوف": [
+          "https://www.196flavors.com/tonkatsu/"
+        ],
+        "صلصه طماطم": [
+          "https://thewoksoflife.com/chicken-katsu-curry/"
+        ]
+      },
+      "leftOut": {
+        "لحم": "نسخة بلحم ثاني، والاسم يقول دجاج"
+      }
+    },
+    "tandoori-chicken": {
+      "name": "دجاج تندوري",
+      "sites": 9,
+      "core": {
+        "زبادي": [
+          "https://www.recipetineats.com/oven-baked-tandoori-chicken/",
+          "https://onceuponachef.com/?p=15925",
+          "https://www.indianhealthyrecipes.com/?p=4130",
+          "https://www.196flavors.com/india-tandoori-chicken/",
+          "https://falasteenifoodie.com/authentic-tandoori-chicken/",
+          "https://www.teaforturmeric.com/tandoori-chicken/"
+        ],
+        "جرام ماسالا": [
+          "https://www.recipetineats.com/oven-baked-tandoori-chicken/",
+          "https://onceuponachef.com/?p=15925",
+          "https://www.indianhealthyrecipes.com/?p=4130",
+          "https://www.196flavors.com/india-tandoori-chicken/",
+          "https://falasteenifoodie.com/authentic-tandoori-chicken/",
+          "https://www.teaforturmeric.com/tandoori-chicken/"
+        ],
+        "حلبه": [
+          "https://www.indianhealthyrecipes.com/?p=4130",
+          "https://www.196flavors.com/india-tandoori-chicken/",
+          "https://falasteenifoodie.com/authentic-tandoori-chicken/",
+          "https://www.teaforturmeric.com/tandoori-chicken/",
+          "https://myfoodstory.com/air-fryer-tandoori-chicken/",
+          "https://ministryofcurry.com/tandoori-chicken-wings/"
+        ],
+        "خردل": [
+          "https://www.indianhealthyrecipes.com/?p=4130",
+          "https://www.196flavors.com/india-tandoori-chicken/",
+          "https://falasteenifoodie.com/authentic-tandoori-chicken/",
+          "https://myfoodstory.com/air-fryer-tandoori-chicken/"
+        ],
+        "نعناع": [
+          "https://www.recipetineats.com/oven-baked-tandoori-chicken/",
+          "https://falasteenifoodie.com/authentic-tandoori-chicken/",
+          "https://www.teaforturmeric.com/tandoori-chicken/"
+        ],
+        "دقيق": [
+          "https://myfoodstory.com/air-fryer-tandoori-chicken/",
+          "https://ministryofcurry.com/instant-pot-whole-tandoori-chicken/"
+        ]
+      },
+      "derived": {
+        "لبن": "with زبادي"
+      },
+      "doubtful": {
+        "زعفران": [
+          "https://www.recipetineats.com/oven-baked-tandoori-chicken/"
+        ],
+        "كاري": [
+          "https://onceuponachef.com/?p=15925"
+        ],
+        "خيار": [
+          "https://ministryofcurry.com/sheet-pan-tandoori-chicken-and-vegetables/"
+        ],
+        "بقدونس": [
+          "https://falasteenifoodie.com/authentic-tandoori-chicken/"
+        ]
+      },
+      "leftOut": {}
+    },
+    "dynamite-shrimp": {
+      "name": "ربيان ديناميت",
+      "sites": 10,
+      "core": {
+        "مايونيز": [
+          "https://12tomatoes.com/dynamite-shrimp/",
+          "https://cafedelites.com/bang-bang-shrimp/",
+          "https://www.jessicagavin.com/bang-bang-shrimp/",
+          "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/",
+          "https://www.closetcooking.com/?p=254"
+        ],
+        "صلصه تشيلي حلوه": [
+          "https://12tomatoes.com/dynamite-shrimp/",
+          "https://cafedelites.com/bang-bang-shrimp/",
+          "https://www.jessicagavin.com/bang-bang-shrimp/",
+          "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/",
+          "https://www.closetcooking.com/?p=254"
+        ],
+        "نشا": [
+          "https://12tomatoes.com/dynamite-shrimp/",
+          "https://cafedelites.com/bang-bang-shrimp/",
+          "https://www.jessicagavin.com/bang-bang-shrimp/",
+          "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/",
+          "https://www.melissassouthernstylekitchen.com/wprm_print/bang-bang-shrimp"
+        ],
+        "صلصه حاره": [
+          "https://12tomatoes.com/dynamite-shrimp/",
+          "https://cafedelites.com/bang-bang-shrimp/",
+          "https://www.jessicagavin.com/bang-bang-shrimp/",
+          "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/",
+          "https://www.melissassouthernstylekitchen.com/wprm_print/bang-bang-shrimp"
+        ],
+        "لبن": [
+          "https://12tomatoes.com/dynamite-shrimp/",
+          "https://cafedelites.com/bang-bang-shrimp/",
+          "https://www.jessicagavin.com/bang-bang-shrimp/",
+          "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "https://www.melissassouthernstylekitchen.com/wprm_print/bang-bang-shrimp",
+          "https://natashaskitchen.com/bang-bang-shrimp-tacos/"
+        ],
+        "بقسماط": [
+          "https://12tomatoes.com/dynamite-shrimp/",
+          "https://cafedelites.com/bang-bang-shrimp/",
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/",
+          "https://www.closetcooking.com/?p=254",
+          "https://www.melissassouthernstylekitchen.com/wprm_print/bang-bang-shrimp"
+        ],
+        "بصل اخضر": [
+          "https://12tomatoes.com/dynamite-shrimp/",
+          "https://cafedelites.com/bang-bang-shrimp/",
+          "https://www.jessicagavin.com/bang-bang-shrimp/",
+          "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/"
+        ],
+        "دقيق": [
+          "https://12tomatoes.com/dynamite-shrimp/",
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/",
+          "https://www.closetcooking.com/?p=254",
+          "https://www.melissassouthernstylekitchen.com/wprm_print/bang-bang-shrimp"
+        ],
+        "بيض": [
+          "https://12tomatoes.com/dynamite-shrimp/",
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/",
+          "https://www.closetcooking.com/?p=254",
+          "https://www.melissassouthernstylekitchen.com/wprm_print/bang-bang-shrimp"
+        ],
+        "ملفوف": [
+          "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/",
+          "https://natashaskitchen.com/bang-bang-shrimp-tacos/"
+        ],
+        "عسل": [
+          "https://www.melissassouthernstylekitchen.com/wprm_print/bang-bang-shrimp",
+          "https://www.mashed.com/752593/easy-firecracker-shrimp-recipe",
+          "https://www.spendwithpennies.com/bang-bang-shrimp/"
+        ],
+        "تورتيلا": [
+          "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "https://natashaskitchen.com/bang-bang-shrimp-tacos/"
+        ],
+        "ذره": [
+          "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "https://natashaskitchen.com/bang-bang-shrimp-tacos/"
+        ],
+        "طماطم": [
+          "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "https://natashaskitchen.com/bang-bang-shrimp-tacos/"
+        ]
+      },
+      "derived": {
+        "صلصه طماطم": "with طماطم",
+        "زبادي": "with لبن",
+        "خبز": "with تورتيلا"
+      },
+      "doubtful": {
+        "حليب": [
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/"
+        ],
+        "خس": [
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/"
+        ],
+        "سمسم": [
+          "https://12tomatoes.com/dynamite-shrimp/"
+        ],
+        "خل": [
+          "https://cookingwithcocktailrings.com/bang-bang-shrimp/"
+        ],
+        "بقدونس": [
+          "https://cafedelites.com/bang-bang-shrimp/"
+        ]
+      },
+      "leftOut": {}
+    }
+  },
+  "excluded": {
+    "luqaimat": "حلا، مو طبق رئيسي",
+    "kleija": "حلا، مو طبق رئيسي",
+    "saudi-coffee": "مشروب، مو طبق",
+    "tabbouleh": "سلطة",
+    "fattoush": "سلطة",
+    "ramen": "شوربة",
+    "areeka": "مكوناتها بالمصادر أقل من خمسة (تمر، عسل، دقيق، دقيق بر)",
+    "samboosa": "الحشوة تختلف كليًا: لحم أو جبن أو خضار",
+    "sushi": "اسم لأنواع كثيرة، وكل نوع له حشوة. رول كاليفورنيا موجود بداله",
+    "steak": "ما اتفقت المصادر على خمسة مكونات، كل وصفة لها تتبيلة",
+    "harees": "يبقى له ثلاثة مكونات بس بعد منع البهارات المتكررة"
+  }
+}

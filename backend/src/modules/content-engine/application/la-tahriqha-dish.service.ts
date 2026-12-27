@@ -78,7 +78,8 @@ export class LaTahriqhaDishService {
 
   /**
    * Whether typed dishes are generated (`ENGINE_LA_TAHRIQHA_TYPED_ENABLED`,
-   * default off). When on, typed items are produced in addition to cards.
+   * default off). When on, a batch takes the Scope's typed dishes first: the
+   * typed launcher draws nothing else, so a card made now would never be played.
    */
   typedEnabled(): boolean {
     const value = this.config
@@ -162,19 +163,23 @@ export class LaTahriqhaDishService {
     usedEntityIds?: readonly string[];
   }): void {
     if (input.dishSlots <= 0) return;
+    const typed = this.typedOrder(
+      input.scopeKey,
+      'count',
+      input.usedEntityIds,
+    ).length;
+    if (typed >= input.dishSlots) return;
     const records = this.records(input.scopeKey);
-    if (!records.length) {
+    if (!records.length && !typed) {
       throw new LaTahriqhaDishUnavailableError(
         'LA_TAHRIQHA_NO_APPROVED_DISH',
         `${dishRecordsPath(input.scopeKey)} holds no dish the owner approved; the engine does not write ingredients from a model's memory`,
       );
     }
-    const open = dishDrawOrder(
-      records,
-      'count',
-      input.scopeKey,
-      input.usedEntityIds,
-    ).length;
+    const open =
+      typed +
+      dishDrawOrder(records, 'count', input.scopeKey, input.usedEntityIds)
+        .length;
     if (open < input.dishSlots) {
       throw new LaTahriqhaDishUnavailableError(
         'LA_TAHRIQHA_DISHES_EXHAUSTED',
@@ -191,14 +196,24 @@ export class LaTahriqhaDishService {
     usedEntityIds?: readonly string[];
   }): ComposedDishItem {
     const place = input.place ?? { seed: input.seed, ordinal: 0 };
-    // Switch on: typed dishes accompany the cards, every second slot of a
-    // batch (odd ordinals) a typed one while the Scope has typed dishes left.
-    // A slot that cannot be typed falls back to its card dish.
-    const typed = this.composeTypedSlot(input.scopeKey, place, input);
+    // Switch on: typed dishes fill the batch's first slots, and the slots left
+    // over when the Scope runs out of them fall back to its card dishes.
+    const typedOrder = this.typedOrder(
+      input.scopeKey,
+      place.seed,
+      input.usedEntityIds,
+    );
+    const keys = this.pantry().keys;
+    const typedRecord = typedOrder[place.ordinal];
+    const typed =
+      typedRecord && keys
+        ? composeTypedDishItem(typedRecord, input.seed, input.scopeKey, keys)
+        : null;
     if (typed) return typed;
-    // The card side stays card-based: `assertCanFill` and this refusal count
-    // card dishes only, so a Scope holding only typed-only records still
-    // reports no approved (card) dish for a slot that is not typed.
+    const cardPlace = {
+      ...place,
+      ordinal: Math.max(0, place.ordinal - typedOrder.length),
+    };
     const records = this.records(input.scopeKey);
     if (!records.length) {
       throw new LaTahriqhaDishUnavailableError(
@@ -208,7 +223,7 @@ export class LaTahriqhaDishService {
     }
     const record = pickDishRecord(
       records,
-      place,
+      cardPlace,
       input.scopeKey,
       input.usedEntityIds,
     );
@@ -224,27 +239,27 @@ export class LaTahriqhaDishService {
     return item;
   }
 
-  private composeTypedSlot(
+  /**
+   * The typed dishes a batch may still draw, in its own order. Empty while the
+   * switch is off or the pantry is unusable.
+   */
+  private typedOrder(
     scopeKey: string,
-    place: { seed: string; ordinal: number },
-    input: { seed: string; usedEntityIds?: readonly string[] },
-  ): ComposedDishItem | null {
-    if (!this.typedEnabled() || place.ordinal % 2 !== 1) return null;
+    seed: string,
+    usedEntityIds?: readonly string[],
+  ): DishRecord[] {
+    if (!this.typedEnabled()) return [];
     const keys = this.pantry().keys;
-    if (!keys) return null;
+    if (!keys) return [];
     // All records, not `records()`: a typed-only record carries no card data
     // and would fail the card rules (spec §5.2).
-    const order = typedDishDrawOrder(
+    return typedDishDrawOrder(
       this.allRecords(scopeKey),
-      place.seed,
+      seed,
       scopeKey,
       keys,
-      input.usedEntityIds,
+      usedEntityIds,
     );
-    const record = order[Math.floor(place.ordinal / 2)];
-    return record
-      ? composeTypedDishItem(record, input.seed, scopeKey, keys)
-      : null;
   }
 
   /**

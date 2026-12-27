@@ -17,8 +17,8 @@ const k = (value: string) => normalizeAnswer(value);
 
 const LIBRARY: AnswerLibraryEntry[] = [
   { canonicalKey: k('رز'), forms: ['rice', 'رز', 'أرز'], kind: 'ingredient' },
-  { canonicalKey: k('هيل'), forms: ['هيل', 'حبهان'], kind: 'ingredient' },
-  { canonicalKey: k('قرفة'), forms: ['قرفة'], kind: 'ingredient' },
+  { canonicalKey: k('زبيب'), forms: ['زبيب', 'حبهان'], kind: 'ingredient' },
+  { canonicalKey: k('بطاطس'), forms: ['بطاطس'], kind: 'ingredient' },
   {
     canonicalKey: k('لومي'),
     forms: ['لومي', 'ليمون اسود'],
@@ -33,7 +33,7 @@ const LIBRARY: AnswerLibraryEntry[] = [
   { canonicalKey: k('مندي'), forms: ['مندي'] },
 ];
 
-const FIVE = ['رز', 'هيل', 'قرفة', 'لومي', 'طماطم'].map(k);
+const FIVE = ['رز', 'زبيب', 'بطاطس', 'لومي', 'طماطم'].map(k);
 
 const typed = (overrides: Record<string, unknown> = {}) => ({
   variant: 'la-tahriqha',
@@ -163,8 +163,8 @@ describe('LaTahriqhaChallengeLauncher — typed play switch', () => {
     expect(started).toHaveLength(1);
     expect(started[0].pantry).toEqual([
       { key: k('رز'), label: 'رز', forms: ['rice', 'رز', 'أرز'] },
-      { key: k('هيل'), label: 'هيل', forms: ['هيل', 'حبهان'] },
-      { key: k('قرفة'), label: 'قرفة', forms: ['قرفة'] },
+      { key: k('زبيب'), label: 'زبيب', forms: ['زبيب', 'حبهان'] },
+      { key: k('بطاطس'), label: 'بطاطس', forms: ['بطاطس'] },
       { key: k('لومي'), label: 'لومي', forms: ['لومي', 'ليمون اسود'] },
       { key: k('طماطم'), label: 'طماطم', forms: ['طماطم', 'بندورة'] },
       { key: k('دجاج'), label: 'دجاج', forms: ['دجاج'] },
