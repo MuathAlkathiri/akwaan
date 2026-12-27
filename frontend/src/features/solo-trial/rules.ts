@@ -62,8 +62,9 @@ export function colourResult(
  * One question. `choice` is an option id when the player answers, `trust`
  * («لا») or `steal` («إيه») when the player reads, `null` on a timeout.
  *
- * A right answer is a point for whoever answered and a right read is a point
- * for whoever read. Neither touches the other, and nothing is ever lost.
+ * One point a question, as in the real game: a right read takes it, and any
+ * other leaves it to whoever answered. With no answer it is the reader's.
+ * `right` is the player's own choice, whoever took the point.
  */
 export function scoreRyoTurn(
   turn: RyoTurn,
@@ -74,8 +75,9 @@ export function scoreRyoTurn(
     turn.question.correctOptionId;
   const read = turn.by === "player" ? turn.opponentRead : choice;
   const readRight = read === (answeredRight ? "steal" : "trust");
-  const answerer = answeredRight ? 1 : 0;
-  const reader = readRight ? 1 : 0;
+  const unanswered = turn.by === "player" && choice === null;
+  const reader = readRight || unanswered ? 1 : 0;
+  const answerer = 1 - reader;
   return turn.by === "player"
     ? { player: answerer, opponent: reader, right: answeredRight }
     : { player: reader, opponent: answerer, right: readRight };

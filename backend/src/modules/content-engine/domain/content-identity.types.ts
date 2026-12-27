@@ -109,8 +109,8 @@ export interface MechanicPayloadIdentity {
   pictureSubject?: string;
   /**
    * How the item shows its subject, when its family declares it
-   * (`mechanicPayload.subjectPresentation`, written by the engine). Absent on
-   * every item of a Scope that has not opted in.
+   * (`mechanicPayload.subjectPresentation`, written by the engine) or is a
+   * kind of picture of its own (`pictureKindOf`). Absent on every other item.
    */
   subjectPresentation?: string;
   /** A Bomb text card's own words (D-140): the text is the question. */

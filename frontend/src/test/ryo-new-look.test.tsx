@@ -128,7 +128,7 @@ describe("a reload in the middle lands on the current step", () => {
     ["confront", "ryo-phone-confront", /لا، ما بيطلع صح/],
     ["act-teammate", "ryo-phone-act", /عيونكم على الشاشة/],
     ["reveal-wait", "ryo-phone-reveal-wait", /لحظة الكشف/],
-    ["after-right", "ryo-phone-after", /جوابكم صح/],
+    ["after-right", "ryo-phone-after", /ما قروكم! نقطة لكم/],
   ])("the phone, %s", (variant, testId, heading) => {
     phone(variant);
     expect(
@@ -137,17 +137,31 @@ describe("a reload in the middle lands on the current step", () => {
   });
 });
 
-describe("a right read is a point the room sees", () => {
+describe("the room sees whose point it is", () => {
   it("the big screen names the reading team beside its point", () => {
     tv("reveal");
     const earned = screen.getByTestId("ryo-tv-earned");
     expect(within(earned).getAllByTestId(/^ryo-tv-earned-/)).toHaveLength(1);
     const reader = within(earned).getByTestId("ryo-tv-earned-reader");
-    expect(reader).toHaveTextContent(/صقور الرياض.*توقعوها!/);
+    expect(reader).toHaveTextContent(/يا صقور الرياض،\s*قريتوهم! نقطة لكم/);
     expect(within(reader).getByTestId("point-chip")).toHaveAttribute(
       "data-delta",
       "1",
     );
+  });
+
+  it.each([
+    ["after-fooled", "answerer", /ما قروكم! نقطة لكم/],
+    ["after-right-read", "reader", /جوابهم صح وقريتوهم! نقطة لكم/],
+    ["after-no-answer", "reader", /ما جاوبوا! نقطة لكم/],
+    ["after-no-read", "answerer", /ما قروكم! نقطة لكم/],
+  ])("%s has one winner: %s", (variant, side, text) => {
+    tv(variant);
+    const earned = screen.getByTestId("ryo-tv-earned");
+    expect(within(earned).getAllByTestId(/^ryo-tv-earned-/)).toHaveLength(1);
+    expect(
+      within(earned).getByTestId(`ryo-tv-earned-${side}`),
+    ).toHaveTextContent(text);
   });
 
   it("keeps it for the last beat", () => {
@@ -158,21 +172,26 @@ describe("a right read is a point the room sees", () => {
   it("the team that answered wrong reads who took the point", () => {
     phone("after-read-against");
     expect(screen.getByTestId("ryo-phone-after")).toHaveTextContent(
-      /توقعوها، ونقطة لهم/,
+      /صقور الرياض أخذوا النقطة/,
     );
   });
 
-  it("the result marks a right read, and only a right one", () => {
+  it("the result says who was read and who was not", () => {
     open("screen=result");
     expect(screen.getByTestId("ryo-result-read-2")).toHaveTextContent(
-      "توقعوها",
+      /قروهم: لا/,
     );
     expect(screen.getByTestId("ryo-result-read-2")).toHaveAttribute(
       "data-right",
       "true",
     );
+    // Nobody read: no claim either way, and the point says the rest.
     expect(screen.getByTestId("ryo-result-read-1")).not.toHaveTextContent(
-      "توقعوها",
+      "قروهم",
+    );
+    expect(screen.getByTestId("ryo-result-points-1")).toHaveTextContent("+1");
+    expect(screen.getByTestId("ryo-result-read-0")).toHaveTextContent(
+      /ما قروهم: إيه/,
     );
   });
 });

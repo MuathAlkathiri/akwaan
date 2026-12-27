@@ -248,7 +248,10 @@ describe('القنبلة: the count before the first picture', () => {
     expect(codeOf(send('submit-answer', VISIBLE, { answer: 'ميسي' }))).toBe(
       'accepted',
     );
-    expect(codeOf(send('skip', VISIBLE))).toBe('accepted');
+    // A skip waits its half second on every new picture, the first included.
+    expect(codeOf(send('skip', new Date(VISIBLE.getTime() + 500)))).toBe(
+      'accepted',
+    );
   });
 
   it('keeps visibleFrom on the runtime after the first picture', () => {

@@ -12,8 +12,8 @@ const DOUBLE_TICK_FROM_SECONDS = 3;
 
 /**
  * «القنبلة»'s sounds on the room's screen: the count's beats, a tick for each
- * second of the holder's clock (two a second in the last three), a right and
- * a wrong answer, and the boom.
+ * second of the holder's clock (two a second in the last three), a wrong try,
+ * how a question closed (right, or skipped), and the boom.
  *
  * Every sound is for a change this screen saw: a screen that loads mid-turn
  * joins the clock from where it is and never replays a verdict or the boom.
@@ -30,8 +30,11 @@ export function useBombTvSounds(input: {
   audioItem: boolean;
   /** The revision of the latest wrong try, if any. */
   wrongRevision: number | undefined;
-  /** When the latest right answer resolved, if any. */
-  rightAt: string | undefined;
+  /**
+   * The question whose answer is in the box right now: when it closed, and
+   * whether it was right. Undefined whenever no answer is on screen.
+   */
+  closed: { at: string; right: boolean } | undefined;
   boom: boolean;
 }): { onCountStep: (step: CountStep) => void } {
   const play = usePlaySound();
@@ -92,14 +95,18 @@ export function useBombTvSounds(input: {
     }
   }, [wrongRevision, sound]);
 
-  // A right answer, once.
-  const lastRight = useRef(input.rightAt);
-  const { rightAt } = input;
+  // How a question closed, once, as its answer appears. The right sound is the
+  // short one: it ends inside the beat, before the next question.
+  const lastClosed = useRef(input.closed?.at);
+  const closedAt = input.closed?.at;
+  const right = input.closed?.right;
   useEffect(() => {
-    const before = lastRight.current;
-    lastRight.current = rightAt;
-    if (rightAt && rightAt !== before && seen.current) sound("right");
-  }, [rightAt, sound]);
+    if (!closedAt || closedAt === lastClosed.current) return;
+    lastClosed.current = closedAt;
+    if (!seen.current) return;
+    if (right) sound("right", 1);
+    else sound("skip");
+  }, [closedAt, right, sound]);
 
   // The boom, once, only for a screen that watched the clock run.
   const boomed = useRef(input.boom);

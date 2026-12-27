@@ -104,6 +104,12 @@ export interface LiveSessionSnapshot {
 
 export interface GameplayRuntimeSnapshot {
   /**
+   * The next few media files, sent to the shared screen only, so the next
+   * picture is decoded before it is due. Absent on every phone, for every other
+   * challenge, and with an older server.
+   */
+  upcomingMedia?: ReadonlyArray<{ type: "image" | "audio"; url: string }>;
+  /**
    * The authored item on screen now, as the content engine knows it.
    *
    * Absent for a mechanic whose round is not a single authored question — the

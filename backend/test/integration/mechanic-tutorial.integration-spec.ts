@@ -522,11 +522,11 @@ describe('Mechanic tutorial HTTP integration', () => {
         }),
       )
       .expect(200);
-    // Wrong answer + steal: neither side is right, so nobody scores.
+    // Wrong answer + steal: they were not read, so the point is theirs.
     expect(saved.body.data.draft.outcome).toMatchObject({
-      teamRole: 'opposing',
-      delta: 0,
-      reason: 'ryo.no-points',
+      teamRole: 'answering',
+      delta: 1,
+      reason: 'ryo.answer.misread',
       correct: false,
     });
 

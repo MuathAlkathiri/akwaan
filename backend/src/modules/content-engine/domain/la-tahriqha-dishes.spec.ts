@@ -269,9 +269,9 @@ describe('composing a dish item', () => {
     expect(item).not.toHaveProperty('mediaIntent');
     expect(dishRecordProblems(record({ image }))).toEqual([]);
     expect(
-      dishRecordProblems(
-        record({ image: { ...image, licence: '' } }),
-      ).map((entry) => entry.code),
+      dishRecordProblems(record({ image: { ...image, licence: '' } })).map(
+        (entry) => entry.code,
+      ),
     ).toContain('DISH_IMAGE_INCOMPLETE');
   });
 
@@ -544,7 +544,7 @@ describe('the Food dish files', () => {
 describe('a typed لا تحرقها dish', () => {
   const KEYS = ['رز', 'عدس', 'معكرونة', 'حمص حب', 'صلصة طماطم'];
   const pantry = new Set(
-    [...KEYS, 'بصل مقلي', 'كمون', 'ملح', 'بصل', 'كشري'].map(normalizeAnswer),
+    [...KEYS, 'بصل مقلي', 'خيار', 'ملح', 'بصل', 'كشري'].map(normalizeAnswer),
   );
   const typed = (over: Partial<DishRecord> = {}): DishRecord =>
     record({
@@ -565,7 +565,7 @@ describe('a typed لا تحرقها dish', () => {
   });
 
   it('accepts every true core ingredient: seven keys are drawn, composed and verified', () => {
-    const SEVEN = [...KEYS, 'بصل مقلي', 'كمون'];
+    const SEVEN = [...KEYS, 'بصل مقلي', 'خيار'];
     const seven = typed({
       typedKeys: SEVEN,
       coreCheck: { keys: [...SEVEN].reverse(), sourceIds: ['a', 'b'] },
@@ -765,7 +765,9 @@ describe('a typed لا تحرقها dish', () => {
     });
     expect(result.state).toBe('SUPPORTED');
     expect(
-      typedDishProblems(typed({ status: 'pending' }), pantry).map((p) => p.code),
+      typedDishProblems(typed({ status: 'pending' }), pantry).map(
+        (p) => p.code,
+      ),
     ).toContain('DISH_NOT_APPROVED');
   });
 });

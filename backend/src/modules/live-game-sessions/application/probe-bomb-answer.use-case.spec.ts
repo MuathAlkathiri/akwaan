@@ -3,6 +3,7 @@ import {
   BOMB_PROBE_MIN_INTERVAL_MS,
   ProbeBombAnswer,
 } from './probe-bomb-answer.use-case';
+import { BombHeardMemory } from './bomb-heard-memory';
 import { bombAnswerLogEntry } from './submit-gameplay-command.use-case';
 
 /**
@@ -28,6 +29,7 @@ function harness(
     authorised?: boolean;
     submit?: jest.Mock;
     visibleFrom?: string;
+    itemVisibleFrom?: string;
   } = {},
 ) {
   let now = START + 1_000;
@@ -65,6 +67,9 @@ function harness(
         ...(overrides.visibleFrom
           ? { visibleFrom: overrides.visibleFrom }
           : {}),
+        ...(overrides.itemVisibleFrom
+          ? { itemVisibleFrom: overrides.itemVisibleFrom }
+          : {}),
       },
       activeRound: {
         id: 'round-1',
@@ -100,7 +105,7 @@ function harness(
     { resolve: () => BOMB_GAMEPLAY_PLUGIN } as never,
     authorization as never,
     { now: () => new Date(now) } as never,
-    { execute: submit } as never,
+    { execute: submit, bombHeard: new BombHeardMemory() } as never,
   );
   const probe = (heard: string, more: Record<string, unknown> = {}) =>
     useCase.execute({
@@ -202,6 +207,16 @@ describe('probing a Bomb answer while it is still being spoken', () => {
     advance(2_000);
     await expect(probe('جيرايا')).resolves.toMatchObject({ matched: true });
     expect(submit).toHaveBeenCalledTimes(1);
+  });
+
+  it('hears nothing in the beat between two questions', async () => {
+    const { probe, submit, advance } = harness({
+      itemVisibleFrom: new Date(START + 1_700).toISOString(),
+    });
+    await expect(probe('جيرايا')).resolves.toEqual({ matched: false });
+    expect(submit).not.toHaveBeenCalled();
+    advance(700);
+    await expect(probe('جيرايا')).resolves.toMatchObject({ matched: true });
   });
 
   it('ignores a round that is not presenting, and any other mechanic', async () => {

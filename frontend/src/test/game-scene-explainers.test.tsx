@@ -348,12 +348,12 @@ describe("GameScene unified explainers", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "التالي" }));
     expect(screen.getByTestId("ryo-explain-line")).toHaveTextContent(
-      "جواب الفريق الأول صح، لهم نقطة. كلمة الفريق الثاني «إيه»، وتوقعوها، لهم نقطة.",
+      "جواب الفريق الأول صح. الفريق الثاني قالوا «إيه» وقروهم. الفريق الثاني أخذوا النقطة.",
     );
-    // Both points are on the board, and nobody is still choosing.
+    // One point is on the board, and nobody is still choosing.
     expect(
       screen.getAllByTestId("point-chip").map((chip) => chip.dataset.delta),
-    ).toEqual(["1", "1"]);
+    ).toEqual(["1"]);
     expect(screen.getByTestId("ryo-tv-reveal")).not.toHaveTextContent(
       "لحظة أفكر",
     );

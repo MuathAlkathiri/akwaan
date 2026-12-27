@@ -36,7 +36,7 @@ describe('Bomb authored content', () => {
   describe('cardinality', () => {
     it('rejects nine items', () => {
       expect(() => buildBombRuntimeItems(list(9))).toThrow(
-        /10–15 ordered items/,
+        /10–30 ordered items/,
       );
     });
 
@@ -44,13 +44,13 @@ describe('Bomb authored content', () => {
       expect(buildBombRuntimeItems(list(BOMB_MIN_ITEMS))).toHaveLength(10);
     });
 
-    it('accepts fifteen', () => {
-      expect(buildBombRuntimeItems(list(BOMB_MAX_ITEMS))).toHaveLength(15);
+    it('accepts thirty', () => {
+      expect(buildBombRuntimeItems(list(BOMB_MAX_ITEMS))).toHaveLength(30);
     });
 
-    it('rejects sixteen', () => {
-      expect(() => buildBombRuntimeItems(list(16))).toThrow(
-        /10–15 ordered items/,
+    it('rejects thirty-one', () => {
+      expect(() => buildBombRuntimeItems(list(31))).toThrow(
+        /10–30 ordered items/,
       );
     });
 
@@ -60,7 +60,7 @@ describe('Bomb authored content', () => {
         /ordered items/,
       );
       expect(() => buildBombRuntimeItems(list(2))).toThrow(
-        /10–15 ordered items/,
+        /10–30 ordered items/,
       );
     });
 

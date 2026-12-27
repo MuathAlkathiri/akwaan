@@ -1253,6 +1253,24 @@ describe('subjectGuard — one animal once per bomb', () => {
     });
   });
 
+  it('never plays a shadow and a face of one character together (owner, 2026-12-27)', async () => {
+    const of = (id: string, answers: string[], familyKey: string) => ({
+      ...picture(id, POOL_0[0], answers),
+      metadata: { familyKey },
+    });
+    const pool = ANIMALS.flatMap((answers, index) => [
+      of(`shadow-${index}`, answers, 'whose-shadow'),
+      of(`face-${index}`, answers, 'character-face'),
+    ]);
+    for (let index = 0; index < 10; index += 1) {
+      const selected = await select(pool as FakeItem[], {
+        matchId: `match-shadow-${index}`,
+        requirements: bomb,
+      }).result;
+      expect(new Set(selected.map(animalOf)).size).toBe(selected.length);
+    }
+  });
+
   it('never puts a plain item beside a presented one with the same answer', async () => {
     const pool = [
       ...wild(9).filter((entry) => entry._id.startsWith('close-')),
@@ -1549,11 +1567,11 @@ describe('subjectGuard — questions that share a draw tag', () => {
 });
 
 /**
- * القنبلة plays 15 when the account has 15 left, and what it has down to 10
- * (owner, 2026-12-16). An exact count of 15 would have shown «خلّصتوها» on every
- * board holding 10–14 unseen pictures.
+ * القنبلة plays 30 when the account has 30 left, and what it has down to 10
+ * (owner, 2026-12-27). An exact count of 30 would have shown «خلّصتوها» on every
+ * board holding 10–29 unseen pictures.
  */
-describe('preferredContentItemCount — القنبلة draws 15 when it can', () => {
+describe('preferredContentItemCount — القنبلة draws 30 when it can', () => {
   const launcher = new BombChallengeLauncher(
     { register: () => undefined } as never,
     {} as never,
@@ -1570,8 +1588,9 @@ describe('preferredContentItemCount — القنبلة draws 15 when it can', ()
     );
 
   it.each([
-    [20, 15],
-    [15, 15],
+    [40, 30],
+    [30, 30],
+    [20, 20],
     [12, 12],
     [10, 10],
   ])('%i unseen → %i drawn, and Bomb plays them', async (unseen, drawn) => {
@@ -1785,7 +1804,11 @@ describe('a song is asked about once in a World of a match', () => {
     ...item('opening', 's0'),
     metadata: { entityId: 'itunes:track:7' },
   };
-  const selectWith = (pool: FakeItem[], played: unknown[]) => {
+  const selectWith = (
+    pool: FakeItem[],
+    played: unknown[],
+    requirements: MatchChallengeLaunchRequirements = RYO_REQUIREMENTS,
+  ) => {
     const findByIds = jest.fn(async () => played);
     const service = new MatchContentSelector(
       {
@@ -1814,7 +1837,7 @@ describe('a song is asked about once in a World of a match', () => {
         selectedScopeIds: ['s0'],
         slotKey: WorldChallengeSlotKey.SLOT_2,
         challengeTypeId: RYO_TYPE,
-        requirements: RYO_REQUIREMENTS,
+        requirements,
         usedContentItemIds: ['opening'],
       });
     return { draw, findByIds };
@@ -1831,6 +1854,18 @@ describe('a song is asked about once in a World of a match', () => {
       expect(drawn).toHaveLength(3);
       expect(drawn).not.toContain('singer-7');
     }
+  });
+
+  it('plays a shorter run rather than ask it, where the mechanic has a range', async () => {
+    const pool = [
+      about('singer-7', 7),
+      ...[1, 2, 3, 4].map((n) => about(`a${n}`, n)),
+    ];
+    const { draw } = selectWith(pool, [opening], {
+      ...RYO_REQUIREMENTS,
+      preferredContentItemCount: 10,
+    });
+    expect([...(await draw(0))].sort()).toEqual(['a1', 'a2', 'a3', 'a4']);
   });
 
   it('asks it rather than refuse the challenge when too little is left', async () => {

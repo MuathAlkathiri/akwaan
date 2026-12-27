@@ -14,9 +14,14 @@ export function applyGameplaySessionEffects(
     if (effect.type === 'emit-runtime-event') continue;
     changed = true;
     if (effect.type === 'switch-active-team') {
-      session.switchTurn(effect.teamId || undefined, effect.reason, now);
+      session.switchTurn(
+        effect.teamId || undefined,
+        effect.reason,
+        now,
+        effect.clockStartsAt,
+      );
     } else if (effect.type === 'adjust-active-team-time') {
-      session.adjustActiveTeamTime(effect.deltaMs, now);
+      session.adjustActiveTeamTime(effect.deltaMs, now, effect.clockStartsAt);
     } else if (effect.type === 'stop-active-turn') {
       session.endTurn(effect.reason, now);
     } else if (effect.type === 'finish-live-session') {

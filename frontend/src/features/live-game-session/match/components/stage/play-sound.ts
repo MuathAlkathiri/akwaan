@@ -15,7 +15,8 @@ import { useCountdownSoundEnabled } from "../countdown-sound";
  *
  * `count`: i 0–2 for the numbers and 3 for «يلا!». `tick`: i alternates
  * between the two tick pitches. `pop`: i is the joining player's place in the
- * room from 0, so each one sounds a step higher than the last.
+ * room from 0, so each one sounds a step higher than the last. `right`: i 1 is
+ * the short one (half a second), for a screen that moves on at once.
  */
 export type PlaySoundName =
   | "count"
@@ -24,6 +25,7 @@ export type PlaySoundName =
   | "tick"
   | "timeup"
   | "right"
+  | "skip"
   | "wrong"
   | "win"
   | "boom"
@@ -227,11 +229,21 @@ const RECIPES: Record<
     osc(c, o, t, 196, 0.55, 0.5, "triangle", 130);
     osc(c, o, t, 98, 0.6, 0.5, "sine", 65);
   },
-  right(c, o, t) {
+  right(c, o, t, i = 0) {
+    if (i === 1) {
+      [783.99, 1046.5, 1318.5].forEach((f, n) =>
+        note(c, o, t + n * 0.075, f, n === 2 ? 0.3 : 0.16, 0.34),
+      );
+      return;
+    }
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
       note(c, o, t + i * 0.085, f, i === 3 ? 0.8 : 0.3, 0.3),
     );
     noise(c, o, t + 0.26, 0.4, 0.05, "highpass", 6500);
+  },
+  /** Passed over: a soft brush, with no note to be taken for right or wrong. */
+  skip(c, o, t) {
+    noise(c, o, t, 0.2, 0.14, "bandpass", 1500, 500);
   },
   wrong(c, o, t) {
     const ty: OscillatorType = "triangle";

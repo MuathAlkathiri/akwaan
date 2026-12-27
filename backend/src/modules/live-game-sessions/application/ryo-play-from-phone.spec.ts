@@ -531,12 +531,12 @@ describe('اقرأ خصمك played from the phones', () => {
         decisionSubmitted: true,
         correct: false,
         decision: 'steal',
-        // «إيه» on a wrong answer: the read missed, and nothing is taken away.
+        // «إيه» on a wrong answer: they were not read, so the point is theirs.
         opposingTeamPoints: 0,
-        answeringTeamPoints: 0,
+        answeringTeamPoints: 1,
       });
       expect(JSON.parse(String(outcome.pointsByTeamJson))).toEqual({
-        [TEAM_A]: 0,
+        [TEAM_A]: 1,
         [TEAM_B]: 0,
       });
       // The recap record carries the same fields.
@@ -547,7 +547,7 @@ describe('اقرأ خصمك played from the phones', () => {
         answerSubmitted: true,
         decisionSubmitted: true,
         opposingTeamPoints: 0,
-        answeringTeamPoints: 0,
+        answeringTeamPoints: 1,
       });
     });
 

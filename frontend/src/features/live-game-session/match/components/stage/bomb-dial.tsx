@@ -36,7 +36,7 @@ export function BombDial({
   /** px, or `fill` to take its parent's box (a phone sizes it by height). */
   size: number | "fill";
   hurry?: boolean;
-  /** No sway (a flying bomb keeps its own motion). */
+  /** No sway and no wave: it flies, or its clock is standing still. */
   still?: boolean;
   /** The timer's spoken label; «باقي 32 ثانية» by default. */
   label?: string;
@@ -50,6 +50,7 @@ export function BombDial({
       style={{ width: box, height: box }}
     >
       {hurry &&
+        !still &&
         // Two waves from the bomb's body, half a beat apart.
         [0, -0.5].map((delay) => (
           <span

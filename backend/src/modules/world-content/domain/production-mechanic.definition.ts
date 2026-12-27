@@ -87,7 +87,7 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
     },
   }),
   definition({
-    // "القنبلة" — a timed run of 10–15 pictures shared by both teams. One
+    // "القنبلة" — a timed run of 10–30 pictures shared by both teams. One
     // continuous unit occupying a single board slot, like Top 5, rather than a
     // discrete triple: its internal item count is the mechanic's business.
     slug: BOMB_SLUG,

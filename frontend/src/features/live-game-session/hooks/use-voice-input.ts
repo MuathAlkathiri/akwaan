@@ -230,6 +230,7 @@ export function useVoiceInput({
   enabled,
   connection,
   lifecycleKey,
+  holding = false,
   lang = DEFAULT_VOICE_LANG,
   autoListen = false,
   onFinalTranscript,
@@ -241,6 +242,12 @@ export function useVoiceInput({
   connection: LiveSessionConnectionState;
   /** Changes when the turn, item or question does; resets everything. */
   lifecycleKey: string;
+  /**
+   * The mic stays as it is, or opens, but nothing heard counts: القنبلة's old
+   * question is still on screen and the next one is about to appear. Ends with
+   * a new `lifecycleKey`, which drops whatever was said meanwhile.
+   */
+  holding?: boolean;
   lang?: string;
   /**
    * Listen for as long as the caller is `enabled`, restarting after every
@@ -332,6 +339,7 @@ export function useVoiceInput({
   // alternatives. Reset only on lifecycleKey change or engine skip.
   const recentFinalsRef = useRef<Array<{ text: string; at: number }>>([]);
   const enabledRef = useRef(enabled);
+  const holdingRef = useRef(holding);
   const connectionRef = useRef(connection);
   const stateRef = useRef(state);
   const mutedRef = useRef(muted);
@@ -340,6 +348,7 @@ export function useVoiceInput({
   const mountedRef = useRef(true);
 
   enabledRef.current = enabled;
+  holdingRef.current = holding;
   connectionRef.current = connection;
   stateRef.current = state;
   mutedRef.current = muted;
@@ -696,6 +705,13 @@ export function useVoiceInput({
         if (seen > 0) endSentenceEngine();
         return;
       }
+      // The same while the caller holds, but the engine is left alone: the new
+      // question ends it once if it must (Safari), not twice.
+      if (holdingRef.current) {
+        delivered = seen;
+        forgetSentence();
+        return;
+      }
       if (!hot && finalHandledRef.current) return;
       const parts: string[] = [];
       for (let index = delivered; index < event.results.length; index += 1) {
@@ -809,7 +825,8 @@ export function useVoiceInput({
       if (ctrl.recognition !== recognition) return;
       if (!wasRetired && !failed) {
         if (hot) {
-          if (!ctrl.inGrace && lastReading) deliver(lastReading, [], "end");
+          if (!ctrl.inGrace && !holdingRef.current && lastReading)
+            deliver(lastReading, [], "end");
           if (heardSomething) {
             quickRestartRef.current = true;
             setState("idle");

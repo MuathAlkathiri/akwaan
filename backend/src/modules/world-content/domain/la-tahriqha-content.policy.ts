@@ -6,6 +6,7 @@ import {
   LA_TAHRIQHA_MAX_SELECTION,
   LA_TAHRIQHA_MIN_SELECTION,
   LA_TAHRIQHA_PERFECT_BONUS,
+  LA_TAHRIQHA_NEAR_SAME_GROUPS,
   LA_TAHRIQHA_STAPLE_KEYS,
 } from './world-content.constants';
 import {
@@ -51,6 +52,33 @@ export function isLaTahriqhaStapleKey(key: string): boolean {
   return STAPLES.has(normalizeAnswer(key));
 }
 
+/** True for two different normalized keys that count as one ingredient. */
+export function isLaTahriqhaNearSame(a: string, b: string): boolean {
+  return (
+    a !== b &&
+    LA_TAHRIQHA_NEAR_SAME_GROUPS.some(
+      (group) => group.includes(a) && group.includes(b),
+    )
+  );
+}
+
+/**
+ * The different ingredients of a dish: each near-same group once. Specific
+ * words win over general ones (موزاريلا and بارميزان, not «جبن»).
+ */
+export function laTahriqhaDistinctKeys(keys: readonly string[]): string[] {
+  const alike = (key: string) =>
+    keys.filter((other) => isLaTahriqhaNearSame(key, other)).length;
+  const kept = new Set<string>();
+  [...keys]
+    .sort((a, b) => alike(a) - alike(b))
+    .forEach((key) => {
+      if (![...kept].some((other) => isLaTahriqhaNearSame(key, other)))
+        kept.add(key);
+    });
+  return keys.filter((key) => kept.has(key));
+}
+
 /**
  * The typed dish: pantry keys instead of eight cards — every true core
  * ingredient of the dish, at least five and no upper limit (spec §10.2). Any of
@@ -69,11 +97,14 @@ function validateTypedKeys(
   const keys = rawKeys.map((key) =>
     typeof key === 'string' ? normalizeAnswer(key) : '',
   );
-  if (keys.length < LA_TAHRIQHA_CORRECT_COUNT || keys.some((key) => !key)) {
+  if (
+    laTahriqhaDistinctKeys(keys).length < LA_TAHRIQHA_CORRECT_COUNT ||
+    keys.some((key) => !key)
+  ) {
     problems.push(
       issue(
         'LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID',
-        `لا تحرقها typed requires at least ${LA_TAHRIQHA_CORRECT_COUNT} non-empty ingredient keys`,
+        `لا تحرقها typed requires at least ${LA_TAHRIQHA_CORRECT_COUNT} non-empty ingredient keys, near-same ones counted once`,
       ),
     );
   }
@@ -89,7 +120,7 @@ function validateTypedKeys(
     problems.push(
       issue(
         'LA_TAHRIQHA_TYPED_STAPLE_KEY',
-        'A kitchen staple cannot be one of the dish ingredients',
+        'A kitchen staple or common spice cannot be one of the dish ingredients',
       ),
     );
   }

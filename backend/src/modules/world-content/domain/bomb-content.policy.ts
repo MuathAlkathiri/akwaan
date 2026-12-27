@@ -11,17 +11,15 @@ import {
 import { WorldContentValidationError } from './world-content.errors';
 
 /**
- * Bomb's authored bounds, restated here rather than imported.
- *
- * The values are deliberately identical to the legacy Bomb policy — these are
- * established Bomb rules, not new ones — but World Content keeps no import edge
- * into the legacy question module, so the numbers live in this domain and the
- * architecture guard stays honest.
+ * Bomb's authored bounds. World Content keeps no import edge into the legacy
+ * question module, so the numbers live in this domain. Ten is the established
+ * floor; the ceiling went from 15 to 30 so a fast game does not run out of
+ * questions before a clock does (owner, 2026-12-27).
  */
 export const BOMB_MIN_ITEMS = 10;
-export const BOMB_MAX_ITEMS = 15;
-/** What a Match plays when the stock allows it (owner, 2026-12-16). */
-export const BOMB_ITEM_COUNT = 15;
+export const BOMB_MAX_ITEMS = 30;
+/** What a Match plays when the stock allows it (owner, 2026-12-27). */
+export const BOMB_ITEM_COUNT = 30;
 export const BOMB_MAX_ANSWERS = 10;
 /**
  * A text card can be right in many ways: «دولار، غير أمريكا» takes 26
@@ -34,7 +32,7 @@ export const BOMB_MAX_ANSWER_LENGTH = 120;
 /**
  * Bomb authored content, expressed in the canonical World Content model.
  *
- * A Bomb challenge is an ordered run of 10–15 picture rounds. Rather than
+ * A Bomb challenge is an ordered run of 10–30 picture rounds. Rather than
  * inventing a payload that nests items inside one document, each item is an
  * ordinary ContentItem — one image in `media.assets`, its accepted answers in
  * `answerPayload.acceptedAnswers` — and the challenge is the ordered selection
@@ -181,7 +179,7 @@ export interface BombItemProblem {
  * Authoring validates one item at a time; a launch validates the ordered run.
  * Both ask this same function, which is what guarantees the invariant that
  * matters: an item the admin form accepted cannot later fail a launch because of
- * its own shape. Only the run-level rules — the 10–15 count and distinctness —
+ * its own shape. Only the run-level rules — the 10–30 count and distinctness —
  * live in `buildBombRuntimeItems`, because a single item cannot satisfy them.
  *
  * Returns the runtime projection when the item is playable, so the launch path

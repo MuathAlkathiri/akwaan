@@ -917,3 +917,78 @@ describe("explicit engine lifecycle (Phase 3)", () => {
     expect(FakeRecognition.instances).toHaveLength(2);
   });
 });
+
+describe("the answer beat: the mic stays on and nothing heard counts", () => {
+  it("drops what is said while the old question is still up, on the same engine", () => {
+    const { rerender, onFinalTranscript, onInterimTranscript } = setup();
+    const engine = FakeRecognition.latest();
+    act(() => engine.results([{ transcript: "تخطي" }]));
+    onInterimTranscript.mockClear();
+
+    rerender({ holding: true });
+    act(() =>
+      engine.results([
+        { transcript: "تخطي", isFinal: true },
+        { transcript: "أنفيلد", isFinal: true },
+      ]),
+    );
+    rerender({ holding: false, lifecycleKey: "item-2" });
+    // The engine keeps its whole list: only what comes after is new.
+    act(() =>
+      engine.results([
+        { transcript: "تخطي", isFinal: true },
+        { transcript: "أنفيلد", isFinal: true },
+        { transcript: "ميسي", isFinal: true },
+      ]),
+    );
+
+    expect(onInterimTranscript).not.toHaveBeenCalled();
+    expect(onFinalTranscript.mock.calls).toEqual([["ميسي", []]]);
+    expect(FakeRecognition.instances).toHaveLength(1);
+    expect(engine.stopped + engine.aborted).toBe(0);
+  });
+
+  it("on iOS ends the one-sentence engine once, when the new question appears", () => {
+    useAgent(IPHONE);
+    const { rerender, onFinalTranscript } = setup();
+    const engine = FakeRecognition.latest();
+    act(() => engine.results([{ transcript: "تخطي" }]));
+    rerender({ holding: true });
+    act(() => engine.results([{ transcript: "تخطي يا شباب" }]));
+    expect(engine.stopped).toBe(0);
+    rerender({ holding: false, lifecycleKey: "item-2" });
+    expect(engine.stopped).toBe(1);
+    act(() => engine.onend?.());
+    expect(onFinalTranscript).not.toHaveBeenCalled();
+  });
+
+  it("delivers nothing when the engine ends by itself in the beat, and listens again", () => {
+    useAgent(IPHONE);
+    const { rerender, onFinalTranscript } = setup();
+    const engine = FakeRecognition.latest();
+    act(() => engine.results([{ transcript: "أنفيلد" }]));
+    rerender({ holding: true });
+    act(() => engine.onend?.());
+    expect(onFinalTranscript).not.toHaveBeenCalled();
+    act(() => void vi.advanceTimersByTime(RESTART));
+    expect(FakeRecognition.instances).toHaveLength(2);
+  });
+
+  it("opens the receiver's mic during the beat, so it hears from the first instant", () => {
+    const { rerender, onFinalTranscript } = setup({ enabled: false });
+    expect(FakeRecognition.instances).toHaveLength(0);
+    rerender({ enabled: true, holding: true });
+    act(() => void vi.advanceTimersByTime(RESTART));
+    const engine = FakeRecognition.latest();
+    act(() => engine.results([{ transcript: "كلام الغرفة", isFinal: true }]));
+    rerender({ enabled: true, holding: false, lifecycleKey: "item-2" });
+    act(() =>
+      engine.results([
+        { transcript: "كلام الغرفة", isFinal: true },
+        { transcript: "ميسي", isFinal: true },
+      ]),
+    );
+    expect(FakeRecognition.instances).toHaveLength(1);
+    expect(onFinalTranscript.mock.calls).toEqual([["ميسي", []]]);
+  });
+});

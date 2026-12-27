@@ -92,7 +92,7 @@ const messages: Record<string, string> = {
   // used to land on the anonymous fallback, which is how a lifecycle defect
   // spent weeks looking like a random "try again".
   BOMB_REQUIRES_TEN_TO_FIFTEEN_ITEMS:
-    "تحدي القنبلة يحتاج من 10 إلى 15 عنصر محتوى مختلف.",
+    "تحدي القنبلة يحتاج من 10 إلى 30 عنصر محتوى مختلف.",
   BOMB_ITEMS_NOT_DISTINCT: "ما ينفع يتكرر نفس العنصر في جولة القنبلة.",
   BOMB_RUNTIME_NOT_CREATED: "ما ضبط بدء القنبلة. جرّبوا مرة ثانية.",
   BOMB_LAUNCH_FORBIDDEN: "تشغيل القنبلة للمتحكّم بس.",
@@ -222,6 +222,7 @@ export function matchErrorIsRecoverable(code?: string): boolean {
 const handledInPlace = new Set<string>([
   "LA_TAHRIQHA_INGREDIENT_STAPLE",
   "LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME",
+  "LA_TAHRIQHA_INGREDIENT_NEAR_SAME",
   "LA_TAHRIQHA_INGREDIENT_NOT_IN_PANTRY",
   "LA_TAHRIQHA_INGREDIENT_ALREADY_CHOSEN",
   "LA_TAHRIQHA_INGREDIENT_NOT_CHOSEN",

@@ -6,11 +6,10 @@ export const DEFAULT_TARGET_MATCHES = 5;
 export const MAX_TARGET_MATCHES = 50;
 
 /**
- * Items one play of a challenge uses, as its launcher states them: the count it
- * prefers when it plays a range (القنبلة: 15, not its floor of 10). An
- * on-demand mechanic binds no deck, so its minimum usable pool speaks for it,
- * or its typical count when it has no minimum. Null when the launcher states
- * none of the three.
+ * Items one play of a challenge uses, as its launcher states them: its typical
+ * count where it names one (القنبلة: 15, though it may draw 30), else the count
+ * it prefers when it plays a range. An on-demand mechanic binds no deck, so its
+ * minimum usable pool speaks for it. Null when the launcher states none.
  */
 export function itemsPerChallenge(
   requirements: Pick<
@@ -22,11 +21,11 @@ export function itemsPerChallenge(
   >,
 ): number | null {
   return (
+    requirements.typicalContentItemCount ||
     Math.max(
       requirements.preferredContentItemCount ?? requirements.contentItemCount,
       requirements.minimumUsableContentItems ?? 0,
     ) ||
-    requirements.typicalContentItemCount ||
     null
   );
 }

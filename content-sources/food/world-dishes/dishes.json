@@ -34,6 +34,24 @@
           "name": "en.wikipedia.org",
           "url": "https://en.wikipedia.org/wiki/Ratatouille",
           "retrieved": "2026-12-10"
+        },
+        {
+          "id": "t1",
+          "name": "onceuponachef.com",
+          "url": "https://www.onceuponachef.com/recipes/ratatouille.html",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/easy-ratatouille/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "curiouscuisiniere.com",
+          "url": "https://www.curiouscuisiniere.com/layered-baked-ratatouille/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -192,7 +210,33 @@
       },
       "status": "approved",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "singleRecipe": true,
+      "typedKeys": [
+        "كوسا",
+        "باذنجان",
+        "فلفل رومي",
+        "طماطم",
+        "زعتر",
+        "ريحان",
+        "صلصه طماطم"
+      ],
+      "coreCheck": {
+        "keys": [
+          "كوسا",
+          "باذنجان",
+          "فلفل رومي",
+          "طماطم",
+          "زعتر",
+          "ريحان",
+          "صلصه طماطم"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3"
+        ]
+      }
     },
     {
       "dishKey": "california-roll",
@@ -225,6 +269,18 @@
           "name": "en.wikipedia.org",
           "url": "https://en.wikipedia.org/wiki/California_roll",
           "retrieved": "2026-12-10"
+        },
+        {
+          "id": "t1",
+          "name": "hungryhuy.com",
+          "url": "https://www.hungryhuy.com/california-roll-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "pickledplum.com",
+          "url": "https://pickledplum.com/california-roll-spicy-california-roll/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -325,7 +381,44 @@
       },
       "status": "approved",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "singleRecipe": true,
+      "typedKeys": [
+        "كابوريا",
+        "خيار",
+        "افوكادو",
+        "سمسم",
+        "رز",
+        "ورق نوري",
+        "خل",
+        "وسابي",
+        "صويا",
+        "مايونيز",
+        "مخلل",
+        "صلصه حاره"
+      ],
+      "coreCheck": {
+        "keys": [
+          "كابوريا",
+          "خيار",
+          "افوكادو",
+          "سمسم",
+          "رز",
+          "ورق نوري",
+          "خل",
+          "وسابي",
+          "صويا",
+          "مايونيز",
+          "مخلل",
+          "صلصه حاره"
+        ],
+        "sourceIds": [
+          "s1",
+          "s2",
+          "t1",
+          "t2"
+        ]
+      }
     },
     {
       "dishKey": "margherita",
@@ -352,6 +445,36 @@
           "name": "en.wikipedia.org",
           "url": "https://en.wikipedia.org/wiki/Pizza_Margherita",
           "retrieved": "2026-12-10"
+        },
+        {
+          "id": "t1",
+          "name": "onceuponachef.com",
+          "url": "https://www.onceuponachef.com/recipes/margherita-pizza.html",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "loveandlemons.com",
+          "url": "https://www.loveandlemons.com/margherita-pizza/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "pbs.org",
+          "url": "https://www.pbs.org/food/recipes/margherita-pizza/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "wholefoodsmarket.com",
+          "url": "https://www.wholefoodsmarket.com/recipes/pizza-margherita",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/margherita-pizza/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -454,7 +577,44 @@
       },
       "status": "approved",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "singleRecipe": true,
+      "typedKeys": [
+        "جبن موزاريلا",
+        "ريحان",
+        "طماطم",
+        "دقيق",
+        "عجين",
+        "جبن",
+        "خميره",
+        "دقيق ذره",
+        "صلصه طماطم",
+        "جبن بارميزان",
+        "اوريجانو"
+      ],
+      "coreCheck": {
+        "keys": [
+          "جبن موزاريلا",
+          "ريحان",
+          "طماطم",
+          "دقيق",
+          "عجين",
+          "جبن",
+          "خميره",
+          "دقيق ذره",
+          "صلصه طماطم",
+          "جبن بارميزان",
+          "اوريجانو"
+        ],
+        "sourceIds": [
+          "t1",
+          "s2",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
+      }
     },
     {
       "dishKey": "lasagna",
@@ -520,6 +680,98 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Meaty_Lasagna_8of8_(8736299782).jpg",
         "licence": "CC BY 2.0",
         "author": "Breville USA"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/lasagna/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "tastingtable.com",
+          "url": "https://www.tastingtable.com/687232/how-to-make-lasagne-bolognese",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/lasagna-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/low-carb-cabbage-lasagna/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "thematbakh.com",
+          "url": "https://thematbakh.com/italian-lasagna-with-bechamel/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "جبن بارميزان",
+        "جزر",
+        "لحم مفروم",
+        "صلصه طماطم",
+        "كرفس",
+        "دقيق",
+        "حليب",
+        "جوزه الطيب",
+        "معكرونه",
+        "جبن موزاريلا",
+        "بيض",
+        "اوريجانو",
+        "جبن",
+        "ريحان",
+        "زعتر",
+        "صلصه ورشستر",
+        "بقدونس",
+        "طماطم",
+        "ريكوتا",
+        "بشاميل",
+        "لحم",
+        "لحم بقر",
+        "لحم غنم"
+      ],
+      "coreCheck": {
+        "keys": [
+          "جبن بارميزان",
+          "جزر",
+          "لحم مفروم",
+          "صلصه طماطم",
+          "كرفس",
+          "دقيق",
+          "حليب",
+          "جوزه الطيب",
+          "معكرونه",
+          "جبن موزاريلا",
+          "بيض",
+          "اوريجانو",
+          "جبن",
+          "ريحان",
+          "زعتر",
+          "صلصه ورشستر",
+          "بقدونس",
+          "طماطم",
+          "ريكوتا",
+          "بشاميل",
+          "لحم",
+          "لحم بقر",
+          "لحم غنم"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
       }
     },
     {
@@ -661,6 +913,85 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Paella_kamilo.jpg",
         "licence": "CC BY-SA 4.0",
         "author": "2020 kamilo"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/spanish-paella/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/classic-spanish-paella/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/paella-valenciana/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "cheflolaskitchen.com",
+          "url": "https://cheflolaskitchen.com/easy-homemade-spanish-paella/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "manusmenu.com",
+          "url": "https://www.manusmenu.com/paella-mixta",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "curiouscuisiniere.com",
+          "url": "https://www.curiouscuisiniere.com/easy-paella/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "رز",
+        "دجاج",
+        "زعفران",
+        "جمبري",
+        "فلفل رومي",
+        "طماطم",
+        "بازلاء",
+        "محار",
+        "صلصه طماطم",
+        "بقدونس",
+        "حبار",
+        "فاصوليا خضراء",
+        "روزماري"
+      ],
+      "coreCheck": {
+        "keys": [
+          "رز",
+          "دجاج",
+          "زعفران",
+          "جمبري",
+          "فلفل رومي",
+          "طماطم",
+          "بازلاء",
+          "محار",
+          "صلصه طماطم",
+          "بقدونس",
+          "حبار",
+          "فاصوليا خضراء",
+          "روزماري"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
       }
     },
     {
@@ -733,6 +1064,114 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_(image_modified).jpg",
         "licence": "CC BY-SA 3.0",
         "author": "Ivan Vighetto"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "thewoksoflife.com",
+          "url": "https://thewoksoflife.com/spaghetti-bolognese/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "cookingwithzahra.com",
+          "url": "https://cookingwithzahra.com/spaghetti-bolognese/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/spaghetti-bolognese/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/spaghetti-bolognese/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "jocooks.com",
+          "url": "https://www.jocooks.com/recipes/spaghetti-bolognese/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "manusmenu.com",
+          "url": "https://www.manusmenu.com/tagliatelle-alla-bolognese",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Bolognese_sauce",
+          "retrieved": "2026-12-18"
+        },
+        {
+          "id": "t8",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/one-pot-pasta-bolognese/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "لحم مفروم",
+        "جبن بارميزان",
+        "جزر",
+        "صلصه طماطم",
+        "كرفس",
+        "طماطم",
+        "اوريجانو",
+        "جبن",
+        "لحم بقر",
+        "بقدونس",
+        "حليب",
+        "كريمه",
+        "زعتر",
+        "ريحان",
+        "صلصه ورشستر",
+        "لحم",
+        "روزماري",
+        "قشطه",
+        "لحم غنم"
+      ],
+      "nameKeys": [
+        "معكرونه"
+      ],
+      "coreCheck": {
+        "keys": [
+          "لحم مفروم",
+          "جبن بارميزان",
+          "جزر",
+          "صلصه طماطم",
+          "كرفس",
+          "طماطم",
+          "اوريجانو",
+          "جبن",
+          "لحم بقر",
+          "بقدونس",
+          "حليب",
+          "كريمه",
+          "زعتر",
+          "ريحان",
+          "صلصه ورشستر",
+          "لحم",
+          "روزماري",
+          "قشطه",
+          "لحم غنم"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7",
+          "t8"
+        ]
       }
     },
     {
@@ -792,7 +1231,129 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/المسقعة_1144",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "elbalad.news",
+          "url": "https://www.elbalad.news/3553796",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "justfood.tv",
+          "url": "https://www.justfood.tv/amp/وصفات/6829/طريقة-عمل-مسقعة-بالبشاميل",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "manusmenu.com",
+          "url": "https://www.manusmenu.com/moussaka",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "mawdoo3.com",
+          "url": "https://mawdoo3.com/طريقة_عمل_المسقعة",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "cookingwithzahra.com",
+          "url": "https://cookingwithzahra.com/moussaka/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/المسقعة-باللحمة-المفرومة_1142",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t8",
+          "name": "masrawy.com",
+          "url": "https://www.masrawy.com/howa_w_hya/cooking-recipes/details/2014/12/9/405761/طريقة-عمل-صينية-المسقعة-باللحمة-المفرومة",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t9",
+          "name": "onceuponachef.com",
+          "url": "https://www.onceuponachef.com/recipes/moussaka.html",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "باذنجان",
+        "صلصه طماطم",
+        "لحم مفروم",
+        "حليب",
+        "دقيق",
+        "بيض",
+        "طماطم",
+        "جوزه الطيب",
+        "اوريجانو",
+        "بطاطس",
+        "جبن بارميزان",
+        "جبن",
+        "لحم",
+        "بقدونس",
+        "فلفل رومي",
+        "بقسماط",
+        "زعتر",
+        "صنوبر",
+        "نشا",
+        "جزر",
+        "بشاميل",
+        "مكسرات",
+        "لحم غنم",
+        "لحم بقر"
+      ],
+      "coreCheck": {
+        "keys": [
+          "باذنجان",
+          "صلصه طماطم",
+          "لحم مفروم",
+          "حليب",
+          "دقيق",
+          "بيض",
+          "طماطم",
+          "جوزه الطيب",
+          "اوريجانو",
+          "بطاطس",
+          "جبن بارميزان",
+          "جبن",
+          "لحم",
+          "بقدونس",
+          "فلفل رومي",
+          "بقسماط",
+          "زعتر",
+          "صنوبر",
+          "نشا",
+          "جزر",
+          "بشاميل",
+          "مكسرات",
+          "لحم غنم",
+          "لحم بقر"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7",
+          "t8",
+          "t9"
+        ]
+      }
     },
     {
       "dishKey": "sushi",
@@ -923,6 +1484,103 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Taco.jpg",
         "licence": "Public domain",
         "author": "Renee Comet (photographer)"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/ground-beef-tacos-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/ground-beef-tacos/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/taco-bell-crunchwrap-supreme/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/mexican-shredded-beef-and-tacos/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/crispy-tacos/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "pinchandswirl.com",
+          "url": "https://pinchandswirl.com/shredded-beef-tacos/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "cookingwithzahra.com",
+          "url": "https://cookingwithzahra.com/easy-baked-tacos-recipe-flavorful-weeknight-fiesta-for-the-whole-family/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "تورتيلا",
+        "جبن",
+        "كريمه حامضه",
+        "اوريجانو",
+        "خس",
+        "صلصه طماطم",
+        "طماطم",
+        "صلصه مكسيكيه",
+        "صلصه حاره",
+        "ذره",
+        "جبن شيدر",
+        "افوكادو",
+        "برتقال",
+        "دقيق",
+        "خبز"
+      ],
+      "nameKeys": [
+        "لحم",
+        "لحم غنم",
+        "لحم بقر",
+        "لحم مفروم",
+        "لحم حاشي"
+      ],
+      "coreCheck": {
+        "keys": [
+          "تورتيلا",
+          "جبن",
+          "كريمه حامضه",
+          "اوريجانو",
+          "خس",
+          "صلصه طماطم",
+          "طماطم",
+          "صلصه مكسيكيه",
+          "صلصه حاره",
+          "ذره",
+          "جبن شيدر",
+          "افوكادو",
+          "برتقال",
+          "دقيق",
+          "خبز"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7"
+        ]
       }
     },
     {
@@ -993,6 +1651,132 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Breakfast_burritos.jpg",
         "licence": "CC BY 2.0",
         "author": "jeffreyw"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/chicken-burrito/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "jocooks.com",
+          "url": "https://www.jocooks.com/recipes/chicken-burritos/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/beef-burrito-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/easy-chicken-burrito-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/beef-burritos/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/easy-burrito-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "pinchandswirl.com",
+          "url": "https://pinchandswirl.com/chorizo-burritos/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t8",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/chicken-burritos/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t9",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/mexico-burritos/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "دقيق",
+        "تورتيلا",
+        "جبن",
+        "فلفل رومي",
+        "فاصوليا حمراء",
+        "صلصه مكسيكيه",
+        "اوريجانو",
+        "دجاج",
+        "رز",
+        "جبن شيدر",
+        "كريمه حامضه",
+        "طماطم",
+        "لحم مفروم",
+        "ذره",
+        "صلصه حاره",
+        "فاصوليا سوداء",
+        "افوكادو",
+        "ملفوف",
+        "خس",
+        "جبن موزاريلا",
+        "لحم",
+        "صلصه طماطم",
+        "خبز",
+        "لحم بقر",
+        "جمبري",
+        "لحم غنم"
+      ],
+      "coreCheck": {
+        "keys": [
+          "دقيق",
+          "تورتيلا",
+          "جبن",
+          "فلفل رومي",
+          "فاصوليا حمراء",
+          "صلصه مكسيكيه",
+          "اوريجانو",
+          "دجاج",
+          "رز",
+          "جبن شيدر",
+          "كريمه حامضه",
+          "طماطم",
+          "لحم مفروم",
+          "ذره",
+          "صلصه حاره",
+          "فاصوليا سوداء",
+          "افوكادو",
+          "ملفوف",
+          "خس",
+          "جبن موزاريلا",
+          "لحم",
+          "صلصه طماطم",
+          "خبز",
+          "لحم بقر",
+          "جمبري",
+          "لحم غنم"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7",
+          "t8",
+          "t9"
+        ]
       }
     },
     {
@@ -1058,6 +1842,128 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg",
         "licence": "CC BY-SA 4.0",
         "author": "Mahi Tatavarty"
+      },
+      "sources": [
+        {
+          "id": "t1",
+          "name": "teaforturmeric.com",
+          "url": "https://www.teaforturmeric.com/chicken-biryani/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/chicken-biryani/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "thematbakh.com",
+          "url": "https://thematbakh.com/the-best-chicken-biryani-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "hungrypaprikas.com",
+          "url": "https://www.hungrypaprikas.com/arabic-biryani-with-chicken/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "cheflolaskitchen.com",
+          "url": "https://cheflolaskitchen.com/chicken-biryani-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "myfoodstory.com",
+          "url": "https://myfoodstory.com/instant-pot-chicken-biryani/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "finedininglovers.com",
+          "url": "https://www.finedininglovers.com/explore/recipes/chicken-biryani",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t8",
+          "name": "myfoodstory.com",
+          "url": "https://myfoodstory.com/chicken-pulao-easy/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t9",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/biryani/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t10",
+          "name": "sbs.com.au",
+          "url": "https://www.sbs.com.au/food/recipes/hyderabadi-style-chicken-biryani",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "رز",
+        "زبادي",
+        "جرام ماسالا",
+        "نعناع",
+        "زعفران",
+        "طماطم",
+        "زبيب",
+        "جوزه الطيب",
+        "حليب",
+        "يانسون نجمي",
+        "لوز",
+        "جوز هند",
+        "كاجو",
+        "كاري",
+        "بطاطس",
+        "ورق كاري",
+        "صلصه طماطم",
+        "لبن",
+        "مكسرات"
+      ],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "coreCheck": {
+        "keys": [
+          "رز",
+          "زبادي",
+          "جرام ماسالا",
+          "نعناع",
+          "زعفران",
+          "طماطم",
+          "زبيب",
+          "جوزه الطيب",
+          "حليب",
+          "يانسون نجمي",
+          "لوز",
+          "جوز هند",
+          "كاجو",
+          "كاري",
+          "بطاطس",
+          "ورق كاري",
+          "صلصه طماطم",
+          "لبن",
+          "مكسرات"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7",
+          "t8",
+          "t9",
+          "t10"
+        ]
       }
     },
     {
@@ -1079,6 +1985,48 @@
           "name": "natashaskitchen.com",
           "url": "https://natashaskitchen.com/chicken-fajitas/",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/sheet-pan-chicken-fajitas/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "onceuponachef.com",
+          "url": "https://www.onceuponachef.com/recipes/chicken-fajitas.html",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "manusmenu.com",
+          "url": "https://www.manusmenu.com/low-fodmap-chicken-fajitas",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/grilled-chicken-fajitas/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/chicken-fajitas-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/sheet-pan-chicken-fajitas-30-minutes/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/twice-baked-chicken-fajita-sweet-potatoes/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -1171,7 +2119,54 @@
       "basis": "common-knowledge",
       "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "فلفل رومي",
+        "تورتيلا",
+        "افوكادو",
+        "كريمه حامضه",
+        "صلصه مكسيكيه",
+        "برتقال",
+        "دقيق",
+        "جبن",
+        "جبن شيدر",
+        "اوريجانو",
+        "ذره",
+        "خبز",
+        "طماطم",
+        "صلصه طماطم"
+      ],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "coreCheck": {
+        "keys": [
+          "فلفل رومي",
+          "تورتيلا",
+          "افوكادو",
+          "كريمه حامضه",
+          "صلصه مكسيكيه",
+          "برتقال",
+          "دقيق",
+          "جبن",
+          "جبن شيدر",
+          "اوريجانو",
+          "ذره",
+          "خبز",
+          "طماطم",
+          "صلصه طماطم"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7"
+        ]
+      }
     },
     {
       "dishKey": "chicken-tikka-masala",
@@ -1192,6 +2187,54 @@
           "name": "cafedelites.com",
           "url": "https://cafedelites.com/chicken-tikka-masala/",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "indianhealthyrecipes.com",
+          "url": "https://www.indianhealthyrecipes.com/chicken-tikka-masala/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "manusmenu.com",
+          "url": "https://www.manusmenu.com/chicken-tikka-masala",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/india-chicken-tikka-masala/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "onceuponachef.com",
+          "url": "https://www.onceuponachef.com/recipes/chicken-tikka-masala.html",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/chicken-tikka-masala/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "thewoksoflife.com",
+          "url": "https://thewoksoflife.com/chicken-tikka-masala/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "cheflolaskitchen.com",
+          "url": "https://cheflolaskitchen.com/easy-way-to-make-chicken-tikka-masala/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t8",
+          "name": "myfoodstory.com",
+          "url": "https://myfoodstory.com/instant-pot-chicken-tikka-masala/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -1290,7 +2333,52 @@
         "author": "Michael Hays"
       },
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "صلصه طماطم",
+        "كريمه",
+        "زبادي",
+        "كاجو",
+        "حلبه",
+        "طماطم",
+        "كاري",
+        "سكر بني",
+        "لبن",
+        "قشطه",
+        "مكسرات"
+      ],
+      "nameKeys": [
+        "دجاج",
+        "جرام ماسالا"
+      ],
+      "coreCheck": {
+        "keys": [
+          "صلصه طماطم",
+          "كريمه",
+          "زبادي",
+          "كاجو",
+          "حلبه",
+          "طماطم",
+          "كاري",
+          "سكر بني",
+          "لبن",
+          "قشطه",
+          "مكسرات"
+        ],
+        "sourceIds": [
+          "t1",
+          "s1",
+          "t2",
+          "s2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7",
+          "t8"
+        ]
+      }
     },
     {
       "dishKey": "butter-chicken",
@@ -1317,6 +2405,36 @@
           "name": "indianhealthyrecipes.com",
           "url": "https://www.indianhealthyrecipes.com/butter-chicken/",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/india-butter-chicken-murgh-makhani/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "myfoodstory.com",
+          "url": "https://myfoodstory.com/easy-restaurant-style-butter-chicken-masala-murgh-makhani/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/restaurant-style-butter-chicken-cheat-version/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/one-pan-baked-butter-chicken/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/browned-butter-honey-garlic-chicken/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -1425,7 +2543,47 @@
         "author": "Joe mon bkk"
       },
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "جرام ماسالا",
+        "كريمه",
+        "زبادي",
+        "صلصه طماطم",
+        "حلبه",
+        "كاجو",
+        "طماطم",
+        "حليب جوز الهند",
+        "لبن",
+        "قشطه",
+        "مكسرات"
+      ],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "coreCheck": {
+        "keys": [
+          "جرام ماسالا",
+          "كريمه",
+          "زبادي",
+          "صلصه طماطم",
+          "حلبه",
+          "كاجو",
+          "طماطم",
+          "حليب جوز الهند",
+          "لبن",
+          "قشطه",
+          "مكسرات"
+        ],
+        "sourceIds": [
+          "s3",
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
+      }
     },
     {
       "dishKey": "pad-thai",
@@ -1452,6 +2610,42 @@
           "name": "cafedelites.com",
           "url": "https://cafedelites.com/pad-thai/",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "curiouscuisiniere.com",
+          "url": "https://www.curiouscuisiniere.com/pad-thai/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "onceuponachef.com",
+          "url": "https://www.onceuponachef.com/recipes/pad-thai.html",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "omnivorescookbook.com",
+          "url": "https://omnivorescookbook.com/chicken-pad-thai/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/shrimp-prawn-pad-thai-spice-i-am-restaurant-easy-homestyle/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/pad-thai/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "thewoksoflife.com",
+          "url": "https://thewoksoflife.com/shrimp-pad-thai/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -1562,7 +2756,55 @@
       "basis": "common-knowledge",
       "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | البروتين يختلف (ربيان، دجاج، توفو) فما يطلع بطاقة.",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "نودلز",
+        "بيض",
+        "براعم فاصوليا",
+        "بصل اخضر",
+        "فول سوداني",
+        "صلصه سمك",
+        "تمر هندي",
+        "سكر بني",
+        "دجاج",
+        "توفو",
+        "جمبري",
+        "صويا",
+        "صلصه محار",
+        "خل",
+        "لفت",
+        "فلفل رومي"
+      ],
+      "coreCheck": {
+        "keys": [
+          "نودلز",
+          "بيض",
+          "براعم فاصوليا",
+          "بصل اخضر",
+          "فول سوداني",
+          "صلصه سمك",
+          "تمر هندي",
+          "سكر بني",
+          "دجاج",
+          "توفو",
+          "جمبري",
+          "صويا",
+          "صلصه محار",
+          "خل",
+          "لفت",
+          "فلفل رومي"
+        ],
+        "sourceIds": [
+          "t1",
+          "s1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
+      }
     },
     {
       "dishKey": "teriyaki-chicken",
@@ -1589,6 +2831,36 @@
           "name": "natashaskitchen.com",
           "url": "https://natashaskitchen.com/easy-teriyaki-chicken/",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/simple-chicken-teriyaki-stir-fry/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "thewoksoflife.com",
+          "url": "https://thewoksoflife.com/teriyaki-mushroom-bento/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "curiouscuisiniere.com",
+          "url": "https://www.curiouscuisiniere.com/chicken-teriyaki/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/pineapple-teriyaki-chicken/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/teriyaki-grilled-chicken-thighs/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -1685,7 +2957,48 @@
       "basis": "common-knowledge",
       "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | «رز» بطاقة صحيحة لأن الطبق يُقدَّم عليه (common knowledge)، وما هو في كل قائمة مكوّنات. الصلصة في وصفات كثيرة فيها ميرين أو ساكي، وما يطلعون بطاقة ولا في neverCard.",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "صويا",
+        "زيت سمسم",
+        "سمسم",
+        "نشا",
+        "بصل اخضر",
+        "رز",
+        "سكر بني",
+        "بروكلي",
+        "برتقال",
+        "عسل",
+        "فلفل رومي"
+      ],
+      "nameKeys": [
+        "دجاج",
+        "تيرياكي"
+      ],
+      "coreCheck": {
+        "keys": [
+          "صويا",
+          "زيت سمسم",
+          "سمسم",
+          "نشا",
+          "بصل اخضر",
+          "رز",
+          "سكر بني",
+          "بروكلي",
+          "برتقال",
+          "عسل",
+          "فلفل رومي"
+        ],
+        "sourceIds": [
+          "t1",
+          "s3",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
+      }
     },
     {
       "dishKey": "mushroom-risotto",
@@ -1712,6 +3025,18 @@
           "name": "recipetineats.com",
           "url": "https://www.recipetineats.com/chicken-and-mushroom-risotto/",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "loveandlemons.com",
+          "url": "https://www.loveandlemons.com/wprm_print/68443",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "wellplated.com",
+          "url": "https://www.wellplated.com/mushroom-risotto/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -1809,7 +3134,34 @@
       "basis": "common-knowledge",
       "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | «فطر» في الاسم فما يطلع بطاقة. الوصفات تحط نبيذ أبيض (اختياري)، وما يطلع بطاقة أبدًا.",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "رز",
+        "جبن بارميزان",
+        "جبن",
+        "بقدونس",
+        "زعتر",
+        "دجاج"
+      ],
+      "nameKeys": [
+        "فطر"
+      ],
+      "coreCheck": {
+        "keys": [
+          "رز",
+          "جبن بارميزان",
+          "جبن",
+          "بقدونس",
+          "زعتر",
+          "دجاج"
+        ],
+        "sourceIds": [
+          "t1",
+          "s1",
+          "t2"
+        ]
+      }
     },
     {
       "dishKey": "fish-and-chips",
@@ -1836,6 +3188,24 @@
           "name": "jamieoliver.com",
           "url": "https://www.jamieoliver.com/recipes/fish/easy-fish-and-chips",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "thewoksoflife.com",
+          "url": "https://thewoksoflife.com/beer-batter-fish-fry/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/united-kingdom-fish-and-chips/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "curiouscuisiniere.com",
+          "url": "https://www.curiouscuisiniere.com/lightened-fish-and-chips/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -1931,7 +3301,37 @@
       "basis": "common-knowledge",
       "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | «سمك» و«بطاطس» في الاسم (فيش، تشيبس) فما يطلعون بطاقة. «صلصة تارتار» في مصدر واحد ومعروفة معه؛ «بازلاء» (المهروسة) في مصدرين. العجينة في وصفات كثيرة فيها بيرة، وما تطلع بطاقة أبدًا.",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "دقيق",
+        "بيكنج باودر",
+        "نشا",
+        "صلصه تارتار",
+        "مخلل",
+        "شبت"
+      ],
+      "nameKeys": [
+        "سمك",
+        "بطاطس"
+      ],
+      "coreCheck": {
+        "keys": [
+          "دقيق",
+          "بيكنج باودر",
+          "نشا",
+          "صلصه تارتار",
+          "مخلل",
+          "شبت"
+        ],
+        "sourceIds": [
+          "t1",
+          "s1",
+          "s3",
+          "t2",
+          "t3"
+        ]
+      }
     },
     {
       "dishKey": "steak",
@@ -2079,6 +3479,42 @@
           "name": "natashaskitchen.com",
           "url": "https://natashaskitchen.com/chicken-enchiladas/",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "pinchandswirl.com",
+          "url": "https://pinchandswirl.com/cheese-enchiladas/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "ministryofcurry.com",
+          "url": "https://ministryofcurry.com/instant-pot-chicken-enchilada-quinoa/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "onceuponachef.com",
+          "url": "https://www.onceuponachef.com/recipes/chicken-enchiladas-with-tomatillo-sauce.html",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/beef-enchiladas/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/enchiladas/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/creamy-chicken-enchiladas/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -2173,7 +3609,66 @@
       "basis": "common-knowledge",
       "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | البروتين يختلف (دجاج، لحم) فما يطلع بطاقة. النسخة الخضراء (صلصة طماطم خضراء) غير هذي.",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "جبن",
+        "تورتيلا",
+        "ذره",
+        "دجاج",
+        "دقيق",
+        "فلفل رومي",
+        "كريمه حامضه",
+        "صلصه مكسيكيه",
+        "جبن شيدر",
+        "افوكادو",
+        "اوريجانو",
+        "صلصه طماطم",
+        "جبن كريمي",
+        "فاصوليا سوداء",
+        "طماطم",
+        "بصل اخضر",
+        "خس",
+        "خبز",
+        "لحم بقر",
+        "لحم مفروم",
+        "لحم"
+      ],
+      "coreCheck": {
+        "keys": [
+          "جبن",
+          "تورتيلا",
+          "ذره",
+          "دجاج",
+          "دقيق",
+          "فلفل رومي",
+          "كريمه حامضه",
+          "صلصه مكسيكيه",
+          "جبن شيدر",
+          "افوكادو",
+          "اوريجانو",
+          "صلصه طماطم",
+          "جبن كريمي",
+          "فاصوليا سوداء",
+          "طماطم",
+          "بصل اخضر",
+          "خس",
+          "خبز",
+          "لحم بقر",
+          "لحم مفروم",
+          "لحم"
+        ],
+        "sourceIds": [
+          "t1",
+          "s1",
+          "t2",
+          "t3",
+          "s2",
+          "t4",
+          "t5",
+          "t6"
+        ]
+      }
     },
     {
       "dishKey": "cordon-bleu",
@@ -2203,6 +3698,36 @@
           "name": "spendwithpennies.com",
           "url": "https://www.spendwithpennies.com/chicken-cordon-bleu/",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "elbalad.news",
+          "url": "https://elbalad.news/7186295",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "edarabia.com",
+          "url": "https://www.edarabia.com/ar/?p=14163",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "webteb.com",
+          "url": "https://www.webteb.com/diet/recipes/كوردن بلو بالدجاج_1210",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "edarabia.com",
+          "url": "https://www.edarabia.com/ar/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d9%83%d9%88%d8%b1%d8%af%d9%88%d9%86-%d8%a8%d9%84%d9%88-%d8%a7%d9%84%d8%af%d8%ac%d8%a7%d8%ac-2-%d8%b7%d8%b1%d9%82/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "elbalad.news",
+          "url": "https://www.elbalad.news/3889861",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -2300,7 +3825,56 @@
       "basis": "common-knowledge",
       "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | الوصفات الغربية تحشيه لحم خنزير (هام)؛ النسخة اللي في المطاعم عندنا تيركي أو لحم مدخن. الحشوة ما تطلع بطاقة أبدًا. صورة الكشف لازم ما تبيّن هام.",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "دجاج",
+        "جبن",
+        "دقيق",
+        "بقسماط",
+        "بيض",
+        "خردل",
+        "حليب",
+        "جبن بارميزان",
+        "كريمه",
+        "لحم",
+        "زعتر",
+        "ديك رومي",
+        "نشا",
+        "جبن شيدر",
+        "مرتديلا",
+        "جبن موزاريلا",
+        "قشطه"
+      ],
+      "coreCheck": {
+        "keys": [
+          "دجاج",
+          "جبن",
+          "دقيق",
+          "بقسماط",
+          "بيض",
+          "خردل",
+          "حليب",
+          "جبن بارميزان",
+          "كريمه",
+          "لحم",
+          "زعتر",
+          "ديك رومي",
+          "نشا",
+          "جبن شيدر",
+          "مرتديلا",
+          "جبن موزاريلا",
+          "قشطه"
+        ],
+        "sourceIds": [
+          "t1",
+          "s2",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
+      }
     },
     {
       "dishKey": "chow-mein",
@@ -2330,6 +3904,48 @@
           "name": "cafedelites.com",
           "url": "https://cafedelites.com/chicken-chow-mein/",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "teaforturmeric.com",
+          "url": "https://www.teaforturmeric.com/hakka-noodles/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/chicken-chow-mein/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/chow-mein/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "curiouscuisiniere.com",
+          "url": "https://www.curiouscuisiniere.com/chow-mein/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "thewoksoflife.com",
+          "url": "https://thewoksoflife.com/chicken-chow-mein-2/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "spendwithpennies.com",
+          "url": "https://www.spendwithpennies.com/chicken-chow-mein/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "myfoodstory.com",
+          "url": "https://myfoodstory.com/easy-chicken-chow-mein/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -2430,7 +4046,53 @@
       "basis": "common-knowledge",
       "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | البروتين يختلف فما يطلع بطاقة. «بصل أخضر» في مصدرين من ثلاثة.",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "نودلز",
+        "ملفوف",
+        "بصل اخضر",
+        "صويا",
+        "دجاج",
+        "جزر",
+        "زيت سمسم",
+        "نشا",
+        "صلصه محار",
+        "براعم فاصوليا",
+        "كرفس",
+        "صلصه هويسن",
+        "بازلاء",
+        "خل"
+      ],
+      "coreCheck": {
+        "keys": [
+          "نودلز",
+          "ملفوف",
+          "بصل اخضر",
+          "صويا",
+          "دجاج",
+          "جزر",
+          "زيت سمسم",
+          "نشا",
+          "صلصه محار",
+          "براعم فاصوليا",
+          "كرفس",
+          "صلصه هويسن",
+          "بازلاء",
+          "خل"
+        ],
+        "sourceIds": [
+          "s3",
+          "t1",
+          "s2",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6",
+          "t7"
+        ]
+      }
     },
     {
       "dishKey": "chicken-alfredo",
@@ -2457,6 +4119,48 @@
           "name": "recipetineats.com",
           "url": "https://www.recipetineats.com/fettuccine-alfredo/",
           "retrieved": "2026-12-19"
+        },
+        {
+          "id": "t1",
+          "name": "cookingwithzahra.com",
+          "url": "https://cookingwithzahra.com/classic-creamy-pasta-alfredo/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/creamy-garlic-parmesan-chicken-alfredo/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/easy-brown-butter-fettuccine-alfredo/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/one-pot-chicken-alfredo-pasta/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/moms-chicken-fettuccine-alfredo/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/skinny-one-pot-chicken-bacon-fettuccine-alfredo/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t7",
+          "name": "cheflolaskitchen.com",
+          "url": "https://cheflolaskitchen.com/creamy-chicken-alfredo-recipe/",
+          "retrieved": "2026-12-27"
         }
       ],
       "canonical": [
@@ -2554,7 +4258,47 @@
       "basis": "common-knowledge",
       "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | «دجاج» في الاسم فما يطلع بطاقة. ثوم في ٢ من ٣ مصادر (الأصلية بدونه) ومعروف في نسخة المطاعم.",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-19"
+      "approvedAt": "2026-12-19",
+      "singleRecipe": true,
+      "typedKeys": [
+        "معكرونه",
+        "كريمه",
+        "جبن بارميزان",
+        "بقدونس",
+        "جبن",
+        "جوزه الطيب",
+        "حليب",
+        "فطر",
+        "زعتر",
+        "قشطه"
+      ],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "coreCheck": {
+        "keys": [
+          "معكرونه",
+          "كريمه",
+          "جبن بارميزان",
+          "بقدونس",
+          "جبن",
+          "جوزه الطيب",
+          "حليب",
+          "فطر",
+          "زعتر",
+          "قشطه"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "s1",
+          "t4",
+          "t5",
+          "t6",
+          "t7"
+        ]
+      }
     },
     {
       "dishKey": "katsu-curry",
@@ -2620,7 +4364,84 @@
       "status": "approved",
       "basis": "common-knowledge",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "finedininglovers.com",
+          "url": "https://www.finedininglovers.com/explore/recipes/chicken-katsu-curry",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "surlatable.com",
+          "url": "https://www.surlatable.com/recipe/crispy-chicken-katsu-curry/REC-514212",
+          "retrieved": "2026-12-18"
+        },
+        {
+          "id": "t3",
+          "name": "thewoksoflife.com",
+          "url": "https://thewoksoflife.com/chicken-katsu-curry/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "japan.recipetineats.com",
+          "url": "https://japan.recipetineats.com/?p=2218",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "greatcurryrecipes.net",
+          "url": "https://greatcurryrecipes.net/2020/03/31/chicken-katsu-curry-authentic-japanese-style/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "manusmenu.com",
+          "url": "https://www.manusmenu.com/tonkatsu",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "دقيق",
+        "بيض",
+        "بقسماط",
+        "جزر",
+        "رز",
+        "صلصه ورشستر",
+        "صويا",
+        "بطاطس",
+        "عسل",
+        "سمسم"
+      ],
+      "nameKeys": [
+        "دجاج",
+        "كاري"
+      ],
+      "coreCheck": {
+        "keys": [
+          "دقيق",
+          "بيض",
+          "بقسماط",
+          "جزر",
+          "رز",
+          "صلصه ورشستر",
+          "صويا",
+          "بطاطس",
+          "عسل",
+          "سمسم"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
+      }
     },
     {
       "dishKey": "tandoori-chicken",
@@ -2680,7 +4501,77 @@
       "status": "approved",
       "basis": "common-knowledge",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "indianhealthyrecipes.com",
+          "url": "https://www.indianhealthyrecipes.com/?p=4130",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "falasteenifoodie.com",
+          "url": "https://falasteenifoodie.com/authentic-tandoori-chicken/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/oven-baked-tandoori-chicken/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "munatycooking.com",
+          "url": "https://www.munatycooking.com/tandoori-chicken/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "myfoodstory.com",
+          "url": "https://myfoodstory.com/air-fryer-tandoori-chicken/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "ministryofcurry.com",
+          "url": "https://ministryofcurry.com/instant-pot-whole-tandoori-chicken/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "زبادي",
+        "جرام ماسالا",
+        "حلبه",
+        "خردل",
+        "نعناع",
+        "دقيق",
+        "لبن"
+      ],
+      "nameKeys": [
+        "دجاج"
+      ],
+      "coreCheck": {
+        "keys": [
+          "زبادي",
+          "جرام ماسالا",
+          "حلبه",
+          "خردل",
+          "نعناع",
+          "دقيق",
+          "لبن"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
+      }
     },
     {
       "dishKey": "dynamite-shrimp",
@@ -2740,7 +4631,97 @@
       "status": "approved",
       "basis": "common-knowledge",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-21"
+      "approvedAt": "2026-12-21",
+      "sources": [
+        {
+          "id": "t1",
+          "name": "tastingtable.com",
+          "url": "https://www.tastingtable.com/1849959/dynamite-shrimp-tacos-recipe/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t2",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/bang-bang-shrimp-tacos/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t3",
+          "name": "cookingwithcocktailrings.com",
+          "url": "https://cookingwithcocktailrings.com/bang-bang-shrimp/",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t4",
+          "name": "melissassouthernstylekitchen.com",
+          "url": "https://www.melissassouthernstylekitchen.com/wprm_print/bang-bang-shrimp",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t5",
+          "name": "mashed.com",
+          "url": "https://www.mashed.com/752593/easy-firecracker-shrimp-recipe",
+          "retrieved": "2026-12-27"
+        },
+        {
+          "id": "t6",
+          "name": "cafedelites.com",
+          "url": "https://cafedelites.com/bang-bang-shrimp/",
+          "retrieved": "2026-12-27"
+        }
+      ],
+      "singleRecipe": true,
+      "typedKeys": [
+        "مايونيز",
+        "صلصه تشيلي حلوه",
+        "نشا",
+        "صلصه حاره",
+        "لبن",
+        "بقسماط",
+        "بصل اخضر",
+        "دقيق",
+        "بيض",
+        "ملفوف",
+        "عسل",
+        "تورتيلا",
+        "ذره",
+        "طماطم",
+        "صلصه طماطم",
+        "زبادي",
+        "خبز"
+      ],
+      "nameKeys": [
+        "جمبري"
+      ],
+      "coreCheck": {
+        "keys": [
+          "مايونيز",
+          "صلصه تشيلي حلوه",
+          "نشا",
+          "صلصه حاره",
+          "لبن",
+          "بقسماط",
+          "بصل اخضر",
+          "دقيق",
+          "بيض",
+          "ملفوف",
+          "عسل",
+          "تورتيلا",
+          "ذره",
+          "طماطم",
+          "صلصه طماطم",
+          "زبادي",
+          "خبز"
+        ],
+        "sourceIds": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
+      }
     }
   ],
   "bombOnly": [

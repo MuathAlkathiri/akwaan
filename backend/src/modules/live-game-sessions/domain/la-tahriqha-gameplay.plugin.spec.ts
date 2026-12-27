@@ -26,6 +26,7 @@ import {
   LA_TAHRIQHA_DEFAULT_DISH_SECONDS,
   LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
   LA_TAHRIQHA_STAPLE_KEYS,
+  LA_TAHRIQHA_NEAR_SAME_MESSAGE_AR,
   LA_TAHRIQHA_STAPLE_MESSAGE_AR,
   LA_TAHRIQHA_TYPED_DISH_SECONDS,
 } from '../../world-content/domain/world-content.constants';
@@ -923,21 +924,28 @@ describe('لا تحرقها typed ingredients', () => {
     'رز',
     'دجاج',
     'طماطم',
-    'هيل',
-    'قرفة',
+    'زبيب',
+    'بطاطس',
     'لومي',
     'باذنجان',
     'طحينة',
-    'ليمون',
+    'رمان',
     'لبن',
     'بقدونس',
     'برغل',
     'نعناع',
-    'كمون',
+    'خيار',
     'جزر',
     'ملح',
     'زيت',
     'بصل',
+    'قرفة',
+    'هيل',
+    'ليمون',
+    'صلصة طماطم',
+    'جبن',
+    'جبن موزاريلا',
+    'جبن بارميزان',
   ];
   const PANTRY: LaTahriqhaPantryEntry[] = PANTRY_LABELS.map((label) => ({
     key: key(label),
@@ -946,9 +954,9 @@ describe('لا تحرقها typed ingredients', () => {
   }));
   const labelOf = (k: string) => PANTRY.find((entry) => entry.key === k)!.label;
   const FIVES = [
-    ['رز', 'طماطم', 'هيل', 'قرفة', 'لومي'],
-    ['باذنجان', 'طحينة', 'ليمون', 'لبن', 'بقدونس'],
-    ['بقدونس', 'برغل', 'طماطم', 'ليمون', 'نعناع'],
+    ['رز', 'طماطم', 'زبيب', 'بطاطس', 'لومي'],
+    ['باذنجان', 'طحينة', 'رمان', 'لبن', 'بقدونس'],
+    ['بقدونس', 'برغل', 'طماطم', 'رمان', 'نعناع'],
   ].map((labels) => labels.map(key));
   const typedDish = (index: number): LaTahriqhaRuntimeDish => ({
     id: `typed-${index + 1}`,
@@ -1132,11 +1140,11 @@ describe('لا تحرقها typed ingredients', () => {
     const EIGHT = [
       'رز',
       'طماطم',
-      'هيل',
-      'قرفة',
+      'زبيب',
+      'بطاطس',
       'لومي',
       'جزر',
-      'كمون',
+      'خيار',
       'نعناع',
     ].map(key);
     const big: LaTahriqhaRuntimeDish = {
@@ -1211,7 +1219,12 @@ describe('لا تحرقها typed ingredients', () => {
     expect(
       refusal(() => pickKeys(state, participants, TEAM_A, ['طماطم'])).code,
     ).toBe('LA_TAHRIQHA_INGREDIENT_ALREADY_CHOSEN');
-    state = pickKeys(state, participants, TEAM_A, ['رز', 'هيل', 'قرفة', 'جزر']);
+    state = pickKeys(state, participants, TEAM_A, [
+      'رز',
+      'زبيب',
+      'بطاطس',
+      'جزر',
+    ]);
     expect(selectionsOf(state)[TEAM_A]).toHaveLength(5);
     expect(
       refusal(() => pickKeys(state, participants, TEAM_A, ['لومي'])).code,
@@ -1236,7 +1249,7 @@ describe('لا تحرقها typed ingredients', () => {
       ['رز'],
     );
     const before = JSON.stringify(state);
-    for (const staple of ['ملح', 'الزيت', 'بصل']) {
+    for (const staple of ['ملح', 'الزيت', 'بصل', 'القرفة', 'هيل', 'ليمون']) {
       expect(
         refusal(() => pickKeys(state, participants, TEAM_A, [staple])),
       ).toEqual({
@@ -1246,6 +1259,86 @@ describe('لا تحرقها typed ingredients', () => {
     }
     expect(JSON.stringify(state)).toBe(before);
     expect(selectionsOf(state)[TEAM_A]).toEqual([key('رز')]);
+  });
+
+  it('a near-same ingredient is one pick: the second is refused, in the dish or not', () => {
+    const participants = players(1);
+    let state = pickKeys(
+      activate(typedLaunch(participants)),
+      participants,
+      TEAM_A,
+      ['طماطم', 'جبن موزاريلا', 'جبن بارميزان'],
+    );
+    const before = JSON.stringify(state);
+    // طماطم is in this dish and جبن is not: the refusal is the same.
+    for (const alike of ['صلصة طماطم', 'جبن']) {
+      expect(
+        refusal(() => pickKeys(state, participants, TEAM_A, [alike])),
+      ).toEqual({
+        code: 'LA_TAHRIQHA_INGREDIENT_NEAR_SAME',
+        message: LA_TAHRIQHA_NEAR_SAME_MESSAGE_AR,
+      });
+    }
+    expect(JSON.stringify(state)).toBe(before);
+    // Taking the first back frees the group.
+    state = send(
+      state,
+      'deselect-la-tahriqha-ingredient',
+      participants,
+      captainOf(state, TEAM_A),
+      { ingredientKey: 'طماطم' },
+    );
+    state = pickKeys(state, participants, TEAM_A, ['صلصة طماطم']);
+    expect(selectionsOf(state)[TEAM_A]).toContain(key('صلصة طماطم'));
+  });
+
+  it('the reveal lists a near-same group once, with every team that wrote it', () => {
+    const participants = players(1);
+    const keys = [
+      'طماطم',
+      'صلصة طماطم',
+      'جبن',
+      'جبن موزاريلا',
+      'جبن بارميزان',
+      'رز',
+      'جزر',
+    ].map(key);
+    const dish: LaTahriqhaRuntimeDish = {
+      ...typedDish(0),
+      ingredients: keys.map((k) => ({
+        localId: k,
+        label: labelOf(k),
+        correct: true,
+      })),
+    };
+    let state = activate(
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+        ...launchState(participants),
+        dishesJson: JSON.stringify([dish, typedDish(1), typedDish(2)]),
+        pantryJson: JSON.stringify(PANTRY),
+      }),
+    );
+    expect(project(state).slotCount).toBe(5);
+    state = pickKeys(state, participants, TEAM_A, ['صلصة طماطم', 'جبن', 'رز']);
+    state = pickKeys(state, participants, TEAM_B, [
+      'طماطم',
+      'جبن بارميزان',
+      'جزر',
+    ]);
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    const result = latest(state);
+    expect(result.teams.map((team) => team.points)).toEqual([3, 3]);
+    expect(result.correctTeamIds).toEqual({
+      [key('طماطم')]: [TEAM_A, TEAM_B],
+      [key('جبن')]: [TEAM_A],
+      [key('جبن بارميزان')]: [TEAM_B],
+      [key('رز')]: [TEAM_A],
+      [key('جزر')]: [TEAM_B],
+    });
+    expect([...result.correctIngredientIds].sort()).toEqual(
+      Object.keys(result.correctTeamIds!).sort(),
+    );
   });
 
   it('name key pick refused with LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME', () => {
@@ -1326,7 +1419,7 @@ describe('لا تحرقها typed ingredients', () => {
     expect(burned.selectedLabels).toEqual({
       [key('رز')]: 'رز',
       [key('طماطم')]: 'طماطم',
-      [key('هيل')]: 'هيل',
+      [key('زبيب')]: 'زبيب',
       [key('جزر')]: 'جزر',
     });
   });

@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import { BidiText } from "@/components/akwaan/bidi-text";
+import { Check, FastForward } from "lucide-react";
 import { LookStage } from "@/components/look/look-stage";
 import look from "@/components/look/look.module.css";
 import type { TeamSlot } from "@/lib/team-identity";
@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 import { UnderlinedWord } from "../match/components/key-word-title";
 import { UnderlinedTitle } from "../match/components/underlined-title";
 import {
-  AnswerChip,
   BombDial,
   BoomBurst,
 } from "../match/components/stage/bomb-dial";
@@ -28,7 +27,6 @@ import {
   bombBoomTitle,
   bombStoppedLine,
   bombSurvivedLine,
-  bombWentToLine,
   bombWinnerLine,
   type BombMoment,
 } from "./bomb-view-model";
@@ -50,9 +48,10 @@ export interface BombTvTeam {
  * «القنبلة» on the room's screen: the question in the top row, the picture
  * in the middle of the field, each team at its edge with its phone — the
  * holder's lit and typing with the bomb above it, the other's dark with its
- * stopped clock. A right answer is named beside the title, never over the
- * picture — by then it is the next question's — and sends the bomb across; a
- * spent clock blows it up over that team's phone, with the answer.
+ * stopped clock. The box under the picture is empty while a question is asked
+ * and names the answer once it is closed, with that same question still up. A
+ * right answer sends the bomb across; a spent clock blows it up over that
+ * team's phone.
  */
 export function BombTvScreen({
   scope,
@@ -78,12 +77,17 @@ export function BombTvScreen({
   const indexOf = (id: string | undefined) =>
     teams.findIndex((team) => team.id === id);
   let title: ReactNode = <UnderlinedTitle text={prompt} />;
-  let side: ReactNode = BOMB_COPY.rule;
+  let side: string = BOMB_COPY.rule;
   let fieldTeams: [FieldTeam, FieldTeam];
   let overlay: ReactNode = null;
   let answer: string | undefined;
+  let tone: AnswerTone | undefined;
   let shake = false;
 
+  if (moment.kind === "beat") {
+    answer = moment.answer;
+    tone = moment.right ? "right" : "skipped";
+  }
   if (moment.kind === "boom") {
     const loserIndex = Math.max(0, indexOf(moment.loserTeamId ?? activeTeamId));
     const loser = teams[loserIndex]!;
@@ -91,6 +95,7 @@ export function BombTvScreen({
     title = <BoomTitle name={loser.name} />;
     side = bombWinnerLine(winner.name);
     answer = moment.answer;
+    tone = "boom";
     shake = true;
     fieldTeams = teams.map((team, index) =>
       index === loserIndex
@@ -119,21 +124,9 @@ export function BombTvScreen({
             raised: true,
           }),
     ) as [FieldTeam, FieldTeam];
-  } else if (moment.kind === "pass") {
-    const fromIndex = Math.max(0, indexOf(moment.fromTeamId));
-    const receiver = teams[1 - fromIndex]!;
-    // Both take the room the next question's own lines will take, so nothing
-    // below moves when they change over.
-    title = (
-      <Holding space={prompt} question>
-        <PassTitle answer={moment.answer} />
-      </Holding>
-    );
-    side = (
-      <Holding space={BOMB_COPY.rule} align="end">
-        {bombWentToLine(receiver.name)}
-      </Holding>
-    );
+  } else if (moment.kind === "beat" && moment.passes) {
+    // The old question stays as it is; only its answer and the bomb move.
+    const fromIndex = Math.max(0, indexOf(moment.teamId));
     fieldTeams = teams.map((team, index) =>
       index === fromIndex
         ? field(team, {
@@ -144,24 +137,17 @@ export function BombTvScreen({
             pose: "cheer",
             raised: true,
           })
-        : field(team, {
-            status: turnStatus(team),
-            phone: (
-              <DrawnPhone
-                slot={team.slot}
-                state="typing"
-                tilt={tiltOf(index)}
-              />
-            ),
-            raised: true,
-            lit: true,
-          }),
+        : waitingField(team, index),
     ) as [FieldTeam, FieldTeam];
     overlay = (
-      <BombFlight fromSlot={teams[fromIndex]!.slot} receiver={receiver} />
+      <BombFlight
+        fromSlot={teams[fromIndex]!.slot}
+        receiver={teams[1 - fromIndex]!}
+        ms={moment.ms}
+      />
     );
   } else {
-    const hurry = moment.kind === "play" && moment.hurry;
+    const hurry = moment.kind !== "count" && moment.hurry;
     fieldTeams = teams.map((team, index) =>
       team.id === activeTeamId
         ? field(team, {
@@ -181,21 +167,12 @@ export function BombTvScreen({
                 share={team.share}
                 size={hurry ? 206 : 168}
                 hurry={hurry}
+                still={moment.kind === "beat"}
                 className={hurry ? "-mt-[34px]" : undefined}
               />
             ),
           })
-        : field(team, {
-            status: BOMB_COPY.waiting,
-            phone: (
-              <DrawnPhone
-                slot={team.slot}
-                state="paused"
-                figure={team.seconds}
-                tilt={tiltOf(index)}
-              />
-            ),
-          }),
+        : waitingField(team, index),
     ) as [FieldTeam, FieldTeam];
   }
 
@@ -211,7 +188,7 @@ export function BombTvScreen({
         challengeName="القنبلة"
         {...(progress ? { progress } : {})}
         title={title}
-        question={moment.kind === "play" || moment.kind === "count"}
+        question={moment.kind !== "boom"}
         titleSize={moment.kind !== "boom" && prompt.length > 48 ? "sm" : "lg"}
         sideWidth={250}
         end={
@@ -230,20 +207,15 @@ export function BombTvScreen({
         className={shake ? styles.fieldShake : undefined}
         center={
           <div className="flex size-full items-center justify-center pb-[22px] pt-5">
-            <div className="relative flex w-full max-w-[556px] flex-col items-center">
-              {picture}
-              {answer && (
-                <div
-                  className={cn(
-                    "flex w-full justify-center",
-                    picture ? "absolute inset-x-0 bottom-[26px]" : "",
-                  )}
-                >
-                  <AnswerChip>
-                    <bdi>{answer}</bdi>
-                  </AnswerChip>
+            <div className="flex h-full w-full max-w-[556px] flex-col items-center justify-center gap-4">
+              {picture && (
+                // One fixed space for every picture, standing on the box: the
+                // box never moves when the picture under the room's eyes does.
+                <div className="flex min-h-0 w-full flex-1 items-end justify-center [container-type:size]">
+                  {picture}
                 </div>
               )}
+              <AnswerBox tone={tone} answer={answer} />
             </div>
           </div>
         }
@@ -252,46 +224,72 @@ export function BombTvScreen({
   );
 }
 
+type AnswerTone = "right" | "skipped" | "boom";
+
+const TONES: Record<AnswerTone, string> = {
+  right: "bg-[var(--look-right)] text-white",
+  skipped: "bg-[var(--look-lavender-soft)] text-[color:var(--look-ink)]",
+  boom: "bg-[var(--look-gold)] text-[color:var(--look-ink)]",
+};
+
+/** An answer the box can hold on one line at its full size. */
+const SHORT_ANSWER = 22;
+
 /**
- * Draws `children` in exactly the space `space` would take: centred over it,
- * or standing on its foot, where a longer line grows upwards.
+ * The answer's own place, under the picture: empty while the question is asked,
+ * then the answer — green with a tick when it was right, quiet after a skip.
+ * The same size either way, so nothing around it moves.
  */
-function Holding({
-  space,
-  question = false,
-  align = "center",
-  children,
+function AnswerBox({
+  tone,
+  answer,
 }: {
-  space: string;
-  /** `space` is the question, so it is measured in the question face. */
-  question?: boolean;
-  align?: "center" | "end";
-  children: ReactNode;
+  tone: AnswerTone | undefined;
+  answer: string | undefined;
 }) {
+  const shown = tone && answer ? tone : undefined;
   return (
-    <span className="relative block">
-      <span
-        aria-hidden
-        className={cn("invisible block", question && "font-question")}
-      >
-        <BidiText>{space || "\u00a0"}</BidiText>
-      </span>
-      <span
-        className={cn(
-          "absolute inset-x-0",
-          align === "end"
-            ? "bottom-0"
-            : "inset-y-0 flex items-center justify-center",
-        )}
-      >
-        {children}
-      </span>
-    </span>
+    <div
+      data-testid="bomb-answer-box"
+      {...(shown ? { "data-answer": shown } : {})}
+      className={cn(
+        "box-border flex h-[76px] w-full max-w-[460px] flex-none items-center justify-center gap-3 rounded-[20px] px-5",
+        shown
+          ? TONES[shown]
+          : "border-2 border-[color:color-mix(in_srgb,var(--look-on)_24%,transparent)]",
+      )}
+    >
+      {shown && (
+        <>
+          {shown === "right" && (
+            <Check
+              className="size-10 flex-none"
+              strokeWidth={4}
+              aria-label="صح"
+            />
+          )}
+          {shown === "skipped" && (
+            <FastForward
+              className="size-7 flex-none -scale-x-100 fill-current"
+              aria-label="تخطوه"
+            />
+          )}
+          <strong
+            data-testid="answer-chip"
+            className={cn(
+              "min-w-0 text-center font-normal [font-family:var(--look-title-font)] [overflow-wrap:anywhere]",
+              answer!.length > SHORT_ANSWER
+                ? "line-clamp-2 text-[23px] leading-[33px]"
+                : "text-[40px] leading-[60px]",
+            )}
+          >
+            <bdi>{answer}</bdi>
+          </strong>
+        </>
+      )}
+    </div>
   );
 }
-
-/** An answer the title's line can hold at the chip's full size. */
-const SHORT_ANSWER = 26;
 
 /** «انفجرت عند معذه!», called out, with the line under the team's name. */
 function BoomTitle({ name }: { name: string }) {
@@ -314,37 +312,23 @@ function BoomTitle({ name }: { name: string }) {
   );
 }
 
-/** «جاوبوا صح!» and the answer they gave, on one line. */
-function PassTitle({ answer }: { answer: string | undefined }) {
-  return (
-    <span className="flex max-w-full items-center justify-center gap-5">
-      <span
-        className={cn(
-          look.call,
-          "flex-none whitespace-nowrap text-[50px] leading-[60px]",
-        )}
-      >
-        <UnderlinedTitle text={BOMB_COPY.passTitle} tone="gold" />
-      </span>
-      {answer && (
-        <AnswerChip
-          size="md"
-          className={cn(
-            // Green: it was the right one. The boom's own answer stays gold.
-            "min-w-0 bg-[var(--look-right)] text-white",
-            answer.length > SHORT_ANSWER &&
-              "line-clamp-2 px-5 pb-1.5 pt-1 text-[21px] leading-[31px]",
-          )}
-        >
-          <bdi>{answer}</bdi>
-        </AnswerChip>
-      )}
-    </span>
-  );
-}
-
 function tiltOf(index: number): number {
   return index === 0 ? 4 : -4;
+}
+
+/** The team without the bomb: its phone dark, with its stopped clock. */
+function waitingField(team: BombTvTeam, index: number): FieldTeam {
+  return field(team, {
+    status: BOMB_COPY.waiting,
+    phone: (
+      <DrawnPhone
+        slot={team.slot}
+        state="paused"
+        figure={team.seconds}
+        tilt={tiltOf(index)}
+      />
+    ),
+  });
 }
 
 function turnStatus(team: BombTvTeam): ReactNode {
@@ -408,14 +392,17 @@ function field(
 /**
  * The bomb on its way to the other team: a dotted arc over the field and the
  * bomb crossing it, showing the clock it is carrying to the receiver. Both
- * pass behind the picture: it is the next question, and its clock is running.
+ * pass behind the picture, and are gone when the next question appears.
  */
 function BombFlight({
   fromSlot,
   receiver,
+  ms,
 }: {
   fromSlot: TeamSlot;
   receiver: BombTvTeam;
+  /** The beat's length: the bomb lands inside it. */
+  ms: number;
 }) {
   // The first team stands on the right (RTL), the second on the left.
   const rightToLeft = fromSlot === "1";
@@ -447,6 +434,7 @@ function BombFlight({
             "--fly-from": rightToLeft ? "380px" : "-380px",
             "--fly-to": rightToLeft ? "-380px" : "380px",
             animationFillMode: "forwards",
+            ...(ms > 0 ? { animationDuration: `${Math.round(ms * 0.95)}ms` } : {}),
           } as CSSProperties
         }
       >

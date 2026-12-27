@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  ryoAfterLine,
-  ryoAfterTitle,
+  ryoAfter,
   ryoBeatReached,
   ryoEarned,
   ryoEnding,
@@ -28,7 +27,7 @@ describe("the round's last line", () => {
     ["steal", true, "know", "إحساسك ما يخيب يا فهد!"],
     ["steal", true, "guess", "صدّقت الهبدة وطلعت صح!"],
     ["steal", false, "guess", "صدّقت الهبدة يا فهد!"],
-    ["steal", false, "know", "كل هالثقة وغلط؟!"],
+    ["steal", false, "know", "غلط، وصدّقتها يا فهد!"],
   ] as const)("%s, right=%s, %s", (read, correct, secret, line) => {
     expect(ryoEnding(outcome({ read, correct, secret }), "فهد")).toBe(line);
   });
@@ -52,101 +51,114 @@ describe("the round's last line", () => {
   });
 });
 
-describe("the phone after the reveal", () => {
-  const base = { mine: true, correctAnswer: "64", delta: 1 };
-  it("speaks to the player who acted", () => {
-    expect(
-      ryoAfterTitle({ ...base, side: "answering", outcome: outcome() }),
-    ).toBe("جوابك صح! نقطة");
-    expect(
-      ryoAfterTitle({
-        ...base,
-        delta: 0,
-        side: "answering",
-        outcome: outcome({ correct: false }),
-      }),
-    ).toBe("غلط! الصح 64");
-    expect(
-      ryoAfterTitle({ ...base, side: "opposing", outcome: outcome() }),
-    ).toBe("توقعتها! نقطة لفريقكم");
-    expect(
-      ryoAfterTitle({
-        ...base,
-        delta: 0,
-        side: "opposing",
-        outcome: outcome({ correct: false }),
-      }),
-    ).toBe("راحت عليك هالمرة");
+/** Every way a question can end, and who the server pays. */
+const CASES = {
+  wrongCaught: [{ correct: false, read: "trust" }, "reader"],
+  wrongFooled: [{ correct: false, read: "steal" }, "answerer"],
+  rightRead: [{ correct: true, read: "steal" }, "reader"],
+  rightDoubted: [{ correct: true, read: "trust" }, "answerer"],
+  silentTrust: [{ correct: false, answered: false, read: "trust" }, "reader"],
+  silentSteal: [{ correct: false, answered: false, read: "steal" }, "reader"],
+  rightUnread: [{ correct: true, read: null }, "answerer"],
+  wrongUnread: [{ correct: false, read: null }, "answerer"],
+  nobody: [{ correct: false, answered: false, read: null }, null],
+} as const;
+type Case = keyof typeof CASES;
+const paid = (side: "reader" | "answerer" | null) => ({
+  reader: side === "reader" ? 1 : 0,
+  answerer: side === "answerer" ? 1 : 0,
+});
+
+describe("the point of a question, on the TV", () => {
+  it.each<[Case, string | null]>([
+    ["wrongCaught", "قريتوهم! نقطة لكم"],
+    ["wrongFooled", "ما قروكم! نقطة لكم"],
+    ["rightRead", "جوابهم صح وقريتوهم! نقطة لكم"],
+    ["rightDoubted", "ما قروكم! نقطة لكم"],
+    ["silentTrust", "ما جاوبوا! نقطة لكم"],
+    ["silentSteal", "ما جاوبوا! نقطة لكم"],
+    ["rightUnread", "ما قروكم! نقطة لكم"],
+    ["wrongUnread", "ما قروكم! نقطة لكم"],
+    ["nobody", null],
+  ])("%s has one winner at most", (name, text) => {
+    const [over, side] = CASES[name];
+    expect(ryoEarned(outcome(over), paid(side))).toEqual(
+      side ? [{ side, text, delta: 1 }] : [],
+    );
   });
 
-  it("speaks to a teammate as the team, and says when nobody read", () => {
-    expect(
-      ryoAfterTitle({
-        ...base,
-        mine: false,
-        side: "answering",
-        outcome: outcome(),
-      }),
-    ).toBe("جوابكم صح! نقطة");
-    expect(
-      ryoAfterTitle({
-        ...base,
-        delta: 0,
-        side: "opposing",
-        outcome: outcome({ read: null }),
-      }),
-    ).toBe("جواب صح!");
+  it("claims only what the server recorded, whatever the rule was", () => {
+    const fooled = outcome(CASES.wrongFooled[0]);
+    // Before 2026-12-27 this question paid nobody, and a right answer that was
+    // read paid both teams.
+    expect(ryoEarned(fooled, { reader: 0, answerer: 0 })).toEqual([]);
+    expect(ryoEarned(outcome(), { reader: 1, answerer: 1 })).toEqual([
+      { side: "reader", text: "قريتوهم! نقطة لكم", delta: 1 },
+      { side: "answerer", text: "جوابكم صح! نقطة لكم", delta: 1 },
+    ]);
+    // The oldest rule took a point away.
+    expect(ryoEarned(outcome(), { reader: -1, answerer: 0 })).toEqual([]);
   });
 });
 
-describe("who earned a point, and for what", () => {
-  const names = { reader: "الصقور", answerer: "النمور" };
-  it("names the reading team when the answer was wrong and they called it", () => {
-    expect(
-      ryoEarned(outcome({ read: "trust", correct: false }), {
-        reader: 1,
-        answerer: 0,
-      }),
-    ).toEqual([{ side: "reader", text: "توقعوها!", delta: 1 }]);
-    expect(
-      ryoAfterLine({
-        side: "answering",
-        outcome: outcome({ read: "trust", correct: false }),
-        readerDelta: 1,
-        readerTeam: names.reader,
-      }),
-    ).toBe("الصقور توقعوها، ونقطة لهم");
+describe("the phones after the reveal", () => {
+  const after = (
+    side: "answering" | "opposing" | "none",
+    name: Case,
+    deltas = paid(CASES[name][1]),
+  ) =>
+    ryoAfter({
+      side,
+      outcome: outcome(CASES[name][0]),
+      correctAnswer: "64",
+      deltas,
+      teams: { reader: "الصقور", answerer: "النمور" },
+    });
+
+  it.each<[Case, string, string | undefined, string, string | undefined]>([
+    // [case, the answering phones, their line, the reading phones, their line]
+    ["wrongCaught", "قروكم! الصح 64", "الصقور أخذوا النقطة", "قريتوهم! نقطة لكم", "جوابهم غلط"],
+    ["wrongFooled", "ما قروكم! نقطة لكم", "جوابكم غلط، الصح 64", "ما قريتوهم!", "النمور أخذوا النقطة"],
+    ["rightRead", "جوابكم صح، بس قروكم!", "الصقور أخذوا النقطة", "قريتوهم! نقطة لكم", "جوابهم صح"],
+    ["rightDoubted", "ما قروكم! نقطة لكم", "جوابكم صح", "ما قريتوهم!", "النمور أخذوا النقطة"],
+    ["silentTrust", "طار الوقت! الصح 64", "الصقور أخذوا النقطة", "ما جاوبوا! نقطة لكم", undefined],
+    ["silentSteal", "طار الوقت! الصح 64", "الصقور أخذوا النقطة", "ما جاوبوا! نقطة لكم", undefined],
+    ["rightUnread", "ما قروكم! نقطة لكم", "جوابكم صح", "ما توقعتوا!", "النمور أخذوا النقطة"],
+    ["wrongUnread", "ما قروكم! نقطة لكم", "جوابكم غلط، الصح 64", "ما توقعتوا!", "النمور أخذوا النقطة"],
+    ["nobody", "طار الوقت! الصح 64", undefined, "ما توقعتوا!", undefined],
+  ])("%s", (name, answering, answeringLine, reading, readingLine) => {
+    expect(after("answering", name)).toEqual({
+      title: answering,
+      ...(answeringLine ? { line: answeringLine } : {}),
+    });
+    expect(after("opposing", name)).toEqual({
+      title: reading,
+      ...(readingLine ? { line: readingLine } : {}),
+    });
   });
 
-  it("names both teams when the answer was right and they called it", () => {
-    expect(ryoEarned(outcome(), { reader: 1, answerer: 1 })).toEqual([
-      { side: "reader", text: "توقعوها!", delta: 1 },
-      { side: "answerer", text: "جاوبوا صح", delta: 1 },
-    ]);
+  it("tells a phone with no team the answer and who has the point", () => {
+    expect(after("none", "rightRead")).toEqual({
+      title: "الجواب: 64",
+      line: "الصقور أخذوا النقطة",
+    });
+    expect(after("none", "nobody")).toEqual({ title: "الجواب: 64" });
   });
 
-  it("claims no point that was not paid", () => {
-    const wrongRead = outcome({ read: "steal", correct: false });
-    expect(ryoEarned(wrongRead, { reader: 0, answerer: 0 })).toEqual([]);
-    // The old rule charged a wrong read and paid only a doubted answer.
-    expect(ryoEarned(outcome(), { reader: -1, answerer: 0 })).toEqual([]);
-    expect(
-      ryoAfterLine({
-        side: "answering",
-        outcome: wrongRead,
-        readerDelta: 0,
-        readerTeam: names.reader,
-      }),
-    ).toBeUndefined();
-    // Their own phone says it in its title already.
-    expect(
-      ryoAfterLine({
-        side: "opposing",
-        outcome: outcome(),
-        readerDelta: 1,
-        readerTeam: names.reader,
-      }),
-    ).toBeUndefined();
+  it("gives no point the server did not record", () => {
+    const none = { reader: 0, answerer: 0 };
+    expect(after("answering", "wrongFooled", none)).toEqual({
+      title: "غلط! الصح 64",
+    });
+    expect(after("opposing", "wrongFooled", none)).toEqual({
+      title: "ما قريتوهم!",
+    });
+    // Both were paid, under the rule before this one.
+    const both = { reader: 1, answerer: 1 };
+    expect(after("answering", "rightRead", both)).toEqual({
+      title: "جوابكم صح! نقطة لكم",
+      line: "الصقور قروكم، ونقطة لهم",
+    });
   });
 });
 

@@ -14,7 +14,7 @@ import { MatchDomainError } from '../domain/match.errors';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { isTextCardPayload } from '../../world-content/domain/bomb-content.policy';
 import { drawTagsOf, songTagsOf } from '../../world-content/domain/draw-tags';
-import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
+import { pictureKindOf } from '../../world-content/domain/subject-presentation';
 import {
   MatchChallengeLaunchRequirements,
   MatchSelectableContentItem,
@@ -284,7 +284,8 @@ export class MatchContentSelector {
     };
     // A song's opening beside its singer gives the answer away, whichever
     // challenge asked first. A preference: with too little else left, the
-    // question is asked rather than the challenge refused.
+    // question is asked rather than the challenge refused. A mechanic with a
+    // range plays a shorter run instead, down to its floor.
     const played = await this.playedSongs(playable, input.usedContentItemIds);
     const apart = played.size
       ? draw(
@@ -292,7 +293,7 @@ export class MatchContentSelector {
         )
       : [];
     const drawn =
-      played.size && apart.length >= target ? apart : draw(playable);
+      played.size && apart.length >= required ? apart : draw(playable);
     // The subject guard can leave a draw short with items enough: three places
     // left, all of them in one country.
     if (drawn.length < required) {
@@ -332,7 +333,7 @@ export class MatchContentSelector {
   /**
    * In how many of this occurrence's challenges each Scope appeared.
    *
-   * Challenges, not questions: القنبلة shows up to fifteen pictures and المرحلة
+   * Challenges, not questions: القنبلة shows up to thirty pictures and المرحلة
    * asks one a turn, so a count of questions would let one of them decide the
    * order of the whole World. Appearing is what a player notices.
    */
@@ -594,7 +595,7 @@ export function toMatchSelectable(
     answerPayload?: { mode?: string };
     media?: unknown;
     mechanicPayload?: Record<string, unknown>;
-    metadata?: { entityId?: string };
+    metadata?: { entityId?: string; familyKey?: string };
     isFallback?: boolean;
   },
   scopeSlug?: string,
@@ -604,6 +605,7 @@ export function toMatchSelectable(
     payload.closestSlider && typeof payload.closestSlider === 'object'
       ? (payload.closestSlider as { mode?: unknown })
       : undefined;
+  const pictureKind = pictureKindOf(payload, document.metadata?.familyKey);
   return {
     id: String(document._id),
     worldId: String(document.worldId),
@@ -650,9 +652,7 @@ export function toMatchSelectable(
     ...(typeof closestSlider?.mode === 'string'
       ? { closestSliderMode: closestSlider.mode }
       : {}),
-    ...(subjectPresentationOf(payload)
-      ? { subjectPresentation: subjectPresentationOf(payload) }
-      : {}),
+    ...(pictureKind ? { subjectPresentation: pictureKind } : {}),
     ...(drawTagsOf(payload).length ? { drawTags: drawTagsOf(payload) } : {}),
     ...(songTagsOf(document).length ? { songTags: songTagsOf(document) } : {}),
     ...(isTextCardPayload(payload) ? { textCard: true } : {}),

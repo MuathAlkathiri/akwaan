@@ -199,6 +199,49 @@ const OUTCOME_RIGHT = {
   pointsByTeamJson: JSON.stringify({ "team-a": 1, "team-b": 0 }),
 };
 
+/** The server's record of who took a question's one point. */
+const paid = (side: "answerer" | "reader") => ({
+  readMatchedOutcome: side === "reader",
+  answeringTeamPoints: side === "answerer" ? 1 : 0,
+  opposingTeamPoints: side === "reader" ? 1 : 0,
+  pointsByTeamJson: JSON.stringify({
+    "team-a": side === "answerer" ? 1 : 0,
+    "team-b": side === "reader" ? 1 : 0,
+  }),
+});
+
+/** Wrong, and the reader said «إيه»: the point is the answering team's. */
+const OUTCOME_FOOLED = {
+  ...OUTCOME_WRONG,
+  decision: "steal",
+  ...paid("answerer"),
+};
+
+/** Right, and the reader said «إيه»: the point is the reader's alone. */
+const OUTCOME_RIGHT_READ = {
+  ...OUTCOME_RIGHT,
+  decision: "steal",
+  ...paid("reader"),
+};
+
+/** Time ran out on the answer; the reader had said «إيه». */
+const OUTCOME_NO_ANSWER = {
+  ...OUTCOME_WRONG,
+  selectedAnswer: null,
+  secret: null,
+  decision: "steal",
+  answerSubmitted: false,
+  ...paid("reader"),
+};
+
+/** A wrong answer nobody read in time. */
+const OUTCOME_NO_READ = {
+  ...OUTCOME_WRONG,
+  decision: null,
+  decisionSubmitted: false,
+  ...paid("answerer"),
+};
+
 /** A match finished under the old rule: no secret, no instant, and a −1. */
 const OUTCOME_OLD = {
   ...OUTCOME_RIGHT,
@@ -427,6 +470,38 @@ const phone: Record<string, PhoneBenchState> = {
       assigned: true,
     }),
   },
+  // Each other ending, on the phone that answered and the phone that read.
+  ...Object.fromEntries(
+    (
+      [
+        ["fooled", OUTCOME_FOOLED],
+        ["right-read", OUTCOME_RIGHT_READ],
+        ["no-answer", OUTCOME_NO_ANSWER],
+        ["no-read", OUTCOME_NO_READ],
+      ] as const
+    ).flatMap(([name, outcome]) => [
+      [
+        `after-${name}-answerer`,
+        {
+          participantId: "p-a2",
+          runtime: held(outcome, TEXT_ITEM, { availableActions: [] }, {
+            role: "answering",
+            assigned: true,
+          }),
+        },
+      ],
+      [
+        `after-${name}-reader`,
+        {
+          participantId: "p-b1",
+          runtime: held(outcome, TEXT_ITEM, { availableActions: [] }, {
+            role: "opposing",
+            assigned: true,
+          }),
+        },
+      ],
+    ]),
+  ),
   // The reading team, after doubting a team that knew it.
   "after-wrong": {
     participantId: "p-b1",
@@ -462,6 +537,10 @@ export const readYourOpponent: MechanicBenchFixture = {
     // The held reveal after question 2: the host may move the room on.
     reveal: held(OUTCOME_WRONG, LONG_ITEM),
     "after-right": held(OUTCOME_RIGHT, TEXT_ITEM, { ryoNavigator: { teamId: "team-a", participantId: "p-a2", isCaptain: false } }),
+    "after-fooled": held(OUTCOME_FOOLED, LONG_ITEM),
+    "after-right-read": held(OUTCOME_RIGHT_READ, TEXT_ITEM),
+    "after-no-answer": held(OUTCOME_NO_ANSWER, LONG_ITEM),
+    "after-no-read": held(OUTCOME_NO_READ, LONG_ITEM),
     "after-last": held({ ...OUTCOME_RIGHT, itemIndex: 2 }, TEXT_ITEM),
     "after-silent": held(
       {
@@ -488,30 +567,32 @@ export const readYourOpponent: MechanicBenchFixture = {
           prompt: "من هو الهدّاف التاريخي لمنتخب الأرجنتين؟",
           answeringTeamId: "team-b",
           answererParticipantId: "p-b2",
-          selectedAnswer: "ليونيل ميسي",
+          // Wrong, and believed: their point.
+          selectedAnswer: "دييغو مارادونا",
           correctAnswer: "ليونيل ميسي",
-          correct: true,
+          correct: false,
           answerSubmitted: true,
           opposingTeamId: "team-a",
           deciderParticipantId: "p-a1",
           decision: "steal",
           decisionSubmitted: true,
-          pointsByTeam: { "team-a": 1, "team-b": 1 },
+          pointsByTeam: { "team-a": 0, "team-b": 1 },
         },
         {
           itemIndex: 1,
           prompt: LONG_ITEM.prompt,
           answeringTeamId: "team-a",
           answererParticipantId: "p-a2",
-          selectedAnswer: null,
+          // Nobody read it in time: the side that acted has the point.
+          selectedAnswer: "ثلاثة أهداف",
           correctAnswer: "ثلاثة أهداف",
-          correct: false,
-          answerSubmitted: false,
+          correct: true,
+          answerSubmitted: true,
           opposingTeamId: "team-b",
           deciderParticipantId: "p-b1",
           decision: null,
           decisionSubmitted: false,
-          pointsByTeam: { "team-a": 0, "team-b": 0 },
+          pointsByTeam: { "team-a": 1, "team-b": 0 },
         },
         {
           itemIndex: 2,
@@ -538,7 +619,7 @@ export const readYourOpponent: MechanicBenchFixture = {
       details: {
         itemsPlayed: 3,
         mechanicTotals: { "team-a": 1, "team-b": 1 },
-        // Illustrative: the third question shows a row where nothing moved.
+        // A tie needs a question nobody touched: the third.
         items: [0, 1, 2].map((index) => ({
           itemIndex: index,
           answeringTeamId: index % 2 === 0 ? "team-a" : "team-b",

@@ -54,8 +54,8 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  *   — the next challenge picked from a phone: the server names `picker`
  *   (`none` = nobody connected); `as` is whose phone is drawn. The picker's
  *   own phone gets the pick (or, at a preflight, the start) action.
- * A `count` variant stops this page's clock at the bench's instant, so the
- *   count stays on one face for a screenshot.
+ * A `count` or `beat` variant stops this page's clock at the bench's instant,
+ *   so the moment stays for a screenshot.
  * `?screen=waiting[&room=empty|one|four|full][&long=20]` — the room on the TV
  *   (batch 3): nobody, one player, two a side (default), six a side
  * `&captain=none|<id>` — no captains, or another player as the first team's
@@ -759,7 +759,7 @@ function MatchBench({ screen }: { screen: string }) {
   // A count is drawn from the clock; on the bench the clock stands still.
   // In the browser only: on the server this would stop the server's own clock.
   useState(() => {
-    if (typeof window !== "undefined" && variant?.startsWith("count")) {
+    if (typeof window !== "undefined" && /^(count|beat)/.test(variant ?? "")) {
       const frozen = Date.parse(NOW);
       Date.now = () => frozen;
     }

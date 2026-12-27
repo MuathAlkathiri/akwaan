@@ -1471,7 +1471,7 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
     });
 
     it('does not impose the run-level count on a single item', () => {
-      // 10–15 items is a property of a *challenge*, not of an item. Applying it
+      // 10–30 items is a property of a *challenge*, not of an item. Applying it
       // here would make every Bomb item unauthorable.
       expect(bombCodes()).not.toContain('BOMB_ITEM_COUNT_INVALID');
     });

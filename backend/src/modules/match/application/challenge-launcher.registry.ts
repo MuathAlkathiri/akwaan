@@ -47,7 +47,8 @@ export interface MatchSelectableContentItem {
   /**
    * `mechanicPayload.subjectPresentation`, written by the Content Engine for
    * a family whose Scope declared one (animals/wild: `close-up`,
-   * `full-photo`). Absent on every other item.
+   * `full-photo`), or the family's own kind of picture (`pictureKindOf`).
+   * Absent on every other item.
    */
   subjectPresentation?: string;
   /**
@@ -99,7 +100,7 @@ export interface MatchChallengeLaunchRequirements {
   minimumUsableContentItems?: number;
   /**
    * About how many items one play shows, for an on-demand mechanic that states
-   * no minimum. Stock planning only (the Content Engine's production list):
+   * no minimum or one that draws more than it usually shows. Stock planning only (the Content Engine's production list):
    * nothing about a launch or a draw reads it.
    */
   typicalContentItemCount?: number;
@@ -283,6 +284,8 @@ export interface MatchChallengeLauncher {
   presentedContentItemIds?(input: {
     runtime: GameplayRuntimeState;
     orderedContentItemIds: readonly string[];
+    /** Now, for a mechanic whose item counts only after a moment on screen. */
+    now?: Date;
   }): string[];
   buildCompletionSummary(
     runtime: GameplayRuntimeState,

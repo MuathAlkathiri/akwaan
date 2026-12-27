@@ -596,7 +596,7 @@ export function LatPhoneBurn({
             انحرق طبقكم!
           </h1>
           <span className="text-[22px] leading-[35px]">
-            «<BidiText>{pick}</BidiText>» مو من الخمسة
+            «<BidiText>{pick}</BidiText>» مو من مكونات الطبق
             <br />
             <span className={PHONE_SOFT}>
               {correctCount > 0

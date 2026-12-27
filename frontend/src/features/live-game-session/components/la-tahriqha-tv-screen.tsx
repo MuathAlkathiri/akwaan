@@ -15,8 +15,9 @@ import {
 import { useStageGlow } from "../match/components/stage/stage-context";
 import {
   LA_TAHRIQHA_CHALLENGE_NAME,
-  LA_TAHRIQHA_FLIP_STAGGER_MS,
   LA_TAHRIQHA_OUTSIDE_GAP_MS,
+  LA_TAHRIQHA_REVEAL_BOXES,
+  laTahriqhaFlipStagger,
   type LaTahriqhaCardView,
   type LaTahriqhaOutsideView,
   type LaTahriqhaSlotView,
@@ -147,12 +148,11 @@ function slotColumns(count: number): number {
   return count <= 6 ? Math.max(1, count) : Math.ceil(count / 2);
 }
 
-/** One dashed «؟» for every true ingredient of the dish, none named. */
+/** One «؟» for every ingredient a team can write, none named. */
 export function HiddenSlots({ count }: { count: number }) {
-  const two = count > 6;
   return (
     <ul
-      aria-label={`${count} مكونات مخفية`}
+      aria-label={`${count} خانات للمكونات`}
       data-testid="la-tahriqha-hidden-slots"
       data-count={count}
       className="m-0 grid w-full list-none gap-3 p-0"
@@ -163,10 +163,7 @@ export function HiddenSlots({ count }: { count: number }) {
       {Array.from({ length: count }, (_unused, index) => (
         <li
           key={index}
-          className={cn(
-            "box-border flex items-center justify-center rounded-[18px] bg-[color-mix(in_srgb,var(--look-on)_13%,transparent)] text-[36px] font-extrabold text-[color:var(--look-on-soft)]",
-            two ? "h-[60px]" : "h-[78px]",
-          )}
+          className="box-border flex h-[78px] items-center justify-center rounded-[18px] bg-[color-mix(in_srgb,var(--look-on)_13%,transparent)] text-[36px] font-extrabold text-[color:var(--look-on-soft)]"
         >
           ؟
         </li>
@@ -350,6 +347,68 @@ export const REVEAL_LABEL_TWO_ROWS: LabelSizes = {
 };
 
 /**
+ * A long dish's reveal: each name on a chip as wide as the name, so nothing
+ * shrinks. What the teams wrote comes first, green with their dots; the rest
+ * of the dish follows on the pale card.
+ */
+function RevealChips({
+  slots,
+  slotOf,
+  animate,
+}: {
+  slots: readonly LaTahriqhaSlotView[];
+  slotOf: (teamId: string) => TeamSlot;
+  animate: boolean;
+}) {
+  const stagger = laTahriqhaFlipStagger(slots.length);
+  const ordered = [
+    ...slots.filter((slot) => slot.teamIds.length > 0),
+    ...slots.filter((slot) => slot.teamIds.length === 0),
+  ];
+  return (
+    <ul
+      aria-label="مكونات الطبق"
+      data-testid="la-tahriqha-reveal-slots"
+      data-layout="chips"
+      className="m-0 flex w-full list-none flex-wrap justify-center gap-2 p-0"
+    >
+      {ordered.map((slot, index) => {
+        const written = slot.teamIds.length > 0;
+        return (
+          <li
+            key={slot.key}
+            data-testid={`la-tahriqha-slot-${index}`}
+            data-written={written ? "true" : "false"}
+            className={cn(
+              "flex items-center gap-2 whitespace-nowrap rounded-2xl px-4 font-bold",
+              slots.length > 20
+                ? "text-[20px] leading-[38px]"
+                : "text-[23px] leading-[44px]",
+              written
+                ? "bg-[var(--look-right)] text-white"
+                : cn(look.light, CARD),
+              animate && styles.flip,
+            )}
+            style={
+              animate ? { animationDelay: `${index * stagger}ms` } : undefined
+            }
+          >
+            <BidiText>{slot.label}</BidiText>
+            {written && (
+              <span className="flex items-center gap-1 rounded-full bg-white p-[3px]">
+                {slot.teamIds.map((teamId) => (
+                  <TeamDot key={teamId} slot={slotOf(teamId)} size={16} />
+                ))}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
  * The reveal: every true ingredient turning over one by one, each with the
  * dots of the teams that wrote it («محد كتبه» when neither did), then every
  * pick outside the dish in red with its team's dot.
@@ -367,63 +426,68 @@ export function RevealSlots({
   animate: boolean;
 }) {
   const two = slots.length > 6;
+  const stagger = laTahriqhaFlipStagger(slots.length);
   const delay = (ms: number): CSSProperties | undefined =>
     animate ? { animationDelay: `${ms}ms` } : undefined;
   return (
     <>
-      <ul
-        aria-label="المكونات الخمسة"
-        data-testid="la-tahriqha-reveal-slots"
-        className="m-0 grid w-full list-none gap-3 p-0"
-        style={{
-          gridTemplateColumns: `repeat(${slotColumns(slots.length)}, minmax(0, 1fr))`,
-        }}
-      >
-        {slots.map((slot, index) => {
-          const written = slot.teamIds.length > 0;
-          return (
-            <li
-              key={slot.key}
-              data-testid={`la-tahriqha-slot-${index}`}
-              data-written={written ? "true" : "false"}
-              className={cn(
-                "box-border flex flex-col items-center justify-center rounded-[18px] px-2",
-                written
-                  ? "bg-[var(--look-right)] text-white"
-                  : cn(look.light, CARD),
-                two ? "h-[74px]" : "h-[92px] gap-[5px]",
-                animate && styles.flip,
-              )}
-              style={delay(index * LA_TAHRIQHA_FLIP_STAGGER_MS)}
-            >
-              <FitLabel
-                text={slot.label}
-                sizes={two ? REVEAL_LABEL_TWO_ROWS : REVEAL_LABEL}
-                height={two ? 44 : 57}
-              />
-              <span
+      {slots.length > LA_TAHRIQHA_REVEAL_BOXES ? (
+        <RevealChips slots={slots} slotOf={slotOf} animate={animate} />
+      ) : (
+        <ul
+          aria-label="مكونات الطبق"
+          data-testid="la-tahriqha-reveal-slots"
+          className="m-0 grid w-full list-none gap-3 p-0"
+          style={{
+            gridTemplateColumns: `repeat(${slotColumns(slots.length)}, minmax(0, 1fr))`,
+          }}
+        >
+          {slots.map((slot, index) => {
+            const written = slot.teamIds.length > 0;
+            return (
+              <li
+                key={slot.key}
+                data-testid={`la-tahriqha-slot-${index}`}
+                data-written={written ? "true" : "false"}
                 className={cn(
-                  "flex h-6 items-center gap-1.5",
-                  written && "rounded-full bg-white px-1.5",
+                  "box-border flex flex-col items-center justify-center rounded-[18px] px-2",
+                  written
+                    ? "bg-[var(--look-right)] text-white"
+                    : cn(look.light, CARD),
+                  two ? "h-[74px]" : "h-[92px] gap-[5px]",
+                  animate && styles.flip,
                 )}
+                style={delay(index * stagger)}
               >
-                {written ? (
-                  slot.teamIds.map((teamId) => (
-                    <TeamDot key={teamId} slot={slotOf(teamId)} size={18} />
-                  ))
-                ) : (
-                  <span className="whitespace-nowrap text-[17px] font-medium text-[color:var(--look-on-soft)]">
-                    محد كتبه
-                  </span>
-                )}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
+                <FitLabel
+                  text={slot.label}
+                  sizes={two ? REVEAL_LABEL_TWO_ROWS : REVEAL_LABEL}
+                  height={two ? 44 : 57}
+                />
+                <span
+                  className={cn(
+                    "flex h-6 items-center gap-1.5",
+                    written && "rounded-full bg-white px-1.5",
+                  )}
+                >
+                  {written ? (
+                    slot.teamIds.map((teamId) => (
+                      <TeamDot key={teamId} slot={slotOf(teamId)} size={18} />
+                    ))
+                  ) : (
+                    <span className="whitespace-nowrap text-[17px] font-medium text-[color:var(--look-on-soft)]">
+                      محد كتبه
+                    </span>
+                  )}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
       {outside.length > 0 && (
         <ul
-          aria-label="برا الخمسة"
+          aria-label="مو من مكونات الطبق"
           data-testid="la-tahriqha-outside"
           className="m-0 flex list-none flex-wrap justify-center gap-2.5 p-0"
         >
@@ -436,9 +500,9 @@ export function RevealSlots({
                 animate && styles.flip,
               )}
               style={delay(
-                slots.length * LA_TAHRIQHA_FLIP_STAGGER_MS +
+                slots.length * stagger +
                   LA_TAHRIQHA_OUTSIDE_GAP_MS +
-                  index * LA_TAHRIQHA_FLIP_STAGGER_MS,
+                  index * stagger,
               )}
             >
               <span aria-hidden className="flex rounded-full bg-white p-[3px]">

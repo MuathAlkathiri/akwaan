@@ -50,7 +50,7 @@ const captions = {
   ],
   ryo: [
     "واحد يجاوب ويقول سره، والخصم يتوقع: جوابه بيطلع صح؟",
-    "الجواب الصح نقطة، واللي يتوقع صح نقطة. ومحد يخسر شي.",
+    "قريتوا خصمكم صح؟ النقطة لكم. ما قريتوهم؟ النقطة لهم.",
     "الأكثر نقاط بعد 3 أسئلة يفوز بالتحدي.",
   ],
   closest: [
@@ -258,11 +258,10 @@ function ryoExplainLine(
 ) {
   const { correct } = example.outcome;
   const said = example.opposingDecision === "STEAL";
-  const answer = correct
-    ? `جواب ${answeringName} صح، لهم نقطة.`
-    : `جواب ${answeringName} غلط.`;
-  const read = `كلمة ${opposingName} «${RYO_DECISION_PRESENTATION[said ? "steal" : "trust"].title}»`;
-  return `${answer} ${read}${said === correct ? "، وتوقعوها، لهم نقطة." : "، وما توقعوها."}`;
+  const wasRead = said === correct;
+  const answer = `جواب ${answeringName} ${correct ? "صح" : "غلط"}.`;
+  const read = `${opposingName} قالوا «${RYO_DECISION_PRESENTATION[said ? "steal" : "trust"].title}» ${wasRead ? "وقروهم" : "وما قروهم"}.`;
+  return `${answer} ${read} ${wasRead ? opposingName : answeringName} أخذوا النقطة.`;
 }
 
 /**

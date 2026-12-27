@@ -34,7 +34,7 @@ const PANTRY = [
 ];
 const label = (key: string) =>
   PANTRY.find((entry) => entry.key === key)?.label ?? key;
-const CORE = ["rice", "tomato", "cardamom", "onion", "loomi"];
+const CORE = ["rice", "tomato", "carrot", "raisins", "loomi"];
 
 const KABSA = { id: "dish-kabsa", dishName: "كبسة دجاج" };
 const KABSA_REVEALED = {
@@ -55,7 +55,14 @@ const typed = (over: ModeState = {}): ModeState => ({
   slotCount: 5,
   currentDishJson: JSON.stringify(KABSA),
   pantryChoicesJson: JSON.stringify(PANTRY),
-  stapleKeysJson: JSON.stringify(["salt", "water", "oil"]),
+  stapleKeysJson: JSON.stringify([
+    "salt",
+    "onion",
+    "garlic",
+    "cardamom",
+    "cinnamon",
+    "clove",
+  ]),
   deadlineAt: at(42_000),
   teamIdsJson: JSON.stringify(["team-a", "team-b"]),
   teamStatusJson: JSON.stringify({
@@ -124,10 +131,93 @@ const typedReveal = (a: string[], b: string[], dishIndex = 1): ModeState => {
   });
 };
 
-const BURN_A = ["rice", "tomato", "cardamom", "onion"];
-const BURN_B = ["rice", "tomato", "cardamom", "olive"];
+const BURN_A = ["rice", "tomato", "carrot", "raisins"];
+const BURN_B = ["rice", "tomato", "carrot", "olive"];
 const FULL_A = [...CORE];
 const FULL_B = ["rice", "tomato"];
+
+/** The longest dish in the data: every different ingredient of a burrito. */
+const BURRITO = [
+  "دقيق",
+  "فلفل رومي",
+  "فاصوليا حمراء",
+  "صلصة مكسيكية",
+  "أوريجانو",
+  "دجاج",
+  "رز",
+  "كريمة حامضة",
+  "ذرة",
+  "صلصة حارة",
+  "فاصوليا سوداء",
+  "أفوكادو",
+  "ملفوف",
+  "خس",
+  "جمبري",
+  "تورتيلا",
+  "جبن شيدر",
+  "طماطم",
+  "جبن موزاريلا",
+  "لحم مفروم",
+];
+
+/** A long dish revealed: `size` true ingredients, one team burnt or both safe. */
+const longReveal = (size: number, burnt: boolean): ModeState => {
+  const core = BURRITO.slice(0, size);
+  const result = (teamId: string, selected: string[], captainId: string) => {
+    const correctIds = selected.filter((key) => core.includes(key));
+    const wrongIds = selected.filter((key) => !core.includes(key));
+    const perfect = !wrongIds.length && correctIds.length === 5;
+    return {
+      teamId,
+      selected,
+      correctIds,
+      wrongIds,
+      points: wrongIds.length ? 0 : perfect ? 7 : correctIds.length,
+      burned: wrongIds.length > 0,
+      perfect,
+      understaffed: false,
+      lockReason: "manual",
+      captainParticipantId: captainId,
+      selectedLabels: Object.fromEntries(selected.map((key) => [key, key])),
+    };
+  };
+  const teams = [
+    result("team-a", core.slice(0, 5), "p-a1"),
+    result(
+      "team-b",
+      burnt ? [...core.slice(3, 6), "صلصة صويا"] : core.slice(3, 7),
+      "p-b2",
+    ),
+  ];
+  const totalsAfter = {
+    "team-a": teams[0]!.points,
+    "team-b": teams[1]!.points,
+  };
+  return typed({
+    phase: "revealed",
+    currentDishIndex: 1,
+    slotCount: size,
+    currentDishJson: JSON.stringify({
+      id: "dish-burrito",
+      dishName: "بوريتو",
+      nameKeys: [],
+      ingredients: core.map((key) => ({ key, label: key })),
+    }),
+    deadlineAt: at(14_000),
+    totalsJson: JSON.stringify(totalsAfter),
+    revealJson: JSON.stringify({
+      dishIndex: 1,
+      contentItemId: "dish-burrito",
+      dishName: "بوريتو",
+      correctIngredientIds: core,
+      correctLabels: Object.fromEntries(core.map((key) => [key, key])),
+      teams,
+      totalsAfter,
+      resolutionReason: "both-locked",
+      resolvedAt: at(-6_000),
+    }),
+  });
+};
 
 const NAVIGATOR = { teamId: "team-b", participantId: "p-b2", isCaptain: false };
 const navigated = {
@@ -294,6 +384,10 @@ export const laTahriqha: MechanicBenchFixture = {
     burn: state(typedReveal(BURN_A, BURN_B), navigated),
     // All five: the first team brings the whole dish.
     full: state(typedReveal(FULL_A, FULL_B), navigated),
+    // Long dishes: the reveal on chips, at 11 and the longest, 20.
+    "long-11": state(longReveal(11, true), navigated),
+    "long-20": state(longReveal(20, true), navigated),
+    "long-20-safe": state(longReveal(20, false), navigated),
     // Cards (production today): the same frame, the eight cards.
     cards: state(cards()),
     "cards-revealed": state(cardsRevealed, navigated),
@@ -326,7 +420,7 @@ export const laTahriqha: MechanicBenchFixture = {
       participantId: "p-b2",
       runtime: captain({
         deadlineAt: at(22_000),
-        ownSelectedJson: JSON.stringify(["rice", "tomato", "cardamom", "olive"]),
+        ownSelectedJson: JSON.stringify(["rice", "tomato", "carrot", "olive"]),
       }),
     },
     // Khaled, Noura's teammate: the same four, no buttons.
@@ -337,7 +431,7 @@ export const laTahriqha: MechanicBenchFixture = {
           actorTeamId: "team-b",
           isDishCaptain: false,
           deadlineAt: at(22_000),
-          ownSelectedJson: JSON.stringify(["rice", "tomato", "cardamom", "olive"]),
+          ownSelectedJson: JSON.stringify(["rice", "tomato", "carrot", "olive"]),
         }),
       ),
     },
@@ -348,7 +442,7 @@ export const laTahriqha: MechanicBenchFixture = {
         typed({
           actorTeamId: "team-a",
           isDishCaptain: true,
-          ownSelectedJson: JSON.stringify(["rice", "tomato", "cardamom", "onion"]),
+          ownSelectedJson: JSON.stringify(["rice", "tomato", "carrot", "raisins"]),
         }),
       ),
     },

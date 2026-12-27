@@ -48,15 +48,16 @@ import {
   LA_TAHRIQHA_ADVANCE_COMMAND,
   LA_TAHRIQHA_CHALLENGE_NAME,
   LA_TAHRIQHA_DESELECT_COMMAND,
-  LA_TAHRIQHA_FLIP_STAGGER_MS,
   LA_TAHRIQHA_HOLD_MS,
   LA_TAHRIQHA_LOCK_COMMAND,
   LA_TAHRIQHA_OUTSIDE_GAP_MS,
   LA_TAHRIQHA_QUESTION,
-  laTahriqhaQuestion,
   LA_TAHRIQHA_REFUSALS,
   LA_TAHRIQHA_SELECT_COMMAND,
+  LA_TAHRIQHA_TYPED_QUESTION,
+  LA_TAHRIQHA_TYPED_SLOTS,
   laTahriqhaAddLabel,
+  laTahriqhaFlipStagger,
   laTahriqhaPickLabel,
   laTahriqhaRevealSlots,
   readLaTahriqhaView,
@@ -140,12 +141,13 @@ function useLaTahriqhaTvSounds(input: {
       timers.current.push(
         setTimeout(
           () => sound("cell", (slot.teamIds.length ? 0 : 1) * 8 + (index % 8)),
-          index * LA_TAHRIQHA_FLIP_STAGGER_MS,
+          index * laTahriqhaFlipStagger(slots.length),
         ),
       );
     });
     const after =
-      slots.length * LA_TAHRIQHA_FLIP_STAGGER_MS + LA_TAHRIQHA_OUTSIDE_GAP_MS;
+      slots.length * laTahriqhaFlipStagger(slots.length) +
+      LA_TAHRIQHA_OUTSIDE_GAP_MS;
     if (outside.length) {
       timers.current.push(setTimeout(() => sound("burn"), after));
     }
@@ -452,7 +454,7 @@ export function LaTahriqhaGameplayPanel({
       send(LA_TAHRIQHA_LOCK_COMMAND);
     };
     const line = canChoose ? (
-      `اكتب من ${view.minSelection} إلى ${view.maxSelection} مكونات`
+      `اكتبوا من ${view.minSelection} إلى ${view.maxSelection} مكونات`
     ) : (
       <LatDeciderLine
         name={captain?.displayName ?? "قائد الطبق"}
@@ -725,7 +727,7 @@ export function LaTahriqhaGameplayPanel({
     const burnLine = (ids: readonly string[]) =>
       ids
         .map((id) => `«${firstWrong(teamResult(id)!)}»`)
-        .join(" و") + " مو من الخمسة";
+        .join(" و") + " مو من مكونات الطبق";
     const [first, second] = stageTeamIds.map((id) => teamResult(id));
     // What stands before the gold line, and what stands over it: a team's
     // name is never split.
@@ -835,7 +837,6 @@ export function LaTahriqhaGameplayPanel({
       { state: typed ? "typing" : "answering" },
     );
   }) as [FieldTeam, FieldTeam];
-  const slotCount = Number(runtime.modeState.slotCount ?? 5) || 5;
   return (
     <LaTahriqhaTvScreen
       testId={typed ? "la-tahriqha-tv-pick" : "la-tahriqha-tv-cards"}
@@ -847,7 +848,7 @@ export function LaTahriqhaGameplayPanel({
       }
       subtitle={
         <span className="block pt-2 font-question">
-          {typed ? laTahriqhaQuestion(slotCount) : LA_TAHRIQHA_QUESTION}
+          {typed ? LA_TAHRIQHA_TYPED_QUESTION : LA_TAHRIQHA_QUESTION}
         </span>
       }
       {...(timer
@@ -866,8 +867,8 @@ export function LaTahriqhaGameplayPanel({
       center={
         typed ? (
           <>
-            <DishCover compact={slotCount > 6} />
-            <HiddenSlots count={slotCount} />
+            <DishCover />
+            <HiddenSlots count={LA_TAHRIQHA_TYPED_SLOTS} />
             <PointsLegend />
           </>
         ) : (

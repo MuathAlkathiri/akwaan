@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ScoreEventDraft } from '../domain/score-event';
-import { ryoReadMatchedOutcome } from '../domain/ryo-read';
+import { ryoPointSide } from '../domain/ryo-read';
 import {
   SCORING_RULE_IDS,
   ScoringRuleCalculator,
@@ -17,6 +17,8 @@ export interface RyoPayoffInput {
   correctAnswer: string | number;
   /** `null` when nobody read before the window closed. */
   decision: RyoDecision | null;
+  /** Whether an answer counted at all; `correct` is false when none did. */
+  answerSubmitted: boolean;
   correct: boolean;
 }
 
@@ -25,18 +27,13 @@ export class RyoPayoffMatrixRule implements ScoringRuleCalculator<RyoPayoffInput
   readonly ruleId = SCORING_RULE_IDS.RYO_PAYOFF_MATRIX;
 
   calculate(input: RyoPayoffInput): ScoreEventDraft[] {
-    // Two questions, each worth one point, and nothing is ever taken away:
-    // was the answer right (the answering team's point), and was the read right
-    // (the reading team's point). "إيه" is the `STEAL` read — the answer will be
-    // right — and "لا" is the `TRUST` read — it will not.
+    // One point a question: the reader's when the read was right, the
+    // answerer's when it was not (`ryoPointSide`). Nothing is ever taken away,
+    // and a question nobody touched mints no event at all.
     //
-    // The earlier matrix charged a wrong read a point and paid a right answer
-    // only when it had been doubted. Players could not follow it, so the owner
-    // replaced it (2026-12-22). Results saved under it keep the points they were
-    // saved with, minus ones included.
-    //
-    // A missing read is `null`, never a default side: it pays nothing. So an
-    // item can legitimately mint no event at all.
+    // Results saved under an earlier rule keep the points they were saved with:
+    // both teams at once, or none, from 2026-12-22, and a point taken away
+    // before that.
     const metadata = {
       answeringTeamId: input.answeringTeamId,
       opposingTeamId: input.opposingTeamId,
@@ -46,29 +43,27 @@ export class RyoPayoffMatrixRule implements ScoringRuleCalculator<RyoPayoffInput
       correctAnswer: input.correctAnswer,
       opponentDecision: input.decision,
     };
-    const events: ScoreEventDraft[] = [];
-    if (
-      input.decision &&
-      ryoReadMatchedOutcome(input.decision, input.correct)
-    ) {
-      events.push({
-        teamId: input.opposingTeamId,
+    const side = ryoPointSide(input);
+    if (!side) return [];
+    return [
+      {
+        teamId:
+          side === 'reader' ? input.opposingTeamId : input.answeringTeamId,
         delta: 1,
-        reason:
-          input.decision === 'STEAL'
-            ? 'ryo.steal.correct'
-            : 'ryo.trust.correct',
+        reason: side === 'reader' ? readerReason(input) : answererReason(input),
         metadata,
-      });
-    }
-    if (input.correct) {
-      events.push({
-        teamId: input.answeringTeamId,
-        delta: 1,
-        reason: 'ryo.answer.correct',
-        metadata,
-      });
-    }
-    return events;
+      },
+    ];
   }
 }
+
+const readerReason = (input: RyoPayoffInput): string => {
+  if (!input.answerSubmitted) return 'ryo.read.unanswered';
+  return input.decision === 'STEAL' ? 'ryo.steal.correct' : 'ryo.trust.correct';
+};
+
+/** Only a right answer is ever called one: a wrong one can take the point too. */
+const answererReason = (input: RyoPayoffInput): string => {
+  if (input.correct) return 'ryo.answer.correct';
+  return input.decision ? 'ryo.answer.misread' : 'ryo.answer.unread';
+};

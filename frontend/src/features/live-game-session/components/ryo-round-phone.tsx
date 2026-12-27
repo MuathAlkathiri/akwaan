@@ -330,7 +330,7 @@ export function RyoReadPhone({
           >
             {canAct && picked
               ? "تقدر تغيّر لين ينتهي الوقت"
-              : "توقعتها؟ لك نقطة"}
+              : "قريتوهم صح؟ النقطة لكم"}
           </p>
         </div>
         {replay}
