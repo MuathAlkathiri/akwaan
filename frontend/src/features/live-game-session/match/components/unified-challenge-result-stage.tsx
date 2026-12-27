@@ -29,6 +29,7 @@ import { OddPieceResultRecap } from "./odd-piece-result-recap";
 import { LaqathaResultRecap } from "./laqatha-result-recap";
 import { EkshifniResultRecap } from "./ekshifni-result-recap";
 import { LaTahriqhaResultRecap } from "./la-tahriqha-result-recap";
+import { EraserResultRecap } from "./eraser-result-recap";
 import { TravelCallResultRecap } from "./travel-call-result-recap";
 import { FirstNoteResultRecap } from "./first-note-result-recap";
 import { BombResultRecap } from "./bomb-result-recap";
@@ -303,6 +304,14 @@ function ChallengeResultBody({
     case "ekshifni":
       return (
         <EkshifniResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
+    case "eraser":
+      return (
+        <EraserResultRecap
           result={result}
           snapshot={snapshot}
           sound={!previewOnly}

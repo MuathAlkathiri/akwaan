@@ -30,6 +30,7 @@ import {
   type LiveSessionCommandOptions,
 } from "../hooks/live-session-context";
 import { LiveSessionClockContext } from "../hooks/live-session-clock-context";
+import type { DrawingChannel } from "../eraser/eraser-client";
 import { LiveSessionSocket } from "../realtime/live-session-socket";
 import { liveSessionReducer } from "../state/live-session-reducer";
 
@@ -65,6 +66,9 @@ export function LiveSessionProvider({
     "idle" | "resynchronizing" | "restored"
   >("idle");
   const socketRef = useRef<LiveSessionSocket>();
+  const drawingListeners = useRef(
+    new Set<(event: string, args: unknown[]) => void>(),
+  );
   const snapshotRef = useRef(state.snapshot);
   const syncStateRef = useRef(syncState);
   const restoredTimerRef = useRef<number>();
@@ -146,6 +150,8 @@ export function LiveSessionProvider({
         return !match || event.matchRevision > match.revision;
       },
       participant: Boolean(participantCredential),
+      onDrawing: (event, args) =>
+        drawingListeners.current.forEach((listener) => listener(event, args)),
     });
     return () => {
       window.clearTimeout(restoredTimerRef.current);
@@ -299,6 +305,19 @@ export function LiveSessionProvider({
       clientJson?: string;
     }) => socketRef.current?.probeBombAnswer({ sessionId, ...input }),
     [sessionId],
+  );
+
+  const drawing = useMemo<DrawingChannel>(
+    () => ({
+      send: (event, ...args) =>
+        socketRef.current?.sendDrawing(event, ...args) ?? false,
+      listen: (listener) => {
+        const listeners = drawingListeners.current;
+        listeners.add(listener);
+        return () => listeners.delete(listener);
+      },
+    }),
+    [],
   );
 
   const ryoChoice = useCallback(
@@ -467,6 +486,7 @@ export function LiveSessionProvider({
       gameplayCommand,
       bombProbe,
       ryoChoice,
+      drawing,
       presentationReady,
       presentationReadySocket,
       recordContentSignal: sendContentSignal,
@@ -482,6 +502,7 @@ export function LiveSessionProvider({
       gameplayCommand,
       bombProbe,
       ryoChoice,
+      drawing,
       presentationReady,
       presentationReadySocket,
       adoptSnapshot,

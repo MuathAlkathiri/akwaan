@@ -7,6 +7,7 @@ import type {
   LiveSessionSnapshot,
 } from "../model";
 import type { CommandOutcome } from "../realtime/live-session-socket";
+import type { DrawingChannel } from "../eraser/eraser-client";
 
 export interface LiveSessionCommandOptions {
   teamId?: string;
@@ -90,6 +91,8 @@ export interface LiveSessionContextValue {
     optionId?: string;
     decision?: string;
   }) => Promise<{ ok: true } | { ok: false; code: string }>;
+  /** «رسمسح» only: the live drawing, which no snapshot carries. */
+  drawing?: DrawingChannel;
   /**
    * Fair-start: acknowledge this surface can present the runtime at exactly these
    * revisions. The caller supplies the revisions from the snapshot it is looking
