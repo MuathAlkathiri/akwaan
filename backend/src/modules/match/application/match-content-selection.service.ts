@@ -660,6 +660,9 @@ export function toMatchSelectable(
     typeof payload.countryIso3 === 'string'
       ? { travelCallCountry: payload.countryIso3 }
       : {}),
+    ...(payload.variant === 'eraser' && typeof payload.word === 'string'
+      ? { eraserWord: payload.word }
+      : {}),
     ...(document.isFallback === true ? { isFallback: true } : {}),
   };
 }

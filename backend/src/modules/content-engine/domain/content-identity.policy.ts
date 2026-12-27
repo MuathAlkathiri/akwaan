@@ -1,3 +1,4 @@
+import { guessKey } from '../../world-content/domain/eraser-content.policy';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   ChallengeAnswerMode,
@@ -320,7 +321,10 @@ export function inferCognitiveTask(
     taskType = 'clue_progression';
   } else if (mode === ChallengeAnswerMode.ODD_PIECE) {
     taskType = 'visual_anomaly_detection';
-  } else if (mode === ChallengeAnswerMode.TRAVEL_CALL) {
+  } else if (
+    mode === ChallengeAnswerMode.TRAVEL_CALL ||
+    mode === ChallengeAnswerMode.ERASER
+  ) {
     taskType = 'clue_deduction';
   } else if (mode === ChallengeAnswerMode.LA_TAHRIQHA) {
     taskType = 'recipe_discrimination';
@@ -492,6 +496,20 @@ export function extractSemanticTarget(
           normalizedValue: place,
           acceptedAnswers: [place],
           subject: place,
+          semanticFact,
+        }
+      : { targetType: 'unspecified', normalizedValue: '', semanticFact };
+  }
+
+  if (mode === ChallengeAnswerMode.ERASER) {
+    const { word } = (input.mechanicPayload ?? {}) as { word?: unknown };
+    const key = typeof word === 'string' ? guessKey(word) : '';
+    return key
+      ? {
+          targetType: 'target_entity',
+          normalizedValue: key,
+          acceptedAnswers: [key],
+          subject: key,
           semanticFact,
         }
       : { targetType: 'unspecified', normalizedValue: '', semanticFact };
@@ -1203,6 +1221,30 @@ export function compareContentIdentities(
       dimensions: {
         semanticTarget: 'UNKNOWN',
         cognitiveTask: bothVote ? 'MATCH' : 'MISMATCH',
+        mechanicPayload: 'UNKNOWN',
+      },
+      isCrossScope,
+    };
+  }
+
+  // رسمسح asks for every word the same way, so the word is the whole question.
+  if (
+    a.mechanicPayload.answerMode === ChallengeAnswerMode.ERASER &&
+    b.mechanicPayload.answerMode === ChallengeAnswerMode.ERASER &&
+    a.semanticTarget.normalizedValue &&
+    b.semanticTarget.normalizedValue
+  ) {
+    const same =
+      a.semanticTarget.normalizedValue === b.semanticTarget.normalizedValue;
+    return {
+      result: same ? 'DUPLICATE' : 'DISTINCT',
+      reasonCode: same ? 'SAME_ANSWER_SUBJECT' : 'DISTINCT_WORD',
+      explanation: same
+        ? 'Both ask for the same word to be drawn.'
+        : 'Two different words are two different drawings.',
+      dimensions: {
+        semanticTarget: same ? 'MATCH' : 'MISMATCH',
+        cognitiveTask: 'MATCH',
         mechanicPayload: 'UNKNOWN',
       },
       isCrossScope,

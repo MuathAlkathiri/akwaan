@@ -84,6 +84,7 @@ describe('the duplicate rule', () => {
     expect([...RECOGNITION_MECHANICS].sort()).toEqual([
       'bomb',
       'ekshifni',
+      'eraser',
       'first-note',
       'laqatha',
       'odd-piece',
@@ -98,6 +99,20 @@ describe('the duplicate rule', () => {
       'read-your-opponent',
       'top-5',
     ]);
+  });
+
+  it('tells the words of رسمسح apart by the word: they all ask in one line', () => {
+    const drawn = (word: string) => ({
+      prompt: { ar: 'ارسموا الكلمة' },
+      answerPayload: { mode: 'eraser' },
+      mechanicPayload: { variant: 'eraser', word, accepted: [] },
+    });
+    const against = (word: string) =>
+      repeats(drawn(word) as never, 'eraser', [
+        record(drawn('الفانوس') as never, 'eraser'),
+      ]);
+    expect(against('خيمة')).toEqual([]);
+    expect(against('فانوس')).toHaveLength(1);
   });
 
   describe('across challenges', () => {

@@ -20,9 +20,10 @@ const from = (roster: readonly string[], start: number): string[] =>
 /**
  * The next to travel: whoever here has travelled least, and among those the
  * first after the last one who did. So a player who was away for their turn
- * gets it when they are back, and nobody goes twice in a row.
+ * gets it when they are back, and nobody goes twice in a row. «رسمسح» picks its
+ * drawer and its eraser by the same rule.
  */
-function pickTraveller(input: {
+export function pickTraveller(input: {
   roundIndex: number;
   roster: readonly string[];
   connected: ReadonlySet<string>;

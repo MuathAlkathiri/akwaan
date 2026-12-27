@@ -161,6 +161,17 @@ import { StartLaqathaGameplay } from './application/start-laqatha-gameplay.use-c
 import { StartFirstNoteGameplay } from './application/start-first-note-gameplay.use-case';
 import { StartEkshifniGameplay } from './application/start-ekshifni-gameplay.use-case';
 import { StartLaTahriqhaGameplay } from './application/start-la-tahriqha-gameplay.use-case';
+import { StartEraserGameplay } from './application/start-eraser-gameplay.use-case';
+import {
+  ERASER_DRAWING_STORE,
+  EraserDrawingService,
+} from './application/eraser-drawing.service';
+import { MongooseEraserDrawingStore } from './infrastructure/mongoose-eraser-drawing.store';
+import {
+  EraserDrawingDocument,
+  EraserDrawingSchema,
+} from './infrastructure/eraser-drawing.schema';
+import { EraserDrawingGateway } from './presentation/eraser-drawing.gateway';
 import { StartTravelCallGameplay } from './application/start-travel-call-gameplay.use-case';
 import { SavedVoiceClipService } from './application/saved-voice-clip.service';
 import { SavedVoiceClipRepository } from './infrastructure/saved-voice-clip.repository';
@@ -254,6 +265,7 @@ const applicationProviders = [
   StartEkshifniGameplay,
   StartLaTahriqhaGameplay,
   StartTravelCallGameplay,
+  StartEraserGameplay,
   VoiceMimicClipStore,
   VoiceMimicJudgeService,
   VoiceMimicJudgingService,
@@ -291,6 +303,7 @@ const applicationProviders = [
         schema: BackendInstanceLeaseSchema,
       },
       { name: SavedVoiceClip.name, schema: SavedVoiceClipSchema },
+      { name: EraserDrawingDocument.name, schema: EraserDrawingSchema },
     ]),
   ],
   controllers: [
@@ -372,6 +385,9 @@ const applicationProviders = [
     },
     ...applicationProviders,
     LiveGameSessionsGateway,
+    { provide: ERASER_DRAWING_STORE, useClass: MongooseEraserDrawingStore },
+    EraserDrawingService,
+    EraserDrawingGateway,
   ],
   // Exported so the Match layer can register itself without this module
   // ever needing to know that a Match exists.
@@ -402,6 +418,7 @@ const applicationProviders = [
     StartEkshifniGameplay,
     StartLaTahriqhaGameplay,
     StartTravelCallGameplay,
+    StartEraserGameplay,
     GAMEPLAY_RUNTIME_REPOSITORY,
     LIVE_GAME_SESSION_REPOSITORY,
     // The Match layer announces its transitions on the session's own channel.

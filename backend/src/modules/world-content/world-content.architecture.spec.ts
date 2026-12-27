@@ -135,6 +135,7 @@ describe('World Content architecture', () => {
       'modules/live-game-sessions/application/start-combo-answer-autocomplete.spec.ts',
       'modules/live-game-sessions/application/start-combo-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-ekshifni-gameplay.use-case.ts',
+      'modules/live-game-sessions/application/start-eraser-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-first-note-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-la-tahriqha-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-laqatha-gameplay.use-case.ts',
@@ -158,6 +159,10 @@ describe('World Content architecture', () => {
       'modules/live-game-sessions/domain/ekshifni-captain.spec.ts',
       'modules/live-game-sessions/domain/ekshifni-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/ekshifni-gameplay.plugin.ts',
+      // «رسمسح» times its rounds, and compares two spellings, by the content
+      // contract's own constants and rule.
+      'modules/live-game-sessions/domain/eraser-gameplay.plugin.ts',
+      'modules/live-game-sessions/domain/eraser-ready-drawings.ts',
       'modules/live-game-sessions/domain/first-note-captain.spec.ts',
       'modules/live-game-sessions/domain/first-note-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/first-note-gameplay.plugin.ts',

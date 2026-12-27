@@ -436,9 +436,18 @@ describe('computeMatchTitles', () => {
         value: 6,
         statAr: '6 نقاط من الرحلات',
       },
+      {
+        mode: 'eraser',
+        key: 'eraser-artist',
+        titleAr: 'فنان الجلسة',
+        stat: { a2: 5, b1: 3 },
+        winner: 'a2',
+        value: 5,
+        statAr: '5 نقاط من الرسم والمسح',
+      },
     ];
 
-    it('covers all thirteen titles', () => {
+    it('covers every title', () => {
       expect(Object.keys(MATCH_TITLE_RULES).sort()).toEqual(
         cases.map((entry) => entry.mode).sort(),
       );

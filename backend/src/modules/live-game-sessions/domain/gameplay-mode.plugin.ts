@@ -316,6 +316,11 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   // اقرأ خصمك: replay the shared audio clip. Presentation only — it moves no
   // phase, no clock and no score.
   'request-ryo-replay',
+  // رسمسح.
+  'pick-eraser-word',
+  'guess-eraser-word',
+  'expire-eraser',
+  'advance-eraser',
 ];
 
 export interface GameplayCommandDefinition {

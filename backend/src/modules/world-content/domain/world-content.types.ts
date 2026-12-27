@@ -6,6 +6,7 @@ import {
   ContentItemStatus,
   ContentMediaType,
   EkshifniRegionRole,
+  EraserDifficulty,
   TravelCallAnswer,
   VoteConsensusRule,
   WorldChallengeSlotKey,
@@ -329,6 +330,10 @@ export type ContentAnswerPayload =
   | {
       /** «رسالة من المسافر»: the answer is the place's position. */
       mode: ChallengeAnswerMode.TRAVEL_CALL;
+    }
+  | {
+      /** «رسمسح»: the word in the mechanic payload is the answer. */
+      mode: ChallengeAnswerMode.ERASER;
     };
 
 /**
@@ -612,6 +617,15 @@ export interface TravelCallPayload {
   clueSources: string[];
 }
 
+/** «رسمسح» («كشكول» Signature) authoring: one word to draw and to guess. */
+export interface EraserPayload {
+  variant: 'eraser';
+  word: string;
+  /** Other names that count. The word itself always does. */
+  accepted: string[];
+  difficulty: EraserDifficulty;
+}
+
 export interface ContentItemView {
   id: string;
   scopeId: string;
@@ -631,7 +645,8 @@ export interface ContentItemView {
     | LaqathaPayload
     | EkshifniPayload
     | LaTahriqhaPayload
-    | TravelCallPayload;
+    | TravelCallPayload
+    | EraserPayload;
   isReusableAcrossSessions: boolean;
   /** «احتياطي»: drawn only after the non-reserve unseen pool runs short. */
   isFallback?: boolean;
