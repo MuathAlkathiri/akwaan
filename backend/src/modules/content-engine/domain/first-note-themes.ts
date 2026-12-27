@@ -21,6 +21,8 @@ import {
 
 /** The prompt of a theme item: the player names the cartoon, not a song. */
 export const FIRST_NOTE_THEME_PROMPT_AR = 'وش الكرتون؟';
+/** The prompt of a channel song («يا طيبة»): it opens no cartoon. */
+export const FIRST_NOTE_CHANNEL_SONG_PROMPT_AR = 'وش اسم الأغنية؟';
 
 export interface FirstNoteThemePerformer {
   /** The voice of the theme, as fans write it in Arabic. */
@@ -32,12 +34,17 @@ export interface FirstNoteThemePerformer {
 export interface FirstNoteTheme {
   /** Stable key, kebab-case. */
   key: string;
-  /** The cartoon's Arabic name as fans write it. Leads the accepted answers. */
+  /**
+   * A song of the channel itself (owner, 2026-12-27): the answer is the
+   * song's name, so the item never says «كرتون». Absent for a cartoon theme.
+   */
+  kind?: 'channel-song';
+  /** The Arabic name as fans write it. Leads the accepted answers. */
   titleAr: string;
   /** Other names fans really type («كونان»). */
   alternates?: readonly string[];
-  /** The original title («Hunter × Hunter»), accepted too. */
-  originalTitle: string;
+  /** The original title («Hunter × Hunter»), accepted too. A cartoon's only. */
+  originalTitle?: string;
   fame: FirstNoteSongFame;
   /** The clue when no voice is verified: never a word of the cartoon's name. */
   genreAr: string;
@@ -74,7 +81,18 @@ export function themeEntityId(scopeKey: string, themeKey: string): string {
 
 /** Every name a player may type for the theme, Arabic first. */
 export function themeAnswers(theme: FirstNoteTheme): string[] {
-  return [theme.titleAr, ...(theme.alternates ?? []), theme.originalTitle];
+  return [
+    theme.titleAr,
+    ...(theme.alternates ?? []),
+    ...(theme.originalTitle ? [theme.originalTitle] : []),
+  ];
+}
+
+/** What the player is asked to name. */
+export function themePrompt(theme: FirstNoteTheme): string {
+  return theme.kind === 'channel-song'
+    ? FIRST_NOTE_CHANNEL_SONG_PROMPT_AR
+    : FIRST_NOTE_THEME_PROMPT_AR;
 }
 
 /**
@@ -148,7 +166,7 @@ export function formatThemeBatch(entries: readonly ThemeBatchEntry[]): string {
       [
         id,
         theme.titleAr,
-        theme.originalTitle,
+        theme.originalTitle ?? 'song of the channel, not a cartoon',
         FIRST_NOTE_SONG_FAME_LABELS[theme.fame],
         theme.performer
           ? `clue: artist (${theme.performer.nameAr}) or other`
@@ -167,7 +185,7 @@ export function themeTaskGuidance(maxBidSeconds: number): string {
     'Each slot names its fame in its Direction (ICON or KNOWN); choose a theme of that fame. ICON: a theme nearly everyone who grew up on Spacetoon sings. KNOWN: a theme its followers know.',
     "Clue kinds: artist (the engine writes the verified voice of the theme) only where the list allows it; other (the engine writes the cartoon's genre) everywhere. Vary the clue kind across the batch.",
     'Never the same theme twice in a batch.',
-    'factualClaims: state that the theme is the Arabic opening of that cartoon as aired on Spacetoon.',
+    'factualClaims: state that the theme is the Arabic opening of that cartoon as aired on Spacetoon. For a song of the channel, state that Spacetoon aired it; never call it a cartoon.',
   ].join('\n');
 }
 
@@ -197,7 +215,7 @@ export function validateFirstNoteThemeRegistry(
       keys.add(theme.key);
       if (!ARABIC.test(theme.titleAr))
         issues.push(`${at}: titleAr must be Arabic`);
-      if (!theme.originalTitle.trim())
+      if (theme.kind !== 'channel-song' && !theme.originalTitle?.trim())
         issues.push(`${at}: originalTitle is empty`);
       if (!(FIRST_NOTE_SONG_FAMES as readonly string[]).includes(theme.fame))
         issues.push(

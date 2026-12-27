@@ -303,7 +303,7 @@ describe('family execution contract across worlds', () => {
     ).toMatchObject([{ mediaType: 'audio', required: true }]);
     expect(() =>
       resolveMediaRequirements({
-        mechanicKey: 'qassa-athar',
+        mechanicKey: 'travel-call',
         familyModality: 'audio',
       }),
     ).toThrow('MEDIA_REQUIREMENTS_CONFLICT');

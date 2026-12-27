@@ -186,10 +186,10 @@ import {
   type FirstNoteSongFame,
 } from '../domain/first-note-songs';
 import {
-  FIRST_NOTE_THEME_PROMPT_AR,
   firstNoteThemesOf,
   formatThemeBatch,
   themeAnswers,
+  themePrompt,
   themeBatchEntries,
   themeClue,
   themeEntityId,
@@ -4562,6 +4562,7 @@ export class CandidateGeneratorService {
       );
     }
     const { theme } = entry;
+    const channelSong = theme.kind === 'channel-song';
     const entityId = themeEntityId(batch.scopeKey, theme.key);
     const miss = picked.has(entityId) ? `${theme.titleAr} (twice)` : '';
     picked.add(entityId);
@@ -4582,7 +4583,9 @@ export class CandidateGeneratorService {
         )
       : [];
     const factualClaims = [
-      `«${theme.titleAr}» هو الاسم العربي لـ ${theme.originalTitle} كما عُرض على سبيستون`,
+      channelSong
+        ? `«${theme.titleAr}» أغنية عرضتها قناة سبيستون`
+        : `«${theme.titleAr}» هو الاسم العربي لـ ${theme.originalTitle} كما عُرض على سبيستون`,
       ...(shown.kind === 'artist'
         ? [`شارة «${theme.titleAr}» العربية بصوت ${shown.clue}`]
         : []),
@@ -4590,10 +4593,14 @@ export class CandidateGeneratorService {
     ];
     const audioIntent: CandidateAudioIntent = {
       slotKey: FIRST_NOTE_AUDIO_SLOT,
-      subject: `${theme.originalTitle} Arabic opening - Spacetoon`,
-      subjectAr: `شارة ${theme.titleAr} - ${batch.searchSuffixAr}`,
-      cue: "the original Arabic theme as aired, with no word of the cartoon's name sung",
-      sourceContext: `original Arabic Spacetoon theme of ${theme.titleAr}${theme.version ? ` (${theme.version})` : ''}; not a remake, cover, piano version or medley`,
+      subject: channelSong
+        ? `${theme.titleAr} song - Spacetoon`
+        : `${theme.originalTitle} Arabic opening - Spacetoon`,
+      subjectAr: `${channelSong ? 'أغنية' : 'شارة'} ${theme.titleAr} - ${batch.searchSuffixAr}`,
+      cue: channelSong
+        ? 'the original song as aired, with no word of its name sung'
+        : "the original Arabic theme as aired, with no word of the cartoon's name sung",
+      sourceContext: `original Arabic Spacetoon ${channelSong ? 'song' : 'theme of'} ${theme.titleAr}${theme.version ? ` (${theme.version})` : ''}; not a remake, cover, piano version or medley`,
       songPreview: true,
       openingClipSeconds: FIRST_NOTE_MAX_BID_SECONDS,
       skipStore: true,
@@ -4602,7 +4609,7 @@ export class CandidateGeneratorService {
     return {
       factualClaims,
       draft: {
-        prompt: { ar: FIRST_NOTE_THEME_PROMPT_AR },
+        prompt: { ar: themePrompt(theme) },
         answerPayload: { mode: 'match', acceptedAnswers },
         mechanicPayload: {
           variant: 'first-note',

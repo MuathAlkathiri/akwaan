@@ -27,8 +27,8 @@ const clip = (
 describe('the pinned «تقليد الصوت» registry', () => {
   it('ships the owner’s lists valid across Music, Anime, Movies and Animals Scopes', () => {
     expect(validatePinnedVoiceMimicClips(VOICE_MIMIC_CLIPS)).toEqual([]);
-    // 31 Music clips, 24 Anime clips, 18 Movies clips, and 28 Animals clips.
-    expect(VOICE_MIMIC_CLIPS).toHaveLength(101);
+    // 38 Music clips, 24 Anime clips, 18 Movies clips, and 28 Animals clips.
+    expect(VOICE_MIMIC_CLIPS).toHaveLength(108);
     const perScope = (scope: string) =>
       pinnedVoiceMimicClipsForScope(scope).length;
     expect({
@@ -63,7 +63,7 @@ describe('the pinned «تقليد الصوت» registry', () => {
       'iraqi-music': 4,
       'egyptian-music': 4,
       'maghreb-music': 4,
-      spacetoon: 4,
+      spacetoon: 11,
       'international-music': 3,
       'levantine-music': 2,
       sheilat: 2,

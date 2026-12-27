@@ -9,6 +9,8 @@ import {
   FIRST_NOTE_THEME_PROMPT_AR,
   firstNoteThemesOf,
   formatThemeBatch,
+  themeAnswers,
+  themePrompt,
   themeBatchEntries,
   themeEntityId,
   themesCoverBatch,
@@ -105,15 +107,20 @@ describe('سبيستون: the shipped theme list', () => {
     );
   });
 
-  it('holds the owner’s cartoon themes and none of the channel songs', () => {
-    expect(scope).not.toBeNull();
-    expect(scope!.themes.length).toBeGreaterThanOrEqual(20);
-    const names = scope!.themes.flatMap((theme) => [
-      theme.titleAr,
-      ...(theme.alternates ?? []),
-    ]);
-    for (const channelSong of ['يا طيبة', 'أنا وأخي', 'أنا وأختي'])
-      expect(names).not.toContain(channelSong);
+  it('asks a channel song by its own name, never as a cartoon', () => {
+    const songs = scope!.themes.filter((one) => one.kind === 'channel-song');
+    expect(songs.map((one) => one.titleAr)).toEqual(
+      expect.arrayContaining(['يا طيبة', 'من يعرف كيف يكون', 'أنا وأختي']),
+    );
+    for (const song of songs) {
+      expect(themePrompt(song)).toBe('وش اسم الأغنية؟');
+      expect(song.genreAr).not.toContain('كرتون');
+      expect(themeAnswers(song)[0]).toBe(song.titleAr);
+    }
+    const cartoons = scope!.themes.filter((one) => !one.kind);
+    expect(cartoons.length).toBeGreaterThanOrEqual(50);
+    for (const cartoon of cartoons)
+      expect(themePrompt(cartoon)).toBe('وش الكرتون؟');
   });
 
   it('names a voice only with two sources, and each fame fills a batch', () => {
@@ -129,6 +136,34 @@ describe('سبيستون: the shipped theme list', () => {
         3,
       ),
     ).toBe(true);
+  });
+});
+
+describe('سبيستون: a channel song as an item', () => {
+  it('says the song, not a cartoon, in the question, the claim and the search', () => {
+    const song: FirstNoteTheme = {
+      key: 'ya-taiba',
+      kind: 'channel-song',
+      titleAr: 'يا طيبة',
+      fame: 'icon',
+      genreAr: 'أغنية من القناة',
+    };
+    const batch: ThemeBatch = {
+      scopeKey: 'spacetoon',
+      entries: [{ id: 'T01', theme: song }],
+      searchSuffixAr: 'سبيستون',
+    };
+    const [made] = parse(
+      [{ ...item('T01', 'other'), factualClaims: [] }],
+      batch,
+    );
+    expect(made.draft).toMatchObject({
+      prompt: { ar: 'وش اسم الأغنية؟' },
+      answerPayload: { acceptedAnswers: ['يا طيبة'] },
+    });
+    const written = JSON.stringify(made);
+    expect(written).not.toContain('undefined');
+    expect(written).not.toMatch(/كرتون|شارة يا/);
   });
 });
 

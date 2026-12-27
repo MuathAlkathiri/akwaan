@@ -31,6 +31,10 @@ remakes and covers, anything about the show's plot (Anime World).
 
 - طارق العربي طرقان composed many themes others sang: a composer credit is
   not a vocal credit. A performer needs two sources for the voice.
+- A theme sung by more than one voice (كونان، بوكيمون، سابق ولاحق) never offers
+  a credited partner as a wrong option.
+- صقور الأرض and روبن هود moved to كوكب مغامرات after كوكب تاريخ closed (2013).
+  Planets of بوكيمون، النمر المقنع and سوسان are disputed: not asked.
 - A show with several Arabic themes (أبطال الديجيتال parts, الكابتن ماجد parts)
   pins one version; the accepted answer is the cartoon's name whatever the part.
 - The store holds re-recordings (album «شارات», 2015–2022, with guest
@@ -45,6 +49,22 @@ remakes and covers, anything about the show's plot (Anime World).
 
 الكتلة أدناه هي عوائل سكوب **سبيستون (`music.spacetoon`)** كما اعتمدها المالك في البوابة 1 (2026-12-11). أول عائلة «الشارة من أول نغمة»، والعوائل النصية تنضاف بعدها. من أول نغمة هنا من قائمة الشارات المثبّتة (`first-note-themes.data.ts`): النموذج يختار الشارة ونوع التلميح بس، والمحرك يكتب السؤال «وش الكرتون؟» والإجابات والتلميح. التسجيل يختاره المراجع من يوتيوب (الشارة الأصلية فقط)، وحقوقه استرشادية وليست مُخلاة (D-012). وعائلتا القنبلة «الكلمة الناقصة» (`lyric-missing-word`) و«اسم الأغنية» (`lyric-to-song`) بطاقة نصية يرسمها المحرك صورةً للعنصر (D-140): السؤال القصير في `prompt` عنوان، والكلمات في `cardText`، وحد الكلمات في D-141. نصوصهما من البنك بس، وكل سطر متحقق من مصدرين (اعتمدها المالك في البوابة 1، 2026-12-13؛ التصميم في `docs/content/scopes/music/BOMB_TEXT_CARD_ANGLES.md`).
 
+عوائل 2026-12-27 (اعتمدها المالك):
+
+| التحدي | العائلة | المفتاح | العدد الحالي |
+|---|---|---|---|
+| القنبلة | الشارة من أي كرتون؟ (صوت 3 ثواني) | `theme-clip` | 45 تقدير، حسب المقاطع المنشورة |
+| القنبلة | كمّل الشارة (صوت 3 ثواني) | `theme-last-word` | 10 تقدير، من بنك `lyric-missing-word` |
+| اقرأ خصمك | على أي كوكب؟ | `which-planet` | 49 |
+| اقرأ خصمك | مين غنّى الشارة؟ | `who-sang-theme` | 21 |
+| اقرأ خصمك | قصة سبيستون | `channel-story` | 9 |
+| مين أقرب | سنوات سبيستون | `channel-years` | 7 |
+| مين أقرب | تذكّر لون الكوكب | `planet-colour-recall` | 5 |
+| مين أقرب | نغمات تضحّك | `voice-mimic` / `funny-shout` | 5 مقاطع |
+| مين أقرب | قلّد صوت القناة | `voice-mimic` / `channel-voice` | مقطعين |
+
+سؤال «من أي كرتون؟» مسموح في قنبلة سبيستون بس، والمالك هو اللي رجّعه. و`lyric-to-song` باقي موقوف: الصوت يسأل نفس السؤال، وما نحتاج البطاقة. مقاطع التقليد ما سمعها أحد بعد، والمالك يسمع كل مقطع في المراجعة قبل ما ينشر.
+
 ```akwaan-families
 {
   "version": 1,
@@ -54,7 +74,7 @@ remakes and covers, anything about the show's plot (Anime World).
     {
       "familyKey": "song-opening",
       "name": "الشارة من أول نغمة",
-      "description": "شارة كرتون من قائمة السكوب المثبّتة، والجواب اسم الكرتون (مو اسم الأغنية). السؤال «وش الكرتون؟». المحرك يعطي القائمة والنموذج يختار منها بس. المقطع (أقصاه 15 ثانية) من الشارة العربية الأصلية كما انعرضت، يختارها المراجع من يوتيوب: لا «الجديدة» ولا كوفر ولا بيانو ولا ميدلي. المقطع ما يكون فيه اسم الكرتون مغنّى؛ شارة ما لها نافذة كذا ما تطلع (SONG_TITLE_IN_CLIP). قبل المزاد تلميح واحد: صوت الشارة إذا موثّق من مصدرين، وإلا نوع الكرتون («كرتون رياضة»). ما فيه سنة ولا حد سنة. بس الأغاني المشهورة اللي مقدمتها واضحة ومختلفة من أول ثانيتين. ممنوع مقدمة هادية أو كلام أو صوت جمهور.",
+      "description": "شارة كرتون من قائمة السكوب المثبّتة، والجواب اسم الكرتون والسؤال «وش الكرتون؟»؛ أو أغنية من أغاني القناة («يا طيبة»)، والجواب اسم الأغنية والسؤال «وش اسم الأغنية؟» (المالك 2026-12-27). المحرك يعطي القائمة والنموذج يختار منها بس. المقطع (أقصاه 15 ثانية) من الشارة العربية الأصلية كما انعرضت، يختارها المراجع من يوتيوب: لا «الجديدة» ولا كوفر ولا بيانو ولا ميدلي. المقطع ما يكون فيه اسم الكرتون مغنّى؛ شارة ما لها نافذة كذا ما تطلع (SONG_TITLE_IN_CLIP). قبل المزاد تلميح واحد: صوت الشارة إذا موثّق من مصدرين، وإلا نوع الكرتون («كرتون رياضة»). ما فيه سنة ولا حد سنة. بس الأغاني المشهورة اللي مقدمتها واضحة ومختلفة من أول ثانيتين. ممنوع مقدمة هادية أو كلام أو صوت جمهور.",
       "playerSolve": "اسمع أقل عدد ثواني تعرف منها الشارة، وزايد على قد ثقتك.",
       "modality": "text",
       "evidenceType": "none",
@@ -86,7 +106,7 @@ remakes and covers, anything about the show's plot (Anime World).
           "brief": "KNOWN: شارة يعرفها متابع سبيستون. التلميح نوع الكرتون (other)."
         }
       ],
-      "capacity": 27
+      "capacity": 63
     },
     {
       "familyKey": "lyric-missing-word",
@@ -917,9 +937,21 @@ remakes and covers, anything about the show's plot (Anime World).
           "name": "نداء أو صيحة مميزة",
           "brief": "نداء أو صيحة قصيرة تميّز الشارة، بنوع sound-effect ومدة 3–7 ثوانٍ",
           "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "funny-shout",
+          "name": "نغمات تضحّك",
+          "brief": "صيحة أو ضحكة قصيرة يعرفها الكل ويضحّك تقليدها («بااااتمااان»، ضحكة شرشبيل)، من المقاطع المختارة",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "channel-voice",
+          "name": "قلّد صوت القناة",
+          "brief": "جملة من فواصل القناة («سنعود بعد قليل»)، كلام مو غناء، من المقاطع المختارة",
+          "closestSliderMode": "voice-mimic"
         }
       ],
-      "capacity": 26
+      "capacity": 33
     },
     {
       "familyKey": "lyric-to-show",
@@ -1000,6 +1032,3319 @@ remakes and covers, anything about the show's plot (Anime World).
           "brief": "Two or three drawings that say the title.",
           "capacity": 5,
           "prompt": "شارة أي كرتون؟"
+        }
+      ],
+      "capacity": 5
+    },
+    {
+      "familyKey": "theme-clip",
+      "name": "الشارة من أي كرتون؟",
+      "description": "مقطع 3 ثواني بالكثير يشتغل من نفسه على شاشة المجلس، والساعة تنتظره (قرار المالك 2026-12-27، عالم الموسيقى بس). المقطع مقصوص من مقطع «من أول نغمة» معتمد ومنشور في نفس السكوب، والمحرك يسمعه مرتين: يختار أوضح 3 ثواني، ثم يسمع القصة نفسها. الجواب اسم الكرتون، والمقطع ما يكون فيه اسمه مغنّى ولا منطوق. سؤال «من أي كرتون؟» مسموح هنا بس: المالك رجّعه لقنبلة سبيستون يوم 2026-12-27، وممنوع في بقية عالم الموسيقى. أغاني القناة («يا طيبة») ما تدخل هنا: ما لها كرتون. اللي فيه شك ينرفض. المحرك يكتب السؤال والجواب بدون نموذج، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة. حصة الصوت سؤال من كل ثلاثة، وما يكون الأول.",
+      "playerSolve": "تسمع الشارة وتقول الكرتون قبل ما يخلص المقطع.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-cartoon",
+          "name": "الشارة من أي كرتون",
+          "brief": "3 ثواني من شارة كرتون مشهورة، والجواب اسم الكرتون",
+          "prompt": "الشارة من أي كرتون؟"
+        }
+      ],
+      "capacity": 45
+    },
+    {
+      "familyKey": "theme-last-word",
+      "name": "كمّل الشارة",
+      "description": "مقطع 3 ثواني بالكثير يشتغل من نفسه على شاشة المجلس، والساعة تنتظره (قرار المالك 2026-12-27، عالم الموسيقى بس). المقطع مقصوص من مقطع «من أول نغمة» معتمد ومنشور في نفس السكوب، والمحرك يسمعه مرتين: يختار أوضح 3 ثواني، ثم يسمع القصة نفسها. المقطع يوقف قبل آخر كلمة في السطر، والجواب هالكلمة. السطور من بنك «الكلمة الناقصة» (`lyric-missing-word`) بس، اللي كلمتها المخفية آخر كلمة وشارتها لها مقطع منشور. الكلمة ما تنسمع في المقطع أبدًا. اللي فيه شك ينرفض. المحرك يكتب السؤال والجواب بدون نموذج، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة. حصة الصوت سؤال من كل ثلاثة، وما يكون الأول.",
+      "playerSolve": "كمّل السطر في راسك، والكلمة تطلع لحالها.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "last-word",
+          "name": "آخر كلمة",
+          "brief": "المقطع يوقف قبل آخر كلمة من سطر في البنك",
+          "prompt": "كمّل الشارة"
+        }
+      ],
+      "capacity": 10
+    },
+    {
+      "familyKey": "which-planet",
+      "name": "على أي كوكب؟",
+      "description": "كرتون مشهور والكوكب اللي كان عليه في سبيستون، أو شعار كوكب واسمه. السؤال بنصه وخياراته الأربعة من البنك (الصحيح أول واحد والمحرك يخلطها). كل كرتون له مصدرين. كرتون انتقل بين كوكبين ما يدخل، أو ما ينحط كوكبه الثاني خيار: «صقور الأرض» و«روبن هود» راحوا لمغامرات بعد 2013، فمغامرات ممنوعة في خياراتهم. ممنوع أي كرتون مو في البنك.",
+      "playerSolve": "الكل يحلف إن القناص على أكشن، وهنا تصير القراءة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "show-planet",
+          "name": "كوكب الكرتون",
+          "brief": "«X» على أي كوكب؟"
+        },
+        {
+          "key": "planet-slogan",
+          "name": "شعار الكوكب",
+          "brief": "مين «شعار الكوكب»؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "planet-show-01",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«القناص» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "القناص",
+            "سبيستون"
+          ],
+          "prompt": "«القناص» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "أكشن",
+            "رياضة",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "القناص … مغامرات"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-mghamrat",
+              "quote": "صفحة «كوكب مغامرات» تدرج: القناص"
+            },
+            {
+              "source": "anime-tooon.com",
+              "url": "https://www.anime-tooon.com/threads/38801/",
+              "quote": "أنميات سبيستونية || كوكب مغامرات … ~ القناص ~"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-02",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«أنا وأخي» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "أنا وأخي",
+            "سبيستون"
+          ],
+          "prompt": "«أنا وأخي» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "زمردة",
+            "كوميديا",
+            "أكشن"
+          ],
+          "reasons": [
+            "«زمردة»: كوكب البنات، يروح له اللي يتذكّر القصص الهادية.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "أنا وأخي … مغامرات"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-mghamrat",
+              "quote": "صفحة «كوكب مغامرات» تدرج: أنا وأخي"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-03",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«سندباد» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "سندباد",
+            "سبيستون"
+          ],
+          "prompt": "«سندباد» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "تاريخ",
+            "أكشن",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«تاريخ»: كوكب القصص القديمة، يروح له اللي يتذكّر الأجواء القديمة.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "سندباد … مغامرات"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-mghamrat",
+              "quote": "صفحة «كوكب مغامرات» تدرج: سندباد"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-04",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«ماوكلي» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "ماوكلي",
+            "سبيستون"
+          ],
+          "prompt": "«ماوكلي» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "أكشن",
+            "كوميديا",
+            "زمردة"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«زمردة»: كوكب البنات، يروح له اللي يتذكّر القصص الهادية."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "ماوكلي … مغامرات"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-mghamrat",
+              "quote": "صفحة «كوكب مغامرات» تدرج: ماوكلي"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-05",
+          "variant": "show-planet",
+          "difficulty": "hard",
+          "brief": "«توم سوير» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "توم سوير",
+            "سبيستون"
+          ],
+          "prompt": "«توم سوير» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "كوميديا",
+            "زمردة",
+            "أكشن"
+          ],
+          "reasons": [
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«زمردة»: كوكب البنات، يروح له اللي يتذكّر القصص الهادية.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "توم سوير … مغامرات"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-mghamrat",
+              "quote": "صفحة «كوكب مغامرات» تدرج: توم سوير"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-06",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«عهد الأصدقاء» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "عهد الأصدقاء",
+            "سبيستون"
+          ],
+          "prompt": "«عهد الأصدقاء» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "زمردة",
+            "تاريخ",
+            "أكشن"
+          ],
+          "reasons": [
+            "«زمردة»: كوكب البنات، يروح له اللي يتذكّر القصص الهادية.",
+            "«تاريخ»: كوكب القصص القديمة، يروح له اللي يتذكّر الأجواء القديمة.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "عهد الأصدقاء … مغامرات"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-mghamrat",
+              "quote": "صفحة «كوكب مغامرات» تدرج: عهد الأصدقاء"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-07",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«البؤساء» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "البؤساء",
+            "سبيستون"
+          ],
+          "prompt": "«البؤساء» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "زمردة",
+            "تاريخ",
+            "أكشن"
+          ],
+          "reasons": [
+            "«زمردة»: كوكب البنات، يروح له اللي يتذكّر القصص الهادية.",
+            "«تاريخ»: كوكب القصص القديمة، يروح له اللي يتذكّر الأجواء القديمة.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "البؤساء … مغامرات"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-mghamrat",
+              "quote": "صفحة «كوكب مغامرات» تدرج: البؤساء"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-09",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«جريندايزر» كان على كوكب أكشن في سبيستون.",
+          "subject": [
+            "جريندايزر",
+            "سبيستون"
+          ],
+          "prompt": "«جريندايزر» على أي كوكب؟",
+          "options": [
+            "أكشن",
+            "مغامرات",
+            "رياضة",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "جريندايزر … أكشن"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-aakshn",
+              "quote": "صفحة «كوكب أكشن» تدرج: جراندايزر"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-10",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«الكابتن ماجد» كان على كوكب رياضة في سبيستون.",
+          "subject": [
+            "الكابتن ماجد",
+            "سبيستون"
+          ],
+          "prompt": "«الكابتن ماجد» على أي كوكب؟",
+          "options": [
+            "رياضة",
+            "أكشن",
+            "مغامرات",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "كابتن ماجد … رياضة"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-ryadhh",
+              "quote": "صفحة «كوكب رياضة» تدرج: الكابتن ماجد"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-11",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«سلام دانك» كان على كوكب رياضة في سبيستون.",
+          "subject": [
+            "سلام دانك",
+            "سبيستون"
+          ],
+          "prompt": "«سلام دانك» على أي كوكب؟",
+          "options": [
+            "رياضة",
+            "أكشن",
+            "كوميديا",
+            "مغامرات"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "سلام دانك … رياضة"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-ryadhh",
+              "quote": "صفحة «كوكب رياضة» تدرج: سلام دانك"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-12",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«الرمية الملتهبة» كان على كوكب رياضة في سبيستون.",
+          "subject": [
+            "الرمية الملتهبة",
+            "سبيستون"
+          ],
+          "prompt": "«الرمية الملتهبة» على أي كوكب؟",
+          "options": [
+            "رياضة",
+            "أكشن",
+            "مغامرات",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "الرمية الملتهبة … رياضة"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-ryadhh",
+              "quote": "صفحة «كوكب رياضة» تدرج: الرمية الملتهبة"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-13",
+          "variant": "show-planet",
+          "difficulty": "hard",
+          "brief": "«أبطال الكرة» كان على كوكب رياضة في سبيستون.",
+          "subject": [
+            "أبطال الكرة",
+            "سبيستون"
+          ],
+          "prompt": "«أبطال الكرة» على أي كوكب؟",
+          "options": [
+            "رياضة",
+            "أكشن",
+            "مغامرات",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "أبطال الكرة … رياضة"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-ryadhh",
+              "quote": "صفحة «كوكب رياضة» تدرج: أبطال الكرة"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-14",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«سابق ولاحق» كان على كوكب رياضة في سبيستون.",
+          "subject": [
+            "سابق ولاحق",
+            "سبيستون"
+          ],
+          "prompt": "«سابق ولاحق» على أي كوكب؟",
+          "options": [
+            "رياضة",
+            "أكشن",
+            "مغامرات",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "سابق ولاحق … رياضة"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-ryadhh",
+              "quote": "صفحة «كوكب رياضة» تدرج: سابق ولاحق"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-15",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«همتارو» كان على كوكب زمردة في سبيستون.",
+          "subject": [
+            "همتارو",
+            "سبيستون"
+          ],
+          "prompt": "«همتارو» على أي كوكب؟",
+          "options": [
+            "زمردة",
+            "كوميديا",
+            "مغامرات",
+            "أكشن"
+          ],
+          "reasons": [
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "همتارو … زمردة"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-zmrdh",
+              "quote": "صفحة «كوكب زمردة» تدرج: همتارو"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-16",
+          "variant": "show-planet",
+          "difficulty": "hard",
+          "brief": "«الحديقة السرية» كان على كوكب زمردة في سبيستون.",
+          "subject": [
+            "الحديقة السرية",
+            "سبيستون"
+          ],
+          "prompt": "«الحديقة السرية» على أي كوكب؟",
+          "options": [
+            "زمردة",
+            "مغامرات",
+            "تاريخ",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«تاريخ»: كوكب القصص القديمة، يروح له اللي يتذكّر الأجواء القديمة.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "الحديقة السرية … زمردة"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-zmrdh",
+              "quote": "صفحة «كوكب زمردة» تدرج: الحديقة السرية"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-17",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«سندريلا» كان على كوكب زمردة في سبيستون.",
+          "subject": [
+            "سندريلا",
+            "سبيستون"
+          ],
+          "prompt": "«سندريلا» على أي كوكب؟",
+          "options": [
+            "زمردة",
+            "مغامرات",
+            "كوميديا",
+            "تاريخ"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«تاريخ»: كوكب القصص القديمة، يروح له اللي يتذكّر الأجواء القديمة."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "سندريلا … زمردة"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-zmrdh",
+              "quote": "صفحة «كوكب زمردة» تدرج: سندريلا"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-18",
+          "variant": "show-planet",
+          "difficulty": "hard",
+          "brief": "«لحن الحياة» كان على كوكب زمردة في سبيستون.",
+          "subject": [
+            "لحن الحياة",
+            "سبيستون"
+          ],
+          "prompt": "«لحن الحياة» على أي كوكب؟",
+          "options": [
+            "زمردة",
+            "مغامرات",
+            "تاريخ",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«تاريخ»: كوكب القصص القديمة، يروح له اللي يتذكّر الأجواء القديمة.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "لحن الحياة … زمردة"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-zmrdh",
+              "quote": "صفحة «كوكب زمردة» تدرج: لحن الحياة"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-19",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«القناع» كان على كوكب كوميديا في سبيستون.",
+          "subject": [
+            "القناع",
+            "سبيستون"
+          ],
+          "prompt": "«القناع» على أي كوكب؟",
+          "options": [
+            "كوميديا",
+            "أكشن",
+            "مغامرات",
+            "رياضة"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "القناع … كوميديا"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-kwmydya",
+              "quote": "صفحة «كوكب كوميديا» تدرج: القناع"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-20",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«دورايمون» كان على كوكب كوميديا في سبيستون.",
+          "subject": [
+            "دورايمون",
+            "سبيستون"
+          ],
+          "prompt": "«دورايمون» على أي كوكب؟",
+          "options": [
+            "كوميديا",
+            "مغامرات",
+            "أكشن",
+            "زمردة"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«زمردة»: كوكب البنات، يروح له اللي يتذكّر القصص الهادية."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "دورايمون … كوميديا"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-kwmydya",
+              "quote": "صفحة «كوكب كوميديا» تدرج: دورايمون"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-21",
+          "variant": "show-planet",
+          "difficulty": "hard",
+          "brief": "«تايني تون» كان على كوكب كوميديا في سبيستون.",
+          "subject": [
+            "تايني تون",
+            "سبيستون"
+          ],
+          "prompt": "«تايني تون» على أي كوكب؟",
+          "options": [
+            "كوميديا",
+            "مغامرات",
+            "أكشن",
+            "رياضة"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "تايني تون … كوميديا"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-kwmydya",
+              "quote": "صفحة «كوكب كوميديا» تدرج: تايني تون"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-22",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«المحقق كونان» كان على كوكب أكشن في سبيستون.",
+          "subject": [
+            "المحقق كونان",
+            "سبيستون"
+          ],
+          "prompt": "«المحقق كونان» على أي كوكب؟",
+          "options": [
+            "أكشن",
+            "مغامرات",
+            "كوميديا",
+            "رياضة"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "المحقق كونان … أكشن"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Detective_Conan",
+              "quote": "planets_aired_on=[[Action]] (Spacetoon Arabic)"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-23",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«داي الشجاع» كان على كوكب أكشن في سبيستون.",
+          "subject": [
+            "داي الشجاع",
+            "سبيستون"
+          ],
+          "prompt": "«داي الشجاع» على أي كوكب؟",
+          "options": [
+            "أكشن",
+            "مغامرات",
+            "رياضة",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "داي الشجاع … أكشن"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Dragon_Quest",
+              "quote": "planets_aired_on=[[Action]] (Spacetoon Arabic)"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-24",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«باتمان» كان على كوكب أكشن في سبيستون.",
+          "subject": [
+            "باتمان",
+            "سبيستون"
+          ],
+          "prompt": "«باتمان» على أي كوكب؟",
+          "options": [
+            "أكشن",
+            "مغامرات",
+            "كوميديا",
+            "رياضة"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "باتمان … أكشن"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Batman:_The_Animated_Series",
+              "quote": "planets_aired_on=[[Action]] (Spacetoon Arabic"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-25",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«دراغون بول» كان على كوكب أكشن في سبيستون.",
+          "subject": [
+            "دراغون بول",
+            "سبيستون"
+          ],
+          "prompt": "«دراغون بول» على أي كوكب؟",
+          "options": [
+            "أكشن",
+            "مغامرات",
+            "رياضة",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "دراغون بول … أكشن"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Action",
+              "quote": "Action page, Programming: Dragon Ball (and Z)"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-26",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«أبطال الديجيتال» كان على كوكب أكشن في سبيستون.",
+          "subject": [
+            "أبطال الديجيتال",
+            "سبيستون"
+          ],
+          "prompt": "«أبطال الديجيتال» على أي كوكب؟",
+          "options": [
+            "أكشن",
+            "مغامرات",
+            "كوميديا",
+            "رياضة"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "أبطال الديجيتال … أكشن"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Action",
+              "quote": "Action page, Programming: Digimon Adventure"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-27",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«ناروتو» كان على كوكب أكشن في سبيستون.",
+          "subject": [
+            "ناروتو",
+            "سبيستون"
+          ],
+          "prompt": "«ناروتو» على أي كوكب؟",
+          "options": [
+            "أكشن",
+            "مغامرات",
+            "رياضة",
+            "زمردة"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها.",
+            "«زمردة»: كوكب البنات، يروح له اللي يتذكّر القصص الهادية."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "ناروتو … أكشن"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Action",
+              "quote": "Action page, Programming: Naruto"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-28",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«عدنان ولينا» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "عدنان ولينا",
+            "سبيستون"
+          ],
+          "prompt": "«عدنان ولينا» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "أكشن",
+            "زمردة",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«زمردة»: كوكب البنات، يروح له اللي يتذكّر القصص الهادية.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "عدنان ولينا … مغامرات"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Future_Boy_Conan",
+              "quote": "planets_aired_on=[[Adventure]]"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-29",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«السنافر» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "السنافر",
+            "سبيستون"
+          ],
+          "prompt": "«السنافر» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "كوميديا",
+            "زمردة",
+            "أكشن"
+          ],
+          "reasons": [
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«زمردة»: كوكب البنات، يروح له اللي يتذكّر القصص الهادية.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "السنافر … مغامرات"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Adventure",
+              "quote": "Adventure page, Programming: The Smurfs"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-30",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«ون بيس» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "ون بيس",
+            "سبيستون"
+          ],
+          "prompt": "«ون بيس» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "أكشن",
+            "كوميديا",
+            "رياضة"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "ون بيس … مغامرات"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Adventure",
+              "quote": "Adventure page, Programming: One Piece"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-31",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«سوبر ماريو» كان على كوكب مغامرات في سبيستون.",
+          "subject": [
+            "سوبر ماريو",
+            "سبيستون"
+          ],
+          "prompt": "«سوبر ماريو» على أي كوكب؟",
+          "options": [
+            "مغامرات",
+            "كوميديا",
+            "أكشن",
+            "رياضة"
+          ],
+          "reasons": [
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "سوبر ماريو … مغامرات"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Super_Mario_World",
+              "quote": "planets_aired_on=[[Adventure]] (Spacetoon Arabic)"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-32",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«توم وجيري» كان على كوكب كوميديا في سبيستون.",
+          "subject": [
+            "توم وجيري",
+            "سبيستون"
+          ],
+          "prompt": "«توم وجيري» على أي كوكب؟",
+          "options": [
+            "كوميديا",
+            "مغامرات",
+            "أكشن",
+            "رياضة"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "توم وجيري … كوميديا"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Tom_%26_Jerry",
+              "quote": "planets_aired_on=[[Comedy]] (Spacetoon Arabic)"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-33",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«نقار الخشب» كان على كوكب كوميديا في سبيستون.",
+          "subject": [
+            "نقار الخشب",
+            "سبيستون"
+          ],
+          "prompt": "«نقار الخشب» على أي كوكب؟",
+          "options": [
+            "كوميديا",
+            "مغامرات",
+            "أكشن",
+            "رياضة"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "نقار الخشب … كوميديا"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Comedy",
+              "quote": "Comedy page, Programming: Woody Woodpecker"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-34",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«سكوبي دو» كان على كوكب كوميديا في سبيستون.",
+          "subject": [
+            "سكوبي دو",
+            "سبيستون"
+          ],
+          "prompt": "«سكوبي دو» على أي كوكب؟",
+          "options": [
+            "كوميديا",
+            "مغامرات",
+            "أكشن",
+            "رياضة"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "سكوبي دو … كوميديا"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Comedy",
+              "quote": "Comedy page, Programming: Scooby-Doo, Where Are You!"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-35",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«سالي» كان على كوكب زمردة في سبيستون.",
+          "subject": [
+            "سالي",
+            "سبيستون"
+          ],
+          "prompt": "«سالي» على أي كوكب؟",
+          "options": [
+            "زمردة",
+            "مغامرات",
+            "تاريخ",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«تاريخ»: كوكب القصص القديمة، يروح له اللي يتذكّر الأجواء القديمة.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "سالي … زمردة"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Zumorroda",
+              "quote": "Zumorroda page, Programming: Princess Sarah"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-36",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«ساندي بل» كان على كوكب زمردة في سبيستون.",
+          "subject": [
+            "ساندي بل",
+            "سبيستون"
+          ],
+          "prompt": "«ساندي بل» على أي كوكب؟",
+          "options": [
+            "زمردة",
+            "مغامرات",
+            "كوميديا",
+            "أكشن"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "ساندي بل … زمردة"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Zumorroda",
+              "quote": "Zumorroda page, Programming: Hello! Sandybell"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-37",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«دروب ريمي» كان على كوكب زمردة في سبيستون.",
+          "subject": [
+            "دروب ريمي",
+            "سبيستون"
+          ],
+          "prompt": "«دروب ريمي» على أي كوكب؟",
+          "options": [
+            "زمردة",
+            "مغامرات",
+            "تاريخ",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«تاريخ»: كوكب القصص القديمة، يروح له اللي يتذكّر الأجواء القديمة.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "دروب ريمي … زمردة"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Zumorroda",
+              "quote": "Zumorroda page, Programming: Nobody's Girl Remi"
+            },
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/kwkb-zmrdh",
+              "quote": "صفحة «كوكب زمردة» تدرج: دروب ريمي"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-38",
+          "variant": "show-planet",
+          "difficulty": "medium",
+          "brief": "«بابار» كان على كوكب بون بون في سبيستون.",
+          "subject": [
+            "بابار",
+            "سبيستون"
+          ],
+          "prompt": "«بابار» على أي كوكب؟",
+          "options": [
+            "بون بون",
+            "كوميديا",
+            "مغامرات",
+            "زمردة"
+          ],
+          "reasons": [
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«مغامرات»: كوكب الخيال والتشويق، يروح له اللي يتذكّر الرحلات.",
+            "«زمردة»: كوكب البنات، يروح له اللي يتذكّر القصص الهادية."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "بابار … بون بون"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Babar",
+              "quote": "planets_aired_on=[[Bon Bon]]"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-39",
+          "variant": "show-planet",
+          "difficulty": "hard",
+          "brief": "«صقور الأرض» كان على كوكب تاريخ في سبيستون.",
+          "subject": [
+            "صقور الأرض",
+            "سبيستون"
+          ],
+          "prompt": "«صقور الأرض» على أي كوكب؟",
+          "options": [
+            "تاريخ",
+            "أكشن",
+            "رياضة",
+            "كوميديا"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "صقور الأرض … تاريخ"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/History",
+              "quote": "History page, Programming: Sangokushi"
+            }
+          ]
+        },
+        {
+          "key": "planet-show-40",
+          "variant": "show-planet",
+          "difficulty": "hard",
+          "brief": "«روبن هود» كان على كوكب تاريخ في سبيستون.",
+          "subject": [
+            "روبن هود",
+            "سبيستون"
+          ],
+          "prompt": "«روبن هود» على أي كوكب؟",
+          "options": [
+            "تاريخ",
+            "أكشن",
+            "كوميديا",
+            "رياضة"
+          ],
+          "reasons": [
+            "«أكشن»: كوكب الإثارة والغموض، يروح له اللي يتذكّر القتال والحماس.",
+            "«كوميديا»: الكوكب الضاحك، يروح له اللي يتذكّر الضحك.",
+            "«رياضة»: كوكب المباريات والمنافسات، وهذا مو منها."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "روبن هود … تاريخ"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/History",
+              "quote": "History page, Programming: The Great Adventures of Robin Hood"
+            }
+          ]
+        },
+        {
+          "key": "planet-slogan-action",
+          "variant": "planet-slogan",
+          "difficulty": "medium",
+          "brief": "شعار كوكب أكشن في سبيستون «كوكب الإثارة والغموض».",
+          "subject": [
+            "كوكب أكشن",
+            "سبيستون"
+          ],
+          "prompt": "مين «كوكب الإثارة والغموض»؟",
+          "options": [
+            "أكشن",
+            "مغامرات",
+            "أفلام",
+            "تاريخ"
+          ],
+          "reasons": [
+            "«مغامرات» له شعار ثاني، ويركب على المعنى.",
+            "«أفلام» له شعار ثاني، ويركب على المعنى.",
+            "«تاريخ» له شعار ثاني، ويركب على المعنى."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "أكشن (كوكب الإثارة والغموض)"
+            },
+            {
+              "source": "marefa.org",
+              "url": "https://www.marefa.org/%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3_%D8%AA%D9%88%D9%86",
+              "quote": "أكشن (كوكب الاثارة والغموض)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Action",
+              "quote": "Action, The Planet of Excitement and Mystery"
+            }
+          ]
+        },
+        {
+          "key": "planet-slogan-adventure",
+          "variant": "planet-slogan",
+          "difficulty": "medium",
+          "brief": "شعار كوكب مغامرات في سبيستون «كوكب الخيال والتشويق».",
+          "subject": [
+            "كوكب مغامرات",
+            "سبيستون"
+          ],
+          "prompt": "مين «كوكب الخيال والتشويق»؟",
+          "options": [
+            "مغامرات",
+            "أكشن",
+            "أفلام",
+            "علوم"
+          ],
+          "reasons": [
+            "«أكشن» له شعار ثاني، ويركب على المعنى.",
+            "«أفلام» له شعار ثاني، ويركب على المعنى.",
+            "«علوم» له شعار ثاني، ويركب على المعنى."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "مغامرات (كوكب الخيال والتشويق)"
+            },
+            {
+              "source": "marefa.org",
+              "url": "https://www.marefa.org/%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3_%D8%AA%D9%88%D9%86",
+              "quote": "مغامرات (كوكب الخيال والتشويق)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Adventure",
+              "quote": "Adventure, The Planet of Imagination and Excitement"
+            }
+          ]
+        },
+        {
+          "key": "planet-slogan-sport",
+          "variant": "planet-slogan",
+          "difficulty": "medium",
+          "brief": "شعار كوكب رياضة في سبيستون «كوكب التحدي والقوة».",
+          "subject": [
+            "كوكب رياضة",
+            "سبيستون"
+          ],
+          "prompt": "مين «كوكب التحدي والقوة»؟",
+          "options": [
+            "رياضة",
+            "أكشن",
+            "مغامرات",
+            "علوم"
+          ],
+          "reasons": [
+            "«أكشن» له شعار ثاني، ويركب على المعنى.",
+            "«مغامرات» له شعار ثاني، ويركب على المعنى.",
+            "«علوم» له شعار ثاني، ويركب على المعنى."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "رياضة (كوكب التحدي والقوة)"
+            },
+            {
+              "source": "marefa.org",
+              "url": "https://www.marefa.org/%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3_%D8%AA%D9%88%D9%86",
+              "quote": "رياضة (كوكب التحدي والقوة)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Sports",
+              "quote": "Sports, The Planet of Strength and Challenge"
+            }
+          ]
+        },
+        {
+          "key": "planet-slogan-zumurruda",
+          "variant": "planet-slogan",
+          "difficulty": "medium",
+          "brief": "شعار كوكب زمردة في سبيستون «كوكب للبنات فقط».",
+          "subject": [
+            "كوكب زمردة",
+            "سبيستون"
+          ],
+          "prompt": "مين «كوكب للبنات فقط»؟",
+          "options": [
+            "زمردة",
+            "بون بون",
+            "كوميديا",
+            "أفلام"
+          ],
+          "reasons": [
+            "«بون بون» له شعار ثاني، ويركب على المعنى.",
+            "«كوميديا» له شعار ثاني، ويركب على المعنى.",
+            "«أفلام» له شعار ثاني، ويركب على المعنى."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "زمردة (كوكب للفتيات فقط)"
+            },
+            {
+              "source": "marefa.org",
+              "url": "https://www.marefa.org/%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3_%D8%AA%D9%88%D9%86",
+              "quote": "زمردة (كوكب للبنات فقط)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Zumorroda",
+              "quote": "Zomorroda, A Planet for Girls only"
+            }
+          ]
+        },
+        {
+          "key": "planet-slogan-bonbon",
+          "variant": "planet-slogan",
+          "difficulty": "medium",
+          "brief": "شعار كوكب بون بون في سبيستون «كوكب الأبطال الكبار».",
+          "subject": [
+            "كوكب بون بون",
+            "سبيستون"
+          ],
+          "prompt": "مين «كوكب الأبطال الكبار»؟",
+          "options": [
+            "بون بون",
+            "أبجد",
+            "أكشن",
+            "زمردة"
+          ],
+          "reasons": [
+            "«أبجد» له شعار ثاني، ويركب على المعنى.",
+            "«أكشن» له شعار ثاني، ويركب على المعنى.",
+            "«زمردة» له شعار ثاني، ويركب على المعنى."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "بون بون (كوكب الأبطال الكبار)"
+            },
+            {
+              "source": "marefa.org",
+              "url": "https://www.marefa.org/%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3_%D8%AA%D9%88%D9%86",
+              "quote": "بون بون (كوكب الابطال الكبار)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Bon_Bon",
+              "quote": "(Bashir) The Planet of Big Heroes"
+            }
+          ]
+        },
+        {
+          "key": "planet-slogan-history",
+          "variant": "planet-slogan",
+          "difficulty": "medium",
+          "brief": "شعار كوكب تاريخ في سبيستون «كوكب من قديم الزمان».",
+          "subject": [
+            "كوكب تاريخ",
+            "سبيستون"
+          ],
+          "prompt": "مين «كوكب من قديم الزمان»؟",
+          "options": [
+            "تاريخ",
+            "علوم",
+            "أفلام",
+            "مغامرات"
+          ],
+          "reasons": [
+            "«علوم» له شعار ثاني، ويركب على المعنى.",
+            "«أفلام» له شعار ثاني، ويركب على المعنى.",
+            "«مغامرات» له شعار ثاني، ويركب على المعنى."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "وتاريخ (كوكب من قديم الزمان)"
+            },
+            {
+              "source": "marefa.org",
+              "url": "https://www.marefa.org/%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3_%D8%AA%D9%88%D9%86",
+              "quote": "تاريخ (كوكب من قديم الزمان)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Spacetoon_Arabic",
+              "quote": "Planet from time immemorial"
+            }
+          ]
+        },
+        {
+          "key": "planet-slogan-science",
+          "variant": "planet-slogan",
+          "difficulty": "medium",
+          "brief": "شعار كوكب علوم في سبيستون «كوكب الاكتشاف والمعرفة».",
+          "subject": [
+            "كوكب علوم",
+            "سبيستون"
+          ],
+          "prompt": "مين «كوكب الاكتشاف والمعرفة»؟",
+          "options": [
+            "علوم",
+            "أبجد",
+            "تاريخ",
+            "مغامرات"
+          ],
+          "reasons": [
+            "«أبجد» له شعار ثاني، ويركب على المعنى.",
+            "«تاريخ» له شعار ثاني، ويركب على المعنى.",
+            "«مغامرات» له شعار ثاني، ويركب على المعنى."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "علوم (كوكب الاكتشاف والمعرفة)"
+            },
+            {
+              "source": "marefa.org",
+              "url": "https://www.marefa.org/%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3_%D8%AA%D9%88%D9%86",
+              "quote": "علوم (كوكب الاكتشاف والمعرفة)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Science",
+              "quote": "Science, Planet of Discovery and Knowledge"
+            }
+          ]
+        },
+        {
+          "key": "planet-slogan-abjad",
+          "variant": "planet-slogan",
+          "difficulty": "medium",
+          "brief": "شعار كوكب أبجد في سبيستون «كوكب الأرقام والحروف».",
+          "subject": [
+            "كوكب أبجد",
+            "سبيستون"
+          ],
+          "prompt": "مين «كوكب الأرقام والحروف»؟",
+          "options": [
+            "أبجد",
+            "علوم",
+            "بون بون",
+            "تاريخ"
+          ],
+          "reasons": [
+            "«علوم» له شعار ثاني، ويركب على المعنى.",
+            "«بون بون» له شعار ثاني، ويركب على المعنى.",
+            "«تاريخ» له شعار ثاني، ويركب على المعنى."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "أبجد (كوكب الأرقام والحروف)"
+            },
+            {
+              "source": "marefa.org",
+              "url": "https://www.marefa.org/%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3_%D8%AA%D9%88%D9%86",
+              "quote": "أبجد (كوكب الارقام والحروف)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Abjad",
+              "quote": "Abjad, Planet of Numbers and Letters"
+            }
+          ]
+        },
+        {
+          "key": "planet-slogan-comedy",
+          "variant": "planet-slogan",
+          "difficulty": "medium",
+          "brief": "شعار كوكب كوميديا في سبيستون «الكوكب الضاحك».",
+          "subject": [
+            "كوكب كوميديا",
+            "سبيستون"
+          ],
+          "prompt": "مين «الكوكب الضاحك»؟",
+          "options": [
+            "كوميديا",
+            "بون بون",
+            "زمردة",
+            "أفلام"
+          ],
+          "reasons": [
+            "«بون بون» له شعار ثاني، ويركب على المعنى.",
+            "«زمردة» له شعار ثاني، ويركب على المعنى.",
+            "«أفلام» له شعار ثاني، ويركب على المعنى."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "كوميديا (الكوكب الضاحك)"
+            },
+            {
+              "source": "marefa.org",
+              "url": "https://www.marefa.org/%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3_%D8%AA%D9%88%D9%86",
+              "quote": "كوميديا (الكوكب الضاحك)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Comedy",
+              "quote": "Comedy, The Planet of Laughter"
+            }
+          ]
+        },
+        {
+          "key": "planet-slogan-movies",
+          "variant": "planet-slogan",
+          "difficulty": "medium",
+          "brief": "شعار كوكب أفلام في سبيستون «كوكب من كل الألوان».",
+          "subject": [
+            "كوكب أفلام",
+            "سبيستون"
+          ],
+          "prompt": "مين «كوكب من كل الألوان»؟",
+          "options": [
+            "أفلام",
+            "كوميديا",
+            "بون بون",
+            "زمردة"
+          ],
+          "reasons": [
+            "«كوميديا» له شعار ثاني، ويركب على المعنى.",
+            "«بون بون» له شعار ثاني، ويركب على المعنى.",
+            "«زمردة» له شعار ثاني، ويركب على المعنى."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "أفلام (كوكب من كل الألوان)"
+            },
+            {
+              "source": "marefa.org",
+              "url": "https://www.marefa.org/%D9%82%D9%86%D8%A7%D8%A9_%D8%B3%D8%A8%D9%8A%D8%B3_%D8%AA%D9%88%D9%86",
+              "quote": "أفلام (كوكب من كل الالوان)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Movies",
+              "quote": "Movies, Planet of All Colors"
+            }
+          ]
+        }
+      ],
+      "capacity": 49
+    },
+    {
+      "familyKey": "who-sang-theme",
+      "name": "مين غنّى الشارة؟",
+      "description": "شارة مشهورة من سبيستون وصوتها، والسؤال بنصه وخياراته الأربعة من البنك. كل صوت له مصدرين يقولون «غناء»، والملحّن ما ينحسب مغنّي. إذا الشارة غنّاها أكثر من واحد فما ينحط شريكه خيار غلط، والسؤال بصيغة ما تحتمل غير الجواب («مين غنّت»، أو «مع …»). ممنوع: باتمان وصقور الأرض والكابتن ماجد وسندباد والحديقة السرية، أصواتها بلا مصدرين متفقين.",
+      "playerSolve": "كثير يحسبون كل الشارات لرشا رزق، وهذا فخ حلو.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "theme-singer",
+          "name": "صوت الشارة",
+          "brief": "مين غنّى شارة X؟"
+        }
+      ],
+      "bank": [
+        {
+          "key": "singer-hunter",
+          "variant": "theme-singer",
+          "difficulty": "easy",
+          "brief": "شارة «القناص» العربية بصوت رشا رزق. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "القناص",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة القناص؟",
+          "options": [
+            "رشا رزق",
+            "سونيا بيطار",
+            "طارق العربي طرقان",
+            "عنان الخياط"
+          ],
+          "reasons": [
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال.",
+            "«طارق العربي طرقان»: لحّن كثير من الشارات، فيختلط على الناس مين غنّى.",
+            "«عنان الخياط»: صوت أبطال الديجيتال الثالث."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B5",
+              "quote": "غناء : رشا رزق"
+            },
+            {
+              "source": "hunterxhunter.fandom.com",
+              "url": "https://hunterxhunter.fandom.com/ar/wiki/%D8%A3%D8%BA%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B5",
+              "quote": "مؤدية الأغنية هي رشا رزق"
+            }
+          ]
+        },
+        {
+          "key": "singer-digimon-1",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «أبطال الديجيتال (الجزء الأول)» العربية بصوت سونيا بيطار. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "أبطال الديجيتال",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّت أول شارة لأبطال الديجيتال؟",
+          "options": [
+            "سونيا بيطار",
+            "رشا رزق",
+            "عنان الخياط",
+            "ثائرة حويجة"
+          ],
+          "reasons": [
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول.",
+            "«عنان الخياط»: صوت أبطال الديجيتال الثالث.",
+            "«ثائرة حويجة»: صوت ماوكلي، مو هالشارة."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A7%D9%84%D8%AF%D9%8A%D8%AC%D8%AA%D8%A7%D9%84-1",
+              "quote": "غناء : سونيا بيطار - طارق العربي طرقان"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D8%B7%D8%A7%D9%84_%D8%A7%D9%84%D8%AF%D9%8A%D8%AC%D9%8A%D8%AA%D8%A7%D9%84",
+              "quote": "الجزئين الأول والثاني من غناء الفنانة السورية سونيا بيطار"
+            }
+          ]
+        },
+        {
+          "key": "singer-digimon-3",
+          "variant": "theme-singer",
+          "difficulty": "hard",
+          "brief": "شارة «أبطال الديجيتال (الجزء الثالث)» العربية بصوت عنان الخياط. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "أبطال الديجيتال",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّت شارة أبطال الديجيتال الثالث؟",
+          "options": [
+            "عنان الخياط",
+            "رشا رزق",
+            "سونيا بيطار",
+            "ثائرة حويجة"
+          ],
+          "reasons": [
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول.",
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال.",
+            "«ثائرة حويجة»: صوت ماوكلي، مو هالشارة."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%A7%D9%84%D8%AF%D9%8A%D8%AC%D8%AA%D8%A7%D9%84-3",
+              "quote": "غناء : عنان الخياط"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D8%B7%D8%A7%D9%84_%D8%A7%D9%84%D8%AF%D9%8A%D8%AC%D9%8A%D8%AA%D8%A7%D9%84",
+              "quote": "شارة الجزء الثالث من غناء الفنانة عنان الخياط"
+            }
+          ]
+        },
+        {
+          "key": "singer-conan",
+          "variant": "theme-singer",
+          "difficulty": "easy",
+          "brief": "شارة «المحقق كونان» العربية بصوت رشا رزق. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "المحقق كونان",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّت شارة المحقق كونان؟",
+          "options": [
+            "رشا رزق",
+            "سونيا بيطار",
+            "عنان الخياط",
+            "ثائرة حويجة"
+          ],
+          "reasons": [
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال.",
+            "«عنان الخياط»: صوت أبطال الديجيتال الثالث.",
+            "«ثائرة حويجة»: صوت ماوكلي، مو هالشارة."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%A7%D9%84%D9%85%D8%AD%D9%82%D9%82-%D9%83%D9%88%D9%86%D8%A7%D9%86",
+              "quote": "غناء : رشا رزق - طارق العربي طرقان - عاصم سكر"
+            },
+            {
+              "source": "elmeezan.com",
+              "url": "https://www.elmeezan.com/%D8%B1%D8%B4%D8%A7-%D8%B1%D8%B2%D9%82/",
+              "quote": "ككارتون ريمي، المحق كونان، القناص، أنا وأخي، عهد الأصدقاء"
+            },
+            {
+              "source": "ujeeb.com",
+              "url": "https://ujeeb.com/%D9%85%D9%86-%D9%87%D9%8A-%D8%B1%D8%B4%D8%A7-%D8%B1%D8%B2%D9%82",
+              "quote": "شارة كرتون ، المحقق كونان"
+            }
+          ]
+        },
+        {
+          "key": "singer-ana-wa-akhi",
+          "variant": "theme-singer",
+          "difficulty": "easy",
+          "brief": "شارة «أنا وأخي» العربية بصوت رشا رزق. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "أنا وأخي",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّت شارة أنا وأخي؟",
+          "options": [
+            "رشا رزق",
+            "سونيا بيطار",
+            "عنان الخياط",
+            "ثائرة حويجة"
+          ],
+          "reasons": [
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال.",
+            "«عنان الخياط»: صوت أبطال الديجيتال الثالث.",
+            "«ثائرة حويجة»: صوت ماوكلي، مو هالشارة."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%A3%D9%86%D8%A7-%D9%88%D8%A3%D8%AE%D9%8A",
+              "quote": "غناء : هالة الصباغ - رشا رزق - بسام الحسوني"
+            },
+            {
+              "source": "elmeezan.com",
+              "url": "https://www.elmeezan.com/%D8%B1%D8%B4%D8%A7-%D8%B1%D8%B2%D9%82/",
+              "quote": "ككارتون ريمي، المحق كونان، القناص، أنا وأخي، عهد الأصدقاء"
+            },
+            {
+              "source": "ujeeb.com",
+              "url": "https://ujeeb.com/%D9%85%D9%86-%D9%87%D9%8A-%D8%B1%D8%B4%D8%A7-%D8%B1%D8%B2%D9%82",
+              "quote": "شارة كرتون، أنا وأخي"
+            }
+          ]
+        },
+        {
+          "key": "singer-remi",
+          "variant": "theme-singer",
+          "difficulty": "easy",
+          "brief": "شارة «دروب ريمي» العربية بصوت رشا رزق. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "دروب ريمي",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّت شارة دروب ريمي؟",
+          "options": [
+            "رشا رزق",
+            "سونيا بيطار",
+            "عنان الخياط",
+            "ثائرة حويجة"
+          ],
+          "reasons": [
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال.",
+            "«عنان الخياط»: صوت أبطال الديجيتال الثالث.",
+            "«ثائرة حويجة»: صوت ماوكلي، مو هالشارة."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%AF%D8%B1%D9%88%D8%A8-%D8%B1%D9%8A%D9%85%D9%8A",
+              "quote": "غناء : رشا رزق - رولا ورد - ربا ورد"
+            },
+            {
+              "source": "elmeezan.com",
+              "url": "https://www.elmeezan.com/%D8%B1%D8%B4%D8%A7-%D8%B1%D8%B2%D9%82/",
+              "quote": "ككارتون ريمي، المحق كونان، القناص"
+            }
+          ]
+        },
+        {
+          "key": "singer-romeo",
+          "variant": "theme-singer",
+          "difficulty": "easy",
+          "brief": "شارة «عهد الأصدقاء» العربية بصوت رشا رزق. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "عهد الأصدقاء",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّت شارة عهد الأصدقاء؟",
+          "options": [
+            "رشا رزق",
+            "سونيا بيطار",
+            "عنان الخياط",
+            "ثائرة حويجة"
+          ],
+          "reasons": [
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال.",
+            "«عنان الخياط»: صوت أبطال الديجيتال الثالث.",
+            "«ثائرة حويجة»: صوت ماوكلي، مو هالشارة."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%B9%D9%87%D8%AF-%D8%A7%D9%84%D8%A3%D8%B5%D8%AF%D9%82%D8%A7%D8%A1",
+              "quote": "غناء : رشا رزق - طارق العربي طرقان"
+            },
+            {
+              "source": "elmeezan.com",
+              "url": "https://www.elmeezan.com/%D8%B1%D8%B4%D8%A7-%D8%B1%D8%B2%D9%82/",
+              "quote": "القناص، أنا وأخي، عهد الأصدقاء"
+            }
+          ]
+        },
+        {
+          "key": "singer-cosette",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «البؤساء» العربية بصوت رشا رزق. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "البؤساء",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة البؤساء؟",
+          "options": [
+            "رشا رزق",
+            "سونيا بيطار",
+            "طارق العربي طرقان",
+            "عنان الخياط"
+          ],
+          "reasons": [
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال.",
+            "«طارق العربي طرقان»: لحّن كثير من الشارات، فيختلط على الناس مين غنّى.",
+            "«عنان الخياط»: صوت أبطال الديجيتال الثالث."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%A7%D9%84%D8%A8%D8%A4%D8%B3%D8%A7%D8%A1",
+              "quote": "غناء : رشا رزق"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D8%A4%D8%B3%D8%A7%D8%A1_%28%D8%A3%D9%86%D9%85%D9%8A%29",
+              "quote": "من غناء الفنانة رشا رزق وتوزيع إبراهيم سليماني"
+            }
+          ]
+        },
+        {
+          "key": "singer-cinderella",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «سندريلا» العربية بصوت رشا رزق. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "سندريلا",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة سندريلا؟",
+          "options": [
+            "رشا رزق",
+            "سونيا بيطار",
+            "ثائرة حويجة",
+            "عنان الخياط"
+          ],
+          "reasons": [
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال.",
+            "«ثائرة حويجة»: صوت ماوكلي، مو هالشارة.",
+            "«عنان الخياط»: صوت أبطال الديجيتال الثالث."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D9%83%D8%B1%D8%AA%D9%88%D9%86-%D8%B3%D9%86%D8%AF%D8%B1%D9%8A%D9%84%D8%A7",
+              "quote": "غناء : رشا رزق"
+            },
+            {
+              "source": "elbalad.news",
+              "url": "https://www.elbalad.news/3651337",
+              "quote": "\"سندريلا\" تلك الوردة البيضاء التي غنتها رشا رزق"
+            }
+          ]
+        },
+        {
+          "key": "singer-mask",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «القناع» العربية بصوت طارق العربي طرقان. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "القناع",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة القناع؟",
+          "options": [
+            "طارق العربي طرقان",
+            "عاصم سكر",
+            "سامي كلارك",
+            "رشا رزق"
+          ],
+          "reasons": [
+            "«عاصم سكر»: من أصوات شارات الأكشن.",
+            "«سامي كلارك»: صوت شارات الجيل الأقدم.",
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B9",
+              "quote": "غناء : طارق العربي طرقان"
+            },
+            {
+              "source": "elcinema.com",
+              "url": "https://elcinema.com/person/1979662/",
+              "quote": "القناع 1995 - مسلسل - رسوم متحركة (غناء)"
+            }
+          ]
+        },
+        {
+          "key": "singer-little-fisher",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «الصياد الصغير» العربية بصوت طارق العربي طرقان. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "الصياد الصغير",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة الصياد الصغير؟",
+          "options": [
+            "طارق العربي طرقان",
+            "عاصم سكر",
+            "رشا رزق",
+            "سامي كلارك"
+          ],
+          "reasons": [
+            "«عاصم سكر»: من أصوات شارات الأكشن.",
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول.",
+            "«سامي كلارك»: صوت شارات الجيل الأقدم."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D8%AF-%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1",
+              "quote": "غناء : طارق العربي طرقان"
+            },
+            {
+              "source": "elcinema.com",
+              "url": "https://elcinema.com/person/1979662/",
+              "quote": "الصياد الصغير 1993 - مسلسل (غناء)"
+            }
+          ]
+        },
+        {
+          "key": "singer-simba",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «سيمبا» العربية بصوت طارق العربي طرقان. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "سيمبا",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة سيمبا؟",
+          "options": [
+            "طارق العربي طرقان",
+            "عاصم سكر",
+            "سامي كلارك",
+            "رشا رزق"
+          ],
+          "reasons": [
+            "«عاصم سكر»: من أصوات شارات الأكشن.",
+            "«سامي كلارك»: صوت شارات الجيل الأقدم.",
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%B3%D9%8A%D9%85%D8%A8%D8%A7",
+              "quote": "غناء : طارق العربي طرقان"
+            },
+            {
+              "source": "ma3azef.com",
+              "url": "https://ma3azef.com/%D9%81%D9%86%D8%A7%D9%86%D9%88%D9%86/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86-%D8%B7%D8%A7%D8%B1%D9%82-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A-%D8%B7%D8%B1%D9%82%D8%A7%D9%86",
+              "quote": "لأغنية سيمبا، يؤدّيها رجل سَمِح الملامح"
+            }
+          ]
+        },
+        {
+          "key": "singer-susan",
+          "variant": "theme-singer",
+          "difficulty": "hard",
+          "brief": "شارة «سوسان» العربية بصوت طارق العربي طرقان. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "سوسان",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة سوسان؟",
+          "options": [
+            "طارق العربي طرقان",
+            "رشا رزق",
+            "سونيا بيطار",
+            "عاصم سكر"
+          ],
+          "reasons": [
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول.",
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال.",
+            "«عاصم سكر»: من أصوات شارات الأكشن."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D9%85%D8%BA%D8%A7%D9%85%D8%B1%D8%A7%D8%AA-%D8%B3%D9%88%D8%B3%D8%A7%D9%86",
+              "quote": "غناء : طارق العربي طرقان"
+            },
+            {
+              "source": "ma3azef.com",
+              "url": "https://ma3azef.com/%D9%81%D9%86%D8%A7%D9%86%D9%88%D9%86/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86-%D8%B7%D8%A7%D8%B1%D9%82-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A-%D8%B7%D8%B1%D9%82%D8%A7%D9%86",
+              "quote": "فمنها أغنية سيمبا وأسرارُ المحيط وسوسان"
+            }
+          ]
+        },
+        {
+          "key": "singer-mowgli",
+          "variant": "theme-singer",
+          "difficulty": "hard",
+          "brief": "شارة «ماوكلي» العربية بصوت ثائرة حويجة. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "ماوكلي",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّت ماوكلي مع طارق العربي طرقان؟",
+          "options": [
+            "ثائرة حويجة",
+            "رشا رزق",
+            "سونيا بيطار",
+            "عنان الخياط"
+          ],
+          "reasons": [
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول.",
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال.",
+            "«عنان الخياط»: صوت أبطال الديجيتال الثالث."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D9%85%D8%A7%D9%88%D9%83%D9%84%D9%8A",
+              "quote": "غناء : ثائرة حويجة - طارق العربي طرقان"
+            },
+            {
+              "source": "elcinema.com",
+              "url": "https://elcinema.com/person/1979662/",
+              "quote": "أدائه بالاشتراك مع الفنانة المبدعة ثائرة حويجة"
+            }
+          ]
+        },
+        {
+          "key": "singer-dodge",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «الرمية الملتهبة» العربية بصوت طارق العربي طرقان. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "الرمية الملتهبة",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة الرمية الملتهبة؟",
+          "options": [
+            "طارق العربي طرقان",
+            "عاصم سكر",
+            "سامي كلارك",
+            "رشا رزق"
+          ],
+          "reasons": [
+            "«عاصم سكر»: من أصوات شارات الأكشن.",
+            "«سامي كلارك»: صوت شارات الجيل الأقدم.",
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D8%AA%D9%87%D8%A8%D8%A9",
+              "quote": "غناء : طارق العربي طرقان - ديمة"
+            },
+            {
+              "source": "elcinema.com",
+              "url": "https://elcinema.com/person/1979662/",
+              "quote": "Dodge Danpei 1991 - مسلسل - رسوم متحركة (غناء)"
+            }
+          ]
+        },
+        {
+          "key": "singer-dragon-ball",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «دراغون بول» العربية بصوت عاصم سكر. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "دراغون بول",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى دراغون بول مع طارق العربي طرقان؟",
+          "options": [
+            "عاصم سكر",
+            "سامي كلارك",
+            "رشا رزق",
+            "سونيا بيطار"
+          ],
+          "reasons": [
+            "«سامي كلارك»: صوت شارات الجيل الأقدم.",
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول.",
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%AF%D8%B1%D8%A7%D8%BA%D9%88%D9%86-%D8%A8%D9%88%D9%84",
+              "quote": "غناء : عاصم سكر - طارق العربي طرقان"
+            },
+            {
+              "source": "ma3azef.com",
+              "url": "https://ma3azef.com/%D9%81%D9%86%D8%A7%D9%86%D9%88%D9%86/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86-%D8%B7%D8%A7%D8%B1%D9%82-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A-%D8%B7%D8%B1%D9%82%D8%A7%D9%86",
+              "quote": "ودراغون بول، كانت دائمًا من نصيب الفنان عاصم سكَّر"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A7%D8%B5%D9%85_%D8%B3%D9%83%D8%B1",
+              "quote": "وأدى عدداً من الشارات … من أبرزها «دراغون بول»"
+            }
+          ]
+        },
+        {
+          "key": "singer-sabiq",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «سابق ولاحق» العربية بصوت عاصم سكر. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "سابق ولاحق",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة سابق ولاحق؟",
+          "options": [
+            "عاصم سكر",
+            "سامي كلارك",
+            "رشا رزق",
+            "عنان الخياط"
+          ],
+          "reasons": [
+            "«سامي كلارك»: صوت شارات الجيل الأقدم.",
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول.",
+            "«عنان الخياط»: صوت أبطال الديجيتال الثالث."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%B3%D8%A7%D8%A8%D9%82-%D9%88%D9%84%D8%A7%D8%AD%D9%82",
+              "quote": "غناء : عاصم سكر - سونيا بيطار - طارق العربي طرقان"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A7%D8%B5%D9%85_%D8%B3%D9%83%D8%B1",
+              "quote": "من أبرزها «دراغون بول» و«هزيم الرعد» و«صقور الأرض» و«سابق ولاحق»"
+            }
+          ]
+        },
+        {
+          "key": "singer-hazeem",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «هزيم الرعد» العربية بصوت عاصم سكر. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "هزيم الرعد",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة هزيم الرعد؟",
+          "options": [
+            "عاصم سكر",
+            "طارق العربي طرقان",
+            "سامي كلارك",
+            "رشا رزق"
+          ],
+          "reasons": [
+            "«طارق العربي طرقان»: لحّن كثير من الشارات، فيختلط على الناس مين غنّى.",
+            "«سامي كلارك»: صوت شارات الجيل الأقدم.",
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A7%D8%B5%D9%85_%D8%B3%D9%83%D8%B1",
+              "quote": "وأدى عدداً من الشارات … «هزيم الرعد»"
+            },
+            {
+              "source": "ma3azef.com",
+              "url": "https://ma3azef.com/%D9%81%D9%86%D8%A7%D9%86%D9%88%D9%86/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86-%D8%B7%D8%A7%D8%B1%D9%82-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A-%D8%B7%D8%B1%D9%82%D8%A7%D9%86",
+              "quote": "كهزيم الرعد ... من نصيب الفنان عاصم سكَّر"
+            }
+          ]
+        },
+        {
+          "key": "singer-treasure",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «جزيرة الكنز» العربية بصوت سامي كلارك. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "جزيرة الكنز",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة جزيرة الكنز؟",
+          "options": [
+            "سامي كلارك",
+            "طارق العربي طرقان",
+            "عاصم سكر",
+            "رشا رزق"
+          ],
+          "reasons": [
+            "«طارق العربي طرقان»: لحّن كثير من الشارات، فيختلط على الناس مين غنّى.",
+            "«عاصم سكر»: من أصوات شارات الأكشن.",
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D9%83%D9%86%D8%B2",
+              "quote": "غناء : سامي كلارك"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9_%D8%A7%D9%84%D9%83%D9%86%D8%B2_%28%D8%A3%D9%86%D9%85%D9%8A%29",
+              "quote": "وغنى «سامي كلارك» أغنية المقدمة"
+            }
+          ]
+        },
+        {
+          "key": "singer-grendizer",
+          "variant": "theme-singer",
+          "difficulty": "easy",
+          "brief": "شارة «جريندايزر» العربية بصوت سامي كلارك. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "جريندايزر",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى شارة جريندايزر؟",
+          "options": [
+            "سامي كلارك",
+            "طارق العربي طرقان",
+            "عاصم سكر",
+            "رشا رزق"
+          ],
+          "reasons": [
+            "«طارق العربي طرقان»: لحّن كثير من الشارات، فيختلط على الناس مين غنّى.",
+            "«عاصم سكر»: من أصوات شارات الأكشن.",
+            "«رشا رزق»: صوت أشهر شارات سبيستون، والكل يقولها أول."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%AC%D8%B1%D8%A7%D9%86%D8%AF%D8%A7%D9%8A%D8%B2%D8%B1",
+              "quote": "غناء : سامي كلارك"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%AC%D8%B1%D9%8A%D9%86%D8%AF%D8%A7%D9%8A%D8%B2%D8%B1",
+              "quote": "أغنية البداية … وغناء الفنان اللبناني سامي كلارك"
+            }
+          ]
+        },
+        {
+          "key": "singer-pokemon",
+          "variant": "theme-singer",
+          "difficulty": "medium",
+          "brief": "شارة «بوكيمون» العربية بصوت طارق العربي طرقان. مصدرين للصوت نفسه، مو للحن.",
+          "subject": [
+            "بوكيمون",
+            "شارة سبيستون"
+          ],
+          "prompt": "مين غنّى بوكيمون مع بسام الحسوني؟",
+          "options": [
+            "طارق العربي طرقان",
+            "عاصم سكر",
+            "سامي كلارك",
+            "سونيا بيطار"
+          ],
+          "reasons": [
+            "«عاصم سكر»: من أصوات شارات الأكشن.",
+            "«سامي كلارك»: صوت شارات الجيل الأقدم.",
+            "«سونيا بيطار»: من أصوات شارات سبيستون، ومعروفة بأبطال الديجيتال."
+          ],
+          "readings": [
+            {
+              "source": "arabicshara.wixsite.com",
+              "url": "https://arabicshara.wixsite.com/shara/post/%D8%A8%D9%88%D9%83%D9%8A%D9%85%D9%88%D9%86",
+              "quote": "غناء : رشا رزق - طارق العربي طرقان - بسام الحسوني"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D9%83%D9%8A%D9%85%D9%88%D9%86_%28%D8%A3%D9%86%D9%85%D9%8A%29",
+              "quote": "غناء: طارق العربي طرقان، بسام الحسوني"
+            }
+          ]
+        }
+      ],
+      "capacity": 21
+    },
+    {
+      "familyKey": "channel-story",
+      "name": "قصة سبيستون",
+      "description": "قصة القناة نفسها: وين بدت، وين مقرها، مين أسسها، كواكبها وشعارها. السؤال بنصه وخياراته الأربعة من البنك، وكل حقيقة لها مصدرين. ممنوع مركز الدبلجة (برا السكوب)، وسنة مقر دبي (المصادر مختلفة: 2003 و2004)، و«دبي» خيار في سؤال أول مقر.",
+      "playerSolve": "قناة كبرت عليها وما تدري عن قصتها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "channel-story",
+          "name": "قصة القناة",
+          "brief": "سؤال مباشر عن القناة من البنك"
+        }
+      ],
+      "bank": [
+        {
+          "key": "history-first-tv",
+          "variant": "channel-story",
+          "difficulty": "medium",
+          "brief": "سبيستون بدت على تلفزيون أي دولة؟ الجواب: البحرين.",
+          "subject": [
+            "سبيستون first-tv"
+          ],
+          "prompt": "سبيستون بدت على تلفزيون أي دولة؟",
+          "options": [
+            "البحرين",
+            "سوريا",
+            "الإمارات",
+            "الكويت"
+          ],
+          "reasons": [
+            "«سوريا»: مقرها الأول في دمشق، فيختلط على الناس.",
+            "«الإمارات»: مقرها الثاني في دبي، فيختلط على الناس.",
+            "«الكويت»: خليجية مثل البحرين."
+          ],
+          "readings": [
+            {
+              "source": "aljazeera.net",
+              "url": "https://www.aljazeera.net/news/ebusiness/2003/10/18/%D8%B3%D8%A8%D9%8A%D8%B3-%D8%AA%D9%88%D9%86-%D8%AA%D8%B3%D8%AA%D8%AB%D9%85%D8%B1-200-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%84%D9%84%D8%A8%D8%AB",
+              "quote": "من أستوديوهات تلفزيون البحرين في مارس/ آذار 2000"
+            },
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "فقرة أطفال ضمن تلفزيون البحرين الحكومي"
+            }
+          ]
+        },
+        {
+          "key": "history-first-hq",
+          "variant": "channel-story",
+          "difficulty": "medium",
+          "brief": "وين كان أول مقر لسبيستون؟ الجواب: دمشق.",
+          "subject": [
+            "سبيستون first-hq"
+          ],
+          "prompt": "وين كان أول مقر لسبيستون؟",
+          "options": [
+            "دمشق",
+            "بيروت",
+            "القاهرة",
+            "عمّان"
+          ],
+          "reasons": [
+            "«بيروت»: مدينة إعلام معروفة في الشام.",
+            "«القاهرة»: مدينة دبلجة وإنتاج معروفة.",
+            "«عمّان»: قريبة من دمشق."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "لها مقران؛ الأول في دمشق"
+            },
+            {
+              "source": "egyptianstreets.com",
+              "url": "https://egyptianstreets.com/2021/08/29/spacetoon-reliving-childhood-through-every-theme-song/",
+              "quote": "in 2004, Spacetoon launched its second headquarters in Dubai"
+            },
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "من مقرها في المنطقة الحرة بدمشق"
+            }
+          ]
+        },
+        {
+          "key": "history-second-hq",
+          "variant": "channel-story",
+          "difficulty": "easy",
+          "brief": "وين المقر الثاني لسبيستون؟ الجواب: دبي.",
+          "subject": [
+            "سبيستون second-hq"
+          ],
+          "prompt": "وين المقر الثاني لسبيستون؟",
+          "options": [
+            "دبي",
+            "الرياض",
+            "الدوحة",
+            "عمّان"
+          ],
+          "reasons": [
+            "«الرياض»: أكبر جمهور للقناة، فيخطر على البال.",
+            "«الدوحة»: فيها قنوات أطفال معروفة.",
+            "«عمّان»: قريبة من المقر الأول."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "والثاني افتتح في 2003 في دبي"
+            },
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "من مقرها الثاني بالمدينة الإعلامية في دبي"
+            },
+            {
+              "source": "egyptianstreets.com",
+              "url": "https://egyptianstreets.com/2021/08/29/spacetoon-reliving-childhood-through-every-theme-song/",
+              "quote": "second headquarters in Dubai"
+            }
+          ]
+        },
+        {
+          "key": "history-gone-planet",
+          "variant": "channel-story",
+          "difficulty": "medium",
+          "brief": "أي كوكب انشال من سبيستون وما رجع؟ الجواب: تاريخ.",
+          "subject": [
+            "سبيستون gone-planet"
+          ],
+          "prompt": "أي كوكب انشال من سبيستون وما رجع؟",
+          "options": [
+            "تاريخ",
+            "زمردة",
+            "أبجد",
+            "بون بون"
+          ],
+          "reasons": [
+            "«زمردة»: باقي على القناة.",
+            "«أبجد»: باقي على القناة.",
+            "«بون بون»: باقي على القناة."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "إلا أن كوكب علوم عاد … كوكب أفلام"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Spacetoon_Arabic",
+              "quote": "[[History]]''' (Former 2000-2013)"
+            }
+          ]
+        },
+        {
+          "key": "history-slogan",
+          "variant": "channel-story",
+          "difficulty": "easy",
+          "brief": "وش شعار قناة سبيستون؟ الجواب: قناة شباب المستقبل.",
+          "subject": [
+            "سبيستون slogan"
+          ],
+          "prompt": "وش شعار قناة سبيستون؟",
+          "options": [
+            "قناة شباب المستقبل",
+            "قناة أبطال الغد",
+            "قناة جيل المستقبل",
+            "قناة أحلام الصغار"
+          ],
+          "reasons": [
+            "«قناة أبطال الغد»: قريب في المعنى.",
+            "«قناة جيل المستقبل»: قريب من الشعار الصحيح بكلمة.",
+            "«قناة أحلام الصغار»: شعار يركب على قناة أطفال."
+          ],
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "«قَناةُ شَبابِ المُسْتَقبَل» هي الشعارُ الرسمي للقناة"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Spacetoon_Arabic",
+              "quote": "slogan = قناة شباب المستقبل (slogan)"
+            }
+          ]
+        },
+        {
+          "key": "history-founder",
+          "variant": "channel-story",
+          "difficulty": "hard",
+          "brief": "مين مؤسس قناة سبيستون؟ الجواب: فايز الصباغ.",
+          "subject": [
+            "سبيستون founder"
+          ],
+          "prompt": "مين مؤسس قناة سبيستون؟",
+          "options": [
+            "فايز الصباغ",
+            "طارق العربي طرقان",
+            "عاصم سكر",
+            "بسام الحسوني"
+          ],
+          "reasons": [
+            "«طارق العربي طرقان»: اسمه أشهر اسم في شارات القناة.",
+            "«عاصم سكر»: من أصوات الشارات.",
+            "«بسام الحسوني»: من أصوات الشارات."
+          ],
+          "readings": [
+            {
+              "source": "egyptianstreets.com",
+              "url": "https://egyptianstreets.com/2021/08/29/spacetoon-reliving-childhood-through-every-theme-song/",
+              "quote": "Maher Al Hag and Fayez Al-Sabbagh"
+            },
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "الشريكان ماهر وفايز (حاج ويس الصباغ)"
+            },
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Spacetoon",
+              "quote": "founder = Fayez Al-Sabbagh"
+            }
+          ]
+        },
+        {
+          "key": "history-app",
+          "variant": "channel-story",
+          "difficulty": "easy",
+          "brief": "وش اسم تطبيق سبيستون للمشاهدة؟ الجواب: سبيستون غو.",
+          "subject": [
+            "سبيستون app"
+          ],
+          "prompt": "وش اسم تطبيق سبيستون للمشاهدة؟",
+          "options": [
+            "سبيستون غو",
+            "سبيستون بلس",
+            "سبيستون بلاي",
+            "سبيستون ستار"
+          ],
+          "reasons": [
+            "«سبيستون بلس»: اسم دارج لتطبيقات المشاهدة.",
+            "«سبيستون بلاي»: اسم دارج لتطبيقات المشاهدة.",
+            "«سبيستون ستار»: اسم يركب على القناة."
+          ],
+          "readings": [
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Spacetoon_Go",
+              "quote": "Spacetoon Go is a streaming service"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86_%D8%BA%D9%88",
+              "quote": "سبيستون غو (Spacetoon Go) هي خدمة ترفيهية"
+            }
+          ]
+        },
+        {
+          "key": "history-youth-channel",
+          "variant": "channel-story",
+          "difficulty": "medium",
+          "brief": "وش اسم قناة سبيستون للشباب؟ الجواب: سبيس باور.",
+          "subject": [
+            "سبيستون youth-channel"
+          ],
+          "prompt": "وش اسم قناة سبيستون للشباب؟",
+          "options": [
+            "سبيس باور",
+            "سبيستون بلس",
+            "سبيس تينز",
+            "سبيس ستار"
+          ],
+          "reasons": [
+            "«سبيستون بلس»: اسم يركب على قناة ثانية.",
+            "«سبيس تينز»: «تينز» تعني مراهقين، فتركب.",
+            "«سبيس ستار»: يبدأ بنفس الكلمة."
+          ],
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "فقرة سبيس باور (شبابية عربية) لمسلسلات الأنيمي"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Space_Power_TV",
+              "quote": "an Arabic channel within the [[Spacetoon]] group directed at youth"
+            }
+          ]
+        },
+        {
+          "key": "history-planet-count",
+          "variant": "channel-story",
+          "difficulty": "medium",
+          "brief": "كم كان عدد كواكب سبيستون بالبداية؟ الجواب: 10.",
+          "subject": [
+            "سبيستون planet-count"
+          ],
+          "prompt": "كم كان عدد كواكب سبيستون بالبداية؟",
+          "options": [
+            "10",
+            "7",
+            "8",
+            "12"
+          ],
+          "reasons": [
+            "«7»: عددها بعد ما قلّت سنة 2013.",
+            "«8»: قريب من العدد الصحيح.",
+            "«12»: رقم يركب على عدد كبير."
+          ],
+          "readings": [
+            {
+              "source": "egyptianstreets.com",
+              "url": "https://egyptianstreets.com/2021/08/29/spacetoon-reliving-childhood-through-every-theme-song/",
+              "quote": "the channel categorized its shows based on 10 virtual planets"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "من عشرة كواكب إلى سبعة كواكب"
+            }
+          ]
+        }
+      ],
+      "capacity": 9
+    },
+    {
+      "familyKey": "channel-years",
+      "name": "سنوات سبيستون",
+      "description": "سنة من تاريخ القناة على مؤشر 1990 إلى 2026، والأقرب يفوز. السؤال ورقمه ومؤشره من البنك، وكل سنة لها مصدرين متفقين. سنة وحدة بالكثير في التحدي. إضافة صغيرة: السنوات المؤكدة قليلة.",
+      "playerSolve": "تقدّرها من عمرك أيامها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "channel-year",
+          "name": "سنة من تاريخ القناة",
+          "brief": "أي سنة …؟ مؤشر 1990 إلى 2026",
+          "closestSliderMode": "numeric-range"
+        }
+      ],
+      "bank": [
+        {
+          "key": "year-launch",
+          "variant": "channel-year",
+          "difficulty": "easy",
+          "brief": "أي سنة بدت سبيستون؟ الجواب 2000.",
+          "subject": [
+            "سنة سبيستون launch"
+          ],
+          "prompt": "أي سنة بدت سبيستون؟",
+          "correctValue": 2000,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1990,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "aljazeera.net",
+              "url": "https://www.aljazeera.net/news/ebusiness/2003/10/18/%D8%B3%D8%A8%D9%8A%D8%B3-%D8%AA%D9%88%D9%86-%D8%AA%D8%B3%D8%AA%D8%AB%D9%85%D8%B1-200-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%84%D9%84%D8%A8%D8%AB",
+              "quote": "من أستوديوهات تلفزيون البحرين في مارس/ آذار 2000"
+            },
+            {
+              "source": "egyptianstreets.com",
+              "url": "https://egyptianstreets.com/2021/08/29/spacetoon-reliving-childhood-through-every-theme-song/",
+              "quote": "On 15 March 2000, Spacetoon officially launched"
+            }
+          ]
+        },
+        {
+          "key": "year-independent",
+          "variant": "channel-year",
+          "difficulty": "medium",
+          "brief": "أي سنة صارت سبيستون قناة مستقلة؟ الجواب 2002.",
+          "subject": [
+            "سنة سبيستون independent"
+          ],
+          "prompt": "أي سنة صارت سبيستون قناة مستقلة؟",
+          "correctValue": 2002,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1990,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "egyptianstreets.com",
+              "url": "https://egyptianstreets.com/2021/08/29/spacetoon-reliving-childhood-through-every-theme-song/",
+              "quote": "until 12 January 2002 when the contract ended"
+            },
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "وانطلقت كقناة مستقلة في 2002"
+            },
+            {
+              "source": "ketaeb.com",
+              "url": "https://ketaeb.com/2024/06/20/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86-%D9%82%D9%86%D8%A7%D8%A9-%D8%AE%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84/",
+              "quote": "ببثها الرسمي في ٢٠٠٢م كقناة مستقلة"
+            }
+          ]
+        },
+        {
+          "key": "year-english-start",
+          "variant": "channel-year",
+          "difficulty": "hard",
+          "brief": "أي سنة انطلقت سبيستون الإنجليزية؟ الجواب 2005.",
+          "subject": [
+            "سنة سبيستون english-start"
+          ],
+          "prompt": "أي سنة انطلقت سبيستون الإنجليزية؟",
+          "correctValue": 2005,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1990,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Spacetoon_English",
+              "quote": "Spacetoon English was launched in April 1, 2005"
+            },
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Spacetoon",
+              "quote": "On 1 April 2005, Spacetoon launched a second channel"
+            }
+          ]
+        },
+        {
+          "key": "year-english-end",
+          "variant": "channel-year",
+          "difficulty": "hard",
+          "brief": "أي سنة توقفت سبيستون الإنجليزية؟ الجواب 2011.",
+          "subject": [
+            "سنة سبيستون english-end"
+          ],
+          "prompt": "أي سنة توقفت سبيستون الإنجليزية؟",
+          "correctValue": 2011,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1990,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Spacetoon_English",
+              "quote": "On January 1, 2011, Spacetoon English closed down"
+            },
+            {
+              "source": "en.wikipedia.org",
+              "url": "https://en.wikipedia.org/wiki/Spacetoon",
+              "quote": "On 1 January 2011, Spacetoon English closed down"
+            }
+          ]
+        },
+        {
+          "key": "year-power-end",
+          "variant": "channel-year",
+          "difficulty": "medium",
+          "brief": "أي سنة توقفت قناة سبيس باور؟ الجواب 2014.",
+          "subject": [
+            "سنة سبيستون power-end"
+          ],
+          "prompt": "أي سنة توقفت قناة سبيس باور؟",
+          "correctValue": 2014,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1990,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "سبيس باور (2008 – 2014)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Space_Power_TV",
+              "quote": "The channel was stopped broadcasting on the twenty-eighth of April 2014"
+            }
+          ]
+        },
+        {
+          "key": "year-power-start",
+          "variant": "channel-year",
+          "difficulty": "medium",
+          "brief": "أي سنة انطلقت قناة سبيس باور؟ الجواب 2008.",
+          "subject": [
+            "سنة سبيستون power-start"
+          ],
+          "prompt": "أي سنة انطلقت قناة سبيس باور؟",
+          "correctValue": 2008,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1990,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "aranime.art",
+              "url": "https://www.aranime.art/post/448",
+              "quote": "سبيس باور (2008 – 2014)"
+            },
+            {
+              "source": "spacetoon.fandom.com",
+              "url": "https://spacetoon.fandom.com/wiki/Space_Power_TV",
+              "quote": "experimental broadcast of the channel began on March 8, 2008"
+            }
+          ]
+        },
+        {
+          "key": "year-go-app",
+          "variant": "channel-year",
+          "difficulty": "medium",
+          "brief": "أي سنة نزل تطبيق سبيستون غو؟ الجواب 2019.",
+          "subject": [
+            "سنة سبيستون go-app"
+          ],
+          "prompt": "أي سنة نزل تطبيق سبيستون غو؟",
+          "correctValue": 2019,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1990,
+            "max": 2026,
+            "step": 1,
+            "displayFormat": "calendar-year"
+          },
+          "readings": [
+            {
+              "source": "ar.wikipedia.org",
+              "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D9%8A%D8%B3%D8%AA%D9%88%D9%86",
+              "quote": "صدر هذا التطبيق في مُنتصف عام 2019"
+            },
+            {
+              "source": "mac-topia.com",
+              "url": "https://mac-topia.com/spacetoon-go/",
+              "quote": "يوم 22 مايو 2019 من قبل الشركة المالكة"
+            }
+          ]
+        }
+      ],
+      "capacity": 7
+    },
+    {
+      "familyKey": "planet-colour-recall",
+      "name": "تذكّر لون الكوكب",
+      "description": "لقطة أصلية من أغنية الكوكب الرسمية على قناة سبيستون، ممسوح منها اسم الكوكب، تنعرض بالألوان ثم تصير أبيض وأسود، واللاعب يختار درجة اللون. المراجع يرفع اللقطة بنفسه من الرابط في البنك: ممنوع رسم، وممنوع لقطة من برا القناة. السؤال ما يذكر اسم اللون. المحرك يقيس اللون من اللقطة.",
+      "playerSolve": "تتذكر الكوكب زين، بس الدرجة تضيع.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "imageAcquisition": "upload",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "planet-frame",
+          "name": "لقطة من الكوكب",
+          "brief": "تذكّر لون جزء واضح من الكوكب",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "bank": [
+        {
+          "key": "planet-colour-comedy",
+          "variant": "planet-frame",
+          "difficulty": "medium",
+          "brief": "لقطة من أغنية كوكب كوميديا الرسمية: الأرض صفراء. الجزء اللي ينقاس لونه (colourTargetPart): the yellow ground of the planet — أرض الكوكب",
+          "subject": [
+            "كوكب كوميديا",
+            "سبيستون"
+          ],
+          "prompt": "تذكّر لون أرض كوكب كوميديا",
+          "readings": [
+            {
+              "source": "Spacetoon (YouTube)",
+              "url": "https://www.youtube.com/watch?v=4SO1Nq2QSmo",
+              "quote": "سبيستون - أغنية كوكب كوميديا"
+            }
+          ],
+          "colourTargetPart": "the yellow ground of the planet — أرض الكوكب",
+          "pictureShows": "a real frame of the official planet song, never a drawing",
+          "pictureHides": [
+            "the planet's written name and slogan",
+            "the channel's logo"
+          ]
+        },
+        {
+          "key": "planet-colour-zumurruda",
+          "variant": "planet-frame",
+          "difficulty": "medium",
+          "brief": "لقطة من أغنية كوكب زمردة الرسمية: الممشى وردي. الجزء اللي ينقاس لونه (colourTargetPart): the pink walkway of the planet — ممشى الكوكب",
+          "subject": [
+            "كوكب زمردة",
+            "سبيستون"
+          ],
+          "prompt": "تذكّر لون ممشى كوكب زمردة",
+          "readings": [
+            {
+              "source": "Spacetoon (YouTube)",
+              "url": "https://www.youtube.com/watch?v=rg7ln3q_NBE",
+              "quote": "سبيستون - أغنية كوكب زمردة"
+            }
+          ],
+          "colourTargetPart": "the pink walkway of the planet — ممشى الكوكب",
+          "pictureShows": "a real frame of the official planet song, never a drawing",
+          "pictureHides": [
+            "the planet's written name and slogan",
+            "the channel's logo"
+          ]
+        },
+        {
+          "key": "planet-colour-science",
+          "variant": "planet-frame",
+          "difficulty": "medium",
+          "brief": "لقطة من أغنية كوكب علوم الرسمية: الأرض خضراء. الجزء اللي ينقاس لونه (colourTargetPart): the green ground of the planet — أرض الكوكب",
+          "subject": [
+            "كوكب علوم",
+            "سبيستون"
+          ],
+          "prompt": "تذكّر لون أرض كوكب علوم",
+          "readings": [
+            {
+              "source": "Spacetoon (YouTube)",
+              "url": "https://www.youtube.com/watch?v=t4dPIuxNd_Y",
+              "quote": "سبيستون - أغنية كوكب علوم"
+            }
+          ],
+          "colourTargetPart": "the green ground of the planet — أرض الكوكب",
+          "pictureShows": "a real frame of the official planet song, never a drawing",
+          "pictureHides": [
+            "the planet's written name and slogan",
+            "the channel's logo"
+          ]
+        },
+        {
+          "key": "planet-colour-abjad",
+          "variant": "planet-frame",
+          "difficulty": "medium",
+          "brief": "لقطة من أغنية كوكب أبجد الرسمية: الوجه أصفر. الجزء اللي ينقاس لونه (colourTargetPart): the round smiling face — الوجه الضاحك",
+          "subject": [
+            "كوكب أبجد",
+            "سبيستون"
+          ],
+          "prompt": "تذكّر لون وجه كوكب أبجد الضاحك",
+          "readings": [
+            {
+              "source": "Spacetoon (YouTube)",
+              "url": "https://www.youtube.com/watch?v=_Y27AAE29rc",
+              "quote": "سبيستون - أغنية كوكب أبجد"
+            }
+          ],
+          "colourTargetPart": "the round smiling face — الوجه الضاحك",
+          "pictureShows": "a real frame of the official planet song, never a drawing",
+          "pictureHides": [
+            "the planet's written name and slogan",
+            "the channel's logo"
+          ]
+        },
+        {
+          "key": "planet-colour-sport",
+          "variant": "planet-frame",
+          "difficulty": "medium",
+          "brief": "لقطة من أغنية كوكب رياضة الرسمية: الملعب أخضر. الجزء اللي ينقاس لونه (colourTargetPart): the playing field of the table-football game — أرض الملعب",
+          "subject": [
+            "كوكب رياضة",
+            "سبيستون"
+          ],
+          "prompt": "تذكّر لون ملعب كوكب رياضة",
+          "readings": [
+            {
+              "source": "Spacetoon (YouTube)",
+              "url": "https://www.youtube.com/watch?v=qLIAfgfrT3s",
+              "quote": "سبيستون - أغنية كوكب رياضة"
+            }
+          ],
+          "colourTargetPart": "the playing field of the table-football game — أرض الملعب",
+          "pictureShows": "a real frame of the official planet song, never a drawing",
+          "pictureHides": [
+            "the planet's written name and slogan",
+            "the channel's logo"
+          ]
         }
       ],
       "capacity": 5

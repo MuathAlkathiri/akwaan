@@ -51,7 +51,8 @@ refused as `FIXED_PROMPT_NOT_USED`. Write the sentence the template gives,
 word for word.
 
 ## Item Structure
-1 Prompt (Text). Exactly 1 image.
+1 Prompt (Text). Exactly 1 image. In the Music World only, exactly 1 sound of
+3 seconds or less instead (see Music World specialization).
 
 **Every Bomb item carries an image** (Product decision 2026-11-22, roadmap §23.4).
 A text-only item is not a Bomb item. This holds for every World and every
@@ -68,10 +69,10 @@ unspent for that account.
 Brevity must preserve uniqueness.
 
 ## Modality Constraints
-- Required: `image` — exactly one, on every item.
+- Required: `image` — exactly one, on every item but a Music sound item.
 - FORBIDDEN: `none` (text-only). Forward authoring only: text-only items that
   already exist keep running, and the runtime contract still accepts them.
-- FORBIDDEN: `audio` (Clock continuous mechanics do not support audio-driven items).
+- FORBIDDEN: `audio`, in every World but Music (roadmap §25.2, owner 2026-12-27).
 
 ## Mechanic-Native Quality Bar
 - Fast-Answer Naming: Prefer the SHORTEST widely recognized unique designation.
@@ -127,13 +128,30 @@ When Bomb is used with the Puzzles World, items are 100% rapid visual
 micro-puzzles (shape recognition, pattern step, visual count, spatial
 transformation), not trivia. No name-completion templates.
 
+### Music World specialization
+
+A Music item may be one sound instead of one picture (owner, 2026-12-27):
+
+- 3 seconds at most, played by itself on the shared screen. The clock waits for
+  the clip; a clip that cannot play costs the team nothing.
+- Only a song people recognise from those 3 seconds. A doubtful one is refused.
+- The answer (song or cartoon name, or the hidden word) is never sung or spoken
+  in the clip.
+- The engine writes it whole from the approved «من أول نغمة» clip of a live
+  question in the same Scope: no other source, no model. A person hears every
+  one in review.
+- One question in three at most is a sound, and never the first of a run.
+- Prompts: «وش اسم الأغنية؟»; in سبيستون «الشارة من أي كرتون؟» and «كمّل الشارة».
+  «من أي كرتون؟» is allowed in سبيستون's Bomb only.
+
 ## Anti-Patterns
 - Complex multi-step reasoning.
 - Long prompts.
-- Audio media.
+- Audio media outside the Music World, or longer than 3 seconds.
 - A text-only item, in any World.
 
 ## QA Gates
 - `BOMB_FAST_ANSWER_UNIQUENESS`
-- `NO_AUDIO`
-- `BOMB_ITEM_IMAGE_REQUIRED`
+- `NO_AUDIO` (every World but Music)
+- `BOMB_CLIP_SOURCE_REQUIRED`, `BOMB_CLIP_TOO_LONG` (Music sound items)
+- `BOMB_ITEM_IMAGE_REQUIRED` (every item but a Music sound item)

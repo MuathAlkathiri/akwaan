@@ -10,10 +10,17 @@
   (MBC3-only, Egyptian-dialect Disney dubs) are out (owner, Gate 1,
   2026-12-11).
 - Source list: the owner's 30 themes (S057–S086 of
-  `music_challenge_songs_updated.csv`). «يا طيبة», «أنا وأخي» and «أنا وأختي»
-  are channel songs, not cartoon themes: they never enter a family whose
-  answer is a cartoon's name. The first version asks only the owner's list;
-  the engine does not name themes of its own (owner, 2026-12-11).
+  `music_challenge_songs_updated.csv`), plus the themes and channel songs added
+  on 2026-12-27, each with an original Arabic recording found. «يا طيبة», «أنا
+  وأخي», «أنا وأختي» and the planets' songs are channel songs, not cartoon
+  themes: من أول نغمة asks them by the song's own name (owner, 2026-12-27), and
+  they never enter a family whose answer is a cartoon's name. The engine asks
+  only the list; it does not name themes of its own (owner, 2026-12-11).
+- Included (owner, 2026-12-27): القنبلة's two sounds of 3 seconds or less,
+  «الشارة من أي كرتون؟» and «كمّل الشارة»; the channel itself in اقرأ خصمك and
+  مين أقرب: which planet a cartoon was on, planet slogans and colours, who sang
+  a theme, the channel's story and its years. The rule against «من أي كرتون؟»
+  is reversed for this Scope's القنبلة only; the rest of Music keeps it.
 - Included: naming the cartoon from its Arabic theme (من أول نغمة); later,
   theme-to-cartoon from a lyric, lyric completion within four words (six for the Bomb's missing word, D-141), the voice
   of a theme, singing a theme (voice mimicry), the original show's year, and a

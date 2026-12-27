@@ -69,9 +69,26 @@ artist the clue is the genre:
 «تيكو», «Tico of the Seven Seas». A follower of Spacetoon knows it; a casual
 player may not, which is what the auction prices.
 
+## 4 · A channel song (2026-12-27)
+
+«يا طيبة»: `prompt` «وش اسم الأغنية؟», clue «أغنية من القناة», answers «يا طيبة»,
+«ياطيبة». The clip stops before the name is sung.
+
+## 5 · القنبلة sound (2026-12-27)
+
+`theme-clip`: 3 seconds of a live theme, `prompt` «الشارة من أي كرتون؟», answers
+those of the live question. `theme-last-word`: the clip stops before the last
+word of a line in the `lyric-missing-word` bank, `prompt` «كمّل الشارة», answer
+that word. The engine writes both; no model is asked.
+
+## 6 · اقرأ خصمك from the bank (2026-12-27)
+
+«القناص» على أي كوكب؟ → مغامرات, with أكشن as the trap. Everything, the wrong
+options and why each is wrong included, is fixed in the bank.
+
 ## Never
 
-- «يا طيبة», «أنا وأخي», «أنا وأختي»: channel songs, no cartoon to name.
+- «يا طيبة», «أنا وأخي», «أنا وأختي» asked as cartoons: they are channel songs.
 - «لا تبكي يا صغيري»: a song of أبطال الديجيتال, not a cartoon.
 - A remake («… الجديدة»), cover, piano version, karaoke or medley as the clip.
 - «طارق العربي طرقان» as a clue: he composed many themes others sang, and no
