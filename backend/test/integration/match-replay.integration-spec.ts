@@ -50,9 +50,12 @@ import {
   GAMEPLAY_RUNTIME_REPOSITORY,
   GameplayRuntimeRepository,
 } from '../../src/modules/live-game-sessions/domain/gameplay-runtime.repository';
-import { BOMB_MODE_KEY } from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
+import {
+  BOMB_MODE_KEY,
+  BOMB_SKIP_LOCK_MS,
+  BOMB_UNSPENT_MS,
+} from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
 import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
-import { BOMB_SKIP_LOCK_MS } from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
 import { CLOSEST_MODE_KEY } from '../../src/modules/live-game-sessions/domain/closest-gameplay.plugin';
 import { ONE_CLUE_MODE_KEY } from '../../src/modules/live-game-sessions/domain/one-clue-gameplay.plugin';
 import { RYO_MODE_KEY } from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
@@ -550,6 +553,14 @@ describe('match replay integration', () => {
       'skip',
       participants.find((entry) => entry.actorId === holder),
     );
+    // A picture that has only just appeared when the clock runs out is not used
+    // up, so this one is left on screen past that first moment.
+    const { itemVisibleFrom } = (await runtimeOf(sessionId)).serialize()
+      .runtimeState;
+    const usedUpAt = Date.parse(String(itemVisibleFrom)) + BOMB_UNSPENT_MS;
+    await new Promise((resolve) =>
+      setTimeout(resolve, Math.max(0, usedUpAt - Date.now()) + 100),
+    );
     const session = (await database
       .collection('live_game_sessions')
       .findOne({ sessionId }))!;
@@ -560,9 +571,10 @@ describe('match replay integration', () => {
       { sessionId },
       {
         $set: {
-          [`state.teams.${active}.clock.startedAt`]: new Date(
-            Date.now() - 3_600_000,
-          ),
+          // Spent now, not an hour before the picture appeared.
+          [`state.teams.${active}.clock.startedAt`]: new Date(),
+          [`state.teams.${active}.clock.consumedMs`]:
+            session.state.teams[active].clock.allocatedMs,
         },
       },
     );
