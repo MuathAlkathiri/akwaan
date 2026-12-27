@@ -5,6 +5,7 @@ import {
   BOMB_GAMEPLAY_PLUGIN,
   BOMB_LAST_BEAT_PHASE,
   BOMB_SKIP_LOCK_MS,
+  BOMB_UNSPENT_MS,
 } from '../domain/bomb-gameplay.plugin';
 import { bombTerminalSummary } from '../domain/bomb-gameplay.plugin';
 import {
@@ -171,6 +172,26 @@ describe('the answer beat between two القنبلة questions', () => {
       expect(bombTerminalSummary(play.state())).toMatchObject([
         { itemIndex: 0, outcome: 'timeout', teamId: TEAM_A },
       ]);
+    });
+
+    it.each([
+      [2_900, true],
+      [3_000, true],
+      [3_100, false],
+    ])('with %i ms left booms: %s', async (left, booms) => {
+      const play = bombPlay({ allocatedMs: 10_000 });
+      await play.at(10_000 - left).skip();
+      expect(play.round()).toMatchObject(
+        booms
+          ? { phase: BOMB_BOOM_PHASE, itemIndex: 0 }
+          : { phase: 'presenting', itemIndex: 1 },
+      );
+      expect(play.remaining(TEAM_A)).toBe(Math.max(0, left - 3_000));
+      // The question they gave up on is closed, so its answer shows either way.
+      expect(JSON.parse(String(play.state().lastOutcomeJson))).toMatchObject({
+        itemIndex: 0,
+        correctAnswer: play.items[0].acceptedAnswers[0],
+      });
     });
 
     it('booms on the last question as well', async () => {
@@ -356,6 +377,102 @@ describe('a القنبلة run of thirty questions', () => {
     await play.fireDeadline();
     expect(play.runtime.serialize().status).toBe('completed');
     expect(presented(play)).toEqual(['item-0', 'item-1', 'item-2']);
+  });
+});
+
+/**
+ * A clock can run out on a question that has only just appeared (owner,
+ * 2026-12-27). The boom is fair; the question is not used up by it.
+ */
+describe('a boom on a question that has only just appeared', () => {
+  const ids = (play: ReturnType<typeof bombPlay>) =>
+    play.items.map((_, index) => `item-${index}`);
+  const presented = (play: ReturnType<typeof bombPlay>, now?: Date) => {
+    const state = play.runtime.serialize();
+    return BOMB_GAMEPLAY_PLUGIN.presentedContentItemIds!({
+      runtimeState: state.runtimeState,
+      roundState: state.activeRound?.modeState ?? {},
+      orderedContentItemIds: ids(play),
+      ...(now ? { now } : {}),
+    });
+  };
+  /** The first team answers, comes back with `left` ms, and runs out. */
+  const boomAfter = async (left: number) => {
+    const play = bombPlay({ allocatedMs: 10_000 });
+    await play.at(10_000 - left).answer(0);
+    await play.at(10_000 - left + BOMB_BEAT_MS + 1_000).answer(1);
+    await play.fireDeadline();
+    return play;
+  };
+  const outcome = (play: ReturnType<typeof bombPlay>) =>
+    JSON.parse(String(play.state().lastOutcomeJson));
+
+  it('counts as just appeared for 2 seconds', () => {
+    expect(BOMB_UNSPENT_MS).toBe(2_000);
+  });
+
+  it('at 1.9 s keeps the answer, the list and the question', async () => {
+    const play = await boomAfter(1_900);
+    expect(play.round()).toMatchObject({
+      phase: BOMB_BOOM_PHASE,
+      itemIndex: 2,
+      endedBy: 'clock-expired',
+    });
+    expect(outcome(play)).toMatchObject({
+      itemIndex: 2,
+      teamId: TEAM_A,
+      outcome: 'timeout',
+      boom: true,
+    });
+    expect(outcome(play)).not.toHaveProperty('correctAnswer');
+    expect(JSON.stringify(play.snapshot())).not.toContain(
+      play.items[2].acceptedAnswers[0],
+    );
+    expect(presented(play)).toEqual(['item-0', 'item-1']);
+
+    await play.fireDeadline();
+    expect(play.result()).toEqual({
+      winnerTeamId: TEAM_B,
+      endedBy: 'clock-expired',
+      remainingMsByTeam: { [TEAM_A]: 0, [TEAM_B]: 9_000 },
+    });
+    expect(bombTerminalSummary(play.state())).toHaveLength(2);
+    expect(presented(play)).toEqual(['item-0', 'item-1']);
+  });
+
+  it.each([2_000, 2_100])('at %i ms is spent as before', async (left) => {
+    const play = await boomAfter(left);
+    expect(outcome(play)).toMatchObject({
+      correctAnswer: play.items[2].acceptedAnswers[0],
+    });
+    await play.fireDeadline();
+    expect(bombTerminalSummary(play.state())).toMatchObject([
+      { itemIndex: 0 },
+      { itemIndex: 1 },
+      { itemIndex: 2, outcome: 'timeout', teamId: TEAM_A },
+    ]);
+    expect(presented(play)).toEqual(['item-0', 'item-1', 'item-2']);
+  });
+
+  it('goes by when the clock ran out, not by how late the server got to it', async () => {
+    const play = bombPlay({ allocatedMs: 10_000 });
+    await play.at(8_100).answer(0);
+    await play.at(9_800).answer(1);
+    // 1.9 s of clock from 10.5 s; the answer lands 300 ms after it ran out.
+    await play.at(12_700).answer(2);
+    expect(play.round()).toMatchObject({ phase: BOMB_BOOM_PHASE });
+    expect(outcome(play)).not.toHaveProperty('correctAnswer');
+    expect(presented(play)).toEqual(['item-0', 'item-1']);
+  });
+
+  it('is not spent while it is new on screen, and is after two seconds', async () => {
+    const play = bombPlay();
+    await play.at(5_000).answer(0);
+    const shownAt = BOMB_T0.getTime() + 5_000 + BOMB_BEAT_MS;
+    const after = (ms: number) => presented(play, new Date(shownAt + ms));
+    expect(after(-300)).toEqual(['item-0']);
+    expect(after(1_999)).toEqual(['item-0']);
+    expect(after(2_000)).toEqual(['item-0', 'item-1']);
   });
 });
 

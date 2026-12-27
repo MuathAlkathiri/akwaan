@@ -125,10 +125,14 @@ export function BombResultRecap({
   const items = Array.isArray(result.details.items)
     ? (result.details.items as Item[])
     : [];
-  // The team whose clock ran out: why the other one won.
+  // The team whose clock ran out: why the other one won. A question that had
+  // only just appeared is not listed, so there the verdict says it.
   const boomTeamId = result.tie
     ? null
-    : items.find((item) => item.outcome === "timeout")?.teamId;
+    : (items.find((item) => item.outcome === "timeout")?.teamId ??
+      (result.details.endedBy === "clock-expired" && result.winnerTeamId
+        ? snapshot.teams.find((team) => team.id !== result.winnerTeamId)?.id
+        : undefined));
   const left = secondsLeft(result.details.remainingMsByTeam);
   const boomLine = boomTeamId
     ? `انفجرت عند ${teamName(snapshot, boomTeamId)}`

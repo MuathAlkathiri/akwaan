@@ -253,15 +253,19 @@ function lastOutcomeJson(
   teamId: string | undefined,
   outcome: BombLastOutcome['outcome'],
   now: Date | undefined,
-  /** The boom that ends the challenge. */
-  final = false,
+  {
+    /** The boom that ends the challenge. */
+    final = false,
+    /** The question is not used up, so its answer stays private. */
+    unspent = false,
+  } = {},
 ): string {
   const accepted = JSON.parse(String(round.answersJson)) as string[];
   const value: BombLastOutcome = {
     itemIndex: Number(round.itemIndex),
     teamId: teamId ?? null,
     outcome,
-    ...(outcome !== 'wrong' && typeof accepted[0] === 'string'
+    ...(outcome !== 'wrong' && !unspent && typeof accepted[0] === 'string'
       ? { correctAnswer: accepted[0] }
       : {}),
     resolvedAt: (now ?? new Date()).toISOString(),
@@ -477,6 +481,8 @@ function validateRound(state: GameplayModeState): GameplayModeState {
     // How the round ended, once it has. `clock-expired` is what tells the
     // completion step to award the other team rather than compare clocks.
     ...(typeof state.endedBy === 'string' ? { endedBy: state.endedBy } : {}),
+    // The clock ran out before the question on screen was used up.
+    ...(state.unspent === true ? { unspent: true } : {}),
     phase: state.phase,
     questionId: state.questionId,
     prompt: state.prompt,
@@ -624,12 +630,22 @@ export function isBombBeat(
  * Undefined on a runtime that never said when that was.
  */
 function skipOpensAt(runtimeState: GameplayModeState): Date | undefined {
+  const shown = itemShownAt(runtimeState);
+  return shown === undefined ? undefined : new Date(shown + BOMB_SKIP_LOCK_MS);
+}
+
+/** When the question on screen appeared; undefined on a runtime that never said. */
+function itemShownAt(runtimeState: GameplayModeState): number | undefined {
   const shown = Date.parse(
     String(runtimeState.itemVisibleFrom ?? runtimeState.visibleFrom ?? ''),
   );
-  return Number.isFinite(shown)
-    ? new Date(shown + BOMB_SKIP_LOCK_MS)
-    : undefined;
+  return Number.isFinite(shown) ? shown : undefined;
+}
+
+/** Had the question on screen been up too short a time at `at` to be used up? */
+function isUnspentAt(runtimeState: GameplayModeState, at: Date): boolean {
+  const shown = itemShownAt(runtimeState);
+  return shown !== undefined && at.getTime() < shown + BOMB_UNSPENT_MS;
 }
 
 /** The team the bomb crosses to, from the setup's two teams. */
@@ -699,6 +715,12 @@ export const BOMB_BEAT_MS = Number(process.env.BOMB_BEAT_MS ?? 700);
  * one. Answers are never locked.
  */
 export const BOMB_SKIP_LOCK_MS = Number(process.env.BOMB_SKIP_LOCK_MS ?? 500);
+/**
+ * How long a question must have been on screen to be used up when a clock runs
+ * out on it, in ms (owner, 2026-12-27). Under this its answer stays private, it
+ * is not listed, and it can be drawn again.
+ */
+export const BOMB_UNSPENT_MS = Number(process.env.BOMB_UNSPENT_MS ?? 2000);
 /** The round phase while the last question's answer is on screen. */
 export const BOMB_LAST_BEAT_PHASE = 'last-beat';
 /** The server's own command that ends that beat and completes the challenge. */
@@ -1046,22 +1068,31 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       // stays active so the Match can score it and open the board again.
       // The winning team is resolved at completion, where the session — and
       // therefore who was active when the clock ran out — is known.
+      //
+      // Judged at the instant the clock ran out, however late this is. A skip
+      // that spends the clock names no such instant: the team closed that
+      // question itself.
+      const unspent =
+        _context.clockRanOutAt !== undefined &&
+        isUnspentAt(command.runtimeState, _context.clockRanOutAt);
       return {
         runtimeState: {
           ...withoutBeat(
-            recordOutcome(
-              command.runtimeState,
-              round,
-              _context.activeTeamId,
-              'timeout',
-            ),
+            unspent
+              ? command.runtimeState
+              : recordOutcome(
+                  command.runtimeState,
+                  round,
+                  _context.activeTeamId,
+                  'timeout',
+                ),
           ),
           lastOutcomeJson: lastOutcomeJson(
             round,
             _context.activeTeamId,
             'timeout',
             _context.now,
-            true,
+            { final: true, unspent },
           ),
           // The boom holds the room before the result screen.
           boomUntil: new Date(
@@ -1072,6 +1103,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           ...round,
           phase: BOMB_BOOM_PHASE,
           endedBy: 'clock-expired',
+          ...(unspent ? { unspent } : {}),
         }),
         eventType: 'bomb-clock-expired',
         eventPayload: { itemIndex: round.itemIndex },
@@ -1275,7 +1307,9 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     };
   },
   /**
-   * Items up to and including the one on screen.
+   * Items up to and including the one on screen, once that one is used up: not
+   * while it has only just appeared, nor when the clock ran out on it then
+   * (`BOMB_UNSPENT_MS`). Without `now` the one on screen counts.
    *
    * Bomb plays its selection in order, so position is identity. `itemIndex` is
    * set to `itemCount` when the run is exhausted, which clamps to the whole
@@ -1285,11 +1319,24 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * far the run got: every item is logged as it is left, the one the clock ran
    * out on included, so its last entry is the last picture shown.
    */
-  presentedContentItemIds({ runtimeState, roundState, orderedContentItemIds }) {
+  presentedContentItemIds({
+    runtimeState,
+    roundState,
+    orderedContentItemIds,
+    now,
+  }) {
+    const onScreen = Number(roundState.itemIndex);
+    const unspent =
+      roundState.unspent === true ||
+      (now !== undefined &&
+        roundState.phase === 'presenting' &&
+        isUnspentAt(runtimeState, now));
     const index =
       roundState.itemIndex === undefined
         ? lastLoggedItemIndex(runtimeState)
-        : Number(roundState.itemIndex);
+        : unspent
+          ? onScreen - 1
+          : onScreen;
     if (!Number.isFinite(index) || index < 0) return [];
     return orderedContentItemIds.slice(
       0,
@@ -1308,9 +1355,8 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         item.media?.type ??
         item.mediaType ??
         (item.imageUrl ? 'image' : 'none');
-      return url && (type === 'image' || type === 'audio')
-        ? [{ type, url } as const]
-        : [];
+      const kind = (['image', 'audio'] as const).find((one) => one === type);
+      return url && kind ? [{ type: kind, url }] : [];
     });
   },
   projectRuntimeState(state) {

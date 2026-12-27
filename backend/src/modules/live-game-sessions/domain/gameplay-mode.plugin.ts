@@ -165,6 +165,11 @@ export interface GameplayPluginContext {
    */
   interactionDeadlineAt?: Date;
   /**
+   * On القنبلة's `expire-team`: the instant the holder's clock ran out, which
+   * can be earlier than `now`. Absent when a skip's penalty spent it.
+   */
+  clockRanOutAt?: Date;
+  /**
    * True while a multi-surface mechanic has not yet activated its first
    * presentation. A mechanic that holds its initial item's clock until every
    * required surface is ready reads this to omit its playable deadline so the
@@ -596,6 +601,8 @@ export interface GameplayModePlugin {
     runtimeState: GameplayModeState;
     roundState: GameplayModeState;
     orderedContentItemIds: readonly string[];
+    /** Now, for a mechanic whose item counts only after a moment on screen. */
+    now?: Date;
   }): string[];
   /**
    * The next `limit` media files after the item on screen, for a shared screen

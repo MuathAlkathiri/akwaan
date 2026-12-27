@@ -172,6 +172,7 @@ export class BombChallengeLauncher
   presentedContentItemIds(input: {
     runtime: GameplayRuntimeState;
     orderedContentItemIds: readonly string[];
+    now?: Date;
   }): string[] {
     const state = input.runtime.runtimeState;
     const roundState = input.runtime.activeRound?.modeState;
@@ -180,6 +181,7 @@ export class BombChallengeLauncher
       runtimeState: state,
       roundState: roundState ?? {},
       orderedContentItemIds: input.orderedContentItemIds,
+      ...(input.now ? { now: input.now } : {}),
     });
   }
 

@@ -283,6 +283,8 @@ export interface MatchChallengeLauncher {
   presentedContentItemIds?(input: {
     runtime: GameplayRuntimeState;
     orderedContentItemIds: readonly string[];
+    /** Now, for a mechanic whose item counts only after a moment on screen. */
+    now?: Date;
   }): string[];
   buildCompletionSummary(
     runtime: GameplayRuntimeState,

@@ -67,6 +67,24 @@ describe("the bomb went off", () => {
   });
 });
 
+describe("the bomb went off on a question that had only just appeared", () => {
+  it("lists no such question, and still says where it went off", () => {
+    show("b", {
+      endedBy: "clock-expired",
+      remainingMsByTeam: { a: 0, b: 9_000 },
+      items: items("correct"),
+    });
+    expect(screen.getAllByTestId(/^bomb-result-item-/)).toHaveLength(3);
+    expect(screen.getByText(/انفجرت عند أسود الشمال/)).toBeInTheDocument();
+    expect(
+      within(screen.getByTestId("bomb-time-1")).getByTestId("bomb-result-boom"),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("bomb-time-2")).toHaveTextContent(
+      "باقي لهم 9 ثواني",
+    );
+  });
+});
+
 describe("the questions ran out", () => {
   it("shows both teams' time, and why the winner won", () => {
     ranOut("b", 11_400, 23_900);

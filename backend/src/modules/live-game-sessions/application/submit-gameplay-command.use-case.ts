@@ -112,6 +112,17 @@ export function assertBombClockExpired(
   }
 }
 
+/** When the active team's running clock reached zero, whatever time it is now. */
+function bombClockRanOutAt(state: LiveGameSessionState): Date | undefined {
+  const clock = state.teams.find(
+    (team) => team.id === state.activeTeamId,
+  )?.clock;
+  if (!clock?.running || !clock.startedAt) return undefined;
+  return new Date(
+    clock.startedAt.getTime() + clock.allocatedMs - clock.consumedMs,
+  );
+}
+
 export function resolveGameplayCommandRepresentative(
   state: LiveGameSessionState,
   modeKey: string,
@@ -292,6 +303,10 @@ export class SubmitGameplayCommand {
         this.activeClockSpent(session.serialize(), now);
       const handledType = lateBombAnswer ? 'expire-team' : command.commandType;
       const handledPayload = lateBombAnswer ? {} : payload;
+      const clockRanOutAt =
+        handledType === 'expire-team'
+          ? bombClockRanOutAt(session.serialize())
+          : undefined;
       let handled = plugin.handleCommand(
         {
           sessionId: session.id,
@@ -324,6 +339,7 @@ export class SubmitGameplayCommand {
                 ),
               }
             : {}),
+          ...(clockRanOutAt ? { clockRanOutAt } : {}),
           now,
         },
         {
