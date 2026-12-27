@@ -33,6 +33,8 @@ import { EkshifniGameplayPanel } from "../components/ekshifni-gameplay-panel";
 import { LA_TAHRIQHA_MODE_KEY } from "./la-tahriqha.presentation";
 import { LaTahriqhaGameplayPanel } from "../components/la-tahriqha-gameplay-panel";
 import { TRAVEL_CALL_MODE_KEY } from "./travel-call.presentation";
+import { ERASER_MODE_KEY } from "./eraser.presentation";
+import { EraserGameplayPanel } from "../components/eraser-gameplay-panel";
 import { TravelCallGameplayPanel } from "../components/travel-call-gameplay-panel";
 import { FIRST_NOTE_MODE_KEY } from "./first-note.presentation";
 import { FirstNoteGameplayPanel } from "../components/first-note-gameplay-panel";
@@ -662,6 +664,9 @@ function renderMechanic(
     // before the reveal.
     case TRAVEL_CALL_MODE_KEY:
       return <TravelCallGameplayPanel runtime={runtime} actor={actor} />;
+    // One panel again: the word is sent only to the phones that may have it.
+    case ERASER_MODE_KEY:
+      return <EraserGameplayPanel runtime={runtime} actor={actor} />;
     case FIRST_NOTE_MODE_KEY:
       return <FirstNoteGameplayPanel runtime={runtime} actor={actor} />;
     // Moving XO keeps its public board on the room screen and gives phones only

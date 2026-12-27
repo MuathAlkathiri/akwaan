@@ -20,6 +20,7 @@ export const LOBBY_CHALLENGE_KEYS: readonly string[] = [
   "ekshifni",
   "la-tahriqha",
   "travel-call",
+  "eraser",
   "marhala",
   "odd-piece",
   "qassa-athar",

@@ -21,6 +21,7 @@ const KEYS = [
   "ekshifni",
   "la-tahriqha",
   "travel-call",
+  "eraser",
   "marhala",
   "odd-piece",
   "qassa-athar",

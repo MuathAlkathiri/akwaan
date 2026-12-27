@@ -146,6 +146,8 @@ export class LiveSessionSocket {
     onResyncing?: () => void;
     shouldRecoverMatch?: (event: MatchChangedEvent) => boolean;
     participant?: boolean;
+    /** «رسمسح» only: the live drawing's messages, outside every snapshot. */
+    onDrawing?: (event: string, args: unknown[]) => void;
   }): void {
     this.disconnect();
     this.sessionId = input.sessionId;
@@ -360,6 +362,16 @@ export class LiveSessionSocket {
       "live-session:interaction-resolved",
       "live-session:interaction-expired",
     ].forEach((event) => socket.on(event, refreshIfNewer));
+    [
+      "draw:replay",
+      "draw:op",
+      "draw:ack",
+      "draw:refused",
+      "draw:state",
+      "draw:at",
+    ].forEach((event) =>
+      socket.on(event, (...args: unknown[]) => input.onDrawing?.(event, args)),
+    );
     socket.on("live-session:match-changed", (event: MatchChangedEvent) => {
       if (input.shouldRecoverMatch?.(event) === false) return;
       refreshIfNewer(event);
@@ -508,6 +520,16 @@ export class LiveSessionSocket {
             resolve(!error && reply?.matched === true),
         );
     });
+  }
+
+  /**
+   * One message of the live drawing. False, and nothing kept, when there is no
+   * connection: the drawing decides itself what is worth sending again.
+   */
+  sendDrawing(event: string, ...args: unknown[]): boolean {
+    if (!this.socket?.connected) return false;
+    this.socket.emit(event, ...args);
+    return true;
   }
 
   /**
