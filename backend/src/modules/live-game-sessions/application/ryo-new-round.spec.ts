@@ -769,8 +769,8 @@ describe('اقرأ خصمك: the new round', () => {
 
   describe('the points', () => {
     it.each([
-      ['steal', RIGHT, 1, 1],
-      ['steal', WRONG_OPTION, 0, 0],
+      ['steal', RIGHT, 0, 1],
+      ['steal', WRONG_OPTION, 1, 0],
       ['trust', RIGHT, 1, 0],
       ['trust', WRONG_OPTION, 0, 1],
     ] as const)(
@@ -783,6 +783,7 @@ describe('اقرأ خصمك: the new round', () => {
             secret,
             answeringTeamPoints: answering,
             opposingTeamPoints: reading,
+            readMatchedOutcome: reading === 1,
           });
           const [result] = JSON.parse(
             String(h.runtime.serialize().runtimeState.resultsJson),
@@ -796,8 +797,8 @@ describe('اقرأ خصمك: the new round', () => {
     );
 
     it('plays on after an item that paid nobody', async () => {
-      const h = await confronting('steal', WRONG_OPTION);
-      await h.command(READER, RYO_LOCK_READ_COMMAND);
+      const h = openItem();
+      await h.windowEnds();
       expect(h.runtime.serialize().runtimeState.scoreEventsJson).toBe('[]');
       await h.advance(CONTROLLER_ACTOR);
       expect(h.runtime.serialize().activeRound!.modeState).toMatchObject({
@@ -808,7 +809,7 @@ describe('اقرأ خصمك: the new round', () => {
   });
 
   describe('when the minute runs out', () => {
-    it('counts no answer as wrong, and still pays a «لا»', async () => {
+    it('pays a «لا» when there is no answer', async () => {
       const h = openItem();
       await h.decide(READER, 'trust');
       await h.windowEnds();
@@ -823,12 +824,15 @@ describe('اقرأ خصمك: the new round', () => {
       });
     });
 
-    it('pays an «إيه» nothing when there is no answer', async () => {
+    it('pays an «إيه» too when there is no answer', async () => {
       const h = openItem();
       await h.decide(READER, 'steal');
       await h.windowEnds();
       expect(outcomeOf(h)).toMatchObject({
-        opposingTeamPoints: 0,
+        correct: false,
+        // The record agrees with who was paid.
+        readMatchedOutcome: true,
+        opposingTeamPoints: 1,
         answeringTeamPoints: 0,
       });
     });
@@ -848,15 +852,15 @@ describe('اقرأ خصمك: the new round', () => {
         secret: null,
         correct: true,
         answererParticipantId: A_CAPTAIN,
-        answeringTeamPoints: 1,
+        answeringTeamPoints: 0,
         opposingTeamPoints: 1,
       });
     });
 
-    it('gives a reader who never chose nothing, and goes straight to the reveal', async () => {
-      for (const [optionId, points] of [
-        [RIGHT, 1],
-        [WRONG_OPTION, 0],
+    it('gives the answerer the point when nobody read, right or wrong', async () => {
+      for (const [optionId, correct] of [
+        [RIGHT, true],
+        [WRONG_OPTION, false],
       ] as const) {
         const h = openItem();
         await h.send(ANSWERER, optionId, 'know');
@@ -866,8 +870,9 @@ describe('اقرأ خصمك: the new round', () => {
           decision: null,
           decisionSubmitted: false,
           readMatchedOutcome: false,
+          correct,
           opposingTeamPoints: 0,
-          answeringTeamPoints: points,
+          answeringTeamPoints: 1,
         });
       }
     });

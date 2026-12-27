@@ -374,10 +374,10 @@ export type TutorialScenarioInput =
 /**
  * The derived half — computed here, never accepted from a client.
  *
- * One item can pay both teams, one of them, or neither. This record names one
- * side, so it carries the reading team's point first, the answering team's when
- * only that was earned, and a zero when nothing was. The explainer shows both
- * sides from the example's own facts (`correct` and the read).
+ * An example always has an answer and a read, so exactly one side takes its
+ * point. A scenario published under the earlier rule may still carry a zero;
+ * the explainer draws the point from the example's own facts (`correct` and the
+ * read), never from this record.
  */
 export interface TutorialOutcome {
   /** Which side the point moves to, by role rather than by team id. */
@@ -421,6 +421,7 @@ export function deriveTutorialOutcome(
     selectedAnswer: input.answeringSelectionOptionId,
     correctAnswer: input.correctOptionId,
     decision: input.opposingDecision,
+    answerSubmitted: true,
     correct,
   });
 

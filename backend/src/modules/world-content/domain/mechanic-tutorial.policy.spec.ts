@@ -448,6 +448,7 @@ describe('tutorial outcome derivation', () => {
         selectedAnswer: correct ? 'a' : 'b',
         correctAnswer: 'a',
         decision,
+        answerSubmitted: true,
         correct,
       });
 
@@ -484,7 +485,7 @@ describe('tutorial outcome derivation', () => {
     }
   });
 
-  it('is a scoreless example when a right answer was expected and it was wrong', () => {
+  it('pays the answering team when a right answer was expected and it was wrong', () => {
     expect(
       deriveTutorialOutcome({
         correctOptionId: 'a',
@@ -492,9 +493,9 @@ describe('tutorial outcome derivation', () => {
         opposingDecision: 'STEAL',
       }),
     ).toEqual({
-      teamRole: 'opposing',
-      delta: 0,
-      reason: 'ryo.no-points',
+      teamRole: 'answering',
+      delta: 1,
+      reason: 'ryo.answer.misread',
       correct: false,
     });
   });

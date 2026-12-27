@@ -11,7 +11,7 @@ import {
   GameplayPluginContext,
 } from './gameplay-mode.plugin';
 import { GameplayPromptState } from './gameplay-interaction';
-import { ryoReadMatchedOutcome } from '../../scoring/domain/ryo-read';
+import { ryoPointSide } from '../../scoring/domain/ryo-read';
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
 import {
@@ -451,8 +451,8 @@ export function advanceRyoChallengeState(
   scoreEvent: Record<string, unknown> | Record<string, unknown>[],
   result: GameplayModeState,
 ): GameplayModeState {
-  // An item mints one event per point it paid: the right read's, the right
-  // answer's, both, or none at all. Every one is kept.
+  // An item mints one event, or none when nobody acted. A challenge that began
+  // under the earlier rule may hold two from one item; every one is kept.
   const minted = Array.isArray(scoreEvent) ? scoreEvent : [scoreEvent];
   const events = parse<Record<string, unknown>[]>(
     state.scoreEventsJson ?? '[]',
@@ -1461,7 +1461,7 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             selectedAnswer: selectedAnswerText || null,
             correctAnswer: correctAnswerText,
             correct,
-            // `null` when nobody read: it scores nothing and is shown as missing.
+            // `null` when nobody read: it is shown as missing, never as a side.
             decision: read,
             // `null` when the answer was picked but never sent with its secret.
             secret,
@@ -1485,18 +1485,18 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             answererParticipantId,
             deciderParticipantId,
             /**
-             * Who the point went to, decided here rather than on a screen.
-             * The reading team's point turns on one question — did the read
-             * match the outcome — and a surface that worked that out for itself would
-             * start lying the day the rule moved, so the record carries the
-             * answer and every recap reads it.
+             * Whether the reading team took the point, decided here rather
+             * than on a screen: the same function pays it, so the record and
+             * the score cannot disagree. A read nobody answered counts.
              */
-            readMatchedOutcome: read
-              ? ryoReadMatchedOutcome(
-                  read.toUpperCase() as 'STEAL' | 'TRUST',
-                  correct,
-                )
-              : false,
+            readMatchedOutcome:
+              ryoPointSide({
+                decision: read
+                  ? (read.toUpperCase() as 'STEAL' | 'TRUST')
+                  : null,
+                answerSubmitted: Boolean(answer),
+                correct,
+              }) === 'reader',
           },
           teamPayload: {},
           participantPayload: {},
@@ -1510,6 +1510,7 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               selectedAnswer,
               correctAnswer,
               decision: read ? read.toUpperCase() : null,
+              answerSubmitted: Boolean(answer),
               correct,
             }),
           },

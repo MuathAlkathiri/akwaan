@@ -5,7 +5,7 @@ import {
 import { ScoringRuleRegistry } from './application/scoring-rule.registry';
 import { ScoringService } from './application/scoring.service';
 import { RyoPayoffMatrixRule } from './application/ryo-payoff-matrix.rule';
-import { ryoReadMatchedOutcome } from './domain/ryo-read';
+import { ryoPointSide } from './domain/ryo-read';
 import { Top5ResultRule } from './application/top5-result.rule';
 import { ScoreLedger } from './domain/score-ledger';
 import {
@@ -84,9 +84,8 @@ describe('Scoring foundation (roadmap 8, 16)', () => {
       correctAnswer: 'option-a',
     };
 
-    // Two separate questions: was the answer right (a point for the team that
-    // answered), and was the read right (a point for the team that read).
-    // Nothing is ever taken away.
+    // One point a question, never two and never taken away (owner,
+    // 2026-12-27): read right, it is the reader's; if not, the answerer's.
     const points = (events: ReturnType<typeof scoring.score>) => ({
       answering: events
         .filter((event) => event.teamId === 'team-a')
@@ -97,20 +96,22 @@ describe('Scoring foundation (roadmap 8, 16)', () => {
     });
 
     it.each([
-      ['STEAL', true, 1, 1, ['ryo.steal.correct', 'ryo.answer.correct']],
-      ['STEAL', false, 0, 0, []],
-      ['TRUST', false, 0, 1, ['ryo.trust.correct']],
-      ['TRUST', true, 1, 0, ['ryo.answer.correct']],
-      // Nobody read: a right answer still pays, and the reading team gets
-      // nothing whichever way the answer went.
-      [null, true, 1, 0, ['ryo.answer.correct']],
-      [null, false, 0, 0, []],
+      ['STEAL', true, true, 0, 1, ['ryo.steal.correct']],
+      ['STEAL', true, false, 1, 0, ['ryo.answer.misread']],
+      ['TRUST', true, false, 0, 1, ['ryo.trust.correct']],
+      ['TRUST', true, true, 1, 0, ['ryo.answer.correct']],
+      // Time ran out with one side missing: the side that acted has the point.
+      ['STEAL', false, false, 0, 1, ['ryo.read.unanswered']],
+      ['TRUST', false, false, 0, 1, ['ryo.read.unanswered']],
+      [null, true, true, 1, 0, ['ryo.answer.correct']],
+      [null, true, false, 1, 0, ['ryo.answer.unread']],
+      [null, false, false, 0, 0, []],
     ] as const)(
-      '%s + correct=%s pays the answer %i and the read %i',
-      (decision, correct, answering, reading, reasons) => {
+      '%s + answered=%s + correct=%s pays the answerer %i and the reader %i',
+      (decision, answerSubmitted, correct, answering, reading, reasons) => {
         const events = scoring.score(
           SCORING_RULE_IDS.RYO_PAYOFF_MATRIX,
-          { ...base, decision, correct },
+          { ...base, decision, answerSubmitted, correct },
           context,
         );
         expect(points(events)).toEqual({ answering, reading });
@@ -132,36 +133,28 @@ describe('Scoring foundation (roadmap 8, 16)', () => {
           .allowsNegativeDelta,
       ).toBe(false);
     });
-  describe('the read behind the payoff', () => {
-    // One definition serves both the score and every screen that reports it,
-    // so this is the only place the question is answered.
-    it.each([
-      ['STEAL', true, true],
-      ['STEAL', false, false],
-      ['TRUST', false, true],
-      ['TRUST', true, false],
-    ] as const)(
-      '%s against correct=%s is a matched read: %s',
-      (decision, correct, matched) => {
-        expect(ryoReadMatchedOutcome(decision, correct)).toBe(matched);
-      },
-    );
-
-    it('agrees with the payoff it decides', () => {
-      for (const decision of ['STEAL', 'TRUST'] as const) {
-        for (const correct of [true, false]) {
-          const events = scoring.score(
-            SCORING_RULE_IDS.RYO_PAYOFF_MATRIX,
-            { ...base, decision, correct },
-            context,
+    describe('who a question belongs to', () => {
+      // One definition serves both the score and every record that reports it,
+      // so this is the only place the question is answered.
+      it.each([
+        ['STEAL', true, true, 'reader'],
+        ['STEAL', true, false, 'answerer'],
+        ['TRUST', true, false, 'reader'],
+        ['TRUST', true, true, 'answerer'],
+        ['STEAL', false, false, 'reader'],
+        ['TRUST', false, false, 'reader'],
+        [null, true, true, 'answerer'],
+        [null, true, false, 'answerer'],
+        [null, false, false, null],
+      ] as const)(
+        '%s, answered=%s, correct=%s: %s',
+        (decision, answerSubmitted, correct, side) => {
+          expect(ryoPointSide({ decision, answerSubmitted, correct })).toBe(
+            side,
           );
-          expect(
-            events.some((event) => event.teamId === base.opposingTeamId),
-          ).toBe(ryoReadMatchedOutcome(decision, correct));
-        }
-      }
+        },
+      );
     });
-  });
   });
 
   describe('perfect clear bonus', () => {

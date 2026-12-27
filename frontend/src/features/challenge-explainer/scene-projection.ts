@@ -665,8 +665,8 @@ function buildChallengeResult(
 
 
 /**
- * Both teams' points for a worked «اقرأ خصمك» example: a right answer is a
- * point for whoever answered, a right read a point for whoever read.
+ * Both teams' points for a worked «اقرأ خصمك» example: the one point is the
+ * reader's when the read was right, and the answerer's when it was not.
  *
  * Worked out from the example's facts and not from its stored `delta`, which
  * was written under an older rule and names one team only.
@@ -678,7 +678,7 @@ function ryoExamplePoints(
   saidRight: boolean,
 ): Array<{ teamId: string; points: number }> {
   return [
-    { teamId: answeringTeamId, points: correct ? 1 : 0 },
+    { teamId: answeringTeamId, points: saidRight === correct ? 0 : 1 },
     { teamId: opposingTeamId, points: saidRight === correct ? 1 : 0 },
   ];
 }

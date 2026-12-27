@@ -167,8 +167,8 @@ export class RyoChallengeLauncher
     const results = this.parseList(runtime.runtimeState?.resultsJson);
     const totals = new Map<string, number>();
     const items = results.map((result, index) => {
-      // Every event the item minted: none, one or two. A record from before an
-      // item could carry two has only the single one.
+      // Every event the item minted: none or one, or two under the rule before
+      // 2026-12-27. A record from before the list has only the single one.
       const listed = this.parseList(result.itemScoreEventsJson);
       const single = this.parseEvent(result.scoreEventJson);
       const events = listed.length ? listed : single ? [single] : [];
@@ -253,8 +253,9 @@ export class RyoChallengeLauncher
          */
         mechanicTotals,
         tie: winnerTeamId === null,
-        // The answerer's right answers count for the MVP; a read made in time
-        // that matched the outcome is «كاميرا مراقبة».
+        // The answerer's right answers count for the MVP, whoever took the
+        // point: a wrong answer that fooled the reader is never one. A read
+        // made in time that took the point is «كاميرا مراقبة».
         playerStats: tallyPlayerStats(
           items.map((item, index) => ({
             participantId: item.answerSubmitted

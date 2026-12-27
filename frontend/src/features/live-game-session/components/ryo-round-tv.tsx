@@ -262,7 +262,7 @@ function RevealCard({
   );
 }
 
-/** A team, what it did, and the point it took for it. */
+/** The team that took the question, told why, and its point. */
 function EarnedPill({
   entry,
   slot,
@@ -274,7 +274,7 @@ function EarnedPill({
     <span
       data-testid={`ryo-tv-earned-${entry.side}`}
       className={cn(
-        "inline-flex min-w-0 max-w-[590px] items-center gap-3 rounded-full py-1.5 pe-2 ps-5 text-[26px] font-bold leading-[42px]",
+        "inline-flex min-w-0 max-w-[960px] items-center gap-3 rounded-full py-1.5 pe-2 ps-5 text-[26px] font-bold leading-[42px]",
         slot === "1"
           ? "bg-team-1-fill text-team-1-fill-foreground"
           : "bg-team-2-fill text-team-2-fill-foreground",
@@ -282,7 +282,7 @@ function EarnedPill({
       )}
     >
       <span className="min-w-0 truncate">
-        <bdi>{entry.team}</bdi>
+        يا <bdi>{entry.team}</bdi>،
       </span>
       <span className="flex-none">{entry.text}</span>
       <PointChip delta={entry.delta} size="lg" />
@@ -329,7 +329,7 @@ export function RyoTvReveal({
   secretStamp: string;
   ending: string;
   deltas: { reader: number; answerer: number };
-  /** The points of this question, said in words under its last line. */
+  /** Whose point the question was, said in words under its last line. */
   earned: Array<RyoEarned & { team: string }>;
   shown: { call: boolean; answer: boolean; secret: boolean; ending: boolean };
   rayColor: string;

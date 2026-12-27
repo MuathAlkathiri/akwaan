@@ -279,7 +279,7 @@ describe("اقرأ خصمك phone controller", () => {
     const page = screen.getByTestId("ryo-phone-read");
     expect(page).toHaveTextContent("جواب لاعب ألفا");
     expect(page).toHaveTextContent("بيطلع صح؟");
-    expect(page).toHaveTextContent("توقعتها؟ لك نقطة");
+    expect(page).toHaveTextContent("قريتوهم صح؟ النقطة لكم");
     const controls = screen.getByTestId("ryo-phone-decision-controls");
     const [yes, no] = Array.from(controls.querySelectorAll("button"));
     expect(yes!.className).toBe(no!.className);
@@ -413,7 +413,7 @@ describe("اقرأ خصمك phone controller", () => {
     expect(screen.queryByTestId("question-reveal")).toBeNull();
     const after = screen.getByTestId("ryo-phone-after");
     expect(after).toHaveAttribute("data-delta", "0");
-    expect(after).toHaveTextContent("غلط! الصح ثمانية");
+    expect(after).toHaveTextContent("قروكم! الصح ثمانية");
     // Moving the room on is the server's to grant; this phone has no grant.
     expect(screen.queryByTestId("ryo-phone-next")).toBeNull();
     expect(screen.queryByTestId("ryo-phone-decision-controls")).toBeNull();
@@ -664,7 +664,7 @@ describe("اقرأ خصمك phone: count, lock and the way on", () => {
       payload: {},
     });
     expect(screen.getByTestId("ryo-phone-after")).toHaveTextContent(
-      "جوابكم صح! نقطة",
+      "ما قروكم! نقطة لكم",
     );
     rerender(
       <LiveSessionContext.Provider value={context()}>
@@ -686,6 +686,6 @@ describe("اقرأ خصمك phone: count, lock and the way on", () => {
     // A match finished under the old rule keeps the −1 it was saved with.
     const after = screen.getByTestId("ryo-phone-after");
     expect(after).toHaveAttribute("data-delta", "-1");
-    expect(after).toHaveTextContent("راحت عليكم هالمرة");
+    expect(after).toHaveTextContent("ما قريتوهم!");
   });
 });

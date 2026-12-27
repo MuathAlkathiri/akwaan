@@ -8,31 +8,28 @@ import { scoreRyoTurn } from "../rules";
 const quoted = (read: string) =>
   `«${RYO_DECISION_PRESENTATION[read === "steal" ? "steal" : "trust"].title}»`;
 
-/** What each side did and what it won them: the answer first, then the read. */
+/** What each side did, and whose point it was: the answer first, then the read. */
 export function ryoWhy(
   turn: RyoTurn,
   choice: string | null,
   opponentName: string,
 ): readonly [string, string] {
-  const name = opponentName;
   const score = scoreRyoTurn(turn, choice);
+  const point = score.player ? "النقطة لك." : "النقطة له.";
   if (turn.by === "player") {
+    const said = `${opponentName} قال ${quoted(turn.opponentRead)}`;
+    if (choice === null) return ["خلص وقتك.", `${said}، ${point}`];
     return [
-      choice === null
-        ? "خلص وقتك."
-        : score.player
-          ? "جوابك صح، لك نقطة."
-          : "جوابك غلط.",
-      `${name} قال ${quoted(turn.opponentRead)}${
-        score.opponent ? " وتوقعها، له نقطة." : " وما توقعها."
-      }`,
+      score.right ? "جوابك صح." : "جوابك غلط.",
+      `${said} ${score.opponent ? "وقراك" : "وما قراك"}، ${point}`,
     ];
   }
+  const right = turn.opponentOptionId === turn.question.correctOptionId;
   return [
-    score.opponent ? `جواب ${name} صح، له نقطة.` : `جواب ${name} غلط.`,
+    `جواب ${opponentName} ${right ? "صح" : "غلط"}.`,
     choice === null
-      ? "خلص وقتك وما اخترت."
-      : `قلت ${quoted(choice)}${score.player ? " وتوقعتها، لك نقطة." : " وما توقعتها."}`,
+      ? `خلص وقتك وما اخترت، ${point}`
+      : `قلت ${quoted(choice)} ${score.player ? "وقريته" : "وما قريته"}، ${point}`,
   ];
 }
 

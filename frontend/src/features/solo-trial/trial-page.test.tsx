@@ -177,7 +177,7 @@ describe("the solo trial page", () => {
     expect(steps()).toEqual([
       "جاوب على السؤال.",
       "مقمق يتوقع: جوابك بيطلع صح أو لا؟",
-      "جوابك صح؟ لك نقطة. توقعها؟ له نقطة.",
+      "ما قراك؟ النقطة لك. قراك؟ النقطة له.",
     ]);
     expect(screen.getByTestId("trial-standing")).toHaveTextContent(
       "أنت 1 - مقمق 0",

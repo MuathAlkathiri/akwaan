@@ -53,7 +53,7 @@ export interface RyoResultItem {
   decision?: "trust" | "steal" | string;
   /** Whether the answering team sent an answer at all. */
   answerSubmitted?: boolean;
-  /** Whether the reading team decided; a missing read is scored as trust. */
+  /** Whether the reading team decided at all. */
   decisionSubmitted?: boolean;
   /** Every team's points from this item, both teams always present. */
   pointsByTeam?: Record<string, number>;
@@ -201,6 +201,8 @@ export function RyoResultRecap({
                 item as unknown as Record<string, unknown>,
               );
               const readRight = ryoReadWasRight(outcome);
+              // Nobody was read when nobody answered.
+              const read = outcome.answered && outcome.read !== null;
               // In the Match's own team order, the first team's chip first.
               const order = (teamId: string) => {
                 const at = teams.findIndex((team) => team.id === teamId);
@@ -247,15 +249,15 @@ export function RyoResultRecap({
                       <span
                         className="inline-flex items-center gap-1.5 whitespace-nowrap"
                         data-testid={`ryo-result-read-${index}`}
-                        data-right={outcome.read ? readRight : undefined}
+                        data-right={read ? readRight : undefined}
                       >
                         <TeamDot slot={opposingSlot} size={14} />
                         <span className="sr-only">
                           {teamName(snapshot, item.opposingTeamId)}
                         </span>
-                        {readRight && "توقعوها: "}
+                        {read && (readRight ? "قروهم: " : "ما قروهم: ")}
                         {ryoDecisionText(item.decision, item.decisionSubmitted)}
-                        {outcome.read && <Mark right={readRight} />}
+                        {read && <Mark right={readRight} />}
                       </span>
                     </span>
                   </div>

@@ -12,9 +12,6 @@ export interface BriefStep {
   art: BriefArt;
 }
 
-/** A signed number that keeps its sign on the left inside Arabic. */
-const signed = (value: string) => <bdi dir="ltr">{value}</bdi>;
-
 /** «اقرأ خصمك» is two games in one; each half is explained when it comes. */
 export function ryoSteps(
   by: RyoTurn["by"],
@@ -25,7 +22,7 @@ export function ryoSteps(
         { text: "جاوب على السؤال.", art: "answer" },
         { text: `${opponentName} يتوقع: جوابك بيطلع صح أو لا؟`, art: "opponent-read" },
         {
-          text: "جوابك صح؟ لك نقطة. توقعها؟ له نقطة.",
+          text: "ما قراك؟ النقطة لك. قراك؟ النقطة له.",
           art: "either-point",
         },
       ]
@@ -36,7 +33,7 @@ export function ryoSteps(
           art: "read",
         },
         {
-          text: <>توقعتها؟ لك نقطة {signed("+1")}. ما توقعتها؟ ما تخسر شي.</>,
+          text: "قريته صح؟ النقطة لك. ما قريته؟ النقطة له.",
           art: "point",
         },
       ];

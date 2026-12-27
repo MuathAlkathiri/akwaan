@@ -51,8 +51,7 @@ import {
   isRyoRead,
   isRyoSecret,
   otherRyoRead,
-  ryoAfterLine,
-  ryoAfterTitle,
+  ryoAfter,
   ryoBeatReached,
   ryoEarned,
   ryoEnding,
@@ -929,23 +928,18 @@ export function RyoGameplayPanel({
         <RyoPhoneAfter
           slot={mySlotNow}
           delta={delta}
-          title={ryoAfterTitle({
+          {...ryoAfter({
             side,
-            mine:
-              myParticipantId !== undefined &&
-              myParticipantId ===
-                (side === "answering"
-                  ? outcomePayload.answererParticipantId
-                  : outcomePayload.deciderParticipantId),
             outcome,
             correctAnswer: String(outcomePayload.correctAnswer ?? ""),
-            delta,
-          })}
-          line={ryoAfterLine({
-            side,
-            outcome,
-            readerDelta: points[outcomeOpposingId] ?? 0,
-            readerTeam: team(outcomeOpposingId),
+            deltas: {
+              reader: points[outcomeOpposingId] ?? 0,
+              answerer: points[outcomeAnsweringId] ?? 0,
+            },
+            teams: {
+              reader: team(outcomeOpposingId),
+              answerer: team(outcomeAnsweringId),
+            },
           })}
           verdict={
             runtime.currentContentItemId ? (
