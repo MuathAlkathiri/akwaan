@@ -160,6 +160,12 @@ export interface MatchChallengeLaunchRequirements {
      * is available without failing.
      */
     preferAtLeast?: number;
+    /**
+     * Optional: matching items stand one in this many through the draw, the
+     * first item never one of them, and more than that share are left out
+     * while enough others remain for the challenge (`mixMatchingItems`).
+     */
+    oneIn?: number;
   };
 
   /**
