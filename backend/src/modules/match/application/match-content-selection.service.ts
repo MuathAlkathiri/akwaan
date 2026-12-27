@@ -14,7 +14,7 @@ import { MatchDomainError } from '../domain/match.errors';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { isTextCardPayload } from '../../world-content/domain/bomb-content.policy';
 import { drawTagsOf, songTagsOf } from '../../world-content/domain/draw-tags';
-import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
+import { pictureKindOf } from '../../world-content/domain/subject-presentation';
 import {
   MatchChallengeLaunchRequirements,
   MatchSelectableContentItem,
@@ -594,7 +594,7 @@ export function toMatchSelectable(
     answerPayload?: { mode?: string };
     media?: unknown;
     mechanicPayload?: Record<string, unknown>;
-    metadata?: { entityId?: string };
+    metadata?: { entityId?: string; familyKey?: string };
     isFallback?: boolean;
   },
   scopeSlug?: string,
@@ -604,6 +604,7 @@ export function toMatchSelectable(
     payload.closestSlider && typeof payload.closestSlider === 'object'
       ? (payload.closestSlider as { mode?: unknown })
       : undefined;
+  const pictureKind = pictureKindOf(payload, document.metadata?.familyKey);
   return {
     id: String(document._id),
     worldId: String(document.worldId),
@@ -650,9 +651,7 @@ export function toMatchSelectable(
     ...(typeof closestSlider?.mode === 'string'
       ? { closestSliderMode: closestSlider.mode }
       : {}),
-    ...(subjectPresentationOf(payload)
-      ? { subjectPresentation: subjectPresentationOf(payload) }
-      : {}),
+    ...(pictureKind ? { subjectPresentation: pictureKind } : {}),
     ...(drawTagsOf(payload).length ? { drawTags: drawTagsOf(payload) } : {}),
     ...(songTagsOf(document).length ? { songTags: songTagsOf(document) } : {}),
     ...(isTextCardPayload(payload) ? { textCard: true } : {}),

@@ -906,7 +906,18 @@ export class ContentEngineOrchestratorService {
                 ...new Set([
                   ...existingPrompts,
                   ...rows
-                    .map((row) => avoidLineOf(job.mechanicKey, row.draft ?? {}))
+                    .map((row) =>
+                      avoidLineOf(
+                        job.mechanicKey,
+                        row.draft ?? {},
+                        (
+                          row.authoring as
+                            | { assignedSlot?: { familyKey?: string } }
+                            | null
+                            | undefined
+                        )?.assignedSlot?.familyKey,
+                      ),
+                    )
                     .filter(Boolean),
                 ]),
               ],

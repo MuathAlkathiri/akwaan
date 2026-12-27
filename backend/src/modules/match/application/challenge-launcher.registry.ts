@@ -47,7 +47,8 @@ export interface MatchSelectableContentItem {
   /**
    * `mechanicPayload.subjectPresentation`, written by the Content Engine for
    * a family whose Scope declared one (animals/wild: `close-up`,
-   * `full-photo`). Absent on every other item.
+   * `full-photo`), or the family's own kind of picture (`pictureKindOf`).
+   * Absent on every other item.
    */
   subjectPresentation?: string;
   /**

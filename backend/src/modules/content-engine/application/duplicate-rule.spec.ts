@@ -181,6 +181,54 @@ describe('the duplicate rule', () => {
       ).toEqual([]);
     });
 
+    describe('another kind of picture (owner, 2026-12-27)', () => {
+      const of = (answer: string, familyKey?: string, presentation?: string) =>
+        bomb(answer, {
+          ...(familyKey ? { metadata: { familyKey } } : {}),
+          ...(presentation
+            ? { mechanicPayload: { subjectPresentation: presentation } }
+            : {}),
+        });
+
+      it.each([
+        ['whose-shadow', 'character-face'],
+        ['whose-eyes', 'character-face'],
+        ['young-animal', 'animal-photo-open'],
+        ['restaurant-logo', 'food-photo'],
+        ['cut-in-half', 'food-photo'],
+      ])('lets %s ask for an answer %s already has', (kind, plain) => {
+        const both = [of('وودي', kind), of('وودي', plain)];
+        expect(repeats(both[0], 'bomb', [record(both[1], 'bomb')])).toEqual([]);
+        expect(repeats(both[1], 'bomb', [record(both[0], 'bomb')])).toEqual([]);
+      });
+
+      it('tells a skin from a close-up and from a full photo', () => {
+        const skin = of('النمر', 'animal-skin', 'close-up');
+        for (const other of [
+          of('النمر', 'animal-close-up', 'close-up'),
+          of('النمر', 'animal-full-photo', 'full-photo'),
+        ])
+          expect(repeats(skin, 'bomb', [record(other, 'bomb')])).toEqual([]);
+      });
+
+      it('still drops the same answer in the same kind of picture', () => {
+        for (const family of ['whose-shadow', 'animal-skin', 'character-face'])
+          expect(
+            repeats(of('وودي', family), 'bomb', [
+              record(of('وودي', family), 'bomb'),
+            ]),
+          ).toHaveLength(1);
+      });
+
+      it('still drops the same answer in two ordinary pictures', () => {
+        expect(
+          repeats(of('وودي', 'character-face'), 'bomb', [
+            record(of('وودي', 'iconic-prop'), 'bomb'),
+          ]),
+        ).toHaveLength(1);
+      });
+    });
+
     it('reads a text card by its text: two quotes of one character both stand', () => {
       const quote = (text: string) =>
         bomb('هاري بوتر', {

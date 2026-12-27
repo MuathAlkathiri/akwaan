@@ -36,6 +36,47 @@ export function subjectPresentationOf(
 }
 
 /**
+ * Bomb families whose picture is another question than the ordinary picture
+ * of the same subject (owner, 2026-12-27: «اسمح فيه»): «عيون مين؟» may ask
+ * for a character whose face is already in the library. Read by family key,
+ * so the items published before this rule are known too.
+ */
+const FAMILY_PICTURE_KINDS: ReadonlyMap<unknown, string> = new Map([
+  ['whose-eyes', 'eyes'],
+  ['young-animal', 'young'],
+  ['animal-skin', 'skin'],
+  ['restaurant-logo', 'logo'],
+  ['whose-shadow', 'shadow'],
+  ['cut-in-half', 'cut-open'],
+]);
+
+const PICTURE_KINDS: ReadonlySet<string> = new Set(
+  FAMILY_PICTURE_KINDS.values(),
+);
+
+/** The kind of picture a family always shows, when it is a kind of its own. */
+export const familyPictureKind = (familyKey: unknown): string | undefined =>
+  FAMILY_PICTURE_KINDS.get(familyKey);
+
+/** How an item shows its subject: its family's own kind, or what it declares. */
+export const pictureKindOf = (
+  mechanicPayload: unknown,
+  familyKey: unknown,
+): string | undefined =>
+  familyPictureKind(familyKey) ?? subjectPresentationOf(mechanicPayload);
+
+/**
+ * Two kinds of picture that make two questions of one subject: two declared
+ * ones that differ, or a family's own kind beside anything else. A close-up
+ * beside an item that declares nothing stays undecided, as it was.
+ */
+export const arePictureKindsDistinct = (a?: string, b?: string): boolean =>
+  a !== b &&
+  ((Boolean(a) && Boolean(b)) ||
+    PICTURE_KINDS.has(a ?? '') ||
+    PICTURE_KINDS.has(b ?? ''));
+
+/**
  * The draft with its family's presentation written in, for a match-mode
  * draft of a family that declares one; otherwise the draft unchanged. The
  * engine writes this, never the model: a presentation the model put in its
