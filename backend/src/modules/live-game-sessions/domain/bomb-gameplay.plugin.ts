@@ -681,7 +681,8 @@ function reportClip(
   const refused =
     !isClip(round) ||
     report.itemIndex !== Number(round.itemIndex) ||
-    (report.state === 'ready' && !waiting) ||
+    // A question already being asked is not taken away: the team can skip it.
+    (report.state !== 'blocked' && !waiting) ||
     (report.state === 'blocked' &&
       (waiting
         ? runtimeState.clipHold === 'blocked'

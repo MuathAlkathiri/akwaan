@@ -203,7 +203,7 @@ describe("Bomb Multimodal Presentation", () => {
     expect(img.getAttribute("src")).toContain("crest.webp");
   });
 
-  it("renders an audio item with play controls", () => {
+  it("renders an audio item as a sound, with nothing to press", () => {
     const runtime = buildRuntime({
       prompt: "من صاحب هذه الأغنية؟",
       currentItem: {
@@ -221,8 +221,8 @@ describe("Bomb Multimodal Presentation", () => {
     render(<BombGameplayPanel runtime={runtime} />);
 
     expect(screen.getByTestId("play-title")).toHaveTextContent("من صاحب هذه الأغنية؟");
-    expect(screen.getByRole("button", { name: /^تشغيل الصوت$/i })).toBeDefined();
-    expect(screen.getByRole("button", { name: /^إعادة تشغيل الصوت$/i })).toBeDefined();
+    expect(screen.getByTestId("bomb-clip")).toBeInTheDocument();
+    expect(screen.queryByRole("button")).toBeNull();
   });
 
   it("submits answer from text input regardless of modality", () => {

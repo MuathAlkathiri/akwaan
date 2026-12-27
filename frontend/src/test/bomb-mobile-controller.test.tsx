@@ -1036,14 +1036,14 @@ describe("the shared screen keeps the room's Bomb", () => {
     expect(screen.getAllByTestId(/^play-field-team-/)).toHaveLength(2);
   });
 
-  it("keeps the historical audio item playing on the room's screen", () => {
+  it("draws a sound question on the room's screen", () => {
     renderHost(
       runtimeOf({}, [], {
         mediaType: "audio",
         mediaUrl: "/uploads/question-assets/clip.mp3",
       }),
     );
-    expect(document.querySelector("audio")).not.toBeNull();
+    expect(screen.getByTestId("bomb-clip")).toBeInTheDocument();
   });
 });
 
