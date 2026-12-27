@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "scope": "kashkool.space-nature",
+  "challenge": "رسمسح",
+  "status": "Not playable: the challenge is not in code. Nothing reads this file yet.",
+  "rule": "One thing everyone knows, drawable in 80 seconds without a letter or a number.",
+  "words": [
+    {
+      "word": "زحل",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "easy"
+    },
+    {
+      "word": "صاروخ",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "easy"
+    },
+    {
+      "word": "قمر",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "easy"
+    },
+    {
+      "word": "شمس",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "easy"
+    },
+    {
+      "word": "نجمة",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "easy"
+    },
+    {
+      "word": "الأرض",
+      "accepted": [
+        "كوكب الأرض"
+      ],
+      "family": "في الفضا",
+      "difficulty": "easy"
+    },
+    {
+      "word": "رائد فضاء",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "medium"
+    },
+    {
+      "word": "نيزك",
+      "accepted": [
+        "شهاب"
+      ],
+      "family": "في الفضا",
+      "difficulty": "medium"
+    },
+    {
+      "word": "قمر صناعي",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "medium"
+    },
+    {
+      "word": "تلسكوب",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "medium"
+    },
+    {
+      "word": "صحن طائر",
+      "accepted": [
+        "طبق طائر"
+      ],
+      "family": "في الفضا",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مركبة فضائية",
+      "accepted": [
+        "مكوك"
+      ],
+      "family": "في الفضا",
+      "difficulty": "medium"
+    },
+    {
+      "word": "كسوف",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مذنّب",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "medium"
+    },
+    {
+      "word": "هلال",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "medium"
+    },
+    {
+      "word": "خوذة رائد فضاء",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "medium"
+    },
+    {
+      "word": "محطة فضاء",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "hard"
+    },
+    {
+      "word": "مجرة",
+      "accepted": [
+        "درب التبانة"
+      ],
+      "family": "في الفضا",
+      "difficulty": "hard"
+    },
+    {
+      "word": "روفر المريخ",
+      "accepted": [
+        "عربة المريخ"
+      ],
+      "family": "في الفضا",
+      "difficulty": "hard"
+    },
+    {
+      "word": "المشتري",
+      "accepted": [],
+      "family": "في الفضا",
+      "difficulty": "hard"
+    },
+    {
+      "word": "بركان",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "برق",
+      "accepted": [
+        "صاعقة"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "مطر",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "قوس قزح",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "غيمة",
+      "accepted": [
+        "سحابة"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "حريق",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "موجة",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "إعصار",
+      "accepted": [
+        "تورنيدو"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "شلال",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "تسونامي",
+      "accepted": [
+        "موجة كبيرة"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ثلج",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "كثبان",
+      "accepted": [
+        "صحراء"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "سيل",
+      "accepted": [
+        "فيضان"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "جفاف",
+      "accepted": [
+        "أرض متشققة"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "دوامة",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "حريق غابة",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "عاصفة رملية",
+      "accepted": [
+        "غبار"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "برد",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "جبل جليد",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "hard"
+    },
+    {
+      "word": "شفق",
+      "accepted": [
+        "الشفق القطبي"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "hard"
+    },
+    {
+      "word": "انهيار ثلجي",
+      "accepted": [],
+      "family": "غضب الطبيعة",
+      "difficulty": "hard"
+    },
+    {
+      "word": "صخور تطيح",
+      "accepted": [
+        "انهيار صخري"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "hard"
+    },
+    {
+      "word": "حمم",
+      "accepted": [
+        "لافا"
+      ],
+      "family": "غضب الطبيعة",
+      "difficulty": "hard"
+    }
+  ],
+  "held": [
+    {
+      "word": "ثقب أسود",
+      "family": "في الفضا",
+      "difficulty": "hard",
+      "reason": "ينرسم دايرة سودا بس، والممحاة تمسحها بلحظة."
+    },
+    {
+      "word": "زلزال",
+      "family": "غضب الطبيعة",
+      "difficulty": "hard",
+      "reason": "ما له شكل، ينرسم بيت مكسور ويلتبس مع غيره."
+    }
+  ]
+}

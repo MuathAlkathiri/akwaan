@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "scope": "kashkool.ramadan",
+  "status": "Candidates only: chosen by title, nobody has listened. Not pins. A clip becomes a pin in voice-mimic-clips.data.ts after the owner hears it and gives its start and length.",
+  "note": "The call names God. Kept as approved; the owner decides whether it stays within «no religious questions».",
+  "candidates": [
+    {
+      "familyKey": "musaharati-mimic",
+      "line": "اصحى يا نايم، وحد الدايم",
+      "speaker": "مسحراتي",
+      "url": "https://youtu.be/EUo6z8Fw-6w",
+      "verified": false
+    }
+  ]
+}

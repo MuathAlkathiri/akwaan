@@ -218,6 +218,18 @@
         "science"
       ]
     },
+    "kashkool": {
+      "profile": "ai/.opencode/skills/worlds/kashkool/WORLD.md",
+      "scopes": [
+        "aviation",
+        "brands",
+        "inventions",
+        "ramadan",
+        "space-nature",
+        "tech",
+        "trends"
+      ]
+    },
     "movies": {
       "profile": "ai/.opencode/skills/worlds/movies/WORLD.md",
       "scopes": [
@@ -584,6 +596,48 @@
       "scopePath": "ai/.opencode/skills/worlds/general-knowledge/scopes/science/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/general-knowledge/scopes/science/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/general-knowledge/scopes/science/EXEMPLARS.md"
+    },
+    "kashkool/brands": {
+      "world": "kashkool",
+      "scopePath": "ai/.opencode/skills/worlds/kashkool/scopes/brands/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/kashkool/scopes/brands/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/kashkool/scopes/brands/EXEMPLARS.md"
+    },
+    "kashkool/tech": {
+      "world": "kashkool",
+      "scopePath": "ai/.opencode/skills/worlds/kashkool/scopes/tech/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/kashkool/scopes/tech/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/kashkool/scopes/tech/EXEMPLARS.md"
+    },
+    "kashkool/inventions": {
+      "world": "kashkool",
+      "scopePath": "ai/.opencode/skills/worlds/kashkool/scopes/inventions/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/kashkool/scopes/inventions/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/kashkool/scopes/inventions/EXEMPLARS.md"
+    },
+    "kashkool/aviation": {
+      "world": "kashkool",
+      "scopePath": "ai/.opencode/skills/worlds/kashkool/scopes/aviation/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/kashkool/scopes/aviation/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/kashkool/scopes/aviation/EXEMPLARS.md"
+    },
+    "kashkool/space-nature": {
+      "world": "kashkool",
+      "scopePath": "ai/.opencode/skills/worlds/kashkool/scopes/space-nature/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/kashkool/scopes/space-nature/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/kashkool/scopes/space-nature/EXEMPLARS.md"
+    },
+    "kashkool/trends": {
+      "world": "kashkool",
+      "scopePath": "ai/.opencode/skills/worlds/kashkool/scopes/trends/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/kashkool/scopes/trends/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/kashkool/scopes/trends/EXEMPLARS.md"
+    },
+    "kashkool/ramadan": {
+      "world": "kashkool",
+      "scopePath": "ai/.opencode/skills/worlds/kashkool/scopes/ramadan/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/kashkool/scopes/ramadan/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/kashkool/scopes/ramadan/EXEMPLARS.md"
     },
     "movies/disney-pixar": {
       "world": "movies",

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "scope": "kashkool.tech",
+  "status": "Candidates only: chosen by title, nobody has listened. Not pins. A clip becomes a pin in voice-mimic-clips.data.ts after the owner hears it and gives its start and length.",
+  "candidates": [
+    {
+      "familyKey": "tech-voice-mimic",
+      "line": "ياهوووو",
+      "speaker": "إعلان ياهو",
+      "url": "https://youtu.be/T2tI0Pi3iiY",
+      "verified": false
+    },
+    {
+      "familyKey": "tech-voice-mimic",
+      "line": "إن الهاتف المطلوب لا يمكن الاتصال به الآن",
+      "speaker": "رسالة شركة الاتصالات",
+      "url": "https://youtu.be/I8G6kvZaCyk",
+      "verified": false
+    }
+  ]
+}

@@ -1257,6 +1257,24 @@ describe('answers, bank, photographOnly and pictureFraming on a family', () => {
       'INVALID_FAMILY_PHOTOGRAPH_ONLY',
     ],
     [
+      'realPicture false',
+      PICTURE,
+      { realPicture: false },
+      'INVALID_FAMILY_REAL_PICTURE',
+    ],
+    [
+      'realPicture on a text family',
+      MYTH,
+      { realPicture: true },
+      'INVALID_FAMILY_REAL_PICTURE',
+    ],
+    [
+      'realPicture beside photographOnly',
+      PICTURE,
+      { realPicture: true, photographOnly: true },
+      'INVALID_FAMILY_REAL_PICTURE',
+    ],
+    [
       'pictureFraming on a text family',
       MYTH,
       {
@@ -1278,6 +1296,12 @@ describe('answers, bank, photographOnly and pictureFraming on a family', () => {
     ],
   ])('refuses %s', (_label, family, over, code) => {
     expect(() => parse({ ...family, ...over })).toThrow(new RegExp(code));
+  });
+
+  it('reads realPicture, and digests it only when declared', () => {
+    expect(parse({ ...PICTURE, realPicture: true })[0].realPicture).toBe(true);
+    expect(parse(PICTURE)[0]).not.toHaveProperty('realPicture');
+    expect(digest({ ...PICTURE, realPicture: true })).not.toBe(digest(PICTURE));
   });
 
   it('changes the catalog digest only where they are declared', () => {

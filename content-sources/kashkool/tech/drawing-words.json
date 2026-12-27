@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "scope": "kashkool.tech",
+  "challenge": "رسمسح",
+  "status": "Not playable: the challenge is not in code. Nothing reads this file yet.",
+  "rule": "One thing everyone knows, drawable in 80 seconds without a letter or a number.",
+  "words": [
+    {
+      "word": "يوتيوب",
+      "accepted": [
+        "YouTube"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "easy"
+    },
+    {
+      "word": "واتساب",
+      "accepted": [
+        "WhatsApp"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "easy"
+    },
+    {
+      "word": "سناب شات",
+      "accepted": [
+        "سناب",
+        "Snapchat"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "easy"
+    },
+    {
+      "word": "إنستقرام",
+      "accepted": [
+        "انستا",
+        "Instagram"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "easy"
+    },
+    {
+      "word": "الكاميرا",
+      "accepted": [
+        "كاميرا"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "easy"
+    },
+    {
+      "word": "تويتر",
+      "accepted": [
+        "عصفور تويتر",
+        "Twitter"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "medium"
+    },
+    {
+      "word": "تيليقرام",
+      "accepted": [
+        "Telegram"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "medium"
+    },
+    {
+      "word": "سبوتيفاي",
+      "accepted": [
+        "Spotify"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "medium"
+    },
+    {
+      "word": "تيك توك",
+      "accepted": [
+        "TikTok"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "medium"
+    },
+    {
+      "word": "خرائط قوقل",
+      "accepted": [
+        "قوقل ماب",
+        "Google Maps"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "medium"
+    },
+    {
+      "word": "الآلة الحاسبة",
+      "accepted": [
+        "حاسبة"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "medium"
+    },
+    {
+      "word": "جيميل",
+      "accepted": [
+        "Gmail"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "medium"
+    },
+    {
+      "word": "قوقل درايف",
+      "accepted": [
+        "Google Drive"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "medium"
+    },
+    {
+      "word": "شازام",
+      "accepted": [
+        "Shazam"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "hard"
+    },
+    {
+      "word": "كروم",
+      "accepted": [
+        "قوقل كروم",
+        "Chrome"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "hard"
+    },
+    {
+      "word": "ساوند كلاود",
+      "accepted": [
+        "SoundCloud"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "hard"
+    },
+    {
+      "word": "ديسكورد",
+      "accepted": [
+        "Discord"
+      ],
+      "family": "ارسم التطبيق",
+      "difficulty": "hard"
+    },
+    {
+      "word": "جوال",
+      "accepted": [
+        "موبايل"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "easy"
+    },
+    {
+      "word": "سماعة",
+      "accepted": [
+        "سماعات"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "easy"
+    },
+    {
+      "word": "لابتوب",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "easy"
+    },
+    {
+      "word": "تلفزيون",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "easy"
+    },
+    {
+      "word": "ماوس",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "easy"
+    },
+    {
+      "word": "بطارية",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "easy"
+    },
+    {
+      "word": "كيبورد",
+      "accepted": [
+        "لوحة مفاتيح"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "easy"
+    },
+    {
+      "word": "ريموت",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "easy"
+    },
+    {
+      "word": "درون",
+      "accepted": [
+        "طيارة درون"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "طابعة",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ساعة ذكية",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "شاحن",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "فلاش",
+      "accepted": [
+        "USB"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ميكروفون",
+      "accepted": [
+        "مايك"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "يد بلايستيشن",
+      "accepted": [
+        "يد سوني"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "آيبود",
+      "accepted": [
+        "iPod"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "عصا سيلفي",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "كاميرا مراقبة",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "روبوت",
+      "accepted": [],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "نظارة واقع افتراضي",
+      "accepted": [
+        "نظارة VR"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "medium"
+    },
+    {
+      "word": "راوتر",
+      "accepted": [
+        "مودم"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "hard"
+    },
+    {
+      "word": "باور بانك",
+      "accepted": [
+        "شاحن متنقل"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "hard"
+    },
+    {
+      "word": "فلوبي",
+      "accepted": [
+        "فلوبي ديسك"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "hard"
+    },
+    {
+      "word": "بروجكتر",
+      "accepted": [
+        "جهاز عرض"
+      ],
+      "family": "ارسم الجهاز",
+      "difficulty": "hard"
+    }
+  ]
+}

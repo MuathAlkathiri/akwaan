@@ -147,9 +147,22 @@ export const PHOTO_SCENE_PROBLEMS = [
  */
 const PLACE_IN_FRAME = ['main', 'small', 'hard-to-see'] as const;
 
+/**
+ * What a picture of a real thing with one true look can be (`realPicture`).
+ * A maker's own logo file is no photograph, so `PICTURE_MEDIA` would refuse
+ * the very picture the question needs.
+ */
+const REAL_PICTURE_MEDIA = [
+  'photograph',
+  'official-picture',
+  'ai-generated',
+  'redrawn',
+] as const;
+
 /** The plain-subject subject fields the questions below depend on. */
 interface PlainSubjectOptIns {
   photographOnly?: boolean;
+  realPicture?: boolean;
   realPhoto?: boolean;
   partFillsFrame?: boolean;
   closeUp?: boolean;
@@ -173,6 +186,7 @@ function plainSubjectSchema(
   const distinctive = Boolean(subject.distinctiveOf?.trim());
   if (
     !subject.photographOnly &&
+    !subject.realPicture &&
     !subject.realPhoto &&
     !subject.partFillsFrame &&
     !subject.closeUp &&
@@ -197,7 +211,9 @@ function plainSubjectSchema(
       ]
     : subject.realPhoto
       ? ['medium', 'placeInFrame']
-      : [];
+      : subject.realPicture
+        ? ['medium']
+        : [];
   return {
     ...base,
     required: [
@@ -228,7 +244,9 @@ function plainSubjectSchema(
               medium: { type: 'string', enum: [...PICTURE_MEDIA] },
               placeInFrame: { type: 'string', enum: [...PLACE_IN_FRAME] },
             }
-          : {}),
+          : subject.realPicture
+            ? { medium: { type: 'string', enum: [...REAL_PICTURE_MEDIA] } }
+            : {}),
       ...(subject.partFillsFrame
         ? {
             shownFraming: { type: 'string', enum: [...DETAIL_FRAMINGS] },
@@ -251,6 +269,28 @@ const COLOUR_VISION_SCHEMA = {
   properties: {
     readableText: { type: 'string' },
     leaks: { type: 'boolean' },
+    targetColourHex: { type: 'string' },
+    reason: { type: 'string' },
+  },
+} as const;
+
+/** The colour of a real logo or icon: is it that one, and is it real? */
+const REAL_PICTURE_COLOUR_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'readableText',
+    'leaks',
+    'depictsSubject',
+    'medium',
+    'targetColourHex',
+    'reason',
+  ],
+  properties: {
+    readableText: { type: 'string' },
+    leaks: { type: 'boolean' },
+    depictsSubject: { type: 'boolean' },
+    medium: { type: 'string', enum: [...REAL_PICTURE_MEDIA] },
     targetColourHex: { type: 'string' },
     reason: { type: 'string' },
   },
@@ -499,6 +539,11 @@ export interface MediaVisualCheckInput {
     /** Refuse anything but a real photograph (the family's `photographOnly`). */
     photographOnly?: boolean;
     /**
+     * Refuse a generated or redrawn picture of a real logo, icon, product or
+     * device (the family's `realPicture`), for a colour question too.
+     */
+    realPicture?: boolean;
+    /**
      * Refuse anything but a real photograph of a place, and report writing
      * that names nothing. None of the live-animal questions.
      */
@@ -737,7 +782,9 @@ export class MediaVisualCheckService {
     const responseSchema = input.colourTargetPart
       ? input.inGameSubject
         ? SUBJECT_COLOUR_VISION_SCHEMA
-        : COLOUR_VISION_SCHEMA
+        : input.subject?.realPicture
+          ? REAL_PICTURE_COLOUR_VISION_SCHEMA
+          : COLOUR_VISION_SCHEMA
       : input.inGameSubject
         ? SUBJECT_VISION_SCHEMA
         : input.subject
@@ -818,7 +865,10 @@ export class MediaVisualCheckService {
         typeof verdict.readableText === 'string'
           ? verdict.readableText.trim()
           : '';
-      if (input.subject?.realPhoto && mentionsIsrael(readable)) {
+      if (
+        (input.subject?.realPhoto || input.subject?.realPicture) &&
+        mentionsIsrael(readable)
+      ) {
         return {
           status: 'leaks',
           evidence: readable.slice(0, 300),
@@ -860,6 +910,25 @@ export class MediaVisualCheckService {
               : `does not show ${input.inGameSubject.name}`,
             verdict.reason,
           ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+      }
+      // Asked before the framing and of a colour question too: a generated
+      // or fan-made logo is not the logo, whatever else it gets right.
+      if (!input.inGameSubject && input.subject?.realPicture) {
+        const real = (REAL_PICTURE_MEDIA as readonly unknown[]).includes(
+          verdict.medium,
+        );
+        if (!real || typeof verdict.depictsSubject !== 'boolean') {
+          return { status: 'unchecked' };
+        }
+        const refused = !verdict.depictsSubject
+          ? `does not show ${input.subject.name}`
+          : verdict.medium === 'ai-generated' || verdict.medium === 'redrawn'
+            ? `not the real picture of ${input.subject.name} (${verdict.medium})`
+            : null;
+        if (refused) {
+          const evidence = evidenceOf([refused, verdict.reason]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
         }
       }
@@ -1773,6 +1842,16 @@ export class MediaVisualCheckService {
                     : []),
                 ]
               : []),
+          ]
+        : []),
+      ...(!input.inGameSubject && input.subject?.realPicture
+        ? [
+            ...(input.colourTargetPart
+              ? [
+                  `The picture is meant to show: ${input.subject.name}${input.subject.nameAr ? ` (${input.subject.nameAr})` : ''}. Set "depictsSubject" to false if it clearly shows something else: another brand's logo, another app, another product.`,
+                ]
+              : []),
+            'This must be the real thing as it really looks. Set "medium" to "photograph" for a camera photograph of the real thing. Set "official-picture" for the picture its own maker or publisher put out: the logo or app icon itself as a flat graphic, a standard symbol, a press picture or product render, a space agency\'s image, a frame from the series. Set "ai-generated" for a picture made by an image generator, even a photorealistic one: garbled lettering, details that melt or repeat, a product that does not add up. Set "redrawn" for anyone else\'s version of it: fan art, a restyled, parody or look-alike logo, a hand drawing, a clip-art copy, a toy, a counterfeit. When unsure between the real one and a copy, choose "redrawn".',
           ]
         : []),
       ...(input.colourTargetPart

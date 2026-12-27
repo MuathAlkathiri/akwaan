@@ -3945,12 +3945,14 @@ export class CandidateGeneratorService {
         pictureIntent &&
         typeof pictureIntent === 'object' &&
         (slotFamily?.photographOnly ||
+          slotFamily?.realPicture ||
           slotVariant?.pictureFraming === 'detail' ||
           closeUpSearch)
       ) {
         (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent = {
           ...(pictureIntent as Record<string, unknown>),
           ...(slotFamily?.photographOnly ? { photographOnly: true } : {}),
+          ...(slotFamily?.realPicture ? { realPicture: true } : {}),
           ...(slotFamily?.photographOnly && catalogSearch
             ? { species: catalogSearch }
             : {}),

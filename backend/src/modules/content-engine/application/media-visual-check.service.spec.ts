@@ -1867,3 +1867,68 @@ it('never asks another kind of picture how large the place is', async () => {
   expect(sent.responseSchema.required).not.toContain('placeInFrame');
   expect(sent.prompt).not.toContain('placeInFrame');
 });
+
+/**
+ * «كشكول», owner 2026-12-27: a logo, an icon, a product or a device is always
+ * the real picture, never a generated or redrawn one.
+ */
+describe('a real thing with one true look (realPicture)', () => {
+  const good = {
+    readableText: '',
+    leaks: false,
+    depictsSubject: true,
+    overlaidText: false,
+    claimedFraming: 'unstated',
+    shownFraming: 'whole',
+    medium: 'official-picture',
+    reason: 'the bird logo',
+  };
+  const logo = {
+    ...request,
+    question: 'شعار مين؟',
+    acceptedAnswers: ['تويتر', 'Twitter'],
+    mustNotShow: [],
+    subject: { name: 'Twitter bird logo', realPicture: true },
+  };
+  const colour = { ...logo, colourTargetPart: 'the bird' };
+  const seen = async (input: typeof logo, reply: object) =>
+    (await build({ reply }).service.check(input)).status;
+
+  it.each([
+    ['official-picture', 'clear'],
+    ['photograph', 'clear'],
+    ['ai-generated', 'off-subject'],
+    ['redrawn', 'off-subject'],
+    [undefined, 'unchecked'],
+    ['illustration', 'unchecked'],
+  ])('%s is %s, for a colour question too', async (medium, status) => {
+    expect(await seen(logo, { ...good, medium })).toBe(status);
+    expect(
+      await seen(colour, { ...good, medium, targetColourHex: '#1da1f2' }),
+    ).toBe(status);
+  });
+
+  it('refuses the colour of another brand’s logo', async () => {
+    expect(
+      await seen(colour, {
+        ...good,
+        depictsSubject: false,
+        targetColourHex: '#1da1f2',
+      }),
+    ).toBe('off-subject');
+  });
+
+  it('refuses a picture whose writing names Israel', async () => {
+    expect(await seen(logo, { ...good, readableText: 'Israel' })).toBe('leaks');
+  });
+
+  it('asks nobody else', async () => {
+    const { service, provider } = build({ reply: good });
+    await service.check({ ...logo, subject: { name: 'Twitter bird logo' } });
+    const [sent] = provider.generateText.mock.calls[0] as unknown as [
+      Record<string, any>,
+    ];
+    expect(sent.responseSchema.required).not.toContain('medium');
+    expect(sent.prompt).not.toContain('official-picture');
+  });
+});

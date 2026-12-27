@@ -558,3 +558,27 @@ describe('a wild estimate takes its question and number from the bank', () => {
     });
   });
 });
+
+describe('a family whose pictures are the real thing (realPicture)', () => {
+  it('tells the search and the vision check so', async () => {
+    const marked = (realPicture: boolean) =>
+      run({
+        mechanicKey: BOMB_SLUG,
+        familyKey: 'animal-full-photo',
+        variantKey: 'adult',
+        item: picture(),
+        catalog: (catalog) => {
+          for (const family of catalog.families) {
+            delete family.photographOnly;
+            if (realPicture) family.realPicture = true;
+          }
+        },
+      });
+    expect((await marked(true)).authoring.mediaIntent).toMatchObject({
+      realPicture: true,
+    });
+    expect((await marked(false)).authoring.mediaIntent).not.toHaveProperty(
+      'realPicture',
+    );
+  });
+});
