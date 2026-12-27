@@ -19,6 +19,7 @@ import { ScoringModule } from './modules/scoring/scoring.module';
 import { MatchModule } from './modules/match/match.module';
 import { AdminOverviewModule } from './modules/admin-overview/admin-overview.module';
 import { AdminAuditModule } from './modules/admin-audit/admin-audit.module';
+import { DrawingSpikeModule } from './modules/drawing-spike/drawing-spike.module';
 import { TrialCounterModule } from './modules/trial-counter/trial-counter.module';
 
 @Module({
@@ -45,6 +46,8 @@ import { TrialCounterModule } from './modules/trial-counter/trial-counter.module
     AdminOverviewModule,
     AdminAuditModule,
     TrialCounterModule,
+    // SPIKE, not for `main`: nothing is provided unless its key is set.
+    DrawingSpikeModule.register(),
   ],
   controllers: [HealthController, ProxyDiagnosticsController],
 })
