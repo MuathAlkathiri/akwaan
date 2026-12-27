@@ -1,6 +1,8 @@
+import { ProbeBombAnswer } from './probe-bomb-answer.use-case';
 import { SubmitGameplayCommand } from './submit-gameplay-command.use-case';
 import { GameplayAuthorization } from './gameplay-authorization';
 import { GameplayRuntimeSnapshotMapper } from './gameplay-runtime.snapshot';
+import { GameplayTransactionUnitOfWork } from './gameplay-transaction.unit-of-work';
 import { LiveSessionActor } from './live-session-actor';
 import { pendingDeadline } from './gameplay-deadline.scheduler';
 import { GameplayRuntime } from '../domain/gameplay-runtime';
@@ -183,16 +185,17 @@ export function bombPlay(
   const modes = new GameplayModeRegistry();
   const authorization = new GameplayAuthorization();
   const snapshots = new GameplayRuntimeSnapshotMapper(modes, authorization);
+  const unitOfWork: GameplayTransactionUnitOfWork = {
+    execute: (work) =>
+      work({
+        findSession: async () => session,
+        findRuntime: async () => runtime,
+        saveSession: async () => undefined,
+        saveRuntime: async () => undefined,
+      }),
+  };
   const commands = new SubmitGameplayCommand(
-    {
-      execute: (work) =>
-        work({
-          findSession: async () => session,
-          findRuntime: async () => runtime,
-          saveSession: async () => undefined,
-          saveRuntime: async () => undefined,
-        }),
-    },
+    unitOfWork,
     modes,
     authorization,
     { now: () => now },
@@ -208,6 +211,13 @@ export function bombPlay(
       notifyRuntimeMutated: async () => undefined,
       enrichSnapshot: async (value: unknown) => value,
     } as never,
+  );
+  const probe = new ProbeBombAnswer(
+    unitOfWork,
+    modes,
+    authorization,
+    { now: () => now },
+    commands,
   );
   const send = (
     commandType: string,
@@ -243,6 +253,15 @@ export function bombPlay(
     answer: (index: number) =>
       send('submit-answer', { answer: items[index].acceptedAnswers[0] }),
     skip: () => send('skip'),
+    /** The holder's mic, mid-sentence. */
+    hear: (heard: string) =>
+      probe.execute({
+        sessionId: 'session-1',
+        roundId: String(runtime.serialize().activeRound?.id),
+        itemIndex: Number(runtime.serialize().activeRound?.modeState.itemIndex),
+        heard,
+        actor: phone(String(session.serialize().activeTeamId)),
+      }),
     remaining(teamId: string, ms = now.getTime() - BOMB_T0.getTime()) {
       const { clock } = session
         .serialize()

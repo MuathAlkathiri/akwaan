@@ -151,6 +151,13 @@ export class ProbeBombAnswer {
         matchBombAnswer(runtimeState.runtimeState, round.modeState, [heard]) ===
         undefined
       ) {
+        // Kept in case the question closes without its answer.
+        this.submit.bombHeard.note(
+          input.sessionId,
+          round.id,
+          input.itemIndex,
+          heard,
+        );
         return undefined;
       }
       return {

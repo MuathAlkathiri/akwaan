@@ -3,6 +3,7 @@ import {
   BOMB_PROBE_MIN_INTERVAL_MS,
   ProbeBombAnswer,
 } from './probe-bomb-answer.use-case';
+import { BombHeardMemory } from './bomb-heard-memory';
 import { bombAnswerLogEntry } from './submit-gameplay-command.use-case';
 
 /**
@@ -104,7 +105,7 @@ function harness(
     { resolve: () => BOMB_GAMEPLAY_PLUGIN } as never,
     authorization as never,
     { now: () => new Date(now) } as never,
-    { execute: submit } as never,
+    { execute: submit, bombHeard: new BombHeardMemory() } as never,
   );
   const probe = (heard: string, more: Record<string, unknown> = {}) =>
     useCase.execute({

@@ -40,6 +40,7 @@ import {
 import { eligibleParticipantsOf } from './start-top5.use-case';
 import { RAKKIBHA_MODE_KEY, RakkibhaResult } from '../domain/rakkibha.plugin';
 import { GameplayObserverRegistry } from './gameplay-observer.registry';
+import { BombHeardMemory } from './bomb-heard-memory';
 import {
   BOMB_LAST_BEAT_PHASE,
   BOMB_MODE_KEY,
@@ -197,6 +198,8 @@ export function bombAnswerLogEntry(
 @Injectable()
 export class SubmitGameplayCommand {
   private readonly logger = new Logger(SubmitGameplayCommand.name);
+  /** Filled by `ProbeBombAnswer`, which hears every reading. */
+  readonly bombHeard = new BombHeardMemory();
 
   constructor(
     @Inject(GAMEPLAY_TRANSACTION_UNIT_OF_WORK)
@@ -446,6 +449,22 @@ export class SubmitGameplayCommand {
         round,
         now,
       );
+      if (
+        handled.eventType === 'bomb-item-skipped' ||
+        handled.eventType === 'bomb-clock-expired'
+      ) {
+        const heard = this.bombHeard.recall(
+          command.sessionId,
+          round.id,
+          Number(round.modeState.itemIndex),
+        );
+        if (heard) {
+          handled = {
+            ...handled,
+            eventPayload: { ...handled.eventPayload, heard },
+          };
+        }
+      }
       if (sessionChanged) session.completeCommand(command.commandId, now);
       let activatedSession = false;
       const previousRuntimeRevision = runtime.revision;
