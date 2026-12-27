@@ -1,0 +1,259 @@
+import {
+  BOMB_BEAT_MS,
+  BOMB_BOOM_PHASE,
+  BOMB_FINISH_BEAT_COMMAND,
+  BOMB_LAST_BEAT_PHASE,
+} from '../domain/bomb-gameplay.plugin';
+import { bombTerminalSummary } from '../domain/bomb-gameplay.plugin';
+import {
+  bombPlay,
+  BOMB_T0,
+  codeOf,
+  HOST,
+  phone,
+  TEAM_A,
+  TEAM_B,
+} from './bomb-play.fixture';
+
+/**
+ * The answer beat (owner, 2026-12-27): between two questions the old picture
+ * stays with its answer under it, and nobody's clock runs. The server stamps
+ * the instant the next question appears and starts the clock at that instant,
+ * so neither a slow timer nor a slow screen costs a team anything.
+ */
+const iso = (ms: number) => new Date(BOMB_T0.getTime() + ms).toISOString();
+
+describe('the answer beat between two القنبلة questions', () => {
+  it('lasts 700 ms', () => {
+    expect(BOMB_BEAT_MS).toBe(700);
+  });
+
+  it("stops the answering team's clock on the answer and starts the other's when the new question appears", async () => {
+    const play = bombPlay();
+    await play.at(4_321).answer(0);
+
+    expect(play.holder()).toBe(TEAM_B);
+    expect(play.remaining(TEAM_A)).toBe(45_000 - 4_321);
+    // Through the whole beat neither clock loses a millisecond.
+    for (const into of [0, 1, 350, BOMB_BEAT_MS]) {
+      expect(play.remaining(TEAM_A, 4_321 + into)).toBe(45_000 - 4_321);
+      expect(play.remaining(TEAM_B, 4_321 + into)).toBe(45_000);
+    }
+    // And from the reveal on, exactly the receiving team's burns.
+    expect(play.remaining(TEAM_B, 4_321 + BOMB_BEAT_MS + 1)).toBe(44_999);
+    expect(play.armed()).toMatchObject({
+      commandType: 'expire-team',
+      deadlineAt: iso(4_321 + BOMB_BEAT_MS + 45_000),
+    });
+  });
+
+  it('charges a skip its three seconds and holds the same clock through the beat', async () => {
+    const play = bombPlay();
+    await play.at(2_000).skip();
+
+    expect(play.holder()).toBe(TEAM_A);
+    expect(play.remaining(TEAM_A, 2_000)).toBe(40_000);
+    expect(play.remaining(TEAM_A, 2_000 + BOMB_BEAT_MS)).toBe(40_000);
+    expect(play.remaining(TEAM_A, 2_000 + BOMB_BEAT_MS + 1)).toBe(39_999);
+    expect(play.remaining(TEAM_B)).toBe(45_000);
+  });
+
+  it('keeps every millisecond over a long exchange', async () => {
+    const play = bombPlay({ itemCount: 6 });
+    let at = 0;
+    let used = { [TEAM_A]: 0, [TEAM_B]: 0 } as Record<string, number>;
+    for (const [index, think] of [1_111, 2_345, 987].entries()) {
+      const holder = String(play.holder());
+      at += think;
+      await play.at(at).answer(index);
+      used = { ...used, [holder]: used[holder] + think };
+      at += BOMB_BEAT_MS;
+    }
+    expect(play.remaining(TEAM_A, at)).toBe(45_000 - used[TEAM_A]);
+    expect(play.remaining(TEAM_B, at)).toBe(45_000 - used[TEAM_B]);
+  });
+
+  it('sends the room the closed question, its answer, and when the next appears', async () => {
+    const play = bombPlay();
+    await play.at(3_000).answer(0);
+    const state = play.snapshot().modeState;
+
+    expect(state.itemVisibleFrom).toBe(iso(3_000 + BOMB_BEAT_MS));
+    expect(JSON.parse(String(state.beatJson))).toEqual({
+      until: iso(3_000 + BOMB_BEAT_MS),
+      itemIndex: 0,
+      teamId: TEAM_A,
+      prompt: 'سؤال 0',
+      mediaType: 'image',
+      mediaUrl: '/pic-0.webp',
+      altText: 'وصف 0',
+    });
+    expect(JSON.parse(String(state.lastOutcomeJson))).toMatchObject({
+      outcome: 'correct',
+      correctAnswer: play.items[0].acceptedAnswers[0],
+    });
+  });
+
+  it('gives the answer of a skipped question too, once it is closed', async () => {
+    const play = bombPlay();
+    await play.at(3_000).skip();
+    const state = play.snapshot().modeState;
+    expect(JSON.parse(String(state.lastOutcomeJson))).toMatchObject({
+      outcome: 'skipped',
+      correctAnswer: play.items[0].acceptedAnswers[0],
+    });
+    // The question now waiting to appear stays unanswered.
+    expect(JSON.stringify(play.snapshot())).not.toContain(
+      play.items[1].acceptedAnswers[0],
+    );
+  });
+
+  it('refuses answers and skips quietly until the new question is on screen', async () => {
+    const play = bombPlay();
+    await play.at(3_000).answer(0);
+    const revision = play.runtime.revision;
+    for (const into of [0, 300, BOMB_BEAT_MS - 1]) {
+      play.at(3_000 + into);
+      expect(await codeOf(play.answer(1))).toBe('BOMB_ITEM_MOVED_ON');
+      expect(await codeOf(play.skip())).toBe('BOMB_ITEM_MOVED_ON');
+    }
+    expect(play.runtime.revision).toBe(revision);
+    expect(play.remaining(TEAM_B)).toBe(45_000);
+
+    play.at(3_000 + BOMB_BEAT_MS);
+    expect(await codeOf(play.answer(1))).toBe('accepted');
+    expect(play.holder()).toBe(TEAM_A);
+  });
+
+  it('a double skip skips one question and costs three seconds once', async () => {
+    const play = bombPlay();
+    await play.at(1_000).skip();
+    expect(await codeOf(play.at(1_120).skip())).toBe('BOMB_ITEM_MOVED_ON');
+    expect(play.round()).toMatchObject({ itemIndex: 1 });
+    expect(play.remaining(TEAM_A)).toBe(41_000);
+  });
+
+  it('gives a page reloaded in the middle of the beat the same instants', async () => {
+    const play = bombPlay();
+    await play.at(3_000).answer(0);
+    const first = play.snapshot(phone(TEAM_B)).modeState;
+    play.at(3_400);
+    const reloaded = play.snapshot(phone(TEAM_B));
+    expect(reloaded.modeState).toEqual(first);
+    expect(reloaded.serverTimestamp).toBe(iso(3_400));
+  });
+
+  describe('a skip that empties the clock', () => {
+    it('booms at once on the question that was on screen', async () => {
+      const play = bombPlay({ allocatedMs: 10_000 });
+      await play.at(8_000).skip();
+
+      expect(play.round()).toMatchObject({
+        phase: BOMB_BOOM_PHASE,
+        itemIndex: 0,
+        prompt: 'سؤال 0',
+      });
+      expect(play.state()).not.toHaveProperty('beatJson');
+      expect(play.state()).not.toHaveProperty('itemVisibleFrom');
+      expect(JSON.parse(String(play.state().lastOutcomeJson))).toMatchObject({
+        itemIndex: 0,
+        outcome: 'timeout',
+        boom: true,
+      });
+      await play.fireDeadline();
+      expect(play.result()).toMatchObject({
+        winnerTeamId: TEAM_B,
+        endedBy: 'clock-expired',
+      });
+      // The question nobody saw is neither listed nor spent.
+      expect(bombTerminalSummary(play.state())).toMatchObject([
+        { itemIndex: 0, outcome: 'timeout', teamId: TEAM_A },
+      ]);
+    });
+
+    it('booms on the last question as well', async () => {
+      const play = bombPlay({ itemCount: 1, allocatedMs: 10_000 });
+      await play.at(7_000).skip();
+      expect(play.round()).toMatchObject({ phase: BOMB_BOOM_PHASE });
+      await play.fireDeadline();
+      expect(play.result()).toMatchObject({ winnerTeamId: TEAM_B });
+    });
+  });
+
+  describe('the last question', () => {
+    it('shows its answer for one beat with no clock running, then ends', async () => {
+      const play = bombPlay({ itemCount: 2 });
+      await play.at(5_000).answer(0);
+      await play.at(9_000).answer(1);
+
+      expect(play.round()).toMatchObject({
+        phase: BOMB_LAST_BEAT_PHASE,
+        itemIndex: 1,
+        prompt: 'سؤال 1',
+      });
+      expect(
+        play.session.serialize().teams.some((team) => team.clock.running),
+      ).toBe(false);
+      expect(play.armed()).toMatchObject({
+        commandType: BOMB_FINISH_BEAT_COMMAND,
+        deadlineAt: iso(9_000 + BOMB_BEAT_MS),
+      });
+      expect(await codeOf(play.at(9_100).skip())).toBe('BOMB_ITEM_MOVED_ON');
+      expect(play.remaining(TEAM_B)).toBe(45_000 - 3_300);
+
+      // A server that wakes late changes nothing: the clocks stand still.
+      play.at(20_000);
+      await play.send(BOMB_FINISH_BEAT_COMMAND, {}, HOST, {
+        serverOwned: true,
+      });
+      expect(play.runtime.serialize().status).toBe('completed');
+      expect(play.result()).toMatchObject({
+        // A used 5000, B 9000 - 5700 = 3300.
+        winnerTeamId: TEAM_B,
+        endedBy: 'items-completed',
+      });
+      expect(play.remaining(TEAM_A)).toBe(40_000);
+      expect(play.remaining(TEAM_B)).toBe(41_700);
+    });
+
+    it('is ended only by the server', async () => {
+      const play = bombPlay({ itemCount: 1 });
+      await play.at(5_000).answer(0);
+      expect(
+        await codeOf(play.send(BOMB_FINISH_BEAT_COMMAND, {}, HOST)),
+      ).not.toBe('accepted');
+    });
+  });
+
+  describe('what is preloaded', () => {
+    it('gives the TV the next three pictures, addresses only, and a phone none', () => {
+      const play = bombPlay({ itemCount: 6 });
+      play.at(0);
+      expect(play.snapshot(HOST).upcomingMedia).toEqual([
+        { type: 'image', url: '/pic-1.webp' },
+        { type: 'image', url: '/pic-2.webp' },
+        { type: 'image', url: '/pic-3.webp' },
+      ]);
+      expect(play.snapshot(phone(TEAM_A)).upcomingMedia).toBeUndefined();
+      expect(JSON.stringify(play.snapshot(phone(TEAM_B)))).not.toContain(
+        '/pic-1.webp',
+      );
+      const text = JSON.stringify(play.snapshot(HOST));
+      expect(text).not.toContain('سؤال 1');
+      expect(text).not.toContain('وصف 1');
+      expect(text).not.toContain('/pic-4.webp');
+    });
+
+    it('gives a watcher outside the match nothing', () => {
+      const play = bombPlay();
+      expect(
+        play.snapshot({ kind: 'user', actorId: 'someone' }).upcomingMedia,
+      ).toBeUndefined();
+    });
+
+    it('has nothing left to give on the last question', async () => {
+      const play = bombPlay({ itemCount: 1 });
+      expect(play.snapshot(HOST).upcomingMedia).toBeUndefined();
+    });
+  });
+});

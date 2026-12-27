@@ -5,6 +5,7 @@ import {
   GameplayCommandPayload,
   GameplayCommandResult,
   GameplayModePlugin,
+  GameplayModeState,
 } from '../domain/gameplay-mode.plugin';
 import {
   GameplayRuntimeNotFoundError,
@@ -39,7 +40,10 @@ import {
 import { eligibleParticipantsOf } from './start-top5.use-case';
 import { RAKKIBHA_MODE_KEY, RakkibhaResult } from '../domain/rakkibha.plugin';
 import { GameplayObserverRegistry } from './gameplay-observer.registry';
-import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
+import {
+  BOMB_LAST_BEAT_PHASE,
+  BOMB_MODE_KEY,
+} from '../domain/bomb-gameplay.plugin';
 import { COMBO_MODE_KEY } from '../domain/combo-gameplay.plugin';
 import { CLOSEST_MODE_KEY } from '../domain/closest-gameplay.plugin';
 import { ONE_CLUE_MODE_KEY } from '../domain/one-clue-gameplay.plugin';
@@ -422,6 +426,7 @@ export class SubmitGameplayCommand {
         plugin,
         session,
         handled,
+        runtimeState.runtimeState,
         round,
         now,
       );
@@ -1232,7 +1237,7 @@ export class SubmitGameplayCommand {
   /**
    * Ends the Bomb *challenge* when a command spends the last of the clock.
    *
-   * Bomb's skip costs the active team five seconds, and that penalty can be the
+   * Bomb's skip costs the active team three seconds, and that penalty can be the
    * thing that empties their clock. A spent Bomb clock is a Bomb verdict — the
    * other team takes the challenge — and it used to be read as the end of the
    * whole live session instead, which finished the Match from inside one board
@@ -1244,20 +1249,33 @@ export class SubmitGameplayCommand {
    * cannot disagree about the winner. Everything after this — the verdict, the
    * round completion, the runtime completion, the Match awarding the point and
    * reopening the board — is the ordinary terminal flow.
+   *
+   * It is asked about the question the command was sent for, not the one the
+   * skip moved on to: the boom comes at once, so the next question never
+   * reached a screen and is neither listed nor spent (owner, 2026-12-27).
    */
   private resolveBombOnDrainedClock(
     modeKey: string,
     plugin: GameplayModePlugin,
     session: LiveGameSession,
     handled: GameplayCommandResult,
-    round: { id: string; activeTeamId?: string; activeParticipantId?: string },
+    runtimeStateBefore: GameplayModeState,
+    round: {
+      id: string;
+      activeTeamId?: string;
+      activeParticipantId?: string;
+      modeState: GameplayModeState;
+    },
     now: Date,
   ): GameplayCommandResult {
     if (modeKey !== BOMB_MODE_KEY) return handled;
-    // Only while the round is still asking a question. A command that already
-    // exhausted the items has produced its own terminal state, and Bomb's
-    // "most time left wins" rule reaches the same verdict there anyway.
-    if (handled.roundState.phase !== 'presenting') return handled;
+    // Not once the round has ended or is already booming.
+    if (
+      handled.roundState.phase !== 'presenting' &&
+      handled.roundState.phase !== BOMB_LAST_BEAT_PHASE
+    ) {
+      return handled;
+    }
     if (!this.activeClockSpent(session.serialize(), now)) return handled;
     const expired = plugin.handleCommand(
       {
@@ -1271,8 +1289,8 @@ export class SubmitGameplayCommand {
       {
         type: 'expire-team',
         payload: {},
-        runtimeState: handled.runtimeState,
-        roundState: handled.roundState,
+        runtimeState: runtimeStateBefore,
+        roundState: round.modeState,
       },
     );
     return {

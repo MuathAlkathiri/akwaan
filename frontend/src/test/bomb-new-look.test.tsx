@@ -52,8 +52,9 @@ describe("a reload in the middle lands on the current step", () => {
     ["count", "bomb-tv-count", /القنبلة/],
     ["image", "bomb-stage", /وش اسم هذا الملعب/],
     ["hurry", "bomb-stage", /وش اسم هذا الملعب/],
-    ["pass", "bomb-stage", /جاوبوا صح!/],
-    ["pass-card", "bomb-stage", /جاوبوا صح!/],
+    ["beat", "bomb-stage", /وش اسم هذا الملعب/],
+    ["beat-skip", "bomb-stage", /وش اسم هذا الملعب/],
+    ["beat-card", "bomb-stage", /وش تكملة المثل/],
     ["text-long", "bomb-stage", /./],
     ["boom", "bomb-stage", /انفجرت عند/],
   ])("the big screen, %s", (variant, testId, heading) => {
@@ -70,6 +71,9 @@ describe("a reload in the middle lands on the current step", () => {
   it.each([
     ["holder", "bomb-phone", /القنبلة عندك!/],
     ["holder-hurry", "bomb-phone", /بسرعة!/],
+    ["beat", "bomb-phone", /وش اسم هذا الملعب/],
+    ["beat-skip", "bomb-phone", /وش اسم هذا الملعب/],
+    ["beat-wait", "bomb-phone-wait", /القنبلة عند/],
     ["wait", "bomb-phone-wait", /القنبلة عند/],
     ["teammate", "bomb-phone-wait", /القنبلة عند/],
     ["boom", "bomb-phone-boom", /انفجرت عند/],
@@ -122,15 +126,6 @@ describe("the bomb and its clock", () => {
       screen.getByTestId("bomb-boom").querySelectorAll("svg [stroke]"),
     );
     expect(strokes).toEqual([]);
-  });
-});
-
-describe("a long team name", () => {
-  it("keeps where the bomb went on one line", () => {
-    open("screen=challenge&variant=pass&long=20");
-    const side = screen.getByTestId("bomb-stage-side");
-    expect(side).toHaveTextContent(/راحت ل/);
-    expect(side).not.toHaveTextContent(/القنبلة راحت/);
   });
 });
 

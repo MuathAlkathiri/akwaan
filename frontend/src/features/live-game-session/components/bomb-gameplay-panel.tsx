@@ -20,6 +20,7 @@ import type {
   VoiceAttemptMeta,
   VoiceMicStatus,
 } from "../hooks/use-voice-input";
+import { useBombBeat, useBombMedia } from "../hooks/use-bomb-beat";
 import { useTeamClockDisplay } from "../hooks/use-team-clock-display";
 import { countdownSeconds } from "../match/components/countdown-urgency";
 import { useCountdownSurface } from "../match/components/countdown-presentation";
@@ -45,6 +46,7 @@ import {
 import { useStageRayColor } from "../match/components/stage/stage-context";
 import {
   BOMB_COPY,
+  BOMB_LAST_BEAT_PHASE,
   bombAtLine,
   bombBoomTitle,
   bombMomentOf,
@@ -61,42 +63,53 @@ import {
   BombPhoneBoom,
   BombPhoneWait,
 } from "./bomb-phone-screen";
+import { BombPicture } from "./bomb-picture";
 import { useBombTvSounds } from "./use-bomb-tv-sounds";
 
-function BombItemImage({ url, altText }: { url: string; altText: string }) {
+/** How long a picture may be missing before the room is told it is coming. */
+const SLOW_PICTURE_MS = 1_500;
+
+function BombItemImage({
+  url,
+  altText,
+  decoded,
+}: {
+  url: string;
+  altText: string;
+  /** Already here: it is painted with the question, not after it. */
+  decoded: HTMLImageElement | undefined;
+}) {
   const [state, setState] = useState<"loading" | "loaded" | "unavailable">(
-    url ? "loading" : "unavailable",
+    url ? (decoded ? "loaded" : "loading") : "unavailable",
   );
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (state !== "loading") return;
+    const timer = window.setTimeout(() => setSlow(true), SLOW_PICTURE_MS);
+    return () => window.clearTimeout(timer);
+  }, [state]);
 
   return (
     <div
       data-testid="bomb-stage-picture"
       className="relative flex min-h-[200px] w-full items-center justify-center overflow-hidden rounded-[26px] bg-[var(--look-cream)] text-[color:var(--look-ink)]"
     >
-      {state === "loading" && (
+      {state === "loading" && slow && (
         <div
           role="status"
-          className="absolute inset-0 flex animate-pulse items-center justify-center text-small text-muted-foreground"
+          className="absolute inset-0 flex items-center justify-center text-small text-muted-foreground"
         >
           نحمّل الصورة…
         </div>
       )}
       {url && state !== "unavailable" && (
-        // The backend serves managed game media directly; bypassing Next's
-        // optimizer keeps the resolved API-origin URL identical for all clients.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={url}
+        <BombPicture
+          url={url}
           alt={altText}
-          className={`block max-h-[424px] w-full object-contain transition-opacity ${
+          decoded={decoded}
+          className={`block max-h-[min(424px,100cqh)] w-full object-contain ${
             state === "loaded" ? "opacity-100" : "opacity-0"
           }`}
-          // A picture already in the cache can finish before React listens.
-          ref={(element) => {
-            if (element?.complete && element.naturalWidth > 0) {
-              setState((current) => (current === "loaded" ? current : "loaded"));
-            }
-          }}
           onLoad={() => setState("loaded")}
           onError={() => setState("unavailable")}
         />
@@ -110,7 +123,14 @@ function BombItemImage({ url, altText }: { url: string; altText: string }) {
   );
 }
 
-function BombItemAudio({ url }: { url: string }) {
+function BombItemAudio({
+  url,
+  closed,
+}: {
+  url: string;
+  /** Its answer is on screen: the clip has nothing left to ask. */
+  closed: boolean;
+}) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -139,6 +159,12 @@ function BombItemAudio({ url }: { url: string }) {
       // Audio element not supported in test environment or error loading
     }
   }, [url]);
+
+  useEffect(() => {
+    if (closed && typeof audioRef.current?.pause === "function") {
+      audioRef.current.pause();
+    }
+  }, [closed]);
 
   const togglePlay = () => {
     if (!audioRef.current || hasError) return;
@@ -373,6 +399,9 @@ export function BombGameplayPanel({
   const round = runtime.activeRound;
   const activeTeamId = runtime.activeTeamId ?? round?.activeTeamId;
   const clock = useTeamClockDisplay(activeTeamId ?? "");
+  const phase = String(round?.modeState.phase ?? "");
+  const canSubmit = runtime.availableActions.includes("mode:submit-answer");
+  const canSkip = runtime.availableActions.includes("mode:skip");
   // Both sides' clocks, in the Match's own team order: the holder's runs, the
   // other's stands still and is shown as it stands.
   const stageTeams = (snapshot?.teams ?? []).filter((team) => team.active).slice(0, 2);
@@ -395,18 +424,40 @@ export function BombGameplayPanel({
       ? challengeCountWindow({ visibleFrom, serverNowMs })
       : undefined;
   const lastOutcome = parseBombLastOutcome(runtimeState.lastOutcomeJson);
+  // The question the server is on. Its picture is fetched the moment this
+  // screen hears of it, with the few after it on the room's screen.
+  const next = bombItemOf(runtime);
+  // A phone that will not hold the bomb never draws that picture.
+  const drawsNext = !phone || canSubmit || canSkip;
+  const { isReady, pictureOf } = useBombMedia(
+    !drawsNext
+      ? []
+      : [next, ...(phone ? [] : (runtime.upcomingMedia ?? []))]
+          .filter((media) => media.url && media.type !== "none")
+          .map((media) => ({ type: media.type, url: getMediaUrl(media.url) })),
+  );
+  // The answer beat: the closed question stays on every screen, with its
+  // answer, until the instant the server set for the next one.
+  const beat = useBombBeat({
+    beatJson: runtimeState.beatJson,
+    untilServerEnds: phase === BOMB_LAST_BEAT_PHASE,
+    serverOffsetMs:
+      Number.isFinite(serverAnchorMs) && snapshotReceivedAtMs !== undefined
+        ? serverAnchorMs - snapshotReceivedAtMs
+        : undefined,
+    nextReady:
+      !drawsNext ||
+      next.type !== "image" ||
+      !next.url ||
+      isReady(getMediaUrl(next.url)),
+  });
   // The same urgency every countdown uses, read from the one TeamClock. Bomb's
   // clock is continuous and thirty seconds a team, so the default thresholds
   // apply; it is never turned into a per-question timer here.
   const clockSeconds = countdownSeconds(clock.remainingMs);
   const countdownSurface = useCountdownSurface();
-  const canSubmit = runtime.availableActions.includes("mode:submit-answer");
-  const canSkip = runtime.availableActions.includes("mode:skip");
-  const phase = String(round?.modeState.phase ?? "");
   // An audio item's clip is the question: no tick talks over it.
-  const audioItem =
-    (runtime.currentItem?.media?.type ??
-      (round?.modeState.mediaType as string | undefined)) === "audio";
+  const audioItem = next.type === "audio";
   const wrongRevision = (runtime.transitions ?? [])
     .filter((transition) => transition.type === "bomb-answer-incorrect")
     .reduce<number | undefined>(
@@ -423,6 +474,7 @@ export function BombGameplayPanel({
       phase === "presenting" &&
       !countWindow &&
       clock.running &&
+      !beat &&
       !snapshot?.bombResult,
     clockKey: activeTeamId ?? undefined,
     seconds: clockSeconds,
@@ -440,16 +492,36 @@ export function BombGameplayPanel({
     clock.expired &&
     phase === "presenting" &&
     !snapshot?.bombResult;
-  const answerEnabled =
+  // This phone's turn, the beat before its question included.
+  const turnOpen =
     canSubmit &&
     connection === "connected" &&
     phase === "presenting" &&
     snapshot?.status === "active" &&
     !resolvingExpiration &&
     !countWindow;
+  const answerEnabled = turnOpen && !beat;
   const roundId = round?.id ?? "";
-  const itemIndex =
-    runtime.currentItem?.index ?? Number(round?.modeState.itemIndex ?? 0);
+  const itemIndex = next.index;
+  // What this screen last showed outside a beat: the closed question's Scope
+  // and whether this phone held the bomb are no longer in the runtime.
+  const lastShownRef = useRef<{
+    itemIndex: number;
+    scopeName: string | undefined;
+    isActor: boolean;
+  }>();
+  if (!beat) {
+    lastShownRef.current = {
+      itemIndex,
+      scopeName,
+      isActor: canSubmit || canSkip,
+    };
+  }
+  const shownBefore =
+    beat && lastShownRef.current?.itemIndex === beat.itemIndex
+      ? lastShownRef.current
+      : undefined;
+  const shownTeamId = beat ? beat.teamId : activeTeamId;
 
   useEffect(() => {
     if (answerEnabled) {
@@ -710,7 +782,7 @@ export function BombGameplayPanel({
 
   const skipItem = useCallback(
     (via: "voice" | "button" = "button") => {
-      if (!canSkip || connection !== "connected") return;
+      if (!canSkip || beat || connection !== "connected") return;
       if (sendingRef.current) {
         // A spoken «تخطي» said while the last try is still being judged waits
         // for that verdict, like a spoken answer does. If the verdict moves the
@@ -739,7 +811,7 @@ export function BombGameplayPanel({
         release("not-sent");
       }
     },
-    [canSkip, connection, follow, gameplayCommand, itemIndex, roundId, release],
+    [beat, canSkip, connection, follow, gameplayCommand, itemIndex, roundId, release],
   );
 
   useEffect(() => {
@@ -794,9 +866,12 @@ export function BombGameplayPanel({
   }, []);
 
   const voice = useBombVoiceInput({
-    enabled: answerEnabled,
+    // On through the beat, hearing nothing, so the new question's first word is
+    // not lost to a mic still opening. The key changes with what is on screen.
+    enabled: turnOpen,
     connection,
-    lifecycleKey: `${roundId}:${activeTeamId ?? ""}:${itemIndex}:${phase}`,
+    holding: Boolean(beat),
+    lifecycleKey: `${roundId}:${shownTeamId ?? ""}:${beat?.itemIndex ?? itemIndex}:${phase}`,
     onAnswer: submitSpokenAnswer,
     onSkip: skipByVoice,
     onReading: offerReading,
@@ -815,27 +890,16 @@ export function BombGameplayPanel({
   }
 
   if (!round) return null;
-  const prompt = runtime.prompt ?? String(round.modeState.prompt ?? "");
-
-  const mediaType =
-    runtime.currentItem?.media?.type ??
-    (round.modeState.mediaType as "none" | "image" | "audio" | undefined) ??
-    (runtime.currentItem?.image?.url || round.modeState.imageUrl
-      ? "image"
-      : "none");
-
-  const rawMediaUrl =
-    runtime.currentItem?.media?.url ||
-    (round.modeState.mediaUrl as string) ||
-    runtime.currentItem?.image?.url ||
-    (round.modeState.imageUrl as string) ||
-    "";
-
-  const altText =
-    runtime.currentItem?.media?.altText?.trim() ||
-    runtime.currentItem?.image?.altText?.trim() ||
-    String(round.modeState.altText ?? "").trim() ||
-    prompt;
+  const item = beat
+    ? {
+        index: beat.itemIndex,
+        prompt: beat.prompt,
+        type: beat.mediaType,
+        url: beat.mediaUrl,
+        altText: beat.altText.trim() || beat.prompt,
+      }
+    : next;
+  const mediaUrl = item.url ? getMediaUrl(item.url) : "";
 
   const allTeams = snapshot?.teams ?? [];
   const teamName = (id: string | undefined) =>
@@ -847,7 +911,7 @@ export function BombGameplayPanel({
   const holders = readBombHolders(runtime.modeState);
   const holderOf = (teamId: string) => {
     const person = personOf(
-      teamId === activeTeamId && round.activeParticipantId
+      teamId === activeTeamId && !beat && round.activeParticipantId
         ? round.activeParticipantId
         : holders[teamId],
     );
@@ -867,7 +931,7 @@ export function BombGameplayPanel({
       ...(holder ? { holder } : {}),
     };
   });
-  const activeSide = sides.find((side) => side.id === activeTeamId);
+  const activeSide = sides.find((side) => side.id === shownTeamId);
   const moment = bombMomentOf({
     counting: Boolean(countWindow),
     roundPhase: phase,
@@ -877,12 +941,13 @@ export function BombGameplayPanel({
         : undefined,
     loserTeamId: snapshot?.bombResult?.loserTeamId,
     lastOutcome,
+    beat,
     activeTeamId,
-    serverNowMs,
     seconds: activeSide?.seconds ?? clockSeconds,
   });
   const share = activeSide?.share ?? 0;
-  const hurry = moment.kind === "play" && moment.hurry;
+  const hurry =
+    (moment.kind === "play" || moment.kind === "beat") && moment.hurry;
 
   // ── The count before the first picture ───────────────────────────────────
   if (countWindow) {
@@ -913,12 +978,25 @@ export function BombGameplayPanel({
   // "is this the phone that may act", not a team comparison. When the runtime
   // reassigns the owner after a disconnect, the two phones swap roles on the
   // next snapshot with nothing remounting.
-  const isActor = canSubmit || canSkip;
+  // Through the beat it is still the phone that held the closed question; one
+  // that has just reloaded reads the team's chosen holder.
+  const isActor = beat
+    ? (shownBefore?.isActor ??
+      Boolean(
+        participantId &&
+          shownTeamId &&
+          holders[shownTeamId] === participantId,
+      ))
+    : canSubmit || canSkip;
 
   if (phone) {
     const ownTeamId = personOf(participantId)?.teamId;
     const ownSide = sides.find((side) => side.id === ownTeamId);
-    const role = bombPhoneRoleOf({ isActor, ownTeamId, activeTeamId });
+    const role = bombPhoneRoleOf({
+      isActor,
+      ownTeamId,
+      activeTeamId: shownTeamId,
+    });
     if (moment.kind === "boom") {
       const loser = sides.find((side) => side.id === moment.loserTeamId);
       const winner = sides.find((side) => side.id !== moment.loserTeamId);
@@ -937,8 +1015,9 @@ export function BombGameplayPanel({
           seconds={activeSide?.seconds ?? clockSeconds}
           share={share}
           hurry={hurry}
+          still={Boolean(beat)}
           title={bombAtLine(
-            role === "teammate" && holder ? holder.name : teamName(activeTeamId),
+            role === "teammate" && holder ? holder.name : teamName(shownTeamId),
           )}
           {...(role === "teammate" && holder && activeSide
             ? { holder: { avatarKey: holder.avatarKey, slot: activeSide.slot } }
@@ -952,7 +1031,7 @@ export function BombGameplayPanel({
         />
       );
     }
-    const other = sides.find((side) => side.id !== activeTeamId);
+    const other = sides.find((side) => side.id !== shownTeamId);
     const rejected = notice === "incorrect" || notice === "rejected";
     // One engine ends and the next opens many times in a turn. The player is
     // told what holds for the turn, not what this moment's engine is doing.
@@ -1001,14 +1080,19 @@ export function BombGameplayPanel({
         share={share}
         hurry={hurry}
         {...(other ? { otherLine: bombOtherLeftLine(other.name, other.seconds) } : {})}
-        {...(mediaType === "image" && rawMediaUrl
+        {...(item.type === "image" && mediaUrl
           ? {
               picture: (
-                <BombPhonePicture url={getMediaUrl(rawMediaUrl)} alt={altText} />
+                <BombPhonePicture
+                  key={`${item.index}:${mediaUrl}`}
+                  url={mediaUrl}
+                  alt={item.altText}
+                  decoded={pictureOf(mediaUrl)}
+                />
               ),
             }
           : {})}
-        prompt={prompt}
+        prompt={item.prompt}
         {...(resolvingExpiration
           ? {
               status: (
@@ -1022,16 +1106,24 @@ export function BombGameplayPanel({
             }
           : {})}
         {...(hasNotes ? { notes } : {})}
-        answer={answer}
+        {...(moment.kind === "beat"
+          ? { closed: moment.right ? "right" : "skipped" }
+          : {})}
+        answer={moment.kind === "beat" ? (moment.answer ?? "") : answer}
         onAnswer={(value) => {
+          if (beat) return;
           setAnswer(value);
           setNotice(undefined);
         }}
         onSubmit={submit}
         inputRef={answerInputRef}
-        inputDisabled={!answerEnabled || typedSending}
+        inputDisabled={!beat && (!answerEnabled || typedSending)}
         submitDisabled={
-          !canSubmit || sending || !answer.trim() || connection !== "connected"
+          !canSubmit ||
+          Boolean(beat) ||
+          sending ||
+          !answer.trim() ||
+          connection !== "connected"
         }
         sending={sending}
         mic={
@@ -1048,35 +1140,71 @@ export function BombGameplayPanel({
         onMic={voice.toggleMute}
         micDisabled={!answerEnabled || sending}
         onSkip={skip}
-        skipDisabled={!canSkip || sending || connection !== "connected"}
+        skipDisabled={
+          !canSkip || Boolean(beat) || sending || connection !== "connected"
+        }
       />
     );
   }
 
   // ── The room's screen ────────────────────────────────────────────────────
   if (sides.length !== 2) return null;
+  // One element per question: the same clip twice in a row still starts again.
   const picture =
-    mediaType === "image" && rawMediaUrl ? (
+    item.type === "image" && mediaUrl ? (
       <BombItemImage
-        key={rawMediaUrl}
-        url={getMediaUrl(rawMediaUrl)}
-        altText={altText}
+        key={`${item.index}:${mediaUrl}`}
+        url={mediaUrl}
+        altText={item.altText}
+        decoded={pictureOf(mediaUrl)}
       />
-    ) : mediaType === "audio" && rawMediaUrl ? (
-      <BombItemAudio key={rawMediaUrl} url={getMediaUrl(rawMediaUrl)} />
+    ) : item.type === "audio" && mediaUrl ? (
+      <BombItemAudio
+        key={`${item.index}:${mediaUrl}`}
+        url={mediaUrl}
+        closed={Boolean(beat)}
+      />
     ) : null;
+  const shownScope = beat ? shownBefore?.scopeName : scopeName;
 
   return (
     <BombTvScreen
-      {...(scopeName ? { scope: scopeName } : {})}
-      prompt={prompt}
+      {...(shownScope ? { scope: shownScope } : {})}
+      prompt={item.prompt}
       picture={picture}
       teams={[sides[0]!, sides[1]!]}
-      activeTeamId={activeTeamId}
+      activeTeamId={shownTeamId}
       moment={moment}
       rayColor={rayColor}
     />
   );
+}
+
+/** The question the runtime is on, whichever field an older server put it in. */
+function bombItemOf(runtime: GameplayRuntimeSnapshot) {
+  const item = runtime.currentItem;
+  const state = runtime.activeRound?.modeState ?? {};
+  const text = (value: unknown) => (typeof value === "string" ? value : "");
+  const prompt = runtime.prompt ?? text(state.prompt);
+  return {
+    index: item?.index ?? Number(state.itemIndex ?? 0),
+    prompt,
+    type:
+      item?.media?.type ??
+      ((text(state.mediaType) || undefined) as
+        "none" | "image" | "audio" | undefined) ??
+      (item?.image?.url || state.imageUrl ? "image" : "none"),
+    url:
+      item?.media?.url ||
+      text(state.mediaUrl) ||
+      item?.image?.url ||
+      text(state.imageUrl),
+    altText:
+      item?.media?.altText?.trim() ||
+      item?.image?.altText?.trim() ||
+      text(state.altText).trim() ||
+      prompt,
+  };
 }
 
 function readBombHolders(modeState: unknown): Record<string, string> {

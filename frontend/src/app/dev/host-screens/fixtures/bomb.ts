@@ -122,38 +122,50 @@ const counting = (step: number | "before") =>
     bench: { clocks: { a: 45, b: 45, running: null } },
   });
 
-/** A right answer from `team-b` a moment ago: the bomb is flying to `team-a`. */
-const passing = withState({
-  runtime: {
-    lastOutcomeJson: JSON.stringify({
-      itemIndex: 3,
-      teamId: "team-b",
-      outcome: "correct",
-      correctAnswer: "أنفيلد",
-      resolvedAt: at(-600),
-    }),
-  },
-  bench: { clocks: { a: 32, b: 21, running: "team-a" } },
-});
-
-/** The same pass, with another answer, next question or picture under it. */
-function passingTo(
+/**
+ * The answer beat: `team-b` has just closed the stadium question, whose answer
+ * is in the box, and `next` is the question the runtime is already on. The
+ * page's clock is stopped inside it (`bench.tsx`), so it stays.
+ */
+function inBeat(
+  closed: ReturnType<typeof presenting>,
+  outcome: "correct" | "skipped",
   correctAnswer: string,
-  next: ReturnType<typeof presenting>,
+  next: ReturnType<typeof presenting> = presenting(LONG_PROMPT, 5),
 ): BenchRuntime {
+  const receiver = outcome === "correct" ? "team-a" : "team-b";
+  const participant = receiver === "team-a" ? "p-a2" : "p-b1";
+  const until = at(700);
+  const { media } = closed.currentItem;
   return {
     ...next,
+    activeTeamId: receiver,
+    activeRound: {
+      ...next.activeRound,
+      activeTeamId: receiver,
+      activeParticipantId: participant,
+    },
     modeState: {
       ...next.modeState,
       lastOutcomeJson: JSON.stringify({
-        itemIndex: next.currentItem.index - 1,
+        itemIndex: closed.currentItem.index,
         teamId: "team-b",
-        outcome: "correct",
+        outcome,
         correctAnswer,
-        resolvedAt: at(-600),
+        resolvedAt: at(0),
       }),
+      beatJson: JSON.stringify({
+        until,
+        itemIndex: closed.currentItem.index,
+        teamId: "team-b",
+        prompt: closed.prompt,
+        mediaType: media.type,
+        mediaUrl: media.type === "image" ? media.url : "",
+        altText: media.type === "image" ? media.altText : "",
+      }),
+      itemVisibleFrom: until,
     },
-    bench: { clocks: { a: 32, b: 21, running: "team-a" } },
+    bench: { clocks: { a: 32, b: 21, running: null } },
   } as BenchRuntime;
 }
 
@@ -219,13 +231,19 @@ export const bomb: MechanicBenchFixture = {
     image: image(),
     // The last ten seconds: the bomb grows, shakes and sends out a wave.
     hurry: withState({ bench: { clocks: { a: 6, b: 38, running: "team-a" } } }),
-    pass: passing,
-    "pass-card": passingTo("أنفيلد", presenting("وش تكملة المثل؟", 4, TEXT_CARD)),
-    "pass-long": passingTo(
-      "أسطورة زيلدا: دموع المملكة (The Legend of Zelda: Tears of the Kingdom)",
-      presenting(LONG_PROMPT, 4, TEXT_CARD),
+    beat: inBeat(image(), "correct", "أنفيلد"),
+    "beat-skip": inBeat(image(), "skipped", "أنفيلد"),
+    "beat-card": inBeat(
+      presenting("وش تكملة المثل؟", 4, TEXT_CARD),
+      "correct",
+      "أنفيلد",
     ),
-    "pass-text": passingTo("زين الدين زيدان", presenting(LONG_PROMPT, 4)),
+    "beat-long": inBeat(
+      presenting(LONG_PROMPT, 4, TEXT_CARD),
+      "correct",
+      "أسطورة زيلدا: دموع المملكة (The Legend of Zelda: Tears of the Kingdom)",
+    ),
+    "beat-text": inBeat(presenting(LONG_PROMPT, 4), "correct", "زين الدين زيدان"),
     boom: booming,
     "count-before": counting("before"),
     count: counting(1),
@@ -268,6 +286,22 @@ export const bomb: MechanicBenchFixture = {
         availableActions: HOLDER_ACTIONS,
         bench: { clocks: { a: 6, b: 38, running: "team-a" } },
       }),
+    },
+    // The answer beat on the phone that answered, that skipped, and that waits.
+    beat: { participantId: "p-b1", runtime: inBeat(image(), "correct", "أنفيلد") },
+    "beat-skip": {
+      participantId: "p-b1",
+      runtime: {
+        ...inBeat(image(), "skipped", "أنفيلد"),
+        availableActions: HOLDER_ACTIONS,
+      },
+    },
+    "beat-wait": {
+      participantId: "p-a2",
+      runtime: {
+        ...inBeat(image(), "correct", "أنفيلد"),
+        availableActions: HOLDER_ACTIONS,
+      },
     },
     // The other team: their clock stands still until the bomb comes.
     wait: { participantId: "p-b1", runtime: image() },

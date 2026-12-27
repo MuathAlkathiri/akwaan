@@ -117,10 +117,21 @@ export type GameplaySessionEffect =
     }
   | { type: 'pause-active-turn' }
   | { type: 'resume-active-turn' }
-  | { type: 'switch-active-team'; teamId: string; reason: string }
+  | {
+      type: 'switch-active-team';
+      teamId: string;
+      reason: string;
+      /** When the receiving team's clock begins to burn, if not at once. */
+      clockStartsAt?: Date;
+    }
   | { type: 'stop-active-turn'; reason: string }
   | { type: 'finish-live-session'; reason: string }
-  | { type: 'adjust-active-team-time'; deltaMs: number }
+  | {
+      type: 'adjust-active-team-time';
+      deltaMs: number;
+      /** When a clock left running burns again, if not at once. */
+      clockStartsAt?: Date;
+    }
   | { type: 'emit-runtime-event'; eventType: string };
 
 export interface GameplayPluginContext {
@@ -362,14 +373,15 @@ export type GameplayDeadlineDeclaration =
       readonly commandType: string;
       readonly requiresPresentationActivation?: boolean;
       /**
-       * A hold that replaces the clock deadline while it lasts: when
+       * Holds that replace the clock deadline while they last: when
        * `runtimeState[stateField]` holds an ISO instant, that instant is the
-       * deadline and `commandType` ends it. Bomb's final boom.
+       * deadline and `commandType` ends it. Bomb's final boom, and the beat
+       * that shows its last answer.
        */
-      readonly hold?: {
+      readonly holds?: ReadonlyArray<{
         readonly stateField: string;
         readonly commandType: string;
-      };
+      }>;
     };
 
 export interface GameplayCommandResult {
@@ -585,6 +597,16 @@ export interface GameplayModePlugin {
     roundState: GameplayModeState;
     orderedContentItemIds: readonly string[];
   }): string[];
+  /**
+   * The next `limit` media files after the item on screen, for a shared screen
+   * to decode before they are due. Addresses only: never a prompt, an
+   * alternative text or an answer.
+   */
+  upcomingMedia?(
+    runtimeState: GameplayModeState,
+    roundState: GameplayModeState,
+    limit: number,
+  ): ReadonlyArray<{ type: 'image' | 'audio'; url: string }>;
   /**
    * What this mechanic does when a player comes or goes, or the host names a
    * captain, for one that keeps its own roles instead of `teamActionJson`.

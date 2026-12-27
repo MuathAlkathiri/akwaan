@@ -48,7 +48,9 @@ import {
   GameplayRuntimeRepository,
 } from '../../src/modules/live-game-sessions/domain/gameplay-runtime.repository';
 import {
+  BOMB_BEAT_MS,
   BOMB_BOOM_PHASE,
+  BOMB_LAST_BEAT_PHASE,
   BOMB_MODE_KEY,
 } from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
 import {
@@ -699,6 +701,32 @@ describe('Bomb board lifecycle integration', () => {
   };
 
   /**
+   * Waits out the answer beat: until the next picture is up, answers and skips
+   * are refused and no clock runs.
+   */
+  const nextPictureUp = async (sessionId: string) => {
+    const runtime = (await runtimes().findBySessionId(sessionId))!.serialize();
+    const { itemVisibleFrom } = runtime.runtimeState;
+    await waitForChallengeItemVisible(
+      typeof itemVisibleFrom === 'string' ? itemVisibleFrom : undefined,
+    );
+  };
+
+  /** The last answer stays up for one beat; then the server alone ends it. */
+  const lastAnswerShown = async (sessionId: string) => {
+    expect(
+      (await rawRuntime(sessionId))!.state.activeRound?.modeState.phase,
+    ).toBe(BOMB_LAST_BEAT_PHASE);
+    const giveUpAt = Date.now() + 10_000;
+    while (
+      String((await rawRuntime(sessionId))!.status) !== 'completed' &&
+      Date.now() < giveUpAt
+    ) {
+      await settle(50);
+    }
+  };
+
+  /**
    * Watches the final boom to its end.
    *
    * A clock that runs out does not complete the challenge at once: the boom
@@ -987,7 +1015,15 @@ describe('Bomb board lifecycle integration', () => {
 
     const runtime = (await rawRuntime(sessionId))!;
     expect(runtime.state.activeRound.modeState.itemIndex).toBe(1);
-    expect((await rawSession(sessionId))!.state.activeTeamId).not.toBe(before);
+    const session = (await rawSession(sessionId))!.state;
+    expect(session.activeTeamId).not.toBe(before);
+    // Persisted: the receiving clock starts exactly when the next picture is up.
+    const receiving = (
+      session.teams as Array<{ id: string; clock: { startedAt: Date } }>
+    ).find((team) => team.id === session.activeTeamId)!;
+    expect(new Date(receiving.clock.startedAt).toISOString()).toBe(
+      runtime.state.runtimeState.itemVisibleFrom,
+    );
   }, 180_000);
 
   it('reassigns a disconnected Bomb owner without touching item, clock, or Fair-Start', async () => {
@@ -1167,8 +1203,10 @@ describe('Bomb board lifecycle integration', () => {
     // startedAt to the command instant, then applies the mechanic adjustment.
     // Subtracting that independently persisted elapsed interval proves the
     // penalty itself is exactly 3000ms without pretending Mongo/HTTP took 0ms.
+    // The clock then starts again one answer beat after the skip.
     const persistedElapsedMs =
       new Date(clockAfter.startedAt).getTime() -
+      BOMB_BEAT_MS -
       new Date(clockBefore.startedAt).getTime();
     expect(
       clockAfter.consumedMs - clockBefore.consumedMs - persistedElapsedMs,
@@ -1515,11 +1553,12 @@ describe('Bomb board lifecycle integration', () => {
         'submit-answer',
         { answer: answerFor(index) },
       );
+      await nextPictureUp(sessionId);
     }
 
     // Compress the two clocks to an exact tie before the final item. A future
-    // startedAt contributes zero natural elapsed time; the command's single
-    // `now` then pauses one clock and starts the other at the same instant.
+    // startedAt contributes zero natural elapsed time, and after the last
+    // question no clock starts again.
     const session = (await rawSession(sessionId))!;
     const teams = session.state.teams as Array<{ id: string }>;
     const future = new Date(Date.now() + 60_000);
@@ -1544,6 +1583,7 @@ describe('Bomb board lifecycle integration', () => {
       'submit-answer',
       { answer: answerFor(BOMB_ITEM_COUNT - 1) },
     );
+    await lastAnswerShown(sessionId);
 
     const runtime = (await rawRuntime(sessionId))!;
     expect(JSON.parse(String(runtime.state.runtimeState.resultJson))).toEqual({
@@ -1596,7 +1636,9 @@ describe('Bomb board lifecycle integration', () => {
         'submit-answer',
         { answer: answerFor(index) },
       );
+      await nextPictureUp(sessionId);
     }
+    await lastAnswerShown(sessionId);
 
     const runtime = (await rawRuntime(sessionId))!;
     expect(['completed', 'cancelled']).toContain(String(runtime.status));
@@ -2020,12 +2062,14 @@ describe('Bomb board lifecycle integration', () => {
         answer: answerFor(0),
       });
       expect(await holder()).toBe(participants[P2].participantId);
+      await nextPictureUp(sessionId);
       // And back to team A: the chosen holder keeps the bomb for the whole
       // challenge (owner rule 2026-12-08), so it returns to A3, not Player 1.
       await command(sessionId, participants[P2], 'submit-answer', {
         answer: answerFor(1),
       });
       expect(await holder()).toBe(participants[A3].participantId);
+      await nextPictureUp(sessionId);
       // A wrong answer keeps the bomb where it is.
       await command(sessionId, participants[A3], 'submit-answer', {
         answer: 'لا شيء',

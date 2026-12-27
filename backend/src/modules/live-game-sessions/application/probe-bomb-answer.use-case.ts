@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import {
   BOMB_MAX_CLIENT_JSON_LENGTH,
   BOMB_MODE_KEY,
+  isBombBeat,
   matchBombAnswer,
 } from '../domain/bomb-gameplay.plugin';
 import {
@@ -140,6 +141,10 @@ export class ProbeBombAnswer {
         typeof visibleFrom === 'string' &&
         new Date(visibleFrom).getTime() > startedAt
       ) {
+        return undefined;
+      }
+      // Between two questions as well: the next one is not on screen yet.
+      if (isBombBeat(runtimeState.runtimeState, new Date(startedAt))) {
         return undefined;
       }
       if (

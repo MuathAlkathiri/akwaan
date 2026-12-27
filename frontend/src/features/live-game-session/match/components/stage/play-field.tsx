@@ -248,8 +248,9 @@ function FieldPhone({ team }: { team: FieldTeam }) {
       data-testid={`play-field-phone-${team.slot}`}
       data-raised={team.raised ? "true" : "false"}
       className={cn(
-        "relative self-end transition-[margin] duration-300 motion-reduce:transition-none",
-        team.raised ? "-mb-11" : "-mb-[92px]",
+        // Moved, not re-laid: a margin here re-laid the whole field each frame.
+        "relative -mb-11 self-end transition-[translate] duration-300 motion-reduce:transition-none",
+        team.raised ? "[translate:0_0]" : "[translate:0_48px]",
         team.phoneClassName,
       )}
       style={team.phoneStyle}

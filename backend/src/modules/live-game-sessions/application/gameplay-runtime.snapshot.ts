@@ -98,6 +98,9 @@ function acknowledgedPresentationParticipants(
   }
 }
 
+/** Enough for a run of quick answers, without handing over the whole list. */
+const UPCOMING_MEDIA_COUNT = 3;
+
 export interface GameplayRuntimeSnapshot {
   runtimeId: string;
   sessionId: string;
@@ -184,6 +187,12 @@ export interface GameplayRuntimeSnapshot {
     totalItems: number;
     image: { url: string; altText?: string };
   };
+  /**
+   * The next few media files, for the controller's shared screen only, so the
+   * next picture is decoded before it is due. Addresses and nothing else. A
+   * phone never gets it: it could look ahead of the room.
+   */
+  upcomingMedia?: ReadonlyArray<{ type: 'image' | 'audio'; url: string }>;
   /**
    * The authored item on screen right now, as the content engine knows it.
    *
@@ -457,6 +466,14 @@ export class GameplayRuntimeSnapshotMapper {
             },
           }
         : undefined;
+    const upcomingMedia =
+      projectionActor.controller && !awaitingPresentation && state.activeRound
+        ? (plugin.upcomingMedia?.(
+            state.runtimeState,
+            state.activeRound.modeState,
+            UPCOMING_MEDIA_COUNT,
+          ) ?? [])
+        : [];
     const ownChoice =
       state.modeKey === RYO_MODE_KEY &&
       !awaitingPresentation &&
@@ -565,6 +582,7 @@ export class GameplayRuntimeSnapshotMapper {
         ? { id: state.activeRound.id, status: state.activeRound.status }
         : undefined,
       currentItem,
+      ...(upcomingMedia.length ? { upcomingMedia } : {}),
       ...(currentContentItemId ? { currentContentItemId } : {}),
       ...(scopeName ? { scope: { name: scopeName } } : {}),
       prompt:
