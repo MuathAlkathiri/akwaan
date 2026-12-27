@@ -16,7 +16,8 @@ This script safely provisions the 6 approved missing Scopes:
       - 'spot-the-error' (اكتشف الخطأ)
 
 Targeting:
-  - 'world' (عالم الدول) and its eight Scopes are created as drafts, and only
+  - 'world' (عالم الدول) and its eight Scopes, and 'kashkool' (كشكول) and its
+    seven, are created as drafts, and only
     by a run that names it: --only=world.
   - --only=<world,...> restricts the run to those World keys; omit for the full
     sweep. Mirrors `provision-production-mechanics.ts --only=`. A restricted run
@@ -56,6 +57,7 @@ CANONICAL_WORLD_ALIASES: dict[str, tuple[str, ...]] = {
     "video-games": ("video-games", "world-1785784447249", "عالم الالعاب الالكترونية", "عالم الألعاب الإلكترونية", "فيديو قيمز"),
     "puzzles": ("puzzles", "world-1786388973542", "عالم الالغاز", "عالم الألغاز"),
     "world": ("world", "عالم الدول"),
+    "kashkool": ("kashkool", "كشكول"),
 }
 
 # The approved active-world scopes
@@ -159,6 +161,29 @@ NEW_WORLDS_SPEC: dict[str, dict[str, Any]] = {
                 ("africa", "أفريقيا", "أماكن تعرفها من أفريقيا"),
                 ("north-america", "أمريكا الشمالية", "أماكن تعرفها من أمريكا الشمالية"),
                 ("south-america", "أمريكا الجنوبية", "أماكن تعرفها من أمريكا الجنوبية"),
+            )
+        ],
+    },
+    # كشكول and its seven Scopes (owner, 2026-12-27).
+    "kashkool": {
+        "name": "كشكول",
+        "description": "مواضيع خفيفة من حياتنا اليومية",
+        "scopes": [
+            {
+                "name": name,
+                "slug": slug,
+                "description": description,
+                "status": "draft",
+                "excludedChallengeTypeIds": [],
+            }
+            for slug, name, description in (
+                ("brands", "ماركات", "شعارات وعطور وقصص ماركات تعرفها"),
+                ("tech", "تقنية", "جوالات وأجهزة وتطبيقات"),
+                ("inventions", "اختراعات", "أشياء تستخدمها كل يوم وقصتها"),
+                ("aviation", "طيران", "طيارات وخطوط ومطارات"),
+                ("space-nature", "الكون والطبيعة", "كواكب ورواد فضاء وظواهر وأحجار"),
+                ("trends", "ترندات", "ترندات عرفها الكل"),
+                ("ramadan", "رمضان", "عادات رمضان وأجواؤه ومسلسلاته"),
             )
         ],
     },

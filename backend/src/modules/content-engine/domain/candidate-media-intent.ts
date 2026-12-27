@@ -98,6 +98,8 @@ export interface CandidateMediaIntent {
   libraryAliases?: string[];
   /** The family takes real photographs only (`photographOnly`). */
   photographOnly?: boolean;
+  /** The one true look of a real thing, never redrawn (`realPicture`). */
+  realPicture?: boolean;
   /**
    * رسالة من المسافر: a real photograph of a place, from our library or an
    * openly licensed source only. Never a paid web search, never a picture
@@ -558,6 +560,7 @@ export function mediaIntentOf(
       ? { libraryAliases: namesOf(intent.libraryAliases) }
       : {}),
     ...(intent.photographOnly === true ? { photographOnly: true } : {}),
+    ...(intent.realPicture === true ? { realPicture: true } : {}),
     ...(intent.placePhoto === true ? { placePhoto: true } : {}),
     ...(intent.placePhoto === true && typeof intent.placeArticle === 'string'
       ? { placeArticle: intent.placeArticle }

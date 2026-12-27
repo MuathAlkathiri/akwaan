@@ -77,6 +77,21 @@ describe('GeminiImageTextCleanerProvider', () => {
     expect(prompt).toContain('paint over');
   });
 
+  it('paints over the written name only when the picture is the real mark', () => {
+    const prompt = buildGeminiTextCleanPrompt({
+      subject: 'Puma logo',
+      forbiddenTerms: ['Puma', 'بوما'],
+      leakedEvidence: 'PUMA under the cat',
+      nameOnly: true,
+    });
+    expect(prompt).toContain('PUMA under the cat');
+    expect(prompt).toContain('بوما');
+    expect(prompt).toContain('stays exactly as it is');
+    expect(prompt).toContain('Never redraw');
+    expect(prompt).not.toContain('or logos anywhere');
+    expect(prompt).not.toMatch(/watermark|remov|eras/i);
+  });
+
   it('calls Gemini generateContent with x-goog-api-key header and extracts edited image bytes', async () => {
     let capturedUrl = '';
     let capturedInit: RequestInit | undefined;

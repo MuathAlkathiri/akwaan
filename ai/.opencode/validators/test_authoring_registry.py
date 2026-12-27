@@ -33,13 +33,14 @@ class CanonicalAuthoringRegistryTests(unittest.TestCase):
         # Scopes with Animals and savanna (owner, 2026-12-11), which became wild
         # the same day; 88 with Music's spacetoon; 91 with Animals' marine,
         # birds and desert (owner, 2026-12-12); 95 when عالم الدول took eight
-        # regional Scopes for its four (owner, 2026-12-22). Matches
-        # test_authoring_context.
-        self.assertEqual(len(self.manifest["worlds"]), 15)
-        self.assertEqual(len(self.manifest["scopes"]), 95)
+        # regional Scopes for its four (owner, 2026-12-22); 16 Worlds
+        # and 102 Scopes with «كشكول» and its seven (owner, 2026-12-27).
+        # Matches test_authoring_context.
+        self.assertEqual(len(self.manifest["worlds"]), 16)
+        self.assertEqual(len(self.manifest["scopes"]), 102)
         self.assertEqual(
             sum(len(world["scopes"]) for world in self.manifest["worlds"].values()),
-            95,
+            102,
         )
         for combo, scope in self.manifest["scopes"].items():
             world, slug = combo.split("/", 1)

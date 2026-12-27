@@ -672,6 +672,9 @@ describe('approved Video Games family catalogs', () => {
               {
                 animals: 'animal-colour-recall',
                 world: 'country-colour-recall',
+                // Logos and app icons, not characters (2026-12-27).
+                kashkool:
+                  scope === 'tech' ? 'app-colour-recall' : 'logo-colour-recall',
               }[world] ?? 'character-colour-recall',
             ]);
             checked += 1;

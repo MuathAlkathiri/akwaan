@@ -30,12 +30,13 @@ class TestAuthoringContext(unittest.TestCase):
         worlds = self.manifest["worlds"]
         scopes = self.manifest["scopes"]
         
-        # 15 Worlds and 95 Scopes: عالم الدول has eight for its former four (owner,
+        # 16 Worlds and 102 Scopes with «كشكول» and its seven (owner, 2026-12-27);
+        # 15 and 95 before it: عالم الدول has eight for its former four (owner,
         # 2026-12-22). Before that, 91 with Animals' wild, marine, birds and desert
         # (owner, 2026-12-11 and 2026-12-12), 88 with wild (which replaced
         # savanna), and Music's spacetoon (owner, 2026-12-11).
-        self.assertEqual(len(worlds), 15, "Should have exactly 15 worlds")
-        self.assertEqual(len(scopes), 95, "Should have exactly 95 scopes")
+        self.assertEqual(len(worlds), 16, "Should have exactly 16 worlds")
+        self.assertEqual(len(scopes), 102, "Should have exactly 102 scopes")
         
         total_scopes = 0
         for w, wdata in worlds.items():
@@ -43,7 +44,7 @@ class TestAuthoringContext(unittest.TestCase):
             for s in wdata["scopes"]:
                 self.assertIn(f"{w}/{s}", scopes)
         
-        self.assertEqual(total_scopes, 95, "Sum of per-world scopes must equal 95")
+        self.assertEqual(total_scopes, 102, "Sum of per-world scopes must equal 102")
         
         for s_slug, s_data in scopes.items():
             self.assertTrue(os.path.exists(s_data["scopePath"]))
@@ -123,6 +124,11 @@ class TestAuthoringContext(unittest.TestCase):
                 self.assertEqual(run_resolver(mechanic, "animals", scope).returncode, 0)
         self.assertNotEqual(run_resolver("qassa-athar", "food", "world-dishes").returncode, 0)
         self.assertNotEqual(run_resolver("bomb", "animals", "savanna").returncode, 0)
+
+        # «كشكول» (owner, 2026-12-27): the shared three resolve in every Scope.
+        for scope in self.manifest["worlds"]["kashkool"]["scopes"]:
+            for mechanic in ("bomb", "read-your-opponent", "closest"):
+                self.assertEqual(run_resolver(mechanic, "kashkool", scope).returncode, 0)
 
     def test_moving_xo_and_rakkibha_discovery_are_independent(self):
         mechs = self.manifest["mechanics"]

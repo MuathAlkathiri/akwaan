@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "scope": "kashkool.brands",
+  "challenge": "رسمسح",
+  "status": "Not playable: the challenge is not in code. Nothing reads this file yet.",
+  "rule": "One thing everyone knows, drawable in 80 seconds without a letter or a number.",
+  "words": [
+    {
+      "word": "أبل",
+      "accepted": [
+        "تفاحة أبل",
+        "Apple"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "نايكي",
+      "accepted": [
+        "نايك",
+        "Nike"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "أديداس",
+      "accepted": [
+        "Adidas"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "ماستركارد",
+      "accepted": [
+        "ماستر كارد",
+        "Mastercard"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "ناشونال جيوغرافيك",
+      "accepted": [
+        "National Geographic"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "كونفرس",
+      "accepted": [
+        "Converse"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "easy"
+    },
+    {
+      "word": "لاكوست",
+      "accepted": [
+        "Lacoste"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "شل",
+      "accepted": [
+        "Shell"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "بوما",
+      "accepted": [
+        "Puma"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "رولكس",
+      "accepted": [
+        "Rolex"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "تيمبرلاند",
+      "accepted": [
+        "Timberland"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "سواروفسكي",
+      "accepted": [
+        "Swarovski"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "بولو",
+      "accepted": [
+        "رالف لورين",
+        "Ralph Lauren"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "medium"
+    },
+    {
+      "word": "فيرساتشي",
+      "accepted": [
+        "فرزاتشي",
+        "Versace"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "hard"
+    },
+    {
+      "word": "هيرميس",
+      "accepted": [
+        "هرمز",
+        "Hermes"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "hard"
+    },
+    {
+      "word": "جوردان",
+      "accepted": [
+        "Jordan"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "hard"
+    },
+    {
+      "word": "نورث فيس",
+      "accepted": [
+        "North Face"
+      ],
+      "family": "ارسم الشعار",
+      "difficulty": "hard"
+    },
+    {
+      "word": "ساعة",
+      "accepted": [
+        "ساعة يد"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "easy"
+    },
+    {
+      "word": "شنطة",
+      "accepted": [
+        "حقيبة"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "easy"
+    },
+    {
+      "word": "نظارة شمسية",
+      "accepted": [
+        "نظارة"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "easy"
+    },
+    {
+      "word": "خاتم",
+      "accepted": [],
+      "family": "ارسم المنتج",
+      "difficulty": "easy"
+    },
+    {
+      "word": "كاب",
+      "accepted": [
+        "قبعة"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "easy"
+    },
+    {
+      "word": "جزمة",
+      "accepted": [
+        "حذاء"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "easy"
+    },
+    {
+      "word": "محفظة",
+      "accepted": [
+        "بوك"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "easy"
+    },
+    {
+      "word": "سلسلة",
+      "accepted": [
+        "عقد"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "easy"
+    },
+    {
+      "word": "كروكس",
+      "accepted": [
+        "Crocs"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "medium"
+    },
+    {
+      "word": "عطر",
+      "accepted": [
+        "قارورة عطر"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "medium"
+    },
+    {
+      "word": "كعب",
+      "accepted": [
+        "جزمة كعب"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "medium"
+    },
+    {
+      "word": "حلق",
+      "accepted": [],
+      "family": "ارسم المنتج",
+      "difficulty": "medium"
+    },
+    {
+      "word": "حزام",
+      "accepted": [],
+      "family": "ارسم المنتج",
+      "difficulty": "medium"
+    },
+    {
+      "word": "باربي",
+      "accepted": [
+        "Barbie"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ليغو",
+      "accepted": [
+        "Lego"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مبخرة",
+      "accepted": [
+        "مدخن"
+      ],
+      "family": "ارسم المنتج",
+      "difficulty": "medium"
+    },
+    {
+      "word": "شماغ",
+      "accepted": [],
+      "family": "ارسم المنتج",
+      "difficulty": "medium"
+    },
+    {
+      "word": "بشت",
+      "accepted": [],
+      "family": "ارسم المنتج",
+      "difficulty": "medium"
+    },
+    {
+      "word": "كرسي مساج",
+      "accepted": [],
+      "family": "ارسم المنتج",
+      "difficulty": "hard"
+    },
+    {
+      "word": "هودي",
+      "accepted": [],
+      "family": "ارسم المنتج",
+      "difficulty": "hard"
+    },
+    {
+      "word": "ترمس",
+      "accepted": [],
+      "family": "ارسم المنتج",
+      "difficulty": "hard"
+    },
+    {
+      "word": "دبدوب",
+      "accepted": [],
+      "family": "ارسم المنتج",
+      "difficulty": "hard"
+    },
+    {
+      "word": "مكواة شعر",
+      "accepted": [],
+      "family": "ارسم المنتج",
+      "difficulty": "hard"
+    }
+  ]
+}

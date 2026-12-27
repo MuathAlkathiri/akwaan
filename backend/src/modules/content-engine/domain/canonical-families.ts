@@ -612,6 +612,18 @@ export function parseFamilyBlock(
           `photographOnly on family "${familyKey}" must be true, on an image family`,
         );
       }
+      if (
+        item.realPicture !== undefined &&
+        (item.realPicture !== true ||
+          item.evidenceType !== 'image' ||
+          item.photographOnly !== undefined)
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_REAL_PICTURE',
+          source,
+          `realPicture on family "${familyKey}" must be true, on an image family without photographOnly`,
+        );
+      }
 
       families.push({
         familyKey,
@@ -655,6 +667,7 @@ export function parseFamilyBlock(
         ...(answers ? { answers } : {}),
         ...(bank ? { bank } : {}),
         ...(item.photographOnly === true ? { photographOnly: true } : {}),
+        ...(item.realPicture === true ? { realPicture: true } : {}),
         source,
       });
     }
@@ -705,6 +718,7 @@ export function computeFamilyCatalogDigest(
     ...(f.answers?.length ? { answers: f.answers } : {}),
     ...(f.bank?.length ? { bank: f.bank } : {}),
     ...(f.photographOnly ? { photographOnly: true } : {}),
+    ...(f.realPicture ? { realPicture: true } : {}),
   }));
 
   return createHash('sha256')

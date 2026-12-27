@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "scope": "kashkool.inventions",
+  "challenge": "رسمسح",
+  "status": "Not playable: the challenge is not in code. Nothing reads this file yet.",
+  "rule": "One thing everyone knows, drawable in 80 seconds without a letter or a number.",
+  "words": [
+    {
+      "word": "مظلة",
+      "accepted": [
+        "شمسية"
+      ],
+      "family": "أشياء البيت",
+      "difficulty": "easy"
+    },
+    {
+      "word": "لمبة",
+      "accepted": [
+        "مصباح"
+      ],
+      "family": "أشياء البيت",
+      "difficulty": "easy"
+    },
+    {
+      "word": "مقص",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "easy"
+    },
+    {
+      "word": "مفتاح",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "easy"
+    },
+    {
+      "word": "كرسي",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "easy"
+    },
+    {
+      "word": "فرشاة أسنان",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "easy"
+    },
+    {
+      "word": "مروحة",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "easy"
+    },
+    {
+      "word": "سلّم",
+      "accepted": [
+        "درج"
+      ],
+      "family": "أشياء البيت",
+      "difficulty": "easy"
+    },
+    {
+      "word": "مكنسة",
+      "accepted": [
+        "مكنسة كهربائية"
+      ],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "سحّاب",
+      "accepted": [
+        "سوستة"
+      ],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "دباسة",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مكواة",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "غسالة",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مشط",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ممحاة",
+      "accepted": [
+        "مساحة"
+      ],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "شمعة",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "كبريت",
+      "accepted": [
+        "عود كبريت"
+      ],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "قفل",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ميزان",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "medium"
+    },
+    {
+      "word": "فتّاحة علب",
+      "accepted": [
+        "فتاحة"
+      ],
+      "family": "أشياء البيت",
+      "difficulty": "hard"
+    },
+    {
+      "word": "ولاعة",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "hard"
+    },
+    {
+      "word": "محماسة",
+      "accepted": [
+        "حماصة"
+      ],
+      "family": "أشياء البيت",
+      "difficulty": "hard"
+    },
+    {
+      "word": "مصيدة فيران",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "hard"
+    },
+    {
+      "word": "ماكينة خياطة",
+      "accepted": [],
+      "family": "أشياء البيت",
+      "difficulty": "hard"
+    },
+    {
+      "word": "منطاد",
+      "accepted": [],
+      "family": "اختراعات كبيرة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "دراجة",
+      "accepted": [
+        "سيكل"
+      ],
+      "family": "اختراعات كبيرة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "قطار",
+      "accepted": [],
+      "family": "اختراعات كبيرة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "ساعة رملية",
+      "accepted": [],
+      "family": "اختراعات كبيرة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "هاتف",
+      "accepted": [
+        "تلفون"
+      ],
+      "family": "اختراعات كبيرة",
+      "difficulty": "easy"
+    },
+    {
+      "word": "تلسكوب",
+      "accepted": [],
+      "family": "اختراعات كبيرة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مصعد",
+      "accepted": [
+        "اسنصير"
+      ],
+      "family": "اختراعات كبيرة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "غواصة",
+      "accepted": [],
+      "family": "اختراعات كبيرة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "إشارة مرور",
+      "accepted": [
+        "إشارة"
+      ],
+      "family": "اختراعات كبيرة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "ميكروسكوب",
+      "accepted": [
+        "مجهر"
+      ],
+      "family": "اختراعات كبيرة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "راديو",
+      "accepted": [],
+      "family": "اختراعات كبيرة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "بوصلة",
+      "accepted": [],
+      "family": "اختراعات كبيرة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "طاحونة هوا",
+      "accepted": [
+        "طاحونة"
+      ],
+      "family": "اختراعات كبيرة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مغناطيس",
+      "accepted": [],
+      "family": "اختراعات كبيرة",
+      "difficulty": "medium"
+    },
+    {
+      "word": "درج كهربائي",
+      "accepted": [
+        "سلم كهربائي"
+      ],
+      "family": "اختراعات كبيرة",
+      "difficulty": "hard"
+    },
+    {
+      "word": "آلة كاتبة",
+      "accepted": [],
+      "family": "اختراعات كبيرة",
+      "difficulty": "hard"
+    },
+    {
+      "word": "رافعة",
+      "accepted": [
+        "كرين"
+      ],
+      "family": "اختراعات كبيرة",
+      "difficulty": "hard"
+    },
+    {
+      "word": "قطار بخار",
+      "accepted": [
+        "قاطرة"
+      ],
+      "family": "اختراعات كبيرة",
+      "difficulty": "hard"
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+import { ConfigService } from '@nestjs/config';
+import { existsSync, readFileSync } from 'fs';
+import { join, resolve } from 'path';
+import { CanonicalFamily } from '../domain/canonical-family.types';
+import { COMPOSED_BOMB_FAMILIES } from '../domain/composed-bomb';
+import { COMPOSED_CLOSEST_FAMILIES } from '../domain/composed-closest';
+import { COMPOSED_PUZZLE_FAMILIES } from '../domain/composed-puzzles';
+import { COMPOSED_VISUAL_FAMILIES } from '../domain/composed-visuals';
+import { resolveMediaRequirements } from '../domain/media-requirements';
+import { AuthoringContextService } from './authoring-context.service';
+import {
+  CANONICAL_SCOPE_ALIASES,
+  CANONICAL_WORLD_ALIASES,
+} from './authoring-target-aliases';
+
+/**
+ * «كشكول» (owner, 2026-12-27): seven Scopes and the 59 approved families the
+ * engine can hold. Its other 13 belong to «رسمسح», which is not in code.
+ */
+const ROOT = resolve(__dirname, '../../../../..');
+const MANIFEST = resolve(ROOT, 'ai/.opencode/authoring-manifest.json');
+const describeIf = existsSync(MANIFEST) ? describe : describe.skip;
+
+const MECHANICS = ['bomb', 'read-your-opponent', 'closest'] as const;
+/** Families per Scope: القنبلة، اقرأ خصمك، مين أقرب، paused voice. */
+const APPROVED: Record<string, [number, number, number, number]> = {
+  brands: [3, 4, 3, 1],
+  tech: [3, 4, 3, 1],
+  inventions: [2, 3, 2, 0],
+  aviation: [3, 4, 2, 0],
+  'space-nature': [3, 3, 2, 1],
+  trends: [1, 1, 1, 2],
+  ramadan: [2, 3, 1, 1],
+};
+
+interface DrawingWord {
+  word: string;
+  accepted: string[];
+  family: string;
+  difficulty: string;
+}
+
+describeIf('كشكول registration', () => {
+  const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8')) as {
+    worlds: Record<string, { scopes: string[] }>;
+    mechanics: Record<string, { boundWorld?: string }>;
+  };
+  const scopes = Object.keys(APPROVED);
+  const service = new AuthoringContextService({
+    get: (key: string) => (key === 'ENGINE_AUTHORING_ROOT' ? ROOT : undefined),
+  } as unknown as ConfigService);
+  const familiesOf = (scopeKey: string): readonly CanonicalFamily[] =>
+    service.resolveCanonicalFamiliesForScope({ worldKey: 'kashkool', scopeKey })
+      .families;
+  const all = scopes.flatMap((scopeKey) => [...familiesOf(scopeKey)]);
+  const mechanicOf = (family: CanonicalFamily) =>
+    MECHANICS.filter((key) => family.mechanicFit?.[key] !== 'DO_NOT_FORCE');
+  const source = (scopeKey: string, file: string) =>
+    join(ROOT, 'content-sources/kashkool', scopeKey, file);
+  const read = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T;
+
+  it('names the World and its seven Scopes as the studio shows them', () => {
+    expect([...manifest.worlds.kashkool.scopes].sort()).toEqual(
+      [...scopes].sort(),
+    );
+    expect(CANONICAL_WORLD_ALIASES.kashkool).toEqual(
+      expect.arrayContaining(['kashkool', 'كشكول']),
+    );
+    for (const scopeKey of scopes) {
+      expect(CANONICAL_SCOPE_ALIASES[scopeKey]?.[0]).toBe(scopeKey);
+      expect(CANONICAL_SCOPE_ALIASES[scopeKey]?.length).toBeGreaterThan(1);
+    }
+  });
+
+  it('claims no Signature mechanic: «رسمسح» is not in code', () => {
+    expect(
+      Object.values(manifest.mechanics).filter(
+        ({ boundWorld }) => boundWorld === 'kashkool',
+      ),
+    ).toEqual([]);
+  });
+
+  it('holds the approved families, each in one challenge', () => {
+    for (const scopeKey of scopes) {
+      const families = familiesOf(scopeKey);
+      const open = families.filter((family) => family.status !== 'paused');
+      expect([
+        scopeKey,
+        ...MECHANICS.map(
+          (key) => open.filter((f) => mechanicOf(f)[0] === key).length,
+        ),
+        families.length - open.length,
+      ]).toEqual([scopeKey, ...APPROVED[scopeKey]]);
+      for (const family of families) expect(mechanicOf(family)).toHaveLength(1);
+    }
+    expect(all).toHaveLength(59);
+    expect(new Set(all.map(({ familyKey }) => familyKey)).size).toBe(59);
+  });
+
+  it('shows real pictures only, and gives no picture to a generator or a compositor', () => {
+    const pictures = all.filter(({ modality }) => modality === 'image');
+    expect(pictures).toHaveLength(19);
+    const composed: readonly string[] = [
+      ...COMPOSED_BOMB_FAMILIES,
+      ...COMPOSED_CLOSEST_FAMILIES,
+      ...COMPOSED_PUZZLE_FAMILIES,
+      ...COMPOSED_VISUAL_FAMILIES,
+    ];
+    for (const family of pictures) {
+      expect([family.familyKey, family.realPicture]).toEqual([
+        family.familyKey,
+        true,
+      ]);
+      expect(family.imageAcquisition).toBe('retrieve');
+      const slots = resolveMediaRequirements({
+        mechanicKey: mechanicOf(family)[0],
+        scopeKey: family.scopeKey,
+        familyModality: family.modality,
+        imageAcquisition: family.imageAcquisition,
+      });
+      expect(slots.some(({ required }) => required)).toBe(true);
+      for (const slot of slots)
+        expect(slot.acquisition).not.toContain('generate');
+    }
+    // A Bomb family without a picture would become an engine-drawn card.
+    for (const family of all) {
+      expect(composed).not.toContain(family.familyKey);
+      if (mechanicOf(family)[0] === 'bomb') expect(pictures).toContain(family);
+    }
+  });
+
+  it('keeps every voice family paused, and its links unheard candidates', () => {
+    const voice = all.filter(({ modality }) => modality === 'audio');
+    expect(voice).toHaveLength(6);
+    for (const family of voice) {
+      expect(family.status).toBe('paused');
+      const { candidates } = read<{
+        candidates: { familyKey: string; url: string; verified: boolean }[];
+      }>(source(family.scopeKey, 'voice-candidates.json'));
+      const own = candidates.filter((c) => c.familyKey === family.familyKey);
+      expect(own.length).toBeGreaterThan(0);
+      for (const { url, verified } of own) {
+        expect(url).toMatch(/^https:\/\/youtu\.be\/[\w-]{11}$/);
+        expect(verified).toBe(false);
+      }
+    }
+  });
+
+  it('keeps the owner’s answers of 2026-12-27', () => {
+    const family = (key: string) =>
+      all.find(({ familyKey }) => familyKey === key);
+    // Eight planets, so eight answers.
+    expect(family('planet-name')?.capacity).toBe(8);
+    expect(family('which-is-older')?.variants?.[0].brief).toContain('{ثالث}');
+    const { candidates } = read<{
+      candidates: { line: string; needsCut?: string }[];
+    }>(source('ramadan', 'voice-candidates.json'));
+    expect(candidates.map(({ line }) => line)).toEqual(['اصحى يا نايم']);
+    expect(candidates[0].needsCut).toBeTruthy();
+    // Hate groups have used the frog as a symbol.
+    for (const scopeKey of scopes)
+      expect(
+        readFileSync(source(scopeKey, 'drawing-words.json'), 'utf8'),
+      ).not.toContain('بيبي');
+  });
+
+  it('asks in one short sentence', () => {
+    for (const { variants } of all)
+      for (const { prompt } of variants ?? []) {
+        if (!prompt) continue;
+        expect(prompt.split(/\s+/).length).toBeLessThanOrEqual(9);
+        expect(prompt).not.toContain('!');
+      }
+  });
+
+  it.each(scopes)('%s keeps about 40 words to draw, at three levels', (key) => {
+    const { words } = read<{ words: DrawingWord[] }>(
+      source(key, 'drawing-words.json'),
+    );
+    expect(words.length).toBeGreaterThanOrEqual(38);
+    expect(new Set(words.map(({ difficulty }) => difficulty))).toEqual(
+      new Set(['easy', 'medium', 'hard']),
+    );
+    const spellings = words.flatMap(({ word, accepted }) => [
+      ...new Set([word, ...accepted]),
+    ]);
+    expect(new Set(spellings).size).toBe(spellings.length);
+  });
+});

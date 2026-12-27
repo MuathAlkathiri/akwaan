@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": "kashkool.space-nature",
+  "status": "Candidates only: chosen by title, nobody has listened. Not pins. A clip becomes a pin in voice-mimic-clips.data.ts after the owner hears it and gives its start and length.",
+  "note": "The lines are in English. «Houston» here is the approved wording; the film and the flight say it differently, so the clip must be the flight recording.",
+  "candidates": [
+    {
+      "familyKey": "space-line-mimic",
+      "line": "هيوستن، عندنا مشكلة",
+      "speaker": "أبولو 13، بالإنجليزي",
+      "url": "https://youtu.be/eco_xvkEQlg",
+      "verified": false
+    },
+    {
+      "familyKey": "space-line-mimic",
+      "line": "خطوة صغيرة لإنسان",
+      "speaker": "نيل أرمسترونق، بالإنجليزي",
+      "url": "https://youtu.be/J6jplPkbe8g",
+      "verified": false
+    },
+    {
+      "familyKey": "space-line-mimic",
+      "line": "العد التنازلي للإطلاق",
+      "speaker": "ناسا، بالإنجليزي",
+      "url": "https://youtu.be/Vfn_u768UoQ",
+      "verified": false
+    }
+  ]
+}

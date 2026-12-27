@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "scope": "kashkool.trends",
+  "challenge": "رسمسح",
+  "status": "Not playable: the challenge is not in code. Nothing reads this file yet.",
+  "rule": "One thing everyone knows, drawable in 80 seconds without a letter or a number.",
+  "words": [
+    {
+      "word": "سبينر",
+      "accepted": [
+        "Spinner"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "easy"
+    },
+    {
+      "word": "لبوبو",
+      "accepted": [
+        "Labubu"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "easy"
+    },
+    {
+      "word": "عصا سيلفي",
+      "accepted": [
+        "سيلفي"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "easy"
+    },
+    {
+      "word": "دوج",
+      "accepted": [
+        "Doge"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "easy"
+    },
+    {
+      "word": "إيموجي يضحك",
+      "accepted": [
+        "إيموجي الضحك"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "easy"
+    },
+    {
+      "word": "بوب إت",
+      "accepted": [
+        "Pop It"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "easy"
+    },
+    {
+      "word": "بيضة إنستقرام",
+      "accepted": [
+        "البيضة"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "easy"
+    },
+    {
+      "word": "ترول فيس",
+      "accepted": [
+        "وجه الترول"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "easy"
+    },
+    {
+      "word": "هولا هوب",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "easy"
+    },
+    {
+      "word": "تحدي دلو الثلج",
+      "accepted": [
+        "دلو الثلج"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "بوكيمون قو",
+      "accepted": [
+        "Pokemon Go"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "نيان كات",
+      "accepted": [
+        "القطة الطايرة"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "أمونق أس",
+      "accepted": [
+        "Among Us"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "تحدي الزجاجة",
+      "accepted": [
+        "قلب القارورة"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "هوفر بورد",
+      "accepted": [
+        "سكوتر كهربائي"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "مكعب روبيك",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "سلايم",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "تاماقوتشي",
+      "accepted": [
+        "Tamagotchi"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "يويو",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "دالغونا",
+      "accepted": [
+        "قهوة دالغونا"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "لعبة الحبار",
+      "accepted": [
+        "سكويد قيم"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "دمية لعبة الحبار",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "كابيبارا",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "شوكولاتة دبي",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "بينق بونق",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "تحدي المانيكان",
+      "accepted": [
+        "المانيكان"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "نظارات الثق لايف",
+      "accepted": [
+        "ثق لايف"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "medium"
+    },
+    {
+      "word": "قانقنام ستايل",
+      "accepted": [
+        "قانقنام",
+        "Gangnam Style"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    },
+    {
+      "word": "رقصة الماكارينا",
+      "accepted": [
+        "ماكارينا"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    },
+    {
+      "word": "داب",
+      "accepted": [
+        "حركة الداب"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    },
+    {
+      "word": "سيوو",
+      "accepted": [
+        "احتفال رونالدو"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    },
+    {
+      "word": "مون ووك",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    },
+    {
+      "word": "تحدي الكراسي",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    },
+    {
+      "word": "بلانكنق",
+      "accepted": [
+        "Planking"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    },
+    {
+      "word": "تحدي النودلز الحارة",
+      "accepted": [
+        "النودلز الحارة"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    },
+    {
+      "word": "فلابي بيرد",
+      "accepted": [
+        "Flappy Bird"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    },
+    {
+      "word": "حركة الروبوت",
+      "accepted": [],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    },
+    {
+      "word": "تشيبي تشيبي تشابا تشابا",
+      "accepted": [
+        "القطة الراقصة"
+      ],
+      "family": "ارسم الترند",
+      "difficulty": "hard"
+    }
+  ]
+}
