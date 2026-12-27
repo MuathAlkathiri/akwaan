@@ -5,6 +5,7 @@ import {
   GameplayCommandPayload,
   GameplayCommandResult,
   GameplayModePlugin,
+  GameplayModeState,
 } from '../domain/gameplay-mode.plugin';
 import {
   GameplayRuntimeNotFoundError,
@@ -39,7 +40,11 @@ import {
 import { eligibleParticipantsOf } from './start-top5.use-case';
 import { RAKKIBHA_MODE_KEY, RakkibhaResult } from '../domain/rakkibha.plugin';
 import { GameplayObserverRegistry } from './gameplay-observer.registry';
-import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
+import { BombHeardMemory } from './bomb-heard-memory';
+import {
+  BOMB_LAST_BEAT_PHASE,
+  BOMB_MODE_KEY,
+} from '../domain/bomb-gameplay.plugin';
 import { COMBO_MODE_KEY } from '../domain/combo-gameplay.plugin';
 import { CLOSEST_MODE_KEY } from '../domain/closest-gameplay.plugin';
 import { ONE_CLUE_MODE_KEY } from '../domain/one-clue-gameplay.plugin';
@@ -106,6 +111,17 @@ export function assertBombClockExpired(
       'The active team clock has not expired',
     );
   }
+}
+
+/** When the active team's running clock reached zero, whatever time it is now. */
+function bombClockRanOutAt(state: LiveGameSessionState): Date | undefined {
+  const clock = state.teams.find(
+    (team) => team.id === state.activeTeamId,
+  )?.clock;
+  if (!clock?.running || !clock.startedAt) return undefined;
+  return new Date(
+    clock.startedAt.getTime() + clock.allocatedMs - clock.consumedMs,
+  );
 }
 
 export function resolveGameplayCommandRepresentative(
@@ -182,6 +198,8 @@ export function bombAnswerLogEntry(
 @Injectable()
 export class SubmitGameplayCommand {
   private readonly logger = new Logger(SubmitGameplayCommand.name);
+  /** Filled by `ProbeBombAnswer`, which hears every reading. */
+  readonly bombHeard = new BombHeardMemory();
 
   constructor(
     @Inject(GAMEPLAY_TRANSACTION_UNIT_OF_WORK)
@@ -288,6 +306,10 @@ export class SubmitGameplayCommand {
         this.activeClockSpent(session.serialize(), now);
       const handledType = lateBombAnswer ? 'expire-team' : command.commandType;
       const handledPayload = lateBombAnswer ? {} : payload;
+      const clockRanOutAt =
+        handledType === 'expire-team'
+          ? bombClockRanOutAt(session.serialize())
+          : undefined;
       let handled = plugin.handleCommand(
         {
           sessionId: session.id,
@@ -320,6 +342,7 @@ export class SubmitGameplayCommand {
                 ),
               }
             : {}),
+          ...(clockRanOutAt ? { clockRanOutAt } : {}),
           now,
         },
         {
@@ -422,9 +445,26 @@ export class SubmitGameplayCommand {
         plugin,
         session,
         handled,
+        runtimeState.runtimeState,
         round,
         now,
       );
+      if (
+        handled.eventType === 'bomb-item-skipped' ||
+        handled.eventType === 'bomb-clock-expired'
+      ) {
+        const heard = this.bombHeard.recall(
+          command.sessionId,
+          round.id,
+          Number(round.modeState.itemIndex),
+        );
+        if (heard) {
+          handled = {
+            ...handled,
+            eventPayload: { ...handled.eventPayload, heard },
+          };
+        }
+      }
       if (sessionChanged) session.completeCommand(command.commandId, now);
       let activatedSession = false;
       const previousRuntimeRevision = runtime.revision;
@@ -673,6 +713,18 @@ export class SubmitGameplayCommand {
     const state = session.serialize();
     const winnerTeamId = this.bombWinner(state, round.modeState, now);
     const expired = round.modeState.endedBy === 'clock-expired';
+    // The result shows time. A spent clock is exactly nothing, however late
+    // the server got to it.
+    const remainingMsByTeam = Object.fromEntries(
+      state.teams
+        .filter((team) => team.active)
+        .map((team) => [
+          team.id,
+          expired && team.id === state.activeTeamId
+            ? 0
+            : this.bombRemainingMs(state, team.id, now),
+        ]),
+    );
 
     // Write the verdict onto the runtime while a round is still active —
     // `applyModeState` requires one, and completing the round discards its
@@ -685,6 +737,7 @@ export class SubmitGameplayCommand {
         resultJson: JSON.stringify({
           winnerTeamId: winnerTeamId ?? null,
           endedBy: expired ? 'clock-expired' : 'items-completed',
+          remainingMsByTeam,
         }),
       },
       roundState: round.modeState,
@@ -709,6 +762,24 @@ export class SubmitGameplayCommand {
     return true;
   }
 
+  /** What is left on one team's clock at `now`, by the server's own clock. */
+  private bombRemainingMs(
+    state: ReturnType<LiveGameSession['serialize']>,
+    teamId: string,
+    now: Date,
+  ): number {
+    const team = state.teams.find((candidate) => candidate.id === teamId);
+    if (!team) return 0;
+    const elapsed =
+      team.clock.running && team.clock.startedAt
+        ? Math.max(0, now.getTime() - team.clock.startedAt.getTime())
+        : 0;
+    return Math.max(
+      0,
+      team.clock.allocatedMs - team.clock.consumedMs - elapsed,
+    );
+  }
+
   /**
    * Bomb's own verdict, unchanged from the legacy rules.
    *
@@ -726,18 +797,8 @@ export class SubmitGameplayCommand {
       const loserId = state.activeTeamId;
       return active.find((team) => team.id !== loserId)?.id ?? null;
     }
-    const remaining = (teamId: string) => {
-      const team = state.teams.find((candidate) => candidate.id === teamId);
-      if (!team) return 0;
-      const elapsed =
-        team.clock.running && team.clock.startedAt
-          ? Math.max(0, now.getTime() - team.clock.startedAt.getTime())
-          : 0;
-      return Math.max(
-        0,
-        team.clock.allocatedMs - team.clock.consumedMs - elapsed,
-      );
-    };
+    const remaining = (teamId: string) =>
+      this.bombRemainingMs(state, teamId, now);
     const ranked = [...active].sort(
       (left, right) => remaining(right.id) - remaining(left.id),
     );
@@ -1232,7 +1293,7 @@ export class SubmitGameplayCommand {
   /**
    * Ends the Bomb *challenge* when a command spends the last of the clock.
    *
-   * Bomb's skip costs the active team five seconds, and that penalty can be the
+   * Bomb's skip costs the active team three seconds, and that penalty can be the
    * thing that empties their clock. A spent Bomb clock is a Bomb verdict — the
    * other team takes the challenge — and it used to be read as the end of the
    * whole live session instead, which finished the Match from inside one board
@@ -1244,20 +1305,33 @@ export class SubmitGameplayCommand {
    * cannot disagree about the winner. Everything after this — the verdict, the
    * round completion, the runtime completion, the Match awarding the point and
    * reopening the board — is the ordinary terminal flow.
+   *
+   * It is asked about the question the command was sent for, not the one the
+   * skip moved on to: the boom comes at once, so the next question never
+   * reached a screen and is neither listed nor spent (owner, 2026-12-27).
    */
   private resolveBombOnDrainedClock(
     modeKey: string,
     plugin: GameplayModePlugin,
     session: LiveGameSession,
     handled: GameplayCommandResult,
-    round: { id: string; activeTeamId?: string; activeParticipantId?: string },
+    runtimeStateBefore: GameplayModeState,
+    round: {
+      id: string;
+      activeTeamId?: string;
+      activeParticipantId?: string;
+      modeState: GameplayModeState;
+    },
     now: Date,
   ): GameplayCommandResult {
     if (modeKey !== BOMB_MODE_KEY) return handled;
-    // Only while the round is still asking a question. A command that already
-    // exhausted the items has produced its own terminal state, and Bomb's
-    // "most time left wins" rule reaches the same verdict there anyway.
-    if (handled.roundState.phase !== 'presenting') return handled;
+    // Not once the round has ended or is already booming.
+    if (
+      handled.roundState.phase !== 'presenting' &&
+      handled.roundState.phase !== BOMB_LAST_BEAT_PHASE
+    ) {
+      return handled;
+    }
     if (!this.activeClockSpent(session.serialize(), now)) return handled;
     const expired = plugin.handleCommand(
       {
@@ -1271,8 +1345,8 @@ export class SubmitGameplayCommand {
       {
         type: 'expire-team',
         payload: {},
-        runtimeState: handled.runtimeState,
-        roundState: handled.roundState,
+        runtimeState: runtimeStateBefore,
+        roundState: round.modeState,
       },
     );
     return {

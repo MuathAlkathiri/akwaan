@@ -230,15 +230,10 @@ function recordOutcome(
 /**
  * The latest outcome, as the room may see it. Public, unlike the private log.
  *
- * `correctAnswer` travels only with a correct answer: the team has just said it
- * aloud to the room, so nothing new leaks. A skip or a timeout never carries
- * it, because Bomb questions come back — `questionIndex` wraps around the list
- * (`advance`) — so an answer shown now could be read before it returns. A wrong
- * attempt never carries it either: the question is still live.
- *
- * The one timeout that does carry it is the final boom — the clock that ends
- * the challenge. Nothing is asked again after it, so the room is told what the
- * answer was.
+ * `correctAnswer` travels once the question is closed: answered, skipped (owner,
+ * 2026-12-27: the answer beat shows it), or lost to the final boom. A challenge
+ * plays one list once, so a closed question is not asked again. A wrong attempt
+ * never carries it: the question is still live.
  */
 export interface BombLastOutcome {
   itemIndex: number;
@@ -258,21 +253,68 @@ function lastOutcomeJson(
   teamId: string | undefined,
   outcome: BombLastOutcome['outcome'],
   now: Date | undefined,
-  /** The boom that ends the challenge: nothing comes back after it. */
-  final = false,
+  {
+    /** The boom that ends the challenge. */
+    final = false,
+    /** The question is not used up, so its answer stays private. */
+    unspent = false,
+  } = {},
 ): string {
   const accepted = JSON.parse(String(round.answersJson)) as string[];
   const value: BombLastOutcome = {
     itemIndex: Number(round.itemIndex),
     teamId: teamId ?? null,
     outcome,
-    ...((outcome === 'correct' || final) && typeof accepted[0] === 'string'
+    ...(outcome !== 'wrong' && !unspent && typeof accepted[0] === 'string'
       ? { correctAnswer: accepted[0] }
       : {}),
     resolvedAt: (now ?? new Date()).toISOString(),
     ...(final ? { boom: true as const } : {}),
   };
   return JSON.stringify(value);
+}
+
+/**
+ * The question that has just closed, kept on screen for the answer beat. The
+ * round has already moved on to the next one, so a screen — a reloaded one
+ * included — needs this to draw what the room is still looking at. Its answer
+ * is in `lastOutcomeJson`.
+ */
+export interface BombBeat {
+  /** When the beat ends: the next question appears and its clock starts. */
+  until: string;
+  itemIndex: number;
+  teamId: string | null;
+  prompt: string;
+  mediaType: string;
+  mediaUrl: string;
+  altText: string;
+}
+
+function beatJson(
+  round: GameplayModeState,
+  teamId: string | undefined,
+  until: Date,
+): string {
+  const beat: BombBeat = {
+    until: until.toISOString(),
+    itemIndex: Number(round.itemIndex),
+    teamId: teamId ?? null,
+    prompt: String(round.prompt),
+    mediaType: String(round.mediaType),
+    mediaUrl: String(round.mediaUrl),
+    altText: String(round.altText),
+  };
+  return JSON.stringify(beat);
+}
+
+/** The state without a beat: nothing on screen is about to change. */
+function withoutBeat(state: GameplayModeState): GameplayModeState {
+  const next = { ...state };
+  delete next.beatJson;
+  delete next.itemVisibleFrom;
+  delete next.lastBeatUntil;
+  return next;
 }
 
 /** The furthest item the run has left behind, or -1 before the first. */
@@ -382,6 +424,16 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
     ...(typeof state.boomUntil === 'string'
       ? { boomUntil: state.boomUntil }
       : {}),
+    // The answer beat: the closed question still on screen, and when the next
+    // one appears. Both are instants of the server's clock.
+    ...(typeof state.beatJson === 'string' ? { beatJson: state.beatJson } : {}),
+    ...(typeof state.itemVisibleFrom === 'string'
+      ? { itemVisibleFrom: state.itemVisibleFrom }
+      : {}),
+    // Until when the last question's answer stays before the result.
+    ...(typeof state.lastBeatUntil === 'string'
+      ? { lastBeatUntil: state.lastBeatUntil }
+      : {}),
     // Who picked this challenge, so the picker's phone may press Start.
     ...(typeof state.pickingTeamId === 'string'
       ? { pickingTeamId: state.pickingTeamId }
@@ -429,6 +481,8 @@ function validateRound(state: GameplayModeState): GameplayModeState {
     // How the round ended, once it has. `clock-expired` is what tells the
     // completion step to award the other team rather than compare clocks.
     ...(typeof state.endedBy === 'string' ? { endedBy: state.endedBy } : {}),
+    // The clock ran out before the question on screen was used up.
+    ...(state.unspent === true ? { unspent: true } : {}),
     phase: state.phase,
     questionId: state.questionId,
     prompt: state.prompt,
@@ -527,6 +581,73 @@ function advance(
   };
 }
 
+/**
+ * Closes the question on screen and opens the answer beat.
+ *
+ * The round moves on at once, but the next question is stamped to appear at the
+ * end of the beat, and every clock effect names that same instant. Nothing has
+ * to fire at the end: no timer's lateness can cost a team time.
+ *
+ * After the last question there is nothing to move on to, so the round stays on
+ * it until the server ends the beat (`BOMB_FINISH_BEAT_COMMAND`).
+ */
+function openBeat(
+  runtimeState: GameplayModeState,
+  round: GameplayModeState,
+  teamId: string | undefined,
+  now: Date,
+) {
+  const until = new Date(now.getTime() + BOMB_BEAT_MS);
+  const next = advance(runtimeState, round);
+  const last = next.roundState.phase === 'completed';
+  return {
+    until,
+    last,
+    runtimeState: {
+      ...withoutBeat(last ? runtimeState : next.runtimeState),
+      beatJson: beatJson(round, teamId, until),
+      ...(last
+        ? { lastBeatUntil: until.toISOString() }
+        : { itemVisibleFrom: until.toISOString() }),
+    } as GameplayModeState,
+    roundState: last
+      ? validateRound({ ...round, phase: BOMB_LAST_BEAT_PHASE })
+      : next.roundState,
+  };
+}
+
+/** Is the room between two questions, looking at the closed one's answer? */
+export function isBombBeat(
+  runtimeState: GameplayModeState,
+  now: Date,
+): boolean {
+  const from = Date.parse(String(runtimeState.itemVisibleFrom ?? ''));
+  return Number.isFinite(from) && now.getTime() < from;
+}
+
+/**
+ * When the question on screen may be skipped: a moment after it appeared.
+ * Undefined on a runtime that never said when that was.
+ */
+function skipOpensAt(runtimeState: GameplayModeState): Date | undefined {
+  const shown = itemShownAt(runtimeState);
+  return shown === undefined ? undefined : new Date(shown + BOMB_SKIP_LOCK_MS);
+}
+
+/** When the question on screen appeared; undefined on a runtime that never said. */
+function itemShownAt(runtimeState: GameplayModeState): number | undefined {
+  const shown = Date.parse(
+    String(runtimeState.itemVisibleFrom ?? runtimeState.visibleFrom ?? ''),
+  );
+  return Number.isFinite(shown) ? shown : undefined;
+}
+
+/** Had the question on screen been up too short a time at `at` to be used up? */
+function isUnspentAt(runtimeState: GameplayModeState, at: Date): boolean {
+  const shown = itemShownAt(runtimeState);
+  return shown !== undefined && at.getTime() < shown + BOMB_UNSPENT_MS;
+}
+
 /** The team the bomb crosses to, from the setup's two teams. */
 function otherTeam(
   runtimeState: GameplayModeState,
@@ -582,6 +703,29 @@ export const BOMB_BOOM_PHASE = 'boom';
 /** The server's own command that ends the boom and completes the challenge. */
 export const BOMB_FINISH_BOOM_COMMAND = 'finish-bomb-boom';
 
+/**
+ * The answer beat between two questions, in ms (owner, 2026-12-27). The old
+ * picture stays with its answer, no clock runs, and the next question appears
+ * at its end. The one place this length is set: screens read the instants.
+ */
+export const BOMB_BEAT_MS = Number(process.env.BOMB_BEAT_MS ?? 700);
+/**
+ * How long after a question appears a skip is refused, in ms (owner,
+ * 2026-12-27), so a skip meant for the last question cannot throw away this
+ * one. Answers are never locked.
+ */
+export const BOMB_SKIP_LOCK_MS = Number(process.env.BOMB_SKIP_LOCK_MS ?? 500);
+/**
+ * How long a question must have been on screen to be used up when a clock runs
+ * out on it, in ms (owner, 2026-12-27). Under this its answer stays private, it
+ * is not listed, and it can be drawn again.
+ */
+export const BOMB_UNSPENT_MS = Number(process.env.BOMB_UNSPENT_MS ?? 2000);
+/** The round phase while the last question's answer is on screen. */
+export const BOMB_LAST_BEAT_PHASE = 'last-beat';
+/** The server's own command that ends that beat and completes the challenge. */
+export const BOMB_FINISH_BEAT_COMMAND = 'finish-bomb-beat';
+
 export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: BOMB_MODE_KEY,
   version: 1,
@@ -611,8 +755,11 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     commandType: 'expire-team',
     requiresPresentationActivation: true,
     // While the final boom holds, the spent clock is not a deadline: the
-    // boom's own end is.
-    hold: { stateField: 'boomUntil', commandType: BOMB_FINISH_BOOM_COMMAND },
+    // boom's own end is. The last question's beat holds the same way.
+    holds: [
+      { stateField: 'boomUntil', commandType: BOMB_FINISH_BOOM_COMMAND },
+      { stateField: 'lastBeatUntil', commandType: BOMB_FINISH_BEAT_COMMAND },
+    ],
   },
   requiredPresentationSurfaces: () => [{ capability: 'shared' }],
   // Nothing plays, and neither clock runs, until both teams are READY and the
@@ -781,10 +928,13 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         validatePayload: emptyPayload,
       };
     }
-    if (type === BOMB_FINISH_BOOM_COMMAND) {
+    if (
+      type === BOMB_FINISH_BOOM_COMMAND ||
+      type === BOMB_FINISH_BEAT_COMMAND
+    ) {
       return {
         type,
-        // The deadline scheduler's, when the boom's hold ends. Nobody sends it.
+        // The deadline scheduler's, when the hold ends. Nobody sends it.
         authorization: 'internal',
         allowedRoundStatuses: ['active'],
         validatePayload: emptyPayload,
@@ -881,6 +1031,31 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         effects: [],
       };
     }
+    if (command.type === BOMB_FINISH_BEAT_COMMAND) {
+      if (round.phase !== BOMB_LAST_BEAT_PHASE) {
+        throw new LiveSessionDomainError(
+          'BOMB_NO_LAST_BEAT',
+          'There is no last answer on screen to end',
+        );
+      }
+      const done = advance(command.runtimeState, round);
+      return {
+        runtimeState: withoutBeat(done.runtimeState),
+        roundState: done.roundState,
+        eventType: 'bomb-last-beat-finished',
+        eventPayload: { itemIndex: round.itemIndex },
+        effects: [],
+      };
+    }
+    if (
+      round.phase === BOMB_LAST_BEAT_PHASE &&
+      (command.type === 'submit-answer' || command.type === 'skip')
+    ) {
+      throw new LiveSessionDomainError(
+        'BOMB_ITEM_MOVED_ON',
+        'This Bomb item is already closed',
+      );
+    }
     if (round.phase !== 'presenting') {
       throw new LiveSessionDomainError(
         'BOMB_ROUND_COMPLETE',
@@ -893,20 +1068,31 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       // stays active so the Match can score it and open the board again.
       // The winning team is resolved at completion, where the session — and
       // therefore who was active when the clock ran out — is known.
+      //
+      // Judged at the instant the clock ran out, however late this is. A skip
+      // that spends the clock names no such instant: the team closed that
+      // question itself.
+      const unspent =
+        _context.clockRanOutAt !== undefined &&
+        isUnspentAt(command.runtimeState, _context.clockRanOutAt);
       return {
         runtimeState: {
-          ...recordOutcome(
-            command.runtimeState,
-            round,
-            _context.activeTeamId,
-            'timeout',
+          ...withoutBeat(
+            unspent
+              ? command.runtimeState
+              : recordOutcome(
+                  command.runtimeState,
+                  round,
+                  _context.activeTeamId,
+                  'timeout',
+                ),
           ),
           lastOutcomeJson: lastOutcomeJson(
             round,
             _context.activeTeamId,
             'timeout',
             _context.now,
-            true,
+            { final: true, unspent },
           ),
           // The boom holds the room before the result screen.
           boomUntil: new Date(
@@ -917,6 +1103,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           ...round,
           phase: BOMB_BOOM_PHASE,
           endedBy: 'clock-expired',
+          ...(unspent ? { unspent } : {}),
         }),
         eventType: 'bomb-clock-expired',
         eventPayload: { itemIndex: round.itemIndex },
@@ -927,10 +1114,19 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     }
     // An answer or a skip during the count could only come from a client that
     // skipped it: the picture is not on any screen yet.
+    const now = _context.now ?? new Date();
     assertChallengeItemVisible(
       command.runtimeState.visibleFrom as string | undefined,
-      _context.now ?? new Date(),
+      now,
     );
+    // Between two questions nothing counts. Quiet on purpose: the phone already
+    // reads this code as "too late for that question" and shows nothing.
+    if (isBombBeat(command.runtimeState, now)) {
+      throw new LiveSessionDomainError(
+        'BOMB_ITEM_MOVED_ON',
+        'The next Bomb item is not on screen yet',
+      );
+    }
     if (
       command.payload.itemIndex !== undefined &&
       Number(command.payload.itemIndex) !== Number(round.itemIndex)
@@ -940,11 +1136,24 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         'This Bomb item is no longer active',
       );
     }
+    // Refused with the same quiet code: no message, no penalty.
+    const skippable = skipOpensAt(command.runtimeState);
+    if (command.type === 'skip' && skippable && now < skippable) {
+      throw new LiveSessionDomainError(
+        'BOMB_ITEM_MOVED_ON',
+        'This Bomb item has only just appeared',
+      );
+    }
     const mic = compactMicEvidence(command.payload.clientJson);
-    const next = advance(command.runtimeState, round);
+    const next = openBeat(
+      command.runtimeState,
+      round,
+      _context.activeTeamId,
+      now,
+    );
     if (command.type === 'skip') {
       return {
-        ...next,
+        roundState: next.roundState,
         runtimeState: {
           ...next.runtimeState,
           outcomeHistoryJson: recordOutcome(
@@ -970,7 +1179,11 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           {
             type: 'adjust-active-team-time',
             deltaMs: -BOMB_SKIP_PENALTY_SECONDS * 1_000,
+            // The penalty is charged now; what is left starts burning again
+            // when the next question appears.
+            clockStartsAt: next.until,
           },
+          ...(next.last ? [{ type: 'pause-active-turn' as const }] : []),
           { type: 'emit-runtime-event', eventType: 'bomb-item-skipped' },
         ],
       };
@@ -993,21 +1206,23 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       command.runtimeState,
       _context.activeTeamId,
     );
-    const firstArrival = correct
+    // After the last question the bomb goes nowhere.
+    const passes = correct && !next.last;
+    const firstArrival = passes
       ? firstArrivalHolder(
           command.runtimeState,
           receivingTeamId,
           _context.eligibleParticipants ?? [],
         )
       : undefined;
-    const holder = correct
+    const holder = passes
       ? connectedBombHolder(
           command.runtimeState,
           receivingTeamId,
           _context.eligibleParticipants ?? [],
         )
       : undefined;
-    const arrival = correct
+    const arrival = passes
       ? {
           setup: firstArrival?.setup,
           participantId: holder,
@@ -1076,18 +1291,25 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           }
         : {}),
       effects: correct
-        ? [
-            {
-              type: 'switch-active-team',
-              teamId: '',
-              reason: 'bomb-answer-correct',
-            },
-          ]
+        ? next.last
+          ? // Nobody receives a bomb with no question left: both clocks stand
+            // still while the last answer is shown.
+            [{ type: 'pause-active-turn' }]
+          : [
+              {
+                type: 'switch-active-team',
+                teamId: '',
+                reason: 'bomb-answer-correct',
+                clockStartsAt: next.until,
+              },
+            ]
         : [{ type: 'emit-runtime-event', eventType: 'bomb-answer-incorrect' }],
     };
   },
   /**
-   * Items up to and including the one on screen.
+   * Items up to and including the one on screen, once that one is used up: not
+   * while it has only just appeared, nor when the clock ran out on it then
+   * (`BOMB_UNSPENT_MS`). Without `now` the one on screen counts.
    *
    * Bomb plays its selection in order, so position is identity. `itemIndex` is
    * set to `itemCount` when the run is exhausted, which clamps to the whole
@@ -1097,16 +1319,45 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * far the run got: every item is logged as it is left, the one the clock ran
    * out on included, so its last entry is the last picture shown.
    */
-  presentedContentItemIds({ runtimeState, roundState, orderedContentItemIds }) {
+  presentedContentItemIds({
+    runtimeState,
+    roundState,
+    orderedContentItemIds,
+    now,
+  }) {
+    const onScreen = Number(roundState.itemIndex);
+    const unspent =
+      roundState.unspent === true ||
+      (now !== undefined &&
+        roundState.phase === 'presenting' &&
+        isUnspentAt(runtimeState, now));
     const index =
       roundState.itemIndex === undefined
         ? lastLoggedItemIndex(runtimeState)
-        : Number(roundState.itemIndex);
+        : unspent
+          ? onScreen - 1
+          : onScreen;
     if (!Number.isFinite(index) || index < 0) return [];
     return orderedContentItemIds.slice(
       0,
       Math.min(index + 1, orderedContentItemIds.length),
     );
+  },
+  upcomingMedia(runtimeState, roundState, limit) {
+    if (roundState.phase !== 'presenting') return [];
+    const question = questions(runtimeState).find(
+      (entry) => entry.id === roundState.questionId,
+    );
+    const from = Number(roundState.itemIndex) + 1;
+    return (question?.items.slice(from, from + limit) ?? []).flatMap((item) => {
+      const url = item.media?.url ?? item.mediaUrl ?? item.imageUrl ?? '';
+      const type =
+        item.media?.type ??
+        item.mediaType ??
+        (item.imageUrl ? 'image' : 'none');
+      const kind = (['image', 'audio'] as const).find((one) => one === type);
+      return url && kind ? [{ type: kind, url }] : [];
+    });
   },
   projectRuntimeState(state) {
     const valid = validateRuntime(state);
@@ -1121,7 +1372,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         ? { terminalSummaryJson: JSON.stringify(bombTerminalSummary(valid)) }
         : {}),
       // The latest outcome, for the room's flash. See `BombLastOutcome` for
-      // why it carries an answer only when the team got it right.
+      // when it carries the answer.
       lastOutcomeJson:
         typeof valid.lastOutcomeJson === 'string'
           ? valid.lastOutcomeJson
@@ -1132,6 +1383,15 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         typeof valid.visibleFrom === 'string' ? valid.visibleFrom : null,
       // Set only while the final boom is on screen (round phase `boom`).
       boomUntil: typeof valid.boomUntil === 'string' ? valid.boomUntil : null,
+      // The answer beat. Null outside القنبلة's own run of questions, and on a
+      // runtime from before the beat: the page then changes question at once.
+      beatJson: typeof valid.beatJson === 'string' ? valid.beatJson : null,
+      itemVisibleFrom:
+        typeof valid.itemVisibleFrom === 'string'
+          ? valid.itemVisibleFrom
+          : null,
+      // The phone keeps its skip button off until then.
+      skipOpensAt: skipOpensAt(valid)?.toISOString() ?? null,
     };
   },
   projectRoundState(state) {

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { BombResultRecap } from "@/features/live-game-session/match/components/bomb-result-recap";
 import { ChallengeResultActionContext } from "@/features/live-game-session/match/components/challenge-result-action";
@@ -120,6 +120,12 @@ describe("the shared challenge result", () => {
     expect(rows()).toHaveLength(16);
     expect(rows()[0]).toHaveTextContent("جواب 5");
     expect(screen.getByTestId("challenge-result-earlier")).toHaveTextContent("4");
+    cleanup();
+    // The longest القنبلة.
+    show(bomb(30, B));
+    expect(rows()).toHaveLength(16);
+    expect(rows().at(-1)).toHaveTextContent("جواب 30");
+    expect(screen.getByTestId("challenge-result-earlier")).toHaveTextContent("14");
   });
 });
 

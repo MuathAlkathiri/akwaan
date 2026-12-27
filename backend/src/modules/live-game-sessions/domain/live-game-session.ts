@@ -872,19 +872,34 @@ export class LiveGameSession {
     this.state.lastTransitionAt = now;
   }
 
-  switchTurn(teamId: string | undefined, reason: string, now: Date): void {
+  /** `clockStartsAt`, when later than `now`, holds the new clock until then. */
+  switchTurn(
+    teamId: string | undefined,
+    reason: string,
+    now: Date,
+    clockStartsAt?: Date,
+  ): void {
     this.assertStatus(['active'], now);
     const currentTeamId = this.requireActiveTeam();
     this.endTurn(reason, now);
     const nextTeamId = teamId ?? this.nextEligibleTeamId(currentTeamId);
-    this.activateTeam(nextTeamId, reason, now);
+    this.activateTeam(nextTeamId, reason, now, clockStartsAt);
   }
 
-  adjustActiveTeamTime(deltaMs: number, now: Date): number {
+  /** `clockStartsAt`, when later than `now`, holds a running clock until then. */
+  adjustActiveTeamTime(
+    deltaMs: number,
+    now: Date,
+    clockStartsAt?: Date,
+  ): number {
     this.assertStatus(['active'], now);
     const teamId = this.requireActiveTeam();
     const clock = this.clockFor(teamId);
     clock.adjust(deltaMs, now);
+    if (clockStartsAt && clockStartsAt > now && clock.serialize().running) {
+      clock.pause(now);
+      clock.start(clockStartsAt);
+    }
     this.requireTeam(teamId).clock = clock.serialize();
     this.state.lastTransitionAt = now;
     return clock.remainingMs(now);

@@ -122,38 +122,50 @@ const counting = (step: number | "before") =>
     bench: { clocks: { a: 45, b: 45, running: null } },
   });
 
-/** A right answer from `team-b` a moment ago: the bomb is flying to `team-a`. */
-const passing = withState({
-  runtime: {
-    lastOutcomeJson: JSON.stringify({
-      itemIndex: 3,
-      teamId: "team-b",
-      outcome: "correct",
-      correctAnswer: "أنفيلد",
-      resolvedAt: at(-600),
-    }),
-  },
-  bench: { clocks: { a: 32, b: 21, running: "team-a" } },
-});
-
-/** The same pass, with another answer, next question or picture under it. */
-function passingTo(
+/**
+ * The answer beat: `team-b` has just closed the stadium question, whose answer
+ * is in the box, and `next` is the question the runtime is already on. The
+ * page's clock is stopped inside it (`bench.tsx`), so it stays.
+ */
+function inBeat(
+  closed: ReturnType<typeof presenting>,
+  outcome: "correct" | "skipped",
   correctAnswer: string,
-  next: ReturnType<typeof presenting>,
+  next: ReturnType<typeof presenting> = presenting(LONG_PROMPT, 5),
 ): BenchRuntime {
+  const receiver = outcome === "correct" ? "team-a" : "team-b";
+  const participant = receiver === "team-a" ? "p-a2" : "p-b1";
+  const until = at(700);
+  const { media } = closed.currentItem;
   return {
     ...next,
+    activeTeamId: receiver,
+    activeRound: {
+      ...next.activeRound,
+      activeTeamId: receiver,
+      activeParticipantId: participant,
+    },
     modeState: {
       ...next.modeState,
       lastOutcomeJson: JSON.stringify({
-        itemIndex: next.currentItem.index - 1,
+        itemIndex: closed.currentItem.index,
         teamId: "team-b",
-        outcome: "correct",
+        outcome,
         correctAnswer,
-        resolvedAt: at(-600),
+        resolvedAt: at(0),
       }),
+      beatJson: JSON.stringify({
+        until,
+        itemIndex: closed.currentItem.index,
+        teamId: "team-b",
+        prompt: closed.prompt,
+        mediaType: media.type,
+        mediaUrl: media.type === "image" ? media.url : "",
+        altText: media.type === "image" ? media.altText : "",
+      }),
+      itemVisibleFrom: until,
     },
-    bench: { clocks: { a: 32, b: 21, running: "team-a" } },
+    bench: { clocks: { a: 32, b: 21, running: null } },
   } as BenchRuntime;
 }
 
@@ -185,7 +197,7 @@ const booming = withState({
 const HOLDER_ACTIONS = ["mode:submit-answer", "mode:skip"];
 
 /** The questions the bomb stopped on, the last one on a clock that ran out. */
-function bombItems(count: number) {
+function bombItems(count: number, boom = true) {
   const answers = [
     "أنفيلد",
     "أندريس إنييستا",
@@ -198,7 +210,7 @@ function bombItems(count: number) {
   ];
   return Array.from({ length: count }, (_unused, index) => {
     const outcome =
-      index === count - 1 ? "timeout" : index % 6 === 4 ? "skipped" : "correct";
+      boom && index === count - 1 ? "timeout" : index % 6 === 4 ? "skipped" : "correct";
     const correctAnswer = answers[index % answers.length]!;
     return {
       teamId: index % 2 === 0 ? "team-a" : "team-b",
@@ -210,6 +222,35 @@ function bombItems(count: number) {
   });
 }
 
+/** The bomb went off on `team-a` (or `team-b` for an even count). */
+const boomResult = (count: number, winnerTeamId: string) => {
+  const items = bombItems(count);
+  items[count - 1]!.teamId = winnerTeamId === "team-a" ? "team-b" : "team-a";
+  return {
+    winnerTeamId,
+    details: {
+      endedBy: "clock-expired",
+      remainingMsByTeam: { "team-a": 0, "team-b": 0, [winnerTeamId]: 8_200 },
+      items,
+    },
+  };
+};
+
+const ranOut = (
+  count: number,
+  winnerTeamId: string | null,
+  a: number,
+  b: number,
+) => ({
+  winnerTeamId,
+  tie: winnerTeamId === null,
+  details: {
+    endedBy: "items-completed",
+    remainingMsByTeam: { "team-a": a, "team-b": b },
+    items: bombItems(count, false),
+  },
+});
+
 export const bomb: MechanicBenchFixture = {
   modeKey: "bomb",
   challengeKey: "bomb",
@@ -219,13 +260,19 @@ export const bomb: MechanicBenchFixture = {
     image: image(),
     // The last ten seconds: the bomb grows, shakes and sends out a wave.
     hurry: withState({ bench: { clocks: { a: 6, b: 38, running: "team-a" } } }),
-    pass: passing,
-    "pass-card": passingTo("أنفيلد", presenting("وش تكملة المثل؟", 4, TEXT_CARD)),
-    "pass-long": passingTo(
-      "أسطورة زيلدا: دموع المملكة (The Legend of Zelda: Tears of the Kingdom)",
-      presenting(LONG_PROMPT, 4, TEXT_CARD),
+    beat: inBeat(image(), "correct", "أنفيلد"),
+    "beat-skip": inBeat(image(), "skipped", "أنفيلد"),
+    "beat-card": inBeat(
+      presenting("وش تكملة المثل؟", 4, TEXT_CARD),
+      "correct",
+      "أنفيلد",
     ),
-    "pass-text": passingTo("زين الدين زيدان", presenting(LONG_PROMPT, 4)),
+    "beat-long": inBeat(
+      presenting(LONG_PROMPT, 4, TEXT_CARD),
+      "correct",
+      "أسطورة زيلدا: دموع المملكة (The Legend of Zelda: Tears of the Kingdom)",
+    ),
+    "beat-text": inBeat(presenting(LONG_PROMPT, 4), "correct", "زين الدين زيدان"),
     boom: booming,
     "count-before": counting("before"),
     count: counting(1),
@@ -268,6 +315,22 @@ export const bomb: MechanicBenchFixture = {
         availableActions: HOLDER_ACTIONS,
         bench: { clocks: { a: 6, b: 38, running: "team-a" } },
       }),
+    },
+    // The answer beat on the phone that answered, that skipped, and that waits.
+    beat: { participantId: "p-b1", runtime: inBeat(image(), "correct", "أنفيلد") },
+    "beat-skip": {
+      participantId: "p-b1",
+      runtime: {
+        ...inBeat(image(), "skipped", "أنفيلد"),
+        availableActions: HOLDER_ACTIONS,
+      },
+    },
+    "beat-wait": {
+      participantId: "p-a2",
+      runtime: {
+        ...inBeat(image(), "correct", "أنفيلد"),
+        availableActions: HOLDER_ACTIONS,
+      },
     },
     // The other team: their clock stands still until the bomb comes.
     wait: { participantId: "p-b1", runtime: image() },
@@ -317,6 +380,8 @@ export const bomb: MechanicBenchFixture = {
   result: {
     winnerTeamId: "team-a",
     details: {
+      endedBy: "clock-expired",
+      remainingMsByTeam: { "team-a": 17_300, "team-b": 0 },
       items: [
         {
           teamId: "team-a",
@@ -343,9 +408,21 @@ export const bomb: MechanicBenchFixture = {
     },
   },
   resultVariants: {
-    five: { winnerTeamId: "team-b", details: { items: bombItems(5) } },
-    fifteen: { winnerTeamId: "team-b", details: { items: bombItems(15) } },
-    twenty: { winnerTeamId: "team-a", details: { items: bombItems(20) } },
-    tie: { winnerTeamId: null, tie: true, details: { items: bombItems(5) } },
+    five: boomResult(5, "team-b"),
+    fifteen: boomResult(15, "team-b"),
+    twenty: boomResult(20, "team-b"),
+    // Every question played: the clocks decide, however close.
+    "ran-out": ranOut(30, "team-b", 11_400, 23_900),
+    close: ranOut(10, "team-a", 12_640, 12_180),
+    tie: ranOut(10, null, 14_000, 14_000),
+    // Saved before the time was kept.
+    "old-boom": {
+      winnerTeamId: "team-b",
+      details: { items: bombItems(5) },
+    },
+    "old-ran-out": {
+      winnerTeamId: "team-b",
+      details: { endedBy: "items-completed", items: bombItems(5, false) },
+    },
   },
 };

@@ -239,6 +239,7 @@ export function useBombVoiceInput({
   enabled,
   connection,
   lifecycleKey,
+  holding = false,
   onAnswer,
   onSkip,
   onReading,
@@ -247,6 +248,8 @@ export function useBombVoiceInput({
   enabled: boolean;
   connection: LiveSessionConnectionState;
   lifecycleKey: string;
+  /** The old question's answer is on screen: see `useVoiceInput`. */
+  holding?: boolean;
   onAnswer: (answer: string, alternatives: string[]) => void;
   /**
    * The player asked to skip. `heard` is the whole reading: the caller asks the
@@ -300,7 +303,7 @@ export function useBombVoiceInput({
       window.clearTimeout(heldTimerRef.current);
       heldTimerRef.current = undefined;
     },
-    [forgetSentence, lifecycleKey],
+    [forgetSentence, holding, lifecycleKey],
   );
 
   /** Takes in a new reading of the sentence: does it ask to skip? */
@@ -387,6 +390,7 @@ export function useBombVoiceInput({
     enabled: enabled && !asking,
     connection,
     lifecycleKey,
+    holding,
     onSentenceProgress,
     onInterimTranscript,
     // Bomb listens for the whole turn. See `useVoiceInput`'s own note: the

@@ -11,15 +11,59 @@ export interface BombLastOutcome {
   itemIndex: number;
   teamId: string | null;
   outcome: "correct" | "wrong" | "skipped" | "timeout";
-  /** On a right answer, and on the final boom: the item's answer. */
+  /** Once the question is closed: right, skipped, or the final boom. */
   correctAnswer?: string;
   resolvedAt: string;
 }
 
+/** The round's phase while the last question's answer is on screen. */
+export const BOMB_LAST_BEAT_PHASE = "last-beat";
+
 /** The last ten seconds: the bomb grows and sends out a wave. */
 export const BOMB_HURRY_SECONDS = 10;
-/** How long the room watches the bomb fly after a right answer. */
-export const BOMB_PASS_MS = 2_600;
+
+/**
+ * The question that has just closed, while the answer beat keeps it on screen
+ * (`beatJson`). The runtime has already moved on to the next one.
+ */
+export interface BombBeat {
+  /** When the next question appears and its clock starts, by the server. */
+  until: string;
+  itemIndex: number;
+  /** The team that answered or skipped it. */
+  teamId: string | undefined;
+  prompt: string;
+  mediaType: string;
+  mediaUrl: string;
+  altText: string;
+}
+
+export function parseBombBeat(raw: unknown): BombBeat | undefined {
+  if (typeof raw !== "string" || !raw) return undefined;
+  try {
+    const value = JSON.parse(raw) as Partial<Record<keyof BombBeat, unknown>>;
+    if (
+      typeof value.until !== "string" ||
+      !Number.isFinite(Date.parse(value.until)) ||
+      typeof value.itemIndex !== "number" ||
+      typeof value.prompt !== "string"
+    ) {
+      return undefined;
+    }
+    const text = (entry: unknown) => (typeof entry === "string" ? entry : "");
+    return {
+      until: value.until,
+      itemIndex: value.itemIndex,
+      teamId: text(value.teamId) || undefined,
+      prompt: value.prompt,
+      mediaType: text(value.mediaType) || "none",
+      mediaUrl: text(value.mediaUrl),
+      altText: text(value.altText),
+    };
+  } catch {
+    return undefined;
+  }
+}
 
 export function parseBombLastOutcome(
   raw: unknown,
@@ -53,8 +97,22 @@ export type BombMoment =
   | { kind: "count" }
   /** A team holds the bomb; its clock runs. */
   | { kind: "play"; hurry: boolean }
-  /** A right answer: the answer shows and the bomb flies to the other team. */
-  | { kind: "pass"; fromTeamId: string; answer: string | undefined }
+  /**
+   * The answer beat: the closed question with its answer, and no clock running.
+   * After a right answer the bomb flies to the other team, if there is a
+   * question left for them.
+   */
+  | {
+      kind: "beat";
+      right: boolean;
+      teamId: string | undefined;
+      answer: string | undefined;
+      passes: boolean;
+      /** Its clock stands in the last ten seconds. */
+      hurry: boolean;
+      /** The whole beat's length. */
+      ms: number;
+    }
   /** A clock ran out: the bomb went off. */
   | {
       kind: "boom";
@@ -64,8 +122,7 @@ export type BombMoment =
 
 /**
  * Which moment the room is in. The boom wins over everything once the round
- * ended on a spent clock; the pass shows for BOMB_PASS_MS after a right
- * answer by the server's clock, so a screen that loads later skips it.
+ * ended on a spent clock; then the count, then the answer beat.
  */
 export function bombMomentOf(input: {
   counting: boolean;
@@ -74,8 +131,9 @@ export function bombMomentOf(input: {
   /** The team whose clock ran out, when the session already knows. */
   loserTeamId: string | undefined;
   lastOutcome: BombLastOutcome | undefined;
+  /** The closed question still on screen; see `useBombBeat`. */
+  beat: BombBeat | undefined;
   activeTeamId: string | undefined;
-  serverNowMs: number | undefined;
   seconds: number;
 }): BombMoment {
   const last = input.lastOutcome;
@@ -99,20 +157,23 @@ export function bombMomentOf(input: {
     };
   }
   if (input.counting) return { kind: "count" };
-  if (
-    last?.outcome === "correct" &&
-    last.teamId &&
-    last.teamId !== input.activeTeamId &&
-    input.serverNowMs !== undefined
-  ) {
-    const since = input.serverNowMs - Date.parse(last.resolvedAt);
-    if (since >= 0 && since < BOMB_PASS_MS) {
-      return {
-        kind: "pass",
-        fromTeamId: last.teamId,
-        answer: last.correctAnswer,
-      };
-    }
+  if (input.beat) {
+    const closed = last?.itemIndex === input.beat.itemIndex ? last : undefined;
+    const right = closed?.outcome === "correct";
+    return {
+      kind: "beat",
+      right,
+      teamId: input.beat.teamId,
+      answer: closed?.correctAnswer,
+      passes: right && input.roundPhase !== BOMB_LAST_BEAT_PHASE,
+      hurry: input.seconds <= BOMB_HURRY_SECONDS,
+      ms: closed
+        ? Math.max(
+            0,
+            Date.parse(input.beat.until) - Date.parse(closed.resolvedAt),
+          )
+        : 0,
+    };
   }
   return { kind: "play", hurry: input.seconds <= BOMB_HURRY_SECONDS };
 }
@@ -159,7 +220,6 @@ export const BOMB_COPY = {
   waitLine: "لو جاوبوا صح تجيكم، تجهزوا",
   stoppedAt: "وقتكم واقف على",
   waiting: "ينتظرون",
-  passTitle: "جاوبوا صح!",
   timeUp: "خلص وقتهم",
 } as const;
 
@@ -179,12 +239,6 @@ export function bombOtherLeftLine(teamName: string, seconds: number): string {
  */
 export function forName(name: string): string {
   return name.startsWith("ال") ? `لل${name.slice(2)}` : `لـ${name}`;
-}
-
-/** «القنبلة راحت للفريق الثاني». */
-export function bombWentToLine(teamName: string): string {
-  // One line beside the title: a long name leaves no room for the bomb's own.
-  return `${teamName.length > 12 ? "" : "القنبلة "}راحت ${forName(teamName)}`;
 }
 
 /** «ساعتهم وقفت على 21». */

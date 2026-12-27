@@ -1,8 +1,11 @@
 import {
+  BOMB_BEAT_MS,
   BOMB_BOOM_HOLD_MS,
   BOMB_BOOM_PHASE,
+  BOMB_FINISH_BEAT_COMMAND,
   BOMB_FINISH_BOOM_COMMAND,
   BOMB_GAMEPLAY_PLUGIN,
+  BOMB_LAST_BEAT_PHASE,
   BOMB_MODE_KEY,
   bombTerminalSummary,
 } from './bomb-gameplay.plugin';
@@ -79,6 +82,7 @@ describe('Bomb gameplay rules', () => {
     expect(skipped.effects).toContainEqual({
       type: 'adjust-active-team-time',
       deltaMs: -3000,
+      clockStartsAt: expect.any(Date),
     });
     expect(bombTerminalSummary(skipped.runtimeState)).toEqual([]);
     expect(
@@ -217,15 +221,19 @@ describe('Bomb gameplay rules', () => {
       expect(result.roundState.imageUrl).toBe(items[1].imageUrl);
       expect(result.roundState.prompt).toBe(items[1].prompt);
       const { outcomeHistoryJson, ...unchanged } = result.runtimeState;
-      expect({ ...unchanged, lastOutcomeJson: undefined }).toEqual(
-        runtimeState,
-      );
+      expect({
+        ...unchanged,
+        lastOutcomeJson: undefined,
+        beatJson: undefined,
+        itemVisibleFrom: undefined,
+      }).toEqual(runtimeState);
       expect(JSON.parse(String(outcomeHistoryJson))).toMatchObject([
         { itemIndex: 0, outcome: 'skipped', submittedAnswer: null },
       ]);
       expect(result.effects).toContainEqual({
         type: 'adjust-active-team-time',
         deltaMs: -3_000,
+        clockStartsAt: expect.any(Date),
       });
     });
 
@@ -237,19 +245,39 @@ describe('Bomb gameplay rules', () => {
   });
 
   describe('finishing', () => {
-    it('completes the round once the last item is played', () => {
+    it('holds the last answer for a beat, then completes the round', () => {
       const result = run(
         'submit-answer',
         { answer: 'رونالدو' },
         {
           itemIndex: 1,
+          prompt: items[1].prompt,
           imageUrl: items[1].imageUrl,
           answersJson: JSON.stringify(items[1].acceptedAnswers),
         },
       );
 
-      expect(result.roundState.phase).toBe('completed');
-      expect(result.roundState.itemIndex).toBe(items.length);
+      expect(result.roundState).toMatchObject({
+        phase: BOMB_LAST_BEAT_PHASE,
+        itemIndex: 1,
+        prompt: items[1].prompt,
+      });
+      expect(result.effects).toEqual([{ type: 'pause-active-turn' }]);
+      const finished = BOMB_GAMEPLAY_PLUGIN.handleCommand(
+        { sessionId: 's', runtimeId: 'r', activeTeamId: 'team-a' },
+        {
+          type: BOMB_FINISH_BEAT_COMMAND,
+          payload: {},
+          runtimeState: result.runtimeState,
+          roundState: result.roundState,
+        },
+      );
+      expect(finished.roundState.phase).toBe('completed');
+      expect(finished.roundState.itemIndex).toBe(items.length);
+      expect(finished.runtimeState).not.toHaveProperty('lastBeatUntil');
+      expect(() => run(BOMB_FINISH_BEAT_COMMAND)).toThrow(
+        expect.objectContaining({ code: 'BOMB_NO_LAST_BEAT' }),
+      );
     });
 
     /** The Option A change, and the only rule-adjacent behaviour that moved. */
@@ -374,19 +402,18 @@ describe('Bomb gameplay rules', () => {
       expect(result.runtimeState.outcomeHistoryJson).toBeUndefined();
     });
 
-    it('a skip never publishes an answer', () => {
-      // Questions come back: `questionIndex` wraps around the list, so an
-      // answer shown on a skip could be read before it returns.
+    it('a skip publishes the answer of the closed question only', () => {
+      // Owner, 2026-12-27: the beat after a skip shows what it was.
       const result = runAt('skip');
       const view = projected(result.runtimeState);
       expect(outcomeOf(result.runtimeState)).toEqual({
         itemIndex: 0,
         teamId: 'team-a',
         outcome: 'skipped',
+        correctAnswer: 'ميسي',
         resolvedAt: NOW.toISOString(),
       });
       expect(view).not.toHaveProperty('outcomeHistoryJson');
-      expect(JSON.stringify(view)).not.toContain('ميسي');
       expect(JSON.stringify(view)).not.toContain('رونالدو');
     });
 
@@ -413,21 +440,21 @@ describe('Bomb gameplay rules', () => {
       expect(JSON.stringify(view)).not.toContain('رونالدو');
     });
 
-    it('the team clock is not paused by any of them', () => {
-      // The flash is presentation only: each outcome keeps exactly the clock
-      // effects it had, and none of them stops or offsets the team clock.
+    it('names the end of the beat in every clock effect, and nothing else', () => {
+      const clockStartsAt = new Date(NOW.getTime() + BOMB_BEAT_MS);
       expect(runAt('submit-answer', { answer: 'ميسي' }).effects).toEqual([
         {
           type: 'switch-active-team',
           teamId: '',
           reason: 'bomb-answer-correct',
+          clockStartsAt,
         },
       ]);
       expect(runAt('submit-answer', { answer: 'خطأ' }).effects).toEqual([
         { type: 'emit-runtime-event', eventType: 'bomb-answer-incorrect' },
       ]);
       expect(runAt('skip').effects).toEqual([
-        { type: 'adjust-active-team-time', deltaMs: -3_000 },
+        { type: 'adjust-active-team-time', deltaMs: -3_000, clockStartsAt },
         { type: 'emit-runtime-event', eventType: 'bomb-item-skipped' },
       ]);
       expect(runAt('expire-team').effects).toEqual([
@@ -712,6 +739,7 @@ describe('Bomb gameplay rules', () => {
       expect(skippedWithIndex.effects).toContainEqual({
         type: 'adjust-active-team-time',
         deltaMs: -3000,
+        clockStartsAt: expect.any(Date),
       });
 
       const answeredWithoutIndex = run('submit-answer', { answer: 'ميسي' });

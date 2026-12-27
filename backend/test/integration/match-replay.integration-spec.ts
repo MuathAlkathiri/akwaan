@@ -50,7 +50,11 @@ import {
   GAMEPLAY_RUNTIME_REPOSITORY,
   GameplayRuntimeRepository,
 } from '../../src/modules/live-game-sessions/domain/gameplay-runtime.repository';
-import { BOMB_MODE_KEY } from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
+import {
+  BOMB_MODE_KEY,
+  BOMB_SKIP_LOCK_MS,
+  BOMB_UNSPENT_MS,
+} from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
 import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
 import { CLOSEST_MODE_KEY } from '../../src/modules/live-game-sessions/domain/closest-gameplay.plugin';
 import { ONE_CLUE_MODE_KEY } from '../../src/modules/live-game-sessions/domain/one-clue-gameplay.plugin';
@@ -536,8 +540,11 @@ describe('match replay integration', () => {
     await send(sessionId, 'start-bomb-challenge');
     const { visibleFrom } = (await runtimeOf(sessionId)).serialize()
       .runtimeState;
+    // A new question refuses a skip for a moment after it appears.
     await waitForChallengeItemVisible(
-      typeof visibleFrom === 'string' ? visibleFrom : undefined,
+      new Date(
+        Date.parse(String(visibleFrom)) + BOMB_SKIP_LOCK_MS,
+      ).toISOString(),
     );
     const holder = (await runtimeOf(sessionId)).serialize().activeRound!
       .activeParticipantId;
@@ -545,6 +552,14 @@ describe('match replay integration', () => {
       sessionId,
       'skip',
       participants.find((entry) => entry.actorId === holder),
+    );
+    // A picture that has only just appeared when the clock runs out is not used
+    // up, so this one is left on screen past that first moment.
+    const { itemVisibleFrom } = (await runtimeOf(sessionId)).serialize()
+      .runtimeState;
+    const usedUpAt = Date.parse(String(itemVisibleFrom)) + BOMB_UNSPENT_MS;
+    await new Promise((resolve) =>
+      setTimeout(resolve, Math.max(0, usedUpAt - Date.now()) + 100),
     );
     const session = (await database
       .collection('live_game_sessions')
@@ -556,9 +571,10 @@ describe('match replay integration', () => {
       { sessionId },
       {
         $set: {
-          [`state.teams.${active}.clock.startedAt`]: new Date(
-            Date.now() - 3_600_000,
-          ),
+          // Spent now, not an hour before the picture appeared.
+          [`state.teams.${active}.clock.startedAt`]: new Date(),
+          [`state.teams.${active}.clock.consumedMs`]:
+            session.state.teams[active].clock.allocatedMs,
         },
       },
     );

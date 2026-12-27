@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent, ReactNode, RefObject } from "react";
-import { FastForward, Loader2, MicOff } from "lucide-react";
+import { Check, FastForward, Loader2, MicOff } from "lucide-react";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import sideways from "../match/components/phone-sideways.module.css";
@@ -14,6 +14,7 @@ import { MicIcon } from "../match/components/stage/drawn-phone";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { BOMB_COPY } from "./bomb-view-model";
+import { BombPicture } from "./bomb-picture";
 import { PHONE_FIELD, PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 
 /** The gold button every play phone presses, sized by the phone's height. */
@@ -51,6 +52,7 @@ export function BombPhoneHolder({
   micDisabled,
   onSkip,
   skipDisabled,
+  closed,
 }: {
   seconds: number;
   share: number;
@@ -76,6 +78,11 @@ export function BombPhoneHolder({
   micDisabled: boolean;
   onSkip: () => void;
   skipDisabled: boolean;
+  /**
+   * The question is closed and its answer is in the field (the answer beat).
+   * The field itself stays: taking it away would close the keyboard.
+   */
+  closed?: "right" | "skipped";
 }) {
   return (
     <PhoneFrameBody>
@@ -101,6 +108,7 @@ export function BombPhoneHolder({
                 share={share}
                 size="fill"
                 hurry={hurry}
+                still={Boolean(closed)}
               />
             </span>
             <div className="min-w-0">
@@ -151,7 +159,7 @@ export function BombPhoneHolder({
               className="flex flex-col gap-[clamp(6px,1.4dvh,11px)]"
             >
               <div className="flex gap-3">
-                <label className="min-w-0 flex-1">
+                <label className="relative min-w-0 flex-1">
                   <span className="sr-only">{BOMB_COPY.answerLabel}</span>
                   <input
                     ref={inputRef}
@@ -162,12 +170,24 @@ export function BombPhoneHolder({
                     autoComplete="off"
                     enterKeyHint="send"
                     disabled={inputDisabled}
+                    aria-readonly={closed ? true : undefined}
                     data-testid="bomb-phone-answer"
+                    {...(closed ? { "data-answer": closed } : {})}
                     className={cn(
                       PHONE_FIELD,
                       "h-[clamp(48px,8.2dvh,64px)] text-[20px] disabled:opacity-60",
+                      closed === "right" &&
+                        "border-[color:var(--look-right)] bg-[var(--look-right)] pe-12 text-white focus-visible:border-[color:var(--look-right)]",
+                      closed === "skipped" && "bg-[var(--look-lavender-soft)]",
                     )}
                   />
+                  {closed === "right" && (
+                    <Check
+                      className="pointer-events-none absolute end-4 top-1/2 size-7 -translate-y-1/2 text-white"
+                      strokeWidth={4}
+                      aria-hidden
+                    />
+                  )}
                 </label>
                 <button
                   type="button"
@@ -233,13 +253,21 @@ export function BombPhoneHolder({
 }
 
 /** The picture on the holder's phone: it gives way first on a short phone. */
-export function BombPhonePicture({ url, alt }: { url: string; alt: string }) {
+export function BombPhonePicture({
+  url,
+  alt,
+  decoded,
+}: {
+  url: string;
+  alt: string;
+  decoded?: HTMLImageElement | undefined;
+}) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={url}
+    <BombPicture
+      url={url}
       alt={alt}
-      data-testid="bomb-phone-image"
+      decoded={decoded}
+      testId="bomb-phone-image"
       className="box-border block max-h-[clamp(110px,calc(276px-(780px-100dvh)*0.6),276px)] min-h-0 w-full flex-shrink object-contain rounded-[20px] bg-[var(--look-lavender-soft)]"
     />
   );
@@ -258,6 +286,7 @@ export function BombPhoneWait({
   holder,
   line,
   stoppedSeconds,
+  still = false,
 }: {
   seconds: number;
   share: number;
@@ -269,6 +298,8 @@ export function BombPhoneWait({
   line?: string;
   /** This team's own clock, stopped. */
   stoppedSeconds?: number;
+  /** No clock is running: the answer beat. */
+  still?: boolean;
 }) {
   return (
     <PhoneFrameBody>
@@ -285,6 +316,7 @@ export function BombPhoneWait({
               share={share}
               size="fill"
               hurry={hurry}
+              still={still}
             />
           </span>
           <strong

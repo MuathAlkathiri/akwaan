@@ -427,8 +427,17 @@ describe("القنبلة final boom hold (contract v5)", () => {
         correctAnswer: "طوكيو",
         resolvedAt: "2026-12-18T12:00:00.000Z",
       },
+      // The boom wins over a closed question still on screen.
+      beat: {
+        until: "2026-12-18T12:00:01.000Z",
+        itemIndex: 3,
+        teamId: "team-b",
+        prompt: "سؤال",
+        mediaType: "none",
+        mediaUrl: "",
+        altText: "",
+      },
       activeTeamId: "team-b",
-      serverNowMs: Date.parse("2026-12-18T12:00:01.000Z"),
       seconds: 0,
     });
     expect(moment).toEqual({

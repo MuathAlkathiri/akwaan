@@ -220,7 +220,7 @@ export class ContentItemCompatibilityPolicy {
    *
    * Checked here against the very same per-item function the launch path runs, so
    * an item this form accepts cannot fail a Bomb launch on its own shape. The
-   * run-level rules (10–15 ordered distinct items) are deliberately not checked
+   * run-level rules (10–30 ordered distinct items) are deliberately not checked
    * here: one item can never satisfy them, and content shortage is a launch
    * concern the selector already reports.
    */

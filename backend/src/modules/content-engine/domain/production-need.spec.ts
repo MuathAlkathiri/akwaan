@@ -24,7 +24,9 @@ const launchers = {
 
 describe('production need', () => {
   it.each([
-    // challenge, items per challenge, need for 5 Matches
+    // challenge, items per challenge, need for 5 Matches. القنبلة may draw 30,
+    // but a run shows about half and the rest stay unspent, so stock is
+    // planned for 15 (2026-12-27).
     ['bomb', 15, 19],
     ['moving-xo', 24, 30],
     ['closest', 3, 4],

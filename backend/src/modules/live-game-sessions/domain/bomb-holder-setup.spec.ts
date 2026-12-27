@@ -338,12 +338,14 @@ describe('Bomb initial holder setup', () => {
 
     it('gives every later arrival back to the chosen holder', () => {
       // Owner, 2026-12-08: the holder a team chose keeps its bomb all game.
-      const afterB = send(
-        'submit-answer',
-        { answer: 'ميسي' },
-        playing(),
-        'a1',
-      ).runtimeState;
+      // The next question is on screen again: past the answer beat.
+      const shown = (state: Record<string, unknown>) => ({
+        ...state,
+        itemVisibleFrom: STARTED,
+      });
+      const afterB = shown(
+        send('submit-answer', { answer: 'ميسي' }, playing(), 'a1').runtimeState,
+      );
       const toA = send(
         'submit-answer',
         { answer: 'ميسي' },
@@ -356,7 +358,7 @@ describe('Bomb initial holder setup', () => {
       const toB = send(
         'submit-answer',
         { answer: 'ميسي' },
-        toA.runtimeState,
+        shown(toA.runtimeState),
         'a1',
       );
       expect(toB.assignment).toEqual({ teamId: B, participantId: 'b1' });
@@ -383,10 +385,12 @@ describe('Bomb initial holder setup', () => {
       const skipped = send('skip', {}, playing(), 'a1');
       expect(skipped.assignment).toBeUndefined();
       // The skip penalty is the existing one.
-      expect(skipped.effects).toContainEqual({
-        type: 'adjust-active-team-time',
-        deltaMs: -3000,
-      });
+      expect(skipped.effects).toContainEqual(
+        expect.objectContaining({
+          type: 'adjust-active-team-time',
+          deltaMs: -3000,
+        }),
+      );
     });
   });
 });

@@ -428,6 +428,7 @@ export class MatchReconciliationService
         .presentedContentItemIds({
           runtime: input.runtimeState,
           orderedContentItemIds: ordered,
+          now: this.clock.now(),
         })
         // Never spend anything outside this challenge's own binding.
         .filter((id) => onDemand || ordered.includes(id));

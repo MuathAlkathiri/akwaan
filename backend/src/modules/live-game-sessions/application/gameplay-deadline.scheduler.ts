@@ -287,15 +287,14 @@ export function pendingDeadline(
   // The mechanic's own declaration wins when it has one, which preserves the
   // existing precedence for a mechanic that carries both kinds of deadline.
   if (declaration?.source === 'session-clock') {
-    const held = declaration.hold
-      ? state.runtimeState[declaration.hold.stateField]
-      : undefined;
-    if (declaration.hold && typeof held === 'string' && held) {
+    for (const hold of declaration.holds ?? []) {
+      const held = state.runtimeState[hold.stateField];
+      if (typeof held !== 'string' || !held) continue;
       return {
         kind: 'mode-command',
-        key: `${identity}|mode|${declaration.hold.commandType}|${held}`,
+        key: `${identity}|mode|${hold.commandType}|${held}`,
         deadlineAt: held,
-        commandType: declaration.hold.commandType,
+        commandType: hold.commandType,
       };
     }
     const deadlineAt = sessionClockDeadline(session);
@@ -887,20 +886,21 @@ export class GameplayDeadlineScheduler
         const submit = this.moduleRef.get(SubmitGameplayCommand, {
           strict: false,
         });
-        await submit.execute({
-          sessionId,
-          actor,
-          commandId: randomUUID(),
-          expectedSessionRevision: session.revision,
-          expectedRuntimeRevision: runtime.revision,
-          roundId: round.id,
-          commandType: pending.commandType,
-          payload: {},
-        },
-        // The timer is the server itself. A mechanic whose expiry no client
-        // may send (`internal`) is otherwise refused here, forever — the
-        // window never closes and the game hangs.
-        { serverOwned: true },
+        await submit.execute(
+          {
+            sessionId,
+            actor,
+            commandId: randomUUID(),
+            expectedSessionRevision: session.revision,
+            expectedRuntimeRevision: runtime.revision,
+            roundId: round.id,
+            commandType: pending.commandType,
+            payload: {},
+          },
+          // The timer is the server itself. A mechanic whose expiry no client
+          // may send (`internal`) is otherwise refused here, forever — the
+          // window never closes and the game hangs.
+          { serverOwned: true },
         );
       }
       this.failures.delete(sessionId);

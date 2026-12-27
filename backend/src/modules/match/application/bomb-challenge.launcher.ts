@@ -51,11 +51,15 @@ export class BombChallengeLauncher
   readonly key = BOMB_MODE_KEY;
   readonly launchRequirements = {
     // Bomb is the one mechanic with a range rather than a fixed count: a run is
-    // 10–15 pictures. It draws 15 when the account has that many unseen, plays
-    // what is left down to 10, and only a pool under 10 counts as spent.
+    // 10–30 pictures. It draws 30 when the account has that many unseen, plays
+    // what is left down to 10, and only a pool under 10 counts as spent. What
+    // no screen showed stays unspent (`presentedContentItemIds`).
     contentItemCount: BOMB_MIN_ITEMS,
     replayMinimumItems: 1,
     preferredContentItemCount: BOMB_ITEM_COUNT,
+    // What stock is planned for: a run of two 45-second clocks shows about
+    // this many, however many it holds in hand.
+    typicalContentItemCount: 15,
     requiresPhones: true,
     readiness: {
       minParticipantsPerTeam: 1,
@@ -112,6 +116,8 @@ export class BombChallengeLauncher
     const minimum = context.replay ? 1 : BOMB_MIN_ITEMS;
     if (count < minimum || count > BOMB_MAX_ITEMS) {
       throw new MatchDomainError(
+        // The code is on the wire and older pages know it; the range moved to
+        // 10–30 on 2026-12-27.
         'BOMB_REQUIRES_TEN_TO_FIFTEEN_ITEMS',
         `Bomb needs ${BOMB_MIN_ITEMS}–${BOMB_MAX_ITEMS} ordered items, received ${count}`,
       );
@@ -166,6 +172,7 @@ export class BombChallengeLauncher
   presentedContentItemIds(input: {
     runtime: GameplayRuntimeState;
     orderedContentItemIds: readonly string[];
+    now?: Date;
   }): string[] {
     const state = input.runtime.runtimeState;
     const roundState = input.runtime.activeRound?.modeState;
@@ -174,6 +181,7 @@ export class BombChallengeLauncher
       runtimeState: state,
       roundState: roundState ?? {},
       orderedContentItemIds: input.orderedContentItemIds,
+      ...(input.now ? { now: input.now } : {}),
     });
   }
 
@@ -198,6 +206,9 @@ export class BombChallengeLauncher
       mechanicSummary: winnerTeamId ? { [winnerTeamId]: 1 } : {},
       details: {
         endedBy: verdict?.endedBy ?? 'unknown',
+        ...(verdict?.remainingMsByTeam
+          ? { remainingMsByTeam: verdict.remainingMsByTeam }
+          : {}),
         items,
         tie: winnerTeamId === null,
         // Only the holder answers, so every correct answer is one answered
@@ -219,16 +230,30 @@ export class BombChallengeLauncher
     };
   }
 
-  private parseVerdict(
-    value: unknown,
-  ): { winnerTeamId: string | null; endedBy: string } | undefined {
+  private parseVerdict(value: unknown):
+    | {
+        winnerTeamId: string | null;
+        endedBy: string;
+        /** Absent on a verdict from before 2026-12-27. */
+        remainingMsByTeam?: Record<string, number>;
+      }
+    | undefined {
     if (typeof value !== 'string') return undefined;
     try {
       const parsed = JSON.parse(value) as {
         winnerTeamId?: unknown;
         endedBy?: unknown;
+        remainingMsByTeam?: unknown;
       };
+      const left = parsed.remainingMsByTeam;
+      const kept =
+        left !== null &&
+        typeof left === 'object' &&
+        Object.values(left).every(
+          (ms) => typeof ms === 'number' && Number.isFinite(ms) && ms >= 0,
+        );
       return {
+        ...(kept ? { remainingMsByTeam: left as Record<string, number> } : {}),
         winnerTeamId:
           typeof parsed.winnerTeamId === 'string' && parsed.winnerTeamId
             ? parsed.winnerTeamId

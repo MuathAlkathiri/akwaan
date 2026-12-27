@@ -58,7 +58,7 @@ export class LaunchMatchChallengeDto extends MatchCommandDto {
   @IsArray()
   @ArrayMinSize(1)
   // A transport bound, not a mechanic rule. Three was the widest any mechanic
-  // needed until "القنبلة" arrived with a run of 10–15 pictures; the exact
+  // needed until "القنبلة" arrived with a run of up to 30 pictures; the exact
   // count each mechanic accepts is still enforced by its own launcher.
   @ArrayMaxSize(MATCH_LAUNCH_CONTENT_ITEM_MAX)
   @IsString({ each: true })
