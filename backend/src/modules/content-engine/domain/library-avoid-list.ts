@@ -1,3 +1,4 @@
+import { pictureKindOf } from '../../world-content/domain/subject-presentation';
 import { isOtherChallenge, isRecognitionMechanic } from './duplicate-rule';
 import { oddPieceLibrarySignature } from './odd-piece-prompt';
 
@@ -7,6 +8,8 @@ export interface AvoidListRecord {
   mechanicKeys?: readonly string[];
   ownerRejected?: boolean;
   engineDropped?: boolean;
+  /** Names the family of a candidate, whose draft does not carry it. */
+  identity?: { metadata?: { familyKey?: unknown } };
 }
 
 /**
@@ -28,7 +31,9 @@ export function libraryAvoidList(
     ? // A question turned down over its picture may be asked again.
       own
         .filter((record) => !record.ownerRejected)
-        .map((record) => answerSubjectOf(record.draft))
+        .map((record) =>
+          answerSubjectOf(record.draft, record.identity?.metadata?.familyKey),
+        )
         .filter(Boolean)
     : own.map((record) => promptOf(record.draft)).filter(Boolean);
 }
@@ -37,8 +42,11 @@ export function libraryAvoidList(
 export const avoidLineOf = (
   mechanicKey: string,
   draft: Record<string, unknown>,
+  familyKey?: unknown,
 ): string =>
-  isRecognitionMechanic(mechanicKey) ? answerSubjectOf(draft) : promptOf(draft);
+  isRecognitionMechanic(mechanicKey)
+    ? answerSubjectOf(draft, familyKey)
+    : promptOf(draft);
 
 function promptOf(draft: Record<string, unknown>): string {
   const prompt = (draft.prompt as { ar?: unknown } | undefined)?.ar;
@@ -46,14 +54,16 @@ function promptOf(draft: Record<string, unknown>): string {
 }
 
 /** A recognition item's subject, as one line the generator can read. */
-function answerSubjectOf(draft: Record<string, unknown>): string {
+function answerSubjectOf(
+  draft: Record<string, unknown>,
+  familyKey?: unknown,
+): string {
   const payload = draft.answerPayload as
     { mode?: unknown; acceptedAnswers?: unknown } | undefined;
   if (payload?.mode === 'odd_piece')
     return oddPieceLibrarySignature(draft) ?? '';
   const mechanicPayload = draft.mechanicPayload as
     | {
-        subjectPresentation?: unknown;
         bombTextCard?: { text?: unknown };
         placeName?: { ar?: unknown };
       }
@@ -71,9 +81,11 @@ function answerSubjectOf(draft: Record<string, unknown>): string {
       )
     : undefined;
   if (!answer) return promptOf(draft);
-  // Where the Scope separates them, a close-up uses up only the close-up.
-  const shown = mechanicPayload?.subjectPresentation;
-  return typeof shown === 'string' && shown
-    ? `${answer.trim()} (${shown})`
-    : answer.trim();
+  // Where they are told apart, a close-up or a shadow uses up only its kind.
+  const shown = pictureKindOf(
+    mechanicPayload,
+    familyKey ??
+      (draft.metadata as { familyKey?: unknown } | undefined)?.familyKey,
+  );
+  return shown ? `${answer.trim()} (${shown})` : answer.trim();
 }

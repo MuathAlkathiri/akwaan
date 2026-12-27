@@ -1,5 +1,8 @@
-import { composeGenerationPrompt } from '../application/candidate-generator.service';
-import { libraryAvoidList } from './library-avoid-list';
+import {
+  composeGenerationPrompt,
+  formatExistingContent,
+} from '../application/candidate-generator.service';
+import { avoidLineOf, libraryAvoidList } from './library-avoid-list';
 import { formatOwnerRejections, type OwnerRejection } from './owner-rejections';
 
 const item = (
@@ -34,6 +37,24 @@ describe('the «do not repeat» list', () => {
     expect(libraryAvoidList('read-your-opponent', library)).toEqual([
       'طير يقدر يطير للخلف؟',
     ]);
+  });
+
+  it('names the kind of picture that used an answer up, and says who may ask again', () => {
+    const shadow = {
+      ...item('ظل مين هذا؟', 'وودي', 'bomb'),
+      identity: { metadata: { familyKey: 'whose-shadow' } },
+    };
+    const lines = libraryAvoidList('bomb', [...library, shadow]);
+    expect(lines).toEqual(['الصقر', 'وودي (shadow)']);
+    expect(avoidLineOf('bomb', shadow.draft, 'whose-shadow')).toBe(
+      'وودي (shadow)',
+    );
+    const prompt = (familyKey: string) =>
+      formatExistingContent(lines, 'subjects', [familyKey]);
+    expect(prompt('whose-shadow')).toContain(
+      'For whose-shadow: only a line that ends in (shadow)',
+    );
+    expect(prompt('character-face')).not.toContain('only a line that ends in');
   });
 
   it('reaches the prompt named for what it is', () => {

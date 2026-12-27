@@ -63,7 +63,10 @@ import { CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS } from '../../world-cont
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
 import { withDrawTags } from '../../world-content/domain/draw-tags';
-import { withSubjectPresentation } from '../../world-content/domain/subject-presentation';
+import {
+  familyPictureKind,
+  withSubjectPresentation,
+} from '../../world-content/domain/subject-presentation';
 import { TEXT_CARD_MAX_LENGTH } from '../domain/bomb-text-card';
 import {
   FIRST_NOTE_AUDIO_SLOT,
@@ -1735,6 +1738,7 @@ export function formatExistingContent(
   prompts: readonly string[] | undefined,
   /** `subjects`: a recognition challenge, where the answer IS the question. */
   kind: 'questions' | 'subjects' = 'questions',
+  families: Iterable<string> = [],
 ): string | undefined {
   const seen = new Set<string>();
   const lines: string[] = [];
@@ -1761,6 +1765,15 @@ export function formatExistingContent(
           'wording — is rejected automatically and wasted. A line that ends in',
           'a presentation, like (close-up), is used up for that presentation',
           'only. Choose OTHER subjects:',
+          // A shadow or a pair of eyes is another question than the photo.
+          ...[...families].flatMap((familyKey) => {
+            const shown = familyPictureKind(familyKey);
+            return shown
+              ? [
+                  `For ${familyKey}: only a line that ends in (${shown}) is used up; any other line may be asked again.`,
+                ]
+              : [];
+          }),
         ]
       : [
           'These questions already exist in this Scope for this challenge. A candidate that asks any of',
@@ -2097,6 +2110,7 @@ export function composeGenerationPromptParts(
       formatExistingContent(
         options?.existingPrompts,
         isRecognitionMechanic(context.mechanicKey) ? 'subjects' : 'questions',
+        slotFamilies,
       ),
       formatOwnerExamples(options?.ownerTaste, slotFamilies),
       formatOwnerRejections(

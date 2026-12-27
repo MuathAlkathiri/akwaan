@@ -16,7 +16,10 @@ import {
   SemanticTarget,
 } from './content-identity.types';
 import { bombTextCardText } from './media-requirements';
-import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
+import {
+  arePictureKindsDistinct,
+  pictureKindOf,
+} from '../../world-content/domain/subject-presentation';
 
 /**
  * Standard Arabic generic stems where the prompt text does not define the puzzle.
@@ -797,7 +800,7 @@ export function extractContentIdentity(
 
   const cognitiveTask = inferCognitiveTask(rawPrompt, mode, familyKey);
   const semanticTarget = extractSemanticTarget(input, normPrompt);
-  const presentation = subjectPresentationOf(input.mechanicPayload);
+  const presentation = pictureKindOf(input.mechanicPayload, familyKey);
   const textCard = normalizeAnswer(
     bombTextCardText({ mechanicPayload: input.mechanicPayload }),
   );
@@ -1085,21 +1088,21 @@ export function compareContentIdentities(
   // items whose family declared a presentation in the catalog carry one, and
   // only two of them from the same Scope with different presentations are
   // decided here; the same presentation twice, or an item without one, goes
-  // on to every check below exactly as before. The other half of the ruling
+  // on to every check below exactly as before. The one exception is a family
+  // whose picture is a kind of its own (a shadow, a pair of eyes): it is
+  // another question than any other picture (owner, 2026-12-27). The other half of the ruling
   // — never both in one bomb — is the bomb draw's (BombChallengeLauncher).
   const presentationA = a.mechanicPayload.subjectPresentation;
   const presentationB = b.mechanicPayload.subjectPresentation;
   if (
-    presentationA &&
-    presentationB &&
-    presentationA !== presentationB &&
+    arePictureKindsDistinct(presentationA, presentationB) &&
     a.scopeKey &&
     a.scopeKey === b.scopeKey
   ) {
     return {
       result: 'DISTINCT',
       reasonCode: 'DISTINCT_SUBJECT_PRESENTATION',
-      explanation: `The Scope declares "${presentationA}" and "${presentationB}" pictures of one subject to be different questions.`,
+      explanation: `"${presentationA ?? 'ordinary'}" and "${presentationB ?? 'ordinary'}" pictures of one subject are different questions.`,
       dimensions: {
         semanticTarget: 'UNKNOWN',
         cognitiveTask:

@@ -1253,6 +1253,24 @@ describe('subjectGuard — one animal once per bomb', () => {
     });
   });
 
+  it('never plays a shadow and a face of one character together (owner, 2026-12-27)', async () => {
+    const of = (id: string, answers: string[], familyKey: string) => ({
+      ...picture(id, POOL_0[0], answers),
+      metadata: { familyKey },
+    });
+    const pool = ANIMALS.flatMap((answers, index) => [
+      of(`shadow-${index}`, answers, 'whose-shadow'),
+      of(`face-${index}`, answers, 'character-face'),
+    ]);
+    for (let index = 0; index < 10; index += 1) {
+      const selected = await select(pool as FakeItem[], {
+        matchId: `match-shadow-${index}`,
+        requirements: bomb,
+      }).result;
+      expect(new Set(selected.map(animalOf)).size).toBe(selected.length);
+    }
+  });
+
   it('never puts a plain item beside a presented one with the same answer', async () => {
     const pool = [
       ...wild(9).filter((entry) => entry._id.startsWith('close-')),

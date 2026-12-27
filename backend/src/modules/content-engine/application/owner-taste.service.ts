@@ -235,7 +235,11 @@ export class OwnerTasteService {
     ];
     const approvals = ofFamilies.flatMap((family) => family.approvals);
     const avoidLine = (row: DecidedCandidate) =>
-      avoidLineOf(mechanicKey, row.draft ?? {});
+      avoidLineOf(
+        mechanicKey,
+        row.draft ?? {},
+        row.authoring?.assignedSlot?.familyKey,
+      );
     const example = (row: DecidedCandidate) => {
       const prompt = promptOf(row);
       // The picture or the sound asks: the prompt alone says nothing.
