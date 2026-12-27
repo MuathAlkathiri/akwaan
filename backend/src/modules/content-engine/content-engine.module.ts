@@ -5,6 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { ContentItemService } from '../world-content/application/content-item.service';
 import { ContentItemCompatibilityPolicy } from '../world-content/domain/content-item-compatibility.policy';
 import { ChallengeTypeRepository } from '../world-content/persistence/challenge-type.repository';
+import { BombClipQuestionService } from './application/bomb-clip-question.service';
 import { ContentItemRepository } from '../world-content/persistence/content-item.repository';
 import { ScopeRepository } from '../world-content/persistence/scope.repository';
 import { WorldChallengeConfigurationRepository } from '../world-content/persistence/world-challenge-configuration.repository';
@@ -620,6 +621,7 @@ import {
           ? new SongLengthQuestionService(catalogs, store ?? undefined)
           : null,
     },
+    BombClipQuestionService,
     MediaDiscoveryService,
     MediaVisualCheckService,
     MediaAudioCheckService,

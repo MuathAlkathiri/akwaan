@@ -29,6 +29,7 @@ import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
 import { GeminiImageTextCleanerProvider } from '../infrastructure/gemini-image-text-cleaner.provider';
 import { serperGateFor } from '../infrastructure/serper-http';
+import { isBombClipSlot } from '../domain/bomb-clip';
 import { isSongLengthSlot } from './song-length-question.service';
 
 /**
@@ -86,6 +87,7 @@ function searchesForFacts(slot: BatchSlot, batch: CreditCheckBatch): boolean {
   if (isComposedFamily(slot.familyKey) || isFcCardFamily(slot.familyKey))
     return false;
   if (isSongLengthSlot(mechanicKey, slot.familyKey)) return false;
+  if (isBombClipSlot(mechanicKey, slot.familyKey)) return false;
   if (sourcedNumberFamilyOf(scopeKey, slot.familyKey, mechanicKey))
     return false;
   const bank = batch.families?.find(

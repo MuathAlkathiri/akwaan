@@ -53,7 +53,8 @@ const parse = (value: object) =>
 describe('family execution contract across worlds', () => {
   it('permits an audio family only where the generator identifies a specific clip', () => {
     expect(canAuthorFamilyEvidence('audio', 'marhala')).toBe(true);
-    expect(canAuthorFamilyEvidence('audio', 'bomb')).toBe(false);
+    // A Music Bomb sound question names the approved clip it is cut from.
+    expect(canAuthorFamilyEvidence('audio', 'bomb')).toBe(true);
     expect(canAuthorFamilyEvidence('audio', 'closest')).toBe(false);
   });
 
@@ -302,7 +303,7 @@ describe('family execution contract across worlds', () => {
     ).toMatchObject([{ mediaType: 'audio', required: true }]);
     expect(() =>
       resolveMediaRequirements({
-        mechanicKey: 'bomb',
+        mechanicKey: 'qassa-athar',
         familyModality: 'audio',
       }),
     ).toThrow('MEDIA_REQUIREMENTS_CONFLICT');
