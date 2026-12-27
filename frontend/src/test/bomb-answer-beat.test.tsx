@@ -503,3 +503,38 @@ describe("what the room's sounds are told", () => {
     expect(sounds.closed.at(-1)).toBeUndefined();
   });
 });
+
+describe("the bomb goes off on a question that had only just appeared", () => {
+  const boom = () =>
+    runtimeOn(2, {
+      prompt: NEW,
+      url: NEW_URL,
+      phase: "boom",
+      modeState: {
+        lastOutcomeJson: JSON.stringify({
+          itemIndex: 2,
+          teamId: "team-a",
+          outcome: "timeout",
+          boom: true,
+          resolvedAt: iso(0),
+        }),
+        boomUntil: iso(3_000),
+      },
+    });
+
+  it("the TV draws the boom on it, with no answer in the box", () => {
+    const view = render(
+      tv(runtimeOn(2, { prompt: NEW, url: NEW_URL })),
+    );
+    view.rerender(tv(boom()));
+    expect(screen.getByTestId("bomb-boom")).toHaveTextContent("بوووم!");
+    expect(screen.getByTestId("bomb-answer-box")).toHaveTextContent(/^$/);
+    expect(view.container).not.toHaveTextContent("undefined");
+  });
+
+  it("the phone draws it too, and names no answer", () => {
+    const view = render(phone(boom(), "p-a"));
+    expect(screen.getByTestId("bomb-phone-boom")).toHaveTextContent("بوووم!");
+    expect(view.container).not.toHaveTextContent(/الجواب|undefined/);
+  });
+});
