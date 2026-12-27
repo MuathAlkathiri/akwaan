@@ -50,7 +50,7 @@ export interface EraserView {
   choosingUntil?: string;
   endsAt?: string;
   roundSeconds: number;
-  /** One place for each letter, empty until shown. None at all at first. */
+  /** One place for each letter, only the first filled. None at all until the last seconds. */
   letters: (string | null)[];
   guesses: { by: string; text: string }[];
   actorTeamId?: string;
@@ -93,7 +93,7 @@ export function readEraserView(
     visibleFrom: text(state.visibleFrom),
     choosingUntil: text(state.choosingUntil),
     endsAt: text(state.endsAt),
-    roundSeconds: Number(state.roundSeconds ?? 80),
+    roundSeconds: Number(state.roundSeconds ?? 60),
     letters: json<(string | null)[]>(state.lettersJson, []),
     guesses: json<EraserView["guesses"]>(state.guessesJson, []),
     actorTeamId: text(state.actorTeamId),
@@ -115,8 +115,8 @@ export function eraserPointsLabel(points: number): string {
 
 /** What a right guess pays this many milliseconds into the drawing. */
 export function eraserWorthLine(elapsedMs: number): string {
-  if (elapsedMs <= 30_000) return "الحين بـ3 نقاط";
-  return elapsedMs <= 55_000 ? "الحين بنقطتين" : "الحين بنقطة";
+  if (elapsedMs <= 25_000) return "الحين بـ3 نقاط";
+  return elapsedMs <= 45_000 ? "الحين بنقطتين" : "الحين بنقطة";
 }
 
 function secondsLabel(ms: number): string {

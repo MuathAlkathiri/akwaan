@@ -212,7 +212,7 @@ export class EraserDrawingService
     return (await this.live(sessionId))?.turn.eraserId === participantId;
   }
 
-  /** The room, only while its 80 seconds are running. */
+  /** The room, only while its clock is running. */
   private async live(
     sessionId: string,
   ): Promise<{ open: OpenRoom; turn: EraserTurn; at: number } | null> {
@@ -304,13 +304,16 @@ export class EraserDrawingService
     }
   }
 
-  /** The character draws for a team of one, on the round's own clock. */
+  /**
+   * The character draws for a team of one, on the round's own clock. Its hand
+   * is different in every round: the round's saved name is the seed.
+   */
   private moveHand(sessionId: string, table: Table): void {
     if (table.hand) clearInterval(table.hand);
     table.hand = null;
     const { turn } = table;
     if (!turn?.ready || turn.phase !== 'drawing' || turn.suspended) return;
-    const timeline = readyTimeline(turn.ready);
+    const timeline = readyTimeline(turn.ready, table.roomId!);
     let busy = false;
     const move = async () => {
       if (busy) return;

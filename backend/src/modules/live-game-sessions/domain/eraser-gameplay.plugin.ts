@@ -12,7 +12,6 @@ import {
   ERASER_REVEAL_HOLD_SECONDS,
   ERASER_ROUND_COUNT,
   ERASER_ROUND_SECONDS,
-  ERASER_SHORT_WORD_LETTERS,
   ERASER_SLUG,
   ERASER_TAKEOVER_SECONDS,
   ERASER_THREE_POINT_SECONDS,
@@ -286,24 +285,16 @@ const lettersOf = (word: string): string[] =>
   [...word.normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640]/g, '')].filter(
     (letter) => !/\p{Cf}/u.test(letter),
   );
-const letterCount = (word: string): number =>
-  lettersOf(word).filter((letter) => letter !== ' ').length;
 
-/** The word with only its shown letters, and nothing at all before the first. */
-function lettersShown(word: string, shown: number): (string | null)[] {
-  if (shown <= 0) return [];
+/** A place for each letter with only the first filled. */
+function firstLetter(word: string): (string | null)[] {
   const letters = lettersOf(word);
   const places = [...letters.keys()].filter((index) => letters[index] !== ' ');
   // «ال» says nothing, so the first letter is the one after it.
   const first =
     places.length > 4 && letters[0] === 'ا' && letters[1] === 'ل' ? 2 : 0;
-  const rest = places.filter((_, index) => index > first);
-  const open = new Set([
-    places[first],
-    ...(shown > 1 ? [rest[Math.floor(rest.length / 2)]] : []),
-  ]);
   return letters.map((letter, index) =>
-    letter === ' ' || open.has(index) ? letter : null,
+    letter === ' ' || index === places[first] ? letter : null,
   );
 }
 
@@ -441,9 +432,7 @@ function withNextWake(runtime: GameplayModeState): GameplayModeState {
   if (runtime.phase === 'choosing') add(runtime.choosingUntil);
   if (runtime.phase === 'drawing') {
     add(runtime.endsAt);
-    const next = Number(runtime.lettersShown ?? 0);
-    if (next < lettersToShow(runtime))
-      add(letterAt(runtime, next).toISOString());
+    if (!runtime.letterShown) add(letterAt(runtime));
   }
   add(runtime.drawerTakeoverAt);
   add(runtime.eraserTakeoverAt);
@@ -455,16 +444,15 @@ function withNextWake(runtime: GameplayModeState): GameplayModeState {
   };
 }
 
-const lettersToShow = (runtime: GameplayModeState): number =>
-  letterCount(wordOf(runtime)?.word ?? '') > ERASER_SHORT_WORD_LETTERS
-    ? ERASER_LETTER_SECONDS.length
-    : 1;
-const letterAt = (runtime: GameplayModeState, index: number): Date =>
-  new Date(
-    Date.parse(String(runtime.endsAt)) -
-      ROUND_MS +
-      ERASER_LETTER_SECONDS[index] * 1000,
-  );
+/** When the first letter is shown, or null when the challenge gives none. */
+const letterAt = (runtime: GameplayModeState): string | null =>
+  ERASER_LETTER_SECONDS === null
+    ? null
+    : new Date(
+        Date.parse(String(runtime.endsAt)) -
+          ROUND_MS +
+          ERASER_LETTER_SECONDS * 1000,
+      ).toISOString();
 
 /**
  * A player came or went, or the host named a captain.
@@ -609,7 +597,7 @@ function openRound(
     drawerId: null,
     eraserId: null,
     guardId: null,
-    lettersShown: 0,
+    letterShown: false,
     visibleFrom: null,
     gatherUntil: null,
     choosingUntil: null,
@@ -705,7 +693,7 @@ function startChoosing(
       seenJson: JSON.stringify([...seenOf(runtime), drawerId]),
       guessesJson: '[]',
       wordId: null,
-      lettersShown: 0,
+      letterShown: false,
       endsAt: null,
       drawerTakeoverAt: null,
       choosingUntil: after(now, ERASER_CHOICE_SECONDS),
@@ -715,7 +703,7 @@ function startChoosing(
   );
 }
 
-/** The word is settled and the 80 seconds run. */
+/** The word is settled and the clock runs. */
 function startDrawing(
   runtime: GameplayModeState,
   wordId: string,
@@ -917,17 +905,12 @@ function handleExpiry(
         : {},
     );
   }
-  const shown = Math.min(
-    lettersToShow(runtime),
-    ERASER_LETTER_SECONDS.filter(
-      (seconds) => eraserElapsedMs(runtime, now) >= seconds * 1000,
-    ).length,
-  );
-  if (shown > Number(runtime.lettersShown ?? 0)) {
+  const letter = letterAt(runtime);
+  if (letter && !runtime.letterShown && now.getTime() >= Date.parse(letter)) {
     return step(
-      withNextWake({ ...runtime, lettersShown: shown }),
+      withNextWake({ ...runtime, letterShown: true }),
       'eraser-letter-shown',
-      { roundIndex, lettersShown: shown },
+      { roundIndex },
     );
   }
   return takeOver(context, runtime, now);
@@ -1105,9 +1088,7 @@ function publicState(
     endsAt: valid.endsAt ?? null,
     roundSeconds: ERASER_ROUND_SECONDS,
     lettersJson: JSON.stringify(
-      drawing && word
-        ? lettersShown(word.word, Number(valid.lettersShown ?? 0))
-        : [],
+      drawing && word && valid.letterShown ? firstLetter(word.word) : [],
     ),
     guessesJson: JSON.stringify(
       live || revealed

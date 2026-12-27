@@ -18,7 +18,7 @@ const code = (run: () => unknown): string | undefined => {
 };
 
 describe('a «رسمسح» round', () => {
-  it('offers two words for 12 seconds, then draws for 80', () => {
+  it('offers two words for 12 seconds, then draws for 60', () => {
     const game = new EraserGame().open();
     expect(game.runtime.phase).toBe('choosing');
     expect(Date.parse(String(game.runtime.choosingUntil))).toBe(
@@ -28,7 +28,7 @@ describe('a «رسمسح» round', () => {
     expect(game.runtime.phase).toBe('drawing');
     expect(game.word().id).toBe('word-1');
     expect(Date.parse(String(game.runtime.endsAt))).toBe(
-      game.now.getTime() + 80_000,
+      game.now.getTime() + 60_000,
     );
   });
 
@@ -97,11 +97,11 @@ describe('a replay', () => {
 
 describe('points', () => {
   it.each([
-    [30, 3],
-    [30.001, 2],
-    [55, 2],
-    [55.001, 1],
-    [79.9, 1],
+    [25, 3],
+    [25.001, 2],
+    [45, 2],
+    [45.001, 1],
+    [59.9, 1],
   ])('a guess after %s s gives the drawer’s team %s', (seconds, points) => {
     const game = new EraserGame().drawing().at(seconds).guess('طيارة');
     expect(game.runtime.phase).toBe('revealed');
@@ -119,13 +119,13 @@ describe('points', () => {
     });
   });
 
-  it('refuses a guess once the 80 seconds are up, even if the server is late', () => {
-    const game = new EraserGame().drawing().at(80);
+  it('refuses a guess once the 60 seconds are up, even if the server is late', () => {
+    const game = new EraserGame().drawing().at(60);
     expect(code(() => game.guess('طيارة'))).toBe('ERASER_STALE_ROUND');
   });
 
   it('gives nobody a point when the server was away as the clock ended', () => {
-    const game = new EraserGame().drawing().at(70);
+    const game = new EraserGame().drawing().at(50);
     game.now = new Date(Date.parse(String(game.runtime.endsAt)) + 6_000);
     game.send('expire-eraser');
     expect(game.results()[0]).toMatchObject({
@@ -222,19 +222,18 @@ describe('letters', () => {
   const letters = (game: EraserGame) =>
     JSON.parse(String(game.view().lettersJson)) as (string | null)[];
 
-  it('says nothing before 45 seconds, not even how long the word is', () => {
-    expect(letters(new EraserGame().drawing().at(44.9))).toEqual([]);
+  it('says nothing before 55 seconds, not even how long the word is', () => {
+    const game = new EraserGame().drawing(1).at(54.9);
+    for (const who of [undefined, 'team-a-p1', 'team-a-p2', 'team-b-p1'])
+      expect(JSON.parse(String(game.view(who).lettersJson ?? '[]'))).toEqual(
+        [],
+      );
   });
 
-  it('shows one at 45 s and a second at 60 s', () => {
-    const game = new EraserGame().drawing(1).at(45.1);
+  it('shows the first at 55 s, and never a second', () => {
+    const game = new EraserGame().drawing(1).at(55.1);
     expect(letters(game)).toEqual(['ف', null, null, null, null]);
-    expect(letters(game.at(60.1)).filter(Boolean)).toHaveLength(2);
-  });
-
-  it('shows only one of a word of three letters', () => {
-    const game = new EraserGame().drawing().until('revealed').wake();
-    expect(letters(game.drawing(1).at(79))).toEqual(['أ', null, null]);
+    expect(letters(game.at(59.9))).toEqual(['ف', null, null, null, null]);
   });
 });
 
@@ -258,7 +257,7 @@ describe('who draws and who erases', () => {
     expect(new EraserGame(players).open().runtime.drawerId).toBe('team-a-p2');
   });
 
-  it('replaces a drawer gone 8 seconds in the first 20, and restarts once', () => {
+  it('replaces a drawer gone 8 seconds in the first 15, and restarts once', () => {
     const game = new EraserGame().drawing().at(10).guess('صقر');
     game.drop('team-a-p1');
     expect(Date.parse(String(game.runtime.deadlineAt))).toBe(
@@ -291,8 +290,8 @@ describe('who draws and who erases', () => {
     expect(game.until('revealed').results()[0].drawerId).toBe('team-a-p1');
   });
 
-  it('goes on with what is drawn when the drawer goes after 20 seconds', () => {
-    const game = new EraserGame().drawing().at(20.1).drop('team-a-p1');
+  it('goes on with what is drawn when the drawer goes after 15 seconds', () => {
+    const game = new EraserGame().drawing().at(15.1).drop('team-a-p1');
     expect(game.runtime.drawerTakeoverAt).toBeNull();
     expect(game.at(40).guess('طيارة', 'team-a-p3').results()[0].points).toEqual(
       { [TEAM_A]: 2, [TEAM_B]: 0 },
@@ -414,7 +413,7 @@ describe('who sees the word', () => {
   });
 
   it('shows the word to the drawer and the eraser alone while drawing', () => {
-    const game = new EraserGame().drawing().at(79);
+    const game = new EraserGame().drawing().at(59);
     for (const who of everyone(game)) {
       const knows = [game.runtime.drawerId, game.runtime.eraserId].includes(
         who ?? '',
@@ -433,7 +432,7 @@ describe('who sees the word', () => {
   it('tells a team of one nothing of what the character draws', () => {
     const game = new EraserGame(eraserPlayers(1), eraserWords([3])).open();
     for (const step of [0, 1]) {
-      if (step) game.wake().at(70);
+      if (step) game.wake().at(50);
       const lonely = JSON.stringify(game.view('team-a-p1'));
       for (const secret of ['أسد', 'drawing-3', 'word-3'])
         expect(lonely).not.toContain(secret);

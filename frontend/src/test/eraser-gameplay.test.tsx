@@ -41,8 +41,8 @@ const drawing = (over: State = {}): State => ({
   eraseTeamId: B,
   drawerId: "p-1",
   eraserId: "p-3",
-  endsAt: at(70),
-  roundSeconds: 80,
+  endsAt: at(50),
+  roundSeconds: 60,
   lettersJson: "[]",
   guessesJson: "[]",
   totalsJson: "{}",
@@ -451,12 +451,23 @@ describe("the room's screen", () => {
     show(
       "tv",
       drawing({
-        endsAt: at(15),
+        endsAt: at(4),
         lettersJson: JSON.stringify(["ق", null, null]),
       }),
     );
     expect(screen.getByTestId("eraser-letters")).toHaveTextContent(/^ق$/);
   });
+  it.each([
+    [36, "الحين بـ3 نقاط"],
+    [16, "الحين بنقطتين"],
+    [14, "الحين بنقطة"],
+  ])(
+    "says what a guess pays with %s s left, as the server does",
+    (left, says) => {
+      show("tv", drawing({ endsAt: at(left) }));
+      expect(screen.getByText(says)).toBeInTheDocument();
+    },
+  );
   it("says a restarted round plainly", () => {
     show("tv", choosing({ restarted: true, attempt: 1 }));
     expect(
