@@ -574,7 +574,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
     ).rejects.toMatchObject({ code, ...(message ? { message } : {}) });
   };
 
-  /** Dish keys as the runtime holds them: every correct key, and the name keys. */
+  /** Dish keys as the runtime holds them: correct, named, and non-essential. */
   const dishKeys = async (sessionId: string) => {
     const dish = await currentDish(sessionId);
     return {
@@ -584,6 +584,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
       nameKeys: ((dish as { nameKeys?: string[] }).nameKeys ?? []).map(
         normalizeAnswer,
       ),
+      extraKeys: (dish.extraKeys ?? []).map(normalizeAnswer),
       dishName: dish.dishName,
     };
   };
@@ -716,6 +717,18 @@ describe('لا تحرقها typed lifecycle integration', () => {
         'مذكور في اسم الطبق، اختر غيره',
       );
     }
+    // A real but non-essential ingredient is refused too, and burns nothing.
+    expect(one.extraKeys.length).toBeGreaterThan(0);
+    for (const extraKey of one.extraKeys.slice(0, 3)) {
+      await refusal(
+        session.sessionId,
+        captainA1,
+        'select-la-tahriqha-ingredient',
+        extraKey,
+        'LA_TAHRIQHA_INGREDIENT_NOT_ESSENTIAL',
+        'هذا مو أساسي في الطبق، اختر غيره',
+      );
+    }
     await refusal(
       session.sessionId,
       captainA1,
@@ -751,6 +764,7 @@ describe('لا تحرقها typed lifecycle integration', () => {
       (key) =>
         !two.correct.includes(key) &&
         !two.nameKeys.includes(key) &&
+        !two.extraKeys.includes(key) &&
         !two.correct.some((held) => isLaTahriqhaNearSame(held, key)) &&
         !isLaTahriqhaStapleKey(key),
     )!;

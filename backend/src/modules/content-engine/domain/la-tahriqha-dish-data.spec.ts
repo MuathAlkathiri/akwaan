@@ -7,6 +7,7 @@ import {
 } from './food-pantry';
 import {
   isLaTahriqhaNearSame,
+  isLaTahriqhaStapleKey,
   laTahriqhaDistinctKeys,
 } from '../../world-content/domain/la-tahriqha-content.policy';
 import {
@@ -117,7 +118,14 @@ describe('«لا تحرقها» typed dishes', () => {
     readFoodPantry(readJson(join(ROOT, FOOD_PANTRY_PATH))),
   );
   const evidence = readJson<{
-    dishes: Record<string, { core: Record<string, string[]> }>;
+    dishes: Record<
+      string,
+      {
+        core: Record<string, string[]>;
+        extra: Record<string, string[] | string>;
+        extraFamily: string[];
+      }
+    >;
     excluded: Record<string, string>;
   }>(join(FOOD, 'typed-evidence.json'));
   const records = ['saudi-gulf-dishes', 'world-dishes'].flatMap((scope) =>
@@ -157,6 +165,67 @@ describe('«لا تحرقها» typed dishes', () => {
       expect(Object.keys(core).length).toBeGreaterThanOrEqual(5);
     },
   );
+
+  it.each(typed.map(({ record }) => [record.dishKey, record]))(
+    '%s: the non-essential list has its evidence, and no near-same word burns',
+    (dishKey, record) => {
+      const dish = record as DishRecord;
+      const { extra, extraFamily } = evidence.dishes[dishKey as string];
+      expect([...(dish.extraKeys ?? [])].sort()).toEqual(
+        [...Object.keys(extra), ...extraFamily].sort(),
+      );
+      const weak = Object.entries(extra)
+        .filter(
+          ([, urls]) =>
+            Array.isArray(urls) &&
+            new Set(urls.map((u) => new URL(u).host)).size < 2,
+        )
+        .map(([key]) => key);
+      expect(weak).toEqual([]);
+      // Owner's rule: a dish with زبادي must not burn on لبن.
+      const listed = [
+        ...dish.typedKeys!,
+        ...(dish.nameKeys ?? []),
+        ...Object.keys(extra),
+      ];
+      const safe = new Set([...listed, ...extraFamily]);
+      const burning = listed.flatMap((key) =>
+        [...pantry]
+          .filter(
+            (other) =>
+              isLaTahriqhaNearSame(key, other) &&
+              !safe.has(other) &&
+              !isLaTahriqhaStapleKey(other),
+          )
+          .map((other) => `${key} → ${other}`),
+      );
+      expect(burning).toEqual([]);
+    },
+  );
+
+  it('the picks the owner’s review named never burn', () => {
+    const safeIn = (dishKey: string) => {
+      const { record } = typed.find((row) => row.record.dishKey === dishKey)!;
+      return [
+        ...record.typedKeys!,
+        ...(record.nameKeys ?? []),
+        ...(record.extraKeys ?? []),
+      ];
+    };
+    expect(safeIn('fish-and-chips')).toContain('سمك قد');
+    expect(safeIn('taco-lahm')).toEqual(
+      expect.arrayContaining([
+        'لحم',
+        'لحم غنم',
+        'لحم بقر',
+        'لحم مفروم',
+        'لحم حاشي',
+      ]),
+    );
+    expect(safeIn('dynamite-shrimp')).toEqual(
+      expect.arrayContaining(['تورتيلا', 'ذره', 'طماطم', 'صلصه طماطم', 'خبز']),
+    );
+  });
 
   /**
    * The most dishes one fixed answer fills, and that answer. A pick outside a

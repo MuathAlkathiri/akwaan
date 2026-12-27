@@ -5,9 +5,10 @@ import {
   findLocalFormProblems,
   hasLaTahriqhaMechanic,
   toContentItemForm,
+  toLaTahriqhaFormState,
   LA_TAHRIQHA_PROMPT_AR,
 } from "@/features/world-management/services/content-item-form.service";
-import type { ContentItem } from "@/features/world-management/types";
+import type { ContentItem, LaTahriqhaPayload } from "@/features/world-management/types";
 
 /**
  * Authoring one "لا تحرقها" dish.
@@ -194,6 +195,7 @@ describe("لا تحرقها authoring", () => {
         inputMode: "typed",
         ingredientKeys: [...KEYS],
         nameKeys: "دجاج،  رز",
+        extraKeys: "كاجو، بقدونس",
       };
       return values;
     };
@@ -208,7 +210,18 @@ describe("لا تحرقها authoring", () => {
         dishNote: { ar: "الطريقة النجدية" },
         ingredientKeys: KEYS,
         nameKeys: ["دجاج", "رز"],
+        extraKeys: ["كاجو", "بقدونس"],
         ingredients: [],
+      });
+    });
+
+    it("keeps the non-essential keys when a saved dish is opened and saved again", () => {
+      const values = typed();
+      const saved = buildContentItemPayload(values)
+        .mechanicPayload as Partial<LaTahriqhaPayload>;
+      values.laTahriqha = toLaTahriqhaFormState(saved);
+      expect(buildContentItemPayload(values).mechanicPayload).toMatchObject({
+        extraKeys: ["كاجو", "بقدونس"],
       });
     });
 

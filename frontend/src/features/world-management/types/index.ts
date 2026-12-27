@@ -441,6 +441,8 @@ export interface LaTahriqhaPayload {
   ingredientKeys?: string[];
   /** Typed: pantry keys the dish name already mentions (refused as picks). */
   nameKeys?: string[];
+  /** Typed: real but non-essential keys (refused as picks, never a burn). */
+  extraKeys?: string[];
   /** Always sent; empty for a typed dish. */
   ingredients: Array<{
     localId: string;

@@ -535,6 +535,28 @@ describe("typed: the captain's phone", () => {
     );
   });
 
+  it("shows the server's refusal for a real but non-essential ingredient", () => {
+    const cmd = vi.fn(
+      (
+        _action: string,
+        _payload: unknown,
+        delivery?: { onOutcome?: (o: unknown) => void },
+      ) =>
+        delivery?.onOutcome?.({
+          status: "rejected",
+          code: "LA_TAHRIQHA_INGREDIENT_NOT_ESSENTIAL",
+        }),
+    );
+    renderPhone(typedCaptain(), undefined, cmd);
+    const input = screen.getByTestId("la-tahriqha-phone-input");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "دج" } });
+    fireEvent.click(screen.getByTestId("la-tahriqha-suggestion-chicken"));
+    expect(screen.getByTestId("la-tahriqha-phone-refusal")).toHaveTextContent(
+      "هذا مو أساسي في الطبق، اختر غيره",
+    );
+  });
+
   it("shows the server's refusal for a word already in the dish's name", () => {
     const cmd = vi.fn(
       (

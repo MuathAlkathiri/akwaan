@@ -579,6 +579,12 @@ export interface LaTahriqhaPayload {
   /** Typed mode: pantry keys (must exist in the pantry) already named in the dish title; picking one is refused. */
   nameKeys?: string[];
   /**
+   * Typed mode: pantry keys that some recipes of the dish do use but that are
+   * not essential to it (a side, a garnish, a variant). Picking one is refused:
+   * it neither counts nor burns.
+   */
+  extraKeys?: string[];
+  /**
    * This dish's own window. Absent means the product baseline
    * (`LA_TAHRIQHA_DEFAULT_DISH_SECONDS`), so a harder dish can be given more
    * time without the number being hard-coded anywhere global.

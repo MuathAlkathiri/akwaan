@@ -150,6 +150,11 @@ export interface DishRecord {
   typedKeys?: string[];
   /** Pantry keys already named in the dish title; a pick of one is refused. */
   nameKeys?: string[];
+  /**
+   * Pantry keys some recipes do use but that are not essential (a side, a
+   * garnish, a variant, a near-same word); a pick is refused, never a burn.
+   */
+  extraKeys?: string[];
   /** The independent re-check of `typedKeys`: same keys, at least two sources. */
   coreCheck?: { keys: string[]; sourceIds: string[] };
 }
@@ -804,6 +809,25 @@ export function typedDishProblems(
       );
     }
   });
+  const extraKeys = normalizedKeys(record?.extraKeys);
+  extraKeys.forEach((key) => {
+    if (!key || !pantryKeys.has(key)) {
+      problems.push(
+        problem(
+          'TYPED_EXTRA_KEY_NOT_IN_PANTRY',
+          `non-essential key «${key}» is not in the Food pantry`,
+        ),
+      );
+    }
+    if (keys.includes(key) || nameKeys.includes(key)) {
+      problems.push(
+        problem(
+          'TYPED_EXTRA_KEY_OVERLAP',
+          `«${key}» is both non-essential and essential or in the dish title`,
+        ),
+      );
+    }
+  });
   const core = record?.coreCheck;
   const coreKeys = normalizedKeys(core?.keys);
   if (
@@ -890,6 +914,7 @@ export function composeTypedDishItem(
     ingredients: [],
     ingredientKeys: keys,
     nameKeys: normalizedKeys(record.nameKeys),
+    extraKeys: normalizedKeys(record.extraKeys),
   };
   if (validateLaTahriqhaPayload(payload, pantryKeys).length) return null;
   const named = `${record.dishName.ar}${record.dishNote?.ar ? ` (${record.dishNote.ar})` : ''}`;
@@ -1057,8 +1082,9 @@ export function verifyDishAgainstRecord(input: {
 
 /**
  * The fact check for a typed dish: the approved record is the evidence, and
- * the keys on the item must be exactly the record's `typedKeys`, with the
- * record still typed-usable. Anything else is blocked, never repaired.
+ * the keys on the item must be exactly the record's `typedKeys`, and none of
+ * the record's `extraKeys` may be missing (it would burn), with the record
+ * still typed-usable. Anything else is blocked, never repaired.
  */
 export function verifyTypedDishAgainstRecord(input: {
   stamp: LaTahriqhaDishStamp;
@@ -1093,6 +1119,7 @@ export function verifyTypedDishAgainstRecord(input: {
   }
   const recordKeys = new Set(normalizedKeys(record.typedKeys));
   const itemKeys = normalizedKeys(payload?.ingredientKeys);
+  const itemExtraKeys = new Set(normalizedKeys(payload?.extraKeys));
   const sources = (Array.isArray(record.sources) ? record.sources : []).filter(
     (source) => nonEmpty(source?.url),
   );
@@ -1132,7 +1159,8 @@ export function verifyTypedDishAgainstRecord(input: {
   });
   const complete =
     itemKeys.length === recordKeys.size &&
-    new Set(itemKeys).size === itemKeys.length;
+    new Set(itemKeys).size === itemKeys.length &&
+    normalizedKeys(record.extraKeys).every((key) => itemExtraKeys.has(key));
   const shapeOk =
     complete &&
     validateLaTahriqhaPayload(payload ?? undefined, input.pantryKeys).length ===
