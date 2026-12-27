@@ -6,7 +6,8 @@
  * reads is one plain question about a person, «جواب خالد بيطلع صح؟», and its two
  * answers: `steal` is «إيه» and `trust` is «لا».
  *
- * A right read is a point and a wrong one costs nothing.
+ * A right read takes the question's one point; a wrong one leaves it to the team
+ * that answered.
  *
  * Every RYO surface — the phone's buttons, the confrontation, the result recap,
  * the explainers — reads its wording from here, so the pair can never drift into
@@ -27,12 +28,12 @@ export interface RyoDecisionCopy {
 export const RYO_DECISION_PRESENTATION: Record<RyoDecision, RyoDecisionCopy> = {
   trust: {
     title: "لا",
-    description: "ما بيطلع صح. توقعتها؟ لك نقطة.",
+    description: "ما بيطلع صح. قريتوهم صح؟ النقطة لكم.",
     revealLabel: "لا، ما بيطلع صح",
   },
   steal: {
     title: "إيه",
-    description: "بيطلع صح. توقعتها؟ لك نقطة.",
+    description: "بيطلع صح. قريتوهم صح؟ النقطة لكم.",
     revealLabel: "إيه، بيطلع صح",
   },
 };

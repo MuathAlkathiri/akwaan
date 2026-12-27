@@ -610,6 +610,55 @@ describe("RYO result recap", () => {
     ).toEqual(["-1", "1"]);
   });
 
+  it("keeps a saved result's own points, and names what each read was", () => {
+    const base = ryoResult();
+    const [first, , third] = base.details.items as Array<
+      Record<string, unknown>
+    >;
+    const items = [
+      // Right and read, saved when that paid both teams.
+      {
+        ...first,
+        decision: "steal",
+        pointsByTeam: { [TEAM_A]: 1, [TEAM_B]: 1 },
+      },
+      // Wrong and believed, saved when that paid nobody.
+      {
+        ...third,
+        itemIndex: 1,
+        correct: false,
+        decision: "steal",
+        pointsByTeam: { [TEAM_A]: 0, [TEAM_B]: 0 },
+      },
+      // The same question now: the point is the answering team's.
+      {
+        ...third,
+        correct: false,
+        decision: "steal",
+        pointsByTeam: { [TEAM_A]: 1, [TEAM_B]: 0 },
+      },
+    ];
+    renderRouter(
+      match({
+        challengeResult: { ...base, details: { ...base.details, items } },
+      }),
+    );
+    const points = (index: number) =>
+      screen.getByTestId(`ryo-result-points-${index}`);
+    expect(points(0).querySelectorAll("[data-delta]")).toHaveLength(2);
+    expect(points(1).textContent).toBe("محد");
+    expect(points(2).querySelectorAll("[data-delta]")).toHaveLength(1);
+    expect(screen.getByTestId("ryo-result-read-0")).toHaveTextContent(
+      /قروهم: إيه/,
+    );
+    expect(screen.getByTestId("ryo-result-read-2")).toHaveTextContent(
+      /ما قروهم: إيه/,
+    );
+    expect(screen.getByTestId("ryo-result-answer-2")).toHaveTextContent(
+      "جاوبوا غلط",
+    );
+  });
+
   it("raises the winner's podium above the other's, and both alike on a tie", () => {
     const height = (slot: "1" | "2") =>
       (

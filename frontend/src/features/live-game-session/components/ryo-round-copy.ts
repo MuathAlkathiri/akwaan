@@ -73,55 +73,60 @@ export function ryoRoundOutcome(
   };
 }
 
+/** The read matched the answer. Nobody was read when nobody answered. */
 export const ryoReadWasRight = (outcome: RyoRoundOutcome): boolean =>
-  outcome.read !== null && (outcome.read === "steal") === outcome.correct;
+  outcome.answered &&
+  outcome.read !== null &&
+  (outcome.read === "steal") === outcome.correct;
+
+/** The two sides of a question, by what each did. */
+export interface RyoSides<T> {
+  reader: T;
+  answerer: T;
+}
 
 /** One point of a finished question: which side earned it, and for what. */
 export interface RyoEarned {
-  side: "reader" | "answerer";
+  side: keyof RyoSides<number>;
+  /** Said to the team, beside its name. */
   text: string;
   delta: number;
 }
 
+const POINT = " نقطة لكم";
+
 /**
- * Who earned a point, the reading team first: a right read pays even when the
- * answer was wrong, and a playtest showed nobody saw it. Only points the server
- * recorded, so a question played under the old rule claims nothing it did not
- * pay.
+ * Whose point the question was, said to the team that took it: the reader's
+ * when it read its rival right, the answerer's when it did not.
+ *
+ * Only points the server recorded. A question settled under the rule before
+ * 2026-12-27 may have paid both teams, or nobody, and is told as it was.
  */
 export function ryoEarned(
   outcome: RyoRoundOutcome,
-  deltas: { reader: number; answerer: number },
+  deltas: RyoSides<number>,
 ): RyoEarned[] {
-  return [
-    ...(ryoReadWasRight(outcome) && deltas.reader > 0
-      ? [{ side: "reader" as const, text: "توقعوها!", delta: deltas.reader }]
-      : []),
-    ...(outcome.correct && deltas.answerer > 0
-      ? [
-          {
-            side: "answerer" as const,
-            text: "جاوبوا صح",
-            delta: deltas.answerer,
-          },
-        ]
-      : []),
-  ];
-}
-
-/** Under the other phones' title: the point the reading team took. */
-export function ryoAfterLine(input: {
-  side: "answering" | "opposing" | "none";
-  outcome: RyoRoundOutcome;
-  /** The reading team's points, as the server recorded them. */
-  readerDelta: number;
-  readerTeam: string;
-}): string | undefined {
-  return input.side !== "opposing" &&
-    ryoReadWasRight(input.outcome) &&
-    input.readerDelta > 0
-    ? `${input.readerTeam} توقعوها، ونقطة لهم`
-    : undefined;
+  const { answered, correct } = outcome;
+  const both = deltas.reader > 0 && deltas.answerer > 0;
+  const earned: RyoEarned[] = [];
+  if (deltas.reader > 0) {
+    // A right answer that lost its point says so, or the room thinks it was
+    // wrong.
+    const why = !answered
+      ? "ما جاوبوا!"
+      : correct && !both
+        ? "جوابهم صح وقريتوهم!"
+        : "قريتوهم!";
+    earned.push({ side: "reader", text: why + POINT, delta: deltas.reader });
+  }
+  if (deltas.answerer > 0) {
+    earned.push({
+      side: "answerer",
+      text: (both ? "جوابكم صح!" : "ما قروكم!") + POINT,
+      delta: deltas.answerer,
+    });
+  }
+  return earned;
 }
 
 /** The round's last line, and the one the room laughs at. */
@@ -142,36 +147,63 @@ export function ryoEnding(outcome: RyoRoundOutcome, reader: string): string {
   if (correct) {
     return knew ? `إحساسك ما يخيب يا ${reader}!` : "صدّقت الهبدة وطلعت صح!";
   }
-  return knew ? "كل هالثقة وغلط؟!" : `صدّقت الهبدة يا ${reader}!`;
+  return knew ? `غلط، وصدّقتها يا ${reader}!` : `صدّقت الهبدة يا ${reader}!`;
 }
 
 /**
- * What a phone says once the screen has told the whole story. The player who
- * acted is spoken to alone; the teammates, together.
+ * What a phone says once the screen has told the whole story: the title names
+ * this team's luck, and the line under it what the answer was or who has the
+ * point. Everybody is spoken to as a team.
  */
-export function ryoAfterTitle(input: {
+export function ryoAfter(input: {
   side: "answering" | "opposing" | "none";
-  /** This phone's player answered or read. */
-  mine: boolean;
   outcome: RyoRoundOutcome;
   correctAnswer: string;
-  /** This team's points, as the server recorded them. */
-  delta: number;
-}): string {
-  const { side, mine, outcome, correctAnswer, delta } = input;
-  const point = delta > 0 ? " نقطة" : "";
+  /** Each side's points, as the server recorded them. */
+  deltas: RyoSides<number>;
+  teams: RyoSides<string>;
+}): { title: string; line?: string } {
+  const { side, outcome, correctAnswer, deltas, teams } = input;
+  const { answered, correct, read } = outcome;
+  const readerPaid = deltas.reader > 0;
+  const answererPaid = deltas.answerer > 0;
+  const say = (title: string, line?: string | false) =>
+    line ? { title, line } : { title };
+  const took = (team: string) => `${team} أخذوا النقطة`;
+
   if (side === "answering") {
-    if (outcome.correct) return `${mine ? "جوابك" : "جوابكم"} صح!${point}`;
-    return `${outcome.answered ? "غلط!" : "طار الوقت!"} الصح ${correctAnswer}`;
+    if (answererPaid && readerPaid) {
+      return say(`جوابكم صح!${POINT}`, `${teams.reader} قروكم، ونقطة لهم`);
+    }
+    if (answererPaid) {
+      return say(
+        `ما قروكم!${POINT}`,
+        correct ? "جوابكم صح" : `جوابكم غلط، الصح ${correctAnswer}`,
+      );
+    }
+    const line = readerPaid && took(teams.reader);
+    if (!answered) return say(`طار الوقت! الصح ${correctAnswer}`, line);
+    if (correct) {
+      return say(readerPaid ? "جوابكم صح، بس قروكم!" : "جوابكم صح!", line);
+    }
+    return say(`${readerPaid ? "قروكم!" : "غلط!"} الصح ${correctAnswer}`, line);
   }
   if (side === "opposing") {
-    if (!outcome.read) return outcome.correct ? "جواب صح!" : "جواب غلط!";
-    if (ryoReadWasRight(outcome)) {
-      return `${mine ? "توقعتها!" : "توقعتوها!"}${point && `${point} لفريقكم`}`;
+    if (readerPaid) {
+      return answered
+        ? say(`قريتوهم!${POINT}`, correct ? "جوابهم صح" : "جوابهم غلط")
+        : say(`ما جاوبوا!${POINT}`);
     }
-    return mine ? "راحت عليك هالمرة" : "راحت عليكم هالمرة";
+    return say(
+      read ? "ما قريتوهم!" : "ما توقعتوا!",
+      answererPaid && took(teams.answerer),
+    );
   }
-  return `الجواب: ${correctAnswer}`;
+  return say(
+    `الجواب: ${correctAnswer}`,
+    readerPaid !== answererPaid &&
+      took(readerPaid ? teams.reader : teams.answerer),
+  );
 }
 
 /**

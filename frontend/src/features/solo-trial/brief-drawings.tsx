@@ -307,25 +307,17 @@ const DRAWINGS: Record<BriefArt, ReactNode> = {
     </Beside>
   ),
   "either-point": (
-    <span className="flex h-full items-center justify-center gap-2">
-      {(["1", "2"] as const).map((slot) => (
-        <span key={slot} className="flex flex-col items-center gap-1">
-          <TeamMascot slot={slot} className="h-[30px] w-auto" />
-          <svg viewBox="0 0 36 28" className="h-[26px] w-auto">
-            <rect
-              x={2}
-              y={2}
-              width={32}
-              height={24}
-              rx={8}
-              fill={GREEN}
-            />
-            <Mark x={18} y={20} size={17} fill="#FFFFFF">
-              +1
-            </Mark>
-          </svg>
-        </span>
-      ))}
+    <span className="flex h-full flex-col items-center justify-center gap-1">
+      <span className="flex gap-2">
+        <TeamMascot slot="1" className="h-[30px] w-auto" />
+        <TeamMascot slot="2" className="h-[30px] w-auto" />
+      </span>
+      <svg viewBox="0 0 36 28" className="h-[26px] w-auto">
+        <rect x={2} y={2} width={32} height={24} rx={8} fill={GREEN} />
+        <Mark x={18} y={20} size={17} fill="#FFFFFF">
+          +1
+        </Mark>
+      </svg>
     </span>
   ),
   hidden: (

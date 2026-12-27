@@ -35,9 +35,12 @@ Answering team submits an option ID or numeric estimate. Opposing team submits
 `steal` or `trust`. Neither receives the other's in-progress state.
 
 ## Resolution Contract
-`trust + correct`: answering team +1. `trust + wrong`: opposing team +1.
-`steal + correct`: opposing team +1. `steal + wrong`: opposing team −1.
-Preserve signed events even if display totals clamp at zero.
+One point per question, and never a minus (owner, 2026-12-27): a right read
+takes it, a wrong read gives it to the team that answered.
+`trust + wrong`, `steal + correct`: opposing team +1.
+`trust + correct`, `steal + wrong`: answering team +1, even though the answer
+was wrong in the second. If time runs out with one side missing, the side that
+acted takes the point.
 
 ## Content Structure
 Three discrete ContentItems per challenge. Each item uses `multiple_choice` or
