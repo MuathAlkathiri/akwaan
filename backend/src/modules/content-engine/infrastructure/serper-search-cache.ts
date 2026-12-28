@@ -41,18 +41,46 @@ const ENDPOINTS = {
 
 export type SerperEndpoint = keyof typeof ENDPOINTS;
 
+export interface SerperSearch {
+  endpoint: SerperEndpoint;
+  query: string;
+  count: number;
+  /** Google's `gl`, «sa»: the results a person in that country sees. */
+  country?: string;
+  /** Google's `hl`, «ar». */
+  language?: string;
+}
+
 export interface SerperResults {
   results: Record<string, unknown>;
   fetchedAt: Date;
+  /** Answered from the store: nothing was paid. */
+  kept?: true;
 }
 
 const normalized = (query: string): string =>
   query.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
 
-const keyOf = (endpoint: SerperEndpoint, query: string, count: number) =>
-  createHash('sha256')
-    .update(JSON.stringify([endpoint, normalized(query), count]))
+const placeOf = ({ country, language }: SerperSearch) => ({
+  ...(country ? { gl: country.toLowerCase() } : {}),
+  ...(language ? { hl: language.toLowerCase() } : {}),
+});
+
+/** The same words searched from two countries are two searches. */
+const keyOf = (search: SerperSearch) => {
+  const place = placeOf(search);
+  return createHash('sha256')
+    .update(
+      JSON.stringify([
+        search.endpoint,
+        normalized(search.query),
+        search.count,
+        // Absent for a search without one, so its kept answers still serve.
+        ...(Object.keys(place).length ? [place] : []),
+      ]),
+    )
     .digest('hex');
+};
 
 const pick = (value: unknown, fields: readonly string[]) =>
   Object.fromEntries(
@@ -96,17 +124,13 @@ export class SerperSearchCache {
     return new Date(this.now());
   }
 
-  async find(
-    endpoint: SerperEndpoint,
-    query: string,
-    count: number,
-  ): Promise<SerperResults | null> {
+  async find(search: SerperSearch): Promise<SerperResults | null> {
     try {
       // The database deletes expired entries about once a minute, so the
       // date is asked for as well.
       const entry = await this.entries
         .findOne({
-          key: keyOf(endpoint, query, count),
+          key: keyOf(search),
           expiresAt: { $gt: this.time() },
         })
         .lean()
@@ -121,13 +145,12 @@ export class SerperSearchCache {
   }
 
   async keep(
-    endpoint: SerperEndpoint,
-    query: string,
-    count: number,
+    search: SerperSearch,
     { results, fetchedAt }: SerperResults,
   ): Promise<void> {
     if (!Object.keys(results).length) return;
-    const key = keyOf(endpoint, query, count);
+    const { endpoint, query, count } = search;
+    const key = keyOf(search);
     try {
       await this.entries
         .updateOne(
@@ -138,6 +161,7 @@ export class SerperSearchCache {
               endpoint,
               query: normalized(query),
               count,
+              ...placeOf(search),
               results,
               fetchedAt,
               expiresAt: new Date(
@@ -172,23 +196,23 @@ export const SERPER_SEARCH_CACHE_PROVIDER: Provider = {
 
 /** One Serper search: kept from an earlier one, or paid for and then kept. */
 export async function serperSearch(
-  search: { endpoint: SerperEndpoint; query: string; count: number },
+  search: SerperSearch,
   serper: { apiKey: string; gate: SerperRateGate; cache?: SerperSearchCache },
   options: DiscoveryHttpOptions = {},
   signal?: AbortSignal,
 ): Promise<SerperResults> {
   const { endpoint, query, count } = search;
   const { cache } = serper;
-  const kept = await cache?.find(endpoint, query, count);
+  const kept = await cache?.find(search);
   if (kept) {
     noteSearch('cacheHits');
-    return kept;
+    return { ...kept, kept: true };
   }
   const payload = await serperPostJson(
     serper.gate,
     ENDPOINTS[endpoint].url,
     serper.apiKey,
-    { q: query, num: count },
+    { q: query, num: count, ...placeOf(search) },
     options,
     signal,
   );
@@ -197,6 +221,6 @@ export async function serperSearch(
     results: resultsOf(endpoint, payload),
     fetchedAt: cache?.time() ?? new Date(),
   };
-  await cache?.keep(endpoint, query, count, answer);
+  await cache?.keep(search, answer);
   return answer;
 }

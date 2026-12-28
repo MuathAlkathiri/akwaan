@@ -1,8 +1,9 @@
+import { createHash } from 'node:crypto';
 import { searchRequestBudget } from '../domain/search-request-budget';
 import { EngineSearchCacheSchema } from '../schemas/engine-search-cache.schema';
 import { SerperRateGate } from './serper-http';
 import { SerperImageSearchDiscoveryProvider } from './serper-image-search.discovery';
-import { SerperSearchCache } from './serper-search-cache';
+import { SerperSearchCache, serperSearch } from './serper-search-cache';
 import { SerperWebFactEvidenceRetriever } from './serper-web-fact-evidence.retriever';
 
 const DAY = 24 * 60 * 60_000;
@@ -90,6 +91,35 @@ describe('Serper results are kept and used again', () => {
     await at.images('منسف');
     await at.images('كبسة', 8);
     await at.facts('كبسة', 10);
+    expect(at.fetchImpl).toHaveBeenCalledTimes(4);
+  });
+
+  it('keeps a search made from Saudi Arabia apart from one that names no country', async () => {
+    const at = setup(() => ({ body: { organic: [PAGE] } }));
+    const search = (place: { country?: string; language?: string }) =>
+      serperSearch(
+        { endpoint: 'search', query: 'لابوبو', count: 10, ...place },
+        { apiKey: 'key', gate: at.gate, cache: at.cache },
+        { fetchImpl: at.fetchImpl as never },
+      );
+    await search({});
+    await search({ country: 'sa', language: 'ar' });
+    await search({ country: 'sa', language: 'en' });
+    await search({ country: 'us', language: 'ar' });
+    expect(at.fetchImpl).toHaveBeenCalledTimes(4);
+    const bodies = at.fetchImpl.mock.calls.map((call: unknown[]) =>
+      JSON.parse((call[1] as { body: string }).body),
+    );
+    expect(bodies[0]).toEqual({ q: 'لابوبو', num: 10 });
+    expect(bodies[1]).toEqual({ q: 'لابوبو', num: 10, gl: 'sa', hl: 'ar' });
+
+    expect((await search({ country: 'SA', language: 'ar' })).kept).toBe(true);
+    // A search kept before countries existed is found by its old key.
+    expect([...at.docs.keys()][0]).toBe(
+      createHash('sha256')
+        .update(JSON.stringify(['search', 'لابوبو', 10]))
+        .digest('hex'),
+    );
     expect(at.fetchImpl).toHaveBeenCalledTimes(4);
   });
 
