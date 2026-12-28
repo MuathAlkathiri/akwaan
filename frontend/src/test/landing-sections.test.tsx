@@ -244,6 +244,7 @@ describe("site chrome", () => {
       ["شروط الاستخدام", "/terms"],
       ["سياسة الخصوصية", "/privacy"],
       ["سياسة الاسترجاع", "/refund"],
+      ["مصادر الصور", "/picture-credits"],
       ["مبارياتي", "/matches"],
       ["support@playakwaan.com", "mailto:support@playakwaan.com"],
     ]);
