@@ -114,4 +114,72 @@ describeIf('كشكول families with a search recipe', () => {
         expect(`${prompt}${reason}`).not.toContain('!');
       }
   });
+
+  describe('the forms of a trend', () => {
+    const recipe = familyOf('trends', 'trend-story').factRecipe!;
+
+    it('each has a question of its own, and most have a lively one', () => {
+      for (const form of [
+        'dance',
+        'sound',
+        'food or drink',
+        'photo style or filter',
+        'beauty or fashion look',
+        'decoration theme',
+      ])
+        expect(recipe.forms).toContain(form);
+      const first = recipe.forms!.map(
+        (form) => recipe.asks.find((ask) => ask.forms!.includes(form))!.variant,
+      );
+      expect(
+        first.filter((variant) => variant.startsWith('what-')).length,
+      ).toBeGreaterThan(recipe.forms!.length / 2);
+    });
+
+    it('wrong options are the answers of the same question only', () => {
+      const trend = (form: string, variant: string, at: number) =>
+        brandFact(
+          `ترند ${form} ${at}`,
+          `جواب ${form} ${at}`,
+          `${form.replace(/ /g, '-')}-${at}`,
+          {
+            scopeKey: 'trends',
+            familyKey: 'trend-story',
+            form,
+            variant,
+          },
+        );
+      const facts = [1, 2, 3, 4].flatMap((at) => [
+        trend('food or drink', 'what-is-in-it', at),
+        trend('decoration theme', 'what-is-in-it', at),
+        trend('dance', 'what-people-do', at),
+      ]);
+      const { bank, variants } = familyOf('trends', 'trend-story', facts);
+      expect(bank).toHaveLength(12);
+      for (const { subject, options } of bank!) {
+        const form = subject![0].replace(/^ترند | \d$/g, '');
+        expect(options!.every((option) => option.includes(form))).toBe(true);
+      }
+      expect(
+        variants!
+          .filter(({ status }) => status !== 'paused')
+          .map(({ key }) => key)
+          .sort(),
+      ).toEqual(['what-is-in-it', 'what-people-do']);
+    });
+
+    it('the new templates stay closed while the store is off', () => {
+      expect(
+        familyOf('trends', 'trend-story')
+          .variants!.filter(({ status }) => status === 'paused')
+          .map(({ key }) => key),
+      ).toEqual(['what-people-do', 'what-is-in-it']);
+    });
+
+    it('searches months, and more than one language', () => {
+      expect(
+        recipe.search!.discoverMonthly!.map(({ language }) => language),
+      ).toEqual(['ar', 'en']);
+    });
+  });
 });

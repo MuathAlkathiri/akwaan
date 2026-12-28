@@ -56,7 +56,8 @@ const row = (
   sentence = '',
   value = '',
   answer = value ? 0 : -1,
-) => ({ page: at, about: true, sentence, value, answer });
+  ask = value ? 0 : -1,
+) => ({ page: at, ask, about: true, sentence, value, answer });
 const reading = (over: Partial<SubjectReading> = {}): SubjectReading => ({
   topic: 'fine',
   form: '',
@@ -402,5 +403,101 @@ describe('a trend', () => {
     expect(judge(trend(over), [...GLOBAL, NEWS, STORE], TREND).reason).toBe(
       'FORM_UNCLEAR',
     );
+  });
+
+  describe('with two questions for its form', () => {
+    const TWO: FactRecipe = {
+      ...TREND,
+      asks: [
+        {
+          variant: 'what-is-in-it',
+          forms: ['toy'],
+          find: 'what it looks like',
+          value: 'phrase',
+          prompt: '{name} على شكل وش؟',
+          reason: '{value}: هذا شكل {name}.',
+        },
+        ...TREND.asks,
+      ],
+    };
+    const maker = [
+      row(0, 'Zuzu is a toy made by Toyland.', 'Toyland', 0, 1),
+      row(
+        1,
+        'The plush toy Zuzu comes from the maker Toyland.',
+        'Toyland',
+        0,
+        1,
+      ),
+    ];
+    const shaped = (words: [string, string]) => [
+      {
+        ...NEWS,
+        text: `دمية زوزو (Zuzu) على شكل ${words[0]} في محلات الرياض.`,
+      },
+      { ...STORE, text: `اشتر زوزو الأصلية، وهي ${words[1]} ناعم.` },
+    ];
+    const shapes = (words: [string, string], answers = [0, 0]) => {
+      const [news, store] = shaped(words);
+      return [
+        row(2, news.text, words[0], answers[0], 0),
+        row(3, store.text, words[1], answers[1], 0),
+      ];
+    };
+
+    it('asks the first one its pages prove', () => {
+      const words: [string, string] = ['أرنب', 'أرنب'];
+      expect(
+        judge(
+          trend({ pages: [...maker, ...shapes(words)] }),
+          [...GLOBAL, ...shaped(words)],
+          TWO,
+        ),
+      ).toMatchObject({
+        status: 'confirmed',
+        variant: 'what-is-in-it',
+        value: 'أرنب',
+      });
+    });
+
+    it('asks the next one when the first is not proved, or is disputed', () => {
+      expect(
+        judge(
+          trend({ pages: [...maker, row(2), row(3)] }),
+          [...GLOBAL, NEWS, STORE],
+          TWO,
+        ),
+      ).toMatchObject({ status: 'confirmed', variant: 'who-behind' });
+      const words: [string, string] = ['أرنب', 'دب'];
+      expect(
+        judge(
+          trend({ pages: [...maker, ...shapes(words, [0, 1])] }),
+          [...GLOBAL, ...shaped(words)],
+          TWO,
+        ),
+      ).toMatchObject({ status: 'confirmed', variant: 'who-behind' });
+    });
+
+    it('an answer to one question never proves the other', () => {
+      const [first, second] = maker;
+      expect(
+        judge(
+          trend({ pages: [first, { ...second, ask: 0 }, row(2), row(3)] }),
+          [...GLOBAL, NEWS, STORE],
+          TWO,
+        ).status,
+      ).not.toBe('confirmed');
+    });
+
+    it('words players must read are not asked in English', () => {
+      const english = maker.map((one) => ({ ...one, ask: 0 }));
+      expect(
+        judge(
+          trend({ pages: [...english, row(2), row(3)] }),
+          [...GLOBAL, NEWS, STORE],
+          TWO,
+        ).reason,
+      ).toBe('NO_ARABIC');
+    });
   });
 });

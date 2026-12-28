@@ -4,12 +4,14 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { Connection, Types } from 'mongoose';
 import { resolve as resolvePath } from 'path';
 import { AuthoringContextService } from '../../src/modules/content-engine/application/authoring-context.service';
+import { FactFeed } from '../../src/modules/content-engine/application/fact-feed.service';
 import { FactHarvestService } from '../../src/modules/content-engine/application/fact-harvest.service';
 import { ContentEngineModule } from '../../src/modules/content-engine/content-engine.module';
 import {
   ENGINE_AI_PROVIDER,
   MICROS_PER_SAR,
 } from '../../src/modules/content-engine/domain/content-engine.constants';
+import { familyBankEntityId } from '../../src/modules/content-engine/domain/family-bank';
 import { SafePageReader } from '../../src/modules/content-engine/infrastructure/safe-page.reader';
 import { FakeAiProvider } from '../../src/modules/content-engine/testing/fake-ai.provider';
 import { isolatedTestDatabaseUri } from '../helpers/test-database';
@@ -89,8 +91,13 @@ describe('engine facts (real MongoDB)', () => {
         page,
         about: true,
         ...(address.includes('sabq')
-          ? { sentence: '', value: '', answer: -1 }
-          : { sentence: PAGES[address].text, value: 'Sweden', answer: 0 }),
+          ? { ask: -1, sentence: '', value: '', answer: -1 }
+          : {
+              ask: 0,
+              sentence: PAGES[address].text,
+              value: 'Sweden',
+              answer: 0,
+            }),
       })),
     });
   };
@@ -229,5 +236,43 @@ describe('engine facts (real MongoDB)', () => {
       'fulfilled',
       'rejected',
     ]);
+  });
+
+  it('closes a family whose first questions the owner turned down', async () => {
+    const jobId = new Types.ObjectId();
+    await database.collection('engine_jobs').insertOne({
+      _id: jobId,
+      worldKey: WORLD,
+      scopeKey: DISTANCE.scopeKey,
+      idempotencyKey: 'early-stop',
+    });
+    const { facts } = await harvest.list(DISTANCE);
+    await database.collection('engine_candidates').insertMany(
+      facts.slice(0, 5).map(({ key }, at) => ({
+        candidateId: `early-stop-${at}`,
+        jobId: String(jobId),
+        ordinal: at,
+        reviewStatus: 'rejected',
+        reviewDecision: {
+          decidedAt: new Date(at),
+          reasonCode: 'LOW_QUALITY',
+          explanation: 'ممل',
+        },
+        authoring: { assignedSlot: { familyKey: DISTANCE.familyKey } },
+        draft: {
+          prompt: { ar: `سؤال ${at}` },
+          metadata: { entityId: familyBankEntityId(DISTANCE.familyKey, key) },
+        },
+      })),
+    );
+    await moduleRef.get(FactFeed).refresh();
+    expect(statusOf(DISTANCE)).toMatchObject({
+      status: 'paused',
+      pausedReason: expect.stringContaining('ممل (5)'),
+    });
+    expect((await harvest.list(DISTANCE)).stopped?.rejections).toHaveLength(5);
+    await expect(collect(DISTANCE)).rejects.toMatchObject({
+      response: { code: 'FAMILY_STOPPED_EARLY' },
+    });
   });
 });

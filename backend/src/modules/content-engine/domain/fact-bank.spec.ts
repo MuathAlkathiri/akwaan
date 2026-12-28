@@ -49,6 +49,14 @@ describe('questions from stored facts', () => {
     expect(first.readings).toHaveLength(2);
   });
 
+  it('a name that starts with the question’s word says it once', () => {
+    const [entry] = factEntries(factFamily('brand-country'), [
+      brandFact('ماركة تيستا', 'السويد', 'se'),
+      ...BRAND_FACTS.slice(1),
+    ]);
+    expect(entry.prompt).toBe('ماركة تيستا من أي دولة؟');
+  });
+
   it('a country its own sources name is never a wrong option', () => {
     const owned = brandFact('تيستا', 'السويد', 'se', {
       sources: [

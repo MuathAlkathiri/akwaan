@@ -43,12 +43,15 @@ export interface FactAsk {
   forms?: string[];
   /** What the reader must look for, in English. */
   find?: string;
-  value: 'number' | 'country' | 'text';
+  /** `phrase`: words players must read, so one no Arabic page writes is not asked. */
+  value: 'number' | 'country' | 'text' | 'phrase';
   /** Holds `{name}`, or `{from}` and `{to}`. */
   prompt: string;
   /** Why another subject's answer tempts: holds `{name}` or `{value}`. */
   reason?: string;
   unit?: string;
+  /** The file keeps the template paused; stored facts open it. */
+  opensWithFacts?: true;
 }
 
 export interface FactRecipe {
@@ -63,6 +66,11 @@ export interface FactRecipe {
   search?: {
     /** Finds subjects. */
     discover: FactQuery[];
+    /**
+     * The same, month by month, for this year and the last. Holds `{month}`,
+     * written in the search's own language, and `{year}`.
+     */
+    discoverMonthly?: FactQuery[];
     /** Proves one subject's fact. */
     confirm: FactQuery[];
     /** Finds whether it is known here. */
@@ -72,6 +80,7 @@ export interface FactRecipe {
   sources?: { first: string[]; refuse: string[] };
   /** Walk the years back to this one, newest first. No year is closed. */
   oldestYear?: number;
+  /** For a subject of one form, the first ask its pages prove is asked. */
   asks: FactAsk[];
   accept?: { sources: number; recheckDays?: number };
   known?: {
@@ -140,6 +149,7 @@ function askError(
       'prompt',
       'reason',
       'unit',
+      'opensWithFacts',
     ])
   )
     return 'an ask has a field that is not known';
@@ -150,6 +160,8 @@ function askError(
     !(strings(ask.forms) && ask.forms.every((form) => forms?.includes(form)))
   )
     return 'an ask names a form the recipe does not list';
+  if (ask.opensWithFacts !== undefined && ask.opensWithFacts !== true)
+    return 'opensWithFacts is true or absent';
   if (!filled(ask.prompt)) return 'an ask needs a prompt';
   if (kind === 'computed')
     return ask.value === 'number' &&
@@ -158,7 +170,7 @@ function askError(
       ask.prompt.includes('{to}')
       ? null
       : 'a computed ask is a number with a unit, between {from} and {to}';
-  return (ask.value === 'country' || ask.value === 'text') &&
+  return ['country', 'text', 'phrase'].includes(String(ask.value)) &&
     filled(ask.find) &&
     filled(ask.reason) &&
     ask.prompt.includes('{name}')
@@ -207,6 +219,14 @@ export function parseFactRecipe(
     );
     if (error) return { error };
   }
+  // A stored fact finds its ask again by its template and its form.
+  const places = (value.asks as FactAsk[]).flatMap(({ variant, forms }) =>
+    (forms ?? (value.forms as string[] | undefined) ?? ['']).map(
+      (form) => `${variant}|${form}`,
+    ),
+  );
+  if (new Set(places).size < places.length)
+    return { error: 'two asks have one template for one form' };
   const mode = kind === 'computed' ? 'closest' : 'multiple_choice';
   if (family.answerModes?.length !== 1 || family.answerModes[0] !== mode)
     return { error: `a ${kind} recipe belongs on a ${mode} family` };
@@ -217,7 +237,10 @@ export function parseFactRecipe(
   }
   if (!filled(value.subject)) return { error: 'subject is empty' };
   const search = record(value.search);
-  if (!search || !only(search, ['discover', 'confirm', 'known']))
+  if (
+    !search ||
+    !only(search, ['discover', 'discoverMonthly', 'confirm', 'known'])
+  )
     return { error: 'search needs discover, confirm and known' };
   for (const part of ['discover', 'confirm', 'known']) {
     const error = queryError(
@@ -226,6 +249,25 @@ export function parseFactRecipe(
       part === 'discover' ? ['year'] : ['year', 'name', 'english'],
     );
     if (error) return { error };
+  }
+  if (search.discoverMonthly !== undefined) {
+    const holes = ['year', 'month'];
+    const error = queryError(
+      search.discoverMonthly,
+      'search.discoverMonthly',
+      holes,
+    );
+    if (error) return { error };
+    if (
+      value.oldestYear === undefined ||
+      !(search.discoverMonthly as FactQuery[]).every(({ q }) =>
+        holes.every((hole) => q.includes(`{${hole}}`)),
+      )
+    )
+      return {
+        error:
+          'search.discoverMonthly needs {month} and {year}, and oldestYear',
+      };
   }
   const sources = record(value.sources);
   const hosts = (list: unknown) =>

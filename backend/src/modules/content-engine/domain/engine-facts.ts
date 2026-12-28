@@ -22,6 +22,7 @@ export const FACT_REASONS = {
   FORM_UNCLEAR: 'ما انعرف وش شكله بالضبط',
   NAME_NOT_FOUND: 'اسمه ما طلع في الصفحات',
   NO_PROOF: 'ما فيه جملة تثبت المعلومة',
+  NO_ARABIC: 'الجواب ما لقيناه مكتوب بالعربي',
   ONE_SOURCE: 'مصدر واحد بس',
   SOURCES_DISAGREE: 'المصادر مختلفة',
   NOT_KNOWN_HERE: 'ما فيه دليل كافي إنه معروف في السعودية',

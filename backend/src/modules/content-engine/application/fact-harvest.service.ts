@@ -17,6 +17,7 @@ import {
   sarToMicros,
 } from '../domain/content-engine.constants';
 import type { CanonicalFamily } from '../domain/canonical-family.types';
+import { discoverySearches, fillQuery } from '../domain/discovery-searches';
 import { isOtherChallenge } from '../domain/duplicate-rule';
 import {
   type EngineFact,
@@ -161,6 +162,11 @@ export class FactHarvestService {
         code: 'RECIPE_HAS_NO_YEARS',
         message: 'this recipe does not search by year',
       });
+    if (await this.feed.earlyStop(input))
+      throw new BadRequestException({
+        code: 'FAMILY_STOPPED_EARLY',
+        message: 'the owner rejected this family’s first questions',
+      });
     if (recipe.kind !== 'computed') this.assertCanPay();
 
     const runId = `harvest-${randomUUID()}`;
@@ -195,6 +201,8 @@ export class FactHarvestService {
       .exec();
     return {
       left: await this.left(family),
+      /** Set when the owner turned its first questions down. */
+      stopped: await this.feed.earlyStop(address),
       facts: facts.map((fact) => ({
         ...fact,
         why: fact.reason && FACT_REASONS[fact.reason],
@@ -242,13 +250,18 @@ export class FactHarvestService {
       .lean<EngineFactRunDocument & { createdAt: Date }>()
       .exec();
     const age = last ? Date.now() - new Date(last.createdAt).getTime() : null;
-    if (
-      last &&
-      age! < (last.end === 'sources-finished' ? SEARCH_AGAIN_MS : DAY_MS)
-    )
+    // A recipe that searches by month has new searches when a month begins.
+    const finished = family.factRecipe?.search?.discoverMonthly
+      ? 31 * DAY_MS
+      : SEARCH_AGAIN_MS;
+    if (last && age! < (last.end === 'sources-finished' ? finished : DAY_MS))
       return false;
     const left = await this.left(family);
-    return left !== null && left < FACT_TOPUP_BELOW;
+    return (
+      left !== null &&
+      left < FACT_TOPUP_BELOW &&
+      !(await this.feed.earlyStop(family))
+    );
   }
 
   private familyOf({ worldKey, scopeKey, familyKey }: FamilyAddress) {
@@ -529,14 +542,6 @@ const foundOf = (results: Record<string, unknown>): FoundPage[] =>
         : [],
   );
 
-const fill = (query: FactQuery, values: Record<string, string>): FactQuery => ({
-  ...query,
-  q: query.q
-    .replace(/\{(\w+)\}/g, (_hole, name: string) => values[name] ?? '')
-    .replace(/\s+/g, ' ')
-    .trim(),
-});
-
 interface HarvestParts {
   family: CanonicalFamily;
   recipe: FactRecipe;
@@ -584,7 +589,10 @@ class HarvestRun {
     }
 
     const before = await parts.searchedBefore();
-    for (const query of this.discoveries()) {
+    for (const query of discoverySearches(parts.recipe, {
+      year: parts.input.year,
+      now,
+    })) {
       const name = JSON.stringify(query);
       if (before.has(name)) continue;
       const subjects = await this.subjectsOf(query);
@@ -606,23 +614,6 @@ class HarvestRun {
   private callKey(what: string): string {
     this.calls += 1;
     return `${what}:${this.calls}`;
-  }
-
-  /** The searches for subjects, the newest year first. */
-  private discoveries(): FactQuery[] {
-    const { recipe, input } = this.parts;
-    const { discover } = recipe.search!;
-    if (recipe.oldestYear === undefined) return discover;
-    const years: number[] = [];
-    for (
-      let year = input.year ?? new Date().getUTCFullYear();
-      year >= (input.year ?? recipe.oldestYear);
-      year -= 1
-    )
-      years.push(year);
-    return years.flatMap((year) =>
-      discover.map((query) => fill(query, { year: String(year) })),
-    );
   }
 
   private async subjectsOf(query: FactQuery): Promise<FoundSubject[] | null> {
@@ -680,7 +671,10 @@ class HarvestRun {
       const found: FoundPage[] = [];
       for (const query of queries)
         found.push(
-          ...(await this.parts.search(fill(query, values), this.callKey(what))),
+          ...(await this.parts.search(
+            fillQuery(query, values),
+            this.callKey(what),
+          )),
         );
       return readableFirst(found, recipe.sources);
     };

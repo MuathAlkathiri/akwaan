@@ -96,6 +96,8 @@ function harness(
     facts?: EngineFact[];
     history?: Row[];
     runs?: Row[];
+    /** Set when the owner turned the family down. */
+    stop?: Row;
   } = {},
 ) {
   const config = new ConfigService({
@@ -137,6 +139,7 @@ function harness(
   const facts = store(over.facts ?? [], 'key');
   const runs = store(over.runs ?? [], 'runningKey');
   const refresh = jest.fn(async () => undefined);
+  const earlyStop = jest.fn(async () => over.stop ?? null);
   const service = new FactHarvestService(
     facts as never,
     runs as never,
@@ -161,7 +164,7 @@ function harness(
     } as never,
     budget as never,
     pricing,
-    { refresh } as never,
+    { refresh, earlyStop } as never,
     config,
   );
   const collect = async (input: Row = {}) => {
@@ -244,6 +247,7 @@ const readBrand = (prompt: string) =>
         pages: [
           {
             page: pageOf(prompt, WIKI),
+            ask: 0,
             about: true,
             sentence: 'Testa is a furniture company founded in Sweden.',
             value: 'Sweden',
@@ -251,6 +255,7 @@ const readBrand = (prompt: string) =>
           },
           {
             page: pageOf(prompt, TRADE),
+            ask: 0,
             about: true,
             sentence: 'The Testa shops began in Sweden long ago.',
             value: 'Sweden',
@@ -258,6 +263,7 @@ const readBrand = (prompt: string) =>
           },
           {
             page: pageOf(prompt, SABQ),
+            ask: -1,
             about: true,
             sentence: '',
             value: '',
@@ -360,6 +366,7 @@ describe('a collection job of a fixed fact', () => {
         pages: [
           {
             page: pageOf(prompt, WIKI),
+            ask: 0,
             about: true,
             sentence: 'Testa is a Japanese company from Japan.',
             value: 'Japan',
@@ -497,6 +504,7 @@ const readTrend =
           pages: [
             {
               page: pageOf(prompt, TOYS),
+              ask: 0,
               about: true,
               sentence: `Zuzu is a plush toy made by Toyland since ${YEAR}.`,
               value: 'Toyland',
@@ -504,6 +512,7 @@ const readTrend =
             },
             {
               page: pageOf(prompt, NEWS),
+              ask: 0,
               about: true,
               sentence:
                 'Shoppers queue for Zuzu, which Toyland sells everywhere.',
@@ -512,6 +521,7 @@ const readTrend =
             },
             ...[SABQ_TOY, SHOP].map((url) => ({
               page: pageOf(prompt, url),
+              ask: -1,
               about: true,
               sentence: '',
               value: '',
@@ -547,6 +557,46 @@ describe('a collection job of a changing fact', () => {
       .map(({ q }) => q)
       .filter((q) => q.startsWith('ترندات'));
     expect(years).toEqual([`ترندات ${YEAR}`, `ترندات ${YEAR - 1}`]);
+  });
+
+  it('searches this year and the last by month, and no month twice in 90 days', async () => {
+    jest.useFakeTimers({
+      now: new Date('2026-02-10T00:00:00Z'),
+      doNotFake: ['setImmediate', 'nextTick', 'setTimeout', 'queueMicrotask'],
+    });
+    try {
+      const family = trendFamily();
+      family.factRecipe = {
+        ...TREND,
+        oldestYear: 2024,
+        search: {
+          ...TREND.search!,
+          discoverMonthly: [
+            { q: 'ترند شهر {month} {year}', country: 'sa', language: 'ar' },
+          ],
+        },
+      };
+      const h = harness(family, { searches: {}, pages: {} }, readTrend());
+      await h.collect();
+      const made = h.searched.map(({ q }) => q);
+      expect(made.slice(0, 5)).toEqual([
+        'ترندات 2026',
+        'ترند شهر فبراير 2026',
+        'ترند شهر يناير 2026',
+        'ترندات 2025',
+        'ترند شهر ديسمبر 2025',
+      ]);
+      expect(made).toHaveLength(1 + 2 + 1 + 12 + 1);
+      await h.collect();
+      expect(h.searched).toHaveLength(made.length);
+      jest.setSystemTime(new Date('2026-03-01T00:00:00Z'));
+      await h.collect();
+      expect(h.searched.slice(made.length).map(({ q }) => q)).toEqual([
+        'ترند شهر مارس 2026',
+      ]);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('refuses a trend only the world’s pages know', async () => {
@@ -659,6 +709,21 @@ describe('starting a collection job', () => {
     expect(
       await refused({ ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY: undefined }),
     ).toBe('HARVEST_NOT_CONFIGURED');
+  });
+
+  it('is refused, and never topped up, once the owner turned the family down', async () => {
+    const family = factFamily('brand-country');
+    const h = harness(family, BRANDS, readBrand, {
+      stop: { reviewed: 5, rejections: [] },
+    });
+    await expect(h.collect()).rejects.toMatchObject({
+      response: { code: 'FAMILY_STOPPED_EARLY' },
+    });
+    expect(h.searched).toHaveLength(0);
+    expect(await h.service.needsMore(family)).toBe(false);
+    expect(
+      await harness(family, BRANDS, readBrand).service.needsMore(family),
+    ).toBe(true);
   });
 
   it('takes a year only where the recipe walks years', async () => {

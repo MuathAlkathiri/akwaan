@@ -42,6 +42,8 @@ export type SubjectTopic = (typeof SUBJECT_TOPICS)[number];
 /** What the reader says one page holds. `page` is its place in the list. */
 export interface PageReading {
   page: number;
+  /** Which of the recipe's asks it answers, by its place; -1 for none. */
+  ask: number;
   /** About this very thing, and not another of the same name. */
   about: boolean;
   /** The sentence that gives the answer, and the answer in its words. */
@@ -337,14 +339,10 @@ const BANNED =
 export const isBanned = (texts: readonly string[]): boolean =>
   texts.some((text) => mentionsIsrael(text) || BANNED.test(text));
 
-/** The ask for a subject of this form; one subject answers one question. */
-const askFor = (recipe: FactRecipe, form: string | null): FactAsk | null =>
-  recipe.asks.find((ask) => !ask.forms || ask.forms.includes(form ?? '')) ??
-  null;
-
 /**
- * The verdict on one subject. `pages` are the pages the reader was shown, in
- * its order; what it says about any other is dropped.
+ * The verdict on one subject, which answers one question: the first ask of its
+ * form, in the recipe's order, that its pages prove. `pages` are the pages the
+ * reader was shown, in its order; what it says about any other is dropped.
  */
 export function judgeFact(input: {
   recipe: FactRecipe;
@@ -353,7 +351,7 @@ export function judgeFact(input: {
   found: readonly FoundPage[];
   now: Date;
 }): FactVerdict {
-  const { recipe, reading, pages, now } = input;
+  const { recipe, reading, pages } = input;
   const verdict: FactVerdict = {
     status: 'stopped',
     reason: null,
@@ -400,9 +398,10 @@ export function judgeFact(input: {
     if (!proved) return stop('FORM_UNCLEAR');
     verdict.form = reading.form;
   }
-  const ask = askFor(recipe, verdict.form);
-  if (!ask) return stop('FORM_UNCLEAR');
-  verdict.variant = ask.variant;
+  const asks = [...recipe.asks.entries()].filter(
+    ([, ask]) => !ask.forms || ask.forms.includes(verdict.form ?? ''),
+  );
+  if (!asks.length) return stop('FORM_UNCLEAR');
 
   const { year, month } = reading;
   if (
@@ -413,8 +412,45 @@ export function judgeFact(input: {
     verdict.month = month;
   }
 
+  const found = asks.map(([place, ask]) =>
+    judgeAsk({
+      ...input,
+      ask,
+      rows: reading.pages.filter((row) => row.ask === place),
+      read,
+      names,
+      arabic,
+      base: { ...verdict, variant: ask.variant },
+    }),
+  );
+  return (
+    found.find(({ reason }) => reason === 'BANNED_TOPIC') ??
+    found.find(({ status }) => status === 'confirmed') ??
+    found.find(({ reason }) => reason !== 'NO_PROOF') ??
+    found[0]
+  );
+}
+
+/** What the pages prove about one ask. */
+function judgeAsk(input: {
+  recipe: FactRecipe;
+  ask: FactAsk;
+  rows: readonly PageReading[];
+  pages: readonly ReadPage[];
+  /** The pages about this very thing. */
+  read: readonly ReadPage[];
+  found: readonly FoundPage[];
+  names: readonly string[];
+  arabic: string | null;
+  base: FactVerdict;
+  now: Date;
+}): FactVerdict {
+  const { recipe, ask, pages, names, now } = input;
+  const verdict = { ...input.base };
+  const stop = (reason: FactReason): FactVerdict => ({ ...verdict, reason });
+
   const proofs = new Map<string, FactSource[]>();
-  for (const row of reading.pages) {
+  for (const row of input.rows) {
     const page = pages[row.page];
     if (!row.about || !page || !isOnPage(row.sentence, page)) continue;
     const value = row.value.trim();
@@ -454,7 +490,7 @@ export function judgeFact(input: {
   if (
     proofs.size > 1 ||
     // The reader called them one answer, and the words say otherwise.
-    (ask.value === 'text' &&
+    (ask.value !== 'country' &&
       proof.some((one) => !canBeOne(proof[0].value!, one.value!)))
   )
     return { ...verdict, status: 'disputed', reason: 'SOURCES_DISAGREE' };
@@ -470,6 +506,8 @@ export function judgeFact(input: {
         sources[0].value ??
         null);
   if (!shown) return stop('NO_PROOF');
+  if (ask.value === 'phrase' && !/\p{Script=Arabic}/u.test(shown))
+    return stop('NO_ARABIC');
   verdict.value = shown;
   verdict.valueKey = ask.value === 'country' ? key : factName(shown);
 
@@ -478,9 +516,9 @@ export function judgeFact(input: {
 
   verdict.saudi = saudiEvidence({
     names,
-    arabicName: arabic,
+    arabicName: input.arabic,
     year: verdict.year,
-    pages: read,
+    pages: input.read,
     found: input.found,
     kinds: recipe.known?.kinds ?? [],
   });

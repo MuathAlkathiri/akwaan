@@ -5,6 +5,7 @@ import type {
 } from './canonical-family.types';
 import type { EngineFact } from './engine-facts';
 import { namesAnswer } from './fact-evidence';
+import { type EarlyStop, earlyStopReason } from './early-stop';
 import type { FactAsk, FactRecipe } from './fact-recipe';
 import {
   nestedOptionPair,
@@ -25,8 +26,16 @@ const NO_FACTS = 'ما فيه حقائق مؤكدة جاهزة لها. شغّل 
 
 type ValuedFact = EngineFact & { value: string | number; valueKey: string };
 
+/** «تحدي {name}» for a name that already starts with «تحدي» says it once. */
 const fill = (template: string, values: Record<string, string>): string =>
-  template.replace(/\{(\w+)\}/g, (hole, name: string) => values[name] ?? hole);
+  template.replace(
+    /(\S+ )?\{(\w+)\}/g,
+    (hole, before: string | undefined, name: string) => {
+      const value = values[name];
+      if (value === undefined) return hole;
+      return before && !value.startsWith(before) ? before + value : value;
+    },
+  );
 
 /** The question a fact is written for: its template's, and its form's. */
 const askOf = (recipe: FactRecipe, fact: EngineFact): FactAsk | undefined =>
@@ -177,11 +186,13 @@ export function factEntries(
 /**
  * The catalog with its store-fed families' banks. A family with a recipe asks
  * stored facts and nothing else: with none it is closed, and never written by
- * a model from memory. A family without a recipe is the same object.
+ * a model from memory. One the owner turned down early (`stops`, by family) is
+ * closed too. A family without a recipe is the same object.
  */
 export function withFactBanks(
   catalog: CanonicalFamilyCatalog,
   facts: readonly EngineFact[],
+  stops: ReadonlyMap<string, EarlyStop> = new Map(),
 ): CanonicalFamilyCatalog {
   if (!catalog.families.some(({ factRecipe }) => factRecipe)) return catalog;
   return {
@@ -191,16 +202,22 @@ export function withFactBanks(
       // One the owner paused for another reason stays paused.
       if (!recipe || (family.status === 'paused' && !recipe.opensWithFacts))
         return family;
-      const bank = factEntries(family, facts);
+      const stopped = stops.get(family.familyKey);
+      const bank = stopped ? [] : factEntries(family, facts);
       if (!bank.length)
         return {
           ...family,
           capacity: undefined,
           storeFed: true as const,
           status: 'paused' as const,
-          pausedReason: NO_FACTS,
+          pausedReason: stopped ? earlyStopReason(stopped) : NO_FACTS,
         };
       const asked = new Set(bank.map(({ variant }) => variant));
+      const opened = new Set(
+        recipe.asks
+          .filter((ask) => ask.opensWithFacts)
+          .map(({ variant }) => variant),
+      );
       return {
         ...family,
         capacity: undefined,
@@ -211,7 +228,13 @@ export function withFactBanks(
         // A template with no fact is not the model's to fill.
         variants: family.variants?.map((variant) =>
           asked.has(variant.key)
-            ? variant
+            ? opened.has(variant.key)
+              ? {
+                  ...variant,
+                  status: 'active' as const,
+                  pausedReason: undefined,
+                }
+              : variant
             : { ...variant, status: 'paused' as const },
         ),
       };

@@ -82,6 +82,30 @@ describe('a search recipe', () => {
       'a country code that is a word',
       { search: { ...RECIPE.search, known: [{ q: 'x', country: 'saudi' }] } },
     ],
+    [
+      'months to search and no year to begin from',
+      {
+        search: {
+          ...RECIPE.search,
+          discoverMonthly: [{ q: '{month} {year}' }],
+        },
+      },
+    ],
+    [
+      'a monthly search that names no month',
+      {
+        oldestYear: 2020,
+        search: {
+          ...RECIPE.search,
+          discover: [{ q: 'x {year}' }],
+          discoverMonthly: [{ q: 'x {year}' }],
+        },
+      },
+    ],
+    [
+      'two questions nobody could tell apart',
+      { asks: [RECIPE.asks[0], { ...RECIPE.asks[0], find: 'its city' }] },
+    ],
   ])('is refused with %s', (_what, change) => {
     expect(errorOf({ ...RECIPE, ...change })).not.toBeNull();
     expect(() => block({ factRecipe: { ...RECIPE, ...change } })).toThrow(

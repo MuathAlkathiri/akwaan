@@ -45,6 +45,11 @@ is not in code (see `SCOPE.md`).
 `trend-story` carries a `factRecipe` (2026-12-28): with the engine's fact store on
 it asks only trends the engine found and proved, with at least two kinds of Saudi
 evidence. A trend whose form is unclear is stopped, never guessed.
+Its first question is the liveliest one the pages prove: what people do in it, what
+is in it, or where it started; the maker or the singer comes last. Wrong options are
+the true answers of other trends asked the same question. The templates
+`what-people-do` and `what-is-in-it` are paused in the file and open with stored facts.
+This year and the last are searched month by month, older ones year by year.
 
 ## Machine-Readable Family Catalog
 
@@ -126,20 +131,40 @@ evidence. A trend whose form is unclear is stopped, never guessed.
           "key": "from-where",
           "name": "من وين؟",
           "brief": "«{ميم} طلع من أي {مسلسل أو لعبة}؟»"
+        },
+        {
+          "key": "what-people-do",
+          "name": "وش يسوون فيه؟",
+          "brief": "«وش يسوون في {تحدي أو رقصة أو ترند}؟»",
+          "status": "paused",
+          "pausedReason": "ينفتح لحاله إذا صار له حقائق مخزنة."
+        },
+        {
+          "key": "what-is-in-it",
+          "name": "وش فيه؟",
+          "brief": "«وش داخل {أكلة أو مشروب}؟» أو وش يميز شكل الترند.",
+          "status": "paused",
+          "pausedReason": "ينفتح لحاله إذا صار له حقائق مخزنة."
         }
       ],
       "capacity": 60,
       "factRecipe": {
         "kind": "changing",
-        "subject": "a trend that many people joined, wore, sang or bought: a toy, a product, a game, a song, a meme, a character or a challenge. Any year. What girls and teenagers love counts as much as anything else",
+        "subject": "a trend that many people joined, wore, ate, sang, filmed or bought: a toy, a product, a game, a song, a sound, a dance, a challenge, a meme, a character, a food or drink, a photo style or filter, a beauty or fashion look, or a decoration theme. Any year. What girls and teenagers love counts as much as anything else",
         "forms": [
           "toy",
           "product",
           "game",
           "song",
+          "sound",
+          "dance",
+          "challenge",
           "meme",
           "character",
-          "challenge"
+          "food or drink",
+          "photo style or filter",
+          "beauty or fashion look",
+          "decoration theme"
         ],
         "search": {
           "discover": [
@@ -174,7 +199,29 @@ evidence. A trend whose form is unclear is stopped, never guessed.
               "language": "ar"
             },
             {
+              "q": "أكلات ومشروبات ترند {year} السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ستايلات وفلاتر وديكور ترند {year} السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
               "q": "biggest viral trends of {year} toys songs memes challenges",
+              "country": "us",
+              "language": "en"
+            }
+          ],
+          "discoverMonthly": [
+            {
+              "q": "ترندات {month} {year} السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "biggest viral trends {month} {year}",
               "country": "us",
               "language": "en"
             }
@@ -226,26 +273,126 @@ evidence. A trend whose form is unclear is stopped, never guessed.
         "oldestYear": 2005,
         "asks": [
           {
-            "value": "text",
-            "variant": "who-behind",
+            "variant": "what-people-do",
+            "opensWithFacts": true,
+            "value": "phrase",
             "forms": [
-              "toy",
-              "product",
-              "game"
+              "challenge"
             ],
-            "find": "the company or brand that makes it",
-            "prompt": "أي شركة ورا {name}؟",
-            "reason": "{value} ورا {name}، وهو ترند ثاني."
+            "find": "what people do in it, in a few words from an Arabic page when one says it",
+            "prompt": "وش يسوون في تحدي {name}؟",
+            "reason": "{value}: هذا تحدي {name}."
           },
           {
-            "value": "text",
-            "variant": "who-behind",
+            "variant": "what-people-do",
+            "opensWithFacts": true,
+            "value": "phrase",
             "forms": [
-              "song"
+              "dance"
             ],
-            "find": "the singer or band whose song it is",
-            "prompt": "أغنية {name} لمين؟",
-            "reason": "{value} صاحب أغنية {name}، وهي ترند ثاني."
+            "find": "the move people make in it, in a few words from an Arabic page when one says it",
+            "prompt": "وش الحركة في رقصة {name}؟",
+            "reason": "{value}: هذي حركة رقصة {name}."
+          },
+          {
+            "variant": "what-people-do",
+            "opensWithFacts": true,
+            "value": "phrase",
+            "forms": [
+              "sound"
+            ],
+            "find": "what people do with it in their clips, in a few words from an Arabic page when one says it",
+            "prompt": "وش يسوون مع صوت {name}؟",
+            "reason": "{value}: هذا مع صوت {name}."
+          },
+          {
+            "variant": "what-people-do",
+            "opensWithFacts": true,
+            "value": "phrase",
+            "forms": [
+              "game"
+            ],
+            "find": "what the player does in it, in a few words from an Arabic page when one says it",
+            "prompt": "وش تسوي في لعبة {name}؟",
+            "reason": "{value}: هذا في لعبة {name}."
+          },
+          {
+            "variant": "what-people-do",
+            "opensWithFacts": true,
+            "value": "phrase",
+            "forms": [
+              "photo style or filter"
+            ],
+            "find": "what people do in the picture, or what it turns them into, in a few words from an Arabic page when one says it",
+            "prompt": "وش يسوون في صور {name}؟",
+            "reason": "{value}: هذا في صور {name}."
+          },
+          {
+            "variant": "what-is-in-it",
+            "opensWithFacts": true,
+            "value": "phrase",
+            "forms": [
+              "food or drink"
+            ],
+            "find": "what is inside it or on it, in a few words from an Arabic page when one says it",
+            "prompt": "وش داخل {name}؟",
+            "reason": "{value}: هذا داخل {name}."
+          },
+          {
+            "variant": "what-is-in-it",
+            "opensWithFacts": true,
+            "value": "phrase",
+            "forms": [
+              "toy"
+            ],
+            "find": "the animal, creature or thing it looks like, in a few words from an Arabic page when one says it",
+            "prompt": "{name} على شكل وش؟",
+            "reason": "{value}: هذا شكل {name}."
+          },
+          {
+            "variant": "what-is-in-it",
+            "opensWithFacts": true,
+            "value": "phrase",
+            "forms": [
+              "beauty or fashion look"
+            ],
+            "find": "what people wear, put on or do to their hair for it, in a few words from an Arabic page when one says it",
+            "prompt": "وش يميز ستايل {name}؟",
+            "reason": "{value}: هذا يميز ستايل {name}."
+          },
+          {
+            "variant": "what-is-in-it",
+            "opensWithFacts": true,
+            "value": "phrase",
+            "forms": [
+              "decoration theme"
+            ],
+            "find": "what people put in the room or on the table for it, in a few words from an Arabic page when one says it",
+            "prompt": "وش يحطون في ديكور {name}؟",
+            "reason": "{value}: هذا في ديكور {name}."
+          },
+          {
+            "variant": "from-where",
+            "value": "phrase",
+            "forms": [
+              "food or drink",
+              "beauty or fashion look",
+              "decoration theme"
+            ],
+            "find": "the country or city where it started, as an Arabic page writes it when one does",
+            "prompt": "وين بدأ ترند {name}؟",
+            "reason": "ترند {name} بدأ في {value}."
+          },
+          {
+            "variant": "from-where",
+            "value": "text",
+            "forms": [
+              "sound",
+              "dance"
+            ],
+            "find": "the song, film, series, programme or person it first came from",
+            "prompt": "من وين جا ترند {name}؟",
+            "reason": "ترند {name} جا من {value}."
           },
           {
             "variant": "from-where",
@@ -267,6 +414,28 @@ evidence. A trend whose form is unclear is stopped, never guessed.
             "find": "the cause or purpose the challenge was made for",
             "prompt": "تحدي {name} كان عشان وش؟",
             "reason": "{value} كان هدف تحدي {name}."
+          },
+          {
+            "value": "text",
+            "variant": "who-behind",
+            "forms": [
+              "toy",
+              "product",
+              "game"
+            ],
+            "find": "the company or brand that makes it",
+            "prompt": "أي شركة ورا {name}؟",
+            "reason": "{value} ورا {name}، وهو ترند ثاني."
+          },
+          {
+            "value": "text",
+            "variant": "who-behind",
+            "forms": [
+              "song"
+            ],
+            "find": "the singer or band whose song it is",
+            "prompt": "أغنية {name} لمين؟",
+            "reason": "{value} صاحب أغنية {name}، وهي ترند ثاني."
           }
         ],
         "accept": {

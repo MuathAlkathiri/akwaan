@@ -19,7 +19,7 @@ import {
 import { partsNaming } from '../domain/page-text';
 import { EngineBudgetService } from './engine-budget.service';
 
-const MAX_OUTPUT_TOKENS = 3_000;
+const MAX_OUTPUT_TOKENS = 4_000;
 const TIMEOUT_MS = 60_000;
 /** Of one page, around the subject's name. */
 const PAGE_CHARS = 2_500;
@@ -51,9 +51,10 @@ const SUBJECTS_RULES = [
 const READING_RULES = [
   'You read web pages about one thing and report what each page says, for a quiz played by families in Saudi Arabia.',
   DATA_RULE,
+  'Give a page one row in "pages" for each question it answers, with that question\'s number as "ask"; a page that answers none gets one row with "ask" -1.',
   '"about": true only when the page is about this very thing and not another with the same name.',
   '"sentence": the one sentence of that page that gives the answer, copied character for character, under 300 characters. "value": the answer as it stands inside that sentence, copied, in as few words as name it. Both empty when the page does not give the answer.',
-  '"answer": give the same number to pages that give the same answer in other words or another language, and different numbers to different answers, from 0. Use -1 when the page gives none. Report every answer you find, even when pages disagree; do not choose.',
+  '"answer": give the same number to pages that give the same answer in other words or another language, and different numbers to different answers of one question, from 0. Use -1 when the page gives none. Report every answer you find, even when pages disagree; do not choose.',
   '"form": what kind of thing it is, only when a page says so plainly; "formPage" and "formSentence" are that page and its sentence, copied. When no page says it, or you are not sure, "unclear", -1 and an empty string. Never guess.',
   '"topic": "fine", unless the thing is mainly football, news, politics, religion, a private person, or adult.',
   '"arabicName" and "englishName": its usual names, copied from the pages; empty when no page writes one. "year" and "month": when it spread or came out, only when a page says so; otherwise 0.',
@@ -85,6 +86,7 @@ const readingSchema = (forms: readonly string[]) =>
       type: 'array',
       items: object({
         page: integer,
+        ask: integer,
         about: { type: 'boolean' },
         sentence: text,
         value: text,
@@ -170,12 +172,12 @@ export class FactExtractorService {
     callKey: string,
   ): Promise<SubjectReading | null> {
     const names = [subject.arabic, subject.english].filter(Boolean);
-    const question = ({ forms, find }: FactAsk) =>
-      forms ? `- when its form is ${forms.join(' or ')}: ${find}` : `- ${find}`;
+    const question = ({ forms, find }: FactAsk, place: number) =>
+      `${place}. ${forms ? `when its form is ${forms.join(' or ')}: ` : ''}${find}`;
     const answer = await this.ask(
       [
         READING_RULES,
-        `The thing: «${names.join('» / «')}», ${recipe.subject}.\nThe answer to find:\n${recipe.asks.map(question).join('\n')}`,
+        `The thing: «${names.join('» / «')}», ${recipe.subject}.\nThe questions, by number:\n${recipe.asks.map(question).join('\n')}`,
         ...pages.map((page, index) =>
           blockOf(page, index, partsNaming(page.text, names, PAGE_CHARS)),
         ),
@@ -276,6 +278,7 @@ function readingOf(raw: Record<string, unknown>): SubjectReading {
     pages: (Array.isArray(raw.pages) ? raw.pages : []).map(
       (row: Record<string, unknown> | null) => ({
         page: place(row?.page),
+        ask: place(row?.ask),
         about: row?.about === true,
         sentence: word(row?.sentence),
         value: word(row?.value),

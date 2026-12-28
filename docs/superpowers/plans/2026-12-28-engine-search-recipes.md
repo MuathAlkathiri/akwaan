@@ -67,4 +67,4 @@
 - Targeted jest, typecheck, eslint on changed files; PR to `staging`; read `Report`.
 
 ## Not in this stage
-The three paid tests, the other approved families, «stop the family after 5 of the first 10 rejected», and returning a fact whose question was rejected for its wording only.
+The three paid tests, the other approved families, and returning a fact whose question was rejected for its wording only.
