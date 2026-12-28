@@ -1,0 +1,233 @@
+import { ConfigModule } from '@nestjs/config';
+import { getConnectionToken, MongooseModule } from '@nestjs/mongoose';
+import { Test, TestingModule } from '@nestjs/testing';
+import { Connection, Types } from 'mongoose';
+import { resolve as resolvePath } from 'path';
+import { AuthoringContextService } from '../../src/modules/content-engine/application/authoring-context.service';
+import { FactHarvestService } from '../../src/modules/content-engine/application/fact-harvest.service';
+import { ContentEngineModule } from '../../src/modules/content-engine/content-engine.module';
+import {
+  ENGINE_AI_PROVIDER,
+  MICROS_PER_SAR,
+} from '../../src/modules/content-engine/domain/content-engine.constants';
+import { SafePageReader } from '../../src/modules/content-engine/infrastructure/safe-page.reader';
+import { FakeAiProvider } from '../../src/modules/content-engine/testing/fake-ai.provider';
+import { isolatedTestDatabaseUri } from '../helpers/test-database';
+
+/**
+ * The engine's fact store on a real database and the real ledger. The web and
+ * the model are recorded: nothing here leaves the machine or costs anything.
+ */
+describe('engine facts (real MongoDB)', () => {
+  const WORLD = 'kashkool';
+  const DISTANCE = {
+    worldKey: WORLD,
+    scopeKey: 'aviation',
+    familyKey: 'airport-distance',
+  };
+  const BRAND = {
+    worldKey: WORLD,
+    scopeKey: 'brands',
+    familyKey: 'brand-country',
+  };
+  const SEARCH_MICROS = 4_000;
+  const PAGES: Record<string, { title: string; text: string }> = {
+    'https://en.wikipedia.org/wiki/Testa': {
+      title: 'Testa',
+      text: 'Testa is a furniture company founded in Sweden.',
+    },
+    'https://trade-journal.example/testa': {
+      title: 'Testa history',
+      text: 'The Testa shops began in Sweden long ago.',
+    },
+    'https://sabq.org/testa': {
+      title: 'تيستا تفتح فرعها',
+      text: 'افتتحت تيستا فرعها الجديد في الرياض.',
+    },
+  };
+  const realFetch = global.fetch;
+  let moduleRef: TestingModule;
+  let database: Connection;
+  let harvest: FactHarvestService;
+
+  const collect = async (
+    address: typeof DISTANCE,
+    target = 20,
+  ): Promise<void> => {
+    const { finished } = await harvest.start({
+      ...address,
+      target,
+      startedBy: 'test',
+    });
+    await finished;
+  };
+  const statusOf = ({ worldKey, scopeKey, familyKey }: typeof DISTANCE) =>
+    moduleRef
+      .get(AuthoringContextService)
+      .resolveCanonicalFamiliesForScope({ worldKey, scopeKey })
+      .families.find((family) => family.familyKey === familyKey);
+
+  /** The model of this test: it lists one brand, then points at two sentences. */
+  const reader = ({ prompt }: { prompt: string }) => {
+    if (prompt.startsWith('You list'))
+      return JSON.stringify({
+        subjects: [{ arabic: 'تيستا', english: 'Testa' }],
+      });
+    const addresses = [...prompt.matchAll(/address="([^"]+)"/g)].map(
+      ([, address]) => address,
+    );
+    return JSON.stringify({
+      topic: 'fine',
+      form: 'unclear',
+      formPage: -1,
+      formSentence: '',
+      arabicName: 'تيستا',
+      englishName: 'Testa',
+      year: 0,
+      month: 0,
+      pages: addresses.map((address, page) => ({
+        page,
+        about: true,
+        ...(address.includes('sabq')
+          ? { sentence: '', value: '', answer: -1 }
+          : { sentence: PAGES[address].text, value: 'Sweden', answer: 0 }),
+      })),
+    });
+  };
+
+  beforeAll(async () => {
+    global.fetch = jest.fn(async () => ({
+      ok: true,
+      json: async () => ({
+        organic: Object.entries(PAGES).map(([link, { title, text }]) => ({
+          link,
+          title,
+          snippet: `${text} تيستا Testa`,
+        })),
+      }),
+    })) as unknown as typeof fetch;
+    moduleRef = await Test.createTestingModule({
+      imports: [
+        ConfigModule.forRoot({
+          isGlobal: true,
+          ignoreEnvFile: true,
+          load: [
+            () => ({
+              CONTENT_ENGINE_ENABLED: 'true',
+              ENGINE_FACT_STORE_ENABLED: 'true',
+              ENGINE_HARVEST_JOB_CAP_SAR: '2',
+              ENGINE_AUTHORING_ROOT: resolvePath(__dirname, '../../..'),
+              AI_PROVIDER: 'fake',
+              ENGINE_PROVIDER_NAME: 'fake',
+              ENGINE_QUALITY_MODEL: 'fake-model',
+              ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY: 'recorded',
+              ENGINE_MODEL_PRICING: JSON.stringify({
+                'fake/fake-model': {
+                  inputMicrosPerMillion: MICROS_PER_SAR,
+                  outputMicrosPerMillion: MICROS_PER_SAR,
+                },
+                'serper/search': { perCallMicros: SEARCH_MICROS },
+              }),
+              ENGINE_MONTHLY_CAP_SAR: '100',
+              ENGINE_BATCH_CAP_SAR: '25',
+            }),
+          ],
+        }),
+        MongooseModule.forRoot(isolatedTestDatabaseUri('engine-facts')),
+        ContentEngineModule,
+      ],
+    })
+      .overrideProvider(ENGINE_AI_PROVIDER)
+      .useValue(
+        new FakeAiProvider({
+          text: reader,
+          usage: { promptTokens: 1_000, completionTokens: 200 },
+        } as never),
+      )
+      .overrideProvider(SafePageReader)
+      .useValue({
+        tryRead: async (url: string) =>
+          PAGES[url] ? { url, ...PAGES[url] } : null,
+      })
+      .compile();
+    database = moduleRef.get<Connection>(getConnectionToken());
+    harvest = moduleRef.get(FactHarvestService);
+    await database.dropDatabase();
+    await database.syncIndexes();
+    const worldId = new Types.ObjectId();
+    await database.collection('worlds').insertOne({
+      _id: worldId,
+      slug: WORLD,
+      name: WORLD,
+      status: 'active',
+    });
+    await database.collection('scopes').insertMany(
+      ['aviation', 'brands'].map((slug) => ({
+        worldId,
+        slug,
+        name: slug,
+        status: 'active',
+      })),
+    );
+  }, 60_000);
+
+  afterAll(async () => {
+    global.fetch = realFetch;
+    await database?.dropDatabase();
+    await moduleRef?.close();
+  });
+
+  it('works distances out for nothing, opens the family, and closes a stopped one for good', async () => {
+    expect(statusOf(DISTANCE)?.status).toBe('paused');
+    await collect(DISTANCE);
+
+    const { left, facts } = await harvest.list(DISTANCE);
+    expect(left).toBe(facts.length);
+    expect(facts.length).toBeGreaterThan(50);
+    expect(statusOf(DISTANCE)).toMatchObject({ status: 'active' });
+    expect(
+      await database.collection('engine_cost_ledger').countDocuments(),
+    ).toBe(0);
+
+    await harvest.stop({ ...DISTANCE, key: facts[0].key });
+    await collect(DISTANCE);
+    const after = await harvest.list(DISTANCE);
+    expect(after.facts).toHaveLength(facts.length);
+    expect(after.left).toBe(facts.length - 1);
+    expect(
+      statusOf(DISTANCE)?.bank?.some(({ key }) => key === facts[0].key),
+    ).toBe(false);
+  });
+
+  it('keeps a brand with its proofs, and what it cost in the ledger', async () => {
+    await collect(BRAND, 1);
+    const { facts } = await harvest.list(BRAND, 'confirmed');
+    expect(facts).toHaveLength(1);
+    expect(facts[0]).toMatchObject({ value: 'السويد', valueKey: 'se' });
+    expect(facts[0].sources).toHaveLength(2);
+
+    const [run] = await harvest.listRuns(BRAND);
+    expect(run).toMatchObject({ status: 'done', end: 'target' });
+    const searches = (global.fetch as jest.Mock).mock.calls.length;
+    // Two readings of 1,200 tokens at a riyal a million, and the searches.
+    expect(run.spentSar).toBeCloseTo(
+      (searches * SEARCH_MICROS + 2 * 1_200) / MICROS_PER_SAR,
+      6,
+    );
+  });
+
+  it('refuses a second job for a family that is being collected for', async () => {
+    const start = () =>
+      harvest.start({ ...DISTANCE, target: 1, startedBy: 'test' });
+    const both = await Promise.allSettled([start(), start()]);
+    await Promise.all(
+      both.map((one) =>
+        one.status === 'fulfilled' ? one.value.finished : undefined,
+      ),
+    );
+    expect(both.map(({ status }) => status).sort()).toEqual([
+      'fulfilled',
+      'rejected',
+    ]);
+  });
+});
