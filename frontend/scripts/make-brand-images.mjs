@@ -1,6 +1,6 @@
 /**
  * Redraws every picture that carries أكوان outside its own pages: the link
- * preview, the browser and home-screen icons, and the two pictures in the
+ * previews (the home page's and a trial result's), the browser and home-screen icons, and the two pictures in the
  * sign-in email. Run it from the frontend directory and commit what it wrote:
  *
  *     node scripts/make-brand-images.mjs                 # every picture
@@ -239,14 +239,15 @@ if (process.argv.includes("--icons-only")) process.exit(0);
 /* ── Pictures drawn by the browser ─────────────────────────────────────── */
 
 /** The two whole team characters, from the component the pages use. */
-async function teamCharacters() {
+async function teamCharacters(poses = ["cheer", "cheer"]) {
   const { outputFiles } = await build({
     stdin: {
       contents: `
         import { renderToStaticMarkup } from "react-dom/server";
         import { TeamCharacter } from "@/components/look/look-character";
-        export const markup = ["1", "2"].map((slot) =>
-          renderToStaticMarkup(<TeamCharacter slot={slot} pose="cheer" />));`,
+        const poses = ${JSON.stringify(poses)};
+        export const markup = ["1", "2"].map((slot, index) =>
+          renderToStaticMarkup(<TeamCharacter slot={slot} pose={poses[index]} />));`,
       loader: "tsx",
       resolveDir: ROOT,
     },
@@ -320,6 +321,46 @@ save(
     .jpeg({ quality: 86, chromaSubsampling: "4:4:4", mozjpeg: true })
     .toBuffer(),
 );
+
+/**
+ * The preview of a trial's result link, one picture for each way it can end.
+ * Every word is drawn here; `card.png/route.tsx` adds the numbers and
+ * nothing else, so a link can never put its own words on our picture. Drawn
+ * after `trial-card-image.ts`: the same headline, light and characters. No
+ * grain: the server writes a PNG, which it would make too heavy.
+ */
+const RESULTS = {
+  won: { lead: "غلبت", mark: "مقمق!", glow: "35,71,181", poses: ["cheer", "sad"] },
+  lost: { lead: "مقمق", mark: "غلبني!", glow: "163,36,92", poses: ["sad", "cheer"] },
+  draw: { lead: "تعادلت مع", mark: "مقمق!", glow: "74,42,158", poses: ["stand", "stand"] },
+};
+for (const [name, { lead, mark, glow, poses }] of Object.entries(RESULTS))
+  save(
+    `src/features/solo-trial/link-card/${name}.png`,
+    await sharp(
+      await draw({
+        width: 1200,
+        height: 630,
+        html: `<style>
+          @font-face{font-family:Title;src:url(${dataUrl("src/app/fonts/Lalezar/Lalezar-Regular.ttf", "font/ttf")});size-adjust:115%;ascent-override:92%;descent-override:38%;line-gap-override:0%}
+          body{background:radial-gradient(ellipse 620px 400px at 50% 52%,rgba(${glow},.85),rgba(${glow},.4) 55%,transparent),${look("surface-2")};color:${CREAM};font-family:Title}
+          img{position:absolute;top:18px;left:50%;height:92px;transform:translateX(-50%)}
+          h1{position:absolute;inset:116px 0 auto;text-align:center;font-weight:400;font-size:92px;line-height:1.35}
+          h1 b{font-weight:400;color:${GOLD}}
+          i{position:absolute;top:327px;left:580px;width:40px;height:14px;border-radius:7px;background:${CREAM}}
+          p{position:absolute;top:458px;left:370px;width:460px;height:112px;border-radius:56px;background:${GOLD}}
+          p span{position:absolute;right:194px;top:0;color:${INK};font-size:58px;line-height:112px;white-space:nowrap}
+          svg{position:absolute;bottom:48px;width:auto}
+          svg:nth-of-type(1){right:44px}svg:nth-of-type(2){left:44px}
+          ${poses.map((pose, index) => `svg:nth-of-type(${index + 1}){height:${pose === "cheer" ? 400 : pose === "sad" ? 330 : 370}px}`).join("")}
+        </style>
+        <img src="${logo}"><h1>${lead} <b>${mark}</b></h1><i></i><p><span>من</span></p>
+        ${await teamCharacters(poses)}`,
+      }),
+    )
+      .png({ compressionLevel: 9 })
+      .toBuffer(),
+  );
 
 /** The email's logo and characters, at twice the size they are shown. */
 const trimmed = async (shot, width) =>

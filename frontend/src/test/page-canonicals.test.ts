@@ -41,6 +41,8 @@ const isClosed = (route: string) =>
 const REDIRECTS = ["/worlds/[worldId]"];
 const PARAMS: Record<string, Record<string, string>[]> = {
   "/try/[packId]": ALL_TRIAL_PACKS.map((pack) => ({ packId: pack.id })),
+  // One result stands for all of them.
+  "/try/[packId]/r/[result]": [{ packId: "games-1", result: "2-1-78" }],
 };
 
 const load = (route: string): Promise<PageModule> =>

@@ -83,6 +83,7 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   ),
   'AdminMediaRightsController.record': content('سجّل حقوق صورة'),
   'SavedVoiceClipsAdminController.remove': content('حذف مقطع صوت لاعب'),
+  'TrialReplyPostAdminController.save': content('غيّر منشور ردود التجربة'),
 
   // Content engine
   'ContentEngineReviewController.edit': engine('عدّل سؤال من المحرك'),
