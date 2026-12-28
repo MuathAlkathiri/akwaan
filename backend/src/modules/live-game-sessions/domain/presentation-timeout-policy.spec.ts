@@ -56,7 +56,10 @@ describe('presentation timeout policy', () => {
       // question — both teams are scored on it, and that cannot be undone.
       expect(
         RYO_GAMEPLAY_PLUGIN.presentationTimeoutPolicy!({
-          runtimeState: ryoRuntime({ type: 'audio', url: 'https://cdn/x.mp3' }),
+          runtimeState: ryoRuntime({
+            type: 'audio',
+            assets: [{ url: 'https://cdn/x.mp3' }],
+          }),
           roundState: {},
         }),
       ).toBe('fail');
@@ -74,7 +77,10 @@ describe('presentation timeout policy', () => {
     it('ACTIVATES an image item: the picture is in the snapshot that opens it', () => {
       expect(
         RYO_GAMEPLAY_PLUGIN.presentationTimeoutPolicy!({
-          runtimeState: ryoRuntime({ type: 'image', url: 'https://cdn/x.png' }),
+          runtimeState: ryoRuntime({
+            type: 'image',
+            assets: [{ url: 'https://cdn/x.png' }],
+          }),
           roundState: {},
         }),
       ).toBe('activate');
@@ -84,7 +90,7 @@ describe('presentation timeout policy', () => {
       expect(
         RYO_GAMEPLAY_PLUGIN.presentationTimeoutPolicy!({
           runtimeState: ryoRuntime(
-            { type: 'audio', url: 'https://cdn/x.mp3' },
+            { type: 'audio', assets: [{ url: 'https://cdn/x.mp3' }] },
             2,
           ),
           roundState: {},

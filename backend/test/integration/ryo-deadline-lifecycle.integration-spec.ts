@@ -1186,9 +1186,9 @@ describe('RYO deadline lifecycle integration', () => {
    *
    * The seeded fixtures are text-only on purpose — media would mean an asset
    * record, object storage and a pipeline none of which this suite is testing.
-   * What the barrier actually reads is the narrowed `media` already inside
-   * `itemsJson`, so writing that directly exercises the real predicate on real
-   * persisted state. Everything downstream is production code.
+   * What the barrier actually reads is the ContentItem's own `media` inside
+   * `itemsJson`, so writing that shape directly exercises the real predicate on
+   * real persisted state. Everything downstream is production code.
    */
   /**
    * Poll committed state instead of sleeping a fixed interval.
@@ -1225,7 +1225,10 @@ describe('RYO deadline lifecycle integration', () => {
     for (const index of indexes) {
       items[index] = {
         ...items[index],
-        media: { type: 'audio', url: `https://cdn.example/clip-${index}.mp3` },
+        media: {
+          type: 'audio',
+          assets: [{ url: `https://cdn.example/clip-${index}.mp3` }],
+        },
       };
     }
     await database

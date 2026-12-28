@@ -164,6 +164,8 @@ export interface GameplayPluginContext {
    * timed command ignore it.
    */
   interactionDeadlineAt?: Date;
+  /** When the active interaction's question is first shown, if it says so. */
+  interactionVisibleFrom?: Date;
   /**
    * On القنبلة's `expire-team`: the instant the holder's clock ran out, which
    * can be earlier than `now`. Absent when a skip's penalty spent it.

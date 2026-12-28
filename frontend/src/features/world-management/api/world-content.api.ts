@@ -218,6 +218,18 @@ export const uploadContentItemAudio = (file: File) => {
   );
 };
 
+/** The server reads the file itself, and answers with the clip's length. */
+export const uploadContentItemVideo = (file: File) => {
+  const form = new FormData();
+  form.append("asset", file);
+  return unwrap<{
+    url: string;
+    path: string;
+    filename: string;
+    durationMs: number;
+  }>(apiClient.post("/admin/content-items/upload-video", form));
+};
+
 export const updateContentItem = (contentItemId: string, data: Payload) =>
   unwrap<ContentItem>(
     apiClient.patch(`/admin/content-items/${contentItemId}`, data),

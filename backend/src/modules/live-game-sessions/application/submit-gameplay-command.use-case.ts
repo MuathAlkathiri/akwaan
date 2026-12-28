@@ -343,6 +343,13 @@ export class SubmitGameplayCommand {
                 ),
               }
             : {}),
+          ...(round.interaction?.prompt?.visibleFrom
+            ? {
+                interactionVisibleFrom: new Date(
+                  round.interaction.prompt.visibleFrom,
+                ),
+              }
+            : {}),
           ...(clockRanOutAt ? { clockRanOutAt } : {}),
           now,
         },

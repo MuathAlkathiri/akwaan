@@ -36,6 +36,11 @@ import {
   ONE_CLUE_VALUES,
   LAQATHA_SLUG,
   MOVING_XO_SLUG,
+  CONTENT_VIDEO_DIRECTORY,
+  isRyoClipDuration,
+  READ_YOUR_OPPONENT_SLUG,
+  RETIRED_MECHANIC_SLUGS,
+  RYO_CLIP_MAX_DURATION_MS,
   MOVING_XO_AUTHORING_ANSWER_MODES,
   FORWARD_PUZZLE_SCOPE_SLUGS,
   VISUAL_PUZZLE_SCOPE_SLUGS,
@@ -113,6 +118,17 @@ export const REJECTED_LEGACY_CONTENT_FIELDS = [
   'questionType',
 ] as const;
 
+/** Challenges that put a video on the shared screen. */
+const VIDEO_CHALLENGE_SLUGS: readonly string[] = [
+  READ_YOUR_OPPONENT_SLUG,
+  MOVING_XO_SLUG,
+  ...RETIRED_MECHANIC_SLUGS,
+];
+
+const UPLOADED_CLIP_URL = new RegExp(
+  `^/uploads/${CONTENT_VIDEO_DIRECTORY.join('/')}/[A-Za-z0-9-]+\\.mp4$`,
+);
+
 export interface ContentItemCompatibilityInput {
   item: ContentItemView;
   scope?: ScopeView;
@@ -153,6 +169,7 @@ export class ContentItemCompatibilityPolicy {
     blockers.push(...this.requireClosestInteractionMode(input, referenced));
     blockers.push(...this.validateChallengeCompatibility(input, referenced));
     blockers.push(...this.validateMedia(input.item));
+    blockers.push(...this.validateVideoClip(input.item, referenced));
     blockers.push(...this.validateTop5Payload(input.item));
     blockers.push(...this.validateRakkibhaPayload(input.item, referenced));
     blockers.push(...this.validateOneCluePayload(input.item, referenced));
@@ -944,6 +961,55 @@ export class ContentItemCompatibilityPolicy {
     // No challenge-side media requirement exists: media belongs to the
     // ContentItem, so one mechanic plays text, image, audio, and video alike.
     return this.mediaBlockIssues(item.media, 'content media');
+  }
+
+  /**
+   * A video is only as playable as the challenges that know how to show one.
+   * Every other mechanic narrows it to no media and would ask about a clip
+   * nobody saw, so the item is refused there rather than on game night.
+   *
+   * «اقرأ خصمك» also waits for the clip to end before the question opens, so
+   * its clip must have passed the upload (playable everywhere) and must carry
+   * the length that upload read.
+   */
+  private validateVideoClip(
+    item: ContentItemView,
+    challengeTypes: ChallengeTypeView[],
+  ): WorldContentIssue[] {
+    if (item.media?.type !== ContentMediaType.VIDEO) return [];
+    const issues = challengeTypes
+      .filter((type) => !VIDEO_CHALLENGE_SLUGS.includes(type.slug))
+      .map((type) =>
+        issue(
+          'CONTENT_VIDEO_CHALLENGE_UNSUPPORTED',
+          `"${type.slug}" cannot show a video clip`,
+          { contentItemId: item.id, challengeTypeSlug: type.slug },
+        ),
+      );
+    if (!challengeTypes.some((type) => type.slug === READ_YOUR_OPPONENT_SLUG)) {
+      return issues;
+    }
+    const assets = item.media.assets ?? [];
+    const [clip] = assets;
+    if (assets.length !== 1 || !UPLOADED_CLIP_URL.test(clip?.url ?? '')) {
+      issues.push(
+        issue(
+          'RYO_CLIP_UPLOAD_REQUIRED',
+          'اقرأ خصمك needs exactly one clip, uploaded from the content form',
+          { contentItemId: item.id },
+        ),
+      );
+    }
+    if (!isRyoClipDuration(clip?.durationMs)) {
+      issues.push(
+        issue(
+          'RYO_CLIP_DURATION_INVALID',
+          `The clip needs its length, up to ${RYO_CLIP_MAX_DURATION_MS / 1000} seconds; upload it again`,
+          { contentItemId: item.id },
+        ),
+      );
+    }
+    return issues;
   }
 
   /**

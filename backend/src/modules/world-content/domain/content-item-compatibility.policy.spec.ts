@@ -1162,17 +1162,23 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
 
   it('accepts every medium through the same mechanic, and requires assets when a type is set', () => {
     // Media belongs to the ContentItem, so one mechanic plays text, image,
-    // audio, and video without any per-mechanic media configuration.
+    // audio, and video without any per-mechanic media configuration. What a
+    // video clip itself must be is `content-video-clip.policy.spec.ts`.
     expect(evaluate().blockers).toEqual([]);
     for (const type of [
       ContentMediaType.IMAGE,
       ContentMediaType.AUDIO,
       ContentMediaType.VIDEO,
     ]) {
+      const asset =
+        type === ContentMediaType.VIDEO
+          ? {
+              url: '/uploads/world-content/content-items/video/clip-1.mp4',
+              durationMs: 8_000,
+            }
+          : { url: '/asset' };
       expect(
-        codes({
-          item: contentItem({ media: { type, assets: [{ url: '/asset' }] } }),
-        }),
+        codes({ item: contentItem({ media: { type, assets: [asset] } }) }),
       ).toEqual([]);
     }
     expect(

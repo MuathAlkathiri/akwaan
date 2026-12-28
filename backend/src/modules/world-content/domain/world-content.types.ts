@@ -36,6 +36,8 @@ export interface ContentAssetRef {
   mimetype?: string;
   size?: number;
   altText?: string;
+  /** A video clip's length, as the upload read it from the file. */
+  durationMs?: number;
 }
 
 /**
@@ -657,6 +659,8 @@ export interface ContentItemView {
     source?: string;
     notes?: string;
     tags?: string[];
+    /** Where a clip was taken from. Admin only: metadata never enters a game. */
+    mediaSourceUrl?: string;
   };
 }
 

@@ -21,8 +21,11 @@ import { MarhalaQuestionAudio } from "./marhala-screen";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { useRyoAudioReplay } from "../hooks/use-ryo-audio-replay";
 import { QuestionVerdict } from "./question-verdict";
+import { useRyoClip } from "../hooks/use-ryo-clip";
+import { RyoClipPanel, RyoClipSlot, RyoTvClip } from "./ryo-clip";
 import {
   parseRyoItem,
+  ryoClipStartMs,
   ryoCountWindow,
   ryoNavigatorName,
   ryoNavigatorOf,
@@ -120,11 +123,13 @@ function RyoPresentationFailure({
   reason,
   canRetry,
   busy,
+  video,
   onRecover,
 }: {
   reason: "media-unavailable" | "autoplay-blocked" | "readiness-timeout";
   canRetry: boolean;
   busy: boolean;
+  video: boolean;
   onRecover: () => void;
 }) {
   // Autoplay is a different problem with a different fix: the clip is fine, the
@@ -138,7 +143,11 @@ function RyoPresentationFailure({
       data-testid="ryo-presentation-failure"
     >
       <p className="m-0 text-h3 font-normal text-[color:var(--look-on)] [font-family:var(--look-title-font)]">
-        {blocked ? "الصوت متوقف في المتصفح" : "تعذّر تحميل المقطع الصوتي"}
+        {blocked
+          ? "الصوت متوقف في المتصفح"
+          : video
+            ? "تعذّر تحميل المقطع"
+            : "تعذّر تحميل المقطع الصوتي"}
       </p>
       <p className="m-0 text-body font-bold text-[color:var(--look-on-soft)]">
         {blocked
@@ -180,7 +189,7 @@ function RyoReplayButton({
       onClick={onRequest}
       disabled={disabled}
       data-testid="ryo-replay-button"
-      aria-label="إعادة تشغيل المقطع الصوتي للجميع"
+      aria-label="إعادة تشغيل المقطع للجميع"
       className={cn("font-bold", compact && "w-full")}
     >
       {waiting
@@ -253,7 +262,9 @@ export function RyoGameplayPanel({
   const inFlightRef = useRef<string | null>(null);
   // The clip this surface is being asked to be ready for, present only on the
   // shared screen and only while a presentation is held.
-  const preloadAudioUrl = runtime.presentationSurface?.preloadAudioUrl;
+  const preloadVideoUrl = runtime.presentationSurface?.preloadVideoUrl;
+  const preloadUrl =
+    runtime.presentationSurface?.preloadAudioUrl ?? preloadVideoUrl;
   // Readiness that actually means something — and, since M3.1, readiness that
   // can come back **negative**.
   //
@@ -262,16 +273,18 @@ export function RyoGameplayPanel({
   // that: it reports success for a clip that will never play, and the question
   // then burns its blind window in silence. So this produces a verdict, and only
   // one of its three values releases the barrier.
-  const preloadRef = useRef<HTMLAudioElement | null>(null);
+  const preloadRef = useRef<HTMLMediaElement | null>(null);
   const [audioVerdict, setAudioVerdict] = useState<{
     url: string;
     verdict: "ready" | "media-unavailable" | "autoplay-blocked";
   } | null>(null);
+  // Counts the host's retries, each of which loads the clip afresh.
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const verdict =
-    preloadAudioUrl && audioVerdict?.url === preloadAudioUrl
+    preloadUrl && audioVerdict?.url === preloadUrl
       ? audioVerdict.verdict
       : undefined;
-  const audioGateOpen = !preloadAudioUrl || verdict === "ready";
+  const audioGateOpen = !preloadUrl || verdict === "ready";
 
   /**
    * Prove the clip can actually be *heard*, not merely that it downloaded.
@@ -325,18 +338,25 @@ export function RyoGameplayPanel({
   );
 
   useEffect(() => {
-    if (!preloadAudioUrl) return;
+    if (!preloadUrl) return;
     setAudioVerdict(null);
     // Bounded, and deliberately shorter than the server's own timeout so the
     // surface that knows *why* it is slow is the one that reports it. A stall
     // is a failure now, not a silent pass: the clock does not start on a clip
     // that never arrived.
     const timer = setTimeout(
-      () => void settleAudio(preloadAudioUrl, "media-unavailable"),
+      // A verdict already in stands: a clip that arrived has not stalled just
+      // because the phones are still on their way.
+      () =>
+        setAudioVerdict((current) =>
+          current?.url === preloadUrl
+            ? current
+            : { url: preloadUrl, verdict: "media-unavailable" },
+        ),
       RYO_AUDIO_READY_TIMEOUT_MS,
     );
     return () => clearTimeout(timer);
-  }, [preloadAudioUrl, settleAudio]);
+  }, [preloadUrl, loadAttempt]);
   const failure = runtime.presentationSurface?.failure;
   const [recovering, setRecovering] = useState(false);
   // A ref, not the state above. Three presses inside one tick do not re-render
@@ -386,8 +406,8 @@ export function RyoGameplayPanel({
 
     if (failure?.reason === "autoplay-blocked") {
       void probePlayable().then((next) => {
-        if (preloadAudioUrl)
-          setAudioVerdict({ url: preloadAudioUrl, verdict: next });
+        if (preloadUrl)
+          setAudioVerdict({ url: preloadUrl, verdict: next });
         void send(next === "ready" ? "ready" : next);
       });
       return;
@@ -399,7 +419,7 @@ export function RyoGameplayPanel({
     runtime,
     failure,
     probePlayable,
-    preloadAudioUrl,
+    preloadUrl,
   ]);
 
   useEffect(() => {
@@ -408,7 +428,7 @@ export function RyoGameplayPanel({
     // says so explicitly; the server records it and leaves the barrier up,
     // which is what keeps the gameplay clock stopped. Still probing means say
     // nothing yet.
-    const outcome = preloadAudioUrl
+    const outcome = preloadUrl
       ? verdict === undefined
         ? undefined
         : verdict === "ready"
@@ -459,7 +479,7 @@ export function RyoGameplayPanel({
     presentationReadySocket,
     connectionEpoch,
     audioGateOpen,
-    preloadAudioUrl,
+    preloadUrl,
     verdict,
   ]);
   const remainingMs = useInteractionDeadline(prompt?.deadlineAt, terminal);
@@ -498,9 +518,10 @@ export function RyoGameplayPanel({
   // The clip exists for this item. The URL does not travel to a phone — only
   // the shared screen plays it — so presence, not address, is what gates the
   // control here.
-  const hasAudio = item?.media?.type === "audio";
+  const hasClip =
+    item?.media?.type === "audio" || item?.media?.type === "video";
   const replay = useRyoAudioReplay(runtime, {
-    hasAudio: Boolean(hasAudio),
+    hasAudio: hasClip,
     itemIndex,
     eligiblePhase:
       String(round?.modeState.phase ?? "") === "collecting" && !terminal,
@@ -635,11 +656,17 @@ export function RyoGameplayPanel({
   const visibleFromMs = prompt?.visibleFrom
     ? Date.parse(prompt.visibleFrom)
     : undefined;
+  // A video clip runs between the count and the question.
+  const clipStartMs = ryoClipStartMs(item, visibleFromMs);
+  const countEndMs = clipStartMs ?? visibleFromMs;
   const liveCount =
     interaction && !terminal && !awaiting
       ? ryoCountWindow({
           itemIndex,
-          visibleFrom: prompt?.visibleFrom,
+          visibleFrom:
+            clipStartMs === undefined
+              ? prompt?.visibleFrom
+              : new Date(clipStartMs).toISOString(),
           serverNowMs,
         })
       : undefined;
@@ -650,9 +677,9 @@ export function RyoGameplayPanel({
   if (
     interaction?.id &&
     !liveCount &&
-    visibleFromMs !== undefined &&
-    Number.isFinite(visibleFromMs) &&
-    serverNowMs >= visibleFromMs
+    countEndMs !== undefined &&
+    Number.isFinite(countEndMs) &&
+    serverNowMs >= countEndMs
   ) {
     countOverFor.current = interaction.id;
   }
@@ -661,10 +688,71 @@ export function RyoGameplayPanel({
   // Answer controls stay hidden until the question is visible: the server
   // refuses an early answer (`RYO_ITEM_NOT_STARTED`), and the count is not a
   // head start.
+  // Held once it opens, for the count's reason: the clip must not come back.
+  const openedFor = useRef<string | undefined>(undefined);
   const questionStarted =
     visibleFromMs === undefined ||
     !Number.isFinite(visibleFromMs) ||
-    serverNowMs >= visibleFromMs;
+    serverNowMs >= visibleFromMs ||
+    (interaction !== undefined && openedFor.current === interaction.id);
+  if (questionStarted && !awaiting) openedFor.current = interaction?.id;
+  /** The clip has the screen; the question is not up yet. */
+  const clipStage =
+    clipStartMs !== undefined &&
+    !awaiting &&
+    !terminal &&
+    !count &&
+    !questionStarted;
+  const clip = useRyoClip({
+    url: phone
+      ? undefined
+      : (preloadVideoUrl ??
+        (item?.media?.type === "video" ? item.media.url : undefined)),
+    itemKey: interaction?.id,
+    startMs: clipStartMs,
+    serverNowMs,
+    running:
+      clipStage && clipStartMs !== undefined && serverNowMs >= clipStartMs,
+    replayable:
+      clipStartMs !== undefined &&
+      !awaiting &&
+      !terminal &&
+      !confronting &&
+      questionStarted &&
+      remainingMs !== 0,
+    replaySignal: replay.signal,
+  });
+  // The barrier's verdict on the clip, from the element that loaded it. One
+  // probe per load: rewinding after it makes a browser announce arrival again.
+  const clipElement = clip.element;
+  useEffect(() => {
+    if (!awaiting || !preloadUrl) return;
+    if (preloadVideoUrl) preloadRef.current = clipElement;
+    const element = preloadRef.current;
+    if (!element) return;
+    let probed = false;
+    const onArrived = () => {
+      if (probed) return;
+      probed = true;
+      void settleAudio(preloadUrl);
+    };
+    const onBroken = () => void settleAudio(preloadUrl, "media-unavailable");
+    element.addEventListener("canplaythrough", onArrived);
+    element.addEventListener("error", onBroken);
+    if (element.error) onBroken();
+    else if (element.readyState >= 4) onArrived();
+    return () => {
+      element.removeEventListener("canplaythrough", onArrived);
+      element.removeEventListener("error", onBroken);
+    };
+  }, [
+    awaiting,
+    preloadUrl,
+    preloadVideoUrl,
+    clipElement,
+    settleAudio,
+    loadAttempt,
+  ]);
   const canAct = canSubmit && questionStarted && !count;
   // The first read is sent as soon as it is picked, and again if a send was
   // lost: a gold button must never stand for a read the server does not have.
@@ -780,11 +868,13 @@ export function RyoGameplayPanel({
     : undefined;
 
   const audioItem = item?.media?.type === "audio";
+  const videoItem = clipStartMs !== undefined;
   const rayColor = useRyoRayColor();
   const { onCountStep } = useRyoTvSounds({
     enabled: !phone,
     interactionId: interaction?.id,
-    questionVisible: Boolean(item) && !count && !outcomePayload && !awaiting,
+    questionVisible:
+      Boolean(item) && !count && !clipStage && !outcomePayload && !awaiting,
     visibleFromMs,
     serverNowMs,
     answerLocked,
@@ -794,7 +884,7 @@ export function RyoGameplayPanel({
       !terminal &&
       !outcomePayload &&
       String(round?.modeState.phase ?? "collecting") === "collecting",
-    audioItem,
+    audioItem: audioItem || videoItem,
     outcome:
       outcomePayload && interaction && reached("answer")
         ? {
@@ -850,11 +940,21 @@ export function RyoGameplayPanel({
               reason={failure.reason}
               canRetry={failure.canRetry}
               busy={recovering}
-              onRecover={recoverPresentation}
+              video={preloadVideoUrl !== undefined}
+              onRecover={() => {
+                // A clip that did not arrive has to be asked for again, or the
+                // reopened barrier would only hear the old verdict.
+                if (preloadUrl && failure.reason !== "autoplay-blocked") {
+                  if (preloadVideoUrl) clip.reload();
+                  else preloadRef.current?.load();
+                  setLoadAttempt((attempt) => attempt + 1);
+                }
+                recoverPresentation();
+              }}
             />
           ) : (
             <AkwaanLoader
-              label={preloadAudioUrl ? "نحمّل المقطع…" : "نجهّز التحدي…"}
+              label={preloadUrl ? "نحمّل المقطع…" : "نجهّز التحدي…"}
             />
           )}
           {/* The whole point of the barrier: buffer the clip BEFORE the clock
@@ -862,19 +962,17 @@ export function RyoGameplayPanel({
               exists to load, and then to be *probed*, because bytes arriving is
               not the same as sound coming out. It stays mounted through a
               failure so the host's retry has something to re-probe. */}
-          {preloadAudioUrl && (
+          {preloadVideoUrl ? (
+            <RyoClipSlot element={clip.element} className="hidden" />
+          ) : preloadUrl ? (
             <audio
               ref={preloadRef}
               data-testid="ryo-audio-preload"
-              src={getMediaUrl(preloadAudioUrl)}
+              src={getMediaUrl(preloadUrl)}
               preload="auto"
               className="hidden"
-              onCanPlayThrough={() => void settleAudio(preloadAudioUrl)}
-              onError={() =>
-                void settleAudio(preloadAudioUrl, "media-unavailable")
-              }
             />
-          )}
+          ) : null}
         </div>
       </ChallengeFrame>
     );
@@ -896,7 +994,7 @@ export function RyoGameplayPanel({
   if (phone) {
     const completed = runtime.modeState.phase === "completed";
     const replayControl =
-      audioItem && questionStarted && !count ? (
+      hasClip && questionStarted && !count ? (
         <div className="shrink-0" data-testid="ryo-phone-replay">
           <RyoReplayButton
             compact
@@ -976,6 +1074,12 @@ export function RyoGameplayPanel({
       );
     } else if (count && countStartAt !== undefined) {
       body = <RyoPhoneCount startAt={countStartAt} />;
+    } else if (clipStage) {
+      body = (
+        <RyoPhoneWaiting testId="ryo-phone-clip">
+          تابعوا المقطع على الشاشة
+        </RyoPhoneWaiting>
+      );
     } else if (!item || !questionStarted) {
       body = (
         <RyoPhoneWaiting testId="ryo-phone-between-items">
@@ -1149,6 +1253,19 @@ export function RyoGameplayPanel({
     );
   }
 
+  if (clipStage) {
+    return (
+      <div className="flex min-h-0 flex-1 flex-col" data-testid="ryo-tv">
+        <RyoTvClip
+          clip={clip}
+          itemIndex={itemIndex}
+          {...(scope ? { scope } : {})}
+          rayColor={rayColor}
+        />
+      </div>
+    );
+  }
+
   if (!item || !questionStarted) {
     return (
       <div
@@ -1160,6 +1277,15 @@ export function RyoGameplayPanel({
     );
   }
 
+  const replayControl = runtime.availableActions.includes(
+    "mode:request-ryo-replay",
+  ) ? (
+    <RyoReplayButton
+      onRequest={requestReplay}
+      disabled={!replay.canRequest || replaySending}
+      cooldownMs={replay.cooldownMs}
+    />
+  ) : null;
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="ryo-tv">
       <RyoTvQuestion
@@ -1181,18 +1307,13 @@ export function RyoGameplayPanel({
                     // running after the deadline is talking over the reveal.
                     stopped={terminal || remainingMs === 0}
                   />
-                  {runtime.availableActions.includes(
-                    "mode:request-ryo-replay",
-                  ) && (
-                    <RyoReplayButton
-                      onRequest={requestReplay}
-                      disabled={!replay.canRequest || replaySending}
-                      cooldownMs={replay.cooldownMs}
-                    />
-                  )}
+                  {replayControl}
                 </>
               ),
             }
+          : {})}
+        {...(videoItem
+          ? { clip: <RyoClipPanel clip={clip}>{replayControl}</RyoClipPanel> }
           : {})}
       />
     </div>

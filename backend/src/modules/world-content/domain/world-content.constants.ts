@@ -1,3 +1,5 @@
+import { CLIP_MAX_DURATION_MS } from '../../../common/uploads/mp4-clip';
+
 /**
  * Domain vocabulary for the World Content architecture
  * (World -> Scope -> ChallengeType -> ContentItem).
@@ -147,6 +149,22 @@ export const TOP5_TEAM_PLACES = TOP5_ENTRY_COUNT / 2;
 /** Seconds one team has to decide keep-or-give on the card in front of it. */
 /** Each card waits this long; on expiry it stays with the team deciding it. */
 export const TOP5_TURN_SECONDS = Number(process.env.TOP5_TURN_SECONDS ?? 30);
+
+/** «اقرأ خصمك», the one challenge that plays a video clip before its question. */
+export const READ_YOUR_OPPONENT_SLUG = 'read-your-opponent';
+/** Where the clip upload stores its files, and so where a clip must come from. */
+export const CONTENT_VIDEO_DIRECTORY = [
+  'world-content',
+  'content-items',
+  'video',
+];
+/** The longest clip a question may open with. */
+export const RYO_CLIP_MAX_DURATION_MS = CLIP_MAX_DURATION_MS;
+export const isRyoClipDuration = (value: unknown): value is number =>
+  typeof value === 'number' &&
+  Number.isInteger(value) &&
+  value > 0 &&
+  value <= RYO_CLIP_MAX_DURATION_MS;
 
 /**
  * "ركّبها" — asymmetric visual assembly. Each puzzle has one private reference

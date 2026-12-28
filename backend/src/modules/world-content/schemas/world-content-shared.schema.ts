@@ -21,6 +21,7 @@ export const ContentAssetDefinition = {
   mimetype: { type: String, trim: true },
   size: { type: Number },
   altText: { type: String, trim: true },
+  durationMs: { type: Number },
 };
 
 export const ContentAssetSubSchema = new MongooseSchema(

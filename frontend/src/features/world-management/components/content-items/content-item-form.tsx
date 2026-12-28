@@ -39,6 +39,7 @@ import {
 import { offeredToAuthors } from "../../services/world-content-forms";
 import { FormIssueList } from "../shared";
 import { UploadField } from "../shared/upload-field";
+import { VideoClipFields } from "./video-clip-fields";
 import { AudioUploadField } from "../shared/audio-upload-field";
 import {
   uploadContentItemAsset,
@@ -746,12 +747,34 @@ export function ContentItemForm({
           }}
         />
       )}
-      {values.mediaType !== "none" && values.mediaType !== "image" && (
+      {values.mediaType === "video" && (
+        <VideoClipFields
+          value={{
+            url: values.mediaUrls.find((url) => url.trim()),
+            durationMs: values.mediaDurationMs,
+            sourceUrl: values.mediaSourceUrl,
+          }}
+          disabled={uploading}
+          onBusy={setUploading}
+          onChange={(next) =>
+            set({
+              ...("url" in next
+                ? {
+                    mediaUrls: next.url ? [next.url] : [],
+                    mediaDurationMs: next.durationMs,
+                  }
+                : {}),
+              ...(next.sourceUrl !== undefined
+                ? { mediaSourceUrl: next.sourceUrl }
+                : {}),
+            })
+          }
+        />
+      )}
+      {values.mediaType === "audio" && (
         <div>
           <label className="mb-1.5 block text-small font-medium">
-            {values.mediaType === "audio"
-              ? "أو رابط الصوت (اختياري)"
-              : "روابط الوسائط (سطر لكل رابط)"}
+            أو رابط الصوت (اختياري)
           </label>
           <Textarea
             rows={2}
