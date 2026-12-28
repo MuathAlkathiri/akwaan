@@ -32,6 +32,8 @@ export interface ReserveInput {
   provider: string;
   model: string;
   expected: ReserveExpected;
+  /** A smaller limit for this job than a batch's; never a larger one. */
+  jobCapMicros?: number;
   now?: Date;
 }
 
@@ -346,7 +348,10 @@ export class EngineBudgetService {
             input.expected as ExpectedTokens,
           );
 
-    const batchCap = this.batchCapMicros();
+    const batchCap = Math.min(
+      this.batchCapMicros(),
+      input.jobCapMicros ?? Number.POSITIVE_INFINITY,
+    );
     if (amount > batchCap) {
       throw new BudgetExceededError('batch', amount, batchCap);
     }

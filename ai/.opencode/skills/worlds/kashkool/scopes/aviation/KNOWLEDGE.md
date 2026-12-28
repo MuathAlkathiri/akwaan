@@ -46,6 +46,11 @@ is not in code (see `SCOPE.md`).
 | `flight-firsts` | أول مرة في السما | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `aircraft-number` | أرقام الطيارات | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `aviation-year` | متى صارت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `airport-distance` | كم بينهم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+
+`airport-distance` (2026-12-28) is fed by the engine's fact store: its
+`factRecipe` names the dataset and the code works out every number. It opens by
+itself once the store is on and holds its facts.
 
 ## Machine-Readable Family Catalog
 
@@ -341,6 +346,46 @@ is not in code (see `SCOPE.md`).
         }
       ],
       "capacity": 50
+    },
+    {
+      "familyKey": "airport-distance",
+      "name": "كم بينهم؟",
+      "description": "المسافة بخط مستقيم بين مدينتين معروفتين، من إحداثيات المطارات. الكود يحسب الرقم، والسؤال يقول «بخط مستقيم».",
+      "playerSolve": "تقيسها على رحلة ركبتها.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "تنفتح لحالها إذا اشتغل مخزن الحقائق وصار لها حقائق مؤكدة (2026-12-28).",
+      "variants": [
+        {
+          "key": "straight-line",
+          "name": "خط مستقيم",
+          "brief": "«كم كيلو بين {مدينة} و{مدينة} بخط مستقيم؟»"
+        }
+      ],
+      "factRecipe": {
+        "kind": "computed",
+        "opensWithFacts": true,
+        "dataset": "airport-distances",
+        "asks": [
+          {
+            "variant": "straight-line",
+            "value": "number",
+            "unit": "كيلو",
+            "prompt": "كم كيلو بين {from} و{to} بخط مستقيم؟"
+          }
+        ]
+      }
     }
   ]
 }

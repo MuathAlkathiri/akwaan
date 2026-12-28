@@ -2371,6 +2371,37 @@ describe('automatic batches', () => {
     });
   });
 
+  it('holds a batch a person starts to a store-fed family’s unasked facts', async () => {
+    const byHand = (over: object = {}) => ({ ...request(MECHANIC), ...over });
+    const fed = setUp({ families: [family({ storeFed: true })] });
+    expect(
+      await fed.service.preflight(byHand({ targetCount: 4 })),
+    ).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'BATCH_EXCEEDS_FAMILY_ROOM',
+      maxTargetCount: 3,
+    });
+    expect(fed.planned.mock.calls[0][0].scopeDiversityConstraints).toEqual({
+      roomLeft: { f: { total: 3 } },
+    });
+
+    const used = setUp({
+      families: [family({ storeFed: true })],
+      history: ['a', 'b', 'c', 'd', 'e'].map((key) => made(key)),
+    });
+    expect(await used.service.preflight(byHand())).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'ALL_FAMILIES_USED_UP',
+    });
+
+    // Any other family is planned by hand exactly as before.
+    const plain = setUp();
+    await plain.service.preflight(byHand());
+    expect(
+      plain.planned.mock.calls[0][0].scopeDiversityConstraints,
+    ).toBeUndefined();
+  });
+
   it('gives back what a service outage dropped', async () => {
     const { service, planned } = setUp({
       history: [made('a'), made('b', { serviceDropped: true })],
