@@ -150,7 +150,7 @@ This year and the last are searched month by month, older ones year by year.
       "capacity": 60,
       "factRecipe": {
         "kind": "changing",
-        "subject": "a trend that many people joined, wore, ate, sang, filmed or bought: a toy, a product, a game, a song, a sound, a dance, a challenge, a meme, a character, a food or drink, a photo style or filter, a beauty or fashion look, or a decoration theme. Any year. What girls and teenagers love counts as much as anything else",
+        "subject": "a trend that many people joined, wore, ate, sang, filmed or bought: a toy, a product, a game, a song, a sound, a dance, a challenge, a meme, a character, a food or drink, a photo style or filter, a beauty or fashion look, a decoration theme, or something many people posted in the same way. One thing with a name of its own, not a kind of thing. Any year. What girls and teenagers love counts as much as anything else",
         "forms": [
           "toy",
           "product",
@@ -164,8 +164,21 @@ This year and the last are searched month by month, older ones year by year.
           "food or drink",
           "photo style or filter",
           "beauty or fashion look",
-          "decoration theme"
+          "decoration theme",
+          "social media trend"
         ],
+        "formWords": {
+          "social media trend": ["trend", "viral", "ترند", "تريند"]
+        },
+        "leaveOut": [
+          "general style, colour or material",
+          "product category",
+          "song named only in a chart or playlist",
+          "event or advert campaign",
+          "app or website"
+        ],
+        "mustSpread": true,
+        "ownLine": ["song"],
         "search": {
           "discover": [
             {
@@ -240,7 +253,7 @@ This year and the last are searched month by month, older ones year by year.
           ],
           "known": [
             {
-              "q": "{name} السعودية",
+              "q": "ترند {name} السعودية",
               "country": "sa",
               "language": "ar"
             },
@@ -272,6 +285,17 @@ This year and the last are searched month by month, older ones year by year.
         },
         "oldestYear": 2005,
         "asks": [
+          {
+            "variant": "what-people-do",
+            "opensWithFacts": true,
+            "value": "phrase",
+            "forms": [
+              "social media trend"
+            ],
+            "find": "what people post or do in it, in a few words from an Arabic page when one says it",
+            "prompt": "وش ينشرون في ترند {name}؟",
+            "reason": "{value}: هذا في ترند {name}."
+          },
           {
             "variant": "what-people-do",
             "opensWithFacts": true,
@@ -447,7 +471,8 @@ This year and the last are searched month by month, older ones year by year.
             "saudi-news",
             "saudi-official",
             "saudi-year-list",
-            "arabic-pages"
+            "arabic-pages",
+            "saudi-social"
           ],
           "atLeast": 2,
           "older": {

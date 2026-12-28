@@ -8,6 +8,7 @@ import {
   type FactSaudiEvidence,
   type FactSource,
   type FactStatus,
+  type FactTrail,
 } from '../domain/engine-facts';
 import { FACT_KINDS, type FactKind } from '../domain/fact-recipe';
 
@@ -31,6 +32,7 @@ export class EngineFactDocument implements EngineFact {
   @Prop({ type: String, default: null }) valueKey!: string | null;
   @Prop({ type: Number, default: null }) year!: number | null;
   @Prop({ type: Number, default: null }) month!: number | null;
+  @Prop({ type: Number, default: null }) madeYear?: number | null;
   @Prop({ type: String, enum: ['easy', 'medium'], default: 'medium' })
   difficulty!: 'easy' | 'medium';
   @Prop({ type: SchemaTypes.Mixed, default: [] }) sources!: FactSource[];
@@ -45,6 +47,8 @@ export class EngineFactDocument implements EngineFact {
   reason!: FactReason | null;
   @Prop({ type: Date, required: true }) checkedAt!: Date;
   @Prop({ type: Date, default: null }) recheckAt!: Date | null;
+  @Prop({ type: SchemaTypes.Mixed, default: null }) trail?: FactTrail | null;
+  @Prop({ type: Number }) rules?: number;
 }
 
 export const EngineFactSchema =

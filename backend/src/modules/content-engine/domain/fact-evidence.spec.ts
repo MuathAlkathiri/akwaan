@@ -3,11 +3,11 @@ import {
   independentSources,
   judgeFact,
   readableFirst,
-  siteOf,
   type FoundPage,
   type ReadPage,
   type SubjectReading,
 } from './fact-evidence';
+import { siteOf } from './site-of';
 
 const NOW = new Date('2026-12-28T00:00:00Z');
 const query = [{ q: '{name}' }];
@@ -57,7 +57,7 @@ const row = (
   value = '',
   answer = value ? 0 : -1,
   ask = value ? 0 : -1,
-) => ({ page: at, ask, about: true, sentence, value, answer });
+) => ({ page: at, ask, about: true, called: '', sentence, value, answer });
 const reading = (over: Partial<SubjectReading> = {}): SubjectReading => ({
   topic: 'fine',
   form: '',
@@ -67,6 +67,9 @@ const reading = (over: Partial<SubjectReading> = {}): SubjectReading => ({
   englishName: 'Testa',
   year: null,
   month: null,
+  yearPage: -1,
+  yearSentence: '',
+  madeYear: null,
   pages: [
     row(
       0,
@@ -83,7 +86,17 @@ const judge = (
   pages = [WIKI, ARABIC, SHOP],
   recipe = BRAND,
   found: FoundPage[] = [],
-) => judgeFact({ recipe, reading: reading(over), pages, found, now: NOW });
+  more: { subject?: string[]; social?: FoundPage[] } = {},
+) =>
+  judgeFact({
+    recipe,
+    subject: more.subject ?? ['تيستا', 'Testa'],
+    reading: reading(over),
+    pages,
+    found,
+    social: more.social ?? [],
+    now: NOW,
+  });
 
 describe('a fixed fact', () => {
   it('stands on two independent pages, and shows our own country name', () => {
@@ -156,9 +169,15 @@ describe('a fixed fact', () => {
   });
 
   it('a name no page writes is not shown', () => {
-    expect(judge({ arabicName: 'تستوش', englishName: 'Tstosh' }).reason).toBe(
-      'NAME_NOT_FOUND',
-    );
+    expect(
+      judge(
+        { arabicName: 'تستوش', englishName: 'Tstosh' },
+        undefined,
+        BRAND,
+        [],
+        { subject: ['تستوش', 'Tstosh'] },
+      ).reason,
+    ).toBe('NAME_NOT_FOUND');
   });
 
   it('a name that holds the answer is no question', () => {
@@ -175,6 +194,9 @@ describe('a fixed fact', () => {
           pages: [row(0, 'Swedish Testa is a Swedish company.', 'Swedish')],
         },
         [page],
+        BRAND,
+        [],
+        { subject: ['Swedish Testa'] },
       ).reason,
     ).toBe('ANSWER_IN_NAME');
   });
@@ -203,6 +225,63 @@ describe('a fixed fact', () => {
       status: 'stopped',
       reason: 'BANNED_TOPIC',
     });
+  });
+});
+
+describe('a brand with two right answers', () => {
+  const moved = (text: string) =>
+    judge(
+      {
+        pages: [
+          row(0, 'Testa was founded in Sweden.', 'Sweden'),
+          row(1, ARABIC.text.split('\n')[0], 'سويدية'),
+          row(2),
+        ],
+      },
+      [{ ...WIKI, text }, ARABIC, SHOP],
+    );
+
+  it('is a dispute when a page gives it another home today', () => {
+    expect(
+      moved(
+        'Testa was founded in Sweden.\nTesta is an Italian house based in Milan.',
+      ),
+    ).toMatchObject({ status: 'disputed', reason: 'SOURCES_DISAGREE' });
+    expect(
+      moved('Testa was founded in Sweden.\nIt is headquartered in Paris.')
+        .reason,
+    ).toBe('SOURCES_DISAGREE');
+  });
+
+  it('is none when only its owner is of another country', () => {
+    expect(
+      moved(
+        'Testa was founded in Sweden.\nTesta is a clothing brand owned by a Japanese group.',
+      ).status,
+    ).toBe('confirmed');
+  });
+});
+
+describe('a page that only lists the thing', () => {
+  const listed = (called: string, sentence: string) =>
+    judge({
+      pages: [
+        reading().pages[0],
+        { ...row(1, sentence, 'سويدية'), about: false, called },
+        row(2),
+      ],
+    }).status;
+
+  it('proves it by a sentence that names it, and by no other', () => {
+    expect(listed('تيستا', ARABIC.text.split('\n')[0])).toBe('confirmed');
+    expect(listed('', ARABIC.text.split('\n')[0])).toBe('single-source');
+  });
+
+  it('shows it is known here', () => {
+    const mall = { ...row(2), about: false, called: 'تيستا' };
+    expect(
+      judge({ pages: [...reading().pages.slice(0, 2), mall] }).status,
+    ).toBe('confirmed');
   });
 });
 
@@ -252,6 +331,23 @@ describe('sources that depend on each other', () => {
 });
 
 describe('a trend', () => {
+  const judge = (
+    over: Partial<SubjectReading>,
+    pages: ReadPage[],
+    recipe: FactRecipe,
+    found: FoundPage[] = [],
+    social: FoundPage[] = [],
+    subject = ['زوزو', 'Zuzu'],
+  ) =>
+    judgeFact({
+      recipe,
+      subject,
+      reading: reading(over),
+      pages,
+      found,
+      social,
+      now: NOW,
+    });
   const TREND: FactRecipe = {
     ...BRAND,
     kind: 'changing',
@@ -273,6 +369,7 @@ describe('a trend', () => {
         'saudi-official',
         'saudi-year-list',
         'arabic-pages',
+        'saudi-social',
       ],
       atLeast: 2,
       older: { years: 2, atLeast: 3 },
@@ -309,6 +406,8 @@ describe('a trend', () => {
     arabicName: 'زوزو',
     englishName: 'Zuzu',
     year: 2026,
+    yearPage: 0,
+    yearSentence: 'It became a craze in 2026.',
     pages: [
       row(0, 'Zuzu is a toy made by Toyland.', 'Toyland'),
       row(1, 'The plush toy Zuzu comes from the maker Toyland.', 'Toyland'),
@@ -379,11 +478,134 @@ describe('a trend', () => {
       text: one.text.replace('2026', '2019'),
     }));
     expect(
-      judge(trend({ year: 2019 }), [...old, NEWS, STORE], TREND).reason,
+      judge(
+        trend({ year: 2019, yearSentence: 'It became a craze in 2019.' }),
+        [...old, NEWS, STORE],
+        TREND,
+      ).reason,
     ).toBe('NOT_KNOWN_HERE');
     expect(
       judge(trend({ year: 2025 }), [...GLOBAL, NEWS, STORE], TREND),
     ).toMatchObject({ year: null, reason: 'NOT_KNOWN_HERE' });
+  });
+
+  it('takes the wording the pages use', () => {
+    const news = {
+      ...NEWS,
+      title: 'ترند الزوزو',
+      text: 'اجتاح ترند الزوزو محلات الرياض.',
+    };
+    expect(
+      judge(
+        trend({
+          arabicName: 'لوك زوزو',
+          pages: [
+            ...trend().pages!.slice(0, 2),
+            { ...row(2), called: 'الزوزو' },
+            row(3),
+          ],
+        }),
+        [...GLOBAL, news, { ...STORE, text: 'متوفرة', title: 'ترند زوزو' }],
+        TREND,
+        [],
+        [],
+        ['لوك زوزو'],
+      ),
+    ).toMatchObject({ status: 'confirmed', name: 'الزوزو' });
+  });
+
+  it('refuses another thing with a similar name', () => {
+    const pages = [...GLOBAL, NEWS, STORE].map((one) => ({
+      ...one,
+      title: one.title.replace(/زوزو/, 'زوزو العملاق'),
+      text: one.text.replace(/زوزو/, 'زوزو العملاق'),
+    }));
+    expect(
+      judge(
+        trend({
+          arabicName: 'زوزو العملاق',
+          englishName: '',
+          pages: trend().pages!.map((one) => ({
+            ...one,
+            called: 'زوزو العملاق',
+          })),
+        }),
+        pages,
+        TREND,
+        [],
+        [],
+        ['زوزو'],
+      ).reason,
+    ).toBe('NAME_NOT_FOUND');
+  });
+
+  describe('posts', () => {
+    const posts = ['made_up_a', 'made_up_b'].map((who) => ({
+      url: `https://www.tiktok.com/@${who}/video/1`,
+      title: 'ترند زوزو في الرياض',
+      snippet: '',
+    }));
+    const only = (pages: ReadPage[], social: FoundPage[]) =>
+      judge(trend(), pages, TREND, [], social);
+
+    it('add to another kind of evidence, and never stand alone', () => {
+      expect(only([...GLOBAL, NEWS], posts)).toMatchObject({
+        status: 'confirmed',
+        value: 'Toyland',
+      });
+      expect(only(GLOBAL, posts).reason).toBe('NOT_KNOWN_HERE');
+      expect(only([...GLOBAL, NEWS], [posts[0], posts[0]]).reason).toBe(
+        'NOT_KNOWN_HERE',
+      );
+    });
+
+    it('prove no answer and no year', () => {
+      const [first] = GLOBAL;
+      expect(only([first, NEWS, STORE], posts).status).not.toBe('confirmed');
+      const undated = GLOBAL.map((one) => ({
+        ...one,
+        text: one.text.replace(' It became a craze in 2026.', ''),
+      }));
+      expect(
+        only(
+          [...undated, NEWS],
+          posts.map((post) => ({ ...post, snippet: 'ترند 2026' })),
+        ),
+      ).toMatchObject({ year: null, reason: 'NOT_KNOWN_HERE' });
+    });
+  });
+
+  it('an old song nothing dates is held to the harder rule', () => {
+    const verdict = judge(
+      trend({
+        year: 2026,
+        yearSentence: 'Zuzu is a toy made by Toyland.',
+        madeYear: 1998,
+      }),
+      [...GLOBAL, NEWS, STORE],
+      TREND,
+    );
+    expect(verdict).toMatchObject({
+      year: null,
+      madeYear: 1998,
+      reason: 'NOT_KNOWN_HERE',
+    });
+  });
+
+  it('a wide form needs its own word in the sentence', () => {
+    const wide = {
+      ...TREND,
+      formWords: { toy: ['trend'] },
+    };
+    expect(judge(trend(), [...GLOBAL, NEWS, STORE], wide).reason).toBe(
+      'FORM_UNCLEAR',
+    );
+    expect(
+      judge(trend(), [...GLOBAL, NEWS, STORE], {
+        ...TREND,
+        formWords: { toy: ['toy'] },
+      }).status,
+    ).toBe('confirmed');
   });
 
   it.each([

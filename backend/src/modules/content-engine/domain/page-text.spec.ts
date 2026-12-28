@@ -40,4 +40,21 @@ describe('the text of a page', () => {
     expect(partsNaming(text, ['تيستا'], 200)).toBe('before\nتيستا شركة\nafter');
     expect(partsNaming(text, ['nothing'], 200)).toHaveLength(200);
   });
+
+  it('does not end a tag at a mark inside its quotes', () => {
+    expect(pageText('<p data-x="a > b" class=\'c>d\'>one</p>').text).toBe(
+      'one',
+    );
+  });
+
+  it('shows what is written about it, and not the page’s menu', () => {
+    const about =
+      'Testa is a clothing company that began in Sweden many long years ago.';
+    const text = [
+      ...Array.from({ length: 80 }, (_x, at) => `Testa menu ${at}`),
+      about,
+      ...Array.from({ length: 80 }, (_x, at) => `Other menu ${at}`),
+    ].join('\n');
+    expect(partsNaming(text, ['Testa'], 300)).toContain(about);
+  });
 });

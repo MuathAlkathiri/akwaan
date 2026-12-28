@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { SchemaTypes } from 'mongoose';
+import type { FactTrail } from '../domain/engine-facts';
 
 export const FACT_RUN_STATUSES = ['running', 'done', 'failed'] as const;
 export type FactRunStatus = (typeof FACT_RUN_STATUSES)[number];
@@ -17,6 +18,8 @@ export const FACT_RUN_ENDS = [
   'error',
   /** The server stopped under it. */
   'interrupted',
+  /** An admin stopped it. */
+  'stopped',
 ] as const;
 export type FactRunEnd = (typeof FACT_RUN_ENDS)[number];
 
@@ -41,6 +44,13 @@ export class EngineFactRunDocument {
   /** Facts looked at, by what became of them. */
   @Prop({ type: SchemaTypes.Mixed, default: {} })
   counts!: Record<string, number>;
+  /** The rules of its searches; those of older ones are made again. */
+  @Prop({ type: Number }) rules?: number;
+  /** An admin asked it to stop; it does before its next subject. */
+  @Prop({ type: Boolean }) stopAsked?: boolean;
+  /** Things no page could be read about: they are not kept as facts. */
+  @Prop({ type: SchemaTypes.Mixed, default: [] })
+  unread!: Array<{ names: string[]; trail: FactTrail }>;
   @Prop({ type: Date, required: true }) aliveAt!: Date;
   @Prop({ type: Date, default: null }) endedAt!: Date | null;
 }

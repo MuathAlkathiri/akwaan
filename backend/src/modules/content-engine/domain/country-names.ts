@@ -22,7 +22,7 @@ const DEMONYMS: Readonly<Record<string, readonly string[]>> = {
   lb: ['لبناني', 'Lebanese'],
   jo: ['أردني', 'Jordanian'],
   ma: ['مغربي', 'Moroccan'],
-  gb: ['بريطاني', 'إنجليزي', 'British', 'English', 'Scottish'],
+  gb: ['بريطاني', 'إنجليزي', 'British', 'English', 'Scottish', 'Anglo'],
   ch: ['سويسري', 'Swiss'],
   fr: ['فرنسي', 'French'],
   de: ['ألماني', 'German'],

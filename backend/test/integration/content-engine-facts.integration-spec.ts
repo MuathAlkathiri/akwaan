@@ -154,7 +154,9 @@ describe('engine facts (real MongoDB)', () => {
       .overrideProvider(SafePageReader)
       .useValue({
         tryRead: async (url: string) =>
-          PAGES[url] ? { url, ...PAGES[url] } : null,
+          PAGES[url]
+            ? { page: { url, ...PAGES[url] } }
+            : { refused: 'REFUSED_BY_SITE' },
       })
       .compile();
     database = moduleRef.get<Connection>(getConnectionToken());

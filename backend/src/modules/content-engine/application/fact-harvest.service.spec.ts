@@ -43,7 +43,7 @@ function store(rows: Row[], unique: string) {
       Object.assign(row, change.$set);
       for (const key of Object.keys(change.$unset ?? {})) delete row[key];
       for (const [key, value] of Object.entries(change.$push ?? {}))
-        row[key] = [...(row[key] ?? []), value];
+        row[key] = [...(row[key] ?? []), ...((value as Row)?.$each ?? [value])];
     }
     return { matchedCount: found.length };
   };
@@ -154,7 +154,9 @@ function harness(
     {
       tryRead: async (url: string) => {
         opened.push(url);
-        return web.pages[url] ? { url, ...web.pages[url] } : null;
+        return web.pages[url]
+          ? { page: { url, ...web.pages[url] } }
+          : { refused: 'REFUSED_BY_SITE' };
       },
     } as never,
     {
@@ -208,6 +210,9 @@ const READING = {
   englishName: '',
   year: 0,
   month: 0,
+  yearPage: -1,
+  yearSentence: '',
+  madeYear: 0,
   pages: [] as Row[],
 };
 
@@ -482,7 +487,7 @@ const TREND_WEB: Web = {
     },
     [NEWS]: {
       title: 'Zuzu craze',
-      text: 'Shoppers queue for Zuzu, which Toyland sells everywhere.',
+      text: `Shoppers queue for Zuzu, which Toyland sells everywhere.\nThe Zuzu craze began in ${YEAR}.`,
     },
     [SABQ_TOY]: { title: 'زوزو', text: 'أطفال الرياض يشترون دمية زوزو بكثرة.' },
     [SHOP]: { title: 'متجر', text: 'دمية زوزو متوفرة الآن في متجرنا.' },
@@ -501,6 +506,8 @@ const readTrend =
           arabicName: 'زوزو',
           englishName: 'Zuzu',
           year: YEAR,
+          yearPage: pageOf(prompt, NEWS),
+          yearSentence: `The Zuzu craze began in ${YEAR}.`,
           pages: [
             {
               page: pageOf(prompt, TOYS),
@@ -580,11 +587,11 @@ describe('a collection job of a changing fact', () => {
       await h.collect();
       const made = h.searched.map(({ q }) => q);
       expect(made.slice(0, 5)).toEqual([
-        'ترندات 2026',
         'ترند شهر فبراير 2026',
+        'ترندات 2026',
         'ترند شهر يناير 2026',
-        'ترندات 2025',
         'ترند شهر ديسمبر 2025',
+        'ترندات 2025',
       ]);
       expect(made).toHaveLength(1 + 2 + 1 + 12 + 1);
       await h.collect();
@@ -654,6 +661,188 @@ describe('a collection job of a changing fact', () => {
       status: 'confirmed',
     });
     expect(h.facts.rows[1]).toMatchObject({ reason: 'ADMIN' });
+  });
+});
+
+describe('what a job leaves to be looked into', () => {
+  const alone: Web = {
+    ...TREND_WEB,
+    searches: {
+      ...TREND_WEB.searches,
+      'Zuzu who made it': [TOYS, NEWS, 'https://closed.example/zuzu'],
+      'زوزو السعودية': [
+        'https://www.tiktok.com/@made.up/video/1',
+        'https://closed.example.sa/zuzu',
+      ],
+    },
+  };
+
+  it('a refused fact keeps its pages, why each was not read, and the reader’s answer', async () => {
+    const h = harness(trendFamily(), alone, readTrend());
+    await h.collect();
+    const [fact] = h.facts.rows;
+    expect(fact.reason).toBe('NOT_KNOWN_HERE');
+    expect(fact.trail.pages).toEqual([
+      { url: TOYS, result: 'read' },
+      { url: NEWS, result: 'read' },
+      { url: 'https://closed.example/zuzu', result: 'REFUSED_BY_SITE' },
+      { url: 'https://closed.example.sa/zuzu', result: 'REFUSED_BY_SITE' },
+    ]);
+    expect(fact.trail.social).toBe(1);
+    expect(fact.trail.reading).toMatchObject({ form: 'toy', year: YEAR });
+    expect(h.opened.some((url) => url.includes('tiktok'))).toBe(false);
+  });
+
+  it('a confirmed one keeps none', async () => {
+    const h = harness(trendFamily(), TREND_WEB, readTrend());
+    await h.collect();
+    expect(h.facts.rows[0]).toMatchObject({ status: 'confirmed', trail: null });
+  });
+
+  it('what no page could be read about stays on the job', async () => {
+    const h = harness(
+      trendFamily(),
+      {
+        ...alone,
+        searches: {
+          ...alone.searches,
+          'Zuzu who made it': ['https://closed.example/zuzu'],
+        },
+      },
+      readTrend(),
+    );
+    const run = await h.collect();
+    expect(run.unread).toEqual([
+      {
+        names: ['زوزو', 'Zuzu'],
+        trail: expect.objectContaining({ reading: null }),
+      },
+    ]);
+    expect(h.facts.rows).toHaveLength(0);
+  });
+
+  it('one refused by older rules is looked at again in its place, and only once', async () => {
+    const old = (over: Row) =>
+      brandFact('زوزو', 'قديم', 'old', {
+        key: 'fact-old',
+        status: 'stopped',
+        reason: 'NAME_NOT_FOUND',
+        ...over,
+      } as Partial<EngineFact>);
+    const h = harness(trendFamily(), TREND_WEB, readTrend(), {
+      facts: [old({})],
+    });
+    await h.collect();
+    expect(h.facts.rows).toHaveLength(1);
+    expect(h.facts.rows[0]).toMatchObject({
+      key: 'fact-old',
+      status: 'confirmed',
+    });
+    for (const over of [{ reason: 'ADMIN' }, { rules: 99 }]) {
+      const settled = harness(trendFamily(), TREND_WEB, readTrend(), {
+        facts: [old(over)],
+      });
+      await settled.collect();
+      expect(settled.facts.rows[0]).toMatchObject({ status: 'stopped' });
+      expect(settled.searched.map(({ q }) => q)).not.toContain(
+        'Zuzu who made it',
+      );
+    }
+  });
+});
+
+describe('the pages of a thing', () => {
+  it('come from each search in turn, so every language is read', async () => {
+    const family = trendFamily();
+    const recipe = family.factRecipe!;
+    family.factRecipe = {
+      ...recipe,
+      search: {
+        ...recipe.search!,
+        confirm: [...recipe.search!.confirm, { q: 'قصة {name}' }],
+      },
+    };
+    const story = 'https://arabic.example/zuzu';
+    const h = harness(
+      family,
+      {
+        searches: {
+          ...TREND_WEB.searches,
+          'Zuzu who made it': [TOYS, NEWS, 'https://third.example/zuzu'],
+          'قصة زوزو': [story],
+        },
+        pages: {
+          ...TREND_WEB.pages,
+          'https://third.example/zuzu': { title: 'Zuzu', text: 'Zuzu.' },
+          [story]: { title: 'زوزو', text: 'قصة دمية زوزو.' },
+        },
+      },
+      readTrend(),
+    );
+    await h.collect();
+    expect(h.opened).toContain(story);
+    expect(h.opened).not.toContain('https://third.example/zuzu');
+  });
+});
+
+describe('stopping a collection job', () => {
+  it('ends it before the next thing that costs, and keeps what it has', async () => {
+    const h = harness(trendFamily(), TREND_WEB, (prompt) => {
+      if (isListing(prompt)) h.runs.rows[0].stopAsked = true;
+      return readTrend()(prompt);
+    });
+    const run = await h.collect();
+    expect(run).toMatchObject({ status: 'done', end: 'stopped', error: null });
+    expect(h.searched).toHaveLength(1);
+    // The search it did not finish is made again by the next job.
+    expect(run.searched ?? []).toEqual([]);
+  });
+
+  it('answers when no such job is running', async () => {
+    const h = harness(trendFamily(), TREND_WEB, readTrend());
+    const run = await h.collect();
+    await expect(h.service.stopRun(run.runId)).rejects.toMatchObject({
+      status: 404,
+    });
+  });
+});
+
+describe('a world brand’s part for Saudi Arabia', () => {
+  it('is read even when the brand’s own site already gave a proof', async () => {
+    const world = 'https://www.testa.example/about';
+    const here = 'https://www.testa.example/sa-ar/';
+    const h = harness(
+      factFamily('brand-country'),
+      {
+        searches: {
+          ...BRANDS.searches,
+          'Testa brand country of origin': [WIKI, TRADE, world],
+          تيستا: [here],
+        },
+        pages: {
+          ...BRANDS.pages,
+          [world]: { title: 'Testa', text: 'About Testa.' },
+          [here]: { title: 'تيستا', text: 'تسوق من تيستا.' },
+        },
+      },
+      (prompt) => {
+        const answer = readBrand(prompt) as Row;
+        if (!isListing(prompt))
+          answer.pages[2] = {
+            ...answer.pages[2],
+            page: pageOf(prompt, here),
+            about: false,
+            called: 'تيستا',
+          };
+        return answer;
+      },
+    );
+    await h.collect();
+    expect(h.opened).toContain(here);
+    expect(h.facts.rows[0]).toMatchObject({
+      status: 'confirmed',
+      saudi: [{ kind: 'saudi-official' }],
+    });
   });
 });
 

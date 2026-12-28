@@ -22,11 +22,14 @@ import { isOtherChallenge } from '../domain/duplicate-rule';
 import {
   type EngineFact,
   FACT_REASONS,
+  FACT_RULES,
   factKeyOf,
   factName,
   type FactStatus,
+  type FactTrail,
   isAskable,
   isSameSubject,
+  mayLookAgain,
 } from '../domain/engine-facts';
 import { EnginePricingService } from '../domain/engine-pricing.service';
 import {
@@ -38,8 +41,7 @@ import {
   namesAnswer,
   type ReadPage,
   readableFirst,
-  saudiFirst,
-  siteOf,
+  type SubjectReading,
 } from '../domain/fact-evidence';
 import type { FactQuery, FactRecipe } from '../domain/fact-recipe';
 import {
@@ -52,6 +54,21 @@ import {
 } from '../domain/fact-store.constants';
 import { familyBankEntityId } from '../domain/family-bank';
 import { MediaDiscoveryError } from '../domain/media-discovery';
+import {
+  isSaudiSection,
+  saudiFirst,
+  SOCIAL_SITES,
+} from '../domain/saudi-evidence';
+import { onSite, realAddress, siteOf } from '../domain/site-of';
+import {
+  type Candidate,
+  isWorthReading,
+  merged,
+  namesOfCandidate,
+  pickSubjects,
+  placeOf,
+} from '../domain/subject-pool';
+import { isArabicName, searchName } from '../domain/thing-names';
 import { usedEntityIds } from '../domain/used-entities';
 import { SafePageReader } from '../infrastructure/safe-page.reader';
 import { serperGateFor } from '../infrastructure/serper-http';
@@ -89,6 +106,12 @@ const PROOF_PAGES = 3;
 const KNOWN_PAGES = 3;
 /** Pages tried to read that many: some refuse, and none is asked twice. */
 const TRIES = 2;
+/** Searches made before their subjects are compared and the best are read. */
+const ROUND = 6;
+/** Things nothing could be read about, kept on a job to see why. */
+const MAX_UNREAD = 50;
+/** Of one text a refused fact keeps. */
+const TRAIL_CHARS = 300;
 const SEARCH_PROVIDER = 'serper';
 const SEARCH_MODEL = 'search';
 
@@ -107,6 +130,7 @@ export interface StartHarvest extends FamilyAddress {
 }
 
 class SearchUnavailableError extends Error {}
+class StopAskedError extends Error {}
 
 const addressOf = ({ worldKey, scopeKey, familyKey }: FamilyAddress) => ({
   worldKey,
@@ -188,6 +212,15 @@ export class FactHarvestService {
       .exec();
     if (!matchedCount) throw new NotFoundException('fact not found');
     await this.feed.refresh();
+  }
+
+  /** Ends a job before its next search or subject; what it kept stays. */
+  async stopRun(runId: string): Promise<void> {
+    const { matchedCount } = await this.runs
+      .updateOne({ runId, status: 'running' }, { $set: { stopAsked: true } })
+      .exec();
+    if (!matchedCount)
+      throw new NotFoundException('no collection job with this id is running');
   }
 
   /** A family's facts, the last looked at first, and how many are left to ask. */
@@ -330,6 +363,7 @@ export class FactHarvestService {
         startedBy: input.startedBy,
         target: input.target,
         year: input.year ?? null,
+        rules: FACT_RULES,
         aliveAt: now,
       });
     } catch (error) {
@@ -354,14 +388,23 @@ export class FactHarvestService {
           ? await this.compute(runId, family)
           : await new HarvestRun(this.partsOf(runId, family, input)).collect();
     } catch (error) {
-      message = error instanceof Error ? error.message : String(error);
       end =
-        error instanceof BudgetExceededError
-          ? 'budget'
-          : error instanceof SearchUnavailableError
-            ? 'search-unavailable'
-            : 'error';
-      this.logger.warn(`collection job ${runId} ended (${end}): ${message}`);
+        error instanceof StopAskedError
+          ? 'stopped'
+          : error instanceof BudgetExceededError
+            ? 'budget'
+            : error instanceof SearchUnavailableError
+              ? 'search-unavailable'
+              : 'error';
+      message =
+        end === 'stopped'
+          ? null
+          : error instanceof Error
+            ? error.message
+            : String(error);
+      this.logger.warn(
+        `collection job ${runId} ended (${end}): ${message ?? 'by an admin'}`,
+      );
     }
     await this.runs
       .updateOne(
@@ -457,6 +500,8 @@ export class FactHarvestService {
         const runs = await this.runs
           .find({
             ...addressOf(family),
+            // Older rules lost what their searches named.
+            rules: FACT_RULES,
             createdAt: { $gt: new Date(Date.now() - SEARCH_AGAIN_MS) },
           })
           .lean<EngineFactRunDocument[]>()
@@ -465,6 +510,20 @@ export class FactHarvestService {
       },
       save: (fact) => this.save(fact),
       count: (counts, searched) => this.count(runId, counts, searched),
+      unread: async (names, trail) => {
+        await this.runs
+          .updateOne(
+            { runId },
+            {
+              $push: {
+                unread: { $each: [{ names, trail }], $slice: -MAX_UNREAD },
+              },
+            },
+          )
+          .exec();
+      },
+      stopAsked: async () =>
+        Boolean(await this.runs.exists({ runId, stopAsked: true })),
     };
   }
 
@@ -528,13 +587,19 @@ const mechanicOf = ({ mechanicFit }: CanonicalFamily): string | null =>
     ([, fit]) => fit !== 'DO_NOT_FORCE',
   )?.[0] ?? null;
 
+/** One result of each search in turn: every language gets a page read. */
+const inTurns = <T>(lists: readonly T[][]): T[] =>
+  Array.from({ length: Math.max(0, ...lists.map((one) => one.length)) })
+    .flatMap((_, at) => lists.map((one) => one[at]))
+    .filter((one) => one !== undefined);
+
 const foundOf = (results: Record<string, unknown>): FoundPage[] =>
   (Array.isArray(results.organic) ? results.organic : []).flatMap(
     (row: Record<string, unknown> | null) =>
       typeof row?.link === 'string' && siteOf(row.link)
         ? [
             {
-              url: row.link,
+              url: realAddress(row.link),
               title: typeof row.title === 'string' ? row.title : '',
               snippet: typeof row.snippet === 'string' ? row.snippet : '',
             },
@@ -549,12 +614,14 @@ interface HarvestParts {
   spend: HarvestSpend;
   extractor: Pick<FactExtractorService, 'subjects' | 'read'>;
   search(query: FactQuery, callKey: string): Promise<FoundPage[]>;
-  read(url: string): Promise<ReadPage | null>;
+  read(url: string): ReturnType<SafePageReader['tryRead']>;
   facts(): Promise<EngineFact[]>;
   history(): Promise<readonly HistoricalContentRecord[]>;
   searchedBefore(): Promise<Set<string>>;
   save(fact: EngineFact): Promise<void>;
   count(counts: Record<string, number>, searched?: string): Promise<void>;
+  unread(names: string[], trail: FactTrail): Promise<void>;
+  stopAsked(): Promise<boolean>;
 }
 
 /** One job at work: search, read whole pages, prove, keep. */
@@ -563,6 +630,8 @@ class HarvestRun {
   private history: readonly HistoricalContentRecord[] = [];
   private readonly counts: Record<string, number> = {};
   private calls = 0;
+  /** Things nothing could be read about in this job: not tried twice. */
+  private readonly unreadNames: string[][] = [];
 
   constructor(private readonly parts: HarvestParts) {}
 
@@ -589,22 +658,68 @@ class HarvestRun {
     }
 
     const before = await parts.searchedBefore();
-    for (const query of discoverySearches(parts.recipe, {
+    const searches = discoverySearches(parts.recipe, {
       year: parts.input.year,
       now,
-    })) {
-      const name = JSON.stringify(query);
-      if (before.has(name)) continue;
-      const subjects = await this.subjectsOf(query);
-      for (const subject of subjects ?? []) {
-        if (this.enough()) return 'target';
+    }).filter((query) => !before.has(JSON.stringify(query)));
+    /** Searches whose subjects are still waiting. */
+    const open = new Set<string>();
+    let waiting: Candidate[] = [];
+    const lookAtAll = async (subjects: readonly Candidate[]) => {
+      for (const subject of subjects) {
+        if (this.enough()) return false;
         await this.lookAt(subject);
       }
-      // Not read is not finished: the next job makes this search again.
-      if (subjects) await parts.count(this.counts, name);
-      if (this.enough()) return 'target';
+      return !this.enough();
+    };
+    // A search is made again by the next job until all it named was looked at.
+    const close = async () => {
+      for (const name of open)
+        if (!waiting.some((one) => one.searches.includes(name))) {
+          open.delete(name);
+          await parts.count(this.counts, name);
+        }
+    };
+    for (let at = 0; at < searches.length; at += ROUND) {
+      const named: Candidate[] = [];
+      for (const query of searches.slice(at, at + ROUND)) {
+        await this.goOn();
+        const subjects = await this.subjectsOf(query);
+        // Not read is not finished.
+        if (!subjects) continue;
+        open.add(JSON.stringify(query));
+        named.push(...subjects);
+      }
+      const { now: first, later } = pickSubjects(
+        merged([...named, ...waiting]).filter((one) => !this.isSettled(one)),
+      );
+      waiting = later;
+      const goOn = await lookAtAll(first);
+      if (goOn) await close();
+      else return 'target';
     }
+    const last = merged(waiting);
+    waiting = [];
+    if (!(await lookAtAll(last))) return 'target';
+    await close();
     return 'sources-finished';
+  }
+
+  /** Before anything that costs: an admin may have stopped the job. */
+  private async goOn(): Promise<void> {
+    if (await this.parts.stopAsked()) throw new StopAskedError();
+  }
+
+  /** Looked at before by any of its names, and no rule has changed since. */
+  private isSettled(subject: FoundSubject): boolean {
+    const names = namesOfCandidate(subject);
+    const known = this.facts.find((fact) => isSameSubject(fact, names));
+    return (
+      (known !== undefined && !mayLookAgain(known)) ||
+      this.unreadNames.some((own) =>
+        isSameSubject({ names: own, aliases: [] }, names),
+      )
+    );
   }
 
   private enough(): boolean {
@@ -616,14 +731,14 @@ class HarvestRun {
     return `${what}:${this.calls}`;
   }
 
-  private async subjectsOf(query: FactQuery): Promise<FoundSubject[] | null> {
+  private async subjectsOf(query: FactQuery): Promise<Candidate[] | null> {
     const { recipe, extractor, spend } = this.parts;
     const found = readableFirst(
       await this.parts.search(query, this.callKey('discover')),
       recipe.sources,
     );
     if (!found.length) return [];
-    const pages = await this.readSome(found, LIST_PAGES);
+    const { pages } = await this.readSome(found, LIST_PAGES);
     const shown: ReadPage[] = [
       {
         url: 'search-results',
@@ -646,75 +761,123 @@ class HarvestRun {
       name !== '' &&
       shown.some((page) => holdsWords(`${page.title}\n${page.text}`, name));
     return subjects
-      .map(({ arabic, english }) => ({
-        arabic: written(arabic) ? arabic : '',
-        english: written(english) ? english : '',
-      }))
-      .filter(({ arabic, english }) => arabic || english);
+      .map(({ arabic, english, kind = '' }) => {
+        const names = {
+          arabic: written(arabic) ? arabic : '',
+          english: written(english) ? english : '',
+        };
+        return {
+          ...names,
+          kind,
+          searches: [JSON.stringify(query)],
+          ...placeOf(namesOfCandidate(names), found, pages),
+        };
+      })
+      .filter(
+        (one) =>
+          namesOfCandidate(one).length > 0 && isWorthReading(one, recipe),
+      );
   }
 
   /** One thing, from its name to a kept fact, confirmed or not. */
-  private async lookAt(subject: FoundSubject, old?: EngineFact): Promise<void> {
+  private async lookAt(subject: FoundSubject, due?: EngineFact): Promise<void> {
     const { recipe, extractor, spend } = this.parts;
-    const names = [subject.arabic, subject.english].filter(Boolean);
-    // Looked at before, by any of its names: found once is enough.
-    if (!old && this.facts.some((fact) => isSameSubject(fact, names))) return;
+    const names = namesOfCandidate(subject);
+    if (!due && this.isSettled(subject)) return;
+    // One refused by older rules is looked at again, in its place.
+    const old = due ?? this.facts.find((fact) => isSameSubject(fact, names));
     // Refused by its name alone, before a riyal is spent on it.
     if (isBanned(names)) return this.tally('BANNED_TOPIC');
+    await this.goOn();
 
     const values = {
-      name: names[0],
-      english: subject.english || names[0],
+      name: searchName(names[0]),
+      english: searchName(subject.english || names[0]),
       year: old?.year ? String(old.year) : '',
     };
+    const social: FoundPage[] = [];
     const all = async (queries: readonly FactQuery[], what: string) => {
-      const found: FoundPage[] = [];
+      const lists: FoundPage[][] = [];
       for (const query of queries)
-        found.push(
-          ...(await this.parts.search(
-            fillQuery(query, values),
-            this.callKey(what),
-          )),
+        lists.push(
+          await this.parts.search(fillQuery(query, values), this.callKey(what)),
         );
+      const found = inTurns(lists);
+      social.push(...found.filter(({ url }) => onSite(url, SOCIAL_SITES)));
       return readableFirst(found, recipe.sources);
     };
     const proof = await all(recipe.search!.confirm, 'confirm');
     const known = await all(recipe.search!.known, 'known');
-    const proofPages = await this.readSome(proof, PROOF_PAGES);
-    const pages = [
-      ...proofPages,
-      ...(await this.readSome(
-        saudiFirst(known),
-        KNOWN_PAGES,
-        new Set(proofPages.map(({ url }) => siteOf(url))),
-      )),
-    ];
-    if (!pages.length) return this.tally('unread');
-    const reading = await extractor.read(
-      recipe,
-      subject,
-      pages,
-      spend,
-      this.callKey('read'),
+    const forProof = await this.readSome(proof, PROOF_PAGES);
+    const forKnown = await this.readSome(
+      saudiFirst(known),
+      KNOWN_PAGES,
+      forProof.pages.map(({ url }) => url),
     );
-    if (!reading) return this.tally('unread');
+    const pages = [...forProof.pages, ...forKnown.pages];
+    const trail: FactTrail = {
+      pages: [...forProof.tried, ...forKnown.tried],
+      reading: null,
+      social: social.length,
+    };
+    const reading = pages.length
+      ? await extractor.read(
+          recipe,
+          subject,
+          pages,
+          spend,
+          this.callKey('read'),
+        )
+      : null;
+    if (!reading) {
+      this.unreadNames.push(names);
+      await this.parts.unread(names, trail);
+      return this.tally('unread');
+    }
     const now = new Date();
-    const verdict = judgeFact({ recipe, reading, pages, found: known, now });
+    const verdict = judgeFact({
+      recipe,
+      subject: names,
+      reading,
+      pages,
+      found: known,
+      results: [...proof, ...known],
+      social,
+      now,
+    });
     const fact = this.factOf(verdict, names, now, old);
-    if (!old) {
+    if (!old || old.status !== 'confirmed') {
       const all = [...fact.names, ...fact.aliases];
       // Its pages may give the name another fact has.
-      if (this.facts.some((one) => isSameSubject(one, all)))
+      if (
+        this.facts.some(
+          (one) => one.key !== old?.key && isSameSubject(one, all),
+        )
+      ) {
+        if (old)
+          await this.keep({
+            ...old,
+            checkedAt: now,
+            recheckAt: null,
+            rules: FACT_RULES,
+          });
         return this.tally('repeat');
+      }
       if (fact.status === 'confirmed' && this.isAsked(fact, all)) {
         fact.status = 'stopped';
         fact.reason = 'ALREADY_ASKED';
         fact.recheckAt = null;
       }
     }
+    if (fact.status !== 'confirmed')
+      fact.trail = { ...trail, reading: shortened(reading) };
+    await this.keep(fact);
+    return this.tally(fact.reason ?? fact.status);
+  }
+
+  private async keep(fact: EngineFact): Promise<void> {
     await this.parts.save(fact);
     this.facts = [...this.facts.filter(({ key }) => key !== fact.key), fact];
-    return this.tally(fact.reason ?? fact.status);
   }
 
   private tally(what: string): Promise<void> {
@@ -738,14 +901,24 @@ class HarvestRun {
       variant: verdict.variant ?? '',
       names: [name],
       aliases: [
-        ...new Set([...names, ...(old?.names ?? []), ...(old?.aliases ?? [])]),
+        ...new Set([
+          ...names,
+          ...verdict.aliases,
+          ...(old?.names ?? []),
+          ...(old?.aliases ?? []),
+        ]),
       ].filter((one) => factName(one) !== factName(name)),
       form: verdict.form,
       value: verdict.value,
       valueKey: verdict.valueKey,
       year: verdict.year,
       month: verdict.month,
-      difficulty: verdict.saudi.length > 1 ? 'easy' : 'medium',
+      madeYear: verdict.madeYear,
+      // Posts show that it reached us, not that everybody knows it.
+      difficulty:
+        verdict.saudi.filter(({ kind }) => kind !== 'saudi-social').length > 1
+          ? 'easy'
+          : 'medium',
       sources: verdict.sources,
       saudi: verdict.saudi,
       status: verdict.status,
@@ -755,6 +928,8 @@ class HarvestRun {
         days && verdict.reason !== 'BANNED_TOPIC'
           ? new Date(now.getTime() + days * DAY_MS)
           : null,
+      trail: null,
+      rules: FACT_RULES,
     };
   }
 
@@ -787,30 +962,52 @@ class HarvestRun {
   private async readSome(
     found: readonly FoundPage[],
     wanted: number,
-    taken = new Set<string>(),
-  ): Promise<ReadPage[]> {
-    const sites = new Set(taken);
+    taken: readonly string[] = [],
+  ): Promise<{ pages: ReadPage[]; tried: FactTrail['pages'] }> {
+    // A world site and its part for Saudi Arabia say two different things.
+    const placeOnSite = (url: string) =>
+      `${siteOf(url)}${isSaudiSection(url) ? '/sa' : ''}`;
+    const sites = new Set(taken.map(placeOnSite));
     const once = found.filter(({ url }) => {
-      const site = siteOf(url);
+      const site = placeOnSite(url);
       return !sites.has(site) && Boolean(sites.add(site));
     });
     const pages: ReadPage[] = [];
+    const tried: FactTrail['pages'] = [];
     for (const { url } of once.slice(0, wanted + TRIES)) {
       if (pages.length === wanted) break;
-      const page = await this.parts.read(url);
+      const answer = await this.parts.read(url);
+      let result: string = 'read';
+      if ('refused' in answer) result = answer.refused;
       // A redirect may lead to a site that is never read.
-      if (page && readableFirst([page], this.parts.recipe.sources).length)
-        pages.push(page);
+      else if (readableFirst([answer.page], this.parts.recipe.sources).length)
+        pages.push(answer.page);
+      else result = 'REFUSED_SITE';
+      tried.push({ url: url.slice(0, TRAIL_CHARS), result });
     }
-    return pages;
+    return { pages, tried };
   }
+}
+
+/** What the reader answered, short enough to keep on the fact. */
+function shortened({
+  pages,
+  ...rest
+}: SubjectReading): Record<string, unknown> {
+  const cut = (row: object) =>
+    Object.fromEntries(
+      Object.entries(row).map(([key, value]) => [
+        key,
+        typeof value === 'string' ? value.slice(0, TRAIL_CHARS) : value,
+      ]),
+    );
+  return { ...cut(rest), pages: pages.slice(0, 20).map(cut) };
 }
 
 const subjectOf = ({ names, aliases }: EngineFact): FoundSubject => {
   const all = [...names, ...aliases];
-  const isArabic = (name: string) => /\p{Script=Arabic}/u.test(name);
   return {
-    arabic: all.find(isArabic) ?? '',
-    english: all.find((name) => !isArabic(name)) ?? '',
+    arabic: all.find(isArabicName) ?? '',
+    english: all.find((name) => !isArabicName(name)) ?? '',
   };
 };
