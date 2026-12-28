@@ -83,6 +83,7 @@ const ContentMetadataSchema = new MongooseSchema(
     familyKey: { type: String, trim: true },
     subject: { type: String, trim: true },
     entityId: { type: String, trim: true },
+    mediaSourceUrl: { type: String, trim: true },
   },
   { _id: false },
 );

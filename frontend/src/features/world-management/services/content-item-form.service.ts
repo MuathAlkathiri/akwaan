@@ -43,6 +43,18 @@ const ENGINE_PAYLOAD_FIELDS = [
   "subjectPresentation",
 ] as const;
 
+/**
+ * The stored metadata a video item gives back when it is edited. Saving sends
+ * metadata whole, so what is left out here would be wiped.
+ */
+const KEPT_METADATA_FIELDS = [
+  "source",
+  "tags",
+  "familyKey",
+  "subject",
+  "entityId",
+] as const;
+
 export interface ContentItemFormValues {
   scopeId: string;
   promptAr: string;
@@ -50,6 +62,10 @@ export interface ContentItemFormValues {
   compatibleChallengeTypeIds: string[];
   mediaType: ContentMediaType;
   mediaUrls: string[];
+  /** The video clip's length, from the server's reading of the file. */
+  mediaDurationMs?: number;
+  /** Where the video clip was taken from. Admin only. */
+  mediaSourceUrl: string;
   revealMediaUrl: string;
   status: ContentItemStatus;
   isReusableAcrossSessions: boolean;
@@ -65,6 +81,8 @@ export interface ContentItemFormValues {
   firstNote: FirstNoteFormState;
   ekshifni: EkshifniFormState;
   laTahriqha: LaTahriqhaFormState;
+  /** The stored `KEPT_METADATA_FIELDS`, when the item has any. */
+  keptMetadata?: Record<string, unknown>;
   /** The stored `ENGINE_PAYLOAD_FIELDS`, when the item has any. */
   engineFields?: Record<string, unknown>;
 }
@@ -956,6 +974,7 @@ export function emptyContentItemForm(scopeId: string): ContentItemFormValues {
     compatibleChallengeTypeIds: [],
     mediaType: "none",
     mediaUrls: [],
+    mediaSourceUrl: "",
     revealMediaUrl: "",
     status: "draft",
     isReusableAcrossSessions: false,
@@ -1046,14 +1065,23 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
       (field) => item.mechanicPayload?.[field] !== undefined,
     ).map((field) => [field, item.mechanicPayload![field]]),
   );
+  const keptMetadata = Object.fromEntries(
+    KEPT_METADATA_FIELDS.filter(
+      (field) => item.metadata?.[field] !== undefined,
+    ).map((field) => [field, item.metadata![field]]),
+  );
+  const mediaDurationMs = item.media?.assets?.[0]?.durationMs;
   return {
     ...(Object.keys(engineFields).length ? { engineFields } : {}),
+    ...(Object.keys(keptMetadata).length ? { keptMetadata } : {}),
     scopeId: item.scopeId,
     promptAr: item.prompt.ar,
     promptEn: item.prompt.en ?? "",
     compatibleChallengeTypeIds: [...item.compatibleChallengeTypeIds],
     mediaType: item.media?.type ?? "none",
     mediaUrls: (item.media?.assets ?? []).map((asset) => asset.url),
+    ...(mediaDurationMs !== undefined ? { mediaDurationMs } : {}),
+    mediaSourceUrl: item.metadata?.mediaSourceUrl ?? "",
     revealMediaUrl: item.revealMedia?.assets?.[0]?.url ?? "",
     status: item.status,
     isReusableAcrossSessions: item.isReusableAcrossSessions,
@@ -1705,7 +1733,13 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
       : {
           media: {
             type: values.firstNote.enabled ? "audio" : values.mediaType,
-            assets: mediaUrls.map((url) => ({ url })),
+            assets: mediaUrls.map((url) => ({
+              url,
+              ...(values.mediaType === "video" &&
+              values.mediaDurationMs !== undefined
+                ? { durationMs: values.mediaDurationMs }
+                : {}),
+            })),
           },
         }),
     ...(values.mediaType === "image" && values.revealMediaUrl.trim()
@@ -1720,9 +1754,19 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
     ...(mechanicPayload ? { mechanicPayload } : {}),
     isReusableAcrossSessions: values.isReusableAcrossSessions,
     status: values.status,
-    ...(values.notes.trim()
-      ? { metadata: { notes: values.notes.trim() } }
-      : {}),
+    ...(values.mediaType === "video"
+      ? {
+          metadata: {
+            ...values.keptMetadata,
+            ...(values.notes.trim() ? { notes: values.notes.trim() } : {}),
+            ...(values.mediaSourceUrl.trim()
+              ? { mediaSourceUrl: values.mediaSourceUrl.trim() }
+              : {}),
+          },
+        }
+      : values.notes.trim()
+        ? { metadata: { notes: values.notes.trim() } }
+        : {}),
   };
 }
 

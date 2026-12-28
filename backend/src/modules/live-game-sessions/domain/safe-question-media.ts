@@ -1,4 +1,7 @@
-import { ContentMediaType } from '../../world-content/domain/world-content.constants';
+import {
+  ContentMediaType,
+  isRyoClipDuration,
+} from '../../world-content/domain/world-content.constants';
 import { ContentItemMedia } from '../../world-content/domain/world-content.types';
 
 /**
@@ -11,6 +14,13 @@ export interface SafeQuestionMedia {
   type: 'image' | 'audio';
   url: string;
   altText?: string;
+}
+
+/** A clip the shared screen plays before its question opens. */
+export interface SafeQuestionClip {
+  type: 'video';
+  url: string;
+  durationMs: number;
 }
 
 /**
@@ -51,4 +61,22 @@ export function toSafeQuestionMedia(
     // of the song. Images keep theirs: there it is the accessible name.
     ...(isImage && altText ? { altText } : {}),
   };
+}
+
+/**
+ * The same narrowing for a video clip, or `null` when it is not a playable one.
+ *
+ * Kept apart from `toSafeQuestionMedia` on purpose: only اقرأ خصمك waits for a
+ * clip to end, so only it may receive one. Every other mechanic keeps getting
+ * `null` for a video. Without a trustworthy length the server could not know
+ * when the question opens, so such a clip is no clip.
+ */
+export function toSafeQuestionClip(
+  media: ContentItemMedia | null | undefined,
+): SafeQuestionClip | null {
+  if (media?.type !== ContentMediaType.VIDEO) return null;
+  const asset = media.assets?.[0];
+  const url = asset?.url?.trim();
+  if (!url || !isRyoClipDuration(asset?.durationMs)) return null;
+  return { type: 'video', url, durationMs: asset.durationMs };
 }

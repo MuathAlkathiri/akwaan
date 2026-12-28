@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { MAX_VIDEO_CLIP_BYTES } from '../../../common/uploads/local-image-storage.service';
 
 const MAX_ASSET_BYTES = 5 * 1024 * 1024;
 
@@ -48,6 +49,14 @@ export const worldContentAudioInterceptor = FileInterceptor('asset', {
     }
     callback(null, true);
   },
+});
+
+/**
+ * A question's video clip. Only the size is judged here, before the bytes are
+ * buffered; what the file is, the storage service reads from the file.
+ */
+export const worldContentVideoInterceptor = FileInterceptor('asset', {
+  limits: { fileSize: MAX_VIDEO_CLIP_BYTES, files: 1 },
 });
 
 /** The response envelope the admin client already expects. */

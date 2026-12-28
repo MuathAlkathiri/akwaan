@@ -13,6 +13,8 @@ import {
   IsObject,
   IsOptional,
   IsString,
+  Matches,
+  Max,
   MaxLength,
   Min,
   ValidateNested,
@@ -21,6 +23,7 @@ import {
   ChallengeAnswerMode,
   ContentItemStatus,
   ContentMediaType,
+  RYO_CLIP_MAX_DURATION_MS,
   VoteConsensusRule,
 } from '../domain/world-content.constants';
 import { ContentAssetDto, LocalizedTextDto } from './world-content-shared.dto';
@@ -104,16 +107,29 @@ export class ContentAnswerPayloadDto {
   splitPayload?: ContentSplitPayloadDto;
 }
 
+export class ContentItemMediaAssetDto extends ContentAssetDto {
+  @ApiPropertyOptional({
+    description: 'A video clip length, as its upload reported it',
+    minimum: 1,
+    maximum: RYO_CLIP_MAX_DURATION_MS,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(RYO_CLIP_MAX_DURATION_MS)
+  durationMs?: number;
+}
+
 export class ContentItemMediaDto {
   @ApiProperty({ enum: ContentMediaType })
   @IsEnum(ContentMediaType)
   type: ContentMediaType;
 
-  @ApiProperty({ type: [ContentAssetDto] })
+  @ApiProperty({ type: [ContentItemMediaAssetDto] })
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => ContentAssetDto)
-  assets: ContentAssetDto[];
+  @Type(() => ContentItemMediaAssetDto)
+  assets: ContentItemMediaAssetDto[];
 }
 
 export class ContentItemMetadataDto {
@@ -123,6 +139,14 @@ export class ContentItemMetadataDto {
   @IsOptional() @IsString() @MaxLength(200) familyKey?: string;
   @IsOptional() @IsString() @MaxLength(200) subject?: string;
   @IsOptional() @IsString() @MaxLength(200) entityId?: string;
+  /** Where a clip was taken from. For the Admin; never sent to a game. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(2048)
+  @Matches(/^https?:\/\/\S+$/i, {
+    message: 'mediaSourceUrl must be an absolute http(s) URL',
+  })
+  mediaSourceUrl?: string;
 }
 
 export class CreateContentItemDto {

@@ -18,6 +18,7 @@ import {
   RYO_MODE_KEY,
   RYO_REVEAL_PHASE,
   ryoItemAudioUrl,
+  ryoItemVideo,
 } from '../domain/ryo-gameplay.plugin';
 import { RyoOwnChoice, ryoOwnChoice } from '../domain/ryo-private-choice';
 import type { GameplayRuntimeState } from '../domain/gameplay-runtime';
@@ -45,6 +46,13 @@ function preloadAudioUrl(state: GameplayRuntimeState): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+function preloadVideoUrl(state: GameplayRuntimeState): string | undefined {
+  const index = heldItemIndex(state);
+  return index === undefined
+    ? undefined
+    : ryoItemVideo(state.runtimeState, index)?.url;
 }
 
 function preloadOddPieceImageUrl(
@@ -140,6 +148,8 @@ export interface GameplayRuntimeSnapshot {
     capability?: PresentationSurfaceCapability;
     /** Safe V2 modified image URL used for decode-before-activation. */
     preloadImageUrl?: string;
+    /** اقرأ خصمك's clip, for the shared screen to buffer. Never on a phone. */
+    preloadVideoUrl?: string;
   };
   activeRound?: {
     id: string;
@@ -394,7 +404,11 @@ export class GameplayRuntimeSnapshotMapper {
                   ...(capability === 'shared'
                     ? (() => {
                         const url = preloadAudioUrl(state);
-                        return url ? { preloadAudioUrl: url } : {};
+                        const video = preloadVideoUrl(state);
+                        return {
+                          ...(url ? { preloadAudioUrl: url } : {}),
+                          ...(video ? { preloadVideoUrl: video } : {}),
+                        };
                       })()
                     : {}),
                   ...(preloadOddPieceImageUrl(state)
