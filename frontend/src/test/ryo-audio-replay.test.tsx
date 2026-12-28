@@ -221,6 +221,17 @@ describe("اقرأ خصمك — shared-screen audio replay", () => {
     expect(plays.at(-1)).toBe(0);
   });
 
+  it("plays the very first replay of a question", () => {
+    // Nothing has been replayed yet, so there is no counter in the snapshot:
+    // that absence is the baseline, not the first number to arrive.
+    const { rerender } = render(<RyoGameplayPanel runtime={runtime()} />);
+    const baseline = plays.length;
+    rerender(
+      <RyoGameplayPanel runtime={runtime({ replaySequence: 1, revision: 8 })} />,
+    );
+    expect(replaysAfterMount(baseline)).toBe(1);
+  });
+
   it("does not restart twice for a redelivered snapshot at the same sequence", () => {
     const { rerender } = render(
       <RyoGameplayPanel runtime={runtime({ replaySequence: 1 })} />,
@@ -483,6 +494,48 @@ describe("اقرأ خصمك — audio readiness barrier", () => {
     expect(mocks.presentationReadySocket).toHaveBeenCalledWith(
       expect.objectContaining({
         presentationGeneration: 2,
+        presentationOutcome: "ready",
+      }),
+    );
+  });
+
+  it("probes a clip once, though rewinding makes the browser announce it again", async () => {
+    render(<RyoGameplayPanel runtime={awaiting(AUDIO.url)} />);
+    const preload = screen.getByTestId("ryo-audio-preload");
+    await act(async () => void preload.dispatchEvent(new Event("canplaythrough")));
+    await act(async () => void preload.dispatchEvent(new Event("canplaythrough")));
+    expect(plays).toHaveLength(1);
+  });
+
+  it("loads the clip again when the host retries, and can then be ready", async () => {
+    const failed = {
+      ...awaiting(AUDIO.url),
+      presentationSurface: {
+        running: true,
+        required: true,
+        capability: "shared",
+        generation: 2,
+        preloadAudioUrl: AUDIO.url,
+        failure: { reason: "media-unavailable", canRetry: true },
+      },
+    } as unknown as GameplayRuntimeSnapshot;
+    const { rerender } = render(<RyoGameplayPanel runtime={failed} />);
+    const preload = screen.getByTestId("ryo-audio-preload");
+    await act(async () => void preload.dispatchEvent(new Event("error")));
+    const load = HTMLMediaElement.prototype.load as unknown as Mock;
+    load.mockClear();
+    await act(async () => screen.getByTestId("ryo-presentation-recover").click());
+    expect(load).toHaveBeenCalledTimes(1);
+    mocks.presentationReadySocket.mockClear();
+    // The reopened barrier must not hear the verdict on the load that failed.
+    const reopened = awaiting(AUDIO.url);
+    reopened.presentationSurface!.generation = 3;
+    await act(async () => rerender(<RyoGameplayPanel runtime={reopened} />));
+    expect(mocks.presentationReadySocket).not.toHaveBeenCalled();
+    await act(async () => void preload.dispatchEvent(new Event("canplaythrough")));
+    expect(mocks.presentationReadySocket).toHaveBeenCalledWith(
+      expect.objectContaining({
+        presentationGeneration: 3,
         presentationOutcome: "ready",
       }),
     );

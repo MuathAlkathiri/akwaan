@@ -165,30 +165,33 @@ interface RyoReplayState {
   audioReplayItemIndex: number;
 }
 
+/** One item's media exactly as the launcher stored it: the ContentItem's own. */
+function storedItemMedia(
+  runtimeState: GameplayModeState,
+  itemIndex: number,
+): ContentItemMedia | null {
+  try {
+    const items = parse<{ media?: ContentItemMedia | null }[]>(
+      runtimeState.itemsJson,
+      'items',
+    );
+    return items[itemIndex]?.media ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Whether this item's question carries playable audio.
  *
- * Read from the same `items` projection the surfaces render, which already
- * passed through `toSafeQuestionMedia` — so a text-only item is refused here
- * without the command ever learning anything about the answer.
+ * Through the same narrowing the prompt uses, so a clip the screen would be
+ * given to play is always a clip the barrier waits for and replay repeats.
  */
 export function ryoItemHasAudio(
   runtimeState: GameplayModeState,
   itemIndex: number,
 ): boolean {
-  try {
-    const items = parse<{ media?: { type?: string; url?: string } }[]>(
-      runtimeState.itemsJson,
-      'items',
-    );
-    const media = items[itemIndex]?.media;
-    // Compared against a named constant rather than a quoted literal: the mode
-    // registry guard scans plugin sources for `type === '...'` to find command
-    // declarations, and a media-kind check written that way reads as one.
-    return media?.type === AUDIO_MEDIA_KIND && Boolean(media.url);
-  } catch {
-    return false;
-  }
+  return ryoItemAudioUrl(runtimeState, itemIndex) !== undefined;
 }
 
 /**
@@ -206,17 +209,11 @@ export function ryoItemAudioUrl(
   runtimeState: GameplayModeState,
   itemIndex: number,
 ): string | undefined {
-  if (!ryoItemHasAudio(runtimeState, itemIndex)) return undefined;
-  try {
-    const items = parse<{ media?: { url?: string } }[]>(
-      runtimeState.itemsJson,
-      'items',
-    );
-    const url = items[itemIndex]?.media?.url;
-    return typeof url === 'string' && url ? url : undefined;
-  } catch {
-    return undefined;
-  }
+  const media = toSafeQuestionMedia(storedItemMedia(runtimeState, itemIndex));
+  // Compared against a named constant rather than a quoted literal: the mode
+  // registry guard scans plugin sources for `type === '...'` to find command
+  // declarations, and a media-kind check written that way reads as one.
+  return media?.type === AUDIO_MEDIA_KIND ? media.url : undefined;
 }
 
 /**
@@ -230,15 +227,9 @@ export function ryoItemVideo(
   runtimeState: GameplayModeState,
   itemIndex: number,
 ): SafeQuestionClip | undefined {
-  try {
-    const items = parse<{ media?: ContentItemMedia | null }[]>(
-      runtimeState.itemsJson,
-      'items',
-    );
-    return toSafeQuestionClip(items[itemIndex]?.media) ?? undefined;
-  } catch {
-    return undefined;
-  }
+  return (
+    toSafeQuestionClip(storedItemMedia(runtimeState, itemIndex)) ?? undefined
+  );
 }
 
 /** Whether the item *is* a clip: what the barrier guards and replay repeats. */

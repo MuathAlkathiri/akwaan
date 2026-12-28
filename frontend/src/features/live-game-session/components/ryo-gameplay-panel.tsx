@@ -278,7 +278,7 @@ export function RyoGameplayPanel({
     url: string;
     verdict: "ready" | "media-unavailable" | "autoplay-blocked";
   } | null>(null);
-  // Counts the host's retries of a video, each of which loads it afresh.
+  // Counts the host's retries, each of which loads the clip afresh.
   const [loadAttempt, setLoadAttempt] = useState(0);
   const verdict =
     preloadUrl && audioVerdict?.url === preloadUrl
@@ -722,29 +722,37 @@ export function RyoGameplayPanel({
       remainingMs !== 0,
     replaySignal: replay.signal,
   });
-  // The barrier's verdict on a video, from the element that will play it. One
+  // The barrier's verdict on the clip, from the element that loaded it. One
   // probe per load: rewinding after it makes a browser announce arrival again.
   const clipElement = clip.element;
   useEffect(() => {
-    if (!awaiting || !preloadVideoUrl || !clipElement) return;
-    preloadRef.current = clipElement;
+    if (!awaiting || !preloadUrl) return;
+    if (preloadVideoUrl) preloadRef.current = clipElement;
+    const element = preloadRef.current;
+    if (!element) return;
     let probed = false;
     const onArrived = () => {
       if (probed) return;
       probed = true;
-      void settleAudio(preloadVideoUrl);
+      void settleAudio(preloadUrl);
     };
-    const onBroken = () =>
-      void settleAudio(preloadVideoUrl, "media-unavailable");
-    clipElement.addEventListener("canplaythrough", onArrived);
-    clipElement.addEventListener("error", onBroken);
-    if (clipElement.error) onBroken();
-    else if (clipElement.readyState >= 4) onArrived();
+    const onBroken = () => void settleAudio(preloadUrl, "media-unavailable");
+    element.addEventListener("canplaythrough", onArrived);
+    element.addEventListener("error", onBroken);
+    if (element.error) onBroken();
+    else if (element.readyState >= 4) onArrived();
     return () => {
-      clipElement.removeEventListener("canplaythrough", onArrived);
-      clipElement.removeEventListener("error", onBroken);
+      element.removeEventListener("canplaythrough", onArrived);
+      element.removeEventListener("error", onBroken);
     };
-  }, [awaiting, preloadVideoUrl, clipElement, settleAudio, loadAttempt]);
+  }, [
+    awaiting,
+    preloadUrl,
+    preloadVideoUrl,
+    clipElement,
+    settleAudio,
+    loadAttempt,
+  ]);
   const canAct = canSubmit && questionStarted && !count;
   // The first read is sent as soon as it is picked, and again if a send was
   // lost: a gold button must never stand for a read the server does not have.
@@ -934,10 +942,11 @@ export function RyoGameplayPanel({
               busy={recovering}
               video={preloadVideoUrl !== undefined}
               onRecover={() => {
-                // A video that did not arrive has to be asked for again, or the
+                // A clip that did not arrive has to be asked for again, or the
                 // reopened barrier would only hear the old verdict.
-                if (preloadVideoUrl && failure.reason !== "autoplay-blocked") {
-                  clip.reload();
+                if (preloadUrl && failure.reason !== "autoplay-blocked") {
+                  if (preloadVideoUrl) clip.reload();
+                  else preloadRef.current?.load();
                   setLoadAttempt((attempt) => attempt + 1);
                 }
                 recoverPresentation();
@@ -962,10 +971,6 @@ export function RyoGameplayPanel({
               src={getMediaUrl(preloadUrl)}
               preload="auto"
               className="hidden"
-              onCanPlayThrough={() => void settleAudio(preloadUrl)}
-              onError={() =>
-                void settleAudio(preloadUrl, "media-unavailable")
-              }
             />
           ) : null}
         </div>

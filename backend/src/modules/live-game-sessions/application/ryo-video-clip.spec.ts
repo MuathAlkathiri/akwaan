@@ -372,4 +372,70 @@ describe('اقرأ خصمك: a question that opens with a clip', () => {
         .media,
     ).toBeNull();
   });
+
+  /**
+   * A sound question on the same path: held until the shared screen has the
+   * clip, replayable, and never on a phone. In the stored shape, which is where
+   * it used to be taken for a question with no sound at all.
+   */
+  describe('a question that is a sound', () => {
+    const SOUND_URL = '/uploads/clips/sound-1.mp3';
+    const SOUND = {
+      type: 'audio',
+      assets: [
+        { url: SOUND_URL, filename: 'the-answer.mp3', altText: 'اسم الأغنية' },
+      ],
+    };
+    const LEAKS = /\.mp3|the-answer|اسم الأغنية/;
+
+    it('gives the held clip to the shared screen and not to a phone', () => {
+      const runtime = heldRuntime(SOUND);
+      expect(snapshotFor(runtime, host).presentationSurface).toMatchObject({
+        preloadAudioUrl: SOUND_URL,
+      });
+      for (const id of ['p-a', 'p-b']) {
+        expect(JSON.stringify(snapshotFor(runtime, phone(id)))).not.toMatch(
+          LEAKS,
+        );
+      }
+    });
+
+    it('still tells a phone only that there is a sound once it opens', () => {
+      const runtime = heldRuntime(SOUND);
+      runtime.activatePresentation('go', HOST, T0);
+      const raw = JSON.stringify(snapshotFor(runtime, phone('p-a')));
+      expect(raw).not.toMatch(LEAKS);
+      expect(raw).toContain('audio');
+    });
+
+    it.each([1, 2])('holds question %i behind the barrier too', (next) => {
+      const media = [null, null, null].map((_, i) =>
+        i === next ? SOUND : null,
+      );
+      const result = RYO_GAMEPLAY_PLUGIN.handleCommand(
+        {
+          sessionId: 's',
+          runtimeId: 'r',
+          now: T0,
+          eligibleParticipants: people,
+        } as GameplayPluginContext,
+        {
+          type: 'advance-ryo-item',
+          payload: {},
+          runtimeState: runtimeState(media, {
+            currentItemIndex: next,
+            phase: 'between_items',
+            deadlineAt: T0.toISOString(),
+          }),
+          roundState: {
+            phase: 'resolved',
+            itemIndex: next - 1,
+            answeringTeamId: 'a',
+            opposingTeamId: 'b',
+          },
+        },
+      );
+      expect(result.prepareNextPresentation).toBe(true);
+    });
+  });
 });

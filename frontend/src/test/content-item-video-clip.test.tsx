@@ -89,6 +89,54 @@ describe("a content item with a video clip", () => {
   });
 });
 
+describe("the notes of a content item", () => {
+  const picture = stored({
+    media: { type: "image", assets: [{ url: "/uploads/a.webp" }] },
+    metadata: {
+      source: "engine",
+      familyKey: "trends",
+      subject: "ترند",
+      entityId: "e-1",
+      tags: ["ترند"],
+      notes: "قديمة",
+    },
+  } as Partial<ContentItem>);
+  const kept = {
+    source: "engine",
+    familyKey: "trends",
+    subject: "ترند",
+    entityId: "e-1",
+    tags: ["ترند"],
+  };
+  const metadataAfter = (notes: string, item = picture) =>
+    (
+      buildContentItemPayload({ ...toContentItemForm(item), notes }) as {
+        metadata?: unknown;
+      }
+    ).metadata;
+
+  it.each([
+    ["saved as they were", "قديمة", { ...kept, notes: "قديمة" }],
+    ["changed", "جديدة", { ...kept, notes: "جديدة" }],
+    ["cleared", "  ", kept],
+  ])("keep every other key when %s", (_name, notes, expected) => {
+    expect(metadataAfter(notes)).toEqual(expected);
+  });
+
+  it("can be cleared when they were all there was", () => {
+    // The server replaces metadata whole, so nothing sent is nothing cleared.
+    expect(metadataAfter("", { ...picture, metadata: { notes: "س" } })).toEqual(
+      {},
+    );
+  });
+
+  it("send nothing for a new item without them", () => {
+    expect(
+      buildContentItemPayload(emptyContentItemForm("scope-1")),
+    ).not.toHaveProperty("metadata");
+  });
+});
+
 describe("the clip fields", () => {
   beforeEach(() => {
     mocks.upload.mockReset();

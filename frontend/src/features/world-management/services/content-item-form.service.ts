@@ -44,8 +44,8 @@ const ENGINE_PAYLOAD_FIELDS = [
 ] as const;
 
 /**
- * The stored metadata a video item gives back when it is edited. Saving sends
- * metadata whole, so what is left out here would be wiped.
+ * The stored metadata this form does not edit, given back on every save: the
+ * server replaces metadata whole, so what is left out here would be wiped.
  */
 const KEPT_METADATA_FIELDS = [
   "source",
@@ -81,7 +81,7 @@ export interface ContentItemFormValues {
   firstNote: FirstNoteFormState;
   ekshifni: EkshifniFormState;
   laTahriqha: LaTahriqhaFormState;
-  /** The stored `KEPT_METADATA_FIELDS`, when the item has any. */
+  /** The stored `KEPT_METADATA_FIELDS`, on an item that has metadata at all. */
   keptMetadata?: Record<string, unknown>;
   /** The stored `ENGINE_PAYLOAD_FIELDS`, when the item has any. */
   engineFields?: Record<string, unknown>;
@@ -1073,7 +1073,7 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
   const mediaDurationMs = item.media?.assets?.[0]?.durationMs;
   return {
     ...(Object.keys(engineFields).length ? { engineFields } : {}),
-    ...(Object.keys(keptMetadata).length ? { keptMetadata } : {}),
+    ...(item.metadata ? { keptMetadata } : {}),
     scopeId: item.scopeId,
     promptAr: item.prompt.ar,
     promptEn: item.prompt.en ?? "",
@@ -1372,6 +1372,14 @@ function buildOddPieceV2Payload(
 }
 
 export function buildContentItemPayload(values: ContentItemFormValues) {
+  const notes = values.notes.trim();
+  const mediaSourceUrl =
+    values.mediaType === "video" ? values.mediaSourceUrl.trim() : "";
+  const metadata = {
+    ...values.keptMetadata,
+    ...(notes ? { notes } : {}),
+    ...(mediaSourceUrl ? { mediaSourceUrl } : {}),
+  };
   const mediaUrls = (
     values.firstNote.enabled ? [values.firstNote.audioUrl] : values.mediaUrls
   )
@@ -1754,19 +1762,11 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
     ...(mechanicPayload ? { mechanicPayload } : {}),
     isReusableAcrossSessions: values.isReusableAcrossSessions,
     status: values.status,
-    ...(values.mediaType === "video"
-      ? {
-          metadata: {
-            ...values.keptMetadata,
-            ...(values.notes.trim() ? { notes: values.notes.trim() } : {}),
-            ...(values.mediaSourceUrl.trim()
-              ? { mediaSourceUrl: values.mediaSourceUrl.trim() }
-              : {}),
-          },
-        }
-      : values.notes.trim()
-        ? { metadata: { notes: values.notes.trim() } }
-        : {}),
+    // Sent for an item that had any even when nothing is left in it: that is how
+    // the last note or link is cleared.
+    ...(values.keptMetadata || Object.keys(metadata).length
+      ? { metadata }
+      : {}),
   };
 }
 
