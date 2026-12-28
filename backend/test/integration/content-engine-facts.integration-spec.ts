@@ -70,7 +70,9 @@ describe('engine facts (real MongoDB)', () => {
       .families.find((family) => family.familyKey === familyKey);
 
   /** The model of this test: it lists one brand, then points at two sentences. */
+  const asked = { lists: 0, readings: 0 };
   const reader = ({ prompt }: { prompt: string }) => {
+    asked[prompt.startsWith('You list') ? 'lists' : 'readings'] += 1;
     if (prompt.startsWith('You list'))
       return JSON.stringify({
         subjects: [{ arabic: 'تيستا', english: 'Testa' }],
@@ -218,9 +220,12 @@ describe('engine facts (real MongoDB)', () => {
     const [run] = await harvest.listRuns(BRAND);
     expect(run).toMatchObject({ status: 'done', end: 'target' });
     const searches = (global.fetch as jest.Mock).mock.calls.length;
-    // Two readings of 1,200 tokens at a riyal a million, and the searches.
+    // One round lists what six searches found, and the one brand is read once.
+    expect(asked).toEqual({ lists: 6, readings: 1 });
+    // Each is 1,200 tokens at a riyal a million, beside the searches.
     expect(run.spentSar).toBeCloseTo(
-      (searches * SEARCH_MICROS + 2 * 1_200) / MICROS_PER_SAR,
+      (searches * SEARCH_MICROS + (asked.lists + asked.readings) * 1_200) /
+        MICROS_PER_SAR,
       6,
     );
   });
