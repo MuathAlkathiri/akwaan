@@ -28,7 +28,7 @@ export const SAUDI_EVIDENCE_KINDS = [
 export type SaudiEvidenceKind = (typeof SAUDI_EVIDENCE_KINDS)[number];
 
 export interface FactQuery {
-  /** May hold `{year}`, `{month}`, `{name}` and `{english}`. */
+  /** May hold `{year}`; one about a subject, `{name}` and `{english}` too. */
   q: string;
   /** Google's country and language («sa», «ar»). */
   country?: string;
@@ -100,7 +100,11 @@ const only = (value: Raw, keys: readonly string[]) =>
 const HOST = /^(?:[a-z0-9-]+\.)+[a-z]{2,}$/;
 const LOCALE = /^[a-z]{2}$/;
 
-function queryError(value: unknown, at: string): string | null {
+function queryError(
+  value: unknown,
+  at: string,
+  holes: readonly string[],
+): string | null {
   if (!Array.isArray(value) || !value.length) return `${at} needs searches`;
   for (const entry of value) {
     const query = record(entry);
@@ -108,10 +112,13 @@ function queryError(value: unknown, at: string): string | null {
       !query ||
       !only(query, ['q', 'country', 'language']) ||
       !filled(query.q) ||
+      [...query.q.matchAll(/\{(\w*)\}/g)].some(
+        ([, hole]) => !holes.includes(hole),
+      ) ||
       (query.country !== undefined && !LOCALE.test(String(query.country))) ||
       (query.language !== undefined && !LOCALE.test(String(query.language)))
     )
-      return `${at} needs searches of {q, country?, language?}`;
+      return `${at} needs searches of {q, country?, language?}, with no hole but ${holes.join(', ')}`;
   }
   return null;
 }
@@ -213,7 +220,11 @@ export function parseFactRecipe(
   if (!search || !only(search, ['discover', 'confirm', 'known']))
     return { error: 'search needs discover, confirm and known' };
   for (const part of ['discover', 'confirm', 'known']) {
-    const error = queryError(search[part], `search.${part}`);
+    const error = queryError(
+      search[part],
+      `search.${part}`,
+      part === 'discover' ? ['year'] : ['year', 'name', 'english'],
+    );
     if (error) return { error };
   }
   const sources = record(value.sources);
@@ -221,8 +232,14 @@ export function parseFactRecipe(
     Array.isArray(list) && list.every((host) => HOST.test(String(host)));
   if (!sources || !hosts(sources.first) || !hosts(sources.refuse))
     return { error: 'sources needs first and refuse, lists of sites' };
-  if (value.oldestYear !== undefined && !whole(value.oldestYear, 1950, 2100))
-    return { error: 'oldestYear is a year' };
+  const byYear = (search.discover as FactQuery[]).some(({ q }) =>
+    q.includes('{year}'),
+  );
+  if (
+    byYear !== (value.oldestYear !== undefined) ||
+    (byYear && !whole(value.oldestYear, 1950, 2100))
+  )
+    return { error: 'oldestYear is a year, given with {year} in a search' };
   const accept = record(value.accept);
   if (
     !accept ||

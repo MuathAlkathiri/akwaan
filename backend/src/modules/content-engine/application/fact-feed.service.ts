@@ -5,7 +5,10 @@ import { Model } from 'mongoose';
 import type { CanonicalFamilyCatalog } from '../domain/canonical-family.types';
 import { isAskable, type EngineFact } from '../domain/engine-facts';
 import { withFactBanks } from '../domain/fact-bank';
-import { ENGINE_FACT_STORE_ENABLED, isOn } from '../domain/fact-store.constants';
+import {
+  ENGINE_FACT_STORE_ENABLED,
+  isOn,
+} from '../domain/fact-store.constants';
 import { EngineFactDocument } from '../schemas/engine-fact.schema';
 
 /** How long the facts held here may differ from the database. */

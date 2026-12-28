@@ -109,6 +109,20 @@ import {
   EngineTasteNoteSchema,
 } from './schemas/engine-taste-note.schema';
 import { SongLibraryFeed } from './application/song-library-feed.service';
+import { FactExtractorService } from './application/fact-extractor.service';
+import { FactFeed } from './application/fact-feed.service';
+import { FactHarvestService } from './application/fact-harvest.service';
+import { FactTopupSweeper } from './application/fact-topup.sweeper';
+import { SafePageReader } from './infrastructure/safe-page.reader';
+import { ContentEngineFactsController } from './presentation/content-engine-facts.controller';
+import {
+  EngineFactDocument,
+  EngineFactSchema,
+} from './schemas/engine-fact.schema';
+import {
+  EngineFactRunDocument,
+  EngineFactRunSchema,
+} from './schemas/engine-fact-run.schema';
 import { ContentEngineTasteController } from './presentation/content-engine-taste.controller';
 import { ContentEngineSongLibraryController } from './presentation/content-engine-song-library.controller';
 import {
@@ -261,6 +275,9 @@ import {
         name: EngineSongLibraryDocument.name,
         schema: EngineSongLibrarySchema,
       },
+      // What the engine found itself, and the jobs that found it.
+      { name: EngineFactDocument.name, schema: EngineFactSchema },
+      { name: EngineFactRunDocument.name, schema: EngineFactRunSchema },
       { name: EngineTasteNoteDocument.name, schema: EngineTasteNoteSchema },
       {
         name: EngineDifferenceSceneDocument.name,
@@ -305,6 +322,7 @@ import {
     ContentEngineAutopilotController,
     ContentEngineMediaLibraryController,
     ContentEngineSongLibraryController,
+    ContentEngineFactsController,
     ContentEngineTasteController,
     YoutubeProbeController,
     ContentEngineAnswerAliasController,
@@ -630,6 +648,11 @@ import {
     MediaLibraryService,
     SongLibraryService,
     SongLibraryFeed,
+    FactFeed,
+    FactExtractorService,
+    FactHarvestService,
+    FactTopupSweeper,
+    SafePageReader,
     OwnerTasteService,
     CandidateMediaEnrichmentService,
     GEMINI_IMAGE_TEXT_CLEANER_PROVIDER,

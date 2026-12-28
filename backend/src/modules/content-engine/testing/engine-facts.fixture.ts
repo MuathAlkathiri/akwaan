@@ -14,8 +14,10 @@ export const BRAND_RECIPE = {
   opensWithFacts: true,
   subject: 'a brand sold in Saudi Arabia',
   search: {
-    discover: [{ q: 'ماركات مشهورة في السعودية', country: 'sa', language: 'ar' }],
-    confirm: [{ q: '{name} brand country of origin' }],
+    discover: [
+      { q: 'ماركات مشهورة في السعودية', country: 'sa', language: 'ar' },
+    ],
+    confirm: [{ q: '{english} brand country of origin' }],
     known: query,
   },
   sources: { first: ['wikipedia.org'], refuse: ['tiktok.com'] },

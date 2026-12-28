@@ -47,7 +47,7 @@ async function run(
   existingEntityIds: string[] = [],
 ) {
   const config = { get: () => undefined } as unknown as ConfigService;
-  const updateOne = jest.fn((..._args: unknown[]) => ({
+  const updateOne = jest.fn<{ exec(): Promise<unknown> }, unknown[]>(() => ({
     exec: async () => ({ matchedCount: 1 }),
   }));
   const reserve = jest.fn();
@@ -179,8 +179,8 @@ describe('a batch of stored facts', () => {
     const used = family.bank!.map(
       ({ key }) => `family-bank:brand-country:${key}`,
     );
-    await expect(
-      run(family, 'read-your-opponent', 1, used),
-    ).rejects.toThrow('FAMILY_BANK_EXHAUSTED');
+    await expect(run(family, 'read-your-opponent', 1, used)).rejects.toThrow(
+      'FAMILY_BANK_EXHAUSTED',
+    );
   }, 60_000);
 });

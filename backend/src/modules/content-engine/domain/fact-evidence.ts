@@ -158,7 +158,9 @@ function isCopied(a: string, b: string): boolean {
 }
 
 /** The sources that do not depend on each other: one a site, no copies. */
-export function independentSources(sources: readonly FactSource[]): FactSource[] {
+export function independentSources(
+  sources: readonly FactSource[],
+): FactSource[] {
   const kept: FactSource[] = [];
   for (const source of sources)
     if (
@@ -211,7 +213,10 @@ const SAUDI_WORDS =
 const LIST_WORDS =
   /(?:أكثر|اكثر|أشهر|اشهر|أبرز|ابرز|حصاد|قائم[ةه]|ترند|الأعلى|\btop\b|most|trend|year in search)/iu;
 
-function saudiKindOf(page: ReadPage, year: number | null): SaudiEvidenceKind | null {
+function saudiKindOf(
+  page: ReadPage,
+  year: number | null,
+): SaudiEvidenceKind | null {
   const text = `${page.title}\n${page.text}`;
   if (
     year !== null &&
@@ -289,6 +294,19 @@ export function saudiEvidence(input: {
   return evidence;
 }
 
+/** The pages that may show a thing is known here, those of Saudi sites first. */
+export function saudiFirst<T extends { url: string }>(
+  found: readonly T[],
+): T[] {
+  const place = ({ url }: T) =>
+    /\.sa$/.test(siteOf(url)) || onSite(url, [...SAUDI_NEWS, ...SAUDI_SHOPS])
+      ? 0
+      : onSite(url, PAN_ARAB_NEWS)
+        ? 1
+        : 2;
+  return [...found].sort((a, b) => place(a) - place(b));
+}
+
 const kindsOf = (evidence: readonly FactSaudiEvidence[]): number =>
   new Set(evidence.map(({ kind }) => kind)).size;
 
@@ -304,11 +322,19 @@ export function kindsNeeded(
   return age >= known.older.years ? known.older.atLeast : known.atLeast;
 }
 
+/** Two wordings that can be one answer: equal, or in another alphabet. */
+function canBeOne(a: string, b: string): boolean {
+  const arabic = (text: string) => /\p{Script=Arabic}/u.test(text);
+  if (arabic(a) !== arabic(b)) return true;
+  const words = new Set(wordsOf(a));
+  return wordsOf(b).some((word) => words.has(word));
+}
+
 const BANNED =
   /كأس العالم|دوري (?:روشن|أبطال)|مونديال|انتخابات|الحوثي|حماس|داعش|حزب الله|\b(?:world cup|premier league|champions league|election|hamas|hezbollah|isis)\b/iu;
 
 /** Topics no question may touch, by code as well as by the reader. */
-const isBanned = (texts: readonly string[]): boolean =>
+export const isBanned = (texts: readonly string[]): boolean =>
   texts.some((text) => mentionsIsrael(text) || BANNED.test(text));
 
 /** The ask for a subject of this form; one subject answers one question. */
@@ -400,8 +426,15 @@ export function judgeFact(input: {
     )
       continue;
     const key =
-      ask.value === 'country' ? countryOf(value) : `answer-${row.answer}`;
-    if (!key || (ask.value === 'text' && row.answer < 0)) continue;
+      ask.value === 'country'
+        ? countryOf(value)
+        : row.answer < 0
+          ? null
+          : // One wording is one answer, whatever number the reader gave it.
+            ([...proofs].find(
+              ([, [one]]) => factName(one.value!) === factName(value),
+            )?.[0] ?? `answer-${row.answer}`);
+    if (!key) continue;
     if (isBanned([row.sentence])) return stop('BANNED_TOPIC');
     proofs.set(key, [
       ...(proofs.get(key) ?? []),
@@ -418,7 +451,12 @@ export function judgeFact(input: {
 
   const [[key, proof]] = [...proofs].sort((a, b) => b[1].length - a[1].length);
   verdict.sources = [...proofs.values()].flat();
-  if (proofs.size > 1)
+  if (
+    proofs.size > 1 ||
+    // The reader called them one answer, and the words say otherwise.
+    (ask.value === 'text' &&
+      proof.some((one) => !canBeOne(proof[0].value!, one.value!)))
+  )
     return { ...verdict, status: 'disputed', reason: 'SOURCES_DISAGREE' };
 
   const sources = independentSources(proof);
@@ -457,7 +495,10 @@ export function judgeFact(input: {
 }
 
 /** The sentence stands on the page, word for word. */
-export function isOnPage(sentence: string, page: ReadPage | undefined): boolean {
+export function isOnPage(
+  sentence: string,
+  page: ReadPage | undefined,
+): boolean {
   const words = wordsOf(sentence);
   return (
     Boolean(page) &&

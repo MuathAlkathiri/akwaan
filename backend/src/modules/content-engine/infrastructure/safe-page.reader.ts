@@ -92,10 +92,17 @@ export class SafePageReader {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), DEADLINE_MS);
     try {
-      const { response, url } = await this.open(address, controller.signal, true);
+      const { response, url } = await this.open(
+        address,
+        controller.signal,
+        true,
+      );
       if (response.status < 200 || response.status >= 300) {
         response.abort();
-        throw new PageRefusedError('REFUSED_BY_SITE', `HTTP ${response.status}`);
+        throw new PageRefusedError(
+          'REFUSED_BY_SITE',
+          `HTTP ${response.status}`,
+        );
       }
       const type = String(response.headers['content-type'] ?? '').toLowerCase();
       const encoding = response.headers['content-encoding'];
@@ -173,7 +180,11 @@ export class SafePageReader {
     if (response.status >= 200 && response.status < 300)
       return (await this.body(response, MAX_ROBOTS_BYTES)).toString('utf8');
     response.abort();
-    if (response.status >= 400 && response.status < 500 && response.status !== 429)
+    if (
+      response.status >= 400 &&
+      response.status < 500 &&
+      response.status !== 429
+    )
       return '';
     throw new PageRefusedError('ROBOTS', `robots.txt: HTTP ${response.status}`);
   }

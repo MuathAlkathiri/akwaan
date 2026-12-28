@@ -113,7 +113,7 @@ describe('Serper results are kept and used again', () => {
     expect(bodies[0]).toEqual({ q: 'لابوبو', num: 10 });
     expect(bodies[1]).toEqual({ q: 'لابوبو', num: 10, gl: 'sa', hl: 'ar' });
 
-    expect((await search({ country: 'SA', language: 'ar' })).kept).toBe(true);
+    await search({ country: 'SA', language: 'ar' });
     // A search kept before countries existed is found by its old key.
     expect([...at.docs.keys()][0]).toBe(
       createHash('sha256')

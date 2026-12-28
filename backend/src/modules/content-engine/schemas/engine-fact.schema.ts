@@ -47,7 +47,8 @@ export class EngineFactDocument implements EngineFact {
   @Prop({ type: Date, default: null }) recheckAt!: Date | null;
 }
 
-export const EngineFactSchema = SchemaFactory.createForClass(EngineFactDocument);
+export const EngineFactSchema =
+  SchemaFactory.createForClass(EngineFactDocument);
 
 EngineFactSchema.index(
   { worldKey: 1, scopeKey: 1, familyKey: 1, key: 1 },

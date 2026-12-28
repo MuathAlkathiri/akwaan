@@ -54,8 +54,6 @@ export interface SerperSearch {
 export interface SerperResults {
   results: Record<string, unknown>;
   fetchedAt: Date;
-  /** Answered from the store: nothing was paid. */
-  kept?: true;
 }
 
 const normalized = (query: string): string =>
@@ -206,7 +204,7 @@ export async function serperSearch(
   const kept = await cache?.find(search);
   if (kept) {
     noteSearch('cacheHits');
-    return { ...kept, kept: true };
+    return kept;
   }
   const payload = await serperPostJson(
     serper.gate,

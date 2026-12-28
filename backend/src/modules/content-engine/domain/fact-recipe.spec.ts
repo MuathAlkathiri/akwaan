@@ -10,7 +10,7 @@ const QUERY = [{ q: '{name}', country: 'sa', language: 'ar' }];
 const RECIPE = {
   kind: 'fixed',
   subject: 'a brand',
-  search: { discover: QUERY, confirm: QUERY, known: QUERY },
+  search: { discover: [{ q: 'ماركات' }], confirm: QUERY, known: QUERY },
   sources: { first: ['wikipedia.org'], refuse: ['tiktok.com'] },
   asks: [
     {
@@ -61,7 +61,10 @@ describe('a search recipe', () => {
     ['one source', { accept: { sources: 1 } }],
     ['no evidence that players know it', { known: undefined }],
     ['an unknown field', { extra: 1 }],
-    ['a template that does not exist', { asks: [{ ...RECIPE.asks[0], variant: 'x' }] }],
+    [
+      'a template that does not exist',
+      { asks: [{ ...RECIPE.asks[0], variant: 'x' }] },
+    ],
     ['a changing fact with no other look', { kind: 'changing' }],
     [
       'a trend known by one kind of evidence',
@@ -70,7 +73,15 @@ describe('a search recipe', () => {
         accept: { sources: 2, recheckDays: 90 },
       },
     ],
-    ['a country code that is a word', { search: { ...RECIPE.search, known: [{ q: 'x', country: 'saudi' }] } }],
+    [
+      'a subject in the search that finds subjects',
+      { search: { ...RECIPE.search, discover: QUERY } },
+    ],
+    ['a year to walk to and none in its searches', { oldestYear: 2016 }],
+    [
+      'a country code that is a word',
+      { search: { ...RECIPE.search, known: [{ q: 'x', country: 'saudi' }] } },
+    ],
   ])('is refused with %s', (_what, change) => {
     expect(errorOf({ ...RECIPE, ...change })).not.toBeNull();
     expect(() => block({ factRecipe: { ...RECIPE, ...change } })).toThrow(
@@ -91,7 +102,9 @@ describe('a search recipe', () => {
         },
       ],
     };
-    expect(errorOf(computed, { ...FAMILY, answerModes: ['closest'] })).toBeNull();
+    expect(
+      errorOf(computed, { ...FAMILY, answerModes: ['closest'] }),
+    ).toBeNull();
     expect(errorOf(computed)).toContain('closest');
   });
 

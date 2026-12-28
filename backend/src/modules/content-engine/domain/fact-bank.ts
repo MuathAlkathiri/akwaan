@@ -95,7 +95,13 @@ function choiceEntry(
     reasons.push(fill(ask.reason ?? '', { name: other.names[0], value }));
   }
   if (reasons.length < WRONG_OPTIONS) return null;
-  return { brief: `${prompt} ${fact.value}`, subject: [name], prompt, options, reasons };
+  return {
+    brief: `${prompt} ${fact.value}`,
+    subject: [name],
+    prompt,
+    options,
+    reasons,
+  };
 }
 
 const written = new WeakMap<
@@ -186,22 +192,19 @@ export function withFactBanks(
       if (!recipe || (family.status === 'paused' && !recipe.opensWithFacts))
         return family;
       const bank = factEntries(family, facts);
-      const {
-        capacity: _capacity,
-        pausedReason: _pausedReason,
-        status: _status,
-        ...rest
-      } = family;
       if (!bank.length)
         return {
-          ...rest,
+          ...family,
+          capacity: undefined,
           storeFed: true as const,
           status: 'paused' as const,
           pausedReason: NO_FACTS,
         };
       const asked = new Set(bank.map(({ variant }) => variant));
       return {
-        ...rest,
+        ...family,
+        capacity: undefined,
+        pausedReason: undefined,
         storeFed: true as const,
         status: 'active' as const,
         bank,
@@ -215,4 +218,3 @@ export function withFactBanks(
     }),
   };
 }
-

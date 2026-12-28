@@ -33,8 +33,7 @@ export function mayRead(robots: string, agent: string, path: string): boolean {
   let names: string[] = [];
   let naming = false;
   for (const line of robots.slice(0, 500_000).split(/\r?\n/)) {
-    const [, field, value] =
-      /^\s*([a-z-]+)\s*:\s*([^#]*)/i.exec(line) ?? [];
+    const [, field, value] = /^\s*([a-z-]+)\s*:\s*([^#]*)/i.exec(line) ?? [];
     if (!field) continue;
     const key = field.toLowerCase();
     if (key === 'user-agent') {
@@ -57,7 +56,8 @@ export function mayRead(robots: string, agent: string, path: string): boolean {
     .filter(({ pattern }) => fits(pattern, path))
     .sort(
       (a, b) =>
-        b.pattern.length - a.pattern.length || Number(b.allow) - Number(a.allow),
+        b.pattern.length - a.pattern.length ||
+        Number(b.allow) - Number(a.allow),
     )[0];
   return best?.allow ?? true;
 }

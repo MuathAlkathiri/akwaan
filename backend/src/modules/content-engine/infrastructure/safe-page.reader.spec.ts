@@ -1,4 +1,5 @@
-import type { ConfigService } from '@nestjs/config';
+import { Test } from '@nestjs/testing';
+import { ConfigService } from '@nestjs/config';
 import { GuardedNodeImageTransport } from '../../../infrastructure/media/guarded-image.transport';
 import { createGuardedLookup } from '../../../infrastructure/media/remote-image-destination.guard';
 import { SafePageReader } from './safe-page.reader';
@@ -22,7 +23,11 @@ const web = (sites: Record<string, Answer | (() => Promise<Answer>)>) => {
       agents.add(options.userAgent);
       const site = sites[url.toString()];
       const answer = typeof site === 'function' ? await site() : site;
-      const { status = 200, headers = HTML, body = '' } = answer ?? {
+      const {
+        status = 200,
+        headers = HTML,
+        body = '',
+      } = answer ?? {
         status: 404,
       };
       return {
@@ -191,7 +196,9 @@ describe('reading a page a search found', () => {
         })(),
       },
     });
-    await expect(reader.read(PAGE)).rejects.toMatchObject({ code: 'TOO_LARGE' });
+    await expect(reader.read(PAGE)).rejects.toMatchObject({
+      code: 'TOO_LARGE',
+    });
     expect(sent).toBeLessThan(20);
   });
 
@@ -204,4 +211,14 @@ describe('reading a page a search found', () => {
     });
     expect(asked.length).toBeLessThan(10);
   });
+});
+
+it('is built by Nest with its own guarded connection', async () => {
+  const module = await Test.createTestingModule({
+    providers: [
+      SafePageReader,
+      { provide: ConfigService, useValue: new ConfigService() },
+    ],
+  }).compile();
+  expect(module.get(SafePageReader)).toBeInstanceOf(SafePageReader);
 });

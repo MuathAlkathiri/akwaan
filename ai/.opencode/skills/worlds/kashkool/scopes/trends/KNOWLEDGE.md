@@ -7,11 +7,12 @@
 - ترند انتشر وانتهى، وصار ذكرى.
 - شي تشوفه بعينك: لعبة أو حركة أو ميم.
 - جملة حافظها الكل.
+- ترندات البنات والمراهقات: دمى وإكسسوارات وأغاني وتحديات. أغلب اللي يختارون النطاق منهم، فما يحتاج السؤال خلفية كورة.
+- كل السنوات مفتوحة، القديم والجديد.
 
 ## Weak / Boring Territories
 - ترند أسبوع في تطبيق واحد.
 - شي ما وصل عندنا.
-- ترند ما يفهمه إلا المراهقين.
 
 ## Ambiguity Traps
 - بداية الترند غير سنة انتشاره: نسأل عن سنة لها حدث موثق (نزول الأغنية أو اللعبة).
@@ -40,6 +41,10 @@ is not in code (see `SCOPE.md`).
 | `trend-year` | متى صار الترند؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `trend-voice-mimic` | أصوات الترندات | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `catchphrase-mimic` | لزمات صارت ميمز | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+
+`trend-story` carries a `factRecipe` (2026-12-28): with the engine's fact store on
+it asks only trends the engine found and proved, with at least two kinds of Saudi
+evidence. A trend whose form is unclear is stopped, never guessed.
 
 ## Machine-Readable Family Catalog
 
@@ -123,7 +128,165 @@ is not in code (see `SCOPE.md`).
           "brief": "«{ميم} طلع من أي {مسلسل أو لعبة}؟»"
         }
       ],
-      "capacity": 60
+      "capacity": 60,
+      "factRecipe": {
+        "kind": "changing",
+        "subject": "a trend that many people joined, wore, sang or bought: a toy, a product, a game, a song, a meme, a character or a challenge. Any year. What girls and teenagers love counts as much as anything else",
+        "forms": [
+          "toy",
+          "product",
+          "game",
+          "song",
+          "meme",
+          "character",
+          "challenge"
+        ],
+        "search": {
+          "discover": [
+            {
+              "q": "أشهر ترندات {year} في السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ترندات البنات {year} السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ألعاب ودمى صارت ترند {year} السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "أغاني ترند تيك توك {year} السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "تحديات انتشرت {year} السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "أكثر ما بحث عنه السعوديون في قوقل {year}",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "biggest viral trends of {year} toys songs memes challenges",
+              "country": "us",
+              "language": "en"
+            }
+          ],
+          "confirm": [
+            {
+              "q": "{english} trend origin explained",
+              "country": "us",
+              "language": "en"
+            },
+            {
+              "q": "قصة ترند {name}",
+              "country": "sa",
+              "language": "ar"
+            }
+          ],
+          "known": [
+            {
+              "q": "{name} السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ترند {name} الرياض جدة",
+              "country": "sa",
+              "language": "ar"
+            }
+          ]
+        },
+        "sources": {
+          "first": [
+            "wikipedia.org",
+            "knowyourmeme.com",
+            "britannica.com"
+          ],
+          "refuse": [
+            "tiktok.com",
+            "instagram.com",
+            "facebook.com",
+            "x.com",
+            "twitter.com",
+            "youtube.com",
+            "pinterest.com",
+            "snapchat.com",
+            "reddit.com",
+            "quora.com"
+          ]
+        },
+        "oldestYear": 2005,
+        "asks": [
+          {
+            "value": "text",
+            "variant": "who-behind",
+            "forms": [
+              "toy",
+              "product",
+              "game"
+            ],
+            "find": "the company or brand that makes it",
+            "prompt": "أي شركة ورا {name}؟",
+            "reason": "{value} ورا {name}، وهو ترند ثاني."
+          },
+          {
+            "value": "text",
+            "variant": "who-behind",
+            "forms": [
+              "song"
+            ],
+            "find": "the singer or band whose song it is",
+            "prompt": "أغنية {name} لمين؟",
+            "reason": "{value} صاحب أغنية {name}، وهي ترند ثاني."
+          },
+          {
+            "variant": "from-where",
+            "value": "text",
+            "forms": [
+              "meme",
+              "character"
+            ],
+            "find": "the film, series, game, book or programme it first came from",
+            "prompt": "{name} من وين طلع؟",
+            "reason": "{name} طلع من {value}، وهو ترند ثاني."
+          },
+          {
+            "variant": "for-what",
+            "value": "text",
+            "forms": [
+              "challenge"
+            ],
+            "find": "the cause or purpose the challenge was made for",
+            "prompt": "تحدي {name} كان عشان وش؟",
+            "reason": "{value} كان هدف تحدي {name}."
+          }
+        ],
+        "accept": {
+          "sources": 2,
+          "recheckDays": 90
+        },
+        "known": {
+          "kinds": [
+            "saudi-news",
+            "saudi-official",
+            "saudi-year-list",
+            "arabic-pages"
+          ],
+          "atLeast": 2,
+          "older": {
+            "years": 2,
+            "atLeast": 3
+          }
+        }
+      }
     },
     {
       "familyKey": "trend-year",

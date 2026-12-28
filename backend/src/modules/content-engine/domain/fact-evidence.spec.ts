@@ -67,7 +67,11 @@ const reading = (over: Partial<SubjectReading> = {}): SubjectReading => ({
   year: null,
   month: null,
   pages: [
-    row(0, 'Testa is a Swedish clothing company based in Stockholm.', 'Swedish'),
+    row(
+      0,
+      'Testa is a Swedish clothing company based in Stockholm.',
+      'Swedish',
+    ),
     row(1, 'تيستا (Testa) شركة ملابس سويدية تأسست في ستوكهولم.', 'سويدية'),
     row(2),
   ],
@@ -107,7 +111,11 @@ describe('a fixed fact', () => {
     expect(
       judge({
         pages: [
-          row(0, 'Testa is a Swedish clothing company based in Stockholm.', 'Danish'),
+          row(
+            0,
+            'Testa is a Swedish clothing company based in Stockholm.',
+            'Danish',
+          ),
           row(2),
         ],
       }).reason,
@@ -115,9 +123,10 @@ describe('a fixed fact', () => {
   });
 
   it('one page is one source', () => {
-    expect(
-      judge({ pages: [reading().pages[0], row(2)] }),
-    ).toMatchObject({ status: 'single-source', reason: 'ONE_SOURCE' });
+    expect(judge({ pages: [reading().pages[0], row(2)] })).toMatchObject({
+      status: 'single-source',
+      reason: 'ONE_SOURCE',
+    });
   });
 
   it('two pages that disagree are a dispute, never a vote', () => {
@@ -258,7 +267,12 @@ describe('a trend', () => {
     ],
     accept: { sources: 2, recheckDays: 90 },
     known: {
-      kinds: ['saudi-news', 'saudi-official', 'saudi-year-list', 'arabic-pages'],
+      kinds: [
+        'saudi-news',
+        'saudi-official',
+        'saudi-year-list',
+        'arabic-pages',
+      ],
       atLeast: 2,
       older: { years: 2, atLeast: 3 },
     },
@@ -285,7 +299,9 @@ describe('a trend', () => {
     'دمية زوزو',
     'دمية زوزو الأصلية متوفرة الآن.',
   );
-  const trend = (over: Partial<SubjectReading> = {}): Partial<SubjectReading> => ({
+  const trend = (
+    over: Partial<SubjectReading> = {},
+  ): Partial<SubjectReading> => ({
     form: 'toy',
     formPage: 0,
     formSentence: 'Zuzu is a toy made by Toyland.',
@@ -302,15 +318,34 @@ describe('a trend', () => {
   });
 
   it('is asked with two kinds of Saudi evidence', () => {
-    expect(
-      judge(trend(), [...GLOBAL, NEWS, STORE], TREND),
-    ).toMatchObject({
+    expect(judge(trend(), [...GLOBAL, NEWS, STORE], TREND)).toMatchObject({
       status: 'confirmed',
       variant: 'who-behind',
       form: 'toy',
       value: 'Toyland',
       year: 2026,
     });
+  });
+
+  it('two different makers are a dispute, even when the reader calls them one', () => {
+    const other = {
+      ...GLOBAL[1],
+      text: 'The plush toy Zuzu comes from the maker Playco.',
+    };
+    expect(
+      judge(
+        trend({
+          pages: [
+            row(0, 'Zuzu is a toy made by Toyland.', 'Toyland', 0),
+            row(1, other.text, 'Playco', 0),
+            row(2),
+            row(3),
+          ],
+        }),
+        [GLOBAL[0], other, NEWS, STORE],
+        TREND,
+      ).reason,
+    ).toBe('SOURCES_DISAGREE');
   });
 
   it('world coverage alone is never enough', () => {
@@ -352,14 +387,20 @@ describe('a trend', () => {
 
   it.each([
     ['the reader is not sure', { form: 'unclear' }],
-    ['no sentence of a page says what it is', { formSentence: 'Zuzu is a cat.' }],
-    ['no question is written for that form', {
-      form: 'song',
-      formSentence: 'It became a craze in 2026.',
-    }],
+    [
+      'no sentence of a page says what it is',
+      { formSentence: 'Zuzu is a cat.' },
+    ],
+    [
+      'no question is written for that form',
+      {
+        form: 'song',
+        formSentence: 'It became a craze in 2026.',
+      },
+    ],
   ])('stops, and guesses nothing, when %s', (_why, over) => {
-    expect(
-      judge(trend(over), [...GLOBAL, NEWS, STORE], TREND).reason,
-    ).toBe('FORM_UNCLEAR');
+    expect(judge(trend(over), [...GLOBAL, NEWS, STORE], TREND).reason).toBe(
+      'FORM_UNCLEAR',
+    );
   });
 });

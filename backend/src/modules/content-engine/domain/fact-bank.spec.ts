@@ -97,7 +97,7 @@ describe('a store-fed family', () => {
   it('opens with its facts, whatever number it was given', () => {
     const family = fed(BRAND_FACTS);
     expect(family).toMatchObject({ status: 'active', storeFed: true });
-    expect(family).not.toHaveProperty('capacity');
+    expect(family.capacity).toBeUndefined();
     expect(familyCapacity(family, { familyCapacityPerVariant: 1 }, RYO)).toBe(
       Infinity,
     );
@@ -110,9 +110,15 @@ describe('a store-fed family', () => {
 
   it('is closed with no facts, even one the file keeps open', () => {
     expect(fed([])).toMatchObject({ status: 'paused', storeFed: true });
-    const { opensWithFacts: _opens, ...recipe } =
-      factFamily('brand-country').factRecipe!;
-    const open = { status: 'active', pausedReason: undefined, factRecipe: recipe };
+    const recipe = {
+      ...factFamily('brand-country').factRecipe!,
+      opensWithFacts: undefined,
+    };
+    const open = {
+      status: 'active',
+      pausedReason: undefined,
+      factRecipe: recipe,
+    };
     expect(fed([], open).status).toBe('paused');
     expect(fed(BRAND_FACTS, open).status).toBe('active');
   });
@@ -126,8 +132,10 @@ describe('a store-fed family', () => {
   });
 
   it('one the owner paused stays paused', () => {
-    const { opensWithFacts: _opens, ...recipe } =
-      factFamily('brand-country').factRecipe!;
+    const recipe = {
+      ...factFamily('brand-country').factRecipe!,
+      opensWithFacts: undefined,
+    };
     expect(fed(BRAND_FACTS, { factRecipe: recipe }).status).toBe('paused');
   });
 

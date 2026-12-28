@@ -6157,14 +6157,11 @@ export function filterKnowledgeToAssignedFamilies(
                 (family as { familyKey: string }).familyKey,
               ),
           )
-          .map((family) => {
-            // How the engine searches is no part of how a question is written.
-            const { factRecipe: _recipe, ...shown } = family as Record<
-              string,
-              unknown
-            >;
-            return shown;
-          });
+          // How the engine searches is no part of how a question is written.
+          .map((family) => ({
+            ...(family as Record<string, unknown>),
+            factRecipe: undefined,
+          }));
         if (filtered.length === 0) return fullMatch;
         return [
           '```akwaan-families',
