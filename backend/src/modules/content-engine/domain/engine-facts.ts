@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import type { FactKind, SaudiEvidenceKind } from './fact-recipe';
+import { isSameName } from './thing-names';
 
 /**
  * - `confirmed`: enough independent pages say so; the only kind asked.
@@ -49,6 +50,25 @@ export interface FactSaudiEvidence {
   quote: string;
 }
 
+/**
+ * What a refused fact was refused on, so the reason can be found without
+ * paying for the pages again.
+ */
+export interface FactTrail {
+  /** The pages tried, in order: `read`, or why each was not. */
+  pages: Array<{ url: string; result: string }>;
+  /** What the reader model answered; null when it was not asked, or failed. */
+  reading: Record<string, unknown> | null;
+  /** Social results seen, which are never opened. */
+  social: number;
+}
+
+/**
+ * The version of the rules that judge a fact. One refused under older rules is
+ * looked at again when a search names it.
+ */
+export const FACT_RULES = 2;
+
 export interface EngineFact {
   worldKey: string;
   scopeKey: string;
@@ -67,8 +87,11 @@ export interface EngineFact {
   value: string | number | null;
   /** What makes two answers the same one: a country code, or the words. */
   valueKey: string | null;
+  /** When it spread, proved; not when the thing was made. */
   year: number | null;
   month: number | null;
+  /** When the thing itself was made or came out. */
+  madeYear?: number | null;
   difficulty: 'easy' | 'medium';
   sources: FactSource[];
   saudi: FactSaudiEvidence[];
@@ -77,6 +100,10 @@ export interface EngineFact {
   checkedAt: Date;
   /** A changing fact is not asked after this until it is looked at again. */
   recheckAt: Date | null;
+  /** On a fact that is not confirmed. */
+  trail?: FactTrail | null;
+  /** The rules it was judged by; absent on the first ones. */
+  rules?: number;
 }
 
 /** One spelling of a name, to compare two. */
@@ -89,13 +116,23 @@ export const factKeyOf = (familyKey: string, name: string): string =>
     .slice(0, 16)}`;
 
 /** Whether a stored fact is about a thing of one of these names. */
-export function isSameSubject(
+export const isSameSubject = (
   fact: Pick<EngineFact, 'names' | 'aliases'>,
   names: readonly string[],
-): boolean {
-  const own = new Set([...fact.names, ...fact.aliases].map(factName));
-  return names.some((name) => own.has(factName(name)));
-}
+): boolean =>
+  [...fact.names, ...fact.aliases].some((own) =>
+    names.some((name) => isSameName(own, name)),
+  );
+
+/** Refused by older rules, and not for its topic or by a person. */
+export const mayLookAgain = ({
+  status,
+  reason,
+  rules,
+}: Pick<EngineFact, 'status' | 'reason' | 'rules'>): boolean =>
+  status !== 'confirmed' &&
+  (rules ?? 1) < FACT_RULES &&
+  !['ADMIN', 'BANNED_TOPIC', 'ALREADY_ASKED'].includes(reason ?? '');
 
 /** Confirmed, answered and not overdue for another look. */
 export const isAskable = (fact: EngineFact, now: Date): boolean =>

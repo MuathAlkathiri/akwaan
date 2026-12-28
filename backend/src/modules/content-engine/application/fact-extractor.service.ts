@@ -16,13 +16,12 @@ import {
   ENGINE_HARVEST_MODEL,
   HARVEST_STAGE,
 } from '../domain/fact-store.constants';
-import { partsNaming } from '../domain/page-text';
+import { PAGE_CHARS, partsNaming } from '../domain/page-text';
+import { searchName } from '../domain/thing-names';
 import { EngineBudgetService } from './engine-budget.service';
 
 const MAX_OUTPUT_TOKENS = 4_000;
 const TIMEOUT_MS = 60_000;
-/** Of one page, around the subject's name. */
-const PAGE_CHARS = 2_500;
 const LIST_CHARS = 5_000;
 /** Arabic takes about two characters a token; one and a half is on the safe side. */
 const CHARS_PER_TOKEN = 1.5;
@@ -30,6 +29,8 @@ const CHARS_PER_TOKEN = 1.5;
 export interface FoundSubject {
   arabic: string;
   english: string;
+  /** One of the recipe's forms, or of what it leaves out; '' when unclear. */
+  kind?: string;
 }
 
 /** What every call of one collection job spends under. */
@@ -57,7 +58,9 @@ const READING_RULES = [
   '"answer": give the same number to pages that give the same answer in other words or another language, and different numbers to different answers of one question, from 0. Use -1 when the page gives none. Report every answer you find, even when pages disagree; do not choose.',
   '"form": what kind of thing it is, only when a page says so plainly; "formPage" and "formSentence" are that page and its sentence, copied. When no page says it, or you are not sure, "unclear", -1 and an empty string. Never guess.',
   '"topic": "fine", unless the thing is mainly football, news, politics, religion, a private person, or adult.',
-  '"arabicName" and "englishName": its usual names, copied from the pages; empty when no page writes one. "year" and "month": when it spread or came out, only when a page says so; otherwise 0.',
+  '"called": the name that page uses for this very thing, copied, without its maker or the words around it. Give it also when the page only names the thing in a list. Pages may use another wording or spelling than ours. Empty when the page does not name it, or means another thing with a similar name.',
+  '"arabicName" and "englishName": its usual names, copied from the pages; empty when no page writes one.',
+  '"year" and "month": when it spread or was a trend, only when a page says it spread then; "yearPage" and "yearSentence" are that page and its sentence, copied. Otherwise 0, 0, -1 and an empty string. "madeYear": the year the thing itself was made, released or founded, when a page says so; otherwise 0. An old thing can spread years later: never give one year for the other.',
 ].join('\n');
 
 const object = (properties: Record<string, unknown>) => ({
@@ -69,9 +72,19 @@ const object = (properties: Record<string, unknown>) => ({
 const text = { type: 'string' };
 const integer = { type: 'integer' };
 
-const SUBJECTS_SCHEMA = object({
-  subjects: { type: 'array', items: object({ arabic: text, english: text }) },
-});
+const subjectsSchema = (kinds: readonly string[]) =>
+  object({
+    subjects: {
+      type: 'array',
+      items: object({
+        arabic: text,
+        english: text,
+        ...(kinds.length
+          ? { kind: { type: 'string', enum: [...kinds, 'unclear'] } }
+          : {}),
+      }),
+    },
+  });
 const readingSchema = (forms: readonly string[]) =>
   object({
     topic: { type: 'string', enum: [...SUBJECT_TOPICS] },
@@ -82,12 +95,16 @@ const readingSchema = (forms: readonly string[]) =>
     englishName: text,
     year: integer,
     month: integer,
+    yearPage: integer,
+    yearSentence: text,
+    madeYear: integer,
     pages: {
       type: 'array',
       items: object({
         page: integer,
         ask: integer,
         about: { type: 'boolean' },
+        called: text,
         sentence: text,
         value: text,
         answer: integer,
@@ -141,15 +158,16 @@ export class FactExtractorService {
     spend: HarvestSpend,
     callKey: string,
   ): Promise<FoundSubject[] | null> {
+    const kinds = [...(recipe.forms ?? []), ...(recipe.leaveOut ?? [])];
     const answer = await this.ask(
       [
         SUBJECTS_RULES,
-        `Every thing you list must be: ${recipe.subject}.${recipe.forms ? ` One of: ${recipe.forms.join(', ')}.` : ''} List at most 25, the best known first.`,
+        `Every thing you list must be: ${recipe.subject}.${recipe.forms ? ` One of: ${recipe.forms.join(', ')}.` : ''} List at most 25, the best known first.${recipe.leaveOut ? ` "kind": what it is. A page may also name things that are not one thing people joined: give those their own kind (${recipe.leaveOut.join(', ')}), never the nearest form.` : ''}`,
         ...pages.map((page, index) =>
           blockOf(page, index, page.text.slice(0, LIST_CHARS)),
         ),
       ],
-      SUBJECTS_SCHEMA,
+      subjectsSchema(kinds),
       spend,
       callKey,
     );
@@ -159,6 +177,7 @@ export class FactExtractorService {
       ? subjects.map((row: Record<string, unknown> | null) => ({
           arabic: String(row?.arabic ?? '').trim(),
           english: String(row?.english ?? '').trim(),
+          kind: kinds.find((kind) => kind === row?.kind) ?? '',
         }))
       : [];
   }
@@ -179,7 +198,15 @@ export class FactExtractorService {
         READING_RULES,
         `The thing: «${names.join('» / «')}», ${recipe.subject}.\nThe questions, by number:\n${recipe.asks.map(question).join('\n')}`,
         ...pages.map((page, index) =>
-          blockOf(page, index, partsNaming(page.text, names, PAGE_CHARS)),
+          blockOf(
+            page,
+            index,
+            partsNaming(
+              page.text,
+              [...names, ...names.map(searchName)],
+              PAGE_CHARS,
+            ),
+          ),
         ),
       ],
       readingSchema(recipe.forms ?? []),
@@ -275,11 +302,15 @@ function readingOf(raw: Record<string, unknown>): SubjectReading {
     englishName: word(raw.englishName),
     year: between(raw.year, 1950, 2100),
     month: between(raw.month, 1, 12),
+    yearPage: place(raw.yearPage),
+    yearSentence: word(raw.yearSentence),
+    madeYear: between(raw.madeYear, 1000, 2100),
     pages: (Array.isArray(raw.pages) ? raw.pages : []).map(
       (row: Record<string, unknown> | null) => ({
         page: place(row?.page),
         ask: place(row?.ask),
         about: row?.about === true,
+        called: word(row?.called),
         sentence: word(row?.sentence),
         value: word(row?.value),
         answer: place(row?.answer),

@@ -61,6 +61,13 @@ export class ContentEngineFactsController {
     return { data: { runId } };
   }
 
+  @Post('runs/:runId/stop')
+  @HttpCode(202)
+  async stopRun(@Param('runId') runId: string) {
+    await this.harvest.stopRun(runId);
+    return { data: { runId, stopAsked: true } };
+  }
+
   @Post(':key/stop')
   @HttpCode(200)
   async stop(@Param('key') key: string, @Body() body: FactFamilyDto) {

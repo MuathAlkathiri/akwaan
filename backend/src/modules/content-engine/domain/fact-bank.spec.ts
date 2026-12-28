@@ -49,6 +49,58 @@ describe('questions from stored facts', () => {
     expect(first.readings).toHaveLength(2);
   });
 
+  describe('with believable neighbours', () => {
+    const WEST = ['ألمانيا', 'إيطاليا', 'فرنسا', 'أمريكا', 'بريطانيا'];
+    const GULF = ['السعودية', 'الإمارات', 'الكويت', 'قطر'];
+    const family = factFamily('brand-country');
+    const [ask] = family.factRecipe!.asks;
+    family.factRecipe = {
+      ...family.factRecipe!,
+      asks: [
+        {
+          ...ask,
+          near: [WEST, GULF],
+          nearReason: '{value} لها ماركات معروفة، بس هذي مو منها.',
+        },
+      ],
+    };
+    const optionsOf = (facts: EngineFact[]) =>
+      factEntries(family, facts)[0].options!;
+
+    it('a sports brand is never offered beside a Gulf country, stored or not', () => {
+      const facts = [
+        brandFact('تيستا', 'ألمانيا', 'de'),
+        brandFact('نوفارا', 'السعودية', 'sa'),
+        brandFact('كيرمو', 'الإمارات', 'ae'),
+        brandFact('بلانكو', 'فرنسا', 'fr'),
+      ];
+      const [german] = factEntries(family, facts);
+      expect(german.options![0]).toBe('ألمانيا');
+      expect(german.options!.every((one) => WEST.includes(one))).toBe(true);
+      // What another fact proves comes first, with its own reason.
+      expect(german.options![1]).toBe('فرنسا');
+      expect(german.reasons![0]).toBe('بلانكو من فرنسا');
+      expect(german.reasons![1]).toContain('لها ماركات معروفة');
+      expect(factEntries(family, facts)[1].options).toEqual(
+        expect.arrayContaining(GULF),
+      );
+    });
+
+    it('a country in no group takes the first group’s', () => {
+      expect(
+        optionsOf([brandFact('تيستا', 'تركيا', 'tr')])
+          .slice(1)
+          .every((one) => WEST.includes(one)),
+      ).toBe(true);
+    });
+
+    it('one its own pages name is still never offered', () => {
+      const fact = brandFact('تيستا', 'ألمانيا', 'de');
+      fact.sources[0].quote = 'تيستا الألمانية تملكها شركة فرنسية';
+      expect(optionsOf([fact])).not.toContain('فرنسا');
+    });
+  });
+
   it('a name that starts with the question’s word says it once', () => {
     const [entry] = factEntries(factFamily('brand-country'), [
       brandFact('ماركة تيستا', 'السويد', 'se'),

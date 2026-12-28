@@ -28,8 +28,9 @@ export const fillQuery = (
 
 /**
  * The searches that find a recipe's subjects, in the order they are made: the
- * newest year first. This year and the last are searched as years and then
- * month by month, back from the month we are in; older ones as years only.
+ * newest year first. This year and the last go month by month, back from the
+ * month we are in, with one of the year's own searches after each month, so no
+ * one kind of search takes the money; older years as years only.
  */
 export function discoverySearches(
   recipe: FactRecipe,
@@ -41,22 +42,28 @@ export function discoverySearches(
   const searches: FactQuery[] = [];
   const oldest = input.year ?? recipe.oldestYear;
   for (let year = input.year ?? thisYear; year >= oldest; year -= 1) {
-    searches.push(
-      ...discover.map((query) => fillQuery(query, { year: String(year) })),
+    const yearly = discover.map((query) =>
+      fillQuery(query, { year: String(year) }),
     );
-    if (year < thisYear - 1 || year > thisYear) continue;
-    const last = year === thisYear ? input.now.getUTCMonth() : 11;
-    for (let month = last; month >= 0; month -= 1) {
-      const [arabic, english] = MONTHS[month];
-      searches.push(
-        ...discoverMonthly.map((query) =>
-          fillQuery(query, {
-            year: String(year),
-            month: query.language === 'ar' ? arabic : english,
-          }),
-        ),
-      );
+    if (
+      discoverMonthly.length &&
+      (year === thisYear || year === thisYear - 1)
+    ) {
+      const last = year === thisYear ? input.now.getUTCMonth() : 11;
+      for (let month = last; month >= 0; month -= 1) {
+        const [arabic, english] = MONTHS[month];
+        searches.push(
+          ...discoverMonthly.map((query) =>
+            fillQuery(query, {
+              year: String(year),
+              month: query.language === 'ar' ? arabic : english,
+            }),
+          ),
+          ...yearly.splice(0, 1),
+        );
+      }
     }
+    searches.push(...yearly);
   }
   return searches;
 }

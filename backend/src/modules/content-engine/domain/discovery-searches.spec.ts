@@ -15,12 +15,12 @@ const searches = (now: string, year?: number) =>
   discoverySearches(recipe, { year, now: new Date(now) }).map(({ q }) => q);
 
 describe('the searches that find a recipe’s subjects', () => {
-  it('goes back by month in this year and the last, then by year', () => {
+  it('starts with this month, and puts one yearly search after each month', () => {
     const made = searches('2026-03-05T00:00:00Z');
     expect(made.slice(0, 4)).toEqual([
-      'ترندات 2026',
       'ترندات مارس 2026',
       'trends March 2026',
+      'ترندات 2026',
       'ترندات فبراير 2026',
     ]);
     expect(made).toHaveLength(1 + 3 * 2 + 1 + 12 * 2 + 2);

@@ -82,12 +82,15 @@ describeIf('كشكول families with a search recipe', () => {
       ['نوفارا', 'اليابان', 'jp'],
       ['كيرمو', 'إيطاليا', 'it'],
       ['بلانكو', 'فرنسا', 'fr'],
+      ['كاديا', 'السعودية', 'sa'],
     ].map(([name, value, key]) => brandFact(name, value, key));
     const family = familyOf('brands', 'brand-country', facts);
     expect(family.status).toBe('active');
     expect(family.bank!.map(({ prompt }) => prompt)).toContain(
       'ماركة تيستا من أي دولة؟',
     );
+    for (const { subject, options } of family.bank!)
+      if (subject![0] !== 'كاديا') expect(options).not.toContain('السعودية');
   });
 
   it('trends need two kinds of Saudi evidence, three when they are old, and no year is closed', () => {
@@ -174,6 +177,17 @@ describeIf('كشكول families with a search recipe', () => {
           .variants!.filter(({ status }) => status === 'paused')
           .map(({ key }) => key),
       ).toEqual(['what-people-do', 'what-is-in-it']);
+    });
+
+    it('a trend of posts has a form, which its sentence must call a trend', () => {
+      expect(recipe.forms).toContain('social media trend');
+      expect(recipe.formWords!['social media trend']).toContain('trend');
+      expect(recipe.ownLine).toEqual(['song']);
+      expect(recipe.known!.kinds).toContain('saudi-social');
+    });
+
+    it('asks whether it is known here as a trend, not by its bare name', () => {
+      for (const { q } of recipe.search!.known) expect(q).toMatch(/^ترند/);
     });
 
     it('searches months, and more than one language', () => {

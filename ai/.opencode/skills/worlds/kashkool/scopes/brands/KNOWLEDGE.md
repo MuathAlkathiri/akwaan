@@ -414,9 +414,15 @@ and holds enough facts.
           {
             "variant": "origin",
             "value": "country",
-            "find": "the country the brand was founded in, not where its products are made or who owns it today",
+            "find": "the country the brand comes from: where it was founded, or the country a page says it is of. The value is the name of the country or its people (Sweden, Swedish), never a city or a state alone. Report also a different country a page gives as its home today. Not where its products are made or who owns it",
             "prompt": "ماركة {name} من أي دولة؟",
-            "reason": "{value} بلد {name}، ماركة معروفة عندنا بعد."
+            "reason": "{value} بلد {name}، ماركة معروفة عندنا بعد.",
+            "near": [
+              ["أمريكا", "ألمانيا", "إيطاليا", "فرنسا", "بريطانيا", "إسبانيا", "اليابان", "السويد", "سويسرا", "هولندا", "الدنمارك"],
+              ["السعودية", "الإمارات", "الكويت", "قطر", "البحرين", "لبنان"],
+              ["الصين", "كوريا الجنوبية", "تايوان", "سنغافورة", "تايلند", "إندونيسيا", "ماليزيا"]
+            ],
+            "nearReason": "{value} لها ماركات معروفة، بس هذي مو منها."
           }
         ],
         "accept": {

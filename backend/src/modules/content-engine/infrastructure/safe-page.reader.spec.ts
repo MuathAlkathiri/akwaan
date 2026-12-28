@@ -181,7 +181,7 @@ describe('reading a page a search found', () => {
     const { reader, asked } = web({ [PAGE]: answer as Answer });
     await expect(reader.read(PAGE)).rejects.toMatchObject({ code });
     expect(asked.filter((address) => address === PAGE)).toHaveLength(1);
-    expect(await reader.tryRead(PAGE)).toBeNull();
+    expect(await reader.tryRead(PAGE)).toEqual({ refused: code });
   });
 
   it('stops a page that never ends', async () => {

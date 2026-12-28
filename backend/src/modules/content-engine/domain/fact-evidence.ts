@@ -1,4 +1,5 @@
 import { mentionsIsrael } from '../../world-content/domain/banned-mentions.policy';
+import { countriesCalled } from './brand-home';
 import { countriesIn, countryName, countryOf } from './country-names';
 import {
   factName,
@@ -7,7 +8,17 @@ import {
   type FactSource,
   type FactStatus,
 } from './engine-facts';
-import type { FactAsk, FactRecipe, SaudiEvidenceKind } from './fact-recipe';
+import type { FactAsk, FactRecipe } from './fact-recipe';
+import { PAGE_CHARS } from './page-text';
+import { isKnownHere, kindsNeeded, saudiEvidence } from './saudi-evidence';
+import { onSite, siteOf, sourceOf } from './site-of';
+import {
+  canBeOneThing,
+  isAnotherThing,
+  isArabicName,
+  namesAny,
+} from './thing-names';
+import { provenTrendYear } from './trend-year';
 
 /**
  * Whether a fact stands, decided by code from pages that were read whole. The
@@ -46,6 +57,11 @@ export interface PageReading {
   ask: number;
   /** About this very thing, and not another of the same name. */
   about: boolean;
+  /**
+   * What this page calls this very thing, also where it only names it in a
+   * list; empty when it does not name it, or names another.
+   */
+  called: string;
   /** The sentence that gives the answer, and the answer in its words. */
   sentence: string;
   value: string;
@@ -62,8 +78,13 @@ export interface SubjectReading {
   /** Its names as the pages write them. */
   arabicName: string;
   englishName: string;
+  /** When it spread, and the sentence of a page that says so. */
   year: number | null;
   month: number | null;
+  yearPage: number;
+  yearSentence: string;
+  /** When the thing itself was made or came out. */
+  madeYear: number | null;
   pages: PageReading[];
 }
 
@@ -71,12 +92,15 @@ export interface FactVerdict {
   status: FactStatus;
   reason: FactReason | null;
   name: string | null;
+  /** Its other names, as the pages write them. */
+  aliases: string[];
   variant: string | null;
   form: string | null;
   value: string | null;
   valueKey: string | null;
   year: number | null;
   month: number | null;
+  madeYear: number | null;
   sources: FactSource[];
   saudi: FactSaudiEvidence[];
 }
@@ -86,8 +110,6 @@ const MAX_SENTENCE_CHARS = 400;
 const MAX_VALUE_WORDS = 7;
 /** This many words in a row on two sites: one copied the other. */
 const COPIED_WORDS = 9;
-/** Sites that must use the name for it to be common in Arabic. */
-const MANY_ARABIC_SITES = 5;
 
 const wordsOf = (text: string): string[] =>
   factName(text).split(' ').filter(Boolean);
@@ -104,31 +126,6 @@ export function holdsWords(whole: string, part: string): boolean {
     'u',
   ).test(text);
 }
-
-const SECOND_LEVEL = /^(?:com|co|net|org|gov|edu|ac|med|sch)$/;
-
-/** The part of an address one owner holds: «news.example.com.sa» → «example.com.sa». */
-export function siteOf(url: string): string {
-  let host: string;
-  try {
-    host = new URL(url).hostname.toLowerCase();
-  } catch {
-    return '';
-  }
-  const parts = host.split('.');
-  const keep =
-    parts.length > 2 &&
-    parts[parts.length - 1].length === 2 &&
-    SECOND_LEVEL.test(parts[parts.length - 2])
-      ? 3
-      : 2;
-  return parts.slice(-keep).join('.');
-}
-
-const onSite = (url: string, sites: readonly string[]): boolean => {
-  const site = siteOf(url);
-  return sites.some((one) => site === one || siteOf(`https://${one}`) === site);
-};
 
 /** Sites whose pages may be read, those the recipe trusts first. */
 export function readableFirst<T extends { url: string }>(
@@ -168,160 +165,12 @@ export function independentSources(
     if (
       !kept.some(
         (one) =>
-          siteOf(one.url) === siteOf(source.url) ||
+          sourceOf(one.url) === sourceOf(source.url) ||
           isCopied(one.quote, source.quote),
       )
     )
       kept.push(source);
   return kept;
-}
-
-const SAUDI_NEWS = [
-  'spa.gov.sa',
-  'sabq.org',
-  'okaz.com.sa',
-  'alriyadh.com',
-  'al-jazirah.com',
-  'alwatan.com.sa',
-  'al-madina.com',
-  'alyaum.com',
-  'aleqt.com',
-  'makkahnewspaper.com',
-  'albiladdaily.com',
-  'arabnews.com',
-  'saudigazette.com.sa',
-  'ajel.sa',
-  'almowaten.net',
-  'almarsd.com',
-  'akhbaar24.com',
-  'argaam.com',
-  'alekhbariya.net',
-  'thmanyah.com',
-];
-/** Saudi-owned, written for all Arabs: a page counts when it names Saudi Arabia. */
-const PAN_ARAB_NEWS = [
-  'alarabiya.net',
-  'aawsat.com',
-  'independentarabia.com',
-  'sayidaty.net',
-  'hiamag.com',
-  'arrajol.com',
-  'mbc.net',
-];
-/** Shops that sell in Saudi Arabia, beside every «.sa» site. */
-const SAUDI_SHOPS = ['jarir.com', 'extra.com', 'noon.com', 'namshi.com'];
-const SAUDI_WORDS =
-  /السعودي|المملكة|الرياض|جد[ةه](?!\p{L})|saudi|riyadh|jeddah/iu;
-const LIST_WORDS =
-  /(?:أكثر|اكثر|أشهر|اشهر|أبرز|ابرز|حصاد|قائم[ةه]|ترند|الأعلى|\btop\b|most|trend|year in search)/iu;
-
-function saudiKindOf(
-  page: ReadPage,
-  year: number | null,
-): SaudiEvidenceKind | null {
-  const text = `${page.title}\n${page.text}`;
-  if (
-    year !== null &&
-    LIST_WORDS.test(page.title) &&
-    SAUDI_WORDS.test(page.title) &&
-    page.title.includes(String(year))
-  )
-    return 'saudi-year-list';
-  if (onSite(page.url, SAUDI_NEWS)) return 'saudi-news';
-  if (onSite(page.url, PAN_ARAB_NEWS))
-    return SAUDI_WORDS.test(text) ? 'saudi-news' : null;
-  if (/\.sa$/.test(siteOf(page.url))) return 'saudi-official';
-  if (onSite(page.url, SAUDI_SHOPS))
-    return /noon\.com|namshi\.com/.test(siteOf(page.url)) &&
-      !/saudi/i.test(page.url)
-      ? null
-      : 'saudi-official';
-  return null;
-}
-
-/** The line of a page that names the thing, cut short. */
-function lineNaming(text: string, names: readonly string[]): string | null {
-  const line = text
-    .split(/\n|(?<=[.!؟?])\s+/u)
-    .find((one) => names.some((name) => holdsWords(one, name)));
-  return line ? line.trim().slice(0, 240) : null;
-}
-
-/**
- * What shows the thing is known here, one kind a site: a page read whole that
- * names it, and the number of Arabic sites a search from here found it on.
- */
-export function saudiEvidence(input: {
-  names: readonly string[];
-  arabicName: string | null;
-  year: number | null;
-  pages: readonly ReadPage[];
-  /** The results of the searches made from Saudi Arabia, in Arabic. */
-  found: readonly FoundPage[];
-  kinds: readonly SaudiEvidenceKind[];
-}): FactSaudiEvidence[] {
-  const evidence: FactSaudiEvidence[] = [];
-  const sites = new Set<string>();
-  for (const page of input.pages) {
-    const kind = saudiKindOf(page, input.year);
-    const site = siteOf(page.url);
-    if (!kind || !input.kinds.includes(kind) || sites.has(site)) continue;
-    const quote = lineNaming(`${page.title}\n${page.text}`, input.names);
-    if (!quote) continue;
-    sites.add(site);
-    evidence.push({ kind, name: site, url: page.url, quote });
-  }
-  if (input.kinds.includes('arabic-pages') && input.arabicName) {
-    const naming = new Map<string, FoundPage>();
-    for (const row of input.found) {
-      const site = siteOf(row.url);
-      if (
-        site &&
-        !sites.has(site) &&
-        !naming.has(site) &&
-        holdsWords(`${row.title} ${row.snippet}`, input.arabicName)
-      )
-        naming.set(site, row);
-    }
-    if (naming.size >= MANY_ARABIC_SITES) {
-      const [[site, first]] = naming;
-      evidence.push({
-        kind: 'arabic-pages',
-        name: site,
-        url: first.url,
-        quote: `${naming.size}: ${[...naming.keys()].join('، ')}`.slice(0, 240),
-      });
-    }
-  }
-  return evidence;
-}
-
-/** The pages that may show a thing is known here, those of Saudi sites first. */
-export function saudiFirst<T extends { url: string }>(
-  found: readonly T[],
-): T[] {
-  const place = ({ url }: T) =>
-    /\.sa$/.test(siteOf(url)) || onSite(url, [...SAUDI_NEWS, ...SAUDI_SHOPS])
-      ? 0
-      : onSite(url, PAN_ARAB_NEWS)
-        ? 1
-        : 2;
-  return [...found].sort((a, b) => place(a) - place(b));
-}
-
-const kindsOf = (evidence: readonly FactSaudiEvidence[]): number =>
-  new Set(evidence.map(({ kind }) => kind)).size;
-
-/** How many kinds of Saudi evidence a fact of this year needs. */
-export function kindsNeeded(
-  known: NonNullable<FactRecipe['known']>,
-  year: number | null,
-  now: Date,
-): number {
-  if (!known.older) return known.atLeast;
-  // A year nobody proved is held to the harder rule.
-  const age = year === null ? Infinity : now.getUTCFullYear() - year;
-  return age >= known.older.years ? known.older.atLeast : known.atLeast;
 }
 
 /** Two wordings that can be one answer: equal, or in another alphabet. */
@@ -339,6 +188,73 @@ const BANNED =
 export const isBanned = (texts: readonly string[]): boolean =>
   texts.some((text) => mentionsIsrael(text) || BANNED.test(text));
 
+/** The names the pages give the subject, and the pages that name it. */
+function namesOf(
+  subject: readonly string[],
+  reading: SubjectReading,
+  pages: readonly ReadPage[],
+) {
+  const rows = reading.pages.filter(
+    ({ page, about, called }) => pages[page] && (about || called),
+  );
+  const writes = ({ title, text }: ReadPage, name: string) =>
+    holdsWords(`${title}\n${text}`, name);
+  // A name that shares no word with ours is its name too when a page about it
+  // writes the two in one line.
+  const isTied = (name: string) =>
+    !subject.some((own) => isAnotherThing(own, name)) &&
+    rows.some(
+      ({ page, about }) =>
+        about &&
+        `${pages[page].title}\n${pages[page].text}`
+          .split('\n')
+          .some(
+            (line) =>
+              holdsWords(line, name) &&
+              subject.some((own) => holdsWords(line, own)),
+          ),
+    );
+  const isIts = (name: string) => {
+    const alike = subject.filter(
+      (own) => isArabicName(own) === isArabicName(name),
+    );
+    return (
+      (alike.length ? alike : subject).some((own) =>
+        canBeOneThing(own, name),
+      ) || isTied(name)
+    );
+  };
+  // A name is shown as a page wrote it, never as the reader spelled it.
+  const written = (name: string) =>
+    name !== '' && rows.some(({ page }) => writes(pages[page], name));
+  const names = [
+    ...new Set(
+      [
+        reading.arabicName,
+        reading.englishName,
+        ...rows
+          .filter(({ called, page }) => writes(pages[page], called))
+          .map(({ called }) => called),
+        ...subject,
+      ]
+        .map((name) => name.trim())
+        .filter((name) => written(name) && isIts(name)),
+    ),
+  ];
+  /** «تحدي الثلج والملح» on a page about it is not a word on «تحدي الثلج». */
+  const naming = new Set(
+    rows
+      .filter(
+        ({ page, called }) =>
+          !subject.some((own) => called && isAnotherThing(own, called)) &&
+          (names.some((name) => writes(pages[page], name)) ||
+            namesAny(`${pages[page].title}\n${pages[page].text}`, names)),
+      )
+      .map(({ page }) => page),
+  );
+  return { names, naming };
+}
+
 /**
  * The verdict on one subject, which answers one question: the first ask of its
  * form, in the recipe's order, that its pages prove. `pages` are the pages the
@@ -346,9 +262,16 @@ export const isBanned = (texts: readonly string[]): boolean =>
  */
 export function judgeFact(input: {
   recipe: FactRecipe;
+  /** What the search called it. */
+  subject: readonly string[];
   reading: SubjectReading;
   pages: readonly ReadPage[];
+  /** Results of the searches made from here, of sites that may be read. */
   found: readonly FoundPage[];
+  /** Every result about it of sites that may be read: one may give its year. */
+  results?: readonly FoundPage[];
+  /** Results of sites that are never opened: they show it is known here only. */
+  social: readonly FoundPage[];
   now: Date;
 }): FactVerdict {
   const { recipe, reading, pages } = input;
@@ -356,12 +279,14 @@ export function judgeFact(input: {
     status: 'stopped',
     reason: null,
     name: null,
+    aliases: [],
     variant: null,
     form: null,
     value: null,
     valueKey: null,
     year: null,
     month: null,
+    madeYear: reading.madeYear,
     sources: [],
     saudi: [],
   };
@@ -369,57 +294,63 @@ export function judgeFact(input: {
 
   if (
     reading.topic !== 'fine' ||
-    isBanned([reading.arabicName, reading.englishName])
+    isBanned([...input.subject, reading.arabicName, reading.englishName])
   )
     return stop('BANNED_TOPIC');
 
-  const about = new Set(
-    reading.pages.filter((row) => row.about).map((row) => row.page),
-  );
-  const read = pages.filter((_page, index) => about.has(index));
-  // A name is shown as a page wrote it, never as the reader spelled it.
-  const written = (name: string) =>
-    name.trim() &&
-    read.some((page) => holdsWords(`${page.title}\n${page.text}`, name))
-      ? name.trim()
-      : null;
-  const arabic = written(reading.arabicName);
-  const english = written(reading.englishName);
-  const names = [arabic, english].filter((name): name is string => !!name);
-  verdict.name = arabic ?? english;
-  if (!verdict.name) return stop('NAME_NOT_FOUND');
+  const { names, naming } = namesOf(input.subject, reading, pages);
+  verdict.name = names.find(isArabicName) ?? names[0] ?? null;
+  if (!verdict.name || !naming.size) return stop('NAME_NOT_FOUND');
+  verdict.aliases = names.filter((name) => name !== verdict.name);
+  if (isBanned(names)) return stop('BANNED_TOPIC');
+
+  /** The page is about it, or this very sentence names it. */
+  const speaksOfIt = (at: number, sentence: string) =>
+    naming.has(at) &&
+    (reading.pages.some(({ page, about }) => page === at && about) ||
+      isNamedIn(sentence, names));
 
   if (recipe.forms) {
-    const page = pages[reading.formPage];
+    const { form, formPage, formSentence } = reading;
+    const words = recipe.formWords?.[form];
     const proved =
-      recipe.forms.includes(reading.form) &&
-      about.has(reading.formPage) &&
-      isOnPage(reading.formSentence, page);
+      recipe.forms.includes(form) &&
+      speaksOfIt(formPage, formSentence) &&
+      isOnPage(formSentence, pages[formPage]) &&
+      (!words || words.some((word) => holdsWords(formSentence, word)));
     if (!proved) return stop('FORM_UNCLEAR');
-    verdict.form = reading.form;
+    verdict.form = form;
   }
   const asks = [...recipe.asks.entries()].filter(
     ([, ask]) => !ask.forms || ask.forms.includes(verdict.form ?? ''),
   );
   if (!asks.length) return stop('FORM_UNCLEAR');
 
-  const { year, month } = reading;
-  if (
-    year !== null &&
-    read.some((page) => holdsWords(`${page.title}\n${page.text}`, String(year)))
-  ) {
-    verdict.year = year;
-    verdict.month = month;
-  }
+  const spread = provenTrendYear({
+    reading,
+    names,
+    pages,
+    naming,
+    found: input.results ?? input.found,
+    isOnPage,
+  });
+  verdict.year = spread?.year ?? null;
+  verdict.month = spread?.month ?? null;
 
   const found = asks.map(([place, ask]) =>
     judgeAsk({
       ...input,
       ask,
-      rows: reading.pages.filter((row) => row.ask === place),
-      read,
+      rows: reading.pages.filter(
+        (row) => row.ask === place && speaksOfIt(row.page, row.sentence),
+      ),
+      about: pages.filter(
+        (_page, at) =>
+          naming.has(at) &&
+          reading.pages.some(({ page, about }) => page === at && about),
+      ),
+      naming: pages.filter((_page, at) => naming.has(at)),
       names,
-      arabic,
       base: { ...verdict, variant: ask.variant },
     }),
   );
@@ -431,17 +362,21 @@ export function judgeFact(input: {
   );
 }
 
+const isNamedIn = (text: string, names: readonly string[]): boolean =>
+  names.some((name) => holdsWords(text, name)) || namesAny(text, names);
+
 /** What the pages prove about one ask. */
 function judgeAsk(input: {
   recipe: FactRecipe;
   ask: FactAsk;
   rows: readonly PageReading[];
   pages: readonly ReadPage[];
-  /** The pages about this very thing. */
-  read: readonly ReadPage[];
+  /** The pages about this very thing, and those that name it at all. */
+  about: readonly ReadPage[];
+  naming: readonly ReadPage[];
   found: readonly FoundPage[];
+  social: readonly FoundPage[];
   names: readonly string[];
-  arabic: string | null;
   base: FactVerdict;
   now: Date;
 }): FactVerdict {
@@ -452,13 +387,13 @@ function judgeAsk(input: {
   const proofs = new Map<string, FactSource[]>();
   for (const row of input.rows) {
     const page = pages[row.page];
-    if (!row.about || !page || !isOnPage(row.sentence, page)) continue;
+    if (!page || !isOnPage(row.sentence, page)) continue;
     const value = row.value.trim();
     if (
       !holdsWords(row.sentence, value) ||
       wordsOf(value).length > MAX_VALUE_WORDS ||
       // The sentence, or the page's own title, must be about the thing.
-      !names.some((name) => holdsWords(`${page.title} ${row.sentence}`, name))
+      !isNamedIn(`${page.title} ${row.sentence}`, names)
     )
       continue;
     const key =
@@ -495,6 +430,28 @@ function judgeAsk(input: {
   )
     return { ...verdict, status: 'disputed', reason: 'SOURCES_DISAGREE' };
 
+  // Begun in one country and known as another's: two answers are right.
+  const other =
+    ask.value === 'country' &&
+    input.about
+      .flatMap((page) =>
+        countriesCalled(page, names, PAGE_CHARS).map((one) => ({
+          ...one,
+          url: page.url,
+        })),
+      )
+      .find(({ country }) => country !== key);
+  if (other) {
+    verdict.sources.push({
+      name: siteOf(other.url),
+      url: other.url,
+      quote: other.sentence,
+      value: countryName(other.country) ?? other.country,
+      readAt: now,
+    });
+    return { ...verdict, status: 'disputed', reason: 'SOURCES_DISAGREE' };
+  }
+
   const sources = independentSources(proof);
   verdict.sources = sources;
   const shown =
@@ -516,15 +473,16 @@ function judgeAsk(input: {
 
   verdict.saudi = saudiEvidence({
     names,
-    arabicName: input.arabic,
+    arabicNames: names.filter(isArabicName),
     year: verdict.year,
-    pages: input.read,
+    pages: input.naming,
     found: input.found,
+    social: input.social,
     kinds: recipe.known?.kinds ?? [],
   });
   if (
     recipe.known &&
-    kindsOf(verdict.saudi) < kindsNeeded(recipe.known, verdict.year, now)
+    !isKnownHere(verdict.saudi, kindsNeeded(recipe.known, verdict.year, now))
   )
     return stop('NOT_KNOWN_HERE');
   if (sources.length < (recipe.accept?.sources ?? 2))

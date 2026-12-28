@@ -1,3 +1,5 @@
+import { countryName, countryOf } from './country-names';
+
 /**
  * How the engine finds a family's facts itself (`"factRecipe"` in the
  * catalog, design 2026-12-28). A family without one is generated exactly as
@@ -24,6 +26,11 @@ export const SAUDI_EVIDENCE_KINDS = [
   'saudi-year-list',
   /** Many Arabic sites use the same name, in a search made from here. */
   'arabic-pages',
+  /**
+   * Posts by two people or more, as the search shows them, that name it and
+   * Saudi Arabia. Never opened, never enough alone, and no proof of a fact.
+   */
+  'saudi-social',
 ] as const;
 export type SaudiEvidenceKind = (typeof SAUDI_EVIDENCE_KINDS)[number];
 
@@ -49,6 +56,13 @@ export interface FactAsk {
   prompt: string;
   /** Why another subject's answer tempts: holds `{name}` or `{value}`. */
   reason?: string;
+  /**
+   * For a country: groups of countries believable as each other's wrong
+   * option. An answer in no group takes the first.
+   */
+  near?: string[][];
+  /** The reason of a wrong option no stored fact holds, with `{value}`. */
+  nearReason?: string;
   unit?: string;
   /** The file keeps the template paused; stored facts open it. */
   opensWithFacts?: true;
@@ -63,6 +77,14 @@ export interface FactRecipe {
   subject?: string;
   /** What a subject may be. One that is none of them is stopped. */
   forms?: string[];
+  /** Words the sentence that shows a form must hold, for a wide form. */
+  formWords?: Record<string, string[]>;
+  /** What a search names that is not a subject, in English. */
+  leaveOut?: string[];
+  /** Only things a page calls a trend, or that two sites name, are read about. */
+  mustSpread?: true;
+  /** Forms a page must itself call a trend: a chart names every song. */
+  ownLine?: string[];
   search?: {
     /** Finds subjects. */
     discover: FactQuery[];
@@ -148,6 +170,8 @@ function askError(
       'value',
       'prompt',
       'reason',
+      'near',
+      'nearReason',
       'unit',
       'opensWithFacts',
     ])
@@ -163,6 +187,23 @@ function askError(
   if (ask.opensWithFacts !== undefined && ask.opensWithFacts !== true)
     return 'opensWithFacts is true or absent';
   if (!filled(ask.prompt)) return 'an ask needs a prompt';
+  if (
+    (ask.near === undefined) !== (ask.nearReason === undefined) ||
+    (ask.near !== undefined &&
+      !(
+        ask.value === 'country' &&
+        filled(ask.nearReason) &&
+        Array.isArray(ask.near) &&
+        ask.near.length > 0 &&
+        ask.near.every(
+          (group) =>
+            strings(group) &&
+            group.length > 3 &&
+            group.every((name) => countryName(countryOf(name) ?? '') === name),
+        )
+      ))
+  )
+    return 'near is groups of four countries or more, with nearReason, on a country ask';
   if (kind === 'computed')
     return ask.value === 'number' &&
       filled(ask.unit) &&
@@ -192,6 +233,10 @@ export function parseFactRecipe(
       'dataset',
       'subject',
       'forms',
+      'formWords',
+      'leaveOut',
+      'mustSpread',
+      'ownLine',
       'search',
       'sources',
       'oldestYear',
@@ -208,6 +253,30 @@ export function parseFactRecipe(
     return { error: 'opensWithFacts is true or absent' };
   if (value.forms !== undefined && !strings(value.forms))
     return { error: 'forms is a list of words' };
+  const formWords =
+    value.formWords === undefined ? {} : record(value.formWords);
+  if (
+    !formWords ||
+    !Object.entries(formWords).every(
+      ([form, words]) =>
+        (value.forms as string[] | undefined)?.includes(form) && strings(words),
+    )
+  )
+    return { error: 'formWords holds words for forms the recipe lists' };
+  if (value.leaveOut !== undefined && !strings(value.leaveOut))
+    return { error: 'leaveOut is a list of words' };
+  if (value.mustSpread !== undefined && value.mustSpread !== true)
+    return { error: 'mustSpread is true or absent' };
+  if (
+    value.ownLine !== undefined &&
+    !(
+      strings(value.ownLine) &&
+      value.ownLine.every((form) =>
+        (value.forms as string[] | undefined)?.includes(form),
+      )
+    )
+  )
+    return { error: 'ownLine is a list of the recipe’s forms' };
   if (!Array.isArray(value.asks) || !value.asks.length)
     return { error: 'asks is empty' };
   for (const ask of value.asks) {
@@ -302,7 +371,12 @@ export function parseFactRecipe(
     !kinds.every((one) =>
       SAUDI_EVIDENCE_KINDS.includes(one as SaudiEvidenceKind),
     ) ||
-    !whole(known.atLeast, kind === 'changing' ? 2 : 1, kinds.length) ||
+    !whole(
+      known.atLeast,
+      // Posts never show it alone.
+      kind === 'changing' || kinds.includes('saudi-social') ? 2 : 1,
+      kinds.length,
+    ) ||
     older === null ||
     (older &&
       (!whole(older.years, 1, 50) ||
