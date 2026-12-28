@@ -1,0 +1,105 @@
+import {
+  computeFamilyCatalogDigest,
+  parseFamilyBlock,
+} from './canonical-families';
+import type { CanonicalFamily } from './canonical-family.types';
+import { parseFactRecipe } from './fact-recipe';
+
+const FAMILY = { answerModes: ['multiple_choice'], variantKeys: ['origin'] };
+const QUERY = [{ q: '{name}', country: 'sa', language: 'ar' }];
+const RECIPE = {
+  kind: 'fixed',
+  subject: 'a brand',
+  search: { discover: QUERY, confirm: QUERY, known: QUERY },
+  sources: { first: ['wikipedia.org'], refuse: ['tiktok.com'] },
+  asks: [
+    {
+      variant: 'origin',
+      find: 'the country it comes from',
+      value: 'country',
+      prompt: 'ماركة {name} من أي دولة؟',
+      reason: '{name} من {value}',
+    },
+  ],
+  accept: { sources: 2 },
+  known: { kinds: ['saudi-news', 'saudi-official'], atLeast: 1 },
+};
+const errorOf = (raw: unknown, family = FAMILY) => {
+  const parsed = parseFactRecipe(raw, family);
+  return 'error' in parsed ? parsed.error : null;
+};
+
+const block = (extra: object) =>
+  parseFamilyBlock(
+    `\`\`\`akwaan-families\n${JSON.stringify({
+      version: 1,
+      scope: 'kashkool.brands',
+      families: [
+        {
+          familyKey: 'brand-country',
+          name: 'الماركة من وين؟',
+          description: 'بلد الماركة.',
+          mechanicFit: { 'read-your-opponent': 'EXCELLENT' },
+          answerModes: ['multiple_choice'],
+          evidenceType: 'none',
+          variants: [{ key: 'origin', name: 'بلدها', brief: 'بلد الماركة' }],
+          ...extra,
+        },
+      ],
+    })}\n\`\`\``,
+    'KNOWLEDGE.md',
+    { worldKey: 'kashkool', scopeKey: 'brands' },
+  ) as CanonicalFamily[];
+
+describe('a search recipe', () => {
+  it('is read as the catalog wrote it', () => {
+    expect(errorOf(RECIPE)).toBeNull();
+    expect(block({ factRecipe: RECIPE })[0].factRecipe).toEqual(RECIPE);
+  });
+
+  it.each([
+    ['one source', { accept: { sources: 1 } }],
+    ['no evidence that players know it', { known: undefined }],
+    ['an unknown field', { extra: 1 }],
+    ['a template that does not exist', { asks: [{ ...RECIPE.asks[0], variant: 'x' }] }],
+    ['a changing fact with no other look', { kind: 'changing' }],
+    [
+      'a trend known by one kind of evidence',
+      {
+        kind: 'changing',
+        accept: { sources: 2, recheckDays: 90 },
+      },
+    ],
+    ['a country code that is a word', { search: { ...RECIPE.search, known: [{ q: 'x', country: 'saudi' }] } }],
+  ])('is refused with %s', (_what, change) => {
+    expect(errorOf({ ...RECIPE, ...change })).not.toBeNull();
+    expect(() => block({ factRecipe: { ...RECIPE, ...change } })).toThrow(
+      /factRecipe/,
+    );
+  });
+
+  it('a computed value goes on «مين أقرب» only', () => {
+    const computed = {
+      kind: 'computed',
+      dataset: 'airport-distances',
+      asks: [
+        {
+          variant: 'origin',
+          value: 'number',
+          unit: 'كيلو',
+          prompt: 'كم كيلو بين {from} و{to}؟',
+        },
+      ],
+    };
+    expect(errorOf(computed, { ...FAMILY, answerModes: ['closest'] })).toBeNull();
+    expect(errorOf(computed)).toContain('closest');
+  });
+
+  it('changes the digest of its own catalog, and of no other', () => {
+    const without = block({})[0];
+    expect(without).not.toHaveProperty('factRecipe');
+    expect(computeFamilyCatalogDigest([without])).not.toBe(
+      computeFamilyCatalogDigest(block({ factRecipe: RECIPE })),
+    );
+  });
+});

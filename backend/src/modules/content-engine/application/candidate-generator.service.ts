@@ -6146,15 +6146,25 @@ export function filterKnowledgeToAssignedFamilies(
         if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.families)) {
           return fullMatch;
         }
-        const filtered = parsed.families.filter(
-          (family) =>
-            family &&
-            typeof family === 'object' &&
-            typeof (family as { familyKey?: unknown }).familyKey === 'string' &&
-            assignedFamilyKeys.has(
-              (family as { familyKey: string }).familyKey,
-            ),
-        );
+        const filtered = parsed.families
+          .filter(
+            (family) =>
+              family &&
+              typeof family === 'object' &&
+              typeof (family as { familyKey?: unknown }).familyKey ===
+                'string' &&
+              assignedFamilyKeys.has(
+                (family as { familyKey: string }).familyKey,
+              ),
+          )
+          .map((family) => {
+            // How the engine searches is no part of how a question is written.
+            const { factRecipe: _recipe, ...shown } = family as Record<
+              string,
+              unknown
+            >;
+            return shown;
+          });
         if (filtered.length === 0) return fullMatch;
         return [
           '```akwaan-families',

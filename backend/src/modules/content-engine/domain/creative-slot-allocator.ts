@@ -1046,11 +1046,16 @@ export function familyBankRoom(
 export function familyCapacity(
   family: Pick<CanonicalFamily, 'capacity' | 'variants'> &
     Partial<
-      Pick<CanonicalFamily, 'evidenceType' | 'modality' | 'closestSliderMode'>
+      Pick<
+        CanonicalFamily,
+        'evidenceType' | 'modality' | 'closestSliderMode' | 'storeFed'
+      >
     >,
   config: Pick<PlannerDiversityConfig, 'familyCapacityPerVariant'>,
   mechanicKey?: string,
 ): number {
+  // Its unused facts are its room (`familyRoomLeft`), however many it made.
+  if (family.storeFed) return Number.POSITIVE_INFINITY;
   if (family.capacity !== undefined) return family.capacity;
   const variants = mechanicKey
     ? (family.variants?.filter(

@@ -11,6 +11,7 @@ import {
 import type { FirstNoteSongRegistry } from '../domain/first-note-songs';
 import { FIRST_NOTE_SONG_REGISTRY } from '../domain/first-note-songs.data';
 import { withLibraryBanks } from '../domain/song-library-bank';
+import { FactFeed } from './fact-feed.service';
 import { SongLibraryFeed } from './song-library-feed.service';
 import { createHash } from 'crypto';
 import { existsSync, readFileSync, statSync } from 'fs';
@@ -176,6 +177,7 @@ export class AuthoringContextService {
   constructor(
     private readonly config: ConfigService,
     @Optional() private readonly songs?: SongLibraryFeed,
+    @Optional() private readonly facts?: FactFeed,
   ) {}
 
   /** The «من أول نغمة» songs to count, the library's decisions included. */
@@ -183,13 +185,15 @@ export class AuthoringContextService {
     return this.songs?.firstNotePins() ?? FIRST_NOTE_SONG_REGISTRY;
   }
 
-  private withSongs(
+  /** The catalog with what the database adds: the songs and the facts. */
+  private withStored(
     catalog: CanonicalFamilyCatalog,
     scopeKey: string,
   ): CanonicalFamilyCatalog {
-    return this.songs
+    const sung = this.songs
       ? withLibraryBanks(catalog, scopeKey, this.songs.songsOf(scopeKey))
       : catalog;
+    return this.facts?.apply(sung) ?? sung;
   }
 
   /** Repository root. Configurable because the backend runs from `backend/`. */
@@ -341,7 +345,7 @@ export class AuthoringContextService {
       'REQUIRED_SCOPE_KNOWLEDGE_MISSING',
     );
 
-    return this.withSongs(
+    return this.withStored(
       resolveCanonicalFamilies(
         [
           { slot: 'scope', source: scope.scopePath, text: scopeText },
@@ -507,7 +511,7 @@ export class AuthoringContextService {
       { slot: 'exemplars', source: sources.exemplars, text: approvedExemplars },
     ]);
 
-    const canonicalFamilies = this.withSongs(
+    const canonicalFamilies = this.withStored(
       resolveCanonicalFamilies(
         [
           { slot: 'scope', source: sources.scope, text: scopeText },
