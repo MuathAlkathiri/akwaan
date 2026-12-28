@@ -61,13 +61,20 @@ describe('Content Engine search savings (real MongoDB)', () => {
       results: { images: [{ title }] },
       fetchedAt: new Date(),
     });
-    await cache.keep('images', 'Saudi  Kabsa', 10, answer('old'));
-    await cache.keep('images', 'saudi kabsa', 10, answer('new'));
+    const search = (endpoint: 'images' | 'search', query: string) => ({
+      endpoint,
+      query,
+      count: 10,
+    });
+    await cache.keep(search('images', 'Saudi  Kabsa'), answer('old'));
+    await cache.keep(search('images', 'saudi kabsa'), answer('new'));
     await expect(model.countDocuments()).resolves.toBe(1);
     await expect(
-      cache.find('images', 'SAUDI KABSA', 10),
+      cache.find(search('images', 'SAUDI KABSA')),
     ).resolves.toMatchObject({ results: { images: [{ title: 'new' }] } });
-    await expect(cache.find('search', 'saudi kabsa', 10)).resolves.toBeNull();
+    await expect(
+      cache.find(search('search', 'saudi kabsa')),
+    ).resolves.toBeNull();
     const indexes = await model.collection.indexes();
     expect(indexes).toEqual(
       expect.arrayContaining([
