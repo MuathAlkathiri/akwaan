@@ -24,6 +24,7 @@ import {
   parseRecipeImage,
 } from './canonical-family.types';
 import { FamilyAnswerEntry, parseFamilyAnswers } from './catalog-answers';
+import { parseFactRecipe, type FactRecipe } from './fact-recipe';
 import { FamilyBankEntry, parseFamilyBank } from './family-bank';
 
 export * from './canonical-family.types';
@@ -602,6 +603,21 @@ export function parseFamilyBlock(
         }
         bank = parsed.entries;
       }
+      let factRecipe: FactRecipe | undefined;
+      if (item.factRecipe !== undefined) {
+        const parsed = parseFactRecipe(item.factRecipe, {
+          answerModes,
+          variantKeys,
+        });
+        if ('error' in parsed) {
+          throw new FamilyResolutionError(
+            'INVALID_FAMILY_FACT_RECIPE',
+            source,
+            `factRecipe on family "${familyKey}": ${parsed.error}`,
+          );
+        }
+        factRecipe = parsed.recipe;
+      }
       if (
         item.photographOnly !== undefined &&
         (item.photographOnly !== true || item.evidenceType !== 'image')
@@ -666,6 +682,7 @@ export function parseFamilyBlock(
         ...(capacity !== undefined ? { capacity } : {}),
         ...(answers ? { answers } : {}),
         ...(bank ? { bank } : {}),
+        ...(factRecipe ? { factRecipe } : {}),
         ...(item.photographOnly === true ? { photographOnly: true } : {}),
         ...(item.realPicture === true ? { realPicture: true } : {}),
         source,
@@ -717,6 +734,7 @@ export function computeFamilyCatalogDigest(
     // added only when set, so every other catalog keeps its digest.
     ...(f.answers?.length ? { answers: f.answers } : {}),
     ...(f.bank?.length ? { bank: f.bank } : {}),
+    ...(f.factRecipe ? { factRecipe: f.factRecipe } : {}),
     ...(f.photographOnly ? { photographOnly: true } : {}),
     ...(f.realPicture ? { realPicture: true } : {}),
   }));

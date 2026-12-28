@@ -43,10 +43,15 @@ is not in code (see `SCOPE.md`).
 | `perfume-maker` | العطر من أي ماركة؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `brand-owner` | مين يملكها؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `brand-name-story` | وش قصة الاسم؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `brand-country` | من أي دولة؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `brand-start-year` | متى بدأت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `brand-story-number` | أرقام من القصة | DO_NOT_FORCE | GOOD | DO_NOT_FORCE | closest | active |
 | `logo-colour-recall` | تذكّر لون الشعار | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `ad-line-mimic` | قلّد الإعلان | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+
+`brand-country` (2026-12-28) is fed by the engine's fact store: its `factRecipe`
+says how a brand is found and proved. It opens by itself once the store is on
+and holds enough facts.
 
 ## Machine-Readable Family Catalog
 
@@ -299,6 +304,133 @@ is not in code (see `SCOPE.md`).
         }
       ],
       "capacity": 50
+    },
+    {
+      "familyKey": "brand-country",
+      "name": "من أي دولة؟",
+      "description": "بلد ماركة معروفة عندنا، البلد اللي بدأت فيه. مصدرين مستقلين على الأقل، ودليل إنها معروفة في السعودية. ممنوع ماركة بلدها مكتوب في اسمها.",
+      "playerSolve": "تشتري منها من سنين، وتحسبها من بلد ثاني.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "تنفتح لحالها إذا اشتغل مخزن الحقائق وصار لها حقائق مؤكدة (2026-12-28).",
+      "variants": [
+        {
+          "key": "origin",
+          "name": "بلدها",
+          "brief": "«ماركة {ماركة} من أي دولة؟»"
+        }
+      ],
+      "factRecipe": {
+        "kind": "fixed",
+        "opensWithFacts": true,
+        "subject": "a consumer brand with shops or adverts in Saudi Arabia: clothes, shoes, bags, watches, perfume, furniture or toys. Not food, drinks, restaurants, cars, phones, apps or airlines",
+        "search": {
+          "discover": [
+            {
+              "q": "أشهر ماركات الملابس في السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ماركات عطور مشهورة في السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ماركات شنط وساعات مشهورة في السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ماركات أثاث وألعاب في مولات السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ماركات أحذية رياضية مشهورة في السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ماركات محلات الرياض بارك",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ماركات محلات مول العرب جدة",
+              "country": "sa",
+              "language": "ar"
+            }
+          ],
+          "confirm": [
+            {
+              "q": "{english} brand founded in which country",
+              "country": "us",
+              "language": "en"
+            },
+            {
+              "q": "ماركة {name} من أي دولة",
+              "country": "sa",
+              "language": "ar"
+            }
+          ],
+          "known": [
+            {
+              "q": "{name} السعودية فروع",
+              "country": "sa",
+              "language": "ar"
+            }
+          ]
+        },
+        "sources": {
+          "first": [
+            "wikipedia.org",
+            "britannica.com"
+          ],
+          "refuse": [
+            "tiktok.com",
+            "instagram.com",
+            "facebook.com",
+            "x.com",
+            "twitter.com",
+            "youtube.com",
+            "pinterest.com",
+            "snapchat.com",
+            "reddit.com",
+            "quora.com"
+          ]
+        },
+        "asks": [
+          {
+            "variant": "origin",
+            "value": "country",
+            "find": "the country the brand was founded in, not where its products are made or who owns it today",
+            "prompt": "ماركة {name} من أي دولة؟",
+            "reason": "{value} بلد {name}، ماركة معروفة عندنا بعد."
+          }
+        ],
+        "accept": {
+          "sources": 2
+        },
+        "known": {
+          "kinds": [
+            "saudi-news",
+            "saudi-official",
+            "arabic-pages"
+          ],
+          "atLeast": 1
+        }
+      }
     },
     {
       "familyKey": "brand-start-year",

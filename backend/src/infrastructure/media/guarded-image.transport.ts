@@ -20,7 +20,7 @@ export interface ImageFetchResponse {
 export interface ImageFetchTransport {
   get(
     url: URL,
-    options: { signal: AbortSignal; userAgent: string },
+    options: { signal: AbortSignal; userAgent: string; accept?: string },
   ): Promise<ImageFetchResponse>;
 }
 
@@ -40,7 +40,7 @@ export class GuardedNodeImageTransport implements ImageFetchTransport {
 
   get(
     url: URL,
-    options: { signal: AbortSignal; userAgent: string },
+    options: { signal: AbortSignal; userAgent: string; accept?: string },
   ): Promise<ImageFetchResponse> {
     const send = url.protocol === 'http:' ? httpRequest : httpsRequest;
     return new Promise((resolve, reject) => {
@@ -52,7 +52,7 @@ export class GuardedNodeImageTransport implements ImageFetchTransport {
         maxHeaderSize: 16 * 1024,
         headers: {
           'User-Agent': options.userAgent,
-          Accept: 'image/jpeg, image/png, image/webp',
+          Accept: options.accept ?? 'image/jpeg, image/png, image/webp',
           'Accept-Encoding': 'identity',
         },
       });

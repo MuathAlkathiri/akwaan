@@ -1,0 +1,132 @@
+/**
+ * What a person reads on an HTML page, one block a line. No parser is
+ * installed and none is needed: the text is only compared with sentences.
+ * One pass over the page, whatever it holds.
+ */
+const HIDDEN = new Set([
+  'script',
+  'style',
+  'noscript',
+  'template',
+  'svg',
+  'iframe',
+  'textarea',
+  'select',
+]);
+/** Tags inside a line; any other ends it. */
+const INLINE = new Set(
+  'a abbr b bdi bdo cite code data del dfn em font i ins kbd mark q s small span strong sub sup time u var wbr'.split(
+    ' ',
+  ),
+);
+const NAMED: Readonly<Record<string, string>> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  ndash: '–',
+  mdash: '—',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  laquo: '«',
+  raquo: '»',
+  hellip: '…',
+};
+
+const decoded = (text: string): string =>
+  text.replace(
+    /&(?:#(\d{1,7})|#x([0-9a-f]{1,6})|([a-z]{2,8}));/gi,
+    (entity, decimal?: string, hex?: string, name?: string) => {
+      if (name) return NAMED[name.toLowerCase()] ?? entity;
+      const code = decimal ? Number(decimal) : parseInt(hex!, 16);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
+    },
+  );
+
+const tidy = (text: string): string =>
+  decoded(text)
+    .split('\n')
+    .map((line) => line.replace(/\s+/gu, ' ').trim())
+    .filter(Boolean)
+    .join('\n');
+
+export function pageText(html: string): { title: string; text: string } {
+  const lower = html.toLowerCase();
+  const out: string[] = [];
+  let title = '';
+  let at = 0;
+  let close = -1;
+  while (at < html.length) {
+    const open = html.indexOf('<', at);
+    if (open < 0) {
+      out.push(html.slice(at));
+      break;
+    }
+    // A line break of the source is a space on the page.
+    out.push(html.slice(at, open).replace(/[\r\n]+/g, ' '));
+    if (html.startsWith('<!--', open)) {
+      const end = html.indexOf('-->', open + 4);
+      if (end < 0) break;
+      at = end + 3;
+      continue;
+    }
+    // Looked for once, however many «<» stand before it.
+    if (close < open) close = html.indexOf('>', open);
+    if (close < 0) break;
+    const name = /^<\/?([a-z][a-z0-9-]*)/.exec(
+      lower.slice(open, Math.min(close, open + 40)),
+    )?.[1];
+    if (!name) {
+      // «5 < 6» is text; «<!doctype>» is not.
+      const isText = !/[!?/]/.test(html[open + 1] ?? '');
+      if (isText) out.push('<');
+      at = isText ? open + 1 : close + 1;
+      continue;
+    }
+    at = close + 1;
+    if (html[open + 1] !== '/' && (HIDDEN.has(name) || name === 'title')) {
+      if (html[close - 1] === '/') continue;
+      const end = lower.indexOf(`</${name}`, at);
+      if (end < 0) break;
+      if (name === 'title' && !title) title = html.slice(at, end);
+      at = end;
+      continue;
+    }
+    if (!INLINE.has(name)) out.push('\n');
+  }
+  return {
+    title: tidy(title.replace(/\s+/g, ' ')),
+    text: tidy(out.join('')),
+  };
+}
+
+/**
+ * The parts of a page around any of `names`, so a long page costs a short
+ * read. Nothing is written into them: a sentence is still the page's own.
+ */
+export function partsNaming(
+  text: string,
+  names: readonly string[],
+  limit: number,
+): string {
+  if (text.length <= limit) return text;
+  const lines = text.split('\n');
+  const wanted = names.map((name) => name.toLowerCase()).filter(Boolean);
+  const named = lines.map((line) =>
+    wanted.some((name) => line.toLowerCase().includes(name)),
+  );
+  const kept: string[] = [];
+  let size = 0;
+  lines.forEach((line, index) => {
+    if (!(named[index - 1] || named[index] || named[index + 1])) return;
+    const part = line.slice(0, 1_200);
+    if (size + part.length > limit) return;
+    size += part.length + 1;
+    kept.push(part);
+  });
+  return kept.length ? kept.join('\n') : text.slice(0, limit);
+}

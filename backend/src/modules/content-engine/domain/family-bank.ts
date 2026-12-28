@@ -610,6 +610,8 @@ const pick = <T>(items: readonly T[], seed: string): T =>
 interface BankFamily {
   familyKey: string;
   bank?: FamilyBankEntry[];
+  storeFed?: true;
+  factRecipe?: { opensWithFacts?: true };
   mechanicFit?: Readonly<Record<string, string>>;
   pausedFor?: readonly string[];
   variants?: ReadonlyArray<{
@@ -654,7 +656,10 @@ function isOtherHome(family: BankFamily, variantKey?: string): boolean {
 function drawsFromBank(
   family: BankFamily | undefined,
   variantKey?: string,
-): family is BankFamily & { bank: FamilyBankEntry[] } {
+): family is BankFamily {
+  // Its facts and nothing else: one stopped after the batch was approved
+  // leaves the slot empty, and never to a model's memory.
+  if (family?.storeFed || family?.factRecipe?.opensWithFacts) return true;
   if (!family?.bank?.length) return false;
   const serves = family.bank.some(
     (entry) => !entry.variant || !variantKey || entry.variant === variantKey,
@@ -739,7 +744,7 @@ export function planFamilyBank(input: {
     if (!drawsFromBank(family, slot?.variantKey)) return;
     const serves = (entry: FamilyBankEntry) =>
       !entry.variant || !slot?.variantKey || entry.variant === slot.variantKey;
-    const free = family.bank.filter((entry) => !taken.has(entry.key));
+    const free = (family.bank ?? []).filter((entry) => !taken.has(entry.key));
     const fresh = (entry: FamilyBankEntry) =>
       !input.used?.has(familyBankEntityId(family.familyKey, entry.key));
     const again = (entry: FamilyBankEntry) => !entry.once || fresh(entry);

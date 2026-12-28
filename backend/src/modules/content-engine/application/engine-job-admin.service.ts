@@ -405,13 +405,16 @@ export class EngineJobAdminService {
     }
   }
 
-  /** Only an automatic batch is planned from the questions themselves. */
+  /**
+   * Only an automatic batch is planned from the questions themselves, and one
+   * of a Scope with a store-fed family: its room is what it has not asked.
+   */
   private async historyFor(
     input: PreflightRequest,
     worldKey: string,
     scopeKey: string,
   ): ReturnType<EngineJobAdminService['loadScopeHistory']> {
-    return input.automatic
+    return input.automatic || this.hasStoreFed(worldKey, scopeKey)
       ? this.loadScopeHistory(worldKey, scopeKey)
       : {
           gap: await this.historicalInventoryGap(worldKey, scopeKey),
@@ -419,13 +422,27 @@ export class EngineJobAdminService {
         };
   }
 
-  /** What each family with a fixed list has never asked (`familyRoomLeft`). */
+  private hasStoreFed(worldKey: string, scopeKey: string): boolean {
+    try {
+      return this.contexts
+        .resolveCanonicalFamiliesForScope({ worldKey, scopeKey })
+        .families.some(({ storeFed }) => storeFed);
+    } catch {
+      // A catalog that cannot be read is the planner's to report.
+      return false;
+    }
+  }
+
+  /**
+   * What each family with a fixed list has never asked (`familyRoomLeft`). A
+   * batch a person starts is held to it for store-fed families alone.
+   */
   private roomLeft(
-    { mechanicKey, worldKey, scopeKey }: GenerationSpecification,
+    { mechanicKey, worldKey, scopeKey, automatic }: GenerationSpecification,
     history: readonly HistoricalContentRecord[],
   ): Record<string, FamilyRoomLeft> {
     const used = new Set(
-      usedEntityIds(mechanicKey, history, { automatic: true }),
+      usedEntityIds(mechanicKey, history, { automatic: Boolean(automatic) }),
     );
     const sourcedNumbers = this.sourcedNumbers;
     const left: Record<string, FamilyRoomLeft> = {};
@@ -433,6 +450,7 @@ export class EngineJobAdminService {
       worldKey,
       scopeKey,
     }).families) {
+      if (!automatic && !family.storeFed) continue;
       const room = familyRoomLeft({
         family,
         mechanicKey,
@@ -494,6 +512,11 @@ export class EngineJobAdminService {
     const planner =
       this.planner ??
       new GenerationPlannerService(this.contexts, this.historicalCoverage);
+    const fedRoom =
+      !generationSpec.automatic &&
+      this.hasStoreFed(generationSpec.worldKey, generationSpec.scopeKey)
+        ? this.roomLeft(generationSpec, history)
+        : null;
     const input = {
       worldKey: generationSpec.worldKey,
       scopeKey: generationSpec.scopeKey,
@@ -504,10 +527,13 @@ export class EngineJobAdminService {
       seed: computeGenerationPlanSeed(generationSpec),
       // The owner's own choice of families, when they made one. The allocator
       // has always accepted it; nothing ever passed it.
-      ...(generationSpec.familyKeys?.length
+      ...(generationSpec.familyKeys?.length || fedRoom
         ? {
             scopeDiversityConstraints: {
-              allowedFamilyKeys: [...generationSpec.familyKeys],
+              ...(generationSpec.familyKeys?.length
+                ? { allowedFamilyKeys: [...generationSpec.familyKeys] }
+                : {}),
+              ...(fedRoom ? { roomLeft: fedRoom } : {}),
             },
           }
         : {}),
@@ -555,6 +581,16 @@ export class EngineJobAdminService {
           error.code === 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC'
           ? noFamilyForAutomaticBatch(error.details)
           : error;
+      }
+      // A store-fed family asked every fact it has: more are collected, and
+      // nothing is priced or repeated.
+      if (
+        error instanceof CreativePlannerError &&
+        error.code === 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC' &&
+        Array.isArray(error.details?.usedUpFamilyKeys) &&
+        error.details.usedUpFamilyKeys.length > 0
+      ) {
+        throw noFamilyForAutomaticBatch(error.details);
       }
       // Every fitting family is paused or full: that is a product state, not a
       // plan to price. The V1 fallback below would happily price it and the

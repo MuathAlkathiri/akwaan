@@ -15,19 +15,20 @@ import {
 
 /**
  * «كشكول» (owner, 2026-12-27): seven Scopes and the 59 approved families the
- * engine can hold. Its other 13 belong to «رسمسح», which is not in code.
+ * engine can hold. Its other 13 belong to «رسمسح», which is not in code. Two
+ * more are fed by the fact store (2026-12-28) and paused until it has facts.
  */
 const ROOT = resolve(__dirname, '../../../../..');
 const MANIFEST = resolve(ROOT, 'ai/.opencode/authoring-manifest.json');
 const describeIf = existsSync(MANIFEST) ? describe : describe.skip;
 
 const MECHANICS = ['bomb', 'read-your-opponent', 'closest'] as const;
-/** Families per Scope: القنبلة، اقرأ خصمك، مين أقرب، paused voice. */
+/** Families per Scope: القنبلة، اقرأ خصمك، مين أقرب، paused. */
 const APPROVED: Record<string, [number, number, number, number]> = {
-  brands: [3, 4, 3, 1],
+  brands: [3, 4, 3, 2],
   tech: [3, 4, 3, 1],
   inventions: [2, 3, 2, 0],
-  aviation: [3, 4, 2, 0],
+  aviation: [3, 4, 2, 1],
   'space-nature': [3, 3, 2, 1],
   trends: [1, 1, 1, 2],
   ramadan: [2, 3, 1, 1],
@@ -93,8 +94,8 @@ describeIf('كشكول registration', () => {
       ]).toEqual([scopeKey, ...APPROVED[scopeKey]]);
       for (const family of families) expect(mechanicOf(family)).toHaveLength(1);
     }
-    expect(all).toHaveLength(59);
-    expect(new Set(all.map(({ familyKey }) => familyKey)).size).toBe(59);
+    expect(all).toHaveLength(61);
+    expect(new Set(all.map(({ familyKey }) => familyKey)).size).toBe(61);
   });
 
   it('shows real pictures only, and gives no picture to a generator or a compositor', () => {

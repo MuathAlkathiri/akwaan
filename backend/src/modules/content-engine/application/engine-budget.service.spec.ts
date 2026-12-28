@@ -255,6 +255,33 @@ describe('EngineBudgetService Job-Level Budget Enforcement', () => {
   });
 
   describe('Aggregate Job-Level Budget Enforcement (ENGINE_BATCH_CAP_SAR = 0.50 SAR = 500,000 micros)', () => {
+    it('holds a job to the smaller cap it was given, and never to a larger one', async () => {
+      const call = (id: string, jobCapMicros: number) =>
+        service.reserve({
+          reservationId: id,
+          jobId: 'harvest-1',
+          stage: 'harvest',
+          provider: 'openrouter',
+          model: 'openai/gpt-4o-mini',
+          expected: { promptTokens: 60_000, maxOutputTokens: 0 },
+          jobCapMicros,
+        });
+      await call('a', 100_000);
+      await expect(call('b', 100_000)).rejects.toThrow(BudgetExceededError);
+      await service.reserve({
+        reservationId: 'big',
+        jobId: 'harvest-2',
+        stage: 'harvest',
+        provider: 'openrouter',
+        model: 'openai/gpt-4o-mini',
+        expected: { promptTokens: 1, maxOutputTokens: 0 },
+        jobCapMicros: 9_000_000,
+      });
+      expect((await service.jobBudgetSnapshot('harvest-2')).capMicros).toBe(
+        500_000,
+      );
+    });
+
     it('Generation SAR 0.40 + three Judge reservations SAR 0.05 each must not all pass under a SAR 0.50 job cap', async () => {
       const jobId = 'job-ryo-pilot-1';
 
