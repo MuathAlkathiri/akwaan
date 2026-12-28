@@ -77,14 +77,16 @@ export class SafePageReader {
     this.transport = transport ?? new GuardedNodeImageTransport();
   }
 
-  /** The page, or null when it may not or cannot be read. */
-  async tryRead(address: string): Promise<ReadPage | null> {
+  /** The page, or why it may not or cannot be read. */
+  async tryRead(
+    address: string,
+  ): Promise<{ page: ReadPage } | { refused: PageRefusal }> {
     try {
-      return await this.read(address);
+      return { page: await this.read(address) };
     } catch (error) {
       if (!(error instanceof PageRefusedError)) throw error;
       this.logger.debug(`page not read: ${error.message}`);
-      return null;
+      return { refused: error.code };
     }
   }
 

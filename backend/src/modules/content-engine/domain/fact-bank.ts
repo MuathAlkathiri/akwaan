@@ -4,6 +4,7 @@ import type {
   CanonicalFamilyCatalog,
 } from './canonical-family.types';
 import type { EngineFact } from './engine-facts';
+import { countryOf } from './country-names';
 import { namesAnswer } from './fact-evidence';
 import { type EarlyStop, earlyStopReason } from './early-stop';
 import type { FactAsk, FactRecipe } from './fact-recipe';
@@ -68,9 +69,66 @@ function numberEntry(fact: ValuedFact, ask: FactAsk) {
   };
 }
 
+interface WrongOne {
+  value: string;
+  valueKey: string;
+  reason: string;
+}
+
+/**
+ * What may stand beside a true answer, in the order it is tried. A country has
+ * believable neighbours: a sports brand is guessed from Germany or Italy, not
+ * from Kuwait, so only the answer's own group is offered, the countries other
+ * facts prove first.
+ */
+function wrongOnes(
+  fact: ValuedFact,
+  ask: FactAsk,
+  others: readonly ValuedFact[],
+): WrongOne[] {
+  const shuffled = (ones: readonly WrongOne[]) =>
+    ones
+      .map((one) => ({
+        one,
+        rank: createHash('sha256')
+          .update(`${fact.key}|${one.valueKey}`)
+          .digest('hex'),
+      }))
+      .sort((a, b) => (a.rank < b.rank ? -1 : 1))
+      .map(({ one }) => one);
+  const proved = shuffled(
+    others.map((other) => ({
+      value: String(other.value),
+      valueKey: other.valueKey,
+      reason: fill(ask.reason ?? '', {
+        name: other.names[0],
+        value: String(other.value),
+      }),
+    })),
+  );
+  if (!ask.near) return proved;
+  const listed = (
+    ask.near.find((group) => group.includes(String(fact.value))) ?? ask.near[0]
+  ).map((value) => ({
+    value,
+    valueKey: countryOf(value)!,
+    reason: fill(ask.nearReason!, { value }),
+  }));
+  return [
+    ...proved.filter((one) =>
+      listed.some(({ valueKey }) => valueKey === one.valueKey),
+    ),
+    ...shuffled(
+      listed.filter(
+        (one) => !proved.some(({ valueKey }) => valueKey === one.valueKey),
+      ),
+    ),
+  ];
+}
+
 /**
  * Three wrong options, each the true answer of another fact of the same
- * question. One this fact's own pages name is left out: it may be right too.
+ * question, or a country of the recipe's own list. One this fact's own pages name is left out: it may be right too.
  */
 function choiceEntry(
   fact: ValuedFact,
@@ -82,26 +140,17 @@ function choiceEntry(
   const own = [prompt, ...fact.sources.map(({ quote }) => quote)].join('\n');
   const options = [String(fact.value)];
   const reasons: string[] = [];
-  const ranked = others
-    .map((other) => ({
-      other,
-      rank: createHash('sha256')
-        .update(`${fact.key}|${other.valueKey}`)
-        .digest('hex'),
-    }))
-    .sort((a, b) => (a.rank < b.rank ? -1 : 1));
-  for (const { other } of ranked) {
+  for (const { value, valueKey, reason } of wrongOnes(fact, ask, others)) {
     if (reasons.length === WRONG_OPTIONS) break;
-    const value = String(other.value);
     if (
-      other.valueKey === fact.valueKey ||
+      valueKey === fact.valueKey ||
       isArabic(value) !== isArabic(fact.value) ||
-      namesAnswer(own, { value, valueKey: other.valueKey }) ||
+      namesAnswer(own, { value, valueKey }) ||
       nestedOptionPair([...options, value])
     )
       continue;
     options.push(value);
-    reasons.push(fill(ask.reason ?? '', { name: other.names[0], value }));
+    reasons.push(reason);
   }
   if (reasons.length < WRONG_OPTIONS) return null;
   return {

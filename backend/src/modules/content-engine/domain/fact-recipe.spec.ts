@@ -103,6 +103,24 @@ describe('a search recipe', () => {
       },
     ],
     [
+      'posts as the only evidence',
+      { known: { kinds: ['saudi-news', 'saudi-social'], atLeast: 1 } },
+    ],
+    [
+      'a neighbour that is no country we show',
+      {
+        asks: [
+          {
+            ...RECIPE.asks[0],
+            near: [['فرنسا', 'ألمانيا', 'إيطاليا', 'أطلانطس']],
+            nearReason: '{value}',
+          },
+        ],
+      },
+    ],
+    ['words for a form it does not have', { formWords: { toy: ['trend'] } }],
+    ['an own line for a form it does not have', { ownLine: ['song'] }],
+    [
       'two questions nobody could tell apart',
       { asks: [RECIPE.asks[0], { ...RECIPE.asks[0], find: 'its city' }] },
     ],
