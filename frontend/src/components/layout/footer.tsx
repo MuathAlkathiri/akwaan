@@ -11,6 +11,7 @@ const LINKS = [
   { label: "شروط الاستخدام", href: "/terms" },
   { label: "سياسة الخصوصية", href: "/privacy" },
   { label: "سياسة الاسترجاع", href: "/refund" },
+  { label: "مصادر الصور", href: "/picture-credits" },
   { label: "مبارياتي", href: "/matches" },
 ];
 

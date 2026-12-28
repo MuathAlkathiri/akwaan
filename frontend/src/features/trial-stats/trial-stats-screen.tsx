@@ -17,6 +17,7 @@ import { AdminTable } from "@/components/shared";
 import { percentLabel } from "@/features/dashboard/overview";
 import { copyToClipboard } from "@/lib/share";
 
+import { ReplyPosts } from "./reply-posts";
 import { useTrialStats, type TrialStats, type TrialTotals } from "./api";
 import {
   countLabel,
@@ -104,6 +105,9 @@ export function TrialStatsScreen() {
         <Numbers stats={stats.data} />
       )}
 
+      <Section title="منشور الردود على X" testId="trial-reply-posts">
+        <ReplyPosts packs={packOptions(knownPacks)} />
+      </Section>
       <Links />
     </>
   );
@@ -231,6 +235,8 @@ function Numbers({ stats }: { stats: TrialStats }) {
           <span className="font-bold">
             {countLabel(totals["with-friends"])}
           </span>{" "}
+          مرة، وضغطوا «ردّ بنتيجتك على X»{" "}
+          <span className="font-bold">{countLabel(totals["reply-x"])}</span>{" "}
           مرة.
         </p>
         <AdminTable

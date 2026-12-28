@@ -9,6 +9,8 @@ export const TRIAL_EVENTS = [
   'finish-3',
   'complete',
   'share',
+  // «ردّ على X» was pressed; whether anything was posted is not known.
+  'reply-x',
   'with-friends',
   // How the game ended, sent once together with `complete`.
   'player-won',

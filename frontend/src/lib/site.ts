@@ -96,6 +96,11 @@ export const PUBLIC_PAGES = {
     description:
       "شروط استرجاع مدفوعات جلسات أكوان الرقمية وطريقة تقديم الطلب ومدته.",
   },
+  "/picture-credits": {
+    title: "مصادر الصور",
+    description:
+      "أصحاب الصور المستخدمة في لعبة أكوان، ورخصة كل صورة ورابط مصدرها.",
+  },
 } as const satisfies Record<
   string,
   { title: string; description: string; named?: true }
