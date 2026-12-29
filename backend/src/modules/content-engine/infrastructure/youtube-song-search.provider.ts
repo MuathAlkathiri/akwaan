@@ -11,6 +11,8 @@ export interface YoutubeVideo {
   title: string;
   channel: string;
   seconds: number | null;
+  /** Absent when YouTube did not say. */
+  views?: number;
 }
 
 /** A YouTube video id, and nothing else, may reach a command line or a URL. */
@@ -154,7 +156,7 @@ export class YoutubeSongSearchProvider {
         '--no-warnings',
         '--flat-playlist',
         '--print',
-        '%(id)s\t%(duration)s\t%(channel)s\t%(title)s',
+        '%(id)s\t%(duration)s\t%(channel)s\t%(title)s\t%(view_count)s',
         // One argument, behind the search prefix: never read as an option.
         `ytsearch${count}:${term}`,
       ],
@@ -164,11 +166,17 @@ export class YoutubeSongSearchProvider {
     for (const line of found.out.split('\n')) {
       const [id, seconds, channel, ...title] = line.split('\t');
       if (!isYoutubeVideoId(id)) continue;
+      // The count is the last field; a title may hold a tab of its own.
+      const counted =
+        title.length > 1 && /^(?:\d+|NA)$/.test(title[title.length - 1].trim())
+          ? Number(title.pop())
+          : NaN;
       videos.push({
         id,
         seconds: Number.isFinite(Number(seconds)) ? Number(seconds) : null,
         channel: (channel ?? '').trim(),
         title: title.join(' ').trim(),
+        ...(Number.isFinite(counted) ? { views: counted } : {}),
       });
     }
     if (!videos.length && found.err) {

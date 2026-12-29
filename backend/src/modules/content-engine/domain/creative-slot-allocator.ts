@@ -62,6 +62,7 @@ export function familyDrawState(
       effectiveEvidenceType(family),
       mechanicKey,
       family.closestSliderMode,
+      family.familyKey,
     )
       ? 'open'
       : 'no-evidence';
@@ -75,6 +76,7 @@ export function familyDrawState(
       effectiveEvidenceType(family, variant),
       mechanicKey,
       variant.closestSliderMode ?? family.closestSliderMode,
+      family.familyKey,
     ),
   )
     ? 'open'
@@ -1048,7 +1050,11 @@ export function familyCapacity(
     Partial<
       Pick<
         CanonicalFamily,
-        'evidenceType' | 'modality' | 'closestSliderMode' | 'storeFed'
+        | 'familyKey'
+        | 'evidenceType'
+        | 'modality'
+        | 'closestSliderMode'
+        | 'storeFed'
       >
     >,
   config: Pick<PlannerDiversityConfig, 'familyCapacityPerVariant'>,
@@ -1065,6 +1071,7 @@ export function familyCapacity(
             effectiveEvidenceType(family, variant),
             mechanicKey,
             variant.closestSliderMode ?? family.closestSliderMode,
+            family.familyKey,
           ),
       ) ?? [])
     : (family.variants ?? []);
@@ -1120,6 +1127,7 @@ function pickVariant(
         effectiveEvidenceType(family, variant),
         mechanicKey,
         variant.closestSliderMode ?? family.closestSliderMode,
+        family.familyKey,
       ),
   );
   if (drawable.length === 0) return undefined;

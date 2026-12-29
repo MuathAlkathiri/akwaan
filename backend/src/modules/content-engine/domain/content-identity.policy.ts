@@ -873,6 +873,12 @@ export const COMPOSED_ENTITY_PREFIX = 'composed:';
  */
 export const BOMB_PICTURE_ENTITY_PREFIX = 'bomb-picture:';
 
+/**
+ * How a Music question asked by ear is marked (`domain/song-sound.ts`):
+ * `composed:song-sound:<family>:<the songs it is spent by>`.
+ */
+export const SONG_SOUND_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}song-sound:`;
+
 export const SOURCED_NUMBER_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}numbers:`;
 
 /** Latin names as the sourced entity id spells them: «PCJ 600» → `pcj-600`. */
@@ -1121,6 +1127,35 @@ export function compareContentIdentities(
       result: 'DISTINCT',
       reasonCode: 'DISTINCT_SUBJECT_PRESENTATION',
       explanation: `"${presentationA ?? 'ordinary'}" and "${presentationB ?? 'ordinary'}" pictures of one subject are different questions.`,
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask:
+          a.cognitiveTask.taskType === b.cognitiveTask.taskType
+            ? 'MATCH'
+            : 'MISMATCH',
+        mechanicPayload: 'MISMATCH',
+      },
+      isCrossScope,
+    };
+  }
+
+  // 0a'. The Music World's sound questions share their words and even their
+  // answer («أي وحدة الأقدم؟» → «المقطع الأول»): the songs heard are the
+  // question, and the entity id names them.
+  const soundA = a.metadata?.entityId;
+  const soundB = b.metadata?.entityId;
+  if (
+    typeof soundA === 'string' &&
+    typeof soundB === 'string' &&
+    soundA.startsWith(SONG_SOUND_ENTITY_PREFIX) &&
+    soundB.startsWith(SONG_SOUND_ENTITY_PREFIX) &&
+    soundA !== soundB
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_SONG_SOUND',
+      explanation:
+        'Both items are asked by ear about different songs; the sound is the question.',
       dimensions: {
         semanticTarget: 'UNKNOWN',
         cognitiveTask:

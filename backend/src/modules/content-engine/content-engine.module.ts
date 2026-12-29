@@ -232,6 +232,12 @@ import {
   EngineInventoryFence,
   EngineInventoryFenceSchema,
 } from './schemas/engine-inventory-fence.schema';
+import { SongSoundClipService } from './application/song-sound-clip.service';
+import { SongSoundQuestionService } from './application/song-sound-question.service';
+import {
+  EngineSongCutDocument,
+  EngineSongCutSchema,
+} from './schemas/engine-song-cut.schema';
 
 /**
  * Akwaan Content Engine — Phase 1 implementation (roadmap §30).
@@ -275,6 +281,7 @@ import {
         name: EngineSongLibraryDocument.name,
         schema: EngineSongLibrarySchema,
       },
+      { name: EngineSongCutDocument.name, schema: EngineSongCutSchema },
       // What the engine found itself, and the jobs that found it.
       { name: EngineFactDocument.name, schema: EngineFactSchema },
       { name: EngineFactRunDocument.name, schema: EngineFactRunSchema },
@@ -640,6 +647,8 @@ import {
           : null,
     },
     BombClipQuestionService,
+    SongSoundQuestionService,
+    SongSoundClipService,
     MediaDiscoveryService,
     MediaVisualCheckService,
     MediaAudioCheckService,

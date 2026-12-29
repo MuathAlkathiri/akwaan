@@ -148,7 +148,7 @@ describe('BombClipQuestionService', () => {
 });
 
 describe('a batch of sound questions', () => {
-  const generateWith = async (items: unknown[]) => {
+  const generateWith = async (items: unknown[], familyKey = 'theme-clip') => {
     const updateOne = jest.fn<unknown, [unknown, unknown]>(() => ({
       exec: async () => ({ matchedCount: 1 }),
     }));
@@ -196,7 +196,7 @@ describe('a batch of sound questions', () => {
         slots: [
           {
             slotIndex: 0,
-            familyKey: 'theme-clip',
+            familyKey,
             evidenceType: 'audio',
             familyModality: 'audio',
             variantKey: 'cartoon',
@@ -218,6 +218,13 @@ describe('a batch of sound questions', () => {
     });
     expect(generateText).not.toHaveBeenCalled();
     expect(reserve).not.toHaveBeenCalled();
+  });
+
+  it('keeps the song it plays, so a match never asks that song twice', async () => {
+    const { saved } = await generateWith([item()], 'song-clip');
+    expect(saved[0].draft.mechanicPayload).toMatchObject({
+      drawTags: ['song:42'],
+    });
   });
 
   it('is refused by name when the Scope has no live clip', async () => {

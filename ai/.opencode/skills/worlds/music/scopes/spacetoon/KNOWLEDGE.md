@@ -4348,6 +4348,89 @@ remakes and covers, anything about the show's plot (Anime World).
         }
       ],
       "capacity": 5
+    },
+    {
+      "familyKey": "where-is-the-song",
+      "name": "وين الأغنية؟",
+      "description": "السؤال يعطي اسم الأغنية، وتشتغل أربعة مقاطع ورا بعض: أي واحد منها؟ ما تدخل أغنية بدايتها تغني اسمها. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "تذكّر بداية الأغنية، وطابقها مع المقاطع الأربعة.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-to-clip",
+          "name": "من الاسم للمقطع",
+          "brief": "اسم أغنية وأربعة مقاطع، والجواب رقم المقطع"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "mixed-songs",
+      "name": "الأغاني المخلوطة",
+      "description": "ثلاث أغاني تشتغل مع بعض في نفس الوقت، والخيارات أربعة أسماء: أي وحدة ما كانت معها؟ الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "افصل الأصوات عن بعض، وشطّب اللي سمعته.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "not-playing",
+          "name": "اللي ما اشتغلت",
+          "brief": "ثلاث أغاني مع بعض وأربعة أسماء، والجواب الاسم اللي ما اشتغل",
+          "prompt": "أي شارة ما اشتغلت؟"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "song-in-reverse",
+      "name": "بالمقلوب",
+      "description": "مقطع من أغنية مشهورة يشتغل بالمقلوب، والخيارات أربعة أسماء. الأغاني من الأغاني المعتمدة في السكوب بس (مكتبة الأغاني، ثم أغاني «من أول نغمة» المثبّتة والمنشورة)، والمحرك يكتب السؤال ويركّب الصوت، والمراجعة بالأذن دايم، وصانع الأسئلة التلقائي ما يسحب من هالعائلة.",
+      "playerSolve": "امسك اللحن والإيقاع، لأن الكلام ما ينفهم.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "name-the-reversed",
+          "name": "وش المقلوبة",
+          "brief": "مقطع مقلوب وأربعة أسماء",
+          "prompt": "وش هالشارة؟"
+        }
+      ],
+      "capacity": 60
     }
   ]
 }

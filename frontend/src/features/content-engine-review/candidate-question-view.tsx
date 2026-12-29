@@ -624,6 +624,36 @@ export function CandidateQuestionView({
           </div>
         );
       })()}
+      {candidate.authoring?.songSound && (
+        // Heard, so the reviewer reads which songs are in the clip.
+        <div className="space-y-1 text-small" data-testid="batch-card-song-sound">
+          <p className="font-semibold">{candidate.authoring.songSound.answer}</p>
+          <p className="text-caption text-muted-foreground">الأغاني في المقطع</p>
+          <ol className="list-inside list-decimal space-y-1">
+            {candidate.authoring.songSound.songs.map((song, index) => (
+              <li key={index} data-testid="song-sound-song">
+                <bdi className="font-semibold">{song.title}</bdi>
+                {song.singer && <bdi className="ms-1">({song.singer})</bdi>}
+                {httpsOnly(song.url) && (
+                  <a
+                    href={song.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="ms-2 text-caption text-muted-foreground underline"
+                  >
+                    المصدر
+                  </a>
+                )}
+              </li>
+            ))}
+          </ol>
+          {gameplaySlot(candidate)?.provenance?.licenceNote && (
+            <p className="text-caption text-muted-foreground">
+              الحقوق: <bdi>{gameplaySlot(candidate)?.provenance?.licenceNote}</bdi>
+            </p>
+          )}
+        </div>
+      )}
       {firstNoteClueOf(candidate) && (
         // من أول نغمة: the one clue both teams see before bidding.
         <p className="text-small text-muted-foreground" data-testid="batch-card-first-note-clue">

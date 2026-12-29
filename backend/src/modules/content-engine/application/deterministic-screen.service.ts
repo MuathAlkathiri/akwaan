@@ -1,3 +1,4 @@
+import { SONG_SOUND_FAMILY_KEYS } from '../domain/song-sound';
 import { scopeQuestionBansOf } from '../domain/scope-question-bans';
 import { playerVisibleTextsOf } from '../../world-content/domain/banned-mentions.policy';
 import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
@@ -1755,6 +1756,7 @@ export class DeterministicScreenService {
         findings,
       };
     }
+    findings.push(...this.songSoundNamed(authoring));
     if (payload.mode !== 'multiple_choice') {
       findings.push(
         blocking(
@@ -2963,13 +2965,32 @@ export class DeterministicScreenService {
     return findings;
   }
 
+  /** A Music sound question names the songs its clip is joined from. */
+  private songSoundNamed(
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const familyKey = (
+      authoring?.assignedSlot as { familyKey?: string } | undefined
+    )?.familyKey;
+    return familyModalityOf(authoring) === 'audio' &&
+      SONG_SOUND_FAMILY_KEYS.some((key) => key === familyKey) &&
+      !audioIntentOf(authoring, FAMILY_AUDIO_SLOT_KEY)?.songSound
+      ? [
+          blocking(
+            'SONG_SOUND_SOURCE_REQUIRED',
+            'a Music sound question is joined from approved songs of its Scope, and this one names none',
+          ),
+        ]
+      : [];
+  }
+
   private screenClosest(
     draft: Record<string, unknown>,
     prompt: string,
     authoring?: Record<string, unknown> | null,
     options?: ScreenOptions,
   ): ScreenFinding[] {
-    const findings: ScreenFinding[] = [];
+    const findings: ScreenFinding[] = this.songSoundNamed(authoring);
     const payload = draft.answerPayload as {
       correctValue?: unknown;
       acceptedTolerance?: unknown;

@@ -526,6 +526,21 @@ describe('EngineAutopilotService', () => {
     });
   });
 
+  it('never makes Music sounds by itself, and still asks the year in text', async () => {
+    const w = world({
+      cells: [{ ...CELLS[0], mechanicKey: 'closest' }],
+      settings: { mechanicKeys: ['closest'] },
+      families: [
+        { familyKey: 'view-count', name: 'كم مشاهدة؟' },
+        { familyKey: 'release-year', name: 'سنة نزول الأغنية' },
+      ],
+    });
+    await w.service.runRound(NOW);
+    const { leaveOutFamilyKeys } = w.admin.submit.mock.calls[0][0].automatic!;
+    expect(leaveOutFamilyKeys).toContain('view-count');
+    expect(leaveOutFamilyKeys).not.toContain('release-year');
+  });
+
   it('a weak family stops in this cell', async () => {
     const w = world({
       decisions: {
