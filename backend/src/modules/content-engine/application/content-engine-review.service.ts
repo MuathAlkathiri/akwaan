@@ -115,6 +115,7 @@ import {
 } from '../domain/media-requirements';
 import { approvedPicturesOf } from '../domain/library-growth';
 import { MediaRightsService } from '../../media-rights/application/media-rights.service';
+import { SongLibraryService, questionSongs } from './song-library.service';
 import { MediaLibraryService } from './media-library.service';
 import {
   isTerminal,
@@ -409,6 +410,7 @@ export class ContentEngineReviewService {
     @Optional() private readonly contexts?: AuthoringContextService,
     @Optional() private readonly mediaRights?: MediaRightsService,
     @Optional() private readonly library?: MediaLibraryService,
+    @Optional() private readonly songs?: SongLibraryService,
   ) {}
 
   private readonly logger = new Logger(ContentEngineReviewService.name);
@@ -1799,6 +1801,8 @@ export class ContentEngineReviewService {
         message: 'Human rejection requires a non-empty explanation',
       });
     }
+    if (dto.blockSongs?.length)
+      await this.blockSongs(current, dto.blockSongs, actor);
     const nextRevision = dto.expectedRevision + 1;
     const decision = {
       decision: 'rejected',
@@ -1835,6 +1839,23 @@ export class ContentEngineReviewService {
       .exec();
     if (!updated) await this.throwCas(candidateId, dto.expectedRevision);
     return this.detail(candidateId);
+  }
+
+  /** Turns down songs of a rejected question, for every Music challenge. */
+  private async blockSongs(
+    candidate: Pick<EngineCandidateDocument, 'authoring' | 'jobId'>,
+    trackIds: readonly number[],
+    actor: AuthenticatedUser,
+  ): Promise<void> {
+    const mine = questionSongs(candidate.authoring);
+    const songs = mine.filter(({ trackId }) => trackIds.includes(trackId));
+    const job = await this.jobs.findById(candidate.jobId).lean().exec();
+    if (!this.songs || !job || songs.length !== new Set(trackIds).size)
+      throw new BadRequestException({
+        code: 'SONG_NOT_IN_QUESTION',
+        message: 'Only a song of this question can be turned down with it',
+      });
+    await this.songs.block(job.scopeKey, songs, actor.id);
   }
 
   async rescreenCandidate(

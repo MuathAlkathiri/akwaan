@@ -133,7 +133,7 @@ const RUN_RULES: Rule[] = [
   {
     code: 'SONG_SOUND_SONGS_EXHAUSTED',
     message:
-      'أغاني هذا النطاق ما تكفي لهذي الدفعة. اعتمد أغاني زيادة أو اطلب عدد أقل.',
+      'أغاني هذا النطاق ما تكفي لهذي الدفعة حتى بعد البحث. جرّب بعد شوي أو اطلب عدد أقل.',
   },
   {
     code: 'FIRST_NOTE_SONGS_EXHAUSTED',

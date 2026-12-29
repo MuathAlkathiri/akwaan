@@ -27,12 +27,15 @@ import { FIRST_NOTE_THEME_PROMPT_AR } from '../domain/first-note-themes';
 import { resolveBankGenerationModel } from '../domain/generation-specification';
 import { FAMILY_AUDIO_SLOT_KEY } from '../domain/media-requirements';
 import { SONG_PHRASE_COUNTS } from '../domain/song-phrase-counts.data';
+import { songFameScore } from '../domain/song-sources';
 import {
   PICK_SCHEMA,
   SONG_SOUND_FAMILIES,
   SONG_SOUND_FAMILY_KEYS,
   answerPlaces,
+  fairOrder,
   fillOthers,
+  leastPlayed,
   openSubjects,
   pickPrompt,
   pickTokens,
@@ -50,6 +53,7 @@ import {
   type SongPhraseCount,
   type SongSoundFamilyKey,
   type SongSoundPlan,
+  type SongUses,
   type SongViews,
 } from '../domain/song-sound';
 import { ItunesSongPreviewDiscoveryProvider } from '../infrastructure/itunes-song-preview.discovery';
@@ -61,6 +65,7 @@ import {
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { resolveHistoricalTarget } from './authoring-target-resolver';
 import { EngineBudgetService } from './engine-budget.service';
+import { SongFinderService } from './song-finder.service';
 import { SongLibraryFeed } from './song-library-feed.service';
 
 /** A clip a person started here is the song's own opening. */
@@ -69,6 +74,15 @@ const OPENING_STARTS_WITHIN_SECONDS = 3;
 const VIEW_LOOKUPS_AT_ONCE = 4;
 /** Songs looked up for each view question before the batch gives up. */
 const VIEW_TRIES_PER_QUESTION = 4;
+/** Songs of a large Scope one batch looks at, the least played of them. */
+const MAX_POOL = 400;
+/** Songs the wrong options of a question are chosen from, at least. */
+const MIN_CHOICE = 24;
+/** Families that need the song's year. */
+const NEEDS_YEAR: ReadonlySet<SongSoundFamilyKey> = new Set([
+  'oldest-by-ear',
+  'release-year',
+]);
 const PICK_TIMEOUT_MS = 60_000;
 export const SONG_PICK_STAGE = 'song_pick';
 /** «A & B», «A, B», «A feat. B»: more than one voice. */
@@ -100,7 +114,8 @@ const riyadhDay = (now: Date): string =>
  * The Music World's sound families (`domain/song-sound.ts`), planned before
  * anything is spent. The songs are the Scope's own: the approved library, the
  * «من أول نغمة» pins, and the songs already live there with their approved
- * clips. One cheap call may choose the wrong options of a whole batch from a
+ * clips. When those not played yet run low, the engine finds more first
+ * (`SongFinderService`). One cheap call may choose the wrong options of a whole batch from a
  * numbered list; without it, or where its choice breaks a rule, the engine
  * chooses. A song is never taken from a model's memory.
  */
@@ -127,6 +142,7 @@ export class SongSoundQuestionService {
     @Optional()
     @Inject(ENGINE_AI_PROVIDER)
     private readonly provider?: AiProvider | null,
+    @Optional() private readonly finder?: SongFinderService,
   ) {}
 
   /** The Scope's real songs, each once: library, then pins, then live ones. */
@@ -136,13 +152,8 @@ export class SongSoundQuestionService {
     const latin = showsLatinSingers(scopeKey);
     const kind = kindOf(scopeKey);
     const decided = this.library.songsOf(scopeKey);
-    const refused = new Set(
-      decided
-        .filter(({ status }) => status === 'rejected')
-        .map(({ trackId }) => String(trackId)),
-    );
     const fromLibrary = decided.flatMap((song): PoolSong[] => {
-      if (song.status !== 'approved') return [];
+      if (song.status === 'rejected') return [];
       const title =
         song.titleAr ??
         (LATIN_TITLE_SCOPES.has(scopeKey) ? song.titleStore : null);
@@ -162,7 +173,8 @@ export class SongSoundQuestionService {
             coverOrRemake: song.flags.includes('cover-or-remake'),
             moreThanOneSinger: song.flags.includes('more-than-one-singer'),
           },
-          openingHeard: true,
+          fame: songFameScore(song.fame),
+          openingHeard: song.status === 'approved',
           startsAtTheStart: false,
           kind,
           source: 'library',
@@ -200,7 +212,12 @@ export class SongSoundQuestionService {
     for (const song of [...fromLibrary, ...fromPins, ...live]) {
       if (
         pool.has(song.id) ||
-        refused.has(song.id) ||
+        this.library.isRefused({
+          trackId: song.trackId,
+          artistId: song.artistId,
+          titles: [song.title, ...song.titleKeys],
+          singers: [song.singer],
+        }) ||
         mentionsIsrael(`${song.title} ${song.singer}`)
       )
         continue;
@@ -220,6 +237,60 @@ export class SongSoundQuestionService {
     return [...pool.values()];
   }
 
+  /**
+   * How many questions each song of the Scope is in, live or waiting for the
+   * owner, whatever the family: as the answer or beside it.
+   */
+  async songUses(worldKey: string, scopeKey: string): Promise<SongUses> {
+    const target = await resolveHistoricalTarget(
+      this.worlds,
+      this.scopes,
+      worldKey,
+      scopeKey,
+    );
+    const [live, waiting] = await Promise.all([
+      target
+        ? this.contentItems
+            .find(
+              {
+                scopeId: target.scope._id,
+                status: { $ne: ContentItemStatus.ARCHIVED },
+              },
+              { 'mechanicPayload.drawTags': 1, 'metadata.entityId': 1 },
+            )
+            .lean()
+            .exec()
+        : [],
+      // A track is in one Scope, so another Scope's questions count nothing.
+      this.candidates
+        .find(
+          {
+            reviewStatus: { $in: ['pending', 'approved', null] },
+            publishedContentItemId: null,
+            draft: { $ne: null },
+          },
+          {
+            'draft.mechanicPayload.drawTags': 1,
+            'draft.metadata.entityId': 1,
+          },
+        )
+        .lean()
+        .exec(),
+    ]);
+    const uses = new Map<string, number>();
+    for (const item of [
+      ...(live as unknown as StoredItem[]),
+      ...(waiting as unknown as Array<{ draft: StoredItem }>).map(
+        ({ draft }) => draft,
+      ),
+    ])
+      for (const tag of new Set(songTagsOf(item ?? {}))) {
+        const id = tag.slice(SONG_DRAW_TAG_PREFIX.length);
+        uses.set(id, (uses.get(id) ?? 0) + 1);
+      }
+    return uses;
+  }
+
   /** Questions each family can still make for `mechanicKey` in this Scope. */
   async room(input: {
     worldKey: string;
@@ -227,6 +298,8 @@ export class SongSoundQuestionService {
     mechanicKey: string;
     used: ReadonlySet<string>;
   }): Promise<Partial<Record<SongSoundFamilyKey, number>>> {
+    // No search here: a person waits for the answer.
+    const grows = (await this.finder?.covers(input.scopeKey)) ?? false;
     const pool = await this.withStore(
       await this.pool(input.worldKey, input.scopeKey),
     );
@@ -235,11 +308,13 @@ export class SongSoundQuestionService {
         (key) => SONG_SOUND_FAMILIES[key].mechanicKey === input.mechanicKey,
       ).map((key) => [
         key,
-        openSubjects(key, pool, {
-          used: input.used,
-          seed: 'room',
-          ...this.context(input.scopeKey),
-        }).length,
+        grows && key !== 'phrase-count'
+          ? Number.MAX_SAFE_INTEGER
+          : openSubjects(key, pool, {
+              used: input.used,
+              seed: 'room',
+              ...this.context(input.scopeKey),
+            }).length,
       ]),
     );
   }
@@ -260,8 +335,12 @@ export class SongSoundQuestionService {
   }): Promise<{ plans: Map<number, SongSoundPlan>; unplanned: number[] }> {
     const plans = new Map<number, SongSoundPlan>();
     if (!input.slots.length) return { plans, unplanned: [] };
+    const uses = await this.songUses(input.worldKey, input.scopeKey);
+    await this.findMissing(input, uses);
     const pool = await this.withStore(
-      await this.pool(input.worldKey, input.scopeKey),
+      (await this.pool(input.worldKey, input.scopeKey))
+        .sort(fairOrder(uses))
+        .slice(0, MAX_POOL),
     );
     const context = this.context(input.scopeKey);
     const used = new Set(input.usedEntityIds ?? []);
@@ -272,6 +351,7 @@ export class SongSoundQuestionService {
       if (queues.has(familyKey)) continue;
       let open = openSubjects(familyKey, pool, {
         used,
+        uses,
         seed: input.seed,
         ...context,
       });
@@ -311,14 +391,24 @@ export class SongSoundQuestionService {
     // Nothing is spent on a batch the Scope cannot fill.
     if (unplanned.length) return { plans, unplanned };
 
+    const timesUsed = new Map(uses);
+    waiting.forEach(({ subject }) =>
+      subject.forEach(({ id }) =>
+        timesUsed.set(id, (timesUsed.get(id) ?? 0) + 1),
+      ),
+    );
     const requestOf = ({
       familyKey,
       subject,
     }: (typeof waiting)[number]): PickRequest => ({
       familyKey,
       subject,
-      among: songsFor(familyKey, pool, context).filter(
-        (song) => !subject.some(({ id }) => id === song.id),
+      among: leastPlayed(
+        songsFor(familyKey, pool, context).filter(
+          (song) => !subject.some(({ id }) => id === song.id),
+        ),
+        timesUsed,
+        Math.max(MIN_CHOICE, waiting.length * 4),
       ),
     });
     const tasteful = waiting.filter(
@@ -335,7 +425,6 @@ export class SongSoundQuestionService {
       input.seed,
       waiting.filter(({ familyKey }) => isRyo(familyKey)).length,
     );
-    const timesUsed = new Map<string, number>();
     for (const { ordinal, familyKey, subject } of waiting) {
       const entityId = songSoundEntityId(familyKey, subject);
       if (!isRyo(familyKey)) {
@@ -461,13 +550,52 @@ export class SongSoundQuestionService {
             source,
             ...(trackId === null
               ? {}
-              : { url: `https://music.apple.com/sa/song/${trackId}` }),
+              : { trackId, url: `https://music.apple.com/sa/song/${trackId}` }),
           })),
           ...(plan.views ? { views: plan.views } : {}),
         },
       },
       drawTags,
     };
+  }
+
+  /** Finds songs first when too few are left that no question has played. */
+  private async findMissing(
+    input: {
+      jobId: string;
+      worldKey: string;
+      scopeKey: string;
+      slots: ReadonlyArray<{ familyKey: SongSoundFamilyKey }>;
+    },
+    uses: SongUses,
+  ): Promise<void> {
+    if (!(await this.finder?.covers(input.scopeKey))) return;
+    const unplayed = (await this.pool(input.worldKey, input.scopeKey)).filter(
+      ({ id }) => !uses.has(id),
+    );
+    const needed = (families: readonly SongSoundFamilyKey[]) =>
+      families
+        // Only a person adds a counted phrase.
+        .filter((key) => key !== 'phrase-count')
+        .reduce(
+          (sum, key) =>
+            sum + (SONG_SOUND_FAMILIES[key].recipe === 'single' ? 1 : 4),
+          0,
+        );
+    const families = input.slots.map(({ familyKey }) => familyKey);
+    const songs = Math.max(0, needed(families) - unplayed.length);
+    const dated = Math.max(
+      0,
+      needed(families.filter((key) => NEEDS_YEAR.has(key))) -
+        unplayed.filter(({ year }) => year !== null).length,
+    );
+    if (songs || dated)
+      await this.finder!.refill({
+        scopeKey: input.scopeKey,
+        jobId: input.jobId,
+        songs,
+        dated,
+      });
   }
 
   private context(scopeKey: string) {

@@ -25,7 +25,7 @@ import {
 import { MISSING_DISPLAY_NAME, useEngineNames } from "./engine-names";
 import { MediaFetchServiceNotice } from "./media-fetch-service";
 import { refusalText } from "./refusal-texts";
-import { OWNER_REJECT_REASONS, type OwnerRejectReason } from "./reject-reasons";
+import { rejectReasonsOf, type OwnerRejectReason } from "./reject-reasons";
 import { CANDIDATE_URL_PARAM } from "./review-navigation";
 import { SearchWarning } from "./search-warning";
 import type { InboxEntry, ReviewCandidate } from "./types";
@@ -286,6 +286,7 @@ export function ReviewInbox() {
       <InboxBar
         key={current && card ? `decide-${current.candidateId}` : "idle"}
         entry={failed || !card ? undefined : current}
+        reasons={rejectReasonsOf(card)}
         hasDraft={Boolean(card?.publishedContentItemId)}
         hopeless={current?.section === "publish_failed" && card?.publishFailure?.retry === false}
         onAccept={() => take("accept")}
@@ -397,6 +398,7 @@ function InboxQuestion({
  */
 function InboxBar({
   entry,
+  reasons,
   hasDraft,
   hopeless,
   onAccept,
@@ -405,6 +407,7 @@ function InboxBar({
   onUndo,
 }: {
   entry: InboxEntry | undefined;
+  reasons: readonly OwnerRejectReason[];
   /** Accepted, with a content item that is not published: the server refuses to reject it. */
   hasDraft: boolean;
   /** Refused by a rule that still holds: the same accept fails again. */
@@ -463,7 +466,7 @@ function InboxBar({
                 onChange={(event) => setNote(event.target.value)}
               />
               <div role="group" aria-label="سبب الرفض" className="flex flex-wrap gap-2">
-                {OWNER_REJECT_REASONS.map((reason) => (
+                {reasons.map((reason) => (
                   <AdminButton
                     key={reason.key}
                     className="min-h-12 grow px-3"

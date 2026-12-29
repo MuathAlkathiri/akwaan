@@ -80,6 +80,7 @@ interface World {
   model?: string | null;
   answer?: (prompt: string) => unknown;
   reserve?: () => Promise<unknown>;
+  finder?: { covers: unknown; refill: unknown };
 }
 const setUp = (over: World = {}) => {
   const generateText = jest.fn(async ({ prompt }: { prompt: string }) => ({
@@ -122,6 +123,10 @@ const setUp = (over: World = {}) => {
     {
       songsOf: () => over.library ?? LIBRARY,
       firstNotePins: () => ({}),
+      isRefused: ({ trackId }: { trackId: number }) =>
+        (over.library ?? []).some(
+          (song) => song.trackId === trackId && song.status === 'rejected',
+        ),
     } as never,
     { reserve, settle } as never,
     {
@@ -137,6 +142,7 @@ const setUp = (over: World = {}) => {
     { lookupTracks } as never,
     { search } as never,
     { generateText } as never,
+    over.finder as never,
   );
   service.phrases = [phrase];
   service.now = () => new Date('2026-12-29T20:00:00Z');
@@ -156,6 +162,77 @@ const planOf = (
     slots: familyKeys.map((familyKey, ordinal) => ({ ordinal, familyKey })),
     usedEntityIds,
   });
+
+describe('when the songs run low', () => {
+  const finderOf = (
+    library: SongLibraryRecord[],
+    adds: SongLibraryRecord[],
+  ) => ({
+    covers: jest.fn(async () => true),
+    refill: jest.fn(async () => {
+      library.push(...adds);
+      return { added: adds.length, dated: 0, byRecipe: {}, notes: [] };
+    }),
+  });
+  const sourced = (n: number) => record(n, { status: 'sourced' });
+
+  it('finds more first, and asks about them', async () => {
+    const library = [record(1), record(4)];
+    const finder = finderOf(library, [sourced(5), sourced(6), sourced(7)]);
+    const { service } = setUp({ library, finder });
+    const { plans, unplanned } = await planOf(service, ['song-in-reverse']);
+    expect(finder.refill).toHaveBeenCalledWith({
+      scopeKey: 'iraqi-music',
+      jobId: 'job',
+      songs: 2,
+      dated: 0,
+    });
+    expect(unplanned).toEqual([]);
+    expect(plans.size).toBe(1);
+  });
+
+  it('counts a played song as spent, and one without a year for a year', async () => {
+    const library = Array.from({ length: 4 }, (_, at) =>
+      record(at + 4, { year: null, yearSource: null }),
+    );
+    const finder = finderOf(library, []);
+    const { service } = setUp({
+      library,
+      finder,
+      candidates: [
+        { draft: { mechanicPayload: { drawTags: ['song:4', 'song:5'] } } },
+      ],
+    });
+    await planOf(service, ['oldest-by-ear']);
+    expect(finder.refill).toHaveBeenCalledWith(
+      expect.objectContaining({ songs: 2, dated: 4 }),
+    );
+  });
+
+  it('asks no site while there are enough', async () => {
+    const finder = finderOf([], []);
+    const { service } = setUp({ finder });
+    await planOf(service, ['song-in-reverse']);
+    expect(finder.refill).not.toHaveBeenCalled();
+  });
+
+  it('has room without searching, but not for phrases a person counts', async () => {
+    const finder = finderOf([], []);
+    const { service } = setUp({ library: [record(1)], finder });
+    const room = (mechanicKey: string) =>
+      service.room({
+        worldKey: 'music',
+        scopeKey: 'iraqi-music',
+        mechanicKey,
+        used: new Set(),
+      });
+    expect((await room('read-your-opponent'))['mixed-songs']).toBeGreaterThan(
+      1_000,
+    );
+    expect((await room('closest'))['phrase-count']).toBe(0);
+    expect(finder.refill).not.toHaveBeenCalled();
+  });
+});
 
 describe('the songs of a Scope', () => {
   const live = (trackId: number, over: Record<string, unknown> = {}) => ({

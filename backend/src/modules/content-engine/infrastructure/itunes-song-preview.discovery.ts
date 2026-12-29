@@ -57,6 +57,8 @@ export interface ArtistSong extends SongPreview {
   trackId: number;
   artistId: number;
   trackSeconds?: number;
+  /** The store's shelf: «Khaleeji», «Islamic». */
+  genre?: string;
 }
 
 export interface SongPreviewOptions {
@@ -88,6 +90,7 @@ function artistSongOf(row: Record<string, unknown>): ArtistSong | null {
   const artistName = str('artistName');
   if (!trackName || !artistName || !isItunesPreviewUrl(previewUrl)) return null;
   const collectionName = str('collectionName') || undefined;
+  const genre = str('primaryGenreName');
   const year = Number.parseInt(str('releaseDate').slice(0, 4), 10);
   const millis = row.trackTimeMillis;
   return {
@@ -99,6 +102,7 @@ function artistSongOf(row: Record<string, unknown>): ArtistSong | null {
     previewUrl,
     trackViewUrl: str('trackViewUrl') || previewUrl,
     ...(Number.isFinite(year) ? { releaseYear: year } : {}),
+    ...(genre ? { genre } : {}),
     ...(typeof millis === 'number' && millis > 0
       ? { trackSeconds: Math.round(millis / 1000) }
       : {}),
@@ -281,6 +285,43 @@ export class ItunesSongPreviewDiscoveryProvider {
       }
     }
     return songs;
+  }
+
+  /**
+   * Up to two hundred songs of one artist in the store's own order, the most
+   * played first. Nothing is filtered: the caller says what it takes.
+   */
+  async artistCatalogue(
+    artistId: number,
+    country = 'sa',
+  ): Promise<ArtistSong[]> {
+    const url = new URL(LOOKUP_URL);
+    url.searchParams.set('id', String(artistId));
+    url.searchParams.set('entity', 'song');
+    url.searchParams.set('limit', '200');
+    url.searchParams.set('country', country);
+    return this.songRows(url);
+  }
+
+  /** The store's songs for a name, with their artist ids and shelves. */
+  async songsNamed(term: string, country = 'sa'): Promise<ArtistSong[]> {
+    const url = new URL(SEARCH_URL);
+    url.searchParams.set('term', term);
+    url.searchParams.set('media', 'music');
+    url.searchParams.set('entity', 'song');
+    url.searchParams.set('attribute', 'artistTerm');
+    url.searchParams.set('country', country);
+    url.searchParams.set('limit', '10');
+    return this.songRows(url);
+  }
+
+  private async songRows(url: URL): Promise<ArtistSong[]> {
+    const response = await this.request(url.toString(), DOWNLOAD_TIMEOUT_MS);
+    if (!response.ok) throw new Error(`iTunes HTTP ${response.status}`);
+    const data = (await response.json()) as {
+      results?: Array<Record<string, unknown>>;
+    };
+    return (data.results ?? []).flatMap((row) => artistSongOf(row) ?? []);
   }
 
   /**

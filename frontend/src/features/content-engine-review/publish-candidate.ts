@@ -172,7 +172,7 @@ export async function rejectWithReason(
   try {
     await api.rejectCandidate(
       candidate.candidateId,
-      rejectionBody(candidate.reviewRevision, reason.reasonCode, reason.detail, note),
+      rejectionBody(candidate.reviewRevision, reason.reasonCode, reason.detail, note, reason.blockSongs),
     );
     return null;
   } catch (error) {

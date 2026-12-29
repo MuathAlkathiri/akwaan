@@ -33,11 +33,46 @@ describe('SongLibraryFeed', () => {
     const { feed, find } = feedOf(jest.fn(async () => [row]));
     await feed.onModuleInit();
     expect(find).toHaveBeenCalledWith({
-      status: { $in: ['approved', 'rejected'] },
+      status: { $in: ['sourced', 'approved', 'rejected'] },
     });
     expect(feed.songsOf('iraqi-music')).toEqual([row]);
     expect(feed.songsOf('gulf-music')).toEqual([]);
     expect(tracks(feed)).toContain(1);
+  });
+
+  it('makes a found song a pin that waits its turn, and no decision', async () => {
+    const { feed } = feedOf(
+      jest.fn(async () => [{ ...row, status: 'sourced' }]),
+    );
+    await feed.refresh();
+    const pin = feed
+      .firstNotePins()
+      ['iraqi-music'].songs.find(({ trackId }) => trackId === 1);
+    expect(pin?.sourced).toBeGreaterThan(0);
+    expect(feed.decided()).toEqual([]);
+  });
+
+  it('refuses a rejected song and a trend, wherever they come from', async () => {
+    const { feed } = feedOf(
+      jest.fn(async () => [
+        { ...row, status: 'rejected' },
+        { ...row, trackId: 2, artistId: 11, titleAr: 'موجة', trendOnly: true },
+      ]),
+    );
+    await feed.refresh();
+    const refused = (trackId: number, title: string, artistId = 10) =>
+      feed.isRefused({
+        trackId,
+        artistId,
+        titles: [title],
+        singers: ['أصيل هميم'],
+      });
+    expect(refused(1, 'x')).toBe(true);
+    // Another copy of the same song.
+    expect(refused(50, 'خلك بحر')).toBe(true);
+    expect(refused(51, 'موجة', 12)).toBe(true);
+    expect(refused(52, 'غيرها')).toBe(false);
+    expect(tracks(feed)).not.toContain(2);
   });
 
   it('keeps the pins in code when the database does not answer', async () => {

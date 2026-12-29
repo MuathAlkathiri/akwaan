@@ -124,6 +124,14 @@ import {
   EngineFactRunSchema,
 } from './schemas/engine-fact-run.schema';
 import { ContentEngineTasteController } from './presentation/content-engine-taste.controller';
+import { SongFinderService } from './application/song-finder.service';
+import { SongSourceReader } from './infrastructure/song-source.reader';
+import {
+  EngineSongSingerDocument,
+  EngineSongSingerSchema,
+  EngineSongSourceAnswerDocument,
+  EngineSongSourceAnswerSchema,
+} from './schemas/engine-song-source.schema';
 import { ContentEngineSongLibraryController } from './presentation/content-engine-song-library.controller';
 import {
   EngineSongLibraryDocument,
@@ -280,6 +288,11 @@ import {
       {
         name: EngineSongLibraryDocument.name,
         schema: EngineSongLibrarySchema,
+      },
+      { name: EngineSongSingerDocument.name, schema: EngineSongSingerSchema },
+      {
+        name: EngineSongSourceAnswerDocument.name,
+        schema: EngineSongSourceAnswerSchema,
       },
       { name: EngineSongCutDocument.name, schema: EngineSongCutSchema },
       // What the engine found itself, and the jobs that found it.
@@ -632,6 +645,7 @@ import {
           ? new FirstNoteSongCatalogService(store, {
               pinnedSongs: () => library.firstNotePins(),
               decidedSongs: () => library.decided(),
+              isRefused: (song) => library.isRefused(song),
             })
           : null,
     },
@@ -657,6 +671,8 @@ import {
     MediaLibraryService,
     SongLibraryService,
     SongLibraryFeed,
+    SongSourceReader,
+    SongFinderService,
     FactFeed,
     FactExtractorService,
     FactHarvestService,

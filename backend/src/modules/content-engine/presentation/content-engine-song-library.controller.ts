@@ -20,6 +20,7 @@ import { SongLibraryService } from '../application/song-library.service';
 import {
   SongLibraryDecisionDto,
   SongLibraryQueryDto,
+  SongSingerDecisionDto,
 } from './content-engine-song-library.dto';
 
 @ApiTags('Content Engine Song Library')
@@ -38,6 +39,21 @@ export class ContentEngineSongLibraryController {
         ...(query.scopeKey ? { scopeKey: query.scopeKey } : {}),
       }),
     };
+  }
+
+  @Get('singers')
+  async singers() {
+    return { data: await this.library.newSingers() };
+  }
+
+  @Patch('singers/:id')
+  async decideSinger(
+    @Param('id') id: string,
+    @Body() dto: SongSingerDecisionDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    await this.library.decideSinger(id, dto, user.id);
+    return { data: { ok: true } };
   }
 
   @Patch(':id')

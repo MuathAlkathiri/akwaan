@@ -478,6 +478,8 @@ export interface EngineJobStatus {
   /** How far short of its target the batch ended, and why; null when it did not. */
   shortfall?: EngineJobShortfall | null;
   creditNotices?: EngineCreditNotice[];
+  /** Other things to know of the batch, already in Arabic. */
+  notes?: string[];
   /** Answered searches: paid by purpose, and reused; null for an older batch. */
   searchUsage?: { factSearches: number; pictureSearches: number; cacheHits: number } | null;
   lastError: string | null;

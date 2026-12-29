@@ -11,6 +11,7 @@ import {
   type FirstNoteSongRegistry,
 } from './first-note-songs';
 import type { SongLibraryRecord } from './song-library';
+import { songFameScore, trendOnlyCheck } from './song-sources';
 import { YEAR_BY_EAR_VARIANT } from './song-sound';
 
 /**
@@ -41,9 +42,13 @@ export const songDrawTag = (trackId: number): string =>
   `${SONG_DRAW_TAG_PREFIX}${trackId}`;
 
 const daysOf = ({ fame }: SongLibraryRecord): number =>
-  fame.source === 'owner-list' ? Number.MAX_SAFE_INTEGER : fame.days;
+  fame.source === 'owner-list'
+    ? Number.MAX_SAFE_INTEGER
+    : fame.source === 'saudi-chart'
+      ? fame.days
+      : 0;
 const isFamous = (song: SongLibraryRecord): boolean =>
-  daysOf(song) >= FAMOUS_DAYS;
+  daysOf(song) >= FAMOUS_DAYS || song.fame.source === 'youtube-views';
 
 const words = (text: string): string[] => text.trim().split(/\s+/);
 
@@ -465,13 +470,16 @@ const COUNTRY_OF_SCOPE: Readonly<Record<string, string>> = {
 /**
  * The «من أول نغمة» pins with the library's decisions on them: an approved
  * song is a pin like any other, a pinned song the owner turned down is not
- * asked, and a pin the library says nothing about stays as it is.
+ * asked, and a pin the library says nothing about stays as it is. A song the
+ * engine found is a pin too, marked `sourced`: it is asked after the others.
+ * A song known only as a trend is none.
  */
 export function withLibraryPins(
   pins: FirstNoteSongRegistry,
   library: readonly SongLibraryRecord[],
 ): FirstNoteSongRegistry {
   if (!library.length) return pins;
+  const isTrend = trendOnlyCheck(library.filter((song) => song.trendOnly));
   const closed = new Set(
     library
       .filter(
@@ -481,27 +489,54 @@ export function withLibraryPins(
       )
       .map((song) => `${song.scopeKey}/${song.trackId}`),
   );
-  const merged: Record<string, FirstNoteSongRegistry[string]> = {};
+  const merged: Record<
+    string,
+    Omit<FirstNoteSongRegistry[string], 'songs'> & {
+      songs: FirstNotePinnedSong[];
+    }
+  > = {};
   for (const [scopeKey, scope] of Object.entries(pins)) {
     merged[scopeKey] = {
       ...scope,
       songs: scope.songs.filter(
-        (pin) => !closed.has(`${scopeKey}/${pin.trackId}`),
+        (pin) =>
+          !closed.has(`${scopeKey}/${pin.trackId}`) &&
+          !isTrend({
+            trackId: pin.trackId,
+            titles: [pin.titleAr, pin.titleStore],
+            singers: [pin.artist.nameAr, pin.artist.name],
+          }),
       ),
     };
   }
   const pinned = Object.values(pins).flatMap((scope) => scope.songs);
-  for (const song of library) {
+  const pinnedIds = new Set(pinned.map(({ trackId }) => trackId));
+  const artistOf = new Map(
+    pinned.map((pin) => [pin.artist.artistId, pin] as const).reverse(),
+  );
+  const decidedFirst = [
+    ...library.filter(({ status }) => status === 'approved'),
+    ...library.filter(({ status }) => status === 'sourced'),
+  ];
+  for (const song of decidedFirst) {
+    const sourced = song.status === 'sourced';
     if (
-      song.status !== 'approved' ||
       !song.titleAr ||
+      isTrend({
+        trackId: song.trackId,
+        titles: [song.titleAr, song.titleStore],
+        singers: [song.singerAr, song.singerLatin],
+      }) ||
       closed.has(`${song.scopeKey}/${song.trackId}`)
     )
       continue;
     const scope = merged[song.scopeKey] ?? { songs: [] };
     const cut = scope.maxOriginalYear;
-    if (cut !== undefined && (song.year === null || song.year > cut)) continue;
-    const held = pinned.find((pin) => pin.artist.artistId === song.artistId);
+    // The finder takes a song for such a Scope only once its age is proven,
+    // which is less than knowing its year.
+    if (cut !== undefined && (song.year === null ? !sourced : song.year > cut))
+      continue;
+    const held = artistOf.get(song.artistId);
     const pin: FirstNotePinnedSong = {
       key: `library/${song.trackId}`,
       artist: held?.artist ?? {
@@ -521,18 +556,27 @@ export function withLibraryPins(
         : { originalYear: { year: song.year, source: song.yearSource! } }),
       singleSinger: !song.flags.includes('more-than-one-singer'),
       fromLibrary: true,
+      ...(sourced ? { sourced: songFameScore(song.fame) } : {}),
     };
-    // One song, one question: a pin of it wins, in whichever Scope.
-    const taken = pinnedSongTitleKeys(pin).some(
-      (title) =>
-        reservedSongOwner(
-          { trackId: pin.trackId, artistId: song.artistId, trackName: title },
-          null,
-          { ...pins, ...merged },
-        ) !== null,
-    );
+    // One song, one question: a pin of it wins, in whichever Scope. The finder
+    // compared a song it found with every pin already.
+    const taken = sourced
+      ? pinnedIds.has(pin.trackId)
+      : pinnedSongTitleKeys(pin).some(
+          (title) =>
+            reservedSongOwner(
+              {
+                trackId: pin.trackId,
+                artistId: song.artistId,
+                trackName: title,
+              },
+              null,
+              { ...pins, ...merged },
+            ) !== null,
+        );
     if (taken) continue;
-    merged[song.scopeKey] = { ...scope, songs: [...scope.songs, pin] };
+    if (sourced && merged[song.scopeKey]) scope.songs.push(pin);
+    else merged[song.scopeKey] = { ...scope, songs: [...scope.songs, pin] };
   }
   return merged;
 }
