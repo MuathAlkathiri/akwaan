@@ -2253,3 +2253,93 @@ describe('مين أقرب about a picture: the picture is the question', () => {
     }
   });
 });
+
+/**
+ * kk1230c-earth-or-mars (2026-12-30): «الكثبان الرملية هذي وين؟» → المريخ was
+ * refused beside the same words over a dune on Earth.
+ */
+describe('a choice asked of a picture, with fixed options', () => {
+  const PLACES = ['الأرض', 'المريخ', 'القمر', 'الزهرة'];
+  const dune = (
+    answer: string,
+    subject?: string,
+    file?: string,
+    ar = 'الكثبان الرملية هذي وين؟',
+  ): RawContentItemInput => ({
+    worldKey: 'kashkool',
+    scopeKey: 'space-nature',
+    prompt: { ar },
+    answerPayload: {
+      mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+      options: PLACES.map((label) => ({ id: label, label })),
+      correctOptionId: answer,
+    },
+    ...(file
+      ? { media: { type: 'image', assets: [{ url: `/uploads/${file}` }] } }
+      : {}),
+    ...(subject ? { pictureSubject: subject } : {}),
+    metadata: { familyKey: 'earth-or-mars' },
+  });
+  const verdict = (a: RawContentItemInput, b: RawContentItemInput) => {
+    const [x, y] = [extractContentIdentity(a), extractContentIdentity(b)];
+    const [one, two] = [
+      [x, y],
+      [y, x],
+    ].map(([l, r]) =>
+      applyDuplicateRule(
+        'read-your-opponent',
+        l,
+        r,
+        compareContentIdentities(l, r),
+      ),
+    );
+    expect(one.result).toBe(two.result);
+    return `${one.result}:${one.reasonCode}`;
+  };
+  const NAMIB = 'Namib Desert dunes';
+  const BAGNOLD = 'Bagnold Dunes Mars';
+  const CONFLICT = 'DUPLICATE:SAME_PUZZLE_CONFLICTING_ANSWER';
+
+  it('tells two pictures apart, with two answers or with one', () => {
+    expect(verdict(dune('الأرض', NAMIB), dune('المريخ', BAGNOLD))).toBe(
+      'DISTINCT:DISTINCT_PICTURE',
+    );
+    expect(verdict(dune('الأرض', NAMIB), dune('الأرض', 'Sahara dunes'))).toBe(
+      'DISTINCT:DISTINCT_PICTURE',
+    );
+    // Against a live item, which has its file too.
+    expect(
+      verdict(dune('الأرض', NAMIB, 'a.jpg'), dune('المريخ', BAGNOLD)),
+    ).toBe('DISTINCT:DISTINCT_PICTURE');
+  });
+
+  it('still refuses one picture, or one subject, twice', () => {
+    expect(verdict(dune('الأرض', BAGNOLD), dune('المريخ', BAGNOLD))).toBe(
+      CONFLICT,
+    );
+    expect(
+      verdict(dune('الأرض', 'Bagnold Dunes'), dune('المريخ', BAGNOLD)),
+    ).toBe(CONFLICT);
+    expect(
+      verdict(dune('الأرض', NAMIB, 'a.jpg'), dune('المريخ', BAGNOLD, 'a.jpg')),
+    ).toBe(CONFLICT);
+    expect(verdict(dune('المريخ', BAGNOLD), dune('المريخ', BAGNOLD))).toMatch(
+      /^DUPLICATE/,
+    );
+    // Nothing to compare: silence proves no difference.
+    expect(
+      verdict(dune('الأرض', undefined, 'a.jpg'), dune('المريخ', BAGNOLD)),
+    ).toBe(CONFLICT);
+  });
+
+  it('still refuses a written question with two answers, picture or not', () => {
+    const hot = 'وش أسخن كوكب في المجموعة؟';
+    expect(verdict(dune('الأرض'), dune('المريخ'))).toBe(CONFLICT);
+    expect(
+      verdict(
+        dune('الزهرة', NAMIB, 'a.jpg', hot),
+        dune('المريخ', BAGNOLD, 'b.jpg', hot),
+      ),
+    ).toBe(CONFLICT);
+  });
+});

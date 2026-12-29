@@ -736,6 +736,27 @@ describe('a real-photo animal picture at the end of the media stage', () => {
     });
   });
 
+  it('gives one file to one question of a real picture too', async () => {
+    const real = (id: string, answer: string) => {
+      const row = animal(id, answer);
+      const intent = row.authoring.mediaIntent as Record<string, unknown>;
+      delete intent.photographOnly;
+      intent.realPicture = true;
+      return row;
+    };
+    const enrich = jest.fn(async () => resolvedPlan('dune'));
+    const sets = await stage(
+      [real('namib', 'الأرض'), real('bagnold', 'المريخ')],
+      enrich,
+    );
+    const parked = ['namib', 'bagnold'].filter((id) =>
+      String(sets.get(id)?.failureReason).includes(
+        'PICTURE_FILE_REPEATED_IN_BATCH',
+      ),
+    );
+    expect(parked).toHaveLength(1);
+  });
+
   it('keeps a question whose second look found its picture', async () => {
     const enrich = jest
       .fn()

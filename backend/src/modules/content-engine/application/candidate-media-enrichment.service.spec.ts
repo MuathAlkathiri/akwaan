@@ -2364,6 +2364,20 @@ describe('a real thing with one true look (realPicture)', () => {
     });
   });
 
+  it('shows the look what the page says too («…Sand Dune», on Mars)', async () => {
+    const dune = {
+      ...media('dune'),
+      title: 'PIA21268 - Sand Dune.jpg',
+      description: "From NASA's Curiosity Mars rover",
+    };
+    const { service, check } = build({ found: [dune], looks: {} });
+    await service.enrich(real());
+    expect(check.mock.calls[0][0]).toMatchObject({
+      sourceTitle:
+        "PIA21268 - Sand Dune.jpg — From NASA's Curiosity Mars rover",
+    });
+  });
+
   it('attaches nothing nobody looked at, however the file is named', async () => {
     const unseen = build({
       looks: { a: 'unchecked', b: 'unchecked', c: 'unchecked' },

@@ -53,13 +53,16 @@ is not in code (see `SCOPE.md`).
 | `charger-shape` | شاحن وش؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `tech-moments` | مواقف التقنية | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `who-calls` | مين يتصل؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
-| `letters-mean` | وش معنى الحروف؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `letters-mean` | وش معنى الحروف؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `hit-the-limit` | كم الحد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `tech-rebus` | تحدي الصور: تقنية | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
 | `tune-by-mouth` | قلّد النغمة بفمك | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
 `who-calls` is written by the code from the ITU list, free, once its collection
 job has run.
+
+`letters-mean` is paused since the trial of 2026-12-30: even after tuning it wrote
+school questions (what URL and SIM stand for).
 
 ## Machine-Readable Family Catalog
 
@@ -637,7 +640,8 @@ job has run.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-30: حتى بعد التعديل تطلع أسئلة مدرسية، زي وش اختصار URL و SIM.",
       "variants": [
         {
           "key": "phone-word",

@@ -682,12 +682,16 @@ export class CandidateMediaEnrichmentService {
       };
       const shown = (media: DiscoveredMedia) =>
         media.previewUrl ?? media.downloadUrl;
+      const titleOf = (media: DiscoveredMedia) =>
+        intent.realPicture && media.description
+          ? `${media.title} — ${media.description}`
+          : media.title;
       const look = (media: DiscoveredMedia) => {
         tried.add(media.downloadUrl);
         return lookAt(
           shown(media),
           media.provider === PINNED_MEDIA_PROVIDER,
-          media.title,
+          titleOf(media),
         );
       };
       const suggest = async (
@@ -1310,7 +1314,7 @@ export class CandidateMediaEnrichmentService {
                   const cleanedSeen = await lookAt(
                     visionUrl,
                     false,
-                    leakingMedia.title,
+                    titleOf(leakingMedia),
                   );
                   const cleanedVerified = this.visual?.isAvailable()
                     ? cleanedSeen?.status === 'clear'

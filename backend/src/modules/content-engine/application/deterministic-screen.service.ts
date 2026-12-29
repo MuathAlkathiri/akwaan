@@ -1061,6 +1061,7 @@ export class DeterministicScreenService {
 
       // 2. Query publications for these canonical items to avoid double comparison
       const publishedCandidateIds = new Set<string>();
+      const candidateOfItem = new Map<string, string>();
       if (itemIds.length > 0) {
         const pubDocs = await useMongoSession(
           this.publications.find({ contentItemId: { $in: itemIds } }),
@@ -1071,8 +1072,38 @@ export class DeterministicScreenService {
         for (const pub of pubDocs) {
           if (pub.candidateId) {
             publishedCandidateIds.add(pub.candidateId);
+            candidateOfItem.set(String(pub.contentItemId), pub.candidateId);
           }
         }
+      }
+      // A live item keeps its picture's file but not what it was to show; the
+      // candidate it came from does. Read for the choices asked of a picture,
+      // the one comparison that needs it (`asksChoiceOfPicture`).
+      const pictureSubjects = new Map<string, string | undefined>();
+      const pictured = items.flatMap((item) => {
+        const candidateId = candidateOfItem.get(String(item._id));
+        return candidateId &&
+          (item.media as { assets?: unknown[] } | undefined)?.assets?.length &&
+          (item.answerPayload as { mode?: string } | undefined)?.mode ===
+            'multiple_choice'
+          ? [candidateId]
+          : [];
+      });
+      if (pictured.length > 0) {
+        const sources = await useMongoSession(
+          this.candidates.find(
+            { candidateId: { $in: pictured } },
+            { candidateId: 1, 'authoring.mediaIntent': 1 },
+          ),
+          mongoSession,
+        )
+          .lean()
+          .exec();
+        for (const source of sources)
+          pictureSubjects.set(
+            source.candidateId,
+            questionPictureSubjectOf(source.authoring),
+          );
       }
 
       const records: HistoricalContentRecord[] = [];
@@ -1100,6 +1131,9 @@ export class DeterministicScreenService {
           metadata: candidateIdentityMetadata({
             metadata: item.metadata,
           }) as any,
+          pictureSubject: pictureSubjects.get(
+            candidateOfItem.get(String(item._id)) ?? '',
+          ),
         });
 
         records.push({
