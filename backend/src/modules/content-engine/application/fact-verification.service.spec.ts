@@ -166,6 +166,181 @@ describe('FactVerificationService', () => {
     });
   });
 
+  // The real questions of the kashkool trial of 2026-12-29.
+  describe('what the answer rests on', () => {
+    const run = async (input: {
+      question: {
+        prompt: string;
+        answers: string[];
+        options?: string[];
+      };
+      claims: string[];
+      /** Per search: the sources found and what the reader says of them. */
+      searches: Array<Array<Record<string, unknown>>>;
+    }) => {
+      const retrieve = jest.fn(async ({ attempt }: { attempt: number }) =>
+        (input.searches[attempt - 1] ?? []).map((row, index) =>
+          evidence('mentions', {
+            url: `https://source.test/${attempt}/${index}`,
+            retrievedAt: '2026-12-29T00:00:00.000Z',
+            reads: row,
+          }),
+        ),
+      );
+      const assessor = {
+        isAvailable: () => true,
+        assess: jest.fn(async (given: { evidence: Array<{ reads: object }> }) =>
+          given.evidence.map((row) => ({ ...row, ...row.reads })),
+        ),
+      };
+      const result = await new FactVerificationService(
+        config,
+        { retrieve } as never,
+        assessor as never,
+      ).verify(input.claims, {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: input.question,
+      });
+      return { result, retrieve, assessor };
+    };
+    const whatsapp = {
+      question: {
+        prompt: 'كم أقصى مدة لمقطع حالة واتساب بالثواني؟',
+        answers: ['30'],
+      },
+      claims: ['WhatsApp Status videos can be up to 30 seconds long.'],
+    };
+    const old = {
+      relation: 'supports',
+      claimChanges: true,
+      publishedAt: '2023-05-01',
+    };
+
+    it('does not support WhatsApp’s 30 seconds on old pages, and searches again without the number', async () => {
+      const { result, retrieve } = await run({
+        ...whatsapp,
+        searches: [[old, { ...old, publishedAt: undefined }], []],
+      });
+      expect(result.state).toBe('UNRESOLVED');
+      expect(result.claims[0].reason).toBe(
+        'CHANGING_VALUE_WITHOUT_CURRENT_SOURCE',
+      );
+      expect(retrieve).toHaveBeenCalledTimes(2);
+      expect(retrieve.mock.calls[1][0]).toMatchObject({ current: true });
+    });
+
+    it('never ends SUPPORTED when the help page says 90', async () => {
+      const { result } = await run({
+        ...whatsapp,
+        searches: [
+          [old],
+          [{ relation: 'contradicts', claimChanges: true, official: true }],
+        ],
+      });
+      expect(result.state).toBe('UNRESOLVED');
+      expect(result.claims[0].reason).toBe('RETRIEVED_EVIDENCE_CONFLICTS');
+    });
+
+    it.each([
+      ['the official page', { official: true }],
+      ['a page of this year', { publishedAt: '2026-08-01' }],
+    ])('supports a changing value on %s, in one search', async (_n, over) => {
+      const { result, retrieve } = await run({
+        ...whatsapp,
+        searches: [[{ relation: 'supports', claimChanges: true, ...over }]],
+      });
+      expect(result.state).toBe('SUPPORTED');
+      expect(retrieve).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not block a right value because old pages give the former one', async () => {
+      const { result } = await run({
+        ...whatsapp,
+        searches: [[{ ...old, relation: 'contradicts' }]],
+      });
+      expect(result.state).toBe('UNRESOLVED');
+    });
+
+    it('does not block the MSN picture for the year the program closed', async () => {
+      const { result, assessor } = await run({
+        question: { prompt: 'وش هالبرنامج؟', answers: ['ماسنجر'] },
+        claims: ['MSN Messenger was discontinued in 2014.'],
+        searches: [[{ relation: 'contradicts', claimIsSide: true }]],
+      });
+      expect(assessor.assess).toHaveBeenCalledWith(
+        expect.objectContaining({
+          question: { prompt: 'وش هالبرنامج؟', answers: ['ماسنجر'] },
+        }),
+      );
+      expect(result.claims[0]).toMatchObject({
+        state: 'CONTRADICTED',
+        critical: false,
+      });
+      // Nothing proved the answer either.
+      expect(result.state).toBe('UNRESOLVED');
+      expect(result.automaticAdvance).toBe(false);
+    });
+
+    it('still blocks the glove for the wrong year in its prompt, whatever the reader calls it', async () => {
+      const { result } = await run({
+        question: {
+          prompt: 'بكم انباع قفاز مايكل جاكسون المرصّع بمزاد ٢٠١٠؟',
+          answers: ['350'],
+        },
+        claims: ["Michael Jackson's glove was sold at auction in 2010."],
+        searches: [[{ relation: 'contradicts', claimIsSide: true }]],
+      });
+      expect(result.state).toBe('CONTRADICTED');
+    });
+
+    it('still blocks when one of two reads did not call it a side detail', async () => {
+      const { result } = await run({
+        question: { prompt: 'وش هالبرنامج؟', answers: ['ماسنجر'] },
+        claims: ['MSN Messenger was discontinued in 2014.'],
+        searches: [
+          [{ relation: 'mentions', claimIsSide: true }],
+          [{ relation: 'contradicts' }],
+        ],
+      });
+      expect(result.state).toBe('CONTRADICTED');
+    });
+
+    it('leaves «which one did they never sell» open until every other option has its claim', async () => {
+      const question = {
+        prompt: 'وش اللي ما باعته هارلي ديفيدسون؟',
+        answers: ['طائرة شراعية'],
+        options: ['عطر رجالي', 'دراجة هوائية', 'طائرة شراعية', 'ملابس أطفال'],
+      };
+      const supported = [[{ relation: 'supports', claimIsSide: true }]];
+      const real = [
+        'Harley-Davidson sold a cologne.',
+        'Harley-Davidson sold bicycles.',
+        'Harley-Davidson sells kids clothing.',
+      ];
+      const never = 'Harley-Davidson never sold a glider.';
+      const short = await run({
+        question,
+        claims: [never],
+        searches: supported,
+      });
+      expect(short.result.state).toBe('UNRESOLVED');
+      expect(short.result.claims.at(-1)?.reason).toBe('OPTIONS_WITHOUT_CLAIMS');
+      const full = await run({
+        question,
+        claims: [...real, never],
+        searches: supported,
+      });
+      expect(full.result.state).toBe('SUPPORTED');
+      const unproven = await run({
+        question,
+        claims: [...real, never],
+        searches: [[{ relation: 'mentions', claimIsSide: true }]],
+      });
+      expect(unproven.result.state).toBe('UNSUPPORTED');
+    });
+  });
+
   it('does not treat an omitted answer-critical claim as verified', async () => {
     const result = await service(async () => [evidence('supports')]).verify([]);
     expect(result.state).toBe('UNRESOLVED');

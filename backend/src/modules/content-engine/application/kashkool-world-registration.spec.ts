@@ -28,7 +28,7 @@ const MECHANICS = ['bomb', 'read-your-opponent', 'closest'] as const;
 const APPROVED: Record<string, [number, number, number, number]> = {
   brands: [5, 6, 4, 4],
   tech: [6, 6, 4, 4],
-  inventions: [2, 5, 1, 4],
+  inventions: [1, 5, 1, 5],
   aviation: [4, 5, 1, 6],
   'space-nature': [3, 5, 1, 5],
   trends: [1, 1, 0, 3],
@@ -186,6 +186,36 @@ describeIf('كشكول registration', () => {
         status: 'paused',
         pausedReason: expect.stringContaining('أوقفها المالك'),
       });
+  });
+
+  it('holds the families to the notes of the 2026-12-29 trial', () => {
+    const family = (key: string) =>
+      all.find(({ familyKey }) => familyKey === key);
+    expect(family('xray-thing')).toMatchObject({
+      status: 'paused',
+      pausedReason: expect.stringContaining('أشعة'),
+    });
+    const briefs = (key: string) =>
+      (family(key)?.variants ?? []).map(({ brief }) => brief);
+    // The rule the vision check holds each picture to.
+    for (const [key, rule] of [
+      ['charger-shape', 'not in the picture'],
+      ['screen-memory', 'nothing covering any of it'],
+      ['symbols-around', 'exactly one symbol'],
+      ['brand-bag', 'no brand name readable anywhere'],
+      ['from-the-window', 'no haze'],
+    ])
+      for (const brief of briefs(key)) expect(brief).toContain(rule);
+    // Templates are taken in turn, so about half the pictures are from Earth.
+    expect(family('earth-or-mars')?.variants?.map(({ key }) => key)).toEqual([
+      'on-earth',
+      'off-earth',
+    ]);
+    // No limit that an app can change next month.
+    expect(family('hit-the-limit')?.variants?.map(({ key }) => key)).toEqual([
+      'fixed',
+      'at-launch',
+    ]);
   });
 
   it('keeps the owner’s answers of 2026-12-27', () => {

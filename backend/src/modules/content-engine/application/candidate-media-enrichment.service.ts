@@ -646,6 +646,9 @@ export class CandidateMediaEnrichmentService {
                         ? { photographOnly: true }
                         : {}),
                     ...(intent.realPicture ? { realPicture: true } : {}),
+                    ...(intent.pictureRule
+                      ? { pictureRule: intent.pictureRule }
+                      : {}),
                     ...(intent.placePhoto ? { realPhoto: true } : {}),
                     ...(intent.partFillsFrame ? { partFillsFrame: true } : {}),
                     ...(intent.closeUp ? { closeUp: true } : {}),
@@ -661,7 +664,10 @@ export class CandidateMediaEnrichmentService {
                       : {}),
                   },
                 }),
-          ...(!inGame && !ownerChosen && intent.species && sourceTitle
+          ...(!inGame &&
+          !ownerChosen &&
+          (intent.species || intent.realPicture) &&
+          sourceTitle
             ? { sourceTitle }
             : {}),
           ...(colourTargetPart ? { colourTargetPart } : {}),

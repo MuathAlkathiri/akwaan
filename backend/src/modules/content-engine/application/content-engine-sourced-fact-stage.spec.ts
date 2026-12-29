@@ -155,6 +155,7 @@ describe('fact stage for sourced-number items', () => {
     expect(facts.verify).toHaveBeenCalledWith(['a model-written claim'], {
       jobId: 'job-1',
       candidateId: 'm1',
+      question: expect.any(Object),
     });
   });
 

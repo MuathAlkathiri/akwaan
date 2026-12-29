@@ -2,7 +2,10 @@ import {
   FactEvidenceRetriever,
   RetrievedFactEvidence,
 } from '../domain/fact-verification.types';
-import { subjectQuery } from './brave-web-fact-evidence.retriever';
+import {
+  currentValueQuery,
+  subjectQuery,
+} from './brave-web-fact-evidence.retriever';
 import { DiscoveryHttpOptions } from './discovery-http';
 import { SerperRateGate, serperGateFor } from './serper-http';
 import { serperSearch, type SerperSearchCache } from './serper-search-cache';
@@ -11,6 +14,7 @@ interface SerperOrganicResult {
   link?: unknown;
   title?: unknown;
   snippet?: unknown;
+  date?: unknown;
 }
 
 interface SerperAnswerBox {
@@ -18,6 +22,33 @@ interface SerperAnswerBox {
   title?: unknown;
   snippet?: unknown;
   answer?: unknown;
+  date?: unknown;
+}
+
+const AGE_DAYS: Record<string, number> = {
+  minute: 0,
+  hour: 0,
+  day: 1,
+  week: 7,
+  month: 30,
+  year: 365,
+};
+
+/** «Mar 3, 2025» or «3 days ago», as a day; nothing for anything else. */
+function dayOf(value: unknown, fetchedAt: Date): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const ago = /^(\d+)\s+(minute|hour|day|week|month|year)s?\s+ago$/i.exec(
+    value.trim(),
+  );
+  const time = ago
+    ? fetchedAt.getTime() -
+      Number(ago[1]) * AGE_DAYS[ago[2].toLowerCase()] * 86_400_000
+    : /\b\d{4}\b/.test(value)
+      ? Date.parse(value)
+      : NaN;
+  return Number.isNaN(time)
+    ? undefined
+    : new Date(time).toISOString().slice(0, 10);
 }
 
 const plain = (value: string) =>
@@ -52,10 +83,16 @@ export class SerperWebFactEvidenceRetriever implements FactEvidenceRetriever {
     claim: string;
     attempt: number;
     maxResults: number;
+    current?: boolean;
   }): Promise<RetrievedFactEvidence[]> {
     const claim = input.claim.trim().replace(/[.。]+$/, '');
     if (!claim) return [];
-    const q = input.attempt > 1 ? subjectQuery(claim) : claim;
+    const q =
+      input.attempt > 1
+        ? input.current
+          ? currentValueQuery(claim)
+          : subjectQuery(claim)
+        : claim;
     const num = Math.max(1, Math.min(input.maxResults, 10));
 
     const { results, fetchedAt } = await serperSearch(
@@ -83,6 +120,7 @@ export class SerperWebFactEvidenceRetriever implements FactEvidenceRetriever {
           link: data.answerBox.link,
           title: data.answerBox.title,
           snippet: boxSnippet,
+          date: data.answerBox.date,
         });
       }
     }
@@ -126,7 +164,9 @@ export class SerperWebFactEvidenceRetriever implements FactEvidenceRetriever {
       typeof row.title === 'string' && plain(row.title)
         ? plain(row.title)
         : parsed.hostname;
+    const publishedAt = dayOf(row.date, new Date(retrievedAt));
     return {
+      ...(publishedAt ? { publishedAt } : {}),
       sourceId: `${parsed.hostname}#${index}`,
       sourceName: title.slice(0, 160),
       url,

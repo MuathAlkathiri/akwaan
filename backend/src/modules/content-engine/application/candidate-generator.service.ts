@@ -449,7 +449,7 @@ export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             minItems: 1,
             items: { type: 'string' },
             description:
-              'The answer-critical factual or logical claim(s) that justify why the correct answer is true. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence. For self-contained puzzles, state the core mathematical, lexical, or logical rule/derivation proving the answer.',
+              'The answer-critical factual or logical claim(s) that justify why the correct answer is true. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence. For self-contained puzzles, state the core mathematical, lexical, or logical rule/derivation proving the answer. Leave out side details the question does not ask about (the year a program closed, under a question about its name). When the question asks which option something NEVER made, sold or did, write four claims: one per other option saying it really did, then the "never" itself; an option you cannot claim is real does not belong there.',
           },
         },
       },
@@ -721,7 +721,7 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             type: 'array',
             items: { type: 'string' },
             description:
-              'The answer-critical claim(s) that make the accepted answer the correct one. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence.',
+              'The answer-critical claim(s) that make the accepted answer the correct one. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence. Leave out side details the question does not ask about (the year a program closed, under a question about its name).',
           },
         },
       },
@@ -4107,7 +4107,12 @@ export class CandidateGeneratorService {
         (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent = {
           ...(pictureIntent as Record<string, unknown>),
           ...(slotFamily?.photographOnly ? { photographOnly: true } : {}),
-          ...(slotFamily?.realPicture ? { realPicture: true } : {}),
+          ...(slotFamily?.realPicture
+            ? {
+                realPicture: true,
+                pictureRule: slotVariant?.brief ?? slotFamily.description,
+              }
+            : {}),
           ...(slotFamily?.photographOnly && catalogSearch
             ? { species: catalogSearch }
             : {}),

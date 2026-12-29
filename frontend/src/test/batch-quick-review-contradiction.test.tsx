@@ -64,6 +64,21 @@ describe("a question the search disagrees with, in the batch", () => {
     expect(within(screen.getByTestId("batch-card-clean")).queryByText(WARNING)).toBeNull();
   });
 
+  it("says what the checks could not settle, and keeps only the serious ones out of the one tap", () => {
+    const second = "ممكن فيه جواب ثاني صح: «عطر رجالي»";
+    const unproven = "ما لقينا مصدر يثبت المعلومة";
+    show([
+      question("against", { checkNotes: [{ text: second, alone: true }] }),
+      question("clean", { checkNotes: [{ text: unproven, alone: false }] }),
+    ]);
+    expect(card().getByText(second)).toBeVisible();
+    expect(screen.getByText(unproven)).toBeVisible();
+    expect(publishAll()).toHaveTextContent("انشر الكل (1)");
+    expect(screen.getByText(/1 يبي نظرك/)).toBeVisible();
+    fireEvent.click(card().getByRole("button", { name: "افتحه واقبله" }));
+    expect(openDetail).toHaveBeenCalledWith("against");
+  });
+
   it("publishes nothing when it is the only question", () => {
     show([against]);
     expect(publishAll()).toBeDisabled();

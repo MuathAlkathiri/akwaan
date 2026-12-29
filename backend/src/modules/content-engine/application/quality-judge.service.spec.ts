@@ -78,6 +78,29 @@ describe('QualityJudgeService', () => {
     expect(provider.calls[0].prompt).toContain('CANONICAL MECHANIC RULES');
   });
 
+  it('reads the wrong options against the writer’s claims: Bic also sold perfume', async () => {
+    const provider = new FakeAiProvider({
+      text: JSON.stringify(rubric({ alsoCorrectOptionIds: ['c'] })),
+    });
+    const result = await new QualityJudgeService(
+      budget,
+      config,
+      provider,
+    ).judge({
+      jobId: 'job',
+      candidateId: 'candidate',
+      attempt: 1,
+      draft: { prompt: { ar: 'بيك باعت مرة وش؟' } },
+      claims: ['Bic sold perfume in 1988.'],
+      context,
+    });
+    expect(result.alsoCorrectOptionIds).toEqual(['c']);
+    expect(provider.calls[0].prompt).toContain(
+      'WRITER CLAIMS:\n- Bic sold perfume in 1988.',
+    );
+    expect(QUALITY_JUDGE_SCHEMA.required).toContain('alsoCorrectOptionIds');
+  });
+
   describe('media, which a separate gate reviews', () => {
     const promptFor = async (media?: { picturePlanned: boolean }) => {
       const provider = new FakeAiProvider({ text: JSON.stringify(rubric()) });

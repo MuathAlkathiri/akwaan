@@ -33,8 +33,8 @@ const ENDPOINTS = {
     url: 'https://google.serper.dev/search',
     keepMs: 7 * DAY_MS,
     fields: {
-      organic: ['link', 'title', 'snippet'],
-      answerBox: ['link', 'title', 'snippet', 'answer'],
+      organic: ['link', 'title', 'snippet', 'date'],
+      answerBox: ['link', 'title', 'snippet', 'answer', 'date'],
     },
   },
 } as const;

@@ -13,6 +13,7 @@ interface BraveWebResult {
   title?: unknown;
   description?: unknown;
   extra_snippets?: unknown;
+  page_age?: unknown;
 }
 
 const plain = (value: string) =>
@@ -41,6 +42,16 @@ export function subjectQuery(claim: string): string {
   return series && !subject.toLowerCase().includes(series.toLowerCase())
     ? `${subject} ${series}`
     : `${subject} wiki`;
+}
+
+/**
+ * The second search for a value that can change. The claim's own number is
+ * left out: with «30 seconds» in it the search finds the old pages that say
+ * 30, not the help page that says 90.
+ */
+export function currentValueQuery(claim: string): string {
+  const words = claim.replace(/[\d٠-٩][\d٠-٩.,]*/g, ' ');
+  return `${words.replace(/\s+/g, ' ').trim()} official current`;
 }
 
 /**
@@ -84,12 +95,18 @@ export class BraveWebFactEvidenceRetriever implements FactEvidenceRetriever {
     claim: string;
     attempt: number;
     maxResults: number;
+    current?: boolean;
   }): Promise<RetrievedFactEvidence[]> {
     const claim = input.claim.trim().replace(/[.。]+$/, '');
     if (!claim) return [];
     // A second attempt asks for the subject alone: a claim that puts it in
     // the wrong game finds pages about that game first.
-    const q = input.attempt > 1 ? subjectQuery(claim) : claim;
+    const q =
+      input.attempt > 1
+        ? input.current
+          ? currentValueQuery(claim)
+          : subjectQuery(claim)
+        : claim;
     const url = new URL(API_URL);
     url.search = new URLSearchParams({
       q,
@@ -149,6 +166,10 @@ export class BraveWebFactEvidenceRetriever implements FactEvidenceRetriever {
       url,
       excerpt: excerpt.slice(0, 1_000),
       retrievedAt,
+      ...(typeof row.page_age === 'string' &&
+      !Number.isNaN(Date.parse(row.page_age))
+        ? { publishedAt: row.page_age.slice(0, 10) }
+        : {}),
       relation: 'mentions',
     };
   }
