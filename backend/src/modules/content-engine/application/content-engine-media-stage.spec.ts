@@ -736,6 +736,33 @@ describe('a real-photo animal picture at the end of the media stage', () => {
     });
   });
 
+  it('tells the look which option is right, for a real picture', async () => {
+    const row = animal('bagnold', 'unused') as {
+      draft: Record<string, unknown>;
+      authoring: { mediaIntent: Record<string, unknown> };
+    };
+    delete row.authoring.mediaIntent.photographOnly;
+    row.authoring.mediaIntent.realPicture = true;
+    row.draft = {
+      prompt: { ar: 'الكثبان الرملية هذي وين؟' },
+      answerPayload: {
+        mode: 'multiple_choice',
+        options: [
+          { id: 'a', label: { ar: 'الأرض' } },
+          { id: 'b', label: { ar: 'المريخ' } },
+        ],
+        correctOptionId: 'b',
+      },
+    };
+    const enrich = jest.fn(async () => resolvedPlan('dune'));
+    await stage([row], enrich);
+    expect(enrich).toHaveBeenCalledWith(
+      expect.objectContaining({
+        check: expect.objectContaining({ acceptedAnswers: ['المريخ'] }),
+      }),
+    );
+  });
+
   it('gives one file to one question of a real picture too', async () => {
     const real = (id: string, answer: string) => {
       const row = animal(id, answer);

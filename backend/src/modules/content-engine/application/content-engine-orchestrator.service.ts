@@ -1728,7 +1728,9 @@ export class ContentEngineOrchestratorService {
             jobId: job.jobId,
             candidateId: String(row.candidateId ?? row._id),
             question: questionTextOf(row.draft),
-            acceptedAnswers: acceptedAnswersOf(row.draft),
+            acceptedAnswers: isRealPictureQuestion(row.authoring)
+              ? realPictureAnswersOf(row.draft)
+              : acceptedAnswersOf(row.draft),
             ...(slider?.mode === 'voice-mimic'
               ? {
                   voiceMimic: {
@@ -1948,6 +1950,29 @@ function acceptedAnswersOf(draft: unknown): string[] {
   return Array.isArray(answers)
     ? answers.filter((answer): answer is string => typeof answer === 'string')
     : [];
+}
+
+/**
+ * A real picture is held to its answer, so a choice must name the right option:
+ * without it the look was told "none given" and could not tell Mars from Earth
+ * (kashkool `earth-or-mars`, trial 2026-12-30).
+ */
+function realPictureAnswersOf(draft: unknown): string[] {
+  const answers = acceptedAnswersOf(draft);
+  if (answers.length) return answers;
+  const payload = (
+    draft as {
+      answerPayload?: { options?: unknown; correctOptionId?: unknown };
+    } | null
+  )?.answerPayload;
+  const options = Array.isArray(payload?.options)
+    ? (payload.options as { id?: unknown; label?: unknown }[])
+    : [];
+  const label = options.find(({ id }) => id === payload?.correctOptionId)
+    ?.label as string | { ar?: unknown; en?: unknown } | undefined;
+  return (typeof label === 'string' ? [label] : [label?.ar, label?.en]).filter(
+    (text): text is string => typeof text === 'string' && !!text.trim(),
+  );
 }
 
 /** Whether the draft already carries an image asset (a re-judged candidate). */
