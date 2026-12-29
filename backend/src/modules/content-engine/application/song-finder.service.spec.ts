@@ -270,6 +270,24 @@ describe('SongFinderService', () => {
     ]);
   });
 
+  it('never suggests the foreign Scope for a singer with an Arabic title', async () => {
+    const { finder, reader, singers } = setup({
+      songs: [],
+      chart: ['اضم حبك', 'Nsany', 'Tamr'].map((title) => ({
+        artist: 'New Name',
+        title,
+        days: 100,
+        peak: 3,
+      })),
+    });
+    reader.artistNamed.mockImplementation(async (_, name) => [
+      track(900, 'X', { artistId: 90, artistName: name, genre: 'Pop' }),
+    ]);
+    only(finder, 'new-singers');
+    await finder.refill({ scopeKey: 'saudi-music', songs: 1 });
+    expect(singers[0]).toMatchObject({ suggestedScopeKey: null });
+  });
+
   it('asks nothing for a Scope with no checked singer', async () => {
     const { finder, reader } = setup({ songs: [] });
     expect(await finder.covers('spacetoon-anime')).toBe(false);

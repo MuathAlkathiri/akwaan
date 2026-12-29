@@ -633,7 +633,7 @@ export class SongFinderService {
               nameAr: ARABIC.test(name) ? name : null,
               artistIds: [...new Set(songs.map(({ artistId }) => artistId))],
               names: [name],
-              suggestedScopeKey: scopeSuggested(songs),
+              suggestedScopeKey: scopeSuggested(songs, titles),
               evidence: {
                 songs: titles.length,
                 days,
@@ -652,12 +652,16 @@ export class SongFinderService {
 const bareTitle = (title: string): string =>
   title.replace(/\s*(?:\([^)]*\)|\[[^\]]*\])/g, '').trim() || title;
 
-function scopeSuggested(songs: readonly ArtistSong[]): string | null {
+function scopeSuggested(
+  songs: readonly ArtistSong[],
+  charted: readonly string[],
+): string | null {
   const genre = songs[0]?.genre;
   if (!genre) return null;
   const shelf = SCOPE_OF_GENRE.find(([pattern]) => pattern.test(genre));
   if (shelf) return shelf[1];
-  return songs.some(({ trackName }) => ARABIC.test(trackName))
+  const titles = [...songs.map(({ trackName }) => trackName), ...charted];
+  return titles.some((title) => ARABIC.test(title))
     ? null
     : 'international-music';
 }
