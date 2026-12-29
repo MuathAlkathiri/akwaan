@@ -442,6 +442,9 @@ export class SongFinderService {
     // A copy from before the cut proves the song is older still.
     if (eraEnds !== undefined && !(year.earliest && year.earliest <= eraEnds))
       return null;
+    // The two agree on an old song's reissue too: «امتى الزمان» is 1992 in
+    // both, and decades older. Only the era cut can use such a year.
+    const dated = year.confirmed && recipe.singers !== 'classic';
     const song: SongLibraryRecord = {
       scopeKey,
       trackId: track.trackId,
@@ -452,8 +455,8 @@ export class SongFinderService {
       alternates: [],
       singerAr: singer.nameAr,
       singerLatin: singer.nameLatin,
-      year: year.confirmed ? year.earliest : null,
-      yearSource: year.confirmed ? 'store and deezer' : null,
+      year: dated ? year.earliest : null,
+      yearSource: dated ? 'store and deezer' : null,
       fame: evidence,
       status: 'sourced',
       flags:

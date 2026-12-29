@@ -67,6 +67,12 @@ describe('song library', () => {
         song({ scopeKey: 'international-music', titleAr: 'Hello' }),
       ),
     ).toEqual([]);
+    expect(
+      songLibraryIssues(
+        song({ scopeKey: 'international-music', singerAr: 'Tate McRae' }),
+      ),
+    ).toEqual([]);
+    expect(songLibraryIssues(song({ singerAr: 'Tate McRae' }))).toHaveLength(1);
   });
 
   it('reads the choices the review page copies', () => {

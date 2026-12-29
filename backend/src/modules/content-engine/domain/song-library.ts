@@ -97,7 +97,12 @@ export function songLibraryIssues(song: SongLibraryRecord): string[] {
     (song.titleAr === null) === (song.titleSource === null),
     'a title and its source go together',
   );
-  need(ARABIC.test(song.singerAr ?? ''), 'singerAr must be Arabic');
+  // A foreign singer may have no Arabic name: the players read the English one.
+  need(
+    ARABIC.test(song.singerAr ?? '') ||
+      (LATIN_TITLE_SCOPES.has(song.scopeKey) && Boolean(song.singerAr?.trim())),
+    'singerAr must be Arabic',
+  );
   need(Boolean(song.singerLatin?.trim()), 'singerLatin is empty');
   need(
     song.year === null

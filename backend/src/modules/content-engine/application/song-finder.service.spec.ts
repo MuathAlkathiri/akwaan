@@ -212,6 +212,23 @@ describe('SongFinderService', () => {
     ]);
   });
 
+  it('gives an old song no year, for both sources date its reissue', async () => {
+    const { finder, reader, library } = setup({ songs: [], deezerYear: 2020 });
+    only(finder, 'classics');
+    reader.catalogue.mockImplementation(async (_, id) => [
+      track(50, 'حبيبي', { artistId: id }),
+    ]);
+    reader.videos.mockImplementation((async (_: unknown, query: string) => [
+      { id: 'abcdefghijk', title: query, channel: 'x', views: 2_000_000 },
+    ]) as never);
+    await finder.refill({ scopeKey: 'saudi-music', songs: 1 });
+    expect(library[0]).toMatchObject({
+      fame: { source: 'youtube-views', views: 2_000_000 },
+      year: null,
+      yearSource: null,
+    });
+  });
+
   it('goes on with the singers it has when the store refuses one', async () => {
     const { finder, reader, library } = setup({ songs: [track(41, 'حبيبي')] });
     only(finder, 'known-songs');

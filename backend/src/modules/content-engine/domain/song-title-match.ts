@@ -12,7 +12,7 @@ const VERSION =
 const SESSION = /\b(?:jalsat|jalsa|jalsah|jalset|galasah|galsat)\b/i;
 /** Religious, war and political songs, and the no-Israel rule. Whole words. */
 const SUBJECT =
-  /(?<![\u0600-\u06ff])(?:و|ال|يا ?)?(?:وطن|وطني|بلادي|عراق|العراق|حسين|الحسين|كربلاء|زينب|لطمي[ةه]|لطميات|جيش|الجيش|جندي|الجندي|حرب|الحرب|شهيد|الشهيد|شهداء|الشهداء|حشد|الحشد|داعش|رئيس|الرئيس|صدام|موصل|الموصل|بغداد|قدس|القدس|غز[ةه]|[إا]سرائيل|تل ?[أا]بيب|دعاء|موال|مواويل)(?![\u0600-\u06ff])|\b(?:israel|tel aviv|iraq|watan|shaheed|hussein ya)\b/i;
+  /(?<![\u0600-\u06ff])(?:و|ال|يا ?)?(?:وطن|وطني|بلادي|عراق|العراق|حسين|الحسين|كربلاء|زينب|لطمي[ةه]|لطميات|جيش|الجيش|جندي|الجندي|حرب|الحرب|شهيد|الشهيد|شهداء|الشهداء|حشد|الحشد|داعش|رئيس|الرئيس|صدام|موصل|الموصل|بغداد|قدس|القدس|غز[ةه]|[إا]سرائيل|تل ?[أا]بيب|دعاء|مدد|رسول|الرسول|نبي|النبي|موال|مواويل)(?![\u0600-\u06ff])|\b(?:israel|tel aviv|iraq|watan|shaheed|hussein ya)\b/i;
 const MAX_TITLE_WORDS = 6;
 
 export type SongDropReason = 'version' | 'subject' | 'hard';
