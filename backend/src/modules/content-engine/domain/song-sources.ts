@@ -90,7 +90,9 @@ export const SONG_SOURCE_RECIPES: readonly SongSourceRecipe[] = [
     singers: 'classic',
     perTurn: 3,
     maxDepth: 40,
-    minViews: 5_000_000,
+    // Of one upload. The views of an old song are spread over many: on
+    // 2026-12-29 «لو خيروني» had 3 million on its best one.
+    minViews: 1_000_000,
   },
   {
     key: 'new-singers',

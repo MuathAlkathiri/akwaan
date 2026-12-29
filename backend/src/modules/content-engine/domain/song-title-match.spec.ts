@@ -60,12 +60,15 @@ describe('songs never taken', () => {
     expect(songDropReason(title)).toBe('version');
   });
 
-  it.each(['يا وطن طاهر ترابك', 'لطمية يا حسين', 'انا الجندي', 'تل أبيب'])(
-    '%s is a subject we leave',
-    (title) => {
-      expect(songDropReason(title)).toBe('subject');
-    },
-  );
+  it.each([
+    'يا وطن طاهر ترابك',
+    'لطمية يا حسين',
+    'عظيمة يابلادي',
+    'انا الجندي',
+    'تل أبيب',
+  ])('%s is a subject we leave', (title) => {
+    expect(songDropReason(title)).toBe('subject');
+  });
 
   it('drops long titles and keeps ordinary ones', () => {
     expect(songDropReason('اغنية طويلة جدا ما احد يقدر يكتبها كلها')).toBe(
