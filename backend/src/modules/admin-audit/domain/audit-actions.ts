@@ -136,6 +136,9 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   'ContentEngineSongLibraryController.decide': engine(
     'قرّر في أغنية من المكتبة',
   ),
+  'ContentEngineSongLibraryController.decideSinger': engine(
+    'قرّر في فنان جديد',
+  ),
   'ContentEngineTasteController.save': engine('عدّل ملاحظة ذوق'),
   'ContentEngineAnswerAliasController.create': engine('أضاف إجابة بديلة'),
   'ContentEngineAnswerAliasController.update': engine('عدّل إجابة بديلة'),
