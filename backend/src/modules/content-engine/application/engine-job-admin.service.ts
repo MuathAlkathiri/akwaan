@@ -13,6 +13,7 @@ import {
   type SongSoundFamilyKey,
 } from '../domain/song-sound';
 import { SongSoundQuestionService } from './song-sound-question.service';
+import { SongFinderService } from './song-finder.service';
 import {
   BadRequestException,
   ConflictException,
@@ -32,6 +33,7 @@ import { ScopeCompatibilityPolicy } from '../../world-content/domain/scope-compa
 import {
   ANSWER_MODE_COMPATIBLE_ITEM_MODES,
   ChallengeAnswerMode,
+  FIRST_NOTE_SLUG,
   MARHALA_CONSUMABLE_ITEM_MODES,
   MARHALA_SLUG,
   WorldContentStatus,
@@ -374,6 +376,7 @@ export class EngineJobAdminService {
     @Optional() private readonly sourcedNumbers?: SourcedNumberQuestionService,
     @Optional() private readonly ownerTaste?: OwnerTasteService,
     @Optional() private readonly songSounds?: SongSoundQuestionService,
+    @Optional() private readonly songFinder?: SongFinderService,
   ) {}
 
   /**
@@ -453,15 +456,18 @@ export class EngineJobAdminService {
    * What each family with a fixed list has never asked (`familyRoomLeft`). A
    * batch a person starts is held to it for store-fed families alone.
    */
-  private roomLeft(
+  private async roomLeft(
     { mechanicKey, worldKey, scopeKey, automatic }: GenerationSpecification,
     history: readonly HistoricalContentRecord[],
-  ): Record<string, FamilyRoomLeft> {
+  ): Promise<Record<string, FamilyRoomLeft>> {
     const used = new Set(
       usedEntityIds(mechanicKey, history, { automatic: Boolean(automatic) }),
     );
     const sourcedNumbers = this.sourcedNumbers;
     const left: Record<string, FamilyRoomLeft> = {};
+    const findsSongs =
+      mechanicKey === FIRST_NOTE_SLUG &&
+      ((await this.songFinder?.covers(scopeKey)) ?? false);
     for (const family of this.contexts.resolveCanonicalFamiliesForScope({
       worldKey,
       scopeKey,
@@ -473,6 +479,7 @@ export class EngineJobAdminService {
         scopeKey,
         used,
         songPins: this.contexts.firstNotePins?.(),
+        findsSongs,
         sourcedRecords:
           sourcedNumbers && ((path) => sourcedNumbers.records(path)),
       });
@@ -592,7 +599,7 @@ export class EngineJobAdminService {
     const fedRoom =
       !generationSpec.automatic &&
       this.hasStoreFed(generationSpec.worldKey, generationSpec.scopeKey)
-        ? this.roomLeft(generationSpec, history)
+        ? await this.roomLeft(generationSpec, history)
         : null;
     const manualRoom = generationSpec.automatic
       ? {}
@@ -634,7 +641,7 @@ export class EngineJobAdminService {
               roomLeft: await this.withSongSoundRoom(
                 generationSpec,
                 history,
-                this.roomLeft(generationSpec, history),
+                await this.roomLeft(generationSpec, history),
               ),
             },
           }
@@ -2744,6 +2751,7 @@ export class EngineJobAdminService {
       shortfall: job.shortfall ?? null,
       // Which paid service ran out, or was low, while it ran.
       creditNotices: job.creditNotices ?? [],
+      notes: job.notes ?? [],
       // Null on a job from before searches were counted.
       searchUsage: job.searchUsage ?? null,
       lastError: job.lastError ?? null,

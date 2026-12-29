@@ -25,6 +25,7 @@ import {
 import { askedSongs, unusedPins } from '../domain/first-note-asked-songs';
 import { showsLatinSingers } from '../domain/first-note-latin-singers';
 import type { SongLibraryRecord } from '../domain/song-library';
+import type { SongNamed } from '../domain/song-sources';
 import { songTaste, weaveByTaste } from '../domain/song-taste';
 import { FIRST_NOTE_SONG_REGISTRY } from '../domain/first-note-songs.data';
 import type {
@@ -74,6 +75,8 @@ export interface FirstNoteSongCatalogOptions {
    * pins then come in the order of their taste (`song-taste.ts`).
    */
   decidedSongs?: () => readonly SongLibraryRecord[];
+  /** A song that may not be asked: turned down, or known only as a trend. */
+  isRefused?: (song: SongNamed & { artistId?: number }) => boolean;
 }
 
 /** Songs offered per artist: the store ranks them, so the first are the known ones. */
@@ -117,6 +120,9 @@ export class FirstNoteSongCatalogService {
   private readonly random: () => number;
   private readonly readPins: () => FirstNoteSongRegistry;
   private readonly decidedSongs: () => readonly SongLibraryRecord[];
+  private readonly isRefused: NonNullable<
+    FirstNoteSongCatalogOptions['isRefused']
+  >;
 
   constructor(
     private readonly store: Pick<
@@ -131,6 +137,7 @@ export class FirstNoteSongCatalogService {
     const pins = options.pinnedSongs ?? FIRST_NOTE_SONG_REGISTRY;
     this.readPins = typeof pins === 'function' ? pins : () => pins;
     this.decidedSongs = options.decidedSongs ?? (() => []);
+    this.isRefused = options.isRefused ?? (() => false);
     this.spacingMs = options.spacingMs ?? 3_200;
     this.cacheTtlMs = options.cacheTtlMs ?? 6 * 60 * 60 * 1000;
     this.sleep =
@@ -152,6 +159,12 @@ export class FirstNoteSongCatalogService {
     );
   }
 
+  /** The Scope's pinned songs no question has asked yet. */
+  unusedCount(scopeKey: string, usedEntityIds: readonly string[]): number {
+    const pinned = firstNoteSongsOf(scopeKey, this.pinnedSongs);
+    return pinned ? unusedPins(scopeKey, pinned, usedEntityIds).length : 0;
+  }
+
   /**
    * The catalog for one batch, or null when no song is left: the Scope's
    * unused pins, and the store songs of its chosen artists for the slots the
@@ -166,6 +179,8 @@ export class FirstNoteSongCatalogService {
     count: number;
     variantKeys: readonly (string | undefined)[];
     usedEntityIds?: readonly string[];
+    /** Questions each song is in already, by track id, of every family. */
+    songUses?: ReadonlyMap<string, number>;
   }): Promise<FirstNoteSongCatalog | null> {
     const pinned = firstNoteSongsOf(input.scopeKey, this.pinnedSongs);
     const fromPins = pinned
@@ -292,6 +307,14 @@ export class FirstNoteSongCatalogService {
             (track.releaseYear !== undefined && track.releaseYear >= floor),
         )
         .filter((track) => !asked({ ...track, titles: [track.trackName] }))
+        .filter(
+          (track) =>
+            !this.isRefused({
+              ...track,
+              titles: [track.trackName],
+              singers: [artist.nameAr, artist.name, track.artistName],
+            }),
+        )
         // A pinned song is asked as its pin, in the one Scope that pins it.
         .filter(
           (track) =>
@@ -332,10 +355,12 @@ export class FirstNoteSongCatalogService {
       count: number;
       variantKeys: readonly (string | undefined)[];
       usedEntityIds?: readonly string[];
+      songUses?: ReadonlyMap<string, number>;
     },
     scope: FirstNoteSongScope,
   ): Promise<FirstNoteSongCatalog> {
-    const unused = unusedPins(input.scopeKey, scope, input.usedEntityIds ?? []);
+    const open = unusedPins(input.scopeKey, scope, input.usedEntityIds ?? []);
+    const unused = open.filter((song) => song.sourced === undefined);
     const needed: Partial<Record<FirstNoteSongFame, number>> = {};
     let untiered = 0;
     for (let ordinal = 0; ordinal < input.count; ordinal += 1) {
@@ -361,6 +386,20 @@ export class FirstNoteSongCatalogService {
     if (chosen.length < input.count) {
       const rest = unused.filter((song) => !chosen.includes(song));
       chosen.push(...ordered(rest).slice(0, input.count - chosen.length));
+    }
+    if (chosen.length < input.count) {
+      // Then the songs the engine found: those in no question yet, the best
+      // known first, and a second of one singer once every singer has one.
+      const uses = (song: FirstNotePinnedSong) =>
+        input.songUses?.get(String(song.trackId)) ?? 0;
+      const found = open
+        .filter((song) => song.sourced !== undefined)
+        .sort((a, b) => b.sourced! - a.sourced!);
+      chosen.push(
+        ...singersFirst(found)
+          .sort((a, b) => uses(a) - uses(b))
+          .slice(0, input.count - chosen.length),
+      );
     }
     if (!chosen.length) return { songs: [] };
     const { tracks, storeRefused } = await this.lookupPinned(

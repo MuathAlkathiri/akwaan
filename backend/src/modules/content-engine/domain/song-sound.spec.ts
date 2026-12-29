@@ -1,4 +1,5 @@
 import {
+  leastPlayed,
   SONG_SOUND_FAMILIES,
   SONG_SOUND_FAMILY_KEYS,
   SONG_SOUND_GAP_SECONDS,
@@ -248,18 +249,68 @@ describe('where the answer stands', () => {
   });
 });
 
+describe('no song comes again while another has not been played', () => {
+  const uses = new Map([
+    ['1', 2],
+    ['2', 1],
+  ]);
+  const first = (familyKey: SongSoundFamilyKey, pool: PoolSong[]) =>
+    openSubjects(familyKey, pool, {
+      used: new Set(),
+      seed: 's',
+      thisYear: 2026,
+      uses,
+    }).map(([subject]) => subject.id);
+
+  it('asks the unplayed first, the best known of them before the rest', () => {
+    const pool = [
+      song(1),
+      song(2),
+      song(3, { fame: 0.1 }),
+      song(4, { fame: 0.9 }),
+      song(5, { fame: 0.5 }),
+    ];
+    expect(first('mixed-songs', pool)).toEqual(['4', '5', '3', '2', '1']);
+  });
+
+  it('asks «وين الأغنية؟» of an opening a person heard, when it can', () => {
+    const pool = [
+      song(1),
+      song(3, { openingHeard: false }),
+      song(4, { fame: 0.1 }),
+      song(5, { fame: 0.2 }),
+    ];
+    expect(first('where-is-the-song', pool)).toEqual(['5', '4', '3', '1']);
+  });
+
+  it('puts the least played beside the answer', () => {
+    const others = fillOthers('mixed-songs', [song(9)], range(1, 5), 's', uses);
+    expect(others?.map(({ id }) => id).sort()).toEqual(['3', '4', '5']);
+  });
+
+  it('offers whole rounds of the least played, never fewer than asked', () => {
+    const ids = (enough: number) =>
+      leastPlayed(range(1, 5), uses, enough)
+        .map(({ id }) => id)
+        .sort();
+    expect(ids(2)).toEqual(['3', '4', '5']);
+    expect(ids(4)).toEqual(['2', '3', '4', '5']);
+    expect(ids(9)).toEqual(['1', '2', '3', '4', '5']);
+  });
+});
+
 describe('which songs may be asked', () => {
   const ids = (familyKey: SongSoundFamilyKey, pool: PoolSong[]) =>
     songsFor(familyKey, pool, { thisYear: 2026 }).map(({ id }) => id);
 
-  it('leaves out an opening that sings the title, or that nobody heard', () => {
+  it('leaves out an opening that sings the title', () => {
     expect(
       ids('where-is-the-song', [
         song(1),
         flagged(2, 'openingGivesTitle'),
         song(3, { openingHeard: false }),
       ]),
-    ).toEqual(['1']);
+    ).toEqual(['1', '3']);
   });
 
   it('leaves covers and duets out of «الدخيل», and covers out of the years', () => {

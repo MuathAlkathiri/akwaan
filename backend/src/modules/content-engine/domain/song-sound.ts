@@ -145,6 +145,8 @@ export interface PoolSong {
     coverOrRemake: boolean;
     moreThanOneSinger: boolean;
   };
+  /** How well known it is, from `songFameScore`; absent, as the owner's own. */
+  fame?: number;
   /** A person heard its opening and it does not sing the title. */
   openingHeard: boolean;
   /** The kept clip starts where the recording starts, not inside it. */
@@ -232,6 +234,33 @@ const ranked = <T>(items: readonly T[], seed: string, id: (one: T) => string) =>
     .sort((a, b) => (a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0))
     .map(({ item }) => item);
 
+/** Questions each song of the Scope is in already, whatever the family. */
+export type SongUses = ReadonlyMap<string, number>;
+
+const usesOf = (uses: SongUses | undefined, song: PoolSong): number =>
+  uses?.get(song.id) ?? 0;
+
+/**
+ * No song comes again while another has not been played (owner, 2026-12-29),
+ * and among those the best known comes first.
+ */
+export const fairOrder =
+  (uses?: SongUses) =>
+  (a: PoolSong, b: PoolSong): number =>
+    usesOf(uses, a) - usesOf(uses, b) || (b.fame ?? 1) - (a.fame ?? 1);
+
+/** The least played songs, whole rounds of them, until there are enough. */
+export function leastPlayed(
+  songs: readonly PoolSong[],
+  uses: SongUses | undefined,
+  enough: number,
+): PoolSong[] {
+  if (songs.length <= enough) return [...songs];
+  const order = [...songs].sort(fairOrder(uses));
+  const most = usesOf(uses, order[enough - 1]);
+  return order.filter((song) => usesOf(uses, song) <= most);
+}
+
 const sameName = (a: PoolSong, b: PoolSong): boolean =>
   a.id === b.id || a.titleKeys.some((key) => b.titleKeys.includes(key));
 
@@ -267,9 +296,7 @@ export function songsFor(
 ): PoolSong[] {
   switch (familyKey) {
     case 'where-is-the-song':
-      return pool.filter(
-        (song) => song.openingHeard && !song.flags.openingGivesTitle,
-      );
+      return pool.filter((song) => !song.flags.openingGivesTitle);
     case 'mixed-songs':
     case 'song-in-reverse':
       return [...pool];
@@ -330,6 +357,7 @@ export function openSubjects(
     seed: string;
     thisYear: number;
     phrases?: readonly SongPhraseCount[];
+    uses?: SongUses;
   },
 ): PoolSong[][] {
   const songs = songsFor(familyKey, pool, input);
@@ -341,12 +369,16 @@ export function openSubjects(
         all.filter(({ id }) => !spent.has(id)),
         input.seed,
         ({ id }) => id,
-      );
+      ).sort(fairOrder(input.uses));
       return Array.from({ length: Math.floor(free.length / 3) }, (_, at) =>
         free.slice(at * 3, at * 3 + 3),
       );
     });
-    return ranked(trios, input.seed, (trio) => trio[0].id);
+    const played = (trio: readonly PoolSong[]) =>
+      Math.max(...trio.map((song) => usesOf(input.uses, song)));
+    return ranked(trios, input.seed, (trio) => trio[0].id).sort(
+      (a, b) => played(a) - played(b),
+    );
   }
   const needsOthers =
     SONG_SOUND_FAMILIES[familyKey].mechanicKey === READ_YOUR_OPPONENT_SLUG;
@@ -359,7 +391,17 @@ export function openSubjects(
     ),
     input.seed,
     ({ id }) => id,
-  ).map((song) => [song]);
+  )
+    .sort(
+      (a, b) =>
+        usesOf(input.uses, a) - usesOf(input.uses, b) ||
+        // Its opening may sing the title: one a person heard goes first.
+        (familyKey === 'where-is-the-song'
+          ? Number(b.openingHeard) - Number(a.openingHeard)
+          : 0) ||
+        fairOrder()(a, b),
+    )
+    .map((song) => [song]);
 }
 
 // --- the songs beside the subject ----------------------------------------
@@ -398,15 +440,19 @@ export function fillOthers(
   subject: readonly PoolSong[],
   songs: readonly PoolSong[],
   seed: string,
-  timesUsed: ReadonlyMap<string, number> = new Map(),
+  timesUsed: SongUses = new Map(),
 ): PoolSong[] | null {
   const singers = new Set(subject.map(({ singer }) => singer));
   const order = ranked(songs, `${seed}|${subject[0].id}`, ({ id }) => id).sort(
-    (a, b) => (timesUsed.get(a.id) ?? 0) - (timesUsed.get(b.id) ?? 0),
+    fairOrder(timesUsed),
   );
   if (familyKey === 'oldest-by-ear') {
-    // Songs of nearly its time: the ear has to work.
-    order.sort((a, b) => a.year! - b.year!);
+    // Songs of nearly its time, so the ear has to work, once each is played
+    // as little as the others.
+    order.sort(
+      (a, b) =>
+        usesOf(timesUsed, a) - usesOf(timesUsed, b) || a.year! - b.year!,
+    );
   }
   const chosen: PoolSong[] = [];
   for (const newSingersOnly of [true, false]) {
@@ -640,7 +686,7 @@ export function songSoundQuestion(plan: SongSoundPlan): SongSoundQuestion {
       ...(one === answer ? {} : { why: why(one) }),
     })),
     correctOptionId: OPTION_IDS[place],
-    answerNote: `${byPlace ? `${PLACES_AR[place]}: ` : ''}«${answer.title}» (${answer.singer || 'شارة'})${familyKey === 'oldest-by-ear' ? ` نزلت ${answer.year}` : ''}`,
+    answerNote: `${byPlace ? `${PLACES_AR[place]}: ` : ''}«${answer.title}» (${answer.singer || 'شارة'})${familyKey === 'oldest-by-ear' ? ` نزلت ${answer.year}` : ''}${familyKey === 'where-is-the-song' && !answer.openingHeard ? '. تأكد إن المقطع ما يقول اسمها' : ''}`,
     claims:
       familyKey === 'oldest-by-ear'
         ? order.map(yearClaim)

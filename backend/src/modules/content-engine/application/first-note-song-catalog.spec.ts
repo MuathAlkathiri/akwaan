@@ -779,3 +779,50 @@ describe('من أول نغمة song catalog: thin pools and second store ids', (
     expect(catalog!.songs.map((song) => song.track.trackId)).toEqual([1]);
   });
 });
+
+describe('songs the engine found', () => {
+  const pin = (trackId: number, artistId: number, sourced?: number) => ({
+    ...FIRST_NOTE_SONG_REGISTRY['saudi-music'].songs[0],
+    key: `t/${trackId}`,
+    trackId,
+    artist: {
+      name: `S${artistId}`,
+      nameAr: 'فنان',
+      itunesName: `S${artistId}`,
+      artistId,
+    },
+    ...(sourced === undefined ? {} : { sourced }),
+  });
+  const build = (count: number, songUses?: Map<string, number>) =>
+    new FirstNoteSongCatalogService(
+      {
+        listArtistSongs: async () => [],
+        lookupTracks: async (ids) =>
+          ids.map((id) => track(id, 2020, { artistId: id })),
+      },
+      {
+        pinnedSongs: {
+          'saudi-music': {
+            songs: [pin(1, 1), pin(2, 2, 0.2), pin(3, 3, 0.9), pin(4, 4, 0.5)],
+          },
+        },
+        sleep: async () => undefined,
+      },
+    ).build({
+      scopeKey: 'saudi-music',
+      count,
+      variantKeys: [],
+      ...(songUses ? { songUses } : {}),
+    });
+  const ids = (catalog: FirstNoteSongCatalog | null) =>
+    catalog!.songs.map(({ track: song }) => song.trackId);
+
+  it('come after the pins, the best known first', async () => {
+    expect(ids(await build(1))).toEqual([1]);
+    expect(ids(await build(3))).toEqual([1, 3, 4]);
+  });
+
+  it('come later when another family played them', async () => {
+    expect(ids(await build(3, new Map([['3', 1]])))).toEqual([1, 4, 2]);
+  });
+});

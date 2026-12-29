@@ -353,7 +353,7 @@ export interface ReviewCandidate {
     /** Music asked by ear: the answer, and the songs in the clip as they play. */
     songSound?: {
       answer: string;
-      songs: Array<{ title: string; singer: string; source: string; url?: string }>;
+      songs: Array<{ title: string; singer: string; source: string; url?: string; trackId?: number }>;
     };
     answerBasis?: "reasoning" | "knowledge-anchored";
     playerReasoningStrategy?: string;
@@ -364,6 +364,7 @@ export interface ReviewCandidate {
       subjectAr?: string;
       cue: string;
       sourceContext: string;
+      songTrack?: { trackId: number; trackName: string };
     };
     mediaIntent?: {
       slotKey: string;

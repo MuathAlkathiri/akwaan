@@ -216,6 +216,12 @@ export class CandidateRejectionDto {
   @IsString()
   @MaxLength(300)
   note?: string;
+  /** The question's songs, by store track, never to be used again. */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(4)
+  @IsInt({ each: true })
+  blockSongs?: number[];
 }
 
 export class CreateCandidateDraftDto {

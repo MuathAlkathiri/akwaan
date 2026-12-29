@@ -1,6 +1,11 @@
 import { CANONICAL_SCOPE_ALIASES } from '../application/authoring-target-aliases';
 import { mentionsIsrael } from '../../world-content/domain/banned-mentions.policy';
 import {
+  viralPartIssue,
+  type SongFame,
+  type SongViralPart,
+} from './song-sources';
+import {
   LATIN_TITLE_SCOPES,
   type FirstNotePinnedSong,
 } from './first-note-songs';
@@ -12,6 +17,12 @@ import {
  */
 export const SONG_LIBRARY_STATUSES = [
   'proposed',
+  /**
+   * Found by the engine (`song-sources.ts`) and not decided one by one: the
+   * sound families and «من أول نغمة» may use it, and the owner reviews the
+   * finished question. Nothing else reads it.
+   */
+  'sourced',
   'approved',
   'rejected',
 ] as const;
@@ -47,14 +58,18 @@ export interface SongLibraryRecord {
   /** The original year; null unless a source beside the store agrees. */
   year: number | null;
   yearSource: string | null;
-  fame:
-    | { source: 'saudi-chart'; days: number; peak: number }
-    | { source: 'owner-list' };
+  fame: SongFame;
   status: SongLibraryStatus;
   flags: readonly SongLibraryFlag[];
   lyric: SongLibraryLyric | null;
   /** The store's own preview. The library keeps no audio. */
   previewUrl: string | null;
+  /**
+   * People know only the part that went viral. Set by a person; such a song is
+   * in no Music question, and only `viralPart` of it is ever played.
+   */
+  trendOnly?: boolean;
+  viralPart?: SongViralPart | null;
 }
 
 const ARABIC = /[\u0600-\u06FF]/;
@@ -108,6 +123,10 @@ export function songLibraryIssues(song: SongLibraryRecord): string[] {
       /^https:\/\/[\w.-]+\.apple\.com\//.test(song.previewUrl),
     "previewUrl must be the store's",
   );
+  if (song.viralPart) {
+    const issue = viralPartIssue(song.viralPart);
+    need(!issue, issue ?? '');
+  }
   need(
     !mentionsIsrael(
       [song.titleAr, song.titleStore, ...song.alternates, song.lyric?.line]
@@ -144,7 +163,7 @@ export function songRecordOfPin(
   };
 }
 
-export type SongDecision = Exclude<SongLibraryStatus, 'proposed'>;
+export type SongDecision = Exclude<SongLibraryStatus, 'proposed' | 'sourced'>;
 
 const HEADINGS: Readonly<Record<string, SongDecision | null>> = {
   حلوة: 'approved',
@@ -250,7 +269,8 @@ export function planSongLibrary(
   for (const song of existing) {
     const status = decisions.get(song.trackId);
     if (!status || status === song.status) continue;
-    if (song.status !== 'proposed') plan.conflicts.push(song.trackId);
+    if (song.status === 'approved' || song.status === 'rejected')
+      plan.conflicts.push(song.trackId);
     else
       plan.decide.push({
         scopeKey: song.scopeKey,

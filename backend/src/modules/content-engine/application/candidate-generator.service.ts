@@ -5,6 +5,7 @@ import {
   type SongSoundPlan,
 } from '../domain/song-sound';
 import { SongSoundQuestionService } from './song-sound-question.service';
+import { SongFinderService } from './song-finder.service';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { withDistinctAcceptedAnswers } from '../domain/accepted-answers';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
@@ -2417,6 +2418,7 @@ export class CandidateGeneratorService {
     @Optional() private readonly travelPlaces?: TravelCallPlaceService,
     @Optional() private readonly bombClips?: BombClipQuestionService,
     @Optional() private readonly songSounds?: SongSoundQuestionService,
+    @Optional() private readonly songFinder?: SongFinderService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -2788,7 +2790,7 @@ export class CandidateGeneratorService {
     if (songSound.unplanned.length) {
       throw new CandidateParseError(
         'SONG_SOUND_SONGS_EXHAUSTED',
-        `the approved songs of Scope "${input.context.scopeKey}" make ${songSoundSlots.length - songSound.unplanned.length} of the ${songSoundSlots.length} sound questions asked for: approve more songs or ask for fewer`,
+        `the songs of Scope "${input.context.scopeKey}", those found just now included, make ${songSoundSlots.length - songSound.unplanned.length} of the ${songSoundSlots.length} sound questions asked for: try again later, approve more songs or ask for fewer`,
       );
     }
     // Bank-Direct fast path: when every slot in a Bomb text-card batch is
@@ -3052,6 +3054,18 @@ export class CandidateGeneratorService {
         searchSuffixAr: themeScope.searchSuffixAr,
       };
     } else if (input.context.mechanicKey === FIRST_NOTE_SLUG) {
+      if (this.songFinder && this.songCatalogs) {
+        const unasked = this.songCatalogs.unusedCount(
+          input.context.scopeKey,
+          input.existingEntityIds ?? [],
+        );
+        if (unasked < count)
+          await this.songFinder.refill({
+            scopeKey: input.context.scopeKey,
+            songs: count - unasked,
+            jobId: input.jobId,
+          });
+      }
       songCatalog =
         (await this.songCatalogs?.build({
           scopeKey: input.context.scopeKey,
@@ -3060,6 +3074,10 @@ export class CandidateGeneratorService {
             .slice(0, count)
             .map((slot) => slot?.variantKey),
           usedEntityIds: input.existingEntityIds,
+          songUses: await this.songSounds?.songUses(
+            input.context.worldKey ?? '',
+            input.context.scopeKey,
+          ),
         })) ?? null;
       const songs = songCatalog?.songs.length ?? 0;
       if (!songs) {
