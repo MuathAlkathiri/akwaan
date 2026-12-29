@@ -327,7 +327,8 @@ export class CandidateMediaEnrichmentService {
    * One Gemini text-clean, paid through the job's budget like every other
    * paid call: reserved before (failing closed on a missing price or an
    * exhausted cap, so nothing is sent), settled after. A failure settles as
-   * billable, since the provider may have run the edit.
+   * billable, since the provider may have run the edit, unless the provider
+   * refused the request.
    */
   private async budgetedGeminiClean<T>(
     jobId: string,
@@ -360,9 +361,13 @@ export class CandidateMediaEnrichmentService {
       );
       return result;
     } catch (error) {
-      await this.budget!.settle({ reservationId, timedOut: true }).catch(
-        () => undefined,
-      );
+      const refused =
+        (error as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
+        true;
+      await this.budget!.settle({
+        reservationId,
+        ...(refused ? { providerRejected: true } : { timedOut: true }),
+      }).catch(() => undefined);
       throw error;
     }
   }
@@ -1212,7 +1217,9 @@ export class CandidateMediaEnrichmentService {
           return (
             seen?.status === 'leaks' &&
             seen.hasReadableText === true &&
-            seen.depictsSubject !== false
+            seen.depictsSubject !== false &&
+            // A real logo or product: confirmed, and wrong only by its name.
+            (!intent.realPicture || Boolean(inGame) || seen.cleanable === true)
           );
         });
         const leakingMedia =
@@ -1221,7 +1228,28 @@ export class CandidateMediaEnrichmentService {
           ) ?? textLeaks[0];
         if (leakingMedia && this.imageTextCleaner) {
           const leakingSeen = looks.get(shown(leakingMedia));
+          // One paid edit for each question the batch was asked for: its
+          // second look and the questions written to replace it share the slot
+          // number, so they share the edit, refused or not. The ledger keeps
+          // the count, so a restart does not forget it.
+          const slotIndex = (
+            input.authoring as {
+              assignedSlot?: { slotIndex?: unknown } | null;
+            } | null
+          )?.assignedSlot?.slotIndex;
+          const editId = `${cleanJobId}:${
+            typeof slotIndex === 'number'
+              ? `slot-${slotIndex}`
+              : (input.check?.candidateId ?? 'candidate')
+          }:gemini-clean`;
           try {
+            const edited = await this.budget.reservationIds(
+              cleanJobId,
+              'media_edit',
+            );
+            if (edited.includes(editId)) {
+              throw new Error('this question has had its one paid edit');
+            }
             if (downloads > 0) await this.pause(DEFAULT_PAUSE_MS);
             downloads += 1;
             const originalIngested = await this.ingestion.ingestRemote({
@@ -1247,7 +1275,7 @@ export class CandidateMediaEnrichmentService {
                 const cleaner = this.imageTextCleaner;
                 const cleaned = await this.budgetedGeminiClean(
                   cleanJobId,
-                  `${cleanJobId}:${input.check?.candidateId ?? 'candidate'}:${requirement.slotKey}${reach > 1 ? ':retry' : ''}:gemini-clean`,
+                  editId,
                   () =>
                     cleaner.cleanLeakedText({
                       imageBytes: originalStored.bytes,

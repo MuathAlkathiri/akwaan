@@ -71,6 +71,7 @@ export function checkNotesOf(candidate: {
       claim.reason !== SETTLED_BY_PICTURE_CHECK,
   );
   if (!open.length) return notes;
+  const before = notes.length;
   const because = (reason: string) =>
     open.some((claim) => claim.reason === reason);
   if (asksWhichNever(factQuestionOf(candidate.draft).prompt)) {
@@ -78,7 +79,21 @@ export function checkNotesOf(candidate: {
       text: 'ما فيه إثبات كامل: لازم كل خيار ثاني يكون صار فعلًا، والجواب ما صار أبدًا',
       alone: true,
     });
-  } else if (because('CHANGING_VALUE_WITHOUT_CURRENT_SOURCE')) {
+  }
+  if (because('WRITER_DOUBTS_CLAIM')) {
+    notes.push({
+      text: 'اللي كتب السؤال ما كان متأكد من المعلومة',
+      alone: true,
+    });
+  }
+  if (because('ONLY_SOCIAL_SOURCES')) {
+    notes.push({
+      text: 'ما لقينا إلا منشورات من مواقع التواصل، وما تكفي لحالها',
+      alone: true,
+    });
+  }
+  if (notes.length > before) return notes;
+  if (because('CHANGING_VALUE_WITHOUT_CURRENT_SOURCE')) {
     notes.push({
       text: 'معلومة تتغير، وما لقينا لها مصدر رسمي أو حديث',
       alone: true,

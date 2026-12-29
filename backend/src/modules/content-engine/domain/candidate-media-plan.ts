@@ -193,6 +193,14 @@ export interface MediaVisualCheck {
    * leaking picture may be of something else.
    */
   depictsSubject?: boolean;
+  /**
+   * On a `leaks` verdict of a real picture (`realPicture`): it would be
+   * `clear` but for its own readable name, and is still recognised without
+   * it. Only such a picture is worth a paid edit.
+   */
+  cleanable?: boolean;
+  /** Why a `leaks` picture that is not `cleanable` stays unusable. */
+  otherProblem?: string;
 }
 
 export interface CandidateMediaSlot {

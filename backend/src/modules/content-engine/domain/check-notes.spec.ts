@@ -59,6 +59,22 @@ describe('checkNotesOf', () => {
     ).toEqual([{ text, alone }]);
   });
 
+  it('says a «never» rests on social posts only: Lamborghini', () => {
+    const notes = checkNotesOf({
+      draft: choice('وش اللي ما باعته لامبورغيني؟'),
+      factVerification: facts(
+        { state: 'UNRESOLVED', reason: 'ONLY_SOCIAL_SOURCES' },
+        { state: 'UNRESOLVED', reason: 'WRITER_DOUBTS_CLAIM' },
+      ),
+    });
+    expect(notes.map((note) => note.text)).toEqual([
+      expect.stringContaining('ما صار أبدًا'),
+      expect.stringContaining('ما كان متأكد'),
+      expect.stringContaining('مواقع التواصل'),
+    ]);
+    expect(notes.every((note) => note.alone)).toBe(true);
+  });
+
   it('tells a wrong side detail as one, not as a contradicted answer', () => {
     const candidate = {
       draft: { prompt: { ar: 'وش هالبرنامج؟' } },
