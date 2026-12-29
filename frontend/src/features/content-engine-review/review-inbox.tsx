@@ -27,7 +27,7 @@ import { MediaFetchServiceNotice } from "./media-fetch-service";
 import { refusalText } from "./refusal-texts";
 import { rejectReasonsOf, type OwnerRejectReason } from "./reject-reasons";
 import { CANDIDATE_URL_PARAM } from "./review-navigation";
-import { SearchWarning } from "./search-warning";
+import { CheckNotes, SearchWarning } from "./search-warning";
 import type { InboxEntry, ReviewCandidate } from "./types";
 import { INBOX_QUERY } from "./use-inbox-count";
 import { SAME_TAP_MS, useInboxDecisions } from "./use-inbox-decisions";
@@ -340,6 +340,7 @@ function InboxQuestion({
         </p>
       )}
       {card.searchContradiction && <SearchWarning sources={card.searchContradiction.sources} />}
+      <CheckNotes notes={card.checkNotes} />
       {picture &&
         (audio ? (
           <div>

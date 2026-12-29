@@ -393,6 +393,8 @@ export interface ReviewCandidate {
   searchContradiction?: {
     sources: Array<{ name: string | null; url: string | null; excerpt: string }>;
   } | null;
+  /** What the checks could not settle; `alone`: never accepted with the whole batch. */
+  checkNotes?: Array<{ text: string; alone: boolean }>;
   factualClaims: string[];
   findings: ScreenFinding[];
   factVerification: Record<string, unknown> | null;

@@ -2357,9 +2357,10 @@ describe('a real thing with one true look (realPicture)', () => {
 
   it('asks whether the picture is the real one', async () => {
     const { service, check } = build({ looks: {} });
-    await service.enrich(real());
+    await service.enrich(real({ pictureRule: 'One charger head.' }));
     expect(check.mock.calls[0][0]).toMatchObject({
-      subject: { realPicture: true },
+      subject: { realPicture: true, pictureRule: 'One charger head.' },
+      sourceTitle: expect.any(String),
     });
   });
 
