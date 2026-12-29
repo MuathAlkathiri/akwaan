@@ -127,6 +127,14 @@ describe('زمن الطيبين: the Scope catalog', () => {
         // The owner's new families (2026-12-26).
         'duet-song',
         'song-in-drawings',
+        // Asked by ear (owner, 2026-12-29).
+        'mixed-songs',
+        'odd-singer-out',
+        'oldest-by-ear',
+        'phrase-count',
+        'song-in-reverse',
+        'view-count',
+        'where-is-the-song',
         // «وين تقع على الخط؟» (owner, 2026-12-14).
         'era-timeline',
         // القنبلة text cards (D-140 / D-141).
