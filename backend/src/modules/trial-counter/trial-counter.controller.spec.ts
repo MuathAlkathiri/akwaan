@@ -67,6 +67,10 @@ describe('POST /trial-counters', () => {
     },
   );
 
+  it('counts a press of the reply button', async () => {
+    expect((await post({ ...valid, event: 'reply-x' })).status).toBe(204);
+  });
+
   it('stores nothing about who played', async () => {
     await post(valid, { 'x-forwarded-for': '203.0.113.9' });
     const written = JSON.stringify(updateOne.mock.calls);

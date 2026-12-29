@@ -41,6 +41,7 @@ import {
 } from "./track";
 import { RESULT_GLOW, TrialFrame } from "./trial-frame";
 import { preloadTrialMedia } from "./trial-media";
+import { useReplyPost } from "./use-reply-post";
 
 /** Everything the page needs to know about a kind of challenge. */
 const CHALLENGES: {
@@ -120,6 +121,9 @@ export function TrialPage({
     dispatch({ type: "start" });
   }, [pack, count, startAtOnce]);
 
+  // Asked after the first challenge, so it is here before the result is.
+  const replyTo = useReplyPost(pack.id, state.results.length > 0);
+
   const upcoming =
     state.step === "brief" ? pack.challenges[state.index] : undefined;
   useEffect(() => preloadTrialMedia(upcoming), [upcoming]);
@@ -195,6 +199,7 @@ export function TrialPage({
             pack={pack}
             result={final.result}
             shared={final.shared}
+            replyTo={replyTo}
             rounds={state.results.map(({ winner }, at) => ({
               name: CHALLENGES[pack.challenges[at]!.kind].name,
               winner,

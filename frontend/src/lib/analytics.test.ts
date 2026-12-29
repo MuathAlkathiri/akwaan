@@ -29,6 +29,7 @@ describe("what is reported", () => {
     expect(reportedPath("/join/live-session/YQ6WBTN")).toBeNull();
     expect(reportedPath("/admin/users")).toBeNull();
     expect(reportedPath("/try/football-1")).toBe("/try/football-1");
+    expect(reportedPath("/try/football-1/r/2-1-78")).toBe("/try/football-1");
   });
 
   it("reads ?from= as a source and drops every other parameter", () => {

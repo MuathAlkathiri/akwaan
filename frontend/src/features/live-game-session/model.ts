@@ -169,6 +169,8 @@ export interface GameplayRuntimeSnapshot {
      * afterwards. Nothing else about the item travels with it.
      */
     preloadAudioUrl?: string;
+    /** The same, for a question that opens with a video clip. */
+    preloadVideoUrl?: string;
     preloadImageUrl?: string;
     /**
      * Which question is being held, counted from one. Held state is otherwise

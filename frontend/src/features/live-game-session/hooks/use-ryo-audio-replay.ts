@@ -60,9 +60,10 @@ export function useRyoAudioReplay(
   const cooldownMs = useInteractionDeadline(cooldownEndsAt) ?? 0;
 
   return {
-    // A replay belonging to another item is not this item's signal, and a
-    // sequence of zero means nothing has been authorised yet.
-    signal: options.hasAudio && sameItem && sequence > 0 ? sequence : undefined,
+    // A replay belonging to another item is not this item's signal. Nothing
+    // authorised yet is 0, not undefined: the player takes the first number it
+    // sees as its baseline, and would otherwise swallow the first replay.
+    signal: options.hasAudio ? (sameItem ? sequence : 0) : undefined,
     canRequest:
       options.hasAudio &&
       options.eligiblePhase &&

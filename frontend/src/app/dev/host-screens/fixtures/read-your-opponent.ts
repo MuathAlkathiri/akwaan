@@ -64,6 +64,26 @@ const AUDIO_ITEM = {
   ],
 };
 
+/** A question that opens with an 8-second clip. */
+const VIDEO_ITEM = {
+  id: "ryo-item-video",
+  prompt: "وش اسم هذا الترند؟",
+  answerMode: "multiple_choice",
+  media: {
+    type: "video",
+    url: "https://bench-media.test/clip.mp4",
+    durationMs: 8_000,
+  },
+  options: [
+    { id: "o1", label: "تحدي الثلج" },
+    { id: "o2", label: "تحدي المانيكان" },
+    { id: "o3", label: "رقصة الكرسي" },
+    { id: "o4", label: "قلب القارورة" },
+  ],
+};
+/** 3 s into the clip: 8 s of it and the server's 0.8 s after it, less 3. */
+const MID_CLIP = { visibleFrom: at(5_800), secondsLeft: 65.8 };
+
 /** Long mixed Arabic/English options, the kind that once got cut short. */
 const LONG_OPTIONS_AUDIO = {
   ...AUDIO_ITEM,
@@ -335,6 +355,17 @@ const phone: Record<string, PhoneBenchState> = {
       { availableActions: ["submission:create"] },
     ),
   },
+  clip: {
+    participantId: "p-a2",
+    runtime: live(
+      {
+        item: { ...VIDEO_ITEM, media: { type: "video", durationMs: 8_000 } },
+        ...MID_CLIP,
+        actor: { role: "answering", assigned: true },
+      },
+      { availableActions: ["submission:create"] },
+    ),
+  },
   "choose-long-options": {
     participantId: "p-a2",
     runtime: live(
@@ -526,6 +557,11 @@ export const readYourOpponent: MechanicBenchFixture = {
     count: live({ itemIndex: 0, visibleFrom: at(1_300), secondsLeft: 61.3 }),
     "question-image": live({ item: IMAGE_ITEM, submissions: ["decision"] }),
     "question-audio": live({ item: AUDIO_ITEM }),
+    clip: live({ item: VIDEO_ITEM, ...MID_CLIP }),
+    "question-video": live(
+      { item: VIDEO_ITEM, secondsLeft: 55 },
+      { availableActions: ["mode:request-ryo-replay"] },
+    ),
     "question-audio-long": live({ item: LONG_OPTIONS_AUDIO }),
     urgent: live({ secondsLeft: 6, submissions: ["answer"] }),
     confront: confront("trust"),

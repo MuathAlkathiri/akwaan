@@ -29,6 +29,7 @@ import {
   UploadedWorldContentAsset,
   worldContentAssetInterceptor,
   worldContentAudioInterceptor,
+  worldContentVideoInterceptor,
 } from './world-content.http';
 import { CurrentUser } from '../../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../auth/auth.types';
@@ -64,6 +65,14 @@ export class ContentItemsController {
   uploadAudio(@UploadedFile() asset?: UploadedWorldContentAsset) {
     if (!asset) throw new BadRequestException('Audio file is required');
     return envelope(this.assets.uploadContentItemAudio(asset));
+  }
+
+  @Post('upload-video')
+  @UseInterceptors(worldContentVideoInterceptor)
+  @ApiConsumes('multipart/form-data')
+  uploadVideo(@UploadedFile() asset?: UploadedWorldContentAsset) {
+    if (!asset) throw new BadRequestException('Video file is required');
+    return envelope(this.assets.uploadContentItemVideo(asset));
   }
 
   @Get()

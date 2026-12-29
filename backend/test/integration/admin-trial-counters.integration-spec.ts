@@ -132,4 +132,62 @@ describe('Admin solo trial numbers HTTP integration', () => {
         .expect(400);
     },
   );
+
+  describe('the post on X results are replies to', () => {
+    const ADMIN_PATH = '/admin/trial-reply-posts';
+    const LINK = 'https://x.com/playakwaan/status/2004857312345678901';
+    const save = (link: string, token = admin, packId = 'games-1') =>
+      request(app.getHttpServer())
+        .put(`${ADMIN_PATH}/${packId}`)
+        .set('Authorization', `Bearer ${token}`)
+        .send({ link });
+    const postOf = async (packId: string) => {
+      const response = await request(app.getHttpServer())
+        .get(`/trial-reply-posts/${packId}`)
+        .expect(200);
+      return (response.body as { data: { postId: string | null } }).data.postId;
+    };
+
+    it('is set by an admin alone', async () => {
+      await request(app.getHttpServer())
+        .put(`${ADMIN_PATH}/games-1`)
+        .send({ link: LINK })
+        .expect(401);
+      await save(LINK, user).expect(403);
+      expect(await postOf('games-1')).toBeNull();
+    });
+
+    it('keeps the number alone, for its own pack, until it is cleared', async () => {
+      await save(LINK).expect(200);
+      expect(await postOf('games-1')).toBe('2004857312345678901');
+      expect(await postOf('football-1')).toBeNull();
+      const [row] = await database
+        .db!.collection('trial_reply_posts')
+        .find()
+        .toArray();
+      expect(Object.keys(row).sort()).toEqual(['_id', 'packId', 'postId']);
+
+      await save('https://example.com/a/status/1').expect(400);
+      expect(await postOf('games-1')).toBe('2004857312345678901');
+
+      await save('').expect(200);
+      expect(await postOf('games-1')).toBeNull();
+    });
+
+    it('leaves a line in the activity log', async () => {
+      const lines = await database
+        .db!.collection('admin_audit_log')
+        .find({ action: 'TrialReplyPostAdminController.save', outcome: 'ok' })
+        .toArray();
+      expect(lines.length).toBeGreaterThan(0);
+      expect(lines[0].params).toEqual({ packId: 'games-1' });
+    });
+
+    it('refuses a pack that is not a pack id', async () => {
+      await save(LINK, admin, 'Games%201').expect(400);
+      await request(app.getHttpServer())
+        .get('/trial-reply-posts/Games%201')
+        .expect(400);
+    });
+  });
 });

@@ -17,6 +17,7 @@ export const TRIAL_EVENTS = [
   "opponent-won",
   "draw",
   "share",
+  "reply-x",
   "with-friends",
 ] as const;
 export type TrialEvent = (typeof TRIAL_EVENTS)[number];

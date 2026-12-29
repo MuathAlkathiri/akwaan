@@ -58,7 +58,8 @@ const measurementId = () => process.env.NEXT_PUBLIC_GA_ID?.trim() ?? "";
 export function reportedPath(pathname: string): string | null {
   if (/^\/(admin|dev|join|live-sessions)(\/|$)/.test(pathname)) return null;
   if (/^\/matches\/(?!new(\/|$))[^/]+/.test(pathname)) return "/matches/room";
-  return pathname;
+  // A shared result opens the trial it came from; its score is not a page.
+  return pathname.replace(/^(\/try\/[^/]+)\/r\/.*$/, "$1");
 }
 
 /** The address with only what says where the visitor came from. */
