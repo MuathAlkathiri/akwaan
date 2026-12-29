@@ -68,6 +68,11 @@ export interface MatchSelectableContentItem {
   /** «رسمسح» only: the word, to know whether the character can draw it. */
   eraserWord?: string;
   /**
+   * `metadata.familyKey`: the question family it was written in. A challenge
+   * asks different families while it can. Absent: a family of its own.
+   */
+  familyKey?: string;
+  /**
    * «احتياطي»: drawn only when this account's unseen non-reserve items cannot
    * fill the challenge. Absent means non-reserve.
    */
