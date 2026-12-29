@@ -10,6 +10,7 @@ import {
   qassaAtharHiddenPool,
 } from '../../live-game-sessions/application/start-qassa-athar-gameplay.use-case';
 import { MatchChallengeLaunchContext } from './challenge-launcher.registry';
+import { seededRandom } from './match-content-selection.service';
 import { QassaAtharChallengeLauncher } from './qassa-athar-challenge.launcher';
 
 const A = 'team-a';
@@ -329,6 +330,71 @@ describe('drawing the hidden animals', () => {
     expect(
       drawQassaAtharSecrets(dataset, ['wild'], () => 0, ['e', 'x']),
     ).toEqual(['a', 'b', 'c']);
+  });
+
+  /** Many repeatable random sources. */
+  const sources = Array.from({ length: 200 }, (_, seed) => {
+    const next = seededRandom(`draw-${seed}`);
+    return (max: number) => Math.floor(next() * max);
+  });
+  const scopeOf = (id: string) =>
+    dataset.animals.find((animal) => animal.id === id)!.scopeId;
+
+  it('takes each animal from the chosen Scope that gave the fewest', () => {
+    const three = {
+      ...dataset,
+      animals: [
+        ...dataset.animals,
+        { id: 'm', nameAr: 'm', scopeId: 'birds', values: {} },
+      ],
+    };
+    for (const source of sources) {
+      const drawn = drawQassaAtharSecrets(
+        three,
+        ['wild', 'marine', 'birds'],
+        source,
+      );
+      expect(drawn).toContain('m');
+      expect(drawn.filter((id) => ['x', 'y'].includes(id))).toHaveLength(1);
+    }
+    // Two Scopes: the first two animals never share one.
+    for (const source of sources) {
+      const drawn = drawQassaAtharSecrets(dataset, ['wild', 'marine'], source);
+      expect(scopeOf(drawn[0])).not.toBe(scopeOf(drawn[1]));
+    }
+  });
+
+  it('chooses at random between equal Scopes and inside a Scope', () => {
+    const first = new Set(
+      sources.map(
+        (source) =>
+          drawQassaAtharSecrets(dataset, ['wild', 'marine'], source)[0],
+      ),
+    );
+    expect([...first].sort()).toEqual(['a', 'b', 'c', 'd', 'e', 'x', 'y']);
+  });
+
+  it('keeps unseen animals ahead of the Scope balance', () => {
+    for (const source of sources) {
+      const drawn = drawQassaAtharSecrets(dataset, ['wild', 'marine'], source, [
+        'a',
+        'b',
+        'c',
+        'd',
+      ]);
+      expect(drawn.map(scopeOf)).toEqual(['wild', 'wild', 'wild']);
+    }
+  });
+
+  it('goes on with the other Scopes when one runs out', () => {
+    for (const source of sources) {
+      const drawn = drawQassaAtharSecrets(dataset, ['wild', 'marine'], source, [
+        'a',
+        'b',
+        'x',
+      ]);
+      expect([...drawn].sort()).toEqual(['a', 'b', 'x']);
+    }
   });
 
   it('draws fewer than three when the chosen Scopes hold fewer', () => {

@@ -165,6 +165,7 @@ export class MatchContentSelector {
       // Shared by the strata: a Scope that gave the easy question waits while
       // another can give the hard one.
       const taken = new Map<string, number>();
+      const families = new Map<string, number>();
       // Each stratum is drawn independently, and a stratum that cannot be
       // filled fails the launch with the same shortage error as any other —
       // before a runtime exists, so nothing is left half-owned.
@@ -204,7 +205,12 @@ export class MatchContentSelector {
             strata.perStratum,
             `${positionKey}#${stratum}`,
             input.matchId,
-            { selectedScopeIds: input.selectedScopeIds, appearances, taken },
+            {
+              selectedScopeIds: input.selectedScopeIds,
+              appearances,
+              taken,
+              families,
+            },
           ),
         );
       }
@@ -262,9 +268,13 @@ export class MatchContentSelector {
         playableCapacity,
       ),
     );
+    const askedFamilies = input.scopeTurn
+      ? await this.askedFamilies(playable, input.usedContentItemIds)
+      : new Map<string, number>();
     const drawBy = (
       items: MatchSelectableContentItem[],
-      scopeAppearances?: ReadonlyMap<string, number>,
+      scopeAppearances: ReadonlyMap<string, number> | undefined,
+      varyFamilies: boolean,
     ): string[] =>
       this.draw(items, target, positionKey, input.matchId, {
         selectedScopeIds: input.selectedScopeIds,
@@ -272,15 +282,25 @@ export class MatchContentSelector {
         maxMatchingItems: cap,
         subjectGuard: input.requirements.subjectGuard,
         appearances: scopeAppearances,
+        ...(varyFamilies ? { families: new Map(askedFamilies) } : {}),
       });
-    // Under a subject guard the Scope order can decide how many items fit
-    // together. Balance is a preference: where it leaves the draw short, the
-    // plain order — the one the board's readiness check used — is tried too.
+    // Under a subject guard the order can decide how many items fit together.
+    // Scope balance and family variety are preferences: where they leave the
+    // draw short, it is tried without one, then without both — the orders the
+    // board's readiness check used among them — and the longest is played.
+    // Families are given up before the Scopes.
     const draw = (items: MatchSelectableContentItem[]): string[] => {
-      const balanced = drawBy(items, appearances);
-      if (balanced.length >= target || !appearances.size) return balanced;
-      const plain = drawBy(items);
-      return plain.length > balanced.length ? plain : balanced;
+      let longest: string[] = [];
+      for (const scopeOrder of appearances.size
+        ? [appearances, undefined]
+        : [undefined]) {
+        for (const varyFamilies of [true, false]) {
+          const drawn = drawBy(items, scopeOrder, varyFamilies);
+          if (drawn.length >= target) return drawn;
+          if (drawn.length > longest.length) longest = drawn;
+        }
+      }
+      return longest;
     };
     // A song's opening beside its singer gives the answer away, whichever
     // challenge asked first. A preference: with too little else left, the
@@ -332,6 +352,23 @@ export class MatchContentSelector {
       return new Set();
     const used = await this.items.findByIds(usedContentItemIds);
     return new Set(used.flatMap((item) => songTagsOf(item)));
+  }
+
+  /**
+   * How often each family was asked in the turns already played, for a
+   * mechanic that draws one question a turn: its draws share no memory, only
+   * the list of what was shown.
+   */
+  private async askedFamilies(
+    pool: readonly MatchSelectableContentItem[],
+    usedContentItemIds: readonly string[],
+  ): Promise<Map<string, number>> {
+    const asked = new Map<string, number>();
+    if (!usedContentItemIds.length || !pool.some((item) => item.familyKey))
+      return asked;
+    for (const item of await this.items.findByIds([...usedContentItemIds]))
+      countFamily(asked, item.metadata?.familyKey);
+    return asked;
   }
 
   /**
@@ -414,6 +451,10 @@ export class MatchContentSelector {
    * Scope that appeared in the fewest challenges of this World goes first, and
    * after that the seeded shuffle decides. Deliberately not a weighting engine.
    *
+   * Inside the Scope whose turn it is, the next question is of the family this
+   * challenge asked the fewest times (owner, 2026-12-29); between equals the
+   * shuffle decides. It never changes which Scope or tier gives the question.
+   *
    * Under a subject guard it may return fewer than `required`; the caller says why.
    */
   private draw(
@@ -430,6 +471,11 @@ export class MatchContentSelector {
       appearances?: ReadonlyMap<string, number>;
       /** Items each Scope has given this challenge; shared between strata. */
       taken?: Map<string, number>;
+      /**
+       * Questions each family has given this challenge; shared between strata.
+       * Left out, the draw does not look at families.
+       */
+      families?: Map<string, number>;
     },
   ): string[] {
     const random = seededRandom(`${matchId}:${positionKey}`);
@@ -476,6 +522,7 @@ export class MatchContentSelector {
       return keys.some((key) => against.has(key));
     };
     const taken = rotation?.taken ?? new Map<string, number>();
+    const families = rotation?.families;
     const take = (item: MatchSelectableContentItem): void => {
       if (cap?.predicate(item)) matchedCount += 1;
       if (guard) {
@@ -484,21 +531,31 @@ export class MatchContentSelector {
         if (guard.guards(item)) for (const key of keys) guardedKeys.add(key);
       }
       taken.set(item.scopeId, (taken.get(item.scopeId) ?? 0) + 1);
+      if (families) countFamily(families, item.familyKey);
       selected.push(item.id);
     };
-    /** The Scope's next usable item; what it skips can never be used again. */
-    const nextUsable = (
+    /** Removes and returns the first of the least asked family's `usable` items. */
+    const pickFrom = (
       bucket: MatchSelectableContentItem[],
+      usable: (item: MatchSelectableContentItem) => boolean,
     ): MatchSelectableContentItem | undefined => {
-      while (bucket.length > 0) {
-        const candidate = bucket.shift()!;
-        if (cap?.predicate(candidate) && matchedCount >= maxMatching) continue;
-        if (!clashes(candidate)) return candidate;
+      let best = -1;
+      let fewest = Infinity;
+      for (let index = 0; index < bucket.length && fewest > 0; index += 1) {
+        // An item without a family is a family of its own, so never asked yet.
+        const asked = families?.get(bucket[index].familyKey ?? '') ?? 0;
+        if (asked >= fewest || !usable(bucket[index])) continue;
+        best = index;
+        fewest = asked;
       }
-      return undefined;
+      return best === -1 ? undefined : bucket.splice(best, 1)[0];
     };
+    const isUsable = (candidate: MatchSelectableContentItem): boolean =>
+      !(cap?.predicate(candidate) && matchedCount >= maxMatching) &&
+      !clashes(candidate);
+    /** `tiers` in order: a Scope gives from a later one only without an earlier. */
     const fillFrom = (
-      buckets: Map<string, MatchSelectableContentItem[]>,
+      ...tiers: Map<string, MatchSelectableContentItem[]>[]
     ): void => {
       while (selected.length < required) {
         const fewestFirst = [...scopes].sort(
@@ -506,10 +563,12 @@ export class MatchContentSelector {
         );
         let item: MatchSelectableContentItem | undefined;
         for (const scopeId of fewestFirst) {
-          item = nextUsable(buckets.get(scopeId) ?? []);
+          for (const buckets of tiers) {
+            item ??= pickFrom(buckets.get(scopeId) ?? [], isUsable);
+          }
           if (item) break;
         }
-        // Nothing usable is left in this tier.
+        // Nothing usable is left here.
         if (!item) break;
         take(item);
       }
@@ -525,25 +584,18 @@ export class MatchContentSelector {
      * because both teams meeting the same Scope is the rule that mechanic is
      * built on. The reserve item still comes after that Scope's fresh ones.
      */
+    const tier = (fallback: boolean) =>
+      new Map(
+        [...byScope].map(([scopeId, bucket]) => [
+          scopeId,
+          bucket.filter((item) => Boolean(item.isFallback) === fallback),
+        ]),
+      );
+    const fresh = tier(false);
+    const reserve = tier(true);
     if (rotation?.scopeTurn) {
-      for (const scopeId of scopes) {
-        const bucket = byScope.get(scopeId) ?? [];
-        byScope.set(scopeId, [
-          ...bucket.filter((item) => !item.isFallback),
-          ...bucket.filter((item) => item.isFallback),
-        ]);
-      }
-      fillFrom(byScope);
+      fillFrom(fresh, reserve);
     } else {
-      const tier = (fallback: boolean) =>
-        new Map(
-          [...byScope].map(([scopeId, bucket]) => [
-            scopeId,
-            bucket.filter((item) => Boolean(item.isFallback) === fallback),
-          ]),
-        );
-      const fresh = tier(false);
-      const reserve = tier(true);
       const targetPreferred =
         cap?.preferAtLeast && cap.preferAtLeast > 0
           ? Math.min(cap.preferAtLeast, maxMatching, required)
@@ -565,13 +617,11 @@ export class MatchContentSelector {
           if (matchedCount >= targetPreferred || selected.length >= required) {
             break;
           }
-          const bucket = buckets.get(scopeId);
-          if (!bucket?.length) continue;
-          const idx = bucket.findIndex(
+          const item = pickFrom(
+            buckets.get(scopeId) ?? [],
             (candidate) => cap.predicate(candidate) && !clashes(candidate),
           );
-          if (idx === -1) continue;
-          take(bucket.splice(idx, 1)[0]);
+          if (item) take(item);
         }
       };
       if (targetPreferred > 0) {
@@ -587,6 +637,11 @@ export class MatchContentSelector {
     }
     return selected;
   }
+}
+
+/** One more question of this family; an item without one is never counted. */
+function countFamily(counts: Map<string, number>, familyKey?: string): void {
+  if (familyKey) counts.set(familyKey, (counts.get(familyKey) ?? 0) + 1);
 }
 
 /**
@@ -702,6 +757,9 @@ export function toMatchSelectable(
       : {}),
     ...(payload.variant === 'eraser' && typeof payload.word === 'string'
       ? { eraserWord: payload.word }
+      : {}),
+    ...(document.metadata?.familyKey
+      ? { familyKey: document.metadata.familyKey }
       : {}),
     ...(document.isFallback === true ? { isFallback: true } : {}),
   };
