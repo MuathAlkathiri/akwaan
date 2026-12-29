@@ -2,6 +2,7 @@ import {
   asksWhichNever,
   factQuestionOf,
   isCurrentSource,
+  isSocialSource,
   questionStatesNumberOf,
 } from './fact-question';
 
@@ -42,6 +43,20 @@ describe('isCurrentSource', () => {
     expect(isCurrentSource({ ...row, official: true })).toBe(true);
     expect(isCurrentSource({ ...row, publishedAt: '2026-03-01' })).toBe(true);
     expect(isCurrentSource({ ...row, publishedAt: '2024-03-01' })).toBe(false);
+  });
+});
+
+describe('isSocialSource', () => {
+  it.each([
+    ['https://www.instagram.com/p/1/', true],
+    ['https://m.facebook.com/lamborghini', true],
+    ['https://old.reddit.com/r/cars', true],
+    ['https://www.pinterest.co.uk/pin/1', true],
+    ['https://youtu.be/abc', true],
+    ['https://www.lamborghini.com/en-en', false],
+    ['https://www.netflix.com/title/1', false],
+  ])('%s: %s', (url, expected) => {
+    expect(isSocialSource({ url })).toBe(expected);
   });
 });
 

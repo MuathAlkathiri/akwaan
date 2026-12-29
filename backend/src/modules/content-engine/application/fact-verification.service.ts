@@ -12,7 +12,9 @@ import {
 import {
   asksWhichNever,
   isCurrentSource,
+  isSocialSource,
   questionStatesNumberOf,
+  writerDoubts,
 } from '../domain/fact-question';
 import { FactEvidenceAssessorService } from './fact-evidence-assessor.service';
 
@@ -139,12 +141,25 @@ export class FactVerificationService {
         reason: 'EVIDENCE_RETRIEVER_UNAVAILABLE',
       };
     }
+    // Nothing is paid to look up what its own writer was not sure of.
+    if (writerDoubts(claim)) {
+      return {
+        claim,
+        state: 'UNRESOLVED',
+        evidence: [],
+        attempts: 0,
+        reason: 'WRITER_DOUBTS_CLAIM',
+      };
+    }
     const evidence: RetrievedFactEvidence[] = [];
     let attempts = 0;
     let retrievalFailed = false;
     let failure: string | undefined;
+    // A post is kept for the owner to read, and decides nothing either way.
     const decisive = () =>
-      evidence.filter((row) => row.relation !== 'mentions');
+      evidence.filter(
+        (row) => row.relation !== 'mentions' && !isSocialSource(row),
+      );
     // WhatsApp's «30 seconds» was SUPPORTED by old pages while its help page
     // says 90: a value that can change needs a source that speaks for today.
     const changes = () => evidence.some((row) => row.claimChanges);
@@ -195,10 +210,10 @@ export class FactVerificationService {
         });
       }
     }
-    const contradicts = evidence.filter(
+    const contradicts = decisive().filter(
       (row) => row.relation === 'contradicts',
     );
-    const supporting = evidence.some((row) => row.relation === 'supports');
+    const supporting = decisive().some((row) => row.relation === 'supports');
     // Sources that disagree are a question for a person, not a verdict: a
     // Black Ops Cold War weapon page "contradicted" that the Stoner 63 is in
     // Black Ops while the Call of Duty Wiki said it is.
@@ -229,14 +244,22 @@ export class FactVerificationService {
         reason: 'RETRIEVED_EVIDENCE_CONTRADICTS_CLAIM',
       };
     }
-    const supports = evidence.filter((row) => row.relation === 'supports');
-    if (supports.length) {
+    if (supporting) {
       return {
         claim,
         state: 'SUPPORTED',
         evidence,
         attempts,
         reason: 'RETRIEVED_EVIDENCE_SUPPORTS_CLAIM',
+      };
+    }
+    if (evidence.some((row) => row.relation !== 'mentions')) {
+      return {
+        claim,
+        state: 'UNRESOLVED',
+        evidence,
+        attempts,
+        reason: 'ONLY_SOCIAL_SOURCES',
       };
     }
     if (retrievalFailed && !evidence.length) {

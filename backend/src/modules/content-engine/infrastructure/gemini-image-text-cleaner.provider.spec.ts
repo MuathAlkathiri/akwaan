@@ -209,6 +209,32 @@ describe('GeminiImageTextCleanerProvider', () => {
     expect(result.mimetype).toBe('image/png');
   });
 
+  it.each([
+    [403, true],
+    [500, false],
+  ])(
+    'says whether a refused request is free: HTTP %i',
+    async (status, free) => {
+      const provider = new GeminiImageTextCleanerProvider(
+        configOf({ ENGINE_GEMINI_IMAGE_CLEAN_API_KEY: 'AIza-test' }),
+        async () =>
+          ({
+            ok: false,
+            status,
+            text: async () => 'SAFETY: requesting to remove watermarks',
+          }) as unknown as Response,
+      );
+      await expect(
+        provider.cleanLeakedText({
+          imageBytes: TINY_PNG,
+          mimetype: 'image/png',
+          subject: 'Dior box',
+          forbiddenTerms: ['Dior'],
+        }),
+      ).rejects.toMatchObject({ definitelyNotBilled: free });
+    },
+  );
+
   it('redacts API key from HTTP error messages', async () => {
     const mockFetch: typeof fetch = async () =>
       ({

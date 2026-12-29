@@ -1884,6 +1884,7 @@ describe('a real thing with one true look (realPicture)', () => {
     identity: 'confirmed',
     rivalName: '',
     subjectView: 'clear',
+    recognisableWithoutName: true,
     severalSubjects: false,
     followsPictureRule: true,
     reason: 'the bird logo',
@@ -1956,6 +1957,62 @@ describe('a real thing with one true look (realPicture)', () => {
       expect(await seenAs({ identity: 'different' })).toBe('off-subject');
       expect(await seenAs({ identity: 'cannot-tell' })).toBe('off-subject');
       expect(await seenAs({})).toBe('clear');
+    });
+
+    // kk1230-brands-bomb (2026-12-30): seven paid edits, none usable.
+    describe('says whether a paid edit of its name could save it', () => {
+      const tiffany = {
+        ...bag,
+        acceptedAnswers: ['تيفاني', 'Tiffany'],
+        subject: { ...bag.subject, name: 'Tiffany shopping bag' },
+      };
+      const leak = (over: object) =>
+        build({
+          reply: {
+            ...good,
+            leaks: true,
+            readableText: 'TIFFANY & CO.',
+            ...over,
+          },
+        }).service.check(tiffany);
+
+      it('yes for the right bag with only its own name on it', async () => {
+        expect(await leak({})).toMatchObject({
+          status: 'leaks',
+          hasReadableText: true,
+          cleanable: true,
+        });
+      });
+
+      it.each([
+        [
+          'a HERMÈS bag',
+          { readableText: 'HERMÈS', rivalName: 'HERMÈS' },
+          'HERMÈS',
+        ],
+        [
+          'another brand by its colour',
+          { identity: 'different' },
+          'other than',
+        ],
+        ['nothing confirmed', { identity: 'cannot-tell' }, 'confirms'],
+        ['a covered bag', { subjectView: 'blocked' }, 'covered'],
+        ['a row of brands', { severalSubjects: true }, 'several'],
+        ['not the family’s kind', { followsPictureRule: false }, 'family'],
+        ['a watermark', { overlaidText: true }, 'watermark'],
+        [
+          'a plain beige box (Louboutin)',
+          { recognisableWithoutName: false },
+          'name is gone',
+        ],
+        ['no answer', { recognisableWithoutName: undefined }, 'name is gone'],
+      ])('no for %s', async (_case, over, why) => {
+        const verdict = await leak(over);
+        expect(verdict).toMatchObject({ status: 'leaks', cleanable: false });
+        expect(verdict.otherProblem?.toLowerCase()).toContain(
+          why.toLowerCase(),
+        );
+      });
     });
 
     it.each([

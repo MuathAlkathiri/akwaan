@@ -470,6 +470,12 @@ export class GeminiImageTextCleanerProvider {
       throw new MediaProviderError(
         'GEMINI_IMAGE_CLEAN_HTTP_ERROR',
         `Gemini image text cleaning responded ${response.status}: ${sanitizedBody}`,
+        undefined,
+        // Read 2026-12-30: Google bills no tokens for an HTTP 4xx
+        // (aistudio.google.com/docs/billing), and OpenRouter charges nothing
+        // for an image request that returned no image (zero completion
+        // insurance).
+        response.status >= 400 && response.status < 500,
       );
     }
 
