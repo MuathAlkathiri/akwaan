@@ -21,7 +21,7 @@
 - ممنوع أي خطوط أو مطار أو مدينة من إسرائيل.
 
 ## Pictures
-Families that show a picture (3): «وش هالخطوط؟»، «وش هالطيارة؟»، «وش هالشي في المطار؟».
+Families that show a real picture (6): «وش هالخطوط؟»، «وش هالطيارة؟»، «وش هالشي في المطار؟»، «وش هالمطار؟»، «من شباك الطيارة»، «زي أي خطوط؟».
 Each is `realPicture`: the engine searches for the real picture and never makes
 one, looks at it before attaching it, and refuses a generated, redrawn or
 look-alike one. Without such a picture the question is dropped.
@@ -30,7 +30,8 @@ look-alike one. Without such a picture the question is dropped.
 No family here asks about a fact that changes by itself.
 
 ## Families
-Approved by the owner, 2026-12-27. The examples of that review are samples, not
+Approved by the owner, 2026-12-27, and in two more rounds on 2026-12-28 and
+2026-12-29, which also paused the dull ones. The examples of that review are samples, not
 checked facts, so none is written here as an item: every fact goes through the
 engine's fact check. The drawing families («ارسمها وهي تطير»، «في المطار») are not here: their challenge
 is not in code (see `SCOPE.md`).
@@ -39,18 +40,25 @@ is not in code (see `SCOPE.md`).
 |---|---|---|---|---|---|---|
 | `airline-tail` | وش هالخطوط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `aircraft-name` | وش هالطيارة؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
-| `airport-object` | وش هالشي في المطار؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `airport-object` | وش هالشي في المطار؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
 | `plane-secrets` | أسرار الطيارة | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `pilot-words` | كلام الطيارين | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
-| `airport-code-city` | رمز أي مدينة؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `airport-code-city` | من وين لوين؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `flight-firsts` | أول مرة في السما | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `aircraft-number` | أرقام الطيارات | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `aviation-year` | متى صارت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `airport-distance` | كم بينهم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `aviation-year` | متى صارت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `airport-distance` | كم كيلو بينهم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `airport-look` | وش هالمطار؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `from-the-window` | من شباك الطيارة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `what-if-flight` | وش يصير لو؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `happened-in-air` | صار في الجو | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `crew-uniform` | زي أي خطوط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
+| `airport-call` | نداء المطار | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
-`airport-distance` (2026-12-28) is fed by the engine's fact store: its
-`factRecipe` names the dataset and the code works out every number. It opens by
-itself once the store is on and holds its facts.
+`airport-distance` and `airport-code-city` («من وين لوين؟») are fed by the
+engine's fact store: each `factRecipe` names a dataset and the code writes every
+number and option. They open by themselves once the store is on and an admin has
+started their collection job, which searches nothing and costs nothing.
 
 ## Machine-Readable Family Catalog
 
@@ -147,7 +155,8 @@ itself once the store is on and holds its facts.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-28: مدرسية أو صعبة. مكانها «من شباك الطيارة».",
       "variants": [
         {
           "key": "ground",
@@ -228,9 +237,9 @@ itself once the store is on and holds its facts.
     },
     {
       "familyKey": "airport-code-city",
-      "name": "رمز أي مدينة؟",
-      "description": "رمز المطار الدولي المكتوب على شنطتك، والجواب المدينة. بس الرموز اللي ما تشبه اسم المدينة لا بالعربي ولا بالإنجليزي. رمز حروفه من اسم المدينة ممنوع.",
-      "playerSolve": "مكتوب على شنطتك، بس هل انتبهت؟",
+      "name": "من وين لوين؟",
+      "description": "رمزين مطار زي ما تنكتب على التذكرة، والجواب الرحلة. الكود يكتب السؤال والخيارات من قائمة مطارات مفتوحة: مدينتين انطلاق في مدينتين وصول، فلازم تقرأ الرمزين. دخلت فيها عائلة «رمز أي مدينة؟» (المالك 2026-12-28).",
+      "playerSolve": "تعرف نصها، وتستنتج الباقي من الحروف.",
       "modality": "text",
       "evidenceType": "none",
       "scalability": "HIGH",
@@ -242,20 +251,51 @@ itself once the store is on and holds its facts.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "تنفتح لحالها إذا اشتغل مخزن الحقائق وصار لها حقائق مؤكدة (2026-12-29).",
       "variants": [
+        {
+          "key": "ticket",
+          "name": "على التذكرة",
+          "brief": "«التذكرة مكتوب عليها {رمز} ثم {رمز}، وين الرحلة؟»"
+        },
+        {
+          "key": "trip",
+          "name": "رحلة",
+          "brief": "«رحلة {رمز} ثم {رمز}، من وين لوين؟»"
+        },
         {
           "key": "arab-code",
           "name": "مدينة عربية",
-          "brief": "«{رمز} رمز مطار أي مدينة؟» لمدينة عربية، مثل ELQ وEAM وHBE."
+          "brief": "«{رمز} رمز مطار أي مدينة؟» لمدينة عربية، مثل ELQ وEAM وHBE.",
+          "status": "paused",
+          "pausedReason": "دخلت في «من وين لوين؟» (المالك 2026-12-28)."
         },
         {
           "key": "world-code",
           "name": "مدينة عالمية",
-          "brief": "«{رمز} رمز مطار أي مدينة؟» لوجهة مشهورة، مثل YYZ وORD وMCO."
+          "brief": "«{رمز} رمز مطار أي مدينة؟» لوجهة مشهورة، مثل YYZ وORD وMCO.",
+          "status": "paused",
+          "pausedReason": "دخلت في «من وين لوين؟» (المالك 2026-12-28)."
         }
       ],
-      "capacity": 80
+      "factRecipe": {
+        "kind": "computed",
+        "opensWithFacts": true,
+        "dataset": "airport-routes",
+        "asks": [
+          {
+            "variant": "ticket",
+            "value": "text",
+            "prompt": "التذكرة مكتوب عليها {name}، وين الرحلة؟"
+          },
+          {
+            "variant": "trip",
+            "value": "text",
+            "prompt": "رحلة {name}، من وين لوين؟"
+          }
+        ]
+      }
     },
     {
       "familyKey": "flight-firsts",
@@ -332,7 +372,8 @@ itself once the store is on and holds its facts.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-28: مدرسية أو صعبة. مكانها «كم كيلو بينهم؟».",
       "variants": [
         {
           "key": "airline",
@@ -349,9 +390,9 @@ itself once the store is on and holds its facts.
     },
     {
       "familyKey": "airport-distance",
-      "name": "كم بينهم؟",
+      "name": "كم كيلو بينهم؟",
       "description": "المسافة بخط مستقيم بين مدينتين معروفتين، من إحداثيات المطارات. الكود يحسب الرقم، والسؤال يقول «بخط مستقيم».",
-      "playerSolve": "تقيسها على رحلة ركبتها.",
+      "playerSolve": "سافرتها أو تعرف كم ساعة تاخذ، فتقيس عليها.",
       "modality": "numeric-estimation",
       "evidenceType": "none",
       "closestSliderMode": "numeric-range",
@@ -386,6 +427,202 @@ itself once the store is on and holds its facts.
           }
         ]
       }
+    },
+    {
+      "familyKey": "airport-look",
+      "name": "وش هالمطار؟",
+      "description": "صورة حقيقية لمطار فيه شي يميزه وما هو في غيره: شلال أو مجسم أو سقف. الجواب المدينة أو اسم المطار. المطارات اللي يمر عليها المسافر السعودي. imageKind «place». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "playerSolve": "مريت عليه، أو شفته بسناب أحد.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "inside",
+          "name": "من جوا",
+          "brief": "A real photo of the inside of a famous airport showing the one thing it is known for, with no airport or city name readable.",
+          "prompt": "وش هالمطار؟"
+        },
+        {
+          "key": "outside",
+          "name": "من برا",
+          "brief": "A real photo of the outside or roof of a famous airport known by its shape, with no name readable.",
+          "prompt": "مطار أي مدينة؟"
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "from-the-window",
+      "name": "من شباك الطيارة",
+      "description": "صورة جوية حقيقية لمدينة يعرفها الكل من فوق، فيها معلم واحد واضح. الجواب المدينة. ما فيها كتابة ولا خريطة. imageKind «place».",
+      "playerSolve": "نظرة وحدة وتعرف وين بتنزل.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "landmark",
+          "name": "معلم من فوق",
+          "brief": "A real aerial photo of a world-famous city showing its one unmistakable landmark from above.",
+          "prompt": "وش هالمدينة من فوق؟"
+        },
+        {
+          "key": "shape",
+          "name": "شكل المدينة",
+          "brief": "A real aerial photo of a famous city or island known by its shape from above.",
+          "prompt": "وين بتنزل الطيارة؟"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "what-if-flight",
+      "name": "وش يصير لو؟",
+      "description": "شي كلنا فكرنا فيه في الطيارة، والجواب من جهة طيران رسمية أو شركة تصنع الطيارات. جواب يطمّن مو يخوّف. الخيارات الغلط أشياء تنقال في الأفلام. ولا كلمة من الجواب تنكتب في السؤال.",
+      "playerSolve": "كلنا فكرنا فيها عند الشباك.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "cabin",
+          "name": "في المقصورة",
+          "brief": "«وش يصير لو {راكب سوّى شي}؟»"
+        },
+        {
+          "key": "plane",
+          "name": "للطيارة",
+          "brief": "«وش يصير لو {صار شي للطيارة}؟»"
+        }
+      ],
+      "capacity": 35
+    },
+    {
+      "familyKey": "happened-in-air",
+      "name": "صار في الجو",
+      "description": "قصة حقيقية صارت في رحلة وانتهت بخير. ممنوع أي حادث مات فيه أحد، وممنوع الخطف والحرب. لكل قصة مصدرين مستقلين. ولا كلمة من الجواب تنكتب في السؤال.",
+      "playerSolve": "قصة كأنها فلم، بس صدق وانتهت بخير.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "why",
+          "name": "ليش؟",
+          "brief": "«ليش {صار شي} في رحلة {وصف}؟»"
+        },
+        {
+          "key": "where-landed",
+          "name": "وين نزلت؟",
+          "brief": "«{كابتن أو رحلة} وين نزّل الطيارة؟»"
+        },
+        {
+          "key": "what-found",
+          "name": "وش لقوا؟",
+          "brief": "«وش {لقوا أو نسوا} في الطيارة؟»"
+        }
+      ],
+      "capacity": 35
+    },
+    {
+      "familyKey": "crew-uniform",
+      "name": "زي أي خطوط؟",
+      "description": "صورة رسمية من شركة الطيران نفسها لزي طاقمها. الزي هو السؤال، مو الشخص. imageKind «person».",
+      "playerSolve": "تشوف الزي وتعرف الشركة قبل الشعار.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تنتظر صور رسمية يختارها المالك: البحث ما يضمن إن الصورة من الشركة نفسها، وفيها وجوه ناس (2026-12-29).",
+      "variants": [
+        {
+          "key": "uniform",
+          "name": "زي الطاقم",
+          "brief": "The airline's own official picture of its cabin crew uniform, no name or logo readable.",
+          "prompt": "زي أي خطوط؟"
+        }
+      ],
+      "capacity": 15
+    },
+    {
+      "familyKey": "airport-call",
+      "name": "نداء المطار",
+      "description": "نداء يعرفه كل مسافر، يقوله إنسان، من 2 إلى 4 ثواني.",
+      "playerSolve": "كل واحد فينا يقلدها أصلًا.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "تنتظر مقاطع حقيقية يسمعها المالك ويعتمدها (2026-12-29).",
+      "variants": [
+        {
+          "key": "call",
+          "name": "نداء",
+          "brief": "نداء مطار أو كلام طاقم، من تسجيل حقيقي",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 12
     }
   ]
 }

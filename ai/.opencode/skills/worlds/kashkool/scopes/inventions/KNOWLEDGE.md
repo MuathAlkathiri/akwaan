@@ -20,7 +20,7 @@
 - قصة «اخترعوه بالصدفة» كثير منها مو صحيح: لازم مصدر أول.
 
 ## Pictures
-Families that show a picture (2): «وش هالشي من قريب؟»، «أول نسخة منه».
+Families that show a real picture (4): «وش هالشي من قريب؟»، «أول نسخة منه»، «وش هالشي بالأشعة؟»، «رموز حولك».
 Each is `realPicture`: the engine searches for the real picture and never makes
 one, looks at it before attaching it, and refuses a generated, redrawn or
 look-alike one. Without such a picture the question is dropped.
@@ -29,7 +29,8 @@ look-alike one. Without such a picture the question is dropped.
 No family here asks about a fact that changes by itself.
 
 ## Families
-Approved by the owner, 2026-12-27. The examples of that review are samples, not
+Approved by the owner, 2026-12-27, and in two more rounds on 2026-12-28 and
+2026-12-29, which also paused the dull ones. The examples of that review are samples, not
 checked facts, so none is written here as an item: every fact goes through the
 engine's fact check. The drawing families («أشياء البيت»، «اختراعات كبيرة») are not here: their challenge
 is not in code (see `SCOPE.md`).
@@ -37,12 +38,17 @@ is not in code (see `SCOPE.md`).
 | Family | Name | اقرأ خصمك | مين أقرب | القنبلة | Answer modes | Status |
 |---|---|---|---|---|---|---|
 | `object-up-close` | وش هالشي من قريب؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
-| `first-version-photo` | أول نسخة منه | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
-| `hidden-use` | وش فايدته؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `first-version-photo` | أول نسخة منه | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
+| `hidden-use` | وش فايدته؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `before-invention` | قبل ما يخترعونه | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `which-is-older` | مين أقدم؟ | GOOD | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
-| `patent-year` | متى تسجّل الاختراع؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `first-version-number` | أول نسخة بالأرقام | DO_NOT_FORCE | GOOD | DO_NOT_FORCE | closest | active |
+| `patent-year` | متى تسجّل الاختراع؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `first-version-number` | أول نسخة بالأرقام | DO_NOT_FORCE | GOOD | DO_NOT_FORCE | closest | paused |
+| `was-for-other` | كان لشي ثاني | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `by-mistake` | اختراع بالغلط | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `xray-thing` | وش هالشي بالأشعة؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `symbols-around` | رموز حولك | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `measure-by-eye` | قسها بعينك | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 
 ## Machine-Readable Family Catalog
 
@@ -104,7 +110,8 @@ is not in code (see `SCOPE.md`).
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-28: مدرسية أو صعبة. مكانها «وش هالشي بالأشعة؟».",
       "variants": [
         {
           "key": "museum",
@@ -131,7 +138,8 @@ is not in code (see `SCOPE.md`).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-28: مدرسية أو صعبة. مكانها «كان لشي ثاني».",
       "variants": [
         {
           "key": "why-there",
@@ -172,7 +180,9 @@ is not in code (see `SCOPE.md`).
         {
           "key": "was-something",
           "name": "كان شي ثاني",
-          "brief": "«{شي} كان لوش قبل؟»"
+          "brief": "«{شي} كان لوش قبل؟»",
+          "status": "paused",
+          "pausedReason": "مكانه عائلة «كان لشي ثاني» (2026-12-29)."
         },
         {
           "key": "idea-from",
@@ -225,7 +235,8 @@ is not in code (see `SCOPE.md`).
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-28: مدرسية أو صعبة. مكانها «قسها بعينك».",
       "variants": [
         {
           "key": "home-patent",
@@ -257,7 +268,8 @@ is not in code (see `SCOPE.md`).
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-28: مدرسية أو صعبة. مكانها «قسها بعينك».",
       "variants": [
         {
           "key": "time",
@@ -271,6 +283,188 @@ is not in code (see `SCOPE.md`).
         }
       ],
       "capacity": 35
+    },
+    {
+      "familyKey": "was-for-other",
+      "name": "كان لشي ثاني",
+      "description": "شي نستخدمه كل يوم وانصنع أول لغرض ثاني. الخيارات الغلط أغراض تنصدق من نفس الزمن. لكل قصة مصدرين مستقلين. القصة اللي يكذّبها المصدر الأول ممنوعة. ولا كلمة من الجواب تنكتب في السؤال.",
+      "playerSolve": "تستخدمه كل يوم وما تدري إنه كان شي ثاني.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "first-for",
+          "name": "كان لوش؟",
+          "brief": "«{شي} كان أول شي لوش؟»"
+        },
+        {
+          "key": "made-for",
+          "name": "انصنع لمين؟",
+          "brief": "«{شي} انصنع أول لمين؟»"
+        },
+        {
+          "key": "used-as",
+          "name": "وش كانوا يسوون فيه؟",
+          "brief": "«وش كانوا يسوون بـ{شي} أول؟»"
+        }
+      ],
+      "capacity": 35
+    },
+    {
+      "familyKey": "by-mistake",
+      "name": "اختراع بالغلط",
+      "description": "شي مشهور طلع بالغلط وهم يدورون شي ثاني. الخيارات الغلط أشياء كانوا يقدرون يدورونها. لكل قصة مصدرين مستقلين. القصص المشكوك فيها ممنوعة. ولا كلمة من الجواب تنكتب في السؤال.",
+      "playerSolve": "غلطة وحدة وصارت ثروة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "wanted",
+          "name": "وش كانوا يبون؟",
+          "brief": "«وش كانوا يبون يخترعون يوم طلع {شي}؟»"
+        },
+        {
+          "key": "was-first",
+          "name": "وش كان بالأصل؟",
+          "brief": "«{شي} وش كان بالأصل؟»"
+        },
+        {
+          "key": "what-happened",
+          "name": "وش الغلطة؟",
+          "brief": "«وش الغلطة اللي طلّعت {شي}؟»"
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "xray-thing",
+      "name": "وش هالشي بالأشعة؟",
+      "description": "صورة أشعة حقيقية لشي في كل بيت، شكله يدل على شي واحد. ممنوع أشعة إنسان أو سلاح، وممنوع صورة ملوّنة بالكمبيوتر كأنها أشعة. imageKind «object».",
+      "playerSolve": "شي ببيتك كل يوم، بس شكله غريب ثانيتين.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "home",
+          "name": "من البيت",
+          "brief": "A real X-ray image of one household appliance or tool everyone owns.",
+          "prompt": "وش هالشي بالأشعة؟"
+        },
+        {
+          "key": "small",
+          "name": "من شنطتك أو ألعابك",
+          "brief": "A real X-ray image of one small everyday object or toy.",
+          "prompt": "وش هالشي بالأشعة؟"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "symbols-around",
+      "name": "رموز حولك",
+      "description": "رمز دولي رسمي نشوفه كل يوم على الملابس والعلب والكراتين، من ملفه المعياري وبدون كلام. الجواب معناه بكلمتين إلى أربع، والخيارات الغلط معاني رموز ثانية من نفس المكان. رموز أزرار الأجهزة مكانها نطاق تقنية. imageKind «other». ولا كلمة من الجواب تنكتب في السؤال.",
+      "playerSolve": "على ثوبك الحين، ومحد يعرف وش يقول.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "laundry",
+          "name": "على الملابس",
+          "brief": "The official standard laundry-care symbol, alone and without text. «وش يعني هالرمز على ثوبك؟»"
+        },
+        {
+          "key": "package",
+          "name": "على العلب",
+          "brief": "The official standard symbol printed on food or plastic packaging, alone and without text. «وش يعني هالرمز على العلبة؟»"
+        },
+        {
+          "key": "carton",
+          "name": "على الكراتين",
+          "brief": "The official standard handling symbol printed on shipping cartons, alone and without text. «وش يعني هالرمز على الكرتون؟»"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "measure-by-eye",
+      "name": "قسها بعينك",
+      "description": "مقاس قياسي رسمي لشي نشوفه أو نلعب فيه، من الجهة اللي تحدد المقاس. مقاس واحد بس معتمد، والوحدة في السؤال. ممنوع شي مقاساته تختلف من مكان لمكان. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
+      "playerSolve": "تقيسها بيدك قدامهم وأنت تفكر.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "hand-size",
+          "name": "شي بيدك",
+          "brief": "«كم سنتي طول {شي}؟»"
+        },
+        {
+          "key": "sport",
+          "name": "ملعب أو لعبة",
+          "brief": "«كم متر {طول أو ارتفاع} {ملعب}؟»"
+        },
+        {
+          "key": "weight",
+          "name": "وزنه",
+          "brief": "«كم جرام وزن {شي}؟» والوزن القانوني رقم واحد مو مدى."
+        }
+      ],
+      "capacity": 40
     }
   ]
 }

@@ -20,7 +20,7 @@
 - اسم العطر ينكتب بالعربي بأكثر من شكل، فينقبل كله ومعه الإنجليزي.
 
 ## Pictures
-Families that show a picture (4): «شعار مين؟»، «وش هالعطر؟»، «المنتج من أي ماركة؟»، «تذكّر لون الشعار».
+Families that show a real picture (7): «شعار مين؟»، «وش هالعطر؟»، «المنتج من أي ماركة؟»، «تذكّر لون الشعار»، «كيس مين؟»، «وش هالمحل؟»، «ربع الشعار».
 Each is `realPicture`: the engine searches for the real picture and never makes
 one, looks at it before attaching it, and refuses a generated, redrawn or
 look-alike one. Without such a picture the question is dropped.
@@ -29,7 +29,8 @@ look-alike one. Without such a picture the question is dropped.
 Facts that change: «مين يملكها؟». Read again from a current source on the day of a batch, and every three months for what is live.
 
 ## Families
-Approved by the owner, 2026-12-27. The examples of that review are samples, not
+Approved by the owner, 2026-12-27, and in two more rounds on 2026-12-28 and
+2026-12-29, which also paused the dull ones. The examples of that review are samples, not
 checked facts, so none is written here as an item: every fact goes through the
 engine's fact check. The drawing families («ارسم الشعار»، «ارسم المنتج») are not here: their challenge
 is not in code (see `SCOPE.md`).
@@ -48,6 +49,13 @@ is not in code (see `SCOPE.md`).
 | `brand-story-number` | أرقام من القصة | DO_NOT_FORCE | GOOD | DO_NOT_FORCE | closest | active |
 | `logo-colour-recall` | تذكّر لون الشعار | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `ad-line-mimic` | قلّد الإعلان | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `brand-bag` | كيس مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `brand-shopfront` | وش هالمحل؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `never-made` | أي وحدة ما سوّتها؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `unbelievable-product` | منتج ما تصدقه | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `auction-price` | بكم انباع؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `logo-quarter` | ربع الشعار | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
+| `brand-rebus` | تحدي الصور: ماركات | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
 
 `brand-country` (2026-12-28) is fed by the engine's fact store: its `factRecipe`
 says how a brand is found and proved. It opens by itself once the store is on
@@ -327,7 +335,7 @@ and holds enough facts.
         {
           "key": "origin",
           "name": "بلدها",
-          "brief": "«ماركة {ماركة} من أي دولة؟»"
+          "brief": "«{ماركة} من أي دولة؟»"
         }
       ],
       "factRecipe": {
@@ -368,6 +376,26 @@ and holds enough facts.
             },
             {
               "q": "ماركات محلات مول العرب جدة",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ماركات مكياج وعناية مشهورة في السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ماركات ملابس أطفال في مولات السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ماركات نظارات ومجوهرات مشهورة في السعودية",
+              "country": "sa",
+              "language": "ar"
+            },
+            {
+              "q": "ماركات أدوات منزلية مشهورة في السعودية",
               "country": "sa",
               "language": "ar"
             }
@@ -415,7 +443,7 @@ and holds enough facts.
             "variant": "origin",
             "value": "country",
             "find": "the country the brand comes from: where it was founded, or the country a page says it is of. The value is the name of the country or its people (Sweden, Swedish), never a city or a state alone. Report also a different country a page gives as its home today. Not where its products are made or who owns it",
-            "prompt": "ماركة {name} من أي دولة؟",
+            "prompt": "{name} من أي دولة؟",
             "reason": "{value} بلد {name}، ماركة معروفة عندنا بعد.",
             "near": [
               ["أمريكا", "ألمانيا", "إيطاليا", "فرنسا", "بريطانيا", "إسبانيا", "اليابان", "السويد", "سويسرا", "هولندا", "الدنمارك"],
@@ -566,6 +594,244 @@ and holds enough facts.
         }
       ],
       "capacity": 50
+    },
+    {
+      "familyKey": "brand-bag",
+      "name": "كيس مين؟",
+      "description": "صورة حقيقية لكيس أو علبة ماركة معروفة عندنا، تنعرف من لونها أو شريطها أو شكلها. أصلية مو تقليد. imageKind «object». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "playerSolve": "تعرف الماركة من كيسها قبل لا تقرا الاسم.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "shopping-bag",
+          "name": "كيس تسوق",
+          "brief": "A real photo of a brand's own shopping bag, known by its colour or shape, taken from a side or angle with no brand name readable.",
+          "prompt": "كيس أي ماركة؟"
+        },
+        {
+          "key": "gift-box",
+          "name": "علبة وشريط",
+          "brief": "A real photo of a brand's own gift box or ribbon, known by its colour, with no brand name readable.",
+          "prompt": "علبة أي ماركة؟"
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "brand-shopfront",
+      "name": "وش هالمحل؟",
+      "description": "صورة حقيقية لمحل أو مبنى ماركة دخلناه كلنا، ينعرف من لونه أو تصميمه من برا أو من جوا. المحلات اللي لها فروع في السعودية بس، بدون مطاعم ولا بقالات. imageKind «place». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "playerSolve": "دخلته مية مرة، بس بدون الاسم تتردد.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "outside",
+          "name": "من برا",
+          "brief": "A real photo of the outside of a well-known chain's shop or building, known by its colours or shape, with no name readable.",
+          "prompt": "وش هالمحل؟"
+        },
+        {
+          "key": "inside",
+          "name": "من جوا",
+          "brief": "A real photo of the inside of a well-known chain's shop, known by its tables, shelves or layout, with no name readable.",
+          "prompt": "وش هالمحل من جوا؟"
+        }
+      ],
+      "capacity": 35
+    },
+    {
+      "familyKey": "never-made",
+      "name": "أي وحدة ما سوّتها؟",
+      "description": "ماركة معروفة، وأربع منتجات: ثلاث سوّتها فعلًا وما تتوقعها، ووحدة ما سوّتها وهي الجواب. لكل وحدة من الثلاث مصدر. الرابعة شي من مجال تنصدق فيه، وينبحث عنها باسم الماركة، وإذا طلع إن الماركة أو شركة من مجموعتها سوّتها يوم من الأيام ينترك السؤال.",
+      "playerSolve": "ثلاث حقايق تحسها كذب، وكذبة تحسها حقيقة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "made",
+          "name": "ما سوّتها",
+          "brief": "«أي وحدة ما سوّتها {ماركة}؟» والخيارات أربع منتجات."
+        },
+        {
+          "key": "sold",
+          "name": "ما باعتها",
+          "brief": "«وش اللي ما باعته {ماركة}؟» والخيارات أربع أشياء تنباع."
+        },
+        {
+          "key": "worked-in",
+          "name": "ما اشتغلت فيه",
+          "brief": "«أي مجال ما دخلته {ماركة}؟» والخيارات أربع مجالات."
+        }
+      ],
+      "capacity": 50
+    },
+    {
+      "familyKey": "unbelievable-product",
+      "name": "منتج ما تصدقه",
+      "description": "منتج غريب أو قرار فاشل من ماركة يعرفها الكل. الخيارات الغلط منتجات غريبة بنفس الدرجة، وما سوّتها الماركة. لكل قصة مصدرين مستقلين. ولا كلمة من الجواب تنكتب في السؤال.",
+      "playerSolve": "ماركة تعرفها، وقرار ما تصدق إنهم وافقوا عليه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "odd-product",
+          "name": "منتج غريب",
+          "brief": "«وش أغرب شي باعته {ماركة}؟» ممنوع كلمة «أغرب» إذا ما قالها مصدر، واكتب «{ماركة} باعت مرة وش؟»."
+        },
+        {
+          "key": "failed",
+          "name": "وفشل",
+          "brief": "«{ماركة} نزّلت وش وفشل؟»"
+        },
+        {
+          "key": "missed",
+          "name": "فرصة راحت",
+          "brief": "«وش اخترعت {ماركة} وما استغلته؟»"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "auction-price",
+      "name": "بكم انباع؟",
+      "description": "سعر مزاد أو صفقة مشهورة لشي غريب أو نادر يعرفه الكل، والسعر مؤكد من دار المزاد أو مصدرين. السؤال يسمي الشي والعملة. السعر الكبير وحدته «ألف دولار» أو «مليون دولار». السعر النهائي ومعه العمولة، زي ما أعلنته دار المزاد. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
+      "playerSolve": "كل فريق يقول رقم والثاني يضحك عليه، وبعدها تطلع الحقيقة.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "odd-thing",
+          "name": "شي غريب",
+          "brief": "«بكم انباع {شي غريب}؟»"
+        },
+        {
+          "key": "first-or-rare",
+          "name": "أول نسخة أو نادرة",
+          "brief": "«بكم انباع {منتج قديم} بالمزاد؟»"
+        },
+        {
+          "key": "worn-by",
+          "name": "لبسه مشهور",
+          "brief": "«بكم انباع {لبس أو غرض} حق {مشهور}؟» بدون سياسيين."
+        }
+      ],
+      "capacity": 45
+    },
+    {
+      "familyKey": "logo-quarter",
+      "name": "ربع الشعار",
+      "description": "جزء مقصوص من الشعار الرسمي نفسه، بدون أي تعديل عليه. imageKind «club-or-brand-mark».",
+      "playerSolve": "نفس الشعارات المشهورة، بس يبيلها ثانية زيادة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "ينتظر أداة قص: المحرك يلقى الشعار كامل وما يعرف يقصه. ولازم المقصوص ما ينحفظ في المكتبة كأنه الشعار (2026-12-29).",
+      "variants": [
+        {
+          "key": "quarter",
+          "name": "ربع الشعار",
+          "brief": "One untouched quarter of the official mark.",
+          "prompt": "شعار مين؟"
+        }
+      ],
+      "capacity": 100
+    },
+    {
+      "familyKey": "brand-rebus",
+      "name": "تحدي الصور: ماركات",
+      "description": "صور أشياء عادية وحروف، تنقال ورا بعض وتطلع الماركة. الحرف اللي ينشال يطلع بعلامة ✕ حمرا وجنبه الحرف. القائمة يعتمدها المالك، والمحرك ما يألف منها شي.",
+      "playerSolve": "تقول الصور ورا بعض بصوت عالي، وفجأة تطلع الماركة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "upload",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تنتظر شيئين: اعتماد المالك لقائمة الكلمات، وأداة تركّب الصور والحروف (2026-12-29).",
+      "variants": [
+        {
+          "key": "rebus",
+          "name": "صور وحروف",
+          "brief": "A picture composed from the approved word list only.",
+          "prompt": "وش الماركة؟"
+        }
+      ],
+      "capacity": 35
     }
   ]
 }

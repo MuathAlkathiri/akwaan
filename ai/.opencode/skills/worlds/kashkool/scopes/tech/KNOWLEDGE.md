@@ -20,16 +20,17 @@
 - الاختصار ويندوز بس، وفي الماك مفتاح ثاني.
 
 ## Pictures
-Families that show a picture (4): «وش هالتطبيق؟»، «وش هالجهاز؟»، «وش هالرمز؟»، «تذكّر لون التطبيق».
+Families that show a real picture (7): «وش هالتطبيق؟»، «وش هالجهاز؟»، «وش هالرمز؟»، «تذكّر لون التطبيق»، «شاشة تعرفها»، «أيقونة زمان»، «شاحن وش؟».
 Each is `realPicture`: the engine searches for the real picture and never makes
 one, looks at it before attaching it, and refuses a generated, redrawn or
 look-alike one. Without such a picture the question is dropped.
 
 ## Re-check
-Facts that change: «تابع لأي شركة؟». Read again from a current source on the day of a batch, and every three months for what is live.
+Facts that change: «تابع لأي شركة؟»، «كم الحد؟». Read again from a current source on the day of a batch, and every three months for what is live.
 
 ## Families
-Approved by the owner, 2026-12-27. The examples of that review are samples, not
+Approved by the owner, 2026-12-27, and in two more rounds on 2026-12-28 and
+2026-12-29, which also paused the dull ones. The examples of that review are samples, not
 checked facts, so none is written here as an item: every fact goes through the
 engine's fact check. The drawing families («ارسم التطبيق»، «ارسم الجهاز») are not here: their challenge
 is not in code (see `SCOPE.md`).
@@ -47,6 +48,18 @@ is not in code (see `SCOPE.md`).
 | `gadget-number` | أرقام الأجهزة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `app-colour-recall` | تذكّر لون التطبيق | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `tech-voice-mimic` | أصوات التقنية | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `screen-memory` | شاشة تعرفها | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `old-icon` | أيقونة زمان | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `charger-shape` | شاحن وش؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `tech-moments` | مواقف التقنية | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `who-calls` | مين يتصل؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
+| `letters-mean` | وش معنى الحروف؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `hit-the-limit` | كم الحد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `tech-rebus` | تحدي الصور: تقنية | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
+| `tune-by-mouth` | قلّد النغمة بفمك | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+
+`who-calls` is written by the code from the ITU list, free, once its collection
+job has run.
 
 ## Machine-Readable Family Catalog
 
@@ -331,7 +344,7 @@ is not in code (see `SCOPE.md`).
     {
       "familyKey": "gadget-number",
       "name": "أرقام الأجهزة",
-      "description": "رقم رسمي عن جهاز أو تطبيق تقدر تقارنه باللي في يدك. السعر سعر الإطلاق الرسمي وعملته في السؤال.",
+      "description": "رقم رسمي عن جهاز أو تطبيق تقدر تقارنه باللي في يدك. السعر سعر الإطلاق الرسمي وعملته في السؤال. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
       "playerSolve": "تقارنه باللي في يدك الحين.",
       "modality": "numeric-estimation",
       "evidenceType": "none",
@@ -418,6 +431,316 @@ is not in code (see `SCOPE.md`).
         }
       ],
       "capacity": 15
+    },
+    {
+      "familyKey": "screen-memory",
+      "name": "شاشة تعرفها",
+      "description": "لقطة شاشة حقيقية عشناها كلنا: خلفية أو شاشة تشغيل أو رسالة عطل أو لعبة مخفية. تنعرف من شكلها. النظام أو البرنامج المشهور بس. imageKind «work-or-scene». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "playerSolve": "عشناها كلنا، ومحد نساها.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "system-screen",
+          "name": "شاشة نظام",
+          "brief": "A real screenshot of a famous computer or phone system screen (wallpaper, start screen, crash screen), with its name not readable.",
+          "prompt": "وش هالشاشة؟"
+        },
+        {
+          "key": "app-screen",
+          "name": "شاشة برنامج أو موقع",
+          "brief": "A real screenshot of a famous old programme, website or hidden browser game, with its name not readable.",
+          "prompt": "من وين هالشاشة؟"
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "old-icon",
+      "name": "أيقونة زمان",
+      "description": "الأيقونة القديمة الرسمية لتطبيق أو برنامج تغيّر شكله أو وقف، بدون أي اسم عليها. شكلها غير الحالية بوضوح. imageKind «club-or-brand-mark». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "playerSolve": "تشوف الأيقونة وترجع عشر سنين.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "changed",
+          "name": "تغيّرت",
+          "brief": "The official OLD icon of an app people still use, clearly unlike today's icon, no name.",
+          "prompt": "وش هالتطبيق؟"
+        },
+        {
+          "key": "gone",
+          "name": "وقف",
+          "brief": "The official icon of a famous programme or app that is no longer offered, no name.",
+          "prompt": "وش هالبرنامج؟"
+        }
+      ],
+      "capacity": 35
+    },
+    {
+      "familyKey": "charger-shape",
+      "name": "شاحن وش؟",
+      "description": "صورة حقيقية لراس شاحن أو طريقة شحن كانت في كل بيت، والجواب الجهاز أو الاسم اللي يقوله الناس. راس واحد واضح يخص جهاز واحد. imageKind «object». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "playerSolve": "كان عندك واحد منها بالدرج.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "phone",
+          "name": "جوال",
+          "brief": "A real close photo of one phone charger tip that belongs to one famous phone or maker.",
+          "prompt": "شاحن وش؟"
+        },
+        {
+          "key": "device",
+          "name": "جهاز ثاني",
+          "brief": "A real close photo of one charger or dock that belongs to one famous device (watch, player, console, laptop).",
+          "prompt": "هذا يشحن وش؟"
+        }
+      ],
+      "capacity": 15
+    },
+    {
+      "familyKey": "tech-moments",
+      "name": "مواقف التقنية",
+      "description": "موقف مضحك أو غريب صار لشركة أو جهاز أو موقع يعرفه الكل. الخيارات الغلط مواقف تنصدق. لكل قصة مصدرين مستقلين. ولا كلمة من الجواب تنكتب في السؤال.",
+      "playerSolve": "مواقف تقولها بالمجلس، مو معلومات تحفظها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "sold-first",
+          "name": "أول شي",
+          "brief": "«وش أول شي انباع في {موقع}؟» لازم المصدر يقول إنه الأول."
+        },
+        {
+          "key": "laughed-at",
+          "name": "ليش ضحكوا؟",
+          "brief": "«ليش ضحكوا على {جهاز}؟»"
+        },
+        {
+          "key": "went-wrong",
+          "name": "وش صار؟",
+          "brief": "«وش صار يوم {شركة} عرضت {جهاز}؟»"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "who-calls",
+      "name": "مين يتصل؟",
+      "description": "مفتاح دولي على شاشة جوالك، والجواب دولته. القائمة من الاتحاد الدولي للاتصالات والكود يكتب السؤال والخيارات. المفتاح المشترك بين دولتين ما يدخل.",
+      "playerSolve": "نفس إحساسك لما يدق رقم غريب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "تنفتح لحالها إذا اشتغل مخزن الحقائق وصار لها حقائق مؤكدة (2026-12-29).",
+      "variants": [
+        {
+          "key": "who-calls",
+          "name": "مين يتصل؟",
+          "brief": "«اتصل عليك رقم يبدأ بـ {مفتاح}، من أي دولة؟»"
+        },
+        {
+          "key": "which-code",
+          "name": "وش مفتاحها؟",
+          "brief": "«وش مفتاح {دولة} الدولي؟»"
+        }
+      ],
+      "factRecipe": {
+        "kind": "computed",
+        "opensWithFacts": true,
+        "dataset": "calling-codes",
+        "asks": [
+          {
+            "variant": "who-calls",
+            "value": "text",
+            "prompt": "اتصل عليك رقم يبدأ بـ {name}، من أي دولة؟"
+          },
+          {
+            "variant": "which-code",
+            "value": "text",
+            "prompt": "وش مفتاح {name} الدولي؟"
+          }
+        ]
+      }
+    },
+    {
+      "familyKey": "letters-mean",
+      "name": "وش معنى الحروف؟",
+      "description": "حروف نقولها كل يوم ووش معناها، من الجهة اللي سوّتها أو من المعيار الرسمي. الجواب والخيارات بالعربي، وكلها معاني تركب على نفس الحروف. ممنوع حروف معناها عليه خلاف. ولا كلمة من الجواب تنكتب في السؤال.",
+      "playerSolve": "تقولها كل يوم وما تدري وش معناها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "phone-word",
+          "name": "في جوالك",
+          "brief": "«حروف {اختصار} وش معناها؟» لشي في الجوال أو الشريحة."
+        },
+        {
+          "key": "file-net",
+          "name": "ملفات ونت",
+          "brief": "«حروف {اختصار} اختصار لوش؟» لملف أو شبكة أو موقع."
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "hit-the-limit",
+      "name": "كم الحد؟",
+      "description": "حد رسمي وصلنا له كلنا في تطبيق أو جهاز: عدد أو حروف أو ثواني. الرقم من صفحة التطبيق الرسمية وينراجع يوم التوليد. الحد القديم السؤال يقول إنه أول ما طلع. الحد اللي يختلف بين الدول أو الاشتراكات ممنوع. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
+      "playerSolve": "جربتها بنفسك ووصلت للحد مرة.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "now",
+          "name": "الحين",
+          "brief": "«كم أقصى {شي} في {تطبيق}؟»"
+        },
+        {
+          "key": "at-launch",
+          "name": "أول ما طلع",
+          "brief": "«{تطبيق} أول ما طلع، كم حد {شي}؟»"
+        }
+      ],
+      "capacity": 25
+    },
+    {
+      "familyKey": "tech-rebus",
+      "name": "تحدي الصور: تقنية",
+      "description": "صور أشياء عادية وحروف، تنقال ورا بعض ويطلع التطبيق أو الجهاز. الحرف اللي ينشال يطلع بعلامة ✕ حمرا وجنبه الحرف. القائمة يعتمدها المالك، والمحرك ما يألف منها شي.",
+      "playerSolve": "تقول الصور ورا بعض، وتطلع لك الكلمة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "upload",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تنتظر شيئين: اعتماد المالك لقائمة الكلمات، وأداة تركّب الصور والحروف (2026-12-29).",
+      "variants": [
+        {
+          "key": "rebus",
+          "name": "صور وحروف",
+          "brief": "A picture composed from the approved word list only.",
+          "prompt": "وش الكلمة؟"
+        }
+      ],
+      "capacity": 25
+    },
+    {
+      "familyKey": "tune-by-mouth",
+      "name": "قلّد النغمة بفمك",
+      "description": "نغمة جهاز يعرفها الكل، تنسمع وتنقلد بالفم.",
+      "playerSolve": "مستحيل أحد يسويها بدون ما يضحك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "تنتظر مقاطع حقيقية يسمعها المالك ويعتمدها، وتجربة الحكم على النغمات لأنه متعود على الكلام (2026-12-29).",
+      "variants": [
+        {
+          "key": "tune",
+          "name": "نغمة",
+          "brief": "نغمة قصيرة من 2 إلى 4 ثواني من الجهاز نفسه",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 20
     }
   ]
 }

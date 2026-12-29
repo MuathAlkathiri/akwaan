@@ -1,12 +1,12 @@
 # Scope Knowledge Profile: space-nature
 
 ## Identity / Boundaries
-«الكون والطبيعة». كواكب ورواد فضاء وبراكين وأحجار كريمة. الكواكب والفضا ورواده، وظواهر الأرض والسما، والأحجار الكريمة.
+«الكون والطبيعة». كواكب ورواد فضاء وبراكين وأحجار كريمة. الكواكب والفضاء ورواده، وظواهر الأرض والسما، والأحجار الكريمة.
 
 ## Strong Content Territories
 - صورة تملا الشاشة.
 - معلومة عكس اللي تتوقعه.
-- حياة رواد الفضا اليومية.
+- حياة رواد الفضاء اليومية.
 
 ## Weak / Boring Territories
 - سؤال كتاب علوم.
@@ -21,7 +21,7 @@
 - «أكبر صحراء» جوابها القطب الجنوبي لأن الصحراء قلة مطر: الشرح يقولها.
 
 ## Pictures
-Families that show a picture (3): «وش هالكوكب؟»، «وش هالظاهرة؟»، «وش هالحجر؟».
+Families that show a real picture (4): «وش هالكوكب؟»، «وش هالظاهرة؟»، «وش هالحجر؟»، «الأرض ولا المريخ؟».
 Each is `realPicture`: the engine searches for the real picture and never makes
 one, looks at it before attaching it, and refuses a generated, redrawn or
 look-alike one. Without such a picture the question is dropped.
@@ -30,9 +30,10 @@ look-alike one. Without such a picture the question is dropped.
 No family here asks about a fact that changes by itself.
 
 ## Families
-Approved by the owner, 2026-12-27. The examples of that review are samples, not
+Approved by the owner, 2026-12-27, and in two more rounds on 2026-12-28 and
+2026-12-29, which also paused the dull ones. The examples of that review are samples, not
 checked facts, so none is written here as an item: every fact goes through the
-engine's fact check. The drawing families («في الفضا»، «غضب الطبيعة») are not here: their challenge
+engine's fact check. The drawing families («في الفضاء»، «غضب الطبيعة») are not here: their challenge
 is not in code (see `SCOPE.md`).
 
 | Family | Name | اقرأ خصمك | مين أقرب | القنبلة | Answer modes | Status |
@@ -41,11 +42,19 @@ is not in code (see `SCOPE.md`).
 | `sky-earth-phenomenon` | وش هالظاهرة؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `gem-name` | وش هالحجر؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `strange-planets` | كواكب غريبة | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
-| `astronaut-life` | حياة رواد الفضا | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
-| `earth-records` | الأول على الأرض | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
-| `planet-number` | أرقام الكواكب | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `space-nature-year` | متى صارت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `space-line-mimic` | جمل من الفضا | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `astronaut-life` | حياة رواد الفضاء | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `earth-records` | الأول على الأرض | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
+| `planet-number` | أرقام الكواكب | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `space-nature-year` | متى صارت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `space-line-mimic` | جمل من الفضاء | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `you-in-space` | وش يصير لك بالفضاء؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `astronaut-trouble` | ورطات رواد الفضاء | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `your-weight-there` | وزنك هناك كم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `how-far-trip` | كم المشوار؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `earth-or-mars` | الأرض ولا المريخ؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+
+`your-weight-there` is worked out by the code from NASA's gravity table, free,
+once its collection job has run.
 
 ## Machine-Readable Family Catalog
 
@@ -192,7 +201,7 @@ is not in code (see `SCOPE.md`).
     },
     {
       "familyKey": "astronaut-life",
-      "name": "حياة رواد الفضا",
+      "name": "حياة رواد الفضاء",
       "description": "كيف ياكلون وينامون ويعيشون في المحطة، من مصدر وكالة فضاء.",
       "playerSolve": "أشياء يومية، بس بدون جاذبية.",
       "modality": "text",
@@ -211,12 +220,12 @@ is not in code (see `SCOPE.md`).
         {
           "key": "daily",
           "name": "يومهم",
-          "brief": "«بوش {شي يومي} في الفضا؟»"
+          "brief": "«بوش {شي يومي} في الفضاء؟»"
         },
         {
           "key": "why-not",
           "name": "ليش؟",
-          "brief": "«ليش ما {شي عادي} في الفضا؟»"
+          "brief": "«ليش ما {شي عادي} في الفضاء؟»"
         }
       ],
       "capacity": 40
@@ -237,7 +246,8 @@ is not in code (see `SCOPE.md`).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-28: مدرسية أو صعبة. مكانها «وش يصير لك بالفضاء؟».",
       "variants": [
         {
           "key": "record-what",
@@ -269,7 +279,8 @@ is not in code (see `SCOPE.md`).
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-28: مدرسية أو صعبة. مكانها «وزنك هناك كم؟».",
       "variants": [
         {
           "key": "time",
@@ -287,7 +298,7 @@ is not in code (see `SCOPE.md`).
     {
       "familyKey": "space-nature-year",
       "name": "متى صارت؟",
-      "description": "سنة لحظة مشهورة في الفضا أو الطبيعة. الجواب سنة ميلادية وحدة على مؤشر `calendar-year` بدون وحدة. لازم لها مصدر رسمي، وإذا اختلفت المصادر على السنة ينترك السؤال.",
+      "description": "سنة لحظة مشهورة في الفضاء أو الطبيعة. الجواب سنة ميلادية وحدة على مؤشر `calendar-year` بدون وحدة. لازم لها مصدر رسمي، وإذا اختلفت المصادر على السنة ينترك السؤال.",
       "playerSolve": "لحظة يعرفها الكل، والسنة هي التحدي.",
       "modality": "numeric-estimation",
       "evidenceType": "none",
@@ -301,12 +312,13 @@ is not in code (see `SCOPE.md`).
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-28: مدرسية أو صعبة. مكانها «كم المشوار؟».",
       "variants": [
         {
           "key": "space",
-          "name": "في الفضا",
-          "brief": "«متى {حدث في الفضا}؟»"
+          "name": "في الفضاء",
+          "brief": "«متى {حدث في الفضاء}؟»"
         },
         {
           "key": "earth-event",
@@ -318,7 +330,7 @@ is not in code (see `SCOPE.md`).
     },
     {
       "familyKey": "space-line-mimic",
-      "name": "جمل من الفضا",
+      "name": "جمل من الفضاء",
       "description": "جملة مشهورة قالها إنسان في رحلة فضاء، من 2 إلى 4 ثواني، من تسجيل الوكالة نفسها. الجمل بالإنجليزي.",
       "playerSolve": "صوت لاسلكي قديم، وتقليده تحدي.",
       "modality": "audio",
@@ -344,6 +356,194 @@ is not in code (see `SCOPE.md`).
         }
       ],
       "capacity": 15
+    },
+    {
+      "familyKey": "you-in-space",
+      "name": "وش يصير لك بالفضاء؟",
+      "description": "وش يصير لجسمك أو لشي عادي هناك، من وكالة فضاء. الخيارات الغلط أشياء تنصدق بالمنطق. الأكل والنوم اليومي مكانه «حياة رواد الفضاء». بدون أشياء تخوّف. ولا كلمة من الجواب تنكتب في السؤال.",
+      "playerSolve": "تتخيل نفسك هناك، وتجاوب بمنطقك وتغلط.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "body",
+          "name": "جسمك",
+          "brief": "«وش يصير لـ{جزء من الجسم} بالفضاء؟»"
+        },
+        {
+          "key": "thing",
+          "name": "شي عادي",
+          "brief": "«وش يصير لو {سويت شي} بالفضاء؟»"
+        },
+        {
+          "key": "looks",
+          "name": "وش شكله؟",
+          "brief": "«وش شكل {شي} في محطة الفضاء؟»"
+        }
+      ],
+      "capacity": 35
+    },
+    {
+      "familyKey": "astronaut-trouble",
+      "name": "ورطات رواد الفضاء",
+      "description": "موقف مضحك أو ورطة صارت لرائد فضاء ورجع سالم، من وكالة فضاء. ممنوع أي حادث مات فيه أحد. الخيارات الغلط أشياء بنفس الغرابة. ولا كلمة من الجواب تنكتب في السؤال.",
+      "playerSolve": "حتى رواد الفضاء يسوونها مثلنا.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "sneaked",
+          "name": "وش هرّب؟",
+          "brief": "«رائد فضاء هرّب وش معه؟»"
+        },
+        {
+          "key": "lost",
+          "name": "وش ضيّع؟",
+          "brief": "«وش {ضيّع أو نسى} رائد وهو بالفضاء؟»"
+        },
+        {
+          "key": "did-there",
+          "name": "وش سوّى؟",
+          "brief": "«وش {لعب أو سوّى} رائد على {القمر أو المحطة}؟»"
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "your-weight-there",
+      "name": "وزنك هناك كم؟",
+      "description": "وزنك على كوكب ثاني. نسبة الجاذبية من وكالة ناسا والكود يحسب الرقم.",
+      "playerSolve": "كل واحد يحسبها على نفسه ويضحك.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "تنفتح لحالها إذا اشتغل مخزن الحقائق وصار لها حقائق مؤكدة (2026-12-29).",
+      "variants": [
+        {
+          "key": "your-weight",
+          "name": "وزنك هناك",
+          "brief": "«وزنك {وزن} كيلو، كم وزنك على {كوكب}؟»"
+        },
+        {
+          "key": "you-lift",
+          "name": "كم تشيل؟",
+          "brief": "«تشيل {وزن} كيلو هنا، كم تشيل على {كوكب}؟»"
+        }
+      ],
+      "factRecipe": {
+        "kind": "computed",
+        "opensWithFacts": true,
+        "dataset": "planet-weights",
+        "asks": [
+          {
+            "variant": "your-weight",
+            "value": "number",
+            "unit": "كيلو",
+            "prompt": "وزنك {from} كيلو، كم وزنك على {to}؟"
+          },
+          {
+            "variant": "you-lift",
+            "value": "number",
+            "unit": "كيلو",
+            "prompt": "تشيل {from} كيلو هنا، كم تشيل على {to}؟"
+          }
+        ]
+      }
+    },
+    {
+      "familyKey": "how-far-trip",
+      "name": "كم المشوار؟",
+      "description": "مسافة أو مدة مشوار في الفضاء بوحدة نعيشها: كيلو، ساعات، أيام، دقايق. الرقم من وكالة فضاء وله شي تقيسه عليه. إذا يتغير الرقم السؤال يقول «تقريبًا». ممنوع الملايين والسنين الضوئية. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
+      "playerSolve": "تحسبها بعيدة وتطلع أقرب من جدة للرياض.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "distance",
+          "name": "كم كيلو؟",
+          "brief": "«كم كيلو تقريبًا بينك وبين {شي في الفضاء}؟»"
+        },
+        {
+          "key": "time",
+          "name": "كم ياخذ؟",
+          "brief": "«كم {دقيقة أو يوم} ياخذ {مشوار في الفضاء}؟»"
+        }
+      ],
+      "capacity": 20
+    },
+    {
+      "familyKey": "earth-or-mars",
+      "name": "الأرض ولا المريخ؟",
+      "description": "صورة حقيقية من وكالة فضاء أو لمكان معروف على الأرض، والسؤال وين. الخيارات دايم أربعة بالحرف: «الأرض»، «المريخ»، «القمر»، «الزهرة»، والشرح يقول اسم المكان. ممنوع كتابة أو ناس أو مركبة في الصورة، وممنوع صورة ملوّنة تغيّر الحقيقة. الجواب يتوزع بالتساوي. imageKind «place».",
+      "playerSolve": "الكل يحلف إنه متأكد، ونصهم غلطان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "ground",
+          "name": "أرض وصخور",
+          "brief": "A real photo of rocky ground, dunes or a plain on Earth, Mars, the Moon or Venus. Name the visible thing in the question: «{الرمل أو الصخور أو السهل} هذا وين؟»"
+        },
+        {
+          "key": "high",
+          "name": "جبل ووادي",
+          "brief": "A real photo of a mountain, valley or crater on Earth, Mars, the Moon or Venus. Name the visible thing in the question: «{الجبل أو الوادي أو الحفرة} هذا وين؟»"
+        }
+      ],
+      "capacity": 20
     }
   ]
 }

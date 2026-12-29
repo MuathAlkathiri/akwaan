@@ -150,6 +150,24 @@ describe('a search recipe', () => {
     expect(errorOf(computed)).toContain('closest');
   });
 
+  it('a computed choice goes on «اقرأ خصمك» only', () => {
+    const computed = {
+      kind: 'computed',
+      dataset: 'calling-codes',
+      asks: [{ variant: 'origin', value: 'text', prompt: '{name} وين؟' }],
+    };
+    expect(errorOf(computed)).toBeNull();
+    expect(
+      errorOf(computed, { ...FAMILY, answerModes: ['closest'] }),
+    ).toContain('multiple_choice');
+    expect(
+      errorOf({
+        ...computed,
+        asks: [{ ...computed.asks[0], value: 'number' }],
+      }),
+    ).not.toBeNull();
+  });
+
   it('changes the digest of its own catalog, and of no other', () => {
     const without = block({})[0];
     expect(without).not.toHaveProperty('factRecipe');

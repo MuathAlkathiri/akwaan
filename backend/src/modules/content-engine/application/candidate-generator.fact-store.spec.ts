@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import type { ConfigService } from '@nestjs/config';
 import type { CanonicalFamily } from '../domain/canonical-family.types';
 import { computedFacts } from '../domain/computed-facts';
@@ -11,7 +13,10 @@ import {
   FACT_WORLD,
   factFamily,
 } from '../testing/engine-facts.fixture';
-import { ResolvedAuthoringContext } from './authoring-context.service';
+import {
+  AuthoringContextService,
+  ResolvedAuthoringContext,
+} from './authoring-context.service';
 import { CandidateGeneratorService } from './candidate-generator.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import { GenerationPlannerService } from './generation-planner.service';
@@ -38,6 +43,35 @@ const storeFed = (
       ? BRAND_FACTS
       : computedFacts(family.factRecipe!, { ...home, now: FACT_NOW }),
   ).families[0];
+};
+
+const ROOT = resolve(__dirname, '../../../../..');
+
+/** A computed family as the catalog has it, with only one of its templates. */
+const fromCatalog = (
+  scopeKey: string,
+  familyKey: string,
+  template: string,
+): CanonicalFamily => {
+  const home = { worldKey: 'kashkool', scopeKey };
+  const catalog = new AuthoringContextService({
+    get: (key: string) => (key === 'ENGINE_AUTHORING_ROOT' ? ROOT : undefined),
+  } as unknown as ConfigService).resolveCanonicalFamiliesForScope(home);
+  const { factRecipe } = catalog.families.find(
+    (family) => family.familyKey === familyKey,
+  )!;
+  const facts = computedFacts(factRecipe!, {
+    ...home,
+    familyKey,
+    now: FACT_NOW,
+  }).filter(({ variant }) => variant === template);
+  const family = withFactBanks(catalog, facts).families.find(
+    (one) => one.familyKey === familyKey,
+  )!;
+  return {
+    ...family,
+    variants: family.variants!.filter(({ key }) => key === template),
+  };
 };
 
 async function run(
@@ -170,6 +204,31 @@ describe('a batch of stored facts', () => {
             families: [family],
           })?.state,
         ).toBe('SUPPORTED');
+    },
+    60_000,
+  );
+
+  (existsSync(join(ROOT, 'ai/.opencode/skills')) ? it : it.skip).each([
+    ['aviation', 'airport-code-city', 'ticket', 'read-your-opponent'],
+    ['aviation', 'airport-code-city', 'trip', 'read-your-opponent'],
+    ['tech', 'who-calls', 'who-calls', 'read-your-opponent'],
+    ['tech', 'who-calls', 'which-code', 'read-your-opponent'],
+    ['space-nature', 'your-weight-there', 'your-weight', 'closest'],
+    ['space-nature', 'your-weight-there', 'you-lift', 'closest'],
+  ])(
+    '%s/%s %s: as the catalog has it, passes with no model and no money',
+    async (scopeKey, familyKey, template, mechanicKey) => {
+      const family = fromCatalog(scopeKey, familyKey, template);
+      const count = Math.min(5, family.bank!.length);
+      const { rows, blockers, reserve, generateText } = await run(
+        family,
+        mechanicKey,
+        count,
+      );
+      expect(generateText).not.toHaveBeenCalled();
+      expect(reserve).not.toHaveBeenCalled();
+      expect(rows).toHaveLength(count);
+      expect(blockers).toEqual([]);
     },
     60_000,
   );
