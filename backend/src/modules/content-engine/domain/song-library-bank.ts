@@ -11,6 +11,7 @@ import {
   type FirstNoteSongRegistry,
 } from './first-note-songs';
 import type { SongLibraryRecord } from './song-library';
+import { YEAR_BY_EAR_VARIANT } from './song-sound';
 
 /**
  * What an approved song gives each Music family (design 2026-12-26): bank
@@ -438,7 +439,9 @@ export function withLibraryBanks(
         ? {}
         : {
             variants: family.variants.map((variant) =>
-              variant.key === feed.variant
+              variant.key === feed.variant ||
+              // Its songs are the engine's own too, never the model's.
+              variant.key === YEAR_BY_EAR_VARIANT
                 ? variant
                 : {
                     ...variant,

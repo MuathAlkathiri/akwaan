@@ -601,7 +601,7 @@ const DEFAULT_BANK_MODELS: Readonly<Record<string, string>> = {
   openrouter: 'anthropic/claude-haiku-5.5',
 };
 
-const resolveBankGenerationModel = (
+export const resolveBankGenerationModel = (
   config: ConfigService | undefined,
   provider: string,
   generationModel: string,

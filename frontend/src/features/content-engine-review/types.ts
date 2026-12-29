@@ -350,6 +350,11 @@ export interface ReviewCandidate {
     concept?: string;
     /** رسالة من المسافر: the article its clues were written from. */
     travelCallPlace?: { article?: string };
+    /** Music asked by ear: the answer, and the songs in the clip as they play. */
+    songSound?: {
+      answer: string;
+      songs: Array<{ title: string; singer: string; source: string; url?: string }>;
+    };
     answerBasis?: "reasoning" | "knowledge-anchored";
     playerReasoningStrategy?: string;
     difficultyJustification?: string;

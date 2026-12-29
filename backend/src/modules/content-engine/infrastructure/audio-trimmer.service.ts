@@ -21,6 +21,32 @@ export class SilentClipError extends Error {
   }
 }
 
+/** The raw sound clips are joined in: 16-bit stereo at 44.1 kHz. */
+const PCM_RATE = 44_100;
+const PCM_FRAME_BYTES = 4;
+const PCM_ARGS = ['-f', 's16le', '-ar', String(PCM_RATE), '-ac', '2'];
+/** Every song equally loud, so none stands out by its volume. */
+const EVEN_LOUDNESS = 'loudnorm=I=-16:TP=-1.5';
+/** A song's own silence before its first sound. */
+const DROP_LEADING_SILENCE =
+  'silenceremove=start_periods=1:start_duration=0.02:start_threshold=-45dB';
+/** How much shorter than asked a cut may be: an MP3 frame and rounding. */
+const SHORT_CUT_SECONDS = 0.25;
+
+const MP3_ARGS = [
+  '-ac',
+  '2',
+  '-ar',
+  '44100',
+  '-b:a',
+  '160k',
+  '-f',
+  'mp3',
+  'pipe:1',
+];
+
+export type JoinRecipe = 'sequence' | 'overlay' | 'reverse' | 'single';
+
 export interface TrimWindow {
   /** Seconds from the start of the input. */
   startSeconds: number;
@@ -94,6 +120,69 @@ export class AudioTrimmerService {
   }
 
   /**
+   * Several recordings as one MP3: one after the other with a small gap, all
+   * at once, or one of them, backwards or not. Each is cut from its first
+   * sound, made as loud as the others and faded at its ends; nothing written
+   * inside a source file (its title, its singer) reaches the result.
+   */
+  async joinMp3(
+    inputs: readonly Buffer[],
+    join: { recipe: JoinRecipe; partSeconds: number; gapSeconds: number },
+  ): Promise<Buffer> {
+    if (
+      !inputs.length ||
+      !(join.partSeconds > 0) ||
+      !(join.gapSeconds >= 0) ||
+      ((join.recipe === 'reverse' || join.recipe === 'single') &&
+        inputs.length !== 1)
+    )
+      throw new Error('invalid join');
+    const parts: Buffer[] = [];
+    for (const input of inputs)
+      parts.push(await this.evenPart(input, join.partSeconds));
+    const joined =
+      join.recipe === 'overlay'
+        ? mixed(parts)
+        : join.recipe === 'reverse'
+          ? reversed(parts[0])
+          : inARow(parts, join.gapSeconds);
+    return this.exec(joined, [
+      ...PCM_ARGS,
+      '-i',
+      'pipe:0',
+      ...(join.recipe === 'overlay' ? ['-af', EVEN_LOUDNESS] : []),
+      '-map_metadata',
+      '-1',
+      ...MP3_ARGS,
+    ]);
+  }
+
+  private async evenPart(input: Buffer, seconds: number): Promise<Buffer> {
+    const fadeOutAt = Math.max(0, seconds - 0.25).toFixed(2);
+    const part = await this.exec(input, [
+      '-i',
+      'pipe:0',
+      '-vn',
+      '-af',
+      `${DROP_LEADING_SILENCE},atrim=duration=${seconds.toFixed(2)},` +
+        `asetpts=PTS-STARTPTS,${EVEN_LOUDNESS},aresample=${PCM_RATE},` +
+        `afade=t=in:d=0.04,afade=t=out:st=${fadeOutAt}:d=0.25`,
+      ...PCM_ARGS,
+      'pipe:1',
+    ]);
+    const held = part.length / PCM_FRAME_BYTES / PCM_RATE;
+    if (held < seconds - SHORT_CUT_SECONDS)
+      throw new Error(`the recording holds ${held.toFixed(1)}s of ${seconds}s`);
+    let peak = 0;
+    for (let at = 0; at + 1 < part.length; at += 2)
+      peak = Math.max(peak, Math.abs(part.readInt16LE(at)));
+    const peakDb = peak ? 20 * Math.log10(peak / 32_768) : -91;
+    if (peakDb <= SILENT_MAX_VOLUME_DB)
+      throw new SilentClipError(Math.round(peakDb));
+    return part;
+  }
+
+  /**
    * How long the input plays, by decoding it (fast: nothing is encoded). A
    * recording fetched from elsewhere has no known bitrate to read it off.
    */
@@ -148,7 +237,7 @@ export class AudioTrimmerService {
   }
 
   private run(input: Buffer, window: TrimWindow | null): Promise<Buffer> {
-    const args = ['-hide_banner', '-loglevel', 'error', '-i', 'pipe:0'];
+    const args = ['-i', 'pipe:0'];
     if (window) {
       const start = window.startSeconds.toFixed(2);
       const duration = window.durationSeconds.toFixed(2);
@@ -162,23 +251,17 @@ export class AudioTrimmerService {
           `afade=t=in:d=0.08,afade=t=out:st=${fadeOutAt}:d=0.15`,
       );
     }
-    args.push(
-      '-vn',
-      '-ac',
-      '2',
-      '-ar',
-      '44100',
-      '-b:a',
-      '160k',
-      '-f',
-      'mp3',
-      'pipe:1',
-    );
+    return this.exec(input, [...args, '-vn', ...MP3_ARGS]);
+  }
 
+  /** One ffmpeg run, from memory to memory. */
+  private exec(input: Buffer, args: readonly string[]): Promise<Buffer> {
     return new Promise<Buffer>((resolve, reject) => {
-      const child = spawn(this.binary, args, {
-        stdio: ['pipe', 'pipe', 'pipe'],
-      });
+      const child = spawn(
+        this.binary,
+        ['-hide_banner', '-loglevel', 'error', ...args],
+        { stdio: ['pipe', 'pipe', 'pipe'] },
+      );
       const chunks: Buffer[] = [];
       let size = 0;
       let stderr = '';
@@ -217,3 +300,34 @@ export class AudioTrimmerService {
     });
   }
 }
+
+const inARow = (parts: readonly Buffer[], gapSeconds: number): Buffer => {
+  const gap = Buffer.alloc(Math.round(gapSeconds * PCM_RATE) * PCM_FRAME_BYTES);
+  return Buffer.concat(
+    parts.flatMap((part, at) => (at ? [gap, part] : [part])),
+  );
+};
+
+/** The average of the songs, so the sum never clips. */
+const mixed = (parts: readonly Buffer[]): Buffer => {
+  const out = Buffer.alloc(Math.min(...parts.map((part) => part.length)));
+  for (let at = 0; at + 1 < out.length; at += 2) {
+    const sum = parts.reduce((total, part) => total + part.readInt16LE(at), 0);
+    out.writeInt16LE(Math.round(sum / parts.length), at);
+  }
+  return out;
+};
+
+/** Last moment first; left and right keep their sides. */
+const reversed = (part: Buffer): Buffer => {
+  const frames = Math.floor(part.length / PCM_FRAME_BYTES);
+  const out = Buffer.alloc(frames * PCM_FRAME_BYTES);
+  for (let at = 0; at < frames; at += 1)
+    part.copy(
+      out,
+      (frames - 1 - at) * PCM_FRAME_BYTES,
+      at * PCM_FRAME_BYTES,
+      (at + 1) * PCM_FRAME_BYTES,
+    );
+  return out;
+};

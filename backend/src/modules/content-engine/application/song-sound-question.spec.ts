@@ -1,0 +1,746 @@
+import type { ConfigService } from '@nestjs/config';
+import { toSafeQuestionMedia } from '../../live-game-sessions/domain/safe-question-media';
+import { drawTagsOf } from '../../world-content/domain/draw-tags';
+import { AuthoringContextService } from './authoring-context.service';
+import { familyDrawState } from '../domain/creative-slot-allocator';
+import {
+  compareContentIdentities,
+  extractContentIdentity,
+} from '../domain/content-identity.policy';
+import { applyDuplicateRule } from '../domain/duplicate-rule';
+import {
+  canAuthorFamilyEvidence,
+  resolveMediaRequirements,
+} from '../domain/media-requirements';
+import {
+  SONG_SOUND_FAMILIES,
+  SONG_SOUND_FAMILY_KEYS,
+  type SongPhraseCount,
+  type SongSoundFamilyKey,
+} from '../domain/song-sound';
+import type { SongLibraryRecord } from '../domain/song-library';
+import { CandidateGeneratorService } from './candidate-generator.service';
+import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
+import { DeterministicScreenService } from './deterministic-screen.service';
+import { GenerationPlannerService } from './generation-planner.service';
+import { SongSoundClipService } from './song-sound-clip.service';
+import { SongSoundQuestionService } from './song-sound-question.service';
+
+/** Made-up songs: no model, no store, no YouTube and no database is real. */
+const record = (n: number, over: Partial<SongLibraryRecord> = {}) =>
+  ({
+    scopeKey: 'iraqi-music',
+    trackId: n,
+    artistId: n <= 3 ? 7 : 100 + n,
+    titleAr: `لحن ${'ابتثجحخدذرزسشصض'[n]}`,
+    titleStore: `Lahn ${n}`,
+    alternates: [],
+    singerAr: n <= 3 ? 'مطرب واحد' : `مطرب ${n}`,
+    singerLatin: n <= 3 ? 'One' : `Singer ${n}`,
+    year: 1990 + n,
+    yearSource: 'ويكيبيديا (https://ar.wikipedia.org/wiki/x)',
+    fame: { source: 'owner-list' },
+    status: 'approved',
+    flags: [],
+    lyric: null,
+    previewUrl: `https://audio-ssl.itunes.apple.com/itunes-assets/${n}.m4a`,
+    ...over,
+  }) as unknown as SongLibraryRecord;
+const LIBRARY = Array.from({ length: 10 }, (_, at) => record(at + 1));
+const phrase: SongPhraseCount = {
+  scopeKey: 'iraqi-music',
+  trackId: 5,
+  phrase: 'يا ليل',
+  count: 14,
+  source: { name: 'صفحة', url: 'https://example.com/a' },
+  checkedBy: 'المالك',
+  checkedOn: '2026-12-29',
+};
+
+const PRICES = JSON.stringify({
+  'anthropic/claude-haiku-5-5': {
+    inputMicrosPerMillion: 375_000,
+    outputMicrosPerMillion: 1_875_000,
+  },
+});
+
+const found = (rows: unknown[]) => {
+  const query = {
+    limit: () => query,
+    lean: () => query,
+    exec: async () => rows,
+  };
+  return query;
+};
+interface World {
+  library?: SongLibraryRecord[];
+  live?: unknown[];
+  candidates?: unknown[];
+  storeDown?: boolean;
+  model?: string | null;
+  answer?: (prompt: string) => unknown;
+  reserve?: () => Promise<unknown>;
+}
+const setUp = (over: World = {}) => {
+  const generateText = jest.fn(async ({ prompt }: { prompt: string }) => ({
+    text: JSON.stringify(over.answer?.(prompt) ?? {}),
+    usage: { promptTokens: 1, completionTokens: 1 },
+  }));
+  const reserve = jest.fn(over.reserve ?? (async () => ({})));
+  const settle = jest.fn(async () => undefined);
+  const lookupTracks = jest.fn(async (ids: number[]) => {
+    if (over.storeDown) throw new Error('store down');
+    return ids.map((trackId) => ({
+      trackId,
+      artistId: trackId <= 3 ? 7 : 100 + trackId,
+      trackName: `Lahn ${trackId}`,
+      artistName: trackId <= 3 ? 'One' : `Singer ${trackId}`,
+      previewUrl: `https://audio-ssl.itunes.apple.com/itunes-assets/${trackId}.m4a`,
+    }));
+  });
+  const search = jest.fn(async (query: string) => {
+    const singer = query.replace(/ لحن .*$/, '');
+    return [
+      {
+        id: 'abcdefghijk',
+        title: query,
+        channel: singer,
+        seconds: 200,
+        views: 73_400_000,
+      },
+    ];
+  });
+  const service = new SongSoundQuestionService(
+    { find: () => found(over.live ?? []) } as never,
+    {
+      find: () => found([{ _id: 'w', slug: 'music', name: 'الموسيقى' }]),
+    } as never,
+    {
+      find: () => found([{ _id: 's', slug: 'iraqi-music', name: 'العراقية' }]),
+    } as never,
+    { find: () => found(over.candidates ?? []) } as never,
+    {
+      songsOf: () => over.library ?? LIBRARY,
+      firstNotePins: () => ({}),
+    } as never,
+    { reserve, settle } as never,
+    {
+      get: (key: string) =>
+        key === 'ENGINE_PROVIDER_NAME'
+          ? 'anthropic'
+          : key === 'ENGINE_MODEL_PRICING'
+            ? PRICES
+            : key === 'ENGINE_BANK_GENERATION_MODEL'
+              ? (over.model ?? undefined)
+              : undefined,
+    } as unknown as ConfigService,
+    { lookupTracks } as never,
+    { search } as never,
+    { generateText } as never,
+  );
+  service.phrases = [phrase];
+  service.now = () => new Date('2026-12-29T20:00:00Z');
+  return { service, generateText, reserve, settle, lookupTracks, search };
+};
+const planOf = (
+  service: SongSoundQuestionService,
+  familyKeys: SongSoundFamilyKey[],
+  usedEntityIds: string[] = [],
+) =>
+  service.planBatch({
+    seed: 'seed',
+    jobId: 'job',
+    callKey: '1',
+    worldKey: 'music',
+    scopeKey: 'iraqi-music',
+    slots: familyKeys.map((familyKey, ordinal) => ({ ordinal, familyKey })),
+    usedEntityIds,
+  });
+
+describe('the songs of a Scope', () => {
+  const live = (trackId: number, over: Record<string, unknown> = {}) => ({
+    _id: `item-${trackId}`,
+    prompt: { ar: 'وش اسم الأغنية؟' },
+    media: { assets: [{ url: `/uploads/live-${trackId}.mp3` }] },
+    answerPayload: { acceptedAnswers: [`منشورة ${trackId}`] },
+    mechanicPayload: { variant: 'first-note' },
+    metadata: { entityId: `itunes:track:${trackId}` },
+    ...over,
+  });
+
+  it('are the library first, then the live ones, with their approved clips', async () => {
+    const { service } = setUp({
+      library: [record(1), record(2, { status: 'rejected' })],
+      live: [live(1), live(2), live(9)],
+      candidates: [
+        {
+          publishedContentItemId: 'item-1',
+          mediaPlan: [
+            { provenance: { provider: 'youtube', clip: { startSeconds: 0 } } },
+          ],
+        },
+      ],
+    });
+    const pool = await service.pool('music', 'iraqi-music');
+    expect(pool.map(({ id, source }) => [id, source])).toEqual([
+      ['1', 'library'],
+      ['9', 'live'],
+    ]);
+    expect(pool[0]).toMatchObject({
+      storedClip: { url: '/uploads/live-1.mp3', contentItemId: 'item-1' },
+      startsAtTheStart: true,
+      year: 1991,
+    });
+    expect(pool[1].startsAtTheStart).toBe(false);
+  });
+
+  it('keep to stored clips when the store does not answer', async () => {
+    const { service } = setUp({ storeDown: true, live: [live(1)] });
+    expect(
+      await service.room({
+        worldKey: 'music',
+        scopeKey: 'iraqi-music',
+        mechanicKey: 'read-your-opponent',
+        used: new Set(),
+      }),
+    ).toMatchObject({ 'mixed-songs': 0, 'odd-singer-out': 0 });
+  });
+
+  it('say how many questions are left', async () => {
+    const { service } = setUp();
+    const room = (mechanicKey: string, used: string[] = []) =>
+      service.room({
+        worldKey: 'music',
+        scopeKey: 'iraqi-music',
+        mechanicKey,
+        used: new Set(used),
+      });
+    expect(await room('read-your-opponent')).toEqual({
+      'where-is-the-song': 10,
+      'mixed-songs': 10,
+      'song-in-reverse': 10,
+      'oldest-by-ear': 7,
+      'odd-singer-out': 1,
+    });
+    expect(
+      await room('closest', ['family-bank:release-year:song-4']),
+    ).toMatchObject({ 'release-year': 9, 'phrase-count': 1 });
+  });
+});
+
+describe('planning a batch', () => {
+  const TASTE: SongSoundFamilyKey[] = [
+    'where-is-the-song',
+    'mixed-songs',
+    'song-in-reverse',
+    'odd-singer-out',
+  ];
+
+  it('asks the model once for a whole batch, and settles what it paid', async () => {
+    const { service, generateText, reserve, settle } = setUp();
+    const { plans } = await planOf(service, [...TASTE, ...TASTE.slice(0, 3)]);
+    expect(plans.size).toBe(7);
+    expect(generateText).toHaveBeenCalledTimes(1);
+    expect(reserve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reservationId: 'job:song_pick:1',
+        stage: 'song_pick',
+        model: 'claude-haiku-5-5',
+      }),
+    );
+    expect(settle).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks nobody for a year, the oldest, the views or a count', async () => {
+    const { service, generateText, reserve } = setUp();
+    await planOf(service, [
+      'oldest-by-ear',
+      'release-year',
+      'view-count',
+      'phrase-count',
+    ]);
+    expect(generateText).not.toHaveBeenCalled();
+    expect(reserve).not.toHaveBeenCalled();
+  });
+
+  it('uses a good choice and replaces a bad one', async () => {
+    const { service } = setUp({
+      answer: (prompt) => {
+        const numbers = [...prompt.matchAll(/^(\d+)\. لحن/gm)].map((one) =>
+          Number(one[1]),
+        );
+        const asked = Number(/0\. Song (\d+)/.exec(prompt)![1]);
+        return {
+          questions: [
+            {
+              question: 0,
+              songs: numbers.filter((n) => n !== asked).slice(0, 3),
+            },
+            { question: 1, songs: [77, 78, 79] },
+          ],
+        };
+      },
+    });
+    const { plans } = await planOf(service, ['mixed-songs', 'song-in-reverse']);
+    expect(plans.get(0)!.chosenBy).toBe('model');
+    expect(plans.get(1)!.chosenBy).toBe('engine');
+    const real = new Set(LIBRARY.map(({ trackId }) => String(trackId)));
+    for (const { subject, others } of plans.values())
+      expect([...subject, ...others].every(({ id }) => real.has(id))).toBe(
+        true,
+      );
+  });
+
+  it.each([
+    ['the model is off', { model: 'off' }],
+    [
+      'the money is not there',
+      { reserve: async () => Promise.reject(new Error('cap')) },
+    ],
+  ])('still gives every question when %s', async (_, over) => {
+    const { service, generateText } = setUp(over);
+    const { plans, unplanned } = await planOf(service, TASTE);
+    expect(unplanned).toEqual([]);
+    expect(plans.size).toBe(4);
+    expect(generateText).not.toHaveBeenCalled();
+  });
+
+  it('buys nothing for a batch the Scope cannot fill', async () => {
+    const { service, generateText } = setUp({ library: LIBRARY.slice(0, 3) });
+    const { unplanned } = await planOf(service, ['mixed-songs']);
+    expect(unplanned).toEqual([0]);
+    expect(generateText).not.toHaveBeenCalled();
+  });
+
+  it('never asks a used song again, nor one song twice in a batch', async () => {
+    const { service } = setUp();
+    const first = await planOf(service, Array(10).fill('mixed-songs'));
+    const ids = [...first.plans.values()].map(({ entityId }) => entityId);
+    expect(new Set(ids).size).toBe(10);
+    expect((await planOf(service, ['mixed-songs'], ids)).unplanned).toEqual([
+      0,
+    ]);
+  });
+
+  it('spreads the answer over the four places', async () => {
+    const { service } = setUp();
+    const { plans } = await planOf(service, Array(8).fill('mixed-songs'));
+    const places = [...plans.values()].map(({ answerPlace }) => answerPlace!);
+    expect(places.sort()).toEqual([0, 0, 1, 1, 2, 2, 3, 3]);
+  });
+});
+
+const contexts = new AuthoringContextService({
+  get: () => undefined,
+} as unknown as ConfigService);
+const loadCanonicalFamilies = (worldKey: string, scopeKey: string) =>
+  contexts.resolveCanonicalFamiliesForScope({ worldKey, scopeKey });
+const ALL = SONG_SOUND_FAMILY_KEYS;
+const catalog = loadCanonicalFamilies('music', 'iraqi-music');
+const slotOf = (familyKey: string, slotIndex: number) => {
+  const family = catalog.families.find((one) => one.familyKey === familyKey)!;
+  const variant =
+    family.variants!.find(({ evidenceType }) => evidenceType === 'audio') ??
+    family.variants![0];
+  return {
+    slotIndex,
+    familyKey,
+    evidenceType: 'audio',
+    familyModality: 'audio',
+    variantKey: variant.key,
+    ...(variant.prompt ? { variantPrompt: variant.prompt } : {}),
+    ...(variant.closestSliderMode
+      ? { closestSliderMode: variant.closestSliderMode }
+      : {}),
+    mode: 'exploitation',
+    difficulty: 'medium',
+  };
+};
+
+describe('from the catalog to the screen', () => {
+  const generate = async (mechanicKey: string, over: World = {}) => {
+    const sounds = setUp(over);
+    const updateOne = jest.fn<unknown, [unknown, unknown]>(() => ({
+      exec: async () => ({ matchedCount: 1 }),
+    }));
+    const writer = jest.fn();
+    const none = undefined;
+    const generator = new CandidateGeneratorService(
+      { updateOne } as never,
+      { holdsLease: async () => true } as never,
+      { reserve: writer, settle: jest.fn() } as never,
+      { get: () => undefined } as unknown as ConfigService,
+      { generateText: writer } as never,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      sounds.service,
+    );
+    const keys = ALL.filter(
+      (key) => SONG_SOUND_FAMILIES[key].mechanicKey === mechanicKey,
+    );
+    const answerMode =
+      mechanicKey === 'closest' ? 'closest' : 'multiple_choice';
+    const saved = await generator.generate({
+      jobId: '6b1ee54083296ae0accb549',
+      leaseEpoch: 1,
+      attempt: 1,
+      count: keys.length,
+      answerMode,
+      context: {
+        worldKey: 'music',
+        scopeKey: 'iraqi-music',
+        mechanicKey,
+        contextHash: 'c'.repeat(64),
+        sources: [],
+        canonicalFamilies: catalog,
+      } as never,
+      generationPlan: {
+        ...new GenerationPlannerService().plan({
+          worldKey: 'music',
+          scopeKey: 'iraqi-music',
+          mechanicKey,
+          count: keys.length,
+        }),
+        slots: keys.map(slotOf),
+      } as never,
+    } as never);
+    const written = updateOne.mock.calls.map(
+      ([, update]) =>
+        (update as { $set: { authoring: Record<string, unknown> } }).$set
+          .authoring,
+    );
+    return { saved, writer, keys, written };
+  };
+
+  it.each(['read-your-opponent', 'closest'])(
+    'every %s family passes the screen and no writer is asked',
+    async (mechanicKey) => {
+      const { saved, writer, keys, written } = await generate(mechanicKey);
+      expect(writer).not.toHaveBeenCalled();
+      expect(saved).toHaveLength(keys.length);
+      const screen = new DeterministicScreenService({
+        get: () => undefined,
+      } as unknown as ConfigService);
+      for (const [at, candidate] of saved.entries()) {
+        const blocked = (authoring: unknown) =>
+          screen
+            .screen(candidate.draft, authoring as never, {
+              mechanicKey,
+              scopeKey: 'iraqi-music',
+            })
+            .findings.filter(({ severity }) => severity === 'blocking')
+            .map(({ code }) => code);
+        expect(blocked(written[at])).toEqual([]);
+        const { audioIntent: _songs, ...unnamed } = written[at];
+        void _songs;
+        expect(blocked(unnamed)).toContain('SONG_SOUND_SOURCE_REQUIRED');
+      }
+    },
+  );
+
+  it('keeps every song of the question for the match to tell apart', async () => {
+    const { saved, keys } = await generate('read-your-opponent');
+    saved.forEach((candidate, at) => {
+      const tags = drawTagsOf(candidate.draft.mechanicPayload);
+      expect(tags).toHaveLength(4);
+      expect(tags.every((tag) => /^song:\d+$/.test(tag))).toBe(true);
+      expect(keys[at]).toBeDefined();
+    });
+  });
+
+  it('is refused by name when the songs run out', async () => {
+    await expect(
+      generate('read-your-opponent', { library: LIBRARY.slice(0, 2) }),
+    ).rejects.toThrow(/approve more songs/);
+  });
+});
+
+it('the same words over other songs are another question', async () => {
+  const { service } = setUp();
+  const { plans } = await planOf(service, [
+    ...(Array(7).fill('oldest-by-ear') as SongSoundFamilyKey[]),
+    ...(Array(3).fill('release-year') as SongSoundFamilyKey[]),
+  ]);
+  const identity = (at: number) => {
+    const { draft } = service.build(plans.get(at)!);
+    return extractContentIdentity({
+      ...draft,
+      scopeKey: 'iraqi-music',
+      worldKey: 'music',
+      metadata: {
+        ...(draft.metadata as object),
+        familyKey: plans.get(at)!.familyKey,
+      },
+    } as never);
+  };
+  const compare = (mechanicKey: string, a: number, b: number) =>
+    applyDuplicateRule(
+      mechanicKey,
+      identity(a),
+      identity(b),
+      compareContentIdentities(identity(a), identity(b)),
+    ).result;
+  for (let a = 0; a < 7; a += 1)
+    for (let b = a + 1; b < 7; b += 1)
+      expect(compare('read-your-opponent', a, b)).toBe('DISTINCT');
+  expect(compare('closest', 7, 8)).toBe('DISTINCT');
+  expect(compare('closest', 8, 9)).toBe('DISTINCT');
+  expect(compare('closest', 7, 7)).toBe('DUPLICATE');
+});
+
+describe('the clip', () => {
+  const make = async (over: { silent?: boolean } = {}) => {
+    const { service } = setUp({
+      live: [
+        {
+          _id: 'item-1',
+          prompt: { ar: 'وش اسم الأغنية؟' },
+          media: { assets: [{ url: '/uploads/live-1.mp3' }] },
+          answerPayload: { acceptedAnswers: ['منشورة'] },
+          mechanicPayload: { variant: 'first-note' },
+          metadata: { entityId: 'itunes:track:1' },
+        },
+      ],
+      library: LIBRARY.slice(0, 4),
+    });
+    const { plans } = await planOf(service, ['oldest-by-ear']);
+    const built = service.build(plans.get(0)!);
+    const kept = new Map<number, unknown>();
+    const cuts = {
+      findOne: ({ trackId }: { trackId: number }) =>
+        found(kept.get(trackId) as never),
+      updateOne: (
+        { trackId }: { trackId: number },
+        set: { $set: unknown },
+      ) => ({
+        exec: async () => kept.set(trackId, set.$set),
+      }),
+    };
+    const fetchPreviewBytes = jest.fn(async (url: string) => Buffer.from(url));
+    const files = {
+      ingestRemote: jest.fn(),
+      readStoredBytes: jest.fn(async (url: string) => ({
+        bytes: Buffer.from(url),
+        mimetype: 'audio/mpeg',
+      })),
+    };
+    let file = 0;
+    const ingestBytes = jest.fn(async () => ({
+      status: 'resolved',
+      asset: {
+        url: `/uploads/world-content/content-items/engine-${(file += 1)}.mp3`,
+        mimetype: 'audio/mpeg',
+        sha256: 'c'.repeat(64),
+      },
+      provenance: { acquisition: 'upload', provider: 'admin-upload' },
+      rights: { status: 'UNKNOWN', source: 'unrecorded' },
+    }));
+    const joinMp3 = jest.fn<Promise<Buffer>, [Buffer[], unknown]>(async () => {
+      if (over.silent) throw new Error('nothing to hear');
+      return Buffer.from('joined');
+    });
+    const clips = new SongSoundClipService(
+      cuts as never,
+      files as never,
+      { ingestBytes } as never,
+      {
+        isAvailable: () => true,
+        toMp3: async (bytes: Buffer) => bytes,
+        durationSeconds: async () => 15,
+        joinMp3,
+      } as never,
+      {
+        lookupTracks: async ([trackId]: number[]) => [
+          { trackId, previewUrl: `store-${trackId}` },
+        ],
+        fetchPreviewBytes,
+      } as never,
+    );
+    const none = undefined as never;
+    const enrichment = new CandidateMediaEnrichmentService(
+      {
+        discover: jest.fn(),
+        isAvailable: () => false,
+        hasFallback: () => false,
+      } as never,
+      files as never,
+      none,
+      none,
+      none,
+      none,
+      none,
+      { ingestBytes } as never,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      clips,
+    );
+    const enrich = () =>
+      enrichment.enrich({
+        mechanicKey: 'read-your-opponent',
+        scopeKey: 'iraqi-music',
+        draft: built.draft,
+        authoring: {
+          ...built.authoring,
+          assignedSlot: slotOf('oldest-by-ear', 0),
+        },
+        mediaPlan: [
+          {
+            slotKey: 'item-audio',
+            purpose: 'gameplay',
+            required: true,
+            status: 'planned',
+          },
+        ],
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-1',
+          question: 'أي وحدة الأقدم؟',
+          acceptedAnswers: [],
+        },
+      } as never);
+    return { built, clips, enrich, fetchPreviewBytes, joinMp3, files };
+  };
+
+  it('is asked for as one sound, never a picture', () => {
+    expect(
+      resolveMediaRequirements({
+        mechanicKey: 'read-your-opponent',
+        scopeKey: 'iraqi-music',
+        familyModality: 'audio',
+      }).map(({ slotKey, mediaType, required }) => [
+        slotKey,
+        mediaType,
+        required,
+      ]),
+    ).toEqual([['item-audio', 'audio', true]]);
+  });
+
+  it('is joined in option order and names its songs and their rights to the reviewer only', async () => {
+    const { built, enrich, joinMp3 } = await make();
+    const { set } = await enrich();
+    const [slot] = set.mediaPlan as Array<{
+      asset: { url: string };
+      provenance: { provider: string; licenceNote: string };
+    }>;
+    expect(slot.provenance.provider).toBe('song-sound');
+    for (const song of LIBRARY.slice(0, 4))
+      expect(slot.provenance.licenceNote).toContain(song.titleAr);
+    expect(slot.provenance.licenceNote).toContain('approved clip of question');
+    expect(slot.provenance.licenceNote).toContain('not cleared (D-012)');
+    const order = joinMp3.mock.calls[0][0].map(String);
+    const { songs } = built.authoring.songSound as {
+      songs: Array<{ url: string }>;
+    };
+    expect(order.map((source) => /(\d+)(?:\.mp3)?$/.exec(source)![1])).toEqual(
+      songs.map(({ url }) => /(\d+)$/.exec(url)![1]),
+    );
+
+    // What a player's device gets: words, and a file named by its contents.
+    const seen = JSON.stringify({
+      prompt: built.draft.prompt,
+      options: (built.draft.answerPayload as { options: unknown }).options,
+      media: toSafeQuestionMedia({
+        type: 'audio',
+        assets: [{ url: slot.asset.url, altText: 'لحن ب — مطرب واحد' }],
+      } as never),
+    });
+    for (const { titleAr, singerAr, trackId } of LIBRARY.slice(0, 4)) {
+      expect(seen).not.toContain(titleAr);
+      expect(seen).not.toContain(singerAr);
+      expect(seen).not.toContain(`song/${trackId}`);
+    }
+  });
+
+  it('fetches each song once, and an approved clip never', async () => {
+    const { enrich, fetchPreviewBytes } = await make();
+    await enrich();
+    expect(fetchPreviewBytes).toHaveBeenCalledTimes(3);
+    await enrich();
+    expect(fetchPreviewBytes).toHaveBeenCalledTimes(3);
+  });
+
+  it('is left out, with a reason, when it cannot be made', async () => {
+    const { clips, built } = await make({ silent: true });
+    const { songSound } = built.authoring.audioIntent as {
+      songSound: Parameters<SongSoundClipService['make']>[0];
+    };
+    expect(await clips.make(songSound)).toEqual({
+      status: 'failed',
+      failureReason: 'SONG_SOUND_NOT_MADE',
+    });
+    expect(await clips.make({ ...songSound, partSeconds: 5 })).toEqual({
+      status: 'failed',
+      failureReason: 'SONG_SOUND_TOO_LONG',
+    });
+  });
+});
+
+describe('the Music catalogs', () => {
+  const SCOPES = [
+    'egyptian-music',
+    'gulf-music',
+    'international-music',
+    'iraqi-music',
+    'levantine-music',
+    'maghreb-music',
+    'saudi-music',
+    'zaman-al-tayyibin',
+  ];
+  const open = (scopeKey: string) =>
+    loadCanonicalFamilies('music', scopeKey)
+      .families.filter(
+        (family) =>
+          SONG_SOUND_FAMILY_KEYS.some((key) => key === family.familyKey) &&
+          (family.evidenceType === 'audio' ||
+            family.variants?.some(
+              ({ evidenceType }) => evidenceType === 'audio',
+            )) &&
+          familyDrawState(
+            family,
+            SONG_SOUND_FAMILIES[family.familyKey as SongSoundFamilyKey]
+              .mechanicKey,
+          ) === 'open',
+      )
+      .map(({ familyKey }) => familyKey)
+      .sort();
+
+  it.each(SCOPES)('%s holds all eight', (scopeKey) => {
+    expect(open(scopeKey)).toEqual([...ALL].sort());
+  });
+
+  it('sheilas have no view count, and themes only what needs no singer', () => {
+    expect(open('sheilat')).toEqual(
+      ALL.filter((key) => key !== 'view-count').sort(),
+    );
+    expect(open('spacetoon')).toEqual([
+      'mixed-songs',
+      'song-in-reverse',
+      'where-is-the-song',
+    ]);
+  });
+
+  it('no other family gets a sound in these challenges', () => {
+    expect(canAuthorFamilyEvidence('audio', 'read-your-opponent')).toBe(false);
+    expect(
+      canAuthorFamilyEvidence(
+        'audio',
+        'read-your-opponent',
+        undefined,
+        'recognize-sound',
+      ),
+    ).toBe(false);
+  });
+});
