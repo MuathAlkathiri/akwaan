@@ -1041,7 +1041,10 @@ describe('a batch held to the families the owner chose', () => {
     })),
   });
 
-  const allocate = (allowedFamilyKeys?: string[]) =>
+  const allocate = (
+    allowedFamilyKeys?: string[],
+    seed = 'allowed-families-seed',
+  ) =>
     allocateCreativeSlots({
       worldKey: 'football',
       scopeKey: 'serie-a',
@@ -1049,7 +1052,7 @@ describe('a batch held to the families the owner chose', () => {
       count: 4,
       difficultyQuotas: { medium: 4 },
       catalog: catalog(['lineup-flags', 'player-photo', 'kit-season']),
-      seed: 'allowed-families-seed',
+      seed,
       ...(allowedFamilyKeys ? { scopeConstraints: { allowedFamilyKeys } } : {}),
     });
 
@@ -1067,6 +1070,17 @@ describe('a batch held to the families the owner chose', () => {
         ['lineup-flags', 'kit-season'].includes(slot.familyKey),
       ),
     ).toBe(true);
+  });
+
+  // Kashkool trial 2026-12-29: three batches of four came out 3 and 1.
+  it('gives every named family its share, whatever the seed', () => {
+    for (let seed = 0; seed < 40; seed += 1) {
+      const families = allocate(
+        ['lineup-flags', 'kit-season'],
+        `seed-${seed}`,
+      ).slots.map((slot) => slot.familyKey);
+      expect(families.filter((key) => key === 'kit-season')).toHaveLength(2);
+    }
   });
 
   it('leaves the allocator alone when nothing is named', () => {

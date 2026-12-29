@@ -141,6 +141,7 @@ import {
   splitPictureIdentityClaims,
   withPictureSettledClaims,
 } from '../domain/picture-identity-claims';
+import { factQuestionOf } from '../domain/fact-question';
 import { verifyBankDirectCandidate } from '../domain/family-bank';
 import {
   isEngineComposed,
@@ -1271,6 +1272,7 @@ export class ContentEngineOrchestratorService {
           await this.facts.verify(claims.web, {
             jobId: job.jobId,
             candidateId: row.candidateId ?? String(row._id),
+            question: factQuestionOf(row.draft),
           }),
           claims.settled,
           claims.web.length,
@@ -1326,6 +1328,7 @@ export class ContentEngineOrchestratorService {
             candidateId: row.candidateId,
             attempt: job.attempts,
             draft,
+            claims: row.factualClaims ?? [],
             context,
             ...(generationSpec ? { generationSpec } : {}),
             // A picture question reaches the judge without its picture, not

@@ -621,6 +621,14 @@ export function allocateCreativeSlots(
         1,
         Math.floor(input.count * RECALL_ONLY_FAMILY_SHARE[fam.familyKey]),
       );
+    } else if (
+      input.scopeConstraints?.allowedFamilyKeys &&
+      eligibleFamilies.length > 1
+    ) {
+      // The owner named the families, so each gets its share: four questions
+      // from two families are two of each. Drawn freely, three of the
+      // kashkool batches of 2026-12-29 came out three and one.
+      maxAllowedSlots = Math.ceil(input.count / eligibleFamilies.length);
     } else if (eligibleFamilies.length >= 3) {
       // Soft diversity cap applies when catalog has >= 3 eligible families
       maxAllowedSlots = Math.max(

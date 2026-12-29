@@ -22,9 +22,16 @@ export function searchContradictionOf(candidate: {
 }): SearchContradiction | null {
   const fact = candidate.factVerification as {
     state?: string;
-    claims?: Array<{ state?: string; evidence?: EvidenceRow[] }>;
+    claims?: Array<{
+      state?: string;
+      critical?: boolean;
+      evidence?: EvidenceRow[];
+    }>;
   } | null;
-  const claims = Array.isArray(fact?.claims) ? fact.claims : [];
+  // A detail the answer does not rest on is told in `check-notes.ts`.
+  const claims = (Array.isArray(fact?.claims) ? fact.claims : []).filter(
+    (claim) => claim.critical !== false,
+  );
   const against = claims.flatMap((claim) => {
     const evidence = Array.isArray(claim.evidence) ? claim.evidence : [];
     const contradicting = evidence.filter(

@@ -1881,6 +1881,11 @@ describe('a real thing with one true look (realPicture)', () => {
     claimedFraming: 'unstated',
     shownFraming: 'whole',
     medium: 'official-picture',
+    identity: 'confirmed',
+    rivalName: '',
+    subjectView: 'clear',
+    severalSubjects: false,
+    followsPictureRule: true,
     reason: 'the bird logo',
   };
   const logo = {
@@ -1922,6 +1927,90 @@ describe('a real thing with one true look (realPicture)', () => {
     expect(await seen(logo, { ...good, readableText: 'Israel' })).toBe('leaks');
   });
 
+  // The real pictures the check called clear in the kashkool trial of
+  // 2026-12-29. The model's answer is what a look at each one says; what is
+  // proven here is what each answer now leads to.
+  describe('the pictures the 2026-12-29 trial let through', () => {
+    const bag = {
+      ...logo,
+      question: 'كيس أي ماركة؟',
+      acceptedAnswers: ['شانيل', 'Chanel'],
+      subject: {
+        name: 'Chanel shopping bag',
+        realPicture: true,
+        pictureRule: 'One shopping bag of one brand.',
+      },
+    };
+    const seenAs = (over: object, input: typeof bag = bag) =>
+      seen(input, { ...good, ...over });
+
+    it('refuses a HERMES bag for the answer Chanel', async () => {
+      const { service } = build({
+        reply: { ...good, readableText: 'HERMES PARIS', rivalName: 'HERMES' },
+      });
+      expect(await service.check(bag)).toMatchObject({
+        status: 'off-subject',
+        evidence: expect.stringContaining('HERMES'),
+      });
+      // Its orange alone says so, with no name readable.
+      expect(await seenAs({ identity: 'different' })).toBe('off-subject');
+      expect(await seenAs({ identity: 'cannot-tell' })).toBe('off-subject');
+      expect(await seenAs({})).toBe('clear');
+    });
+
+    it.each([
+      [
+        'an advert render or a painted toy for an X-ray',
+        { followsPictureRule: false },
+      ],
+      ['the phone for its charger', { followsPictureRule: false }],
+      ['a sheet of three symbols', { severalSubjects: true }],
+      ['a half covered blue screen', { subjectView: 'blocked' }],
+      ['a view lost in haze', { subjectView: 'unclear' }],
+    ])('refuses %s', async (_case, over) => {
+      expect(await seenAs(over)).toBe('off-subject');
+    });
+
+    it.each([
+      ['identity', undefined],
+      ['rivalName', undefined],
+      ['subjectView', 'fine'],
+      ['severalSubjects', undefined],
+      ['followsPictureRule', undefined],
+    ])('takes an answer without a usable %s as no look', async (key, value) => {
+      expect(await seenAs({ [key]: value })).toBe('unchecked');
+    });
+
+    it('sends the family’s own rule and the page’s title, and asks to compare with the answer', async () => {
+      const { service, provider } = build({ reply: good });
+      await service.check({ ...bag, sourceTitle: 'Hermes orange paper bag' });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.responseSchema.required).toEqual(
+        expect.arrayContaining([
+          'identity',
+          'rivalName',
+          'subjectView',
+          'severalSubjects',
+          'followsPictureRule',
+        ]),
+      );
+      expect(sent.prompt).toContain('One shopping bag of one brand.');
+      expect(sent.prompt).toContain('Hermes orange paper bag');
+      expect(sent.prompt).not.toContain('You are not asked to prove identity');
+    });
+
+    it('asks for no rule where the family has none', async () => {
+      const { service, provider } = build({ reply: good });
+      await service.check(logo);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.responseSchema.required).not.toContain('followsPictureRule');
+    });
+  });
+
   it('asks nobody else', async () => {
     const { service, provider } = build({ reply: good });
     await service.check({ ...logo, subject: { name: 'Twitter bird logo' } });
@@ -1930,5 +2019,7 @@ describe('a real thing with one true look (realPicture)', () => {
     ];
     expect(sent.responseSchema.required).not.toContain('medium');
     expect(sent.prompt).not.toContain('official-picture');
+    expect(sent.responseSchema.required).not.toContain('identity');
+    expect(sent.prompt).toContain('You are not asked to prove identity');
   });
 });

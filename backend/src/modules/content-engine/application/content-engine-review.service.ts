@@ -4,6 +4,7 @@ import { top5PayloadProblems } from '../../live-game-sessions/domain/top5-conten
 import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
 import { qassaAtharPayloadProblems } from '../../live-game-sessions/domain/qassa-athar-content';
 import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
+import { checkNotesOf } from '../domain/check-notes';
 import {
   BadRequestException,
   ConflictException,
@@ -5574,6 +5575,7 @@ export class ContentEngineReviewService {
       mediaEvents: candidate.mediaEvents ?? [],
       // Every screen that can accept a question warns with it first.
       searchContradiction: searchContradictionOf(candidate),
+      checkNotes: checkNotesOf(candidate),
       reviewEligibility: this.computeReviewEligibility(
         candidate,
         targetResolutionError,

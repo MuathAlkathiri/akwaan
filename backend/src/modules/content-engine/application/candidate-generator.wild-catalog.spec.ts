@@ -576,6 +576,7 @@ describe('a family whose pictures are the real thing (realPicture)', () => {
       });
     expect((await marked(true)).authoring.mediaIntent).toMatchObject({
       realPicture: true,
+      pictureRule: expect.stringMatching(/\S/),
     });
     expect((await marked(false)).authoring.mediaIntent).not.toHaveProperty(
       'realPicture',

@@ -5,16 +5,20 @@ import {
   ENGINE_AI_PROVIDER,
   ENGINE_FACT_ASSESSMENT_MODEL,
 } from '../domain/content-engine.constants';
-import { RetrievedFactEvidence } from '../domain/fact-verification.types';
+import type {
+  FactQuestion,
+  RetrievedFactEvidence,
+} from '../domain/fact-verification.types';
 import type { TokenUsage } from '../domain/engine-pricing.service';
 import { EngineBudgetService } from './engine-budget.service';
 
 /**
  * A claim and up to five excerpts of a few hundred characters each. Measured
  * on the 22 assessments of staging job 6b12f977a5c86bd1e5052ac3's claims:
- * 2490-3224 prompt tokens.
+ * 2490-3224 prompt tokens. The question, the dates and the three questions
+ * about them added 2026-12-29 are up to 700 more.
  */
-export const ASSESSMENT_PROMPT_TOKENS = 3_500;
+export const ASSESSMENT_PROMPT_TOKENS = 4_300;
 /**
  * `max_tokens` bounds a reasoning model's thinking and its answer together.
  * At 1500, claude-haiku-5.5 on those 22 assessments used 207-1258 output
@@ -32,29 +36,36 @@ const ASSESSMENT_RULES = [
   '- "supports": the quoted words themselves state the claim. When the claim names a game, an edition, a year or what kind of thing the subject is (perk, killstreak, equipment, weapon, map, character…), the quote — or the source\'s title — must state that too. A source about the same name in another game of the series, a description of what it does without the game the claim puts it in, or an opinion, does NOT support.',
   '- "contradicts": the quoted words cannot be true together with the claim: they call the subject a different kind of thing ("a piece of equipment" for a claimed perk; "a Scorestreak" for a claimed perk); they give a different value, date or holder; or they give the COMPLETE list of games the subject appears in ("featured in A and B", "exclusive to A") and the claimed game is not on it. Saying the subject is in one game ("is a killstreak in Black Ops") does NOT contradict that it is also in another; a page about one game ("in Black Ops Cold War") says nothing about the others.',
   '- "mentions": anything else — the source is about something else, is a question or opinion, or neither states nor rules out the claim. When unsure, "mentions".',
+  'A claim that something NEVER happened, or was never made or sold, is supported only by a source that says so outright; a source that lists other things "mentions".',
+  'Set "claimChanges" to true when the claim gives a value that whoever runs the thing can change and that is meant as it is now: an app limit, a price, a population, a current record or holder. False for a dated or past event, a value "at launch" or "in 2009", a size, a law of nature.',
+  'Set "claimIsSide" to true only when a QUESTION is given and its wording and its right answer would both stay correct if the claim were false: the year a program closed, when the question only asks for the program\'s name. When the question states the claim\'s year, number or event, or the answer rests on it, or no question is given, or you are unsure: false.',
+  'For every source set "official" to true only when the page belongs to whoever sets or keeps the fact: the company\'s own site or help centre, the standards body, the space agency, the auction house for its own sale. A wiki, news site, blog, forum, shop or question site is false.',
   'In "quote", copy the exact words from that source that decide it, character for character (under 200 characters). For "mentions" give an empty string.',
 ].join('\n');
 /** Its tokens, rounded up, for the reservation. */
-export const ASSESSMENT_RULES_TOKENS = 1_000;
+export const ASSESSMENT_RULES_TOKENS = 1_400;
 
 const ASSESSMENT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['claimTitle', 'sources'],
+  required: ['claimTitle', 'claimChanges', 'claimIsSide', 'sources'],
   properties: {
     claimTitle: { type: 'string' },
+    claimChanges: { type: 'boolean' },
+    claimIsSide: { type: 'boolean' },
     sources: {
       type: 'array',
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['index', 'relation', 'quote'],
+        required: ['index', 'relation', 'official', 'quote'],
         properties: {
           index: { type: 'integer' },
           relation: {
             type: 'string',
             enum: ['supports', 'contradicts', 'mentions'],
           },
+          official: { type: 'boolean' },
           quote: { type: 'string' },
         },
       },
@@ -68,6 +79,8 @@ export interface FactAssessmentInput {
   reservationKey: string;
   claim: string;
   evidence: RetrievedFactEvidence[];
+  /** Without it no claim can be called a side detail. */
+  question?: FactQuestion;
 }
 
 /**
@@ -190,12 +203,20 @@ export class FactEvidenceAssessorService {
       index?: unknown;
       relation?: unknown;
       quote?: unknown;
+      official?: unknown;
     }>;
+    let said: Pick<RetrievedFactEvidence, 'claimChanges' | 'claimIsSide'>;
     let title: string | null | undefined;
     try {
       const parsed = JSON.parse(raw) as {
         sources?: unknown;
         claimTitle?: unknown;
+        claimChanges?: unknown;
+        claimIsSide?: unknown;
+      };
+      said = {
+        ...(parsed?.claimChanges === true ? { claimChanges: true } : {}),
+        ...(parsed?.claimIsSide === true ? { claimIsSide: true } : {}),
       };
       verdicts = Array.isArray(parsed?.sources)
         ? (parsed.sources as typeof verdicts)
@@ -204,8 +225,13 @@ export class FactEvidenceAssessorService {
     } catch {
       return evidence;
     }
-    return evidence.map((row, index) => {
+    return evidence.map((found, index) => {
       const verdict = verdicts.find((entry) => entry?.index === index + 1);
+      const row = {
+        ...found,
+        ...said,
+        ...(verdict?.official === true ? { official: true } : {}),
+      };
       const relation = verdict?.relation;
       if (relation !== 'supports' && relation !== 'contradicts') {
         return { ...row, relation: 'mentions' };
@@ -229,12 +255,18 @@ export class FactEvidenceAssessorService {
     const sources = input.evidence
       .map(
         (row, index) =>
-          `[${index + 1}] ${row.sourceName} (${row.url})\n${row.excerpt}`,
+          `[${index + 1}] ${row.sourceName} (${row.url})${row.publishedAt ? ` — ${row.publishedAt}` : ''}\n${row.excerpt}`,
       )
       .join('\n\n');
     return [
       ASSESSMENT_RULES,
       `CLAIM: ${input.claim}`,
+      ...(input.question
+        ? [
+            `QUESTION: ${input.question.prompt}`,
+            `RIGHT ANSWER: ${input.question.answers.join(' / ')}`,
+          ]
+        : []),
       'SOURCES:',
       sources,
     ].join('\n');

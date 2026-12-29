@@ -396,7 +396,7 @@ once its collection job has run.
     {
       "familyKey": "astronaut-trouble",
       "name": "ورطات رواد الفضاء",
-      "description": "موقف مضحك أو ورطة صارت لرائد فضاء ورجع سالم، من وكالة فضاء. ممنوع أي حادث مات فيه أحد. الخيارات الغلط أشياء بنفس الغرابة. ولا كلمة من الجواب تنكتب في السؤال.",
+      "description": "موقف مضحك أو ورطة صارت لرائد فضاء ورجع سالم، من وكالة فضاء. السؤال يقول «رائد فضاء» بس، بدون اسمه ولا اسم المهمة أو المركبة. ممنوع أي حادث مات فيه أحد. الخيارات الغلط أشياء بنفس الغرابة. ولا كلمة من الجواب تنكتب في السؤال.",
       "playerSolve": "حتى رواد الفضاء يسوونها مثلنا.",
       "modality": "text",
       "evidenceType": "none",
@@ -483,7 +483,7 @@ once its collection job has run.
     {
       "familyKey": "how-far-trip",
       "name": "كم المشوار؟",
-      "description": "مسافة أو مدة مشوار في الفضاء بوحدة نعيشها: كيلو، ساعات، أيام، دقايق. الرقم من وكالة فضاء وله شي تقيسه عليه. إذا يتغير الرقم السؤال يقول «تقريبًا». ممنوع الملايين والسنين الضوئية. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
+      "description": "مسافة أو مدة مشوار في الفضاء بوحدة نعيشها: كيلو، ساعات، أيام، دقايق. الرقم من وكالة فضاء وله شي تقيسه عليه. السؤال قصير، سبع كلمات بالكثير، وبدون أسماء مهمات. إذا الرقم يتغير شوي خذ المتوسط اللي تقوله الوكالة. ممنوع الملايين والسنين الضوئية. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
       "playerSolve": "تحسبها بعيدة وتطلع أقرب من جدة للرياض.",
       "modality": "numeric-estimation",
       "evidenceType": "none",
@@ -502,12 +502,12 @@ once its collection job has run.
         {
           "key": "distance",
           "name": "كم كيلو؟",
-          "brief": "«كم كيلو تقريبًا بينك وبين {شي في الفضاء}؟»"
+          "brief": "«كم كيلو {يبعد أو تبعد} {شي في الفضاء} عنا؟»"
         },
         {
           "key": "time",
           "name": "كم ياخذ؟",
-          "brief": "«كم {دقيقة أو يوم} ياخذ {مشوار في الفضاء}؟»"
+          "brief": "«كم {دقيقة أو يوم} ياخذ {المشوار}؟»"
         }
       ],
       "capacity": 20
@@ -515,7 +515,7 @@ once its collection job has run.
     {
       "familyKey": "earth-or-mars",
       "name": "الأرض ولا المريخ؟",
-      "description": "صورة حقيقية من وكالة فضاء أو لمكان معروف على الأرض، والسؤال وين. الخيارات دايم أربعة بالحرف: «الأرض»، «المريخ»، «القمر»، «الزهرة»، والشرح يقول اسم المكان. ممنوع كتابة أو ناس أو مركبة في الصورة، وممنوع صورة ملوّنة تغيّر الحقيقة. الجواب يتوزع بالتساوي. imageKind «place».",
+      "description": "صورة حقيقية من وكالة فضاء أو لمكان معروف على الأرض، والسؤال وين. الخيارات دايم أربعة بالحرف: «الأرض»، «المريخ»، «القمر»، «الزهرة»، والشرح يقول اسم المكان. ممنوع كتابة أو ناس أو مركبة في الصورة، وممنوع صورة ملوّنة تغيّر الحقيقة. اللون قريب من لون الأرض، لأن الصورة البرتقالية تكشف الجواب. نص الصور تقريبًا من الأرض نفسها. imageKind «place».",
       "playerSolve": "الكل يحلف إنه متأكد، ونصهم غلطان.",
       "modality": "image",
       "evidenceType": "image",
@@ -533,14 +533,14 @@ once its collection job has run.
       "status": "active",
       "variants": [
         {
-          "key": "ground",
-          "name": "أرض وصخور",
-          "brief": "A real photo of rocky ground, dunes or a plain on Earth, Mars, the Moon or Venus. Name the visible thing in the question: «{الرمل أو الصخور أو السهل} هذا وين؟»"
+          "key": "on-earth",
+          "name": "من الأرض",
+          "brief": "A real photo of a bare place on EARTH that people would take for another world: desert, volcanic ground, a dry valley. No plants, water, people or buildings. The answer is «الأرض». Name the visible thing in the question: «{الرمل أو الصخور أو الجبل أو الوادي} هذا وين؟»"
         },
         {
-          "key": "high",
-          "name": "جبل ووادي",
-          "brief": "A real photo of a mountain, valley or crater on Earth, Mars, the Moon or Venus. Name the visible thing in the question: «{الجبل أو الوادي أو الحفرة} هذا وين؟»"
+          "key": "off-earth",
+          "name": "من برا الأرض",
+          "brief": "A real space-agency photo of ground, dunes, a mountain or a valley on Mars, the Moon or Venus, in natural colours close to Earth's, not strongly orange or red. No vehicle or writing. Name the visible thing in the question: «{الرمل أو الصخور أو الجبل أو الوادي} هذا وين؟»"
         }
       ],
       "capacity": 20

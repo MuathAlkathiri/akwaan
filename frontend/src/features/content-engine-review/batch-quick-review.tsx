@@ -31,7 +31,7 @@ import {
   type RejectMarks,
   rejectionBody,
 } from "./reject-reasons";
-import { SearchWarning } from "./search-warning";
+import { CheckNotes, SearchWarning } from "./search-warning";
 import type { CandidateMediaSlot, CandidateMediaSuggestion, ReviewCandidate } from "./types";
 import { VoiceClipReview } from "./voice-clip-review";
 import { voiceReviewQueue } from "./voice-clip-review-queue";
@@ -58,6 +58,10 @@ import {
 export { answerOf } from "./candidate-question-view";
 
 type Outcome = "approved" | "rejected" | "failed";
+
+/** Accepted on its own, with its warning in view, never with the whole batch. */
+const acceptedAlone = (candidate: ReviewCandidate): boolean =>
+  Boolean(candidate.searchContradiction || candidate.checkNotes?.some((note) => note.alone));
 
 /** A tap on one of these belongs to the control, never to the card around it. */
 const CARD_CONTROLS = "button, a, audio, input, label, select, textarea";
@@ -228,8 +232,10 @@ export function BatchQuickReview({
   );
   // One tap for the whole batch must not accept what the search disagrees
   // with: the owner accepts that one alone, with its warning in view.
-  const ready = acceptable.filter((candidate) => !candidate.searchContradiction);
-  const contradicted = acceptable.length - ready.length;
+  // Nor one with a second right option, an unproven «never» or an old number.
+  const ready = acceptable.filter((candidate) => !acceptedAlone(candidate));
+  const contradicted = acceptable.filter((candidate) => candidate.searchContradiction).length;
+  const unsettled = acceptable.length - ready.length - contradicted;
   const marked = pending.filter((candidate) => rejected.has(candidate.candidateId));
   const broken = pending.filter(
     (candidate) =>
@@ -580,6 +586,7 @@ export function BatchQuickReview({
             {ready.length} جاهز للاعتماد
             {marked.length ? ` · ${marked.length} للرفض` : ""}
             {contradicted ? ` · ${contradicted} البحث يخالف جوابه` : ""}
+            {unsettled ? ` · ${unsettled} يبي نظرك` : ""}
             {waiting.length ? ` · ${waiting.length} يحتاج صورة أو صوت أو مراجعة تفصيلية` : ""}
             {checking.size ? ` · ${checking.size} يفحص…` : ""}
             {broken.length ? ` · ${broken.length} فشل تجهيز صورته` : ""}
@@ -644,7 +651,7 @@ export function BatchQuickReview({
                   ? "border-destructive/60 bg-destructive/5 opacity-70"
                   : failedSlot
                     ? "border-destructive/60 bg-destructive/5"
-                    : eligible && !candidate.searchContradiction
+                    : eligible && !acceptedAlone(candidate)
                       ? ""
                       : "border-dashed"
               }`}
@@ -814,20 +821,19 @@ export function BatchQuickReview({
                 picturePicker(candidate, slot, suggestions, false)
               ) : null}
               <CandidateQuestionView candidate={candidate} />
+              <CheckNotes notes={candidate.checkNotes} />
               {candidate.searchContradiction && (
-                <>
-                  <SearchWarning sources={candidate.searchContradiction.sources} />
-                  {eligible && !isRejected && (
-                    <button
-                      type="button"
-                      className="inline-flex min-h-11 items-center text-small font-bold underline"
-                      disabled={busy}
-                      onClick={() => onOpenDetail(candidate.candidateId)}
-                    >
-                      افتحه واقبله
-                    </button>
-                  )}
-                </>
+                <SearchWarning sources={candidate.searchContradiction.sources} />
+              )}
+              {acceptedAlone(candidate) && eligible && !isRejected && (
+                <button
+                  type="button"
+                  className="inline-flex min-h-11 items-center text-small font-bold underline"
+                  disabled={busy}
+                  onClick={() => onOpenDetail(candidate.candidateId)}
+                >
+                  افتحه واقبله
+                </button>
               )}
               {stillChecking && (
                 <p className="text-caption text-muted-foreground" data-testid="batch-card-checking">

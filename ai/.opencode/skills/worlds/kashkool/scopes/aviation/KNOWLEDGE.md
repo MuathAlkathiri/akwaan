@@ -431,7 +431,7 @@ started their collection job, which searches nothing and costs nothing.
     {
       "familyKey": "airport-look",
       "name": "وش هالمطار؟",
-      "description": "صورة حقيقية لمطار فيه شي يميزه وما هو في غيره: شلال أو مجسم أو سقف. الجواب المدينة أو اسم المطار. المطارات اللي يمر عليها المسافر السعودي. imageKind «place». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "description": "صورة حقيقية لمطار فيه شي يميزه وما هو في غيره: شلال أو مجسم أو سقف. الجواب المدينة أو اسم المطار. بس المطارات اللي يسافر لها السعوديين كثير، زي دبي والدوحة وإسطنبول ولندن. مطار أمريكي داخلي زي دنفر ما ينفع. imageKind «place». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
       "playerSolve": "مريت عليه، أو شفته بسناب أحد.",
       "modality": "image",
       "evidenceType": "image",
@@ -466,7 +466,7 @@ started their collection job, which searches nothing and costs nothing.
     {
       "familyKey": "from-the-window",
       "name": "من شباك الطيارة",
-      "description": "صورة جوية حقيقية لمدينة يعرفها الكل من فوق، فيها معلم واحد واضح. الجواب المدينة. ما فيها كتابة ولا خريطة. imageKind «place».",
+      "description": "صورة جوية حقيقية لمدينة يعرفها الكل من فوق، فيها معلم واحد واضح. الجواب المدينة. الصورة صافية والمعلم واضح، بدون غبار ولا ضباب. ما فيها كتابة ولا خريطة. imageKind «place».",
       "playerSolve": "نظرة وحدة وتعرف وين بتنزل.",
       "modality": "image",
       "evidenceType": "image",
@@ -486,13 +486,13 @@ started their collection job, which searches nothing and costs nothing.
         {
           "key": "landmark",
           "name": "معلم من فوق",
-          "brief": "A real aerial photo of a world-famous city showing its one unmistakable landmark from above.",
+          "brief": "A real aerial photo of a world-famous city showing its one unmistakable landmark from above, sharp and in clear air, no haze or dust.",
           "prompt": "وش هالمدينة من فوق؟"
         },
         {
           "key": "shape",
           "name": "شكل المدينة",
-          "brief": "A real aerial photo of a famous city or island known by its shape from above.",
+          "brief": "A real aerial photo of a famous city or island known by its shape from above, sharp and in clear air, no haze or dust.",
           "prompt": "وين بتنزل الطيارة؟"
         }
       ],
@@ -501,7 +501,7 @@ started their collection job, which searches nothing and costs nothing.
     {
       "familyKey": "what-if-flight",
       "name": "وش يصير لو؟",
-      "description": "شي كلنا فكرنا فيه في الطيارة، والجواب من جهة طيران رسمية أو شركة تصنع الطيارات. جواب يطمّن مو يخوّف. الخيارات الغلط أشياء تنقال في الأفلام. ولا كلمة من الجواب تنكتب في السؤال.",
+      "description": "شي كلنا فكرنا فيه في الطيارة، والجواب من جهة طيران رسمية أو شركة تصنع الطيارات. جواب يطمّن مو يخوّف. الجواب الهادي ما يكون لحاله بين كوارث: خيارين غلط على الأقل هاديين زيه، وكارثة وحدة بالكثير. ولا كلمة من الجواب تنكتب في السؤال.",
       "playerSolve": "كلنا فكرنا فيها عند الشباك.",
       "modality": "text",
       "evidenceType": "none",

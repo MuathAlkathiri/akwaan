@@ -26,7 +26,7 @@ one, looks at it before attaching it, and refuses a generated, redrawn or
 look-alike one. Without such a picture the question is dropped.
 
 ## Re-check
-Facts that change: «تابع لأي شركة؟»، «كم الحد؟». Read again from a current source on the day of a batch, and every three months for what is live.
+Facts that change: «تابع لأي شركة؟». Read again from a current source on the day of a batch, and every three months for what is live.
 
 ## Families
 Approved by the owner, 2026-12-27, and in two more rounds on 2026-12-28 and
@@ -435,7 +435,7 @@ job has run.
     {
       "familyKey": "screen-memory",
       "name": "شاشة تعرفها",
-      "description": "لقطة شاشة حقيقية عشناها كلنا: خلفية أو شاشة تشغيل أو رسالة عطل أو لعبة مخفية. تنعرف من شكلها. النظام أو البرنامج المشهور بس. imageKind «work-or-scene». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "description": "لقطة شاشة حقيقية عشناها كلنا: خلفية أو شاشة تشغيل أو رسالة عطل أو لعبة مخفية. الشاشة كاملة وما يغطيها شي، وتنعرف من شكلها. النظام أو البرنامج المشهور بس. imageKind «work-or-scene». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
       "playerSolve": "عشناها كلنا، ومحد نساها.",
       "modality": "image",
       "evidenceType": "image",
@@ -455,13 +455,13 @@ job has run.
         {
           "key": "system-screen",
           "name": "شاشة نظام",
-          "brief": "A real screenshot of a famous computer or phone system screen (wallpaper, start screen, crash screen), with its name not readable.",
+          "brief": "A real screenshot of a famous computer or phone system screen (wallpaper, start screen, crash screen): the full screen, nothing covering any of it, any words in English or Arabic, with its name not readable.",
           "prompt": "وش هالشاشة؟"
         },
         {
           "key": "app-screen",
           "name": "شاشة برنامج أو موقع",
-          "brief": "A real screenshot of a famous old programme, website or hidden browser game, with its name not readable.",
+          "brief": "A real screenshot of a famous old programme, website or hidden browser game: the full screen, nothing covering any of it, with its name not readable.",
           "prompt": "من وين هالشاشة؟"
         }
       ],
@@ -470,7 +470,7 @@ job has run.
     {
       "familyKey": "old-icon",
       "name": "أيقونة زمان",
-      "description": "الأيقونة القديمة الرسمية لتطبيق أو برنامج تغيّر شكله أو وقف، بدون أي اسم عليها. شكلها غير الحالية بوضوح. imageKind «club-or-brand-mark». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "description": "الأيقونة القديمة الرسمية لتطبيق أو برنامج تغيّر شكله أو وقف، بدون أي اسم عليها. شكلها غير الحالية بوضوح. المعلومة اللي تنكتب عن الاسم بس: هذي أيقونة أي برنامج. لا تكتب سنة ولا متى وقف. imageKind «club-or-brand-mark». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
       "playerSolve": "تشوف الأيقونة وترجع عشر سنين.",
       "modality": "image",
       "evidenceType": "image",
@@ -505,7 +505,7 @@ job has run.
     {
       "familyKey": "charger-shape",
       "name": "شاحن وش؟",
-      "description": "صورة حقيقية لراس شاحن أو طريقة شحن كانت في كل بيت، والجواب الجهاز أو الاسم اللي يقوله الناس. راس واحد واضح يخص جهاز واحد. imageKind «object». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "description": "صورة حقيقية لراس شاحن أو طريقة شحن كانت في كل بيت، والجواب الجهاز أو الاسم اللي يقوله الناس. الصورة راس الشاحن لحاله على خلفية نظيفة: بدون الجهاز نفسه، وبدون سلك مقطوع أو ورق حوله. راس واحد واضح يخص جهاز واحد. imageKind «object». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
       "playerSolve": "كان عندك واحد منها بالدرج.",
       "modality": "image",
       "evidenceType": "image",
@@ -525,13 +525,13 @@ job has run.
         {
           "key": "phone",
           "name": "جوال",
-          "brief": "A real close photo of one phone charger tip that belongs to one famous phone or maker.",
+          "brief": "A real close photo of one phone charger's connector alone on a clean plain background, whole and sharp, of a kind that belongs to one famous phone or maker. The phone itself is not in the picture.",
           "prompt": "شاحن وش؟"
         },
         {
           "key": "device",
           "name": "جهاز ثاني",
-          "brief": "A real close photo of one charger or dock that belongs to one famous device (watch, player, console, laptop).",
+          "brief": "A real close photo of one charger's connector or dock alone on a clean plain background, whole and sharp, that belongs to one famous device (watch, player, console, laptop). The device itself is not in the picture.",
           "prompt": "هذا يشحن وش؟"
         }
       ],
@@ -624,7 +624,7 @@ job has run.
     {
       "familyKey": "letters-mean",
       "name": "وش معنى الحروف؟",
-      "description": "حروف نقولها كل يوم ووش معناها، من الجهة اللي سوّتها أو من المعيار الرسمي. الجواب والخيارات بالعربي، وكلها معاني تركب على نفس الحروف. ممنوع حروف معناها عليه خلاف. ولا كلمة من الجواب تنكتب في السؤال.",
+      "description": "حروف نقولها كل يوم ووش معناها، من الجهة اللي سوّتها أو من المعيار الرسمي. بس الحروف اللي معناها يفاجئ، مو ترجمة رسمية زي سؤال المدرسة. الجواب والخيارات بكلام الناس العادي، وكلها معاني تركب على نفس الحروف. ممنوع حروف معناها عليه خلاف. ولا كلمة من الجواب تنكتب في السؤال.",
       "playerSolve": "تقولها كل يوم وما تدري وش معناها.",
       "modality": "text",
       "evidenceType": "none",
@@ -655,7 +655,7 @@ job has run.
     {
       "familyKey": "hit-the-limit",
       "name": "كم الحد؟",
-      "description": "حد رسمي وصلنا له كلنا في تطبيق أو جهاز: عدد أو حروف أو ثواني. الرقم من صفحة التطبيق الرسمية وينراجع يوم التوليد. الحد القديم السؤال يقول إنه أول ما طلع. الحد اللي يختلف بين الدول أو الاشتراكات ممنوع. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
+      "description": "حد ثابت ما يتغير، أو حد قديم أول ما طلع التطبيق أو الجهاز: عدد أو حروف أو ثواني. الرقم من الجهة اللي حطته. الحد القديم السؤال يقول إنه أول ما طلع. ممنوع حد التطبيق الحين، لأنه يتغير. الحد اللي يختلف بين الدول أو الاشتراكات ممنوع. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
       "playerSolve": "جربتها بنفسك ووصلت للحد مرة.",
       "modality": "numeric-estimation",
       "evidenceType": "none",
@@ -672,9 +672,9 @@ job has run.
       "status": "active",
       "variants": [
         {
-          "key": "now",
-          "name": "الحين",
-          "brief": "«كم أقصى {شي} في {تطبيق}؟»"
+          "key": "fixed",
+          "name": "ما يتغير",
+          "brief": "«كم أقصى {شي} في {شي حده ثابت من يوم طلع}؟»"
         },
         {
           "key": "at-launch",

@@ -159,10 +159,27 @@ const REAL_PICTURE_MEDIA = [
   'redrawn',
 ] as const;
 
+/**
+ * Is it THIS answer, and is it the picture the family asks for? The look used
+ * to accept anything of the same kind («you are not asked to prove identity»)
+ * and to pass another brand's name as no leak: kashkool trial 2026-12-29 kept
+ * an orange HERMES bag for the answer Chanel, two pictures that were no x-ray,
+ * a phone for a charger, a sheet of three symbols and a covered screen.
+ */
+const PICTURE_IDENTITIES = ['confirmed', 'different', 'cannot-tell'] as const;
+const PICTURE_VIEWS = ['clear', 'blocked', 'unclear'] as const;
+const REAL_PICTURE_QUESTIONS = {
+  identity: { type: 'string', enum: [...PICTURE_IDENTITIES] },
+  rivalName: { type: 'string' },
+  subjectView: { type: 'string', enum: [...PICTURE_VIEWS] },
+  severalSubjects: { type: 'boolean' },
+} as const;
+
 /** The plain-subject subject fields the questions below depend on. */
 interface PlainSubjectOptIns {
   photographOnly?: boolean;
   realPicture?: boolean;
+  pictureRule?: string;
   realPhoto?: boolean;
   partFillsFrame?: boolean;
   closeUp?: boolean;
@@ -212,7 +229,11 @@ function plainSubjectSchema(
     : subject.realPhoto
       ? ['medium', 'placeInFrame']
       : subject.realPicture
-        ? ['medium']
+        ? [
+            'medium',
+            ...Object.keys(REAL_PICTURE_QUESTIONS),
+            ...(subject.pictureRule?.trim() ? ['followsPictureRule'] : []),
+          ]
         : [];
   return {
     ...base,
@@ -245,7 +266,13 @@ function plainSubjectSchema(
               placeInFrame: { type: 'string', enum: [...PLACE_IN_FRAME] },
             }
           : subject.realPicture
-            ? { medium: { type: 'string', enum: [...REAL_PICTURE_MEDIA] } }
+            ? {
+                medium: { type: 'string', enum: [...REAL_PICTURE_MEDIA] },
+                ...REAL_PICTURE_QUESTIONS,
+                ...(subject.pictureRule?.trim()
+                  ? { followsPictureRule: { type: 'boolean' } }
+                  : {}),
+              }
             : {}),
       ...(subject.partFillsFrame
         ? {
@@ -544,6 +571,11 @@ export interface MediaVisualCheckInput {
      */
     realPicture?: boolean;
     /**
+     * With `realPicture`: the catalog's own words for this template's picture.
+     * A picture of another kind (the phone for its charger) is `off-subject`.
+     */
+    pictureRule?: string;
+    /**
      * Refuse anything but a real photograph of a place, and report writing
      * that names nothing. None of the live-animal questions.
      */
@@ -585,8 +617,9 @@ export interface MediaVisualCheckInput {
     distinctiveOf?: string;
   };
   /**
-   * The found file's own title, shown with `subject.species` as evidence of
-   * what the photographer says it is («Asian forest scorpion in Khao Yai»).
+   * The found file's own title, shown with `subject.species` or
+   * `subject.realPicture` as evidence of what its page says it is («Asian
+   * forest scorpion in Khao Yai», «Dunes in Gale crater, Mars»).
    */
   sourceTitle?: string;
   /**
@@ -847,6 +880,11 @@ export class MediaVisualCheckService {
         showsSpecies?: unknown;
         descriptionMatches?: unknown;
         showsDistinctive?: unknown;
+        identity?: unknown;
+        rivalName?: unknown;
+        subjectView?: unknown;
+        severalSubjects?: unknown;
+        followsPictureRule?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -930,6 +968,41 @@ export class MediaVisualCheckService {
         if (refused) {
           const evidence = evidenceOf([refused, verdict.reason]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // A colour question has its own part to find and names its subject.
+        if (!input.colourTargetPart) {
+          const rule = input.subject.pictureRule?.trim();
+          if (
+            !(PICTURE_IDENTITIES as readonly unknown[]).includes(
+              verdict.identity,
+            ) ||
+            !(PICTURE_VIEWS as readonly unknown[]).includes(
+              verdict.subjectView,
+            ) ||
+            typeof verdict.rivalName !== 'string' ||
+            typeof verdict.severalSubjects !== 'boolean' ||
+            (rule && typeof verdict.followsPictureRule !== 'boolean')
+          ) {
+            return { status: 'unchecked' };
+          }
+          const rival = verdict.rivalName.trim();
+          const wrong = rival
+            ? `another name is readable on it: ${rival}`
+            : verdict.identity === 'different'
+              ? `shows something other than the answer (${input.acceptedAnswers[0] ?? input.subject.name})`
+              : verdict.identity === 'cannot-tell'
+                ? `nothing in the picture confirms the answer (${input.acceptedAnswers[0] ?? input.subject.name})`
+                : rule && verdict.followsPictureRule !== true
+                  ? `not the picture this family asks for (${rule.slice(0, 120)})`
+                  : verdict.severalSubjects
+                    ? 'several different things that could each be the one asked about'
+                    : verdict.subjectView !== 'clear'
+                      ? `the subject is ${verdict.subjectView === 'blocked' ? 'partly covered or cut off' : 'hard to see'}`
+                      : null;
+          if (wrong) {
+            const evidence = evidenceOf([wrong, verdict.reason]);
+            return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+          }
         }
       }
       if (
@@ -1777,7 +1850,9 @@ export class MediaVisualCheckService {
         ? [
             `The picture is meant to show: ${input.subject.name}${input.subject.nameAr ? ` (${input.subject.nameAr})` : ''}.${input.subject.description ? ` As its author described it: ${input.subject.description}` : ''} The question above tells you what kind of thing that is.`,
             'Set "depictsSubject" to false only if the picture clearly shows a different kind of thing: something else that merely shares the name (the planet Mars for the Mars chocolate bar, a city for a dish named after it), a real person\'s portrait when the subject is a product, a mascot, a dish or a logo, a building, map, chart, document or landscape when the subject is an object, or a plainly different dish, product, animal or object.',
-            'Otherwise set it to true. You are not asked to prove identity: a person you cannot name, a crest you do not recognise, or a dish or product that could well be the one named is true. Loose ingredients or packaging alone are true only if the subject is itself an ingredient or a packaged product.',
+            input.subject.realPicture
+              ? 'Otherwise set it to true. Whether it is the right one of its kind is asked separately, in "identity".'
+              : 'Otherwise set it to true. You are not asked to prove identity: a person you cannot name, a crest you do not recognise, or a dish or product that could well be the one named is true. Loose ingredients or packaging alone are true only if the subject is itself an ingredient or a packaged product.',
             'Set "overlaidText" to true if anything was stamped on top of the photograph after it was taken, wherever it sits and however faint or translucent: a watermark or stock-agency name or logo (for example dreamstime, Getty Images, iStock, Shutterstock, Alamy), an agency or credit strip, a photographer credit or copyright line, an image ID number, a website address, or a caption bar. Look across the whole picture, the middle included, for faint repeated or diagonal marks. Writing that is part of the scene itself (a sign, a shirt, a product label, a badge) is false.',
             `Set "claimedFraming" from the author's description only: "whole" if it says the whole ${input.subject.name} is inside the frame (the whole body, the whole object, a full photo), "part" if it says a close-up or one part of it, "unstated" if it says neither${input.subject.description ? '' : ' (no description was given, so "unstated")'}.`,
             ...(input.subject.closeUp && !input.subject.partFillsFrame
@@ -1852,6 +1927,24 @@ export class MediaVisualCheckService {
                 ]
               : []),
             'This must be the real thing as it really looks. Set "medium" to "photograph" for a camera photograph of the real thing. Set "official-picture" for the picture its own maker or publisher put out: the logo or app icon itself as a flat graphic, a standard symbol, a press picture or product render, a space agency\'s image, a frame from the series. Set "ai-generated" for a picture made by an image generator, even a photorealistic one: garbled lettering, details that melt or repeat, a product that does not add up. Set "redrawn" for anyone else\'s version of it: fan art, a restyled, parody or look-alike logo, a hand drawing, a clip-art copy, a toy, a counterfeit. When unsure between the real one and a copy, choose "redrawn".',
+            ...(input.colourTargetPart
+              ? []
+              : [
+                  ...(input.sourceTitle?.trim()
+                    ? [
+                        `The page it was found on titles it "${input.sourceTitle.trim().slice(0, 200)}". Use that as a hint only: where the title and the picture disagree, the picture decides.`,
+                      ]
+                    : []),
+                  'Set "identity" by comparing the picture with the accepted answers: "confirmed" only if what you see (its own colours, emblem, shape, design, or what a symbol stands for) or an agreeing title shows it is the accepted answer; "different" if it belongs to another brand, product, app, place or meaning (an orange Hermès bag when the answer is Chanel); "cannot-tell" if it could as well be another one.',
+                  'Set "rivalName" to the name of a different brand, product, app or place written on the thing itself or labelling it (for example "HERMES" on a bag whose answer is Chanel); empty string if there is none. A sign or shop in the background is not one.',
+                  'Set "severalSubjects" to true if the picture holds two or more different things that the question could each be about, so a player cannot tell which one is meant: a sheet of several symbols, a collage, two different devices. Many copies or boxes of one brand, or a shop full of people, is false.',
+                  'Set "subjectView" to "blocked" if anything lies in front of the thing asked about or a part needed to recognise it is cut off (a screen half hidden behind cloth), "unclear" if haze, darkness, glare or blur hides its shape, otherwise "clear".',
+                  ...(input.subject.pictureRule?.trim()
+                    ? [
+                        `This question family asks for exactly this kind of picture: ${input.subject.pictureRule.trim()} Set "followsPictureRule" to true only if this picture is that kind and its main subject is the thing the question asks about. An advert render or a painted toy is not an X-ray; the phone itself is not its charger. Instructions there about how to word the question do not concern you.`,
+                      ]
+                    : []),
+                ]),
           ]
         : []),
       ...(input.colourTargetPart

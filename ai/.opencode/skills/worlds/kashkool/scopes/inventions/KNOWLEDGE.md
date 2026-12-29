@@ -46,9 +46,12 @@ is not in code (see `SCOPE.md`).
 | `first-version-number` | أول نسخة بالأرقام | DO_NOT_FORCE | GOOD | DO_NOT_FORCE | closest | paused |
 | `was-for-other` | كان لشي ثاني | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `by-mistake` | اختراع بالغلط | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
-| `xray-thing` | وش هالشي بالأشعة؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `xray-thing` | وش هالشي بالأشعة؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
 | `symbols-around` | رموز حولك | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `measure-by-eye` | قسها بعينك | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+
+`xray-thing` is paused since the trial of 2026-12-29: no source of real X-ray
+pictures was found.
 
 ## Machine-Readable Family Catalog
 
@@ -374,7 +377,8 @@ is not in code (see `SCOPE.md`).
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-29: ما فيه مصدر لصور أشعة حقيقية، وتجربة التوليد جابت صور إعلانات ولعب.",
       "variants": [
         {
           "key": "home",
@@ -394,7 +398,7 @@ is not in code (see `SCOPE.md`).
     {
       "familyKey": "symbols-around",
       "name": "رموز حولك",
-      "description": "رمز دولي رسمي نشوفه كل يوم على الملابس والعلب والكراتين، من ملفه المعياري وبدون كلام. الجواب معناه بكلمتين إلى أربع، والخيارات الغلط معاني رموز ثانية من نفس المكان. رموز أزرار الأجهزة مكانها نطاق تقنية. imageKind «other». ولا كلمة من الجواب تنكتب في السؤال.",
+      "description": "رمز دولي رسمي نشوفه كل يوم على الملابس والعلب والكراتين، من ملفه المعياري وبدون كلام. رمز واحد بس في الصورة، مو صف رموز. الجواب والخيارات بكلام الناس وقصيرة، من كلمتين إلى أربع، زي «لا يجيه موية» و«يتحمل المطر»، والخيارات الغلط معاني رموز ثانية من نفس المكان. رموز أزرار الأجهزة مكانها نطاق تقنية. imageKind «other». ولا كلمة من الجواب تنكتب في السؤال.",
       "playerSolve": "على ثوبك الحين، ومحد يعرف وش يقول.",
       "modality": "image",
       "evidenceType": "image",
@@ -414,17 +418,17 @@ is not in code (see `SCOPE.md`).
         {
           "key": "laundry",
           "name": "على الملابس",
-          "brief": "The official standard laundry-care symbol, alone and without text. «وش يعني هالرمز على ثوبك؟»"
+          "brief": "The official standard laundry-care symbol: exactly one symbol in the picture, alone and without text. «وش يعني هالرمز على ثوبك؟»"
         },
         {
           "key": "package",
           "name": "على العلب",
-          "brief": "The official standard symbol printed on food or plastic packaging, alone and without text. «وش يعني هالرمز على العلبة؟»"
+          "brief": "The official standard symbol printed on food or plastic packaging: exactly one symbol in the picture, alone and without text. «وش يعني هالرمز على العلبة؟»"
         },
         {
           "key": "carton",
           "name": "على الكراتين",
-          "brief": "The official standard handling symbol printed on shipping cartons, alone and without text. «وش يعني هالرمز على الكرتون؟»"
+          "brief": "The official standard handling symbol printed on shipping cartons: exactly one symbol in the picture, alone and without text. «وش يعني هالرمز على الكرتون؟»"
         }
       ],
       "capacity": 40
@@ -432,7 +436,7 @@ is not in code (see `SCOPE.md`).
     {
       "familyKey": "measure-by-eye",
       "name": "قسها بعينك",
-      "description": "مقاس قياسي رسمي لشي نشوفه أو نلعب فيه، من الجهة اللي تحدد المقاس. مقاس واحد بس معتمد، والوحدة في السؤال. ممنوع شي مقاساته تختلف من مكان لمكان. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
+      "description": "مقاس قياسي رسمي لشي نشوفه أو نلعب فيه، من الجهة اللي تحدد المقاس. رقم واحد بس معتمد، والوحدة في السؤال. إذا القانون يسمح من رقم لرقم، زي وزن كرة القدم، اتركه ولا تاخذ النص. ممنوع شي مقاساته تختلف من مكان لمكان. المؤشر: الجواب لازم ينوصل له من الحد الأدنى بخطوات كاملة. الرقم اللي مو مدوّر خطوته 1، والرقم بفاصلة خطوته 0.1، ولا يتغير الجواب عشان الخطوة.",
       "playerSolve": "تقيسها بيدك قدامهم وأنت تفكر.",
       "modality": "numeric-estimation",
       "evidenceType": "none",
@@ -461,7 +465,7 @@ is not in code (see `SCOPE.md`).
         {
           "key": "weight",
           "name": "وزنه",
-          "brief": "«كم جرام وزن {شي}؟» والوزن القانوني رقم واحد مو مدى."
+          "brief": "«كم جرام وزن {شي}؟» لشي وزنه رقم واحد محدد، زي العملة المعدنية."
         }
       ],
       "capacity": 40

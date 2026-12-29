@@ -16,6 +16,22 @@ export interface RetrievedFactEvidence {
   retrievedAt: string;
   /** Assigned by the retrieval adapter after inspecting the actual source. */
   relation: 'supports' | 'contradicts' | 'mentions';
+  /** The day the page carries, where the search gave one. */
+  publishedAt?: string;
+  /** The reader calls it the word of whoever sets the fact, not a report. */
+  official?: boolean;
+  /** Said of the claim by the reader of this source: its value can change. */
+  claimChanges?: boolean;
+  /** Said of the claim by the reader: the question stands without it. */
+  claimIsSide?: boolean;
+}
+
+/** What a claim is read for: whether the answer rests on it. */
+export interface FactQuestion {
+  prompt: string;
+  answers: string[];
+  /** Every option of a multiple-choice question, the right one included. */
+  options?: string[];
 }
 
 /**
@@ -28,6 +44,8 @@ export interface FactEvidenceRetriever {
     claim: string;
     attempt: number;
     maxResults: number;
+    /** The value can change: ask for what holds now, not for this number. */
+    current?: boolean;
   }): Promise<RetrievedFactEvidence[]>;
 }
 
@@ -37,6 +55,8 @@ export interface ClaimVerificationResult {
   evidence: RetrievedFactEvidence[];
   attempts: number;
   reason: string;
+  /** `false`: recorded, but the answer does not rest on it, so it blocks nothing. */
+  critical?: boolean;
   /**
    * With RETRIEVAL_FAILED: what the search said, e.g. "Brave Search responded
    * 429". Without it a failed search and a missing key look the same.

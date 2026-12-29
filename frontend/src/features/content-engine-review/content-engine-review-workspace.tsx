@@ -42,7 +42,7 @@ import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
 import { BatchQuickReview } from "./batch-quick-review";
 import { isRevisionRace, NOT_REJECTED, refusalOfError, warningShown } from "./publish-candidate";
-import { SearchWarning } from "./search-warning";
+import { CheckNotes, SearchWarning } from "./search-warning";
 import { BatchResults } from "./batch-results";
 import { AutopilotPanel } from "./autopilot-panel";
 import { MediaFetchServiceNotice, MediaFetchServicePanel } from "./media-fetch-service";
@@ -2721,6 +2721,7 @@ export function ContentEngineReviewWorkspace() {
             {candidate.searchContradiction && candidate.reviewStatus !== "rejected" && (
               <SearchWarning sources={candidate.searchContradiction.sources} />
             )}
+            {candidate.reviewStatus !== "rejected" && <CheckNotes notes={candidate.checkNotes} />}
             {quickMode && (candidate.reviewEligibility?.quickReview?.mediaSteps?.length ?? 0) > 0 && (
               <p className="text-caption text-muted-foreground" data-testid="quick-approve-media-note">
                 الضغطة تعتمد السؤال والصورة مع بعض

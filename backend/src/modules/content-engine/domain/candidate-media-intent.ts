@@ -108,6 +108,12 @@ export interface CandidateMediaIntent {
   /** The one true look of a real thing, never redrawn (`realPicture`). */
   realPicture?: boolean;
   /**
+   * With `realPicture`: what the catalog says this template's picture is («A
+   * real X-ray image of one household appliance»), written by the engine.
+   * The vision check holds the picture to it, not only to the subject's name.
+   */
+  pictureRule?: string;
+  /**
    * رسالة من المسافر: a real photograph of a place, from our library or an
    * openly licensed source only. Never a paid web search, never a picture
    * with no clear licence, never one with writing cleaned off it.
@@ -658,6 +664,11 @@ export function mediaIntentOf(
       : {}),
     ...(intent.photographOnly === true ? { photographOnly: true } : {}),
     ...(intent.realPicture === true ? { realPicture: true } : {}),
+    ...(intent.realPicture === true &&
+    typeof intent.pictureRule === 'string' &&
+    intent.pictureRule.trim()
+      ? { pictureRule: intent.pictureRule.trim().slice(0, 500) }
+      : {}),
     ...(intent.placePhoto === true ? { placePhoto: true } : {}),
     ...(intent.placePhoto === true && typeof intent.placeArticle === 'string'
       ? { placeArticle: intent.placeArticle }
