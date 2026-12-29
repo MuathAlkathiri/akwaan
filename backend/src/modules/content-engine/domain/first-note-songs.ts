@@ -71,6 +71,8 @@ export interface FirstNotePinnedSong {
    * singer or its sourced era: no clue or answer of it is the model's.
    */
   fromLibrary?: boolean;
+  /** Found by the engine, with how well known it is: asked after the rest. */
+  sourced?: number;
 }
 
 export interface FirstNoteSongScope {

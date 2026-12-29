@@ -323,6 +323,11 @@ describe("a finished batch on the generator page", () => {
     ).toBe("ولّدنا 1 من 20 — الباقي مكرر");
   });
 
+  it("says what else the batch met, such as a site that did not answer", async () => {
+    openPage([job({ notes: ["متجر أبل ما رد علينا"] })], [candidate("c1")]);
+    expect(await screen.findByTestId("batch-block-note")).toHaveTextContent("متجر أبل ما رد علينا");
+  });
+
   it("says a balance ran out even when the batch is not short", async () => {
     openPage([job({ creditNotices: [{ service: "openrouter", state: "spent" }] })], [candidate("c1")]);
     expect(await screen.findByTestId("batch-block-credit")).toHaveTextContent("اشحن الرصيد من لوحة OpenRouter");

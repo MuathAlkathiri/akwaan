@@ -26,7 +26,7 @@ import {
   refusalOfResult,
 } from "./publish-candidate";
 import {
-  OWNER_REJECT_REASONS,
+  rejectReasonsOf,
   type OwnerRejectReason,
   type RejectMarks,
   rejectionBody,
@@ -309,7 +309,7 @@ export function BatchQuickReview({
       try {
         await api.rejectCandidate(
           candidate.candidateId,
-          rejectionBody(candidate.reviewRevision, reason.reasonCode, reason.detail),
+          rejectionBody(candidate.reviewRevision, reason.reasonCode, reason.detail, null, reason.blockSongs),
         );
         done[candidate.candidateId] = { outcome: "rejected" };
       } catch (error) {
@@ -844,7 +844,7 @@ export function BatchQuickReview({
               )}
               {(isRejected || reasonsOpen === candidate.candidateId) && (
                 <div role="group" aria-label="سبب الرفض" className="flex flex-wrap gap-1">
-                  {OWNER_REJECT_REASONS.map((reason) => (
+                  {rejectReasonsOf(candidate).map((reason) => (
                     <Button
                       key={reason.key}
                       type="button"

@@ -21,6 +21,13 @@ export const BOMB_IMAGE_KINDS = [
 export type BombImageKind = (typeof BOMB_IMAGE_KINDS)[number];
 
 import {
+  SONG_SOUND_MAX_SECONDS,
+  SONG_SOUND_RECIPES,
+  SONG_SOURCES,
+  type SongSoundIntent,
+  type SongSoundPart,
+} from './song-sound';
+import {
   PINNED_CLIP_MAX_SECONDS,
   PINNED_CLIP_MIN_SECONDS,
 } from './voice-mimic-clips.data';
@@ -315,6 +322,8 @@ export interface CandidateAudioIntent {
    * accepted answer; none may be heard in the cut.
    */
   storedClip?: CandidateStoredClip;
+  /** A Music sound question: the songs the engine joins into its clip. */
+  songSound?: SongSoundIntent;
 }
 
 export interface CandidateStoredClip {
@@ -343,6 +352,56 @@ function storedClipOf(raw: unknown): CandidateStoredClip | null {
   )
     return null;
   return { url, contentItemId, mode, ...(line ? { line } : {}) };
+}
+
+/** The songs of a sound question; null unless every one of them is whole. */
+function songSoundOf(raw: unknown): SongSoundIntent | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const { recipe, partSeconds, parts } = raw as Partial<
+    Record<keyof SongSoundIntent, unknown>
+  >;
+  const known = SONG_SOUND_RECIPES.find((one) => one === recipe);
+  if (
+    !known ||
+    typeof partSeconds !== 'number' ||
+    !(partSeconds > 0 && partSeconds <= SONG_SOUND_MAX_SECONDS) ||
+    !Array.isArray(parts) ||
+    !parts.length ||
+    parts.length > 4
+  )
+    return null;
+  const read = parts.flatMap((one: unknown): SongSoundPart[] => {
+    const part = (one ?? {}) as Partial<Record<keyof SongSoundPart, unknown>>;
+    const text = (value: unknown) =>
+      typeof value === 'string' ? value.trim() : '';
+    const trackId =
+      typeof part.trackId === 'number' &&
+      Number.isInteger(part.trackId) &&
+      part.trackId > 0
+        ? part.trackId
+        : null;
+    const clipUrl = /^\/uploads\/[^?#]+$/.test(text(part.clipUrl))
+      ? text(part.clipUrl)
+      : undefined;
+    const source = SONG_SOURCES.find((name) => name === part.source);
+    if (!text(part.id) || !text(part.title) || !source) return [];
+    if (trackId === null && !clipUrl) return [];
+    return [
+      {
+        id: text(part.id),
+        title: text(part.title),
+        singer: text(part.singer),
+        source,
+        trackId,
+        ...(clipUrl
+          ? { clipUrl, contentItemId: text(part.contentItemId) }
+          : {}),
+      },
+    ];
+  });
+  return read.length === parts.length
+    ? { recipe: known, partSeconds, parts: read }
+    : null;
 }
 
 /** A pinned clip's source and window, as the intent carries it. */
@@ -467,6 +526,7 @@ export function audioIntentOf(
   const songTrack = songTrackOf(intent.songTrack);
   const pinnedClip = pinnedClipOf(intent.pinnedClip);
   const storedClip = storedClipOf(intent.storedClip);
+  const songSound = songSoundOf(intent.songSound);
   return {
     slotKey,
     subject,
@@ -497,6 +557,7 @@ export function audioIntentOf(
       : {}),
     ...(pinnedClip ? { pinnedClip } : {}),
     ...(storedClip ? { storedClip } : {}),
+    ...(songSound ? { songSound } : {}),
     ...(Array.isArray(intent.avoidSungTitles) &&
     intent.avoidSungTitles.some(
       (title) => typeof title === 'string' && title.trim(),

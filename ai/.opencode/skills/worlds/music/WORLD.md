@@ -69,7 +69,11 @@ This World supplies presentation context only.
     القنبلة's «الكلمة الناقصة» (`lyric-missing-word`) may show one line of the song of up to 6 words, the
     blank included: a single line that never runs into the next line of the song, exactly one blank, and
     the blank is never a word of the song's title. «اسم الأغنية أو الفنان» (`lyric-to-song`) keeps 4 words.
-  - Volatile streaming numbers: Views, follower counts, and monthly Spotify listeners are forbidden.
+  - Volatile streaming numbers: Views, follower counts, and monthly Spotify listeners are forbidden, with one
+    exception (owner, 2026-12-29): مين أقرب's «كم مشاهدة؟» (`view-count`) asks the YouTube views of a song's own
+    video, in millions. Code reads the number, never a model; the day it was read is written in the question and
+    kept with it. The exception stands above the Scopes' own exclusion lists, except in الشيلات and سبيستون,
+    which have no such family.
   - Studio engineer / secondary producer trivia.
 - **Content Dimensions to Rotate Through**:
   - Saudi Music, Gulf Classics, Arab Pop/Classics, International Hits, Signature Albums, Legendary Melodies, Iconic Collabs.

@@ -1,4 +1,20 @@
 import {
+  isVariantPausedFor,
+  type CanonicalFamily,
+} from '../domain/canonical-family.types';
+import { resolveBankGenerationModel } from '../domain/generation-specification';
+import {
+  SONG_SOUND_FAMILIES,
+  YEAR_BY_EAR_VARIANT,
+  isSongSoundFamily,
+  isSongSoundSlot,
+  isSoundOnlyFamily,
+  pickTokens,
+  type SongSoundFamilyKey,
+} from '../domain/song-sound';
+import { SongSoundQuestionService } from './song-sound-question.service';
+import { SongFinderService } from './song-finder.service';
+import {
   BadRequestException,
   ConflictException,
   Inject,
@@ -17,6 +33,7 @@ import { ScopeCompatibilityPolicy } from '../../world-content/domain/scope-compa
 import {
   ANSWER_MODE_COMPATIBLE_ITEM_MODES,
   ChallengeAnswerMode,
+  FIRST_NOTE_SLUG,
   MARHALA_CONSUMABLE_ITEM_MODES,
   MARHALA_SLUG,
   WorldContentStatus,
@@ -358,6 +375,8 @@ export class EngineJobAdminService {
     /** The verified numbers an automatic batch counts what is left of. */
     @Optional() private readonly sourcedNumbers?: SourcedNumberQuestionService,
     @Optional() private readonly ownerTaste?: OwnerTasteService,
+    @Optional() private readonly songSounds?: SongSoundQuestionService,
+    @Optional() private readonly songFinder?: SongFinderService,
   ) {}
 
   /**
@@ -437,15 +456,18 @@ export class EngineJobAdminService {
    * What each family with a fixed list has never asked (`familyRoomLeft`). A
    * batch a person starts is held to it for store-fed families alone.
    */
-  private roomLeft(
+  private async roomLeft(
     { mechanicKey, worldKey, scopeKey, automatic }: GenerationSpecification,
     history: readonly HistoricalContentRecord[],
-  ): Record<string, FamilyRoomLeft> {
+  ): Promise<Record<string, FamilyRoomLeft>> {
     const used = new Set(
       usedEntityIds(mechanicKey, history, { automatic: Boolean(automatic) }),
     );
     const sourcedNumbers = this.sourcedNumbers;
     const left: Record<string, FamilyRoomLeft> = {};
+    const findsSongs =
+      mechanicKey === FIRST_NOTE_SLUG &&
+      ((await this.songFinder?.covers(scopeKey)) ?? false);
     for (const family of this.contexts.resolveCanonicalFamiliesForScope({
       worldKey,
       scopeKey,
@@ -457,12 +479,74 @@ export class EngineJobAdminService {
         scopeKey,
         used,
         songPins: this.contexts.firstNotePins?.(),
+        findsSongs,
         sourcedRecords:
           sourcedNumbers && ((path) => sourcedNumbers.records(path)),
       });
       if (room) left[family.familyKey] = room;
     }
     return left;
+  }
+
+  /**
+   * `left` with the Music sound families, which no list in the catalog counts:
+   * their room is the Scope's real songs. An automatic batch draws no sound,
+   * so «متى نزلت؟» keeps only its text there.
+   */
+  private async withSongSoundRoom(
+    { mechanicKey, worldKey, scopeKey, automatic }: GenerationSpecification,
+    history: readonly HistoricalContentRecord[],
+    left: Record<string, FamilyRoomLeft>,
+  ): Promise<Record<string, FamilyRoomLeft>> {
+    if (!this.songSounds) return left;
+    let catalog: CanonicalFamily[];
+    try {
+      catalog = this.contexts.resolveCanonicalFamiliesForScope({
+        worldKey,
+        scopeKey,
+      }).families;
+    } catch {
+      // A catalog that cannot be read is the planner's to report.
+      return left;
+    }
+    const families = catalog.filter(
+      (family) =>
+        isSongSoundFamily(mechanicKey, family.familyKey) &&
+        (family.evidenceType === 'audio' ||
+          family.variants?.some(
+            ({ evidenceType }) => evidenceType === 'audio',
+          )),
+    );
+    if (!families.length) return left;
+    const songs = automatic
+      ? {}
+      : await this.songSounds.room({
+          worldKey,
+          scopeKey,
+          mechanicKey,
+          used: new Set(usedEntityIds(mechanicKey, history, {})),
+        });
+    const all = { ...left };
+    for (const family of families) {
+      const sounds = songs[family.familyKey as SongSoundFamilyKey] ?? 0;
+      if (isSoundOnlyFamily(mechanicKey, family.familyKey)) {
+        all[family.familyKey] = { total: sounds };
+        continue;
+      }
+      const text = family.variants?.some(
+        (variant) =>
+          (variant.evidenceType ?? family.evidenceType) !== 'audio' &&
+          !isVariantPausedFor(variant, mechanicKey),
+      )
+        ? (left[family.familyKey]?.total ?? Number.MAX_SAFE_INTEGER)
+        : 0;
+      all[family.familyKey] = {
+        // A song's year is one question, heard or read.
+        total: Math.max(text, sounds),
+        byVariant: { [YEAR_BY_EAR_VARIANT]: sounds },
+      };
+    }
+    return all;
   }
 
   /** The spent search service this batch needs; see `EngineCreditCheckService`. */
@@ -515,8 +599,12 @@ export class EngineJobAdminService {
     const fedRoom =
       !generationSpec.automatic &&
       this.hasStoreFed(generationSpec.worldKey, generationSpec.scopeKey)
-        ? this.roomLeft(generationSpec, history)
+        ? await this.roomLeft(generationSpec, history)
         : null;
+    const manualRoom = generationSpec.automatic
+      ? {}
+      : await this.withSongSoundRoom(generationSpec, history, fedRoom ?? {});
+    const hasManualRoom = Object.keys(manualRoom).length > 0;
     const input = {
       worldKey: generationSpec.worldKey,
       scopeKey: generationSpec.scopeKey,
@@ -527,13 +615,13 @@ export class EngineJobAdminService {
       seed: computeGenerationPlanSeed(generationSpec),
       // The owner's own choice of families, when they made one. The allocator
       // has always accepted it; nothing ever passed it.
-      ...(generationSpec.familyKeys?.length || fedRoom
+      ...(generationSpec.familyKeys?.length || hasManualRoom
         ? {
             scopeDiversityConstraints: {
               ...(generationSpec.familyKeys?.length
                 ? { allowedFamilyKeys: [...generationSpec.familyKeys] }
                 : {}),
-              ...(fedRoom ? { roomLeft: fedRoom } : {}),
+              ...(hasManualRoom ? { roomLeft: manualRoom } : {}),
             },
           }
         : {}),
@@ -550,7 +638,11 @@ export class EngineJobAdminService {
                     ],
                   }
                 : {}),
-              roomLeft: this.roomLeft(generationSpec, history),
+              roomLeft: await this.withSongSoundRoom(
+                generationSpec,
+                history,
+                await this.roomLeft(generationSpec, history),
+              ),
             },
           }
         : {}),
@@ -717,12 +809,28 @@ export class EngineJobAdminService {
     const fullyComposed =
       composerReady &&
       isFullyComposedPlan(plannedSlots, generationSpec.targetCount);
-    const composedCount = composerReady
-      ? composedSlotCount(plannedSlots, generationSpec.targetCount)
-      : 0;
-    const generationEstimatedMicros = fullyComposed
-      ? 0
-      : this.budget.estimate({
+    // A Music sound question is the engine's too: at most one cheap call
+    // chooses the wrong options of the whole batch, and none is judged.
+    const soundSlots = this.songSounds
+      ? plannedSlots
+          .slice(0, generationSpec.targetCount)
+          .filter((slot) => isSongSoundSlot(generationSpec.mechanicKey, slot))
+      : [];
+    const composedCount =
+      (composerReady
+        ? composedSlotCount(plannedSlots, generationSpec.targetCount)
+        : 0) + soundSlots.length;
+    const pickEstimatedMicros = this.songPickMicros(
+      generationSpec.provider,
+      soundSlots,
+    );
+    const nobodyWrites =
+      fullyComposed ||
+      (soundSlots.length > 0 && composedCount >= generationSpec.targetCount);
+    const generationEstimatedMicros = nobodyWrites
+      ? pickEstimatedMicros
+      : pickEstimatedMicros +
+        this.budget.estimate({
           provider: generationSpec.provider,
           model: generationModelFor(
             generationSpec,
@@ -790,6 +898,28 @@ export class EngineJobAdminService {
       judgePromptTokensPerCall,
       judgeMaxOutputTokensPerCall,
     };
+  }
+
+  /** The most the one call that groups a batch's songs may cost. */
+  private songPickMicros(
+    provider: string,
+    slots: ReadonlyArray<{ familyKey?: string | null }>,
+  ): number {
+    const tasteful = slots.filter(
+      ({ familyKey }) =>
+        SONG_SOUND_FAMILIES[familyKey as SongSoundFamilyKey].needsTaste,
+    ).length;
+    const model = tasteful
+      ? resolveBankGenerationModel(this.config, provider, '')
+      : undefined;
+    return model
+      ? this.budget.estimate({
+          provider,
+          model,
+          callsExpected: 1,
+          expected: pickTokens(tasteful),
+        })
+      : 0;
   }
 
   maxBatchSize(): number {
@@ -2621,6 +2751,7 @@ export class EngineJobAdminService {
       shortfall: job.shortfall ?? null,
       // Which paid service ran out, or was low, while it ran.
       creditNotices: job.creditNotices ?? [],
+      notes: job.notes ?? [],
       // Null on a job from before searches were counted.
       searchUsage: job.searchUsage ?? null,
       lastError: job.lastError ?? null,

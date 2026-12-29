@@ -1,3 +1,11 @@
+import {
+  isSongSoundSlot,
+  songSoundTags,
+  type SongSoundFamilyKey,
+  type SongSoundPlan,
+} from '../domain/song-sound';
+import { SongSoundQuestionService } from './song-sound-question.service';
+import { SongFinderService } from './song-finder.service';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { withDistinctAcceptedAnswers } from '../domain/accepted-answers';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
@@ -2409,6 +2417,8 @@ export class CandidateGeneratorService {
     @Optional() private readonly bombPictures?: BombPictureService,
     @Optional() private readonly travelPlaces?: TravelCallPlaceService,
     @Optional() private readonly bombClips?: BombClipQuestionService,
+    @Optional() private readonly songSounds?: SongSoundQuestionService,
+    @Optional() private readonly songFinder?: SongFinderService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -2564,7 +2574,8 @@ export class CandidateGeneratorService {
             (Boolean(this.composedVisuals) &&
               isComposedFamily(slot.familyKey)) ||
             isSongLengthSlot(input.context.mechanicKey, slot.familyKey) ||
-            isBombClipSlot(input.context.mechanicKey, slot.familyKey),
+            isBombClipSlot(input.context.mechanicKey, slot.familyKey) ||
+            isSongSoundSlot(input.context.mechanicKey, slot),
         );
     // FC card questions (video-games/fifa): the engine picks each slot's
     // card and answer BEFORE the model is asked, so the model words a
@@ -2657,7 +2668,10 @@ export class CandidateGeneratorService {
     // fixes afterwards. Families without one are untouched.
     const bank = planFamilyBank({
       families: input.context.canonicalFamilies?.families ?? [],
-      slots: fcSlots,
+      // «متى نزلت؟» with the song playing takes no text question of its bank.
+      slots: fcSlots.map((slot) =>
+        isSongSoundSlot(input.context.mechanicKey, slot) ? undefined : slot,
+      ),
       seed: seedId,
       used: new Set(input.existingEntityIds ?? []),
       mechanicKey: input.context.mechanicKey,
@@ -2736,6 +2750,49 @@ export class CandidateGeneratorService {
         `no unused live «من أول نغمة» clip fits slot(s) ${bombClip.unplanned.join(', ')}: approve more of them in this Scope first`,
       );
     }
+    // The Music World's sound questions: the engine puts real songs of the
+    // Scope together and at most one cheap call chooses the wrong options. A
+    // batch the Scope cannot fill is refused before that call.
+    const songSoundSlots = fcSlots.flatMap((slot, ordinal) =>
+      isSongSoundSlot(input.context.mechanicKey, slot)
+        ? [{ ordinal, familyKey: slot.familyKey as SongSoundFamilyKey }]
+        : [],
+    );
+    if (songSoundSlots.length && !this.songSounds) {
+      throw new CandidateParseError(
+        'SONG_SOUND_NOT_CONFIGURED',
+        'a Music sound question was planned and no song service is bound',
+      );
+    }
+    const songSound: {
+      plans: Map<number, SongSoundPlan>;
+      unplanned: number[];
+    } =
+      songSoundSlots.length && this.songSounds
+        ? await this.songSounds.planBatch({
+            seed: seedId,
+            jobId: input.jobId,
+            callKey: replacement
+              ? `r${replacement.round}:${input.attempt}`
+              : String(input.attempt),
+            worldKey: input.context.worldKey ?? '',
+            scopeKey: input.context.scopeKey,
+            slots: songSoundSlots,
+            usedEntityIds: [
+              ...(input.existingEntityIds ?? []),
+              // A year read in this batch is not also heard in it.
+              ...[...bank.plans.values()].map(({ familyKey, entry }) =>
+                familyBankEntityId(familyKey, entry.key),
+              ),
+            ],
+          })
+        : { plans: new Map(), unplanned: [] };
+    if (songSound.unplanned.length) {
+      throw new CandidateParseError(
+        'SONG_SOUND_SONGS_EXHAUSTED',
+        `the songs of Scope "${input.context.scopeKey}", those found just now included, make ${songSoundSlots.length - songSound.unplanned.length} of the ${songSoundSlots.length} sound questions asked for: try again later, approve more songs or ask for fewer`,
+      );
+    }
     // Bank-Direct fast path: when every slot in a Bomb text-card batch is
     // backed by a fully specified catalog bank entry (fixed variantPrompt,
     // explicit cardText, accepted answers, >= 2 sourced readings, and subject),
@@ -2774,6 +2831,7 @@ export class CandidateGeneratorService {
       count > 0 &&
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
+        if (songSound.plans.has(ordinal)) return true;
         if (slot?.evidenceType !== 'none') return false;
         if (isComposedFamily(slot.familyKey)) return false;
         if (isSongLengthSlot(input.context.mechanicKey, slot.familyKey))
@@ -2796,6 +2854,7 @@ export class CandidateGeneratorService {
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
         // Drawn by the engine: it needs no writer either.
+        if (songSound.plans.has(ordinal)) return true;
         if (isComposedFamily(slot?.familyKey))
           return Boolean(this.composedVisuals);
         if (slot?.evidenceType !== 'none') return false;
@@ -2995,6 +3054,18 @@ export class CandidateGeneratorService {
         searchSuffixAr: themeScope.searchSuffixAr,
       };
     } else if (input.context.mechanicKey === FIRST_NOTE_SLUG) {
+      if (this.songFinder && this.songCatalogs) {
+        const unasked = this.songCatalogs.unusedCount(
+          input.context.scopeKey,
+          input.existingEntityIds ?? [],
+        );
+        if (unasked < count)
+          await this.songFinder.refill({
+            scopeKey: input.context.scopeKey,
+            songs: count - unasked,
+            jobId: input.jobId,
+          });
+      }
       songCatalog =
         (await this.songCatalogs?.build({
           scopeKey: input.context.scopeKey,
@@ -3003,6 +3074,10 @@ export class CandidateGeneratorService {
             .slice(0, count)
             .map((slot) => slot?.variantKey),
           usedEntityIds: input.existingEntityIds,
+          songUses: await this.songSounds?.songUses(
+            input.context.worldKey ?? '',
+            input.context.scopeKey,
+          ),
         })) ?? null;
       const songs = songCatalog?.songs.length ?? 0;
       if (!songs) {
@@ -3041,6 +3116,7 @@ export class CandidateGeneratorService {
         pictures.unplanned.length ||
         songLength.plans.size ||
         bombClip.plans.size ||
+        songSound.plans.size ||
         pinnedVoice.plans.size ||
         bank.plans.size) &&
       input.generationPlan?.slots
@@ -3052,7 +3128,11 @@ export class CandidateGeneratorService {
                   ...slot,
                   creativeAngle: this.songLengths!.brief(),
                 };
-              if (pinnedVoice.plans.has(ordinal) || bombClip.plans.has(ordinal))
+              if (
+                pinnedVoice.plans.has(ordinal) ||
+                bombClip.plans.has(ordinal) ||
+                songSound.plans.has(ordinal)
+              )
                 return {
                   ...slot,
                   creativeAngle:
@@ -3336,7 +3416,10 @@ export class CandidateGeneratorService {
         : bankDirectClosest || bankDirectRyo
           ? fcSlots.map((slot, ordinal) => {
               // Drawn below, with its own options.
-              if (isComposedFamily(slot.familyKey))
+              if (
+                isComposedFamily(slot.familyKey) ||
+                songSound.plans.has(ordinal)
+              )
                 return { draft: {}, factualClaims: [] };
               const { entry } = bank.plans.get(ordinal)!;
               return bankDirectRyo
@@ -3396,6 +3479,7 @@ export class CandidateGeneratorService {
                     .concat([...recipeSlots.plans.keys()])
                     .concat([...songLength.plans.keys()])
                     .concat([...bombClip.plans.keys()])
+                    .concat([...songSound.plans.keys()])
                     .concat([...pinnedVoice.plans.keys()])
                     .concat([...(travelPlans ?? []).keys()]),
                 ),
@@ -3405,6 +3489,7 @@ export class CandidateGeneratorService {
                   ...recipeSlots.plans.keys(),
                   ...songLength.plans.keys(),
                   ...bombClip.plans.keys(),
+                  ...songSound.plans.keys(),
                   ...(travelPlans ?? []).keys(),
                 ]),
                 bombTextCardOrdinals: bombTextCards,
@@ -3630,6 +3715,13 @@ export class CandidateGeneratorService {
         factualClaims = built.factualClaims;
         authoring = built.authoring as CandidateAuthoring;
       }
+      const soundPlan = songSound.plans.get(ordinal);
+      if (soundPlan && this.songSounds) {
+        const built = this.songSounds.build(soundPlan);
+        draft = built.draft as typeof draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+      }
       const pinnedClip = pinnedVoice.plans.get(ordinal);
       if (pinnedClip) {
         const built = this.pinnedVoiceMimicCandidate(pinnedClip);
@@ -3816,8 +3908,13 @@ export class CandidateGeneratorService {
         };
       }
       // What keeps two questions out of one challenge is the bank's to say, or
-      // the engine's own drawing's.
-      draft = withDrawTags(draft, banked?.entry.tags ?? composed?.drawTags);
+      // the engine's own drawing's, or the songs it plays.
+      draft = withDrawTags(
+        draft,
+        banked?.entry.tags ??
+          composed?.drawTags ??
+          (soundPlan ? songSoundTags(soundPlan) : clipPlan?.source.songTags),
+      );
       // A picture family's names and difficulty are the catalog's
       // (catalog-answers.ts): the model only chose which animal.
       let catalogAnswer: CatalogAnswerStamp | undefined;

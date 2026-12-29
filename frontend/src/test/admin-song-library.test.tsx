@@ -25,8 +25,11 @@ const song = (id: string, patch: Record<string, unknown> = {}) => ({
   ...patch,
 });
 
-const open = (songs: unknown[]) => {
-  api.get.mockResolvedValue({
+const open = (songs: unknown[], singers: unknown[] = []) => {
+  api.get.mockImplementation(async (path: string) =>
+    path.endsWith("/singers")
+      ? { data: { data: { singers, scopes: [{ scopeKey: "iraqi-music", name: "أغاني عراقية" }] } } }
+      : {
     data: {
       data: {
         songs,
@@ -112,6 +115,41 @@ describe("مكتبة الأغاني", () => {
     fireEvent.change(screen.getByLabelText("القرار"), { target: { value: "approved" } });
     fireEvent.click(await screen.findByRole("button", { name: "رجّعها للانتظار" }));
     expect(api.patch).toHaveBeenCalledWith(`${PATH}/a`, { status: "proposed" });
+  });
+
+  it("shows what the engine found, and marks a song as only a trend", async () => {
+    open([song("a", { status: "sourced", fame: { source: "store-rank", rank: 2 } })]);
+    await screen.findByText("أغنية a");
+    fireEvent.change(screen.getByLabelText("القرار"), { target: { value: "sourced" } });
+    fireEvent.click(await screen.findByRole("button", { name: "ترند بس" }));
+    expect(screen.getByText(/رقم 2 بين أغاني الفنان/)).toBeInTheDocument();
+    expect(api.patch).toHaveBeenCalledWith(`${PATH}/a`, { status: "sourced", trendOnly: true });
+    fireEvent.click(button("لا"));
+    expect(api.patch).toHaveBeenLastCalledWith(`${PATH}/a`, { status: "rejected" });
+  });
+
+  it("asks once about a new singer, and never without a Scope and an Arabic name", async () => {
+    open([], [
+      {
+        id: "s1",
+        nameLatin: "New Name",
+        nameAr: null,
+        suggestedScopeKey: null,
+        evidence: { songs: 3, days: 300, examples: ["Wahid"] },
+      },
+    ]);
+    expect(await screen.findByText("New Name")).toBeInTheDocument();
+    expect(button("أضفه")).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("اسم الفنان بالعربي"), { target: { value: "اسم جديد" } });
+    expect(button("أضفه")).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("نطاق الفنان"), { target: { value: "iraqi-music" } });
+    fireEvent.click(button("أضفه"));
+    expect(api.patch).toHaveBeenCalledWith(`${PATH}/singers/s1`, {
+      status: "confirmed",
+      scopeKey: "iraqi-music",
+      nameAr: "اسم جديد",
+    });
+    await waitFor(() => expect(screen.queryByText("New Name")).not.toBeInTheDocument());
   });
 
   it("says when nothing waits, and offers a retry when the list fails", async () => {

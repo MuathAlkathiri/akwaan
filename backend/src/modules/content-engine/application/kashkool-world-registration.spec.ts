@@ -17,6 +17,7 @@ import {
  * «كشكول» (owner, 2026-12-27): seven Scopes and the 59 approved families the
  * engine can hold. Its other 13 belong to «رسمسح», which is not in code. Two
  * more are fed by the fact store (2026-12-28) and paused until it has facts.
+ * 32 came with the owner's next two rounds, which stopped ten (2026-12-29).
  */
 const ROOT = resolve(__dirname, '../../../../..');
 const MANIFEST = resolve(ROOT, 'ai/.opencode/authoring-manifest.json');
@@ -25,14 +26,19 @@ const describeIf = existsSync(MANIFEST) ? describe : describe.skip;
 const MECHANICS = ['bomb', 'read-your-opponent', 'closest'] as const;
 /** Families per Scope: القنبلة، اقرأ خصمك، مين أقرب، paused. */
 const APPROVED: Record<string, [number, number, number, number]> = {
-  brands: [3, 4, 3, 2],
-  tech: [3, 4, 3, 1],
-  inventions: [2, 3, 2, 0],
-  aviation: [3, 4, 2, 1],
-  'space-nature': [3, 3, 2, 1],
-  trends: [1, 1, 1, 2],
+  brands: [5, 6, 4, 4],
+  tech: [6, 6, 4, 4],
+  inventions: [2, 5, 1, 4],
+  aviation: [4, 5, 1, 6],
+  'space-nature': [3, 5, 1, 5],
+  trends: [1, 1, 0, 3],
   ramadan: [2, 3, 1, 1],
 };
+
+/** Waiting for the owner's word list and for a composer. */
+const REBUS = ['brand-rebus', 'tech-rebus'];
+/** Voice families with no clip found yet. */
+const NO_CLIP_YET = ['tune-by-mouth', 'airport-call'];
 
 interface DrawingWord {
   word: string;
@@ -94,13 +100,16 @@ describeIf('كشكول registration', () => {
       ]).toEqual([scopeKey, ...APPROVED[scopeKey]]);
       for (const family of families) expect(mechanicOf(family)).toHaveLength(1);
     }
-    expect(all).toHaveLength(61);
-    expect(new Set(all.map(({ familyKey }) => familyKey)).size).toBe(61);
+    expect(all).toHaveLength(93);
+    expect(new Set(all.map(({ familyKey }) => familyKey)).size).toBe(93);
   });
 
   it('shows real pictures only, and gives no picture to a generator or a compositor', () => {
-    const pictures = all.filter(({ modality }) => modality === 'image');
-    expect(pictures).toHaveLength(19);
+    const pictures = all.filter(
+      ({ modality, familyKey }) =>
+        modality === 'image' && !REBUS.includes(familyKey),
+    );
+    expect(pictures).toHaveLength(31);
     const composed: readonly string[] = [
       ...COMPOSED_BOMB_FAMILIES,
       ...COMPOSED_CLOSEST_FAMILIES,
@@ -126,15 +135,17 @@ describeIf('كشكول registration', () => {
     // A Bomb family without a picture would become an engine-drawn card.
     for (const family of all) {
       expect(composed).not.toContain(family.familyKey);
-      if (mechanicOf(family)[0] === 'bomb') expect(pictures).toContain(family);
+      if (mechanicOf(family)[0] === 'bomb')
+        expect(family.modality).toBe('image');
     }
   });
 
   it('keeps every voice family paused, and its links unheard candidates', () => {
     const voice = all.filter(({ modality }) => modality === 'audio');
-    expect(voice).toHaveLength(6);
+    expect(voice).toHaveLength(8);
     for (const family of voice) {
       expect(family.status).toBe('paused');
+      if (NO_CLIP_YET.includes(family.familyKey)) continue;
       const { candidates } = read<{
         candidates: { familyKey: string; url: string; verified: boolean }[];
       }>(source(family.scopeKey, 'voice-candidates.json'));
@@ -145,6 +156,36 @@ describeIf('كشكول registration', () => {
         expect(verified).toBe(false);
       }
     }
+  });
+
+  it('writes nothing from picture puzzles before the words are approved', () => {
+    const rebus = all.filter(({ familyKey }) => REBUS.includes(familyKey));
+    expect(rebus).toHaveLength(2);
+    for (const { status, imageAcquisition, pausedReason } of rebus)
+      expect([status, imageAcquisition, pausedReason]).toEqual([
+        'paused',
+        'upload',
+        expect.stringContaining('اعتماد المالك'),
+      ]);
+  });
+
+  it('stops the ten the owner turned down on 2026-12-28', () => {
+    for (const key of [
+      'hidden-use',
+      'first-version-number',
+      'patent-year',
+      'first-version-photo',
+      'airport-object',
+      'aviation-year',
+      'trend-year',
+      'earth-records',
+      'planet-number',
+      'space-nature-year',
+    ])
+      expect(all.find(({ familyKey }) => familyKey === key)).toMatchObject({
+        status: 'paused',
+        pausedReason: expect.stringContaining('أوقفها المالك'),
+      });
   });
 
   it('keeps the owner’s answers of 2026-12-27', () => {

@@ -306,6 +306,12 @@ function BatchBlock({
             {credit}
           </p>
         )}
+        {phase === "finished" &&
+          job.notes?.map((note) => (
+            <p key={note} data-testid="batch-block-note" className="text-small text-brand-slate">
+              {note}
+            </p>
+          ))}
         {phase === "finished" && job.spentSar > 0 && (
           <p data-testid="batch-block-cost" className="text-small text-brand-slate">
             تكلفة الذكاء الاصطناعي{costSuffix(job.spentSar)} (رسوم البحث مو محسوبة)

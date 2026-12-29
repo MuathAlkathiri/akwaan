@@ -15,6 +15,7 @@ import {
   TRAVEL_CALL_SLUG,
   VISUAL_PUZZLE_SCOPE_SLUGS,
 } from '../../world-content/domain/world-content.constants';
+import { isSongSoundFamily } from './song-sound';
 
 /**
  * Canonical media requirements for Content Engine candidates (roadmap §30.22).
@@ -49,15 +50,18 @@ export type MediaAcquisition = 'retrieve' | 'generate' | 'edit' | 'upload';
 /**
  * Audio-intent authoring is enabled for Marhala (D-130), Closest voice-mimic
  * (D-129) and القنبلة's three-second clips (owner, 2026-12-27; the generator
- * writes only `BOMB_CLIP_FAMILIES`, and the screen refuses any other).
+ * writes only `BOMB_CLIP_FAMILIES`, and the screen refuses any other), and for
+ * the Music World's own sound families (owner, 2026-12-29).
  */
 export function canAuthorFamilyEvidence(
   evidenceType: FamilyEvidenceType | undefined,
   mechanicKey?: string,
   closestSliderMode?: ClosestSliderMode,
+  familyKey?: string,
 ): boolean {
   return (
     evidenceType !== 'audio' ||
+    isSongSoundFamily(mechanicKey, familyKey) ||
     mechanicKey === MARHALA_SLUG ||
     mechanicKey === BOMB_SLUG ||
     (mechanicKey === 'closest' && closestSliderMode === 'voice-mimic')

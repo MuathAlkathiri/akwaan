@@ -66,7 +66,10 @@ describe.each(MUSIC_SCOPES)('Music «مين أقرب» lineup in %s', (scope) =>
     for (const variant of year.variants ?? []) {
       expect([variant.key, variant.closestSliderMode]).toEqual([
         variant.key,
-        'numeric-references',
+        // Heard, not read (owner, 2026-12-29): the song plays, on a plain range.
+        variant.key === 'song-year-by-ear'
+          ? 'numeric-range'
+          : 'numeric-references',
       ]);
     }
   });

@@ -53,12 +53,16 @@ export function qassaAtharHiddenPool(
 
 /**
  * The hidden animals for one challenge: one per round, never the same twice,
- * all from the match's chosen Scopes.
+ * all from the match's chosen Scopes, and each from the Scope that has given
+ * the fewest (owner, 2026-12-29) — at random between equal Scopes, and at
+ * random inside the Scope.
  *
  * `preferredIds` — the animals this account has not been asked yet — are drawn
  * from when they can fill the challenge alone; otherwise the whole pool is,
  * since an animal met before is still a fair round (every animal is guessable
- * anyway) and refusing the challenge would be worse.
+ * anyway) and refusing the challenge would be worse. That choice comes before
+ * the Scopes: unseen animals of one Scope are hidden before a seen one of
+ * another.
  *
  * `randomIndex` is injected so the draw can be tested; the caller passes a
  * cryptographic source.
@@ -72,10 +76,22 @@ export function drawQassaAtharSecrets(
   const all = qassaAtharHiddenPool(dataset, scopeIds);
   const preferred = preferredIds ? new Set(preferredIds) : undefined;
   const fresh = preferred ? all.filter((id) => preferred.has(id)) : all;
-  const pool = fresh.length >= QASSA_ATHAR_ROUND_COUNT ? fresh : all;
+  const pool = new Set(fresh.length >= QASSA_ATHAR_ROUND_COUNT ? fresh : all);
+  let scopes = [...new Set(scopeIds)].map((scopeId) => ({
+    given: 0,
+    left: dataset.animals
+      .filter((animal) => animal.scopeId === scopeId && pool.has(animal.id))
+      .map((animal) => animal.id),
+  }));
   const drawn: string[] = [];
-  while (drawn.length < QASSA_ATHAR_ROUND_COUNT && pool.length) {
-    drawn.push(...pool.splice(randomIndex(pool.length), 1));
+  while (drawn.length < QASSA_ATHAR_ROUND_COUNT) {
+    scopes = scopes.filter((scope) => scope.left.length);
+    if (!scopes.length) break;
+    const fewest = Math.min(...scopes.map((scope) => scope.given));
+    const equal = scopes.filter((scope) => scope.given === fewest);
+    const scope = equal[randomIndex(equal.length)];
+    drawn.push(...scope.left.splice(randomIndex(scope.left.length), 1));
+    scope.given += 1;
   }
   return drawn;
 }

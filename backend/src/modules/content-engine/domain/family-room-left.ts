@@ -46,6 +46,8 @@ export function familyRoomLeft(input: {
   used: ReadonlySet<string>;
   /** The «من أول نغمة» songs; absent, the pins in code. */
   songPins?: FirstNoteSongRegistry;
+  /** The engine finds more songs for this Scope by itself. */
+  findsSongs?: boolean;
   sourcedRecords?: (datasetPath: string) => readonly SourcedNumberRecord[];
 }): FamilyRoomLeft | null {
   const { family, mechanicKey, used } = input;
@@ -61,8 +63,9 @@ export function familyRoomLeft(input: {
     const pinned = firstNoteSongsOf(input.scopeKey, input.songPins);
     // The store tops the pins up from the Scope's listed singers.
     const topsUp =
-      pinned?.maxOriginalYear === undefined &&
-      firstNoteArtistsOf(input.scopeKey) !== null;
+      input.findsSongs ||
+      (pinned?.maxOriginalYear === undefined &&
+        firstNoteArtistsOf(input.scopeKey) !== null);
     return pinned && !topsUp
       ? { total: unusedPins(input.scopeKey, pinned, [...used]).length }
       : null;

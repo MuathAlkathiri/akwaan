@@ -124,6 +124,14 @@ import {
   EngineFactRunSchema,
 } from './schemas/engine-fact-run.schema';
 import { ContentEngineTasteController } from './presentation/content-engine-taste.controller';
+import { SongFinderService } from './application/song-finder.service';
+import { SongSourceReader } from './infrastructure/song-source.reader';
+import {
+  EngineSongSingerDocument,
+  EngineSongSingerSchema,
+  EngineSongSourceAnswerDocument,
+  EngineSongSourceAnswerSchema,
+} from './schemas/engine-song-source.schema';
 import { ContentEngineSongLibraryController } from './presentation/content-engine-song-library.controller';
 import {
   EngineSongLibraryDocument,
@@ -232,6 +240,12 @@ import {
   EngineInventoryFence,
   EngineInventoryFenceSchema,
 } from './schemas/engine-inventory-fence.schema';
+import { SongSoundClipService } from './application/song-sound-clip.service';
+import { SongSoundQuestionService } from './application/song-sound-question.service';
+import {
+  EngineSongCutDocument,
+  EngineSongCutSchema,
+} from './schemas/engine-song-cut.schema';
 
 /**
  * Akwaan Content Engine — Phase 1 implementation (roadmap §30).
@@ -275,6 +289,12 @@ import {
         name: EngineSongLibraryDocument.name,
         schema: EngineSongLibrarySchema,
       },
+      { name: EngineSongSingerDocument.name, schema: EngineSongSingerSchema },
+      {
+        name: EngineSongSourceAnswerDocument.name,
+        schema: EngineSongSourceAnswerSchema,
+      },
+      { name: EngineSongCutDocument.name, schema: EngineSongCutSchema },
       // What the engine found itself, and the jobs that found it.
       { name: EngineFactDocument.name, schema: EngineFactSchema },
       { name: EngineFactRunDocument.name, schema: EngineFactRunSchema },
@@ -625,6 +645,7 @@ import {
           ? new FirstNoteSongCatalogService(store, {
               pinnedSongs: () => library.firstNotePins(),
               decidedSongs: () => library.decided(),
+              isRefused: (song) => library.isRefused(song),
             })
           : null,
     },
@@ -640,6 +661,8 @@ import {
           : null,
     },
     BombClipQuestionService,
+    SongSoundQuestionService,
+    SongSoundClipService,
     MediaDiscoveryService,
     MediaVisualCheckService,
     MediaAudioCheckService,
@@ -648,6 +671,8 @@ import {
     MediaLibraryService,
     SongLibraryService,
     SongLibraryFeed,
+    SongSourceReader,
+    SongFinderService,
     FactFeed,
     FactExtractorService,
     FactHarvestService,

@@ -8,31 +8,31 @@
     {
       "word": "زحل",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "easy"
     },
     {
       "word": "صاروخ",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "easy"
     },
     {
       "word": "قمر",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "easy"
     },
     {
       "word": "شمس",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "easy"
     },
     {
       "word": "نجمة",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "easy"
     },
     {
@@ -40,13 +40,13 @@
       "accepted": [
         "كوكب الأرض"
       ],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "easy"
     },
     {
       "word": "رائد فضاء",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "medium"
     },
     {
@@ -54,19 +54,19 @@
       "accepted": [
         "شهاب"
       ],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "medium"
     },
     {
       "word": "قمر صناعي",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "medium"
     },
     {
       "word": "تلسكوب",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "medium"
     },
     {
@@ -74,7 +74,7 @@
       "accepted": [
         "طبق طائر"
       ],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "medium"
     },
     {
@@ -82,37 +82,37 @@
       "accepted": [
         "مكوك"
       ],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "medium"
     },
     {
       "word": "كسوف",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "medium"
     },
     {
       "word": "مذنّب",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "medium"
     },
     {
       "word": "هلال",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "medium"
     },
     {
       "word": "خوذة رائد فضاء",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "medium"
     },
     {
       "word": "محطة فضاء",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "hard"
     },
     {
@@ -120,7 +120,7 @@
       "accepted": [
         "درب التبانة"
       ],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "hard"
     },
     {
@@ -128,13 +128,13 @@
       "accepted": [
         "عربة المريخ"
       ],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "hard"
     },
     {
       "word": "المشتري",
       "accepted": [],
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "hard"
     },
     {
@@ -301,7 +301,7 @@
   "held": [
     {
       "word": "ثقب أسود",
-      "family": "في الفضا",
+      "family": "في الفضاء",
       "difficulty": "hard",
       "reason": "ينرسم دايرة سودا بس، والممحاة تمسحها بلحظة."
     },

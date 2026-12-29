@@ -1,3 +1,8 @@
+import type { SongSoundIntent } from '../domain/song-sound';
+import {
+  SONG_SOUND_PROVIDER,
+  SongSoundClipService,
+} from './song-sound-clip.service';
 import { createHash } from 'node:crypto';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import {
@@ -315,6 +320,7 @@ export class CandidateMediaEnrichmentService {
     private readonly imageTextCleaner?: GeminiImageTextCleanerProvider,
     @Optional() private readonly budget?: EngineBudgetService,
     @Optional() private readonly youtubeListen?: YoutubeListenService,
+    @Optional() private readonly songSounds?: SongSoundClipService,
   ) {}
 
   /**
@@ -1413,6 +1419,9 @@ export class CandidateMediaEnrichmentService {
   } | null> {
     const intent = audioIntentOf(input.authoring, requirement.slotKey);
     if (!intent) return null;
+    if (intent.songSound) {
+      return this.offerSongSound(requirement, plan, revision, intent.songSound);
+    }
     if (intent.storedClip) {
       return this.offerBombClip(
         input,
@@ -1484,6 +1493,53 @@ export class CandidateMediaEnrichmentService {
           pendingFetch: heard.pendingFetch,
         }
       : { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' };
+  }
+
+  /** A Music sound question: its songs joined by the engine, nothing heard. */
+  private async offerSongSound(
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
+    sound: SongSoundIntent,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
+  }> {
+    const none = (failureReason: string) => ({
+      suggestions: [],
+      failureReason,
+    });
+    if (!this.songSounds || !this.audioIngestion)
+      return none('SONG_AUDIO_UNAVAILABLE');
+    const made = await this.songSounds.make(sound);
+    if (made.status === 'failed') return none(made.failureReason);
+    const ingested = await this.audioIngestion.ingestBytes(made.clip);
+    if (ingested.status !== 'resolved') return none(ingested.failureReason);
+    const state = replaceMediaSlotAsset(
+      { mediaPlan: plan, mediaReviewRevision: revision },
+      {
+        requirement,
+        expectedMediaReviewRevision: revision,
+        asset: ingested.asset,
+        provenance: {
+          ...ingested.provenance,
+          acquisition: 'retrieve',
+          provider: SONG_SOUND_PROVIDER,
+          licenceNote: made.licenceNote,
+        },
+        rights: ingested.rights,
+      },
+    );
+    return {
+      suggestions: [],
+      failureReason: '',
+      attached: { ...state, assetUrl: ingested.asset.url },
+    };
   }
 
   /**
