@@ -2,6 +2,8 @@ import type {
   FactQuestion,
   RetrievedFactEvidence,
 } from './fact-verification.types';
+import { SOCIAL_SITES } from './saudi-evidence';
+import { onSite, siteOf } from './site-of';
 
 const plain = (text: string) =>
   text
@@ -39,6 +41,39 @@ export function questionStatesNumberOf(
   );
   return numbersIn(claim).some((number) => stated.has(number));
 }
+
+/** Where anyone posts, beside the sites a trend is looked for on. */
+const MORE_SOCIAL_SITES = [
+  'youtu.be',
+  'fb.com',
+  'fb.watch',
+  't.co',
+  'redd.it',
+  'reddit.com',
+  'pin.it',
+  'tumblr.com',
+  'linkedin.com',
+  'quora.com',
+  'medium.com',
+];
+
+/**
+ * A post anyone can write. One Instagram post about a «luxury passenger
+ * aircraft» blocked «وش اللي ما باعته لامبورغيني؟» (re-trial 2026-12-30). An
+ * official account counts as one too: nothing here can tell whose it is.
+ */
+export function isSocialSource(row: Pick<RetrievedFactEvidence, 'url'>) {
+  return (
+    onSite(row.url, SOCIAL_SITES) ||
+    onSite(row.url, MORE_SOCIAL_SITES) ||
+    // pinterest.com, pinterest.co.uk, pinterest.ca…
+    siteOf(row.url).startsWith('pinterest.')
+  );
+}
+
+/** «Crocs has produced soccer-style cleats?? unverified». */
+export const writerDoubts = (claim: string): boolean =>
+  /[?؟]{2,}|\bunverified\b/i.test(claim);
 
 const CURRENT_FOR_MS = 365 * 86_400_000;
 

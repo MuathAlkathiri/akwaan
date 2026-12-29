@@ -341,6 +341,49 @@ describe('FactVerificationService', () => {
     });
   });
 
+  // «وش اللي ما باعته لامبورغيني؟» was blocked by one Instagram post.
+  describe('a post on a social site', () => {
+    const post = (relation: 'supports' | 'contradicts') =>
+      evidence(relation, {
+        url: 'https://www.instagram.com/p/luxury-aircraft/',
+        official: true,
+      });
+    const claim = 'Lamborghini never sold passenger airliners.';
+
+    it.each(['supports', 'contradicts'] as const)(
+      '%s: decides nothing alone, and says so',
+      async (relation) => {
+        const retrieve = jest.fn(async () => [post(relation)]);
+        const result = await service(retrieve).verify([claim]);
+        expect(result.state).toBe('UNRESOLVED');
+        expect(result.claims[0]).toMatchObject({
+          reason: 'ONLY_SOCIAL_SOURCES',
+          evidence: [expect.objectContaining({ relation })],
+        });
+        expect(retrieve).toHaveBeenCalledTimes(2);
+      },
+    );
+
+    it('leaves the verdict to a real source beside it', async () => {
+      const both = (relation: 'supports' | 'contradicts') =>
+        service(async () => [post('contradicts'), evidence(relation)]).verify([
+          claim,
+        ]);
+      expect((await both('supports')).state).toBe('SUPPORTED');
+      expect((await both('contradicts')).state).toBe('CONTRADICTED');
+    });
+  });
+
+  it('pays for no search of a claim its writer doubted', async () => {
+    const retrieve = jest.fn(async () => [evidence('supports')]);
+    const result = await service(retrieve).verify([
+      'Crocs has produced soccer-style cleats?? unverified',
+    ]);
+    expect(result.state).toBe('UNRESOLVED');
+    expect(result.claims[0].reason).toBe('WRITER_DOUBTS_CLAIM');
+    expect(retrieve).not.toHaveBeenCalled();
+  });
+
   it('does not treat an omitted answer-critical claim as verified', async () => {
     const result = await service(async () => [evidence('supports')]).verify([]);
     expect(result.state).toBe('UNRESOLVED');

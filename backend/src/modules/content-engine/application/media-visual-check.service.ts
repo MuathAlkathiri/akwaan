@@ -173,6 +173,7 @@ const REAL_PICTURE_QUESTIONS = {
   rivalName: { type: 'string' },
   subjectView: { type: 'string', enum: [...PICTURE_VIEWS] },
   severalSubjects: { type: 'boolean' },
+  recognisableWithoutName: { type: 'boolean' },
 } as const;
 
 /** The plain-subject subject fields the questions below depend on. */
@@ -861,6 +862,15 @@ export class MediaVisualCheckService {
 
     // Empty or cut off mid-answer is a look that did not finish.
     if (typeof raw !== 'string' || !raw.trim()) return { status: 'unchecked' };
+    return this.read(raw, input);
+  }
+
+  /** `nameAside`: what the same answer would say of it without its own name. */
+  private read(
+    raw: string,
+    input: MediaVisualCheckInput,
+    nameAside = false,
+  ): MediaVisualCheck {
     try {
       const verdict = JSON.parse(raw) as {
         readableText?: unknown;
@@ -885,6 +895,7 @@ export class MediaVisualCheckService {
         subjectView?: unknown;
         severalSubjects?: unknown;
         followsPictureRule?: unknown;
+        recognisableWithoutName?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -916,9 +927,19 @@ export class MediaVisualCheckService {
       // A real photo of a place is held to its must-not-show list even then.
       if (
         verdict.leaks &&
+        !nameAside &&
         (!input.colourTargetPart || input.subject?.realPhoto)
       ) {
         const evidence = evidenceOf([verdict.readableText, verdict.reason]);
+        // kk1230-brands-bomb (2026-12-30) paid to clean HERMES bags for the
+        // answer Tiffany, and a box that was plain beige once cleaned.
+        const without =
+          !input.inGameSubject && input.subject?.realPicture
+            ? this.read(raw, input, true)
+            : null;
+        const cleanable =
+          without?.status === 'clear' &&
+          verdict.recognisableWithoutName === true;
         return {
           status: 'leaks',
           ...(evidence ? { evidence } : {}),
@@ -929,6 +950,16 @@ export class MediaVisualCheckService {
             : {}),
           ...(typeof verdict.depictsSubject === 'boolean'
             ? { depictsSubject: verdict.depictsSubject }
+            : {}),
+          ...(without ? { cleanable } : {}),
+          ...(without && !cleanable
+            ? {
+                otherProblem:
+                  without.evidence ??
+                  (without.status === 'clear'
+                    ? 'nothing tells what it is once its name is gone'
+                    : 'the look did not answer everything asked'),
+              }
             : {}),
         };
       }
@@ -1937,11 +1968,12 @@ export class MediaVisualCheckService {
                     : []),
                   'Set "identity" by comparing the picture with the accepted answers: "confirmed" only if what you see (its own colours, emblem, shape, design, or what a symbol stands for) or an agreeing title shows it is the accepted answer; "different" if it belongs to another brand, product, app, place or meaning (an orange Hermès bag when the answer is Chanel); "cannot-tell" if it could as well be another one.',
                   'Set "rivalName" to the name of a different brand, product, app or place written on the thing itself or labelling it (for example "HERMES" on a bag whose answer is Chanel); empty string if there is none. A sign or shop in the background is not one.',
+                  'Set "recognisableWithoutName" to true only if a player could still tell it is the accepted answer with every written name painted over, by its own colour, pattern, emblem or shape (a plain robin-egg blue Tiffany bag); false if only the name tells it apart (a plain beige box).',
                   'Set "severalSubjects" to true if the picture holds two or more different things that the question could each be about, so a player cannot tell which one is meant: a sheet of several symbols, a collage, two different devices. Many copies or boxes of one brand, or a shop full of people, is false.',
                   'Set "subjectView" to "blocked" if anything lies in front of the thing asked about or a part needed to recognise it is cut off (a screen half hidden behind cloth), "unclear" if haze, darkness, glare or blur hides its shape, otherwise "clear".',
                   ...(input.subject.pictureRule?.trim()
                     ? [
-                        `This question family asks for exactly this kind of picture: ${input.subject.pictureRule.trim()} Set "followsPictureRule" to true only if this picture is that kind and its main subject is the thing the question asks about. An advert render or a painted toy is not an X-ray; the phone itself is not its charger. Instructions there about how to word the question do not concern you.`,
+                        `This question family asks for exactly this kind of picture: ${input.subject.pictureRule.trim()} Set "followsPictureRule" to true only if this picture is that kind and its main subject is the thing the question asks about. An advert render or a painted toy is not an X-ray; the phone itself is not its charger. Do not count the accepted answer's own written name against it: "leaks" already reports that. Instructions there about how to word the question do not concern you.`,
                       ]
                     : []),
                 ]),
