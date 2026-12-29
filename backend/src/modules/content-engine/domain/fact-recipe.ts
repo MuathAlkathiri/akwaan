@@ -13,8 +13,15 @@ import { countryName, countryOf } from './country-names';
 export const FACT_KINDS = ['computed', 'fixed', 'changing'] as const;
 export type FactKind = (typeof FACT_KINDS)[number];
 
-export const FACT_DATASETS = ['airport-distances'] as const;
+export const FACT_DATASETS = [
+  'airport-distances',
+  'airport-routes',
+  'calling-codes',
+  'planet-weights',
+] as const;
 export type FactDataset = (typeof FACT_DATASETS)[number];
+/** Datasets whose answer is chosen among options; the others are numbers. */
+const CHOICE_DATASETS: readonly unknown[] = ['airport-routes', 'calling-codes'];
 
 /** What shows that players here know a thing; one page is one kind only. */
 export const SAUDI_EVIDENCE_KINDS = [
@@ -159,6 +166,7 @@ function askError(
   kind: FactKind,
   variantKeys: readonly string[],
   forms: readonly string[] | undefined,
+  choice: boolean,
 ): string | null {
   const ask = record(value);
   if (
@@ -204,6 +212,10 @@ function askError(
       ))
   )
     return 'near is groups of four countries or more, with nearReason, on a country ask';
+  if (kind === 'computed' && choice)
+    return ask.value === 'text' && ask.prompt.includes('{name}')
+      ? null
+      : 'a computed choice is a text about {name}';
   if (kind === 'computed')
     return ask.value === 'number' &&
       filled(ask.unit) &&
@@ -279,12 +291,14 @@ export function parseFactRecipe(
     return { error: 'ownLine is a list of the recipe’s forms' };
   if (!Array.isArray(value.asks) || !value.asks.length)
     return { error: 'asks is empty' };
+  const choice = kind !== 'computed' || CHOICE_DATASETS.includes(value.dataset);
   for (const ask of value.asks) {
     const error = askError(
       ask,
       kind,
       family.variantKeys,
       value.forms as string[] | undefined,
+      choice,
     );
     if (error) return { error };
   }
@@ -296,7 +310,7 @@ export function parseFactRecipe(
   );
   if (new Set(places).size < places.length)
     return { error: 'two asks have one template for one form' };
-  const mode = kind === 'computed' ? 'closest' : 'multiple_choice';
+  const mode = choice ? 'multiple_choice' : 'closest';
   if (family.answerModes?.length !== 1 || family.answerModes[0] !== mode)
     return { error: `a ${kind} recipe belongs on a ${mode} family` };
   if (kind === 'computed') {

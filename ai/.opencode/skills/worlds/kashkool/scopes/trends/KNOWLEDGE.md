@@ -38,7 +38,7 @@ is not in code (see `SCOPE.md`).
 |---|---|---|---|---|---|---|
 | `trend-picture` | وش هالترند؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `trend-story` | وش قصة الترند؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
-| `trend-year` | متى صار الترند؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `trend-year` | متى صار الترند؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `trend-voice-mimic` | أصوات الترندات | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `catchphrase-mimic` | لزمات صارت ميمز | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
@@ -499,7 +499,8 @@ This year and the last are searched month by month, older ones year by year.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "أوقفها المالك 2026-12-28: مدرسية أو صعبة. الترندات تنكتب باليد.",
       "variants": [
         {
           "key": "released",

@@ -12,7 +12,7 @@ const describeIf = existsSync(join(ROOT, 'ai/.opencode/skills'))
   ? describe
   : describe.skip;
 
-/** The three families of design 2026-12-28 stage 1, as the catalog has them. */
+/** The store-fed families of design 2026-12-28, as the catalog has them. */
 describeIf('كشكول families with a search recipe', () => {
   const service = new AuthoringContextService({
     get: (key: string) => (key === 'ENGINE_AUTHORING_ROOT' ? ROOT : undefined),
@@ -34,7 +34,7 @@ describeIf('كشكول families with a search recipe', () => {
   };
   const wordsIn = (text: string) => text.split(/\s+/).length;
 
-  it('one of each kind, and no other family has one', () => {
+  it('are these, and no other family has one', () => {
     expect(
       [
         'aviation',
@@ -53,9 +53,12 @@ describeIf('كشكول families with a search recipe', () => {
           status,
         ]),
     ).toEqual([
+      ['airport-code-city', 'computed', 'paused'],
       ['airport-distance', 'computed', 'paused'],
       ['brand-country', 'fixed', 'paused'],
       ['trend-story', 'changing', 'active'],
+      ['who-calls', 'computed', 'paused'],
+      ['your-weight-there', 'computed', 'paused'],
     ]);
   });
 
@@ -76,6 +79,39 @@ describeIf('كشكول families with a search recipe', () => {
       expect(wordsIn(prompt!)).toBeLessThanOrEqual(12);
   });
 
+  it.each([
+    ['aviation', 'airport-code-city', ['ticket', 'trip']],
+    ['tech', 'who-calls', ['who-calls', 'which-code']],
+    ['space-nature', 'your-weight-there', ['your-weight', 'you-lift']],
+  ])(
+    '%s/%s: every fact the code works out makes a question',
+    (scopeKey, familyKey, templates) => {
+      const facts = computedFacts(familyOf(scopeKey, familyKey).factRecipe!, {
+        worldKey: 'kashkool',
+        scopeKey,
+        familyKey,
+        now: new Date(),
+      });
+      const family = familyOf(scopeKey, familyKey, facts);
+      expect(family.status).toBe('active');
+      expect(family.bank).toHaveLength(facts.length);
+      expect(
+        family
+          .variants!.filter(({ status }) => status !== 'paused')
+          .map(({ key }) => key),
+      ).toEqual(templates);
+      for (const { prompt, options, slider, correctValue } of family.bank!) {
+        expect(prompt).not.toMatch(/[{}!]/);
+        expect(wordsIn(prompt!)).toBeLessThanOrEqual(11);
+        if (options) expect(new Set(options).size).toBe(4);
+        else {
+          expect(correctValue).toBeGreaterThan(slider!.min);
+          expect(correctValue).toBeLessThan(slider!.max);
+        }
+      }
+    },
+  );
+
   it('brands open with enough facts, and ask in the family’s words', () => {
     const facts = [
       ['تيستا', 'السويد', 'se'],
@@ -87,7 +123,7 @@ describeIf('كشكول families with a search recipe', () => {
     const family = familyOf('brands', 'brand-country', facts);
     expect(family.status).toBe('active');
     expect(family.bank!.map(({ prompt }) => prompt)).toContain(
-      'ماركة تيستا من أي دولة؟',
+      'تيستا من أي دولة؟',
     );
     for (const { subject, options } of family.bank!)
       if (subject![0] !== 'كاديا') expect(options).not.toContain('السعودية');

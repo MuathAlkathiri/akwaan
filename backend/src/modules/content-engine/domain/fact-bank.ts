@@ -3,11 +3,12 @@ import type {
   CanonicalFamily,
   CanonicalFamilyCatalog,
 } from './canonical-family.types';
+import { COMPUTED_WRONG, computedTags } from './computed-facts';
 import type { EngineFact } from './engine-facts';
 import { countryOf } from './country-names';
 import { namesAnswer } from './fact-evidence';
 import { type EarlyStop, earlyStopReason } from './early-stop';
-import type { FactAsk, FactRecipe } from './fact-recipe';
+import type { FactAsk, FactDataset, FactRecipe } from './fact-recipe';
 import {
   nestedOptionPair,
   parseFamilyBank,
@@ -57,13 +58,18 @@ const readingsOf = (fact: EngineFact) =>
     quote,
   }));
 
-function numberEntry(fact: ValuedFact, ask: FactAsk) {
+function numberEntry(fact: ValuedFact, ask: FactAsk, dataset?: FactDataset) {
   const [from, to] = fact.names;
   const value = Number(fact.value);
+  const prompt = fill(ask.prompt, { from, to });
   return {
-    brief: `المسافة بين ${from} و${to} بخط مستقيم`,
-    subject: [to, from],
-    prompt: fill(ask.prompt, { from, to }),
+    ...(dataset === 'planet-weights'
+      ? { brief: `${prompt} ${value}`, subject: [to] }
+      : {
+          brief: `المسافة بين ${from} و${to} بخط مستقيم`,
+          subject: [to, from],
+        }),
+    prompt,
     correctValue: value,
     slider: { ...sourcedNumberSlider(value, fact.key), unit: ask.unit },
   };
@@ -85,7 +91,10 @@ function wrongOnes(
   fact: ValuedFact,
   ask: FactAsk,
   others: readonly ValuedFact[],
+  dataset?: FactDataset,
 ): WrongOne[] {
+  const computed = dataset && COMPUTED_WRONG[dataset]?.(fact.key);
+  if (computed) return computed.map((one) => ({ ...one, valueKey: one.value }));
   const shuffled = (ones: readonly WrongOne[]) =>
     ones
       .map((one) => ({
@@ -134,13 +143,19 @@ function choiceEntry(
   fact: ValuedFact,
   ask: FactAsk,
   others: readonly ValuedFact[],
+  dataset?: FactDataset,
 ) {
   const [name] = fact.names;
   const prompt = fill(ask.prompt, { name });
   const own = [prompt, ...fact.sources.map(({ quote }) => quote)].join('\n');
   const options = [String(fact.value)];
   const reasons: string[] = [];
-  for (const { value, valueKey, reason } of wrongOnes(fact, ask, others)) {
+  for (const { value, valueKey, reason } of wrongOnes(
+    fact,
+    ask,
+    others,
+    dataset,
+  )) {
     if (reasons.length === WRONG_OPTIONS) break;
     if (
       valueKey === fact.valueKey ||
@@ -205,8 +220,9 @@ export function factEntries(
     return group.flatMap((fact) => {
       const entry =
         ask.value === 'number'
-          ? numberEntry(fact, ask)
-          : choiceEntry(fact, ask, answers);
+          ? numberEntry(fact, ask, recipe.dataset)
+          : choiceEntry(fact, ask, answers, recipe.dataset);
+      const tags = computedTags(recipe.dataset, fact.key);
       if (!entry) return [];
       // The catalog's own rules decide, one fact at a time: one that breaks
       // them is left out, and the family stays open.
@@ -218,6 +234,7 @@ export function factEntries(
             variant: ask.variant,
             difficulty: fact.difficulty,
             readings: readingsOf(fact),
+            ...(tags ? { tags } : {}),
           },
         ],
         { answerModes: family.answerModes, variantKeys },

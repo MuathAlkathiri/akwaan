@@ -1,6 +1,7 @@
 # World: كشكول (Kashkool)
 
-Seven Scopes and 72 families approved by the owner, 2026-12-27. The Signature is
+Seven Scopes and 72 families approved by the owner, 2026-12-27; 32 more, and
+ten stopped, on 2026-12-28 and 2026-12-29. The Signature is
 designed in `docs/superpowers/specs/2026-12-27-eraser-design.md`.
 
 - `worldId`: `kashkool`
