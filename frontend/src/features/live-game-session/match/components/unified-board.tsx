@@ -172,9 +172,9 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
   const isController = actor === "controller";
   const board = unified.board;
   // The server's own answer to "may the host start anything right now".
-  const selectionOpen = match.availableActions.includes(
-    "match:launch-challenge",
-  );
+  // A copy of the TV is told of no action, and shows whose turn it is anyway.
+  const selectionOpen =
+    watchOnly || match.availableActions.includes("match:launch-challenge");
   // One challenge waits on the board: it is finished before another opens.
   const somethingPaused = board.positions.some((position) =>
     Boolean(position.pausedAt),

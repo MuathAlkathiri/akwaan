@@ -131,6 +131,19 @@ describe("the copy's connection", () => {
     expect(session.watchOnly).toBe(true);
   });
 
+  it("reads the Match again the moment a question starts", async () => {
+    open();
+    await screen.findByText("shared-screen 5");
+    sockets[0].emit("live-session:presentation-activated", {
+      runtimeId: "r1",
+      runtimeRevision: 6,
+      sessionRevision: 5,
+    });
+    await waitFor(() =>
+      expect(received).toContain("live-session:request-snapshot"),
+    );
+  });
+
   it("takes its own place back after a reload", async () => {
     open();
     await screen.findByText("shared-screen 5");

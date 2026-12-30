@@ -829,7 +829,15 @@ function MatchBench({ screen }: { screen: string }) {
   const [drawing] = useState(benchDrawing);
   const copy = params.get("surface") === "copy";
   const value = {
-    snapshot,
+    // The server tells a copy of no action; `&actions=1` leaves them in.
+    snapshot:
+      copy && params.get("actions") !== "1" && snapshot.match
+        ? {
+            ...snapshot,
+            availableActions: [],
+            match: { ...snapshot.match, availableActions: [] },
+          }
+        : snapshot,
     ...(copy ? { watchOnly: true } : {}),
     connection: "connected",
     snapshotReceivedAtMs: receivedAt,

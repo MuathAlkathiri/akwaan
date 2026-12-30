@@ -392,6 +392,9 @@ export class LiveSessionSocket {
       "live-session:submission-changed",
       "live-session:interaction-resolved",
       "live-session:interaction-expired",
+      // The TV and the phones learn that a question started from the reply to
+      // their own «ready». A copy of the TV sends none, so it is told by this.
+      ...(input.viewer ? ["live-session:presentation-activated"] : []),
     ].forEach((event) => socket.on(event, refreshIfNewer));
     [
       "draw:replay",

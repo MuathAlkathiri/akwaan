@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
  * A far friend's copy of the TV, at every stage and in every state the bench
- * knows. The bench hands it the host's own snapshot, actions included, so what
- * keeps a control off the copy here is the copy itself. The server's refusal is
+ * knows. `actions=1` hands it the host's own snapshot, actions included, so what
+ * keeps a control off the copy there is the copy itself. The server's refusal is
  * tested apart (`live-session-viewer.gateway.spec.ts`).
  */
 const nav = vi.hoisted(() => ({ query: "" }));
@@ -105,7 +105,7 @@ const states = [
 
 describe("a far friend's copy of the TV", () => {
   it.each(states)("offers nothing that acts on the Match: %s", (query) => {
-    open(query);
+    open(`${query}&actions=1`);
     expect(screen.getByTestId("match-shell")).toBeInTheDocument();
     const found = pressable();
     expect(found.map(nameOf).filter((name) => !ITS_OWN.test(name))).toEqual([]);
@@ -136,6 +136,16 @@ describe("a far friend's copy of the TV", () => {
     open("screen=board");
     expect(screen.getByTestId("board-late-join")).toBeInTheDocument();
     expect(screen.queryByTestId("far-friend")).toBeNull();
+  });
+
+  it("says whose turn it is on the board, as the TV does", () => {
+    open("screen=board&variant=first");
+    expect(screen.getByTestId("selecting-team-board")).toHaveTextContent(
+      "اختاروا تحديكم",
+    );
+    cleanup();
+    open("screen=board&variant=first&picker=p-a1");
+    expect(screen.getByText(/اختيار التحدي الجاي عند/)).toBeInTheDocument();
   });
 
   it("stands on the TV's own page before a challenge", () => {
