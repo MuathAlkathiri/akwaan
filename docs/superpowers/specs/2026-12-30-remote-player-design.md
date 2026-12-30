@@ -101,6 +101,14 @@ The copy gets a question when the TV does plus its own network time, and the
 deadline is the server's instant on both. The answer is given on the phone, which
 is an ordinary phone. We measure the lag with two browsers and report it.
 
+The TV and the phones learn that a question started from the reply to their own
+«ready». The copy sends none, so it reads the match again on the server's
+`presentation-activated` message. Before that it caught up 2.5 s late, from a
+safety re-read, and missed the count.
+
+The copy preloads nothing (the next addresses are withheld), so on a slow line
+its picture or sound arrives after the question's words.
+
 ## Sound
 
 The step before the copy takes a tap, which unlocks sound as on the TV. A mute
