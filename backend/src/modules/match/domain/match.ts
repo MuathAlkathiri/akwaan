@@ -157,6 +157,12 @@ export interface MatchPausedChallenge extends MatchCurrentChallenge {
   pausedAt: Date;
   /** The session team clock the pause stopped (القنبلة), restarted on resume. */
   sessionClock?: { teamId: string; startsInMs: number };
+  /**
+   * Each team's captain when the pause began. A captain changed on the board
+   * cannot reach a paused runtime, so resuming compares with this and hands
+   * over then. Absent on a pause stored before it existed.
+   */
+  captains?: Record<string, string | null>;
 }
 
 export interface MatchTeamScore {
@@ -1361,6 +1367,7 @@ export class Match {
     now: Date;
     runtimeId: string;
     sessionClock?: { teamId: string; startsInMs: number };
+    captains?: Record<string, string | null>;
   }): { paused: boolean } {
     if (this.replay(input.commandId)) return { paused: false };
     const current = this.state.currentChallenge;
@@ -1378,6 +1385,7 @@ export class Match {
       ...(input.sessionClock
         ? { sessionClock: { ...input.sessionClock } }
         : {}),
+      ...(input.captains ? { captains: { ...input.captains } } : {}),
     };
     this.state.currentChallenge = undefined;
     this.enterStage(MatchStage.BOARD, input.now);

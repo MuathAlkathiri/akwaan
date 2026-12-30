@@ -133,6 +133,10 @@ function harness(options: { runtimeStatus?: string } = {}) {
     { publish: jest.fn() } as never,
     { releaseUnseen } as never,
     matchUseCases as never,
+    {
+      retargetCaptain: () => Promise.resolve([]),
+      forSession: () => Promise.resolve([]),
+    } as never,
   );
   return {
     useCases,

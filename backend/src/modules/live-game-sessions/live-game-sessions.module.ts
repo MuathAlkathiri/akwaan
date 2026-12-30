@@ -402,6 +402,7 @@ const applicationProviders = [
     CancelGameplayRuntime,
     SuspendGameplayRuntime,
     ResumeSuspendedGameplayRuntime,
+    ReassignTeamActions,
     GameplayObserverRegistry,
     GetLiveGameSession,
     GameplayModeRegistry,

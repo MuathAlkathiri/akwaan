@@ -4,6 +4,7 @@ import {
   SuspendGameplayRuntime,
 } from '../../live-game-sessions/application/gameplay-runtime.lifecycle';
 import { LiveSessionActor } from '../../live-game-sessions/application/live-session-actor';
+import { ReassignTeamActions } from '../../live-game-sessions/application/reassign-team-actions.use-case';
 import {
   GAMEPLAY_RUNTIME_REPOSITORY,
   GameplayRuntimeRepository,
@@ -76,6 +77,7 @@ export class MatchChallengePauseUseCases {
     private readonly transitions: MatchTransitionNotifier,
     private readonly exposureLedger: ContentExposureService,
     private readonly matchUseCases: MatchUseCases,
+    private readonly reassignments: ReassignTeamActions,
   ) {}
 
   async pause(command: PauseCommand): Promise<Match> {
@@ -111,6 +113,9 @@ export class MatchChallengePauseUseCases {
       });
     }
     const now = this.clock.now();
+    const captains = await this.captainsOf(command.sessionId).catch(
+      () => undefined,
+    );
     const sessionClock = await suspendSessionClock({
       sessions: this.sessions,
       sessionId: command.sessionId,
@@ -129,6 +134,7 @@ export class MatchChallengePauseUseCases {
       now,
       runtimeId: current.runtimeId,
       ...(sessionClock ? { sessionClock } : {}),
+      ...(captains ? { captains } : {}),
     });
     try {
       await this.matches.save(match, revision);
@@ -233,6 +239,7 @@ export class MatchChallengePauseUseCases {
     });
     await this.matches.save(match, revision);
     await this.restart(command, paused.sessionClock);
+    await this.catchUpWithRoom(command.sessionId, paused.captains);
     this.transitions.publish(match, 'challenge-resumed');
     this.logger.log({
       event: 'match_challenge_resumed',
@@ -285,6 +292,51 @@ export class MatchChallengePauseUseCases {
         if (attempt >= 2) throw error;
       }
     }
+  }
+
+  /**
+   * Brings the resumed challenge up to date with what the room did meanwhile:
+   * a captain the host changed on the board, then anyone holding an action who
+   * left. Decided now rather than at each change, so several changes come out
+   * as the last one, and against the phones that are here now.
+   *
+   * Contained: the challenge is already running again, and refusing the resume
+   * over this would tell the host it had not.
+   */
+  private async catchUpWithRoom(
+    sessionId: string,
+    before: Record<string, string | null> | undefined,
+  ): Promise<void> {
+    try {
+      const now = before ? await this.captainsOf(sessionId) : undefined;
+      for (const [teamId, captainId] of Object.entries(now ?? {})) {
+        if (captainId === (before?.[teamId] ?? null)) continue;
+        await this.reassignments.retargetCaptain(
+          sessionId,
+          teamId,
+          captainId ?? undefined,
+        );
+      }
+      await this.reassignments.forSession(sessionId);
+    } catch (error) {
+      this.logger.error({
+        event: 'resumed_challenge_catch_up_failed',
+        sessionId,
+        message: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  private async captainsOf(
+    sessionId: string,
+  ): Promise<Record<string, string | null> | undefined> {
+    const session = await this.sessions.findById(sessionId);
+    if (!session) return undefined;
+    return Object.fromEntries(
+      session
+        .serialize()
+        .teams.map((team) => [team.id, team.captainParticipantId ?? null]),
+    );
   }
 
   private async load(command: PauseCommand): Promise<Match> {
