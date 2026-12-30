@@ -287,7 +287,9 @@ export function BombHolderSetup({
             ? runtime.navigator
               ? // Contract v5: the phone that starts it, by name.
                 `${ready}، و${personPhrase("start", nameOf(runtime.navigator.participantId))}`
-              : "الفريقين جاهزين، والبداية من الشاشة"
+              : alone
+                ? ready
+                : "الفريقين جاهزين، والبداية من الشاشة"
             : alone
               ? "لحظة…"
               : "الوقت واقف لين يجهز الفريقين."

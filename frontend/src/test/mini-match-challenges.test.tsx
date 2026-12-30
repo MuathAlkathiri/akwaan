@@ -325,9 +325,13 @@ describe("مين أقرب without a TV", () => {
 });
 
 describe("the bomb's opening without a TV", () => {
-  it("names who starts, and no team or screen", () => {
+  it.each([
+    [{ teamId: "t1", participantId: "p1", isCaptain: true }, "جاهزين، والبداية عند نورة"],
+    // The one who starts has just dropped.
+    [null, "جاهزين"],
+  ])("names who starts, and no team or screen", (navigator, line) => {
     const runtime = runtimeOf("bomb", {
-      navigator: { teamId: "t1", participantId: "p1", isCaptain: true },
+      navigator,
       activeRound: {
         id: "round",
         sequence: 1,
@@ -350,7 +354,7 @@ describe("the bomb's opening without a TV", () => {
     );
     draw(Setup, runtime, "p2");
     const wait = screen.getByTestId("bomb-holder-waiting");
-    expect(wait).toHaveTextContent("جاهزين، والبداية عند نورة");
+    expect(wait).toHaveTextContent(line);
     expect(wait).not.toHaveTextContent(NO_TV);
   });
 });
