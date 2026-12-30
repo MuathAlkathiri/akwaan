@@ -13,6 +13,7 @@ vi.mock("@/features/live-game-session/api/live-session-api", () => ({
 }));
 vi.mock("@/features/match-setup", () => ({
   adjustUnifiedMatchScore: vi.fn(),
+  moveMatchPlayer: vi.fn(() => Promise.resolve()),
   armUnifiedMatchDouble: vi.fn(),
   switchUnifiedMatchTurn: vi.fn(),
 }));
@@ -25,9 +26,12 @@ vi.mock(
 vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
   usePlayableWorlds: () => ({ data: [] }),
 }));
+vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+import { toast } from "sonner";
 import { setTeamCaptain } from "@/features/live-game-session/api/live-session-api";
+import { moveMatchPlayer } from "@/features/match-setup";
 
-const snapshot = (stage: string = "board") =>
+const snapshot = (stage: string = "board", actions: string[] = []) =>
   ({
     sessionId: "session-1",
     status: "active",
@@ -62,7 +66,7 @@ const snapshot = (stage: string = "board") =>
     match: {
       revision: 7,
       stage: { key: stage },
-      availableActions: [],
+      availableActions: actions,
       standings: [],
       scoring: { matchTotals: [] },
       unified: {},
@@ -72,13 +76,15 @@ const snapshot = (stage: string = "board") =>
 function show(
   actor: "controller" | "participant" | "shared-screen",
   stage?: string,
+  actions?: string[],
 ) {
+  const resync = vi.fn();
   render(
     <LiveSessionContext.Provider
       value={
         {
-          snapshot: snapshot(stage),
-          resync: vi.fn(),
+          snapshot: snapshot(stage, actions),
+          resync,
         } as unknown as React.ContextType<typeof LiveSessionContext>
       }
     >
@@ -87,6 +93,7 @@ function show(
       </MatchShell>
     </LiveSessionContext.Provider>,
   );
+  return resync;
 }
 
 describe("Match shell captain control", () => {
@@ -133,6 +140,54 @@ describe("Match shell captain control", () => {
         "team-1",
         "p2",
         11,
+      ),
+    );
+  });
+
+  const open = () =>
+    fireEvent.click(screen.getByRole("button", { name: "تغيير قائد الفريق" }));
+
+  it.each(["board", "challenge_result"])(
+    "moves a player to the other team from %s",
+    async (stage) => {
+      vi.mocked(moveMatchPlayer).mockClear();
+      const resync = show("controller", stage, ["match:move-player"]);
+      open();
+      fireEvent.click(
+        screen.getByRole("button", { name: /انقله للفريق الثاني.*نورة/ }),
+      );
+      await waitFor(() => expect(resync).toHaveBeenCalled());
+      expect(moveMatchPlayer).toHaveBeenCalledWith({
+        sessionId: "session-1",
+        participantId: "p2",
+        teamId: "team-2",
+        expectedMatchRevision: 7,
+      });
+    },
+  );
+
+  it("offers no move when the server does not", () => {
+    // A challenge in play, or one paused on the board.
+    show("controller", "board", ["match:resume-challenge"]);
+    open();
+    expect(screen.queryByText("انقله للفريق الثاني")).toBeNull();
+  });
+
+  it("says why the server refused", async () => {
+    vi.mocked(moveMatchPlayer).mockRejectedValueOnce(
+      Object.assign(new Error("refused"), {
+        isAxiosError: true,
+        response: { status: 400, data: { code: "TEAM_WOULD_BE_EMPTY" } },
+      }),
+    );
+    show("controller", "board", ["match:move-player"]);
+    open();
+    fireEvent.click(
+      screen.getByRole("button", { name: /انقله للفريق الثاني.*نورة/ }),
+    );
+    await waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith(
+        "ما ينفع، فريقه بيبقى بدون لاعب متصل.",
       ),
     );
   });

@@ -195,6 +195,8 @@ describe("player World API boundary", () => {
       // Idle-board recovery controls (Double, ±1 score correction, turn switch)
       // share one authoritative board-command endpoint; the path names the action.
       "/live-game-sessions/${sessionId}/match/unified/${path}",
+      // The host moves a player to the other team; it names a player and a team.
+      "/live-game-sessions/${input.sessionId}/match/unified/players/${input.participantId}/team",
       // Back to Board pauses the running challenge; reopening its position
       // resumes it where it was (owner, 2026-12-21).
       "/live-game-sessions/${input.sessionId}/match/unified/challenges/pause",

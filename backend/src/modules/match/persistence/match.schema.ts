@@ -50,6 +50,14 @@ export class MatchDocument {
   @Prop({ type: SchemaTypes.Mixed })
   stageHistory?: Array<{ stage: string; enteredAt: Date }>;
 
+  /** Players moved between challenges; absent when the host moved nobody. */
+  @Prop({ type: SchemaTypes.Mixed })
+  playerMoves?: Array<{
+    participantId: string;
+    fromTeamId: string;
+    resultsBefore: number;
+  }>;
+
   @Prop({ required: true })
   revision!: number;
 

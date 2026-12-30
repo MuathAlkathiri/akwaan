@@ -196,6 +196,7 @@ export class MongooseMatchRepository implements MatchRepository {
             'challengeResults.challengeKey': 1,
             'challengeResults.completedAt': 1,
             'challengeResults.details.playerStats': 1,
+            playerMoves: 1,
           },
         )
         .sort({ completedAt: -1, matchId: -1 })
@@ -218,6 +219,9 @@ export class MongooseMatchRepository implements MatchRepository {
       scoreEvents: (row.scoreEvents ?? []) as unknown[],
       ...(Array.isArray(row.challengeResults)
         ? { challengeResults: listResultsOf(row.challengeResults) }
+        : {}),
+      ...(Array.isArray(row.playerMoves)
+        ? { playerMoves: row.playerMoves as MatchListRecord['playerMoves'] }
         : {}),
       createdAt: new Date(row.createdAt as Date),
       updatedAt: new Date((row.updatedAt ?? row.createdAt) as Date),
@@ -267,6 +271,7 @@ export class MongooseMatchRepository implements MatchRepository {
       stage: state.stage,
       stageEnteredAt: state.stageEnteredAt,
       stageHistory: state.stageHistory,
+      ...(state.playerMoves ? { playerMoves: state.playerMoves } : {}),
       revision: state.revision,
       processedCommandIds: state.processedCommandIds,
       teams: state.teams,
@@ -311,6 +316,7 @@ export class MongooseMatchRepository implements MatchRepository {
         stage: entry.stage,
         enteredAt: new Date(entry.enteredAt),
       })),
+      ...(document.playerMoves ? { playerMoves: document.playerMoves } : {}),
       revision: document.revision,
       processedCommandIds: document.processedCommandIds ?? [],
       teams: document.teams,

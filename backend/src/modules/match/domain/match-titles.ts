@@ -50,6 +50,12 @@ export interface MatchTitlesResultInput {
   completedAt?: Date | string;
 }
 
+export interface TitlePlayerMove {
+  participantId: string;
+  fromTeamId: string;
+  resultsBefore: number;
+}
+
 export interface MatchTitlesRoster {
   participants: ReadonlyArray<{
     id: string;
@@ -290,8 +296,10 @@ export function computeMatchTitles(input: {
   results: readonly MatchTitlesResultInput[];
   roster: MatchTitlesRoster;
   matchWinnerTeamId: string | null;
+  /** Players who changed teams mid-Match, oldest first. */
+  playerMoves?: readonly TitlePlayerMove[];
 }): MatchTitles | null {
-  const { results, roster } = input;
+  const { results, roster, playerMoves } = input;
   if (!results.some((result) => playerStatsOf(result.details))) return null;
 
   const participants = new Map(
@@ -326,8 +334,13 @@ export function computeMatchTitles(input: {
       : (participants.get(key.slice(PLAYER.length))?.index ?? 0);
 
   const mvp = pickMvp(input, participants);
+  // One who changed teams is named themselves: part of the count was another
+  // team's, and no team may carry it.
+  const mvpMoved = playerMoves?.some(
+    (move) => move.participantId === mvp?.participantId,
+  );
   const mvpHolderKey = mvp
-    ? teams.get(mvp.teamId)?.team.captainParticipantId
+    ? !mvpMoved && teams.get(mvp.teamId)?.team.captainParticipantId
       ? `${TEAM}${mvp.teamId}`
       : `${PLAYER}${mvp.participantId}`
     : undefined;
@@ -335,7 +348,7 @@ export function computeMatchTitles(input: {
   // One title per mechanic, in the order the Match first played it.
   const modes: string[] = [];
   const valuesByMode = new Map<string, Map<string, number>>();
-  for (const result of results) {
+  for (const [index, result] of results.entries()) {
     const rule = MATCH_TITLE_RULES[result.challengeKey];
     if (!rule) continue;
     const stat = titleStatOf(result.details);
@@ -346,8 +359,14 @@ export function computeMatchTitles(input: {
     }
     const values = valuesByMode.get(result.challengeKey)!;
     for (const [participantId, value] of Object.entries(stat)) {
-      const teamId = participants.get(participantId)?.participant.teamId;
-      if (!teamId) continue;
+      const nowOn = participants.get(participantId)?.participant.teamId;
+      if (!nowOn) continue;
+      // A captained team's number belongs to the team they played it for.
+      const teamId =
+        playerMoves?.find(
+          (move) =>
+            move.participantId === participantId && index < move.resultsBefore,
+        )?.fromTeamId ?? nowOn;
       const key = captains[teamId]
         ? `${TEAM}${teamId}`
         : `${PLAYER}${participantId}`;
@@ -417,6 +436,7 @@ export function readMatchTitles(input: {
   results: readonly MatchTitlesResultInput[];
   roster: MatchTitlesRoster | undefined;
   matchWinnerTeamId: string | null;
+  playerMoves?: readonly TitlePlayerMove[];
 }): MatchTitles | null {
   if (!input.roster) return null;
   try {
@@ -424,6 +444,7 @@ export function readMatchTitles(input: {
       results: input.results,
       roster: input.roster,
       matchWinnerTeamId: input.matchWinnerTeamId,
+      playerMoves: input.playerMoves,
     });
   } catch {
     return null;

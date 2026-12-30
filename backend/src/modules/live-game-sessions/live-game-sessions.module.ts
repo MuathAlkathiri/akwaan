@@ -45,6 +45,7 @@ import {
 } from './application/live-session-join-access.use-cases';
 import {
   AssignParticipantTeam,
+  MoveParticipantDuringMatch,
   SetTeamCaptain,
   RenameTeam,
   JoinLiveSession,
@@ -221,6 +222,7 @@ const applicationProviders = [
   ChooseOwnTeam,
   SetParticipantReadiness,
   AssignParticipantTeam,
+  MoveParticipantDuringMatch,
   SetTeamCaptain,
   RenameTeam,
   RemoveLiveParticipant,
@@ -431,6 +433,7 @@ const applicationProviders = [
     // A mini game has no host, so the Match layer opens, begins and closes it.
     CreateLiveGameSession,
     JoinLiveSession,
+    MoveParticipantDuringMatch,
     BeginLiveGameSession,
     CancelLiveGameSession,
     PublicJoinRateLimiter,

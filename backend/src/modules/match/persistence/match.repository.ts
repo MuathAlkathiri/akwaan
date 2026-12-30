@@ -59,6 +59,12 @@ export interface MatchListRecord {
     details: Record<string, unknown> | undefined;
     completedAt?: Date;
   }>;
+  /** Players moved mid-Match, so the MVP is not handed to a whole team. */
+  playerMoves?: Array<{
+    participantId: string;
+    fromTeamId: string;
+    resultsBefore: number;
+  }>;
   createdAt: Date;
   updatedAt: Date;
   completedAt?: Date;

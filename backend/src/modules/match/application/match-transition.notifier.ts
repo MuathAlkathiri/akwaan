@@ -17,6 +17,7 @@ export type MatchTransitionReason =
   | 'double-updated'
   | 'score-corrected'
   | 'turn-switched'
+  | 'player-moved'
   | 'challenge-launched'
   | 'challenge-aborted'
   | 'challenge-paused'

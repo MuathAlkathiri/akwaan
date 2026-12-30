@@ -44,6 +44,7 @@ Header, menu, buttons, fonts, colours, characters and sounds are the shared comp
 - **No account.** A new `POST /mini-match` makes the session, the one-World Match and the first player's credential together. No user is its controller, so the server does the host-only steps: it begins once both are in and the first player presses «يلا», and it moves on from the last result to the end.
 - It spends no token and claims no weekly free Match.
 - **Limit:** one mini game per World per day for a phone, and a limit by address, so it does not replace the real game. A phone can clear its memory; that is accepted.
+- **Always four challenges.** `POST /mini-match/scopes` draws four Scopes that can play the whole board on phones, by the launch's own draw. Opening the room and changing its Scopes refuse a set that cannot. When no four can, the page says so and no room is made.
 - A switch, `MINI_MATCH_ENABLED`. Off, `/try` is today's page. Existing `/try/<pack>` links keep working either way.
 
 ## Playing without a TV

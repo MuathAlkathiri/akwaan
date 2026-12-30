@@ -15,7 +15,7 @@ import { PLAYER_AVATAR_KEYS } from '../../live-game-sessions/domain/player-avata
 import { MATCH_SCOPES_PER_OCCURRENCE } from '../domain/match.constants';
 import { MatchCommandDto } from './match.dto';
 
-export class CreateMiniMatchDto {
+export class DrawMiniMatchScopesDto {
   @ApiProperty({ description: 'A random id this phone keeps for itself' })
   @IsUUID()
   phoneId!: string;
@@ -23,7 +23,9 @@ export class CreateMiniMatchDto {
   @ApiProperty()
   @IsMongoId()
   worldId!: string;
+}
 
+export class CreateMiniMatchDto extends DrawMiniMatchScopesDto {
   @ApiProperty({ type: [String] })
   @IsArray()
   @ArrayMinSize(MATCH_SCOPES_PER_OCCURRENCE)

@@ -15,6 +15,15 @@ export async function getMiniMatchStatus(): Promise<MiniMatchStatus> {
   return (await apiClient.get<MiniMatchStatus>("/mini-match")).data;
 }
 
+/** Four Scopes this phone can play all four challenges from. */
+export async function drawMiniMatchScopes(worldId: string): Promise<string[]> {
+  const response = await apiClient.post<{ selectedScopeIds: string[] }>(
+    "/mini-match/scopes",
+    { phoneId: miniMatchPhoneId(), worldId },
+  );
+  return response.data.selectedScopeIds;
+}
+
 export async function openMiniMatch(input: {
   phoneId: string;
   worldId: string;

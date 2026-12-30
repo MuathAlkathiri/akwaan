@@ -234,6 +234,7 @@ export class ListMyMatches {
                 results: match.challengeResults ?? [],
                 roster,
                 matchWinnerTeamId: winnerTeamId,
+                playerMoves: match.playerMoves,
               })?.mvp ?? null,
           }
         : {}),

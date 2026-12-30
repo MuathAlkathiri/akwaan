@@ -554,6 +554,7 @@ describe('Match API integration', () => {
       'match:arm-double',
       'match:adjust-score',
       'match:switch-turn',
+      'match:move-player',
       'match:cancel',
     ]);
     // Three occurrences, one board of twelve independently playable positions.

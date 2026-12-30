@@ -430,6 +430,12 @@ function Counter({
   const count = draft.occurrences.length;
   const left = count - chosen;
   const ready = left === 0;
+  // On a phone this line is under the fold when a World could not be prepared.
+  const issueRef = useRef<HTMLParagraphElement>(null);
+  const { issue } = draft;
+  useEffect(() => {
+    if (issue) issueRef.current?.scrollIntoView?.({ block: "center" });
+  }, [issue]);
   return (
     <aside
       data-testid="world-selection-sidebar"
@@ -502,6 +508,7 @@ function Counter({
       </LookButton>
       {draft.issue && (
         <p
+          ref={issueRef}
           role="alert"
           data-testid="worlds-home-start-error"
           className={styles.issue}
