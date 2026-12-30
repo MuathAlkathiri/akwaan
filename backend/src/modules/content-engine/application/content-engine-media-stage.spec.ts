@@ -736,6 +736,54 @@ describe('a real-photo animal picture at the end of the media stage', () => {
     });
   });
 
+  it('tells the look which option is right, for a real picture', async () => {
+    const row = animal('bagnold', 'unused') as {
+      draft: Record<string, unknown>;
+      authoring: { mediaIntent: Record<string, unknown> };
+    };
+    delete row.authoring.mediaIntent.photographOnly;
+    row.authoring.mediaIntent.realPicture = true;
+    row.draft = {
+      prompt: { ar: 'الكثبان الرملية هذي وين؟' },
+      answerPayload: {
+        mode: 'multiple_choice',
+        options: [
+          { id: 'a', label: { ar: 'الأرض' } },
+          { id: 'b', label: { ar: 'المريخ' } },
+        ],
+        correctOptionId: 'b',
+      },
+    };
+    const enrich = jest.fn(async () => resolvedPlan('dune'));
+    await stage([row], enrich);
+    expect(enrich).toHaveBeenCalledWith(
+      expect.objectContaining({
+        check: expect.objectContaining({ acceptedAnswers: ['المريخ'] }),
+      }),
+    );
+  });
+
+  it('gives one file to one question of a real picture too', async () => {
+    const real = (id: string, answer: string) => {
+      const row = animal(id, answer);
+      const intent = row.authoring.mediaIntent as Record<string, unknown>;
+      delete intent.photographOnly;
+      intent.realPicture = true;
+      return row;
+    };
+    const enrich = jest.fn(async () => resolvedPlan('dune'));
+    const sets = await stage(
+      [real('namib', 'الأرض'), real('bagnold', 'المريخ')],
+      enrich,
+    );
+    const parked = ['namib', 'bagnold'].filter((id) =>
+      String(sets.get(id)?.failureReason).includes(
+        'PICTURE_FILE_REPEATED_IN_BATCH',
+      ),
+    );
+    expect(parked).toHaveLength(1);
+  });
+
   it('keeps a question whose second look found its picture', async () => {
     const enrich = jest
       .fn()

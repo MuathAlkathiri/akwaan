@@ -61,6 +61,11 @@ export interface DiscoveredMedia {
   matchedPhrase: string;
   title: string;
   /**
+   * What the file's page says it shows, plain and cut short. NASA's files are
+   * titled «PIA21268 - …Sand Dune»; only the description says Mars.
+   */
+  description?: string;
+  /**
    * What to download: a rendition sized for use where the provider offers one,
    * so a 40 MB original never has to be fetched to be refused.
    */

@@ -47,6 +47,11 @@ export function realPhotoPictureOf(
   return { subjectKey: familyKey && answer ? `${familyKey}:${answer}` : '' };
 }
 
+/** Whether its picture is the one true look of a real thing (`realPicture`). */
+export const isRealPictureQuestion = (authoring: unknown): boolean =>
+  (authoring as { mediaIntent?: { realPicture?: unknown } } | null)?.mediaIntent
+    ?.realPicture === true;
+
 /** The files a plan holds: their hashes and the addresses they came from. */
 export function attachedFilesOf(plan: readonly CandidateMediaSlot[]): {
   sha256s: string[];

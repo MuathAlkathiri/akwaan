@@ -17,7 +17,8 @@ import {
  * «كشكول» (owner, 2026-12-27): seven Scopes and the 59 approved families the
  * engine can hold. Its other 13 belong to «رسمسح», which is not in code. Two
  * more are fed by the fact store (2026-12-28) and paused until it has facts.
- * 32 came with the owner's next two rounds, which stopped ten (2026-12-29).
+ * 32 came with the owner's next two rounds, which stopped ten (2026-12-29), and
+ * six more for `tech` on 2026-12-30.
  */
 const ROOT = resolve(__dirname, '../../../../..');
 const MANIFEST = resolve(ROOT, 'ai/.opencode/authoring-manifest.json');
@@ -27,7 +28,7 @@ const MECHANICS = ['bomb', 'read-your-opponent', 'closest'] as const;
 /** Families per Scope: القنبلة، اقرأ خصمك، مين أقرب، paused. */
 const APPROVED: Record<string, [number, number, number, number]> = {
   brands: [5, 6, 4, 4],
-  tech: [6, 6, 4, 4],
+  tech: [8, 9, 4, 5],
   inventions: [1, 5, 1, 5],
   aviation: [4, 5, 1, 6],
   'space-nature': [3, 5, 1, 5],
@@ -100,8 +101,8 @@ describeIf('كشكول registration', () => {
       ]).toEqual([scopeKey, ...APPROVED[scopeKey]]);
       for (const family of families) expect(mechanicOf(family)).toHaveLength(1);
     }
-    expect(all).toHaveLength(93);
-    expect(new Set(all.map(({ familyKey }) => familyKey)).size).toBe(93);
+    expect(all).toHaveLength(99);
+    expect(new Set(all.map(({ familyKey }) => familyKey)).size).toBe(99);
   });
 
   it('shows real pictures only, and gives no picture to a generator or a compositor', () => {
@@ -109,7 +110,7 @@ describeIf('كشكول registration', () => {
       ({ modality, familyKey }) =>
         modality === 'image' && !REBUS.includes(familyKey),
     );
-    expect(pictures).toHaveLength(31);
+    expect(pictures).toHaveLength(35);
     const composed: readonly string[] = [
       ...COMPOSED_BOMB_FAMILIES,
       ...COMPOSED_CLOSEST_FAMILIES,
@@ -195,6 +196,10 @@ describeIf('كشكول registration', () => {
       status: 'paused',
       pausedReason: expect.stringContaining('أشعة'),
     });
+    expect(family('letters-mean')).toMatchObject({
+      status: 'paused',
+      pausedReason: expect.stringContaining('مدرسية'),
+    });
     const briefs = (key: string) =>
       (family(key)?.variants ?? []).map(({ brief }) => brief);
     // The rule the vision check holds each picture to.
@@ -204,6 +209,9 @@ describeIf('كشكول registration', () => {
       ['symbols-around', 'exactly one symbol'],
       ['brand-bag', 'no brand name readable anywhere'],
       ['from-the-window', 'no haze'],
+      // The old World Trade Center towers (2026-12-30).
+      ['from-the-window', 'as it stands today'],
+      ['airport-look', 'country'],
     ])
       for (const brief of briefs(key)) expect(brief).toContain(rule);
     // Templates are taken in turn, so about half the pictures are from Earth.
@@ -216,6 +224,34 @@ describeIf('كشكول registration', () => {
       'fixed',
       'at-launch',
     ]);
+  });
+
+  it('writes the six tech families of 2026-12-30 as the owner limited them', () => {
+    const family = (key: string) =>
+      all.find(({ familyKey }) => familyKey === key);
+    for (const [key, rule] of [
+      ['language-logo', 'ولا حرف'],
+      ['which-iphone', 'خيار واحد بس يركب'],
+      ['first-iphone-with', 'انعلنت بنفس اليوم'],
+      ['launched-first', 'بسنة كاملة أو أكثر'],
+      ['phone-back', 'الآيفون ممنوع هنا'],
+      ['which-app-screen', 'اسم إنسان حقيقي'],
+    ])
+      expect(family(key)?.description).toContain(rule);
+    // The brief is the rule the look holds each picture to; it keeps 500
+    // characters of it (candidate-media-intent.ts).
+    for (const [key, rule] of [
+      ['language-logo', 'no name, letter or initials'],
+      ['which-iphone', 'No model name'],
+      ['phone-back', 'not an iPhone'],
+      ['which-app-screen', "No real person's name, face"],
+    ])
+      for (const { brief } of family(key)?.variants ?? []) {
+        expect(brief).toContain(rule);
+        expect(brief.length).toBeLessThanOrEqual(500);
+      }
+    // Eight or so logos carry no letters.
+    expect(family('language-logo')?.capacity).toBe(8);
   });
 
   it('keeps the owner’s answers of 2026-12-27', () => {

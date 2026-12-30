@@ -103,9 +103,9 @@ export interface MechanicPayloadIdentity {
   };
   /** Media subject identifiers (independent of CDN host or URL query). */
   mediaSubjectKeys?: string[];
-  /** مين أقرب only: the pictures shown with the question, not its answer. */
+  /** مين أقرب and choices: the pictures shown with the question, not its answer. */
   questionPictureKeys?: string[];
-  /** مين أقرب only: what the author asked the picture to show, folded. */
+  /** مين أقرب and choices: what the author asked the picture to show, folded. */
   pictureSubject?: string;
   /**
    * How the item shows its subject, when its family declares it

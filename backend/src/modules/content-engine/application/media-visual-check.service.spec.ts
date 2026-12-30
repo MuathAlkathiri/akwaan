@@ -1886,6 +1886,8 @@ describe('a real thing with one true look (realPicture)', () => {
     subjectView: 'clear',
     recognisableWithoutName: true,
     severalSubjects: false,
+    placeNameShown: '',
+    recallsDisaster: false,
     followsPictureRule: true,
     reason: 'the bird logo',
   };
@@ -2065,6 +2067,87 @@ describe('a real thing with one true look (realPicture)', () => {
         Record<string, any>,
       ];
       expect(sent.responseSchema.required).not.toContain('followsPictureRule');
+    });
+  });
+
+  // The third paid trial, kk1230c (2026-12-30).
+  describe('places', () => {
+    const place = (name: string, answer: string) => ({
+      ...logo,
+      question: 'وش هالمطار؟',
+      acceptedAnswers: [answer],
+      subject: { name, realPicture: true, pictureRule: 'A real photo.' },
+    });
+    const klia = place('Kuala Lumpur International Airport', 'كوالالمبور');
+    const newYork = place('New York City from the air', 'نيويورك');
+
+    it('refuses the old World Trade Center towers, and never as a picture to clean', async () => {
+      for (const over of [{}, { leaks: true, readableText: 'NEW YORK' }]) {
+        const { service } = build({
+          reply: {
+            ...good,
+            ...over,
+            recallsDisaster: true,
+            reason: 'the twin towers',
+          },
+        });
+        const verdict = await service.check(newYork);
+        expect(verdict).toMatchObject({
+          status: 'off-subject',
+          evidence: expect.stringContaining('twin towers'),
+        });
+        expect(verdict.cleanable).toBeUndefined();
+      }
+      expect(await seen(newYork, good)).toBe('clear');
+    });
+
+    it('asks it of a colour question too, and takes silence as no look', async () => {
+      const reply = { ...good, targetColourHex: '#1da1f2' };
+      expect(await seen(colour, { ...reply, recallsDisaster: true })).toBe(
+        'off-subject',
+      );
+      for (const input of [colour, newYork])
+        expect(
+          await seen(input, { ...reply, recallsDisaster: undefined }),
+        ).toBe('unchecked');
+    });
+
+    it('refuses «DELICACIES OF MALAYSIA» for the answer كوالالمبور, with no paid edit', async () => {
+      for (const leaks of [false, true]) {
+        const { service } = build({
+          reply: {
+            ...good,
+            leaks,
+            readableText: 'DELICACIES OF MALAYSIA',
+            placeNameShown: 'MALAYSIA',
+          },
+        });
+        expect(await service.check(klia)).toMatchObject({
+          status: 'leaks',
+          evidence: expect.stringContaining('MALAYSIA'),
+          cleanable: false,
+        });
+      }
+      expect(await seen(klia, { ...good, placeNameShown: undefined })).toBe(
+        'unchecked',
+      );
+      expect(await seen(klia, good)).toBe('clear');
+    });
+
+    it('puts both questions in the one look', async () => {
+      const { service, provider } = build({ reply: good });
+      await service.check(klia);
+      expect(provider.generateText).toHaveBeenCalledTimes(1);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.responseSchema.required).toEqual(
+        expect.arrayContaining(['placeNameShown', 'recallsDisaster']),
+      );
+      expect(sent.prompt).toContain('its national airline');
+      expect(sent.prompt).toContain(
+        'New York or any other city as it is today',
+      );
     });
   });
 

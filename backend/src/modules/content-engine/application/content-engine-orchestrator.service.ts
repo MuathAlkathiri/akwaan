@@ -115,6 +115,7 @@ import {
   PICTURE_FILE_REPEATED_IN_BATCH,
   PICTURE_REQUIRED_NOT_FOUND,
   PICTURE_SUBJECT_REPEATED_IN_BATCH,
+  isRealPictureQuestion,
   realPhotoPictureOf,
 } from '../domain/real-photo-batch';
 import {
@@ -1574,7 +1575,10 @@ export class ContentEngineOrchestratorService {
         row.ordinal < firstOrdinal ||
         (beforeFacts && !this.awaitsPicture(job, row))
       ) {
-        const earlier = isDropped(row) ? null : realPhotoPictureOf(row.authoring);
+        const earlier = isDropped(row)
+          ? null
+          : (realPhotoPictureOf(row.authoring) ??
+            (isRealPictureQuestion(row.authoring) ? { subjectKey: '' } : null));
         if (!earlier) return;
         const files = attachedFilesOf(
           (row.mediaPlan ?? []) as unknown as CandidateMediaSlot[],
@@ -1716,14 +1720,17 @@ export class ContentEngineOrchestratorService {
           authoring: row.authoring ?? null,
           mediaPlan: outcome.mediaPlan ?? stored,
           mediaReviewRevision: row.mediaReviewRevision ?? null,
-          ...(realPhoto && sourcesSeen.length
+          ...((realPhoto || isRealPictureQuestion(row.authoring)) &&
+          sourcesSeen.length
             ? { excludeSourceUrls: [...sourcesSeen] }
             : {}),
           check: {
             jobId: job.jobId,
             candidateId: String(row.candidateId ?? row._id),
             question: questionTextOf(row.draft),
-            acceptedAnswers: acceptedAnswersOf(row.draft),
+            acceptedAnswers: isRealPictureQuestion(row.authoring)
+              ? realPictureAnswersOf(row.draft)
+              : acceptedAnswersOf(row.draft),
             ...(slider?.mode === 'voice-mimic'
               ? {
                   voiceMimic: {
@@ -1787,7 +1794,12 @@ export class ContentEngineOrchestratorService {
         return;
       }
 
-      if (realPhoto) {
+      // A real picture (`realPicture`) is one question's too: two subjects of
+      // one batch can find the same file.
+      if (
+        realPhoto ||
+        (enrichmentLive && isRealPictureQuestion(row.authoring))
+      ) {
         const files = attachedFilesOf(finalPlan);
         if (files.sha256s.some((sha) => filesSeen.has(sha))) {
           await this.parkCandidate(
@@ -1801,7 +1813,7 @@ export class ContentEngineOrchestratorService {
         }
         // Counted once it stands: an animal whose first question found no
         // picture still gets its second.
-        if (realPhoto.subjectKey) subjectsSeen.add(realPhoto.subjectKey);
+        if (realPhoto?.subjectKey) subjectsSeen.add(realPhoto.subjectKey);
         for (const sha of files.sha256s) filesSeen.add(sha);
         sourcesSeen.push(...files.sources);
       }
@@ -1938,6 +1950,29 @@ function acceptedAnswersOf(draft: unknown): string[] {
   return Array.isArray(answers)
     ? answers.filter((answer): answer is string => typeof answer === 'string')
     : [];
+}
+
+/**
+ * A real picture is held to its answer, so a choice must name the right option:
+ * without it the look was told "none given" and could not tell Mars from Earth
+ * (kashkool `earth-or-mars`, trial 2026-12-30).
+ */
+function realPictureAnswersOf(draft: unknown): string[] {
+  const answers = acceptedAnswersOf(draft);
+  if (answers.length) return answers;
+  const payload = (
+    draft as {
+      answerPayload?: { options?: unknown; correctOptionId?: unknown };
+    } | null
+  )?.answerPayload;
+  const options = Array.isArray(payload?.options)
+    ? (payload.options as { id?: unknown; label?: unknown }[])
+    : [];
+  const label = options.find(({ id }) => id === payload?.correctOptionId)
+    ?.label as string | { ar?: unknown; en?: unknown } | undefined;
+  return (typeof label === 'string' ? [label] : [label?.ar, label?.en]).filter(
+    (text): text is string => typeof text === 'string' && !!text.trim(),
+  );
 }
 
 /** Whether the draft already carries an image asset (a re-judged candidate). */

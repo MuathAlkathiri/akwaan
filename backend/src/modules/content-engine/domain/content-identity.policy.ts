@@ -677,6 +677,10 @@ export function extractMechanicPayloadIdentity(
       options,
       mediaSubjectKeys:
         mediaSubjectKeys.length > 0 ? mediaSubjectKeys : undefined,
+      questionPictureKeys: questionPictureKeys.length
+        ? questionPictureKeys
+        : undefined,
+      pictureSubject: normalizeAnswer(input.pictureSubject ?? '') || undefined,
     };
   }
 
@@ -1005,6 +1009,52 @@ const showsSamePicture = (a: ContentIdentity, b: ContentIdentity): boolean => {
         right.questionPictureKeys?.includes(key),
       ),
     )
+  );
+};
+
+/**
+ * «الكثبان الرملية هذي وين؟», asked of its own picture with a family's fixed
+ * options: the words and the options repeat by design (`earth-or-mars`).
+ */
+const asksChoiceOfPicture = ({
+  mechanicPayload,
+  metadata,
+  cognitiveTask,
+}: ContentIdentity): boolean =>
+  mechanicPayload.answerMode === ChallengeAnswerMode.MULTIPLE_CHOICE &&
+  !metadata?.entityId &&
+  Boolean(
+    mechanicPayload.questionPictureKeys?.length ||
+    mechanicPayload.pictureSubject,
+  ) &&
+  POINTS_AT_PICTURE.test(cognitiveTask.normalizedStemPrompt ?? '');
+
+const PICTURE_SUBJECT_FILLER = new Set(['the', 'of', 'on', 'in', 'at', 'and']);
+
+const pictureWords = (subject: string): string[] =>
+  subject
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((word) => word && !PICTURE_SUBJECT_FILLER.has(word));
+
+/**
+ * Whether two such pictures are known to show different things: other files,
+ * and subjects that are not one inside the other («Namib Dune», «Namib Dune on
+ * Mars»). A side that cannot be compared proves nothing.
+ */
+const showsOtherPicture = (a: ContentIdentity, b: ContentIdentity): boolean => {
+  if (showsSamePicture(a, b)) return false;
+  const [left, right] = [a.mechanicPayload, b.mechanicPayload];
+  if (left.pictureSubject && right.pictureSubject) {
+    const [one, two] = [left.pictureSubject, right.pictureSubject].map(
+      pictureWords,
+    );
+    return (
+      one.some((word) => !two.includes(word)) &&
+      two.some((word) => !one.includes(word))
+    );
+  }
+  return Boolean(
+    left.questionPictureKeys?.length && right.questionPictureKeys?.length,
   );
 };
 
@@ -1482,6 +1532,31 @@ export function compareContentIdentities(
       reasonCode: 'DISTINCT_PICTURE',
       explanation:
         'Each question asks for a number about its own picture, and the pictures differ.',
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask: 'MATCH',
+        mechanicPayload: 'MISMATCH',
+      },
+      isCrossScope,
+    };
+  }
+
+  // 1b'''. The same of a choice: «الكثبان الرملية هذي وين؟» over a dune on
+  // Mars was refused beside one over a dune on Earth, as one puzzle with two
+  // answers (kk1230c-earth-or-mars, 2026-12-30). القنبلة never met this: its
+  // answers are typed, so two answers are two questions there. One picture or
+  // one subject twice goes on, and so do two different sets of options.
+  if (
+    asksChoiceOfPicture(a) &&
+    asksChoiceOfPicture(b) &&
+    a.mechanicPayload.structureKey === b.mechanicPayload.structureKey &&
+    showsOtherPicture(a, b)
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_PICTURE',
+      explanation:
+        'Each question asks what its own picture shows, and the pictures differ.',
       dimensions: {
         semanticTarget: 'UNKNOWN',
         cognitiveTask: 'MATCH',

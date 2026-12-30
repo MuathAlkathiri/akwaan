@@ -174,6 +174,8 @@ const REAL_PICTURE_QUESTIONS = {
   subjectView: { type: 'string', enum: [...PICTURE_VIEWS] },
   severalSubjects: { type: 'boolean' },
   recognisableWithoutName: { type: 'boolean' },
+  placeNameShown: { type: 'string' },
+  recallsDisaster: { type: 'boolean' },
 } as const;
 
 /** The plain-subject subject fields the questions below depend on. */
@@ -311,6 +313,7 @@ const REAL_PICTURE_COLOUR_VISION_SCHEMA = {
     'leaks',
     'depictsSubject',
     'medium',
+    'recallsDisaster',
     'targetColourHex',
     'reason',
   ],
@@ -319,6 +322,7 @@ const REAL_PICTURE_COLOUR_VISION_SCHEMA = {
     leaks: { type: 'boolean' },
     depictsSubject: { type: 'boolean' },
     medium: { type: 'string', enum: [...REAL_PICTURE_MEDIA] },
+    recallsDisaster: { type: 'boolean' },
     targetColourHex: { type: 'string' },
     reason: { type: 'string' },
   },
@@ -618,7 +622,8 @@ export interface MediaVisualCheckInput {
     distinctiveOf?: string;
   };
   /**
-   * The found file's own title, shown with `subject.species` or
+   * The found file's own title (and, with `realPicture`, its page's
+   * description), shown with `subject.species` or
    * `subject.realPicture` as evidence of what its page says it is («Asian
    * forest scorpion in Khao Yai», «Dunes in Gale crater, Mars»).
    */
@@ -896,6 +901,8 @@ export class MediaVisualCheckService {
         severalSubjects?: unknown;
         followsPictureRule?: unknown;
         recognisableWithoutName?: unknown;
+        placeNameShown?: unknown;
+        recallsDisaster?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -922,6 +929,21 @@ export class MediaVisualCheckService {
           status: 'leaks',
           evidence: readable.slice(0, 300),
           hasReadableText: true,
+        };
+      }
+      // Before the leak, so it is neither cleaned nor offered to a reviewer:
+      // trial 2026-12-30 asked where the plane lands over the twin towers.
+      if (
+        !input.inGameSubject &&
+        input.subject?.realPicture &&
+        verdict.recallsDisaster === true
+      ) {
+        return {
+          status: 'off-subject',
+          evidence: evidenceOf([
+            'recalls an attack, a crash, a war or a disaster',
+            verdict.reason,
+          ]),
         };
       }
       // A real photo of a place is held to its must-not-show list even then.
@@ -988,7 +1010,11 @@ export class MediaVisualCheckService {
         const real = (REAL_PICTURE_MEDIA as readonly unknown[]).includes(
           verdict.medium,
         );
-        if (!real || typeof verdict.depictsSubject !== 'boolean') {
+        if (
+          !real ||
+          typeof verdict.depictsSubject !== 'boolean' ||
+          typeof verdict.recallsDisaster !== 'boolean'
+        ) {
           return { status: 'unchecked' };
         }
         const refused = !verdict.depictsSubject
@@ -1012,6 +1038,7 @@ export class MediaVisualCheckService {
             ) ||
             typeof verdict.rivalName !== 'string' ||
             typeof verdict.severalSubjects !== 'boolean' ||
+            typeof verdict.placeNameShown !== 'string' ||
             (rule && typeof verdict.followsPictureRule !== 'boolean')
           ) {
             return { status: 'unchecked' };
@@ -1033,6 +1060,22 @@ export class MediaVisualCheckService {
           if (wrong) {
             const evidence = evidenceOf([wrong, verdict.reason]);
             return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+          }
+          // «DELICACIES OF MALAYSIA» over a shop, for the answer كوالالمبور
+          // (trial 2026-12-30). A real place is never edited, so no cleaning.
+          const placeName = verdict.placeNameShown.trim();
+          if (placeName) {
+            return {
+              status: 'leaks',
+              evidence: evidenceOf([
+                `writing gives the place away: ${placeName}`,
+                verdict.reason,
+              ]),
+              hasReadableText: true,
+              depictsSubject: true,
+              cleanable: false,
+              otherProblem: 'a real place is shown as it was photographed',
+            };
           }
         }
       }
@@ -1958,12 +2001,14 @@ export class MediaVisualCheckService {
                 ]
               : []),
             'This must be the real thing as it really looks. Set "medium" to "photograph" for a camera photograph of the real thing. Set "official-picture" for the picture its own maker or publisher put out: the logo or app icon itself as a flat graphic, a standard symbol, a press picture or product render, a space agency\'s image, a frame from the series. Set "ai-generated" for a picture made by an image generator, even a photorealistic one: garbled lettering, details that melt or repeat, a product that does not add up. Set "redrawn" for anyone else\'s version of it: fan art, a restyled, parody or look-alike logo, a hand drawing, a clip-art copy, a toy, a counterfeit. When unsure between the real one and a copy, choose "redrawn".',
+            'Set "recallsDisaster" to true if the picture shows, or plainly recalls to an ordinary viewer, an attack, a crash, a war or a disaster that hurt people: wreckage, a burning or bombed building, casualties, a memorial to one, or a place, building or vehicle now known mainly for one, even photographed on a calm day before it (the twin towers of the old World Trade Center in any New York picture, however small; the Chernobyl reactor). False for everything ordinary: New York or any other city as it is today, a plane flying or parked, a war-free military vehicle, and a volcano, a tornado or lightning shown as a sight of nature with no ruins or victims.',
             ...(input.colourTargetPart
               ? []
               : [
+                  'Set "placeNameShown" only when the accepted answer is a place (a city, a country, an airport, a landmark, a planet): copy the writing, read anywhere in the picture, that names it, its city, its country or nationality, its airport or its national airline, in any language, small signs and shops in the background included ("DELICACIES OF MALAYSIA" when the answer is Kuala Lumpur). This counts even where "leaks" is false. Empty string if there is none, if the writing names only other places, or if the answer is not a place.',
                   ...(input.sourceTitle?.trim()
                     ? [
-                        `The page it was found on titles it "${input.sourceTitle.trim().slice(0, 200)}". Use that as a hint only: where the title and the picture disagree, the picture decides.`,
+                        `The page it was found on describes it as "${input.sourceTitle.trim().slice(0, 400)}". Use that as a hint only: where the title and the picture disagree, the picture decides.`,
                       ]
                     : []),
                   'Set "identity" by comparing the picture with the accepted answers: "confirmed" only if what you see (its own colours, emblem, shape, design, or what a symbol stands for) or an agreeing title shows it is the accepted answer; "different" if it belongs to another brand, product, app, place or meaning (an orange Hermès bag when the answer is Chanel); "cannot-tell" if it could as well be another one.',

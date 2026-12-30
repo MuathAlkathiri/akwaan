@@ -106,6 +106,29 @@ describe('WikimediaCommonsDiscoveryProvider', () => {
     ]);
   });
 
+  it('keeps what the page says the picture shows', async () => {
+    const provider = new WikimediaCommonsDiscoveryProvider({
+      fetchImpl: respond({
+        query: {
+          pages: [
+            page(
+              {},
+              {
+                extmetadata: {
+                  ImageDescription: {
+                    value: "<p>From NASA's Curiosity Mars rover</p>",
+                  },
+                },
+              },
+            ),
+          ],
+        },
+      }),
+    });
+    const [found] = await provider.search('Bagnold Dunes', { limit: 5 });
+    expect(found.description).toBe("From NASA's Curiosity Mars rover");
+  });
+
   it('orders by search relevance, not by the page order the API returns', async () => {
     const provider = new WikimediaCommonsDiscoveryProvider({
       fetchImpl: respond({
