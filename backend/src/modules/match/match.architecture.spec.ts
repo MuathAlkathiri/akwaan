@@ -271,6 +271,11 @@ describe('Match module architecture', () => {
       // contract so an unchanged roster cannot pass one and fail the other.
       'live-game-sessions/domain/team-participant-eligibility',
       'live-game-sessions/presentation/live-session-http-exception.filter',
+      // The Match's own routes report a refused command through the same
+      // one-way observer registry the session's routes and socket do.
+      'live-game-sessions/presentation/refused-command.interceptor',
+      // A captain changed during a pause is handed the turn when it resumes.
+      'live-game-sessions/application/reassign-team-actions.use-case',
       'live-game-sessions/domain/ryo-gameplay.plugin',
       'live-game-sessions/domain/top5-keep-or-give.plugin',
       'live-game-sessions/domain/rakkibha.plugin',

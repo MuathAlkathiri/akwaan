@@ -164,6 +164,11 @@ export class ReassignTeamActions implements OnModuleDestroy {
     const session = await this.sessions.findById(sessionId);
     if (!runtime || !session) return [];
     const state = runtime.serialize();
+    // A challenge paused on the board accepts no write at all, so there is
+    // nothing to try: resuming it brings the captain and whoever left up to
+    // date (`MatchChallengePauseUseCases`). Trying used to throw, which lost
+    // the host's change and refused a phone arriving during the pause.
+    if (state.suspendedAt) return [];
     if (
       state.modeKey === BOMB_MODE_KEY &&
       state.activeRound?.status === 'active'
@@ -225,10 +230,7 @@ export class ReassignTeamActions implements OnModuleDestroy {
     }
     const plugin = this.modes?.resolve(state.modeKey, state.modeVersion);
     if (plugin?.onRosterChanged) {
-      // Paused on the board, it is asked again by the scan after it resumes.
-      if (state.activeRound?.status !== 'active' || state.suspendedAt) {
-        return [];
-      }
+      if (state.activeRound?.status !== 'active') return [];
       const now = this.clock.now();
       const next = plugin.onRosterChanged(state.runtimeState, {
         participants: eligibleParticipantsOf(session.serialize()),

@@ -100,6 +100,12 @@ import { EraserChallengeLauncher } from './application/eraser-challenge.launcher
 import { TravelCallChallengeLauncher } from './application/travel-call-challenge.launcher';
 import { FirstNoteChallengeLauncher } from './application/first-note-challenge.launcher';
 import { EntitlementsModule } from '../entitlements/entitlements.module';
+import { MatchStopTraceRecorder } from './application/match-stop-trace.recorder';
+import { MatchStopTraceRepository } from './persistence/match-stop-trace.repository';
+import {
+  MatchStopTraceDocument,
+  MatchStopTraceSchema,
+} from './persistence/match-stop-trace.schema';
 import { MatchStatsReader } from './persistence/match-stats.reader';
 
 /**
@@ -137,6 +143,7 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
         schema: WorldRemainingSchema,
       },
       { name: MiniMatchDayDocument.name, schema: MiniMatchDaySchema },
+      { name: MatchStopTraceDocument.name, schema: MatchStopTraceSchema },
     ]),
   ],
   controllers: [
@@ -151,6 +158,8 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
   ],
   providers: [
     MatchStatsReader,
+    MatchStopTraceRepository,
+    MatchStopTraceRecorder,
     MatchDeletionParticipant,
     MatchCreationFence,
     FirstNoteChallengeLauncher,

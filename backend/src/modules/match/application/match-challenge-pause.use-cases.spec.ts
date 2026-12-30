@@ -123,6 +123,7 @@ function harness(options: { runtimeStatus?: string } = {}) {
       },
     },
   );
+  const onPaused = jest.fn();
   const useCases = new MatchChallengePauseUseCases(
     matches as never,
     sessions as never,
@@ -133,6 +134,11 @@ function harness(options: { runtimeStatus?: string } = {}) {
     { publish: jest.fn() } as never,
     { releaseUnseen } as never,
     matchUseCases as never,
+    {
+      retargetCaptain: () => Promise.resolve([]),
+      forSession: () => Promise.resolve([]),
+    } as never,
+    { onPaused } as never,
   );
   return {
     useCases,
@@ -142,6 +148,7 @@ function harness(options: { runtimeStatus?: string } = {}) {
     suspend,
     resume,
     releaseUnseen,
+    onPaused,
     advance: (ms: number) => {
       clock = new Date(clock.getTime() + ms);
     },
@@ -160,6 +167,7 @@ describe('MatchChallengePauseUseCases', () => {
     expect(h.suspend.execute).toHaveBeenCalledTimes(1);
     expect(h.session.pauseTurn).toHaveBeenCalledTimes(1);
     expect(match.stage).toBe(MatchStage.BOARD);
+    expect(h.onPaused).toHaveBeenCalledWith(match);
     expect(h.stored().pausedChallenge).toMatchObject({
       runtimeId: 'runtime-1',
       contentItemIds: ['q1', 'q2', 'q3', 'q4'],

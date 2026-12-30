@@ -11,6 +11,7 @@ import {
   Res,
   UseFilters,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
@@ -62,6 +63,7 @@ import {
   parseTeamActionAssignments,
 } from '../domain/team-action-assignment';
 import { LiveSessionHttpExceptionFilter } from './live-session-http-exception.filter';
+import { RefusedCommandInterceptor } from './refused-command.interceptor';
 import {
   CurrentLiveParticipant,
   ParticipantCredentialGuard,
@@ -167,6 +169,7 @@ function parseBase64Audio(
 @ApiTags('live-closest-voice-mimic')
 @ApiBearerAuth()
 @UseFilters(LiveSessionHttpExceptionFilter)
+@UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions/:sessionId/closest')
 export class ClosestVoiceMimicController {
   constructor(
