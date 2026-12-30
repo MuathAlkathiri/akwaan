@@ -699,7 +699,10 @@ export class PresentationReady {
         if (recurringSessionChanged) {
           session.completeCommand(command.commandId, now);
         }
-        await context.saveRuntime(runtime, previousRuntimeRevision);
+        const runtimeChanged = runtime.revision !== previousRuntimeRevision;
+        if (runtimeChanged) {
+          await context.saveRuntime(runtime, previousRuntimeRevision);
+        }
         if (recurringSessionChanged) {
           await context.saveSession(session, previousSessionRevision);
         }
@@ -708,7 +711,7 @@ export class PresentationReady {
           runtime,
           previousRuntimeRevision,
           sessionChanged: recurringSessionChanged,
-          runtimeChanged: true,
+          runtimeChanged,
         };
       }
 
@@ -758,7 +761,12 @@ export class PresentationReady {
           sessionChanged = applyGameplaySessionEffects(effects, session, now);
         }
         if (sessionChanged) session.completeCommand(command.commandId, now);
-        await context.saveRuntime(runtime, previousRuntimeRevision);
+        // An acknowledgement already given changes nothing, so there is
+        // nothing to save and nobody to tell; the sender still gets its answer.
+        const runtimeChanged = runtime.revision !== previousRuntimeRevision;
+        if (runtimeChanged) {
+          await context.saveRuntime(runtime, previousRuntimeRevision);
+        }
         if (sessionChanged) {
           await context.saveSession(session, previousSessionRevision);
         }
@@ -767,7 +775,7 @@ export class PresentationReady {
           runtime,
           previousRuntimeRevision,
           sessionChanged,
-          runtimeChanged: true,
+          runtimeChanged,
         };
       }
 
@@ -780,7 +788,10 @@ export class PresentationReady {
       );
       const sessionChanged = applyGameplaySessionEffects(effects, session, now);
       if (sessionChanged) session.completeCommand(command.commandId, now);
-      await context.saveRuntime(runtime, previousRuntimeRevision);
+      const runtimeChanged = runtime.revision !== previousRuntimeRevision;
+      if (runtimeChanged) {
+        await context.saveRuntime(runtime, previousRuntimeRevision);
+      }
       if (sessionChanged) {
         await context.saveSession(session, previousSessionRevision);
       }
@@ -789,7 +800,7 @@ export class PresentationReady {
         runtime,
         previousRuntimeRevision,
         sessionChanged,
-        runtimeChanged: true,
+        runtimeChanged,
       };
     });
 

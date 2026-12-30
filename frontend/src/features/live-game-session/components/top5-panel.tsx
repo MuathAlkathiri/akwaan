@@ -141,6 +141,13 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     setDeciding(undefined);
   }, [runtime.runtimeId, round?.id, play.cardNumber, canDecide]);
 
+  // A send that never came back must not leave the page dead.
+  useEffect(() => {
+    if (!deciding) return;
+    const timer = setTimeout(() => setDeciding(undefined), 5_000);
+    return () => clearTimeout(timer);
+  }, [deciding]);
+
   const decide = (action: "keep" | "give") => {
     if (deciding) return;
     setDeciding(action);

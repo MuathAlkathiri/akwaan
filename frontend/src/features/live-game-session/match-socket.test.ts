@@ -335,6 +335,62 @@ describe("Match socket synchronization", () => {
     expect(fresh).toHaveBeenCalledTimes(1);
   });
 
+  const connected = () => {
+    const client = new LiveSessionSocket();
+    client.connect({
+      sessionId: "session-1",
+      token: "token",
+      onSnapshot: vi.fn(),
+      onConnection: vi.fn(),
+      onError: vi.fn(),
+    });
+    socketHarness.handlers.get("connect")?.();
+    socketHarness.socket.emit.mockClear();
+    return client;
+  };
+  const reply = (value: unknown) => {
+    const call = socketHarness.socket.emit.mock.calls
+      .filter(([event]) => event === "live-session:presentation-ready")
+      .at(-1)!;
+    (call[2] as (value: unknown) => void)(value);
+  };
+  const READY = {
+    sessionId: "session-1",
+    expectedSessionRevision: 4,
+    expectedRuntimeRevision: 7,
+    commandId: "presentation-1",
+  };
+
+  it("calls an acknowledgement given only once the server took it", async () => {
+    const client = connected();
+    const given = vi.fn();
+    void client
+      .presentationReady(READY, () => ({ expectedRuntimeRevision: 8 }))
+      .then(given);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(given).not.toHaveBeenCalled();
+    reply({ code: "STALE_RUNTIME_REVISION", message: "stale" });
+    await vi.advanceTimersByTimeAsync(250);
+    expect(given).not.toHaveBeenCalled();
+    reply({ ok: true });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(given).toHaveBeenCalledTimes(1);
+  });
+
+  it("says an acknowledgement was not given when it is refused or never answered", async () => {
+    const client = connected();
+    const refused = vi.fn();
+    client.presentationReady(READY).catch(refused);
+    reply({ code: "PRESENTATION_SURFACE_INVALID", message: "no" });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(refused).toHaveBeenCalledTimes(1);
+
+    const unanswered = vi.fn();
+    client.presentationReady(READY).catch(unanswered);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(unanswered).toHaveBeenCalledTimes(1);
+  });
+
   it("does not resend a command the server refused on its merits", () => {
     const client = new LiveSessionSocket();
     client.connect({
