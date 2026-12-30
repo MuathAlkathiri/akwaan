@@ -1017,7 +1017,7 @@ export function RyoGameplayPanel({
       alone && item?.media?.type === "image" && item.media.url ? (
         <PhonePicture
           url={getMediaUrl(item.media.url)}
-          alt={authoredText(item.media.altText, "صورة السؤال")}
+          alt={authoredText(item.media.altText) || "صورة السؤال"}
           testId="ryo-phone-image"
           className="max-h-[clamp(80px,20dvh,190px)]"
         />

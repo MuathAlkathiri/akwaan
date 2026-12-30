@@ -1445,6 +1445,19 @@ Variety must therefore come from two levers, both mandatory:
 If playtests surface repetition fatigue, the intended response is the flexibility system (§15.2), not a return
 to random removal (§7.1).
 
+### 3.6 A second kind of Match: one World on two phones («ضد خويك») — 🚧 IN PROGRESS (2026-12-30)
+
+The three-World Match on a shared TV above is unchanged and stays the product. Beside it, a Match can now also be
+**one World of 4 challenges, played by two people on their own phones with no TV and no account**. It is the real
+Match with a different size, not a second game: same challenges, rules, questions, screens and words.
+
+- A Match stores its size (`3` or `1` World) and its screens (`tv` or `phones`). A Match stored before this reads as
+  `3` and `tv`.
+- 🚧 Stage 1: football only, one friend, behind `MINI_MATCH_ENABLED` (default off) and a page that is not linked
+  publicly. Not released.
+- ⬜ Later stages: playing alone against مقمق, sending a finished game to friends, more Worlds.
+- Design: `docs/superpowers/specs/2026-12-30-mini-akwaan-design.md`.
+
 ---
 
 ## 4. Signature Mechanics — Requirements *(assignment now in §16)*

@@ -347,7 +347,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={getMediaUrl(media)}
-                        alt={play.card.media?.altText ?? play.card.label}
+                        alt={play.card.media?.altText || play.card.label}
                         className="h-28 max-w-full rounded-[18px] object-contain"
                       />
                     ),

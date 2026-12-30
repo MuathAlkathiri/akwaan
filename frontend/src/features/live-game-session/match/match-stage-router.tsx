@@ -50,6 +50,7 @@ import {
   useRecurringQuestionTransition,
   WaitingForNextQuestionProvider,
 } from "../hooks/use-recurring-question-transition";
+import { LookStage } from "@/components/look/look-stage";
 import { usePhonesOnly } from "../hooks/use-phones-only";
 import { MatchConnectionBanner } from "./components/match-connection-banner";
 import { UnifiedBoard } from "./components/unified-board";
@@ -147,9 +148,12 @@ export function MatchStageRouter({
       phonesOnly?.isHost ? (
         // No TV: the first player's phone is the room. The frame never scrolls,
         // so what is taller than a small phone scrolls in here.
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <LookStage
+          data-testid="phones-only-room"
+          className="flex min-h-0 flex-1 flex-col overflow-y-auto px-[18px] pb-4"
+        >
           <WaitingRoom />
-        </div>
+        </LookStage>
       ) : (
         <JoinWait {...(participantId ? { participantId } : {})} />
       )

@@ -49,15 +49,15 @@ describe('what the server does in a mini game nobody hosts', () => {
     ).toBeUndefined();
   });
 
-  it('leaves the last result after half a minute, and no other result', () => {
+  it('leaves the last result after 45 seconds, and no other result', () => {
     const last = {
       stage: MatchStage.CHALLENGE_RESULT,
       status: MatchStatus.COMPLETED,
     };
     expect(
-      miniMatchStep(view({ ...last, stageEnteredAt: ago(29) }), NOW),
+      miniMatchStep(view({ ...last, stageEnteredAt: ago(44) }), NOW),
     ).toBeUndefined();
-    expect(miniMatchStep(view({ ...last, stageEnteredAt: ago(30) }), NOW)).toBe(
+    expect(miniMatchStep(view({ ...last, stageEnteredAt: ago(45) }), NOW)).toBe(
       'finish',
     );
     expect(

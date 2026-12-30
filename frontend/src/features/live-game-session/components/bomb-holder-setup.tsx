@@ -93,6 +93,9 @@ export function BombHolderSetup({
   const me = useMobileParticipantId();
   const glow = useStageGlow();
   const setup = readBombHolderSetup(runtime.modeState) ?? [];
+  // No TV and one player a side: said to two people, not to two teams.
+  const alone = snapshot?.screens === "phones";
+  const ready = alone ? "جاهزين" : "الفريقين جاهزين";
   const people = snapshot?.participants ?? [];
   const nameOf = (id: string | null) =>
     people.find((person) => person.id === id)?.displayName ?? "—";
@@ -283,9 +286,11 @@ export function BombHolderSetup({
           allReady
             ? runtime.navigator
               ? // Contract v5: the phone that starts it, by name.
-                `الفريقين جاهزين، و${personPhrase("start", nameOf(runtime.navigator.participantId))}`
+                `${ready}، و${personPhrase("start", nameOf(runtime.navigator.participantId))}`
               : "الفريقين جاهزين، والبداية من الشاشة"
-            : "الوقت واقف لين يجهز الفريقين."
+            : alone
+              ? "لحظة…"
+              : "الوقت واقف لين يجهز الفريقين."
         }
       />
     );

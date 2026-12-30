@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { BombGameplayPanel } from "@/features/live-game-session/components/bomb-gameplay-panel";
+import { BombHolderSetup } from "@/features/live-game-session/components/bomb-holder-setup";
 import { ClosestGameplayPanel } from "@/features/live-game-session/components/closest-gameplay-panel";
 import { RyoGameplayPanel } from "@/features/live-game-session/components/ryo-gameplay-panel";
 import { Top5Panel } from "@/features/live-game-session/components/top5-panel";
@@ -320,6 +321,37 @@ describe("مين أقرب without a TV", () => {
     const after = screen.getByTestId("ryo-phone-after");
     expect(after).toHaveTextContent("نورة أقرب!");
     expect(after).not.toHaveTextContent("رقمك");
+  });
+});
+
+describe("the bomb's opening without a TV", () => {
+  it("names who starts, and no team or screen", () => {
+    const runtime = runtimeOf("bomb", {
+      navigator: { teamId: "t1", participantId: "p1", isCaptain: true },
+      activeRound: {
+        id: "round",
+        sequence: 1,
+        status: "active",
+        modeState: {},
+      },
+      modeState: {
+        holderSetupJson: JSON.stringify({
+          teams: ["t1", "t2"].map((teamId, index) => ({
+            teamId,
+            captainParticipantId: null,
+            holderParticipantId: `p${index + 1}`,
+            autoAssigned: true,
+          })),
+        }),
+      },
+    });
+    const Setup = (props: { runtime: GameplayRuntimeSnapshot }) => (
+      <BombHolderSetup {...props} actor="participant" />
+    );
+    draw(Setup, runtime, "p2");
+    const wait = screen.getByTestId("bomb-holder-waiting");
+    expect(wait).toHaveTextContent("جاهزين، والبداية عند نورة");
+    expect(wait).not.toHaveTextContent(NO_TV);
   });
 });
 

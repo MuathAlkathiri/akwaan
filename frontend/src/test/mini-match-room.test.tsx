@@ -93,7 +93,9 @@ const HOST_ONLY = [
 describe("the first player's room", () => {
   it("is the waiting room, with one link for the friend", () => {
     mount("p1", { friend: false });
-    expect(screen.getByTestId("waiting-room")).toBeInTheDocument();
+    // Drawn for the dark page, so it stands on one.
+    expect(screen.getByTestId("waiting-room").closest("[data-look-stage]"))
+      .not.toBeNull();
     expect(screen.getByTestId("invite-friends")).toHaveTextContent(
       "أرسل الرابط لخويك",
     );

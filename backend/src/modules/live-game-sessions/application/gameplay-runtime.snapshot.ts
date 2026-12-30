@@ -261,6 +261,36 @@ export interface GameplayRuntimeSnapshot {
   serverTimestamp: string;
 }
 
+/**
+ * The view with every picture's `altText` blank, inside its JSON strings too.
+ * A description can name what the question asks, and with no TV every phone
+ * receives the picture. The screens fall back to their own neutral words.
+ */
+function withoutPictureDescriptions<T>(value: T): T {
+  return blankAltText(value) as T;
+}
+
+function blankAltText(value: unknown): unknown {
+  if (typeof value === 'string') {
+    if (!value.includes('"altText"')) return value;
+    try {
+      return JSON.stringify(blankAltText(JSON.parse(value)));
+    } catch {
+      return value;
+    }
+  }
+  if (Array.isArray(value)) return value.map(blankAltText);
+  if (!value || typeof value !== 'object' || value instanceof Date) {
+    return value;
+  }
+  return Object.fromEntries(
+    Object.entries(value).map(([key, entry]) => [
+      key,
+      key === 'altText' ? '' : blankAltText(entry),
+    ]),
+  );
+}
+
 @Injectable()
 export class GameplayRuntimeSnapshotMapper {
   constructor(
@@ -269,6 +299,16 @@ export class GameplayRuntimeSnapshotMapper {
   ) {}
 
   toSnapshot(
+    runtime: GameplayRuntime,
+    session: LiveGameSession,
+    actor: LiveSessionActor,
+    now: Date,
+  ): GameplayRuntimeSnapshot {
+    const view = this.compose(runtime, session, actor, now);
+    return session.onPhonesOnly ? withoutPictureDescriptions(view) : view;
+  }
+
+  private compose(
     runtime: GameplayRuntime,
     session: LiveGameSession,
     actor: LiveSessionActor,

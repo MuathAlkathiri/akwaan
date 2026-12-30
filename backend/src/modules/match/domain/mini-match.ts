@@ -14,7 +14,7 @@ export const MINI_MATCH_AWAY_PAUSE_MS = 10_000;
 /** A player gone this long lets the other end the game. */
 export const MINI_MATCH_AWAY_END_MS = 2 * 60_000;
 /** The last result leaves for the end by itself after this. */
-export const MINI_MATCH_LAST_RESULT_MS = 30_000;
+export const MINI_MATCH_LAST_RESULT_MS = 45_000;
 
 export interface MiniMatchPlayer {
   connected: boolean;

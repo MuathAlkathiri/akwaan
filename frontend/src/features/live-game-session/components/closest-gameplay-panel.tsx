@@ -886,7 +886,7 @@ export function ClosestGameplayPanel({
   const navSlot = navigator ? teamIdentityOf(navigator.teamId, allTeams).slot : "1";
   const pictureUrl =
     item?.media?.type === "image" && item.media.url ? getMediaUrl(item.media.url) : undefined;
-  const pictureAlt = authoredText(item?.media?.altText, "صورة السؤال");
+  const pictureAlt = authoredText(item?.media?.altText) || "صورة السؤال";
   const ends = item?.slider
     ? form === "line"
       ? item.slider.leftAnchor && item.slider.rightAnchor

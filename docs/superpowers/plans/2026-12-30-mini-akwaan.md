@@ -80,7 +80,7 @@ The day's claim is a unique index on phone, World and day, written at `begin`, s
 
 **Files:** Create `backend/src/modules/match/application/mini-match.sweeper.ts` and the pure `miniMatchStep(view, now): 'pause' | 'resume' | 'finish' | undefined` in `domain/mini-match.ts`.
 
-One sweep every 2 seconds over live `phones` Matches, read from the database, so a restart loses nothing. It pauses and resumes through `MatchChallengePauseUseCases`, and leaves the last result after 30 seconds if nobody pressed.
+One sweep every 2 seconds over live `phones` Matches, read from the database, so a restart loses nothing. It pauses and resumes through `MatchChallengePauseUseCases`, and leaves the last result after 45 seconds (the أفضل 5 reveal alone takes about 26) if nobody pressed.
 
 - [ ] Failing tests on `miniMatchStep`: 9 seconds nothing, 10 pauses, both back resumes, one of two still away stays paused, a `tv` Match is never touched.
 - [ ] Implement, commit.
