@@ -89,7 +89,7 @@ Sending phones what they are denied today happens only in a `phones` Match, and 
 
 Each stage is its own PR to staging, tried by the owner on two real phones before the next.
 
-1. **«ضد خويك» in كرة القدم only**, no camera. The other Worlds show «قريب».
+1. **«ضد خويك» in كرة القدم only**, no camera. The other Worlds show «قريب». Football's World has the slug `test` on staging and production, not `football`; Worlds are opened by the slug they really have.
 2. **«لحالك» against مقمق**, كرة القدم only. The old trial stays until this is good, then goes.
 3. **Sending your game**, with the ranking.
 4. **More Worlds**, once the owner is happy with football: الألعاب، الأنمي، الأكل، الحيوانات، الألغاز، الدول, then الأفلام والأغاني, whose challenges need more.
