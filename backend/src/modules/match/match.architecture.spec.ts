@@ -321,6 +321,14 @@ describe('Match module architecture', () => {
       'live-game-sessions/domain/team-navigator',
       'live-game-sessions/presentation/participant-auth',
       'live-game-sessions/live-game-sessions.module',
+      // «أكوان مصغّر» has no account to host it, so the Match layer opens the
+      // room, seats its first player, begins it and closes it through the same
+      // use cases a host's requests run, under the join routes' own limiter.
+      'live-game-sessions/application/create-live-game-session.use-case',
+      'live-game-sessions/application/live-participant.use-cases',
+      'live-game-sessions/application/live-session-lifecycle.use-cases',
+      'live-game-sessions/infrastructure/public-join-rate-limiter',
+      'live-game-sessions/domain/player-avatars',
     ];
     const imported = new Set<string>();
     for (const path of matchFiles) {

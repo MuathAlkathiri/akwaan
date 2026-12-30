@@ -3,6 +3,7 @@ import { LiveGameModeRules } from './live-game-mode.registry';
 import {
   LiveSessionDomainError,
   StaleLiveSessionRevisionError,
+  LiveSessionForbiddenError,
 } from './live-session.errors';
 import {
   participantIsAbsent,
@@ -686,6 +687,10 @@ export class LiveGameSession {
     );
     const participant = this.activeParticipant(participantId);
     this.requireTeam(teamId);
+    // One player is the whole side here, and the side carries their name.
+    if (this.onPhonesOnly && participant.teamId !== teamId) {
+      throw new LiveSessionForbiddenError();
+    }
     if (participant.role !== 'team-player') {
       throw new LiveSessionDomainError(
         'PARTICIPANT_NOT_TEAM_PLAYER',

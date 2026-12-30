@@ -1,5 +1,7 @@
 import type { ClientSession } from 'mongoose';
+import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
 import { Match } from '../domain/match';
+import { MatchStage, MatchStatus } from '../domain/match.constants';
 
 export const MATCH_REPOSITORY = Symbol('MATCH_REPOSITORY');
 
@@ -23,6 +25,16 @@ export interface PendingMatchFinish {
   matchId: string;
   sessionId: string;
   revision: number;
+}
+
+/** What `miniMatchStep` needs of a phones-only Match; the players come live. */
+export interface PhonesMatchView {
+  sessionId: string;
+  revision: number;
+  status: MatchStatus;
+  stage: MatchStage;
+  stageEnteredAt?: Date;
+  paused?: { occurrenceIndex: number; slotKey: WorldChallengeSlotKey };
 }
 
 export interface MatchListRecord {
@@ -85,6 +97,12 @@ export interface MatchRepository {
    * call, not the query's. Optional so hand-built test doubles stay small.
    */
   findAwaitingFinish?(): Promise<PendingMatchFinish[]>;
+  /**
+   * Phones-only Matches the server may owe a step: a challenge in play, one
+   * paused, or a finished Match still on its last result. Bounded by when the
+   * stage began, so an abandoned game is not read for ever. Optional as above.
+   */
+  findPhonesAwaitingStep?(since: Date): Promise<PhonesMatchView[]>;
   /** Lightweight owner-list projection; never restores Match runtimes. */
   findListPageBySessionIds(input: {
     sessionIds: string[];

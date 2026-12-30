@@ -68,7 +68,7 @@
 | `POST /mini-match` | anyone | `{ phoneId, worldId, selectedScopeIds, displayName, avatarKey?, requestId }` → joined player plus `joinCode` |
 | `POST /live-game-sessions/:id/mini-match/begin` | first player | begins, once both are in |
 | `POST …/mini-match/scopes` | first player | changes the four Scopes before it begins |
-| `POST …/mini-match/finish` | either | from the last result to the end |
+| `POST …/mini-match/continue` | either | from the last result to the end |
 | `POST …/mini-match/end` | either | ends it once the other has been away 2 minutes |
 
 The day's claim is a unique index on phone, World and day, written at `begin`, so an invitation nobody answered costs nothing.

@@ -146,3 +146,9 @@ MatchSchema.index(
 // For the admin overview: Matches started per day, and active ones that stalled.
 MatchSchema.index({ createdAt: 1 });
 MatchSchema.index({ status: 1, stageEnteredAt: 1 });
+
+// The mini game's sweep reads its own few Matches every two seconds.
+MatchSchema.index(
+  { screens: 1, stageEnteredAt: 1 },
+  { partialFilterExpression: { screens: 'phones' } },
+);

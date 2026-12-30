@@ -1,6 +1,7 @@
 import { LiveGameSessionSnapshotMapper } from '../application/live-game-session.snapshot';
 import { CORE_TIMED_TURNS_MODE } from './live-game-mode.registry';
 import { LiveGameSession } from './live-game-session';
+import { LiveSessionForbiddenError } from './live-session.errors';
 
 const NOW = new Date('2026-12-30T18:00:00.000Z');
 const LATER = new Date(NOW.getTime() + 60_000);
@@ -49,6 +50,15 @@ describe('a session played on phones alone', () => {
         now: LATER,
       }),
     ).toBeUndefined();
+  });
+
+  it('keeps each player on their own side', () => {
+    const { session, seat } = room('phones');
+    const player = seat('نورة', 0);
+    const other = session.serialize().teams[1].id;
+    expect(() =>
+      session.assignParticipantTeam(player.id, other, new Date()),
+    ).toThrow(LiveSessionForbiddenError);
   });
 
   it('has one seat a side, whatever the link still allows', () => {
