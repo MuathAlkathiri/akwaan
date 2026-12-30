@@ -15,7 +15,6 @@ import { useLiveSession } from "../../hooks/live-session-context";
 import { CaptainBadge } from "./captain-crown";
 import { ChallengePreflight } from "./challenge-preflight";
 import { ChallengeLobby } from "./challenge-lobby";
-import { HowToPlayButton } from "./how-to-play-button";
 import { KeyWordTitle } from "./key-word-title";
 import sideways from "./phone-sideways.module.css";
 import { TeamMascot } from "./stage/team-mascot";
@@ -118,7 +117,6 @@ export function UnifiedPreflightStage({
     return (
       <ParticipantPreflight
         challengeName={preflight.challengeName}
-        challengeKey={preflight.challengeKey}
         glow={worldColour(preflight.worldName ?? "")}
         readyToLaunch={preflight.readyToLaunch}
         doubleControl={preflight.doubleControl}
@@ -230,7 +228,6 @@ function PreflightWaiting({
  */
 function ParticipantPreflight({
   challengeName,
-  challengeKey,
   glow,
   playerName,
   teamName,
@@ -242,7 +239,6 @@ function ParticipantPreflight({
   onDoubleChange,
 }: {
   challengeName: string;
-  challengeKey: string;
   /** The World's colour, so the phone and the screen are lit alike. */
   glow: string;
   playerName?: string;
@@ -353,8 +349,6 @@ function ParticipantPreflight({
             ? "ننتظر خويك"
             : "ننتظر بقية اللاعبين. خلّ جوالك مفتوح."}
       </p>
-      {/* No TV beside this phone to show the card. */}
-      {alone && <HowToPlayButton challengeKey={challengeKey} />}
     </LookStage>
   );
 }

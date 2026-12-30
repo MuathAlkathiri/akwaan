@@ -208,9 +208,6 @@ function PhonePickerStart() {
       starting={starting}
       {...(blockedLine ? { blockedLine } : {})}
       {...(error ? { error } : {})}
-      {...(snapshot?.screens === "phones"
-        ? { howToPlay: preflight.challengeKey }
-        : {})}
       onStart={() => void start()}
     />
   );
