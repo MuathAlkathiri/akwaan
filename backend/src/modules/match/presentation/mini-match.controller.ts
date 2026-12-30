@@ -8,6 +8,7 @@ import {
   Req,
   UseFilters,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Request } from 'express';
@@ -15,6 +16,7 @@ import { GetLiveGameSession } from '../../live-game-sessions/application/get-liv
 import { LiveSessionActor } from '../../live-game-sessions/application/live-session-actor';
 import { PublicJoinRateLimiter } from '../../live-game-sessions/infrastructure/public-join-rate-limiter';
 import { LiveSessionHttpExceptionFilter } from '../../live-game-sessions/presentation/live-session-http-exception.filter';
+import { RefusedCommandInterceptor } from '../../live-game-sessions/presentation/refused-command.interceptor';
 import {
   CurrentLiveParticipant,
   ParticipantCredentialGuard,
@@ -61,6 +63,7 @@ export class MiniMatchController {
 @ApiBearerAuth()
 @UseGuards(ParticipantCredentialGuard)
 @UseFilters(LiveSessionHttpExceptionFilter)
+@UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions/:sessionId/mini-match')
 export class MiniMatchPlayerController {
   constructor(

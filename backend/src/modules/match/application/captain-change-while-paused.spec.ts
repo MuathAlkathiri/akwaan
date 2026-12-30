@@ -297,6 +297,7 @@ function room() {
     { releaseUnseen: () => Promise.resolve(0) } as never,
     {} as never,
     reassign,
+    { onPaused: () => undefined } as never,
   );
   let sequence = 0;
   const holder = (action: string) =>

@@ -15,6 +15,7 @@ import { durationLabel } from "@/features/dashboard/overview";
 import { useWorlds } from "@/features/world-management/hooks/use-world-content";
 
 import { useAdminMatches, type AdminMatch, type MatchFilter } from "./api";
+import { stopLine } from "./match-stop";
 import {
   MATCH_FILTER_OPTIONS,
   matchStatus,
@@ -27,7 +28,8 @@ import { AccountCell, AdminsToggle } from "./sales-screen";
 /**
  * Every Match, newest first: who owns it, which Worlds, the score, and where
  * it is standing. «علّقت» is a running Match whose stage has not moved for two
- * hours, the same rule as the dashboard.
+ * hours, the same rule as the dashboard. A Match that stopped says where in one
+ * line by its owner's email.
  */
 export function MatchesList({
   initialFilter = "all",
@@ -82,8 +84,13 @@ export function MatchesList({
                     {
                       key: "owner",
                       header: "صاحب المباراة",
-                      className: "min-w-[11rem]",
-                      cell: (row: AdminMatch) => <AccountCell account={row.account} />,
+                      className: "min-w-[14rem]",
+                      cell: (row: AdminMatch) => (
+                        <>
+                          <AccountCell account={row.account} />
+                          <StopLine match={row} />
+                        </>
+                      ),
                     },
                   ]),
               {
@@ -111,8 +118,8 @@ export function MatchesList({
               {
                 key: "stage",
                 header: "وين واقفة",
-                className: "whitespace-nowrap",
-                cell: (row) => <StageCell match={row} />,
+                className: accountId ? "min-w-[13rem]" : "whitespace-nowrap",
+                cell: (row) => <StageCell match={row} withStop={Boolean(accountId)} />,
               },
               {
                 key: "worlds",
@@ -134,6 +141,12 @@ export function MatchesList({
                     <summary className="cursor-pointer select-none whitespace-nowrap">تفاصيل تقنية</summary>
                     <AdminMono className="mt-1 block">{row.matchId}</AdminMono>
                     <AdminMono className="mt-1 block">{row.liveSessionId}</AdminMono>
+                    {row.stopped?.refusal && (
+                      <p className="mt-1">
+                        آخر خطأ: <AdminMono>{row.stopped.refusal.code}</AdminMono> ·{" "}
+                        {whenLabel(row.stopped.refusal.at)}
+                      </p>
+                    )}
                   </details>
                 ),
               },
@@ -155,11 +168,25 @@ export function MatchesList({
   );
 }
 
-function StageCell({ match }: { match: AdminMatch }) {
-  if (match.status !== "active") return <span className="text-brand-slate">—</span>;
+function StopLine({ match }: { match: AdminMatch }) {
+  if (!match.stopped) return null;
+  return (
+    <p className="text-caption font-semibold text-brand-navy" data-testid="match-stop">
+      {stopLine(match.stopped)}
+    </p>
+  );
+}
+
+/**
+ * Where a Match is standing. One that stopped says so by its owner's email, so
+ * here it says only for how long, unless the owner column is hidden (`withStop`).
+ */
+function StageCell({ match, withStop }: { match: AdminMatch; withStop: boolean }) {
+  const active = match.status === "active";
+  if (!active && !(withStop && match.stopped)) return <span className="text-brand-slate">—</span>;
   return (
     <div>
-      <span>{stageLabel(match.stage)}</span>
+      {match.stopped ? withStop && <StopLine match={match} /> : <span>{stageLabel(match.stage)}</span>}
       {match.idleMinutes !== null && (
         <p className="text-caption text-brand-slate">من {durationLabel(match.idleMinutes)}</p>
       )}

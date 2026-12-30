@@ -5,6 +5,7 @@ import {
   Post,
   UseFilters,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import {
@@ -25,11 +26,13 @@ import {
   CurrentLiveParticipant,
   ParticipantCredentialGuard,
 } from './participant-auth';
+import { RefusedCommandInterceptor } from './refused-command.interceptor';
 
 @ApiTags('live-gameplay-interactions')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 @UseFilters(LiveSessionHttpExceptionFilter)
+@UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions/:sessionId/runtime/rounds/:roundId/interaction')
 export class GameplayInteractionController {
   constructor(private readonly interactions: GameplayInteractionUseCases) {}
@@ -150,6 +153,7 @@ export class GameplayInteractionController {
 @ApiBearerAuth()
 @UseGuards(ParticipantCredentialGuard)
 @UseFilters(LiveSessionHttpExceptionFilter)
+@UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions/:sessionId/runtime/interactions/:interactionId')
 export class GameplayParticipantInteractionController {
   constructor(private readonly interactions: GameplayInteractionUseCases) {}

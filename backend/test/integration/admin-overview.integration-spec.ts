@@ -140,6 +140,21 @@ describe('Admin overview HTTP integration', () => {
         stageEnteredAt: at(5 * HOUR),
       }),
     ]);
+    await db.collection('live_game_sessions').updateOne(
+      { sessionId: 's-user' },
+      {
+        $set: {
+          'state.participants': [
+            { id: 'tv', role: 'controller' },
+            { id: 'p1', role: 'team-player' },
+          ],
+        },
+      },
+    );
+    await db.collection('match_stop_traces').insertOne({
+      matchId: 'm1',
+      lastRefusal: { code: 'PHONE_NOT_READY', at: at(3 * HOUR - 60_000) },
+    });
     await db.collection('token_ledger_entries').insertMany([
       {
         accountId: USER,
@@ -310,6 +325,15 @@ describe('Admin overview HTTP integration', () => {
       account: { email: fixtureCredentials.user.email },
     });
     expect(stuck.items[0].idleMinutes).toBeGreaterThanOrEqual(179);
+    // Where it stopped, from the room and what was noted beside the Match.
+    expect(stuck.items[0].stopped).toMatchObject({
+      place: 'between',
+      challengesPlayed: 3,
+      phonesJoined: 1,
+      refusal: { code: 'PHONE_NOT_READY' },
+    });
+    expect(stuck.items[0]).not.toHaveProperty('stopFacts');
+    expect((await get('?filter=completed')).items[0].stopped).toBeNull();
 
     expect(
       (await get('')).items.map((m: { matchId: string }) => m.matchId).sort(),

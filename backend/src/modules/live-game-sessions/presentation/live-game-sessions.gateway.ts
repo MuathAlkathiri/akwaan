@@ -15,6 +15,7 @@ import { Namespace, Socket } from 'socket.io';
 import { UsersService } from '../../users/users.service';
 import { JwtPayload } from '../../auth/auth.types';
 import { GetLiveGameSession } from '../application/get-live-game-session.use-case';
+import { GameplayObserverRegistry } from '../application/gameplay-observer.registry';
 import { UpdateParticipantPresence } from '../application/update-participant-presence.use-case';
 import { PresenceConnectionRegistry } from '../application/presence-connection.registry';
 import { ParticipantCredentialService } from '../application/participant-credential.service';
@@ -179,6 +180,7 @@ export class LiveGameSessionsGateway
     private readonly gameplay: GameplayRuntimeSocketFacade,
     private readonly interactions: GameplayInteractionUseCases,
     private readonly presenceConnections: PresenceConnectionRegistry,
+    private readonly observers: GameplayObserverRegistry,
   ) {}
 
   afterInit(namespace: Namespace): void {
@@ -866,6 +868,7 @@ export class LiveGameSessionsGateway
         actorId: client.data.actor.actorId,
         ...details,
       });
+      this.reportRefusal(client, details.code);
       return details;
     }
   }
@@ -915,6 +918,7 @@ export class LiveGameSessionsGateway
         actorId: client.data.actor.actorId,
         ...details,
       });
+      this.reportRefusal(client, details.code);
       return details;
     }
   }
@@ -933,6 +937,12 @@ export class LiveGameSessionsGateway
         commandId: body.commandId,
       });
     });
+  }
+
+  /** Of the room this socket is in; a socket in none has no room to report. */
+  private reportRefusal(client: LiveSocket, code: string): void {
+    const sessionId = [...client.data.subscribedParticipants.keys()].at(-1);
+    if (sessionId) this.observers.notifyCommandRefused({ sessionId, code });
   }
 
   private room(sessionId: string): string {

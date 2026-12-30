@@ -27,6 +27,7 @@ import {
 } from '../persistence/match.repository';
 import { ContentExposureService } from './content-exposure.service';
 import { MATCH_CLOCK, MatchClock } from './match-clock';
+import { MatchStopTraceRecorder } from './match-stop-trace.recorder';
 import { MatchTransitionNotifier } from './match-transition.notifier';
 import { MatchUseCases } from './match.use-cases';
 import {
@@ -78,6 +79,7 @@ export class MatchChallengePauseUseCases {
     private readonly exposureLedger: ContentExposureService,
     private readonly matchUseCases: MatchUseCases,
     private readonly reassignments: ReassignTeamActions,
+    private readonly stopTrace: MatchStopTraceRecorder,
   ) {}
 
   async pause(command: PauseCommand): Promise<Match> {
@@ -144,6 +146,7 @@ export class MatchChallengePauseUseCases {
       throw error;
     }
     this.transitions.publish(match, 'challenge-paused');
+    this.stopTrace.onPaused(match);
     this.logger.log({
       event: 'match_challenge_paused',
       matchId: match.id,
