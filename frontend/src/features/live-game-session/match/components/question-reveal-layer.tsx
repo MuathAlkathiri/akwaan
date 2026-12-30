@@ -33,7 +33,7 @@ export function QuestionRevealLayer({
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
-  const { snapshot } = useLiveSession();
+  const { snapshot, watchOnly } = useLiveSession();
   const surface = useCountdownSurface();
   const nowMs = useLiveSessionClock();
   const audioLocked = useAudioLocked();
@@ -94,7 +94,8 @@ export function QuestionRevealLayer({
           </div>
         )
       ) : null}
-      {stage && audioLocked ? <SoundPrompt /> : null}
+      {/* A copy of the TV has its own sound button, which says the same. */}
+      {stage && audioLocked && !watchOnly ? <SoundPrompt /> : null}
     </>
   );
 }

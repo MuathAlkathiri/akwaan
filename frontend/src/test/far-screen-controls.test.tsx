@@ -148,6 +148,12 @@ describe("a far friend's copy of the TV", () => {
     expect(screen.getByText(/اختيار التحدي الجاي عند/)).toBeInTheDocument();
   });
 
+  it("asks for the sound once, with its own button", () => {
+    open("screen=challenge&mechanic=bomb&variant=play");
+    expect(document.querySelector("[data-silent=true]")).toBeInTheDocument();
+    expect(screen.queryByTestId("reveal-audio-locked")).toBeNull();
+  });
+
   it("stands on the TV's own page before a challenge", () => {
     open("screen=preflight&mechanic=bomb");
     expect(screen.getByTestId("challenge-lobby")).toBeInTheDocument();
