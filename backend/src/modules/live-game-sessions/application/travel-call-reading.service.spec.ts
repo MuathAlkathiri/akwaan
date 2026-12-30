@@ -10,9 +10,13 @@ import { LiveSessionDomainError } from '../domain/live-session.errors';
 import { PlaceGuessUnavailableError } from './place-guess.service';
 import { TravelCallReadingService } from './travel-call-reading.service';
 
+/**
+ * Lets the background work finish. In timers, because the service waits on one
+ * itself: turns of the event loop can all pass before its first millisecond.
+ */
 const settle = async () => {
-  for (let i = 0; i < 40; i += 1)
-    await new Promise((resolve) => setImmediate(resolve));
+  for (let i = 0; i < 5; i += 1)
+    await new Promise((resolve) => setTimeout(resolve, 4));
 };
 
 /** A room whose committed state is one game, and رائد's reading of it. */
