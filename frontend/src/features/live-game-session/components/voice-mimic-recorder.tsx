@@ -19,6 +19,7 @@ import {
   CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
 } from "../closest-value";
 import { useBoundedAudio } from "../hooks/use-bounded-audio";
+import { setMicHeld } from "../match/components/stage/phone-sound";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
 import own from "./closest-look.module.css";
@@ -130,6 +131,7 @@ function stopStreamTracks(stream: MediaStream | null): void {
   } catch {
     // Ignore stream cleanup errors.
   }
+  setMicHeld(stream, false);
 }
 
 export function VoiceMimicRecorder({
@@ -277,6 +279,9 @@ export function VoiceMimicRecorder({
     setLocalError(null);
 
     let stream: MediaStream;
+    // The phone's own game sounds stop before the microphone hears them.
+    const opening = {};
+    setMicHeld(opening, true);
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         audio: {
@@ -285,6 +290,7 @@ export function VoiceMimicRecorder({
           autoGainControl: true,
         },
       });
+      setMicHeld(stream, true);
     } catch (error) {
       const name =
         error && typeof error === "object" && "name" in error
@@ -302,6 +308,8 @@ export function VoiceMimicRecorder({
         setLocalError("تعذّر تشغيل المايكروفون على هالجهاز.");
       }
       return;
+    } finally {
+      setMicHeld(opening, false);
     }
 
     // Gone, or gone to the background, while the microphone was opening.

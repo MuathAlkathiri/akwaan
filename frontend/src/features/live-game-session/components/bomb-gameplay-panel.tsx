@@ -71,6 +71,7 @@ import {
 } from "./bomb-phone-screen";
 import { BombClip } from "./bomb-clip";
 import { BombPicture } from "./bomb-picture";
+import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useBombTvSounds } from "./use-bomb-tv-sounds";
 
 /** How long a picture may be missing before the room is told it is coming. */
@@ -339,8 +340,9 @@ export function BombGameplayPanel({
           : latest,
       undefined,
     );
+  const phoneSounds = usePhoneSounds();
   const sounds = useBombTvSounds({
-    enabled: roomScreen,
+    enabled: roomScreen || phoneSounds,
     ticking:
       Boolean(activeTeamId) &&
       phase === "presenting" &&
@@ -889,7 +891,7 @@ export function BombGameplayPanel({
       snapshotReceivedAtMs,
     );
     return phone ? (
-      <ChallengePhoneCount title="القنبلة" startAt={startAt} testId="bomb-phone-count" />
+      <ChallengePhoneCount title="القنبلة" startAt={startAt} testId="bomb-phone-count" onStep={sounds.onCountStep} />
     ) : sides.length === 2 ? (
       <ChallengeTvCount
         title="القنبلة"

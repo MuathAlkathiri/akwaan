@@ -10,6 +10,7 @@ import { useLiveSession } from "../hooks/live-session-context";
 import { useMobileParticipantId } from "../match/components/mobile-gameplay-shell";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { STALE_REVISION_CODES } from "../realtime/live-session-socket";
+import { HowToPlayButton } from "../match/components/how-to-play-button";
 import { UnderlinedTitle } from "../match/components/underlined-title";
 import sideways from "../match/components/phone-sideways.module.css";
 import { BombMark } from "../match/components/stage/bomb-dial";
@@ -204,6 +205,7 @@ export function BombHolderSetup({
           {alone ? "لحظة…" : "الوقت واقف لين يجهز الفريقين."}
         </p>
       )}
+      {alone && <HowToPlayButton challengeKey="bomb" />}
     </div>
   ) : null;
   const starter = runtime.navigator
@@ -335,6 +337,7 @@ export function BombHolderSetup({
               ? "لحظة…"
               : "الوقت واقف لين يجهز الفريقين."
         }
+        howTo={alone}
       />
     );
   }
@@ -543,10 +546,12 @@ function Waiting({
   title,
   body,
   testId = "bomb-holder-waiting",
+  howTo = false,
 }: {
   title?: string;
   body: string;
   testId?: string;
+  howTo?: boolean;
 }) {
   return (
     <PhoneFrameBody>
@@ -567,6 +572,7 @@ function Waiting({
         <p className={cn("m-0 text-[19px] font-medium leading-[30px]", PHONE_SOFT)}>
           {body}
         </p>
+        {howTo && <HowToPlayButton challengeKey="bomb" className="mt-2" />}
       </div>
     </PhoneFrameBody>
   );

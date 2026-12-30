@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { toast } from "sonner";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { LookButton } from "@/components/look/look-button";
@@ -13,10 +19,12 @@ import { useLiveSession } from "../../hooks/live-session-context";
 import { PlayAkwaanLink } from "./phones-only-stage";
 import {
   challengesWon,
+  holderMatches,
   matchWinnerHeadline,
   outcomeFor,
   resultTimeline,
   titleNowOf,
+  titlesTimeline,
   worldTallies,
   type EndOutcome,
   type OwnTitle,
@@ -29,9 +37,12 @@ import {
   EndDot,
   HolderCharacter,
   TitleDrawing,
+  CROWD_AFTER,
   endStyles,
+  useEndCues,
   useStageElapsed,
   useWorldLooks,
+  type EndCue,
 } from "./match-end-pieces";
 
 /**
@@ -58,6 +69,7 @@ export function MatchEndPhone({
     prepareResultCard().catch(() => undefined);
   }, []);
   const match = snapshot?.match;
+  usePhoneEndSounds(elapsed, participantId, teamId);
   if (!snapshot || !match?.result) return null;
 
   const totals = match.standings ?? match.scoring.matchTotals;
@@ -265,6 +277,56 @@ export function MatchEndPhone({
       </ul>
     </PhoneEndFrame>
   );
+}
+
+/**
+ * With no TV this phone sounds the end it shows: the roll, the crown and the
+ * crowd, then its own title. The Worlds are counted on the TV only, so their
+ * sounds stay there. A phone in a Match with a TV has no cue here.
+ */
+function usePhoneEndSounds(
+  elapsed: number,
+  participantId: string | undefined,
+  teamId: string,
+) {
+  const { snapshot } = useLiveSession();
+  const match = snapshot?.screens === "phones" ? snapshot.match : undefined;
+  const worldCount = match?.result ? match.unified.occurrences.length : 0;
+  const drawn = !match?.result?.winnerTeamId || match.result.tie;
+  const titles = match?.titles;
+  const cues = useMemo<EndCue[]>(() => {
+    if (!worldCount) return [];
+    const { rollAt, crownAt, titlesAt } = resultTimeline(worldCount);
+    const list: EndCue[] = [
+      { id: "roll", at: rollAt, sound: "roll" },
+      { id: "crown", at: crownAt, sound: drawn ? "draw" : "fanfare" },
+      {
+        id: "crowd",
+        at: crownAt + CROWD_AFTER,
+        sound: drawn ? "clap" : "cheer",
+      },
+    ];
+    if (!titles) return list;
+    const beats = titlesTimeline(titles.awarded.length);
+    const own = titles.awarded.findIndex((entry) =>
+      holderMatches(entry.holder, participantId, teamId),
+    );
+    if (own >= 0) {
+      list.push({
+        id: "title",
+        at: titlesAt + beats.titleAt(own),
+        sound: "title",
+        i: own,
+      });
+    }
+    if (titles.mvp && holderMatches(titles.mvp.holder, participantId, teamId)) {
+      const at = titlesAt + beats.mvpAt;
+      list.push({ id: "mvp", at, sound: "fanfare" });
+      list.push({ id: "mvp-crowd", at: at + CROWD_AFTER, sound: "clap" });
+    }
+    return list;
+  }, [worldCount, drawn, titles, participantId, teamId]);
+  useEndCues(cues, elapsed);
 }
 
 function PhoneHeadline({ children }: { children: ReactNode }) {

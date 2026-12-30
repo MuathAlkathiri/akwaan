@@ -9,6 +9,11 @@ import {
 } from "react";
 import { playCountdownCue, primeCountdownSound } from "./countdown-sound";
 import type { MobilePhase } from "./mobile-gameplay-shell";
+import {
+  arrivalJustSounded,
+  micIsOpen,
+  noteArrivalSounded,
+} from "./stage/phone-sound";
 
 /**
  * «دورك» — the phone calling its player back when there is something to press.
@@ -74,8 +79,14 @@ function vibrate() {
  * Only the move *into* `action` is a turn: the same phase arriving again in a
  * later snapshot is not, and neither is the first phase a page sees — a refresh
  * in the middle of a turn is a player already looking at their phone.
+ *
+ * `ownScreen` is a phone in a game with no TV, which sounds the game too: the
+ * tone gives way to a question that has just sounded, and to an open mic.
  */
-export function useTurnCue(phase: MobilePhase | undefined): number {
+export function useTurnCue(
+  phase: MobilePhase | undefined,
+  ownScreen = false,
+): number {
   const previous = useRef<MobilePhase>();
   const [turns, setTurns] = useState(0);
 
@@ -88,9 +99,12 @@ export function useTurnCue(phase: MobilePhase | undefined): number {
     }
     setTurns((count) => count + 1);
     if (!readTurnAlert()) return;
-    playCountdownCue("your-turn");
+    if (!ownScreen) playCountdownCue("your-turn");
+    else if (!micIsOpen() && !arrivalJustSounded()) {
+      if (playCountdownCue("your-turn")) noteArrivalSounded();
+    }
     vibrate();
-  }, [phase]);
+  }, [phase, ownScreen]);
 
   return turns;
 }

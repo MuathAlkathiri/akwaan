@@ -9,6 +9,7 @@ import { forName } from "../../components/bomb-view-model";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
 import { ChallengeResultActionContext } from "./challenge-result-action";
+import { WinSound } from "./stage/celebration";
 import { useStageGlow } from "./stage/stage-context";
 import { TeamMascot } from "./stage/team-mascot";
 import styles from "./stage/stage.module.css";
@@ -18,9 +19,14 @@ import styles from "./stage/stage.module.css";
  * a challenge's result is read. `undefined` everywhere else, which leaves every
  * result canvas drawn for the room's screen.
  */
-export const PhoneResultContext = createContext<{ teamId: string } | undefined>(
-  undefined,
-);
+export const PhoneResultContext = createContext<
+  | {
+      teamId: string;
+      /** This page saw the challenge end: a reload of its result is silent. */
+      fresh?: boolean;
+    }
+  | undefined
+>(undefined);
 
 export const usePhoneResult = () => useContext(PhoneResultContext);
 
@@ -43,7 +49,8 @@ export function PhoneResult({
   valueOf?: (teamId: string, won: boolean) => ReactNode;
 }) {
   const glow = useStageGlow();
-  const mine = usePhoneResult()?.teamId;
+  const phone = usePhoneResult();
+  const mine = phone?.teamId;
   const winnerId = result.tie ? null : result.winnerTeamId;
   const winner = snapshot.teams.find((team) => team.id === winnerId);
   return (
@@ -53,6 +60,7 @@ export function PhoneResult({
       data-outcome={!winner ? "tie" : winner.id === mine ? "win" : "lose"}
       className="box-border flex min-h-0 flex-1 flex-col gap-[clamp(8px,1.6dvh,14px)] overflow-hidden px-[18px] pb-[clamp(10px,2.4dvh,20px)] pt-1 font-play"
     >
+      {phone?.fresh && winner && <WinSound resultId={result.id} />}
       <header className={cn("flex-none text-center", styles.fadeUp)}>
         <h1 className="m-0 break-words text-[clamp(27px,5dvh,36px)] font-normal leading-[1.35] [font-family:var(--look-title-font)]">
           {!winner

@@ -14,6 +14,7 @@ import {
 } from "../next-pick";
 import { PhoneFrameBody } from "./stage/phone-frame";
 import { PlayerAvatar } from "./stage/player-badge";
+import { HowToPlayButton } from "./how-to-play-button";
 import { KeyWordTitle } from "./key-word-title";
 import styles from "./next-pick-phone.module.css";
 import { personPhrase } from "../person-phrases";
@@ -176,6 +177,7 @@ export function PickerStartPhone({
   starting,
   blockedLine,
   error,
+  howToPlay,
   onStart,
 }: {
   challengeName: string;
@@ -184,6 +186,8 @@ export function PickerStartPhone({
   starting: boolean;
   blockedLine?: string;
   error?: string;
+  /** The challenge to explain on request, where no TV shows its card. */
+  howToPlay?: string;
   onStart: () => void;
 }) {
   return (
@@ -211,6 +215,7 @@ export function PickerStartPhone({
           {starting && <Loader2 className="size-6 animate-spin" aria-hidden />}
           {NEXT_PICK_COPY.start}
         </LookButton>
+        {howToPlay && <HowToPlayButton challengeKey={howToPlay} />}
         {!canStart && blockedLine && (
           <p
             data-testid="picker-start-blocked"

@@ -66,6 +66,7 @@ import {
   ryoSecretStamp,
   type RyoSecret,
 } from "./ryo-round-copy";
+import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useRyoTvSounds } from "./use-ryo-tv-sounds";
 import { personNameOf, personPhrase } from "../match/person-phrases";
 
@@ -876,17 +877,22 @@ export function RyoGameplayPanel({
   const audioItem = item?.media?.type === "audio";
   const videoItem = clipStartMs !== undefined;
   const rayColor = useRyoRayColor();
+  // No TV: this phone sounds what it shows, so its own choice and clock, and
+  // the verdict it is told all at once.
+  const phoneSounds = usePhoneSounds();
+  const readsHere = alone?.me.teamId === opposingTeamId;
   const { onCountStep } = useRyoTvSounds({
-    enabled: !phone,
+    enabled: !phone || phoneSounds,
     interactionId: interaction?.id,
     questionVisible:
       Boolean(item) && !count && !clipStage && !outcomePayload && !awaiting,
     visibleFromMs,
     serverNowMs,
-    answerLocked,
-    decisionLocked,
+    answerLocked: answerLocked && !(phoneSounds && readsHere),
+    decisionLocked: decisionLocked && (!phoneSounds || readsHere),
     seconds,
     collecting:
+      !(phoneSounds && !readsHere && answerLocked) &&
       !terminal &&
       !outcomePayload &&
       String(round?.modeState.phase ?? "collecting") === "collecting",
@@ -899,8 +905,10 @@ export function RyoGameplayPanel({
           }
         : undefined,
     stamp: confrontation
-      ? `read:${confrontation.read}`
-      : outcomePayload
+      ? phoneSounds && !readsHere
+        ? undefined
+        : `read:${confrontation.read}`
+      : outcomePayload && !phoneSounds
         ? reached("secret")
           ? "secret"
           : reached("call")
@@ -1114,7 +1122,7 @@ export function RyoGameplayPanel({
         </RyoPhoneWaiting>
       );
     } else if (count && countStartAt !== undefined) {
-      body = <RyoPhoneCount startAt={countStartAt} />;
+      body = <RyoPhoneCount startAt={countStartAt} onStep={onCountStep} />;
     } else if (clipStage) {
       body = (
         <RyoPhoneWaiting testId="ryo-phone-clip">
