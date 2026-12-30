@@ -636,6 +636,23 @@ describe('PresentationReady (RYO multi-surface)', () => {
       );
     });
 
+    it('changes and announces nothing for an acknowledgement already given', async () => {
+      const h = makeHarness();
+      await ack(h, CONTROLLER_ACTOR, CONN_SHARED, 'cmd-shared');
+      await ack(h, ANSWERER_ACTOR, CONN_ANSWER, 'cmd-answerer');
+      const { revision } = h.runtime;
+      h.publishEvent.mockClear();
+      h.notifyRuntimeMutated.mockClear();
+
+      await expect(
+        ack(h, CONTROLLER_ACTOR, CONN_SHARED, 'cmd-shared-again'),
+      ).resolves.toBeDefined();
+
+      expect(h.runtime.revision).toBe(revision);
+      expect(h.publishEvent).not.toHaveBeenCalled();
+      expect(h.notifyRuntimeMutated).not.toHaveBeenCalled();
+    });
+
     it('activates exactly once when the final surface acknowledges', async () => {
       const h = makeHarness();
       await ack(h, CONTROLLER_ACTOR, CONN_SHARED, 'cmd-shared');

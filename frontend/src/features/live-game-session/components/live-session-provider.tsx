@@ -437,10 +437,9 @@ export function LiveSessionProvider({
    * HTTP path, this goes through the socket so the server can bind the ack to
    * the exact connection (`client.id`) and withdraw it on disconnect. The server
    * derives the surface capability from the actor identity; the client never
-   * claims a role. Emitting is fire-and-forget, like every other socket command:
-   * the server broadcasts the activation (or a withheld state) back and the
-   * surface re-acknowledges on the next authoritative snapshot if it is still
-   * awaiting. It rejects if this surface has no live connection to ack from.
+   * claims a role. It resolves only when the server took the acknowledgement, so
+   * the surface says it once; it rejects when it was refused, unanswered, or
+   * there is no live connection, and the next snapshot may try again.
    */
   const presentationReadySocket = useCallback(
     (input: {
@@ -453,39 +452,34 @@ export function LiveSessionProvider({
       const socket = socketRef.current;
       if (!socket)
         return Promise.reject(new Error("No live session connection"));
-      try {
-        socket.presentationReady(
-          {
-            sessionId,
-            commandId: crypto.randomUUID(),
-            expectedSessionRevision: input.expectedSessionRevision,
-            expectedRuntimeRevision: input.expectedRuntimeRevision,
+      return socket.presentationReady(
+        {
+          sessionId,
+          commandId: crypto.randomUUID(),
+          expectedSessionRevision: input.expectedSessionRevision,
+          expectedRuntimeRevision: input.expectedRuntimeRevision,
+          ...(input.presentationGeneration !== undefined
+            ? { presentationGeneration: input.presentationGeneration }
+            : {}),
+          // Omitted when `ready`, so an unchanged client still sends exactly
+          // the payload it always did.
+          ...(input.presentationOutcome &&
+          input.presentationOutcome !== "ready"
+            ? { presentationOutcome: input.presentationOutcome }
+            : {}),
+        },
+        () => {
+          const latest = snapshotRef.current;
+          if (!latest?.gameplay) return undefined;
+          return {
+            expectedSessionRevision: latest.revision,
+            expectedRuntimeRevision: latest.gameplay.revision,
             ...(input.presentationGeneration !== undefined
               ? { presentationGeneration: input.presentationGeneration }
               : {}),
-            // Omitted when `ready`, so an unchanged client still sends exactly
-            // the payload it always did.
-            ...(input.presentationOutcome &&
-            input.presentationOutcome !== "ready"
-              ? { presentationOutcome: input.presentationOutcome }
-              : {}),
-          },
-          () => {
-            const latest = snapshotRef.current;
-            if (!latest?.gameplay) return undefined;
-            return {
-              expectedSessionRevision: latest.revision,
-              expectedRuntimeRevision: latest.gameplay.revision,
-              ...(input.presentationGeneration !== undefined
-                ? { presentationGeneration: input.presentationGeneration }
-                : {}),
-            };
-          },
-        );
-        return Promise.resolve();
-      } catch (error) {
-        return Promise.reject(error);
-      }
+          };
+        },
+      );
     },
     [sessionId],
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Crown, Loader2 } from "lucide-react";
 import { LookCharacter } from "@/components/look/look-character";
 import { LookStage } from "@/components/look/look-stage";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { useLiveSession } from "../hooks/live-session-context";
 import { useMobileParticipantId } from "../match/components/mobile-gameplay-shell";
 import type { GameplayRuntimeSnapshot } from "../model";
+import { STALE_REVISION_CODES } from "../realtime/live-session-socket";
 import { UnderlinedTitle } from "../match/components/underlined-title";
 import sideways from "../match/components/phone-sideways.module.css";
 import { BombMark } from "../match/components/stage/bomb-dial";
@@ -128,16 +129,55 @@ export function BombHolderSetup({
   useEffect(() => {
     if (!allReady) setStarting(false);
   }, [allReady]);
+  // The latest of each, for a Start that is still being followed.
+  const latest = useRef({ allReady, gameplayCommand });
+  latest.current = { allReady, gameplayCommand };
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   const startHere = runtime.availableActions.includes(START_BOMB_ACTION);
+  const sendStart = () => {
+    try {
+      latest.current.gameplayCommand(
+        "gameplay-command",
+        {
+          roundId: runtime.activeRound?.id,
+          commandType: START_BOMB_COMMAND,
+          payload: {},
+        },
+        {
+          canResend: ({ gameplay }) =>
+            gameplay?.runtimeId === runtime.runtimeId &&
+            bombHolderSetupPending(gameplay.modeState),
+          onOutcome: (outcome) => {
+            if (outcome.status === "accepted" || !mounted.current) return;
+            // Refused only because the room moved while it travelled, and the
+            // setup is still open: the press stands, so it goes again.
+            if (
+              outcome.status === "rejected" &&
+              STALE_REVISION_CODES.includes(outcome.code) &&
+              latest.current.allReady
+            ) {
+              sendStart();
+              return;
+            }
+            setStarting(false);
+          },
+        },
+      );
+    } catch {
+      setStarting(false);
+    }
+  };
   const start = () => {
     if (!allReady || starting) return;
     setStarting(true);
-    gameplayCommand("gameplay-command", {
-      roundId: runtime.activeRound?.id,
-      commandType: START_BOMB_COMMAND,
-      payload: {},
-    });
+    sendStart();
   };
   // The picker's phone, once the server gives it the Start: the reference's
   // gold «ابدأ التحدي», off (with why) until both teams have a holder.
