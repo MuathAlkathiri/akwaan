@@ -315,7 +315,7 @@ describe("the acting phone", () => {
     renderPhone();
     expect(BOMB_SKIP_PENALTY_SECONDS).toBe(3);
     expect(screen.getByTestId("bomb-phone-skip")).toHaveTextContent(
-      "يروح منك 3 ثواني",
+      "سؤال جديد، ويروح منكم 3 ثواني",
     );
   });
 

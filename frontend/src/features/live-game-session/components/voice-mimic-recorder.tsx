@@ -20,6 +20,7 @@ import {
   SeamRing,
 } from "../match/components/stage/question-frame";
 import own from "./closest-look.module.css";
+import { useButtonLines } from "./button-lines";
 import { takeToWav } from "./voice-mimic-wav";
 
 export interface VoiceMimicSubmissionPayload {
@@ -612,6 +613,7 @@ export function VoiceMimicRecorder({
   const micUnavailable =
     micStatus === "denied" || micStatus === "unsupported";
 
+  const lines = useButtonLines();
   const waiting = !busy && !micUnavailable && !isRecording && !take;
   const skipButton = (
     <QuestionButton
@@ -619,8 +621,9 @@ export function VoiceMimicRecorder({
       disabled={disabled}
       onClick={handleSkipClick}
       data-testid="voice-mimic-skip"
+      note={lines.voiceSkip}
     >
-      تخطي (0%)
+      تخطي
     </QuestionButton>
   );
   const tray = busy ? undefined : micUnavailable ? (
@@ -655,6 +658,7 @@ export function VoiceMimicRecorder({
         disabled={disabled}
         onClick={handleSubmitClick}
         data-testid="voice-mimic-submit"
+        note={lines.voiceSend}
       >
         إرسال التقليد
       </QuestionButton>

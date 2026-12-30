@@ -30,6 +30,7 @@ import type { LiveSessionSnapshot } from "../../model";
 import type { MatchStageKey } from "../types";
 import { phoneCanAct } from "../phone-turn";
 import { canStartHere, readPicker } from "../next-pick";
+import { OnePlayerProvider } from "../../components/button-lines";
 import {
   usePrimeTurnSound,
   useTurnAlertPreference,
@@ -449,9 +450,11 @@ export function MobileGameplayShell({
               "[&>main]:flex [&>main]:min-h-0 [&>main]:flex-1 [&>main]:flex-col",
             )}
           >
+            <OnePlayerProvider value={alone}>
             <QuestionHeaderProvider value={questionHeader}>
               {children}
             </QuestionHeaderProvider>
+            </OnePlayerProvider>
           </div>
 
           {/* One control for every mechanic.

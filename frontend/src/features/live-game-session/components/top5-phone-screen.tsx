@@ -22,6 +22,7 @@ import {
   SeamRing,
 } from "../match/components/stage/question-frame";
 import { QuestionPlain } from "../match/components/stage/question-moments";
+import { useButtonLines } from "./button-lines";
 import {
   TOP5_COPY,
   top5CardLine,
@@ -77,10 +78,11 @@ export function Top5PhoneDecide({
   placesLeft?: { total: number; own: number; other: number };
   sides?: Record<"own" | "other", { name: string; slot: TeamSlot }>;
   /** The two decisions' words, when one person plays and not a team. */
-  copy?: Record<"keep" | "keepLine" | "give" | "giveLine", string>;
+  copy?: Record<"keep" | "give", string>;
   /** Everything else it says, when there is no TV and a side is one player. */
   alone?: Top5AloneCopy;
 }) {
+  const lines = useButtonLines();
   const places = placesLeft && sides && (
     <QuestionPlaces
       places={placesLeft.total}
@@ -156,7 +158,7 @@ export function Top5PhoneDecide({
                       disabled={disabled || Boolean(deciding)}
                       onClick={() => onDecide("keep")}
                       data-testid="top5-keep"
-                      note={copy.keepLine}
+                      note={lines.top5Keep}
                     >
                       {copy.keep}
                     </QuestionButton>
@@ -166,7 +168,7 @@ export function Top5PhoneDecide({
                       disabled={disabled || Boolean(deciding)}
                       onClick={() => onDecide("give")}
                       data-testid="top5-give"
-                      note={copy.giveLine}
+                      note={lines.top5Give}
                     >
                       {copy.give}
                     </QuestionButton>

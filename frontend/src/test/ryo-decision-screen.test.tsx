@@ -179,8 +179,8 @@ describe("the read-your-opponent choice terminology", () => {
   it("says what a right read wins, and names no cost", () => {
     renderPhone(ryoRuntime({ role: "opposing" }));
     const page = screen.getByTestId("ryo-phone-read");
-    expect(page).toHaveTextContent("لو طلع صح، النقطة لكم");
-    expect(page).toHaveTextContent("لو طلع غلط، النقطة لكم");
+    expect(page).toHaveTextContent("لو جوابهم صح، النقطة لكم");
+    expect(page).toHaveTextContent("لو جوابهم غلط، النقطة لكم");
     expect(page.textContent).not.toMatch(/[−-]1/);
   });
 

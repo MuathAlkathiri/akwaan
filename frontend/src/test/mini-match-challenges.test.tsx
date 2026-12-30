@@ -151,7 +151,7 @@ describe("القنبلة without a TV", () => {
     const holder = screen.getByTestId("bomb-phone");
     expect(holder).toHaveTextContent("القنبلة عندك!");
     expect(screen.getByTestId("bomb-phone-submit")).toHaveTextContent(
-      "ارمها على فهد!",
+      "ارمها على فهد!لو جوابك صح، تروح للخصم",
     );
     expect(screen.getByTestId("bomb-phone-other")).toHaveTextContent(
       "الباقي عند فهد: 30",
@@ -583,8 +583,11 @@ describe("أفضل 5 without a TV", () => {
     draw(Top5Panel, top5("p1"), "p1");
     const page = screen.getByTestId("top5-panel");
     expect(screen.getByTestId("top5-give")).toHaveTextContent("دسّها على فهد");
+    expect(screen.getByTestId("top5-give")).toHaveTextContent(
+      "لو فخ، تاكل مكان عند الخصم",
+    );
     expect(screen.getByTestId("top5-keep")).toHaveTextContent(
-      "تحسها من أفضل 5؟",
+      "لو من أفضل 5، لك نقطة",
     );
     expect(screen.getByTestId("top5-places-own")).toHaveTextContent(
       "باقي لك 5 أماكن",

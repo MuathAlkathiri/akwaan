@@ -1060,7 +1060,6 @@ export function BombGameplayPanel({
               ...(alone
                 ? {
                     throwLabel: BOMB_ALONE.throwAt(other.name),
-                    throwNote: BOMB_ALONE.throwNote,
                   }
                 : {}),
             }

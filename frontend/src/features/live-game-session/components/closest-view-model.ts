@@ -48,7 +48,6 @@ export const CLOSEST_COPY = {
   lockNumber: "ثبّتوا الرقم",
   lockColour: "ثبّتوا اللون",
   lockPlace: "ثبّتوا المكان",
-  lockNote: "ما تقدر تغيّره بعدها",
   eyesUp: "عيونكم على الشاشة",
   own: { number: "رقمكم", hue: "لونكم", line: "مكانكم" },
   colourHint: "حرّك المؤشر ولوّنها",

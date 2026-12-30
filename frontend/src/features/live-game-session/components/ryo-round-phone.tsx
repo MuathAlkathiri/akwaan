@@ -27,7 +27,12 @@ import {
 } from "../match/components/stage/question-frame";
 import { personPhrase } from "../match/person-phrases";
 import own from "./ryo-round-phone.module.css";
-import { RYO_PHONE, RYO_SECRETS, type RyoSecret } from "./ryo-round-copy";
+import { otherRyoRead, RYO_SECRETS, type RyoSecret } from "./ryo-round-copy";
+import {
+  ryoChangeLine,
+  ryoReadLine,
+  useButtonLines,
+} from "./button-lines";
 import type { RyoItem } from "./ryo-view-model";
 
 const answersOf = (item: RyoItem) =>
@@ -104,6 +109,7 @@ export function RyoAnswerPhone({
   /** The question's picture, when there is no TV to show it. */
   picture?: ReactNode;
 }) {
+  const lines = useButtonLines();
   return (
     <QuestionFrame testId="ryo-phone-choose">
       <QuestionStage {...(picture ? { picture } : {})}>
@@ -126,14 +132,14 @@ export function RyoAnswerPhone({
                   }
                 >
                   <QuestionPair>
-                    {RYO_SECRETS.map(({ secret, label, send }) => (
+                    {RYO_SECRETS.map(({ secret, label }) => (
                       <QuestionButton
                         key={secret}
                         tone={secret === "know" ? "gold" : "purple"}
                         data-secret={secret}
                         disabled={!picked || sending}
                         onClick={() => onSend(secret)}
-                        note={send}
+                        note={secret === "know" ? lines.ryoKnow : lines.ryoGuess}
                       >
                         {label}
                       </QuestionButton>
@@ -237,7 +243,7 @@ export function RyoReadPhone({
   /** The question the other player is answering, when there is no TV. */
   question?: { item: RyoItem; picture?: ReactNode };
 }) {
-  const words = question ? RYO_PHONE.readAlone : RYO_PHONE.read;
+  const lines = useButtonLines();
   return (
     <QuestionFrame testId="ryo-phone-read">
       <QuestionStage
@@ -281,7 +287,7 @@ export function RyoReadPhone({
                           picked && picked !== read ? "true" : undefined
                         }
                         onClick={() => onChoose(read)}
-                        note={words[read]}
+                        note={ryoReadLine(lines, read)}
                       >
                         {RYO_DECISION_PRESENTATION[read].title}
                       </QuestionButton>
@@ -331,6 +337,7 @@ export function RyoConfrontPhone({
   onLock: () => void;
   onChange: () => void;
 }) {
+  const lines = useButtonLines();
   return (
     <QuestionFrame testId="ryo-phone-confront">
       <QuestionStage>
@@ -354,7 +361,7 @@ export function RyoConfrontPhone({
                       disabled={busy}
                       onClick={onLock}
                       data-testid="ryo-phone-lock"
-                      note="اكشفها الحين"
+                      note={lines.ryoLock}
                     >
                       ثابت
                     </QuestionButton>
@@ -364,6 +371,13 @@ export function RyoConfrontPhone({
                       disabled={busy}
                       onClick={onChange}
                       data-testid="ryo-phone-change"
+                      note={
+                        <span data-free="">
+                          {ryoChangeLine(
+                            RYO_DECISION_PRESENTATION[otherRyoRead(read)].title,
+                          )}
+                        </span>
+                      }
                     >
                       غيّرت رأيي
                     </QuestionButton>

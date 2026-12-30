@@ -279,7 +279,7 @@ describe("اقرأ خصمك phone controller", () => {
     const page = screen.getByTestId("ryo-phone-read");
     expect(page).toHaveTextContent("جواب لاعب ألفا");
     expect(page).toHaveTextContent("بيطلع صح؟");
-    expect(page).toHaveTextContent("لو طلع صح، النقطة لكم");
+    expect(page).toHaveTextContent("لو جوابهم صح، النقطة لكم");
     const controls = screen.getByTestId("ryo-phone-decision-controls");
     const [yes, no] = Array.from(controls.querySelectorAll("button"));
     expect(yes!.className).toBe(no!.className);

@@ -175,7 +175,7 @@ describe("the phone", () => {
     runtime.availableActions = ["mode:decide-card"];
     render(tree(runtime as never, "p-a"));
     for (const id of ["top5-keep", "top5-give"]) {
-      expect(screen.getByTestId(id)).toHaveAccessibleDescription(/تحسها/);
+      expect(screen.getByTestId(id)).toHaveAccessibleDescription(/^لو /);
     }
   });
 

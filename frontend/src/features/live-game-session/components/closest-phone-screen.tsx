@@ -22,6 +22,7 @@ import {
 import { QuestionPointer } from "../match/components/stage/question-pointer";
 import styles from "../match/components/stage/stage.module.css";
 import own from "./closest-look.module.css";
+import { useButtonLines } from "./button-lines";
 import { CLOSEST_COPY, type ClosestForm } from "./closest-view-model";
 
 const STEP =
@@ -98,6 +99,7 @@ export function ClosestPhonePointer({
   /** The seconds from which the ring turns red, on a shorter clock. */
   urgentFrom?: number;
 }) {
+  const lines = useButtonLines();
   const value = Number(slider.value);
   const lockLabel =
     ownLockLabel ??
@@ -147,7 +149,7 @@ export function ClosestPhonePointer({
                     aria-busy={sending}
                     onClick={onLock}
                     data-testid="closest-submit"
-                    note={CLOSEST_COPY.lockNote}
+                    note={lines.closestLock}
                   >
                     {lockLabel}
                   </QuestionButton>

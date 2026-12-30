@@ -167,7 +167,7 @@ describe("the phone's controls", () => {
       screen.getByTestId("bomb-phone-submit"),
     );
     expect(screen.getByTestId("bomb-phone-skip-cost")).toHaveTextContent(
-      "يروح منك 3 ثواني",
+      "سؤال جديد، ويروح منكم 3 ثواني",
     );
   });
 

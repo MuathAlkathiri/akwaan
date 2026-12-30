@@ -25,6 +25,7 @@ import {
 } from "../match/components/stage/question-frame";
 import { BOMB_COPY } from "./bomb-view-model";
 import own from "./bomb-phone.module.css";
+import { useButtonLines } from "./button-lines";
 import { PHONE_GOLD } from "./phone-look";
 
 /** The gold button every play phone presses, sized by the phone's height. */
@@ -71,7 +72,6 @@ export function BombPhoneHolder({
   skipDisabled,
   closed,
   throwLabel = BOMB_COPY.throw,
-  throwNote = BOMB_COPY.throwNote,
 }: {
   seconds: number;
   share: number;
@@ -104,8 +104,8 @@ export function BombPhoneHolder({
   closed?: "right" | "skipped";
   /** The gold button's words, when the other side is one player. */
   throwLabel?: string;
-  throwNote?: string;
 }) {
+  const lines = useButtonLines();
   return (
     <QuestionFrame testId="bomb-phone" data-hurry={hurry ? "true" : "false"}>
       <QuestionStage {...(picture ? { picture } : {})}>
@@ -145,7 +145,7 @@ export function BombPhoneHolder({
                         data-testid="bomb-phone-skip"
                         note={
                           <span data-testid="bomb-phone-skip-cost">
-                            {BOMB_COPY.skipCost}
+                            {lines.bombSkip}
                           </span>
                         }
                       >
@@ -156,7 +156,7 @@ export function BombPhoneHolder({
                         disabled={submitDisabled}
                         aria-busy={sending}
                         data-testid="bomb-phone-submit"
-                        note={throwNote}
+                        note={lines.bombThrow}
                       >
                         {throwLabel}
                       </QuestionButton>

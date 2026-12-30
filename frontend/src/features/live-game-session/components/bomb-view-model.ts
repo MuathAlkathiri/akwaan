@@ -213,7 +213,6 @@ export const BOMB_COPY = {
   holder: "القنبلة عندك!",
   hurry: "بسرعة!",
   throw: "ارمها عليهم!",
-  throwNote: "لو جوابك صح، تروح لهم",
   /** The voice button: what it is for, and what it is doing. */
   mic: "قلها بصوتك",
   micListening: "أسمعك، تكلّم",
@@ -222,7 +221,6 @@ export const BOMB_COPY = {
   placeholder: "الجواب هنا",
   answerLabel: "الجواب",
   skip: "تخطي",
-  skipCost: "يروح منك 3 ثواني",
   rightAnswer: "الجواب الصح",
   waitLine: "لو جاوبوا صح تجيكم، تجهزوا",
   stoppedAt: "وقتكم واقف على",
@@ -236,7 +234,6 @@ export const BOMB_COPY = {
  */
 export const BOMB_ALONE = {
   throwAt: (name: string) => `ارمها على ${name}!`,
-  throwNote: "لو جوابك صح، تروح له",
   otherLeft: (name: string, seconds: number) => `الباقي عند ${name}: ${seconds}`,
   waitLine: (name: string) => `لو جواب ${name} صح تجيك، تجهز`,
   stoppedAt: "وقتك واقف على",

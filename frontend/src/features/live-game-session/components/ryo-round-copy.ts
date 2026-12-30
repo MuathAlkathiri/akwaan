@@ -18,34 +18,18 @@ export const RYO_SECRETS: ReadonlyArray<{
   label: string;
   /** Under «مثّل على …!», once the answer is sent. */
   act: string;
-  /** Under the button: what pressing it sends. */
-  send: string;
 }> = [
   {
     secret: "know",
     label: "أعرفها",
     act: "تعرفها، بس لا تبيّن",
-    send: "ترسل جوابك وأنت عارفه",
   },
   {
     secret: "guess",
     label: "بهبد",
     act: "هبدة، بس لا تبيّن",
-    send: "ترسل جوابك وهو هبدة",
   },
 ];
-
-/** Under «إيه» and «لا»: whose point each one is, to a team and to one player. */
-export const RYO_PHONE = {
-  read: {
-    steal: "لو طلع صح، النقطة لكم",
-    trust: "لو طلع غلط، النقطة لكم",
-  },
-  readAlone: {
-    steal: "لو طلع صح، النقطة لك",
-    trust: "لو طلع غلط، النقطة لك",
-  },
-} as const satisfies Record<string, Record<RyoDecision, string>>;
 
 export const isRyoRead = (value: unknown): value is RyoDecision =>
   value === "steal" || value === "trust";
