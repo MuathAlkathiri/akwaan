@@ -1,3 +1,7 @@
+import {
+  phonesPresentationSurfaces,
+  surfaceIsReady,
+} from './phones-presentation';
 import { randomUUID } from 'crypto';
 import {
   GameplayModePlugin,
@@ -123,6 +127,11 @@ export interface GameplayRuntimeState {
    * is what the frontend already does with no name.
    */
   scopeNameByItemId?: Record<string, string>;
+  /**
+   * The players' ids when their phones are the only screens («أكوان مصغّر»).
+   * Absent when a TV shows the challenge.
+   */
+  phones?: string[];
   /**
    * Surfaces that have acknowledged they can present the gameplay since launch.
    *
@@ -307,6 +316,7 @@ export class GameplayRuntime {
     expiresAt: Date;
     initialState?: GameplayModeState;
     scopeNameByItemId?: Record<string, string>;
+    phones?: string[];
   }): GameplayRuntime {
     const id = input.id ?? randomUUID();
     const context = {
@@ -337,6 +347,7 @@ export class GameplayRuntime {
         Object.keys(input.scopeNameByItemId).length
           ? { scopeNameByItemId: input.scopeNameByItemId }
           : {}),
+        ...(input.phones?.length ? { phones: [...input.phones] } : {}),
       },
       input.plugin,
     );
@@ -896,10 +907,13 @@ export class GameplayRuntime {
       >
     | undefined {
     const round = this.state.activeRound;
-    return this.plugin.requiredPresentationSurfaces?.({
-      runtimeState: this.state.runtimeState,
-      roundState: round?.modeState ?? {},
-    });
+    return phonesPresentationSurfaces(
+      this.plugin.requiredPresentationSurfaces?.({
+        runtimeState: this.state.runtimeState,
+        roundState: round?.modeState ?? {},
+      }),
+      this.state.phones,
+    );
   }
 
   /** Record that one required surface has acknowledged (idempotent). */
@@ -973,10 +987,8 @@ export class GameplayRuntime {
   areAllRequiredSurfacesReady(): boolean {
     const required = this.requiredPresentationSurfaces();
     if (!required || required.length === 0) return false;
-    const ready = new Set(
-      this.state.presentationReady?.map((entry) => entry.capability) ?? [],
-    );
-    return required.every((surface) => ready.has(surface.capability));
+    const ready = this.state.presentationReady ?? [];
+    return required.every((surface) => surfaceIsReady(surface, ready));
   }
 
   /**
@@ -1084,10 +1096,9 @@ export class GameplayRuntime {
     if (!required || required.length === 0) {
       return checkpoint.readiness.length > 0;
     }
-    const ready = new Set(
-      checkpoint.readiness.map((entry) => entry.capability),
+    return required.every((surface) =>
+      surfaceIsReady(surface, checkpoint.readiness),
     );
-    return required.every((surface) => ready.has(surface.capability));
   }
 
   applyModeState(input: {

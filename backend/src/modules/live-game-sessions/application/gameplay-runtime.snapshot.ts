@@ -1,3 +1,4 @@
+import { phonesPresentationSurfaces } from '../domain/phones-presentation';
 import { Injectable } from '@nestjs/common';
 import { GameplayModeRegistry } from '../domain/gameplay-mode.registry';
 import { GameplayRuntime } from '../domain/gameplay-runtime';
@@ -310,10 +311,13 @@ export class GameplayRuntimeSnapshotMapper {
           plugin.requiredPresentationSurfaces !== undefined));
     const requiredSurfaces =
       awaitingPresentation && plugin.requiredPresentationSurfaces
-        ? plugin.requiredPresentationSurfaces({
-            runtimeState: state.runtimeState,
-            roundState: state.activeRound?.modeState ?? {},
-          })
+        ? phonesPresentationSurfaces(
+            plugin.requiredPresentationSurfaces({
+              runtimeState: state.runtimeState,
+              roundState: state.activeRound?.modeState ?? {},
+            }),
+            state.phones,
+          )
         : undefined;
     const activeOddPiecePhase =
       state.modeKey === 'odd-piece' &&

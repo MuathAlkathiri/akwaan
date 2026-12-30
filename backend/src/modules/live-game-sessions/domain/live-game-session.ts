@@ -135,6 +135,13 @@ export interface LiveGameSessionState {
   nextSessionId?: string;
   /** The game whose players this session took over, if any. */
   previousSessionId?: string;
+  /**
+   * `phones` when the players' phones are the only screens («أكوان مصغّر»,
+   * owner 2026-12-30). Absent: there is a TV, as in every session before it.
+   */
+  screens?: 'phones';
+  /** On phones alone: the first player in, who does what the host does. */
+  hostParticipantId?: string;
 }
 
 const terminalStatuses: LiveSessionStatus[] = [
@@ -163,6 +170,7 @@ export class LiveGameSession {
     reconnectTokenHash: string;
     rules: LiveGameModeRules;
     now: Date;
+    screens?: 'phones';
   }): LiveGameSession {
     if (
       input.teamNames.length < input.rules.minimumTeamCount ||
@@ -226,6 +234,7 @@ export class LiveGameSession {
         lastTransitionAt: input.now,
         expiresAt: new Date(input.now.getTime() + input.rules.expirationMs),
         revision: 0,
+        ...(input.screens ? { screens: input.screens } : {}),
       },
       input.rules,
     );
@@ -298,6 +307,15 @@ export class LiveGameSession {
 
   get controllerActorId(): string {
     return this.state.controllerActorId;
+  }
+
+  /** Whether the players' phones are the only screens. */
+  get onPhonesOnly(): boolean {
+    return this.state.screens === 'phones';
+  }
+
+  get hostParticipantId(): string | undefined {
+    return this.state.hostParticipantId;
   }
 
   get nextSessionId(): string | undefined {
@@ -502,6 +520,9 @@ export class LiveGameSession {
     joinRequestId: string;
     now: Date;
   }): LiveSessionParticipantState | undefined {
+    // One link and two strangers' phones: a typed name proves nothing here, and
+    // the seat it would open is a whole side. A phone returns by its credential.
+    if (this.onPhonesOnly) return undefined;
     const normalizedDisplayName = input.displayName.trim().toLocaleLowerCase();
     const holder = this.state.participants.find(
       (participant) =>
@@ -555,6 +576,15 @@ export class LiveGameSession {
       );
     }
     if (input.teamId) this.requireTeam(input.teamId);
+    if (
+      this.onPhonesOnly &&
+      this.activeTeamPlayers().some((player) => player.teamId === input.teamId)
+    ) {
+      throw new LiveSessionDomainError(
+        'SESSION_FULL',
+        'Session participant capacity has been reached',
+      );
+    }
     const avatarKey = this.resolveAvatar(input.avatarKey);
     const participant: LiveSessionParticipantState = {
       id: input.id ?? randomUUID(),
@@ -574,6 +604,16 @@ export class LiveGameSession {
     };
     this.state.participants.push(participant);
     this.state.lastTransitionAt = input.now;
+    if (this.onPhonesOnly && participant.role === 'team-player') {
+      this.state.hostParticipantId ??= participant.id;
+      // One player is the whole side, so the side carries their name.
+      const team = participant.teamId && this.requireTeam(participant.teamId);
+      if (team) {
+        team.name = [...normaliseTeamName(participant.displayName)]
+          .slice(0, TEAM_NAME_MAX_LENGTH)
+          .join('');
+      }
+    }
     return participant;
   }
 

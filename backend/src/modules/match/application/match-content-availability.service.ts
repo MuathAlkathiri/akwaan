@@ -11,6 +11,7 @@ import {
 } from '../domain/match.constants';
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import { isCatalogueShortage } from '../domain/match.errors';
+import { requirementsOnScreens } from '../domain/phones-content';
 import { MatchContentExhaustedError } from './content-exposure.service';
 import { MatchContentSelector } from './match-content-selection.service';
 import { MatchWorldCatalog } from './match-world.catalog';
@@ -142,7 +143,10 @@ export class MatchContentAvailability {
           selectedScopeIds: match.selectedScopeIds(position.occurrenceIndex),
           slotKey: position.slotKey,
           challengeTypeId: position.challengeTypeId,
-          requirements: launcher.launchRequirements,
+          requirements: requirementsOnScreens(
+            launcher.launchRequirements,
+            match.screens,
+          ),
           usedContentItemIds: match.usedContentItemIds(
             position.occurrenceIndex,
           ),

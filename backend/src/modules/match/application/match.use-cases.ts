@@ -9,6 +9,7 @@ import {
 import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
 import { WorldPresentationService } from '../../world-content/application/world-presentation.service';
 import { ConfiguredWorldOccurrence } from '../domain/configured-world-occurrence';
+import { requirementsOnScreens } from '../domain/phones-content';
 import {
   Match,
   MatchCoinToss,
@@ -271,6 +272,7 @@ export class MatchUseCases {
         session.controllerActorId,
         setup.occurrences,
         this.clock.now(),
+        mini ? 'phones' : 'tv',
       );
     }
     let match!: Match;
@@ -396,6 +398,7 @@ export class MatchUseCases {
       session.controllerActorId,
       changed,
       now,
+      match.screens,
     );
     const revision = match.revision;
     match.replaceOccurrenceScopes({
@@ -1122,7 +1125,10 @@ export class MatchUseCases {
         ),
         slotKey: command.slotKey,
         challengeTypeId: context.slot.challengeTypeId,
-        requirements: launcher.launchRequirements,
+        requirements: requirementsOnScreens(
+          launcher.launchRequirements,
+          context.match.screens,
+        ),
         usedContentItemIds: context.match.usedContentItemIds(
           context.occurrence.index,
         ),
