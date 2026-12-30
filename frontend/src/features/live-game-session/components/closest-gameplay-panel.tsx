@@ -1449,7 +1449,7 @@ export function ClosestGameplayPanel({
           ? { pickLabel: (alone ? CLOSEST_ALONE : CLOSEST_COPY).own[form] }
           : {})}
         title={eyesUp}
-        {...(form !== "voice" ? { prompt } : {})}
+        {...(alone && form !== "voice" ? { prompt } : {})}
         {...(alone && form === "number" && pictureUrl
           ? {
               picture: (
@@ -1494,7 +1494,7 @@ export function ClosestGameplayPanel({
     return (
       <QuestionFrame testId="closest-voice-wait-turn">
         <QuestionStage>
-          <QuestionTitle>{CLOSEST_COPY.eyesUp}</QuestionTitle>
+          <QuestionTitle main>{CLOSEST_COPY.eyesUp}</QuestionTitle>
         </QuestionStage>
         <QuestionSheet
           tone="theirs"

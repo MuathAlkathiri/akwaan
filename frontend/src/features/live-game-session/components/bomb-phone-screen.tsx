@@ -292,7 +292,7 @@ export function BombPhoneWait({
               size="lg"
               pose={theirs ? "stand" : "cheer"}
             />
-            {line && <QuestionTitle>{line}</QuestionTitle>}
+            {line && <QuestionTitle main>{line}</QuestionTitle>}
           </>
         )}
         {question?.answer && (
@@ -313,6 +313,7 @@ export function BombPhoneWait({
         }
       >
         <QuestionWaiting
+          main={!question && !line}
           slot={theirs ? rivalSlot : ownSlot}
           title={title}
           titleTestId="bomb-phone-wait-title"
@@ -365,7 +366,7 @@ export function BombPhoneBoom({
           size={220}
           className="!size-[clamp(130px,30dvh,230px)] flex-none"
         />
-        <QuestionTitle testId="bomb-phone-boom-title">
+        <QuestionTitle main testId="bomb-phone-boom-title">
           <bdi className="break-words">{title}</bdi>
         </QuestionTitle>
         {line && (

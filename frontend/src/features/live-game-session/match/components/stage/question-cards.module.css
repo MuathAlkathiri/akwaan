@@ -41,7 +41,7 @@
 .deck [data-long="true"] strong {
   font-size: 28px;
 }
-.deck span {
+.deck > div > span {
   font-size: 18px;
   font-weight: 800;
 }

@@ -202,6 +202,9 @@ describe("no screen says more than the released one", () => {
   );
   it("a locked phone shows its own pick and not the other team's", () => {
     const { container } = phone("locked");
+    expect(screen.getByTestId("question-stage")).toHaveTextContent(
+      "عيونكم على الشاشة",
+    );
     expect(screen.getByTestId("closest-phone-locked-pick")).toHaveTextContent(
       "21",
     );

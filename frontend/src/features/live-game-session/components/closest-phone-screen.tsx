@@ -315,7 +315,7 @@ export function ClosestPhoneLocked({
   /** «رقمك». */
   pickLabel?: string;
   title?: string;
-  /** The question this phone just answered, and its picture with no TV. */
+  /** With no TV, the question this phone just answered, and its picture. */
   prompt?: string;
   picture?: ReactNode;
   timer?: { seconds: number; fraction: number };
@@ -332,7 +332,13 @@ export function ClosestPhoneLocked({
         {prompt ? (
           <QuestionPrompt>{prompt}</QuestionPrompt>
         ) : (
-          <QuestionCharacter slot={ownSlot} size="lg" pose="stand" />
+          <>
+            <QuestionCharacter slot={ownSlot} size="lg" pose="stand" />
+            {/* With nobody to wait for, the sheet says it. */}
+            {waitingFor && title !== waitingFor.title && (
+              <QuestionTitle main>{title}</QuestionTitle>
+            )}
+          </>
         )}
       </QuestionStage>
       <QuestionSheet
@@ -342,6 +348,7 @@ export function ClosestPhoneLocked({
         {...(ring ? { timer: ring } : {})}
       >
         <QuestionWaiting
+          main={!prompt && (!waitingFor || title === waitingFor.title)}
           slot={waitingFor?.slot ?? ownSlot}
           title={waitingFor?.title ?? title}
         >
@@ -368,7 +375,7 @@ export function ClosestPhoneColour({
   return (
     <QuestionFrame testId="closest-phone-watch-colour">
       <QuestionStage picture={picture}>
-        <QuestionTitle>{title}</QuestionTitle>
+        <QuestionTitle main>{title}</QuestionTitle>
       </QuestionStage>
     </QuestionFrame>
   );

@@ -683,7 +683,7 @@ export function VoiceMimicRecorder({
       className="contents"
     >
       <QuestionStage>
-        {title && <QuestionTitle>{title}</QuestionTitle>}
+        {title && <QuestionTitle main={!targetTranscript || briefShown}>{title}</QuestionTitle>}
         {/* The words to say, for a clip that has them. */}
         {targetTranscript && !briefShown && (
           <QuestionPrompt testId="voice-mimic-transcript">
