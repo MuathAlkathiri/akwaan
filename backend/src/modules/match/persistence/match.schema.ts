@@ -25,6 +25,14 @@ export class MatchDocument {
   @Prop({ index: true })
   setupMode?: string;
 
+  /** How many Worlds: 3 or 1. Absent means 3. */
+  @Prop()
+  size?: number;
+
+  /** `tv` or `phones`. Absent means `tv`. */
+  @Prop()
+  screens?: string;
+
   @Prop({ required: true, index: true })
   status!: string;
 

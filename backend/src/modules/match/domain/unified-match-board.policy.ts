@@ -6,7 +6,9 @@ import { ConfiguredWorldOccurrence } from './configured-world-occurrence';
 import { MatchBoardPositionKey } from './match-board-position-key';
 import {
   MATCH_SLOT_ORDER,
-  MATCH_UNIFIED_BOARD_POSITION_COUNT,
+  MATCH_WORLD_OCCURRENCE_COUNT,
+  matchBoardPositionCount,
+  MatchSize,
   MatchSlotStatus,
 } from './match.constants';
 import { MatchDomainError } from './match.errors';
@@ -82,6 +84,7 @@ export class UnifiedMatchBoardPolicy {
       readonly UnifiedBoardSlotDefinition[]
     >,
     worldsById: ReadonlyMap<string, UnifiedBoardWorldDefinition> = new Map(),
+    size: MatchSize = MATCH_WORLD_OCCURRENCE_COUNT,
   ): MatchBoardPositionConfiguration[] {
     const positions: MatchBoardPositionConfiguration[] = [];
     for (const occurrence of occurrences) {
@@ -114,10 +117,10 @@ export class UnifiedMatchBoardPolicy {
         });
       }
     }
-    if (positions.length !== MATCH_UNIFIED_BOARD_POSITION_COUNT) {
+    if (positions.length !== matchBoardPositionCount(size)) {
       throw new MatchDomainError(
         'UNIFIED_BOARD_POSITION_COUNT_INVALID',
-        `A unified match board has exactly ${MATCH_UNIFIED_BOARD_POSITION_COUNT} positions, built ${positions.length}`,
+        `A unified match board has exactly ${matchBoardPositionCount(size)} positions, built ${positions.length}`,
       );
     }
     return positions;
@@ -151,9 +154,10 @@ export class UnifiedMatchBoardPolicy {
   isComplete(
     positions: readonly UnifiedMatchBoardPosition[],
     unplayablePositionKeys: ReadonlySet<string> = new Set(),
+    size: MatchSize = MATCH_WORLD_OCCURRENCE_COUNT,
   ): boolean {
     return (
-      positions.length === MATCH_UNIFIED_BOARD_POSITION_COUNT &&
+      positions.length === matchBoardPositionCount(size) &&
       positions.every(
         (position) =>
           position.status === MatchSlotStatus.COMPLETED ||

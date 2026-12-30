@@ -34,7 +34,7 @@ import {
 import { Match } from '../domain/match';
 import {
   MATCH_STAGE_PRESENTATION,
-  MATCH_UNIFIED_BOARD_POSITION_COUNT,
+  matchBoardPositionCount,
   MatchSlotLaunchability,
   MatchSlotStatus,
   MatchStage,
@@ -365,7 +365,7 @@ export class MatchSnapshotComposer
         positions: positions.map((position) =>
           this.unifiedPosition(match, position, contentState),
         ),
-        totalPositionCount: MATCH_UNIFIED_BOARD_POSITION_COUNT,
+        totalPositionCount: matchBoardPositionCount(match.size),
         completedPositionCount:
           unifiedMatchBoardPolicy.completedCount(positions),
       },

@@ -16,6 +16,7 @@ import {
   MatchTeam,
 } from '../domain/match';
 import {
+  MATCH_WORLD_OCCURRENCE_COUNT,
   MatchSetupMode,
   MatchSlotLaunchability,
   MatchStage,
@@ -238,6 +239,8 @@ export class MatchUseCases {
       occurrences: ConfiguredWorldOccurrence[];
     },
     replay?: MatchReplaySource,
+    /** «أكوان مصغّر»: one World on phones, and free. */
+    mini = false,
   ): Promise<Match> {
     const session = await this.requireControlledSession(
       input.sessionId,
@@ -254,7 +257,8 @@ export class MatchUseCases {
     const teams = this.playingTeams(session);
     // Validated once up front for clean errors, then again inside the fenced
     // transaction so a concurrent Admin deletion cannot slip in between.
-    let setup = await this.unifiedSetup.validate(input.occurrences);
+    const size = mini ? 1 : MATCH_WORLD_OCCURRENCE_COUNT;
+    let setup = await this.unifiedSetup.validate(input.occurrences, size);
     // Four Scopes this account has seen too much of are refused here, before
     // anything is paid for or written — the same draw the setup screen asks
     // before Continue, so a skipped or stale screen cannot get past it (owner,
@@ -272,7 +276,7 @@ export class MatchUseCases {
     let match!: Match;
     const persist = async (transaction?: ClientSession) => {
       if (transaction) {
-        setup = await this.unifiedSetup.validate(input.occurrences);
+        setup = await this.unifiedSetup.validate(input.occurrences, size);
       }
       const now = this.clock.now();
       match = Match.createUnified({
@@ -282,6 +286,8 @@ export class MatchUseCases {
         boardPositions: setup.boardPositions,
         coinToss: this.tossCoin(teams, now),
         now,
+        size,
+        screens: mini ? 'phones' : 'tv',
         ...(replay ? { replay } : {}),
       });
       // Paying for the Match and creating it happen together or not at all.
@@ -292,7 +298,8 @@ export class MatchUseCases {
       const owner = session.controllerActorId;
       // A replay of a finished Match is free (owner, 2026-12-21): it plays
       // questions this account already paid for, so nothing is claimed or spent.
-      if (replay) {
+      // A mini game has no account behind it to charge.
+      if (replay || mini) {
         await this.matches.create(match, transaction);
         return;
       }
@@ -380,7 +387,7 @@ export class MatchUseCases {
       command.occurrenceIndex,
       command.selectedScopeIds,
     );
-    const setup = await this.unifiedSetup.validate(configuration);
+    const setup = await this.unifiedSetup.validate(configuration, match.size);
     const now = this.clock.now();
     const changed = setup.occurrences.filter(
       (occurrence) => occurrence.occurrenceIndex === command.occurrenceIndex,
@@ -398,7 +405,8 @@ export class MatchUseCases {
       selectedScopeIds: command.selectedScopeIds,
     });
     const persist = async (transaction?: ClientSession) => {
-      if (transaction) await this.unifiedSetup.validate(configuration);
+      if (transaction)
+        await this.unifiedSetup.validate(configuration, match.size);
       await this.matches.save(match, revision, transaction);
     };
     if (this.creationFence) {

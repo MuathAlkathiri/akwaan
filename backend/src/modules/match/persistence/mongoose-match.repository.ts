@@ -217,6 +217,8 @@ export class MongooseMatchRepository implements MatchRepository {
       matchId: state.id,
       liveSessionId: state.liveSessionId,
       setupMode: state.setupMode,
+      ...(state.size ? { size: state.size } : {}),
+      ...(state.screens ? { screens: state.screens } : {}),
       status: state.status,
       stage: state.stage,
       stageEnteredAt: state.stageEnteredAt,
@@ -256,6 +258,8 @@ export class MongooseMatchRepository implements MatchRepository {
       // it is treated as the only mode that still exists. Truly legacy documents
       // no longer have a shape this repository understands.
       setupMode: document.setupMode ?? MatchSetupMode.UNIFIED_PRECONFIGURED,
+      ...(document.size ? { size: document.size } : {}),
+      ...(document.screens ? { screens: document.screens } : {}),
       status: document.status,
       stage: document.stage,
       stageEnteredAt: new Date(document.stageEnteredAt),
