@@ -382,30 +382,6 @@ export function ClosestPhoneLocked({
   );
 }
 
-/** The question's picture on a phone that has no TV beside it. */
-export function ClosestPhonePicture({
-  url,
-  alt,
-  className,
-}: {
-  url: string;
-  alt: string;
-  className?: string;
-}) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={url}
-      alt={alt}
-      data-testid="closest-question-image"
-      className={cn(
-        "box-border block min-h-0 w-full flex-shrink rounded-[20px] bg-[var(--look-lavender-soft)] object-contain",
-        className,
-      )}
-    />
-  );
-}
-
 /** «احفظ اللون!»: the picture in its colour, until the server takes it away. */
 export function ClosestPhoneColour({
   title,
@@ -470,38 +446,5 @@ export function ClosestPlace({
         }}
       />
     </span>
-  );
-}
-
-/** The right answer over what each player sent. */
-export function ClosestPhoneAnswers({
-  picture,
-  rows,
-}: {
-  picture?: ReactNode;
-  rows: ReadonlyArray<{ label: string; value: ReactNode; right?: boolean }>;
-}) {
-  return (
-    <div className="flex min-h-0 w-full flex-col items-center gap-2 pt-1">
-      {picture}
-      <dl className="m-0 flex w-full flex-none flex-col gap-2">
-        {rows.map((row) => (
-          <div
-            key={row.label}
-            className={cn(
-              "box-border flex min-h-[clamp(46px,7.6dvh,60px)] items-center justify-between gap-3 rounded-[20px] px-5 py-1.5",
-              row.right ? "bg-[var(--look-gold)]" : "bg-white",
-            )}
-          >
-            <dt className="min-w-0 break-words text-start font-play text-[18px] font-medium">
-              <bdi>{row.label}</bdi>
-            </dt>
-            <dd className="m-0 flex-none text-[22px] font-extrabold">
-              {row.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
   );
 }

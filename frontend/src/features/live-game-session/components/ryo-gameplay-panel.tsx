@@ -11,6 +11,9 @@ import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
 import { Button } from "@/components/ui/button";
+import { usePhonesOnly } from "../hooks/use-phones-only";
+import { PhoneAnswers, PhonePicture } from "./phones-only-parts";
+import { authoredText } from "../authored-text";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
@@ -55,6 +58,7 @@ import {
   isRyoSecret,
   otherRyoRead,
   ryoAfter,
+  ryoAfterAlone,
   ryoBeatReached,
   ryoEarned,
   ryoEnding,
@@ -514,6 +518,8 @@ export function RyoGameplayPanel({
     !alreadySubmitted &&
     connection === "connected";
   const phone = useMobileSurface();
+  // No TV: this phone also shows what the room would have read there.
+  const alone = usePhonesOnly();
   const itemIndex = Number(runtime.modeState.currentItemIndex ?? 0);
   // The clip exists for this item. The URL does not travel to a phone — only
   // the shared screen plays it — so presence, not address, is what gates the
@@ -1007,7 +1013,17 @@ export function RyoGameplayPanel({
 
     let body: React.ReactNode;
     const mySlotNow = teamIdentityOf(myTeamId ?? answeringTeamId, teams).slot;
-    if (outcome && !reached("phones")) {
+    const picture =
+      alone && item?.media?.type === "image" && item.media.url ? (
+        <PhonePicture
+          url={getMediaUrl(item.media.url)}
+          alt={authoredText(item.media.altText, "صورة السؤال")}
+          testId="ryo-phone-image"
+          className="max-h-[clamp(80px,20dvh,190px)]"
+        />
+      ) : undefined;
+    // With no screen telling the story, the phone waits only for its suspense.
+    if (outcome && !reached(alone ? "answer" : "phones")) {
       body = <RyoRevealWaitPhone slot={mySlotNow} />;
     } else if (outcomePayload && outcome) {
       const side: "answering" | "opposing" | "none" =
@@ -1022,23 +1038,44 @@ export function RyoGameplayPanel({
         teams,
       ).slot;
       const whereTo = lastItem ? "للنتيجة" : "للسؤال اللي بعده";
+      const deltas = {
+        reader: points[outcomeOpposingId] ?? 0,
+        answerer: points[outcomeAnsweringId] ?? 0,
+      };
+      const toldAlone =
+        alone && side !== "none"
+          ? ryoAfterAlone({
+              mine: side === "answering" ? "answerer" : "reader",
+              outcome,
+              selectedAnswer:
+                outcome.answered && outcomePayload.selectedAnswer != null
+                  ? String(outcomePayload.selectedAnswer)
+                  : undefined,
+              correctAnswer: String(outcomePayload.correctAnswer ?? ""),
+              deltas,
+              names: { reader: reader.name, answerer: answerer.name },
+            })
+          : undefined;
       body = (
         <RyoPhoneAfter
           slot={mySlotNow}
           delta={delta}
-          {...ryoAfter({
-            side,
-            outcome,
-            correctAnswer: String(outcomePayload.correctAnswer ?? ""),
-            deltas: {
-              reader: points[outcomeOpposingId] ?? 0,
-              answerer: points[outcomeAnsweringId] ?? 0,
-            },
-            teams: {
-              reader: team(outcomeOpposingId),
-              answerer: team(outcomeAnsweringId),
-            },
-          })}
+          {...(toldAlone
+            ? {
+                title: toldAlone.title,
+                ...(toldAlone.line ? { line: toldAlone.line } : {}),
+                detail: <PhoneAnswers rows={toldAlone.rows} />,
+              }
+            : ryoAfter({
+                side,
+                outcome,
+                correctAnswer: String(outcomePayload.correctAnswer ?? ""),
+                deltas,
+                teams: {
+                  reader: team(outcomeOpposingId),
+                  answerer: team(outcomeAnsweringId),
+                },
+              }))}
           verdict={
             runtime.currentContentItemId ? (
               <QuestionVerdict
@@ -1051,7 +1088,11 @@ export function RyoGameplayPanel({
             canAdvance
               ? {
                   kind: "button",
-                  label: lastItem ? "شوفوا النتيجة" : "السؤال اللي بعده",
+                  label: !lastItem
+                    ? "السؤال اللي بعده"
+                    : alone
+                      ? "شوف النتيجة"
+                      : "شوفوا النتيجة",
                   onClick: advance,
                   busy: advancing,
                 }
@@ -1069,7 +1110,7 @@ export function RyoGameplayPanel({
     } else if (completed) {
       body = (
         <RyoPhoneWaiting testId="ryo-phone-complete">
-          انتهى التحدي — تابعوا النتيجة على الشاشة
+          {alone ? "لحظة…" : "انتهى التحدي — تابعوا النتيجة على الشاشة"}
         </RyoPhoneWaiting>
       );
     } else if (count && countStartAt !== undefined) {
@@ -1129,6 +1170,7 @@ export function RyoGameplayPanel({
             sending={sending}
             onPick={answerPick.choose}
             onSend={sendAnswer}
+            {...(picture ? { picture } : {})}
           />
         ) : (
           <RyoReadPhone
@@ -1141,6 +1183,9 @@ export function RyoGameplayPanel({
             {...(isAssignedActor ? {} : { holderName: reader.name })}
             picked={readPick.value}
             onChoose={readPick.choose}
+            {...(alone
+              ? { question: { item, ...(picture ? { picture } : {}) } }
+              : {})}
           />
         );
     } else {

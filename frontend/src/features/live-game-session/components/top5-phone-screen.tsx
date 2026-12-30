@@ -18,6 +18,7 @@ import {
   top5DeciderLine,
   top5DecidingLine,
   top5PlacesLeft,
+  type Top5AloneCopy,
 } from "./top5-view-model";
 
 /** The two decisions: the same size and weight, neither dressed as danger. */
@@ -51,6 +52,7 @@ export function Top5PhoneDecide({
   decider,
   placesLeft,
   copy = TOP5_COPY,
+  alone,
 }: {
   title: string;
   label: string;
@@ -67,6 +69,8 @@ export function Top5PhoneDecide({
   placesLeft?: { own: number; other: number };
   /** The two decisions' words, when one person plays and not a team. */
   copy?: Record<"keep" | "keepLine" | "give" | "giveLine", string>;
+  /** Everything else it says, when there is no TV and a side is one player. */
+  alone?: Top5AloneCopy;
 }) {
   return (
     <PhoneFrameBody>
@@ -101,10 +105,14 @@ export function Top5PhoneDecide({
           {placesLeft && (
             <p className="m-0 mt-[clamp(2px,0.8dvh,10px)] flex flex-none items-center justify-center gap-2 text-[17px] font-bold leading-[26px]">
               <span data-testid="top5-places-own" className={PLACES_CHIP}>
-                باقي لكم {top5PlacesLeft(placesLeft.own)}
+                {alone
+                  ? alone.ownLeft(placesLeft.own)
+                  : `باقي لكم ${top5PlacesLeft(placesLeft.own)}`}
               </span>
               <span data-testid="top5-places-other" className={PLACES_CHIP}>
-                باقي لهم {top5PlacesLeft(placesLeft.other)}
+                {alone
+                  ? alone.otherLeft(placesLeft.other)
+                  : `باقي لهم ${top5PlacesLeft(placesLeft.other)}`}
               </span>
             </p>
           )}
@@ -125,7 +133,7 @@ export function Top5PhoneDecide({
                 role="status"
                 className="m-0 text-center text-[16px] font-bold text-[color:var(--look-purple)]"
               >
-                {TOP5_COPY.sending}
+                {(alone ?? TOP5_COPY).sending}
               </p>
             )}
             <div className="flex flex-col gap-[clamp(8px,1.6dvh,18px)]">
@@ -188,17 +196,28 @@ export function Top5PhoneWait({
   decidingTeam,
   cards,
   places,
+  alone,
+  deciding,
 }: {
   decidingTeam: { name: string; slot: TeamSlot };
   cards: HeldCards;
   places?: number;
+  alone?: Top5AloneCopy;
+  /** The card in front of the other player, when there is no TV to show it. */
+  deciding?: { title: string; label: string };
 }) {
   return (
     <WaitPage
       testId="top5-waiting"
       slot={decidingTeam.slot}
-      title={<bdi>{top5DecidingLine(decidingTeam.name)}</bdi>}
-      line={TOP5_COPY.mayGive}
+      title={
+        <bdi>
+          {(alone ? top5DeciderLine : top5DecidingLine)(decidingTeam.name)}
+        </bdi>
+      }
+      line={(alone ?? TOP5_COPY).mayGive}
+      {...(deciding ? { deciding } : {})}
+      {...(alone ? { cardsTitle: alone.yourCards } : {})}
       cards={cards}
       slippedFrom={decidingTeam.slot}
       places={places}
@@ -215,6 +234,7 @@ export function Top5PhonePlacing({
   takingSlot,
   cards,
   places,
+  alone,
 }: {
   /** This phone's team is the full one. */
   ownFull: boolean;
@@ -222,14 +242,30 @@ export function Top5PhonePlacing({
   takingSlot: TeamSlot;
   cards: HeldCards;
   places?: number;
+  alone?: Top5AloneCopy;
 }) {
   return (
     <WaitPage
       testId="top5-placing"
       announced
       slot={takingSlot}
-      title={ownFull ? TOP5_COPY.ownFull : TOP5_COPY.otherFull}
-      line={ownFull ? TOP5_COPY.restToThem : TOP5_COPY.restToUs}
+      title={
+        <bdi>
+          {ownFull
+            ? (alone ?? TOP5_COPY).ownFull
+            : (alone ?? TOP5_COPY).otherFull}
+        </bdi>
+      }
+      line={
+        alone
+          ? ownFull
+            ? alone.restToOther
+            : alone.restToYou
+          : ownFull
+            ? TOP5_COPY.restToThem
+            : TOP5_COPY.restToUs
+      }
+      {...(alone ? { cardsTitle: alone.yourCards } : {})}
       cards={cards}
       slippedFrom={ownFull ? takingSlot : other(takingSlot)}
       places={places}
@@ -246,6 +282,7 @@ function WaitPage({
   slot,
   title,
   line,
+  deciding,
   ...held
 }: {
   testId: string;
@@ -254,6 +291,7 @@ function WaitPage({
   slot: TeamSlot;
   title: ReactNode;
   line: string;
+  deciding?: { title: string; label: string };
 } & OwnCardsProps) {
   return (
     <PhoneFrameBody tone="lavender">
@@ -268,9 +306,23 @@ function WaitPage({
           {...(announced ? { role: "status" } : {})}
           className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 text-center"
         >
-          <span className="block h-[clamp(72px,17dvh,132px)] w-[132px]">
-            <TeamMascot slot={slot} className="size-full" />
-          </span>
+          {deciding ? (
+            <>
+              <strong className="block w-full flex-none rounded-[18px] bg-white px-4 py-[clamp(3px,1dvh,10px)] text-center font-question text-[18px] font-bold leading-[27px] [text-wrap:balance]">
+                <BidiText>{deciding.title}</BidiText>
+              </strong>
+              <Top5BigCard
+                key={deciding.label}
+                label={deciding.label}
+                size="phone"
+                testId="top5-current-card"
+              />
+            </>
+          ) : (
+            <span className="block h-[clamp(72px,17dvh,132px)] w-[132px]">
+              <TeamMascot slot={slot} className="size-full" />
+            </span>
+          )}
           <strong className={cn(PHONE_TITLE, "text-[31px] leading-[42px]")}>
             {title}
           </strong>
@@ -291,10 +343,17 @@ interface OwnCardsProps {
   /** The team whose fingerprint a slipped card wears. */
   slippedFrom: TeamSlot;
   places?: number | undefined;
+  /** «بطاقاتكم», or «بطاقاتك» to one player. */
+  cardsTitle?: string;
 }
 
 /** This team's cards, and its empty places while the challenge has them. */
-function OwnCards({ cards, slippedFrom, places }: OwnCardsProps) {
+function OwnCards({
+  cards,
+  slippedFrom,
+  places,
+  cardsTitle = TOP5_COPY.yourCards,
+}: OwnCardsProps) {
   if (!places && cards.length === 0) return null;
   const twoAbreast = !places && cards.length > 4;
   const rows = Math.max(places ?? 0, cards.length);
@@ -306,7 +365,7 @@ function OwnCards({ cards, slippedFrom, places }: OwnCardsProps) {
           "mb-[clamp(4px,1dvh,8px)] text-[22px] leading-[30px]",
         )}
       >
-        {TOP5_COPY.yourCards}
+        {cardsTitle}
       </h2>
       <ul
         data-testid="top5-own-cards"
@@ -349,7 +408,13 @@ function OwnCards({ cards, slippedFrom, places }: OwnCardsProps) {
 }
 
 /** Every card dealt: the reveal is on the room's screen. */
-export function Top5PhoneDone({ slot }: { slot?: TeamSlot }) {
+export function Top5PhoneDone({
+  slot,
+  line = TOP5_COPY.done,
+}: {
+  slot?: TeamSlot;
+  line?: string;
+}) {
   return (
     <PhoneFrameBody tone="lavender">
       <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
@@ -362,7 +427,7 @@ export function Top5PhoneDone({ slot }: { slot?: TeamSlot }) {
           data-testid="top5-awaiting-result"
           className={cn(PHONE_TITLE, "text-[28px] leading-[40px]")}
         >
-          {TOP5_COPY.done}
+          {line}
         </p>
       </main>
     </PhoneFrameBody>

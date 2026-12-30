@@ -83,14 +83,13 @@ import {
   type ColourPartUrls,
 } from "./closest-colour-part";
 import {
-  ClosestPhoneAnswers,
   ClosestPhoneColour,
   ClosestPhoneLocked,
-  ClosestPhonePicture,
   ClosestPhonePointer,
   ClosestPlace,
   ClosestSwatch,
 } from "./closest-phone-screen";
+import { PhoneAnswers, PhonePicture } from "./phones-only-parts";
 import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
 import { useRyoTvSounds } from "./use-ryo-tv-sounds";
 import { personPhrase } from "../match/person-phrases";
@@ -1064,11 +1063,12 @@ export function ClosestGameplayPanel({
       };
     };
     const detail = aloneForm && (
-      <ClosestPhoneAnswers
+      <PhoneAnswers
         {...(pictureUrl
           ? {
               picture: (
-                <ClosestPhonePicture
+                <PhonePicture
+                testId="closest-question-image"
                   url={pictureUrl}
                   alt={pictureAlt}
                   className="max-h-[clamp(80px,20dvh,180px)]"
@@ -1396,7 +1396,8 @@ export function ClosestGameplayPanel({
       <ClosestPhoneColour
         title={CLOSEST_ALONE.showColour}
         picture={
-          <ClosestPhonePicture
+          <PhonePicture
+                testId="closest-question-image"
             url={pictureUrl}
             alt={pictureAlt}
             className="max-h-[60dvh]"
@@ -1441,7 +1442,8 @@ export function ClosestGameplayPanel({
           : alone && form === "number" && pictureUrl
             ? {
                 picture: (
-                  <ClosestPhonePicture
+                  <PhonePicture
+                testId="closest-question-image"
                     url={pictureUrl}
                     alt={pictureAlt}
                     className="max-h-[clamp(90px,24dvh,220px)]"

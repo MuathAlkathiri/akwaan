@@ -16,7 +16,11 @@ import styles from "../match/components/stage/stage.module.css";
 import sideways from "../match/components/phone-sideways.module.css";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import { personPhrase } from "../match/person-phrases";
-import { RYO_SECRETS, type RyoSecret } from "./ryo-round-copy";
+import {
+  RYO_ALONE_READ_LINE,
+  RYO_SECRETS,
+  type RyoSecret,
+} from "./ryo-round-copy";
 import type { RyoItem } from "./ryo-view-model";
 
 const PRESS =
@@ -99,6 +103,7 @@ export function RyoAnswerPhone({
   onPick,
   onSend,
   replay,
+  picture,
 }: {
   item: RyoItem;
   seconds?: number;
@@ -111,6 +116,8 @@ export function RyoAnswerPhone({
   onPick: (optionId: string) => void;
   onSend: (secret: RyoSecret) => void;
   replay?: ReactNode;
+  /** The question's picture, when there is no TV to show it. */
+  picture?: ReactNode;
 }) {
   const pickedLook = usePickedLook();
   const options = item.options ?? [];
@@ -142,6 +149,7 @@ export function RyoAnswerPhone({
             <RingTimer size="phone-sm" seconds={seconds} fraction={fraction} />
           )}
         </div>
+        {picture}
         {replay}
         <div
           data-testid={
@@ -292,6 +300,7 @@ export function RyoReadPhone({
   picked,
   onChoose,
   replay,
+  question,
 }: {
   answererName: string;
   answererSlot: TeamSlot;
@@ -302,6 +311,8 @@ export function RyoReadPhone({
   picked: RyoDecision | undefined;
   onChoose: (read: RyoDecision) => void;
   replay?: ReactNode;
+  /** The question the other player is answering, when there is no TV. */
+  question?: { item: RyoItem; picture?: ReactNode };
 }) {
   const pickedLook = usePickedLook();
   return (
@@ -318,10 +329,36 @@ export function RyoReadPhone({
           sideways.page,
         )}
       >
-        <div className="flex min-h-0 flex-col items-center">
-          <Mascot slot={answererSlot} />
+        {question && (
+          <div
+            data-testid="ryo-phone-read-question"
+            className="flex min-h-0 w-full flex-col items-center gap-[clamp(5px,1.2dvh,10px)]"
+          >
+            {question.picture}
+            <p className="m-0 flex-none font-question text-[clamp(18px,3dvh,23px)] font-bold leading-[1.4] [overflow-wrap:anywhere] [text-wrap:balance]">
+              <BidiText>{authoredText(question.item.prompt)}</BidiText>
+            </p>
+            <ul className="m-0 flex flex-none list-none flex-wrap justify-center gap-1.5 p-0">
+              {(question.item.options ?? []).map((option) => (
+                <li
+                  key={option.id}
+                  className="rounded-full bg-[var(--look-lavender-soft)] px-3.5 py-0.5 text-[16px] font-bold leading-[26px] [overflow-wrap:anywhere]"
+                >
+                  <BidiText>{authoredText(option.label)}</BidiText>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div
+          className={cn(
+            "flex min-h-0 flex-col items-center",
+            question && "flex-none",
+          )}
+        >
+          {!question && <Mascot slot={answererSlot} />}
           <h1 className="m-0 mt-1 text-[clamp(25px,4.4dvh,34px)] font-normal leading-[1.45] [font-family:var(--look-title-font)] [overflow-wrap:anywhere]">
-            جواب <bdi>{answererName}</bdi> <br />
+            جواب <bdi>{answererName}</bdi> {!question && <br />}
             بيطلع صح؟
           </h1>
           <p
@@ -330,7 +367,9 @@ export function RyoReadPhone({
           >
             {canAct && picked
               ? "تقدر تغيّر لين ينتهي الوقت"
-              : "قريتوهم صح؟ النقطة لكم"}
+              : question
+                ? RYO_ALONE_READ_LINE
+                : "قريتوهم صح؟ النقطة لكم"}
           </p>
         </div>
         {replay}
@@ -349,7 +388,9 @@ export function RyoReadPhone({
             const chosen = canAct && picked === read;
             const shape = cn(
               CARD,
-              "h-[clamp(70px,14dvh,104px)] text-[clamp(32px,5.6dvh,42px)] leading-none",
+              question
+                ? "h-[clamp(54px,10dvh,84px)] text-[clamp(28px,4.8dvh,38px)] leading-none"
+                : "h-[clamp(70px,14dvh,104px)] text-[clamp(32px,5.6dvh,42px)] leading-none",
               chosen ? pickedLook : QUIET,
             );
             const label = RYO_DECISION_PRESENTATION[read].title;

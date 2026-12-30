@@ -25,6 +25,7 @@ import { teamIdentityOf } from "@/lib/team-identity";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { useLiveSession } from "../hooks/live-session-context";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { Top5TvScreen, type Top5TvTeam } from "./top5-tv-screen";
@@ -40,6 +41,7 @@ import {
   TOP5_SLIP_MS,
   TOP5_TURN_SECONDS,
   readTop5Play,
+  top5Alone,
   top5Clock,
   top5SlipMoment,
 } from "./top5-view-model";
@@ -61,6 +63,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
   const { snapshot, gameplayCommand, connection, snapshotReceivedAtMs } =
     useLiveSession();
   const phone = useMobileSurface();
+  const phonesOnly = usePhonesOnly();
   const participantId = useMobileParticipantId();
   const rayColor = useStageRayColor();
   const glow = useStageGlow(rayColor);
@@ -203,7 +206,16 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     const ownSlot = own?.teamId
       ? teamIdentityOf(own.teamId, allTeams).slot
       : undefined;
-    const done = <Top5PhoneDone {...(ownSlot ? { slot: ownSlot } : {})} />;
+    // No TV: one player a side, spoken to alone and shown what the room saw.
+    const alone = phonesOnly?.opponent
+      ? top5Alone(phonesOnly.opponent.displayName)
+      : undefined;
+    const done = (
+      <Top5PhoneDone
+        {...(ownSlot ? { slot: ownSlot } : {})}
+        {...(alone ? { line: alone.done } : {})}
+      />
+    );
     if (completed) return done;
     const decidingTeam = allTeams.find((team) => team.id === play.activeTeamId);
     const ownTeamId = own?.teamId;
@@ -214,6 +226,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
           ownFull={Boolean(ownTeamId) && ownTeamId !== play.placingTeamId}
           takingSlot={teamIdentityOf(play.placingTeamId, allTeams).slot}
           cards={ownTeamId ? cardsOf(ownTeamId) : []}
+          {...(alone ? { alone } : {})}
           {...(places ? { places } : {})}
         />
       );
@@ -226,6 +239,14 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
             slot: teamIdentityOf(play.activeTeamId, allTeams).slot,
           }}
           cards={cardsOf(ownTeamId)}
+          {...(alone
+            ? {
+                alone,
+                ...(play.card
+                  ? { deciding: { title: play.title, label: play.card.label } }
+                  : {}),
+              }
+            : {})}
           {...(places ? { places } : {})}
         />
       );
@@ -243,6 +264,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         deciding={deciding}
         disabled={connection !== "connected"}
         onDecide={decide}
+        {...(alone ? { alone, copy: alone } : {})}
         {...(places
           ? {
               placesLeft: {
