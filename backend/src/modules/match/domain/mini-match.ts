@@ -9,9 +9,9 @@ import { MatchScreens, MatchStage, MatchStatus } from './match.constants';
 /**
  * Worlds that can be played this way. The rest read «قريب» on the page.
  * `test` is football: the slug its World was created with, and still has on
- * staging and production (`authoring-target-aliases.ts`).
+ * staging and production (`authoring-target-aliases.ts`). `world` is Countries.
  */
-export const MINI_MATCH_WORLD_SLUGS: readonly string[] = ['test'];
+export const MINI_MATCH_WORLD_SLUGS: readonly string[] = ['test', 'world'];
 
 /** A player gone this long pauses the challenge. */
 export const MINI_MATCH_AWAY_PAUSE_MS = 10_000;

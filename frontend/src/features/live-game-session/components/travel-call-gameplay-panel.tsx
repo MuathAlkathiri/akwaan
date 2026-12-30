@@ -40,6 +40,7 @@ import {
   TRAVEL_CALL_LOCK_COMMAND,
   TRAVEL_CALL_MAX_MESSAGES,
   TRAVEL_CALL_PLACE_COMMAND,
+  travelCallDescribeTitle,
   travelCallLockLabel,
   travelCallNextMessageLine,
   travelCallPinLabel,
@@ -69,6 +70,10 @@ import {
   TravelCallPhoneReveal,
   TravelCallStill,
 } from "./travel-call-phone-screen";
+import {
+  TravelCallReadingPhone,
+  TravelCallSoloReveal,
+} from "./travel-call-solo-phone";
 import { TravelCallTravellerPhone } from "./travel-call-traveller-phone";
 import {
   SearchingPhone,
@@ -448,7 +453,9 @@ export function TravelCallGameplayPanel({
   const scope = runtimeScopeName(runtime);
   const nextLabel =
     view.roundIndex + 1 >= view.roundCount
-      ? "شوفوا النتيجة"
+      ? view.solo
+        ? "النتيجة"
+        : "شوفوا النتيجة"
       : `الجولة ${view.roundIndex + 2}`;
   const navigator = readNavigator(
     (runtime as { navigator?: unknown }).navigator,
@@ -533,34 +540,72 @@ export function TravelCallGameplayPanel({
     const ownSlot = slotOf(ownTeamId);
     if (reveal && answer) {
       const own = reveal.teams.find((team) => team.teamId === ownTeamId);
+      const next = can(TRAVEL_CALL_ADVANCE_COMMAND) ? (
+        <TravelCallButton
+          testId="travel-call-phone-next"
+          onClick={advance}
+          disabled={!connected || pending === "advance"}
+        >
+          {nextLabel}
+        </TravelCallButton>
+      ) : navName && navigator ? (
+        <TravelCallStill
+          person={{
+            slot: slotOf(navigator.teamId),
+            ...(navigatorPerson?.avatarKey
+              ? { avatarKey: navigatorPerson.avatarKey }
+              : {}),
+          }}
+        >
+          {personPhrase("moving", navName)}
+        </TravelCallStill>
+      ) : null;
+      const map = (
+        <TravelCallMap
+          night
+          mapKey={reveal.mapKey}
+          view="result"
+          answer={answer}
+          pins={reveal.teams.flatMap((team) =>
+            team.pin
+              ? [
+                  {
+                    slot: slotOf(team.teamId),
+                    at: team.pin,
+                    large: team === own,
+                  },
+                ]
+              : [],
+          )}
+        />
+      );
+      const under = country ? photo?.caption : reveal.country;
+      if (view.solo) {
+        return (
+          <TravelCallSoloReveal
+            {...(photo ? { photo } : {})}
+            placeName={reveal.placeName}
+            {...(under ? { under } : {})}
+            answer={view.answer}
+            described={reveal.form === "describe"}
+            map={map}
+            sides={[...reveal.teams]
+              .sort((a, b) => Number(b === own) - Number(a === own))
+              .map((round) => ({
+                slot: slotOf(round.teamId),
+                name: teamName(round.teamId),
+                round,
+              }))}
+            foot={next}
+          />
+        );
+      }
       return (
         <TravelCallPhoneReveal
           {...(photo ? { photo } : {})}
           placeName={reveal.placeName}
-          {...(country
-            ? photo?.caption
-              ? { under: photo.caption }
-              : {}
-            : { under: reveal.country })}
-          map={
-            <TravelCallMap
-              night
-              mapKey={reveal.mapKey}
-              view="result"
-              answer={answer}
-              pins={reveal.teams.flatMap((team) =>
-                team.pin
-                  ? [
-                      {
-                        slot: slotOf(team.teamId),
-                        at: team.pin,
-                        large: team === own,
-                      },
-                    ]
-                  : [],
-              )}
-            />
-          }
+          {...(under ? { under } : {})}
+          map={map}
           {...(own ? { points: travelCallPointsLabel(own.points) } : {})}
           scored={(own?.points ?? 0) > 0}
           line={
@@ -570,30 +615,13 @@ export function TravelCallGameplayPanel({
                 : "ما حطّيتوا الدبوس"
               : ""
           }
-          foot={
-            can(TRAVEL_CALL_ADVANCE_COMMAND) ? (
-              <TravelCallButton
-                testId="travel-call-phone-next"
-                onClick={advance}
-                disabled={!connected || pending === "advance"}
-              >
-                {nextLabel}
-              </TravelCallButton>
-            ) : navName && navigator ? (
-              <TravelCallStill
-                person={{
-                  slot: slotOf(navigator.teamId),
-                  ...(navigatorPerson?.avatarKey
-                    ? { avatarKey: navigatorPerson.avatarKey }
-                    : {}),
-                }}
-              >
-                {personPhrase("moving", navName)}
-              </TravelCallStill>
-            ) : null
-          }
+          foot={next}
         />
       );
+    }
+    const otherTeamId = stageTeamIds.find((id) => id !== ownTeamId);
+    if (view.phase === "reading") {
+      return <TravelCallReadingPhone messages={view.messages} />;
     }
     if (
       view.isTraveller &&
@@ -605,7 +633,10 @@ export function TravelCallGameplayPanel({
       return (
         <TravelCallTravellerPhone
           key={view.roundIndex}
-          question={question}
+          question={view.solo ? travelCallDescribeTitle(view.answer) : question}
+          {...(view.solo
+            ? { solo: { waitingFor: teamName(otherTeamId) } }
+            : {})}
           traveller={view.traveller}
           {...(travellerPhoto ? { photo: travellerPhoto } : {})}
           messages={view.messages}
@@ -642,6 +673,8 @@ export function TravelCallGameplayPanel({
             <WaitingLines question={question}>
               ثواني وتوصلكم أول رسالة
             </WaitingLines>
+          ) : view.solo ? (
+            "ثواني ونبدأ"
           ) : (
             "عيونكم على الشاشة"
           )}
@@ -652,7 +685,6 @@ export function TravelCallGameplayPanel({
       ? (travellerName(ownTeamId) ?? "المسافر")
       : SENDER;
     const holder = person(view.roles[ownTeamId]?.holderId);
-    const otherTeamId = stageTeamIds.find((id) => id !== ownTeamId);
     const line = lockedNow
       ? otherTeamId && !view.teamStatus[otherTeamId]?.locked
         ? `باقي ${teamName(otherTeamId)}`
@@ -661,9 +693,11 @@ export function TravelCallGameplayPanel({
         ? holds
           ? "حرّك الدبوس على الخريطة"
           : "اتفقوا على المكان"
-        : nextMessageSeconds !== undefined
-          ? travelCallNextMessageLine(nextMessageSeconds)
-          : "هذي آخر رسالة";
+        : view.turned && view.clueIndex === 0
+          ? "رائد ما قدر يقرأ الوصف، فهو اللي بيوصف"
+          : nextMessageSeconds !== undefined
+            ? travelCallNextMessageLine(nextMessageSeconds)
+            : "هذي آخر رسالة";
     return (
       <TravelCallPhonePlay
         {...(timer ? { timer } : {})}
@@ -684,7 +718,9 @@ export function TravelCallGameplayPanel({
         }
         foot={
           lockedNow ? (
-            <TravelCallStill>ثبّتوا المكان</TravelCallStill>
+            <TravelCallStill>
+              {view.solo ? "تثبّت دبوسك" : "ثبّتوا المكان"}
+            </TravelCallStill>
           ) : holds ? (
             <TravelCallButton
               testId="travel-call-lock"

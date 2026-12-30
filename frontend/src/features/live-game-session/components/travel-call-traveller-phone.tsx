@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import {
+  TRAVEL_CALL_FINISH_COMMAND,
   TRAVEL_CALL_MAX_MESSAGES,
   TRAVEL_CALL_MESSAGE_COMMAND,
   TRAVEL_CALL_PHOTO_COMMAND,
@@ -15,6 +16,7 @@ import {
   travelCallMessagesLeftLine,
   type TravelCallTraveller,
 } from "../match/travel-call.presentation";
+import { personPhrase } from "../match/person-phrases";
 import type { GameplayCommandDelivery } from "../hooks/live-session-context";
 import { STALE_REVISION_CODES } from "../realtime/live-session-socket";
 import { useVisibleViewport } from "./la-tahriqha-phone-screen";
@@ -76,6 +78,7 @@ export function TravelCallTravellerPhone({
   locked,
   connected,
   revision,
+  solo,
   onCommand,
 }: {
   /** What their team is asked: a country, or the exact spot in the photo. */
@@ -89,6 +92,8 @@ export function TravelCallTravellerPhone({
   locked: boolean;
   connected: boolean;
   revision: number;
+  /** They write to رائد, one against one: who the other player is. */
+  solo?: { waitingFor: string };
   /** Throws when there is no connection to send on. */
   onCommand: (
     commandType: string,
@@ -238,9 +243,28 @@ export function TravelCallTravellerPhone({
     deliver(message);
   };
 
+  // ── «خلصت» ───────────────────────────────────────────────────────────────
+  const [finishing, setFinishing] = useState(false);
+  const finish = useRef<() => void>();
+  finish.current = () => {
+    setFinishing(true);
+    try {
+      command.current(TRAVEL_CALL_FINISH_COMMAND, {}, (outcome) => {
+        if (outcome.status === "accepted") return;
+        if (arrivedLate(outcome)) later(() => finish.current?.());
+        else setFinishing(false);
+      });
+    } catch {
+      setFinishing(false);
+    }
+  };
+
   // ── The screen ───────────────────────────────────────────────────────────
   const writes = !locked && messagesLeft > 0;
-  const lines = writes && blocked ? travelCallBlockedLines(blocked) : undefined;
+  const lines =
+    writes && blocked
+      ? travelCallBlockedLines(blocked, Boolean(solo))
+      : undefined;
   // The keyboard is up when what can be seen is well short of the page.
   const keyboardUp =
     writes && focused && viewport.height < viewport.layoutHeight - 80;
@@ -437,9 +461,9 @@ export function TravelCallTravellerPhone({
                     autoComplete="off"
                     autoCorrect="off"
                     spellCheck={false}
-                    aria-label="رسالتك لفريقك"
+                    aria-label={solo ? "رسالتك لرائد" : "رسالتك لفريقك"}
                     aria-describedby="travel-call-forbidden"
-                    placeholder="اكتب لفريقك"
+                    placeholder={solo ? "اكتب لرائد" : "اكتب لفريقك"}
                     value={text}
                     onChange={(event) =>
                       setText(travelCallMessageDraft(event.target.value))
@@ -491,24 +515,43 @@ export function TravelCallTravellerPhone({
                         ? "ثواني ويبدأ الوقت"
                         : travelCallMessagesLeftLine(messagesLeft)}
                   </span>
-                  <span className="flex gap-1" aria-hidden>
-                    {Array.from(
-                      { length: TRAVEL_CALL_MAX_MESSAGES },
-                      (_unused, index) => (
-                        <TravelCallEnvelope
-                          key={index}
-                          slot={slot}
-                          sent={index < count}
-                          width={28}
-                        />
-                      ),
-                    )}
-                  </span>
+                  {solo && count > 0 ? (
+                    <button
+                      type="button"
+                      data-testid="travel-call-finish"
+                      disabled={!connected || finishing || onItsWay}
+                      onClick={() => finish.current?.()}
+                      className={cn(
+                        "flex-none rounded-full border-2 border-[color:var(--look-ink)] bg-white px-5 font-play text-[18px] font-bold text-[color:var(--look-ink)] disabled:opacity-50",
+                        short ? "h-10" : "h-11",
+                      )}
+                    >
+                      خلصت
+                    </button>
+                  ) : (
+                    <span className="flex gap-1" aria-hidden>
+                      {Array.from(
+                        { length: TRAVEL_CALL_MAX_MESSAGES },
+                        (_unused, index) => (
+                          <TravelCallEnvelope
+                            key={index}
+                            slot={slot}
+                            sent={index < count}
+                            width={28}
+                          />
+                        ),
+                      )}
+                    </span>
+                  )}
                 </div>
               </>
             ) : (
               <TravelCallStill>
-                {locked ? "ثبّتوا المكان" : travelCallMessagesLeftLine(0)}
+                {solo
+                  ? personPhrase("writing", solo.waitingFor)
+                  : locked
+                    ? "ثبّتوا المكان"
+                    : travelCallMessagesLeftLine(0)}
               </TravelCallStill>
             )}
           </div>

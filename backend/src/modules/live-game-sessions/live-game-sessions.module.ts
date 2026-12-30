@@ -173,6 +173,8 @@ import {
   EraserDrawingSchema,
 } from './infrastructure/eraser-drawing.schema';
 import { EraserDrawingGateway } from './presentation/eraser-drawing.gateway';
+import { PlaceGuessService } from './application/place-guess.service';
+import { TravelCallReadingService } from './application/travel-call-reading.service';
 import { StartTravelCallGameplay } from './application/start-travel-call-gameplay.use-case';
 import { SavedVoiceClipService } from './application/saved-voice-clip.service';
 import { SavedVoiceClipRepository } from './infrastructure/saved-voice-clip.repository';
@@ -271,6 +273,8 @@ const applicationProviders = [
   VoiceMimicClipStore,
   VoiceMimicJudgeService,
   VoiceMimicJudgingService,
+  PlaceGuessService,
+  TravelCallReadingService,
   SavedVoiceClipRepository,
   SavedVoiceClipService,
   LocalImageStorageService,

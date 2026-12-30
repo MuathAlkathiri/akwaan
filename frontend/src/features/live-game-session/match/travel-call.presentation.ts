@@ -9,6 +9,7 @@ export const TRAVEL_CALL_LOCK_COMMAND = "lock-travel-call-pin";
 export const TRAVEL_CALL_ADVANCE_COMMAND = "advance-travel-call";
 export const TRAVEL_CALL_PHOTO_COMMAND = "ready-travel-call-photo";
 export const TRAVEL_CALL_MESSAGE_COMMAND = "send-travel-call-message";
+export const TRAVEL_CALL_FINISH_COMMAND = "finish-travel-call-description";
 
 /** The server's own timings, for drawing the clock only. */
 export const TRAVEL_CALL_CLUE_MS = 12_000;
@@ -27,6 +28,11 @@ export function travelCallQuestion(
   who: string,
 ): string {
   return answer === "country" ? `${who} في أي دولة؟` : `وين ${who} بالضبط؟`;
+}
+
+/** What a player is told to do when رائد is the one who pins. */
+export function travelCallDescribeTitle(answer: TravelCallAnswer): string {
+  return answer === "country" ? "وصّف الدولة لرائد" : "وصّف المكان لرائد";
 }
 
 export const TRAVEL_CALL_MESSAGE_NAMES = [
@@ -110,6 +116,34 @@ export function travelCallScoreLine(
   return `${far} و${whose} ${travelCallPointsLabel(basePoints)}، ${lost}`;
 }
 
+/**
+ * One against one, under a player's name: how near the pin came and what went
+ * to a forbidden word. The pin is the subject, so the line fits either player.
+ */
+export function travelCallSoloLine(
+  team: TravelCallTeamRound,
+  answer: TravelCallAnswer,
+  described: boolean,
+): string {
+  if (team.km === null) {
+    if (!described) return "بدون دبوس";
+    return team.messages?.length ? "رائد ما عرف المكان" : "بدون وصف";
+  }
+  const label = travelCallPinLabel(team.km, answer);
+  const where =
+    answer === "country"
+      ? team.km === 0
+        ? label
+        : `يبعد ${label} عن حدوده`
+      : `يبعد ${label}`;
+  const line = described ? `دبوس رائد ${where}` : where;
+  const { penalty = 0 } = team;
+  if (penalty <= 0) return line;
+  const lost =
+    penalty === 1 ? "نقطة" : penalty === 2 ? "نقطتين" : `${penalty} نقاط`;
+  return `${line}، وراحت ${lost} بكلمات ممنوعة`;
+}
+
 export function travelCallMessagesLeftLine(left: number): string {
   if (left <= 0) return "خلصت رسائلك";
   if (left === 1) return "باقي لك رسالة وحدة";
@@ -120,10 +154,14 @@ export function travelCallMessagesLeftLine(left: number): string {
 /** What stopped the last message, and what it cost. */
 export function travelCallBlockedLines(
   blocked: TravelCallBlocked,
+  solo = false,
 ): [string, string] {
+  if (blocked.word === null) {
+    return ["بدون اسم المكان ولا رموز", "وصّفه بكلامك وأرسلها"];
+  }
   return blocked.costsPoint
     ? [
-        `«${blocked.word}» ممنوعة، راحت عليكم نقطة`,
+        `«${blocked.word}» ممنوعة، راحت ${solo ? "عليك" : "عليكم"} نقطة`,
         "رسالتك ما وصلت. غيّرها وأرسلها",
       ]
     : [`«${blocked.word}» ممنوعة، ورسالتك ما وصلت`, "غيّرها وأرسلها"];
@@ -136,7 +174,8 @@ export function travelCallMessageDraft(value: string): string {
 
 export interface TravelCallBlocked {
   text: string;
-  word: string;
+  /** Null when it was no forbidden word, but the name or a code for it. */
+  word: string | null;
   /** False once there was no point left to lose. */
   costsPoint: boolean;
 }
@@ -168,6 +207,8 @@ export interface TravelCallTeamRound {
 export interface TravelCallReveal {
   roundIndex: number;
   form?: TravelCallView["form"];
+  /** رائد could not read what the players wrote, and described it himself. */
+  turned?: boolean;
   answer?: TravelCallAnswer;
   /** The landmark's name, or the country's own. */
   placeName: string;
@@ -192,10 +233,18 @@ export interface TravelCallView {
     | "gathering"
     | "briefing"
     | "playing"
+    | "reading"
     | "revealed"
     | "completed";
-  /** A player writes to each team, or رائد writes to both. */
-  form: "traveller" | "character";
+  /**
+   * A player writes to each team, رائد writes to both, or each player writes to
+   * رائد.
+   */
+  form: "traveller" | "character" | "describe";
+  /** One against one with no TV: every line is said to one player. */
+  solo: boolean;
+  /** This round began as one to describe, and رائد could not read. */
+  turned: boolean;
   /** All that is said of the place before the result. */
   answer: TravelCallAnswer;
   roundIndex: number;
@@ -243,7 +292,12 @@ export function readTravelCallView(
 ): TravelCallView {
   return {
     phase: (text(state.phase) ?? "preparing") as TravelCallView["phase"],
-    form: state.form === "traveller" ? "traveller" : "character",
+    form:
+      state.form === "traveller" || state.form === "describe"
+        ? state.form
+        : "character",
+    solo: state.describes === true,
+    turned: state.turned === true,
     answer: state.answer === "country" ? "country" : "landmark",
     roundIndex: Number(state.roundIndex ?? 0),
     roundCount: Number(state.roundCount ?? 3),
@@ -273,7 +327,7 @@ export function readTravelCallView(
 
 /** How long this round's whole clock is. */
 export function travelCallRoundMs(view: TravelCallView): number {
-  return view.form === "traveller"
-    ? TRAVELLER_ROUND_MS
-    : TRAVEL_CALL_CLUE_MS * view.clueCount;
+  return view.form === "character"
+    ? TRAVEL_CALL_CLUE_MS * view.clueCount
+    : TRAVELLER_ROUND_MS;
 }

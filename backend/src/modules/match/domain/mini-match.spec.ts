@@ -20,9 +20,12 @@ const storedSlug = (key: string): string =>
   ) ?? key;
 
 describe('the Worlds a mini match opens', () => {
-  it('is football, by the slug its World really has', () => {
+  it('are football and Countries, by the slugs their Worlds really have', () => {
     expect(storedSlug('football')).toBe('test');
-    expect(MINI_MATCH_WORLD_SLUGS).toEqual([storedSlug('football')]);
+    expect(MINI_MATCH_WORLD_SLUGS).toEqual([
+      storedSlug('football'),
+      storedSlug('world'),
+    ]);
   });
 });
 
