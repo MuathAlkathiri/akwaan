@@ -20,7 +20,8 @@
 - الاختصار ويندوز بس، وفي الماك مفتاح ثاني.
 
 ## Pictures
-Families that show a real picture (7): «وش هالتطبيق؟»، «وش هالجهاز؟»، «وش هالرمز؟»، «تذكّر لون التطبيق»، «شاشة تعرفها»، «أيقونة زمان»، «شاحن وش؟».
+Families that show a real picture (11): «وش هالتطبيق؟»، «وش هالجهاز؟»، «وش هالرمز؟»، «تذكّر لون التطبيق»، «شاشة تعرفها»، «أيقونة زمان»، «شاحن وش؟»،
+«شعار أي لغة برمجة؟»، «أي آيفون هذا؟»، «ظهر أي جوال؟»، «شاشة أي تطبيق؟».
 Each is `realPicture`: the engine searches for the real picture and never makes
 one, looks at it before attaching it, and refuses a generated, redrawn or
 look-alike one. Without such a picture the question is dropped.
@@ -30,7 +31,8 @@ Facts that change: «تابع لأي شركة؟». Read again from a current sou
 
 ## Families
 Approved by the owner, 2026-12-27, and in two more rounds on 2026-12-28 and
-2026-12-29, which also paused the dull ones. The examples of that review are samples, not
+2026-12-29, which also paused the dull ones. The last six rows were approved on
+2026-12-30. The examples of that review are samples, not
 checked facts, so none is written here as an item: every fact goes through the
 engine's fact check. The drawing families («ارسم التطبيق»، «ارسم الجهاز») are not here: their challenge
 is not in code (see `SCOPE.md`).
@@ -57,6 +59,12 @@ is not in code (see `SCOPE.md`).
 | `hit-the-limit` | كم الحد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `tech-rebus` | تحدي الصور: تقنية | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | paused |
 | `tune-by-mouth` | قلّد النغمة بفمك | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `language-logo` | شعار أي لغة برمجة؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `which-iphone` | أي آيفون هذا؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `first-iphone-with` | أول آيفون | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `launched-first` | أي واحد نزل أول؟ | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `phone-back` | ظهر أي جوال؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `which-app-screen` | شاشة أي تطبيق؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 
 `who-calls` is written by the code from the ITU list, free, once its collection
 job has run.
@@ -742,6 +750,187 @@ school questions (what URL and SIM stand for).
           "name": "نغمة",
           "brief": "نغمة قصيرة من 2 إلى 4 ثواني من الجهاز نفسه",
           "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 20
+    },
+    {
+      "familyKey": "language-logo",
+      "name": "شعار أي لغة برمجة؟",
+      "description": "الشعار الرسمي للغة برمجة مشهورة، والخيارات أربع لغات مشهورة. بس الشعارات اللي رسمة ما فيها ولا حرف: الشعار اللي هو اسم اللغة أو حروفها ممنوع، زي JS و PHP. لغة ما يعرفها إلا المبرمجين ممنوعة. السؤال يقول «هالشعار». imageKind «club-or-brand-mark». لازم صورة ما عليها الاسم من الأساس، وإذا ما تلقاها اختر شي ثاني.",
+      "playerSolve": "شفته ألف مرة، بس لأي لغة؟",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "LOW",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "logo",
+          "name": "الشعار",
+          "brief": "The real official logo of one well-known programming language: a drawn shape with no name, letter or initials anywhere in it, alone on a plain background. «هالشعار لأي لغة برمجة؟»"
+        }
+      ],
+      "capacity": 8
+    },
+    {
+      "familyKey": "which-iphone",
+      "name": "أي آيفون هذا؟",
+      "description": "صورة حقيقية لآيفون من ظهره أو من وجهه، والخيارات أربعة موديلات. خيار واحد بس يركب على اللي يبان في الصورة: لا تحط مع الجواب موديل يشبهه من نفس الجهة، زي 13 و14، و7 و8، و4 و4S. اختر موديل ينعرف من شكله: عدد الكاميرات وترتيبها، أو الزر، أو النوتش. إذا اللي يبان ما يفرق بينه وبين موديل ثاني، قل في الشرح وش اللي يفرقه عن الخيارات. imageKind «object». لازم صورة ما عليها الاسم من الأساس، وإذا ما تلقاها اختر شي ثاني.",
+      "playerSolve": "يمكن كان بيدك، ومع ذلك تتردد.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "back",
+          "name": "من ظهره",
+          "brief": "A real photo of the back of one iPhone, whole and sharp, no case, its cameras clearly visible. No model name, caption or other phone in the picture. «أي آيفون هذا؟»"
+        },
+        {
+          "key": "front",
+          "name": "من وجهه",
+          "brief": "A real photo of the front of one iPhone, whole and sharp, no case, with the button, notch or island that tells it apart clearly visible. No model name, caption or other phone in the picture. «أي آيفون هذا؟»"
+        }
+      ],
+      "capacity": 12
+    },
+    {
+      "familyKey": "first-iphone-with",
+      "name": "أول آيفون",
+      "description": "أول آيفون نزل فيه شي أو راح منه شي، والشي تشوفه أو تستخدمه بيدك. الخيارات أربعة موديلات آيفون. ممنوع المعالج والأرقام والمواصفات. جواب واحد بس يندافع عنه: إذا جا الشي في موديلات انعلنت بنفس اليوم، السؤال يحدد واحد منها بوضوح، أو الجواب اسم السلسلة كلها وما ينحط موديل منها في الخيارات، وإلا ينترك. إذا رجع الشي بعد ما راح، السؤال يقول أول مرة. لازم المصدر يقول إنه الأول.",
+      "playerSolve": "كل واحد يتذكر الجوال اللي كان معه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "first-with",
+          "name": "أول واحد فيه",
+          "brief": "«وش أول آيفون نزل فيه {شي}؟»"
+        },
+        {
+          "key": "first-without",
+          "name": "أول واحد بدونه",
+          "brief": "«وش أول آيفون نزل بدون {شي}؟»"
+        }
+      ],
+      "capacity": 14
+    },
+    {
+      "familyKey": "launched-first",
+      "name": "أي واحد نزل أول؟",
+      "description": "أربعة أشياء معروفة من نفس النوع، تطبيقات أو مواقع أو أجهزة، ومين منها نزل للناس أول. سنة نزول الأربعة كلها من مصادر، والأول قبل اللي بعده بسنة كاملة أو أكثر. التاريخ تاريخ نزوله لكل الناس، مو الإعلان ولا التجربة. إذا اختلفت المصادر على سنة واحد منها، بدّله. كل سؤال الأول فيه شي ثاني، ما يتكرر. ممنوع تنكتب أي سنة في السؤال أو الخيارات.",
+      "playerSolve": "تحسب عمرك وقتها، وتغلط بعد.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "apps-sites",
+          "name": "تطبيقات ومواقع",
+          "brief": "«أي واحد نزل أول؟» والخيارات أربعة تطبيقات أو مواقع يعرفها الكل."
+        },
+        {
+          "key": "devices",
+          "name": "أجهزة",
+          "brief": "«أي جهاز نزل أول؟» والخيارات أربعة أجهزة يعرفها الكل، وكل خيار اسمه يحدد جهاز واحد."
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "phone-back",
+      "name": "ظهر أي جوال؟",
+      "description": "صورة حقيقية لظهر جوال ينعرف من كاميراته وترتيبها. الجواب اسم الشركة أو السلسلة اللي يقوله الناس، زي جالكسي وبكسل وهواوي، مو رقم الموديل، وينقبل اسم الشركة واسم السلسلة. لا اسم ولا شعار ينقرا على الجوال. إذا ما يعرفه إلا الشعار ينترك. الآيفون ممنوع هنا، له عائلة لحاله. الجوالات القديمة مكانها «وش هالجهاز؟». imageKind «object». لازم صورة ما عليها الاسم من الأساس، وإذا ما تلقاها اختر شي ثاني.",
+      "playerSolve": "تعرفه من كاميراته قبل ما يلفّه.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "back",
+          "name": "ظهر الجوال",
+          "brief": "A real photo of the back of one smartphone that is not an iPhone, whole and sharp, no case, known by the shape and layout of its cameras. No maker name, logo or model name readable anywhere.",
+          "prompt": "هذا ظهر أي جوال؟"
+        }
+      ],
+      "capacity": 12
+    },
+    {
+      "familyKey": "which-app-screen",
+      "name": "شاشة أي تطبيق؟",
+      "description": "شاشة حقيقية من تطبيق جوال مشهور يستخدمه الناس اليوم، تنعرف من ترتيبها وأزرارها وألوانها. اسم التطبيق ما ينقرا. ممنوع يبان اسم إنسان حقيقي أو وجهه أو رقمه أو محادثته: الشاشة فاضية أو بيانات تجريبية من الشركة نفسها. شاشات الأنظمة والتشغيل والأعطال والبرامج القديمة مكانها «شاشة تعرفها». imageKind «work-or-scene». لازم صورة ما عليها الاسم من الأساس، وإذا ما تلقاها اختر شي ثاني.",
+      "playerSolve": "تفتحه كل يوم، وتعرفه بدون اسمه.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "realPicture": true,
+      "scalability": "LOW",
+      "mechanicFit": {
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "layout",
+          "name": "شاشة التطبيق",
+          "brief": "A real screenshot of one famous phone app people use today, the full screen, known by its layout, buttons and colours, with its name not readable. No real person's name, face, photo, number or chat visible anywhere: an empty screen or the maker's own sample data only. Not a system, start or error screen.",
+          "prompt": "هذي شاشة أي تطبيق؟"
         }
       ],
       "capacity": 20
