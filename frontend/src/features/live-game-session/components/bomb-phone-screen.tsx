@@ -206,7 +206,13 @@ export function BombPhoneHolder({
                 disabled={micDisabled || mic === "unsupported"}
                 onClick={onMic}
               >
-                {MIC_WORDS[mic]}
+                {mic === "listening" ? (
+                  <span role="status" data-testid="answer-listening">
+                    {MIC_WORDS.listening}
+                  </span>
+                ) : (
+                  MIC_WORDS[mic]
+                )}
               </button>
             </div>
           )}

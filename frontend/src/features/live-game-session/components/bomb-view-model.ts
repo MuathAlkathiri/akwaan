@@ -216,8 +216,8 @@ export const BOMB_COPY = {
   throwNote: "لو جوابك صح، تروح لهم",
   /** The voice button: what it is for, and what it is doing. */
   mic: "قلها بصوتك",
-  micListening: "نسمعك…",
-  micProcessing: "لحظة…",
+  micListening: "أسمعك، تكلّم",
+  micProcessing: "لحظة",
   micUnsupported: "ما فيه مايك",
   placeholder: "الجواب هنا",
   answerLabel: "الجواب",

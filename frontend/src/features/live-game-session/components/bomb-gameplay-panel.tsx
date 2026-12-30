@@ -30,7 +30,6 @@ import { countdownSeconds } from "../match/components/countdown-urgency";
 import { useCountdownSurface } from "../match/components/countdown-presentation";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import {
-  AnswerListeningPill,
   AnswerNote,
 } from "../match/components/answer-entry";
 import { teamIdentityOf } from "@/lib/team-identity";
@@ -1017,7 +1016,6 @@ export function BombGameplayPanel({
             ننتظر الصوت على الشاشة…
           </AnswerNote>
         )}
-        {voice.listening && !clipWaiting && <AnswerListeningPill />}
         {notice && (
           <AnswerNote
             tone={rejected ? "rejected" : "info"}
@@ -1047,7 +1045,7 @@ export function BombGameplayPanel({
         )}
       </>
     );
-    const hasNotes = clipWaiting || Boolean(notice) || micNote || voice.listening;
+    const hasNotes = clipWaiting || Boolean(notice) || micNote;
     return (
       <BombPhoneHolder
         seconds={activeSide?.seconds ?? clockSeconds}
@@ -1116,7 +1114,7 @@ export function BombGameplayPanel({
         mic={
           voice.muted
             ? "muted"
-            : voice.listening
+            : voice.listening && !clipWaiting
               ? "listening"
               : voice.state === "processing"
                 ? "processing"
