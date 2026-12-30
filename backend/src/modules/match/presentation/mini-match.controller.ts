@@ -23,10 +23,16 @@ import {
 } from '../../live-game-sessions/presentation/participant-auth';
 import { MiniMatchUseCases } from '../application/mini-match.use-cases';
 import { MINI_MATCH_WORLD_SLUGS } from '../domain/mini-match';
-import { ChangeMiniMatchScopesDto, CreateMiniMatchDto } from './mini-match.dto';
+import {
+  ChangeMiniMatchScopesDto,
+  CreateMiniMatchDto,
+  DrawMiniMatchScopesDto,
+} from './mini-match.dto';
 
 /** Rooms one address may open in an hour: a school or a café shares one. */
 export const MINI_MATCH_ROOMS_PER_HOUR = 20;
+/** Scope draws, one for each World picked: more than rooms, still bounded. */
+export const MINI_MATCH_DRAWS_PER_HOUR = 120;
 
 @ApiTags('mini-match')
 @UseFilters(LiveSessionHttpExceptionFilter)
@@ -44,6 +50,19 @@ export class MiniMatchController {
       enabled: this.mini.enabled,
       worldSlugs: this.mini.enabled ? [...MINI_MATCH_WORLD_SLUGS] : [],
     };
+  }
+
+  @Post('scopes')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'Four Scopes that can play all four challenges' })
+  scopes(@Body() body: DrawMiniMatchScopesDto, @Req() request: Request) {
+    this.mini.assertEnabled();
+    this.limiter.consume(
+      `mini-match-scopes:${request.ip}`,
+      MINI_MATCH_DRAWS_PER_HOUR,
+      3_600_000,
+    );
+    return this.mini.drawScopes(body);
   }
 
   @Post()

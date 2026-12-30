@@ -185,6 +185,23 @@ describe('MatchSetupContentCheck — four picked Scopes', () => {
     ).resolves.toBeUndefined();
   });
 
+  it('refuses it on phones, where every challenge must be playable (2026-12-30)', async () => {
+    const { service } = build({
+      draw: (slug) => (slug === RYO.slug ? catalogueShort() : undefined),
+      unseen: { riddles: 1, illusions: 0, logic: 1, math: 1 },
+    });
+    await expect(
+      service.assertOccurrences(
+        'phone',
+        [{ occurrenceIndex: 0, worldId: PUZZLES, selectedScopeIds: PICKED }],
+        undefined,
+        'phones',
+      ),
+    ).rejects.toMatchObject({
+      shortfall: { challengeTypeSlug: RYO.slug, scopeId: 'illusions' },
+    });
+  });
+
   it('refuses only for the position the account used up when a World has both', async () => {
     // RYO is first in board order and catalogue-short; it must be skipped, not
     // reported in place of XO.

@@ -24,11 +24,11 @@ import {
 } from "@/features/worlds/components/home/home-worlds";
 import styles from "@/features/worlds/components/home/worlds-home.module.css";
 import { JourneyError } from "@/features/worlds/components/journey-error";
-import { useMatchPick } from "@/features/worlds/hooks/use-match-pick";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import type { PlayableWorld } from "@/features/worlds/types";
 import { playableWorlds } from "@/features/worlds/utils/featured-worlds";
 import {
+  drawMiniMatchScopes,
   getMiniMatchStatus,
   miniMatchPhoneId,
   openMiniMatch,
@@ -68,27 +68,21 @@ function ChooseWorld({ playable }: { playable: readonly string[] }) {
   const [signatures, onSignature] = useSignatures();
   const [draft, act] = useReducer(matchSetupReducer, 1, createDraft);
   const [naming, setNaming] = useState(false);
-  const pick = useMatchPick(worlds, false);
 
   const pickWorld = async (world: PlayableWorld) => {
-    const failed = (message: string) =>
-      act({ type: "drop-world", worldId: world.id, message });
     act({ type: "choose-world", occurrenceIndex: 0, worldId: world.id });
     try {
-      const drawn = await pick(world.id);
-      if (drawn) {
-        act({
-          type: "fill-scopes",
-          worldId: world.id,
-          scopeIds: drawn[0].selectedScopeIds,
-        });
-      } else {
-        failed(`ما قدرنا نجهّز ${world.name}. جرّب مرة ثانية.`);
-      }
-    } catch {
-      failed(
-        `ما قدرنا نجهّز ${world.name}. تأكد من اتصالك وجرّب مرة ثانية.`,
-      );
+      act({
+        type: "fill-scopes",
+        worldId: world.id,
+        scopeIds: await drawMiniMatchScopes(world.id),
+      });
+    } catch (cause) {
+      act({
+        type: "drop-world",
+        worldId: world.id,
+        message: localizeMatchError(cause).message,
+      });
     }
   };
 
@@ -159,15 +153,26 @@ function NameStep({
   const [avatarKey, setAvatarKey] = useState<string>(PLAYER_CHARACTER_KEYS[0]);
   const requestId = useRef(crypto.randomUUID());
   const open = useMutation({
-    mutationFn: () =>
-      openMiniMatch({
-        phoneId: miniMatchPhoneId(),
-        worldId,
-        selectedScopeIds,
-        displayName: name.trim(),
-        avatarKey,
-        requestId: requestId.current,
-      }),
+    mutationFn: async () => {
+      const openWith = (scopeIds: string[]) =>
+        openMiniMatch({
+          phoneId: miniMatchPhoneId(),
+          worldId,
+          selectedScopeIds: scopeIds,
+          displayName: name.trim(),
+          avatarKey,
+          requestId: requestId.current,
+        });
+      try {
+        return await openWith(selectedScopeIds);
+      } catch (cause) {
+        if (localizeMatchError(cause).code !== "MATCH_SCOPE_CONTENT_SHORT")
+          throw cause;
+        // Its questions changed since the draw: nobody here chose the Scopes,
+        // so they are drawn again rather than asked about.
+        return openWith(await drawMiniMatchScopes(worldId));
+      }
+    },
     onSuccess: ({ joinCode, ...credential }) => {
       participantCredentialStorage.set(joinCode, credential);
       router.push(`/join/live-session/${joinCode}`);

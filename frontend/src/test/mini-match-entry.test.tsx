@@ -62,6 +62,34 @@ const opened = {
   joinCode: "ABC1234",
 };
 let enabled = true;
+const drawn = ["s2", "s3", "s4", "s5"];
+const refusal = async (code: string, details?: { userMessage: string }) => {
+  const { AxiosError } = await import("axios");
+  return new AxiosError("refused", "ERR", undefined, undefined, {
+    status: 400,
+    data: { code, details },
+  } as never);
+};
+/** The rooms asked for; the draws go to another address. */
+const rooms = () =>
+  mocks.post.mock.calls.filter(([url]) => url === "/mini-match");
+const draws = () =>
+  mocks.post.mock.calls.filter(([url]) => url === "/mini-match/scopes");
+/** Each request for a room answered in turn, then a room. */
+const answerRooms = (...refusals: unknown[]) =>
+  mocks.post.mockImplementation(async (url: string) => {
+    if (url === "/mini-match/scopes")
+      return { data: { selectedScopeIds: drawn } };
+    const refused = refusals.shift();
+    if (refused) throw refused;
+    return { data: opened };
+  });
+async function enter() {
+  fireEvent.change(await screen.findByLabelText("اسمك"), {
+    target: { value: "نورة" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "ادخل" }));
+}
 
 function mount() {
   return render(
@@ -99,7 +127,7 @@ beforeEach(() => {
   mocks.get.mockImplementation(async () => ({
     data: { enabled, worldSlugs: enabled ? ["test"] : [] },
   }));
-  mocks.post.mockResolvedValue({ data: opened });
+  answerRooms();
 });
 
 describe("choosing the World of a mini match", () => {
@@ -137,6 +165,53 @@ describe("choosing the World of a mini match", () => {
   });
 });
 
+describe("the four Scopes", () => {
+  it("are the server's draw for this phone, and the room opens with them", async () => {
+    mount();
+    await toName();
+    await enter();
+    await waitFor(() => expect(mocks.push).toHaveBeenCalled());
+    expect(draws()).toHaveLength(1);
+    expect(draws()[0]![1].worldId).toBe("id-test");
+    expect(draws()[0]![1].phoneId).toBe(rooms()[0]![1].phoneId);
+    expect(rooms()[0]![1].selectedScopeIds).toEqual(drawn);
+  });
+
+  it("are said to be missing before a name is asked for", async () => {
+    const refused = await refusal("MINI_MATCH_NO_SCOPES");
+    const scrolled: Element[] = [];
+    Object.defineProperty(HTMLParagraphElement.prototype, "scrollIntoView", {
+      configurable: true,
+      value(this: Element) {
+        scrolled.push(this);
+      },
+    });
+    mocks.post.mockRejectedValue(refused);
+    mount();
+    await turnTo("test");
+    fireEvent.click(screen.getByTestId("world-pick"));
+    expect(
+      await screen.findByText(/ما فيه أسئلة تكفي لعبة كاملة/),
+    ).toBeInTheDocument();
+    expect(screen.queryByLabelText("اسمك")).toBeNull();
+    expect(rooms()).toHaveLength(0);
+    // On a phone it is written under the fold, so the page goes to it.
+    expect(scrolled).toContain(
+      screen.getByTestId("worlds-home-start-error"),
+    );
+  });
+
+  it("are drawn again when they fell short before the room opened", async () => {
+    answerRooms(await refusal("MATCH_SCOPE_CONTENT_SHORT"));
+    mount();
+    await toName();
+    await enter();
+    await waitFor(() => expect(mocks.push).toHaveBeenCalled());
+    expect(draws()).toHaveLength(2);
+    expect(rooms()).toHaveLength(2);
+  });
+});
+
 describe("opening the room", () => {
   it("takes a name, opens the room and walks into it as its first player", async () => {
     mount();
@@ -148,8 +223,7 @@ describe("opening the room", () => {
     await waitFor(() =>
       expect(mocks.push).toHaveBeenCalledWith("/join/live-session/ABC1234"),
     );
-    const [url, body] = mocks.post.mock.calls[0]!;
-    expect(url).toBe("/mini-match");
+    const [, body] = rooms()[0]!;
     expect(body).toMatchObject({ worldId: "id-test", displayName: "نورة" });
     expect(new Set(body.selectedScopeIds).size).toBe(4);
     expect(participantCredentialStorage.get("ABC1234")?.credential).toBe(
@@ -174,7 +248,7 @@ describe("opening the room", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "ادخل" }));
     await waitFor(() => expect(mocks.push).toHaveBeenCalled());
-    const ids = mocks.post.mock.calls.map(([, body]) => body.phoneId);
+    const ids = rooms().map(([, body]) => body.phoneId);
     expect(ids[0]).toMatch(/^[0-9a-f-]{36}$/);
     expect(ids[1]).toBe(ids[0]);
   });
@@ -186,17 +260,11 @@ describe("opening the room", () => {
     expect(screen.queryByLabelText("الخطوة 1 من 2")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "ادخل" }));
     expect(screen.getByText("اسمك أول، عشان يعرفونك")).toBeInTheDocument();
-    expect(mocks.post).not.toHaveBeenCalled();
+    expect(rooms()).toHaveLength(0);
   });
 
   it("says when this World was already played today", async () => {
-    const { AxiosError } = await import("axios");
-    mocks.post.mockRejectedValue(
-      new AxiosError("refused", "ERR", undefined, undefined, {
-        status: 409,
-        data: { code: "MINI_MATCH_DAY_USED" },
-      } as never),
-    );
+    answerRooms(await refusal("MINI_MATCH_DAY_USED"));
     mount();
     await toName();
     fireEvent.change(await screen.findByLabelText("اسمك"), {
