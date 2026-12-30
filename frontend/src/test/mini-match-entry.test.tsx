@@ -19,7 +19,7 @@ vi.mock("@/features/worlds/api/player-catalog.api", () => ({
   fetchPlayableWorld: vi.fn(),
   fetchPlayableWorlds: async () =>
     [
-      ["football", "عالم كرة القدم"],
+      ["test", "عالم كرة القدم"],
       ["anime", "عالم الأنمي"],
       ["food", "عالم الأكل"],
     ].map(([slug, name], sortOrder) => ({
@@ -85,7 +85,7 @@ const turnTo = async (slug: string) => {
   if (!planet.hasAttribute("aria-current")) fireEvent.click(planet);
 };
 async function toName() {
-  await turnTo("football");
+  await turnTo("test");
   fireEvent.click(screen.getByTestId("world-pick"));
   const start = screen.getByTestId("worlds-home-start");
   await waitFor(() => expect(start).toBeEnabled());
@@ -97,7 +97,7 @@ beforeEach(() => {
   localStorage.clear();
   enabled = true;
   mocks.get.mockImplementation(async () => ({
-    data: { enabled, worldSlugs: enabled ? ["football"] : [] },
+    data: { enabled, worldSlugs: enabled ? ["test"] : [] },
   }));
   mocks.post.mockResolvedValue({ data: opened });
 });
@@ -105,7 +105,7 @@ beforeEach(() => {
 describe("choosing the World of a mini match", () => {
   it("asks for one World, and says so", async () => {
     mount();
-    await turnTo("football");
+    await turnTo("test");
     expect(document.body).not.toHaveTextContent("3 عوالم");
     expect(document.body).not.toHaveTextContent("بنفس ترتيبك");
     expect(screen.getByTestId("worlds-home-start")).toHaveTextContent(
@@ -125,7 +125,7 @@ describe("choosing the World of a mini match", () => {
     const pick = screen.getByTestId("world-pick");
     expect(pick).toHaveTextContent("قريب");
     expect(pick).toBeDisabled();
-    await turnTo("football");
+    await turnTo("test");
     expect(screen.getByTestId("world-pick")).toBeEnabled();
   });
 
@@ -150,7 +150,7 @@ describe("opening the room", () => {
     );
     const [url, body] = mocks.post.mock.calls[0]!;
     expect(url).toBe("/mini-match");
-    expect(body).toMatchObject({ worldId: "id-football", displayName: "نورة" });
+    expect(body).toMatchObject({ worldId: "id-test", displayName: "نورة" });
     expect(new Set(body.selectedScopeIds).size).toBe(4);
     expect(participantCredentialStorage.get("ABC1234")?.credential).toBe(
       "secret",

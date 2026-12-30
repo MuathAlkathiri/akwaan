@@ -1,7 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { BombGameplayPanel } from "@/features/live-game-session/components/bomb-gameplay-panel";
-import { BombHolderSetup } from "@/features/live-game-session/components/bomb-holder-setup";
+import {
+  BombHolderSetup,
+  START_BOMB_ACTION,
+} from "@/features/live-game-session/components/bomb-holder-setup";
 import { ClosestGameplayPanel } from "@/features/live-game-session/components/closest-gameplay-panel";
 import { RyoGameplayPanel } from "@/features/live-game-session/components/ryo-gameplay-panel";
 import { Top5Panel } from "@/features/live-game-session/components/top5-panel";
@@ -356,6 +359,35 @@ describe("the bomb's opening without a TV", () => {
     const wait = screen.getByTestId("bomb-holder-waiting");
     expect(wait).toHaveTextContent(line);
     expect(wait).not.toHaveTextContent(NO_TV);
+    // Each phone holds its own bomb: saying so on both reads as two holders.
+    expect(wait).not.toHaveTextContent("القنبلة عند");
+    expect(wait.querySelector("h1")).toBeNull();
+  });
+
+  it("gives the one who starts the button, and no holder either", () => {
+    const runtime = runtimeOf("bomb", {
+      navigator: { teamId: "t1", participantId: "p1", isCaptain: true },
+      availableActions: [START_BOMB_ACTION],
+      activeRound: { id: "round", sequence: 1, status: "active", modeState: {} },
+      modeState: {
+        holderSetupJson: JSON.stringify({
+          teams: ["t1", "t2"].map((teamId, index) => ({
+            teamId,
+            captainParticipantId: null,
+            holderParticipantId: `p${index + 1}`,
+            autoAssigned: true,
+          })),
+        }),
+      },
+    });
+    const Setup = (props: { runtime: GameplayRuntimeSnapshot }) => (
+      <BombHolderSetup {...props} actor="participant" />
+    );
+    draw(Setup, runtime, "p1");
+    const ready = screen.getByTestId("bomb-holder-phone-ready");
+    expect(ready).toHaveTextContent("جاهزين، والبداية عند نورة");
+    expect(ready).not.toHaveTextContent("القنبلة عند");
+    expect(screen.getByTestId("bomb-holder-phone-start")).toBeEnabled();
   });
 });
 

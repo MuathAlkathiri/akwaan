@@ -30,7 +30,8 @@ export const MINI_SCOPE_NAMES = [
 export async function seedMiniMatchWorld(
   send: Send,
   picture: (index: number) => string = (index) => `/uploads/mini/${index}.webp`,
-  slug = 'football',
+  // The real football World's slug, on staging and on production.
+  slug = 'test',
   paint?: (url: string) => ClosestColourPaint,
 ): Promise<{ worldId: string; scopeIds: string[] }> {
   const types: Record<string, string> = {};
@@ -48,7 +49,7 @@ export async function seedMiniMatchWorld(
     ).id;
   }
   const world = await send('post', '/admin/worlds', {
-    name: 'كرة القدم',
+    name: 'عالم كرة القدم',
     slug,
   });
   for (const [index, mechanic] of Object.keys(types).entries()) {

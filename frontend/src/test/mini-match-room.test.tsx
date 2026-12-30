@@ -26,7 +26,7 @@ vi.mock("@/features/match-setup/api/setup-content-check", () => ({
 }));
 vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
   usePlayableWorlds: () => ({
-    data: [{ id: "w1", slug: "football", name: "عالم كرة القدم" }],
+    data: [{ id: "w1", slug: "test", name: "عالم كرة القدم" }],
   }),
   usePlayableScopes: () => ({
     isSuccess: true,

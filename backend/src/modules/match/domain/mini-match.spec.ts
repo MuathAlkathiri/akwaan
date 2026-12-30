@@ -1,11 +1,30 @@
+import { CANONICAL_WORLD_ALIASES } from '../../content-engine/application/authoring-target-aliases';
 import { MatchStage, MatchStatus } from './match.constants';
 import {
   canEndWithoutOpponent,
+  MINI_MATCH_WORLD_SLUGS,
   miniMatchControllerId,
   miniMatchDay,
   miniMatchStep,
   MiniMatchView,
 } from './mini-match';
+
+/**
+ * The slug a World carries in the database, from the table that records it.
+ * Most Worlds were created before they had a real slug (football is `test`),
+ * so the authoring key is the slug only when no other one is recorded.
+ */
+const storedSlug = (key: string): string =>
+  CANONICAL_WORLD_ALIASES[key].find(
+    (alias) => alias !== key && /^[a-z0-9-]+$/.test(alias),
+  ) ?? key;
+
+describe('the Worlds a mini match opens', () => {
+  it('is football, by the slug its World really has', () => {
+    expect(storedSlug('football')).toBe('test');
+    expect(MINI_MATCH_WORLD_SLUGS).toEqual([storedSlug('football')]);
+  });
+});
 
 const NOW = new Date('2026-12-30T12:00:00.000Z');
 const ago = (seconds: number) => new Date(NOW.getTime() - seconds * 1000);

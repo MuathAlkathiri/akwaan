@@ -6,8 +6,12 @@ import { MatchScreens, MatchStage, MatchStatus } from './match.constants';
  * on two phones. No account hosts it, so the server does what a host does.
  */
 
-/** Worlds that can be played this way. The rest read «قريب» on the page. */
-export const MINI_MATCH_WORLD_SLUGS: readonly string[] = ['football'];
+/**
+ * Worlds that can be played this way. The rest read «قريب» on the page.
+ * `test` is football: the slug its World was created with, and still has on
+ * staging and production (`authoring-target-aliases.ts`).
+ */
+export const MINI_MATCH_WORLD_SLUGS: readonly string[] = ['test'];
 
 /** A player gone this long pauses the challenge. */
 export const MINI_MATCH_AWAY_PAUSE_MS = 10_000;
