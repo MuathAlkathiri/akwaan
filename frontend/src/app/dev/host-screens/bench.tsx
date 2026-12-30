@@ -16,7 +16,11 @@ import type {
   GameplayRuntimeSnapshot,
   LiveSessionSnapshot,
 } from "@/features/live-game-session/model";
-import { InviteFriendsProvider } from "@/features/live-game-session/components/invite-friends";
+import {
+  InviteCodeContext,
+  InviteFriendsProvider,
+} from "@/features/live-game-session/components/invite-friends";
+import { CopyStage } from "@/features/live-game-session/far/far-screen";
 import {
   JoinCodeScreen,
   JoinNameStep,
@@ -55,6 +59,7 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  *   — the next challenge picked from a phone: the server names `picker`
  *   (`none` = nobody connected); `as` is whose phone is drawn. The picker's
  *   own phone gets the pick (or, at a preflight, the start) action.
+ * `&surface=copy` — any of these as a far friend's copy of the TV draws it
  * A `count` or `beat` variant stops this page's clock at the bench's instant,
  *   so the moment stays for a screenshot.
  * `?screen=waiting[&room=empty|one|four|full][&long=20]` — the room on the TV
@@ -822,8 +827,10 @@ function MatchBench({ screen }: { screen: string }) {
   // countdown reads the same in every screenshot.
   const receivedAt = useMemo(() => Date.parse(NOW), []);
   const [drawing] = useState(benchDrawing);
+  const copy = params.get("surface") === "copy";
   const value = {
     snapshot,
+    ...(copy ? { watchOnly: true } : {}),
     connection: "connected",
     snapshotReceivedAtMs: receivedAt,
     command: noop,
@@ -858,6 +865,10 @@ function MatchBench({ screen }: { screen: string }) {
               participantId={asParam ?? (phoneState ? phoneState.participantId : undefined)}
             />
           </InviteFriendsProvider>
+        ) : copy ? (
+          <InviteCodeContext.Provider value="AKW4N7Q">
+            <CopyStage />
+          </InviteCodeContext.Provider>
         ) : (
           <MatchHostScreen />
         )}

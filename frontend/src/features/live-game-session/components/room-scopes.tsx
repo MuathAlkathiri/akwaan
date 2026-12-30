@@ -31,19 +31,23 @@ type Occurrence = LiveSessionMatchSnapshot["unified"]["occurrences"][number];
  * changes them until the room begins (owner, 2026-12-25).
  */
 export function RoomScopes() {
-  const { snapshot } = useLiveSession();
+  const { snapshot, watchOnly } = useLiveSession();
   const occurrences = snapshot?.match?.unified.occurrences ?? [];
   const worlds = usePlayableWorlds().data;
   const phonesOnly = usePhonesOnly();
-  // What an account has used up; a mini match has no account to ask about.
+  // What an account has used up; a mini match and a copy have none to ask about.
   const availability = useScopeAvailability(
-    phonesOnly ? [] : occurrences.map((occurrence) => occurrence.worldId),
+    phonesOnly || watchOnly
+      ? []
+      : occurrences.map((occurrence) => occurrence.worldId),
   );
   if (!occurrences.length) return null;
 
-  const canChange = phonesOnly
-    ? phonesOnly.isHost && snapshot!.status === "waiting"
-    : snapshot!.match!.availableActions.includes(CHANGE_SCOPES);
+  const canChange = watchOnly
+    ? false
+    : phonesOnly
+      ? phonesOnly.isHost && snapshot!.status === "waiting"
+      : snapshot!.match!.availableActions.includes(CHANGE_SCOPES);
   return (
     <section
       aria-labelledby="room-scopes-title"

@@ -59,7 +59,7 @@ import type {
 export const BoardBackdropSlotContext = createContext<HTMLElement | null>(null);
 
 export function UnifiedBoard({ actor }: { actor: MatchActor }) {
-  const { snapshot, resync } = useLiveSession();
+  const { snapshot, resync, watchOnly } = useLiveSession();
   const [pending, setPending] = useState<string>();
   const [error, setError] = useState<string>();
   // Fixed per chosen position, so a retry of the same click is a replay to the
@@ -429,7 +429,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
           backdropSlot,
         )}
 
-      {!isController && board.positions.length > 0 && (
+      {!isController && !watchOnly && board.positions.length > 0 && (
         <p className="m-0 p-2 text-center text-body text-[color:var(--look-on-soft)]">
           بانتظار المتحكّم لاختيار التحدي التالي.
         </p>
