@@ -17,6 +17,17 @@ import {
 } from "./stage/play-field";
 import { usePlaySound } from "./stage/play-sound";
 import stageStyles from "./stage/stage.module.css";
+import { QuestionCard } from "./stage/question-cards";
+import {
+  QuestionFrame,
+  QuestionLine,
+  QuestionPrompt,
+  QuestionSheet,
+  QuestionStage,
+  QuestionStamp,
+  QuestionTile,
+  QuestionTiles,
+} from "./stage/question-frame";
 import { PhoneResultAction, usePhoneResult } from "./phone-result";
 import { PodiumResult } from "./podium-result";
 import { teamName } from "../presentation";
@@ -267,7 +278,6 @@ export function Top5ResultReveal({
           revealedCount={revealedCount}
           snapshot={snapshot}
           paced={paced}
-          glow={glow}
         />
       </>
     );
@@ -416,11 +426,9 @@ export function Top5ResultReveal({
 function Verdict({
   card,
   paced,
-  className,
 }: {
   card: DealtCard;
   paced: boolean;
-  className?: string;
 }) {
   return (
     <strong
@@ -433,7 +441,6 @@ function Verdict({
           ? "bg-[var(--look-right)]"
           : "bg-[var(--look-wrong)]",
         paced && styles.stamp,
-        className,
       )}
     >
       {card.rank !== null ? TOP5_COPY.inTop5(card.rank) : TOP5_COPY.outTop5}
@@ -450,7 +457,6 @@ function PhoneReveal({
   revealedCount,
   snapshot,
   paced,
-  glow,
 }: {
   title: string;
   teams: LiveSessionSnapshot["teams"];
@@ -459,49 +465,44 @@ function PhoneReveal({
   revealedCount: number;
   snapshot: LiveSessionSnapshot;
   paced: boolean;
-  glow: string | undefined;
 }) {
   const total = dealt.length;
   return (
-    <LookStage
-      glow={glow}
-      data-testid="top5-result-reveal"
-      data-phase="reveal"
-      className="box-border flex min-h-0 flex-1 flex-col gap-[clamp(6px,1.6dvh,14px)] overflow-hidden px-[18px] pb-[clamp(10px,2.4dvh,20px)] pt-1 text-center font-play"
-    >
-      <h1 className="m-0 flex-none font-question text-[clamp(19px,3dvh,23px)] font-bold leading-[1.45] [text-wrap:balance]">
-        <BidiText>{title}</BidiText>
-      </h1>
-      <span
-        data-testid="top5-reveal-step"
-        className="flex-none text-[17px] font-bold leading-6 text-[color:var(--look-on-soft)]"
-      >
-        {top5RevealLine(Math.max(1, Math.min(revealedCount, total)), total)}
-      </span>
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
-        <Top5BigCard
+    <QuestionFrame testId="top5-result-reveal" data-phase="reveal">
+      <QuestionStage>
+        <QuestionPrompt size={title.length > 60 ? "long" : "medium"}>
+          {title}
+        </QuestionPrompt>
+        <QuestionLine testId="top5-reveal-step">
+          {top5RevealLine(Math.max(1, Math.min(revealedCount, total)), total)}
+        </QuestionLine>
+        <QuestionCard
           key={turned?.id ?? "first"}
           label={turned?.label ?? "؟"}
-          size="phone"
           {...(turned?.valueLabel ? { value: turned.valueLabel } : {})}
           {...(turned ? { testId: "top5-reveal-card" } : {})}
-          {...(turned && paced ? { className: styles.flip } : {})}
+          {...(turned && paced ? { className: styles.flip ?? "" } : {})}
         />
-        {/* The rows keep their height, so nothing jumps as a card turns. */}
-        <span className="mt-2 block min-h-[46px] flex-none">
+        {/* The stamp keeps its height, so nothing jumps as a card turns. */}
+        <span className="block min-h-[46px] flex-none">
           {turned && (
-            <Verdict
-              card={turned}
-              paced={paced}
-              className="px-5 text-[24px] leading-[36px]"
-            />
+            <QuestionStamp
+              key={turned.id}
+              testId="top5-reveal-verdict"
+              data-in-top5={turned.rank !== null ? "true" : "false"}
+              tone={turned.rank !== null ? "right" : "wrong"}
+              className={paced ? (styles.stamp ?? "") : ""}
+            >
+              {turned.rank !== null
+                ? TOP5_COPY.inTop5(turned.rank)
+                : TOP5_COPY.outTop5}
+            </QuestionStamp>
           )}
         </span>
-        <p
-          data-testid="top5-reveal-sentence"
-          className="m-0 mt-1 min-h-[28px] flex-none text-[18px] font-medium leading-7"
-        >
-          {turned && (
+      </QuestionStage>
+      <QuestionSheet tray={<PhoneResultAction />}>
+        <QuestionLine testId="top5-reveal-sentence">
+          {turned ? (
             <BidiText>
               {top5RevealSentenceAlone({
                 acting: teamName(snapshot, turned.actingTeamId),
@@ -511,40 +512,28 @@ function PhoneReveal({
                 autoPlaced: turned.autoPlaced,
               })}
             </BidiText>
+          ) : (
+            <>&nbsp;</>
           )}
-        </p>
-      </div>
-      <div className="flex flex-none gap-2.5">
-        {teams.map((team) => (
-          <span
-            key={team.id}
-            className="box-border flex min-w-0 flex-1 items-center justify-between gap-2 rounded-[18px] bg-[var(--look-gold)] px-3.5 py-1 text-[color:var(--look-ink)]"
-          >
-            <span className="flex min-w-0 items-center gap-2 text-[17px] font-bold">
-              <TeamDot
-                slot={teamIdentityOf(team.id, snapshot.teams).slot}
-                size={14}
-              />
-              <bdi className="truncate">{team.name}</bdi>
-            </span>
-            <strong
-              data-testid={`top5-live-count-${team.id}`}
-              className="text-[28px] font-extrabold leading-10 [font-family:var(--look-number-font)]"
-            >
-              {
-                dealt.filter(
-                  (card) =>
-                    card.ownerTeamId === team.id &&
-                    card.rank !== null &&
-                    card.cardNumber <= revealedCount,
-                ).length
-              }
-            </strong>
-          </span>
-        ))}
-      </div>
-      <PhoneResultAction />
-    </LookStage>
+        </QuestionLine>
+        <QuestionTiles>
+          {teams.map((team) => (
+            <QuestionTile key={team.id} label={team.name} number>
+              <span data-testid={`top5-live-count-${team.id}`}>
+                {
+                  dealt.filter(
+                    (card) =>
+                      card.ownerTeamId === team.id &&
+                      card.rank !== null &&
+                      card.cardNumber <= revealedCount,
+                  ).length
+                }
+              </span>
+            </QuestionTile>
+          ))}
+        </QuestionTiles>
+      </QuestionSheet>
+    </QuestionFrame>
   );
 }
 

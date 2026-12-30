@@ -501,7 +501,7 @@ function GameSoundSwitch() {
 }
 
 const COMPACT_SWITCH =
-  "inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[color:color-mix(in_srgb,var(--look-on)_22%,transparent)]";
+  "relative inline-flex size-9 shrink-0 after:absolute after:-inset-1 after:content-[''] items-center justify-center rounded-full border border-[color:color-mix(in_srgb,var(--look-on)_22%,transparent)]";
 
 /** «تنبيه دوري»: whether this phone sounds and vibrates when its turn comes. */
 function TurnAlertSwitch({ compact = false }: { compact?: boolean }) {

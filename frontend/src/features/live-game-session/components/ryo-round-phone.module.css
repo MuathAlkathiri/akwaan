@@ -1,0 +1,17 @@
+/* The rival and what is asked about them, side by side. */
+.reading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: start;
+}
+.reading h2 {
+  min-width: 0;
+  font-size: 29px;
+}
+@media (max-height: 680px) and (max-width: 499px) {
+  .reading h2 {
+    font-size: 25px;
+  }
+}

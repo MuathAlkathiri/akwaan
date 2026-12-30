@@ -475,12 +475,15 @@ export function QuestionTitle({
   children: ReactNode;
   testId?: string;
 }) {
+  // The title face draws «…» as one dot; three full stops read as they should.
+  const text =
+    typeof children === "string" ? children.replace(/…/g, "...") : children;
   return (
     <h2
       {...(testId ? { "data-testid": testId } : {})}
       className={styles.title}
     >
-      {children}
+      {text}
     </h2>
   );
 }
@@ -518,7 +521,7 @@ export function QuestionWaiting({
     <>
       {character ?? <QuestionCharacter slot={slot} />}
       <QuestionTitle {...(titleTestId ? { testId: titleTestId } : {})}>
-        <bdi>{title}</bdi>
+        {title}
       </QuestionTitle>
       {children}
     </>
@@ -546,6 +549,7 @@ export function QuestionTile({
   gold = false,
   number = false,
   testId,
+  ...marks
 }: {
   label: ReactNode;
   children: ReactNode;
@@ -554,9 +558,11 @@ export function QuestionTile({
   /** A count, in the big figures. */
   number?: boolean;
   testId?: string;
+  [mark: `data-${string}`]: string | undefined;
 }) {
   return (
     <div
+      {...marks}
       {...(testId ? { "data-testid": testId } : {})}
       data-gold={gold ? "true" : "false"}
       data-number={number ? "true" : "false"}

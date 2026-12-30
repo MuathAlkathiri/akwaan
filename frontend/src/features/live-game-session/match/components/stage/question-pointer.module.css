@@ -1,0 +1,196 @@
+.box {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 60px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.12);
+  direction: ltr;
+}
+.box button {
+  height: 80px;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--look-lavender-soft);
+  box-shadow: inset 0 -4px 0 rgb(27 23 59 / 0.12);
+  color: var(--look-ink);
+  font: 900 32px/1 var(--look-number-font);
+  touch-action: manipulation;
+}
+.box button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.box button:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.14);
+  color: #4a4668;
+}
+.value {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px;
+  direction: ltr;
+  font-size: 16px;
+  font-weight: 800;
+}
+.slider bdi {
+  color: var(--look-ink);
+}
+.slider[data-ends="under"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 12px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.slider[data-ends="under"] input {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.slider[data-ends="under"] bdi {
+  text-align: left;
+}
+.slider[data-ends="under"] bdi:last-child {
+  text-align: right;
+}
+.slider[data-ends="none"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.slider input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(
+      --track,
+      linear-gradient(90deg, var(--q-own) var(--at), #d3cbe9 0)
+    )
+    0 50% / 100% 14px no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  border: 7px solid var(--q-own);
+  border-radius: 50%;
+  background: var(--knob, #fff);
+}
+.slider input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  border: 7px solid var(--q-own);
+  border-radius: 50%;
+  background: var(--knob, #fff);
+}
+.slider input:focus-visible {
+  outline: 3px solid var(--look-gold-deep);
+  outline-offset: 2px;
+}
+
+/* The answer over the line, the guesses under it. */
+.line {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  flex: none;
+  direction: ltr;
+}
+.line::before {
+  position: absolute;
+  inset: auto 0 72px;
+  height: 8px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.3);
+  content: "";
+}
+.stem {
+  position: absolute;
+  bottom: 74px;
+  width: 6px;
+  height: 34px;
+  border-radius: 3px;
+  background: var(--look-gold);
+  translate: -50% 0;
+}
+.answer {
+  position: absolute;
+  bottom: 104px;
+  width: max-content;
+  max-width: 60%;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: var(--look-gold);
+  color: var(--look-ink);
+  font: 900 28px/1.2 var(--look-number-font);
+  translate: -50% 0;
+}
+.line i {
+  position: absolute;
+  bottom: 63px;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  translate: -50% 0;
+}
+.guess {
+  position: absolute;
+  top: 98px;
+  display: grid;
+  width: 27%;
+  justify-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  translate: -50% 0;
+}
+.guess b {
+  font: 900 25px/1.15 var(--look-number-font);
+}
+.guess bdi {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+@media (max-height: 680px) and (max-width: 499px) {
+  .box button {
+    height: 68px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
+  .box button {
+    height: 60px;
+  }
+  .slider input {
+    height: 44px;
+  }
+  .line {
+    height: 142px;
+  }
+}

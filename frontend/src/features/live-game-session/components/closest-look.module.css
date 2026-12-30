@@ -1,27 +1,121 @@
-/* «مين أقرب» on a phone held sideways: about 330px of height. The clock stands
-   beside the question, and what is read keeps a column of its own. */
+/* What «مين أقرب» adds inside the phone's question frame. */
+.number {
+  display: grid;
+  margin: 0;
+  justify-items: center;
+  gap: 4px;
+}
+.number strong {
+  font: 900 54px/1 var(--look-number-font);
+}
+.number strong[data-long="true"] {
+  font-size: 36px;
+}
+.number span {
+  color: #5d5977;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+.swatch {
+  display: grid;
+  width: 116px;
+  height: 116px;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  font-size: 46px;
+  font-weight: 800;
+}
+.swatch[data-chosen="false"] {
+  border-style: dashed;
+}
+.pick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.pick strong {
+  font-weight: 800;
+}
+/* «تقليد الصوت»: the lines and the bar of a take being recorded. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 0;
+  color: var(--look-on-soft);
+  font-size: 15px;
+  font-weight: 700;
+}
+.bar {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #d3cbe9;
+}
+.bar > div {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--look-wrong);
+}
+.error {
+  margin: 0;
+  color: var(--look-wrong);
+  font-size: 15px;
+  font-weight: 700;
+}
+@media (max-height: 680px) and (max-width: 499px) {
+  .swatch {
+    width: 92px;
+    height: 92px;
+  }
+}
 @media (orientation: landscape) and (max-height: 500px) {
-  .read {
-    align-self: stretch;
-    height: 100%;
+  .swatch {
+    width: 80px;
+    height: 80px;
   }
-  .head {
-    max-width: 100%;
-    flex-direction: row;
-    justify-content: center;
-    gap: 12px;
-  }
-  .head h1 {
-    flex: 0 1 auto;
-    min-width: 0;
-    margin-top: 0;
-    font-size: 22px;
-  }
-  /* The recorder: the words to say, and beside them the microphone. */
-  .recorder {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    column-gap: 18px;
-  }
+}
+.place {
+  position: relative;
+  display: block;
+  width: 160px;
+  height: 14px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.4);
+  box-shadow: inset 0 0 0 1px rgb(27 23 59 / 0.18);
+}
+.place i {
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--q-own);
+  translate: -50% -50%;
+}
+.step {
+  display: grid;
+  gap: 10px;
+}
+.choices {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 10px;
+}
+.choices button,
+button.small {
+  min-height: 52px;
+  font-size: 20px;
 }

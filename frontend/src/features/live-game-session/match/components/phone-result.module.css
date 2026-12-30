@@ -1,0 +1,56 @@
+/* A finished challenge in the question frame: the list takes what is left. */
+.stage {
+  flex: 0 0 auto;
+}
+.characters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+}
+.title {
+  margin: 0;
+  font: 400 32px/1.3 var(--look-title-font);
+  overflow-wrap: anywhere;
+}
+.sheet {
+  min-height: 0;
+  flex: 1 1 0;
+}
+.sheet > :first-child {
+  min-height: 0;
+  flex: 1 1 0;
+}
+.list {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 6px;
+}
+.list h2 {
+  margin: 0;
+  font: 400 20px/1.4 var(--look-title-font);
+}
+.list > div {
+  min-height: 0;
+  flex: 1 1 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  text-align: start;
+}
+@media (max-height: 680px) and (max-width: 499px) {
+  .characters > * {
+    width: 64px;
+    height: 64px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
+  .stage {
+    flex: 1 1 0;
+  }
+  .sheet {
+    flex: none;
+  }
+}

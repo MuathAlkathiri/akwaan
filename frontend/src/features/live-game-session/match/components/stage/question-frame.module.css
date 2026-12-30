@@ -248,11 +248,15 @@
   background: var(--look-ink);
   color: #fff;
 }
+.sheet[data-solo="true"] .tray {
+  padding-top: 18px;
+}
 .sheet[data-solo="true"][data-timer="true"] .tray {
   padding-top: 50px;
 }
-.sheet[data-solo="true"] .tray {
-  padding-top: 18px;
+/* A timer with nothing under it yet: just the sheet's edge. */
+.sheet[data-solo="true"][data-timer="true"]:not(:has(.tray)) {
+  min-height: 62px;
 }
 .hint {
   margin: 0;
@@ -505,6 +509,22 @@
 .frame[data-keyboard] .stage[data-picture="true"] .middle {
   padding-top: 4px;
 }
+/* The picture beside the question: stacked, neither would have room. */
+.frame[data-keyboard] .stage[data-picture="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.frame[data-keyboard] .stage[data-picture="true"] .header {
+  grid-column: 1 / -1;
+}
+.frame[data-keyboard] .stage[data-picture="true"] .picture {
+  padding: 4px 12px 40px 0;
+}
+.frame[data-keyboard] .stage[data-picture="true"] .middle {
+  max-height: none;
+  padding: 0 10px 44px;
+}
 .frame[data-keyboard] .prompt {
   font-size: 23px;
   line-height: 1.35;
@@ -553,6 +573,7 @@
   .header {
     min-height: 44px;
     padding-top: 6px;
+    padding-inline-end: 38px;
   }
   .middle {
     gap: 6px;
@@ -677,4 +698,32 @@
   .button:active:not(:disabled) {
     transform: none;
   }
+}
+
+/* ── after a question ──────────────────────────────────────────────────── */
+.navigator {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.points {
+  padding: 8px 18px;
+  font: 900 38px/1 var(--look-number-font);
+}
+/* One of two that can still be changed: the chosen one in this side's colour. */
+.button[aria-pressed="true"] {
+  background: var(--q-own);
+  box-shadow:
+    inset 0 -5px 0 rgb(27 23 59 / 0.3),
+    inset 0 0 0 3px #fff;
+  color: #fff;
+}
+.button[data-rest="true"] {
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.22);
+  color: var(--look-lavender);
 }

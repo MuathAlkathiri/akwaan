@@ -48,6 +48,9 @@ export const CLOSEST_COPY = {
   lockNumber: "ثبّتوا الرقم",
   lockColour: "ثبّتوا اللون",
   lockPlace: "ثبّتوا المكان",
+  lockNote: "ما تقدر تغيّره بعدها",
+  eyesUp: "عيونكم على الشاشة",
+  own: { number: "رقمكم", hue: "لونكم", line: "مكانكم" },
   colourHint: "حرّك المؤشر ولوّنها",
   moving: "يحرّكون المؤشر...",
   choosingColour: "يختارون اللون...",
@@ -214,6 +217,15 @@ export interface ClosestMarker {
   winner: boolean;
 }
 
+/** Where a value stands on the question's line, 0–1. */
+export function closestPlaceOf(
+  value: number,
+  range: { min: number; max: number },
+): number {
+  const span = range.max - range.min;
+  return span > 0 ? Math.max(0, Math.min(1, (value - range.min) / span)) : 0.5;
+}
+
 /**
  * Where each team's pointer lands, read only from the revealed result. No
  * result means no markers: before the reveal nothing on any screen knows
@@ -227,15 +239,13 @@ export function closestMarkers(input: {
 }): ClosestMarker[] {
   const result = input.result;
   if (!result) return [];
-  const span = input.max - input.min;
   return input.teamIds.flatMap((teamId) => {
     const value = result.answers[teamId];
     if (typeof value !== "number") return [];
     return [
       {
         teamId,
-        at:
-          span > 0 ? Math.max(0, Math.min(1, (value - input.min) / span)) : 0.5,
+        at: closestPlaceOf(value, input),
         value,
         distance: result.distances[teamId] ?? null,
         winner: !result.tie && result.winnerTeamId === teamId,
