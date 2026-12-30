@@ -13,8 +13,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { moveMatchPlayer } from "@/features/match-setup";
 import { setTeamCaptain } from "../../api/live-session-api";
 import { LiveSessionContext } from "../../hooks/live-session-context";
+import { localizeMatchError } from "../errors/match-errors";
 import { CrownMark } from "./captain-crown";
 
 /**
@@ -45,6 +47,36 @@ export function useChooseCaptain() {
     }
   };
   return { pending, choose };
+}
+
+/** Moves a player to the other team; the server says when it may. */
+function useMovePlayer() {
+  const live = useContext(LiveSessionContext);
+  const [moving, setMoving] = useState(false);
+  const match = live?.snapshot?.match;
+  const move = async (participantId: string, teamId: string) => {
+    if (!live?.snapshot || !match || moving) return;
+    setMoving(true);
+    try {
+      await moveMatchPlayer({
+        sessionId: live.snapshot.sessionId,
+        participantId,
+        teamId,
+        expectedMatchRevision: match.revision,
+      });
+    } catch (error) {
+      toast.error(localizeMatchError(error).message);
+    } finally {
+      // Read again either way: a refusal often means this screen was behind.
+      live.resync?.();
+      setMoving(false);
+    }
+  };
+  return {
+    moving,
+    move,
+    canMove: match?.availableActions?.includes("match:move-player") ?? false,
+  };
 }
 
 const OPTION =
@@ -223,6 +255,7 @@ export function CaptainControl({ compact = false }: { compact?: boolean }) {
   const allowed = useContext(CaptainControlContext);
   const snapshot = useContext(LiveSessionContext)?.snapshot;
   const { pending, choose } = useChooseCaptain();
+  const { moving, move, canMove } = useMovePlayer();
   if (!allowed) return null;
 
   return (
@@ -262,6 +295,7 @@ export function CaptainControl({ compact = false }: { compact?: boolean }) {
             )
               ? team.captainParticipantId
               : undefined;
+            const other = snapshot.teams.find((one) => one.id !== team.id);
             return (
               <div key={team.id}>
                 <label
@@ -297,6 +331,32 @@ export function CaptainControl({ compact = false }: { compact?: boolean }) {
                   بدون قائد = تناوب تلقائي بين لاعبي الفريق. تقدر تختار لاعبًا
                   غير متصل، وبيستلم أول ما يرجع جهازه.
                 </p>
+                {canMove && other && side.length > 0 && (
+                  <ul
+                    data-testid={`match-move-${team.id}`}
+                    className="mt-2 divide-y"
+                  >
+                    {side.map((person) => (
+                      <li
+                        key={person.id}
+                        className="flex min-h-12 items-center justify-between gap-3 py-0.5"
+                      >
+                        <bdi className="min-w-0 truncate text-body font-bold">
+                          {person.displayName}
+                        </bdi>
+                        <button
+                          type="button"
+                          disabled={moving || pending}
+                          onClick={() => void move(person.id, other.id)}
+                          className="focus-visible:ring-ring min-h-11 flex-none rounded-[12px] border px-3 text-small font-bold focus-visible:ring-2 focus-visible:outline-none disabled:opacity-60"
+                        >
+                          انقله للفريق الثاني
+                          <span className="sr-only">، {person.displayName}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             );
           })}

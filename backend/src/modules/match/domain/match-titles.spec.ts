@@ -45,15 +45,59 @@ const mvpElsewhere = result('one-clue', { playerStats: stats({ b3: 50 }) });
 
 const titles = (
   results: MatchTitlesResultInput[],
-  options: { roster?: MatchTitlesRoster; winner?: string | null } = {},
+  options: {
+    roster?: MatchTitlesRoster;
+    winner?: string | null;
+    playerMoves?: Parameters<typeof computeMatchTitles>[0]['playerMoves'];
+  } = {},
 ) =>
   computeMatchTitles({
     results,
     roster: options.roster ?? roster,
     matchWinnerTeamId: options.winner === undefined ? 'A' : options.winner,
+    playerMoves: options.playerMoves,
   });
 
 describe('computeMatchTitles', () => {
+  describe('a player the host moved to the other team', () => {
+    const captained: MatchTitlesRoster = {
+      ...roster,
+      teams: [
+        { id: 'A', name: 'معذه', captainParticipantId: 'a1' },
+        { id: 'B', name: 'الفريق الثاني', captainParticipantId: 'b1' },
+      ],
+      participants: roster.participants.map((person) =>
+        person.id === 'a2' ? { ...person, teamId: 'B' } : person,
+      ),
+    };
+    const playerMoves = [
+      { participantId: 'a2', fromTeamId: 'A', resultsBefore: 1 },
+    ];
+
+    it('leaves a captained team what they won for it', () => {
+      const played = [
+        result('read-your-opponent', {
+          playerStats: {},
+          teamCaptains: { A: 'a1', B: 'b1' },
+          titleStat: { a2: 3 },
+        }),
+        mvpElsewhere,
+      ];
+      expect(
+        titles(played, { roster: captained, playerMoves })?.awarded[0]?.holder,
+      ).toMatchObject({ kind: 'team', teamId: 'A' });
+    });
+
+    it('names the player, not the new team, as the best of the Match', () => {
+      expect(
+        titles([result('closest', { playerStats: stats({ a2: 9 }) })], {
+          roster: captained,
+          playerMoves,
+        })?.mvp?.holder,
+      ).toMatchObject({ kind: 'player', participantId: 'a2' });
+    });
+  });
+
   describe('an old Match', () => {
     it('has no titles when no result carries player data, and does not throw', () => {
       expect(

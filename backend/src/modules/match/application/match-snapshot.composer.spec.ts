@@ -310,6 +310,7 @@ describe('MatchSnapshotComposer', () => {
       'match:arm-double',
       'match:adjust-score',
       'match:switch-turn',
+      'match:move-player',
       'match:cancel',
     ]);
     expect(playerView.match?.availableActions).toEqual([]);

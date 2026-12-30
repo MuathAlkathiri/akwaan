@@ -100,6 +100,7 @@ import { EraserChallengeLauncher } from './application/eraser-challenge.launcher
 import { TravelCallChallengeLauncher } from './application/travel-call-challenge.launcher';
 import { FirstNoteChallengeLauncher } from './application/first-note-challenge.launcher';
 import { EntitlementsModule } from '../entitlements/entitlements.module';
+import { MoveMatchPlayer } from './application/move-match-player.use-case';
 import { MatchStopTraceRecorder } from './application/match-stop-trace.recorder';
 import { MatchStopTraceRepository } from './persistence/match-stop-trace.repository';
 import {
@@ -188,6 +189,7 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     UnifiedMatchSetupValidator,
     MatchUseCases,
     MatchChallengePauseUseCases,
+    MoveMatchPlayer,
     MiniMatchUseCases,
     MiniMatchSweeper,
     MiniMatchDayRepository,

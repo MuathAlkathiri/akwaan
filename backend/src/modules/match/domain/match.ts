@@ -165,6 +165,17 @@ export interface MatchPausedChallenge extends MatchCurrentChallenge {
   captains?: Record<string, string | null>;
 }
 
+/**
+ * A player the host moved to the other team. The session holds the team they
+ * are on now; this keeps the one they played the earlier results for.
+ */
+export interface MatchPlayerMove {
+  participantId: string;
+  fromTeamId: string;
+  /** How many results were recorded before the move. */
+  resultsBefore: number;
+}
+
 export interface MatchTeamScore {
   teamId: string;
   signedTotal: number;
@@ -302,6 +313,8 @@ export interface MatchState {
    * never sent to a client. Absent on a Match stored before it existed.
    */
   stageHistory?: MatchStageEntry[];
+  /** Players the host moved between challenges, oldest first. */
+  playerMoves?: MatchPlayerMove[];
   teams: MatchTeam[];
   /** Exactly one server-owned Double token per team for the whole Match. */
   teamDoubles: MatchTeamDouble[];
@@ -353,6 +366,7 @@ export interface MatchState {
 const MAX_PROCESSED_COMMANDS = 200;
 /** Twelve challenges enter about 48 stages; the rest is room for cancelled ones. */
 const MAX_STAGE_HISTORY = 200;
+const MAX_PLAYER_MOVES = 100;
 const NEXT_CHALLENGE_DOUBLE_POSITION = '__next__';
 
 /**
@@ -1393,6 +1407,53 @@ export class Match {
     return { paused: true };
   }
 
+  /** Whether nobody is in a challenge, preparing one, or owed a paused one. */
+  assertBetweenChallenges(): void {
+    if (this.state.pausedChallenge) {
+      throw new MatchDomainError(
+        'MATCH_MOVE_WHILE_PAUSED',
+        'A paused challenge would resume with the wrong turns',
+      );
+    }
+    if (
+      this.state.status !== MatchStatus.ACTIVE ||
+      (this.state.stage !== MatchStage.BOARD &&
+        this.state.stage !== MatchStage.CHALLENGE_RESULT)
+    ) {
+      throw new MatchDomainError(
+        'MATCH_MOVE_NOT_BETWEEN_CHALLENGES',
+        `A player is moved between challenges, not from ${this.state.stage}`,
+      );
+    }
+  }
+
+  /**
+   * Notes that the host moved a player. The revision it raises is the point:
+   * a challenge being prepared at the same moment read the old teams, and its
+   * own save now fails instead of starting with them.
+   */
+  recordPlayerMove(input: {
+    commandId: string;
+    participantId: string;
+    fromTeamId: string;
+  }): void {
+    if (this.replay(input.commandId)) return;
+    this.assertBetweenChallenges();
+    this.state.playerMoves = [
+      ...(this.state.playerMoves ?? []),
+      {
+        participantId: input.participantId,
+        fromTeamId: input.fromTeamId,
+        resultsBefore: this.state.challengeResults.length,
+      },
+    ].slice(-MAX_PLAYER_MOVES);
+    this.commit(input.commandId);
+  }
+
+  get playerMoves(): readonly MatchPlayerMove[] {
+    return this.state.playerMoves ?? [];
+  }
+
   /**
    * Picks the paused challenge up again from its own position on the board.
    * The runtime is resumed by the caller once this is saved.
@@ -1759,6 +1820,9 @@ export class Match {
               ...entry,
             })),
           }
+        : {}),
+      ...(this.state.playerMoves
+        ? { playerMoves: this.state.playerMoves.map((move) => ({ ...move })) }
         : {}),
       teams: this.state.teams.map((team) => ({ ...team })),
       teamDoubles: this.state.teamDoubles.map((token) => ({ ...token })),

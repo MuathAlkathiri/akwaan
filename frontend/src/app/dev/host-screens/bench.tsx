@@ -59,6 +59,7 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  *   so the moment stays for a screenshot.
  * `?screen=waiting[&room=empty|one|four|full][&long=20]` — the room on the TV
  *   (batch 3): nobody, one player, two a side (default), six a side
+ * `&moved=<id>` — the host moved this player to the other team
  * `&captain=none|<id>` — no captains, or another player as the first team's
  * `?screen=waiting&surface=phone&as=p-a2[&room=…]` — that player's phone in
  *   the room (JoinWait); `&offline=1` — the same phone with its connection gone
@@ -128,6 +129,8 @@ interface PreflightOptions {
   as?: string;
   /** Players in the room, for the waiting screen. */
   roomSize?: number;
+  /** The player the host moved to the other team. */
+  moved?: string;
   /** The first team's captain; `null` = neither team has one. */
   captain?: string | null;
 }
@@ -544,6 +547,7 @@ function buildSnapshot(
       "match:continue",
       "match:adjust-score",
       "match:switch-turn",
+      ...(screen === "board" || screen === "result" ? ["match:move-player"] : []),
       ...(screen === "waiting" ? ["match:change-scopes"] : []),
       ],
   } as unknown as LiveSessionMatchSnapshot;
@@ -600,7 +604,11 @@ function buildSnapshot(
       { id: "team-b", name: teamBName, active: true, colorId: "mint", ...captainOf("p-b1"), clock: teamClock("team-b", clocks.b) },
     ],
     ...(extras?.bombResult ? { bombResult: extras.bombResult } : {}),
-    participants: PARTICIPANTS.slice(0, options.roomSize ?? 4),
+    participants: PARTICIPANTS.slice(0, options.roomSize ?? 4).map((person) =>
+      person.id === options.moved
+        ? { ...person, teamId: person.teamId === "team-a" ? "team-b" : "team-a" }
+        : person,
+    ),
     readiness: {
       canMarkSessionReady: true,
       readyPlayers: 4,
@@ -748,6 +756,7 @@ function MatchBench({ screen }: { screen: string }) {
     params.get("surface") === "phone" ? (params.get("as") ?? undefined) : undefined;
   const roomSize = ROOM_SIZE[params.get("room") ?? "four"] ?? 4;
   const captainParam = params.get("captain");
+  const moved = params.get("moved") ?? undefined;
   const offline = params.get("offline") === "1";
   // `&refuse=<CODE>`: every gameplay command is refused with that code, so a
   // phone's refusal copy can be looked at without a server.
@@ -805,8 +814,9 @@ function MatchBench({ screen }: { screen: string }) {
         ...(asParam ? { as: asParam } : {}),
         ...(phoneState ? { phoneRuntime: phoneState.runtime } : {}),
         roomSize,
+        ...(moved ? { moved } : {}),
       }),
-    [screen, mechanic, variant, lobby, world, longName, twenty, turn, phoneState, picker, asParam, roomSize, captainParam],
+    [screen, mechanic, variant, lobby, world, longName, twenty, turn, phoneState, picker, asParam, roomSize, captainParam, moved],
   );
   // The bench's clock stands still at the snapshot's own instant, so a
   // countdown reads the same in every screenshot.
