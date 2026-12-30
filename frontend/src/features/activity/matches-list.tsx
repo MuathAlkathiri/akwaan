@@ -52,6 +52,13 @@ export function MatchesList({
       ? "—"
       : ids.map((id) => worlds?.find((world) => world.id === id)?.name ?? "عالم محذوف").join("، ");
 
+  const stageColumn = {
+    key: "stage",
+    header: "وين واقفة",
+    className: accountId ? "min-w-[12rem]" : "whitespace-nowrap",
+    cell: (row: AdminMatch) => <StageCell match={row} withStop={Boolean(accountId)} />,
+  };
+
   if (matches.isError) {
     return <AdminErrorBanner message="ما قدرنا نجيب المباريات." onRetry={() => void matches.refetch()} />;
   }
@@ -102,6 +109,8 @@ export function MatchesList({
                   return <AdminStatusChip tone={status.tone}>{status.label}</AdminStatusChip>;
                 },
               },
+              // Without the owner beside it, the stop line must fit a phone unscrolled.
+              ...(accountId ? [stageColumn] : []),
               {
                 key: "score",
                 header: "النتيجة",
@@ -115,12 +124,7 @@ export function MatchesList({
                   </div>
                 ),
               },
-              {
-                key: "stage",
-                header: "وين واقفة",
-                className: accountId ? "min-w-[13rem]" : "whitespace-nowrap",
-                cell: (row) => <StageCell match={row} withStop={Boolean(accountId)} />,
-              },
+              ...(accountId ? [] : [stageColumn]),
               {
                 key: "worlds",
                 header: "العوالم",
