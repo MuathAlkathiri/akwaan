@@ -686,6 +686,7 @@ export class MatchSnapshotComposer
       results: match.challengeResults,
       roster,
       matchWinnerTeamId: match.result().winnerTeamId,
+      playerMoves: match.playerMoves,
     });
   }
 
@@ -752,13 +753,18 @@ export class MatchSnapshotComposer
           'match:arm-double',
           'match:adjust-score',
           'match:switch-turn',
+          'match:move-player',
           'match:cancel',
         ];
       case MatchStage.CHALLENGE:
         return ['match:pause-challenge', 'match:cancel'];
       case MatchStage.CHALLENGE_RESULT:
-        // One action, and it is the only way off this stage.
-        return ['match:continue-from-result', 'match:cancel'];
+        // One action is the way off this stage; moving a player stays on it.
+        return [
+          'match:continue-from-result',
+          'match:move-player',
+          'match:cancel',
+        ];
       default:
         return [];
     }

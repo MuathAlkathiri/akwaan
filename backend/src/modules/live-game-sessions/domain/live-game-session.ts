@@ -705,6 +705,50 @@ export class LiveGameSession {
   }
 
   /**
+   * The host moving a player to the other team once the Match is running.
+   *
+   * Its own command, so the lobby's window stays the only one a player's
+   * «بدّل فريقك» can reach. When a move is safe is the Match's to say: this
+   * session cannot see whether a challenge is in play. The side that loses the
+   * player must still have a phone here, or it could not play on.
+   */
+  moveParticipantDuringMatch(
+    participantId: string,
+    teamId: string,
+    now: Date,
+  ): void {
+    this.assertStatus(['active'], now);
+    const participant = this.activeParticipant(participantId);
+    this.requireTeam(teamId);
+    // One player is the whole side there, and the side carries their name.
+    if (this.onPhonesOnly) throw new LiveSessionForbiddenError();
+    if (participant.role !== 'team-player' || !participant.teamId) {
+      throw new LiveSessionDomainError(
+        'PARTICIPANT_NOT_TEAM_PLAYER',
+        'Only team players may be assigned to teams',
+      );
+    }
+    if (participant.teamId === teamId) return;
+    const stays = this.state.participants.some(
+      (other) =>
+        other.id !== participantId &&
+        other.role === 'team-player' &&
+        !other.removedAt &&
+        other.teamId === participant.teamId &&
+        other.connected,
+    );
+    if (!stays) {
+      throw new LiveSessionDomainError(
+        'TEAM_WOULD_BE_EMPTY',
+        'The team would be left with no connected player',
+      );
+    }
+    this.clearCaptaincy(participantId);
+    participant.teamId = teamId;
+    this.state.lastTransitionAt = now;
+  }
+
+  /**
    * Names a team's captain, or clears it with `undefined`.
    *
    * Allowed mid-Match, not only in the lobby. The captain used to be locked

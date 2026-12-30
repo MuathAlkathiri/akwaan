@@ -30,6 +30,12 @@ const messages: Record<string, string> = {
   MATCH_CONCURRENT_MODIFICATION: "سبقكم جهاز ثاني. نجيب آخر حالة الحين.",
   MATCH_PICK_FORBIDDEN: "الاختيار لغيرك هالمرة.",
 
+  // The host moving a player to the other team between challenges.
+  MATCH_MOVE_NOT_BETWEEN_CHALLENGES: "النقل بين التحديات بس.",
+  MATCH_MOVE_WHILE_PAUSED: "فيه تحدي موقّف. كمّلوه أول، وبعدها انقل اللاعب.",
+  TEAM_WOULD_BE_EMPTY: "ما ينفع، فريقه بيبقى بدون لاعب متصل.",
+  TEAM_FULL: "الفريق الثاني مليان.",
+
   // Changing a World's Scopes in the waiting room.
   MATCH_SCOPES_LOCKED: "بدأت المباراة، وما عاد تتغيّر النطاقات.",
   MATCH_REPLAY_SCOPES_FIXED:

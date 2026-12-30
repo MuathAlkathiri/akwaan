@@ -42,12 +42,14 @@ import {
 import { CreateSessionJoinAccess } from '../../src/modules/live-game-sessions/application/live-session-join-access.use-cases';
 import {
   JoinLiveSession,
+  ReconnectLiveParticipant,
   SetParticipantReadiness,
 } from '../../src/modules/live-game-sessions/application/live-participant.use-cases';
 import { UpdateParticipantPresence } from '../../src/modules/live-game-sessions/application/update-participant-presence.use-case';
 import { GameplayInteractionUseCases } from '../../src/modules/live-game-sessions/application/gameplay-interaction.use-cases';
 import { PresentationReady } from '../../src/modules/live-game-sessions/application/gameplay-runtime.lifecycle';
 import { ryoAssignedParticipants } from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
+import { parseTeamActionAssignments } from '../../src/modules/live-game-sessions/domain/team-action-assignment';
 import { LiveSessionActor } from '../../src/modules/live-game-sessions/application/live-session-actor';
 import { LiveGameSessionSnapshot } from '../../src/modules/live-game-sessions/application/live-game-session.snapshot';
 import { MATCH_CHANGED_EVENT } from '../../src/modules/match/application/match-transition.notifier';
@@ -377,7 +379,7 @@ describe('Unified Match API integration', () => {
       expectedRevision: await sessionRevision(sessionId),
       commandId: uuid(),
     });
-    return { sessionId, teamIds, participants };
+    return { sessionId, teamIds, participants, joinCode: access.joinCode };
   };
 
   const sessionRevision = async (sessionId: string): Promise<number> => {
@@ -673,6 +675,7 @@ describe('Unified Match API integration', () => {
       'match:arm-double',
       'match:adjust-score',
       'match:switch-turn',
+      'match:move-player',
       'match:cancel',
     ]);
     // The toss is settled server-side and simply reported.
@@ -1191,6 +1194,77 @@ describe('Unified Match API integration', () => {
       expect(playable.match.currentChallenge).toMatchObject({
         occurrenceIndex: 2,
       });
+    });
+  });
+
+  it('moves a player between challenges, and the next one plays the new teams', async () => {
+    const { sessionId, teamIds, participants, joinCode } = await startSession();
+    const created = await createUnified(sessionId);
+    const [from, to] = teamIds;
+    const joined = await app.get(JoinLiveSession).execute({
+      joinCode,
+      displayName: 'Player 3',
+      requestedTeamId: from,
+      joinRequestId: uuid(),
+    });
+    const moved = joined.participantId;
+    await app
+      .get(UpdateParticipantPresence)
+      .connected(sessionId, moved, `test-socket-${moved}`);
+    const move = async (participantId: string, teamId: string) =>
+      bearer(
+        http().post(
+          matchRoute(sessionId, `/unified/players/${participantId}/team`),
+        ),
+      ).send({
+        commandId: uuid(),
+        expectedMatchRevision: (await snapshotOf(sessionId)).match.revision,
+        teamId,
+      });
+
+    // Not reachable with a phone's own credential.
+    await http()
+      .post(matchRoute(sessionId, `/unified/players/${moved}/team`))
+      .set('Authorization', `Bearer ${joined.credential}`)
+      .send({
+        commandId: uuid(),
+        expectedMatchRevision: created.match.revision,
+        teamId: to,
+      })
+      .expect(401);
+
+    expect((await move(moved, to)).status).toBe(201);
+    // The same phone, coming back with the credential it already holds.
+    const back = await app
+      .get(ReconnectLiveParticipant)
+      .execute(joined.credential);
+    expect(
+      back.snapshot.participants.find((person) => person.id === moved)?.teamId,
+    ).toBe(to);
+
+    // The one left on the first team may not follow.
+    const [alone] = participants;
+    const refused = await move(alone.actorId, to);
+    expect(refused.body).toMatchObject({ code: 'TEAM_WOULD_BE_EMPTY' });
+
+    await launchUnified(sessionId, {
+      occurrenceIndex: 0,
+      slotKey: WorldChallengeSlotKey.SLOT_2,
+    });
+    const runtime = (await app
+      .get<GameplayRuntimeRepository>(GAMEPLAY_RUNTIME_REPOSITORY)
+      .findBySessionId(sessionId))!.serialize();
+    const { rotations } = parseTeamActionAssignments(
+      runtime.runtimeState.teamActionJson,
+    );
+    const orderOf = (teamId: string) =>
+      rotations.find((rotation) => rotation.teamId === teamId)?.order;
+    expect(orderOf(to)).toContain(moved);
+    expect(orderOf(from)).toEqual([alone.actorId]);
+
+    const during = await move(moved, from);
+    expect(during.body).toMatchObject({
+      code: 'MATCH_MOVE_NOT_BETWEEN_CHALLENGES',
     });
   });
 
