@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 import { Bell, BellOff, Volume2, VolumeX } from "lucide-react";
 
 import look from "@/components/look/look.module.css";
@@ -10,6 +10,10 @@ import { teamIdentityOf } from "@/lib/team-identity";
 import { useCrowned } from "./match-end-pieces";
 import { unlockHostSound, usePhoneSoundUnlock } from "./host-sound";
 import { PhoneFrameHeader } from "./stage/phone-frame";
+import {
+  QuestionHeaderProvider,
+  type QuestionHeader,
+} from "./stage/question-frame";
 import {
   PhoneSoundProvider,
   useGameSoundPreference,
@@ -273,6 +277,34 @@ export function MobileGameplayShell({
         }
       : undefined;
 
+  // A question's frame draws the names and the score on its own stage, so the
+  // shell's row steps aside while one is up. Counted: the next frame can mount
+  // before the last one has gone.
+  const [questionFrames, setQuestionFrames] = useState(0);
+  const claimHeader = useCallback(() => {
+    setQuestionFrames((count) => count + 1);
+    return () => setQuestionFrames((count) => count - 1);
+  }, []);
+  const bell = turnAlert && !endOnStage && <TurnAlertSwitch compact />;
+  const questionHeader: QuestionHeader | undefined =
+    framed && team && identity && snapshot
+      ? {
+          own: { name: team.name, slot: identity.slot },
+          ...(otherTeam
+            ? {
+                other: {
+                  name: otherTeam.name,
+                  slot: teamIdentityOf(otherTeam.id, snapshot.teams).slot,
+                },
+              }
+            : {}),
+          ...(score ? { score } : {}),
+          start: sounds && <GameSoundSwitch />,
+          end: bell,
+          claim: claimHeader,
+        }
+      : undefined;
+
   return (
     <MobileSurfaceContext.Provider value={true}>
       <PhoneSoundProvider value={sounds}>
@@ -302,7 +334,7 @@ export function MobileGameplayShell({
           {/* Header and team strip stay pinned while a tall mechanic scrolls:
           a player must never have to scroll up to find out which side they
           are on. */}
-          {framed && team && identity ? (
+          {framed && questionFrames > 0 ? null : framed && team && identity ? (
             <div
               data-testid="mobile-shell-team"
               data-team-id={team.id}
@@ -318,7 +350,7 @@ export function MobileGameplayShell({
                       end: (
                         <>
                           {sounds && <GameSoundSwitch />}
-                          {!endOnStage && <TurnAlertSwitch compact />}
+                          {bell}
                         </>
                       ),
                     }
@@ -417,7 +449,9 @@ export function MobileGameplayShell({
               "[&>main]:flex [&>main]:min-h-0 [&>main]:flex-1 [&>main]:flex-col",
             )}
           >
-            {children}
+            <QuestionHeaderProvider value={questionHeader}>
+              {children}
+            </QuestionHeaderProvider>
           </div>
 
           {/* One control for every mechanic.
