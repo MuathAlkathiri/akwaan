@@ -52,6 +52,44 @@ describe('presenting without a TV', () => {
     expect(runtime.areAllRequiredSurfacesReady()).toBe(true);
   });
 
+  it('hears a phone once, whichever phone spoke last', () => {
+    const runtime = bomb(PHONES);
+    ready(runtime, 'phone-a');
+    ready(runtime, 'phone-b');
+    const { revision } = runtime;
+    ready(runtime, 'phone-a');
+    ready(runtime, 'phone-b');
+    expect(runtime.revision).toBe(revision);
+  });
+
+  it('hears nothing more from a phone once the challenge has begun', () => {
+    // No holder setup, so nothing holds the activation.
+    const runtime = bomb(PHONES);
+    ready(runtime, 'phone-a');
+    ready(runtime, 'phone-b');
+    runtime.activatePresentation('activate', 'phone-b', NOW);
+    expect(runtime.serialize().presentationActivatedAt).toBeDefined();
+    const { revision } = runtime;
+    ready(runtime, 'phone-a');
+    runtime.activatePresentation('late', 'phone-a', NOW);
+    expect(runtime.revision).toBe(revision);
+  });
+
+  it('hears a phone again on a new connection', () => {
+    const runtime = bomb(PHONES);
+    ready(runtime, 'phone-a');
+    const { revision } = runtime;
+    runtime.recordSurfaceReady(
+      'shared',
+      'a-new-socket',
+      'ready-again',
+      'phone-a',
+      NOW,
+      'phone-a',
+    );
+    expect(runtime.revision).toBe(revision + 1);
+  });
+
   it('keeps waiting for the TV in a Match that has one', () => {
     const runtime = bomb();
     expect(runtime.requiredPresentationSurfaces()).toEqual([

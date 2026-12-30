@@ -479,6 +479,7 @@ export function ClosestGameplayPanel({
   // second tap could queue a second command, and is released by the server's own
   // submission status.
   const [sending, setSending] = useState(false);
+  const [estimateSentAt, setEstimateSentAt] = useState<number>();
   const [voiceError, setVoiceError] = useState<string | null>(null);
   /** What this phone sent, until the server's own state says so too. */
   const [localVoiceSubmitted, setLocalVoiceSubmitted] = useState<
@@ -675,6 +676,7 @@ export function ClosestGameplayPanel({
   // estimate into the next item, even when the server advances without remounting.
   useEffect(() => {
     setEstimate(item?.slider ? String(seedClosestEstimate(item.slider)) : "");
+    setEstimateSentAt(undefined);
     setSending(false);
     setVoiceError(null);
     setLocalVoiceSubmitted(null);
@@ -689,10 +691,21 @@ export function ClosestGameplayPanel({
     if (ownSubmitted) setSending(false);
   }, [ownSubmitted]);
 
+  // A number that never came back must not leave the button dead.
+  useEffect(() => {
+    if (estimateSentAt === undefined) return;
+    const timer = setTimeout(() => {
+      setEstimateSentAt(undefined);
+      setSending(false);
+    }, 5_000);
+    return () => clearTimeout(timer);
+  }, [estimateSentAt]);
+
   const submitEstimate = () => {
     const value = Number(estimate);
     if (sending || !hasEstimate) return;
     setSending(true);
+    setEstimateSentAt(Date.now());
     gameplayCommand("gameplay-command", {
       roundId: round?.id,
       commandType: "submit-estimate",

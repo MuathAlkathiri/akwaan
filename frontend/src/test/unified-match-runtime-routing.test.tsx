@@ -912,6 +912,37 @@ describe("fair-start presentation acknowledgement", () => {
     expect(ack).not.toHaveBeenCalled();
   });
 
+  it("acknowledges the opening once per connection, however often the revision moves", async () => {
+    // Two phones hold a challenge's opening together. One phone's word raises
+    // the revision; answering that with another word is how both kept talking.
+    const { socketAck, rerenderWith } = socketHarness(
+      gameplaySnapshot({ modeKey: "bomb", presentationSurface: true }),
+    );
+    await waitFor(() => expect(socketAck).toHaveBeenCalledTimes(1));
+    for (const runtimeRevision of [8, 9, 10]) {
+      rerenderWith(
+        gameplaySnapshot({
+          modeKey: "bomb",
+          presentationSurface: true,
+          runtimeRevision,
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    expect(socketAck).toHaveBeenCalledTimes(1);
+
+    // A new connection is one the server has not heard from.
+    rerenderWith(
+      gameplaySnapshot({
+        modeKey: "bomb",
+        presentationSurface: true,
+        runtimeRevision: 11,
+      }),
+      2,
+    );
+    await waitFor(() => expect(socketAck).toHaveBeenCalledTimes(2));
+  });
+
   // ── Recurring generation-aware acknowledgement (Batch B) ──────────────────
   const recurring = (
     generation: number,

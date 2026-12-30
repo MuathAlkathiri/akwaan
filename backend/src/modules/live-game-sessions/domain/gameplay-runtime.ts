@@ -565,6 +565,7 @@ export class GameplayRuntime {
     now: Date,
   ): readonly GameplaySessionEffect[] {
     if (this.state.presentationActivatedAt) {
+      if (this.state.phones?.length) return [];
       this.commit(
         'presentation-activated',
         commandId,
@@ -925,7 +926,22 @@ export class GameplayRuntime {
     now: Date,
     participantId?: string,
   ): void {
+    // With no TV two phones hold the one surface, and a word that arrives after
+    // the challenge has begun is about a wait that is over.
+    if (this.state.phones?.length && this.state.presentationActivatedAt) return;
     const existing = this.state.presentationReady ?? [];
+    // Already given on this connection. Compared entry by entry: rebuilding the
+    // list moved a repeat to its end, so with two phones every repeat looked
+    // new, raised the revision, and made the other phone repeat itself.
+    if (
+      existing.some(
+        (entry) =>
+          entry.capability === capability &&
+          entry.connectionId === connectionId &&
+          entry.participantId === participantId,
+      )
+    )
+      return;
     const next = [
       ...existing.filter(
         (entry) =>
@@ -938,7 +954,6 @@ export class GameplayRuntime {
         ...(participantId ? { participantId } : {}),
       },
     ];
-    if (JSON.stringify(existing) === JSON.stringify(next)) return;
     this.state.presentationReady = next;
     if (participantId) {
       let acknowledged: string[] = [];
