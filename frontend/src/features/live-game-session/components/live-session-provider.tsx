@@ -23,6 +23,7 @@ import {
   pickNextChallenge,
   startPickedChallenge,
 } from "@/features/match-setup/api/unified-match.api";
+import { sendMiniMatch } from "@/features/mini-match/mini-match.api";
 import {
   LiveSessionContext,
   type GameplayCommandDelivery,
@@ -270,6 +271,30 @@ export function LiveSessionProvider({
     [adoptSnapshot, participantCredential],
   );
 
+  const miniMatch = useMemo(() => {
+    if (!participantCredential) return undefined;
+    const send = async (
+      action: Parameters<typeof sendMiniMatch>[2],
+      body?: Record<string, unknown>,
+    ) =>
+      adoptSnapshot(
+        await sendMiniMatch(sessionId, participantCredential, action, body),
+      );
+    return {
+      begin: () => send("begin"),
+      changeScopes: (input: {
+        commandId: string;
+        selectedScopeIds: string[];
+      }) =>
+        send("scopes", {
+          ...input,
+          expectedMatchRevision: snapshotRef.current?.match?.revision,
+        }),
+      finish: () => send("continue"),
+      end: () => send("end"),
+    };
+  }, [adoptSnapshot, participantCredential, sessionId]);
+
   const sendContentSignal = useMemo(
     () =>
       participantCredential
@@ -496,6 +521,7 @@ export function LiveSessionProvider({
       pickNextChallenge: pickChallenge,
       startPickedChallenge: startChallenge,
       chooseOwnTeam: switchOwnTeam,
+      miniMatch,
     }),
     [
       command,
@@ -519,6 +545,7 @@ export function LiveSessionProvider({
       pickChallenge,
       startChallenge,
       switchOwnTeam,
+      miniMatch,
     ],
   );
 

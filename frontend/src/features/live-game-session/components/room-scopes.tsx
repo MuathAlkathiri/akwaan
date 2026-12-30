@@ -13,7 +13,9 @@ import {
 } from "@/features/worlds/hooks/use-player-catalog";
 import type { PlayableWorld } from "@/features/worlds/types";
 import { isSelectableScope } from "@/features/worlds/utils/scopes";
+import { cn } from "@/lib/utils";
 import { useLiveSession } from "../hooks/live-session-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
 import { localizeMatchError } from "../match/errors/match-errors";
 import type { LiveSessionMatchSnapshot } from "../match/types";
 import styles from "./room-scopes.module.css";
@@ -32,20 +34,26 @@ export function RoomScopes() {
   const { snapshot } = useLiveSession();
   const occurrences = snapshot?.match?.unified.occurrences ?? [];
   const worlds = usePlayableWorlds().data;
+  const phonesOnly = usePhonesOnly();
+  // What an account has used up; a mini match has no account to ask about.
   const availability = useScopeAvailability(
-    occurrences.map((occurrence) => occurrence.worldId),
+    phonesOnly ? [] : occurrences.map((occurrence) => occurrence.worldId),
   );
   if (!occurrences.length) return null;
 
-  const canChange = snapshot!.match!.availableActions.includes(CHANGE_SCOPES);
+  const canChange = phonesOnly
+    ? phonesOnly.isHost && snapshot!.status === "waiting"
+    : snapshot!.match!.availableActions.includes(CHANGE_SCOPES);
   return (
     <section
       aria-labelledby="room-scopes-title"
       data-testid="room-scopes"
       className={styles.row}
     >
-      <h2 id="room-scopes-title">عوالمكم ونطاقاتها</h2>
-      <ul>
+      <h2 id="room-scopes-title">
+        {occurrences.length === 1 ? "عالمكم ونطاقاته" : "عوالمكم ونطاقاتها"}
+      </h2>
+      <ul className={cn(occurrences.length === 1 && "!grid-cols-1")}>
         {occurrences.map((occurrence) => (
           <RoomWorld
             key={occurrence.occurrenceIndex}
@@ -132,7 +140,7 @@ function RoomWorld({
 
 /** Saves a World's new four, or answers why the server would not. */
 function useScopeChange({ occurrenceIndex, selectedScopeIds }: Occurrence) {
-  const { snapshot, adoptSnapshot, resync } = useLiveSession();
+  const { snapshot, adoptSnapshot, resync, miniMatch } = useLiveSession();
   // One choice, one command: a send whose answer was lost is sent again as is.
   const command = useRef({ choice: "", id: "" });
 
@@ -142,15 +150,22 @@ function useScopeChange({ occurrenceIndex, selectedScopeIds }: Occurrence) {
     if (command.current.choice !== choice)
       command.current = { choice, id: crypto.randomUUID() };
     try {
-      adoptSnapshot?.(
-        await changeOccurrenceScopes({
-          sessionId: snapshot!.sessionId,
-          expectedMatchRevision: snapshot!.match!.revision,
-          occurrenceIndex,
-          selectedScopeIds: scopeIds,
+      if (snapshot!.screens === "phones") {
+        await miniMatch?.changeScopes({
           commandId: command.current.id,
-        }),
-      );
+          selectedScopeIds: scopeIds,
+        });
+      } else {
+        adoptSnapshot?.(
+          await changeOccurrenceScopes({
+            sessionId: snapshot!.sessionId,
+            expectedMatchRevision: snapshot!.match!.revision,
+            occurrenceIndex,
+            selectedScopeIds: scopeIds,
+            commandId: command.current.id,
+          }),
+        );
+      }
       command.current = { choice: "", id: "" };
       return undefined;
     } catch (error) {

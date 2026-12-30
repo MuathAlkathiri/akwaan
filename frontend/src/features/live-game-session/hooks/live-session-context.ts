@@ -47,6 +47,20 @@ export interface GameplayCommandDelivery {
   canResend?: (latest: LiveSessionSnapshot) => boolean;
 }
 
+export interface MiniMatchCommands {
+  /** The first player starts the game. */
+  begin: () => Promise<void>;
+  /** The first player changes the World's four Scopes. */
+  changeScopes: (input: {
+    commandId: string;
+    selectedScopeIds: string[];
+  }) => Promise<void>;
+  /** From the last challenge's result to the end. */
+  finish: () => Promise<void>;
+  /** Ends the game when the other player has been gone two minutes. */
+  end: () => Promise<void>;
+}
+
 export interface LiveSessionContextValue {
   snapshot?: LiveSessionSnapshot;
   connection: LiveSessionConnectionState;
@@ -157,6 +171,11 @@ export interface LiveSessionContextValue {
   startPickedChallenge?: (input: { commandId: string }) => Promise<void>;
   /** «بدّل فريقك»: this phone's player moves to `teamId`. Phone only. */
   chooseOwnTeam?: (participantId: string, teamId: string) => Promise<void>;
+  /**
+   * A Match on phones only: what its players ask for in place of a host. Phone
+   * only; the server refuses it in every other room.
+   */
+  miniMatch?: MiniMatchCommands;
 }
 
 export const LiveSessionContext = createContext<LiveSessionContextValue | null>(

@@ -149,6 +149,7 @@ export function JoinNameStep({
   characterLost,
   notice,
   team,
+  onlyStep = false,
   onChangeTeam,
   nextLabel = "التالي",
   busy,
@@ -166,6 +167,8 @@ export function JoinNameStep({
   notice?: string;
   /** The team this player's QR already chose: this screen is then the join. */
   team?: { name: string; slot: TeamSlot };
+  /** No team is asked for after it, so there is no second step to count. */
+  onlyStep?: boolean;
   /** Left out when there is no other team with room. */
   onChangeTeam?: () => void;
   nextLabel?: string;
@@ -174,7 +177,7 @@ export function JoinNameStep({
 }) {
   return (
     <JoinPhone testId="join-name">
-      <JoinHeader {...(team ? {} : { step: 1 as const })} />
+      <JoinHeader {...(team || onlyStep ? {} : { step: 1 as const })} />
       <form
         noValidate
         onSubmit={(event) => {
