@@ -48,7 +48,9 @@ import {
   ChallengeTvCount,
 } from "../match/components/stage/challenge-count-screens";
 import { useStageRayColor } from "../match/components/stage/stage-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
 import {
+  BOMB_ALONE,
   BOMB_COPY,
   BOMB_LAST_BEAT_PHASE,
   bombAtLine,
@@ -203,6 +205,8 @@ export function BombGameplayPanel({
   // Which surface is rendering this, from the shell that mounted it. The shared
   // screen reads `false` and keeps its existing room presentation untouched.
   const phone = useMobileSurface();
+  // No TV: this phone also shows what the room would have read there.
+  const alone = usePhonesOnly();
   const [answer, setAnswer] = useState("");
   // One guard for every answer path. Typing, Enter and a final voice transcript
   // all converge on `submitAnswer`, so closing the window there closes it for
@@ -281,7 +285,7 @@ export function BombGameplayPanel({
   // screen hears of it, with the few after it on the room's screen.
   const next = bombItemOf(runtime);
   // A phone that will not hold the bomb never draws that picture.
-  const drawsNext = !phone || canSubmit || canSkip;
+  const drawsNext = !phone || Boolean(alone) || canSubmit || canSkip;
   const { isReady, pictureOf } = useBombMedia(
     !drawsNext
       ? []
@@ -931,7 +935,14 @@ export function BombGameplayPanel({
       return (
         <BombPhoneBoom
           title={bombBoomTitle(loser?.name ?? teamName(moment.loserTeamId))}
-          {...(winner ? { line: bombWinnerLine(winner.name) } : {})}
+          {...(winner
+            ? {
+                line:
+                  alone && winner.id === ownTeamId
+                    ? BOMB_ALONE.won
+                    : bombWinnerLine(winner.name),
+              }
+            : {})}
           {...(moment.answer ? { answer: moment.answer } : {})}
         />
       );
@@ -952,8 +963,36 @@ export function BombGameplayPanel({
             : {})}
           {...(role === "waiting"
             ? {
-                line: BOMB_COPY.waitLine,
+                // Said before the answer, not beside it.
+                ...(!alone
+                  ? { line: BOMB_COPY.waitLine }
+                  : beat
+                    ? {}
+                    : { line: BOMB_ALONE.waitLine(teamName(shownTeamId)) }),
                 ...(ownSide ? { stoppedSeconds: ownSide.seconds } : {}),
+              }
+            : {})}
+          {...(alone
+            ? {
+                stoppedLabel: BOMB_ALONE.stoppedAt,
+                question: {
+                  prompt: item.prompt,
+                  ...(item.type === "image" && mediaUrl
+                    ? {
+                        picture: (
+                          <BombPhonePicture
+                            key={`${item.index}:${mediaUrl}`}
+                            url={mediaUrl}
+                            alt={item.altText}
+                            decoded={pictureOf(mediaUrl)}
+                          />
+                        ),
+                      }
+                    : {}),
+                  ...(moment.kind === "beat" && moment.answer
+                    ? { answer: moment.answer }
+                    : {}),
+                },
               }
             : {})}
         />
@@ -1012,7 +1051,15 @@ export function BombGameplayPanel({
         seconds={activeSide?.seconds ?? clockSeconds}
         share={share}
         hurry={hurry}
-        {...(other ? { otherLine: bombOtherLeftLine(other.name, other.seconds) } : {})}
+        {...(other
+          ? {
+              otherLine: (alone ? BOMB_ALONE.otherLeft : bombOtherLeftLine)(
+                other.name,
+                other.seconds,
+              ),
+              ...(alone ? { throwLabel: BOMB_ALONE.throwAt(other.name) } : {}),
+            }
+          : {})}
         {...(item.type === "image" && mediaUrl
           ? {
               picture: (
@@ -1033,7 +1080,7 @@ export function BombGameplayPanel({
                   role="status"
                   className="m-0 flex min-h-[clamp(120px,24dvh,190px)] items-center justify-center text-center font-play text-[20px] font-bold text-[color:var(--look-ink)]"
                 >
-                  انتهى وقتكم. نحسب النتيجة…
+                  {alone ? BOMB_ALONE.timeUp : "انتهى وقتكم. نحسب النتيجة…"}
                 </p>
               ),
             }

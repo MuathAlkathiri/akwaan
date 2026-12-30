@@ -67,6 +67,10 @@ export interface LiveGameSessionSnapshot {
    * across (`POST /live-game-sessions/join/follow`) instead of scanning again.
    */
   nextSessionId?: string;
+  /** Present when there is no TV: the players' phones are the only screens. */
+  screens?: 'phones';
+  /** With `screens`: the player whose phone starts the game. */
+  hostParticipantId?: string;
   result?: {
     reason: string;
     winnerTeamId?: string;
@@ -169,6 +173,10 @@ export class LiveGameSessionSnapshotMapper {
       })),
       readiness: this.readiness(state),
       ...(state.nextSessionId ? { nextSessionId: state.nextSessionId } : {}),
+      ...(state.screens ? { screens: state.screens } : {}),
+      ...(state.hostParticipantId
+        ? { hostParticipantId: state.hostParticipantId }
+        : {}),
       result: state.result
         ? {
             ...state.result,

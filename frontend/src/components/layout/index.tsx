@@ -16,7 +16,11 @@ import { useHostScale } from "./use-host-scale";
  */
 export function isJourneyPath(pathname: string) {
   return (
-    pathname === "/" || pathname.startsWith("/worlds") || isMatchPath(pathname)
+    pathname === "/" ||
+    // One World, chosen on the home page's own wheel.
+    pathname === "/mini" ||
+    pathname.startsWith("/worlds") ||
+    isMatchPath(pathname)
   );
 }
 

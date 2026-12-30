@@ -1,3 +1,14 @@
+import { MiniMatchSweeper } from './application/mini-match.sweeper';
+import { MiniMatchUseCases } from './application/mini-match.use-cases';
+import { MiniMatchDayRepository } from './persistence/mini-match-day.repository';
+import {
+  MiniMatchDayDocument,
+  MiniMatchDaySchema,
+} from './persistence/mini-match-day.schema';
+import {
+  MiniMatchController,
+  MiniMatchPlayerController,
+} from './presentation/mini-match.controller';
 import { MatchDeletionParticipant } from './application/match-deletion.participant';
 import { MatchCreationFence } from './application/match-creation.fence';
 import { Module } from '@nestjs/common';
@@ -125,6 +136,7 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
         name: WorldRemainingDocument.name,
         schema: WorldRemainingSchema,
       },
+      { name: MiniMatchDayDocument.name, schema: MiniMatchDaySchema },
     ]),
   ],
   controllers: [
@@ -134,6 +146,8 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     MatchParticipantController,
     MyMatchesController,
     MatchSetupController,
+    MiniMatchController,
+    MiniMatchPlayerController,
   ],
   providers: [
     MatchStatsReader,
@@ -165,6 +179,9 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     UnifiedMatchSetupValidator,
     MatchUseCases,
     MatchChallengePauseUseCases,
+    MiniMatchUseCases,
+    MiniMatchSweeper,
+    MiniMatchDayRepository,
     MatchPresentedContentLookup,
     RyoChallengeLauncher,
     Top5ChallengeLauncher,

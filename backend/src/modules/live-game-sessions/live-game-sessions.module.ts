@@ -427,6 +427,12 @@ const applicationProviders = [
     // than growing a second join system.
     GetSessionJoinAccess,
     CreateSessionJoinAccess,
+    // A mini game has no host, so the Match layer opens, begins and closes it.
+    CreateLiveGameSession,
+    JoinLiveSession,
+    BeginLiveGameSession,
+    CancelLiveGameSession,
+    PublicJoinRateLimiter,
     ParticipantCredentialService,
     ParticipantCredentialGuard,
     LIVE_SESSION_JOIN_ACCESS_REPOSITORY,

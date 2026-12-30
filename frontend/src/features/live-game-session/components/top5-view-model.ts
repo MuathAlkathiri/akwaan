@@ -46,6 +46,28 @@ export const TOP5_COPY = {
   resultList: "أفضل 5 طلعت عند مين؟",
 } as const;
 
+/**
+ * The phones' words when there is no TV and a side is one player: said to that
+ * player alone, and about the other by name.
+ */
+export const top5Alone = (other: string) => ({
+  keep: TOP5_COPY.keep,
+  keepLine: "تحسها من أفضل 5؟ خلها عندك",
+  give: `دسّها على ${other}`,
+  giveLine: `تحسها فخ؟ ارمها على ${other}`,
+  sending: "نرسل قرارك…",
+  ownLeft: (left: number) => `باقي لك ${top5PlacesLeft(left)}`,
+  otherLeft: (left: number) => `الباقي عند ${other}: ${top5PlacesLeft(left)}`,
+  mayGive: "ممكن تندسّ عليك!",
+  yourCards: "بطاقاتك",
+  ownFull: "امتلأت أماكنك",
+  otherFull: top5FullLine(other),
+  restToOther: top5RestLine(other),
+  restToYou: "الباقي يجيك",
+  done: TOP5_COPY.doneTv,
+});
+export type Top5AloneCopy = ReturnType<typeof top5Alone>;
+
 export const top5CardLine = (current: number, total: number) =>
   `البطاقة ${current} من ${total}`;
 export const top5RevealLine = (current: number, total: number) =>
@@ -207,6 +229,21 @@ export function top5RevealSentence(input: {
   return input.inTop5
     ? `${input.ownerTeamName} احتفظوا فيها وطلعت صح!`
     : `${input.ownerTeamName} احتفظوا فيها وطلعت فخ!`;
+}
+
+/** The same line with one player a side: no verb after either name. */
+export function top5RevealSentenceAlone(input: {
+  acting: string;
+  owner: string;
+  given: boolean;
+  inTop5: boolean;
+  autoPlaced?: boolean;
+}): string {
+  const verdict = `وطلعت ${input.inTop5 ? "صح" : "فخ"}!`;
+  if (input.autoPlaced) return `راحت عند ${input.owner} لحالها، ${verdict}`;
+  return input.given
+    ? `من ${input.acting} إلى ${input.owner}، ${verdict}`
+    : `عند ${input.owner}، ${verdict}`;
 }
 
 /** Whole seconds left and the share of the card's window, for the ring. */

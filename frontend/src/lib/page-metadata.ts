@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PUBLIC_PAGES, SITE_NAME, type PublicPath } from "@/lib/site";
 
 /** `app/opengraph-image.jpg`, which a page that sets its own `openGraph` drops. */
-const IMAGE = {
+export const SITE_IMAGE = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
@@ -18,7 +18,7 @@ const IMAGE = {
  */
 export function ownPage(
   path: string,
-  page: { title: string; description: string; image: typeof IMAGE },
+  page: { title: string; description: string; image: typeof SITE_IMAGE },
 ) {
   const { title, description, image } = page;
   return {
@@ -57,6 +57,6 @@ export function pageMetadata(path: PublicPath): Metadata {
   const title = "named" in page ? page.title : `${page.title} | ${SITE_NAME}`;
   return {
     title: { absolute: title },
-    ...ownPage(path, { title, description: page.description, image: IMAGE }),
+    ...ownPage(path, { title, description: page.description, image: SITE_IMAGE }),
   };
 }

@@ -9,6 +9,12 @@ import type { LiveSessionSnapshot } from "../../model";
 import { teamName } from "../presentation";
 import type { MatchChallengeResult } from "../types";
 import { ChallengeResultActionContext } from "./challenge-result-action";
+import {
+  PhoneResult,
+  PhoneResultList,
+  PhoneResultRow,
+  usePhoneResult,
+} from "./phone-result";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
 import { UnderlinedWord } from "./key-word-title";
 import { Confetti, Crown, WinSound } from "./stage/celebration";
@@ -113,6 +119,31 @@ export function ChallengeResultCanvas({
   const long = rows.length > ROOMY_ROWS;
   const hidden = Math.max(0, rows.length - MOST_ROWS);
   const shown = rows.slice(hidden);
+  if (usePhoneResult()) {
+    return (
+      <PhoneResult
+        result={result}
+        snapshot={snapshot}
+        listTitle={listTitle}
+        valueOf={(teamId, won) =>
+          podiumOf ? podiumOf(teamId, won) : (totals?.[teamId] ?? 0)
+        }
+      >
+        <PhoneResultList>
+          {rows.map((row, index) => (
+            <PhoneResultRow
+              key={row.key}
+              index={index}
+              {...(row.testId ? { testId: row.testId } : {})}
+              main={row.main}
+              sub={row.sub}
+              end={row.end}
+            />
+          ))}
+        </PhoneResultList>
+      </PhoneResult>
+    );
+  }
 
   return (
     <LookStage

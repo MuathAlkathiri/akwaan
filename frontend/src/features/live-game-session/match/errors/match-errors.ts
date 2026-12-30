@@ -36,6 +36,14 @@ const messages: Record<string, string> = {
     "هذي إعادة لنفس الأسئلة، فنطاقاتها ما تتغيّر.",
   MATCH_SCOPE_CONTENT_SHORT: "أحد النطاقات ما فيه أسئلة كافية، اختر نطاق ثاني.",
 
+  // «أكوان مصغّر»: one World on two phones, no account.
+  MINI_MATCH_DAY_USED: "لعبت هالعالم اليوم، تقدر تلعبه مرة ثانية بكرة.",
+  MINI_MATCH_WORLD_UNAVAILABLE: "هالعالم قريب، اختر غيره.",
+  MINI_MATCH_WAITING_FOR_FRIEND: "ننتظر خويك.",
+  MINI_MATCH_OPPONENT_PRESENT: "خويك رجع، كمّلوا.",
+  MINI_MATCH_NOT_FINISHED: "باقي تحديات ما انلعبت.",
+  MINI_MATCH_FORBIDDEN: "ما قدرنا ندخلك. جرّب مرة ثانية",
+
   // The mechanic itself cannot be launched.
   CHALLENGE_NOT_LAUNCHABLE: "هذا التحدي غير متاح للعب حاليًا.",
   CHALLENGE_LAUNCHER_NOT_FOUND: "هذا التحدي غير متاح للعب حاليًا.",

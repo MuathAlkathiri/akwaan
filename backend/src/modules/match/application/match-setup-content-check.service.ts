@@ -6,7 +6,8 @@ import { ContentItemRepository } from '../../world-content/persistence/content-i
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { ContentItem } from '../../world-content/schemas/content-item.schema';
 import { ConfiguredWorldOccurrence } from '../domain/configured-world-occurrence';
-import { MATCH_SLOT_ORDER } from '../domain/match.constants';
+import { MATCH_SLOT_ORDER, MatchScreens } from '../domain/match.constants';
+import { requirementsOnScreens } from '../domain/phones-content';
 import {
   isCatalogueShortage,
   MatchScopeContentShortError,
@@ -165,6 +166,7 @@ export class MatchSetupContentCheck {
     selectedScopeIds: string[];
     occurrenceIndex?: number;
     now?: Date;
+    screens?: MatchScreens;
   }): Promise<ScopeContentShortfall | undefined> {
     const boards = await this.worlds.launchableBoards([input.worldId]);
     const board = [...(boards.get(input.worldId) ?? [])].sort(
@@ -188,7 +190,10 @@ export class MatchSetupContentCheck {
           selectedScopeIds: input.selectedScopeIds,
           slotKey: slot.slotKey,
           challengeTypeId: slot.challengeTypeId,
-          requirements: launcher.launchRequirements,
+          requirements: requirementsOnScreens(
+            launcher.launchRequirements,
+            input.screens ?? 'tv',
+          ),
           usedContentItemIds: [],
           exposureScope: {
             ownerAccountId: input.ownerAccountId,
@@ -241,6 +246,7 @@ export class MatchSetupContentCheck {
     ownerAccountId: string,
     occurrences: readonly ConfiguredWorldOccurrence[],
     now?: Date,
+    screens: MatchScreens = 'tv',
   ): Promise<void> {
     for (const occurrence of occurrences) {
       const shortfall = await this.checkOccurrence({
@@ -249,6 +255,7 @@ export class MatchSetupContentCheck {
         selectedScopeIds: occurrence.selectedScopeIds,
         occurrenceIndex: occurrence.occurrenceIndex,
         ...(now ? { now } : {}),
+        screens,
       });
       if (shortfall) {
         throw new MatchScopeContentShortError(

@@ -80,6 +80,37 @@ export const CLOSEST_COPY = {
   voiceUnjudged: "ما قدرنا نحكم هالمرة، ولا نقطة لأحد",
 } as const;
 
+/**
+ * The same lines when there is no TV and a side is one player: said to that
+ * player alone, and about the other by name.
+ */
+export const CLOSEST_ALONE = {
+  lockNumber: "ثبّت الرقم",
+  lockColour: "ثبّت اللون",
+  lockPlace: "ثبّت المكان",
+  showColour: "احفظ اللون!",
+  results: "شوف النتيجة",
+  waitFor: (name: string) => `ننتظر ${name}`,
+  anchorHint: (left: string, right: string) =>
+    `حط المؤشر في مكانه بين ${left} و${right}`,
+  ownNearest: "أنت الأقرب!",
+  nearest: (name: string) => `${name} أقرب`,
+  even: "نفس القرب!",
+  right: "الصح",
+  own: { number: "رقمك", hue: "لونك", line: "مكانك" },
+  other: {
+    number: (name: string) => `رقم ${name}`,
+    hue: (name: string) => `لون ${name}`,
+    line: (name: string) => `مكان ${name}`,
+  },
+  ownNone: {
+    number: "ما اخترت رقم",
+    hue: "ما اخترت لون",
+    line: "ما اخترت مكان",
+  },
+  otherNone: "ما فيه",
+} as const;
+
 /** «معذه أقرب!»: on a phone after the reveal. */
 export function closestNearerTitle(teamName: string): string {
   return `${teamName} أقرب!`;

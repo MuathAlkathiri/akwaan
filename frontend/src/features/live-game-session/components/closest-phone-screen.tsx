@@ -63,7 +63,8 @@ export function ClosestPhonePointer({
   chosen: boolean;
   /** The number as written, or the hue for a colour. */
   display: string;
-  /** The asked picture taking the colour; the circle stands in without it. */
+  /** The asked picture taking the colour; the circle stands in without it.
+   * On a number, the question's own picture, when there is no TV. */
   picture?: ReactNode;
   unit?: string;
   /** «حرّك المؤشر ولوّنها», «حطوا المؤشر في مكانه بين … و…». */
@@ -129,6 +130,7 @@ export function ClosestPhonePointer({
             </h1>
           </div>
           <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2">
+            {form === "number" && picture}
             {form === "number" && (
               <p
                 className="m-0 flex items-baseline justify-center gap-2"
@@ -136,7 +138,12 @@ export function ClosestPhonePointer({
               >
                 <strong
                   data-testid="closest-value"
-                  className="akwaan-numeral text-[clamp(64px,14dvh,116px)] font-extrabold leading-none [font-family:var(--look-number-font)]"
+                  className={cn(
+                    "akwaan-numeral font-extrabold leading-none [font-family:var(--look-number-font)]",
+                    picture
+                      ? "text-[clamp(44px,8dvh,72px)]"
+                      : "text-[clamp(64px,14dvh,116px)]",
+                  )}
                 >
                   {chosen ? display : "؟"}
                 </strong>
@@ -323,9 +330,11 @@ export function PointerSlider({
  */
 export function ClosestPhoneLocked({
   pick,
+  title = "عيونكم على الشاشة",
   otherTeam,
 }: {
   pick: ReactNode;
+  title?: string;
   otherTeam?: { name: string; slot: TeamSlot; verb: string };
 }) {
   return (
@@ -351,7 +360,7 @@ export function ClosestPhoneLocked({
             "text-[clamp(28px,5dvh,36px)] leading-[1.4]",
           )}
         >
-          عيونكم على الشاشة
+          <bdi>{title}</bdi>
         </h1>
         {otherTeam ? (
           <span
@@ -370,5 +379,72 @@ export function ClosestPhoneLocked({
         )}
       </main>
     </PhoneFrameBody>
+  );
+}
+
+/** «احفظ اللون!»: the picture in its colour, until the server takes it away. */
+export function ClosestPhoneColour({
+  title,
+  picture,
+}: {
+  title: string;
+  picture: ReactNode;
+}) {
+  return (
+    <PhoneFrameBody>
+      <main
+        data-testid="closest-phone-watch-colour"
+        className="box-border flex min-h-0 flex-1 flex-col items-center justify-center gap-[clamp(10px,2.6dvh,22px)] overflow-hidden px-[18px] pb-[clamp(12px,2.8dvh,22px)] text-center"
+      >
+        <h1
+          className={cn(
+            PHONE_TITLE,
+            "flex-none text-[clamp(28px,5dvh,36px)] leading-[1.4]",
+          )}
+        >
+          {title}
+        </h1>
+        {picture}
+      </main>
+    </PhoneFrameBody>
+  );
+}
+
+/** One side's locked colour, as a disc. */
+export function ClosestSwatch({ hue, label }: { hue: number; label: string }) {
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      data-testid="closest-phone-swatch"
+      className="box-border block size-10 rounded-full border-4 border-[color:var(--look-lavender-soft)]"
+      style={{ background: hueColour(hue) }}
+    />
+  );
+}
+
+/** Where a value stands on the question's own line. */
+export function ClosestPlace({
+  value,
+  min,
+  max,
+}: {
+  value: number;
+  min: number;
+  max: number;
+}) {
+  return (
+    <span
+      dir="ltr"
+      data-testid="closest-phone-place"
+      className="relative block h-[18px] w-40 rounded-full bg-[var(--look-lavender-soft)]"
+    >
+      <i
+        className="absolute -top-2 block size-[30px] -translate-x-1/2 rounded-full border-4 border-white bg-[var(--look-purple)]"
+        style={{
+          left: `${Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100))}%`,
+        }}
+      />
+    </span>
   );
 }

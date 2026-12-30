@@ -31,6 +31,12 @@ export const NEXT_PICK_COPY = {
   start: "ابدأ التحدي",
 } as const;
 
+/** The same moment when each side is one player on their own phone. */
+export const NEXT_PICK_ALONE = {
+  title: "دورك، اختر التحدي",
+  keepPhones: "خلّ جوالك بيدك",
+} as const;
+
 /** `undefined`: the server says nothing (older server, or not a pick stage). */
 export function readPicker(
   match: Pick<LiveSessionMatchSnapshot, "unified"> | undefined,
@@ -109,11 +115,15 @@ export function pickGroups(
  */
 export function startBlockedLine(
   reasons: PreflightBlocker[] | undefined,
+  /** One player a side: the side is that player. */
+  alone = false,
 ): string | undefined {
   const first = reasons?.[0];
   if (!first) return undefined;
   if (first.code === "TEAM_NEEDS_MORE_PLAYERS" && first.teamName) {
-    return `ننتظر لاعب من ${first.teamName}`;
+    return alone
+      ? `ننتظر ${first.teamName}`
+      : `ننتظر لاعب من ${first.teamName}`;
   }
   return matchErrorMessage(first.code);
 }

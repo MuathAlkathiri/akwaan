@@ -25,6 +25,7 @@ export function RyoPhoneAfter({
   delta,
   title,
   line,
+  detail,
   verdict,
   nav,
 }: {
@@ -32,6 +33,8 @@ export function RyoPhoneAfter({
   delta: number;
   title: string;
   line?: string;
+  /** The answer and what each side sent, when there is no TV to show it. */
+  detail?: ReactNode;
   /** «عجبني السؤال» / «فيه غلط؟», as the shell offers them. */
   verdict?: ReactNode;
   nav:
@@ -50,9 +53,11 @@ export function RyoPhoneAfter({
         )}
       >
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2">
-          <span className="block h-[clamp(60px,16dvh,130px)] w-[clamp(56px,15dvh,120px)]">
-            <TeamMascot slot={slot} className="size-full" />
-          </span>
+          {!detail && (
+            <span className="block h-[clamp(60px,16dvh,130px)] w-[clamp(56px,15dvh,120px)]">
+              <TeamMascot slot={slot} className="size-full" />
+            </span>
+          )}
           <strong
             data-testid="ryo-phone-after-points"
             className={cn(
@@ -74,6 +79,7 @@ export function RyoPhoneAfter({
               <BidiText>{line}</BidiText>
             </p>
           )}
+          {detail}
         </div>
         {verdict && <div className="mb-[clamp(8px,2dvh,18px)]">{verdict}</div>}
         {nav.kind === "button" ? (

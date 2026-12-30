@@ -18,6 +18,8 @@ export interface CreateLiveGameSessionInput {
   modeKey: string;
   modeVersion: number;
   teamColorIds?: string[];
+  /** `phones`: the players' phones are the only screens. */
+  screens?: 'phones';
   actor: AuthenticatedUser;
 }
 
@@ -61,6 +63,7 @@ export class CreateLiveGameSession {
       reconnectTokenHash: hashReconnectToken(reconnectToken),
       rules,
       now,
+      ...(input.screens ? { screens: input.screens } : {}),
     });
     await this.repository.create(session);
     this.logger.log({

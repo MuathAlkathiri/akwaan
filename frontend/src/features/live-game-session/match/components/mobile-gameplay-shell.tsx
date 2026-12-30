@@ -207,6 +207,8 @@ export function MobileGameplayShell({
     ? snapshot?.participants.find((person) => person.id === participantId)
     : undefined;
   const team = snapshot?.teams.find((item) => item.id === participant?.teamId);
+  /** Played on phones only: a side is one player. */
+  const alone = snapshot?.screens === "phones";
   const identity =
     team && snapshot ? teamIdentityOf(team.id, snapshot.teams) : undefined;
   const challengeName = snapshot?.match?.currentChallenge
@@ -243,7 +245,7 @@ export function MobileGameplayShell({
   // The end of the Match (batch 7) is drawn on the same frame.
   const endOnStage = stageKey === "match_complete" && Boolean(snapshot?.match?.result);
   const framed =
-    (ryoOnStage || pickOnStage || lobbyOnStage || endOnStage) &&
+    (alone || ryoOnStage || pickOnStage || lobbyOnStage || endOnStage) &&
     team !== undefined &&
     identity !== undefined;
   // The bar must not say who won before the room's screen does.
@@ -300,6 +302,7 @@ export function MobileGameplayShell({
               <PhoneFrameHeader
                 teamName={team.name}
                 slot={identity.slot}
+                alone={alone}
                 {...(score ? { score } : {})}
                 {...(turnAlert && !endOnStage
                   ? { end: <TurnAlertSwitch compact /> }
@@ -359,7 +362,9 @@ export function MobileGameplayShell({
                     identity.dot,
                   )}
                 />
-                <span className="min-w-0 truncate">أنت مع {team.name}</span>
+                <span className="min-w-0 truncate">
+                  {alone ? team.name : `أنت مع ${team.name}`}
+                </span>
                 {turnAlert && <TurnAlertSwitch />}
               </div>
             )}

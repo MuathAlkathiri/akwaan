@@ -93,6 +93,9 @@ export function BombHolderSetup({
   const me = useMobileParticipantId();
   const glow = useStageGlow();
   const setup = readBombHolderSetup(runtime.modeState) ?? [];
+  // No TV and one player a side: said to two people, not to two teams.
+  const alone = snapshot?.screens === "phones";
+  const ready = alone ? "جاهزين" : "الفريقين جاهزين";
   const people = snapshot?.participants ?? [];
   const nameOf = (id: string | null) =>
     people.find((person) => person.id === id)?.displayName ?? "—";
@@ -158,11 +161,15 @@ export function BombHolderSetup({
       </button>
       {!allReady && (
         <p className={cn("m-0 text-center text-[18px] font-medium leading-7", PHONE_SOFT)}>
-          الوقت واقف لين يجهز الفريقين.
+          {alone ? "لحظة…" : "الوقت واقف لين يجهز الفريقين."}
         </p>
       )}
     </div>
   ) : null;
+  const starter = runtime.navigator
+    ? // Contract v5: the phone that starts it, by name.
+      `${ready}، و${personPhrase("start", nameOf(runtime.navigator.participantId))}`
+    : null;
 
   if (actor === "participant") {
     const mine = setup.find((team) =>
@@ -251,6 +258,13 @@ export function BombHolderSetup({
         </PhoneFrameBody>
       );
     }
+    // With one player a side each phone holds its own bomb, and saying so on
+    // both reads as two holders: only who starts is said.
+    const holder = alone
+      ? undefined
+      : mine.holderParticipantId
+        ? personPhrase("bomb", nameOf(mine.holderParticipantId))
+        : personPhrase("choice", nameOf(chooserOf(mine) ?? null));
     if (phoneStart) {
       return (
         <PhoneFrameBody>
@@ -261,9 +275,7 @@ export function BombHolderSetup({
             <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[clamp(8px,2dvh,18px)]">
               <BombMark className="size-[clamp(90px,20dvh,160px)]" />
               <h1 className={cn(PHONE_TITLE, "text-[28px] leading-[40px]")}>
-                {mine.holderParticipantId
-                  ? personPhrase("bomb", nameOf(mine.holderParticipantId))
-                  : personPhrase("choice", nameOf(chooserOf(mine) ?? null))}
+                {holder ?? (allReady ? (starter ?? ready) : null)}
               </h1>
             </div>
             <div className={cn("flex-none", sideways.press)}>{phoneStart}</div>
@@ -274,18 +286,14 @@ export function BombHolderSetup({
     return (
       <Waiting
         testId="bomb-holder-waiting"
-        title={
-          mine.holderParticipantId
-            ? personPhrase("bomb", nameOf(mine.holderParticipantId))
-            : personPhrase("choice", nameOf(chooserOf(mine) ?? null))
-        }
+        title={holder}
         body={
           allReady
-            ? runtime.navigator
-              ? // Contract v5: the phone that starts it, by name.
-                `الفريقين جاهزين، و${personPhrase("start", nameOf(runtime.navigator.participantId))}`
-              : "الفريقين جاهزين، والبداية من الشاشة"
-            : "الوقت واقف لين يجهز الفريقين."
+            ? (starter ??
+              (alone ? ready : "الفريقين جاهزين، والبداية من الشاشة"))
+            : alone
+              ? "لحظة…"
+              : "الوقت واقف لين يجهز الفريقين."
         }
       />
     );

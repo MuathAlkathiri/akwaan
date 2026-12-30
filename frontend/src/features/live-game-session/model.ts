@@ -23,6 +23,10 @@ export interface LiveSessionSnapshot {
   parentGameId?: string;
   parentGameQuestionId?: string;
   mode: { key: string; version: number };
+  /** `phones`: a Match with no shared screen. Absent on every other one. */
+  screens?: "tv" | "phones";
+  /** On `phones` only: the player who opened the room, and starts the game. */
+  hostParticipantId?: string;
   status: LiveSessionStatus;
   revision: number;
   serverTimestamp: string;

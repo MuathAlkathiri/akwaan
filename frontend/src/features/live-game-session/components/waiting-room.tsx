@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
-import { buildJoinInvite, copyToClipboard } from "@/lib/share";
+import { buildJoinInvite, copyToClipboard, shareOrCopy } from "@/lib/share";
 import { teamIdentities, type TeamSlot } from "@/lib/team-identity";
 import { LookButton } from "@/components/look/look-button";
 import { LookCharacter } from "@/components/look/look-character";
@@ -24,6 +24,9 @@ import {
   useLiveSession,
   useLiveSessionCommands,
 } from "../hooks/live-session-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
+import { localizeMatchError } from "../match/errors/match-errors";
+import { InviteCodeContext } from "./invite-friends";
 import { CaptainPicker } from "../match/components/captain-control";
 import { CaptainCrown } from "../match/components/captain-crown";
 import { KeyWordTitle } from "../match/components/key-word-title";
@@ -77,7 +80,11 @@ const NAME: Record<TeamSlot, string> = {
 };
 
 export function WaitingRoom() {
-  const { snapshot, connection } = useLiveSession();
+  const { snapshot, connection, miniMatch } = useLiveSession();
+  // A mini match: the first player's phone is the host's screen, with one
+  // player a side and no account, so nothing here may ask for one.
+  const phonesOnly = Boolean(usePhonesOnly());
+  const inviteCode = useContext(InviteCodeContext);
   const command = useLiveSessionCommands();
   const play = usePlaySound();
   const [splitting, setSplitting] = useState(false);
@@ -92,7 +99,7 @@ export function WaitingRoom() {
   const access = useQuery({
     queryKey: ["live-game-session", snapshot?.sessionId, "join-access"],
     queryFn: () => getJoinAccess(snapshot!.sessionId),
-    enabled: Boolean(snapshot?.sessionId),
+    enabled: Boolean(snapshot?.sessionId) && !phonesOnly,
     retry: false,
   });
   // A room with no way into it is not a room. Nothing in the unified setup
@@ -112,12 +119,23 @@ export function WaitingRoom() {
       setFailure(getApiErrorMessage(error, "ما قدرنا نفتح باب الغرفة.")),
   });
   useEffect(() => {
+    if (phonesOnly) return;
     if (!snapshot?.sessionId || !access.isFetched || issuing.current) return;
     if (access.data?.enabled) return;
     issuing.current = true;
     issue.mutate();
-  }, [access.data?.enabled, access.isFetched, issue, snapshot?.sessionId]);
-  const joinCode = access.data?.enabled ? access.data.joinCode : undefined;
+  }, [
+    access.data?.enabled,
+    access.isFetched,
+    issue,
+    phonesOnly,
+    snapshot?.sessionId,
+  ]);
+  const joinCode = phonesOnly
+    ? inviteCode
+    : access.data?.enabled
+      ? access.data.joinCode
+      : undefined;
   const invite =
     typeof window === "undefined" || !joinCode
       ? undefined
@@ -165,6 +183,11 @@ export function WaitingRoom() {
       ),
     onError: (error) =>
       setFailure(getApiErrorMessage(error, "ما قدرنا نطلّع اللاعب.")),
+  });
+
+  const beginAlone = useMutation({
+    mutationFn: async () => miniMatch?.begin(),
+    onError: (error) => setFailure(localizeMatchError(error).message),
   });
 
   const teams = useMemo(
@@ -221,6 +244,7 @@ export function WaitingRoom() {
     captain.isPending ||
     rename.isPending ||
     remove.isPending ||
+    beginAlone.isPending ||
     splitting;
   /** A captain who has since left the side reads as no captain. */
   const captainOf = (teamId: string) => {
@@ -268,9 +292,11 @@ export function WaitingRoom() {
 
   // `begin` is the room's own start; `start` is the fallback for a session
   // already carried to `ready` by the older flow.
-  const startAction = ["begin", "start"].find((action) =>
-    snapshot.availableActions.includes(action),
-  );
+  const startAction = phonesOnly
+    ? "begin"
+    : ["begin", "start"].find((action) =>
+        snapshot.availableActions.includes(action),
+      );
   const emptyTeam = teams.find((team) => sideOf(team.id).length === 0);
   const canStart = !emptyTeam && Boolean(startAction) && !busy;
 
@@ -288,12 +314,18 @@ export function WaitingRoom() {
     >
       <div className={cn(
           "mx-auto box-border grid w-full max-w-[1360px] flex-1 content-center items-center gap-x-7 gap-y-5 px-1 pt-2 sm:px-6",
-          layout.room,
+          phonesOnly
+            ? "max-w-[560px] grid-cols-2 gap-x-3 px-[18px] sm:px-[18px]"
+            : layout.room,
         )}>
-        <JoinCard
-          joinCode={joinCode}
-          inviteUrl={invite?.url}
-        />
+        {phonesOnly ? (
+          <FriendInvite {...(emptyTeam && joinCode ? { joinCode } : {})} />
+        ) : (
+          <JoinCard
+            joinCode={joinCode}
+            inviteUrl={invite?.url}
+          />
+        )}
         {[first, second].map((team, index) => {
           const side = sideOf(team.id);
           const captainId = captainOf(team.id);
@@ -313,7 +345,7 @@ export function WaitingRoom() {
               data-testid={`waiting-room-side-${team.id}`}
               className={cn(
                 "relative box-border flex min-w-0 flex-col self-stretch rounded-[28px] bg-[var(--look-surface-2)] p-4 ring-[3px] ring-inset",
-                index === 0 ? layout.first : layout.second,
+                !phonesOnly && (index === 0 ? layout.first : layout.second),
                 PANEL[slot],
                 // And over the other side, which is drawn after this one.
                 side.some((person) => person.id === openPlayerId) && "z-10",
@@ -330,20 +362,27 @@ export function WaitingRoom() {
                     NAME[slot],
                   )}
                 >
-                  <TeamNameEditor
-                    teamId={team.id}
-                    name={team.name}
-                    disabled={busy}
-                    wrap
-                    onEditing={(editing) =>
-                      setRenaming(editing ? team.id : undefined)
-                    }
-                    onRename={(name) =>
-                      act(() => rename.mutate({ teamId: team.id, name }))
-                    }
-                  />
+                  {phonesOnly ? (
+                    <bdi className="min-w-0 pe-3.5 [overflow-wrap:anywhere]">
+                      {/* The side is its player, and nobody's until they come. */}
+                      {side.length > 0 ? team.name : "خويك"}
+                    </bdi>
+                  ) : (
+                    <TeamNameEditor
+                      teamId={team.id}
+                      name={team.name}
+                      disabled={busy}
+                      wrap
+                      onEditing={(editing) =>
+                        setRenaming(editing ? team.id : undefined)
+                      }
+                      onRename={(name) =>
+                        act(() => rename.mutate({ teamId: team.id, name }))
+                      }
+                    />
+                  )}
                 </h2>
-                {side.length > 0 && renaming !== team.id && (
+                {!phonesOnly && side.length > 0 && renaming !== team.id && (
                   <CaptainPicker
                     teamId={team.id}
                     teamName={team.name}
@@ -366,12 +405,14 @@ export function WaitingRoom() {
                   index === 1 && "flex-row-reverse",
                 )}
               >
-              <TeamQr
-                teamName={team.name}
-                {...(joinCode && typeof window !== "undefined"
-                  ? { url: buildJoinInvite(joinCode, team.id).url }
-                  : {})}
-              />
+              {!phonesOnly && (
+                <TeamQr
+                  teamName={team.name}
+                  {...(joinCode && typeof window !== "undefined"
+                    ? { url: buildJoinInvite(joinCode, team.id).url }
+                    : {})}
+                />
+              )}
               {side.length === 0 ? (
                 <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-3 py-5">
                   <TeamMascot
@@ -383,7 +424,7 @@ export function WaitingRoom() {
                     data-testid="waiting-room-empty-side"
                     className="m-0 text-center text-[22px] leading-[34px] text-[color:var(--look-on-soft)]"
                   >
-                    ننتظر أول لاعب
+                    {phonesOnly ? "ننتظر خويك" : "ننتظر أول لاعب"}
                   </p>
                 </div>
               ) : (
@@ -421,10 +462,14 @@ export function WaitingRoom() {
                       >
                         <button
                           type="button"
-                          aria-expanded={open}
-                          aria-haspopup="dialog"
-                          aria-label={`خيارات ${person.displayName}`}
-                          disabled={busy}
+                          {...(phonesOnly
+                            ? { "aria-label": person.displayName }
+                            : {
+                                "aria-expanded": open,
+                                "aria-haspopup": "dialog" as const,
+                                "aria-label": `خيارات ${person.displayName}`,
+                              })}
+                          disabled={busy || phonesOnly}
                           onClick={() =>
                             setOpenPlayerId(open ? undefined : person.id)
                           }
@@ -544,7 +589,7 @@ export function WaitingRoom() {
                 </ul>
               )}
               </div>
-              {side.length >= TEAM_FULL && (
+              {!phonesOnly && side.length >= TEAM_FULL && (
                 <p
                   className={cn(
                     "m-0 text-center text-[18px] font-bold leading-[26px] text-[color:var(--look-on-soft)]",
@@ -611,7 +656,11 @@ export function WaitingRoom() {
           data-testid="waiting-room-start"
           tone={canStart ? "gold" : "quiet"}
           disabled={!canStart}
-          onClick={() => startAction && command(startAction, {})}
+          onClick={() =>
+            phonesOnly
+              ? act(() => beginAlone.mutate())
+              : startAction && command(startAction, {})
+          }
           style={
             canStart
               ? ({ "--lit-ring": "rgba(217,177,104,.4)" } as React.CSSProperties)
@@ -626,13 +675,15 @@ export function WaitingRoom() {
                 "text-[23px] disabled:opacity-100",
           )}
         >
-          {players.length === 0
-            ? "ننتظر أول لاعب"
-            : emptyTeam
-              ? `ننتظر لاعب من ${emptyTeam.name}`
-              : "ابدأ المباراة"}
+          {phonesOnly && emptyTeam
+            ? "ننتظر خويك"
+            : players.length === 0
+              ? "ننتظر أول لاعب"
+              : emptyTeam
+                ? `ننتظر لاعب من ${emptyTeam.name}`
+                : "ابدأ المباراة"}
         </LookButton>
-        {players.length >= 2 && (
+        {!phonesOnly && players.length >= 2 && (
           <LookButton
             tone="quiet"
             data-testid="waiting-room-split"
@@ -644,7 +695,7 @@ export function WaitingRoom() {
           </LookButton>
         )}
       </div>
-      {joinCode && (
+      {!phonesOnly && joinCode && (
         <RoomCode
           joinCode={joinCode}
           testId="waiting-room-code"
@@ -706,6 +757,33 @@ function TeamQr({ teamName, url }: { teamName: string; url?: string }) {
         <span className="text-[18px] font-bold">نجهّز الرمز…</span>
       )}
     </div>
+  );
+}
+
+/** A mini match's way in: one link, sent from the phone's own share sheet. */
+function FriendInvite({ joinCode }: { joinCode?: string }) {
+  const invite = async () => {
+    const outcome = await shareOrCopy(buildJoinInvite(joinCode!));
+    if (outcome === "copied") toast.success("نسخنا رابط الدعوة");
+    else if (outcome === "failed") toast.error("ما قدرنا نشارك الرابط.");
+  };
+  if (!joinCode) return null;
+  return (
+    <section
+      aria-label="الانضمام"
+      className="col-span-2 flex min-w-0 flex-col items-center gap-3 text-center"
+    >
+      <LookButton
+        data-testid="invite-friends"
+        onClick={() => void invite()}
+        className="min-h-[60px] w-full text-[25px]"
+      >
+        أرسل الرابط لخويك
+      </LookButton>
+      <p className="m-0 text-[18px] font-bold leading-[27px] text-[color:var(--look-on-soft)]">
+        خلّ الصفحة مفتوحة، وتبدأون أول ما يدخل
+      </p>
+    </section>
   );
 }
 

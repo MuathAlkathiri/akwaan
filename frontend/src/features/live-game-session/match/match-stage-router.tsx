@@ -50,6 +50,8 @@ import {
   useRecurringQuestionTransition,
   WaitingForNextQuestionProvider,
 } from "../hooks/use-recurring-question-transition";
+import { LookStage } from "@/components/look/look-stage";
+import { usePhonesOnly } from "../hooks/use-phones-only";
 import { MatchConnectionBanner } from "./components/match-connection-banner";
 import { UnifiedBoard } from "./components/unified-board";
 import { useLaptopBoard } from "./components/use-laptop-board";
@@ -61,6 +63,11 @@ import {
   usePhoneNextPick,
   usePhonePickerStart,
 } from "./components/next-pick-stage";
+import {
+  PhonesOnlyEnded,
+  PhonesOnlyResult,
+  usePhonesOnlyAway,
+} from "./components/phones-only-stage";
 import { UnifiedPreflightStage } from "./components/unified-preflight-stage";
 import type { MatchActor } from "./types";
 import { CountdownSurfaceProvider } from "./components/countdown-presentation";
@@ -94,6 +101,8 @@ export function MatchStageRouter({
   const phoneParticipant = actor === "participant" ? participantId : undefined;
   const phonePick = usePhoneNextPick(phoneParticipant);
   const phoneStart = usePhonePickerStart(phoneParticipant);
+  const phonesOnly = usePhonesOnly(phoneParticipant);
+  const friendAway = usePhonesOnlyAway(phonesOnly);
 
   if (!snapshot) {
     return (
@@ -105,6 +114,8 @@ export function MatchStageRouter({
       </div>
     );
   }
+  // One player ended a game the other had left.
+  if (phonesOnly && snapshot.status === "cancelled") return <PhonesOnlyEnded />;
   if (!snapshot.match) return <MatchAbsent actor={actor} />;
 
   const match = snapshot.match;
@@ -116,7 +127,8 @@ export function MatchStageRouter({
     ? snapshot.participants.find((person) => person.id === participantId)
         ?.teamId
     : undefined;
-  const phoneTeamName = phoneTeamId
+  // With one player a side, the side's name is the player's own.
+  const phoneTeamName = phoneTeamId && !phonesOnly
     ? snapshot.teams.find((team) => team.id === phoneTeamId)?.name
     : undefined;
 
@@ -133,12 +145,25 @@ export function MatchStageRouter({
   // screen it already lands on after joining.
   if (snapshot.status === "waiting" || snapshot.status === "ready") {
     content = isPhone ? (
-      <JoinWait {...(participantId ? { participantId } : {})} />
+      phonesOnly?.isHost ? (
+        // No TV: the first player's phone is the room. The frame never scrolls,
+        // so what is taller than a small phone scrolls in here.
+        <LookStage
+          data-testid="phones-only-room"
+          className="flex min-h-0 flex-1 flex-col overflow-y-auto px-[18px] pb-4"
+        >
+          <WaitingRoom />
+        </LookStage>
+      ) : (
+        <JoinWait {...(participantId ? { participantId } : {})} />
+      )
     ) : (
       <RoomScreen>
         <WaitingRoom />
       </RoomScreen>
     );
+  } else if (friendAway) {
+    content = friendAway;
   } else if (!isMatchStageKey(stage)) {
     content = (
       <UnsupportedStage stage={stage} actor={actor} onResync={resync} />
@@ -180,7 +205,16 @@ export function MatchStageRouter({
   } else if (stage === "challenge_result") {
     // A phone gets one screen that is both the result and the wait for whatever
     // comes next — no second page, no redirect, same socket.
-    content = isPhone ? (
+    content = phonesOnly ? (
+      <PhonesOnlyResult
+        player={phonesOnly}
+        next={
+          phonePick ?? (
+            <ParticipantWaiting {...(participantId ? { participantId } : {})} />
+          )
+        }
+      />
+    ) : isPhone ? (
       phonePick ?? <ParticipantWaiting
         {...(match.challengeResult
           ? { challengeResult: match.challengeResult }

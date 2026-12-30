@@ -8,7 +8,10 @@ import { MatchChallengeReadinessRequirement } from './match-challenge-readiness'
 import {
   MATCH_SCOPES_PER_OCCURRENCE,
   MATCH_SLOT_ORDER,
-  MATCH_UNIFIED_BOARD_POSITION_COUNT,
+  MATCH_WORLD_OCCURRENCE_COUNT,
+  matchBoardPositionCount,
+  MatchScreens,
+  MatchSize,
   MatchSetupMode,
   MatchSlotLaunchability,
   MatchSlotStatus,
@@ -280,6 +283,10 @@ export interface MatchState {
   liveSessionId: string;
   /** Which journey this Match obeys. Persisted, never inferred. */
   setupMode: MatchSetupMode;
+  /** How many Worlds it plays. Absent on an older Match, which played three. */
+  size?: MatchSize;
+  /** Where it is played. Absent on an older Match, which had a TV. */
+  screens?: MatchScreens;
   status: MatchStatus;
   stage: MatchStage;
   stageEnteredAt: Date;
@@ -376,6 +383,8 @@ export class Match {
     coinToss: MatchCoinToss;
     now: Date;
     replay?: MatchReplaySource;
+    size?: MatchSize;
+    screens?: MatchScreens;
   }): Match {
     Match.assertTwoTeams(input.teams);
     if (!input.teams.some((team) => team.id === input.coinToss.winnerTeamId)) {
@@ -384,16 +393,18 @@ export class Match {
         'The coin toss winner is not one of the two match teams',
       );
     }
+    const size = input.size ?? MATCH_WORLD_OCCURRENCE_COUNT;
     // The same policy the setup validator used: nothing is constructed around a
     // configuration that has not passed it.
     const configured = unifiedMatchSetupPolicy.assertConfiguration(
       input.occurrences,
+      size,
     );
     const positions = [...input.boardPositions];
-    if (positions.length !== MATCH_UNIFIED_BOARD_POSITION_COUNT) {
+    if (positions.length !== matchBoardPositionCount(size)) {
       throw new MatchDomainError(
         'UNIFIED_BOARD_POSITION_COUNT_INVALID',
-        `A unified match board has exactly ${MATCH_UNIFIED_BOARD_POSITION_COUNT} positions, received ${positions.length}`,
+        `A unified match board has exactly ${matchBoardPositionCount(size)} positions, received ${positions.length}`,
       );
     }
     for (const occurrence of configured) {
@@ -424,6 +435,8 @@ export class Match {
       id: input.id ?? randomUUID(),
       liveSessionId: input.liveSessionId,
       setupMode: MatchSetupMode.UNIFIED_PRECONFIGURED,
+      size,
+      screens: input.screens ?? 'tv',
       status: MatchStatus.ACTIVE,
       stage: MatchStage.BOARD,
       stageEnteredAt: input.now,
@@ -538,6 +551,12 @@ export class Match {
 
   get pausedChallenge(): MatchPausedChallenge | undefined {
     return this.state.pausedChallenge;
+  }
+  get size(): MatchSize {
+    return this.state.size ?? MATCH_WORLD_OCCURRENCE_COUNT;
+  }
+  get screens(): MatchScreens {
+    return this.state.screens ?? 'tv';
   }
   get teams(): readonly MatchTeam[] {
     return this.state.teams;
@@ -854,6 +873,7 @@ export class Match {
     if (!this.canChangeScopes) throw new MatchScopesLockedError();
     const configured = unifiedMatchSetupPolicy.assertConfiguration(
       this.configurationWith(input.occurrenceIndex, input.selectedScopeIds),
+      this.size,
     );
     const occurrence = this.state.occurrences.find(
       (candidate) => candidate.index === input.occurrenceIndex,
@@ -1524,6 +1544,7 @@ export class Match {
       unifiedMatchBoardPolicy.isComplete(
         this.unifiedBoard(),
         input.unplayablePositionKeys,
+        this.size,
       )
     ) {
       this.state.status = MatchStatus.COMPLETED;
@@ -1562,6 +1583,7 @@ export class Match {
       !unifiedMatchBoardPolicy.isComplete(
         this.unifiedBoard(),
         input.unplayablePositionKeys,
+        this.size,
       )
     ) {
       return { finished: false };

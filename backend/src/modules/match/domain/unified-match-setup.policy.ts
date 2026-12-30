@@ -2,6 +2,7 @@ import { ConfiguredWorldOccurrence } from './configured-world-occurrence';
 import {
   MATCH_SCOPES_PER_OCCURRENCE,
   MATCH_WORLD_OCCURRENCE_COUNT,
+  MatchSize,
 } from './match.constants';
 import { MatchDomainError } from './match.errors';
 
@@ -23,7 +24,7 @@ export const MATCH_WORLD_REPETITION_POLICY: MatchWorldRepetitionPolicy = {
 /**
  * The structural contract of a unified Match setup.
  *
- * Exactly three occurrences, indexed 0/1/2, each naming one World and exactly
+ * Exactly three occurrences (one for a one-World Match), indexed from 0, each naming one World and exactly
  * four distinct Scopes. Whether those ids actually exist, are active, and belong
  * to that World is a World Content question and is asserted by
  * `UnifiedMatchSetupValidator`; this policy owns only the shape, and it is the
@@ -38,11 +39,12 @@ export class UnifiedMatchSetupPolicy {
   /** Returns the occurrences in index order, or throws. */
   assertConfiguration(
     occurrences: readonly ConfiguredWorldOccurrence[],
+    size: MatchSize = MATCH_WORLD_OCCURRENCE_COUNT,
   ): ConfiguredWorldOccurrence[] {
-    if (occurrences.length !== MATCH_WORLD_OCCURRENCE_COUNT) {
+    if (occurrences.length !== size) {
       throw new MatchDomainError(
         'UNIFIED_OCCURRENCE_COUNT_INVALID',
-        `A match is configured with exactly ${MATCH_WORLD_OCCURRENCE_COUNT} World occurrences, received ${occurrences.length}`,
+        `A match is configured with exactly ${size} World occurrences, received ${occurrences.length}`,
       );
     }
 
@@ -53,7 +55,7 @@ export class UnifiedMatchSetupPolicy {
         'Every configured World occurrence needs its own index',
       );
     }
-    const expected = [...Array(MATCH_WORLD_OCCURRENCE_COUNT).keys()];
+    const expected = [...Array(size).keys()];
     if (expected.some((index) => !indexes.includes(index))) {
       throw new MatchDomainError(
         'UNIFIED_OCCURRENCE_INDEX_INVALID',
