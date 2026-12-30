@@ -30,7 +30,9 @@ import {
   LiveSessionClock,
 } from '../application/live-session-clock';
 import { LiveSessionActor } from '../application/live-session-actor';
+import { LiveSessionViewerLinks } from '../application/live-session-viewer-link.service';
 import { ParticipantCredentialService } from '../application/participant-credential.service';
+import { isViewerToken } from '../domain/live-session-viewer-link';
 import { eligibleParticipantsOf } from '../application/start-top5.use-case';
 import { SubmitGameplayCommand } from '../application/submit-gameplay-command.use-case';
 import {
@@ -194,6 +196,7 @@ export class ClosestVoiceMimicController {
     private readonly submitCommand: SubmitGameplayCommand,
     private readonly participantCredentials: ParticipantCredentialService,
     private readonly jwt: JwtService,
+    private readonly viewerLinks: LiveSessionViewerLinks,
   ) {}
 
   /**
@@ -388,6 +391,13 @@ export class ClosestVoiceMimicController {
     }
     const token = authorizationHeader.slice(7).trim();
     if (!token) {
+      throw new LiveSessionForbiddenError();
+    }
+
+    // A copy of the TV plays the takes at the reveal, as the TV does.
+    if (isViewerToken(token)) {
+      const viewer = await this.viewerLinks.authenticate(token);
+      if (viewer.sessionId === sessionId) return;
       throw new LiveSessionForbiddenError();
     }
 
