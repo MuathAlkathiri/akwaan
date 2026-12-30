@@ -96,7 +96,7 @@ export function PhoneResult({
                   {team.name}
                 </bdi>
                 {valueOf && (
-                  <strong className="tabular-nums text-[26px] font-extrabold leading-[34px] [font-family:var(--look-number-font)]">
+                  <strong className="text-[26px] font-extrabold leading-[34px] [font-family:var(--look-number-font)]">
                     {valueOf(team.id, won)}
                   </strong>
                 )}
