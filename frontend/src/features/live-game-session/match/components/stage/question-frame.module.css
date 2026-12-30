@@ -189,6 +189,17 @@
   flex: 0 1 auto;
   aspect-ratio: calc(var(--ratio) * 0.78);
   object-fit: cover;
+  /* It sinks into the dark behind the question, and is gone before its own
+     last rows: some photos carry a white border there. */
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+  --fade: linear-gradient(
+    #000 50%,
+    rgb(0 0 0 / 0.78) 66%,
+    rgb(0 0 0 / 0.36) 81%,
+    rgb(0 0 0 / 0.1) 90%,
+    transparent 95%
+  );
 }
 
 /* ── the sheet ─────────────────────────────────────────────────────────── */
@@ -511,6 +522,10 @@
 .frame[data-keyboard]:has([data-seam="bomb"]) .middle {
   padding-bottom: 68px;
 }
+/* Beside the words it is a framed picture, whole. */
+.frame[data-keyboard] .picture[data-fit="fill"] .shown {
+  --fade: none;
+}
 .frame[data-keyboard] .stage[data-picture="true"] .middle {
   padding-top: 4px;
 }
@@ -623,6 +638,7 @@
     flex: 1 1 0;
     aspect-ratio: auto;
     object-fit: contain;
+    --fade: none;
   }
   .sheet {
     width: 52%;
