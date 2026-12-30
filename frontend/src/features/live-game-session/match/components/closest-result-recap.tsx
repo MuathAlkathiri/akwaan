@@ -13,6 +13,7 @@ import { TeamDot } from "./stage/play-field";
 import { hueColour } from "../../closest-colour";
 import {
   CLOSEST_VOICE_MIMIC_MODE,
+  closestUnitFor,
   formatClosestValue,
   type ClosestSlider,
 } from "../../closest-value";
@@ -125,11 +126,20 @@ function renderValue(
   if (isAnchors(item) && item.slider) {
     return <AnchorPlace slider={item.slider} value={value} testId={testId} />;
   }
-  // As during play: grouped, with the item's unit when the server sent it.
+  // As during play: grouped, with the item's unit when the server sent it. The
+  // unit stays outside the numeral, which is written left to right.
+  const year = item.slider?.displayFormat === "calendar-year";
+  const unit = year ? undefined : closestUnitFor(value, item.slider);
   return (
-    <span className="akwaan-numeral" data-testid={testId}>
-      {formatClosestValue(value, item.slider)}
-    </span>
+    <bdi dir="rtl" data-testid={testId}>
+      <span className="akwaan-numeral">
+        {formatClosestValue(
+          value,
+          item.slider && { ...item.slider, unit: undefined },
+        )}
+      </span>
+      {unit && ` ${unit}`}
+    </bdi>
   );
 }
 

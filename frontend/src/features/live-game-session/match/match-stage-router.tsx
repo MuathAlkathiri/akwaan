@@ -421,7 +421,10 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
     // connection does not re-acknowledge (no storm), and a reconnect (new epoch,
     // after which the server withdrew the old readiness) does re-acknowledge. The
     // client only echoes what the server projected and never invents a generation.
-    // Initial fair-start has no generation and keeps its existing revision identity.
+    // Initial fair-start over the socket is just as semantic: with two phones
+    // holding it, one phone's word raises the revision, and a revision identity
+    // made the other answer that with a word of its own, without end. The HTTP
+    // acknowledgement is bound to no connection and keeps its revision identity.
     // A surface the server is not waiting on must stay silent. المرحلة (and
     // every other `shared`-only mechanic) can never resolve a capability for a
     // phone, so an acknowledgement from one is refused
@@ -438,7 +441,11 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
         ? `${gameplay.mode.key}:gen${generation}:${capability ?? "single"}:conn${
             connectionEpoch ?? 0
           }`
-        : `${gameplay.mode.key}:${gameplay.revision}:initial`;
+        : multiSurface
+          ? `${gameplay.runtimeId}:initial:${capability ?? "single"}:conn${
+              connectionEpoch ?? 0
+            }`
+          : `${gameplay.mode.key}:${gameplay.revision}:initial`;
     if (ackedRef.current === key) return;
     if (inFlightRef.current === key) {
       // Same identity, newer revisions. Owe a retry instead of dropping this.

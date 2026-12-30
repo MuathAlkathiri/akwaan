@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import {
@@ -72,6 +72,12 @@ const runtime = (
     },
     modeState: { awaitingPresentation: true, holderSetupJson: setup(holderA) },
   }) as unknown as GameplayRuntimeSnapshot;
+
+/** The Start is followed to the server's answer, so a refusal frees it. */
+const FOLLOWED = {
+  canResend: expect.any(Function),
+  onOutcome: expect.any(Function),
+};
 
 const mount = (
   actor: "shared-screen" | "participant",
@@ -149,7 +155,7 @@ describe("the room's screen", () => {
       roundId: "round-1",
       commandType: "start-bomb-challenge",
       payload: {},
-    });
+    }, FOLLOWED);
   });
 
   it("stays on the setup when ready, and leaves it once started", () => {
@@ -235,6 +241,7 @@ describe("the picker's phone, when the server gives it the Start", () => {
     expect(command).toHaveBeenCalledWith(
       "gameplay-command",
       expect.objectContaining({ commandType: "start-bomb-challenge" }),
+      FOLLOWED,
     );
   });
 
@@ -260,5 +267,57 @@ describe("the picker's phone, when the server gives it the Start", () => {
   it("is not on a phone without the action", () => {
     mount("participant", "a1", "a1");
     expect(screen.queryByTestId("bomb-holder-phone-start")).toBeNull();
+  });
+});
+
+describe("a Start the server refused", () => {
+  const START = ["mode:start-bomb-challenge"];
+  const surfaces = [
+    ["the picker's phone", "participant", "a1", "bomb-holder-phone-start"],
+    ["the room's screen", "shared-screen", undefined, "bomb-holder-start"],
+  ] as const;
+  const outcomeOf = (command: ReturnType<typeof mount>, call: number) =>
+    command.mock.calls[call]![2].onOutcome as (outcome: unknown) => void;
+
+  it.each(surfaces)("goes again by itself when only the revision was old: %s", (_, actor, me, id) => {
+    const command = mount(actor, me, "a1", PEOPLE, START);
+    fireEvent.click(screen.getByTestId(id));
+    act(() =>
+      outcomeOf(command, 0)({
+        status: "rejected",
+        code: "STALE_RUNTIME_REVISION",
+      }),
+    );
+    expect(command).toHaveBeenCalledTimes(2);
+    expect(command.mock.calls[1]![1]).toMatchObject({
+      commandType: "start-bomb-challenge",
+    });
+    expect(screen.getByTestId(id)).toBeDisabled();
+    act(() => outcomeOf(command, 1)({ status: "accepted" }));
+    expect(command).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(surfaces)("gives the button back for any other answer: %s", (_, actor, me, id) => {
+    const command = mount(actor, me, "a1", PEOPLE, START);
+    [
+      { status: "rejected", code: "LIVE_SESSION_ERROR" },
+      { status: "unknown" },
+      { status: "superseded" },
+    ].forEach((outcome, call) => {
+      fireEvent.click(screen.getByTestId(id));
+      expect(command).toHaveBeenCalledTimes(call + 1);
+      expect(screen.getByTestId(id)).toBeDisabled();
+      act(() => outcomeOf(command, call)(outcome));
+      expect(screen.getByTestId(id)).toBeEnabled();
+    });
+  });
+
+  it("gives the button back when there was no connection to send on", () => {
+    const command = mount("participant", "a1", "a1", PEOPLE, START);
+    command.mockImplementation(() => {
+      throw new Error("no connection");
+    });
+    fireEvent.click(screen.getByTestId("bomb-holder-phone-start"));
+    expect(screen.getByTestId("bomb-holder-phone-start")).toBeEnabled();
   });
 });

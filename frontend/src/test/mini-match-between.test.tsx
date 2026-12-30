@@ -169,6 +169,23 @@ describe("a challenge's result on two phones", () => {
     expect(page).not.toHaveTextContent(NO_TV);
   });
 
+  it("says a number of مين أقرب before its unit", () => {
+    const [item] = RESULTS.closest.items;
+    const slider = { mode: "numeric-range", min: 0, max: 90, unit: "سنة" };
+    const snapshot = resultOf("closest");
+    snapshot.match!.challengeResult!.details = {
+      ...RESULTS.closest,
+      items: [{ ...item, slider }],
+    } as never;
+    mount("p1", snapshot);
+    const page = screen.getByTestId("phone-result");
+    expect(page).toHaveTextContent("40 سنة");
+    // A numeral is written left to right, so a unit inside it is read first.
+    for (const numeral of page.querySelectorAll(".akwaan-numeral")) {
+      expect(numeral.textContent).not.toMatch(/[\u0600-\u06ff]/);
+    }
+  });
+
   it("turns أفضل 5's cards over, then says where the five were", () => {
     vi.useFakeTimers();
     try {

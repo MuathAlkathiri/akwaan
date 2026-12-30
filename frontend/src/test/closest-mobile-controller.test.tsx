@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { ClosestGameplayPanel } from "@/features/live-game-session/components/closest-gameplay-panel";
@@ -239,6 +239,22 @@ describe("the phone is a controller", () => {
       commandType: "submit-estimate",
       payload: { value: 302 },
     });
+  });
+
+  it("gives the button back when the answer never landed", () => {
+    vi.useFakeTimers();
+    try {
+      const { gameplayCommand } = renderPhone();
+      fireEvent.click(screen.getByTestId("closest-step-up"));
+      fireEvent.click(screen.getByTestId("closest-submit"));
+      expect(screen.getByTestId("closest-submit")).toBeDisabled();
+      act(() => void vi.advanceTimersByTime(5_000));
+      expect(screen.getByTestId("closest-submit")).toBeEnabled();
+      fireEvent.click(screen.getByTestId("closest-submit"));
+      expect(gameplayCommand).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("cannot be made to send twice", () => {
