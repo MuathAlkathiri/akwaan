@@ -19,6 +19,45 @@ export function RyoPhoneCount({ startAt }: { startAt: number }) {
   );
 }
 
+/** The way on after a reveal: a button, who holds it, or nothing. */
+export type PhoneNav =
+  | { kind: "button"; label: string; onClick: () => void; busy: boolean }
+  | { kind: "line"; text: string; slot: TeamSlot; avatarKey?: string }
+  | { kind: "none" };
+
+function PhoneNavRow({ nav }: { nav: PhoneNav }) {
+  return nav.kind === "button" ? (
+    <button
+      type="button"
+      data-testid="ryo-phone-next"
+      disabled={nav.busy}
+      onClick={nav.onClick}
+      className="box-border flex h-[clamp(58px,9.5dvh,72px)] w-full items-center justify-center gap-3.5 rounded-full bg-[var(--look-gold)] text-[28px] font-normal text-[color:var(--look-ink)] transition-transform [font-family:var(--look-title-font)] active:scale-[0.98] disabled:opacity-60"
+    >
+      {nav.label}
+      <NextArrow size={26} />
+    </button>
+  ) : nav.kind === "line" ? (
+    <span
+      data-testid="ryo-phone-navigator"
+      className="flex min-h-[clamp(58px,9.5dvh,72px)] items-center justify-center gap-2.5 text-[18px] font-medium text-[color:var(--look-on-soft)]"
+    >
+      {nav.avatarKey ? (
+        <PlayerAvatar avatarKey={nav.avatarKey} slot={nav.slot} size={36} />
+      ) : (
+        <span
+          aria-hidden
+          className={cn(
+            "size-3.5 flex-none rounded-full",
+            nav.slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
+          )}
+        />
+      )}
+      <bdi>{nav.text}</bdi>
+    </span>
+  ) : null;
+}
+
 /** after-right-phone / after-wrong-phone: how the question went for this team. */
 export function RyoPhoneAfter({
   slot,
@@ -37,10 +76,7 @@ export function RyoPhoneAfter({
   detail?: ReactNode;
   /** «عجبني السؤال» / «فيه غلط؟», as the shell offers them. */
   verdict?: ReactNode;
-  nav:
-    | { kind: "button"; label: string; onClick: () => void; busy: boolean }
-    | { kind: "line"; text: string; slot: TeamSlot; avatarKey?: string }
-    | { kind: "none" };
+  nav: PhoneNav;
 }) {
   return (
     <PhoneFrameBody>
@@ -82,48 +118,21 @@ export function RyoPhoneAfter({
           {detail}
         </div>
         {verdict && <div className="mb-[clamp(8px,2dvh,18px)]">{verdict}</div>}
-        {nav.kind === "button" ? (
-          <button
-            type="button"
-            data-testid="ryo-phone-next"
-            disabled={nav.busy}
-            onClick={nav.onClick}
-            className="box-border flex h-[clamp(58px,9.5dvh,72px)] w-full items-center justify-center gap-3.5 rounded-full bg-[var(--look-gold)] text-[28px] font-normal text-[color:var(--look-ink)] transition-transform [font-family:var(--look-title-font)] active:scale-[0.98] disabled:opacity-60"
-          >
-            {nav.label}
-            <NextArrow size={26} />
-          </button>
-        ) : nav.kind === "line" ? (
-          <span
-            data-testid="ryo-phone-navigator"
-            className="flex min-h-[clamp(58px,9.5dvh,72px)] items-center justify-center gap-2.5 text-[18px] font-medium text-[color:var(--look-on-soft)]"
-          >
-            {nav.avatarKey ? (
-              <PlayerAvatar avatarKey={nav.avatarKey} slot={nav.slot} size={36} />
-            ) : (
-              <span
-                aria-hidden
-                className={cn(
-                  "size-3.5 flex-none rounded-full",
-                  nav.slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
-                )}
-              />
-            )}
-            <bdi>{nav.text}</bdi>
-          </span>
-        ) : null}
+        <PhoneNavRow nav={nav} />
       </main>
     </PhoneFrameBody>
   );
 }
 
-/** A plain wait, in the phone's own type. */
+/** A plain wait, in the phone's own type, with the way on when there is one. */
 export function RyoPhoneWaiting({
   children,
   testId,
+  nav,
 }: {
   children: ReactNode;
   testId: string;
+  nav?: PhoneNav;
 }) {
   return (
     <PhoneFrameBody>
@@ -133,6 +142,11 @@ export function RyoPhoneWaiting({
       >
         {children}
       </p>
+      {nav && nav.kind !== "none" && (
+        <div className="px-[18px] pb-[clamp(14px,3dvh,26px)] text-center">
+          <PhoneNavRow nav={nav} />
+        </div>
+      )}
     </PhoneFrameBody>
   );
 }

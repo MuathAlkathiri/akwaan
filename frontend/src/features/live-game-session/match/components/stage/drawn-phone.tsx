@@ -729,7 +729,8 @@ export function SoundBars({
   className,
 }: {
   heights: readonly number[];
-  tone: "live" | "dim" | "purple";
+  /** `light` is for a team's own colour, where navy cannot be seen. */
+  tone: "live" | "dim" | "purple" | "light";
   height?: number;
   width?: number;
   className?: string;
@@ -739,7 +740,9 @@ export function SoundBars({
       ? "hsl(var(--lobby-line))"
       : tone === "purple"
         ? "hsl(var(--brand-purple))"
-        : "hsl(var(--brand-navy))";
+        : tone === "light"
+          ? "var(--look-cream)"
+          : "hsl(var(--brand-navy))";
   return (
     <span
       aria-hidden

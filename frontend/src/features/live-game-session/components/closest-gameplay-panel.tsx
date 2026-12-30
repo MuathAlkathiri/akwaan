@@ -83,6 +83,12 @@ import {
   type ColourPartUrls,
 } from "./closest-colour-part";
 import {
+  readVoiceRevealSteps,
+  useVoiceRevealPlayback,
+  VOICE_REVEAL_PHONE_LAG_MS,
+  voiceRevealAt,
+} from "./closest-voice-reveal";
+import {
   ClosestPhoneColour,
   ClosestPhoneLocked,
   ClosestPhonePointer,
@@ -382,7 +388,6 @@ function useVoiceMimicRevealClips({
 }) {
   const [urls, setUrls] = useState<Record<string, string>>({});
   const [failed, setFailed] = useState<Record<string, boolean>>({});
-  const [loading, setLoading] = useState(false);
 
   const clipsSignature = useMemo(() => {
     if (!enabled || !voiceClips) return "";
@@ -397,7 +402,6 @@ function useVoiceMimicRevealClips({
     if (!enabled || !clipsSignature || !sessionId) {
       setUrls({});
       setFailed({});
-      setLoading(false);
       return;
     }
 
@@ -408,39 +412,25 @@ function useVoiceMimicRevealClips({
       return [pair.slice(0, idx), pair.slice(idx + 1)] as const;
     });
 
-    setLoading(true);
+    setUrls({});
     setFailed({});
 
-    Promise.all(
-      entries.map(async ([teamId, clipId]) => {
-        try {
-          const objectUrl = await fetchVoiceMimicClipBlobUrl(
-            sessionId,
-            clipId,
-            authToken,
-          );
+    // Each by itself: one that hangs must not hold the other team's take.
+    for (const [teamId, clipId] of entries) {
+      fetchVoiceMimicClipBlobUrl(sessionId, clipId, authToken).then(
+        (objectUrl) => {
           if (cancelled) {
             URL.revokeObjectURL(objectUrl);
-            return [teamId, null, false] as const;
+            return;
           }
           createdUrls.push(objectUrl);
-          return [teamId, objectUrl, false] as const;
-        } catch {
-          return [teamId, null, true] as const;
-        }
-      }),
-    ).then((results) => {
-      if (cancelled) return;
-      const nextUrls: Record<string, string> = {};
-      const nextFailed: Record<string, boolean> = {};
-      for (const [teamId, objectUrl, didFail] of results) {
-        if (objectUrl) nextUrls[teamId] = objectUrl;
-        if (didFail) nextFailed[teamId] = true;
-      }
-      setUrls(nextUrls);
-      setFailed(nextFailed);
-      setLoading(false);
-    });
+          setUrls((known) => ({ ...known, [teamId]: objectUrl }));
+        },
+        () => {
+          if (!cancelled) setFailed((known) => ({ ...known, [teamId]: true }));
+        },
+      );
+    }
 
     return () => {
       cancelled = true;
@@ -454,7 +444,7 @@ function useVoiceMimicRevealClips({
     };
   }, [authToken, clipsSignature, enabled, sessionId]);
 
-  return { urls, failed, loading };
+  return { urls, failed };
 }
 
 export function ClosestGameplayPanel({
@@ -605,7 +595,7 @@ export function ClosestGameplayPanel({
         : undefined,
     [phone, result, runtime.sessionId, voiceMimicQuestion],
   );
-  const { urls: revealClipUrls } = useVoiceMimicRevealClips({
+  const { urls: revealClipUrls, failed: failedRevealClips } = useVoiceMimicRevealClips({
     sessionId: runtime.sessionId,
     voiceClips: result?.voiceClips,
     authToken: revealAuthToken,
@@ -802,6 +792,33 @@ export function ClosestGameplayPanel({
   const serverNowMs = Number.isFinite(serverAnchorMs)
     ? serverAnchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
     : undefined;
+  // «تقليد الصوت»: what of the result may be out by now. Undefined when the
+  // reveal is not staged, and then all of it is.
+  const voiceRevealSteps = useMemo(
+    () => readVoiceRevealSteps(state.voiceRevealJson),
+    [state.voiceRevealJson],
+  );
+  const voiceMoment =
+    voiceMimicQuestion && state.phase === "revealed"
+      ? voiceRevealAt(
+          voiceRevealSteps,
+          serverNowMs === undefined || !phone
+            ? serverNowMs
+            : serverNowMs - VOICE_REVEAL_PHONE_LAG_MS,
+        )
+      : undefined;
+  const voiceStaging = voiceMoment !== undefined && !voiceMoment.winner;
+  const voicePlayback = useVoiceRevealPlayback({
+    audioRef: revealAudioRef,
+    moment: phone ? undefined : voiceMoment,
+    serverNowMs,
+    originalUrl:
+      item?.media?.type === "audio" && item.media.url
+        ? getMediaUrl(item.media.url)
+        : undefined,
+    takeUrls: revealClipUrls,
+    failedTakes: failedRevealClips,
+  });
   const visibleFrom =
     typeof state.visibleFrom === "string" ? state.visibleFrom : undefined;
   // «3، 2، 1، يلا!» before the first question only.
@@ -835,7 +852,7 @@ export function ClosestGameplayPanel({
     collecting: !revealed && !voiceListening && !voiceJudging,
     audioItem: item?.media?.type === "audio",
     outcome:
-      result && item && !result.noScoreReason
+      result && item && !result.noScoreReason && !voiceStaging
         ? { interactionId: item.id, correct: true }
         : undefined,
   });
@@ -965,41 +982,66 @@ export function ClosestGameplayPanel({
         ...(advanceButton ? { onAdvance: advanceButton, advancing } : {}),
       };
       if (form === "voice" && stageTeams.length === 2) {
-        const take = (team: ClosestTvTeam) => ({
-          team,
-          score: typeof result.answers[team.id] === "number" ? result.answers[team.id]! : null,
-          ...(result.voiceComments?.[team.id] ? { comment: result.voiceComments[team.id]! } : {}),
-          winner: winnerId === team.id,
-          ...(revealClipUrls[team.id]
-            ? {
-                onPlay: () =>
-                  playingRevealTeamId === team.id
-                    ? stopRevealAudio()
-                    : playRevealClipForTeam(team.id),
-                playing: playingRevealTeamId === team.id,
-              }
-            : {}),
-        });
+        const step = voiceStaging ? voiceMoment.step : undefined;
+        const take = (team: ClosestTvTeam) => {
+          const heardNow = step?.stage === "take" && step.teamId === team.id;
+          return {
+            team,
+            scored:
+              !voiceStaging ||
+              voiceMoment.scored.has(team.id) ||
+              (heardNow && voicePlayback.over),
+            score: typeof result.answers[team.id] === "number" ? result.answers[team.id]! : null,
+            ...(result.voiceComments?.[team.id] ? { comment: result.voiceComments[team.id]! } : {}),
+            winner: !voiceStaging && winnerId === team.id,
+            ...(heardNow ? { playing: !voicePlayback.over } : {}),
+            ...(!voiceStaging && revealClipUrls[team.id]
+              ? {
+                  onPlay: () =>
+                    playingRevealTeamId === team.id
+                      ? stopRevealAudio()
+                      : playRevealClipForTeam(team.id),
+                  playing: playingRevealTeamId === team.id,
+                }
+              : {}),
+          };
+        };
         return (
           <ClosestTvVoiceReveal
             {...(scope ? { scope } : {})}
             progress={progress}
             title={
-              winnerId
-                ? closestVoiceWinnerTitle(teamName(winnerId))
-                : result.noScoreReason
-                  ? CLOSEST_COPY.voiceUnjudged
-                  : prompt
+              voiceStaging
+                ? prompt
+                : winnerId
+                  ? closestVoiceWinnerTitle(teamName(winnerId))
+                  : result.noScoreReason
+                    ? CLOSEST_COPY.voiceUnjudged
+                    : prompt
             }
-            question={!winnerId && !result.noScoreReason}
+            question={voiceStaging || (!winnerId && !result.noScoreReason)}
+            {...(step?.stage === "original"
+              ? {
+                  original: {
+                    playing: !voicePlayback.over,
+                    ...(item?.slider?.targetTranscript
+                      ? { transcript: item.slider.targetTranscript }
+                      : {}),
+                  },
+                }
+              : {})}
             takes={[take(stageTeams[0]!), take(stageTeams[1]!)]}
             nav={nav}
             rayColor={rayColor}
             audio={
               <audio
                 ref={revealAudioRef}
-                onEnded={handleRevealAudioEnded}
+                onEnded={() => {
+                  voicePlayback.onEnded();
+                  handleRevealAudioEnded();
+                }}
                 onError={() => {
+                  voicePlayback.onEnded();
                   revealQueueRef.current = [];
                   setPlayingRevealTeamId(null);
                 }}
@@ -1052,6 +1094,32 @@ export function ClosestGameplayPanel({
       }
     }
     // The phone: how it went for this team, and the way on.
+    const phoneNav = advanceButton
+      ? {
+          kind: "button" as const,
+          label:
+            alone && closestNextLabelPhone(itemIndex) === CLOSEST_COPY.results
+              ? CLOSEST_ALONE.results
+              : closestNextLabelPhone(itemIndex),
+          onClick: advanceButton,
+          busy: advancing,
+        }
+      : navName
+        ? {
+            kind: "line" as const,
+            text: personPhrase("moving", navName),
+            slot: navSlot,
+            ...(navigatorPerson?.avatarKey ? { avatarKey: navigatorPerson.avatarKey } : {}),
+          }
+        : { kind: "none" as const };
+    // The room's screen is still telling it; this phone only offers the way on.
+    if (voiceStaging) {
+      return (
+        <RyoPhoneWaiting testId="closest-phone-voice-reveal" nav={phoneNav}>
+          {eyesUp}
+        </RyoPhoneWaiting>
+      );
+    }
     const ownTeamId = actorTeamId || ownTeamOfPhone;
     const ownSlot = teamIdentityOf(ownTeamId, allTeams).slot;
     const aloneForm = alone && form !== "voice" ? form : undefined;
@@ -1147,26 +1215,7 @@ export function ClosestGameplayPanel({
                 ? result.voiceComments[ownTeamId]!
                 : ""
         }
-        nav={
-          advanceButton
-            ? {
-                kind: "button",
-                label:
-                  alone && closestNextLabelPhone(itemIndex) === CLOSEST_COPY.results
-                    ? CLOSEST_ALONE.results
-                    : closestNextLabelPhone(itemIndex),
-                onClick: advanceButton,
-                busy: advancing,
-              }
-            : navName
-              ? {
-                  kind: "line",
-                  text: personPhrase("moving", navName),
-                  slot: navSlot,
-                  ...(navigatorPerson?.avatarKey ? { avatarKey: navigatorPerson.avatarKey } : {}),
-                }
-              : { kind: "none" }
-        }
+        nav={phoneNav}
       />
     );
   }

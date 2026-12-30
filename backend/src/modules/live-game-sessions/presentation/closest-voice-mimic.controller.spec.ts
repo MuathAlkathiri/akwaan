@@ -209,6 +209,50 @@ describe('ClosestVoiceMimicController', () => {
       ([input, provenance]) => ({ ...input, provenance }),
     );
 
+  /** Silent 16 kHz mono 16-bit WAV of the given length. */
+  const wavOf = (seconds: number): Buffer => {
+    const data = Buffer.alloc(Math.round(seconds * 16000) * 2);
+    const head = Buffer.alloc(44);
+    head.write('RIFF', 0, 'ascii');
+    head.writeUInt32LE(36 + data.length, 4);
+    head.write('WAVEfmt ', 8, 'ascii');
+    head.writeUInt32LE(16, 16);
+    head.writeUInt16LE(1, 20);
+    head.writeUInt16LE(1, 22);
+    head.writeUInt32LE(16000, 24);
+    head.writeUInt32LE(32000, 28);
+    head.writeUInt16LE(2, 32);
+    head.writeUInt16LE(16, 34);
+    head.write('data', 36, 'ascii');
+    head.writeUInt32LE(data.length, 40);
+    return Buffer.concat([head, data]);
+  };
+
+  it('reads how long a take plays from the audio, not from what the phone says', async () => {
+    const { controller, submitCommand } = makeFixture();
+    await controller.submitVoiceMimic(
+      'session-1',
+      {
+        roundId: 'round-1',
+        audioBase64: wavOf(2.5).toString('base64'),
+        mimeType: 'audio/wav',
+        durationMs: 9000,
+      },
+      { actor: actorA1 },
+    );
+    expect(commandsOf(submitCommand)[0].payload.voiceSeconds).toBe(2.5);
+  });
+
+  it('sends no length when neither the audio nor the phone gives one', async () => {
+    const { controller, submitCommand } = makeFixture();
+    await controller.submitVoiceMimic('session-1', takeOf('webm-bytes'), {
+      actor: actorA1,
+    });
+    expect(commandsOf(submitCommand)[0].payload).not.toHaveProperty(
+      'voiceSeconds',
+    );
+  });
+
   it('keeps the take, ends the turn, starts the judge and answers without a score', async () => {
     const { controller, judging, clips, submitCommand } = makeFixture();
     const order: string[] = [];
@@ -243,6 +287,8 @@ describe('ClosestVoiceMimicController', () => {
     expect(command.payload).toEqual({
       voiceClipId: clipId,
       assignmentSequence: 1,
+      // Not a WAV this can read, so the phone's own measure stands.
+      voiceSeconds: 3.4,
     });
     expect(clips.get('session-1', clipId)?.buffer.toString()).toBe(
       'recorded-voice-audio-bytes',
