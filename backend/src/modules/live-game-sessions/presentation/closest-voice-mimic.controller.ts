@@ -37,6 +37,7 @@ import {
   VOICE_MIMIC_CLIP_MAX_BYTES,
   VoiceMimicClipStore,
 } from '../application/voice-mimic-clip.store';
+import { measureVoiceActivity } from '../application/voice-mimic-judge.service';
 import { VoiceMimicJudgingService } from '../application/voice-mimic-judging.service';
 import {
   CLOSEST_MODE_KEY,
@@ -164,6 +165,15 @@ function parseBase64Audio(
     ? rawMime
     : 'audio/webm';
   return { buffer, mimeType };
+}
+
+/**
+ * How long a take plays, for the reveal's stages: read from the audio when it
+ * is WAV (what phones send), else what the phone measured, else unknown.
+ */
+function takeSeconds(buffer: Buffer, declaredMs?: number): number | undefined {
+  const ms = measureVoiceActivity(buffer)?.durationMs || declaredMs;
+  return ms ? ms / 1000 : undefined;
 }
 
 @ApiTags('live-closest-voice-mimic')
@@ -312,6 +322,7 @@ export class ClosestVoiceMimicController {
     }
 
     const clipId = this.clips.save({ sessionId, teamId, ...take });
+    const voiceSeconds = takeSeconds(take.buffer, body.durationMs);
     let snapshot;
     try {
       snapshot = await this.executeWithRetry({
@@ -319,7 +330,11 @@ export class ClosestVoiceMimicController {
         roundId,
         actor: participant.actor,
         commandType: 'receive-voice-take',
-        payload: { voiceClipId: clipId, ...sequence },
+        payload: {
+          voiceClipId: clipId,
+          ...sequence,
+          ...(voiceSeconds !== undefined ? { voiceSeconds } : {}),
+        },
       });
     } catch (error) {
       this.clips.delete(sessionId, clipId);
