@@ -1198,6 +1198,8 @@ describe('Unified Match API integration', () => {
   });
 
   it('moves a player between challenges, and the next one plays the new teams', async () => {
+    // The matches above already played this account's questions.
+    await database.collection('content_exposures').deleteMany({});
     const { sessionId, teamIds, participants, joinCode } = await startSession();
     const created = await createUnified(sessionId);
     const [from, to] = teamIds;
