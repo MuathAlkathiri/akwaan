@@ -265,17 +265,27 @@ describe("مين أقرب without a TV", () => {
   });
 
   it.each([
-    ["p1", "t1", "أنت الأقرب!", "رقمك38", "رقم فهد55"],
-    ["p2", "t2", "نورة أقرب", "رقمك55", "رقم نورة38"],
+    ["p1", "t1", "أنت الأقرب!", ["38", "رقمك"], ["55", "فهد"]],
+    ["p2", "t2", "نورة أقرب", ["55", "رقمك"], ["38", "نورة"]],
   ] as const)(
     "shows %s the answer beside both numbers",
     (who, team, title, own, other) => {
       draw(ClosestGameplayPanel, closest(revealed(), NUMBER, team), who);
       const after = screen.getByTestId("ryo-phone-after");
       expect(after).toHaveTextContent(title);
-      expect(after).toHaveTextContent("الصح40");
-      expect(after).toHaveTextContent(own);
-      expect(after).toHaveTextContent(other);
+      expect(screen.getByTestId("closest-phone-line-answer")).toHaveTextContent(
+        "40",
+      );
+      const mine = who === "p1" ? "1" : "2";
+      const theirs = who === "p1" ? "2" : "1";
+      for (const [slot, [value, name]] of [
+        [mine, own],
+        [theirs, other],
+      ] as const) {
+        const guess = screen.getByTestId(`closest-phone-guess-${slot}`);
+        expect(guess).toHaveTextContent(value);
+        expect(guess).toHaveTextContent(name);
+      }
     },
   );
 
@@ -296,7 +306,10 @@ describe("مين أقرب without a TV", () => {
     );
     const after = screen.getByTestId("ryo-phone-after");
     expect(after).toHaveTextContent("مايو");
-    expect(screen.getAllByTestId("closest-phone-place")).toHaveLength(3);
+    expect(screen.getAllByTestId("closest-phone-place")).toHaveLength(2);
+    expect(screen.getByTestId("closest-phone-line-answer")).toHaveTextContent(
+      "مايو",
+    );
   });
 
   it("says so when a player sent nothing", () => {
@@ -308,7 +321,7 @@ describe("مين أقرب without a TV", () => {
       "p1",
     );
     expect(screen.getByTestId("ryo-phone-after")).toHaveTextContent(
-      "رقم فهدما فيه",
+      "رقم فهد: ما فيه",
     );
   });
 
@@ -570,7 +583,9 @@ describe("أفضل 5 without a TV", () => {
     draw(Top5Panel, top5("p1"), "p1");
     const page = screen.getByTestId("top5-panel");
     expect(screen.getByTestId("top5-give")).toHaveTextContent("دسّها على فهد");
-    expect(screen.getByTestId("top5-keep")).toHaveTextContent("خلها عندك");
+    expect(screen.getByTestId("top5-keep")).toHaveTextContent(
+      "تحسها من أفضل 5؟",
+    );
     expect(screen.getByTestId("top5-places-own")).toHaveTextContent(
       "باقي لك 5 أماكن",
     );

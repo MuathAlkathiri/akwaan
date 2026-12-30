@@ -715,7 +715,8 @@ function Top5ResultPodium({
               key={card.id}
               data-testid={`top5-result-rank-${card.rank}`}
               className={cn(
-                "box-border flex h-[54px] items-center gap-3 rounded-[16px] bg-[var(--look-cream)] pl-4 pr-2.5 text-[color:var(--look-ink)]",
+                "box-border flex items-center gap-3 rounded-[16px] bg-[var(--look-cream)] pl-4 pr-2.5 text-[color:var(--look-ink)]",
+                phone ? "min-h-[54px] py-1" : "h-[54px]",
                 stageStyles.resultRise,
               )}
               style={{ animationDelay: `${180 + index * 120}ms` }}
@@ -723,7 +724,14 @@ function Top5ResultPodium({
               <span className="flex size-9 flex-none items-center justify-center rounded-[11px] bg-[var(--look-glow)] text-[20px] font-extrabold text-white [font-family:var(--look-number-font)]">
                 {card.rank}
               </span>
-              <strong className="min-w-0 flex-1 truncate text-[23px] font-normal leading-8 [font-family:var(--look-title-font)]">
+              <strong
+                className={cn(
+                  "min-w-0 flex-1 font-normal [font-family:var(--look-title-font)]",
+                  phone
+                    ? "break-words text-[19px] leading-7"
+                    : "truncate text-[23px] leading-8",
+                )}
+              >
                 <bdi>{card.label}</bdi>
               </strong>
               {card.valueLabel && (

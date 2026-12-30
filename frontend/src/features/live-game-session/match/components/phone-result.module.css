@@ -27,6 +27,11 @@
   flex: 1 1 0;
   flex-direction: column;
   gap: 6px;
+  /* The rows' number boxes were drawn for the World's own page. */
+  --look-glow: var(--look-ink);
+}
+.list li {
+  background: #fff;
 }
 .list h2 {
   margin: 0;
@@ -41,9 +46,13 @@
   text-align: start;
 }
 @media (max-height: 680px) and (max-width: 499px) {
-  .characters > * {
-    width: 64px;
-    height: 64px;
+  .characters > [data-size="md"] {
+    width: 72px;
+    height: 72px;
+  }
+  .characters > [data-size="sm"] {
+    width: 54px;
+    height: 54px;
   }
 }
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {

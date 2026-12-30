@@ -157,6 +157,22 @@
   .hand ul {
     gap: 5px;
   }
+  /* The card and the hand share one short stage. */
+  .deck:has(+ .hand) {
+    min-height: 64px;
+    flex-basis: 70px;
+    margin: 4px 0;
+  }
+  .deck:has(+ .hand) strong {
+    font-size: 26px;
+  }
+  .deck:has(+ .hand) [data-long="true"] strong {
+    font-size: 21px;
+  }
+  .hand h3 {
+    margin-bottom: 2px;
+    font-size: 17px;
+  }
 }
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
   .deck {
@@ -175,5 +191,17 @@
   }
   .hand ul {
     gap: 5px;
+  }
+  .deck:has(+ .hand) {
+    min-height: 60px;
+    flex-basis: 68px;
+    margin: 3px 0;
+  }
+  .deck:has(+ .hand) strong {
+    font-size: 24px;
+  }
+  .hand h3 {
+    margin-bottom: 2px;
+    font-size: 16px;
   }
 }

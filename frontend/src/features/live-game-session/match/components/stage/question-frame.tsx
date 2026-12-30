@@ -11,6 +11,7 @@ import {
   type ButtonHTMLAttributes,
   type CSSProperties,
   type ReactNode,
+  useId,
 } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import look from "@/components/look/look.module.css";
@@ -310,7 +311,11 @@ export function QuestionPicture({
 /** A picture the frame did not load itself (a canvas, a clip), shown whole. */
 export function QuestionMedia({ children }: { children: ReactNode }) {
   return (
-    <div data-testid="question-picture" data-fit="own" className={styles.picture}>
+    <div
+      data-testid="question-picture"
+      data-fit="own"
+      className={styles.picture}
+    >
       {children}
     </div>
   );
@@ -406,16 +411,23 @@ export function QuestionButton({
   /** What pressing it means, in small under it. */
   note?: ReactNode;
 }) {
+  const id = useId();
   return (
     <button
       type={type}
+      // The note explains the button; it is not part of its name.
+      {...(note
+        ? { "aria-labelledby": `${id}l`, "aria-describedby": `${id}n` }
+        : {})}
       {...props}
       data-tone={tone}
       data-size={size}
       className={cn(styles.button, className)}
     >
-      <span className={styles.label}>{children}</span>
-      {note && <small>{note}</small>}
+      <span id={`${id}l`} className={styles.label}>
+        {children}
+      </span>
+      {note && <small id={`${id}n`}>{note}</small>}
     </button>
   );
 }
@@ -463,7 +475,11 @@ export function QuestionCharacter({
 }) {
   return (
     <span aria-hidden data-size={size} className={styles.character}>
-      <TeamMascot slot={slot} {...(pose ? { pose } : {})} className="size-full" />
+      <TeamMascot
+        slot={slot}
+        {...(pose ? { pose } : {})}
+        className="size-full"
+      />
     </span>
   );
 }
@@ -471,20 +487,24 @@ export function QuestionCharacter({
 export function QuestionTitle({
   children,
   testId,
+  main = false,
 }: {
   children: ReactNode;
   testId?: string;
+  /** The screen's own heading, where the stage carries no question. */
+  main?: boolean;
 }) {
+  const Heading = main ? "h1" : "h2";
   // The title face draws «…» as one dot; three full stops read as they should.
   const text =
     typeof children === "string" ? children.replace(/…/g, "...") : children;
   return (
-    <h2
+    <Heading
       {...(testId ? { "data-testid": testId } : {})}
       className={styles.title}
     >
       {text}
-    </h2>
+    </Heading>
   );
 }
 
@@ -507,12 +527,15 @@ export function QuestionWaiting({
   slot,
   title,
   titleTestId,
+  main = false,
   character,
   children,
 }: {
   slot: TeamSlot;
   title: ReactNode;
   titleTestId?: string;
+  /** The stage above carries no question. */
+  main?: boolean;
   /** The player's own avatar, in place of the team's character. */
   character?: ReactNode;
   children?: ReactNode;
@@ -520,7 +543,10 @@ export function QuestionWaiting({
   return (
     <>
       {character ?? <QuestionCharacter slot={slot} />}
-      <QuestionTitle {...(titleTestId ? { testId: titleTestId } : {})}>
+      <QuestionTitle
+        main={main}
+        {...(titleTestId ? { testId: titleTestId } : {})}
+      >
         {title}
       </QuestionTitle>
       {children}

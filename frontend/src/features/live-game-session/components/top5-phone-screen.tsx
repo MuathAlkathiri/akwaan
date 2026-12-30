@@ -202,7 +202,10 @@ function Hand({
   return (
     <QuestionHand
       title={title}
-      cards={cards.map(({ slipped, ...card }) => ({ ...card, marked: slipped }))}
+      cards={cards.map(({ slipped, ...card }) => ({
+        ...card,
+        marked: slipped,
+      }))}
       places={places}
       mark={TOP5_COPY.slippedTag}
       markTestId="top5-slipped-tag"
@@ -238,7 +241,9 @@ export function Top5PhoneWait({
       <QuestionStage>
         {deciding && (
           <>
-            <QuestionPrompt size={deciding.title.length > 60 ? "long" : "medium"}>
+            <QuestionPrompt
+              size={deciding.title.length > 60 ? "long" : "medium"}
+            >
               {deciding.title}
             </QuestionPrompt>
             <QuestionCard
@@ -259,6 +264,7 @@ export function Top5PhoneWait({
       </QuestionStage>
       <QuestionSheet tone="theirs" slot={decidingTeam.slot} {...ring(clock)}>
         <QuestionWaiting
+          main={!deciding}
           slot={decidingTeam.slot}
           title={(alone ? top5DeciderLine : top5DecidingLine)(
             decidingTeam.name,
@@ -294,7 +300,7 @@ export function Top5PhonePlacing({
     <QuestionFrame testId="top5-placing">
       <QuestionStage>
         <div role="status">
-          <QuestionTitle>
+          <QuestionTitle main>
             {ownFull
               ? (alone ?? TOP5_COPY).ownFull
               : (alone ?? TOP5_COPY).otherFull}
@@ -323,10 +329,6 @@ export function Top5PhonePlacing({
 }
 
 /** Every card dealt: the reveal is on the room's screen. */
-export function Top5PhoneDone({
-  line = TOP5_COPY.done,
-}: {
-  line?: string;
-}) {
+export function Top5PhoneDone({ line = TOP5_COPY.done }: { line?: string }) {
   return <QuestionPlain testId="top5-awaiting-result">{line}</QuestionPlain>;
 }

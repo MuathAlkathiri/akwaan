@@ -476,6 +476,10 @@
     width: 116px;
     height: 116px;
   }
+  .sheet[data-tone="theirs"] .character {
+    width: 62px;
+    height: 62px;
+  }
   .tile {
     min-height: 60px;
     padding-block: 7px;
@@ -535,6 +539,11 @@
 }
 .frame[data-keyboard] .prompt[data-size="long"] {
   font-size: 16px;
+}
+/* Half the width is the picture's: the words keep clear of the bomb. */
+.frame[data-keyboard] .stage[data-picture="true"] .prompt {
+  font-size: 16px;
+  line-height: 1.3;
 }
 .frame[data-keyboard] .bomb {
   width: 76px;
@@ -640,7 +649,7 @@
   .sheet[data-timer="true"] .zone,
   .frame[data-keyboard] .zone {
     flex: 1 1 0;
-    justify-content: center;
+    justify-content: safe center;
     gap: 7px;
     padding: 10px 16px;
     overflow: hidden auto;
@@ -681,6 +690,10 @@
   .character[data-size="sm"] {
     width: 84px;
     height: 84px;
+  }
+  .stage .character[data-size="md"] {
+    width: 46px;
+    height: 46px;
   }
   .title {
     font-size: 24px;

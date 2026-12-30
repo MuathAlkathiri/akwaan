@@ -191,6 +191,13 @@
     height: 44px;
   }
   .line {
-    height: 142px;
+    height: 132px;
+  }
+  .guess {
+    top: 74px;
+    font-size: 14px;
+  }
+  .guess b {
+    font-size: 21px;
   }
 }

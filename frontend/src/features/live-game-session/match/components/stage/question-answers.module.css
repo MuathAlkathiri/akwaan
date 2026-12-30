@@ -135,6 +135,10 @@
   .options {
     gap: 6px;
   }
+  /* Four rows do not fit a phone on its side; two of two do. */
+  .answers[data-columns="1"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
   .answer,
   .answers[data-columns="1"] .answer {
     min-height: 44px;

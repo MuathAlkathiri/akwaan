@@ -98,6 +98,7 @@ import {
 import {
   QuestionFrame,
   QuestionMedia,
+  QuestionLine,
   QuestionPicture,
   QuestionSheet,
   QuestionStage,
@@ -1209,6 +1210,7 @@ export function ClosestGameplayPanel({
         {...((told === "number" || told === "line") && item?.slider
           ? {
               stage: (
+                <>
                 <QuestionNumberLine
                   answer={answerLabel ?? formatValue(result.correctValue)}
                   answerAt={closestPlaceOf(result.correctValue, item.slider)}
@@ -1230,6 +1232,12 @@ export function ClosestGameplayPanel({
                       : {}),
                   }))}
                 />
+                {typeof otherAnswer !== "number" && (
+                  <QuestionLine>
+                    {`${CLOSEST_ALONE.other[told](teamName(otherId))}: ${CLOSEST_ALONE.otherNone}`}
+                  </QuestionLine>
+                )}
+                </>
               ),
             }
           : {})}

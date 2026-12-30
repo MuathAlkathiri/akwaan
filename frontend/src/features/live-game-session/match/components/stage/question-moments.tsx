@@ -83,11 +83,11 @@ export function QuestionAfter({
         {!picture && (
           <QuestionCharacter
             slot={slot}
-            size={stage ? "md" : "lg"}
+            size={stage || children ? "md" : "lg"}
             pose={delta > 0 ? "cheer" : delta < 0 ? "sad" : "stand"}
           />
         )}
-        <QuestionTitle>
+        <QuestionTitle main>
           <BidiText>{title}</BidiText>
         </QuestionTitle>
         {line && (
@@ -137,7 +137,9 @@ export function QuestionPlain({
     <QuestionFrame>
       <QuestionStage>
         <QuestionCharacter slot={own} size="lg" pose="stand" />
-        <QuestionTitle testId={testId}>{children}</QuestionTitle>
+        <QuestionTitle main testId={testId}>
+          {children}
+        </QuestionTitle>
       </QuestionStage>
       {((nav && nav.kind !== "none") || timer) && (
         <QuestionSheet

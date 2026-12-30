@@ -36,7 +36,11 @@ const answersOf = (item: RyoItem) =>
     label: authoredText(option.label),
   }));
 
-const ring = (seconds: number | undefined, fraction: number, urgentFrom?: number) =>
+const ring = (
+  seconds: number | undefined,
+  fraction: number,
+  urgentFrom?: number,
+) =>
   seconds === undefined
     ? {}
     : {
@@ -59,13 +63,7 @@ function TurnLine({ name }: { name: string }) {
 }
 
 /** The rival's character beside what is asked about them. */
-function Reading({
-  slot,
-  children,
-}: {
-  slot: TeamSlot;
-  children: ReactNode;
-}) {
+function Reading({ slot, children }: { slot: TeamSlot; children: ReactNode }) {
   return (
     <div className={own.reading}>
       <QuestionCharacter slot={slot} pose="stand" />
@@ -187,7 +185,7 @@ export function RyoActPhone({
     <QuestionFrame testId="ryo-phone-act">
       <QuestionStage>
         <QuestionCharacter slot={slot} size="lg" pose="stand" />
-        <QuestionTitle>
+        <QuestionTitle main>
           {mine ? (
             <>
               مثّل على <bdi>{readerName}</bdi>!
@@ -200,7 +198,11 @@ export function RyoActPhone({
           <QuestionLine testId="ryo-phone-act-line">{line}</QuestionLine>
         )}
       </QuestionStage>
-      <QuestionSheet tone="theirs" slot={readerSlot} {...ring(seconds, fraction)}>
+      <QuestionSheet
+        tone="theirs"
+        slot={readerSlot}
+        {...ring(seconds, fraction)}
+      >
         <QuestionWaiting
           slot={readerSlot}
           title={personPhrase("decision", readerName)}
@@ -243,7 +245,9 @@ export function RyoReadPhone({
       >
         {question ? (
           <div data-testid="ryo-phone-read-question" className="contents">
-            <QuestionPrompt>{authoredText(question.item.prompt)}</QuestionPrompt>
+            <QuestionPrompt>
+              {authoredText(question.item.prompt)}
+            </QuestionPrompt>
             <QuestionOptions answers={answersOf(question.item)} />
           </div>
         ) : (
@@ -289,7 +293,7 @@ export function RyoReadPhone({
           : {})}
       >
         <Reading slot={answererSlot}>
-          <QuestionTitle>
+          <QuestionTitle main={!question}>
             جواب <bdi>{answererName}</bdi>
             <br />
             بيطلع صح؟
@@ -334,7 +338,7 @@ export function RyoConfrontPhone({
         <QuestionLine>
           جواب <bdi>{answererName}</bdi>؟ قلت
         </QuestionLine>
-        <QuestionTitle key={read} testId="ryo-phone-confront-read">
+        <QuestionTitle main key={read} testId="ryo-phone-confront-read">
           {RYO_DECISION_PRESENTATION[read].revealLabel}
         </QuestionTitle>
       </QuestionStage>
@@ -381,7 +385,7 @@ export function RyoRevealWaitPhone({ slot }: { slot: TeamSlot }) {
     <QuestionFrame testId="ryo-phone-reveal-wait">
       <QuestionStage>
         <QuestionCharacter slot={slot} size="lg" pose="stand" />
-        <QuestionTitle>لحظة الكشف...</QuestionTitle>
+        <QuestionTitle main>لحظة الكشف...</QuestionTitle>
       </QuestionStage>
     </QuestionFrame>
   );

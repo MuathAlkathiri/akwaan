@@ -78,7 +78,8 @@ export function RingTimer({
         style={style}
         className={cn(
           "flex items-center justify-center rounded-full",
-          size === "seam" && "m-[3px] outline outline-[3px] outline-[var(--look-ink)]",
+          size === "seam" &&
+            "m-[3px] outline outline-[3px] outline-[var(--look-ink)]",
           urgent &&
             (size === "phone" || size === "phone-sm" || size === "seam"
               ? styles.tick

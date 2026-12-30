@@ -3,10 +3,7 @@
 import type { FormEvent, ReactNode, RefObject } from "react";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import {
-  AnswerChip,
-  BoomBurst,
-} from "../match/components/stage/bomb-dial";
+import { AnswerChip, BoomBurst } from "../match/components/stage/bomb-dial";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import {
   QuestionButton,
@@ -307,7 +304,12 @@ export function BombPhoneWait({
       <QuestionSheet
         tone={theirs ? "theirs" : "mine"}
         timer={
-          <SeamBomb seconds={seconds} share={share} hurry={hurry} still={still} />
+          <SeamBomb
+            seconds={seconds}
+            share={share}
+            hurry={hurry}
+            still={still}
+          />
         }
       >
         <QuestionWaiting

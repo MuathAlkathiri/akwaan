@@ -86,7 +86,10 @@ export function QuestionPointer({
           +
         </button>
       </div>
-      <div className={styles.slider} data-ends={!ends ? "none" : wide ? "under" : "beside"}>
+      <div
+        className={styles.slider}
+        data-ends={!ends ? "none" : wide ? "under" : "beside"}
+      >
         {ends && <bdi>{ends.left}</bdi>}
         <input
           type="range"
@@ -183,9 +186,7 @@ export function QuestionNumberLine({
         <div key={guess.id} data-testid={`closest-phone-guess-${guess.slot}`}>
           <i
             data-testid="closest-phone-place"
-            className={
-              guess.slot === "1" ? "bg-team-1-base" : "bg-team-2-base"
-            }
+            className={guess.slot === "1" ? "bg-team-1-base" : "bg-team-2-base"}
             style={{
               left: percent(guess.at),
               ...(same ? { marginLeft: index === 0 ? 11 : -11 } : {}),

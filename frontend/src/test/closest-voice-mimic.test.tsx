@@ -555,7 +555,7 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
         expect(screen.getByTestId("voice-mimic-record-button")).toBeTruthy();
         expect(
           screen.getByTestId("voice-mimic-attempt-counter").textContent,
-        ).toContain("محاولة1");
+        ).toContain("محاولة 1");
         expect(screen.getByTestId("voice-mimic-error").textContent).toContain(
           "انقطع التسجيل",
         );
@@ -584,7 +584,7 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
         <VoiceMimicRecorder clipKind="speech" submitting onSubmit={vi.fn()} />,
       );
       expect(screen.getByTestId("voice-mimic-submitting").textContent).toBe(
-        "نرسل صوتك…",
+        "نرسل صوتك...",
       );
     });
 
@@ -787,7 +787,7 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
             />,
           );
           expect(screen.getByTestId("closest-voice-judging").textContent).toBe(
-            "نحكم بين الصوتين…",
+            "نحكم بين الصوتين...",
           );
         },
       );
