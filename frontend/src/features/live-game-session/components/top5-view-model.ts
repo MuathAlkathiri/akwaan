@@ -231,6 +231,21 @@ export function top5RevealSentence(input: {
     : `${input.ownerTeamName} احتفظوا فيها وطلعت فخ!`;
 }
 
+/** The same line with one player a side: no verb after either name. */
+export function top5RevealSentenceAlone(input: {
+  acting: string;
+  owner: string;
+  given: boolean;
+  inTop5: boolean;
+  autoPlaced?: boolean;
+}): string {
+  const verdict = `وطلعت ${input.inTop5 ? "صح" : "فخ"}!`;
+  if (input.autoPlaced) return `راحت عند ${input.owner} لحالها، ${verdict}`;
+  return input.given
+    ? `من ${input.acting} إلى ${input.owner}، ${verdict}`
+    : `عند ${input.owner}، ${verdict}`;
+}
+
 /** Whole seconds left and the share of the card's window, for the ring. */
 export function top5Clock(remainingMs: number | undefined): {
   seconds: number;

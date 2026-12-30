@@ -122,7 +122,11 @@ export function UnifiedPreflightStage({
         doubleControl={preflight.doubleControl}
         onDoubleChange={setMatchDouble}
         {...(me?.displayName ? { playerName: me.displayName } : {})}
-        isCaptain={Boolean(me && myTeam?.captainParticipantId === me.id)}
+        isCaptain={
+          snapshot.screens !== "phones" &&
+          Boolean(me && myTeam?.captainParticipantId === me.id)
+        }
+        alone={snapshot.screens === "phones"}
         {...(myTeam
           ? {
               teamName: myTeam.name,
@@ -229,6 +233,7 @@ function ParticipantPreflight({
   teamName,
   identity,
   isCaptain,
+  alone,
   readyToLaunch,
   doubleControl,
   onDoubleChange,
@@ -240,6 +245,8 @@ function ParticipantPreflight({
   teamName?: string;
   identity?: TeamIdentity;
   isCaptain: boolean;
+  /** One player a side: the name already said is the side's. */
+  alone: boolean;
   readyToLaunch: boolean;
   doubleControl?: UnifiedPreflight["doubleControl"];
   onDoubleChange?: (
@@ -282,7 +289,7 @@ function ParticipantPreflight({
         )}
       </div>
 
-      {teamName && identity && (
+      {teamName && identity && !alone && (
         <p
           data-testid="participant-team-badge"
           className={cn(
@@ -338,7 +345,9 @@ function ParticipantPreflight({
       <p className="m-0 text-body font-bold text-[color:var(--look-on-soft)]">
         {readyToLaunch
           ? "جاهزين — التحدي بيبدأ الحين."
-          : "ننتظر بقية اللاعبين. خلّ جوالك مفتوح."}
+          : alone
+            ? "ننتظر خويك"
+            : "ننتظر بقية اللاعبين. خلّ جوالك مفتوح."}
       </p>
     </LookStage>
   );

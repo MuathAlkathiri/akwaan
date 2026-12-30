@@ -9,6 +9,7 @@ import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
 import { teamName } from "../presentation";
 import { ChallengeResultActionContext } from "./challenge-result-action";
+import { PhoneResult, usePhoneResult } from "./phone-result";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
 import { UnderlinedWord } from "./key-word-title";
 import { Confetti, Crown, WinSound } from "./stage/celebration";
@@ -75,13 +76,30 @@ export function PodiumResult({
   total: (team: PodiumTeam) => number;
   totalTestId: (team: PodiumTeam) => string;
 }) {
+  const glow = useStageGlow();
+  const phone = usePhoneResult();
   const continueAction = useContext(ChallengeResultActionContext);
   const winnerId = result.tie ? null : result.winnerTeamId;
   const winnerName = winnerId ? teamName(snapshot, winnerId) : undefined;
+  if (phone) {
+    return (
+      <PhoneResult
+        result={result}
+        snapshot={snapshot}
+        listTitle={listTitle}
+        valueOf={(teamId) => {
+          const team = podiumTeams(snapshot).find((one) => one.id === teamId);
+          return team ? total(team) : null;
+        }}
+      >
+        {children}
+      </PhoneResult>
+    );
+  }
 
   return (
     <LookStage
-      glow={useStageGlow()}
+      glow={glow}
       data-testid={testId}
       data-outcome={outcome}
       className="relative isolate flex min-h-[640px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"

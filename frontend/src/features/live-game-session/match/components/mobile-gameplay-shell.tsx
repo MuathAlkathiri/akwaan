@@ -245,7 +245,7 @@ export function MobileGameplayShell({
   // The end of the Match (batch 7) is drawn on the same frame.
   const endOnStage = stageKey === "match_complete" && Boolean(snapshot?.match?.result);
   const framed =
-    (ryoOnStage || pickOnStage || lobbyOnStage || endOnStage) &&
+    (alone || ryoOnStage || pickOnStage || lobbyOnStage || endOnStage) &&
     team !== undefined &&
     identity !== undefined;
   // The bar must not say who won before the room's screen does.

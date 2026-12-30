@@ -8,6 +8,7 @@ import {
   ResultPoints,
   ResultQuiet,
 } from "./challenge-result-canvas";
+import { usePhoneResult } from "./phone-result";
 import { TeamDot } from "./stage/play-field";
 import { hueColour } from "../../closest-colour";
 import {
@@ -146,6 +147,7 @@ export function ClosestResultRecap({
   snapshot: LiveSessionSnapshot;
   sound?: boolean;
 }) {
+  const phone = Boolean(usePhoneResult());
   const items = Array.isArray(result.details.items)
     ? (result.details.items as unknown as ClosestRecapItem[])
     : [];
@@ -207,14 +209,17 @@ export function ClosestResultRecap({
                   <span
                     key={team.id}
                     className={cn(
-                      "flex items-center gap-2 text-[20px]",
+                      "flex items-center gap-2",
+                      phone ? "text-[17px]" : "text-[20px]",
                       item.winnerTeamId === team.id &&
                         "font-bold text-[color:var(--look-ink)]",
                     )}
                   >
                     <TeamDot slot={teamIdentityOf(team.id, snapshot.teams).slot} />
                     {item.answers[team.id] == null
-                      ? "ما جاوبوا"
+                      ? phone
+                        ? "بدون جواب"
+                        : "ما جاوبوا"
                       : renderValue(item, item.answers[team.id], `لون ${team.name}`)}
                   </span>
                 ))}

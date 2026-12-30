@@ -55,7 +55,7 @@ export function PhoneAnswers({
             <dt className="min-w-0 break-words text-start font-play text-[18px] font-medium">
               <bdi>{row.label}</bdi>
             </dt>
-            <dd className="m-0 flex-none text-[22px] font-extrabold">
+            <dd className="m-0 min-w-0 break-words text-end text-[clamp(18px,2.9dvh,22px)] font-extrabold leading-[1.3]">
               {row.value}
             </dd>
           </div>

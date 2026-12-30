@@ -10,6 +10,7 @@ import { shareImageOrDownload } from "@/lib/share";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { PlayAkwaanLink } from "./phones-only-stage";
 import {
   challengesWon,
   matchWinnerHeadline,
@@ -67,9 +68,17 @@ export function MatchEndPhone({
   const nameOf = (id: string) =>
     snapshot.teams.find((team) => team.id === id)?.name ?? "الفريق";
   const ownSlot = slotOf(teamId);
+  // No TV and one player a side: this phone is the whole reveal.
+  const alone = snapshot.screens === "phones";
   const timeline = resultTimeline(match.unified.occurrences.length);
   if (elapsed < timeline.crownAt) {
-    return <PhoneWait slot={ownSlot} rolling={elapsed >= timeline.rollAt} />;
+    return (
+      <PhoneWait
+        slot={ownSlot}
+        rolling={elapsed >= timeline.rollAt}
+        alone={alone}
+      />
+    );
   }
   const outcome = outcomeFor(match, teamId);
   // The phone follows the screen's own beats, title by title.
@@ -146,14 +155,21 @@ export function MatchEndPhone({
         title={title}
         slot={slotOf(holderOf(title).teamId)}
         onShare={share}
+        alone={alone}
       />
     );
   }
 
   const ownTotal = Number(own.signedTotal ?? own.displayTotal);
   const otherTotal = Number(other.signedTotal ?? other.displayTotal);
-  const copy =
-    outcome === "win"
+  const won = `${challengesWon(match, teamId)} من ${match.unified.board.totalPositionCount}`;
+  const copy = alone
+    ? outcome === "win"
+      ? { title: "كفو! الفوز لك", line: `التحديات اللي لك: ${won}` }
+      : outcome === "lose"
+        ? { title: "راحت عليك هالمرة!", line: `التحديات اللي لك: ${won}` }
+        : { title: "تعادل!", line: `التحديات اللي لك: ${won}` }
+    : outcome === "win"
       ? {
           title: "كفو! المباراة لكم",
           line: `أخذتوا ${challengesWon(match, teamId)} تحديات من ${match.unified.board.totalPositionCount}`,
@@ -172,6 +188,7 @@ export function MatchEndPhone({
       testId="participant-waiting"
       outcome={outcome}
       onShare={share}
+      alone={alone}
       above={
         <div
           className={cn(
@@ -267,7 +284,15 @@ function PhoneLine({ children }: { children: ReactNode }) {
 }
 
 /** Before the crown: the same page in both hands. */
-function PhoneWait({ slot, rolling }: { slot: TeamSlot; rolling: boolean }) {
+function PhoneWait({
+  slot,
+  rolling,
+  alone,
+}: {
+  slot: TeamSlot;
+  rolling: boolean;
+  alone: boolean;
+}) {
   return (
     <section
       dir="rtl"
@@ -284,7 +309,7 @@ function PhoneWait({ slot, rolling }: { slot: TeamSlot; rolling: boolean }) {
       <PhoneHeadline>
         {rolling ? "الحين يطلع الفائز!" : "مين أخذ المباراة؟"}
       </PhoneHeadline>
-      <PhoneLine>عيونكم على الشاشة</PhoneLine>
+      {!alone && <PhoneLine>عيونكم على الشاشة</PhoneLine>}
     </section>
   );
 }
@@ -316,6 +341,7 @@ function PhoneEndFrame({
   title,
   gold = false,
   onShare,
+  alone,
   above,
   children,
 }: {
@@ -325,6 +351,8 @@ function PhoneEndFrame({
   /** The best player's own page. */
   gold?: boolean;
   onShare: () => Promise<void>;
+  /** Played on phones only: the way on is the game itself. */
+  alone: boolean;
   above: ReactNode;
   children?: ReactNode;
 }) {
@@ -372,16 +400,20 @@ function PhoneEndFrame({
           >
             <path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
           </svg>
-          شاركوا النتيجة
+          {alone ? "شارك النتيجة" : "شاركوا النتيجة"}
         </LookButton>
         {/* Staying on this page is what lets the phone follow the host into
             the next game. */}
+        {alone ? (
+          <PlayAkwaanLink className="w-full flex-none bg-white text-[21px]" />
+        ) : (
         <p
           data-testid="match-end-stay-for-next"
           className="m-0 flex-none text-[16px] leading-[23px] text-[color:var(--look-on-soft)]"
         >
           خلوا الصفحة مفتوحة، والمباراة الجاية تدخلكم لحالها
         </p>
+        )}
         <StandaloneHomeLink className="text-[color:var(--look-ink)]" />
       </div>
     </section>
@@ -392,14 +424,16 @@ function PhoneTitle({
   title,
   slot,
   onShare,
+  alone,
 }: {
   title: OwnTitle;
   slot: TeamSlot;
   onShare: () => Promise<void>;
+  alone: boolean;
 }) {
   const holder = holderOf(title);
   const mvp = title.kind === "mvp";
-  const team = holder.kind === "team";
+  const team = holder.kind === "team" && !alone;
   const lead = mvp
     ? team
       ? "هالمباراة لكم"
@@ -413,6 +447,7 @@ function PhoneTitle({
       title={mvp ? "mvp" : title.title.key}
       gold={mvp}
       onShare={onShare}
+      alone={alone}
       above={
         <div className="flex max-w-full flex-col items-center">
           <span className="flex max-w-full items-center gap-2 text-[22px] font-normal leading-9 [font-family:var(--look-title-font)]">
