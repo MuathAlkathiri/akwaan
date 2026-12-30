@@ -125,8 +125,17 @@ silences the page's cues and every audio or video element, in one place.
   differ on the copy. Compared side by side in the local match.
 - **Load.** At most three more snapshot readers a room.
 
-## PR 2, after the mini game's sound PR reaches `staging`
+## PR 2, after the shared phone question frame reaches `staging`
 
-One phone shows the TV's copy above its ordinary controls, or football's full
-phone screens where they exist. The condition becomes the player's, not the
-match's. Starts from the same link.
+Waits for the frame the owner approved on 2026-12-30 for every phone question
+screen, in the mini game and in TV matches: a dark stage on top (the question or
+picture), a sheet below (cream for the choice, a navy tray for the send button),
+the timer on the seam. It is built elsewhere, starting from PR #797.
+
+The far friend's phone uses that same frame:
+
+- a challenge with a full phone screen shows it, as in the mini game;
+- any other challenge puts the live TV copy in the stage's place, and its
+  ordinary controls on the sheet. The copy can be enlarged to the full screen.
+
+The condition becomes the player's, not the match's. Starts from the same link.

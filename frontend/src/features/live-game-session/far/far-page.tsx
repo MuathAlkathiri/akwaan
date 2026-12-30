@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
-import { MonitorPlay, Smartphone } from "lucide-react";
 import { toast } from "sonner";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
@@ -57,14 +56,12 @@ export function FarPage({ token }: { token: string }) {
         />
         <div className="grid w-full max-w-[720px] gap-4 sm:grid-cols-2">
           <Choice
-            icon={<MonitorPlay className="size-10" aria-hidden />}
             title="على شاشة ثانية"
             line="تطلع لك شاشة المباراة على لابتوب أو آيباد أو تلفزيون، وتجاوب من جوالك."
             testId="far-second-screen"
             onPick={() => setSecondScreen(true)}
           />
           <Choice
-            icon={<Smartphone className="size-10" aria-hidden />}
             title="كل شي على جوالي"
             line="قريب"
             testId="far-on-phone"
@@ -178,13 +175,11 @@ function Page({ children, testId }: { children: ReactNode; testId?: string }) {
 
 /** One way to play. Without `onPick` it is on its way and cannot be chosen. */
 function Choice({
-  icon,
   title,
   line,
   testId,
   onPick,
 }: {
-  icon: ReactNode;
   title: string;
   line: string;
   testId: string;
@@ -198,7 +193,6 @@ function Choice({
       onClick={onPick}
       className="flex min-h-[170px] flex-col items-center justify-center gap-2.5 rounded-[28px] bg-[var(--look-surface-2)] p-5 text-white transition-colors hover:bg-[var(--look-surface-3)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)] disabled:opacity-55 disabled:hover:bg-[var(--look-surface-2)]"
     >
-      <span className="text-[color:var(--look-gold)]">{icon}</span>
       <strong className="text-[27px] font-normal leading-[38px] [font-family:var(--look-title-font)]">
         {title}
       </strong>
