@@ -51,7 +51,9 @@ import {
 } from "../match/components/stage/challenge-count-screens";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { useStageRayColor } from "../match/components/stage/stage-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
 import {
+  CLOSEST_ALONE,
   CLOSEST_COPY,
   closestAnchorHint,
   closestAnswerLabel,
@@ -80,7 +82,15 @@ import {
   useColourPart,
   type ColourPartUrls,
 } from "./closest-colour-part";
-import { ClosestPhoneLocked, ClosestPhonePointer } from "./closest-phone-screen";
+import {
+  ClosestPhoneAnswers,
+  ClosestPhoneColour,
+  ClosestPhoneLocked,
+  ClosestPhonePicture,
+  ClosestPhonePointer,
+  ClosestPlace,
+  ClosestSwatch,
+} from "./closest-phone-screen";
 import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
 import { useRyoTvSounds } from "./use-ryo-tv-sounds";
 import { personPhrase } from "../match/person-phrases";
@@ -462,6 +472,8 @@ export function ClosestGameplayPanel({
   // a viewport width. The host and the shared screen read `false` and keep the
   // presentation they already had.
   const phone = useMobileSurface();
+  // No TV: this phone also shows what the room would have seen there.
+  const alone = usePhonesOnly();
   const [estimate, setEstimate] = useState("");
   // Local, presentational only. `gameplayCommand` is fire-and-forget, so there is
   // no in-flight promise to await: this simply closes the window in which a
@@ -912,6 +924,13 @@ export function ClosestGameplayPanel({
     ) : null;
   }
 
+  /** A phone with nothing of its own to do. */
+  const eyesUp = !alone
+    ? "عيونكم على الشاشة"
+    : revealed || !alone.opponent
+      ? "لحظة…"
+      : CLOSEST_ALONE.waitFor(alone.opponent.displayName);
+
   // ── The reveal ───────────────────────────────────────────────────────────
   const tieLine = closestTieOf(result, teamName);
   const answerLabel = closestAnswerLabel(result);
@@ -1023,6 +1042,66 @@ export function ClosestGameplayPanel({
     // The phone: how it went for this team, and the way on.
     const ownTeamId = actorTeamId || ownTeamOfPhone;
     const ownSlot = teamIdentityOf(ownTeamId, allTeams).slot;
+    const aloneForm = alone && form !== "voice" ? form : undefined;
+    const written = (value: number, label: string) =>
+      form === "hue" ? (
+        <ClosestSwatch hue={value} label={label} />
+      ) : form === "line" ? (
+        <ClosestPlace
+          value={value}
+          min={item?.slider?.min ?? 0}
+          max={item?.slider?.max ?? 1}
+        />
+      ) : (
+        <bdi>{formatValue(value)}</bdi>
+      );
+    const otherId = teams.find((id) => id !== ownTeamId) ?? "";
+    const sent = (id: string, label: string, none: string) => {
+      const value = result.answers[id];
+      return {
+        label,
+        value: typeof value === "number" ? written(value, label) : none,
+      };
+    };
+    const detail = aloneForm && (
+      <ClosestPhoneAnswers
+        {...(pictureUrl
+          ? {
+              picture: (
+                <ClosestPhonePicture
+                  url={pictureUrl}
+                  alt={pictureAlt}
+                  className="max-h-[clamp(80px,20dvh,180px)]"
+                />
+              ),
+            }
+          : {})}
+        rows={[
+          // The picture in its true colour is the colour's answer.
+          ...(aloneForm === "hue" && pictureUrl
+            ? []
+            : [
+                {
+                  label: answerLabel
+                    ? `${CLOSEST_ALONE.right}: ${answerLabel}`
+                    : CLOSEST_ALONE.right,
+                  value: written(result.correctValue, CLOSEST_ALONE.right),
+                  right: true,
+                },
+              ]),
+          sent(
+            ownTeamId,
+            CLOSEST_ALONE.own[aloneForm],
+            CLOSEST_ALONE.ownNone[aloneForm],
+          ),
+          sent(
+            otherId,
+            CLOSEST_ALONE.other[aloneForm](teamName(otherId)),
+            CLOSEST_ALONE.otherNone,
+          ),
+        ]}
+      />
+    );
     return (
       <RyoPhoneAfter
         slot={ownSlot}
@@ -1032,13 +1111,22 @@ export function ClosestGameplayPanel({
           (winnerId
             ? form === "voice"
               ? closestVoiceWinnerTitle(teamName(winnerId))
-              : closestNearerTitle(teamName(winnerId))
+              : !alone
+                ? closestNearerTitle(teamName(winnerId))
+                : winnerId === ownTeamId
+                  ? CLOSEST_ALONE.ownNearest
+                  : CLOSEST_ALONE.nearest(teamName(winnerId))
             : result.noScoreReason
               ? CLOSEST_COPY.voiceUnjudged
-              : CLOSEST_COPY.even)
+              : alone
+                ? CLOSEST_ALONE.even
+                : CLOSEST_COPY.even)
         }
+        {...(detail ? { detail } : {})}
         line={
-          form === "number"
+          detail
+            ? ""
+            : form === "number"
             ? formatValue(result.correctValue)
             : form === "line"
               ? (answerLabel ?? "")
@@ -1050,7 +1138,10 @@ export function ClosestGameplayPanel({
           advanceButton
             ? {
                 kind: "button",
-                label: closestNextLabelPhone(itemIndex),
+                label:
+                  alone && closestNextLabelPhone(itemIndex) === CLOSEST_COPY.results
+                    ? CLOSEST_ALONE.results
+                    : closestNextLabelPhone(itemIndex),
                 onClick: advanceButton,
                 busy: advancing,
               }
@@ -1068,7 +1159,7 @@ export function ClosestGameplayPanel({
   }
   if (revealed) {
     return phone ? (
-      <RyoPhoneWaiting testId="closest-phone-complete">عيونكم على الشاشة</RyoPhoneWaiting>
+      <RyoPhoneWaiting testId="closest-phone-complete">{eyesUp}</RyoPhoneWaiting>
     ) : null;
   }
 
@@ -1251,7 +1342,11 @@ export function ClosestGameplayPanel({
     return (
       <ClosestPhoneLocked
         pick={pick}
-        {...(otherTeam ? { otherTeam } : {})}
+        {...(alone
+          ? { title: eyesUp }
+          : otherTeam
+            ? { otherTeam }
+            : {})}
       />
     );
   }
@@ -1296,6 +1391,20 @@ export function ClosestGameplayPanel({
       </RyoPhoneWaiting>
     );
   }
+  if (colourShowing && alone && pictureUrl) {
+    return (
+      <ClosestPhoneColour
+        title={CLOSEST_ALONE.showColour}
+        picture={
+          <ClosestPhonePicture
+            url={pictureUrl}
+            alt={pictureAlt}
+            className="max-h-[60dvh]"
+          />
+        }
+      />
+    );
+  }
   if (colourShowing) {
     return (
       <RyoPhoneWaiting testId="closest-phone-watch-colour">عيونكم على الشاشة</RyoPhoneWaiting>
@@ -1329,11 +1438,36 @@ export function ClosestGameplayPanel({
                 />
               ),
             }
+          : alone && form === "number" && pictureUrl
+            ? {
+                picture: (
+                  <ClosestPhonePicture
+                    url={pictureUrl}
+                    alt={pictureAlt}
+                    className="max-h-[clamp(90px,24dvh,220px)]"
+                  />
+                ),
+              }
+            : {})}
+        {...(alone
+          ? {
+              lockLabel:
+                form === "hue"
+                  ? CLOSEST_ALONE.lockColour
+                  : form === "line"
+                    ? CLOSEST_ALONE.lockPlace
+                    : CLOSEST_ALONE.lockNumber,
+            }
           : {})}
         {...(form === "hue"
           ? { hint: CLOSEST_COPY.colourHint }
           : form === "line" && slider.leftAnchor && slider.rightAnchor
-            ? { hint: closestAnchorHint(slider.leftAnchor, slider.rightAnchor) }
+            ? {
+                hint: (alone ? CLOSEST_ALONE.anchorHint : closestAnchorHint)(
+                  slider.leftAnchor,
+                  slider.rightAnchor,
+                ),
+              }
             : {})}
         slider={{
           min: slider.min,
@@ -1362,5 +1496,5 @@ export function ClosestGameplayPanel({
       />
     );
   }
-  return <RyoPhoneWaiting testId="closest-phone-status">عيونكم على الشاشة</RyoPhoneWaiting>;
+  return <RyoPhoneWaiting testId="closest-phone-status">{eyesUp}</RyoPhoneWaiting>;
 }

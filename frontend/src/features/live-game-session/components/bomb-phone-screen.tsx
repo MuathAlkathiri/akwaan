@@ -53,6 +53,7 @@ export function BombPhoneHolder({
   onSkip,
   skipDisabled,
   closed,
+  throwLabel = BOMB_COPY.throw,
 }: {
   seconds: number;
   share: number;
@@ -83,6 +84,8 @@ export function BombPhoneHolder({
    * The field itself stays: taking it away would close the keyboard.
    */
   closed?: "right" | "skipped";
+  /** The gold button's words, when the other side is one player. */
+  throwLabel?: string;
 }) {
   return (
     <PhoneFrameBody>
@@ -220,7 +223,7 @@ export function BombPhoneHolder({
                 data-testid="bomb-phone-submit"
                 className={PHONE_GOLD_BUTTON}
               >
-                {BOMB_COPY.throw}
+                {throwLabel}
               </button>
               <button
                 type="button"
@@ -286,7 +289,9 @@ export function BombPhoneWait({
   holder,
   line,
   stoppedSeconds,
+  stoppedLabel = BOMB_COPY.stoppedAt,
   still = false,
+  question,
 }: {
   seconds: number;
   share: number;
@@ -298,8 +303,14 @@ export function BombPhoneWait({
   line?: string;
   /** This team's own clock, stopped. */
   stoppedSeconds?: number;
+  stoppedLabel?: string;
   /** No clock is running: the answer beat. */
   still?: boolean;
+  /**
+   * The question on the other phone, when there is no TV to read it on. The
+   * bomb then stands above it, as it does on the holder's phone.
+   */
+  question?: { prompt: string; picture?: ReactNode; answer?: string };
 }) {
   return (
     <PhoneFrameBody>
@@ -309,8 +320,20 @@ export function BombPhoneWait({
           "box-border flex min-h-0 flex-1 flex-col items-center overflow-hidden px-[18px] pb-[clamp(14px,3.3dvh,26px)] text-center",
         )}
       >
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
-          <span className="block size-[clamp(120px,27dvh,210px)] flex-none">
+        <div
+          className={cn(
+            "flex min-h-0 w-full flex-1 flex-col items-center",
+            question ? "pt-0.5" : "justify-center",
+          )}
+        >
+          <span
+            className={cn(
+              "block flex-none",
+              question
+                ? "size-[clamp(80px,15dvh,122px)]"
+                : "size-[clamp(120px,27dvh,210px)]",
+            )}
+          >
             <BombDial
               seconds={seconds}
               share={share}
@@ -323,7 +346,10 @@ export function BombPhoneWait({
             data-testid="bomb-phone-wait-title"
             className={cn(
               PHONE_TITLE,
-              "mt-[clamp(8px,2.3dvh,18px)] flex items-center justify-center gap-2 text-[30px] leading-[44px]",
+              "flex items-center justify-center gap-2",
+              question
+                ? "mt-1 text-[24px] leading-[34px]"
+                : "mt-[clamp(8px,2.3dvh,18px)] text-[30px] leading-[44px]",
             )}
           >
             {holder && (
@@ -340,6 +366,22 @@ export function BombPhoneWait({
               {line}
             </span>
           )}
+          {question && (
+            <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-[clamp(6px,1.4dvh,12px)] py-[clamp(6px,1.4dvh,12px)]">
+              {question.picture}
+              <h1
+                data-testid="bomb-phone-prompt"
+                className="m-0 flex-none text-center font-question text-[clamp(21px,3.4dvh,25px)] font-bold leading-[1.42] [overflow-wrap:anywhere] [text-wrap:balance]"
+              >
+                {question.prompt}
+              </h1>
+              {question.answer && (
+                <AnswerChip size="md" className="max-w-[92%] flex-none">
+                  <bdi>{question.answer}</bdi>
+                </AnswerChip>
+              )}
+            </div>
+          )}
         </div>
         {stoppedSeconds !== undefined && (
           <div
@@ -347,7 +389,7 @@ export function BombPhoneWait({
             className="box-border flex w-full flex-none items-center justify-between rounded-[20px] bg-white px-5 py-[clamp(8px,1.8dvh,14px)]"
           >
             <span className="font-play text-[19px] font-medium">
-              {BOMB_COPY.stoppedAt}
+              {stoppedLabel}
             </span>
             <strong className="akwaan-numeral text-[34px] font-extrabold leading-[44px] [font-family:var(--look-number-font)]">
               {stoppedSeconds}

@@ -21,6 +21,14 @@ const person = (id: string, displayName: string, teamId: string) => ({
   presence: "connected" as const,
 });
 
+const clock = (remainingMs: number) => ({
+  remainingMs,
+  allocatedMs: 45_000,
+  consumedMs: 0,
+  running: false,
+  startedAt: null,
+});
+
 /** A mini match as the server sends it: نورة opened it, فهد is the friend. */
 export function miniSnapshot({
   status = "active",
@@ -47,8 +55,13 @@ export function miniSnapshot({
     ...(screens === "phones" ? { screens, hostParticipantId: "p1" } : {}),
     round: { number: 1 },
     teams: [
-      { id: "t1", name: "نورة", active: true },
-      { id: "t2", name: friend ? "فهد" : "خويك", active: true },
+      { id: "t1", name: "نورة", active: true, clock: clock(18_000) },
+      {
+        id: "t2",
+        name: friend ? "فهد" : "خويك",
+        active: true,
+        clock: clock(30_000),
+      },
     ],
     participants: [
       person("p1", "نورة", "t1"),

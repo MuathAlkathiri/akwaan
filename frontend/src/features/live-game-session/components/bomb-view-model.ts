@@ -223,6 +223,19 @@ export const BOMB_COPY = {
   timeUp: "خلص وقتهم",
 } as const;
 
+/**
+ * The same phones when there is no TV and a side is one player: said to that
+ * player alone, and about the other by name.
+ */
+export const BOMB_ALONE = {
+  throwAt: (name: string) => `ارمها على ${name}!`,
+  otherLeft: (name: string, seconds: number) => `الباقي عند ${name}: ${seconds}`,
+  waitLine: (name: string) => `لو جواب ${name} صح تجيك، تجهز`,
+  stoppedAt: "وقتك واقف على",
+  timeUp: "خلص الوقت!",
+  won: "التحدي لك!",
+} as const;
+
 /** «القنبلة عند معذه». */
 export function bombAtLine(name: string): string {
   return personPhrase("bomb", name);
