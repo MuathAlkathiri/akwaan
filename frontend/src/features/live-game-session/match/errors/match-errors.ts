@@ -39,6 +39,8 @@ const messages: Record<string, string> = {
   // «أكوان مصغّر»: one World on two phones, no account.
   MINI_MATCH_DAY_USED: "لعبت هالعالم اليوم، تقدر تلعبه مرة ثانية بكرة.",
   MINI_MATCH_WORLD_UNAVAILABLE: "هالعالم قريب، اختر غيره.",
+  MINI_MATCH_NO_SCOPES:
+    "هالعالم ما فيه أسئلة تكفي لعبة كاملة الحين، جرّبه وقت ثاني.",
   MINI_MATCH_WAITING_FOR_FRIEND: "ننتظر خويك.",
   MINI_MATCH_OPPONENT_PRESENT: "خويك رجع، كمّلوا.",
   MINI_MATCH_NOT_FINISHED: "باقي تحديات ما انلعبت.",

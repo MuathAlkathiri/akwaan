@@ -35,6 +35,7 @@ import {
 } from '../persistence/match.repository';
 import { MiniMatchDayRepository } from '../persistence/mini-match-day.repository';
 import { MATCH_CLOCK, MatchClock } from './match-clock';
+import { MatchSetupContentCheck } from './match-setup-content-check.service';
 import { MatchUseCases } from './match.use-cases';
 
 /** As players type names, this one cannot be typed: it is nobody's. */
@@ -57,6 +58,7 @@ export class MiniMatchUseCases {
     @Inject(MATCH_CLOCK) private readonly clock: MatchClock,
     private readonly days: MiniMatchDayRepository,
     private readonly worlds: WorldRepository,
+    private readonly contentCheck: MatchSetupContentCheck,
     private readonly createSession: CreateLiveGameSession,
     private readonly createAccess: CreateSessionJoinAccess,
     private readonly joinSession: JoinLiveSession,
@@ -72,6 +74,27 @@ export class MiniMatchUseCases {
     if (!this.enabled) throw new NotFoundException();
   }
 
+  /** Four Scopes this phone can play a whole game of, before any room exists. */
+  async drawScopes(input: {
+    phoneId: string;
+    worldId: string;
+  }): Promise<{ selectedScopeIds: string[] }> {
+    this.assertEnabled();
+    await this.assertWorldOpen(input.worldId);
+    const selectedScopeIds = await this.contentCheck.drawPlayableScopes(
+      miniMatchControllerId(input.phoneId),
+      input.worldId,
+      this.clock.now(),
+    );
+    if (!selectedScopeIds) {
+      throw new MatchDomainError(
+        'MINI_MATCH_NO_SCOPES',
+        'No four Scopes of this World can play all four challenges on phones',
+      );
+    }
+    return { selectedScopeIds };
+  }
+
   async create(input: {
     phoneId: string;
     worldId: string;
@@ -81,13 +104,7 @@ export class MiniMatchUseCases {
     requestId: string;
   }): Promise<JoinedLiveParticipant & { joinCode: string }> {
     this.assertEnabled();
-    const slug = (await this.worlds.findById(input.worldId))?.slug;
-    if (!slug || !MINI_MATCH_WORLD_SLUGS.includes(slug)) {
-      throw new MatchDomainError(
-        'MINI_MATCH_WORLD_UNAVAILABLE',
-        'This World cannot be played as a mini match yet',
-      );
-    }
+    await this.assertWorldOpen(input.worldId);
     const actorId = miniMatchControllerId(input.phoneId);
     const today = {
       phoneKey: actorId,
@@ -268,6 +285,16 @@ export class MiniMatchUseCases {
       throw new MiniMatchForbiddenError();
     }
     return { session, participantId: actor.participantId };
+  }
+
+  private async assertWorldOpen(worldId: string): Promise<void> {
+    const slug = (await this.worlds.findById(worldId))?.slug;
+    if (!slug || !MINI_MATCH_WORLD_SLUGS.includes(slug)) {
+      throw new MatchDomainError(
+        'MINI_MATCH_WORLD_UNAVAILABLE',
+        'This World cannot be played as a mini match yet',
+      );
+    }
   }
 
   private async requireMatch(sessionId: string) {

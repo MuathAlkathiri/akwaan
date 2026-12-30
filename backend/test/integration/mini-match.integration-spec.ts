@@ -1,8 +1,10 @@
 import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'crypto';
-import type { Connection } from 'mongoose';
+import { Types, type Connection } from 'mongoose';
 import request from 'supertest';
 import { UpdateParticipantPresence } from '../../src/modules/live-game-sessions/application/update-participant-presence.use-case';
+import { miniMatchControllerId } from '../../src/modules/match/domain/mini-match';
+import { PublicJoinRateLimiter } from '../../src/modules/live-game-sessions/infrastructure/public-join-rate-limiter';
 import { MiniMatchSweeper } from '../../src/modules/match/application/mini-match.sweeper';
 import {
   fixtureCredentials,
@@ -64,6 +66,15 @@ describe('mini match', () => {
       },
     ));
   }, 120_000);
+
+  // Every room here comes from one address: more than an hour allows it.
+  beforeEach(() =>
+    (
+      app.get(PublicJoinRateLimiter, { strict: false }) as unknown as {
+        attempts: Map<string, number[]>;
+      }
+    ).attempts.clear(),
+  );
 
   afterAll(async () => {
     delete process.env.MINI_MATCH_ENABLED;
@@ -311,6 +322,87 @@ describe('mini match', () => {
     const resumed = await matchRow();
     expect(resumed?.stage).toBe('challenge');
     expect(resumed?.pausedChallenge).toBeFalsy();
+  });
+
+  describe('when the Scopes are short of «مين أقرب»', () => {
+    const items = () => database.collection('content_items');
+    /** Only these Scopes keep their «مين أقرب» questions. */
+    const keepClosestIn = (kept: string[]) =>
+      items().updateMany(
+        {
+          'answerPayload.mode': 'closest',
+          scopeId: {
+            $in: scopeIds
+              .filter((id) => !kept.includes(id))
+              .map((id) => new Types.ObjectId(id)),
+          },
+        },
+        { $set: { status: 'archived' } },
+      );
+    const draw = (body: Record<string, unknown> = {}) =>
+      http()
+        .post('/mini-match/scopes')
+        .send({ phoneId: randomUUID(), worldId, ...body });
+
+    afterEach(() =>
+      items().updateMany(
+        { 'answerPayload.mode': 'closest' },
+        { $set: { status: 'ready' } },
+      ),
+    );
+
+    it('draws only four that can play all four challenges', async () => {
+      await keepClosestIn([scopeIds[4]]);
+      for (let turn = 0; turn < 6; turn += 1) {
+        const drawn = data(await draw().expect(200)).selectedScopeIds;
+        expect(new Set(drawn).size).toBe(4);
+        expect(drawn).toContain(scopeIds[4]);
+        const seat = data(
+          await open({ selectedScopeIds: drawn }).expect(201),
+        ) as Seat;
+        expect(
+          seat.snapshot.match.unified.board.positions.map(
+            (one: { unavailableReason?: string }) => one.unavailableReason,
+          ),
+        ).not.toContain('content_short');
+      }
+    });
+
+    it('refuses a short set before the room, and keeps the phone its game', async () => {
+      await keepClosestIn([scopeIds[4]]);
+      const phoneId = randomUUID();
+      const refused = await open({ phoneId }).expect(400);
+      expect(codeOf(refused)).toBe('MATCH_SCOPE_CONTENT_SHORT');
+      expect(
+        await database.collection('mini_match_days').countDocuments({
+          phoneKey: miniMatchControllerId(phoneId),
+        }),
+      ).toBe(0);
+      await items().updateMany(
+        { 'answerPayload.mode': 'closest' },
+        { $set: { status: 'ready' } },
+      );
+      const { first } = await room(phoneId);
+      await act(first, 'mini-match/begin').expect(200);
+    });
+
+    it('refuses changing to a short set in the room, naming the Scope', async () => {
+      const { first } = await room();
+      await keepClosestIn([scopeIds[0]]);
+      const refused = await act(first, 'mini-match/scopes', {
+        commandId: randomUUID(),
+        expectedMatchRevision: first.snapshot.match.revision,
+        selectedScopeIds: scopeIds.slice(1, 5),
+      }).expect(400);
+      expect(codeOf(refused)).toBe('MATCH_SCOPE_CONTENT_SHORT');
+      expect(JSON.stringify(refused.body)).toContain('ما فيه أسئلة كافية');
+    });
+
+    it('says so when no four can play this World', async () => {
+      await keepClosestIn([]);
+      const refused = await draw().expect(400);
+      expect(codeOf(refused)).toBe('MINI_MATCH_NO_SCOPES');
+    });
   });
 
   it('refuses a World that is not open yet', async () => {
