@@ -2643,6 +2643,71 @@ describe('DeterministicScreenService — Content Engine V2 Slice 2C Deduplicatio
       expect(finding?.message).toContain('hist-item-spain');
     });
 
+    it('tells a picture question from a live one of the same words by what each was to show', async () => {
+      const options = ['الأرض', 'المريخ', 'القمر', 'الزهرة'].map((ar) => ({
+        id: ar,
+        label: { ar },
+      }));
+      const draft = (correctOptionId: string) => ({
+        prompt: { ar: 'الكثبان الرملية هذي وين؟' },
+        answerPayload: { mode: 'multiple_choice', options, correctOptionId },
+      });
+      const showing = (subject: string) => ({
+        mediaIntent: { slotKey: 'item-image', subject, kind: 'place' },
+      });
+      const find = (rows: unknown[]) => ({
+        find: jest.fn(() => mockQueryChain(rows)),
+      });
+      const live = new DeterministicScreenService(
+        config,
+        find([
+          {
+            _id: 'live-dune',
+            status: 'ready',
+            ...draft('الأرض'),
+            media: { type: 'image', assets: [{ url: '/uploads/a.jpg' }] },
+          },
+        ]) as any,
+        {
+          find: jest.fn((query: { candidateId?: unknown }) =>
+            mockQueryChain(
+              query.candidateId
+                ? [
+                    {
+                      candidateId: 'cand-dune',
+                      authoring: showing('Namib Desert dunes'),
+                    },
+                  ]
+                : [],
+            ),
+          ),
+        } as any,
+        find([{ contentItemId: 'live-dune', candidateId: 'cand-dune' }]) as any,
+        find([]) as any,
+        find([{ _id: 'w-1', slug: 'w1' }]) as any,
+        find([{ _id: 's-1', slug: 's1' }]) as any,
+      );
+      await live.loadHistoricalScope({ worldKey: 'w1', scopeKey: 's1' });
+      const codes = (answer: string, subject: string) =>
+        live
+          .screen(draft(answer), showing(subject), {
+            scopeKey: 's1',
+            worldKey: 'w1',
+            mechanicKey: 'read-your-opponent',
+          })
+          .findings.filter(({ severity }) => severity === 'blocking')
+          .map(({ code }) => code);
+      expect(codes('المريخ', 'Bagnold Dunes Mars')).toEqual([]);
+      // Beside the live one and the one just screened.
+      expect(codes('الأرض', 'Sahara dunes')).toEqual([]);
+      expect(codes('المريخ', 'Namib Desert dunes')).toContain(
+        'DUPLICATE_HISTORICAL_CONTENT',
+      );
+      expect(codes('القمر', 'Bagnold Dunes Mars')).toContain(
+        'CONFLICTING_ANSWER_KEY_IN_BATCH',
+      );
+    });
+
     // 8. Duplicate matching a historical record outside the retrieved subset is not blocked, but the candidate carries HISTORICAL_INVENTORY_PARTIAL
     it('8. duplicate outside retrieved subset is not blocked, but carries HISTORICAL_INVENTORY_PARTIAL', async () => {
       // Returned 3 items when limit is 2 -> triggers truncation, dropping the 3rd item (Paris)

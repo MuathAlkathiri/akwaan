@@ -27,7 +27,7 @@ const MECHANICS = ['bomb', 'read-your-opponent', 'closest'] as const;
 /** Families per Scope: القنبلة، اقرأ خصمك، مين أقرب، paused. */
 const APPROVED: Record<string, [number, number, number, number]> = {
   brands: [5, 6, 4, 4],
-  tech: [6, 6, 4, 4],
+  tech: [6, 5, 4, 5],
   inventions: [1, 5, 1, 5],
   aviation: [4, 5, 1, 6],
   'space-nature': [3, 5, 1, 5],
@@ -195,6 +195,10 @@ describeIf('كشكول registration', () => {
       status: 'paused',
       pausedReason: expect.stringContaining('أشعة'),
     });
+    expect(family('letters-mean')).toMatchObject({
+      status: 'paused',
+      pausedReason: expect.stringContaining('مدرسية'),
+    });
     const briefs = (key: string) =>
       (family(key)?.variants ?? []).map(({ brief }) => brief);
     // The rule the vision check holds each picture to.
@@ -204,6 +208,9 @@ describeIf('كشكول registration', () => {
       ['symbols-around', 'exactly one symbol'],
       ['brand-bag', 'no brand name readable anywhere'],
       ['from-the-window', 'no haze'],
+      // The old World Trade Center towers (2026-12-30).
+      ['from-the-window', 'as it stands today'],
+      ['airport-look', 'country'],
     ])
       for (const brief of briefs(key)) expect(brief).toContain(rule);
     // Templates are taken in turn, so about half the pictures are from Earth.

@@ -431,7 +431,7 @@ started their collection job, which searches nothing and costs nothing.
     {
       "familyKey": "airport-look",
       "name": "وش هالمطار؟",
-      "description": "صورة حقيقية لمطار فيه شي يميزه وما هو في غيره: شلال أو مجسم أو سقف. الجواب المدينة أو اسم المطار. بس المطارات اللي يسافر لها السعوديين كثير، زي دبي والدوحة وإسطنبول ولندن. مطار أمريكي داخلي زي دنفر ما ينفع. imageKind «place». لازم صورة ما عليها الاسم من الأساس. إذا الاسم صغير ينمسح لحاله، وإذا ما ينفع بدون إعادة رسم اختر شي ثاني.",
+      "description": "صورة حقيقية لمطار فيه شي يميزه وما هو في غيره: شلال أو مجسم أو سقف. الجواب المدينة أو اسم المطار. بس المطارات اللي يسافر لها السعوديين كثير، زي دبي والدوحة وإسطنبول ولندن. مطار أمريكي داخلي زي دنفر ما ينفع. imageKind «place». لازم صورة ما عليها الاسم من الأساس. وممنوع أي كتابة تقول المدينة أو الدولة أو خطوطها، حتى لوحة محل صغيرة: الصورة تنرفض وما تنمسح.",
       "playerSolve": "مريت عليه، أو شفته بسناب أحد.",
       "modality": "image",
       "evidenceType": "image",
@@ -451,13 +451,13 @@ started their collection job, which searches nothing and costs nothing.
         {
           "key": "inside",
           "name": "من جوا",
-          "brief": "A real photo of the inside of a famous airport showing the one thing it is known for, with no airport or city name readable.",
+          "brief": "A real photo of the inside of a famous airport showing the one thing it is known for, with no airport, city, country or national airline name readable, small shop signs included.",
           "prompt": "وش هالمطار؟"
         },
         {
           "key": "outside",
           "name": "من برا",
-          "brief": "A real photo of the outside or roof of a famous airport known by its shape, with no name readable.",
+          "brief": "A real photo of the outside or roof of a famous airport known by its shape, with no airport, city, country or national airline name readable.",
           "prompt": "مطار أي مدينة؟"
         }
       ],
@@ -466,8 +466,8 @@ started their collection job, which searches nothing and costs nothing.
     {
       "familyKey": "from-the-window",
       "name": "من شباك الطيارة",
-      "description": "صورة جوية حقيقية لمدينة يعرفها الكل من فوق، فيها معلم واحد واضح. الجواب المدينة. الصورة صافية والمعلم واضح، بدون غبار ولا ضباب. ما فيها كتابة ولا خريطة. imageKind «place».",
-      "playerSolve": "نظرة وحدة وتعرف وين بتنزل.",
+      "description": "صورة جوية حقيقية لمدينة يعرفها الكل من فوق، فيها معلم واحد واضح. الجواب المدينة. المدينة زي ما هي اليوم: ممنوع مبنى راح، وممنوع أي شي يذكّر بهجوم أو سقوط طيارة أو حرب أو كارثة. الصورة صافية والمعلم واضح، بدون غبار ولا ضباب. ما فيها كتابة ولا خريطة. imageKind «place».",
+      "playerSolve": "نظرة وحدة وتعرف وين أنت.",
       "modality": "image",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
@@ -486,14 +486,14 @@ started their collection job, which searches nothing and costs nothing.
         {
           "key": "landmark",
           "name": "معلم من فوق",
-          "brief": "A real aerial photo of a world-famous city showing its one unmistakable landmark from above, sharp and in clear air, no haze or dust.",
+          "brief": "A real aerial photo of a world-famous city as it stands today, showing its one unmistakable landmark from above, sharp and in clear air, no haze or dust.",
           "prompt": "وش هالمدينة من فوق؟"
         },
         {
           "key": "shape",
           "name": "شكل المدينة",
-          "brief": "A real aerial photo of a famous city or island known by its shape from above, sharp and in clear air, no haze or dust.",
-          "prompt": "وين بتنزل الطيارة؟"
+          "brief": "A real aerial photo of a famous city or island as it stands today, known by its shape from above, sharp and in clear air, no haze or dust.",
+          "prompt": "وش هالمكان من الشباك؟"
         }
       ],
       "capacity": 40
@@ -532,7 +532,7 @@ started their collection job, which searches nothing and costs nothing.
     {
       "familyKey": "happened-in-air",
       "name": "صار في الجو",
-      "description": "قصة حقيقية صارت في رحلة وانتهت بخير. ممنوع أي حادث مات فيه أحد، وممنوع الخطف والحرب. لكل قصة مصدرين مستقلين. ولا كلمة من الجواب تنكتب في السؤال.",
+      "description": "قصة حقيقية صارت في رحلة وانتهت بخير. ممنوع أي حادث مات فيه أحد، وممنوع الخطف والحرب، وممنوع سؤال يذكّر بهجوم أو سقوط طيارة. لكل قصة مصدرين مستقلين. ولا كلمة من الجواب تنكتب في السؤال.",
       "playerSolve": "قصة كأنها فلم، بس صدق وانتهت بخير.",
       "modality": "text",
       "evidenceType": "none",
