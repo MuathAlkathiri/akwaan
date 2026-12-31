@@ -41,6 +41,7 @@ const OUTSIDE_CODES: ReadonlySet<string> = new Set([
   // The store or YouTube refused, or songs are still being found: tomorrow
   // may differ, and nothing was spent.
   'SONG_SOUND_SONGS_EXHAUSTED',
+  'SONG_SOUND_STORE_INCOMPLETE',
 ]);
 
 /** Fewer than a third of what was asked for is a batch that failed. */

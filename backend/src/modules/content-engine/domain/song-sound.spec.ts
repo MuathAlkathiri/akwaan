@@ -19,10 +19,12 @@ import {
   titleKeysOf,
   viewSlider,
   type PoolSong,
+  type SongUses,
   type SongPhraseCount,
   type SongSoundFamilyKey,
   type SongSoundPlan,
 } from './song-sound';
+import { SONG_SOUND_ENTITY_PREFIX } from './content-identity.policy';
 import { SONG_PHRASE_COUNTS } from './song-phrase-counts.data';
 
 const song = (n: number, over: Partial<PoolSong> = {}): PoolSong => ({
@@ -45,6 +47,21 @@ const song = (n: number, over: Partial<PoolSong> = {}): PoolSong => ({
   source: 'library',
   ...over,
 });
+const cover = (
+  n: number,
+  original: string,
+  over: Partial<NonNullable<PoolSong['cover']>> = {},
+) =>
+  song(n, {
+    singer: original,
+    artistId: 7,
+    source: 'cover',
+    cover: {
+      voice: 'صوت',
+      source: { name: 'صفحة', url: `https://example.org/${n}` },
+      ...over,
+    },
+  });
 const flagged = (n: number, flag: keyof PoolSong['flags']) =>
   song(n, { flags: { ...song(n).flags, [flag]: true } });
 const range = (from: number, to: number) =>
@@ -104,7 +121,7 @@ describe('what each family asks', () => {
 
   it('«الأغاني المخلوطة» plays the three wrong names and never the answer', () => {
     const question = songSoundQuestion(plan('mixed-songs'));
-    expect(question.promptAr).toBe('أي أغنية ما اشتغلت؟');
+    expect(question.promptAr).toBe('ثلاث أغاني مخلوطة، أي وحدة ما اشتغلت؟');
     expect(question.sound.recipe).toBe('overlay');
     expect(heard(plan('mixed-songs')).sort()).toEqual(['2', '3', '4']);
     expect(question.options![2].label).toBe('أغنية 1');
@@ -113,7 +130,7 @@ describe('what each family asks', () => {
 
   it('«بالمقلوب» plays only the answer, backwards', () => {
     const question = songSoundQuestion(plan('song-in-reverse'));
-    expect(question.promptAr).toBe('وش هالأغنية؟');
+    expect(question.promptAr).toBe('وش هالأغنية بالمقلوب؟');
     expect(question.sound).toMatchObject({ recipe: 'reverse' });
     expect(heard(plan('song-in-reverse'))).toEqual(['1']);
     expect(question.options![2].label).toBe('أغنية 1');
@@ -127,14 +144,27 @@ describe('what each family asks', () => {
     expect(question.claims.join()).toContain('1991');
   });
 
-  it('«الدخيل» answers with the other singer', () => {
-    const trio = [1, 2, 3].map((n) => song(n, { artistId: 7, singer: 'عبده' }));
+  it('«الدخيل» answers with the song of another, and names all four', () => {
     const question = songSoundQuestion(
-      plan('odd-singer-out', { subject: trio, others: [song(9)] }),
+      plan('odd-singer-out', {
+        subject: [1, 2, 3].map((n) => cover(n, 'عبده')),
+        others: [cover(9, 'طلال', { startSeconds: 4, check: 'اسمع البداية' })],
+      }),
     );
-    expect(question.promptAr).toBe('أي مقطع مو لنفس الفنان؟');
-    expect(question.sound.parts[2].id).toBe('9');
+    expect(question.promptAr).toBe('أي أغنية أصلها لفنان ثاني؟');
     expect(question.correctOptionId).toBe('c');
+    expect(question.sound.parts[2]).toMatchObject({
+      id: '9',
+      singer: 'طلال، بصوت صوت',
+      startSeconds: 4,
+    });
+    expect(question.revealNotes).toHaveLength(4);
+    expect(question.revealNotes![2]).toBe('المقطع الثالث: أغنية 9 — طلال');
+    expect(question.claims[2]).toContain('https://example.org/9');
+    expect(question.answerNote).toContain('اسمع البداية');
+    // Neither the question nor its choices say whose song is whose.
+    const seen = question.options!.map(({ label }) => label).join();
+    expect(question.promptAr + seen).not.toMatch(/عبده|طلال|صوت/);
   });
 
   it('«متى نزلت؟» puts the year on a calendar with no unit', () => {
@@ -206,8 +236,12 @@ describe('what each family asks', () => {
         subject: [song(1, { kind })],
         others: [2, 3, 4].map((n) => song(n, { kind })),
       });
-    expect(songSoundQuestion(of('theme')).promptAr).toBe('أي شارة ما اشتغلت؟');
-    expect(songSoundQuestion(of('sheila')).promptAr).toBe('أي شيلة ما اشتغلت؟');
+    expect(songSoundQuestion(of('theme')).promptAr).toBe(
+      'ثلاث شارات مخلوطة، أي وحدة ما اشتغلت؟',
+    );
+    expect(songSoundQuestion(of('sheila')).promptAr).toBe(
+      'ثلاث شيلات مخلوطة، أي وحدة ما اشتغلت؟',
+    );
   });
 
   it('never plays longer than fifteen seconds', () => {
@@ -313,7 +347,7 @@ describe('which songs may be asked', () => {
     ).toEqual(['1', '3']);
   });
 
-  it('leaves covers and duets out of «الدخيل», and covers out of the years', () => {
+  it('takes «الدخيل» from the covers alone, and covers out of the years', () => {
     const pool = [
       song(1),
       flagged(2, 'coverOrRemake'),
@@ -321,7 +355,13 @@ describe('which songs may be asked', () => {
       song(4, { artistId: null }),
       song(5, { year: null }),
     ];
-    expect(ids('odd-singer-out', pool)).toEqual(['1', '5']);
+    expect(ids('odd-singer-out', pool)).toEqual([]);
+    expect(
+      songsFor('odd-singer-out', pool, {
+        thisYear: 2026,
+        covers: [cover(8, 'عبده')],
+      }).map(({ id }) => id),
+    ).toEqual(['8']);
     expect(ids('oldest-by-ear', pool)).toEqual(['1', '3', '4']);
   });
 
@@ -341,29 +381,64 @@ describe('which songs may be asked', () => {
     ).toBe(false);
   });
 
-  it('needs three songs of one singer and one of another, each used once', () => {
-    const own = [1, 2, 3, 4, 5, 6].map((n) =>
-      song(n, { artistId: 7, singer: 'عبده' }),
-    );
-    expect(open('odd-singer-out', own)).toEqual([]);
-    const pool = [...own, song(9)];
-    const trios = open('odd-singer-out', pool);
-    expect(trios).toHaveLength(2);
-    const spent = songSoundEntityId('odd-singer-out', trios[0]);
-    const left = open('odd-singer-out', pool, [spent]);
-    expect(left).toHaveLength(1);
-    expect(
-      left[0].some(({ id }) => trios[0].some((one) => one.id === id)),
-    ).toBe(false);
-  });
+  describe('the threes of «الدخيل»', () => {
+    const trios = (
+      covers: PoolSong[],
+      over: { used?: string[]; uses?: SongUses } = {},
+    ) =>
+      openSubjects('odd-singer-out', [], {
+        used: new Set(over.used),
+        uses: over.uses,
+        seed: 'seed',
+        thisYear: 2026,
+        covers,
+      }).map((trio) => trio.map(({ id }) => id));
+    const own = [1, 2, 3, 4, 5, 6].map((n) => cover(n, 'عبده'));
 
-  it('knows one singer behind two store pages', () => {
-    const trio = [1, 2, 3].map((n) =>
-      song(n, { artistId: 7, singer: 'عبده', storeSinger: 'mohammed abdu' }),
-    );
-    const again = song(9, { storeSinger: 'mohammed abdu' });
-    expect(othersFit('odd-singer-out', trio, [again])).toBe(false);
-    expect(othersFit('odd-singer-out', trio, [song(9)])).toBe(true);
+    it('need a song of another original singer', () => {
+      expect(trios(own)).toEqual([]);
+      expect(trios([...own.slice(0, 2), cover(9, 'طلال')])).toEqual([]);
+      expect(trios([...own, cover(9, 'طلال')]).length).toBeGreaterThan(0);
+    });
+
+    it('use a song again, but never two songs together twice', () => {
+      const all = trios([...own, cover(9, 'طلال')]);
+      // Six songs make more threes than two apart would.
+      expect(all.length).toBeGreaterThanOrEqual(2);
+      const pairs = all.flatMap(([a, b, c]) =>
+        [
+          [a, b],
+          [a, c],
+          [b, c],
+        ].map((pair) => pair.sort().join()),
+      );
+      expect(new Set(pairs).size).toBe(pairs.length);
+    });
+
+    it('leave out what was asked, and start with the least played', () => {
+      const covers = [...own, cover(9, 'طلال')];
+      const [first] = trios(covers);
+      const spent = `${SONG_SOUND_ENTITY_PREFIX}odd-singer-out:${first.join('+')}`;
+      for (const trio of trios(covers, { used: [spent] }))
+        expect(trio.filter((id) => first.includes(id)).length).toBeLessThan(2);
+      const uses: SongUses = new Map([1, 2, 3].map((n) => [String(n), 1]));
+      expect(trios(covers, { uses })[0].sort()).toEqual(['4', '5', '6']);
+    });
+
+    it('stay in one voice', () => {
+      const other = cover(9, 'طلال');
+      const elsewhere = {
+        ...other,
+        cover: { ...other.cover!, voice: 'صوت ثاني' },
+      };
+      expect(othersFit('odd-singer-out', own.slice(0, 3), [other])).toBe(true);
+      expect(othersFit('odd-singer-out', own.slice(0, 3), [elsewhere])).toBe(
+        false,
+      );
+      expect(othersFit('odd-singer-out', own.slice(0, 3), [own[3]])).toBe(
+        false,
+      );
+    });
   });
 
   it('never puts two songs of one name in a question', () => {

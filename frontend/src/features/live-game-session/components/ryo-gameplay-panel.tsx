@@ -69,6 +69,7 @@ import {
   ryoBeatReached,
   ryoEarned,
   ryoEnding,
+  ryoRevealNotes,
   ryoRoundOutcome,
   ryoSecretStamp,
   type RyoSecret,
@@ -1293,6 +1294,7 @@ export function RyoGameplayPanel({
           read={outcome.read}
           {...(selected ? { selectedAnswer: selected } : {})}
           correctAnswer={String(outcomePayload.correctAnswer ?? "")}
+          notes={ryoRevealNotes(outcomePayload.revealNotesJson)}
           correct={outcome.correct}
           secretStamp={ryoSecretStamp(outcome.secret)}
           ending={ryoEnding(outcome, reader.name)}

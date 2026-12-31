@@ -2444,8 +2444,8 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
     {
       "familyKey": "scream-length",
       "name": "كم طوّلت الصرخة؟",
-      "description": "بداية صرخة مشهورة بس، واللاعب يخمّن كم ثانية طوّلت. الصرخة كاملة تشتغل مع الجواب. السؤال وجوابه من bank بالحرف (content-sources/anime/demon-slayer/scream-length.json).",
-      "playerSolve": "تذكّر المشهد وعدّ معه في راسك.",
+      "description": "صرخة مشهورة تشتغل كاملة من أولها لآخرها، واللاعب يخمّن كم ثانية طوّلت. السؤال وجوابه من bank بالحرف (content-sources/anime/demon-slayer/scream-length.json).",
+      "playerSolve": "اسمعها وعدّ معها في راسك.",
       "modality": "audio",
       "evidenceType": "audio",
       "closestSliderMode": "numeric-range",
@@ -2464,7 +2464,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
         {
           "key": "scream-length",
           "name": "كم ثانية؟",
-          "brief": "How many seconds a famous scream lasts, from its beginning alone.",
+          "brief": "How many seconds a famous scream lasts, heard whole.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "audio",
           "capacity": 1
@@ -2475,7 +2475,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
         {
           "key": "ds-scream-tanjiro-mark",
           "variant": "scream-length",
-          "brief": "صرخة Tanjiro لما طلعت علامته طوّلت 5 ثانية تقريبًا.",
+          "brief": "صرخة Tanjiro لما طلعت علامته طوّلت 5 ثواني تقريبًا.",
           "subject": [
             "Tanjiro",
             "تانجيرو"
@@ -2493,7 +2493,6 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           "sound": {
             "youtubeVideoId": "CN7FRhDJhb4",
             "startSeconds": 14.8,
-            "clipSeconds": 2,
             "fullSeconds": 5.2
           },
           "readings": [

@@ -231,6 +231,8 @@ export const CLOSEST_COLOUR_REVEAL_MAX_SECONDS = 10;
 export const CLOSEST_PICTURE_SECONDS = { min: 2, max: 15 } as const;
 /** The longest sound a مين أقرب reveal plays. */
 export const CLOSEST_REVEAL_SOUND_MAX_SECONDS = 60;
+/** The longest sound a question that asks for its length plays, uncut. */
+export const CLOSEST_SOUND_LENGTH_MAX_SECONDS = 60;
 
 export const CLOSEST_VOICE_MIMIC_MAX_SCORE = 100;
 /**

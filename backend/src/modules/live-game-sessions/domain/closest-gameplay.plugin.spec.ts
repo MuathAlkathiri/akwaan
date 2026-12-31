@@ -489,7 +489,6 @@ describe('Closest gameplay', () => {
   });
 
   describe('a picture taken away, and a sound kept for the reveal', () => {
-    const FULL = 'https://cdn/full-scream.mp3';
     const crowd = {
       id: 'crowd-1',
       prompt: 'كم واحد في الصورة؟',
@@ -508,11 +507,11 @@ describe('Closest gameplay', () => {
       prompt: 'كم طوّلت الصرخة؟',
       media: {
         type: 'audio',
-        assets: [{ url: 'https://cdn/start.mp3', durationMs: 3000 }],
+        assets: [{ url: 'https://cdn/scream.mp3', durationMs: 23_400 }],
       },
       correctValue: 23,
-      revealSound: { url: FULL, seconds: 23.4 },
-      slider: { mode: 'numeric-range', min: 0, max: 40, step: 1 },
+      asksSoundLength: true,
+      slider: { mode: 'numeric-range', min: 1, max: 40, step: 1 },
     };
     const open = (first: Record<string, unknown>) => ({
       itemsJson: JSON.stringify([
@@ -569,30 +568,38 @@ describe('Closest gameplay', () => {
       void pictureSeconds;
       const view = project(open({ ...crowd, slider }));
       expect(view).not.toHaveProperty('mediaHiddenAt');
-      expect(view).not.toHaveProperty('revealSoundUrl');
     });
 
-    it('sends nothing of the whole sound to anyone before the reveal', () => {
+    it('says nothing of a sound’s length to anyone before the result', () => {
       const actor = { teamId: 'a', participantId: 'a1' };
-      for (const view of [
-        project(open(scream)),
-        project(open(scream), actor),
-      ]) {
-        const sent = JSON.stringify(view);
-        expect(sent).not.toContain('full-scream');
-        expect(sent).not.toContain('23');
-        expect(sent).not.toContain('durationMs');
-        expect(sent).not.toContain('revealSound');
+      for (const who of [undefined, actor]) {
+        const sent = JSON.stringify(project(open(scream), who));
+        expect(sent).toContain('scream.mp3');
+        expect(sent).not.toMatch(/23|durationMs|asksSoundLength|clipSeconds/);
       }
-      expect(project(expire(open(scream))).revealSoundUrl).toBe(FULL);
+      expect(JSON.stringify(project(expire(open(scream))))).toContain('23');
     });
 
-    it('holds the reveal until the sound has been heard', () => {
-      const long = { ...scream, revealSound: { url: FULL, seconds: 25.2 } };
-      expect(expire(open(long)).deadlineAt).toBe('2026-01-01T00:01:17.000Z');
-      // A short one keeps the ordinary hold.
-      const short = { ...scream, revealSound: { url: FULL, seconds: 5 } };
-      expect(expire(open(short)).deadlineAt).toBe('2026-01-01T00:01:05.000Z');
+    it('opens the clock at one moment, whatever the sound', () => {
+      // As far as the slider reaches, then thirty seconds that are seen.
+      expect(closestItemTimerSeconds(scream as never)).toBe(70);
+      const short = {
+        ...scream,
+        correctValue: 5,
+        media: {
+          type: 'audio',
+          assets: [{ url: 'https://cdn/scream.mp3', durationMs: 5_200 }],
+        },
+      };
+      expect(project(open(short))).toEqual(project(open(scream)));
+      expect(project(open(scream)).clockShownAt).toBe(
+        '2026-01-01T00:00:15.000Z',
+      );
+      expect(
+        project({ ...open(scream), deadlineAt: null }).clockShownAt,
+      ).toBeNull();
+      expect(project(expire(open(scream))).clockShownAt).toBeNull();
+      expect(project(open(crowd))).not.toHaveProperty('clockShownAt');
     });
   });
 

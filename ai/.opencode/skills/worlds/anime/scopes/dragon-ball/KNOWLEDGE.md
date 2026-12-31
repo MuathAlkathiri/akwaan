@@ -2707,8 +2707,8 @@
     {
       "familyKey": "scream-length",
       "name": "كم طوّلت الصرخة؟",
-      "description": "بداية صرخة مشهورة بس، واللاعب يخمّن كم ثانية طوّلت. الصرخة كاملة تشتغل مع الجواب. السؤال وجوابه من bank بالحرف (content-sources/anime/dragon-ball/scream-length.json).",
-      "playerSolve": "تذكّر المشهد وعدّ معه في راسك.",
+      "description": "صرخة مشهورة تشتغل كاملة من أولها لآخرها، واللاعب يخمّن كم ثانية طوّلت. السؤال وجوابه من bank بالحرف (content-sources/anime/dragon-ball/scream-length.json).",
+      "playerSolve": "اسمعها وعدّ معها في راسك.",
       "modality": "audio",
       "evidenceType": "audio",
       "closestSliderMode": "numeric-range",
@@ -2727,46 +2727,14 @@
         {
           "key": "scream-length",
           "name": "كم ثانية؟",
-          "brief": "How many seconds a famous scream lasts, from its beginning alone.",
+          "brief": "How many seconds a famous scream lasts, heard whole.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "audio",
-          "capacity": 3
+          "capacity": 5
         }
       ],
-      "capacity": 3,
+      "capacity": 5,
       "bank": [
-        {
-          "key": "db-scream-goku-ssj3-first",
-          "variant": "scream-length",
-          "brief": "أول صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 11 ثانية تقريبًا.",
-          "subject": [
-            "Goku",
-            "قوكو"
-          ],
-          "prompt": "كم ثانية طوّلت أول صرخة لـ Goku SSJ3؟",
-          "correctValue": 11,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 30,
-            "step": 1,
-            "unit": "ثانية",
-            "unitPlural": "ثواني"
-          },
-          "sound": {
-            "youtubeVideoId": "GEbGa2JvdYw",
-            "startSeconds": 60.3,
-            "clipSeconds": 3,
-            "fullSeconds": 10.8
-          },
-          "readings": [
-            {
-              "source": "قياس من موجة الصوت بطريقتين",
-              "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
-              "quote": "60.3s → 71.1s = 10.8s"
-            }
-          ]
-        },
         {
           "key": "db-scream-goku-ssj3-third",
           "variant": "scream-length",
@@ -2788,7 +2756,6 @@
           "sound": {
             "youtubeVideoId": "GEbGa2JvdYw",
             "startSeconds": 92.5,
-            "clipSeconds": 3,
             "fullSeconds": 20.5
           },
           "readings": [
@@ -2800,9 +2767,102 @@
           ]
         },
         {
+          "key": "db-scream-goku-ssj3-fifth",
+          "variant": "scream-length",
+          "brief": "خامس صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 16 ثواني تقريبًا.",
+          "subject": [
+            "Goku",
+            "قوكو"
+          ],
+          "prompt": "كم ثانية طوّلت خامس صرخة لـ Goku SSJ3؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "GEbGa2JvdYw",
+            "startSeconds": 166.3,
+            "fullSeconds": 16.0
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+              "quote": "166.3s → 182.3s = 16.0s"
+            }
+          ]
+        },
+        {
+          "key": "db-scream-goku-ssj3-first",
+          "variant": "scream-length",
+          "brief": "أول صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 11 ثانية تقريبًا.",
+          "subject": [
+            "Goku",
+            "قوكو"
+          ],
+          "prompt": "كم ثانية طوّلت أول صرخة لـ Goku SSJ3؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "GEbGa2JvdYw",
+            "startSeconds": 60.3,
+            "fullSeconds": 10.8
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+              "quote": "60.3s → 71.1s = 10.8s"
+            }
+          ]
+        },
+        {
+          "key": "db-scream-goku-ssj3-second",
+          "variant": "scream-length",
+          "brief": "ثاني صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 9 ثواني تقريبًا.",
+          "subject": [
+            "Goku",
+            "قوكو"
+          ],
+          "prompt": "كم ثانية طوّلت ثاني صرخة لـ Goku SSJ3؟",
+          "correctValue": 9,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "GEbGa2JvdYw",
+            "startSeconds": 72.8,
+            "fullSeconds": 8.6
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+              "quote": "72.8s → 81.4s = 8.6s"
+            }
+          ]
+        },
+        {
           "key": "db-scream-broly",
           "variant": "scream-length",
-          "brief": "صرخة Broly طوّلت 6 ثانية تقريبًا.",
+          "brief": "صرخة Broly طوّلت 6 ثواني تقريبًا.",
           "subject": [
             "Broly",
             "برولي"
@@ -2820,7 +2880,6 @@
           "sound": {
             "youtubeVideoId": "2Hcfr9Dxc0I",
             "startSeconds": 14.6,
-            "clipSeconds": 2,
             "fullSeconds": 6.2
           },
           "readings": [

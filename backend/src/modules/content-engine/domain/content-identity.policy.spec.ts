@@ -2343,3 +2343,119 @@ describe('a choice asked of a picture, with fixed options', () => {
     ).toBe(CONFLICT);
   });
 });
+
+describe('the Music World asked by ear (production job 6b367d9f, 2026-12-31)', () => {
+  const RYO = 'read-your-opponent';
+  const choice = (input: {
+    prompt: string;
+    labels: string[];
+    entityId?: string;
+    url?: string;
+    scopeKey?: string;
+  }) =>
+    extractContentIdentity({
+      scopeKey: input.scopeKey ?? 'saudi-music',
+      worldKey: 'music',
+      prompt: { ar: input.prompt },
+      answerPayload: {
+        mode: 'ryo',
+        options: input.labels.map((ar, index) => ({
+          id: `opt_${index + 1}`,
+          label: { ar },
+        })),
+        correctOptionId: 'opt_1',
+      },
+      ...(input.url
+        ? { media: { type: 'audio', assets: [{ url: input.url }] } }
+        : {}),
+      ...(input.entityId ? { metadata: { entityId: input.entityId } } : {}),
+    } as unknown as RawContentItemInput);
+  const heard = (family: string, song: string, prompt: string, url: string) =>
+    choice({
+      prompt,
+      labels: ['تفاصيل', 'لمحته', 'خلاص', 'صاحي لهم'],
+      entityId: `composed:song-sound:${family}:${song}`,
+      url,
+    });
+  const reversed = (song = 'lib-1', url = '/a.mp3') =>
+    heard('song-in-reverse', song, 'وش هالأغنية بالمقلوب؟', url);
+  const mixed = (song = 'lib-1', url = '/b.mp3') =>
+    heard('mixed-songs', song, 'ثلاث أغاني مخلوطة، أي وحدة ما اشتغلت؟', url);
+  const verdict = (
+    a: ReturnType<typeof choice>,
+    b: ReturnType<typeof choice>,
+  ) => applyDuplicateRule(RYO, a, b, compareContentIdentities(a, b)).result;
+
+  // The three live questions, as they were written in September: the song is
+  // named nowhere, so nothing said what they are about.
+  const older = [
+    choice({
+      prompt: 'أي فنان يغني هذه الأغنية؟',
+      labels: ['راشد الماجد', 'عبدالمجيد عبدالله', 'رابح صقر', 'راشد الفارس'],
+      url: '/uploads/question-assets/audio/music-ryo-001.mp3',
+    }),
+    choice({
+      prompt: 'من هو الفنان صاحب هذه الأغنية الحديثة؟',
+      labels: ['متعب الشعلان', 'عايض', 'سلطان المرشد', 'فهد الكبيسي'],
+      url: '/uploads/question-assets/audio/music-ryo-002-v2.mp3',
+    }),
+    choice({
+      prompt:
+        'في عام 2024، أطلق عبدالمجيد عبدالله ميني ألبوم (EP). كم كان عدد أغاني هذا الإصدار؟',
+      labels: ['6 أغانٍ', '4 أغانٍ', '8 أغانٍ', '10 أغانٍ'],
+    }),
+  ];
+
+  it('is no repeat of an older question that asks something else', () => {
+    for (const old of older)
+      for (const sound of [reversed(), mixed()]) {
+        expect(verdict(sound, old)).toBe('DISTINCT');
+        expect(verdict(old, sound)).toBe('DISTINCT');
+      }
+  });
+
+  it('may ask one song reversed, mixed, by its place and by its opening', () => {
+    const place = heard(
+      'where-is-the-song',
+      'lib-1',
+      'أي مقطع من تفاصيل؟',
+      '/c',
+    );
+    const opening = extractContentIdentity({
+      scopeKey: 'saudi-music',
+      worldKey: 'music',
+      prompt: { ar: 'وش هالأغنية؟' },
+      answerPayload: {
+        mode: ChallengeAnswerMode.MATCH,
+        acceptedAnswers: ['تفاصيل'],
+      },
+      media: { type: 'audio', assets: [{ url: '/d.mp3' }] },
+    } as unknown as RawContentItemInput);
+    const ways = [reversed(), mixed(), place, opening];
+    for (const a of ways)
+      for (const b of ways) if (a !== b) expect(verdict(a, b)).toBe('DISTINCT');
+  });
+
+  it('is a repeat when one song is asked in the same way again', () => {
+    expect(
+      verdict(reversed('lib-1', '/a.mp3'), reversed('lib-1', '/z.mp3')),
+    ).toBe('DUPLICATE');
+    expect(verdict(mixed('lib-1', '/b.mp3'), mixed('lib-1', '/y.mp3'))).toBe(
+      'DUPLICATE',
+    );
+    expect(verdict(reversed('lib-1'), reversed('lib-2', '/z.mp3'))).toBe(
+      'DISTINCT',
+    );
+  });
+
+  it('changes nothing for two questions no ear family wrote', () => {
+    const [singer, recent] = older;
+    expect(compareContentIdentities(singer, recent).reasonCode).toBe(
+      'MISSING_SEMANTIC_TARGET',
+    );
+    const year = heard('song-duration', 'lib-1', 'كم مدة الأغنية؟', '/e.mp3');
+    expect(compareContentIdentities(year, singer).reasonCode).not.toBe(
+      'DISTINCT_SONG_SOUND',
+    );
+  });
+});

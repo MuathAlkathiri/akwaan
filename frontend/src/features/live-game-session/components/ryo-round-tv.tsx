@@ -304,6 +304,7 @@ export function RyoTvReveal({
   read,
   selectedAnswer,
   correctAnswer,
+  notes = [],
   correct,
   secretStamp,
   ending,
@@ -325,6 +326,8 @@ export function RyoTvReveal({
   /** What was answered, or `undefined` when nothing was. */
   selectedAnswer?: string;
   correctAnswer: string;
+  /** What each clip was, a line for each; most questions have none. */
+  notes?: readonly string[];
   correct: boolean;
   secretStamp: string;
   ending: string;
@@ -450,6 +453,30 @@ export function RyoTvReveal({
           </span>
         </RevealCard>
       </div>
+      {notes.length > 0 && (
+        // Its room is kept from the first beat, and it comes with the answer.
+        <ul
+          data-testid="ryo-tv-notes"
+          className={cn(
+            "mx-auto mb-0 mt-4 box-border grid w-full max-w-[1180px] list-none grid-cols-2 gap-x-8 gap-y-2 px-8 font-question text-[22px] font-medium leading-[30px]",
+            !shown.answer && "invisible",
+          )}
+        >
+          {notes.map((note) => (
+            <li
+              key={note}
+              data-answer={note.startsWith(`${correctAnswer}:`)}
+              className={cn(
+                "truncate text-[color:var(--look-on-soft)]",
+                note.startsWith(`${correctAnswer}:`) &&
+                  "font-bold text-[color:var(--look-gold)]",
+              )}
+            >
+              <BidiText>{note}</BidiText>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="mx-auto box-border flex w-full max-w-[1312px] flex-1 flex-col items-center justify-center gap-3 px-8 py-2">
         {shown.ending && (
           <h1
