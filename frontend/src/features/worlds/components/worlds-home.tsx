@@ -2,6 +2,8 @@
 
 import { LaunchAllowance } from "@/features/entitlements/components/launch-allowance";
 import { OutOfMatchesDialog } from "@/features/entitlements/components/out-of-matches-dialog";
+import { getMiniMatchStatus } from "@/features/mini-match/mini-match.api";
+import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { LookStage } from "@/components/look/look-stage";
@@ -46,10 +48,21 @@ function scrollToWorlds() {
 
 export function WorldsHome({
   firstWorlds,
+  miniOpen = false,
 }: {
   /** The catalogue as the server read it, so the HTML names the Worlds. */
   firstWorlds?: PlayableWorld[];
+  /** The mini game was open when the server made this page. */
+  miniOpen?: boolean;
 }) {
+  // The page can be some minutes old, so the switch is read again. It can only
+  // take the button away; one that arrived later would move the hero.
+  const mini = useQuery({
+    queryKey: ["mini-match"],
+    queryFn: getMiniMatchStatus,
+    enabled: miniOpen,
+    retry: 1,
+  });
   const query = usePlayableWorlds(true, firstWorlds);
   // One catalog response, partitioned. The page holds no opinion about which
   // Worlds are open — that was the bug: الأغاني shipped and the hardcoded
@@ -169,6 +182,7 @@ export function WorldsHome({
           challenges={challenges}
           disabled={setup.submitting}
           onPlayNow={playNow.play}
+          miniOpen={miniOpen && mini.data?.enabled !== false}
           joinHere={isAuthenticated}
           onJoin={() => setJoinOpen(true)}
         />
