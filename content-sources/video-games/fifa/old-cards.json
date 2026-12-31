@@ -357,7 +357,9 @@
      "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Real Madrid CF | overall: 92"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754773679-97ff61fe198e.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -400,7 +402,9 @@
      "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Real Madrid CF | overall: 93"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754774867-64f106b71ab2.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -443,7 +447,9 @@
      "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Real Madrid CF | overall: 94"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754775924-660dbdfd285f.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -486,7 +492,9 @@
      "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Juventus | overall: 94"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777042-7d9c9794b224.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -529,7 +537,9 @@
      "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Juventus | overall: 93"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777978-2a67258f9895.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -615,7 +625,9 @@
      "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Manchester United | overall: 91"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754778884-9cd239d55bdd.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -658,7 +670,9 @@
      "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 93"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754779754-5301ba5a88a5.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -701,7 +715,9 @@
      "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 94"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754780856-538605aa5a3a.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -744,7 +760,9 @@
      "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 93"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754781781-67ba92964122.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -873,7 +891,9 @@
      "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 94"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754782694-8c18dfbbc855.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -916,7 +936,9 @@
      "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 93"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754783588-9fd6e7e139d1.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -959,7 +981,9 @@
      "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: Paris Saint-Germain | overall: 93"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754784473-5efc1e72ba7c.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -1002,7 +1026,9 @@
      "quote": "long_name: Neymar da Silva Santos Júnior | club_name: FC Barcelona | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754785341-b3000fdb74c5.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -1045,7 +1071,9 @@
      "quote": "long_name: Neymar da Silva Santos Júnior | club_name: FC Barcelona | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754786253-f91a144226c9.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -1088,7 +1116,9 @@
      "quote": "long_name: Neymar da Silva Santos Júnior | club_name: Paris Saint-Germain | overall: 92"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754787090-63339836c13c.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -1174,7 +1204,9 @@
      "quote": "long_name: Neymar da Silva Santos Júnior | club_name: Paris Saint-Germain | overall: 92"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754787965-3f7e5fbf974a.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -1217,7 +1249,9 @@
      "quote": "long_name: Neymar da Silva Santos Júnior | club_name: Paris Saint-Germain | overall: 91"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754788871-918f6a9279db.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -1260,7 +1294,9 @@
      "quote": "long_name: Neymar da Silva Santos Júnior | club_name: Paris Saint-Germain | overall: 91"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754789758-98c0b077da47.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -1346,7 +1382,9 @@
      "quote": "long_name: Kylian Mbappé Lottin | club_name: Paris Saint-Germain | overall: 83"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754790599-00de11b17eb6.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -1389,7 +1427,9 @@
      "quote": "long_name: Kylian Mbappé Lottin | club_name: Paris Saint-Germain | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754791474-43c76fe268bd.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -1432,7 +1472,9 @@
      "quote": "long_name: Kylian Mbappé Lottin | club_name: Paris Saint-Germain | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754792304-797ae7a1d0ed.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -1475,7 +1517,9 @@
      "quote": "long_name: Kylian Mbappé Lottin | club_name: Paris Saint-Germain | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754793095-95a7963286f1.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -1518,7 +1562,9 @@
      "quote": "long_name: Kylian Mbappé Lottin | club_name: Paris Saint-Germain | overall: 91"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754793981-7275b2046191.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -1561,7 +1607,9 @@
      "quote": "long_name: Mohamed Salah Ghaly | club_name: Roma | overall: 80"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754794857-734f406c6fbc.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -1604,7 +1652,9 @@
      "quote": "long_name: Mohamed Salah Ghaly | club_name: Roma | overall: 81"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754795713-61aec5497d87.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -1647,7 +1697,9 @@
      "quote": "long_name: Mohamed Salah Ghaly | club_name: Liverpool | overall: 83"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754796550-88d29f8e83ca.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -1690,7 +1742,9 @@
      "quote": "long_name: Mohamed Salah Ghaly | club_name: Liverpool | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754797395-160d24260fe9.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -1733,7 +1787,9 @@
      "quote": "long_name: Mohamed Salah Ghaly | club_name: Liverpool | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754798233-93cdce52efed.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -1819,7 +1875,9 @@
      "quote": "long_name: Mohamed Salah Ghaly | club_name: Liverpool | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754799063-bb17da3cc7be.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -1905,7 +1963,9 @@
      "quote": "long_name: Erling Braut Haaland | club_name: Borussia Dortmund | overall: 84"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754799868-d6c66623438d.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -1948,7 +2008,9 @@
      "quote": "long_name: Erling Braut Haaland | club_name: Borussia Dortmund | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754800683-242bd9bdeb99.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -1991,7 +2053,9 @@
      "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754801578-eb6c5626642c.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -2034,7 +2098,9 @@
      "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754802490-d9486dbd27fe.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -2077,7 +2143,9 @@
      "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754803371-c0621689fca2.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -2206,7 +2274,9 @@
      "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754804204-c6af5268e825.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -2249,7 +2319,9 @@
      "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754805033-7284754bf372.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -2292,7 +2364,9 @@
      "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754805870-a01700b96612.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -2335,7 +2409,9 @@
      "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754806718-84e803bd0a00.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -2378,7 +2454,9 @@
      "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754807607-ec2e47e7fcba.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -2421,7 +2499,9 @@
      "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754808457-fa4e45349f22.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -2550,7 +2630,9 @@
      "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754809284-21029b202470.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -2593,7 +2675,9 @@
      "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754810167-e50e9c1149b3.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -2636,7 +2720,9 @@
      "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754811083-7bd0b7293a76.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -2679,7 +2765,9 @@
      "quote": "long_name: Sergio Ramos García | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754811886-c8ee992ede3a.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -2722,7 +2810,9 @@
      "quote": "long_name: Sergio Ramos García | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754812753-63863599074c.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -2765,7 +2855,9 @@
      "quote": "long_name: Sergio Ramos García | club_name: Real Madrid CF | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754813590-228ce974f8a6.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -2808,7 +2900,9 @@
      "quote": "long_name: Sergio Ramos García | club_name: Real Madrid CF | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754814437-3591102f36fb.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -2937,7 +3031,9 @@
      "quote": "long_name: Sergio Ramos García | club_name: Real Madrid CF | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754815271-eb243b7f0937.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -2980,7 +3076,9 @@
      "quote": "long_name: Sergio Ramos García | club_name: Paris Saint-Germain | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754816094-26e6183a3913.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -3023,7 +3121,9 @@
      "quote": "long_name: Kevin De Bruyne | club_name: VfL Wolfsburg | overall: 81"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754816936-64a6d49b82c4.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -3066,7 +3166,9 @@
      "quote": "long_name: Kevin De Bruyne | club_name: Manchester City | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754817791-d49ed8834efc.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -3109,7 +3211,9 @@
      "quote": "long_name: Kevin De Bruyne | club_name: Manchester City | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754818679-1f4e9def7992.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -3152,7 +3256,9 @@
      "quote": "long_name: Kevin De Bruyne | club_name: Manchester City | overall: 91"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754819555-7c826dacef48.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -3195,7 +3301,9 @@
      "quote": "long_name: Kevin De Bruyne | club_name: Manchester City | overall: 91"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754820446-45679e897053.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -3281,7 +3389,9 @@
      "quote": "long_name: Kevin De Bruyne | club_name: Manchester City | overall: 91"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754821311-5b3ca40b117e.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -3324,7 +3434,9 @@
      "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754822115-7a84febe3777.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -3367,7 +3479,9 @@
      "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754822934-e02d0ebc0d6b.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -3410,7 +3524,9 @@
      "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754823789-3a7bd825251a.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -3539,7 +3655,9 @@
      "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754824595-a4a809f4d43f.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -3582,7 +3700,9 @@
      "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 91"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754825486-52f3c82b712e.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -3625,7 +3745,9 @@
      "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 92"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754826361-c5ac7d08315a.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -3668,7 +3790,9 @@
      "quote": "long_name: Luis Alberto Suárez Díaz | club_name: FC Barcelona | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754827209-a1d825e40311.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -3711,7 +3835,9 @@
      "quote": "long_name: Luis Alberto Suárez Díaz | club_name: FC Barcelona | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754828064-e3b3c57132a3.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -3754,7 +3880,9 @@
      "quote": "long_name: Luis Alberto Suárez Díaz | club_name: FC Barcelona | overall: 92"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754828907-10eaab7c22ae.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -3840,7 +3968,9 @@
      "quote": "long_name: Luis Alberto Suárez Díaz | club_name: FC Barcelona | overall: 91"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754829771-da8380aee09c.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -3883,7 +4013,9 @@
      "quote": "long_name: Luis Alberto Suárez Díaz | club_name: FC Barcelona | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754830645-2553cf24e1be.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -3926,7 +4058,9 @@
      "quote": "long_name: Luis Alberto Suárez Díaz | club_name: Atlético de Madrid | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754831476-d94ab25e92cd.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -3969,7 +4103,9 @@
      "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754832477-a33806eb367c.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -4012,7 +4148,9 @@
      "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754833371-d7170f1f23da.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -4055,7 +4193,9 @@
      "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754834210-59e3faba9ca3.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -4098,7 +4238,9 @@
      "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754835081-36185a13b0fe.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -4227,7 +4369,9 @@
      "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754835959-47ae49f30eda.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -4270,7 +4414,9 @@
      "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754836866-b8a05b7558c0.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -4313,7 +4459,9 @@
      "quote": "long_name: Eden Hazard | club_name: Chelsea | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754837711-9ed7c76cc3de.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -4356,7 +4504,9 @@
      "quote": "long_name: Eden Hazard | club_name: Chelsea | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754838583-1e64b5a4ceb6.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -4399,7 +4549,9 @@
      "quote": "long_name: Eden Hazard | club_name: Chelsea | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754839497-5bba7c825560.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -4442,7 +4594,9 @@
      "quote": "long_name: Eden Hazard | club_name: Chelsea | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754840447-caeef6a60ecc.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -4571,7 +4725,9 @@
      "quote": "long_name: Eden Hazard | club_name: Real Madrid CF | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754841280-51fa582b6c6c.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -4614,7 +4770,9 @@
      "quote": "long_name: Eden Hazard | club_name: Real Madrid CF | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754842299-416c6f3690ea.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -4657,7 +4815,9 @@
      "quote": "long_name: Paul Pogba | club_name: Juventus | overall: 83"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754843168-207a57c3c835.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -4700,7 +4860,9 @@
      "quote": "long_name: Paul Pogba | club_name: Juventus | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754844028-7e8d54eb1add.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -4743,7 +4905,9 @@
      "quote": "long_name: Paul Pogba | club_name: Manchester United | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754844853-e294546d982f.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -4872,7 +5036,9 @@
      "quote": "long_name: Paul Pogba | club_name: Manchester United | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754845676-132b02f5135f.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -4915,7 +5081,9 @@
      "quote": "long_name: Paul Pogba | club_name: Manchester United | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754846612-b3af8918ef21.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -4958,7 +5126,9 @@
      "quote": "long_name: Paul Pogba | club_name: Manchester United | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754847463-a2896b2087a8.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -5001,7 +5171,9 @@
      "quote": "long_name: Zlatan Ibrahimović | club_name: Paris Saint-Germain | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754848319-da8b353d7982.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -5044,7 +5216,9 @@
      "quote": "long_name: Zlatan Ibrahimović | club_name: Paris Saint-Germain | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754849142-f5c062aebd9d.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -5087,7 +5261,9 @@
      "quote": "long_name: Zlatan Ibrahimović | club_name: Manchester United | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850012-92c72c535455.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -5130,7 +5306,9 @@
      "quote": "long_name: Zlatan Ibrahimović | club_name: LA Galaxy | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850882-0966e0de60e3.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -5173,7 +5351,9 @@
      "quote": "long_name: Zlatan Ibrahimović | club_name: AC Milan | overall: 83"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754851684-6993e6f662f0.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -5216,7 +5396,9 @@
      "quote": "long_name: Zlatan Ibrahimović | club_name: AC Milan | overall: 84"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754852613-321bf95ee6c9.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -5259,7 +5441,9 @@
      "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754853576-18820199ce36.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -5302,7 +5486,9 @@
      "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754854441-37c3d50a7d40.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -5345,7 +5531,9 @@
      "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754855304-6f942ef736ee.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -5431,7 +5619,9 @@
      "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754856200-fdaa58ae1b30.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -5474,7 +5664,9 @@
      "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857080-ca40349299fb.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -5517,7 +5709,9 @@
      "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857890-849cee7596a0.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -5560,7 +5754,9 @@
      "quote": "long_name: Antoine Griezmann | club_name: Atlético de Madrid | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754858689-26418bffdd14.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -5603,7 +5799,9 @@
      "quote": "long_name: Antoine Griezmann | club_name: Atlético de Madrid | overall: 83"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754859595-9afb24a25978.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -5646,7 +5844,9 @@
      "quote": "long_name: Antoine Griezmann | club_name: Atlético de Madrid | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754860448-1b96c857dc4e.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -5775,7 +5975,9 @@
      "quote": "long_name: Antoine Griezmann | club_name: FC Barcelona | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754861374-5a54962eb7ab.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -5818,7 +6020,9 @@
      "quote": "long_name: Antoine Griezmann | club_name: FC Barcelona | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754862547-6692a1ecd03d.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -5861,7 +6065,9 @@
      "quote": "long_name: Antoine Griezmann | club_name: Atlético de Madrid | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754863410-edceb853652c.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -5947,7 +6153,9 @@
      "quote": "long_name: N'Golo Kanté | club_name: Chelsea | overall: 81"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754864278-6d1c3a3e487f.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -5990,7 +6198,9 @@
      "quote": "long_name: N'Golo Kanté | club_name: Chelsea | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754865162-bcd0e99d4285.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6076,7 +6286,9 @@
      "quote": "long_name: N'Golo Kanté | club_name: Chelsea | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866001-6960c889547f.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6119,7 +6331,9 @@
      "quote": "long_name: N'Golo Kanté | club_name: Chelsea | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866888-20d338be7f5b.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6162,7 +6376,9 @@
      "quote": "long_name: N'Golo Kanté | club_name: Chelsea | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754867719-3ce498a7d922.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -6205,7 +6421,9 @@
      "quote": "long_name: Virgil van Dijk | club_name: Southampton | overall: 79"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754868518-740c60a3781e.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -6248,7 +6466,9 @@
      "quote": "long_name: Virgil van Dijk | club_name: Liverpool | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754869359-5024cc6c68ec.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6291,7 +6511,9 @@
      "quote": "long_name: Virgil van Dijk | club_name: Liverpool | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754870284-b2a4479b5273.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -6334,7 +6556,9 @@
      "quote": "long_name: Virgil van Dijk | club_name: Liverpool | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754871181-2b26e8edc64d.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6377,7 +6601,9 @@
      "quote": "long_name: Virgil van Dijk | club_name: Liverpool | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872001-52e86d28dcc3.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6420,7 +6646,9 @@
      "quote": "long_name: Sadio Mané | club_name: Southampton | overall: 78"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872879-8b3b90f091a0.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6463,7 +6691,9 @@
      "quote": "long_name: Sadio Mané | club_name: Liverpool | overall: 79"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754873779-30601ba61854.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -6549,7 +6779,9 @@
      "quote": "long_name: Sadio Mané | club_name: Liverpool | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754874794-f061e95bbd62.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6592,7 +6824,9 @@
      "quote": "long_name: Sadio Mané | club_name: Liverpool | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754875784-f607a5b0eea0.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6635,7 +6869,9 @@
      "quote": "long_name: Sadio Mané | club_name: Liverpool | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754876779-211ef050c9d9.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -6678,7 +6914,9 @@
      "quote": "long_name: Sadio Mané | club_name: Liverpool | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754877627-b536926125f2.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -6721,7 +6959,9 @@
      "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 78"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754878497-952356662e85.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -6764,7 +7004,9 @@
      "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 84"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754879388-10566d9d43b1.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -6807,7 +7049,9 @@
      "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754880268-c5d945d714c5.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6850,7 +7094,9 @@
      "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754881214-f29c4fa57688.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6936,7 +7182,9 @@
      "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754882078-4ee9538ab18f.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -6979,7 +7227,9 @@
      "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754882961-439606948979.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -7022,7 +7272,9 @@
      "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754883787-8d9417464838.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -7065,7 +7317,9 @@
      "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754884657-b4e28a6cd486.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -7108,7 +7362,9 @@
      "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754885585-8487e1f69f71.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -7194,7 +7450,9 @@
      "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754886482-1f275325cd50.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -7237,7 +7495,9 @@
      "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754887379-5db30fe7d6b8.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -7280,7 +7540,9 @@
      "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754888268-7e1b4687f939.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -7323,7 +7585,9 @@
      "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754889182-4af1d4cab860.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -7366,7 +7630,9 @@
      "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 83"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890086-ba1b06a853a2.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -7409,7 +7675,9 @@
      "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890919-ac3f3980a1ec.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -7452,7 +7720,9 @@
      "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754891780-fe6999bc6949.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -7538,7 +7808,9 @@
      "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754892608-eca09cf3c28a.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -7624,7 +7896,9 @@
      "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 80"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754893499-9bebb5c534a0.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -7667,7 +7941,9 @@
      "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 84"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754894461-11d8c6f7544a.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -7710,7 +7986,9 @@
      "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754895378-8ea1f0dcda33.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -7753,7 +8031,9 @@
      "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754896277-6e3f03b7eff0.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -7796,7 +8076,9 @@
      "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754897085-eef43fb9a1a9.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -7925,7 +8207,9 @@
      "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754898088-ecb73c9029db.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -7968,7 +8252,9 @@
      "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 84"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754898922-b8b504a687d9.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -8011,7 +8297,9 @@
      "quote": "long_name: Andrés Iniesta Luján | club_name: FC Barcelona | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754899760-a7651fb4b6d8.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -8054,7 +8342,9 @@
      "quote": "long_name: Andrés Iniesta Luján | club_name: FC Barcelona | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754900594-ab66d162ab3a.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -8097,7 +8387,9 @@
      "quote": "long_name: Andrés Iniesta Luján | club_name: FC Barcelona | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754901494-21eca67c9627.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -8183,7 +8475,9 @@
      "quote": "long_name: Andrés Iniesta Luján | club_name: Vissel Kobe | overall: 83"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754902400-7d300dc0c412.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -8226,7 +8520,9 @@
      "quote": "long_name: Andrés Iniesta Luján | club_name: Vissel Kobe | overall: 81"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754903213-f1d16424f9ab.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -8269,7 +8565,9 @@
      "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: Manchester City | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754904443-611e692d5fd8.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -8312,7 +8610,9 @@
      "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: Manchester City | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754905300-245805b3fcc7.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -8355,7 +8655,9 @@
      "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: Manchester City | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754906668-eef629dfd1e4.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -8484,7 +8786,9 @@
      "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: Manchester City | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754907685-ac8d181eadcc.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -8527,7 +8831,9 @@
      "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: Manchester City | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754908485-9c1d62c67e2d.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -8570,7 +8876,9 @@
      "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: FC Barcelona | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754909306-9566be43edd7.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -8613,7 +8921,9 @@
      "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754910104-d4f9d48aa181.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -8656,7 +8966,9 @@
      "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754910979-136e41a5d3b3.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -8699,7 +9011,9 @@
      "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754911827-4606fb0a78f1.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -8742,7 +9056,9 @@
      "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754912688-a68cae6c9e57.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -8785,7 +9101,9 @@
      "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754913633-6eee7d48fbc3.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -8828,7 +9146,9 @@
      "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 84"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754914494-d5845123a255.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -8871,7 +9191,9 @@
      "quote": "long_name: Wayne Mark Rooney | club_name: Manchester United | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754915312-a0297c737447.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -8914,7 +9236,9 @@
      "quote": "long_name: Wayne Mark Rooney | club_name: Manchester United | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754916187-e010e5889c5a.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -8957,7 +9281,9 @@
      "quote": "long_name: Wayne Mark Rooney | club_name: D.C. United | overall: 80"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754917026-4c336390acb5.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -9000,7 +9326,9 @@
      "quote": "long_name: Wayne Mark Rooney | club_name: Derby County | overall: 77"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754917985-2d7ea434db8a.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -9043,7 +9371,9 @@
      "quote": "long_name: Arjen Robben | club_name: FC Bayern München | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754918804-d9cf23c0ad3c.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -9086,7 +9416,9 @@
      "quote": "long_name: Arjen Robben | club_name: FC Bayern München | overall: 90"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754919649-32b67f75582a.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -9129,7 +9461,9 @@
      "quote": "long_name: Arjen Robben | club_name: FC Bayern München | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754920583-b24c433effd0.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -9172,7 +9506,9 @@
      "quote": "long_name: Arjen Robben | club_name: FC Bayern München | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754921423-9ccb088b41dc.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -9215,7 +9551,9 @@
      "quote": "long_name: Arjen Robben | club_name: FC Bayern München | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754922248-f1cd9796631d.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -9258,7 +9596,9 @@
      "quote": "long_name: Arjen Robben | club_name: FC Groningen | overall: 80"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754923075-027ed03bc8c0.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -9301,7 +9641,9 @@
      "quote": "long_name: Philippe Coutinho Correia | club_name: Liverpool | overall: 81"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754923900-8b1e3f08e93f.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -9344,7 +9686,9 @@
      "quote": "long_name: Philippe Coutinho Correia | club_name: Liverpool | overall: 84"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754924872-df5db26a244a.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -9387,7 +9731,9 @@
      "quote": "long_name: Philippe Coutinho Correia | club_name: Liverpool | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754925723-a3c2e1c40e05.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -9473,7 +9819,9 @@
      "quote": "long_name: Philippe Coutinho Correia | club_name: FC Bayern München | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754926606-bd322f9666aa.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -9516,7 +9864,9 @@
      "quote": "long_name: Philippe Coutinho Correia | club_name: FC Barcelona | overall: 83"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754927486-6ffc0b974235.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -9559,7 +9909,9 @@
      "quote": "long_name: Philippe Coutinho Correia | club_name: FC Barcelona | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754928474-7d30556b40ed.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -9645,7 +9997,9 @@
      "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 78"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754929348-338e3dcfce96.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -9688,7 +10042,9 @@
      "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754930280-a07925fd449e.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -9774,7 +10130,9 @@
      "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754931132-3a33ea605c48.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -9817,7 +10175,9 @@
      "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754931964-11225e3f6386.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -9860,7 +10220,9 @@
      "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754932919-aa305522a877.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -9903,7 +10265,9 @@
      "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754933812-1bafb1712929.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -9989,7 +10353,9 @@
      "quote": "long_name: Riyad Mahrez | club_name: Leicester City | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754934680-645c5a999c7b.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -10032,7 +10398,9 @@
      "quote": "long_name: Riyad Mahrez | club_name: Leicester City | overall: 83"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754935578-cf3c66c5ab49.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -10075,7 +10443,9 @@
      "quote": "long_name: Riyad Mahrez | club_name: Manchester City | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754936478-40031bd22206.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -10118,7 +10488,9 @@
      "quote": "long_name: Riyad Mahrez | club_name: Manchester City | overall: 84"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754937308-73f56b5a373f.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -10161,7 +10533,9 @@
      "quote": "long_name: Riyad Mahrez | club_name: Manchester City | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754938245-52bdb462a67e.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -10204,7 +10578,9 @@
      "quote": "long_name: Riyad Mahrez | club_name: Manchester City | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754939173-8ff95e59cf34.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -10247,7 +10623,9 @@
      "quote": "long_name: Roberto Firmino Barbosa de Oliveira | club_name: Liverpool | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754939999-53c53752b0d5.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -10290,7 +10668,9 @@
      "quote": "long_name: Roberto Firmino Barbosa de Oliveira | club_name: Liverpool | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754940859-3631993f8142.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -10333,7 +10713,9 @@
      "quote": "long_name: Roberto Firmino Barbosa de Oliveira | club_name: Liverpool | overall: 83"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754941726-de6462353be7.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -10419,7 +10801,9 @@
      "quote": "long_name: Roberto Firmino Barbosa de Oliveira | club_name: Liverpool | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754942647-284f262bea7b.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -10505,7 +10889,9 @@
      "quote": "long_name: Roberto Firmino Barbosa de Oliveira | club_name: Liverpool | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754943487-e30246b3014d.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -10548,7 +10934,9 @@
      "quote": "long_name: 손흥민 孙兴慜 | club_name: Tottenham Hotspur | overall: 78"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754944333-ffb89c5e6db4.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -10591,7 +10979,9 @@
      "quote": "long_name: 손흥민 孙兴慜 | club_name: Tottenham Hotspur | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754945182-2db64cec76f6.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -10677,7 +11067,9 @@
      "quote": "long_name: 손흥민 孙兴慜 | club_name: Tottenham Hotspur | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754946189-cb12e25bcddd.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -10720,7 +11112,9 @@
      "quote": "long_name: 손흥민 孙兴慜 | club_name: Tottenham Hotspur | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754946983-2064eeae7ccb.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -10763,7 +11157,9 @@
      "quote": "long_name: 손흥민 孙兴慜 | club_name: Tottenham Hotspur | overall: 89"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754947820-c26408b1cb13.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -10806,7 +11202,9 @@
      "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754948677-28be61d3dddf.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -10892,7 +11290,9 @@
      "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754949575-5bf6f653c3f0.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -10978,7 +11378,9 @@
      "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754950686-410b3ebbb238.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -11021,7 +11423,9 @@
      "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754951569-10f7baf36ef0.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -11064,7 +11468,9 @@
      "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754952469-4fe968495ff3.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -11107,7 +11513,9 @@
      "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754953352-1c1f2136d12d.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -11150,7 +11558,9 @@
      "quote": "long_name: James David Rodríguez Rubio | club_name: Real Madrid CF | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754954219-4ecebe91a5a5.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -11193,7 +11603,9 @@
      "quote": "long_name: James David Rodríguez Rubio | club_name: Real Madrid CF | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754955106-9a61647d6060.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -11279,7 +11691,9 @@
      "quote": "long_name: James David Rodríguez Rubio | club_name: FC Bayern München | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754955977-8b19c16034f9.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -11322,7 +11736,9 @@
      "quote": "long_name: James David Rodríguez Rubio | club_name: Real Madrid CF | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754956871-546042e69f9d.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -11365,7 +11781,9 @@
      "quote": "long_name: James David Rodríguez Rubio | club_name: Everton | overall: 82"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754957896-cb9e90e4fc48.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -11408,7 +11826,9 @@
      "quote": "long_name: James David Rodríguez Rubio | club_name: Everton | overall: 81"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754958749-6215a87c3055.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -11451,7 +11871,9 @@
      "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 85"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754959630-18461920539d.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -11494,7 +11916,9 @@
      "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754960521-83fc8b3e94f1.webp"
+   },
    "family": "card-edition-quick"
   },
   {
@@ -11580,7 +12004,9 @@
      "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 84"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754961455-1cc1bfd81647.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -11623,7 +12049,9 @@
      "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754962393-e561877c330c.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -11666,7 +12094,9 @@
      "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754963281-604120ebca8a.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -11709,7 +12139,9 @@
      "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754964184-4ce681f611a7.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -11752,7 +12184,9 @@
      "quote": "long_name: Franck Bilal Ribéry | club_name: FC Bayern München | overall: 88"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754965142-8e9d3648806e.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -11795,7 +12229,9 @@
      "quote": "long_name: Franck Bilal Ribéry | club_name: FC Bayern München | overall: 87"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754965964-c49ef0c2204f.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -11838,7 +12274,9 @@
      "quote": "long_name: Franck Bilal Ribéry | club_name: FC Bayern München | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "full": "https://media.playakwaan.com/world-content/content-items/content-item-1798754966883-ff3aa971f2e1.webp"
+   },
    "family": "card-edition"
   },
   {
@@ -11881,7 +12319,9 @@
      "quote": "long_name: Franck Bilal Ribéry | club_name: FC Bayern München | overall: 86"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754967742-8a548deafc34.webp"
+   },
    "family": "card-rating"
   },
   {
@@ -11967,7 +12407,9 @@
      "quote": "long_name: Franck Bilal Ribéry | club_name: Fiorentina | overall: 81"
     }
    ],
-   "pictures": null,
+   "pictures": {
+    "ratingErased": "https://media.playakwaan.com/world-content/content-items/content-item-1798754968613-adc2707224fe.webp"
+   },
    "family": "card-rating"
   }
  ],

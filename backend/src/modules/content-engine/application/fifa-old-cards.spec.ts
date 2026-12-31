@@ -42,6 +42,7 @@ const read = (path: string) => readFileSync(resolve(ROOT, path), 'utf8');
 type Row = OldCardRow & {
   player: string;
   family: string | null;
+  pictures: { full?: string; ratingErased?: string } | null;
   sources: { source: string; url: string; quote: string }[];
 };
 const data = JSON.parse(
@@ -80,12 +81,23 @@ describe('the rows and the three families', () => {
     );
   });
 
-  it('is never opened with a question that has no picture', () => {
-    for (const key of KEYS) {
-      const family = familyOf(key);
-      if (family.status === 'paused') continue;
-      expect(family.bank!.filter((entry) => !entry.picture)).toEqual([]);
-    }
+  it('shows every card its own stored picture, and a rating card only the one without it', () => {
+    const addresses = KEYS.flatMap((key) =>
+      familyOf(key).bank!.map((entry) => {
+        const kind = key === 'card-rating' ? 'ratingErased' : 'full';
+        // Nothing else is stored for it: a full card would give the rating.
+        expect(rowOf.get(entry.key)!.pictures).toEqual({
+          [kind]: entry.picture?.url,
+        });
+        // The address says nothing of the player or the edition.
+        expect(entry.picture?.url).toMatch(
+          /^https:\/\/media\.playakwaan\.com\/world-content\/content-items\/content-item-\d+-[0-9a-f]+\.webp$/,
+        );
+        return entry.picture!.url;
+      }),
+    );
+    expect(addresses).toHaveLength(221);
+    expect(new Set(addresses).size).toBe(221);
   });
 
   it('asks each card once, in these families and in «قبل لا يصير نجم»', () => {
@@ -269,21 +281,14 @@ describe('the drawn card', () => {
 });
 
 describe('a batch of them', () => {
-  const PICTURE = (name: string) => ({
-    url: `https://media.example.test/${name}.png`,
-    pageUrl: 'https://www.fut.gg/players/20801/',
-    licence: 'unknown',
-  });
-
   const run = async (key: Key, withPictures: boolean) => {
     const mechanicKey = HOMES[key];
     const bank: FamilyBankEntry[] = familyOf(key)
       // Eight cards of four editions: some answers of القنبلة repeat.
       .bank!.slice(0, 8)
-      .map((entry, index) => ({
-        ...entry,
-        ...(withPictures ? { picture: PICTURE(`p${index}`) } : {}),
-      }));
+      .map((entry) =>
+        withPictures ? entry : { ...entry, picture: undefined },
+      );
     const family = { ...familyOf(key), status: 'active' as const, bank };
     const config = { get: () => undefined } as unknown as ConfigService;
     const updateOne = jest.fn(() => ({
@@ -393,6 +398,8 @@ describe('a batch of them', () => {
         // A caption reaches the players' phones.
         expect(intent.altText).toBeUndefined();
         expect(row.draft.prompt.ar).toBe(entry.prompt);
+        // The question and its reveal carry no address and no source page.
+        expect(JSON.stringify(row.draft)).not.toMatch(/https?:|fut\.gg/i);
         expect(row.authoring.bankDirect).toBe(true);
         const blocking = screen
           .screen(

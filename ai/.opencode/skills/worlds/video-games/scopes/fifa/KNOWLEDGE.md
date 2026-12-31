@@ -244,7 +244,7 @@ reliable gameplay evidence when needed.
 
 ## Old Ultimate Team Cards (owner, 2026-12-31)
 
-ثلاث عوائل على بطاقات Ultimate Team القديمة لنجوم معروفين، **موقوفة** لين يوافق المالك على عينة الصور ثم على باقيها. الأرقام من مصدرين، والأسئلة من `bank` بالحرف، ويكتبها `ai/scripts/build_fifa_old_cards.py` من `content-sources/video-games/fifa/old-cards.json`. بدون أسعار، وبدون حراس.
+ثلاث عوائل على بطاقات Ultimate Team القديمة لنجوم معروفين، **موقوفة** لين يوافق المالك على فتحها، وصورها كلها مرفوعة. الأرقام من مصدرين، والأسئلة من `bank` بالحرف، ويكتبها `ai/scripts/build_fifa_old_cards.py` من `content-sources/video-games/fifa/old-cards.json`. بدون أسعار، وبدون حراس.
 
 | العائلة | التحدي | السؤال | العدد |
 |---|---|---|---|
@@ -5622,7 +5622,7 @@ reliable gameplay evidence when needed.
       ],
       "closestSliderMode": "numeric-range",
       "status": "paused",
-      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام جاهزة، وصور 12 بطاقة نزلت للتجربة: تنتظر موافقته على العينة ثم على باقي الصور.",
+      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام والصور جاهزة ومرفوعة (2027-01-01): تنتظر موافقته على الفتح.",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "capacity": 114,
@@ -5657,6 +5657,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777042-7d9c9794b224.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5689,6 +5694,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777978-2a67258f9895.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5721,6 +5731,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754778884-9cd239d55bdd.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5753,6 +5768,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754779754-5301ba5a88a5.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5785,6 +5805,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754780856-538605aa5a3a.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5817,6 +5842,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754783588-9fd6e7e139d1.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5849,6 +5879,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754787090-63339836c13c.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5881,6 +5916,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754788871-918f6a9279db.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5913,6 +5953,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754789758-98c0b077da47.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5945,6 +5990,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754790599-00de11b17eb6.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -5977,6 +6027,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754791474-43c76fe268bd.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6009,6 +6064,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754792304-797ae7a1d0ed.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6041,6 +6101,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754796550-88d29f8e83ca.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6073,6 +6138,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754797395-160d24260fe9.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6105,6 +6175,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754798233-93cdce52efed.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6137,6 +6212,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754799868-d6c66623438d.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6169,6 +6249,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754802490-d9486dbd27fe.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6201,6 +6286,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754804204-c6af5268e825.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6233,6 +6323,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754805870-a01700b96612.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6265,6 +6360,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754806718-84e803bd0a00.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6297,6 +6397,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754808457-fa4e45349f22.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6329,6 +6434,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754810167-e50e9c1149b3.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6361,6 +6471,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754811886-c8ee992ede3a.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6393,6 +6508,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754813590-228ce974f8a6.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6425,6 +6545,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754814437-3591102f36fb.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6457,6 +6582,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754818679-1f4e9def7992.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6489,6 +6619,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754819555-7c826dacef48.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6521,6 +6656,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754820446-45679e897053.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6553,6 +6693,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754823789-3a7bd825251a.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6585,6 +6730,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754824595-a4a809f4d43f.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6617,6 +6767,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754826361-c5ac7d08315a.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6649,6 +6804,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754827209-a1d825e40311.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6681,6 +6841,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754828064-e3b3c57132a3.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6713,6 +6878,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754829771-da8380aee09c.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6745,6 +6915,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754832477-a33806eb367c.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6777,6 +6952,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754833371-d7170f1f23da.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6809,6 +6989,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754835081-36185a13b0fe.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6841,6 +7026,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754840447-caeef6a60ecc.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6873,6 +7063,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754841280-51fa582b6c6c.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6905,6 +7100,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754842299-416c6f3690ea.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6937,6 +7137,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754844028-7e8d54eb1add.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -6969,6 +7174,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754845676-132b02f5135f.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7001,6 +7211,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754846612-b3af8918ef21.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7033,6 +7248,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754848319-da8b353d7982.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7065,6 +7285,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850012-92c72c535455.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7097,6 +7322,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850882-0966e0de60e3.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7129,6 +7359,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754856200-fdaa58ae1b30.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7161,6 +7396,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857080-ca40349299fb.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7193,6 +7433,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857890-849cee7596a0.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7225,6 +7470,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754858689-26418bffdd14.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7257,6 +7507,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754859595-9afb24a25978.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7289,6 +7544,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754860448-1b96c857dc4e.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7321,6 +7581,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754865162-bcd0e99d4285.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7353,6 +7618,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866001-6960c889547f.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7385,6 +7655,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866888-20d338be7f5b.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7417,6 +7692,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754869359-5024cc6c68ec.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7449,6 +7729,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754871181-2b26e8edc64d.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7481,6 +7766,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872001-52e86d28dcc3.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7513,6 +7803,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872879-8b3b90f091a0.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7545,6 +7840,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754874794-f061e95bbd62.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7577,6 +7877,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754875784-f607a5b0eea0.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7609,6 +7914,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754880268-c5d945d714c5.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7641,6 +7951,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754881214-f29c4fa57688.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7673,6 +7988,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754882078-4ee9538ab18f.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7705,6 +8025,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754884657-b4e28a6cd486.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7737,6 +8062,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754885585-8487e1f69f71.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7769,6 +8099,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754886482-1f275325cd50.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7801,6 +8136,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890086-ba1b06a853a2.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7833,6 +8173,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890919-ac3f3980a1ec.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7865,6 +8210,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754891780-fe6999bc6949.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7897,6 +8247,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754894461-11d8c6f7544a.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7929,6 +8284,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754895378-8ea1f0dcda33.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7961,6 +8321,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754897085-eef43fb9a1a9.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -7993,6 +8358,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754901494-21eca67c9627.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8025,6 +8395,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754902400-7d300dc0c412.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8057,6 +8432,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754903213-f1d16424f9ab.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8089,6 +8469,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754904443-611e692d5fd8.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8121,6 +8506,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754908485-9c1d62c67e2d.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8153,6 +8543,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754909306-9566be43edd7.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8185,6 +8580,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754910979-136e41a5d3b3.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8217,6 +8617,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754912688-a68cae6c9e57.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8249,6 +8654,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754913633-6eee7d48fbc3.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8281,6 +8691,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754915312-a0297c737447.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8313,6 +8728,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754917026-4c336390acb5.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8345,6 +8765,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754918804-d9cf23c0ad3c.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8377,6 +8802,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754921423-9ccb088b41dc.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8409,6 +8839,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754922248-f1cd9796631d.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8441,6 +8876,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754923900-8b1e3f08e93f.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8473,6 +8913,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754924872-df5db26a244a.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8505,6 +8950,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754927486-6ffc0b974235.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8537,6 +8987,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754930280-a07925fd449e.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8569,6 +9024,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754931132-3a33ea605c48.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8601,6 +9061,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754932919-aa305522a877.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8633,6 +9098,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754935578-cf3c66c5ab49.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8665,6 +9135,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754936478-40031bd22206.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8697,6 +9172,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754937308-73f56b5a373f.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8729,6 +9209,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754941726-de6462353be7.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8761,6 +9246,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754942647-284f262bea7b.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8793,6 +9283,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754943487-e30246b3014d.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8825,6 +9320,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754944333-ffb89c5e6db4.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8857,6 +9357,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754945182-2db64cec76f6.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8889,6 +9394,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754947820-c26408b1cb13.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8921,6 +9431,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754949575-5bf6f653c3f0.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8953,6 +9468,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754950686-410b3ebbb238.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -8985,6 +9505,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754952469-4fe968495ff3.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9017,6 +9542,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754954219-4ecebe91a5a5.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9049,6 +9579,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754955977-8b19c16034f9.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9081,6 +9616,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754956871-546042e69f9d.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9113,6 +9653,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754961455-1cc1bfd81647.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9145,6 +9690,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754963281-604120ebca8a.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9177,6 +9727,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754964184-4ce681f611a7.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9209,6 +9764,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754965964-c49ef0c2204f.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9241,6 +9801,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754967742-8a548deafc34.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         },
         {
@@ -9273,6 +9838,11 @@ reliable gameplay evidence when needed.
             "max": 95,
             "step": 1,
             "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754968613-adc2707224fe.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
           }
         }
       ]
@@ -9293,7 +9863,7 @@ reliable gameplay evidence when needed.
         "multiple_choice"
       ],
       "status": "paused",
-      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام جاهزة، وصور 12 بطاقة نزلت للتجربة: تنتظر موافقته على العينة ثم على باقي الصور.",
+      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام والصور جاهزة ومرفوعة (2027-01-01): تنتظر موافقته على الفتح.",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "capacity": 75,
@@ -9332,7 +9902,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 93",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 94",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 93"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754773679-97ff61fe198e.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "cristiano-ronaldo-fifa-16",
@@ -9368,7 +9943,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 92",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 94",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 93"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754774867-64f106b71ab2.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "lionel-messi-fifa-17",
@@ -9404,7 +9984,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 94",
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 93",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 94"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754781781-67ba92964122.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "lionel-messi-fifa-20",
@@ -9440,7 +10025,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 93",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 93",
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 94"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754782694-8c18dfbbc855.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "neymar-fifa-16",
@@ -9476,7 +10066,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 92",
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 91"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754786253-f91a144226c9.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "neymar-fifa-20",
@@ -9512,7 +10107,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 91",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 91",
             "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 88"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754787965-3f7e5fbf974a.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "kylian-mbappe-fifa-21",
@@ -9548,7 +10148,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 91",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 71"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754793095-95a7963286f1.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "kylian-mbappe-fifa-22",
@@ -9584,7 +10189,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 90",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 71"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754793981-7275b2046191.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "mohamed-salah-fifa-16",
@@ -9620,7 +10230,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 81",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 90",
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 90"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754794857-734f406c6fbc.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "mohamed-salah-fifa-17",
@@ -9656,7 +10271,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 80",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 90",
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 90"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754795713-61aec5497d87.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "karim-benzema-fifa-15",
@@ -9692,7 +10312,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754801578-eb6c5626642c.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "karim-benzema-fifa-21",
@@ -9728,7 +10353,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754805033-7284754bf372.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "luka-modric-fifa-20",
@@ -9764,7 +10394,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754809284-21029b202470.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "luka-modric-fifa-22",
@@ -9800,7 +10435,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 90",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754811083-7bd0b7293a76.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sergio-ramos-fifa-21",
@@ -9836,7 +10476,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754815271-eb243b7f0937.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sergio-ramos-fifa-22",
@@ -9872,7 +10517,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 89",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 89",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 89"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754816094-26e6183a3913.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "kevin-de-bruyne-fifa-15",
@@ -9908,7 +10558,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 88",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 91",
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 91"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754816936-64a6d49b82c4.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "kevin-de-bruyne-fifa-17",
@@ -9944,7 +10599,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 91",
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 91",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 91"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754817791-d49ed8834efc.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "robert-lewandowski-fifa-16",
@@ -9980,7 +10640,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 90",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754822934-e02d0ebc0d6b.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "robert-lewandowski-fifa-21",
@@ -10016,7 +10681,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 92",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 90"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754825486-52f3c82b712e.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "luis-suarez-fifa-17",
@@ -10052,7 +10722,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 90",
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754828907-10eaab7c22ae.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "luis-suarez-fifa-20",
@@ -10088,7 +10763,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 92",
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 90",
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 89"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754830645-2553cf24e1be.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "toni-kroos-fifa-21",
@@ -10124,7 +10804,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754835959-47ae49f30eda.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "toni-kroos-fifa-22",
@@ -10160,7 +10845,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754836866-b8a05b7558c0.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "eden-hazard-fifa-15",
@@ -10196,7 +10886,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 91"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754837711-9ed7c76cc3de.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "eden-hazard-fifa-16",
@@ -10232,7 +10927,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 91"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754838583-1e64b5a4ceb6.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "paul-pogba-fifa-17",
@@ -10268,7 +10968,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754844853-e294546d982f.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "paul-pogba-fifa-22",
@@ -10304,7 +11009,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754847463-a2896b2087a8.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "zlatan-ibrahimovic-fifa-21",
@@ -10340,7 +11050,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 84",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 90",
             "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 89"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754851684-6993e6f662f0.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "zlatan-ibrahimovic-fifa-22",
@@ -10376,7 +11091,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 83",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 90",
             "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 89"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754852613-321bf95ee6c9.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "gareth-bale-fifa-15",
@@ -10412,7 +11132,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 90",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 85"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754853576-18820199ce36.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "gareth-bale-fifa-16",
@@ -10448,7 +11173,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 90",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 85"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754854441-37c3d50a7d40.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "antoine-griezmann-fifa-20",
@@ -10484,7 +11214,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 22 كانت بنادي ثاني وتقييمها 85",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 88"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754861374-5a54962eb7ab.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "antoine-griezmann-fifa-21",
@@ -10520,7 +11255,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 22 كانت بنادي ثاني وتقييمها 85",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 88"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754862547-6692a1ecd03d.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "ngolo-kante-fifa-22",
@@ -10556,7 +11296,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 81"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754867719-3ce498a7d922.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "virgil-van-dijk-fifa-17",
@@ -10592,7 +11337,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 90",
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 90",
             "بطاقته في FIFA 22 كانت بنادي ثاني وتقييمها 89"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754868518-740c60a3781e.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "virgil-van-dijk-fifa-20",
@@ -10628,7 +11378,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 90",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 79"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754870284-b2a4479b5273.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sadio-mane-fifa-21",
@@ -10664,7 +11419,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 79"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754876779-211ef050c9d9.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sadio-mane-fifa-22",
@@ -10700,7 +11460,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 90",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 79"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754877627-b536926125f2.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "harry-kane-fifa-16",
@@ -10736,7 +11501,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 84",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754878497-952356662e85.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "harry-kane-fifa-17",
@@ -10772,7 +11542,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 78",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754879388-10566d9d43b1.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "raheem-sterling-fifa-21",
@@ -10808,7 +11583,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 82"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754887379-5db30fe7d6b8.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "raheem-sterling-fifa-22",
@@ -10844,7 +11624,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 82"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754888268-7e1b4687f939.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "marcelo-fifa-15",
@@ -10880,7 +11665,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 83",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 85"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754889182-4af1d4cab860.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "marcelo-fifa-20",
@@ -10916,7 +11706,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 83",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 80",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 86"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754892608-eca09cf3c28a.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "gerard-pique-fifa-21",
@@ -10952,7 +11747,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 84",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 86"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754898088-ecb73c9029db.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "gerard-pique-fifa-22",
@@ -10988,7 +11788,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 86"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754898922-b8b504a687d9.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "andres-iniesta-fifa-15",
@@ -11024,7 +11829,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 83"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754899760-a7651fb4b6d8.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "andres-iniesta-fifa-16",
@@ -11060,7 +11870,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 83"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754900594-ab66d162ab3a.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sergio-aguero-fifa-17",
@@ -11096,7 +11911,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754906668-eef629dfd1e4.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sergio-aguero-fifa-20",
@@ -11132,7 +11952,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754907685-ac8d181eadcc.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "mesut-ozil-fifa-15",
@@ -11168,7 +11993,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 84"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754910104-d4f9d48aa181.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "mesut-ozil-fifa-20",
@@ -11204,7 +12034,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 86"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754914494-d5845123a255.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "wayne-rooney-fifa-16",
@@ -11240,7 +12075,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 77",
             "بطاقته في FIFA 19 كانت بنادي ثاني وتقييمها 80"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754916187-e010e5889c5a.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "wayne-rooney-fifa-21",
@@ -11276,7 +12116,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 86",
             "بطاقته في FIFA 15 كانت بنادي ثاني وتقييمها 86",
             "بطاقته في FIFA 19 كانت بنادي ثاني وتقييمها 80"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754917985-2d7ea434db8a.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "arjen-robben-fifa-16",
@@ -11312,7 +12157,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 90",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 80"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754919649-32b67f75582a.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "arjen-robben-fifa-21",
@@ -11348,7 +12198,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 87",
             "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 90",
             "بطاقته في FIFA 15 كانت بنادي ثاني وتقييمها 90"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754923075-027ed03bc8c0.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "philippe-coutinho-fifa-17",
@@ -11384,7 +12239,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 84",
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 81",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 86"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754925723-a3c2e1c40e05.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "philippe-coutinho-fifa-20",
@@ -11420,7 +12280,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 83",
             "بطاقته في FIFA 22 كانت بنادي ثاني وتقييمها 82",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 85"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754926606-bd322f9666aa.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "paulo-dybala-fifa-20",
@@ -11456,7 +12321,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 85"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754931964-11225e3f6386.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "paulo-dybala-fifa-22",
@@ -11492,7 +12362,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 85"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754933812-1bafb1712929.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "riyad-mahrez-fifa-21",
@@ -11528,7 +12403,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 84",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 85"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754938245-52bdb462a67e.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "riyad-mahrez-fifa-22",
@@ -11564,7 +12444,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 85",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 84",
             "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 85"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754939173-8ff95e59cf34.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "roberto-firmino-fifa-16",
@@ -11600,7 +12485,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 82",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754939999-53c53752b0d5.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "roberto-firmino-fifa-17",
@@ -11636,7 +12526,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 82",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754940859-3631993f8142.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "son-heung-min-fifa-20",
@@ -11672,7 +12567,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 78"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754946189-cb12e25bcddd.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "son-heung-min-fifa-21",
@@ -11708,7 +12608,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 89",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 78"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754946983-2064eeae7ccb.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "thomas-muller-fifa-15",
@@ -11744,7 +12649,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 86"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754948677-28be61d3dddf.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "thomas-muller-fifa-20",
@@ -11780,7 +12690,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754951569-10f7baf36ef0.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "james-rodriguez-fifa-21",
@@ -11816,7 +12731,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 81",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 85",
             "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754957896-cb9e90e4fc48.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "james-rodriguez-fifa-22",
@@ -11852,7 +12772,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 82",
             "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 85",
             "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754958749-6215a87c3055.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "angel-di-maria-fifa-16",
@@ -11888,7 +12813,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754959630-18461920539d.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "angel-di-maria-fifa-20",
@@ -11924,7 +12854,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754962393-e561877c330c.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "franck-ribery-fifa-15",
@@ -11960,7 +12895,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 86",
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 81"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754965142-8e9d3648806e.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "franck-ribery-fifa-17",
@@ -11996,7 +12936,12 @@ reliable gameplay evidence when needed.
             "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
             "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 88",
             "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 81"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754966883-ff3aa971f2e1.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         }
       ]
     },
@@ -12016,7 +12961,7 @@ reliable gameplay evidence when needed.
         "match"
       ],
       "status": "paused",
-      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام جاهزة، وصور 12 بطاقة نزلت للتجربة: تنتظر موافقته على العينة ثم على باقي الصور.",
+      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام والصور جاهزة ومرفوعة (2027-01-01): تنتظر موافقته على الفتح.",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "capacity": 32,
@@ -12055,7 +13000,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754775924-660dbdfd285f.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "lionel-messi-fifa-22",
@@ -12091,7 +13041,12 @@ reliable gameplay evidence when needed.
             "اثنين وعشرين",
             "فيفا ثنين وعشرين",
             "ثنين وعشرين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754784473-5efc1e72ba7c.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "neymar-fifa-15",
@@ -12127,7 +13082,12 @@ reliable gameplay evidence when needed.
             "خمسطعش",
             "فيفا خمسة عشر",
             "خمسة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754785341-b3000fdb74c5.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "mohamed-salah-fifa-22",
@@ -12163,7 +13123,12 @@ reliable gameplay evidence when needed.
             "اثنين وعشرين",
             "فيفا ثنين وعشرين",
             "ثنين وعشرين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754799063-bb17da3cc7be.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "erling-haaland-fifa-22",
@@ -12199,7 +13164,12 @@ reliable gameplay evidence when needed.
             "اثنين وعشرين",
             "فيفا ثنين وعشرين",
             "ثنين وعشرين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754800683-242bd9bdeb99.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "karim-benzema-fifa-17",
@@ -12235,7 +13205,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754803371-c0621689fca2.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "luka-modric-fifa-16",
@@ -12271,7 +13246,12 @@ reliable gameplay evidence when needed.
             "ستطعش",
             "فيفا ستة عشر",
             "ستة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754807607-ec2e47e7fcba.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sergio-ramos-fifa-16",
@@ -12307,7 +13287,12 @@ reliable gameplay evidence when needed.
             "ستطعش",
             "فيفا ستة عشر",
             "ستة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754812753-63863599074c.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "kevin-de-bruyne-fifa-22",
@@ -12343,7 +13328,12 @@ reliable gameplay evidence when needed.
             "اثنين وعشرين",
             "فيفا ثنين وعشرين",
             "ثنين وعشرين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754821311-5b3ca40b117e.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "robert-lewandowski-fifa-15",
@@ -12379,7 +13369,12 @@ reliable gameplay evidence when needed.
             "خمسطعش",
             "فيفا خمسة عشر",
             "خمسة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754822115-7a84febe3777.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "luis-suarez-fifa-22",
@@ -12415,7 +13410,12 @@ reliable gameplay evidence when needed.
             "اثنين وعشرين",
             "فيفا ثنين وعشرين",
             "ثنين وعشرين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754831476-d94ab25e92cd.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "toni-kroos-fifa-17",
@@ -12451,7 +13451,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754834210-59e3faba9ca3.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "eden-hazard-fifa-17",
@@ -12487,7 +13492,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754839497-5bba7c825560.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "paul-pogba-fifa-15",
@@ -12523,7 +13533,12 @@ reliable gameplay evidence when needed.
             "خمسطعش",
             "فيفا خمسة عشر",
             "خمسة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754843168-207a57c3c835.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "zlatan-ibrahimovic-fifa-16",
@@ -12559,7 +13574,12 @@ reliable gameplay evidence when needed.
             "ستطعش",
             "فيفا ستة عشر",
             "ستة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754849142-f5c062aebd9d.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "gareth-bale-fifa-17",
@@ -12595,7 +13615,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754855304-6f942ef736ee.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "antoine-griezmann-fifa-22",
@@ -12631,7 +13656,12 @@ reliable gameplay evidence when needed.
             "اثنين وعشرين",
             "فيفا ثنين وعشرين",
             "ثنين وعشرين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754863410-edceb853652c.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "ngolo-kante-fifa-17",
@@ -12667,7 +13697,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754864278-6d1c3a3e487f.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sadio-mane-fifa-17",
@@ -12703,7 +13738,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754873779-30601ba61854.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "harry-kane-fifa-22",
@@ -12739,7 +13779,12 @@ reliable gameplay evidence when needed.
             "اثنين وعشرين",
             "فيفا ثنين وعشرين",
             "ثنين وعشرين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754882961-439606948979.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "raheem-sterling-fifa-16",
@@ -12775,7 +13820,12 @@ reliable gameplay evidence when needed.
             "ستطعش",
             "فيفا ستة عشر",
             "ستة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754883787-8d9417464838.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "marcelo-fifa-22",
@@ -12811,7 +13861,12 @@ reliable gameplay evidence when needed.
             "اثنين وعشرين",
             "فيفا ثنين وعشرين",
             "ثنين وعشرين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754893499-9bebb5c534a0.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "gerard-pique-fifa-17",
@@ -12847,7 +13902,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754896277-6e3f03b7eff0.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "sergio-aguero-fifa-16",
@@ -12883,7 +13943,12 @@ reliable gameplay evidence when needed.
             "ستطعش",
             "فيفا ستة عشر",
             "ستة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754905300-245805b3fcc7.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "mesut-ozil-fifa-17",
@@ -12919,7 +13984,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754911827-4606fb0a78f1.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "arjen-robben-fifa-17",
@@ -12955,7 +14025,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754920583-b24c433effd0.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "philippe-coutinho-fifa-22",
@@ -12991,7 +14066,12 @@ reliable gameplay evidence when needed.
             "اثنين وعشرين",
             "فيفا ثنين وعشرين",
             "ثنين وعشرين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754928474-7d30556b40ed.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "paulo-dybala-fifa-16",
@@ -13027,7 +14107,12 @@ reliable gameplay evidence when needed.
             "ستطعش",
             "فيفا ستة عشر",
             "ستة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754929348-338e3dcfce96.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "riyad-mahrez-fifa-17",
@@ -13063,7 +14148,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754934680-645c5a999c7b.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "thomas-muller-fifa-22",
@@ -13099,7 +14189,12 @@ reliable gameplay evidence when needed.
             "اثنين وعشرين",
             "فيفا ثنين وعشرين",
             "ثنين وعشرين"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754953352-1c1f2136d12d.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "james-rodriguez-fifa-16",
@@ -13135,7 +14230,12 @@ reliable gameplay evidence when needed.
             "ستطعش",
             "فيفا ستة عشر",
             "ستة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754955106-9a61647d6060.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         },
         {
           "key": "angel-di-maria-fifa-17",
@@ -13171,7 +14271,12 @@ reliable gameplay evidence when needed.
             "سبعطعش",
             "فيفا سبعة عشر",
             "سبعة عشر"
-          ]
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754960521-83fc8b3e94f1.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         }
       ]
     }

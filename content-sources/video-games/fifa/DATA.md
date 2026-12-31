@@ -52,7 +52,7 @@ The banks were judged with the `akwaan-content-critic` skill, by the same sessio
 
 ## old-cards.json
 
-Asked for by the owner on 2026-12-31: show an old card and ask its edition, or take the rating off and ask for it. No prices. The three families are **paused**: the owner allowed 12 sample cards from FUT.GG (2026-12-31), and the rest wait for another yes.
+Asked for by the owner on 2026-12-31: show an old card and ask its edition, or take the rating off and ask for it. No prices. The three families are **paused** until the owner says to open them. All 221 pictures are drawn and stored (his yes, 2027-01-01).
 
 - **271 cards verified, 30 withheld.** 114 in card-rating, 75 in card-edition, 32 in card-edition-quick, 50 spare.
 - **FIFA 18 and FIFA 19 are only asked for their rating.** Their card art has «FUT 18» and «FUT 19» printed on it, which answers the edition question.
@@ -74,4 +74,4 @@ FUT.GG draws each old card from separate layers, whose addresses are in each row
 - **Size on screen:** the frame address is 300 or 400 pixels wide and the face 300, so a card may look soft on a TV.
 - **Rights:** EA's game art, licence unknown.
 - **Arrangement:** checked with the real layers of 12 cards, one or two of each edition. Not laid beside FUT.GG's own drawing. The bundled Archivo font stands in for EA's.
-- `--download-pictures` for more than the 12 samples waits for the owner's yes. The files stay in `ai/workbench/artifacts/` and are never committed. A stored picture's address then goes in the row's `pictures` (`full`, `ratingErased`), and the script writes it into the question.
+- `--download-pictures` for a card not yet stored needs the owner's yes. The files stay in `ai/workbench/artifacts/` and are never committed. A stored picture's address then goes in the row's `pictures`, and the script writes it into the question. A card asked for its rating has only `ratingErased`: its full card is stored nowhere.

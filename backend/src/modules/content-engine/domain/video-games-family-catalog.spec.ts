@@ -54,7 +54,7 @@ const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
 // Opened for retrieval, then paused after review: the retrieved picture
 // leaks the answer. Acquisition stays `retrieve` for when a composer lands.
 const RETRIEVE_PAUSED = new Set([
-  // Old Ultimate Team cards (owner, 2026-12-31): no picture stored yet.
+  // Old Ultimate Team cards (owner, 2026-12-31): ready, waiting for his yes.
   'fifa/card-rating',
   'fifa/card-edition',
   'fifa/card-edition-quick',
