@@ -23,6 +23,7 @@ export const MINI_MATCH_WORLD_SLUGS: readonly string[] = [
   'video-games',
   'world-1785784447249', // الألعاب
   'animals', // الحيوانات
+  'world', // الدول
 ];
 
 /** A player gone this long pauses the challenge. */

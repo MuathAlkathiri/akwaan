@@ -146,3 +146,58 @@ export function countryKm(
       (isSea(pin) && reach(shoreOf(code), pin) <= slip));
   return forgiven ? 0 : km;
 }
+
+/** How finely a country is searched for the point deepest inside it. */
+const HEART_STEPS = 24;
+const hearts = new Map<string, LatLng>();
+
+/**
+ * One fixed point well inside a country: of a grid over its biggest piece, the
+ * one farthest from any border. Where «رائد» pins a country he names, so naming
+ * it twice is the same pin twice.
+ */
+export function countryHeart(code: string): LatLng {
+  const known = hearts.get(code);
+  if (known) return known;
+  const rings = outlineOf(code);
+  const box = (ring: Point[]) => {
+    const lngs = ring.map(([lng]) => lng);
+    const lats = ring.map(([, lat]) => lat);
+    const [west, east] = [Math.min(...lngs), Math.max(...lngs)];
+    const [south, north] = [Math.min(...lats), Math.max(...lats)];
+    return { west, south, wide: east - west, tall: north - south };
+  };
+  const { west, south, wide, tall } = rings
+    .map(box)
+    .reduce((a, b) => (b.wide * b.tall > a.wide * a.tall ? b : a));
+  const corners = rings.flat();
+  // Near enough on a flat map: only which point is deepest is wanted, and this
+  // runs while a round waits.
+  const narrow = Math.cos(((south + tall / 2) * Math.PI) / 180);
+  let heart: LatLng = { lat: south + tall / 2, lng: west + wide / 2 };
+  let deepest = 0;
+  for (let i = 1; i < HEART_STEPS; i += 1)
+    for (let j = 1; j < HEART_STEPS; j += 1) {
+      const at = {
+        lat: south + (tall * i) / HEART_STEPS,
+        lng: west + (wide * j) / HEART_STEPS,
+      };
+      if (!goRound(rings, at)) continue;
+      let deep = Infinity;
+      for (const [lng, lat] of corners)
+        deep = Math.min(
+          deep,
+          ((lng - at.lng) * narrow) ** 2 + (lat - at.lat) ** 2,
+        );
+      if (deep > deepest) [heart, deepest] = [at, deep];
+    }
+  // An outline that runs past 180° comes back onto the globe.
+  if (heart.lng > 180) heart = { ...heart, lng: heart.lng - 360 };
+  if (heart.lng < -180) heart = { ...heart, lng: heart.lng + 360 };
+  heart = {
+    lat: Math.round(heart.lat * 100) / 100,
+    lng: Math.round(heart.lng * 100) / 100,
+  };
+  hearts.set(code, heart);
+  return heart;
+}

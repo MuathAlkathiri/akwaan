@@ -35,6 +35,7 @@ describe('the Worlds a mini match opens', () => {
         'video-games',
         storedSlug('video-games'),
         'animals',
+        storedSlug('world'),
       ].sort(),
     );
   });
