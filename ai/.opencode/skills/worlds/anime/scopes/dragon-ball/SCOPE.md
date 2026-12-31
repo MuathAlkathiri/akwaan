@@ -46,3 +46,5 @@
 | 31 | `episode-number` | في أي حلقة؟ | Text only | `closest` |
 | 32 | `character-height` | كم طوله؟ | Text only | `closest` |
 | 33 | `whose-eyes` | عيون مين؟ | Photo | `match` |
+| 34 | `crowd-count` | كم واحد في الصورة؟ | Photo | `closest` |
+| 35 | `scream-length` | كم طوّلت الصرخة؟ | Audio | `closest` |

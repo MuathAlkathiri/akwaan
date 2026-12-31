@@ -584,6 +584,52 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
       });
     });
 
+    describe('a picture that is taken away («كم واحد في الصورة؟»)', () => {
+      const crowdCodes = (
+        pictureSeconds: unknown,
+        overrides: Record<string, unknown> = {},
+      ) =>
+        codes({
+          item: contentItem({
+            compatibleChallengeTypeIds: ['closest'],
+            answerPayload: {
+              mode: ChallengeAnswerMode.CLOSEST,
+              correctValue: 22,
+            } as const,
+            media: {
+              type: ContentMediaType.IMAGE,
+              assets: [{ url: 'https://cdn/crowd.webp' }],
+            },
+            mechanicPayload: {
+              closestSlider: {
+                mode: 'numeric-range',
+                min: 0,
+                max: 60,
+                step: 1,
+                pictureSeconds,
+              },
+            },
+            ...overrides,
+          }),
+          challengeTypes: typeMap(closest),
+          authoring: { isNewItem: true },
+        });
+
+      it('accepts a look of a few seconds at a picture', () => {
+        expect(crowdCodes(6)).toEqual([]);
+      });
+
+      it.each([0, 1, 16, 2.5, '6'])('refuses a look of %p seconds', (shown) => {
+        expect(crowdCodes(shown)).toContain('CLOSEST_PICTURE_SECONDS_INVALID');
+      });
+
+      it('refuses one with no picture', () => {
+        expect(crowdCodes(6, { media: undefined })).toContain(
+          'CLOSEST_PICTURE_REQUIRED',
+        );
+      });
+    });
+
     describe('voice-mimic («تقليد الصوت»)', () => {
       const audioClip = {
         type: ContentMediaType.AUDIO,

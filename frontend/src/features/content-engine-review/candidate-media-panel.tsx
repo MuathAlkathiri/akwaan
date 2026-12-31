@@ -11,6 +11,7 @@ import { audioClipToWav } from "./audio-clip-to-wav";
 import {
   MediaEventHistory,
   MediaPreview,
+  RevealSound,
   MediaRecordRows,
 } from "./candidate-media-viewer";
 import { OddPieceCompareViewer } from "./odd-piece-compare-viewer";
@@ -320,6 +321,8 @@ export function CandidateMediaPanel({
           />
         ))}
       </div>
+
+      <RevealSound draft={candidate.draft} />
 
       <div className="mt-3">
         <MediaEventHistory events={candidate.mediaEvents ?? []} />

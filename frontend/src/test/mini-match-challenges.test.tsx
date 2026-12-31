@@ -248,6 +248,44 @@ describe("مين أقرب without a TV", () => {
     expect(screen.getByTestId("closest-submit")).toHaveTextContent("ثبّت اللون");
   });
 
+  it("shows a counted picture for its moment, then only the pointer", () => {
+    const CROWD = { ...NUMBER, pictureSeconds: 6 };
+    const until = (ms: number) => new Date(Date.now() + ms).toISOString();
+    const { unmount } = draw(
+      ClosestGameplayPanel,
+      closest({ mediaHiddenAt: until(5_000) }, CROWD),
+      "p1",
+    );
+    expect(picture()).toBeInTheDocument();
+    expect(screen.queryByTestId("closest-submit")).toBeNull();
+    expect(document.body).not.toHaveTextContent(NO_TV);
+    unmount();
+    // Its moment passed, or the server has not named one: never the picture.
+    for (const mediaHiddenAt of [until(-1_000), null]) {
+      const drawn = draw(ClosestGameplayPanel, closest({ mediaHiddenAt }, CROWD), "p1");
+      expect(picture()).toBeNull();
+      expect(screen.getByTestId("closest-submit")).toBeInTheDocument();
+      drawn.unmount();
+    }
+    // Locked in, it stays away; the reveal brings it back.
+    const locked = draw(
+      ClosestGameplayPanel,
+      closest(
+        {
+          mediaHiddenAt: until(-1_000),
+          submissionStatusJson: JSON.stringify({ t1: true, t2: false }),
+          ownSubmittedValue: 38,
+        },
+        CROWD,
+      ),
+      "p1",
+    );
+    expect(picture()).toBeNull();
+    locked.unmount();
+    draw(ClosestGameplayPanel, closest({ mediaHiddenAt: null, ...revealed() }, CROWD), "p1");
+    expect(picture()).toBeInTheDocument();
+  });
+
   it("waits on the other player by name, not on a screen", () => {
     draw(
       ClosestGameplayPanel,

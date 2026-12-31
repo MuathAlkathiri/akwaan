@@ -148,6 +148,7 @@ import {
   familyBankBrief,
   familyBankClaims,
   familyBankEntityId,
+  familyBankMediaIntents,
   familyBankLibraryNames,
   familyBankRationale,
   familyBankSubjectCheck,
@@ -2848,11 +2849,17 @@ export class CandidateGeneratorService {
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
         if (songSound.plans.has(ordinal)) return true;
-        if (slot?.evidenceType !== 'none') return false;
+        // A picture or a sound the entry names itself needs no writer.
+        const banked = bank.plans.get(ordinal);
+        if (
+          slot?.evidenceType !== 'none' &&
+          !(slot?.evidenceType === 'image' && banked?.entry.picture) &&
+          !(slot?.evidenceType === 'audio' && banked?.entry.sound)
+        )
+          return false;
         if (isComposedFamily(slot.familyKey)) return false;
         if (isSongLengthSlot(input.context.mechanicKey, slot.familyKey))
           return false;
-        const banked = bank.plans.get(ordinal);
         if (!banked || !isClosestBankDirectEntry(banked.entry)) return false;
         return (
           (slot.closestSliderMode ?? 'numeric-range') ===
@@ -4072,6 +4079,10 @@ export class CandidateGeneratorService {
             }
           : {}),
       };
+      // The exact picture or recording the entry is about, whoever wrote the
+      // item: the model's own search would bring another one.
+      if (banked)
+        Object.assign(mergedAuthoring, familyBankMediaIntents(banked.entry));
       // A Scope about a game wants its pictures from inside the game. The
       // prompt already says so; the search and the vision check that run
       // later read it from here, so a found real-world photograph of the

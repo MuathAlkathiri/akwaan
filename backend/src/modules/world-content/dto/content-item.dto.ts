@@ -26,6 +26,7 @@ import {
   RYO_CLIP_MAX_DURATION_MS,
   VoteConsensusRule,
 } from '../domain/world-content.constants';
+import { CLOSEST_REVEAL_SOUND_MAX_SECONDS } from '../domain/world-content.types';
 import { ContentAssetDto, LocalizedTextDto } from './world-content-shared.dto';
 
 export class ContentAnswerOptionDto {
@@ -107,16 +108,23 @@ export class ContentAnswerPayloadDto {
   splitPayload?: ContentSplitPayloadDto;
 }
 
+/** The longer of the two; each use is held to its own limit by its policy. */
+const CLIP_LENGTH_MAX_MS = Math.max(
+  RYO_CLIP_MAX_DURATION_MS,
+  CLOSEST_REVEAL_SOUND_MAX_SECONDS * 1000,
+);
+
 export class ContentItemMediaAssetDto extends ContentAssetDto {
   @ApiPropertyOptional({
-    description: 'A video clip length, as its upload reported it',
+    description:
+      'How long a clip is: a video question, or the sound of a closest reveal',
     minimum: 1,
-    maximum: RYO_CLIP_MAX_DURATION_MS,
+    maximum: CLIP_LENGTH_MAX_MS,
   })
   @IsOptional()
   @IsInt()
   @Min(1)
-  @Max(RYO_CLIP_MAX_DURATION_MS)
+  @Max(CLIP_LENGTH_MAX_MS)
   durationMs?: number;
 }
 

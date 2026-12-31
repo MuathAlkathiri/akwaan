@@ -169,6 +169,7 @@ export function ClosestTvQuestion({
   doing,
   timer,
   picture,
+  looking = false,
   anchors,
   transcript,
   voiceTurn,
@@ -186,6 +187,8 @@ export function ClosestTvQuestion({
   /** The question's picture: the colour question's (already grey or in
    * colour), or a number question's own picture. */
   picture?: ReactNode;
+  /** The picture is about to be taken away: it has the middle to itself. */
+  looking?: boolean;
   anchors?: { left: string; right: string };
   transcript?: string;
   /** Voice: who records now, and who after. Absent while both are judged. */
@@ -205,9 +208,15 @@ export function ClosestTvQuestion({
     } satisfies FieldTeam;
   }) as [FieldTeam, FieldTeam];
 
-  const timerInCentre = form === "number" || form === "line";
+  const timerInCentre = !looking && (form === "number" || form === "line");
   let center: ReactNode = null;
-  if (form === "number" && picture) {
+  if (looking && picture) {
+    center = (
+      <div className="flex w-full max-w-[640px] items-center justify-center">
+        {picture}
+      </div>
+    );
+  } else if (form === "number" && picture) {
     // A number question that comes with a picture: the picture is part of
     // the question, so it sits in the centre with the clock beside it.
     center = (
@@ -394,6 +403,7 @@ export function ClosestTvReveal({
   answerAt,
   formatValue,
   tieLine,
+  picture,
   nav,
   rayColor,
 }: {
@@ -412,11 +422,13 @@ export function ClosestTvReveal({
   answerAt: number;
   formatValue: (value: number) => string;
   tieLine?: string;
+  /** The picture the question took away, beside the track to be counted. */
+  picture?: ReactNode;
   nav?: ClosestNav;
   rayColor: string;
 }) {
   const glow = useStageGlow(rayColor);
-  const WIDTH = 1120;
+  const WIDTH = picture ? 520 : 1120;
   const winnerId = markers.find((marker) => marker.winner)?.teamId;
   const winner = teams.find((team) => team.id === winnerId);
   // Two labels that would sit on top of each other are pushed apart; their
@@ -458,8 +470,16 @@ export function ClosestTvReveal({
       />
       <section
         aria-label="الكشف"
-        className="relative isolate min-h-[486px] flex-1 overflow-hidden"
+        className={cn(
+          "relative isolate min-h-[486px] flex-1 overflow-hidden",
+          picture && "mx-auto w-full max-w-[1360px]",
+        )}
       >
+        {picture && (
+          <div className="absolute start-0 top-0 flex h-[470px] w-[calc(100%-760px)] items-center justify-center">
+            {picture}
+          </div>
+        )}
         {tieLine && (
           <p
             data-testid="closest-tie"
@@ -470,8 +490,11 @@ export function ClosestTvReveal({
         )}
         <div
           dir="ltr"
-          className="absolute left-1/2 top-0 h-[486px]"
-          style={{ width: WIDTH, marginLeft: -WIDTH / 2 }}
+          className={cn(
+            "absolute top-0 h-[486px]",
+            picture ? "left-[120px]" : "left-1/2",
+          )}
+          style={{ width: WIDTH, ...(picture ? {} : { marginLeft: -WIDTH / 2 }) }}
         >
           <div
             className="absolute inset-x-0 top-[322px] h-[28px] rounded-full bg-[var(--look-cream)]"

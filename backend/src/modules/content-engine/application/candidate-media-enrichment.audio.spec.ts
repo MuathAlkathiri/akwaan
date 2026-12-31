@@ -644,6 +644,22 @@ describe('CandidateMediaEnrichmentService — a pinned voice-mimic clip', () => 
     expect(slot.failureReason).toBe('PINNED_CLIP_CUT_FAILED');
   });
 
+  it('asks the fetch tool for the whole sound when the reveal plays it', async () => {
+    const outcome = await enrichPinned(buildPinned().service, {
+      key: 'k',
+      youtubeVideoId: 'AAAAAAAAAAA',
+      startSeconds: 60.3,
+      durationSeconds: 3,
+      revealSeconds: 10.8,
+    });
+    const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(slot.pendingFetch).toMatchObject({
+      startSeconds: 60.3,
+      durationSeconds: 10.8,
+      chosenBy: 'pinned-reveal-sound:k',
+    });
+  });
+
   it('ignores a pinned window longer than 4 seconds, and the slot takes the usual path', async () => {
     const deps = buildPinned();
     deps.songPreviews.searchSongs.mockResolvedValue([] as never);

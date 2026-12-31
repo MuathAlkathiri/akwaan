@@ -121,6 +121,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 33 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 34 | `crowd-count` | كم واحد في الصورة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Photo | 1D Numeric Slider |
 
 ---
 
@@ -2257,6 +2258,77 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           ],
           "search": "Colossal Titan",
           "closeUpPart": "small deep-set eyes in a face of bare muscle"
+        }
+      ]
+    },
+    {
+      "familyKey": "crowd-count",
+      "name": "كم واحد في الصورة؟",
+      "description": "صورة رسمية زحمة، 15 شخصية أو أكثر، تطلع كم ثانية وتختفي. العدد من عدّين منفصلين اتفقوا. السؤال وجوابه من bank بالحرف (content-sources/anime/attack-on-titan/crowd-count.json).",
+      "playerSolve": "لقّطهم بعينك قبل ما تختفي الصورة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "crowd-count",
+          "name": "كم واحد؟",
+          "brief": "How many characters are in a crowded official picture shown for a few seconds.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "image",
+          "capacity": 1
+        }
+      ],
+      "capacity": 1,
+      "bank": [
+        {
+          "key": "aot-crowd-under-the-tree",
+          "variant": "crowd-count",
+          "brief": "الصورة الرسمية للأبطال تحت الشجرة فيها 17 شخصية.",
+          "subject": [
+            "Attack on Titan",
+            "هجوم العمالقة"
+          ],
+          "prompt": "كم شخصية في صورة Attack on Titan؟",
+          "correctValue": 17,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 5,
+            "max": 40,
+            "step": 1,
+            "unit": "شخصية",
+            "unitPlural": "شخصيات",
+            "pictureSeconds": 5
+          },
+          "picture": {
+            "url": "https://staticg.sportskeeda.com/editor/2023/11/59a34-17002517313561-1920.jpg",
+            "pageUrl": "https://sportskeeda.com/anime/news-attack-titan-reveals-new-project-schedule-main-cast-key-visual",
+            "licence": "Official promotional artwork, all rights reserved",
+            "author": "MAPPA"
+          },
+          "readings": [
+            {
+              "source": "العدّ الأول",
+              "url": "https://sportskeeda.com/anime/news-attack-titan-reveals-new-project-schedule-main-cast-key-visual",
+              "quote": "17: Pieck, Gabi, Annie, Falco, Zeke, Reiner, Bertholdt, Mikasa, Eren, Armin, Jean, Connie, Sasha, Historia, Levi, Erwin, Hange"
+            },
+            {
+              "source": "العدّ الثاني، من شخص ما عرف نتيجة الأول",
+              "url": "https://sportskeeda.com/anime/news-attack-titan-reveals-new-project-schedule-main-cast-key-visual",
+              "quote": "17"
+            }
+          ]
         }
       ]
     }

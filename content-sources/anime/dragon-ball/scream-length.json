@@ -1,0 +1,98 @@
+[
+  {
+    "key": "db-scream-goku-ssj3-first",
+    "variant": "scream-length",
+    "brief": "أول صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 11 ثانية تقريبًا.",
+    "subject": [
+      "Goku",
+      "قوكو"
+    ],
+    "prompt": "كم ثانية طوّلت أول صرخة لـ Goku SSJ3؟",
+    "correctValue": 11,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "unit": "ثانية",
+      "unitPlural": "ثواني"
+    },
+    "sound": {
+      "youtubeVideoId": "GEbGa2JvdYw",
+      "startSeconds": 60.3,
+      "clipSeconds": 3,
+      "fullSeconds": 10.8
+    },
+    "readings": [
+      {
+        "source": "قياس من موجة الصوت بطريقتين",
+        "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+        "quote": "60.3s → 71.1s = 10.8s"
+      }
+    ]
+  },
+  {
+    "key": "db-scream-goku-ssj3-third",
+    "variant": "scream-length",
+    "brief": "ثالث صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 21 ثانية تقريبًا.",
+    "subject": [
+      "Goku",
+      "قوكو"
+    ],
+    "prompt": "كم ثانية طوّلت ثالث صرخة لـ Goku SSJ3؟",
+    "correctValue": 21,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "unit": "ثانية",
+      "unitPlural": "ثواني"
+    },
+    "sound": {
+      "youtubeVideoId": "GEbGa2JvdYw",
+      "startSeconds": 92.5,
+      "clipSeconds": 3,
+      "fullSeconds": 20.5
+    },
+    "readings": [
+      {
+        "source": "قياس من موجة الصوت بطريقتين",
+        "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+        "quote": "92.5s → 113.0s = 20.5s"
+      }
+    ]
+  },
+  {
+    "key": "db-scream-broly",
+    "variant": "scream-length",
+    "brief": "صرخة Broly طوّلت 6 ثانية تقريبًا.",
+    "subject": [
+      "Broly",
+      "برولي"
+    ],
+    "prompt": "كم ثانية طوّلت صرخة Broly؟",
+    "correctValue": 6,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "unit": "ثانية",
+      "unitPlural": "ثواني"
+    },
+    "sound": {
+      "youtubeVideoId": "2Hcfr9Dxc0I",
+      "startSeconds": 14.6,
+      "clipSeconds": 2,
+      "fullSeconds": 6.2
+    },
+    "readings": [
+      {
+        "source": "قياس من موجة الصوت بطريقتين",
+        "url": "https://www.youtube.com/watch?v=2Hcfr9Dxc0I",
+        "quote": "14.6s → 20.8s = 6.2s"
+      }
+    ]
+  }
+]

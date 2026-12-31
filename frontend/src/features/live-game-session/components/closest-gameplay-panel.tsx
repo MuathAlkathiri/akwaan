@@ -572,6 +572,17 @@ export function ClosestGameplayPanel({
     colourQuestion &&
     !revealed &&
     (colourRemainingMs === undefined || colourRemainingMs <= 0);
+  // «كم واحد في الصورة؟»: the picture is up until the server's own moment, and
+  // back at the reveal. No moment yet means hidden, like the colour.
+  const timedPicture =
+    item?.slider?.mode === "numeric-range" &&
+    item.slider.pictureSeconds !== undefined;
+  const hiddenInMs = useInteractionDeadline(
+    typeof state.mediaHiddenAt === "string" ? state.mediaHiddenAt : undefined,
+    revealed,
+  );
+  const pictureUp = hiddenInMs !== undefined && hiddenInMs > 0;
+  const pictureTaken = timedPicture && !revealed && !pictureUp;
   const actorTeamId =
     typeof state.actorTeamId === "string" ? state.actorTeamId : "";
   const ownSubmitted = actorTeamId ? submitted[actorTeamId] : false;
@@ -946,7 +957,9 @@ export function ClosestGameplayPanel({
     : undefined;
   const navSlot = navigator ? teamIdentityOf(navigator.teamId, allTeams).slot : "1";
   const pictureUrl =
-    item?.media?.type === "image" && item.media.url ? getMediaUrl(item.media.url) : undefined;
+    item?.media?.type === "image" && item.media.url && !pictureTaken
+      ? getMediaUrl(item.media.url)
+      : undefined;
   // A description can name what the question asks.
   const pictureAlt =
     (farShows ? "" : authoredText(item?.media?.altText)) || "صورة السؤال";
@@ -1109,6 +1122,12 @@ export function ClosestGameplayPanel({
             <ClosestAnswerChip>{formatValue(result.correctValue)}</ClosestAnswerChip>
           );
         return (
+          <>
+          {typeof state.revealSoundUrl === "string" && (
+            <div className="sr-only" data-testid="closest-reveal-sound">
+              <MarhalaQuestionAudio url={state.revealSoundUrl} />
+            </div>
+          )}
           <ClosestTvReveal
             {...(scope ? { scope } : {})}
             progress={progress}
@@ -1122,9 +1141,23 @@ export function ClosestGameplayPanel({
             answerAt={answerAt}
             formatValue={formatValue}
             {...(tieLine ? { tieLine } : {})}
+            {...(timedPicture && pictureUrl
+              ? {
+                  picture: (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={pictureUrl}
+                      alt={pictureAlt}
+                      data-testid="closest-question-image"
+                      className="block max-h-full max-w-full rounded-[26px] object-contain"
+                    />
+                  ),
+                }
+              : {})}
             nav={nav}
             rayColor={rayColor}
           />
+          </>
         );
       }
     }
@@ -1203,9 +1236,10 @@ export function ClosestGameplayPanel({
         delta={winnerId && winnerId === ownTeamId ? 1 : 0}
         title={title}
         line={line}
-        {...(told === "hue" && pictureUrl
+        {...((told === "hue" || (told && timedPicture)) && pictureUrl
           ? {
-              // The picture in its true colour is the colour's answer.
+              // The picture in its true colour is the colour's answer; the one
+              // that was taken away is back to be counted.
               picture: (
                 <QuestionPicture
                   testId="closest-question-image"
@@ -1280,11 +1314,13 @@ export function ClosestGameplayPanel({
 
   // ── The question, on the room's screen ───────────────────────────────────
   const colourShowing = form === "hue" && !pictureGrey;
+  /** The picture is up and will be taken away: everybody only looks. */
+  const looking = colourShowing || (timedPicture && pictureUp);
   if (!phone) {
     if (stageTeams.length !== 2) return null;
     const doingOf = (teamId: string): ClosestTeamDoing => {
       if (submitted[teamId]) return "locked";
-      if (colourShowing) return "watching";
+      if (looking) return "watching";
       if (form === "voice") {
         if (voiceListening) return voiceTurnTeamId === teamId || voiceTurnTeamId === null ? "first" : "after";
         return voiceTurnTeamId === teamId || voiceTurnTeamId === null ? "recording" : "listening";
@@ -1369,7 +1405,7 @@ export function ClosestGameplayPanel({
                       : {})}
                     className={cn(
                       "box-border block w-full rounded-[26px] bg-[var(--look-cream)]",
-                      form === "hue" ? "max-h-[400px]" : "max-h-[330px]",
+                      form === "hue" ? "max-h-[400px]" : timedPicture ? "max-h-[450px]" : "max-h-[330px]",
                       "object-contain transition-[filter] duration-500 motion-reduce:transition-none",
                       form === "hue" && pictureGrey && "grayscale",
                     )}
@@ -1377,6 +1413,7 @@ export function ClosestGameplayPanel({
                 ),
               }
             : {})}
+          looking={timedPicture && pictureUp}
           {...(form === "line" && ends ? { anchors: ends } : {})}
           {...(numberReferences ? { anchors: numberReferences } : {})}
           {...(item?.slider?.targetTranscript ? { transcript: item.slider.targetTranscript } : {})}
@@ -1523,17 +1560,21 @@ export function ClosestGameplayPanel({
       </QuestionFrame>
     );
   }
-  if (colourShowing && showsQuestion && pictureUrl) {
+  if (looking && showsQuestion && pictureUrl) {
     return (
       <ClosestPhoneColour
-        title={(alone ? CLOSEST_ALONE : CLOSEST_COPY).showColour}
+        title={
+          colourShowing
+            ? (alone ? CLOSEST_ALONE : CLOSEST_COPY).showColour
+            : prompt
+        }
         picture={
           <QuestionPicture testId="closest-question-image" url={pictureUrl} alt={pictureAlt} />
         }
       />
     );
   }
-  if (colourShowing) {
+  if (looking) {
     return (
       <QuestionPlain testId="closest-phone-watch-colour">عيونكم على الشاشة</QuestionPlain>
     );

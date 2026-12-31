@@ -1,0 +1,34 @@
+[
+  {
+    "key": "ds-scream-tanjiro-mark",
+    "variant": "scream-length",
+    "brief": "صرخة Tanjiro لما طلعت علامته طوّلت 5 ثانية تقريبًا.",
+    "subject": [
+      "Tanjiro",
+      "تانجيرو"
+    ],
+    "prompt": "كم ثانية طوّلت صرخة Tanjiro؟",
+    "correctValue": 5,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "unit": "ثانية",
+      "unitPlural": "ثواني"
+    },
+    "sound": {
+      "youtubeVideoId": "CN7FRhDJhb4",
+      "startSeconds": 14.8,
+      "clipSeconds": 2,
+      "fullSeconds": 5.2
+    },
+    "readings": [
+      {
+        "source": "قياس من موجة الصوت بطريقتين",
+        "url": "https://www.youtube.com/watch?v=CN7FRhDJhb4",
+        "quote": "14.8s → 20.0s = 5.2s"
+      }
+    ]
+  }
+]
