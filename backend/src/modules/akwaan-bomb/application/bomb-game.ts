@@ -397,7 +397,7 @@ export class BombGame {
     phoneId: string,
     turnId: string,
     name: string,
-  ): Promise<{ name: string }> {
+  ): Promise<{ name: string; shown: boolean }> {
     const own = {
       _id: turnId,
       phone: phoneKey(phoneId),
@@ -414,8 +414,7 @@ export class BombGame {
         (await this.turns.exists(own)) ? 'named' : 'missing',
       );
     }
-    await this.tally.rename(turnId, name);
-    return { name };
+    return { name, shown: await this.tally.rename(turnId, name) };
   }
 
   /** The last names given, newest first. */

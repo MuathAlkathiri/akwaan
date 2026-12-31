@@ -511,6 +511,7 @@ describe('قنبلة أكوان over HTTP', () => {
       await give(phone(), lost.turnId, 'دخيل', 404);
       expect(await give(loser, lost.turnId, ' سعد ')).toMatchObject({
         name: 'سعد',
+        shown: true,
       });
       await give(loser, lost.turnId, 'غيره', 409);
       await give(thrower, turnId, 'فهد');
@@ -524,6 +525,20 @@ describe('قنبلة أكوان over HTTP', () => {
         name: 'سعد',
         canClaim: false,
       });
+    });
+
+    it('says when somebody else has blown up since', async () => {
+      const first = phone();
+      const lost = await play(first, false);
+      wait(1000);
+      await play(phone(), false);
+      expect(
+        await post('name', {
+          phoneId: first,
+          turnId: lost.turnId,
+          name: 'سعد',
+        }),
+      ).toEqual({ name: 'سعد', shown: false });
     });
 
     it('does not take a name from a thrower whose bomb has not blown up', async () => {

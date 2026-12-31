@@ -93,15 +93,19 @@ export class BombTally implements OnModuleDestroy {
     ]);
   }
 
-  /** A name given, or with nothing taken away, wherever the board shows it. */
-  async rename(turnId: string, name?: string): Promise<void> {
+  /**
+   * A name given, or with nothing taken away. Says whether the board is still
+   * about that turn: with many bombs, another may have gone off since.
+   */
+  async rename(turnId: string, name?: string): Promise<boolean> {
     const change = (field: 'name' | 'by') =>
       name ? { $set: { [field]: name } } : { $unset: { [field]: 1 } };
-    await Promise.all([
+    const rows = await Promise.all([
       this.state.updateOne({ _id: 'last', turnId }, change('name')),
       this.state.updateOne({ _id: 'last', byTurnId: turnId }, change('by')),
     ]);
     this.forget();
+    return rows.some(({ matchedCount }) => matchedCount > 0);
   }
 
   board(): Promise<BombBoard> {
