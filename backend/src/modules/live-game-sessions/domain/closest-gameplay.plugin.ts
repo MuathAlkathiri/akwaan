@@ -57,6 +57,9 @@ export const CLOSEST_REVEAL_HOLD_SECONDS = Number(
   process.env.CLOSEST_REVEAL_HOLD_SECONDS ?? 20,
 );
 export const CLOSEST_ADVANCE_COMMAND = 'advance-closest-item';
+/** What a reveal stays up for once its sound has ended. */
+export const CLOSEST_REVEAL_SOUND_TAIL_SECONDS = 6;
+
 /** The runtime phase that holds a resolved item's reveal on screen. */
 export const CLOSEST_REVEAL_PHASE = 'revealed';
 
@@ -73,6 +76,15 @@ export interface ClosestVoiceSubmissionMeta {
   unjudged?: true;
 }
 
+/**
+ * «كم طوّلت الصرخة؟»: the question plays the start of a scream, and its reveal
+ * the whole of it.
+ */
+export interface ClosestRevealSound {
+  url: string;
+  seconds: number;
+}
+
 export interface ClosestRuntimeItem {
   id: string;
   prompt: unknown;
@@ -80,6 +92,8 @@ export interface ClosestRuntimeItem {
   correctValue: number;
   /** `colour-hue` only: the approved layers the phone may paint, by version. */
   colourPart?: string;
+  /** Played at the reveal. Private until then, its length included. */
+  revealSound?: ClosestRevealSound;
   slider?: {
     mode: 'numeric-range' | 'between-anchors' | 'colour-hue' | 'voice-mimic';
     min: number;
@@ -87,6 +101,8 @@ export interface ClosestRuntimeItem {
     step?: number;
     /** `colour-hue` only: seconds the picture stays in colour. */
     revealSeconds?: number;
+    /** `numeric-range` only: seconds the picture is shown, then taken away. */
+    pictureSeconds?: number;
     unit?: string;
     /** What 3 to 10 of the unit are called («7 دول»); only with `unit`. */
     unitPlural?: string;
@@ -805,6 +821,12 @@ function resolve(
   }
   const results = [...resultsOf(runtime), result];
   const staged = isVoiceItem(runtime) ? voiceRevealPlan(runtime, result) : null;
+  const sound = itemsOf(runtime)[Number(runtime.currentItemIndex)].revealSound;
+  // The sound is heard to its end, with a moment left to take it in.
+  const holdSeconds = Math.max(
+    CLOSEST_REVEAL_HOLD_SECONDS,
+    sound ? Math.ceil(sound.seconds) + CLOSEST_REVEAL_SOUND_TAIL_SECONDS : 0,
+  );
   const next = validateRuntime({
     ...withoutVoiceState(runtime),
     phase: 'revealed',
@@ -816,7 +838,7 @@ function resolve(
     // The reveal holds, then the scheduler moves the room on by itself.
     deadlineAt: new Date(
       (context.now ?? fail('Server command time is missing')).getTime() +
-        (staged ? staged.totalMs : CLOSEST_REVEAL_HOLD_SECONDS * 1000),
+        (staged ? staged.totalMs : holdSeconds * 1000),
     ).toISOString(),
   });
   return {
@@ -1347,6 +1369,24 @@ function publicSlider(
   return visible;
 }
 
+/**
+ * When the picture has been up for `seconds`, read off the same server deadline
+ * as the timer, so a screen that reloads mid-question cannot buy a second look.
+ * Null until the deadline is armed, and once the item is revealed.
+ */
+function pictureSeenAt(
+  state: GameplayModeState,
+  revealed: boolean,
+  seconds: number,
+): string | null {
+  return !revealed && typeof state.deadlineAt === 'string'
+    ? new Date(
+        new Date(state.deadlineAt).getTime() -
+          (CLOSEST_TIMER_SECONDS - seconds) * 1000,
+      ).toISOString()
+    : null;
+}
+
 function publicState(
   state: GameplayModeState,
   actor?: InteractionActorProjection,
@@ -1403,23 +1443,32 @@ function publicState(
     ...(typeof valid.pickingTeamId === 'string'
       ? { pickingTeamId: valid.pickingTeamId }
       : {}),
-    // «تذكّر اللون»: the moment the picture loses its colour, derived from the
-    // same server deadline as the timer so a screen that reloads mid-question
-    // cannot buy a second look. Null until the deadline is armed — the screen
-    // shows grey then, never colour.
+    // «تذكّر اللون»: the moment the picture loses its colour. Null shows grey,
+    // never colour.
     ...(item.slider?.mode === 'colour-hue'
       ? {
-          mediaGreyAt:
-            !revealed && typeof valid.deadlineAt === 'string'
-              ? new Date(
-                  new Date(valid.deadlineAt).getTime() -
-                    (CLOSEST_TIMER_SECONDS -
-                      (item.slider.revealSeconds ??
-                        CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS)) *
-                      1000,
-                ).toISOString()
-              : null,
+          mediaGreyAt: pictureSeenAt(
+            valid,
+            revealed,
+            item.slider.revealSeconds ?? CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS,
+          ),
         }
+      : {}),
+    // «كم واحد في الصورة؟»: the moment the picture is taken away. Null hides
+    // it while the question is open; the reveal shows it again.
+    ...(item.slider?.mode === 'numeric-range' &&
+    item.slider.pictureSeconds !== undefined
+      ? {
+          mediaHiddenAt: pictureSeenAt(
+            valid,
+            revealed,
+            item.slider.pictureSeconds,
+          ),
+        }
+      : {}),
+    // The whole sound is the answer: nothing of it leaves before the reveal.
+    ...(valid.phase === CLOSEST_REVEAL_PHASE && item.revealSound
+      ? { revealSoundUrl: item.revealSound.url }
       : {}),
     // «تقليد الصوت»: when recording opens, after the clip has played. Derived
     // from the same server deadline, so every screen locks and unlocks

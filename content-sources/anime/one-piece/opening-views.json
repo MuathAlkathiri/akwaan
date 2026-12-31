@@ -1,32 +1,32 @@
 [
   {
-    "key": "op-op-the-peak",
+    "key": "op-op-we-are",
     "variant": "opening-views",
-    "difficulty": "medium",
-    "brief": "أوبننق «The Peak» (SEKAI NO OWARI): 107,348,546 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "difficulty": "easy",
+    "brief": "أوبننق «We Are!» (Hiroshi Kitadani)، رفعة ONE PIECE الرسمية للحلقة 1000: 38,873,559 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
     "subject": [
-      "The Peak"
+      "We Are!"
     ],
-    "prompt": "كم مليون مشاهدة يوتيوب لـ«The Peak» بنهاية 2026؟",
-    "correctValue": 107,
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«We Are!» بنهاية 2026؟",
+    "correctValue": 39,
     "slider": {
       "mode": "numeric-range",
       "min": 0,
-      "max": 200,
+      "max": 100,
       "step": 1,
       "unit": "مليون"
     },
     "readings": [
       {
         "source": "YouTube",
-        "url": "https://www.youtube.com/watch?v=SR89b0qqRAg",
-        "quote": "SEKAI NO OWARI「最高到達点」ONE PIECE リリックMV: 107348546 views on 2026-12-31"
+        "url": "https://www.youtube.com/watch?v=dM7x1PNZDo0",
+        "quote": "TVアニメ「ONE PIECE」1000話記念：ウィーアー！: 38873559 views on 2026-12-31"
       }
     ],
     "song": {
-      "trackId": 1706781383,
-      "title": "The Peak",
-      "singer": "SEKAI NO OWARI"
+      "trackId": 1770907052,
+      "title": "We Are!",
+      "singer": "Hiroshi Kitadani"
     }
   }
 ]

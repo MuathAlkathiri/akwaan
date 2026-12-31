@@ -112,6 +112,8 @@
 | 33 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 34 | `fight-length` | كم حلقة طوّل القتال؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 35 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
+| 36 | `crowd-count` | كم واحد في الصورة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Photo | 1D Numeric Slider |
+| 37 | `scream-length` | كم طوّلت الصرخة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
 
 ---
 
@@ -2592,6 +2594,242 @@
             "title": "Limit Break x Survivor",
             "singer": "Kiyoshi Hikawa"
           }
+        }
+      ]
+    },
+    {
+      "familyKey": "crowd-count",
+      "name": "كم واحد في الصورة؟",
+      "description": "صورة رسمية زحمة، 15 شخصية أو أكثر، تطلع كم ثانية وتختفي. العدد من عدّين منفصلين اتفقوا. السؤال وجوابه من bank بالحرف (content-sources/anime/dragon-ball/crowd-count.json).",
+      "playerSolve": "لقّطهم بعينك قبل ما تختفي الصورة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "crowd-count",
+          "name": "كم واحد؟",
+          "brief": "How many characters are in a crowded official picture shown for a few seconds.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "image",
+          "capacity": 2
+        }
+      ],
+      "capacity": 2,
+      "bank": [
+        {
+          "key": "db-crowd-super-poster",
+          "variant": "crowd-count",
+          "brief": "الملصق الرسمي لـ Dragon Ball Super فيها 16 شخصية.",
+          "subject": [
+            "Dragon Ball Super"
+          ],
+          "prompt": "كم شخصية في ملصق Dragon Ball Super؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 5,
+            "max": 40,
+            "step": 1,
+            "unit": "شخصية",
+            "unitPlural": "شخصيات",
+            "pictureSeconds": 5
+          },
+          "picture": {
+            "url": "https://static.tvmaze.com/uploads/images/original_untouched/569/1424513.jpg",
+            "pageUrl": "https://www.tvmaze.com/shows/2368/dragon-ball-super",
+            "licence": "Official promotional artwork, all rights reserved",
+            "author": "Toei Animation"
+          },
+          "readings": [
+            {
+              "source": "العدّ الأول",
+              "url": "https://www.tvmaze.com/shows/2368/dragon-ball-super",
+              "quote": "16: Beerus, Champa, Whis, Vados, Buu, Gohan, Videl, Mr. Satan, Goten, Trunks, Piccolo, Vegeta, Goku, Krillin, Chi-Chi, Bulma"
+            },
+            {
+              "source": "العدّ الثاني، من شخص ما عرف نتيجة الأول",
+              "url": "https://www.tvmaze.com/shows/2368/dragon-ball-super",
+              "quote": "16"
+            }
+          ]
+        },
+        {
+          "key": "db-crowd-z-family",
+          "variant": "crowd-count",
+          "brief": "الصورة الرسمية لأبطال Dragon Ball Z مع الكلب Bee فيها 18 شخصية.",
+          "subject": [
+            "Dragon Ball Z"
+          ],
+          "prompt": "كم شخصية في صورة Dragon Ball Z مع الكلب؟",
+          "correctValue": 18,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 5,
+            "max": 40,
+            "step": 1,
+            "unit": "شخصية",
+            "unitPlural": "شخصيات",
+            "pictureSeconds": 5
+          },
+          "picture": {
+            "url": "https://cdn.myanimelist.net/images/anime/1868/121646l.jpg",
+            "pageUrl": "https://myanimelist.net/anime/813/Dragon_Ball_Z/pics",
+            "licence": "Official promotional artwork, all rights reserved",
+            "author": "Toei Animation"
+          },
+          "readings": [
+            {
+              "source": "العدّ الأول",
+              "url": "https://myanimelist.net/anime/813/Dragon_Ball_Z/pics",
+              "quote": "18: Yamcha, Mr. Satan, Ox King, Buu, Marron, Android 18, Krillin, Bulma, Piccolo, Chi-Chi, Roshi, Gohan, Goku, Vegeta, Videl, Goten, Trunks, Bee"
+            },
+            {
+              "source": "العدّ الثاني، من شخص ما عرف نتيجة الأول",
+              "url": "https://myanimelist.net/anime/813/Dragon_Ball_Z/pics",
+              "quote": "18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "scream-length",
+      "name": "كم طوّلت الصرخة؟",
+      "description": "بداية صرخة مشهورة بس، واللاعب يخمّن كم ثانية طوّلت. الصرخة كاملة تشتغل مع الجواب. السؤال وجوابه من bank بالحرف (content-sources/anime/dragon-ball/scream-length.json).",
+      "playerSolve": "تذكّر المشهد وعدّ معه في راسك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "scream-length",
+          "name": "كم ثانية؟",
+          "brief": "How many seconds a famous scream lasts, from its beginning alone.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 3
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "db-scream-goku-ssj3-first",
+          "variant": "scream-length",
+          "brief": "أول صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 11 ثانية تقريبًا.",
+          "subject": [
+            "Goku",
+            "قوكو"
+          ],
+          "prompt": "كم ثانية طوّلت أول صرخة لـ Goku SSJ3؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "GEbGa2JvdYw",
+            "startSeconds": 60.3,
+            "clipSeconds": 3,
+            "fullSeconds": 10.8
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+              "quote": "60.3s → 71.1s = 10.8s"
+            }
+          ]
+        },
+        {
+          "key": "db-scream-goku-ssj3-third",
+          "variant": "scream-length",
+          "brief": "ثالث صرخة لـ Goku وهو يتحول SSJ3 أول مرة طوّلت 21 ثانية تقريبًا.",
+          "subject": [
+            "Goku",
+            "قوكو"
+          ],
+          "prompt": "كم ثانية طوّلت ثالث صرخة لـ Goku SSJ3؟",
+          "correctValue": 21,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "GEbGa2JvdYw",
+            "startSeconds": 92.5,
+            "clipSeconds": 3,
+            "fullSeconds": 20.5
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+              "quote": "92.5s → 113.0s = 20.5s"
+            }
+          ]
+        },
+        {
+          "key": "db-scream-broly",
+          "variant": "scream-length",
+          "brief": "صرخة Broly طوّلت 6 ثانية تقريبًا.",
+          "subject": [
+            "Broly",
+            "برولي"
+          ],
+          "prompt": "كم ثانية طوّلت صرخة Broly؟",
+          "correctValue": 6,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "2Hcfr9Dxc0I",
+            "startSeconds": 14.6,
+            "clipSeconds": 2,
+            "fullSeconds": 6.2
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=2Hcfr9Dxc0I",
+              "quote": "14.6s → 20.8s = 6.2s"
+            }
+          ]
         }
       ]
     }

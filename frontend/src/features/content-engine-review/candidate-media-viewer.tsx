@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { getMediaUrl } from "@/lib/api/media-url";
-import type { CandidateMediaEvent, CandidateMediaSlot } from "./types";
+import type { CandidateMediaEvent, CandidateMediaSlot, ReviewCandidate } from "./types";
 
 /**
  * §30.22 Phase 3B-3 — read-only presentation for the media panel: the
@@ -22,6 +22,19 @@ import type { CandidateMediaEvent, CandidateMediaSlot } from "./types";
 /** Deliberately neutral: an alt text naming the subject would leak the answer. */
 const NEUTRAL_ALT = "معاينة وسائط المرشح";
 const NOT_RECORDED = "غير مسجّل";
+
+/** The whole sound players hear with the answer; the question plays its start. */
+export function RevealSound({ draft }: { draft: ReviewCandidate["draft"] }) {
+  const reveal = draft?.revealMedia;
+  const url = reveal?.type === "audio" ? reveal.assets?.[0]?.url : undefined;
+  if (!url) return null;
+  return (
+    <div className="space-y-1" data-testid="reveal-sound">
+      <p className="text-small font-bold">الصوت كامل، يشتغل مع الجواب</p>
+      <audio controls preload="none" src={getMediaUrl(url)} aria-label="الصوت كامل" className="w-full" />
+    </div>
+  );
+}
 
 /**
  * Thumbnail that opens a full-size viewer. "Fit" scales the whole image into

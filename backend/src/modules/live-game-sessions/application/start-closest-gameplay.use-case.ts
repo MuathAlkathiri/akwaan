@@ -6,13 +6,16 @@ import { WorldChallengeConfigurationRepository } from '../../world-content/persi
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
+  ContentMediaType,
   WorldChallengeSlotKey,
 } from '../../world-content/domain/world-content.constants';
 import {
+  CLOSEST_REVEAL_SOUND_MAX_SECONDS,
   CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
   CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
   ClosestSliderConfig,
+  ContentItemMedia,
 } from '../../world-content/domain/world-content.types';
 import {
   GAMEPLAY_RUNTIME_REPOSITORY,
@@ -27,6 +30,7 @@ import { startingTeamOf } from '../domain/starting-team';
 import {
   CLOSEST_ITEM_COUNT,
   CLOSEST_MODE_KEY,
+  ClosestRevealSound,
   closestAnswerAction,
   closestItemTimerSeconds,
 } from '../domain/closest-gameplay.plugin';
@@ -47,6 +51,28 @@ import {
   StartGameplayRound,
   StartGameplayRuntime,
 } from './gameplay-runtime.lifecycle';
+
+/**
+ * The sound an item plays at its reveal, or undefined when it has none that can
+ * be trusted: without its length the reveal could close over it, and the clip
+ * the question already played reveals nothing.
+ */
+export function closestRevealSound(item: {
+  media?: ContentItemMedia | null;
+  revealMedia?: ContentItemMedia | null;
+}): ClosestRevealSound | undefined {
+  const asset = item.revealMedia?.assets?.[0];
+  const url = asset?.url?.trim();
+  const seconds = Number(asset?.durationMs) / 1000;
+  if (
+    item.revealMedia?.type !== ContentMediaType.AUDIO ||
+    !url ||
+    url === item.media?.assets?.[0]?.url?.trim() ||
+    !(seconds > 0 && seconds <= CLOSEST_REVEAL_SOUND_MAX_SECONDS)
+  )
+    return undefined;
+  return { url, seconds };
+}
 
 export function normalizeRuntimeSlider(
   slider: ClosestSliderConfig | undefined,
@@ -221,6 +247,7 @@ export class StartClosestGameplay {
         )?.closestSlider,
       );
       const colourPart = colourPartVersion(item!);
+      const revealSound = closestRevealSound(item!);
       return {
         id: String(item!._id),
         prompt: item!.prompt,
@@ -233,6 +260,7 @@ export class StartClosestGameplay {
         ).correctValue,
         ...(slider ? { slider } : {}),
         ...(colourPart ? { colourPart } : {}),
+        ...(revealSound ? { revealSound } : {}),
       };
     });
     const firstItemTimerSeconds = closestItemTimerSeconds(runtimeItems[0]);

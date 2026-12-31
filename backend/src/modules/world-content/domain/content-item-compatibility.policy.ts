@@ -81,6 +81,7 @@ import {
   CLOSEST_ANSWER_LABEL_MAX_LENGTH,
   CLOSEST_UNIT_PLURAL_MAX_LENGTH,
   CLOSEST_COLOUR_REVEAL_MAX_SECONDS,
+  CLOSEST_PICTURE_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
   CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS,
@@ -1334,6 +1335,31 @@ export class ContentItemCompatibilityPolicy {
           issue(
             'CLOSEST_SLIDER_UNIT_PLURAL_INVALID',
             `The plural of a Closest unit goes beside its unit, in 1 to ${CLOSEST_UNIT_PLURAL_MAX_LENGTH} characters`,
+          ),
+        );
+      const shown = slider.pictureSeconds;
+      if (
+        shown !== undefined &&
+        (typeof shown !== 'number' ||
+          !Number.isInteger(shown) ||
+          shown < CLOSEST_PICTURE_SECONDS.min ||
+          shown > CLOSEST_PICTURE_SECONDS.max)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_PICTURE_SECONDS_INVALID',
+            `The picture is shown for a whole number of seconds from ${CLOSEST_PICTURE_SECONDS.min} to ${CLOSEST_PICTURE_SECONDS.max}`,
+          ),
+        );
+      if (
+        shown !== undefined &&
+        (item.media?.type !== ContentMediaType.IMAGE ||
+          !item.media.assets?.[0]?.url?.trim())
+      )
+        issues.push(
+          issue(
+            'CLOSEST_PICTURE_REQUIRED',
+            'A question whose picture is taken away needs a picture',
           ),
         );
     } else if (slider.mode === 'between-anchors') {

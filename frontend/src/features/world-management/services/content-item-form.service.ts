@@ -895,6 +895,8 @@ export interface AnswerFormState {
     | "between-anchors"
     | "colour-hue"
     | "voice-mimic";
+  /** Seconds the picture is shown, then taken away. Not on the form. */
+  closestPictureSeconds?: number;
   /** `colour-hue` only: seconds the picture stays in colour; blank = default. */
   closestRevealSeconds: string;
   /** `voice-mimic` only: speech (tone + words) or sound-effect (tone + rhythm). */
@@ -1046,6 +1048,7 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
             max?: number;
             step?: number;
             revealSeconds?: number;
+            pictureSeconds?: number;
             clipKind?: ClosestVoiceClipKind;
             maxRecordSeconds?: number;
             targetTranscript?: string;
@@ -1131,6 +1134,9 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
         closestSlider?.revealSeconds === undefined
           ? ""
           : String(closestSlider.revealSeconds),
+      ...(closestSlider?.pictureSeconds === undefined
+        ? {}
+        : { closestPictureSeconds: closestSlider.pictureSeconds }),
       closestVoiceClipKind:
         closestSlider?.clipKind === "sound-effect" ? "sound-effect" : "speech",
       closestVoiceMaxRecordSeconds:
@@ -1639,6 +1645,16 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
                         ...(toNumber(values.answer.closestStep) === undefined
                           ? {}
                           : { step: toNumber(values.answer.closestStep) }),
+                        // Not on the form: kept as it came, for as long as the
+                        // question still has a picture to take away.
+                        ...(values.answer.closestPictureSeconds !== undefined &&
+                        values.mediaType === "image" &&
+                        values.answer.closestInteraction.startsWith("numeric-")
+                          ? {
+                              pictureSeconds:
+                                values.answer.closestPictureSeconds,
+                            }
+                          : {}),
                         ...(values.answer.closestInteraction ===
                           "numeric-range" ||
                         values.answer.closestInteraction ===

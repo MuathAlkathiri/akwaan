@@ -27,6 +27,7 @@ import {
   type SongSoundIntent,
   type SongSoundPart,
 } from './song-sound';
+import { CLOSEST_REVEAL_SOUND_MAX_SECONDS } from '../../world-content/domain/world-content.types';
 import {
   PINNED_CLIP_MAX_SECONDS,
   PINNED_CLIP_MIN_SECONDS,
@@ -86,6 +87,11 @@ export interface CandidateMediaIntent {
    * searched for: this file is fetched and attached.
    */
   pinned?: PinnedMedia;
+  /**
+   * The question is true of the pinned file alone («how many are in it?»), so
+   * the library's picture of the same subject is not taken in its place.
+   */
+  exactPicture?: boolean;
   /**
    * Further phrases to search with, written by the engine from the catalog
    * (the species' plain English name), never by the model. Tried after the
@@ -421,6 +427,11 @@ export interface CandidatePinnedAudioClip {
   licenceNote?: string;
   startSeconds: number;
   durationSeconds: number;
+  /**
+   * The whole sound, from the same start, for the reveal alone: the question
+   * plays its first `durationSeconds` (`reveal-sound.ts`).
+   */
+  revealSeconds?: number;
 }
 
 function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
@@ -451,7 +462,7 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     typeof clip.licenceNote === 'string' && clip.licenceNote.trim()
       ? clip.licenceNote.trim()
       : undefined;
-  const { startSeconds, durationSeconds } = clip;
+  const { startSeconds, durationSeconds, revealSeconds } = clip;
   if (
     !key ||
     (!youtubeVideoId && !itunesTrackId && !directAudioUrl) ||
@@ -461,7 +472,11 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     typeof durationSeconds !== 'number' ||
     !Number.isFinite(durationSeconds) ||
     durationSeconds < PINNED_CLIP_MIN_SECONDS ||
-    durationSeconds > PINNED_CLIP_MAX_SECONDS
+    durationSeconds > PINNED_CLIP_MAX_SECONDS ||
+    (revealSeconds !== undefined &&
+      (typeof revealSeconds !== 'number' ||
+        !(revealSeconds > durationSeconds) ||
+        revealSeconds > CLOSEST_REVEAL_SOUND_MAX_SECONDS))
   )
     return null;
   return {
@@ -473,6 +488,7 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     ...(licenceNote ? { licenceNote } : {}),
     startSeconds,
     durationSeconds,
+    ...(revealSeconds !== undefined ? { revealSeconds } : {}),
   };
 }
 
@@ -645,6 +661,7 @@ export function mediaIntentOf(
     ...(pinnedMediaOf(intent.pinned)
       ? { pinned: pinnedMediaOf(intent.pinned) }
       : {}),
+    ...(intent.exactPicture === true ? { exactPicture: true } : {}),
     ...(Array.isArray(intent.searchPhrases) &&
     intent.searchPhrases.some(
       (phrase) => typeof phrase === 'string' && phrase.trim(),

@@ -48,3 +48,5 @@
 | 33 | `whose-eyes` | عيون مين؟ | Photo | `match` |
 | 34 | `fight-length` | كم حلقة طوّل القتال؟ | Text only | `closest` |
 | 35 | `opening-views` | كم مشاهدة للأوبننق؟ | Audio | `closest` |
+| 36 | `crowd-count` | كم واحد في الصورة؟ | Photo | `closest` |
+| 37 | `scream-length` | كم طوّلت الصرخة؟ | Audio | `closest` |

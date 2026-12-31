@@ -5,6 +5,7 @@ import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
+import { RevealSound } from "./candidate-media-viewer";
 import { audioClipToWav } from "./audio-clip-to-wav";
 import {
   ACCEPTED_IMAGE_TYPES,
@@ -675,6 +676,7 @@ export function BatchQuickReview({
                     className="w-full"
                     data-testid="batch-card-audio"
                   />
+                  <RevealSound draft={candidate.draft} />
                   {clipOnItsWay(slot) && (
                     <p className="text-caption text-muted-foreground" data-testid="batch-card-clip-waiting">
                       {clipOnItsWay(slot)} اللي تسمعه الحين هو القديم.

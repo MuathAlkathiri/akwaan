@@ -110,6 +110,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
 | 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 33 | `fight-length` | كم حلقة طوّل القتال؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 34 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
+| 35 | `scream-length` | كم طوّلت الصرخة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
 
 ---
 
@@ -2437,6 +2438,71 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
             "title": "Kizuna No Kiseki",
             "singer": "MAN WITH A MISSION & milet"
           }
+        }
+      ]
+    },
+    {
+      "familyKey": "scream-length",
+      "name": "كم طوّلت الصرخة؟",
+      "description": "بداية صرخة مشهورة بس، واللاعب يخمّن كم ثانية طوّلت. الصرخة كاملة تشتغل مع الجواب. السؤال وجوابه من bank بالحرف (content-sources/anime/demon-slayer/scream-length.json).",
+      "playerSolve": "تذكّر المشهد وعدّ معه في راسك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "scream-length",
+          "name": "كم ثانية؟",
+          "brief": "How many seconds a famous scream lasts, from its beginning alone.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 1
+        }
+      ],
+      "capacity": 1,
+      "bank": [
+        {
+          "key": "ds-scream-tanjiro-mark",
+          "variant": "scream-length",
+          "brief": "صرخة Tanjiro لما طلعت علامته طوّلت 5 ثانية تقريبًا.",
+          "subject": [
+            "Tanjiro",
+            "تانجيرو"
+          ],
+          "prompt": "كم ثانية طوّلت صرخة Tanjiro؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "CN7FRhDJhb4",
+            "startSeconds": 14.8,
+            "clipSeconds": 2,
+            "fullSeconds": 5.2
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=CN7FRhDJhb4",
+              "quote": "14.8s → 20.0s = 5.2s"
+            }
+          ]
         }
       ]
     }

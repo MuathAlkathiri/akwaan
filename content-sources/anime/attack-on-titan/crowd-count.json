@@ -1,0 +1,40 @@
+[
+  {
+    "key": "aot-crowd-under-the-tree",
+    "variant": "crowd-count",
+    "brief": "الصورة الرسمية للأبطال تحت الشجرة فيها 17 شخصية.",
+    "subject": [
+      "Attack on Titan",
+      "هجوم العمالقة"
+    ],
+    "prompt": "كم شخصية في صورة Attack on Titan؟",
+    "correctValue": 17,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "شخصية",
+      "unitPlural": "شخصيات",
+      "pictureSeconds": 5
+    },
+    "picture": {
+      "url": "https://staticg.sportskeeda.com/editor/2023/11/59a34-17002517313561-1920.jpg",
+      "pageUrl": "https://sportskeeda.com/anime/news-attack-titan-reveals-new-project-schedule-main-cast-key-visual",
+      "licence": "Official promotional artwork, all rights reserved",
+      "author": "MAPPA"
+    },
+    "readings": [
+      {
+        "source": "العدّ الأول",
+        "url": "https://sportskeeda.com/anime/news-attack-titan-reveals-new-project-schedule-main-cast-key-visual",
+        "quote": "17: Pieck, Gabi, Annie, Falco, Zeke, Reiner, Bertholdt, Mikasa, Eren, Armin, Jean, Connie, Sasha, Historia, Levi, Erwin, Hange"
+      },
+      {
+        "source": "العدّ الثاني، من شخص ما عرف نتيجة الأول",
+        "url": "https://sportskeeda.com/anime/news-attack-titan-reveals-new-project-schedule-main-cast-key-visual",
+        "quote": "17"
+      }
+    ]
+  }
+]

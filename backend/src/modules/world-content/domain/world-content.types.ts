@@ -167,6 +167,12 @@ export type ClosestSliderConfig =
       /** Optional named examples at the numeric endpoints. Both are required together. */
       leftAnchor?: string;
       rightAnchor?: string;
+      /**
+       * «كم واحد في الصورة؟»: the seconds the question's picture is shown
+       * before it is taken away. It is back at the reveal. Absent, the picture
+       * stays up for the whole question.
+       */
+      pictureSeconds?: number;
     }
   | {
       mode: 'between-anchors';
@@ -221,6 +227,10 @@ export type ClosestSliderConfig =
 export const CLOSEST_COLOUR_HUE_MAX = 360;
 export const CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS = 4;
 export const CLOSEST_COLOUR_REVEAL_MAX_SECONDS = 10;
+/** The shortest and longest look at a picture that is then taken away. */
+export const CLOSEST_PICTURE_SECONDS = { min: 2, max: 15 } as const;
+/** The longest sound a مين أقرب reveal plays. */
+export const CLOSEST_REVEAL_SOUND_MAX_SECONDS = 60;
 
 export const CLOSEST_VOICE_MIMIC_MAX_SCORE = 100;
 /**

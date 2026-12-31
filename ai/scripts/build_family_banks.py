@@ -55,6 +55,9 @@ class BankedFamily:
     #: The row's `song` plays with its question. A row without one waits in
     #: its file until a recording of it is found.
     plays_song: bool = False
+    #: `image`: every row names its `picture`. `audio`: every row names its
+    #: `sound`, whose beginning is the question and whose whole is the reveal.
+    evidence: str = "none"
     #: Why no more of it is made. Its questions stay in the file.
     paused: str = ""
 
@@ -166,6 +169,20 @@ FAMILIES: tuple[BankedFamily, ...] = (
         paused="قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
     ),
     BankedFamily(
+        "anime", "crowd-count", "crowd-count", "كم واحد في الصورة؟", SLIDER,
+        "صورة رسمية زحمة، 15 شخصية أو أكثر، تطلع كم ثانية وتختفي. العدد من عدّين منفصلين اتفقوا.",
+        "لقّطهم بعينك قبل ما تختفي الصورة.",
+        (Template("crowd-count", "كم واحد؟", "How many characters are in a crowded official picture shown for a few seconds."),),
+        evidence="image",
+    ),
+    BankedFamily(
+        "anime", "scream-length", "scream-length", "كم طوّلت الصرخة؟", SLIDER,
+        "بداية صرخة مشهورة بس، واللاعب يخمّن كم ثانية طوّلت. الصرخة كاملة تشتغل مع الجواب.",
+        "تذكّر المشهد وعدّ معه في راسك.",
+        (Template("scream-length", "كم ثانية؟", "How many seconds a famous scream lasts, from its beginning alone."),),
+        evidence="audio",
+    ),
+    BankedFamily(
         "anime", "fight-length", "fight-length", "كم حلقة طوّل القتال؟", SLIDER,
         "كم حلقة أخذ قتال يعرفه كل متابع. العد من الحلقة اللي بدأ فيها للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
         "تذكّر كم ليلة استنيت نهايته.",
@@ -197,7 +214,7 @@ def catalog_family(
         raise ValueError(f"{source}: no such template: {', '.join(sorted(strays))}")
     if family.plays_song:
         rows = [row for row in rows if row.get("song")]
-    evidence = "audio" if family.plays_song else "none"
+    evidence = "audio" if family.plays_song else family.evidence
     slider = {"closestSliderMode": family.slider_mode} if family.challenge == SLIDER else {}
     variants = []
     for template in family.templates:
@@ -212,7 +229,7 @@ def catalog_family(
         "name": family.name,
         "description": f"{family.description}{' الأغنية تشتغل مع السؤال.' if family.plays_song else ''} السؤال وجوابه من bank بالحرف ({source}).",
         "playerSolve": family.player_solve,
-        "modality": "audio" if family.plays_song else "numeric-estimation" if slider else "text",
+        "modality": evidence if evidence != "none" else "numeric-estimation" if slider else "text",
         "evidenceType": evidence,
         **slider,
         "scalability": family.scalability,
