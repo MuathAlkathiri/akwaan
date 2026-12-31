@@ -15,8 +15,12 @@ const TOTAL = 7;
 /** A picture slower than this may not come at all. */
 const PICTURE_PATIENCE = 7000;
 
+const pictureOf = ({ question }: Pick<Turn, "question">) =>
+  question.imageUrl ? getMediaUrl(question.imageUrl) : "";
+
 /** Fully drawn and ready, or false when it would not come. */
 function loadPicture(url: string): Promise<boolean> {
+  if (!url) return Promise.resolve(true);
   return new Promise((done) => {
     const picture = new Image();
     const timer = setTimeout(() => done(false), PICTURE_PATIENCE);
@@ -44,7 +48,7 @@ export const isStill = () =>
  * clock runs, and the clock does not run before its picture is here.
  */
 export function TurnScreen({
-  turn,
+  turn: caught,
   secondsLeft,
   onVerdict,
   onFailed,
@@ -52,11 +56,12 @@ export function TurnScreen({
   turn: Turn;
   /** Back from a reload while the clock was running. */
   secondsLeft: number | null;
-  onVerdict: (verdict: Verdict) => void;
+  onVerdict: (turnId: string, verdict: Verdict) => void;
   onFailed: (cause: unknown) => void;
 }) {
-  const { turnId, question } = turn;
-  const picture = question.imageUrl ? getMediaUrl(question.imageUrl) : "";
+  /** The caught one, or the one it was swapped for. */
+  const [{ turnId, question }, setTurn] = useState(caught);
+  const picture = pictureOf({ question });
   const [hasPicture, setHasPicture] = useState(!!picture);
   const [slow, setSlow] = useState(false);
   /** When the clock ends, on this phone's own clock. */
@@ -83,13 +88,20 @@ export function TurnScreen({
     began.current = true;
     const slowly = setTimeout(() => setSlow(true), 900);
     void (async () => {
-      if (picture && !(await loadPicture(picture))) {
-        const second = await loadPicture(picture);
-        if (!second) setHasPicture(false);
-      }
       try {
+        let now = caught;
+        let here = await loadPicture(pictureOf(now));
+        if (!here) {
+          // Before the clock another question can take its place; after it, the
+          // same picture gets one more try.
+          if (secondsLeft === null) now = await bombApi.swap(caught);
+          here = await loadPicture(pictureOf(now));
+          if (!alive.current) return;
+          setTurn(now);
+        }
+        setHasPicture(here && !!pictureOf(now));
         const seconds =
-          secondsLeft ?? (await bombApi.start(turnId)).seconds ?? TOTAL;
+          secondsLeft ?? (await bombApi.start(now.turnId)).seconds ?? TOTAL;
         setEndsAt(performance.now() + seconds * 1000);
       } catch (cause) {
         if (alive.current) heard.current.onFailed(cause);
@@ -97,7 +109,7 @@ export function TurnScreen({
         clearTimeout(slowly);
       }
     })();
-  }, [picture, secondsLeft, turnId]);
+  }, [caught, secondsLeft]);
 
   /** The page itself breaks: every piece drops off the screen. */
   const breakApart = useCallback(async () => {
@@ -151,7 +163,7 @@ export function TurnScreen({
           await pause(700);
           if (alive.current) await breakApart();
         }
-        if (alive.current) heard.current.onVerdict(result);
+        if (alive.current) heard.current.onVerdict(turnId, result);
       } catch (cause) {
         if (alive.current) heard.current.onFailed(cause);
       }

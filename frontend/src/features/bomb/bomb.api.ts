@@ -173,6 +173,21 @@ export const bombApi = {
     call<Offer>("POST", "/offers", link ? { link } : {}),
   catch: (offerId: string, region: Place) =>
     again(() => call<Turn>("POST", "/turns", { offerId, region })),
+  /**
+   * Another question, for a picture that will not load: once, before the clock.
+   * When the reply is lost or refused, the server is asked what it now holds,
+   * so the page never shows one question while another is judged.
+   */
+  swap: async (turn: Turn): Promise<Turn> => {
+    try {
+      return await call<Turn>("POST", `/turns/${id(turn.turnId)}/swap`, {});
+    } catch {
+      const { openTurn } = await again(() => call<Me>("GET", "/me"));
+      return openTurn?.question
+        ? { ...openTurn, question: openTurn.question }
+        : turn;
+    }
+  },
   start: (turnId: string) =>
     again(() =>
       call<{ seconds: number }>("POST", `/turns/${id(turnId)}/start`, {}),

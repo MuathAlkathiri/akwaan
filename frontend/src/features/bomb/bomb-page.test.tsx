@@ -165,6 +165,61 @@ describe("«قنبلة أكوان»", () => {
     expect(asked("/bomb/turns/u1/start")).toHaveLength(1);
   });
 
+  describe("when the picture will not load", () => {
+    const other = { ...QUESTION, prompt: "سؤال ثاني" };
+    beforeEach(() => {
+      vi.stubGlobal(
+        "Image",
+        class {
+          onerror?: () => void;
+          set src(_: string) {
+            queueMicrotask(() => this.onerror?.());
+          }
+        },
+      );
+      replies["/bomb/turns"] = {
+        turnId: "u1",
+        count: 13,
+        question: { ...QUESTION, imageUrl: "/uploads/a.jpg" },
+      };
+    });
+
+    it("swaps the question once, before the clock", async () => {
+      replies["/bomb/turns/u1/swap"] = {
+        turnId: "u1",
+        count: 13,
+        question: other,
+      };
+      render(<BombPage />);
+      await screen.findByText(/رماها عليك مقمق/);
+      press("امسكها");
+      await screen.findByText(other.prompt);
+      const order = calls.map((call) => call.path);
+      expect(asked("/bomb/turns/u1/swap")).toHaveLength(1);
+      expect(order.indexOf("/bomb/turns/u1/swap")).toBeLessThan(
+        order.indexOf("/bomb/turns/u1/start"),
+      );
+    });
+
+    it("shows the question the server holds when the swap's reply is lost", async () => {
+      replies["/bomb/turns/u1/swap"] = "down";
+      render(<BombPage />);
+      await screen.findByText(/رماها عليك مقمق/);
+      replies["/bomb/me"] = me({
+        openTurn: {
+          turnId: "u1",
+          stage: "caught",
+          count: 13,
+          question: other,
+          secondsLeft: null,
+        },
+      });
+      press("امسكها");
+      await screen.findByText(other.prompt);
+      expect(screen.queryByText(QUESTION.prompt)).toBeNull();
+    });
+  });
+
   it("answers once, then throws on a friend with a private link", async () => {
     await catchIt();
     press("حصان");

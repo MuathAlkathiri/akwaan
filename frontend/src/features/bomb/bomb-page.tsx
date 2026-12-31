@@ -31,7 +31,7 @@ export function BombPage() {
             key={view.turn.turnId}
             turn={view.turn}
             secondsLeft={view.secondsLeft}
-            onVerdict={(verdict) => bomb.settle(view.turn.turnId, verdict)}
+            onVerdict={bomb.settle}
             onFailed={bomb.failed}
           />
         ) : view.at === "throw" ? (
