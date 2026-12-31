@@ -625,51 +625,37 @@ describe('generalized mechanic tutorial policy', () => {
       { id: 'i', label: 'ط', rank: null },
       { id: 'j', label: 'ي', rank: null },
     ],
-    decisions: Array.from({ length: 10 }, (_, index) => ({
-      action: index % 2 === 0 ? 'keep' : 'give',
-    })),
   });
 
   it('validates a complete Top 5 tutorial contract', () => {
     expect(validateTop5TutorialScenario(top5())).toEqual([]);
   });
 
-  it('derives ownership and the single Match point from keep-or-give decisions', () => {
-    const outcome = deriveTop5TutorialOutcome(top5());
-    expect(outcome.ownership).toHaveLength(10);
-    expect(outcome.top5Counts['team-a'] + outcome.top5Counts['team-b']).toBe(5);
-    expect(outcome.matchPointDelta).toBe(1);
-    expect(outcome.reason).toBe('top-5.win');
-  });
-
-  it('gives each Top 5 team five places, whatever the saved decisions say', () => {
-    // keep, give, keep, give…: every decision points at team A. It is full
-    // after five, so the last five land with team B without a decision.
-    const outcome = deriveTop5TutorialOutcome(top5());
-    expect(outcome.ownership.map((record) => record.ownerTeam)).toEqual([
-      ...Array<string>(5).fill('team-a'),
-      ...Array<string>(5).fill('team-b'),
-    ]);
-    expect(outcome.ownership[5]).toMatchObject({
-      actingTeam: 'team-b',
-      action: 'keep',
-      resolutionReason: 'auto-placed',
+  it('gives the Top 5 lesson to the team that starts, for one Match point', () => {
+    expect(
+      deriveTop5TutorialOutcome({ ...top5(), startingTeam: 'team-b' }),
+    ).toEqual({
+      entries: top5().entries,
+      winnerTeam: 'team-b',
+      matchPointDelta: 1,
+      reason: 'top-5.win',
     });
-    expect(outcome.ownership[4]).not.toHaveProperty('resolutionReason');
   });
 
-  it('rejects malformed Top 5 card and decision contracts', () => {
+  it('takes a Top 5 lesson saved under the old rules, its decisions unread', () => {
+    const old = { ...top5(), decisions: [{ action: 'keep' as const }] };
+    expect(validateTop5TutorialScenario(old)).toEqual([]);
+    expect(deriveTop5TutorialOutcome(old)).toEqual(
+      deriveTop5TutorialOutcome(top5()),
+    );
+  });
+
+  it('rejects a malformed Top 5 list', () => {
     const input = top5();
     input.entries = input.entries.slice(0, 9);
-    input.decisions = [{ action: 'keep' }];
     expect(
       validateTop5TutorialScenario(input).map((issue) => issue.code),
-    ).toEqual(
-      expect.arrayContaining([
-        'TUTORIAL_TOP5_ENTRY_COUNT',
-        'TUTORIAL_TOP5_DECISION_COUNT',
-      ]),
-    );
+    ).toContain('TUTORIAL_TOP5_ENTRY_COUNT');
   });
 
   const combo = (): ComboTutorialScenarioInput => ({

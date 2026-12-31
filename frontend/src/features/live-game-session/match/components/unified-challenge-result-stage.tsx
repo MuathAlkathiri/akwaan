@@ -21,6 +21,7 @@ import {
 import { ChallengeWorldNameContext } from "./stage/stage-context";
 import { RyoResultRecap } from "./ryo-result-recap";
 import { ClosestResultRecap } from "./closest-result-recap";
+import { Top5TrapsResult, parseTop5TrapsDetails } from "./top5-traps-result";
 import { Top5ResultReveal } from "./top5-result-reveal";
 import { OneClueResultRecap } from "./one-clue-result-recap";
 import { ComboResultRecap } from "./combo-result-recap";
@@ -142,9 +143,12 @@ export function UnifiedChallengeResultStage({
         }
       : null;
 
-  // Who picks next from their phone, in the room's highlight strip. «أفضل 5»
-  // says it itself, once its cards are all turned.
-  const namesPicker = actor !== "participant" && result.challengeKey !== "top-5";
+  // Who picks next from their phone, in the room's highlight strip. «أفضل 5» by
+  // its earlier rules says it itself, once its cards are all turned.
+  const namesPicker =
+    actor !== "participant" &&
+    (result.challengeKey !== "top-5" ||
+      parseTop5TrapsDetails(result.details) !== undefined);
   const waitingOnHost =
     !continueAction && (isFinalPosition || !readPicker(match));
 
@@ -237,14 +241,23 @@ export function ChallengeResultBody({
           sound={!previewOnly}
         />
       );
-    case "top-5":
-      return (
+    case "top-5": {
+      const traps = parseTop5TrapsDetails(result.details);
+      return traps ? (
+        <Top5TrapsResult
+          result={result}
+          details={traps}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      ) : (
         <Top5ResultReveal
           result={result}
           snapshot={snapshot}
           {...(previewOnly ? { stepMs: 0, sound: false } : {})}
         />
       );
+    }
     case "read-your-opponent":
       return (
         <RyoResultRecap

@@ -378,7 +378,8 @@ const FIXTURES: Record<string, Fixture> = {
     second: { runtime: { currentItemIndex: 1 }, round: { itemIndex: 1 } },
   },
   'top-5': {
-    count: 1,
+    // Two topics, and the third only when they end level.
+    count: 3,
     item: (index) => ({
       answerPayload: { mode: ChallengeAnswerMode.TOP_5 },
       mechanicPayload: {
@@ -392,7 +393,7 @@ const FIXTURES: Record<string, Fixture> = {
           rank: at < 5 ? at + 1 : null,
         })),
       },
-    }),
+    }),    second: { runtime: { topicIndex: 1 } },
   },
   'travel-call': {
     count: 3,

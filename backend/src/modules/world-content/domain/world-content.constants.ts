@@ -130,11 +130,14 @@ export const MATCH_WORLD_SELECTION_COUNT = 3;
 export const MATCH_MINIMUM_RELATIONAL_CHALLENGE_COUNT = 1;
 
 /**
- * "أفضل 5" (top-5): ten playable entries handed out one at a time — five real
- * ranked entries and five traps — with every entry ending up owned by exactly
- * one team.
+ * "أفضل 5" (top-5): ten names on screen, five real ranked ones and five that
+ * are not. Since 2026-12-31 it is played as «ازرعوا الفخ».
  */
 export const TOP5_SLUG = 'top-5';
+/**
+ * The content shape's stored name. It outlived the rules it was named after:
+ * every live item carries it, so it stays.
+ */
 export const TOP5_VARIANT = 'keep-or-give';
 /** Every Top 5 challenge plays exactly this many entries. */
 export const TOP5_ENTRY_COUNT = 10;
@@ -142,8 +145,13 @@ export const TOP5_ENTRY_COUNT = 10;
 export const TOP5_RANKED_COUNT = 5;
 /** The ranks those five must hold, exactly once each. */
 export const TOP5_RANKS: readonly number[] = [1, 2, 3, 4, 5];
-/** The remaining five score nothing. */
+/** The remaining five are the wrong names. */
 export const TOP5_TRAP_COUNT = TOP5_ENTRY_COUNT - TOP5_RANKED_COUNT;
+/** The topics every challenge plays, and the third that settles a level one. */
+export const TOP5_TOPIC_COUNT = 2;
+export const TOP5_MAX_TOPIC_COUNT = 3;
+/** The traps each team plants on every topic. */
+export const TOP5_TRAPS_PER_TEAM = 3;
 /** The most cards one team may hold; both teams always end with five. */
 export const TOP5_TEAM_PLACES = TOP5_ENTRY_COUNT / 2;
 /** Seconds one team has to decide keep-or-give on the card in front of it. */

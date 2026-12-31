@@ -32,17 +32,19 @@ import {
   MatchStatus,
 } from '../../src/modules/match/domain/match.constants';
 import {
-  TOP5_MODE_KEY,
-  Top5Ownership,
-  Top5Result,
-} from '../../src/modules/live-game-sessions/domain/top5-keep-or-give.plugin';
+  TOP5_PICK_ACTION,
+  Top5Topic,
+  Top5TrapsResult,
+  top5PlantAction,
+} from '../../src/modules/live-game-sessions/domain/top5-traps.plugin';
 import {
   TOP5_ENTRY_COUNT,
   TOP5_RANKED_COUNT,
+  TOP5_SLUG as TOP5_MODE_KEY,
   TOP5_VARIANT,
 } from '../../src/modules/world-content/domain/world-content.constants';
 import { parseTeamActionAssignments } from '../../src/modules/live-game-sessions/domain/team-action-assignment';
-import { LiveSessionForbiddenError } from '../../src/modules/live-game-sessions/domain/live-session.errors';
+import { LiveSessionDomainError } from '../../src/modules/live-game-sessions/domain/live-session.errors';
 import { RYO_MODE_KEY } from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
 import { LiveGameSessionSnapshot } from '../../src/modules/live-game-sessions/application/live-game-session.snapshot';
 import { LiveSessionActor } from '../../src/modules/live-game-sessions/application/live-session-actor';
@@ -84,12 +86,12 @@ const CARD_COUNT = TOP5_ENTRY_COUNT;
 /**
  * أفضل 5, played through the unified Match orchestration layer.
  *
- * Every decision is a real gameplay command from a real participant's actor;
- * nothing about the plugin's state is hand-written. Two players per team, so the
- * rotation is observable: exactly one of them is authorised per card, and the
- * server refuses the other one. The Match learns the deck finished from the
- * runtime itself, records an immutable result, and *stops there* until the host
- * says otherwise.
+ * Every trap and every name is a real gameplay command from a real participant's
+ * actor; nothing about the plugin's state is hand-written. Two players per team,
+ * so the rotation is observable: exactly one of them is authorised per turn, and
+ * the server refuses the other one. The Match learns the topics finished from
+ * the runtime itself, records an immutable result, and *stops there* until the
+ * host says otherwise.
  */
 describe('Match Top 5 integration', () => {
   let app: INestApplication;
@@ -97,7 +99,7 @@ describe('Match Top 5 integration', () => {
   let token: string;
   let controllerId: string;
   let worldId: string;
-  let contentItemId: string;
+  let contentItemIds: string[];
   let scopeIds: string[];
   /** An active World whose Top 5 position holds only unplayable content. */
   let classicWorldId: string;
@@ -116,7 +118,7 @@ describe('Match Top 5 integration', () => {
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = await currentUserId();
     await giveMatchTokens(app, controllerId);
-    ({ worldId, contentItemId, scopeIds, classicWorldId, classicScopeIds } =
+    ({ worldId, contentItemIds, scopeIds, classicWorldId, classicScopeIds } =
       await seedWorld());
   }, 60_000);
 
@@ -139,17 +141,17 @@ describe('Match Top 5 integration', () => {
     );
 
   /** Ten entries: five ranked 1..5 and five traps. */
-  const top5Payload = () => ({
+  const top5Payload = (topic: number) => ({
     variant: TOP5_VARIANT,
-    title: 'أكثر خمسة لاعبين تسجيلاً',
-    instruction: 'احتفظ بها أو دسّها للخصم',
+    title: `أكثر خمسة لاعبين تسجيلاً ${topic}`,
+    instruction: 'عشرة أسماء، خمسة منها هي أفضل 5',
     rankingBasis: 'إجمالي الأهداف',
     sourceLabel: 'أرشيف البطولة',
     sourceUrl: 'https://example.invalid/top-scorers',
     asOfDate: '2026-01-01',
     entries: Array.from({ length: CARD_COUNT }, (_, index) => ({
       id: `entry-${index + 1}`,
-      label: `مرشح ${index + 1}`,
+      label: `مرشح ${topic}-${index + 1}`,
       rank: index < TOP5_RANKED_COUNT ? index + 1 : null,
     })),
   });
@@ -157,7 +159,7 @@ describe('Match Top 5 integration', () => {
   /**
    * Two active Worlds sharing one complete board of mechanics.
    *
-   * `top5-world` holds one playable Top 5 item plus an unplayable sibling the
+   * `top5-world` holds two playable Top 5 items plus an unplayable sibling the
    * server must never draw. `top5-empty-world` holds nothing playable at all, so
    * launching its Top 5 position has nothing to draw.
    */
@@ -269,19 +271,22 @@ describe('Match Top 5 integration', () => {
       scopeNames: ['الدوري', 'الكأس', 'القارية', 'الودية'],
       seedItems: async (scopes) => {
         const [scope, ...rest] = scopes;
-        const item = unwrap<{ id: string }>(
-          await bearer(http().post('/admin/content-items'))
-            .send({
-              scopeId: scope.id,
-              prompt: { ar: 'رتّب أفضل خمسة' },
-              compatibleChallengeTypeIds: [top5.id],
-              answerPayload: { mode: ChallengeAnswerMode.TOP_5 },
-              mechanicPayload: top5Payload(),
-              status: ContentItemStatus.READY,
-            })
-            .expect(201),
-        );
-        contentItemId = String(item.id);
+        contentItemIds = [];
+        for (const topic of [1, 2]) {
+          const item = unwrap<{ id: string }>(
+            await bearer(http().post('/admin/content-items'))
+              .send({
+                scopeId: scope.id,
+                prompt: { ar: `رتّب أفضل خمسة ${topic}` },
+                compatibleChallengeTypeIds: [top5.id],
+                answerPayload: { mode: ChallengeAnswerMode.TOP_5 },
+                mechanicPayload: top5Payload(topic),
+                status: ContentItemStatus.READY,
+              })
+              .expect(201),
+          );
+          contentItemIds.push(String(item.id));
+        }
         // A sibling in the same Scope that Top 5 must never draw: it answers a
         // different way and is compatible with a different mechanic entirely.
         await bearer(http().post('/admin/content-items'))
@@ -349,7 +354,7 @@ describe('Match Top 5 integration', () => {
 
     return {
       worldId: top5World.worldId,
-      contentItemId,
+      contentItemIds,
       scopeIds: top5World.scopeIds,
       classicWorldId: classicWorld.worldId,
       classicScopeIds: classicWorld.scopeIds,
@@ -580,16 +585,14 @@ describe('Match Top 5 integration', () => {
     });
   };
 
-  /** Who the server currently authorises to decide, straight from the runtime. */
-  const assignedDecider = async (sessionId: string) => {
-    const state = await runtimeState(sessionId);
-    return parseTeamActionAssignments(
-      state.runtimeState.teamActionJson,
-    ).assignments.find((entry) => entry.action === 'top5.decision')!;
-  };
+  /** Who the server currently authorises, straight from the runtime. */
+  const holderOf = async (sessionId: string, action: string) =>
+    parseTeamActionAssignments(
+      (await runtimeState(sessionId)).runtimeState.teamActionJson,
+    ).assignments.find((entry) => entry.action === action)!;
 
-  it('plays until a team is full, places the rest by itself, stops on its result, and reconciles automatically', async () => {
-    const { sessionId, participants } = await startSession();
+  it('plants in secret, opens names in turn, plays two topics, stops on its result, and reconciles automatically', async () => {
+    const { sessionId, teamIds, participants } = await startSession();
     const created = await createUnified(sessionId);
     expect(created.match.setupMode).toBe(MatchSetupMode.UNIFIED_PRECONFIGURED);
     expect(created.match.status).toBe(MatchStatus.ACTIVE);
@@ -613,13 +616,16 @@ describe('Match Top 5 integration', () => {
     });
     const runtimeId = launched.match.currentChallenge!.runtimeId;
     expect(launched.gameplay?.runtimeId).toBe(runtimeId);
-    // The server drew exactly the playable Top 5 item; the sibling was filtered.
-    expect(
-      await boundContentItemIds(sessionId, 0, WorldChallengeSlotKey.SLOT_1),
-    ).toEqual([contentItemId]);
+    // Three were wanted and the Scope has two: both are drawn, the sibling not.
+    const bound = await boundContentItemIds(
+      sessionId,
+      0,
+      WorldChallengeSlotKey.SLOT_1,
+    );
+    expect([...bound].sort()).toEqual([...contentItemIds].sort());
 
     // 1b. The room's screen is up, so the count runs and the server's clock is
-    //     the one that moves the cards on from here.
+    //     the one that moves the challenge on from here.
     await app.get(PresentationReady).execute({
       sessionId,
       actor: { kind: 'user', actorId: controllerId },
@@ -635,134 +641,160 @@ describe('Match Top 5 integration', () => {
       setTimeout(resolve, Math.max(0, opensAt - Date.now()) + 50),
     );
 
-    // 2. Decisions, alternating teams, each from the one authorised phone, until
-    //    the nine that are ever asked have filled a team.
-    const DECISIONS = ['keep', 'give', 'give', 'keep', 'keep', 'give', 'keep'];
-    const deciders: string[] = [];
-    const decidingTeams: string[] = [];
-    for (let turn = 0; turn < DECISIONS.length; turn += 1) {
-      const assignment = await assignedDecider(sessionId);
-      deciders.push(assignment.participantId);
-      decidingTeams.push(assignment.teamId);
-      const holder = participants.find(
-        (participant) => participant.participantId === assignment.participantId,
-      )!;
-
-      if (turn === 0) {
-        // A teammate on the *correct* team is still refused: this is exactly
-        // what a team-level check would have let through.
-        const teammate = participants.find(
-          (participant) =>
-            participant.teamId === assignment.teamId &&
-            participant.participantId !== assignment.participantId,
-        )!;
-        await expect(
-          modeCommand(sessionId, teammate, 'decide-card', { action: 'keep' }),
-        ).rejects.toBeInstanceOf(LiveSessionForbiddenError);
-        // And so is the opposing team.
-        const opponent = participants.find(
-          (participant) => participant.teamId !== assignment.teamId,
-        )!;
-        await expect(
-          modeCommand(sessionId, opponent, 'decide-card', { action: 'keep' }),
-        ).rejects.toBeInstanceOf(LiveSessionForbiddenError);
-        // A decision against an assignment the server has moved past is refused
-        // even from the right phone.
-        await expect(
-          modeCommand(sessionId, holder, 'decide-card', {
-            action: 'keep',
-            assignmentSequence: assignment.sequence + 99,
-          }),
-        ).rejects.toThrow(/moved past/);
+    const actorOf = (participantId: string) =>
+      participants.find((person) => person.participantId === participantId)!;
+    const until = async (...phases: string[]) => {
+      const deadline = Date.now() + 20_000;
+      while (Date.now() < deadline) {
+        const state = await runtimeState(sessionId);
+        if (phases.includes(String(state.runtimeState.phase))) return state;
+        await new Promise((resolve) => setTimeout(resolve, 100));
       }
+      throw new Error(`Never reached ${phases.join('/')}`);
+    };
+    /** The answer key: from the store, never from anything a screen is sent. */
+    const topic = async () => {
+      const { runtimeState: state } = await runtimeState(sessionId);
+      const current = (JSON.parse(String(state.topicsJson)) as Top5Topic[])[
+        Number(state.topicIndex)
+      ];
+      const real = current.entries
+        .filter((entry) => entry.rank !== null)
+        .map((entry) => entry.id);
+      const wrong = current.entries
+        .filter((entry) => entry.rank === null)
+        .map((entry) => entry.id);
+      return { real, wrong };
+    };
+    /** The shared screen, as the host's own page reads it. */
+    const screen = async () =>
+      JSON.stringify((await snapshotOf(sessionId)).gameplay);
+    const pickers: string[] = [];
+    const pickingTeams: string[] = [];
+    const pick = async (topicIndex: number, entryId: string) => {
+      await until('picking');
+      const holder = await holderOf(sessionId, TOP5_PICK_ACTION);
+      pickers.push(holder.participantId);
+      pickingTeams.push(holder.teamId);
+      await modeCommand(
+        sessionId,
+        actorOf(holder.participantId),
+        'pick-top5-name',
+        { topicIndex, entryId },
+      );
+    };
 
-      const action = DECISIONS[turn];
-      await modeCommand(sessionId, holder, 'decide-card', {
-        action,
-        assignmentSequence: assignment.sequence,
-      });
-    }
-    // A -> B -> A -> B across the cards…
-    expect(decidingTeams[0]).not.toBe(decidingTeams[1]);
-    expect(decidingTeams[0]).toBe(decidingTeams[2]);
-    // …and inside each team, its two players took turns.
-    expect(new Set(deciders).size).toBe(4);
-    expect(deciders[0]).not.toBe(deciders[2]);
-    expect(deciders[0]).toBe(deciders[4]);
-
-    // 2b. The first team holds five. Nobody is asked again: the server's own
-    //     deadline places the last three names, and no phone may act.
-    const filled = await runtimeState(sessionId);
-    expect(filled.runtimeState.phase).toBe('placing');
-    expect(filled.activeRound!.activeParticipantId).toBeUndefined();
-    const placingTeamId = String(filled.runtimeState.placingTeamId);
-    expect(placingTeamId).not.toBe(decidingTeams[0]);
-    for (const participant of participants) {
-      await expect(
-        modeCommand(sessionId, participant, 'decide-card', { action: 'give' }),
-      ).rejects.toBeInstanceOf(LiveSessionForbiddenError);
-    }
-    // A refresh in the middle reads the same state, and no truth with it.
-    const midway = await snapshotOf(sessionId);
-    const sent = JSON.stringify(midway.gameplay);
-    expect(midway.gameplay!.modeState).toMatchObject({
-      phase: 'placing',
-      teamPlaces: 5,
-      placingTeamId,
-      deadlineAt: null,
-    });
-    expect(sent).not.toMatch(
-      /\\?"rank\\?"|resultJson|revealOrderJson|deckJson|entriesJson/,
+    // 2. Both teams plant at the same moment: neither waits for the other, and
+    //    a refused revision is simply sent again, as the page does.
+    const first = await topic();
+    const planters = await Promise.all(
+      teamIds.map((teamId) => holderOf(sessionId, top5PlantAction(teamId))),
     );
-    const placedBy = Date.now() + 20_000;
-    while (
-      (await runtimeState(sessionId)).runtimeState.phase !== 'completed' &&
-      Date.now() < placedBy
-    ) {
-      await new Promise((resolve) => setTimeout(resolve, 250));
-    }
+    const teammate = participants.find(
+      (person) =>
+        person.teamId === planters[0].teamId &&
+        person.participantId !== planters[0].participantId,
+    )!;
+    await expect(
+      modeCommand(sessionId, teammate, 'plant-top5-traps', {
+        topicIndex: 0,
+        trapIds: first.wrong.slice(0, 3).join(','),
+      }),
+    ).rejects.toBeInstanceOf(LiveSessionDomainError);
+    const plant = async (
+      participantId: string,
+      topicIndex: number,
+      ids: string[],
+    ) => {
+      for (let attempt = 0; ; attempt += 1) {
+        try {
+          return await modeCommand(
+            sessionId,
+            actorOf(participantId),
+            'plant-top5-traps',
+            { topicIndex, trapIds: ids.join(',') },
+          );
+        } catch (error) {
+          if (attempt >= 5) throw error;
+        }
+      }
+    };
+    await Promise.all(
+      planters.map((holder) =>
+        plant(holder.participantId, 0, first.wrong.slice(0, 3)),
+      ),
+    );
+    const planted = await until('picking');
+    const traps = JSON.parse(String(planted.runtimeState.trapsJson)) as Record<
+      string,
+      string[]
+    >;
+    for (const teamId of teamIds)
+      expect(traps[teamId]).toEqual(first.wrong.slice(0, 3));
+    // The room's screen reads the same ten names and not one trap or rank.
+    const secret =
+      /\\?"(rank|traps\w*|ownTrapsJson|resultJson|topicsJson)\\?":/;
+    expect(await screen()).not.toMatch(secret);
 
-    const terminal = await runtimeState(sessionId);
-    expect(terminal.runtimeState.phase).toBe('completed');
+    // 3. The first team falls in a trap; then the five open in turn.
+    const starting = String(planted.runtimeState.startingTeamId);
+    const opponent = teamIds.find((id) => id !== starting)!;
+    const wrongTeam = participants.find(
+      (person) => person.teamId === opponent,
+    )!;
+    await expect(
+      modeCommand(sessionId, wrongTeam, 'pick-top5-name', {
+        topicIndex: 0,
+        entryId: first.real[0],
+      }),
+    ).rejects.toBeInstanceOf(LiveSessionDomainError);
+    await pick(0, first.wrong[0]);
+    // The held breath says which name, and nothing about it.
+    expect(String((await until('suspense')).runtimeState.pendingEntryId)).toBe(
+      first.wrong[0],
+    );
+    expect(await screen()).not.toMatch(secret);
+    for (const id of first.real) await pick(0, id);
+    expect(pickingTeams).toEqual([
+      starting,
+      opponent,
+      starting,
+      opponent,
+      starting,
+      opponent,
+    ]);
+    // …and inside each team, its two players took turns.
+    expect(new Set(pickers).size).toBe(4);
+    expect(pickers[0]).not.toBe(pickers[2]);
+    expect(pickers[0]).toBe(pickers[4]);
+
+    // 4. The end of the topic shows everything, then the second one opens.
+    await until('topic-end');
+    expect(await screen()).toMatch(/\\?"traps\\?"/);
+    await until('planting');
+    expect(await screen()).not.toMatch(secret);
+    const second = await topic();
+    for (const teamId of teamIds) {
+      const holder = await holderOf(sessionId, top5PlantAction(teamId));
+      await plant(holder.participantId, 1, second.wrong.slice(0, 3));
+    }
+    pickingTeams.length = 0;
+    for (const id of second.real) await pick(1, id);
+    expect(pickingTeams[0]).toBe(opponent);
+    const terminal = await until('completed');
     expect(terminal.status).toBe('completed');
     const pluginResult = JSON.parse(
       String(terminal.runtimeState.resultJson),
-    ) as Top5Result;
-    const ownership = pluginResult.ownership as Top5Ownership[];
-    expect(ownership).toHaveLength(CARD_COUNT);
-    // Five places each, and the last three landed without a decision.
-    for (const teamId of Object.keys(pluginResult.top5Counts)) {
-      expect(
-        ownership.filter((record) => record.ownerTeamId === teamId),
-      ).toHaveLength(5);
-    }
-    expect(
-      ownership
-        .slice(7)
-        .map((record) => [
-          record.ownerTeamId,
-          record.resolutionReason,
-          record.decidedByParticipantId,
-        ]),
-    ).toEqual(Array(3).fill([placingTeamId, 'auto-placed', null]));
-    // Exactly one owner per entry, and every entry owned.
-    expect(new Set(ownership.map((record) => record.entryId)).size).toBe(
-      CARD_COUNT,
-    );
-    // Five scoring entries between two teams: it cannot tie.
-    const [teamA, teamB] = Object.keys(pluginResult.top5Counts);
-    expect(
-      pluginResult.top5Counts[teamA] + pluginResult.top5Counts[teamB],
-    ).toBe(TOP5_RANKED_COUNT);
-    expect(pluginResult.top5Counts[teamA]).not.toBe(
-      pluginResult.top5Counts[teamB],
-    );
-    expect(pluginResult.winnerTeamId).toBeTruthy();
-    // The reveal order is the server's, once, and covers every entry.
-    expect(pluginResult.revealOrder).toHaveLength(CARD_COUNT);
-    expect(new Set(pluginResult.revealOrder).size).toBe(CARD_COUNT);
+    ) as Top5TrapsResult;
+    // A trap and three names against two, then three against two.
+    expect(pluginResult).toMatchObject({
+      totals: { [starting]: 4, [opponent]: 8 },
+      winnerTeamId: opponent,
+      decidedBy: 'points',
+    });
+    expect(pluginResult.topics).toHaveLength(2);
 
-    // 3. The Match stopped on its result rather than returning to the board.
+    // 5. The Match stopped on its result rather than returning to the board.
     const resolved = await snapshotOf(sessionId);
     expect(resolved.match.stage.key).toBe(MatchStage.CHALLENGE_RESULT);
     expect(resolved.match.currentChallenge).toBeUndefined();
@@ -780,21 +812,21 @@ describe('Match Top 5 integration', () => {
         { teamId: pluginResult.winnerTeamId, points: 1 },
       ]),
     );
-    const details = result.details as unknown as Top5Result;
-    expect(details.revealOrder).toEqual(pluginResult.revealOrder);
-    expect(details.entries).toHaveLength(CARD_COUNT);
+    const details = result.details as unknown as Top5TrapsResult;
+    expect(details.topics).toEqual(pluginResult.topics);
+    expect(details.topics[0].entries).toHaveLength(CARD_COUNT);
     expect(resolved.match.challengeHistory).toHaveLength(1);
 
-    // 4. A refresh during the result restores exactly the same result.
+    // 6. A refresh during the result restores exactly the same result.
     const refreshed = await snapshotOf(sessionId);
     expect(refreshed.match.stage.key).toBe(MatchStage.CHALLENGE_RESULT);
     expect(refreshed.match.challengeResult!.id).toBe(result.id);
     expect(
-      (refreshed.match.challengeResult!.details as unknown as Top5Result)
-        .revealOrder,
-    ).toEqual(pluginResult.revealOrder);
+      (refreshed.match.challengeResult!.details as unknown as Top5TrapsResult)
+        .topics,
+    ).toEqual(pluginResult.topics);
 
-    // 5. Exactly one Top 5 ScoreEvent, imported once.
+    // 7. Exactly one Top 5 ScoreEvent, imported once.
     const matches = app.get<MatchRepository>(MATCH_REPOSITORY);
     const stored = (await matches.findLatestBySessionId(sessionId))!;
     const events = stored.serialize().scoreEvents;
@@ -803,7 +835,7 @@ describe('Match Top 5 integration', () => {
     expect(events[0].delta).toBe(1);
     expect(events[0].challengeSessionId).toBe(runtimeId);
 
-    // 6. Reconciling the same terminal runtime again changes nothing.
+    // 8. Reconciling the same terminal runtime again changes nothing.
     const revisionBefore = stored.revision;
     await app.get(MatchReconciliationService).onRuntimeMutated({
       sessionId,
@@ -815,7 +847,7 @@ describe('Match Top 5 integration', () => {
     expect(afterRepeat.serialize().scoreEvents).toHaveLength(1);
     expect(afterRepeat.challengeResults).toHaveLength(1);
 
-    // 7. Continuing returns to the board and awards nothing further.
+    // 9. Continuing returns to the board and awards nothing further.
     const continued = await challengeCommand(sessionId, 'continue');
     expect(continued.match.stage.key).toBe(MatchStage.BOARD);
     expect(continued.match.challengeResult).toBeUndefined();
@@ -824,7 +856,7 @@ describe('Match Top 5 integration', () => {
       (await matches.findLatestBySessionId(sessionId))!.serialize().scoreEvents,
     ).toHaveLength(1);
 
-    // 8. A repeated continue is refused rather than double-advancing, and the
+    // 10. A repeated continue is refused rather than double-advancing, and the
     //    score is untouched either way.
     await challengeCommand(sessionId, 'continue', {}, 400);
     const afterRepeatedContinue = await snapshotOf(sessionId);
@@ -833,10 +865,10 @@ describe('Match Top 5 integration', () => {
       (await matches.findLatestBySessionId(sessionId))!.serialize().scoreEvents,
     ).toHaveLength(1);
 
-    // 9. Nothing private about the deck ever leaked into the live projection.
+    // 11. Nothing private about the topics ever leaked into the live projection.
     const projected = JSON.stringify(afterRepeatedContinue.match.unified);
-    expect(projected).not.toContain('deckJson');
-    expect(projected).not.toContain('revealOrderJson');
+    expect(projected).not.toContain('topicsJson');
+    expect(projected).not.toContain('trapsJson');
   }, 180_000);
 
   it('gives RYO one authoritative answerer and one authoritative decider per item', async () => {

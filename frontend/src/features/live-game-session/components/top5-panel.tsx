@@ -36,6 +36,7 @@ import {
   Top5PhonePlacing,
   Top5PhoneWait,
 } from "./top5-phone-screen";
+import { Top5TrapsPanel } from "./top5-traps-panel";
 import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useTop5TvSounds } from "./use-top5-tv-sounds";
 import {
@@ -52,7 +53,19 @@ import {
 const CARD_FRESH_MS = 2_500;
 
 /**
- * أفضل 5 while it is being played.
+ * أفضل 5: «ازرعوا الفخ», and, for a match that was in the middle of the earlier
+ * rules when they changed, the screens it began with.
+ */
+export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
+  return runtime.mode.version >= 2 ? (
+    <Top5TrapsPanel runtime={runtime} />
+  ) : (
+    <Top5KeepOrGivePanel runtime={runtime} />
+  );
+}
+
+/**
+ * The earlier rules while they are being played out.
  *
  * The server names the one participant who may decide; this screen only
  * renders what it was told. The buttons appear because the runtime published
@@ -61,7 +74,11 @@ const CARD_FRESH_MS = 2_500;
  * the payload at all, so nothing here can leak the answer; who holds which
  * card (and that it was slipped to them) is public on purpose.
  */
-export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
+function Top5KeepOrGivePanel({
+  runtime,
+}: {
+  runtime: GameplayRuntimeSnapshot;
+}) {
   const { snapshot, gameplayCommand, connection, snapshotReceivedAtMs } =
     useLiveSession();
   const phone = useMobileSurface();

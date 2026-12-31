@@ -7,7 +7,8 @@ import {
   ChallengeAnswerMode,
   ContentItemStatus,
   TOP5_ENTRY_COUNT,
-  TOP5_TEAM_PLACES,
+  TOP5_MAX_TOPIC_COUNT,
+  TOP5_SLUG,
   TOP5_VARIANT,
 } from '../../world-content/domain/world-content.constants';
 import { Top5Payload } from '../../world-content/domain/world-content.types';
@@ -22,11 +23,11 @@ import {
 import { LiveSessionDomainError } from '../domain/live-session.errors';
 import { splitTop5Figure } from '../domain/top5-content';
 import {
-  TOP5_DECISION_ACTION,
-  TOP5_MODE_KEY,
-} from '../domain/top5-keep-or-give.plugin';
+  createTop5TrapsState,
+  TOP5_TRAPS_VERSION,
+  Top5Topic,
+} from '../domain/top5-traps.plugin';
 import {
-  assignNextTeamActionOrHold,
   buildTeamRotations,
   createTeamActionAssignmentState,
   EligibleParticipant,
@@ -44,7 +45,7 @@ import {
 import { StartTeamTurn, SwitchActiveTeam } from './live-session-turn.use-cases';
 import { LiveGameSessionState } from '../domain/live-game-session';
 
-/** Fisher–Yates over a crypto source; the one place Top 5 order is decided. */
+/** Fisher–Yates over a crypto source; the one place the names' order is decided. */
 function shuffled<T>(values: readonly T[]): T[] {
   const result = [...values];
   for (let index = result.length - 1; index > 0; index -= 1) {
@@ -109,7 +110,8 @@ export class StartTop5 {
     worldId: string;
     boardConfigurationId?: string;
     challengeTypeId?: string;
-    contentItemId: string;
+    /** One item per topic, in the order they are played: one to three. */
+    contentItemIds: string[];
     startingTeamId?: string;
   }) {
     const session = await this.sessions.findById(input.sessionId);
@@ -163,25 +165,47 @@ export class StartTop5 {
     }
     const launchedSession =
       (await this.sessions.findById(input.sessionId)) ?? session;
-    const item = await this.items.findById(input.contentItemId);
+    const itemIds = input.contentItemIds;
     if (
-      !item ||
-      item.status !== ContentItemStatus.READY ||
-      String(item.worldId) !== input.worldId ||
-      item.answerPayload.mode !== ChallengeAnswerMode.TOP_5
+      !itemIds.length ||
+      itemIds.length > TOP5_MAX_TOPIC_COUNT ||
+      new Set(itemIds).size !== itemIds.length
     ) {
       throw new LiveSessionDomainError(
         'TOP5_CONTENT_INVALID',
-        'Select one ready Top 5 content item',
+        `Top 5 plays one to ${TOP5_MAX_TOPIC_COUNT} different content items`,
       );
     }
-    const payload = item.mechanicPayload as Top5Payload | undefined;
-    if (payload?.variant !== TOP5_VARIANT) {
-      throw new LiveSessionDomainError(
-        'TOP5_VARIANT_INVALID',
-        'The selected content item is not authored for Top 5',
-      );
-    }
+    const items = await Promise.all(
+      itemIds.map(async (id) => {
+        const item = await this.items.findById(id);
+        if (
+          !item ||
+          item.status !== ContentItemStatus.READY ||
+          String(item.worldId) !== input.worldId ||
+          item.answerPayload.mode !== ChallengeAnswerMode.TOP_5
+        ) {
+          throw new LiveSessionDomainError(
+            'TOP5_CONTENT_INVALID',
+            'Select ready Top 5 content items',
+          );
+        }
+        const payload = item.mechanicPayload as Top5Payload | undefined;
+        if (payload?.variant !== TOP5_VARIANT) {
+          throw new LiveSessionDomainError(
+            'TOP5_VARIANT_INVALID',
+            'The selected content item is not authored for Top 5',
+          );
+        }
+        if ((payload.entries ?? []).length !== TOP5_ENTRY_COUNT) {
+          throw new LiveSessionDomainError(
+            'TOP5_CONTENT_INVALID',
+            `Top 5 content must hold exactly ${TOP5_ENTRY_COUNT} entries`,
+          );
+        }
+        return { item, payload };
+      }),
+    );
     if (
       Boolean(input.boardConfigurationId) === Boolean(input.challengeTypeId)
     ) {
@@ -206,9 +230,12 @@ export class StartTop5 {
       String(configuration.worldId) !== input.worldId ||
       !configuration.isEnabled ||
       !mechanic ||
-      mechanic.slug !== TOP5_MODE_KEY ||
-      !item.compatibleChallengeTypeIds.some(
-        (id) => String(id) === String(mechanic._id),
+      mechanic.slug !== TOP5_SLUG ||
+      items.some(
+        ({ item }) =>
+          !item.compatibleChallengeTypeIds.some(
+            (id) => String(id) === String(mechanic._id),
+          ),
       )
     ) {
       throw new LiveSessionDomainError(
@@ -216,40 +243,45 @@ export class StartTop5 {
         'Select an enabled canonical Top 5 board configuration compatible with this content',
       );
     }
-    const entries = payload.entries ?? [];
-    if (entries.length !== TOP5_ENTRY_COUNT) {
-      throw new LiveSessionDomainError(
-        'TOP5_CONTENT_INVALID',
-        `Top 5 content must hold exactly ${TOP5_ENTRY_COUNT} entries`,
-      );
-    }
 
-    // Two independent server-owned orders, both fixed here and persisted, so a
-    // refresh or a reconnect can never change what was already decided:
-    // `deck` is the order the cards are played in, `revealOrder` is the order
-    // ownership lights up on the result screen. The second is withheld from every
-    // projection until the challenge resolves.
-    const ids = entries.map((entry) => entry.id);
-    const deck = shuffled(ids);
-    const revealOrder = shuffled(ids);
+    // The order the names stand in is fixed here and persisted, so a refresh
+    // never moves them. Their ids are minted from that order: an authored id
+    // can say which names are wrong, and every phone receives the ids.
+    const topics: Top5Topic[] = items.map(({ item, payload }) => ({
+      contentItemId: String(item._id),
+      title: payload.title,
+      rankingBasis: payload.rankingBasis,
+      sourceLabel: payload.sourceLabel,
+      asOfDate: payload.asOfDate ?? null,
+      entries: shuffled(payload.entries).map((entry, index) => ({
+        id: `c${index + 1}`,
+        // The figure belongs to the reveal, never to a closed name.
+        ...splitTop5Figure(entry),
+        rank: entry.rank ?? null,
+      })),
+    }));
 
     const launchedState = launchedSession.serialize();
     const participants = eligibleParticipantsOf(launchedState);
-    const rotations = buildTeamRotations({
-      teams,
+    const initialState = createTop5TrapsState({
+      worldId: input.worldId,
+      boardConfigurationId: String(configuration._id),
+      topics,
+      teamIds: [teams[0], teams[1]],
+      startingTeamId,
+      teamActionJson: serializeTeamActionAssignments(
+        createTeamActionAssignmentState(
+          buildTeamRotations({
+            teams,
+            participants,
+            randomIndex: (exclusiveMax) => randomInt(exclusiveMax),
+            captains: teamCaptainsOf(launchedState),
+          }),
+        ),
+      ),
       participants,
-      randomIndex: (exclusiveMax) => randomInt(exclusiveMax),
-      captains: teamCaptainsOf(launchedState),
+      now: new Date(),
     });
-    const opened = assignNextTeamActionOrHold(
-      createTeamActionAssignmentState(rotations),
-      {
-        teamId: startingTeamId,
-        action: TOP5_DECISION_ACTION,
-        participants,
-        now: new Date(),
-      },
-    );
 
     const actor = { kind: 'user' as const, actorId: input.actorId };
     await this.createRuntime.execute({
@@ -257,41 +289,9 @@ export class StartTop5 {
       actor,
       commandId: randomUUID(),
       expectedSessionRevision: launchedSession.revision,
-      modeKey: TOP5_MODE_KEY,
-      modeVersion: 1,
-      initialState: {
-        variant: TOP5_VARIANT,
-        contentItemId: String(item._id),
-        worldId: input.worldId,
-        boardConfigurationId: String(configuration._id),
-        title: payload.title,
-        instruction: payload.instruction ?? '',
-        rankingBasis: payload.rankingBasis,
-        sourceLabel: payload.sourceLabel,
-        asOfDate: payload.asOfDate ?? null,
-        entriesJson: JSON.stringify(
-          entries.map((entry) => {
-            // The figure belongs to the reveal, never to the card in play.
-            const { label, valueLabel } = splitTop5Figure(entry);
-            return {
-              id: entry.id,
-              label,
-              ...(entry.shortLabel ? { shortLabel: entry.shortLabel } : {}),
-              ...(entry.media ? { media: entry.media } : {}),
-              rank: entry.rank ?? null,
-              ...(valueLabel ? { valueLabel } : {}),
-            };
-          }),
-        ),
-        deckJson: JSON.stringify(deck),
-        revealOrderJson: JSON.stringify(revealOrder),
-        teamIdsJson: JSON.stringify(teams),
-        ownershipJson: '[]',
-        teamActionJson: serializeTeamActionAssignments(opened.state),
-        startingTeamId,
-        teamPlaces: TOP5_TEAM_PLACES,
-        phase: 'deciding',
-      },
+      modeKey: TOP5_SLUG,
+      modeVersion: TOP5_TRAPS_VERSION,
+      initialState,
     });
     let runtime = (await this.runtimes.findBySessionId(input.sessionId))!;
     await this.startRuntime.execute({
@@ -309,7 +309,6 @@ export class StartTop5 {
       expectedSessionRevision: launchedSession.revision,
       expectedRuntimeRevision: runtime.revision,
       activeTeamId: startingTeamId,
-      activeParticipantId: opened.assignment.participantId,
     });
     runtime = (await this.runtimes.findBySessionId(input.sessionId))!;
     const roundId = runtime.serialize().activeRound!.id;

@@ -6,11 +6,6 @@ import { Top5Panel } from "@/features/live-game-session/components/top5-panel";
 import { top5PlacesLeft } from "@/features/live-game-session/components/top5-view-model";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import { Top5ResultReveal } from "@/features/live-game-session/match/components/top5-result-reveal";
-import {
-  CHALLENGE_CARD_CAPTIONS,
-  challengeCardCopy,
-} from "@/features/live-game-session/match/challenge-card.presentation";
-import { SAMPLE_TOP5_TUTORIAL_SCENARIO } from "@/features/challenge-explainer/top5-demo-scenario";
 import type { MatchChallengeResult } from "@/features/live-game-session/match/types";
 import type {
   GameplayRuntimeSnapshot,
@@ -250,22 +245,7 @@ describe("the number of places, in words", () => {
   });
 });
 
-describe("the rule before and after the challenge", () => {
-  it("is in the explanation, seen and read aloud", () => {
-    expect(Object.values(CHALLENGE_CARD_CAPTIONS["top-5"]!).join(" ")).toContain(
-      "5 أماكن",
-    );
-    expect(challengeCardCopy("top-5")!.heads).toContain("5 أماكن");
-  });
-
-  it("holds in the sample the explainer plays", () => {
-    const { ownership, top5Counts } = SAMPLE_TOP5_TUTORIAL_SCENARIO.outcome;
-    for (const team of ["team-a", "team-b"]) {
-      expect(ownership.filter((o) => o.ownerTeam === team)).toHaveLength(5);
-    }
-    expect(top5Counts["team-a"]).toBeGreaterThan(top5Counts["team-b"]);
-  });
-
+describe("the record of a match that began under the earlier rules", () => {
   it("does not say a team kept a name that came by itself", async () => {
     vi.useFakeTimers();
     const result = {
