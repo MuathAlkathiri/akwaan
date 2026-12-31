@@ -536,9 +536,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'assembly-rotation': {
             'read-your-opponent': ['last-pipe-piece'],
             bomb: ['bomb-put-together'],
-            closest: [
-              'cube-pile-count',
-            ],
+            closest: ['cube-pile-count'],
           },
           'paths-motion': {
             'read-your-opponent': ['metro-map', 'odd-mover'],
@@ -553,7 +551,6 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
               'colour-mix',
               'dots-estimate',
               'length-illusion-ratio',
-              'lines-meet',
             ],
           },
         };
@@ -561,9 +558,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'moving-xo': ['broken-grid-pattern', 'which-is-right'],
           'read-your-opponent': ['odd-one-among', 'wrong-word-proverb'],
           bomb: ['bomb-odd-one-out', 'what-is-missing'],
-          closest: [
-            'how-tilted',
-          ],
+          closest: ['how-tilted'],
         };
         for (const [scopeKey, byMechanic] of Object.entries(others)) {
           for (const [mechanicKey, families] of Object.entries(byMechanic)) {

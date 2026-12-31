@@ -36,6 +36,14 @@ import {
   EngineJobDocument,
   EngineJobSchema,
 } from '../../src/modules/content-engine/schemas/engine-job.schema';
+import {
+  ChallengeAnswerMode,
+  ContentItemStatus,
+} from '../../src/modules/world-content/domain/world-content.constants';
+import {
+  ContentItem,
+  ContentItemSchema,
+} from '../../src/modules/world-content/schemas/content-item.schema';
 import { isolatedTestDatabaseUri } from '../helpers/test-database';
 
 const HOUR = '2026-12-24T09';
@@ -67,6 +75,7 @@ describe('Content Engine autopilot store', () => {
       database.model(EngineJobDocument.name, EngineJobSchema),
       database.model(EngineCandidateDocument.name, EngineCandidateSchema),
       database.model(EngineCostEntryDocument.name, EngineCostEntrySchema),
+      database.model(ContentItem.name, ContentItemSchema),
     );
   let store: EngineAutopilotStore;
 
@@ -311,6 +320,56 @@ describe('Content Engine autopilot store', () => {
     const holds = await store.holds();
     expect(holds).toHaveLength(2);
     expect(holds).toEqual(expect.arrayContaining([twice, family]));
+  });
+
+  it('counts the World’s «مين أقرب» questions by family: waiting and published', async () => {
+    const waiting = async (
+      jobId: string,
+      familyKey: string,
+      over: Record<string, unknown> = {},
+    ) => {
+      const _id = new Types.ObjectId();
+      await database.collection('engine_candidates').insertOne({
+        _id,
+        candidateId: String(_id),
+        jobId,
+        ordinal: 0,
+        status: 'awaiting_review',
+        reviewStatus: 'pending',
+        publishedContentItemId: null,
+        authoring: { assignedSlot: { familyKey } },
+        ...over,
+      });
+    };
+    const worldId = new Types.ObjectId();
+    const published = (over: Record<string, unknown> = {}) =>
+      database.collection('content_items').insertOne({
+        worldId,
+        status: ContentItemStatus.READY,
+        answerPayload: { mode: ChallengeAnswerMode.CLOSEST },
+        metadata: { familyKey: 'goals' },
+        ...over,
+      });
+    const mine = await job();
+    const byHand = await job({ createdBy: 'owner', scopeKey: 'world-cup' });
+    await waiting(mine, 'goals');
+    await waiting(byHand, 'goals');
+    await waiting(byHand, 'titles');
+    await waiting(mine, 'goals', { reviewStatus: 'rejected' });
+    await waiting(await job({ mechanicKey: 'bomb' }), 'goals');
+    await waiting(await job({ worldKey: 'animals' }), 'goals');
+    await published();
+    await published({ status: ContentItemStatus.DRAFT });
+    await published({ worldId: new Types.ObjectId() });
+    await published({ answerPayload: { mode: 'multiple-choice' } });
+
+    expect(await store.closestHeld('football', String(worldId))).toEqual(
+      new Map([
+        ['goals', 3],
+        ['titles', 1],
+      ]),
+    );
+    expect((await store.closestHeld('football', null)).get('goals')).toBe(2);
   });
 
   it('reads the decisions of a cell under its old names too', async () => {

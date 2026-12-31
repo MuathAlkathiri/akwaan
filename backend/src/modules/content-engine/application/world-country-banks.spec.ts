@@ -243,6 +243,8 @@ describeIf('عالم الدول question families', () => {
       count,
       difficultyQuotas: { medium: count },
       catalog: only(scopeKey, familyKeys),
+      // Named: a whole bank is written at once here.
+      scopeConstraints: { allowedFamilyKeys: familyKeys },
       seed: `${scopeKey}-${mechanicKey}`,
     }).slots;
 

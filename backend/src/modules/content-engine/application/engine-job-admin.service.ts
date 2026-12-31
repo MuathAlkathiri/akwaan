@@ -188,6 +188,7 @@ export interface SubmitJobRequest extends PreflightRequest {
 }
 
 const BATCH_EXCEEDS_FAMILY_ROOM = 'BATCH_EXCEEDS_FAMILY_ROOM';
+const BATCH_REPEATS_ONE_IDEA = 'BATCH_REPEATS_ONE_IDEA';
 const ALL_FAMILIES_PAUSED = 'ALL_FAMILIES_PAUSED';
 const ALL_FAMILIES_FULL = 'ALL_FAMILIES_FULL';
 /** Automatic batches only, as `NO_FAMILIES` is: a manual one may repeat. */
@@ -263,16 +264,30 @@ function noFamilyForAutomaticBatch(details?: Record<string, unknown>) {
   );
 }
 
-/** More questions were asked for than the Scope's families have answers left. */
-class BatchExceedsFamilyRoomError extends Error {
+/** More questions were asked for than the Scope can give without repeating. */
+class BatchTooBigError extends Error {
   constructor(
+    readonly code:
+      typeof BATCH_EXCEEDS_FAMILY_ROOM | typeof BATCH_REPEATS_ONE_IDEA,
     message: string,
     readonly maxTargetCount: number,
   ) {
     super(message);
-    this.name = 'BatchExceedsFamilyRoomError';
+    this.name = 'BatchTooBigError';
   }
 }
+
+const repeatsOneIdea = (details?: Record<string, unknown>) => {
+  const fits = Number(details?.maxTargetCount ?? 0);
+  const names = (
+    (details?.families ?? []) as Array<{ familyKey: string; name?: string }>
+  ).map((family) => family.name ?? family.familyKey);
+  return new BatchTooBigError(
+    BATCH_REPEATS_ONE_IDEA,
+    `أفكار «مين أقرب» المختلفة هنا تكفي لدفعة من ${fits}، وأكثر من كذا تتكرر نفس الفكرة بشكل ثاني (${names.join('، ')}). اطلب ${fits}، أو أضف عوائل شكلها مختلف.`,
+    fits,
+  );
+};
 
 export interface PreflightDiagnostic {
   code: string;
@@ -668,10 +683,17 @@ export class EngineJobAdminService {
         error instanceof CreativePlannerError &&
         error.code === 'BATCH_EXCEEDS_FAMILY_ROOM'
       ) {
-        throw new BatchExceedsFamilyRoomError(
+        throw new BatchTooBigError(
+          BATCH_EXCEEDS_FAMILY_ROOM,
           error.message,
           Number(error.details?.maxTargetCount ?? 0),
         );
+      }
+      if (
+        error instanceof CreativePlannerError &&
+        error.code === BATCH_REPEATS_ONE_IDEA
+      ) {
+        throw repeatsOneIdea(error.details);
       }
       if (generationSpec.automatic) {
         throw error instanceof CreativePlannerError &&
@@ -2185,7 +2207,7 @@ export class EngineJobAdminService {
         ...(creditNotices.length ? { creditNotices } : {}),
       };
     } catch (error) {
-      if (error instanceof BatchExceedsFamilyRoomError) {
+      if (error instanceof BatchTooBigError) {
         return {
           resolvable: true,
           submissionReady: false,
@@ -2203,10 +2225,10 @@ export class EngineJobAdminService {
           budget,
           generatorSupported: true,
           diagnostic: {
-            code: BATCH_EXCEEDS_FAMILY_ROOM,
+            code: error.code,
             message: error.message,
           },
-          blockedCode: BATCH_EXCEEDS_FAMILY_ROOM,
+          blockedCode: error.code,
           blockedReason: error.message,
           maxTargetCount: error.maxTargetCount,
         };
@@ -2429,9 +2451,9 @@ export class EngineJobAdminService {
       const { plan: generationPlan, resolved: planResolved } =
         await this.resolveGenerationPlan(generationSpec, history).catch(
           (error) => {
-            if (error instanceof BatchExceedsFamilyRoomError) {
+            if (error instanceof BatchTooBigError) {
               throw new BadRequestException({
-                code: BATCH_EXCEEDS_FAMILY_ROOM,
+                code: error.code,
                 message: error.message,
                 maxTargetCount: error.maxTargetCount,
               });

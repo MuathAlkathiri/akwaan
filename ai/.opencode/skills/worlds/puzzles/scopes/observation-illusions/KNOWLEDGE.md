@@ -1828,7 +1828,9 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "They cross right of centre."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner, 2026-12-31: وين يلتقي الخطين هذي مفروض تتكنسل. ملغاة، لا تفتحها."
     },
     {
       "familyKey": "ink-colour",

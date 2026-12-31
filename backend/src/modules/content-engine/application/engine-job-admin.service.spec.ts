@@ -177,6 +177,41 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     expect(submit).not.toHaveBeenCalled();
   });
 
+  it('says in Arabic how many different ideas there are, and prices no fallback', async () => {
+    jest.restoreAllMocks();
+    const { service } = build('closest');
+    (service as any).historicalScreen = {
+      createSession: () => ({}),
+      loadHistoricalScope: jest.fn().mockResolvedValue({ status: 'COMPLETE' }),
+    };
+    const fallback = jest.fn();
+    (service as any).planner = {
+      planWithResolvedContext: jest.fn(async () => {
+        throw new CreativePlannerError(
+          'BATCH_REPEATS_ONE_IDEA',
+          'Only 3 question(s)',
+          {
+            maxTargetCount: 3,
+            families: [{ familyKey: 'battery-level', name: 'كم الشحن؟' }],
+          },
+        );
+      }),
+      plan: fallback,
+    };
+    const blocked = await service.preflight(request('closest'));
+    expect(blocked).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'BATCH_REPEATS_ONE_IDEA',
+      maxTargetCount: 3,
+    });
+    expect(blocked.blockedReason).toContain('اطلب 3');
+    expect(blocked.blockedReason).toContain('كم الشحن؟');
+    await expect(service.submit(request('closest'))).rejects.toMatchObject({
+      response: { code: 'BATCH_REPEATS_ONE_IDEA', maxTargetCount: 3 },
+    });
+    expect(fallback).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['paused', { pausedFamilyKeys: ['place-and-map', 'zombies-lab'] }],
     ['full', { fullFamilyKeys: ['weapon-from-image'] }],
