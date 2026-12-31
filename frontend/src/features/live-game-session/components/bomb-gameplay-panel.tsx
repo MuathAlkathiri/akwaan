@@ -81,9 +81,12 @@ function BombItemImage({
   url,
   altText,
   decoded,
+  grey,
 }: {
   url: string;
   altText: string;
+  /** Asked in black and white; the answer brings the colours back. */
+  grey: boolean;
   /** Already here: it is painted with the question, not after it. */
   decoded: HTMLImageElement | undefined;
 }) {
@@ -117,7 +120,7 @@ function BombItemImage({
           decoded={decoded}
           className={`block max-h-[min(424px,100cqh)] w-full object-contain ${
             state === "loaded" ? "opacity-100" : "opacity-0"
-          }`}
+          } ${grey ? "grayscale" : ""}`}
           onLoad={() => setState("loaded")}
           onError={() => setState("unavailable")}
         />
@@ -834,6 +837,7 @@ export function BombGameplayPanel({
         type: beat.mediaType,
         url: beat.mediaUrl,
         altText: beat.altText.trim() || beat.prompt,
+        grey: false,
       }
     : next;
   const mediaUrl = item.url ? getMediaUrl(item.url) : "";
@@ -992,6 +996,7 @@ export function BombGameplayPanel({
                             url={mediaUrl}
                             alt={pictureAlt}
                             decoded={pictureOf(mediaUrl)}
+                            grey={item.grey}
                           />
                         ),
                       }
@@ -1078,6 +1083,7 @@ export function BombGameplayPanel({
                   url={mediaUrl}
                   alt={pictureAlt}
                   decoded={pictureOf(mediaUrl)}
+                  grey={item.grey}
                 />
               ),
             }
@@ -1152,6 +1158,7 @@ export function BombGameplayPanel({
         url={mediaUrl}
         altText={item.altText}
         decoded={pictureOf(mediaUrl)}
+        grey={item.grey}
       />
     ) : item.type === "audio" && mediaUrl ? (
       <BombClip
@@ -1199,6 +1206,7 @@ function bombItemOf(runtime: GameplayRuntimeSnapshot) {
       item?.image?.altText?.trim() ||
       text(state.altText).trim() ||
       prompt,
+    grey: state.pictureGrey === true,
   };
 }
 

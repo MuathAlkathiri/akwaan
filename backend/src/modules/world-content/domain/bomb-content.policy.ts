@@ -64,6 +64,8 @@ export interface BombAuthoredItem {
   textCard?: boolean;
   /** `mechanicPayload.drawTags`: its family's bank is a checked list. */
   drawTags?: readonly string[];
+  /** Asked in black and white (`BLACK_AND_WHITE_PRESENTATION`). */
+  grey?: boolean;
 }
 
 /**
@@ -100,6 +102,8 @@ export interface BombRuntimeItem {
   acceptedAnswers: string[];
   /** Answered with a country or a currency: no other one may win it. */
   rivals?: SpokenRivals;
+  /** Its picture loses its colours until the answer is out. */
+  grey?: true;
 }
 
 /** Every failure surfaces as a coded issue so the admin sees what to fix. */
@@ -268,6 +272,7 @@ export function readBombItem(
       altText: media.altText ?? '',
       acceptedAnswers,
       ...(rivals ? { rivals } : {}),
+      ...(item.grey && media.type === 'image' ? { grey: true as const } : {}),
     },
   };
 }

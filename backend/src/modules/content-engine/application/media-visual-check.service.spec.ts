@@ -1189,6 +1189,41 @@ describe('MediaVisualCheckService', () => {
     });
   });
 
+  describe('a listed anime subject that is not a character', () => {
+    const promptFor = async (listedKind?: 'club-or-brand-mark' | 'person') => {
+      const { service, provider } = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          reason: 'ok',
+        },
+      });
+      await service.check({
+        ...request,
+        inGameSubject: {
+          realm: 'in-anime',
+          name: 'Akatsuki',
+          title: 'Naruto',
+          ...(listedKind ? { listedKind } : {}),
+        },
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string },
+      ];
+      return sent.prompt;
+    };
+
+    it('takes an emblem alone, which a character’s picture never is', async () => {
+      const mark = await promptFor('club-or-brand-mark');
+      expect(mark).toContain('exact emblem of Akatsuki');
+      expect(mark).not.toContain('a kanji/symbol alone');
+      for (const kind of ['person', undefined] as const)
+        expect(await promptFor(kind)).toContain('a kanji/symbol alone');
+    });
+  });
+
   describe('colour-hue extraction (colourTargetPart)', () => {
     it('converts vivid hex colours to 0..359 hue and rejects achromatic values', () => {
       expect(hexToChromaticHue('#FF0000')).toEqual({ hue: 0, hex: '#ff0000' });
