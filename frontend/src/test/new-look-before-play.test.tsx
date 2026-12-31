@@ -435,7 +435,10 @@ describe("small and narrow screens", () => {
     render(wrap(<MatchShell actor="controller">{null}</MatchShell>, board()));
     await waitFor(() => expect(api.getJoinAccess).toHaveBeenCalled());
     await act(async () => {});
-    expect(screen.queryByTestId("board-late-join")).toBeNull();
+    const corner = screen.getByTestId("board-late-join");
+    expect(within(corner).queryByTestId("qr-enlarge-trigger")).toBeNull();
+    // Whoever is far away is still let in from here.
+    expect(within(corner).getByTestId("far-friend")).toBeInTheDocument();
   });
 });
 

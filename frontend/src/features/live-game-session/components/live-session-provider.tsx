@@ -32,7 +32,10 @@ import {
 } from "../hooks/live-session-context";
 import { LiveSessionClockContext } from "../hooks/live-session-clock-context";
 import type { DrawingChannel } from "../eraser/eraser-client";
-import { LiveSessionSocket } from "../realtime/live-session-socket";
+import {
+  LiveSessionSocket,
+  type ViewerClosed,
+} from "../realtime/live-session-socket";
 import { liveSessionReducer } from "../state/live-session-reducer";
 
 export function LiveSessionProvider({
@@ -40,16 +43,24 @@ export function LiveSessionProvider({
   children,
   participantCredential,
   initialSnapshot,
+  viewer,
 }: {
   sessionId: string;
   children: ReactNode;
   participantCredential?: string;
   initialSnapshot?: import("../model").LiveSessionSnapshot;
+  /** A copy of the TV. It keeps one object for its whole life. */
+  viewer?: {
+    token: string;
+    copyId: string;
+    onClosed: (reason: ViewerClosed) => void;
+  };
 }) {
+  const watchOnly = Boolean(viewer);
   const initial = useQuery({
     queryKey: ["live-game-session", sessionId],
     queryFn: () => getLiveSession(sessionId),
-    enabled: Boolean(sessionId) && !participantCredential,
+    enabled: Boolean(sessionId) && !participantCredential && !watchOnly,
     initialData: initialSnapshot,
     staleTime: 0,
   });
@@ -105,7 +116,8 @@ export function LiveSessionProvider({
   }, []);
 
   useEffect(() => {
-    const token = participantCredential ?? authStorage.getToken();
+    const token =
+      viewer?.token ?? participantCredential ?? authStorage.getToken();
     if (!token) {
       dispatch({
         type: "error",
@@ -151,6 +163,9 @@ export function LiveSessionProvider({
         return !match || event.matchRevision > match.revision;
       },
       participant: Boolean(participantCredential),
+      ...(viewer
+        ? { viewer: { copyId: viewer.copyId, onClosed: viewer.onClosed } }
+        : {}),
       onDrawing: (event, args) =>
         drawingListeners.current.forEach((listener) => listener(event, args)),
     });
@@ -159,7 +174,7 @@ export function LiveSessionProvider({
       socket.disconnect();
       socketRef.current = undefined;
     };
-  }, [adoptSnapshot, participantCredential, sessionId]);
+  }, [adoptSnapshot, participantCredential, sessionId, viewer]);
 
   useEffect(() => {
     // A phone that slept, or changed network, can come back holding a
@@ -310,7 +325,7 @@ export function LiveSessionProvider({
 
   const command = useCallback(
     (action: string, options: LiveSessionCommandOptions = {}) => {
-      if (!state.snapshot) return;
+      if (!state.snapshot || watchOnly) return;
       socketRef.current?.command(`live-session:${action}`, {
         sessionId,
         expectedRevision: state.snapshot.revision,
@@ -319,7 +334,7 @@ export function LiveSessionProvider({
         ...options,
       });
     },
-    [sessionId, state.snapshot],
+    [sessionId, state.snapshot, watchOnly],
   );
 
   const bombProbe = useCallback(
@@ -335,14 +350,16 @@ export function LiveSessionProvider({
   const drawing = useMemo<DrawingChannel>(
     () => ({
       send: (event, ...args) =>
-        socketRef.current?.sendDrawing(event, ...args) ?? false,
+        watchOnly && event !== "draw:join"
+          ? false
+          : (socketRef.current?.sendDrawing(event, ...args) ?? false),
       listen: (listener) => {
         const listeners = drawingListeners.current;
         listeners.add(listener);
         return () => listeners.delete(listener);
       },
     }),
-    [],
+    [watchOnly],
   );
 
   const ryoChoice = useCallback(
@@ -364,6 +381,7 @@ export function LiveSessionProvider({
       options: GameplayCommandOptions = {},
       delivery?: GameplayCommandDelivery,
     ) => {
+      if (watchOnly) return;
       if (!state.snapshot?.gameplay || !socketRef.current) {
         // A caller following its command must hear that it never left;
         // everyone else keeps the old silent no-op.
@@ -402,7 +420,7 @@ export function LiveSessionProvider({
         delivery?.onOutcome,
       );
     },
-    [sessionId, state.snapshot],
+    [sessionId, state.snapshot, watchOnly],
   );
 
   // Fair-start: tell the server this surface has adopted the runtime and can
@@ -503,11 +521,11 @@ export function LiveSessionProvider({
       connectionEpoch,
       command,
       gameplayCommand,
-      bombProbe,
-      ryoChoice,
       drawing,
-      presentationReady,
-      presentationReadySocket,
+      // A copy says nothing of what it can show: nobody waits for it.
+      ...(watchOnly
+        ? { watchOnly }
+        : { bombProbe, ryoChoice, presentationReady, presentationReadySocket }),
       recordContentSignal: sendContentSignal,
       adoptSnapshot,
       resync,
@@ -540,6 +558,7 @@ export function LiveSessionProvider({
       startChallenge,
       switchOwnTeam,
       miniMatch,
+      watchOnly,
     ],
   );
 

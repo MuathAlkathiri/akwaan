@@ -566,6 +566,11 @@ function publicState(
       ? { resultJson: valid.resultJson }
       : {}),
   };
+  // The TV loads the song while the teams bid. A copy of it is watched by a
+  // player, who must not have the song before the seconds are bought.
+  if (actor?.screen && !actor.controller && phase === 'auction') {
+    delete (shared as { audioJson?: string }).audioJson;
+  }
   if (!actor?.teamId) return shared;
   const teamId = actor.teamId;
   const phoneSafe = { ...shared };

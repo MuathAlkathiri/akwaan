@@ -20,6 +20,12 @@ import { UpdateParticipantPresence } from '../application/update-participant-pre
 import { PresenceConnectionRegistry } from '../application/presence-connection.registry';
 import { ParticipantCredentialService } from '../application/participant-credential.service';
 import { LiveSessionActor } from '../application/live-session-actor';
+import { LiveSessionViewerLinks } from '../application/live-session-viewer-link.service';
+import {
+  ViewerClosedReason,
+  ViewerConnectionRegistry,
+} from '../application/viewer-connection.registry';
+import { isViewerToken } from '../domain/live-session-viewer-link';
 import { SetParticipantReadiness } from '../application/live-participant.use-cases';
 import {
   CancelLiveGameSession,
@@ -44,6 +50,10 @@ import {
   LiveSessionTurnMutationDto,
   SubscribeLiveSessionDto,
 } from './live-game-session.dto';
+import {
+  LiveSessionDomainError,
+  LiveSessionForbiddenError,
+} from '../domain/live-session.errors';
 import { GameplayRuntimeSocketFacade } from '../application/gameplay-runtime.socket-facade';
 import {
   BombProbeSocketDto,
@@ -67,6 +77,8 @@ interface LiveSocketData {
   subscribedParticipants: Map<string, string>;
   commandTimestamps: number[];
   lastHeartbeatAt?: number;
+  /** A copy of the TV only: which browser tab this is. */
+  copyId?: string;
 }
 interface LiveServerEvents {
   'live-session:error': (error: { code: string; message: string }) => void;
@@ -76,6 +88,9 @@ interface LiveServerEvents {
   }) => void;
   'live-session:snapshot': (snapshot: unknown) => void;
   'live-session:presence-recovery': (payload: { sessionId: string }) => void;
+  'live-session:viewer-closed': (payload: {
+    reason: ViewerClosedReason;
+  }) => void;
 }
 type LiveSocket = Socket<
   Record<string, never>,
@@ -132,6 +147,19 @@ function commandAck(result: unknown): unknown {
   } satisfies LiveSessionCommandAck;
 }
 
+/**
+ * All a copy of the TV may send. A list of what is allowed, so a command added
+ * later is refused without anybody remembering to refuse it.
+ */
+export const VIEWER_MESSAGES: ReadonlySet<string> = new Set([
+  'live-session:view',
+  'live-session:request-snapshot',
+  // The page's connection check; it answers the time and writes nothing.
+  'live-session:participant-heartbeat',
+  // «رسمسح»: the drawing as it is drawn. Sending into it is not on the list.
+  'draw:join',
+]);
+
 /** How long a socket asked to recover may stay before the server drops it. */
 export const PRESENCE_RECOVERY_FALLBACK_MS = 3_000;
 
@@ -181,13 +209,18 @@ export class LiveGameSessionsGateway
     private readonly interactions: GameplayInteractionUseCases,
     private readonly presenceConnections: PresenceConnectionRegistry,
     private readonly observers: GameplayObserverRegistry,
+    private readonly viewerLinks: LiveSessionViewerLinks,
+    private readonly viewers: ViewerConnectionRegistry,
   ) {}
 
   afterInit(namespace: Namespace): void {
     this.publisher.attach(namespace);
     namespace.use((socket, next) => {
       void this.authenticateSocket(socket as LiveSocket)
-        .then(() => next())
+        .then(() => {
+          this.holdViewerToWatching(socket as LiveSocket);
+          next();
+        })
         .catch(() => next(new Error('Unauthorized')));
     });
   }
@@ -207,6 +240,17 @@ export class LiveGameSessionsGateway
       const token = rawToken.startsWith('Bearer ')
         ? rawToken.slice(7)
         : rawToken;
+      if (isViewerToken(token)) {
+        const copyId: unknown = client.handshake.auth?.copyId;
+        if (typeof copyId !== 'string' || !/^[\w-]{8,64}$/.test(copyId)) {
+          throw new Error('Missing copy id');
+        }
+        client.data.actor = await this.viewerLinks.authenticate(token);
+        client.data.copyId = copyId;
+        client.data.subscribedParticipants = new Map();
+        client.data.commandTimestamps = [];
+        return;
+      }
       try {
         client.data.actor =
           await this.participantCredentials.authenticate(token);
@@ -225,7 +269,79 @@ export class LiveGameSessionsGateway
     }
   }
 
+  /** Before any handler: what is not on the list never reaches one. */
+  private holdViewerToWatching(client: LiveSocket): void {
+    if (client.data.actor.kind !== 'viewer') return;
+    client.use((packet: unknown[], next) => {
+      if (VIEWER_MESSAGES.has(String(packet[0]))) return next();
+      const refusal = {
+        code: 'VIEWER_READ_ONLY',
+        message: 'This screen can only watch',
+      };
+      client.emit('live-session:error', refusal);
+      const acknowledge = packet.at(-1);
+      if (typeof acknowledge === 'function') {
+        (acknowledge as (details: typeof refusal) => void)(refusal);
+      }
+    });
+  }
+
+  /**
+   * A copy of the TV starts watching. No presence is written: the room neither
+   * counts it as its TV nor as a phone, and nothing ever waits for it.
+   */
+  @SubscribeMessage('live-session:view')
+  view(
+    @ConnectedSocket() client: LiveSocket,
+    @MessageBody() body: SubscribeLiveSessionDto,
+  ) {
+    return this.respond(client, async () => {
+      const { actor, copyId } = client.data;
+      if (
+        actor.kind !== 'viewer' ||
+        !copyId ||
+        actor.sessionId !== body.sessionId
+      ) {
+        throw new LiveSessionForbiddenError();
+      }
+      const claimed = this.viewers.claim(actor.sessionId, copyId, {
+        socketId: client.id,
+        close: (reason) => {
+          client.emit('live-session:viewer-closed', { reason });
+          client.disconnect();
+        },
+      });
+      if (!claimed) {
+        throw new LiveSessionDomainError(
+          'VIEWER_LIMIT',
+          'This room has as many copies open as it may',
+        );
+      }
+      try {
+        // In the room first, so no change falls between the two.
+        await client.join(this.room(actor.sessionId));
+        const snapshot = await this.viewerLinks.watch(actor);
+        // Named by nobody: `draw:*` lets it watch and has no player to draw as.
+        client.data.subscribedParticipants.set(actor.sessionId, '');
+        client.emit('live-session:snapshot', snapshot);
+        return { ok: true };
+      } catch (error) {
+        this.viewers.release(actor.sessionId, copyId, client.id);
+        await client.leave(this.room(actor.sessionId));
+        throw error;
+      }
+    });
+  }
+
   handleDisconnect(client: LiveSocket): void {
+    if (client.data.actor?.kind === 'viewer') {
+      this.viewers.release(
+        client.data.actor.sessionId,
+        client.data.copyId ?? '',
+        client.id,
+      );
+      return;
+    }
     // Unregister before removing presence, so the ownership tick never sees a
     // live registration without its entry (or an entry it would call orphaned
     // while this removal is still in flight).
@@ -413,6 +529,9 @@ export class LiveGameSessionsGateway
     @MessageBody() body: SubscribeLiveSessionDto,
   ) {
     return this.respond(client, async () => {
+      if (client.data.actor?.kind === 'viewer') {
+        return { serverTimestamp: new Date().toISOString() };
+      }
       const participantId = client.data.subscribedParticipants.get(
         body.sessionId,
       );
@@ -941,6 +1060,8 @@ export class LiveGameSessionsGateway
 
   /** Of the room this socket is in; a socket in none has no room to report. */
   private reportRefusal(client: LiveSocket, code: string): void {
+    // A copy commands nothing, so what it is refused says nothing of the Match.
+    if (client.data.actor?.kind === 'viewer') return;
     const sessionId = [...client.data.subscribedParticipants.keys()].at(-1);
     if (sessionId) this.observers.notifyCommandRefused({ sessionId, code });
   }
