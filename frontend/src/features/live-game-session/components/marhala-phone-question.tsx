@@ -116,7 +116,7 @@ export function MarhalaPhoneChoose({
   const copy = useMarhalaCopy();
   return (
     <QuestionFrame testId="marhala-phone-level">
-      <QuestionStage>
+      <QuestionStage className={styles.choose ?? ""}>
         {board}
         <QuestionTitle main>{copy.choose}</QuestionTitle>
         {/* The board says where they stand. */}

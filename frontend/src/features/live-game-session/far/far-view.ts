@@ -8,6 +8,8 @@ import { readEkshifniView } from "../match/ekshifni.presentation";
 import { readEraserView } from "../match/eraser.presentation";
 import { readMarhalaView } from "../match/marhala.presentation";
 import { readMovingXoView } from "../match/moving-xo.presentation";
+import { readOddPieceHotspotView } from "../match/odd-piece.presentation";
+import { readQassaAtharView } from "../match/qassa-athar.presentation";
 import { phoneCanAct } from "../match/phone-turn";
 import { readPicker } from "../match/next-pick";
 import type { GameplayRuntimeSnapshot, LiveSessionSnapshot } from "../model";
@@ -183,6 +185,28 @@ export function copyStandsUp(
         (view.phase === "playing" && !view.hasSeenPhoto)
       );
     }
+    // The picture is searched and touched on the phone, by a teammate too.
+    case "odd-piece": {
+      const view = readOddPieceHotspotView(runtime.modeState ?? {});
+      return (
+        !view.modifiedImage ||
+        (view.phase !== "open" && view.phase !== "answering")
+      );
+    }
+    // The whole list of animals to pick from, for the side that guesses.
+    case "qassa-athar": {
+      const view = readQassaAtharView(runtime.modeState ?? {});
+      return view.phase !== "awaiting_guess" || !view.isActiveTeam;
+    }
+    // Every clue so far and the answer under them, until this side is done.
+    case "one-clue":
+      return (
+        state.phase !== "collecting" ||
+        state.ownAnswerLocked === true ||
+        (read<string[]>(state.eliminatedTeamIdsJson) ?? []).includes(
+          String(state.actorTeamId ?? ""),
+        )
+      );
     case "first-note":
     case "la-tahriqha":
       return !phoneCanAct(runtime);

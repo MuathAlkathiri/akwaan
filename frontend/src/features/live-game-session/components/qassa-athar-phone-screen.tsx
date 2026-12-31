@@ -330,7 +330,10 @@ export function QassaAtharPhoneWait({
 }) {
   const copy = useQassaAtharCopy();
   return (
-    <QuestionFrame testId="qassa-athar-phone-wait">
+    <QuestionFrame
+      testId="qassa-athar-phone-wait"
+      className={styles.wait ?? ""}
+    >
       <QuestionStage className={styles.wide ?? ""}>
         <QuestionTitle main>{title ?? QUESTION}</QuestionTitle>
         {line && <QuestionLine>{line}</QuestionLine>}

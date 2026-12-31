@@ -1,4 +1,6 @@
 /* «خمّن المخفي» inside the phone's question frame. */
+/* A doubled name wins over the frame's own rule on the same element, whichever
+   style file the page happens to load last. */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -17,7 +19,7 @@
 }
 
 /* The guessing phone: the clues take what they need, the list all the rest. */
-.stage {
+.stage.stage {
   max-height: 54%;
   flex: 0 1 auto;
 }
@@ -25,7 +27,7 @@
   gap: 8px;
   padding-bottom: 54px;
 }
-.sheet {
+.sheet.sheet {
   min-height: 0;
   flex: 1 1 0;
 }
@@ -179,7 +181,7 @@
 }
 
 /* With the keyboard open the clues step aside for the list. */
-[data-keyboard] > .stage {
+[data-keyboard] > .stage.stage {
   flex: none;
 }
 [data-keyboard] > .stage > :last-child {
@@ -190,11 +192,18 @@
   overflow: hidden;
   visibility: hidden;
 }
-[data-keyboard] > .sheet {
+[data-keyboard] > .sheet.sheet {
   flex: 1 1 0;
 }
 
 @media (max-height: 680px) and (max-width: 499px) {
+  /* Under the TV's copy a long list of clues has the character's room. */
+  :global([data-far-copy="up"])
+    .wait:has(.chips li:nth-child(8))
+    [data-testid="question-sheet"]
+    [aria-hidden][data-size] {
+    display: none;
+  }
   .table > * {
     min-height: 32px;
   }
@@ -203,7 +212,7 @@
   }
 }
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
-  .stage {
+  .stage.stage {
     max-height: none;
     flex: 1 1 0;
   }
@@ -214,7 +223,7 @@
   .wide > :last-child {
     padding-inline-end: 62px;
   }
-  .sheet {
+  .sheet.sheet {
     flex: none;
   }
 }
