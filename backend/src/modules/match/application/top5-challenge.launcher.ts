@@ -6,12 +6,18 @@ import {
 } from '../../live-game-sessions/domain/gameplay-runtime.repository';
 import { GameplayRuntimeState } from '../../live-game-sessions/domain/gameplay-runtime';
 import {
-  TOP5_MODE_KEY,
-  Top5Result,
   TOP5_KEEP_OR_GIVE_PLUGIN,
+  Top5Result,
 } from '../../live-game-sessions/domain/top5-keep-or-give.plugin';
 import {
+  TOP5_TRAPS_PLUGIN,
+  TOP5_TRAPS_VERSION,
+  Top5TrapsResult,
+} from '../../live-game-sessions/domain/top5-traps.plugin';
+import {
   ChallengeAnswerMode,
+  TOP5_MAX_TOPIC_COUNT,
+  TOP5_SLUG,
   TOP5_VARIANT,
 } from '../../world-content/domain/world-content.constants';
 import { MATCH_CONTENT_CARDINALITY } from '../domain/match.constants';
@@ -31,31 +37,28 @@ import {
 /**
  * أفضل 5, as a Match board slot.
  *
- * One continuous content item, delegated to StartTop5. The mechanic owns its
- * deck, its participant rotation, and its internal 0–5 result; this adapter only
- * binds, recognises the terminal state, and hands the Match a summary it can
- * render a reveal from.
+ * One content item per topic: two, and a third for a level score, drawn when the
+ * unseen pool allows it. The mechanic owns its topics, its turns and its
+ * verdict; this adapter binds, recognises the terminal state, and hands the
+ * Match a summary.
  */
 @Injectable()
 export class Top5ChallengeLauncher
   implements MatchChallengeLauncher, OnModuleInit
 {
-  readonly key = TOP5_MODE_KEY;
+  readonly key = TOP5_SLUG;
 
   /**
-   * One continuous item, and phones.
-   *
-   * `decide-card` is authorised `active-participant`: a named player on the
-   * acting team, from their own phone. The controller can only skip a stuck
-   * card, so the mechanic genuinely cannot be played without phones.
+   * One item is the floor, so a Scope that could play before still can; three
+   * is what the rules want. Phones, because traps are planted in secret on them.
    */
   readonly launchRequirements = {
-    contentItemCount: MATCH_CONTENT_CARDINALITY[TOP5_MODE_KEY],
+    contentItemCount: MATCH_CONTENT_CARDINALITY[TOP5_SLUG],
+    preferredContentItemCount: TOP5_MAX_TOPIC_COUNT,
     requiresPhones: true,
     /**
-     * One phone per team, no upper bound. Cards alternate between the teams, so
-     * each team needs at least one connected player to hold its rotation; more
-     * players simply take turns being the decision-maker.
+     * One phone per team, no upper bound: each team plants and picks from a
+     * phone, and more players take turns.
      */
     readiness: {
       minParticipantsPerTeam: 1,
@@ -81,17 +84,18 @@ export class Top5ChallengeLauncher
 
   supports(input: { challengeTypeSlug: string; runtimeKey?: string }): boolean {
     return (
-      input.runtimeKey === TOP5_MODE_KEY ||
-      input.challengeTypeSlug === TOP5_MODE_KEY
+      input.runtimeKey === TOP5_SLUG ||
+      input.challengeTypeSlug === TOP5_SLUG
     );
   }
 
   async validateLaunch(context: MatchChallengeLaunchContext): Promise<void> {
-    const required = MATCH_CONTENT_CARDINALITY[TOP5_MODE_KEY];
-    if (context.contentItemIds.length !== required) {
+    const required = MATCH_CONTENT_CARDINALITY[TOP5_SLUG];
+    const count = context.contentItemIds.length;
+    if (count < required || count > TOP5_MAX_TOPIC_COUNT) {
       throw new MatchDomainError(
         'TOP5_REQUIRES_ONE_ITEM',
-        `Top 5 needs exactly ${required} content item`,
+        `Top 5 needs ${required} to ${TOP5_MAX_TOPIC_COUNT} content items`,
       );
     }
   }
@@ -104,7 +108,7 @@ export class Top5ChallengeLauncher
       actorId: context.actorId,
       worldId: context.worldId,
       challengeTypeId: context.challengeTypeId,
-      contentItemId: context.contentItemIds[0],
+      contentItemIds: context.contentItemIds,
       ...(context.startingTeamId
         ? { startingTeamId: context.startingTeamId }
         : {}),
@@ -119,20 +123,25 @@ export class Top5ChallengeLauncher
     return { runtimeId: runtime.id };
   }
 
-  /** Terminal once the tenth card has been decided. */
   /** Delegated to the mechanic, which alone knows what it has presented. */
   presentedContentItemIds(input: {
     runtime: GameplayRuntimeState;
     orderedContentItemIds: readonly string[];
   }): string[] {
     const runtimeState = input.runtime.runtimeState;
-    if (!runtimeState || !TOP5_KEEP_OR_GIVE_PLUGIN.presentedContentItemIds)
-      return [];
-    return TOP5_KEEP_OR_GIVE_PLUGIN.presentedContentItemIds({
-      runtimeState,
-      roundState: input.runtime.activeRound?.modeState ?? {},
-      orderedContentItemIds: input.orderedContentItemIds,
-    });
+    if (!runtimeState) return [];
+    // A challenge begun under the earlier rules still finishes under them.
+    const plugin =
+      input.runtime.modeVersion === TOP5_TRAPS_VERSION
+        ? TOP5_TRAPS_PLUGIN
+        : TOP5_KEEP_OR_GIVE_PLUGIN;
+    return (
+      plugin.presentedContentItemIds?.({
+        runtimeState,
+        roundState: input.runtime.activeRound?.modeState ?? {},
+        orderedContentItemIds: input.orderedContentItemIds,
+      }) ?? []
+    );
   }
 
   detectTerminal(runtime: GameplayRuntimeState): boolean {
@@ -143,65 +152,63 @@ export class Top5ChallengeLauncher
   }
 
   /**
-   * Everything the result screen needs, and the reveal order among it.
+   * Both topics whole — ranks, figures and both teams' traps — because nothing
+   * of them is secret once the challenge is over.
    *
-   * The order was minted server side when the runtime started and withheld from
-   * every projection until now; it travels here so the ChallengeResult owns it
-   * permanently and a refreshed reveal replays identically.
+   * A challenge that began under the earlier rules (kept and given cards) hands
+   * over its own record, for the reveal that still knows how to show it.
    */
   buildCompletionSummary(
     runtime: GameplayRuntimeState,
   ): MatchChallengeCompletionSummary {
     const raw = runtime.runtimeState?.resultJson;
-    let result: Partial<Top5Result> = {};
+    let result: Partial<Top5TrapsResult> & Partial<Top5Result> = {};
     if (typeof raw === 'string' && raw) {
       try {
-        result = JSON.parse(raw) as Top5Result;
+        result = JSON.parse(raw) as typeof result;
       } catch {
         result = {};
       }
     }
-    // A decision was right when it kept a real entry or gave a trap away;
-    // giving a trap away is planting it on the other team: «بياع الوهم».
-    const isTrap = new Map(
-      (result.entries ?? []).map((entry) => [entry.id, entry.rank === null]),
-    );
-    const decided = (result.ownership ?? []).filter(
-      (turn) => turn.decidedByParticipantId,
-    );
+    const topics = result.topics ?? [];
     return {
       challengeKey: this.key,
-      winnerTeamId: result.winnerTeamId,
-      // The 3-2 that decided it. Provenance on the Match point, never a score.
-      ...(result.top5Counts ? { mechanicSummary: result.top5Counts } : {}),
+      winnerTeamId: result.winnerTeamId ?? undefined,
+      ...(result.totals ? { mechanicSummary: result.totals } : {}),
       details: {
-        title: runtime.runtimeState?.title ?? '',
-        rankingBasis: runtime.runtimeState?.rankingBasis ?? '',
-        sourceLabel: runtime.runtimeState?.sourceLabel ?? '',
-        entries: result.entries ?? [],
-        ownership: result.ownership ?? [],
-        top5Counts: result.top5Counts ?? {},
-        trapCounts: result.trapCounts ?? {},
-        revealOrder: result.revealOrder ?? [],
         winnerTeamId: result.winnerTeamId ?? null,
+        ...(result.rules === 'traps'
+          ? {
+              rules: result.rules,
+              topics,
+              totals: result.totals ?? {},
+              decidedBy: result.decidedBy ?? null,
+            }
+          : {
+              title: runtime.runtimeState?.title ?? '',
+              rankingBasis: runtime.runtimeState?.rankingBasis ?? '',
+              sourceLabel: runtime.runtimeState?.sourceLabel ?? '',
+              entries: result.entries ?? [],
+              ownership: result.ownership ?? [],
+              top5Counts: result.top5Counts ?? {},
+              trapCounts: result.trapCounts ?? {},
+              revealOrder: result.revealOrder ?? [],
+            }),
         playerStats: tallyPlayerStats(
-          decided.map((turn) => ({
-            participantId: turn.decidedByParticipantId,
-            correct:
-              (turn.action === 'give') === (isTrap.get(turn.entryId) === true),
-            at: turn.decidedAt,
-          })),
-        ),
-        titleStat: sumByParticipant(
-          decided
-            .filter(
-              (turn) =>
-                turn.action === 'give' && isTrap.get(turn.entryId) === true,
-            )
-            .map((turn) => ({
-              participantId: turn.decidedByParticipantId,
-              value: 1,
+          topics
+            .flatMap((topic) => topic.opened)
+            .map((opening) => ({
+              participantId: opening.participantId,
+              correct: opening.kind === 'real',
+              at: opening.at,
             })),
+        ),
+        // «بياع الوهم»: whose traps the other team fell in.
+        titleStat: sumByParticipant(
+          (result.catches ?? []).map(({ participantId, count }) => ({
+            participantId,
+            value: count,
+          })),
         ),
       },
     };

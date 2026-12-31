@@ -7,7 +7,6 @@ import {
 } from "@tanstack/react-query";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
-import { Top5ResultReveal } from "../live-game-session/match/components/top5-result-reveal";
 import styles from "./scene.module.css";
 import { LiveSessionContext } from "../live-game-session/hooks/live-session-context";
 import { LiveSessionClockContext } from "../live-game-session/hooks/live-session-clock-context";
@@ -64,9 +63,9 @@ const captions = {
     "اللي تخلص ساعته والقنبلة عنده يخسر التحدي.",
   ],
   "top-5": [
-    "تطلع بطاقة: تحتفظون فيها، ولا تدسّونها على الخصم؟ لكل فريق 5 أماكن، وإذا امتلأت يروح الباقي للثاني.",
-    "البطاقات تنكشف وحدة وحدة. كل بطاقة عندكم من أفضل 5 تعطيكم نقطة.",
-    "الأكثر نقاط بعد كشف البطاقات العشر يفوز بالتحدي.",
+    "قدامكم 10 أسماء، 5 منها بس من أفضل 5. كل فريق يزرع 3 أفخاخ بالسر على أسماء مو منهم.",
+    "كل دور تفتحون اسم واحد. من الخمسة؟ لكم نقطة. طحتوا في فخ خصمكم؟ له نقطتين.",
+    "الأكثر نقاط بعد موضوعين يفوز بالتحدي، ولو تعادلتوا يحسمها موضوع ثالث.",
   ],
   combo: [
     "فريق يجاوب أسئلة ورا بعض، وكل جواب صح يزيد رصيده.",
@@ -139,8 +138,8 @@ const deviceRoles = {
     ["يشوف النتيجة", "يشوف النتيجة"],
   ],
   "top-5": [
-    ["القائد يقرر", "ينتظر دوره"],
-    ["يتابع الكشف", "يتابع الكشف"],
+    ["يزرع الأفخاخ", "يزرع الأفخاخ"],
+    ["يتابع الشاشة", "يتابع الشاشة"],
     ["يشوف النتيجة", "يشوف النتيجة"],
   ],
   combo: [
@@ -423,15 +422,7 @@ function Surface({
       case "bomb":
         return <BombGameplayPanel runtime={runtime} />;
       case "top-5":
-        // Step 2 is the reveal itself, card by card, on the shared screen.
-        return !team && step === 1 && snapshot.match?.challengeResult ? (
-          <Top5ResultReveal
-            result={snapshot.match.challengeResult}
-            snapshot={snapshot}
-          />
-        ) : (
-          <Top5Panel runtime={runtime} />
-        );
+        return <Top5Panel runtime={runtime} />;
       case "ekshifni":
         return (
           <EkshifniGameplayPanel

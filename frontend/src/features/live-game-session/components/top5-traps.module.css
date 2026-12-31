@@ -1,0 +1,495 @@
+/* «ازرعوا الفخ»: the ten names on the room's screen and on a phone, and the
+   moment a trap bites. */
+
+/* ── the room's screen ─────────────────────────────────────────────────── */
+.field {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 0;
+  grid-template-columns: 196px minmax(0, 1fr) 196px;
+  gap: 20px;
+  width: 100%;
+  max-width: 1376px;
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding-inline: 26px;
+}
+.team {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 16px 10px;
+  border-radius: 26px;
+  color: var(--look-on);
+  text-align: center;
+}
+.team[data-on="true"] {
+  background: var(--look-cream);
+  color: var(--look-ink);
+  --look-on: var(--look-ink);
+  --look-on-soft: #4a4668;
+}
+.teamCharacter {
+  display: block;
+  width: 150px;
+  height: 150px;
+}
+.teamName {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  font: 400 25px/1.3 var(--look-title-font);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.teamName[data-long="true"] {
+  font-size: 20px;
+}
+.score {
+  min-width: 112px;
+  box-sizing: border-box;
+  padding: 6px 12px 2px;
+  border-radius: 20px;
+  font: 900 58px/1.15 var(--look-number-font);
+}
+.status {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--look-on-soft);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.status svg {
+  width: 38px;
+  flex: none;
+}
+.cards {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 10px 10px 12px;
+  border-radius: 22px;
+  background: var(--look-cream);
+  color: var(--look-ink);
+  text-align: center;
+}
+.card[data-state="wrong"],
+.card[data-state="trap"] {
+  background: #45454e;
+  color: #fff;
+}
+.card[data-state="missed"] {
+  background: var(--look-gold);
+}
+.card[data-slot="1"],
+.name[data-slot="1"] {
+  background: hsl(var(--team-1-fill));
+  color: hsl(var(--team-1-fill-foreground));
+}
+.card[data-slot="2"],
+.name[data-slot="2"] {
+  background: hsl(var(--team-2-fill));
+  color: hsl(var(--team-2-fill-foreground));
+}
+/* The traps stand above the name, never on it. */
+.card[data-planted="true"] {
+  padding-top: 46px;
+}
+.card strong {
+  font-family: var(--look-title-font);
+  font-weight: 400;
+}
+.label {
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  align-items: center;
+  justify-content: center;
+}
+.told {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.told b {
+  display: block;
+  font: 400 27px/1.25 var(--look-title-font);
+}
+.sprung {
+  width: 104px;
+  flex: none;
+}
+.planted {
+  position: absolute;
+  top: 10px;
+  display: flex;
+  gap: 4px;
+  inset-inline-end: 10px;
+}
+.planted svg {
+  width: 50px;
+}
+.held {
+  z-index: 1;
+  box-shadow: 0 0 0 5px var(--look-gold);
+  animation: held 0.16s linear infinite;
+}
+@keyframes held {
+  25% {
+    transform: translateX(-4px) rotate(-1deg);
+  }
+  75% {
+    transform: translateX(4px) rotate(1deg);
+  }
+}
+.turned {
+  animation: turned 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes turned {
+  from {
+    transform: scale(0.72);
+  }
+}
+.foot {
+  display: flex;
+  min-height: 66px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 4px 24px;
+  color: var(--look-on);
+  font: 400 30px/1.3 var(--look-title-font);
+  text-align: center;
+}
+.foot[data-end="true"] {
+  font-size: 38px;
+}
+
+/* ── the trap, or a plain miss, over everything ────────────────────────── */
+.call {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  border-radius: 28px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 0 40px;
+  background: rgb(20 18 34 / 0.78);
+  color: #fff;
+  text-align: center;
+  animation: fade 0.2s;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.duo {
+  display: flex;
+  height: 264px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 70px;
+}
+.duo > * {
+  width: 206px;
+  height: 206px;
+}
+.laughing {
+  animation: laughing 0.28s ease-in-out infinite alternate;
+}
+@keyframes laughing {
+  to {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+.bitten {
+  position: relative;
+  animation: held 0.12s linear 0.45s 6;
+}
+.snap {
+  position: absolute;
+  top: -66px;
+  left: 50%;
+  width: 168px;
+  translate: -50% 0;
+  animation: snap 0.45s cubic-bezier(0.5, 0, 1, 0.6) both;
+}
+.snap svg {
+  display: block;
+  width: 100%;
+}
+@keyframes snap {
+  from {
+    transform: translateY(-420px);
+  }
+}
+.word {
+  display: block;
+  font-size: 146px;
+  line-height: 1.12;
+  rotate: -4deg;
+  animation: turned 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.said {
+  margin: 0;
+  padding: 7px 26px 5px;
+  border-radius: 18px;
+  background: var(--look-ink);
+  font-size: 33px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ── the phone ─────────────────────────────────────────────────────────── */
+.names {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-auto-rows: minmax(clamp(44px, 7.3dvh, 62px), auto);
+  gap: clamp(6px, 1dvh, 9px);
+}
+.name {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  padding: 5px 8px 3px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.14);
+  color: var(--look-ink);
+  font: 400 19px/1.18 var(--look-title-font);
+  overflow-wrap: anywhere;
+  text-align: center;
+  touch-action: manipulation;
+}
+.name[data-long="true"] {
+  font-size: 16px;
+}
+.name small {
+  font: 800 14px/1.35 var(--font-play, inherit);
+}
+button.name:active:not(:disabled) {
+  scale: 0.97;
+}
+.name[data-state="chosen"] {
+  background: var(--look-purple);
+  box-shadow: none;
+  color: #fff;
+}
+.name[data-state="wrong"],
+.name[data-state="trap"] {
+  background: #d8d5cf;
+  box-shadow: none;
+  color: #55516a;
+}
+/* A team's blue name stands apart on the same team's blue sheet. */
+.name[data-state="real"] {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.55);
+}
+.name[data-sent="true"] {
+  box-shadow: inset 0 0 0 3px var(--look-gold-deep);
+}
+.look {
+  min-height: 44px;
+  align-self: center;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.counts {
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.counts span {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+.counts bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.counts b {
+  font: 900 21px/1 var(--look-number-font);
+}
+.phoneDuo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 26px;
+  padding-top: 44px;
+}
+.phoneDuo .bitten,
+.phoneDuo .laughing {
+  width: 122px;
+  height: 122px;
+}
+.phoneDuo .snap {
+  top: -42px;
+  width: 104px;
+}
+.phoneWord {
+  font-size: 62px;
+  line-height: 1.15;
+  rotate: -3deg;
+}
+.trapList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trapList li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--look-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: start;
+}
+.trapList b {
+  display: block;
+  font-weight: 800;
+}
+
+/* A long topic, or a short phone, takes its room from the names' height. */
+.names[data-tight="true"] {
+  grid-auto-rows: minmax(46px, auto);
+  gap: 6px;
+}
+@media (max-height: 690px) and (orientation: portrait) {
+  .names,
+  .names[data-tight="true"] {
+    grid-auto-rows: minmax(44px, auto);
+    gap: 5px;
+  }
+  .name {
+    padding-block: 3px 1px;
+    font-size: 16px;
+  }
+  .name[data-long="true"] {
+    font-size: 14px;
+  }
+  .name small {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .phoneDuo {
+    padding-top: 34px;
+  }
+  .phoneDuo .bitten,
+  .phoneDuo .laughing {
+    width: 100px;
+    height: 100px;
+  }
+  .phoneDuo .snap {
+    top: -34px;
+    width: 88px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .names {
+    grid-auto-rows: minmax(40px, auto);
+    gap: 5px;
+  }
+  .look {
+    min-height: 36px;
+  }
+  .phoneDuo {
+    padding-top: 30px;
+  }
+  .phoneDuo .bitten,
+  .phoneDuo .laughing {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .held,
+  .turned,
+  .call,
+  .laughing,
+  .bitten,
+  .snap,
+  .word {
+    animation: none;
+  }
+}
+
+/* The smallest phones: the ten names leave little room for the heading, and
+   what to do now must be read before the rest. */
+@media (max-height: 600px) and (orientation: portrait) {
+  .ask h1[data-size="long"] {
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .ask h1[data-size="long"] ~ h2 {
+    margin-top: 0;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .ask h1[data-size="long"] ~ p {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  /* No room for the hint under the longest topic; who chooses stays. */
+  .ask h1[data-size="long"] ~ p:not([data-testid]) {
+    display: none;
+  }
+}

@@ -135,10 +135,11 @@ export interface Top5TutorialEntry {
   rank: number | null;
 }
 
-export interface Top5TutorialDecision {
-  action: "keep" | "give";
-}
-
+/**
+ * One list of ten names. The lesson plays the same short round on whatever
+ * list was written (`top5-demo-scenario.ts`), so a lesson saved under the
+ * earlier rules teaches these ones too: its decisions are not read.
+ */
 export interface Top5TutorialScenario {
   kind: "top-5";
   version: 1;
@@ -147,24 +148,10 @@ export interface Top5TutorialScenario {
   rankingBasis: string;
   sourceLabel: string;
   entries: Top5TutorialEntry[];
-  decisions: Top5TutorialDecision[];
   startingTeam: "team-a" | "team-b";
-  instruction?: string;
   caption?: string;
   outcome: {
     entries: Top5TutorialEntry[];
-    ownership: Array<{
-      turn: number;
-      entryId: string;
-      actingTeam: "team-a" | "team-b";
-      ownerTeam: "team-a" | "team-b";
-      action: "keep" | "give";
-      /** The other team had its five, so nobody decided this one. */
-      resolutionReason?: "auto-placed";
-    }>;
-    top5Counts: Record<"team-a" | "team-b", number>;
-    trapCounts: Record<"team-a" | "team-b", number>;
-    revealOrder: string[];
     winnerTeam: "team-a" | "team-b";
     matchPointDelta: 1;
     reason: "top-5.win";

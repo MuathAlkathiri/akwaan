@@ -92,11 +92,10 @@ export const SCOPED_TUTORIAL_FIELD_CLASSIFICATION: Record<
       'rankingBasis',
       'sourceLabel',
       'entries',
-      'instruction',
       'caption',
     ],
-    flowLocked: ['startingTeam', 'decisions'],
-    derivedOrValidated: ['outcome', 'ownership', 'top5Counts', 'trapCounts'],
+    flowLocked: ['startingTeam'],
+    derivedOrValidated: ['outcome'],
   },
   combo: {
     exampleEditable: [
@@ -349,25 +348,12 @@ export function validateScopedTutorialFlow(
       const value = input as Extract<TutorialScenarioInput, { kind: 'top-5' }>;
       const base = baseline as
         Extract<TutorialScenarioInput, { kind: 'top-5' }> | null | undefined;
-      const decisions = base?.decisions ?? [
-        { action: 'keep' },
-        { action: 'give' },
-        { action: 'keep' },
-        { action: 'give' },
-        { action: 'give' },
-        { action: 'keep' },
-        { action: 'give' },
-        { action: 'give' },
-        { action: 'keep' },
-        { action: 'keep' },
-      ];
       locked(
         issues,
         'startingTeam',
         value.startingTeam,
         base?.startingTeam ?? 'team-a',
       );
-      locked(issues, 'decisions', value.decisions, decisions);
     }
   }
 

@@ -7,6 +7,7 @@ import { LiveSessionDomainError } from './live-session.errors';
 import { BOMB_GAMEPLAY_PLUGIN } from './bomb-gameplay.plugin';
 import { RYO_GAMEPLAY_PLUGIN } from './ryo-gameplay.plugin';
 import { TOP5_KEEP_OR_GIVE_PLUGIN } from './top5-keep-or-give.plugin';
+import { TOP5_TRAPS_PLUGIN } from './top5-traps.plugin';
 import { RAKKIBHA_PLUGIN } from './rakkibha.plugin';
 import { COMBO_GAMEPLAY_PLUGIN } from './combo-gameplay.plugin';
 import { CLOSEST_GAMEPLAY_PLUGIN } from './closest-gameplay.plugin';
@@ -46,6 +47,12 @@ export class GameplayModeRegistry {
         TOP5_KEEP_OR_GIVE_PLUGIN.version,
       ),
       TOP5_KEEP_OR_GIVE_PLUGIN,
+    ],
+    // Version 1 stays only so a challenge that was running when the rules
+    // changed can finish; nothing starts it any more.
+    [
+      this.registryKey(TOP5_TRAPS_PLUGIN.key, TOP5_TRAPS_PLUGIN.version),
+      TOP5_TRAPS_PLUGIN,
     ],
     [
       this.registryKey(RAKKIBHA_PLUGIN.key, RAKKIBHA_PLUGIN.version),

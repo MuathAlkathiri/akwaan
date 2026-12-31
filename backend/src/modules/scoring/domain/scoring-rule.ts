@@ -146,7 +146,7 @@ export const SCORING_RULE_DECLARATIONS: readonly ScoringRuleDeclaration[] = [
   {
     id: SCORING_RULE_IDS.TOP5_RESULT,
     description:
-      'Awards exactly one Match point to the team owning more of the five real Top 5 entries. Five entries between two teams cannot tie.',
+      'Awards exactly one Match point to the team that won the Top 5 challenge.',
     perfectClearBonusEligible: false,
     allowsNegativeDelta: false,
     requiresMechanicBinding: false,

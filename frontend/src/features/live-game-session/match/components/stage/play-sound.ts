@@ -58,7 +58,9 @@ export type PlaySoundName =
   | "fanfare"
   | "draw"
   | "clap"
-  | "cheer";
+  | "cheer"
+  | "trap"
+  | "laugh";
 
 type Out = AudioNode;
 
@@ -507,6 +509,27 @@ const RECIPES: Record<
     [523.25, 659.25, 783.99].forEach((f, i) =>
       note(c, o, t + 0.5 + i * 0.06, f, 0.9, 0.28),
     );
+  },
+  /** A trap falling and biting: the drop, then the jaws at 0.45 s. */
+  trap(c, o, t) {
+    osc(c, o, t, 880, 0.44, 0.22, "sine", 190);
+    const bite = t + 0.45;
+    noise(c, o, bite, 0.05, 0.8, "highpass", 2200);
+    osc(c, o, bite, 150, 0.3, 0.95, "triangle", 48);
+    [1318.5, 1975.5, 2793.8].forEach((f, i) =>
+      osc(c, o, bite + 0.01, f, 0.42 - i * 0.1, 0.16 - i * 0.04, "triangle"),
+    );
+    noise(c, o, bite + 0.11, 0.04, 0.45, "highpass", 2600);
+  },
+  /** «ها ها ها»: five short voiced breaths, starting once the trap has bitten. */
+  laugh(c, o, t) {
+    [0, 0.17, 0.33, 0.49, 0.66].forEach((d, i) => {
+      const at = t + 0.8 + d;
+      const f = [392, 440, 415.3, 370, 329.63][i]!;
+      noise(c, o, at, 0.05, 0.16, "bandpass", 1500);
+      osc(c, o, at + 0.02, f * 1.12, 0.13, 0.4, "triangle", f * 0.86, 0.015);
+      osc(c, o, at + 0.02, f * 2.24, 0.11, 0.14, "sine", f * 1.72, 0.015);
+    });
   },
   /** A few seconds of clapping. */
   clap(c, o, t) {

@@ -396,7 +396,7 @@ describe('computeMatchTitles', () => {
         stat: { a2: 1, b2: 2 },
         winner: 'b2',
         value: 2,
-        statAr: 'بطاقتين خربانة مدسوسة',
+        statAr: 'الخصم في الفخ مرتين',
       },
       {
         mode: 'combo',
