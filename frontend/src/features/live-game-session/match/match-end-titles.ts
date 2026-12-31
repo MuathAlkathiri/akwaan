@@ -47,7 +47,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     modeKey: "top-5",
     challengeAr: "أفضل 5",
     titleAr: "بياع الوهم",
-    descriptionAr: "أكثر بطاقات خربانة مدسوسة",
+    descriptionAr: "أكثر أفخاخ صادت الخصم",
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 46h72l-7 60H31z\" fill=\"#FFFFFF\"></path><path d=\"M42 46c0-26 36-26 36 0\" fill=\"none\"></path><path d=\"M60 58c12 0 18 8 18 17 0 13-18 21-18 21S42 88 42 75c0-9 6-17 18-17z\" fill=\"#FF7B6B\"></path><path d=\"M54 72c1-8 12-7 12 0 0 5-6 5-6 10M60 88v.5\" stroke=\"#FFFFFF\" fill=\"none\"></path></g>",
   },
   {

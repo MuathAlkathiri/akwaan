@@ -206,48 +206,35 @@ describe('Scoring foundation (roadmap 8, 16)', () => {
   });
 
   describe('Top 5 result', () => {
-    it('awards exactly one Match point to the team owning more of the real five', () => {
-      const [event] = scoring.score(
+    const input = {
+      teamIds: ['team-a', 'team-b'],
+      contentItemId: 'item-1',
+      startingTeamId: 'team-b',
+    };
+
+    it('awards exactly one Match point to the team the challenge named', () => {
+      const events = scoring.score(
         SCORING_RULE_IDS.TOP5_RESULT,
-        {
-          teamIds: ['team-a', 'team-b'],
-          top5Counts: { 'team-a': 3, 'team-b': 2 },
-          trapCounts: { 'team-a': 1, 'team-b': 4 },
-          contentItemId: 'item-1',
-          startingTeamId: 'team-b',
-          ownership: [{ entryId: 'entry-1' }],
-        },
+        { ...input, winnerTeamId: 'team-a' },
         context,
       );
-      expect(event).toMatchObject({
+      expect(events).toHaveLength(1);
+      expect(events[0]).toMatchObject({
         teamId: 'team-a',
         delta: 1,
         scoringRuleId: SCORING_RULE_IDS.TOP5_RESULT,
         reason: 'top-5.win',
       });
-      // The 0-5 split is the challenge's internal result and stays metadata; the
-      // ledger only ever moves by one.
-      expect(event.metadata).toMatchObject({
-        top5Counts: { 'team-a': 3, 'team-b': 2 },
-        startingTeamId: 'team-b',
-      });
     });
 
-    it('never awards more than one point however lopsided the split', () => {
-      const events = scoring.score(
-        SCORING_RULE_IDS.TOP5_RESULT,
-        {
-          teamIds: ['team-a', 'team-b'],
-          top5Counts: { 'team-a': 5, 'team-b': 0 },
-          trapCounts: { 'team-a': 0, 'team-b': 5 },
-          contentItemId: 'item-1',
-          startingTeamId: 'team-a',
-          ownership: [],
-        },
-        context,
-      );
-      expect(events).toHaveLength(1);
-      expect(events[0].delta).toBe(1);
+    it('awards nothing when the challenge has no winner', () => {
+      expect(
+        scoring.score(
+          SCORING_RULE_IDS.TOP5_RESULT,
+          { ...input, winnerTeamId: null },
+          context,
+        ),
+      ).toEqual([]);
     });
   });
 

@@ -3,6 +3,7 @@ import type {
   LiveSessionSnapshot,
 } from "../live-game-session/model";
 import type { MatchChallengeResult } from "../live-game-session/match/types";
+import { top5DemoRound } from "./top5-demo-scenario";
 import type { TutorialScenario } from "./tutorial-scenario";
 
 export interface PreviewRyoRecapItem {
@@ -421,16 +422,13 @@ function buildChallengeResult(
           { teamId: winnerTeamId, points: example.outcome.matchPointDelta },
         ],
         details: {
-          ...example.outcome,
-          title: example.title,
-          rankingBasis: example.rankingBasis,
-          sourceLabel: example.sourceLabel,
+          rules: "traps",
+          topics: [
+            { title: example.title, scores: top5DemoRound(example).scores },
+          ],
+          totals: top5DemoRound(example).scores,
+          decidedBy: "points",
           winnerTeamId,
-          ownership: example.outcome.ownership.map((o) => ({
-            ...o,
-            ownerTeamId: o.ownerTeam,
-            actingTeamId: o.actingTeam,
-          })),
         },
       };
     }
@@ -692,7 +690,9 @@ export function sceneProjection(
   const key = example.kind ?? "ryo";
   const mode = {
     key: key === "ryo" ? "read-your-opponent" : key,
-    version: 1,
+    // «ازرعوا الفخ» is the second version of its mode; the first still draws
+    // matches that were in the middle of the earlier rules.
+    version: key === "top-5" ? 2 : 1,
     stateSchemaVersion: 1,
   };
   const state: GameplayRuntimeSnapshot["modeState"] = {
@@ -780,9 +780,7 @@ export function sceneProjection(
       animationCue: null,
       audioCue: null,
     },
-    // توب 5 reveals its cards on the shared screen before the challenge is
-    // over, and that reveal reads the same record the result screen reads.
-    ...(step === 2 || (example.kind === "top-5" && step === 1)
+    ...(step === 2
       ? { challengeResult: buildChallengeResult(example, mode.key, world) }
       : {}),
     unified: {
@@ -990,36 +988,47 @@ export function sceneProjection(
       break;
     }
     case "top-5": {
-      const turn = example.outcome.ownership[0];
-      const activeTurn = example.outcome.ownership[step === 1 ? 1 : 0];
+      // Both sides plant; then a name taken, and a rival in the trap.
+      const round = top5DemoRound(example);
+      const opened = step === 0 ? [] : round.opened.slice(0, 2);
+      const caught = opened[1];
+      const scores: Record<string, number> = { [a]: 0, [b]: 0 };
+      if (step > 0) scores[round.first] = 3;
       Object.assign(state, {
-        // Step 2 is the reveal: every card has been played by then.
-        phase: step === 0 ? "deciding" : "completed",
-        activeTeamId: activeTurn?.actingTeam ?? example.startingTeam,
-        activeParticipantId: activeTurn?.actingTeam ?? example.startingTeam,
+        rules: "traps",
+        phase: step === 0 ? "planting" : "reveal",
+        topicIndex: 0,
+        topicCount: 2,
         title: example.title,
-        rankingBasis: example.rankingBasis,
-        currentCardJson: json(
-          example.entries.find((e) => e.id === activeTurn?.entryId),
+        entriesJson: json(
+          example.entries.map(({ id, label, rank }) => {
+            const open = opened.find((one) => one.entryId === id);
+            return {
+              id,
+              label,
+              ...(open ? { kind: open.kind, teamId: open.teamId } : {}),
+              ...(open?.kind === "real" ? { rank } : {}),
+            };
+          }),
         ),
-        cardNumber: step === 1 ? 2 : 1,
-        cardCount: example.entries.length,
-        teamPlaces: example.entries.length / 2,
-        ownershipJson: json(
-          step && turn
-            ? [
-                {
-                  ...turn,
-                  ownerTeamId: turn.ownerTeam,
-                  actingTeamId: turn.actingTeam,
-                  label: example.entries.find((e) => e.id === turn.entryId)
-                    ?.label,
-                },
-              ]
-            : [],
-        ),
+        turnTeamId: step === 0 ? round.first : round.second,
+        pickerParticipantId: step === 0 ? null : round.second,
+        plantedTeamIdsJson: json([]),
+        scoresJson: json(scores),
+        remaining: step === 0 ? 5 : 4,
+        lastOpeningJson:
+          caught && step > 0
+            ? json({ ...caught, points: 2, pointsTeamId: round.first })
+            : null,
+        ...(actor
+          ? {
+              ownTrapsJson: json(round.traps[actor as "team-a" | "team-b"]),
+              planterParticipantId: actor,
+              isAssignedActor: step === 0,
+            }
+          : {}),
       });
-      if (step === 0 && actor === state.activeTeamId) allow("mode:decide-card");
+      if (step === 0) allow("mode:set-top5-traps", "mode:plant-top5-traps");
       break;
     }
     case "combo": {

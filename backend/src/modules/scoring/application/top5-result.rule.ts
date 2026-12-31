@@ -7,43 +7,31 @@ import {
 
 export interface Top5ScoreInput {
   teamIds: [string, string];
-  /** Real Top 5 entries owned. Always sums to five across the two teams. */
-  top5Counts: Record<string, number>;
-  trapCounts: Record<string, number>;
+  /** The challenge's own verdict; `null` when nobody finished it. */
+  winnerTeamId: string | null;
   contentItemId: string;
   startingTeamId: string;
-  ownership: unknown[];
 }
 
 /**
  * Top 5 pays the Match exactly one point.
  *
- * The 0–5 split is the *challenge's* internal result and stays as metadata; the
- * Match ledger receives a single point for the team that owned more of the five
- * real entries. Five entries between two teams cannot split evenly, so the empty
- * return is unreachable defence rather than a tie rule.
+ * The challenge decides who won — by its points, or by the last topic when they
+ * are level — so the rule takes the verdict rather than a second opinion on it.
  */
 @Injectable()
 export class Top5ResultRule implements ScoringRuleCalculator<Top5ScoreInput> {
   readonly ruleId = SCORING_RULE_IDS.TOP5_RESULT;
 
   calculate(input: Top5ScoreInput): ScoreEventDraft[] {
-    const [teamA, teamB] = input.teamIds;
-    const scoreA = input.top5Counts[teamA] ?? 0;
-    const scoreB = input.top5Counts[teamB] ?? 0;
-    if (scoreA === scoreB) return [];
+    const { teamIds, winnerTeamId, contentItemId, startingTeamId } = input;
+    if (!winnerTeamId || !teamIds.includes(winnerTeamId)) return [];
     return [
       {
-        teamId: scoreA > scoreB ? teamA : teamB,
+        teamId: winnerTeamId,
         delta: 1,
         reason: 'top-5.win',
-        metadata: {
-          top5Counts: input.top5Counts,
-          trapCounts: input.trapCounts,
-          startingTeamId: input.startingTeamId,
-          ownership: input.ownership,
-          contentItemId: input.contentItemId,
-        },
+        metadata: { startingTeamId, contentItemId },
       },
     ];
   }

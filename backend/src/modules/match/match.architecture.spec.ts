@@ -278,6 +278,7 @@ describe('Match module architecture', () => {
       'live-game-sessions/application/reassign-team-actions.use-case',
       'live-game-sessions/domain/ryo-gameplay.plugin',
       'live-game-sessions/domain/top5-keep-or-give.plugin',
+      'live-game-sessions/domain/top5-traps.plugin',
       'live-game-sessions/domain/rakkibha.plugin',
       'live-game-sessions/domain/closest-gameplay.plugin',
       'live-game-sessions/domain/combo-gameplay.plugin',

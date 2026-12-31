@@ -832,22 +832,10 @@ export interface StoredTop5TutorialScenario {
   rankingBasis: string;
   sourceLabel: string;
   entries: Array<{ id: string; label: string; rank: number | null }>;
-  decisions: Array<{ action: 'keep' | 'give' }>;
   startingTeam: 'team-a' | 'team-b';
-  instruction?: string;
   caption?: string;
   outcome: {
     entries: Array<{ id: string; label: string; rank: number | null }>;
-    ownership: Array<{
-      turn: number;
-      entryId: string;
-      actingTeam: 'team-a' | 'team-b';
-      ownerTeam: 'team-a' | 'team-b';
-      action: 'keep' | 'give';
-    }>;
-    top5Counts: Record<'team-a' | 'team-b', number>;
-    trapCounts: Record<'team-a' | 'team-b', number>;
-    revealOrder: string[];
     winnerTeam: 'team-a' | 'team-b';
     matchPointDelta: 1;
     reason: 'top-5.win';

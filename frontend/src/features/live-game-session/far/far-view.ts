@@ -149,6 +149,11 @@ export function copyStandsUp(
         isClip(read<Media>(round?.interaction?.prompt?.payload.itemJson))
       );
     case "top-5":
+      // The ten names are on the phone for every plant and every turn, its own
+      // or the other side's; what a name was, and the end, are the room's.
+      if (state.rules === "traps") {
+        return state.phase !== "planting" && state.phase !== "picking";
+      }
       return (
         state.phase === "completed" || round?.modeState?.phase === "completed"
       );

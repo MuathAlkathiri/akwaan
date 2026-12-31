@@ -137,10 +137,14 @@ export function phoneCanAct(gameplay: GameplayRuntimeSnapshot): boolean {
         view.isAssignedActor
       );
     }
+    // «ازرعوا الفخ» offers its commands to every phone and says whose press it
+    // is; the earlier rules offered them to the one acting phone.
+    case "top-5":
+      return state.rules !== "traps" || state.isAssignedActor === true;
     case "rakkibha":
       return state.myTeamFinished !== true && state.phase !== "completed";
     default:
-      // Bomb and Top 5 list their actions for the one acting phone only.
+      // Bomb lists its actions for the one acting phone only.
       return true;
   }
 }
@@ -188,6 +192,15 @@ export function actingPlayerOf(
         ? named(gameplay.activeRound.activeParticipantId)
         : undefined;
     case "top-5":
+      // Both teams plant at once, so only a turn has one name to say.
+      if (state.rules === "traps") {
+        return named(
+          typeof state.pickerParticipantId === "string"
+            ? state.pickerParticipantId
+            : undefined,
+          true,
+        );
+      }
       return gameplay.activeRound?.status === "active"
         ? named(gameplay.activeRound.activeParticipantId, true)
         : undefined;

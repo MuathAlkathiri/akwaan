@@ -696,47 +696,18 @@ describe('Mechanic tutorial HTTP integration', () => {
       title: input.title,
       rankingBasis: input.rankingBasis,
       sourceLabel: input.sourceLabel,
-      instruction: input.instruction,
       startingTeam: input.startingTeam,
       entries: input.entries,
-      decisions: input.decisions,
     });
-    expect(draft.outcome.entries).toEqual(input.entries);
-    expect(draft.outcome.revealOrder).toEqual(
-      input.entries.map((entry) => entry.id),
-    );
-    expect(
-      draft.outcome.ownership.map(
-        ({ entryId, action }: { entryId: string; action: string }) => ({
-          entryId,
-          action,
-        }),
-      ),
-    ).toEqual(
-      input.entries.map((entry, index) => ({
-        entryId: entry.id,
-        action: input.decisions[index].action,
-      })),
-    );
+    // A lesson written under the old rules is taken, without them.
+    expect(draft.decisions ?? []).toEqual([]);
+    expect(draft.instruction).toBeUndefined();
     expect(draft.outcome).toMatchObject({
-      top5Counts: { 'team-a': 4, 'team-b': 1 },
-      trapCounts: { 'team-a': 1, 'team-b': 4 },
+      entries: input.entries,
       winnerTeam: 'team-a',
       matchPointDelta: 1,
       reason: 'top-5.win',
     });
-    // Team A is full after the eighth card, so the last two place themselves.
-    expect(
-      draft.outcome.ownership
-        .slice(8)
-        .map((record: { ownerTeam: string; resolutionReason?: string }) => [
-          record.ownerTeam,
-          record.resolutionReason,
-        ]),
-    ).toEqual([
-      ['team-b', 'auto-placed'],
-      ['team-b', 'auto-placed'],
-    ]);
     expect(saved.body.data.draft).toEqual(draft);
 
     const validation = await admin('post', '/validate', 'top-5')
