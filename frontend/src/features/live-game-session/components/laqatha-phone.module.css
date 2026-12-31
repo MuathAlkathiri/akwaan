@@ -60,8 +60,10 @@
   border-radius: 8px;
   object-fit: cover;
 }
-/* While typing the field says it: the room is for what the film is worth. */
-[data-keyboard] .asked {
+/* While typing, or under the TV's copy on a far player's phone, the field says
+   it: the room is for what the film is worth. */
+[data-keyboard] .asked,
+:global([data-far-copy="up"]) .asked {
   display: none;
 }
 .grab {
