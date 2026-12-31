@@ -226,7 +226,7 @@ describe("when the copy stands over the controls", () => {
     expect(copyStandsUp(room(bomb("video", beat("image"))), after)).toBe(true);
   });
 
-  it.each(["ekshifni", "laqatha", "combo", "travel-call", "new-one"])(
+  it.each(["ekshifni", "laqatha", "travel-call", "new-one"])(
     "has the copy in %s, which has no full phone screen",
     (key) => {
       const runtime = { ...bomb("image"), mode: { key, version: 1 } };
@@ -246,6 +246,20 @@ describe("when the copy stands over the controls", () => {
     expect(at({ phase: "auction", canBid: true })).toBe(false);
     expect(at({ phase: "auction", canBid: false })).toBe(true);
     expect(at({ phase: "resolved" })).toBe(true);
+  });
+
+  it("gives both sides of a combo the question, and the TV its results", () => {
+    const at = (state: object) =>
+      copyStandsUp(
+        room({
+          ...bomb("image", state),
+          mode: { key: "combo", version: 1 },
+        }),
+      );
+    const questionPrompt = JSON.stringify({ ar: QUESTION });
+    expect(at({ phase: "question", questionPrompt })).toBe(false);
+    expect(at({ phase: "question" })).toBe(true);
+    expect(at({ phase: "run-complete", questionPrompt })).toBe(true);
   });
 
   it("leaves the waiting room to the phone", () => {

@@ -141,8 +141,9 @@ the TV as it is, with its own sound.
   screen when its own page already holds everything needed to act:
   - football's four challenges, while a question is open. They show the question
     and picture as in the mini game, in the team's wording;
-  - the player's own turn in من أول نغمة, لا تحرقها, إكس أو المتحرك, and answering
-    in المرحلة; drawing in رسمسح; choosing the next challenge.
+  - a question of الكومبو or إكس أو المتحرك, for both sides;
+  - the player's own turn in من أول نغمة and لا تحرقها, and answering in المرحلة;
+    drawing in رسمسح; choosing the next challenge.
   A clip to watch, and every reveal and result, bring the copy back. A sound needs
   no picture: the copy goes on sounding out of sight.
 - **One copy for the whole match.** It moves out of sight and is never unmounted,

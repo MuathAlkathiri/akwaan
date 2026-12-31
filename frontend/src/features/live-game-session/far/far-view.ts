@@ -2,6 +2,7 @@
 
 import { createContext, useContext } from "react";
 import { CLOSEST_VOICE_MIMIC_MODE } from "../closest-value";
+import { readComboView } from "../match/combo.presentation";
 import { readEraserView } from "../match/eraser.presentation";
 import { readMarhalaView } from "../match/marhala.presentation";
 import { readMovingXoView } from "../match/moving-xo.presentation";
@@ -129,11 +130,17 @@ export function copyStandsUp(
       return readEraserView(runtime.modeState).phase !== "drawing";
     // The question, its picture and what is pressed are all on the phone already,
     // and need all of it.
-    case "moving-xo":
-      return (
-        !phoneCanAct(runtime) ||
-        isClip(readMovingXoView(runtime.modeState).question)
-      );
+    case "moving-xo": {
+      const view = readMovingXoView(state);
+      return view.phase === "answering" && view.question
+        ? isClip(view.question)
+        : view.phase !== "placement" || !phoneCanAct(runtime);
+    }
+    // Both sides need the question: one answers it, one bets on it.
+    case "combo": {
+      const view = readComboView(state);
+      return view.phase !== "question" || !view.prompt;
+    }
     case "first-note":
     case "la-tahriqha":
       return !phoneCanAct(runtime);
