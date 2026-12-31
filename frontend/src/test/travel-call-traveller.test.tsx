@@ -292,14 +292,13 @@ describe("the traveller's phone", () => {
     const alert = screen.getByRole("alert");
     expect(alert).toHaveTextContent("«ليفربول» ممنوعة، راحت عليكم نقطة");
     expect(alert).toHaveTextContent("رسالتك ما وصلت. غيّرها وأرسلها");
-    expect(within(alert).getByTestId("travel-call-cross")).toBeInTheDocument();
     const [other, hit] = within(
       screen.getByRole("list", { name: "كلمات ممنوعة" }),
     ).getAllByRole("listitem");
     expect(hit).toHaveAttribute("data-hit", "true");
-    expect(within(hit!).getByTestId("travel-call-cross")).toBeInTheDocument();
+    expect(hit).toHaveClass("line-through");
     expect(other).toHaveAttribute("data-hit", "false");
-    expect(within(other!).queryByTestId("travel-call-cross")).toBeNull();
+    expect(other).not.toHaveClass("line-through");
     // None of the five was used, and it can be sent again once changed.
     expect(screen.getByText("باقي لك 5 رسائل")).toBeInTheDocument();
     write("ملعب مشهور");
@@ -405,6 +404,7 @@ describe("the traveller's phone", () => {
     const seen = Object.assign(new EventTarget(), {
       height: 640,
       offsetTop: 0,
+      scale: 1,
     });
     vi.stubGlobal("visualViewport", seen);
     vi.stubGlobal("innerHeight", 640);

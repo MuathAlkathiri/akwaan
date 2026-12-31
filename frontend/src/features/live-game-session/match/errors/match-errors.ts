@@ -248,6 +248,7 @@ const handledInPlace = new Set<string>([
   "TRAVEL_CALL_NOT_MAP_HOLDER",
   "TRAVEL_CALL_NOT_TRAVELLER",
   "TRAVEL_CALL_NO_MESSAGES_LEFT",
+  "TRAVEL_CALL_NOTHING_WRITTEN",
   // A guess or a choice that landed just after its round moved on.
   "ERASER_STALE_ROUND",
   "ERASER_NOT_DRAWER",

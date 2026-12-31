@@ -223,6 +223,9 @@
   --look-on-soft: #fff;
   color: #fff;
 }
+.sheet.host {
+  background: var(--look-purple);
+}
 .seam {
   position: absolute;
   z-index: 3;

@@ -315,6 +315,9 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'send-travel-call-message',
   'place-travel-call-pin',
   'lock-travel-call-pin',
+  'finish-travel-call-description',
+  'claim-travel-call-reading',
+  'finish-travel-call-reading',
   'expire-travel-call',
   'advance-travel-call',
   // اقرأ خصمك: replay the shared audio clip. Presentation only — it moves no

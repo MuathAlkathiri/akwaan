@@ -154,6 +154,7 @@ export class TravelCallGame {
     type: string,
     payload: GameplayCommandPayload = {},
     submitterParticipantId?: string,
+    serverOwnedCommand = false,
   ): this {
     const command = this.plugin.command(type);
     if (!command) throw new Error(`unknown command ${type}`);
@@ -164,6 +165,7 @@ export class TravelCallGame {
         now: this.now,
         eligibleParticipants: this.participants,
         ...(submitterParticipantId ? { submitterParticipantId } : {}),
+        ...(serverOwnedCommand ? { serverOwnedCommand } : {}),
       },
       {
         type,
@@ -176,6 +178,35 @@ export class TravelCallGame {
     this.round = result.roundState;
     this.events.push({ type: result.eventType, ...result.eventPayload });
     return this;
+  }
+
+  /** One against one with no TV, where the players describe to رائد. */
+  static describing(placeOf = travelCallPlace): TravelCallGame {
+    const game = new TravelCallGame(travelCallPlayers(1), {}, placeOf);
+    game.runtime = { ...game.runtime, describes: true };
+    return game;
+  }
+
+  /** «خلصت». */
+  finish(teamId: string): this {
+    return this.send(
+      'finish-travel-call-description',
+      { roundIndex: Number(this.runtime.roundIndex) },
+      this.traveller(teamId) ?? undefined,
+    );
+  }
+
+  /** Where رائد pinned each description; null when he could not read. */
+  raed(pins: Record<string, { lat: number; lng: number } | null> | null): this {
+    return this.send(
+      'finish-travel-call-reading',
+      {
+        roundIndex: Number(this.runtime.roundIndex),
+        pinsJson: pins && JSON.stringify(pins),
+      },
+      undefined,
+      true,
+    );
   }
 
   readonly events: Record<string, unknown>[] = [];

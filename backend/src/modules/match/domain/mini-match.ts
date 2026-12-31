@@ -20,6 +20,7 @@ export const MINI_MATCH_WORLD_SLUGS: readonly string[] = [
   'world-1796835723444', // الأكل on production
   'puzzles',
   'world-1786388973542', // الألغاز
+  'world', // الدول
 ];
 
 /** A player gone this long pauses the challenge. */
