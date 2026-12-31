@@ -1021,7 +1021,7 @@ const POINTS_AT_PICTURE =
  * still to be found. Drawn pictures, bank entries and cards carry an entity,
  * and voices and colours are read by their part: each has its own check.
  */
-const asksNumberOfPicture = ({
+export const asksNumberOfPicture = ({
   mechanicPayload,
   metadata,
   cognitiveTask,
