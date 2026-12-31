@@ -9,6 +9,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FarFriendButton } from "@/features/live-game-session/far/far-friend-button";
 import { FarPage } from "@/features/live-game-session/far/far-page";
+import { forgetFarSeatForTests } from "@/features/live-game-session/far/far-seat";
 import {
   installPageSound,
   setPageMuted,
@@ -42,6 +43,7 @@ const show = (ui: React.ReactElement) =>
 
 beforeEach(() => {
   vi.clearAllMocks();
+  forgetFarSeatForTests();
   inHand = false;
   api.getViewerLink.mockResolvedValue(null);
   api.openViewerLink.mockResolvedValue({ token: TOKEN });
@@ -92,10 +94,16 @@ describe("«معنا واحد بعيد»", () => {
 });
 
 describe("the link's own page", () => {
-  it("offers both ways, the phone's one still to come", async () => {
+  it("everything on the phone: joins like anybody, and remembers the way", async () => {
     show(<FarPage token={TOKEN} />);
     expect(await screen.findByTestId("far-second-screen")).toBeEnabled();
-    expect(screen.getByTestId("far-on-phone")).toBeDisabled();
+    fireEvent.click(screen.getByTestId("far-on-phone"));
+    expect(push).toHaveBeenCalledWith("/join/live-session/YQ6WBTN");
+    expect(JSON.parse(localStorage.getItem("akwaan:far-seat")!)).toMatchObject({
+      sessionId: "s1",
+      token: TOKEN,
+      way: "phone",
+    });
   });
 
   it("on a screen: the phone joins from the QR, then the copy opens", async () => {

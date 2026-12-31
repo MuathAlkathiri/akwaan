@@ -51,6 +51,7 @@ import {
 } from "../match/components/stage/challenge-count-screens";
 import { useStageRayColor } from "../match/components/stage/stage-context";
 import { usePhonesOnly } from "../hooks/use-phones-only";
+import { useShowsQuestion } from "../far/far-view";
 import {
   CLOSEST_ALONE,
   CLOSEST_COPY,
@@ -480,6 +481,9 @@ export function ClosestGameplayPanel({
   const phone = useMobileSurface();
   // No TV: this phone also shows what the room would have seen there.
   const alone = usePhonesOnly();
+  // A far player's own phone shows it too, in the words of a team.
+  const farShows = useShowsQuestion();
+  const showsQuestion = Boolean(alone) || farShows;
   const [estimate, setEstimate] = useState("");
   // Local, presentational only. `gameplayCommand` is fire-and-forget, so there is
   // no in-flight promise to await: this simply closes the window in which a
@@ -943,7 +947,9 @@ export function ClosestGameplayPanel({
   const navSlot = navigator ? teamIdentityOf(navigator.teamId, allTeams).slot : "1";
   const pictureUrl =
     item?.media?.type === "image" && item.media.url ? getMediaUrl(item.media.url) : undefined;
-  const pictureAlt = authoredText(item?.media?.altText) || "صورة السؤال";
+  // A description can name what the question asks.
+  const pictureAlt =
+    (farShows ? "" : authoredText(item?.media?.altText)) || "صورة السؤال";
   const ends = item?.slider
     ? form === "line"
       ? item.slider.leftAnchor && item.slider.rightAnchor
@@ -981,7 +987,9 @@ export function ClosestGameplayPanel({
   }
 
   /** A phone with nothing of its own to do. */
-  const eyesUp = !alone
+  const eyesUp = farShows
+    ? "لحظة…"
+    : !alone
     ? "عيونكم على الشاشة"
     : revealed || !alone.opponent
       ? "لحظة…"
@@ -1449,8 +1457,8 @@ export function ClosestGameplayPanel({
           ? { pickLabel: (alone ? CLOSEST_ALONE : CLOSEST_COPY).own[form] }
           : {})}
         title={eyesUp}
-        {...(alone && form !== "voice" ? { prompt } : {})}
-        {...(alone && form === "number" && pictureUrl
+        {...(showsQuestion && form !== "voice" ? { prompt } : {})}
+        {...(showsQuestion && form === "number" && pictureUrl
           ? {
               picture: (
                 <QuestionPicture
@@ -1515,10 +1523,10 @@ export function ClosestGameplayPanel({
       </QuestionFrame>
     );
   }
-  if (colourShowing && alone && pictureUrl) {
+  if (colourShowing && showsQuestion && pictureUrl) {
     return (
       <ClosestPhoneColour
-        title={CLOSEST_ALONE.showColour}
+        title={(alone ? CLOSEST_ALONE : CLOSEST_COPY).showColour}
         picture={
           <QuestionPicture testId="closest-question-image" url={pictureUrl} alt={pictureAlt} />
         }
@@ -1560,7 +1568,7 @@ export function ClosestGameplayPanel({
                 </QuestionMedia>
               ),
             }
-          : alone && form === "number" && pictureUrl
+          : showsQuestion && form === "number" && pictureUrl
             ? {
                 picture: (
                   <QuestionPicture testId="closest-question-image" url={pictureUrl} alt={pictureAlt} />

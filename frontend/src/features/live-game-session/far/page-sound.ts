@@ -13,6 +13,8 @@ import { useSyncExternalStore } from "react";
  * on screen; the TV and the phones never load it into use.
  */
 let muted = false;
+/** The phone this copy stands on is listening: the cues wait, a clip does not. */
+let cuesHeld = false;
 let installed = false;
 const listeners = new Set<() => void>();
 /** What is playing now. */
@@ -27,9 +29,11 @@ function silence(element: HTMLMediaElement) {
   element.muted = true;
 }
 
+const cueVolume = () => (muted || cuesHeld ? 0 : 1);
+
 function apply() {
   outputs.forEach((gain) => {
-    gain.gain.value = muted ? 0 : 1;
+    gain.gain.value = cueVolume();
   });
   playing.forEach(applyTo);
 }
@@ -43,6 +47,16 @@ export function setPageMuted(next: boolean) {
   muted = next;
   apply();
   listeners.forEach((notify) => notify());
+}
+
+/**
+ * Silences the cues alone while the player answers by voice: the microphone
+ * would hear a tick as speech. A question's own sound is the question, and keeps
+ * playing.
+ */
+export function holdPageCues(held: boolean) {
+  cuesHeld = held;
+  apply();
 }
 
 export function usePageMuted() {
@@ -88,7 +102,7 @@ export function installPageSound(): () => void {
       let gain = outputs.get(context);
       if (!gain) {
         gain = context.createGain();
-        gain.gain.value = muted ? 0 : 1;
+        gain.gain.value = cueVolume();
         outputs.set(context, gain);
         gain.connect(context.destination);
       }
@@ -99,6 +113,7 @@ export function installPageSound(): () => void {
   }
 
   return () => {
+    cuesHeld = false;
     setPageMuted(false);
     HTMLMediaElement.prototype.play = play;
     if (connect) AudioNode.prototype.connect = connect;

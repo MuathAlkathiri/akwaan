@@ -25,6 +25,24 @@
   background: var(--look-ground);
 }
 
+/* A far player's phone: the TV's copy takes a third of it, so a screen that is
+   taller than what is left scrolls under the copy, which stays. */
+.shell[data-far-copy="up"] .main {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* A screen with no frame of its own keeps its air; the copy still has none. */
+.padded {
+  --copy-bleed: 12px;
+  gap: 12px;
+  padding: 0 12px 12px;
+}
+.padded:has([data-look-stage]) {
+  --copy-bleed: 0px;
+  gap: 0;
+}
+
 /* Under the strips the stage is the page itself, not a card laid on it. */
 .main:has([data-look-stage]) {
   padding: 0;
