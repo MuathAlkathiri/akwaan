@@ -1,0 +1,123 @@
+/* «من أول نغمة» inside the phone's question frame. */
+
+/* The seconds a bid would say, between − and +. */
+.picker {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 10px;
+}
+.picker button {
+  height: 56px;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow:
+    inset 0 -4px 0 rgb(27 23 59 / 0.12),
+    inset 0 0 0 2px rgb(27 23 59 / 0.13);
+  color: var(--look-ink);
+  font: 900 32px/1 var(--look-number-font);
+  touch-action: manipulation;
+}
+.picker button:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.2);
+  color: #4a4668;
+}
+.picker strong {
+  color: var(--look-ink);
+  font: 400 34px/1.2 var(--look-title-font);
+}
+.bars {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: none;
+}
+.bars:has(:disabled) {
+  cursor: default;
+}
+.bars:has(:focus-visible) {
+  outline: 3px solid var(--look-gold-deep);
+  outline-offset: 4px;
+}
+/* On the cream sheet: what is not bought is a pale bar, what is closed fainter. */
+.bars i[data-bought="true"] {
+  background: var(--look-purple);
+}
+.bars i[data-bought="false"] {
+  background: rgb(27 23 59 / 0.22);
+}
+.bars i[data-locked="true"] {
+  background: rgb(27 23 59 / 0.08);
+}
+.prize {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.ask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+/* The play button's own reply when the browser gave no sound. */
+.failed {
+  margin: 0;
+  color: #a5123a;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+/* While typing, the clue and the field are what is needed. */
+[data-keyboard] .why,
+[data-keyboard] .counter,
+[data-keyboard] .songTitle {
+  display: none;
+}
+[data-keyboard] .entry {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 8px;
+}
+[data-keyboard] .entry small {
+  display: none;
+}
+[data-keyboard] .failed {
+  grid-column: 1 / -1;
+  order: -1;
+}
+.entry {
+  display: grid;
+  gap: 10px;
+}
+.counter {
+  width: 100%;
+}
+/* A short phone: the ring needs the room the bars had, and the field already
+   asks for the name when the stage has the rival's miss to tell. */
+@media (max-height: 680px) and (max-width: 499px) {
+  .counter [data-testid="first-note-bars"] {
+    height: 25px;
+  }
+  .songTitle[data-why="true"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .picker button {
+    height: 46px;
+  }
+  .picker strong {
+    font-size: 26px;
+  }
+}

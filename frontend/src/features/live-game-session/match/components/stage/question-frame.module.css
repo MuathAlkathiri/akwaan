@@ -362,6 +362,58 @@
   color: #4a4668;
 }
 
+/* ── the typed answer ──────────────────────────────────────────────────── */
+.field {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--look-ink);
+}
+.field:focus-within {
+  box-shadow: inset 0 0 0 3px var(--q-own);
+}
+.field label {
+  min-width: 0;
+  flex: 1 1 0;
+}
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 12px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--look-ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+.field input::placeholder {
+  color: #5d5977;
+  opacity: 1;
+}
+.field button {
+  height: 52px;
+  flex: none;
+  padding: 4px 14px 0;
+  border: 0;
+  border-radius: 16px;
+  background: #ff7a66;
+  color: var(--look-ink);
+  font: 400 19px/1 var(--look-title-font);
+  touch-action: manipulation;
+}
+.field button[data-on="true"] {
+  background: var(--look-lavender-soft);
+}
+.field button:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.2);
+  color: #4a4668;
+}
+
 /* ── words, characters, tiles ──────────────────────────────────────────── */
 .title {
   margin: 0;

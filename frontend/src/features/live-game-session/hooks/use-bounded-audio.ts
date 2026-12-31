@@ -91,6 +91,12 @@ export function useBoundedAudio({
       if (!stopped) frame = requestAnimationFrame(watch);
     };
 
+    const armTimer = () => {
+      if (timer) clearTimeout(timer);
+      const remaining = Math.max(0, seconds - element.currentTime);
+      timer = setTimeout(stopAtBoundary, remaining * 1000 + 120);
+    };
+
     const onTimeUpdate = () => check();
     const onPlay = () => {
       // Any play — ours or the viewer's, via the shared screen's controls —
@@ -103,13 +109,23 @@ export function useBoundedAudio({
       if (element.currentTime >= seconds - END_TOLERANCE_SECONDS) {
         element.currentTime = 0;
       }
-      const remaining = Math.max(0, seconds - element.currentTime);
-      timer = setTimeout(stopAtBoundary, remaining * 1000 + 120);
+      armTimer();
       frame = requestAnimationFrame(watch);
+    };
+    // Waiting for the file is not hearing it: on a slow connection the timer
+    // would spend the bought seconds on silence.
+    const onWaiting = () => {
+      if (timer) clearTimeout(timer);
+      timer = undefined;
+    };
+    const onPlaying = () => {
+      if (!stopped) armTimer();
     };
 
     element.addEventListener("timeupdate", onTimeUpdate);
     element.addEventListener("play", onPlay);
+    element.addEventListener("waiting", onWaiting);
+    element.addEventListener("playing", onPlaying);
 
     if (autoStart && startedFor.current !== key) {
       startedFor.current = key;
@@ -126,6 +142,8 @@ export function useBoundedAudio({
     return () => {
       element.removeEventListener("timeupdate", onTimeUpdate);
       element.removeEventListener("play", onPlay);
+      element.removeEventListener("waiting", onWaiting);
+      element.removeEventListener("playing", onPlaying);
       clearWatchers();
       // Leaving the answer window, the stage, or the challenge must never leave
       // audio running underneath the next screen.

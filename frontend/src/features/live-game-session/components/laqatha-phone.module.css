@@ -1,0 +1,87 @@
+/* «القطها» inside the phone's question frame. */
+.coin {
+  width: 92px;
+  height: 92px;
+  font-size: 56px;
+}
+.price {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: start;
+}
+.price .coin {
+  width: 58px;
+  height: 58px;
+  font-size: 36px;
+}
+.price strong + span {
+  display: grid;
+  font: 400 21px/1.35 var(--look-title-font);
+}
+.price small {
+  font: 700 14px/1.4 var(--font-play, inherit);
+}
+
+/* The clues so far: the newest large, the ones that passed small over it. */
+.passed {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.passed li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--look-on-soft);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: start;
+}
+.passed b {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  font: 900 15px/1 var(--look-number-font);
+}
+.passed img {
+  width: 62px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+/* While typing the field says it: the room is for what the film is worth. */
+[data-keyboard] .asked {
+  display: none;
+}
+.grab {
+  min-height: 92px;
+  font-size: 38px;
+}
+@media (max-height: 680px) and (max-width: 499px) {
+  .grab {
+    min-height: 80px;
+    font-size: 34px;
+  }
+}
+/* A phone on its side has less height for the clues than for the button. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .grab {
+    min-height: 84px;
+    font-size: 32px;
+  }
+  .passed li {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+}

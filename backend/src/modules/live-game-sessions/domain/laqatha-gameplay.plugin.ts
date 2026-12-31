@@ -490,10 +490,11 @@ function publicState(
   if (!teamId) return projected;
   // Phones are input surfaces, not presentation-bearing media surfaces: the
   // shared board loads the clue media. A phone learns only whether its team may
-  // claim or submit now.
+  // claim or submit now. With no TV the phones are the screens, and each reads
+  // what the board would show, no sooner.
   return {
     ...projected,
-    cluesJson: '[]',
+    ...(actor.phonesOnly ? {} : { cluesJson: '[]' }),
     actorTeamId: teamId,
     canClaim: phase === 'revealing' && !failed.includes(teamId),
     // Only the player who grabbed types the answer; teammates watch.
