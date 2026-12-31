@@ -29,6 +29,8 @@ const OUT = join(ROOT, 'ai/workbench/artifacts/fifa-old-cards/pictures');
 const LAYER_HOST = 'game-assets.fut.gg';
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 const LAYER_LIMIT = 1_000_000;
+/** One file at a time, with a rest between: the site is a guest's to use. */
+const REST_MS = 250;
 const LAYERS: OldCardLayer[] = ['frame', 'face', 'nation', 'club'];
 
 type StoredRow = OldCardRow & { family: string | null };
@@ -62,6 +64,7 @@ async function layerBytes(url: string): Promise<Buffer> {
     throw new Error(`a layer must come from ${LAYER_HOST}`);
   const kept = join(OUT, 'layers', sha(url));
   if (existsSync(kept)) return readFileSync(kept);
+  await new Promise((done) => setTimeout(done, REST_MS));
   const reply = await fetch(url, { redirect: 'error' });
   if (!reply.ok) throw new Error(`HTTP ${reply.status} for a layer`);
   const bytes = Buffer.from(await reply.arrayBuffer());
@@ -110,16 +113,12 @@ async function main(): Promise<void> {
   mkdirSync(join(OUT, 'cards'), { recursive: true });
   const index: Record<string, { full: string; ratingErased?: string }> = {};
   for (const card of chosen) {
-    const layers =
-      plain ??
-      (Object.fromEntries(
-        await Promise.all(
-          LAYERS.map(async (layer) => [
-            layer,
-            await rasterizer.rasterToPng(await layerBytes(card.layers[layer])),
-          ]),
-        ),
-      ) as Record<OldCardLayer, Buffer>);
+    const layers = plain ?? ({} as Record<OldCardLayer, Buffer>);
+    if (!plain)
+      for (const layer of LAYERS)
+        layers[layer] = await rasterizer.rasterToPng(
+          await layerBytes(card.layers[layer]),
+        );
     const save = async (eraseRating: boolean): Promise<string> => {
       const png = await rasterizer.toPng(
         oldCardSvg({ card, layers, eraseRating }),
