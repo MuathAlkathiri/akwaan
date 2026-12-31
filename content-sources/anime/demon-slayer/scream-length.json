@@ -2,7 +2,7 @@
   {
     "key": "ds-scream-tanjiro-mark",
     "variant": "scream-length",
-    "brief": "صرخة Tanjiro لما طلعت علامته طوّلت 5 ثانية تقريبًا.",
+    "brief": "صرخة Tanjiro لما طلعت علامته طوّلت 5 ثواني تقريبًا.",
     "subject": [
       "Tanjiro",
       "تانجيرو"
@@ -20,7 +20,6 @@
     "sound": {
       "youtubeVideoId": "CN7FRhDJhb4",
       "startSeconds": 14.8,
-      "clipSeconds": 2,
       "fullSeconds": 5.2
     },
     "readings": [

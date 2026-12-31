@@ -57,8 +57,12 @@ export const CLOSEST_REVEAL_HOLD_SECONDS = Number(
   process.env.CLOSEST_REVEAL_HOLD_SECONDS ?? 20,
 );
 export const CLOSEST_ADVANCE_COMMAND = 'advance-closest-item';
-/** What a reveal stays up for once its sound has ended. */
-export const CLOSEST_REVEAL_SOUND_TAIL_SECONDS = 6;
+/**
+ * «كم طوّلت الصرخة؟»: the clock that is seen, and the listening before it. The
+ * listening is as long as the slider reaches, whatever the sound: a clock that
+ * waited for the sound to end would say how long it was.
+ */
+export const CLOSEST_SOUND_LENGTH_ANSWER_SECONDS = 30;
 
 /** The runtime phase that holds a resolved item's reveal on screen. */
 export const CLOSEST_REVEAL_PHASE = 'revealed';
@@ -76,15 +80,6 @@ export interface ClosestVoiceSubmissionMeta {
   unjudged?: true;
 }
 
-/**
- * «كم طوّلت الصرخة؟»: the question plays the start of a scream, and its reveal
- * the whole of it.
- */
-export interface ClosestRevealSound {
-  url: string;
-  seconds: number;
-}
-
 export interface ClosestRuntimeItem {
   id: string;
   prompt: unknown;
@@ -92,8 +87,8 @@ export interface ClosestRuntimeItem {
   correctValue: number;
   /** `colour-hue` only: the approved layers the phone may paint, by version. */
   colourPart?: string;
-  /** Played at the reveal. Private until then, its length included. */
-  revealSound?: ClosestRevealSound;
+  /** The question is how long its own sound lasts. */
+  asksSoundLength?: boolean;
   slider?: {
     mode: 'numeric-range' | 'between-anchors' | 'colour-hue' | 'voice-mimic';
     min: number;
@@ -129,6 +124,9 @@ export interface ClosestRuntimeItem {
 export function closestItemTimerSeconds(
   item?: Partial<ClosestRuntimeItem> | null,
 ): number {
+  if (item?.asksSoundLength && item.slider) {
+    return item.slider.max + CLOSEST_SOUND_LENGTH_ANSWER_SECONDS;
+  }
   // A voice question listens to its clip first; the recording seconds
   // start only once it has played.
   return item?.slider?.mode === 'voice-mimic'
@@ -821,12 +819,6 @@ function resolve(
   }
   const results = [...resultsOf(runtime), result];
   const staged = isVoiceItem(runtime) ? voiceRevealPlan(runtime, result) : null;
-  const sound = itemsOf(runtime)[Number(runtime.currentItemIndex)].revealSound;
-  // The sound is heard to its end, with a moment left to take it in.
-  const holdSeconds = Math.max(
-    CLOSEST_REVEAL_HOLD_SECONDS,
-    sound ? Math.ceil(sound.seconds) + CLOSEST_REVEAL_SOUND_TAIL_SECONDS : 0,
-  );
   const next = validateRuntime({
     ...withoutVoiceState(runtime),
     phase: 'revealed',
@@ -838,7 +830,7 @@ function resolve(
     // The reveal holds, then the scheduler moves the room on by itself.
     deadlineAt: new Date(
       (context.now ?? fail('Server command time is missing')).getTime() +
-        (staged ? staged.totalMs : holdSeconds * 1000),
+        (staged ? staged.totalMs : CLOSEST_REVEAL_HOLD_SECONDS * 1000),
     ).toISOString(),
   });
   return {
@@ -1466,9 +1458,18 @@ function publicState(
           ),
         }
       : {}),
-    // The whole sound is the answer: nothing of it leaves before the reveal.
-    ...(valid.phase === CLOSEST_REVEAL_PHASE && item.revealSound
-      ? { revealSoundUrl: item.revealSound.url }
+    // «كم طوّلت الصرخة؟»: no screen shows a clock before this moment, or it
+    // would be read as a stopwatch. Null keeps it hidden.
+    ...(item.asksSoundLength
+      ? {
+          clockShownAt:
+            !revealed && typeof valid.deadlineAt === 'string'
+              ? new Date(
+                  Date.parse(valid.deadlineAt) -
+                    CLOSEST_SOUND_LENGTH_ANSWER_SECONDS * 1000,
+                ).toISOString()
+              : null,
+        }
       : {}),
     // «تقليد الصوت»: when recording opens, after the clip has played. Derived
     // from the same server deadline, so every screen locks and unlocks

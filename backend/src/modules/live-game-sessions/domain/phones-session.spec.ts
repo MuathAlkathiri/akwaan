@@ -57,7 +57,7 @@ describe('a session played on phones alone', () => {
     const player = seat('نورة', 0);
     const other = session.serialize().teams[1].id;
     expect(() =>
-      session.assignParticipantTeam(player.id, other, new Date()),
+      session.assignParticipantTeam(player.id, other, LATER),
     ).toThrow(LiveSessionForbiddenError);
   });
 

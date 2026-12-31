@@ -883,6 +883,19 @@ export const BOMB_PICTURE_ENTITY_PREFIX = 'bomb-picture:';
  */
 export const SONG_SOUND_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}song-sound:`;
 
+/** The sound families no written question can repeat. */
+const ASKED_ONLY_BY_EAR = new RegExp(
+  `^${SONG_SOUND_ENTITY_PREFIX}(?:song-in-reverse|mixed-songs|where-is-the-song|oldest-by-ear|odd-singer-out):`,
+);
+
+const songSoundOf = (identity: ContentIdentity): string | null => {
+  const entityId = identity.metadata?.entityId;
+  return typeof entityId === 'string' &&
+    entityId.startsWith(SONG_SOUND_ENTITY_PREFIX)
+    ? entityId
+    : null;
+};
+
 export const SOURCED_NUMBER_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}numbers:`;
 
 /** Latin names as the sourced entity id spells them: «PCJ 600» → `pcj-600`. */
@@ -1199,20 +1212,35 @@ export function compareContentIdentities(
   // 0a'. The Music World's sound questions share their words and even their
   // answer («أي وحدة الأقدم؟» → «المقطع الأول»): the songs heard are the
   // question, and the entity id names them.
-  const soundA = a.metadata?.entityId;
-  const soundB = b.metadata?.entityId;
+  const soundA = songSoundOf(a);
+  const soundB = songSoundOf(b);
+  // One song asked in one way is one question, whatever stands beside it.
+  if (soundA && soundA === soundB) {
+    return {
+      result: 'DUPLICATE',
+      reasonCode: 'SAME_SONG_SOUND',
+      explanation: 'Both items ask the same thing by ear of the same song.',
+      dimensions: {
+        semanticTarget: 'MATCH',
+        cognitiveTask: 'MATCH',
+        mechanicPayload: 'UNKNOWN',
+      },
+      isCrossScope,
+    };
+  }
+  // The same song reversed, mixed, placed or read about is another question
+  // (owner, 2026-12-31). Only these families decide it against an item that is
+  // not asked by ear: a number asked by ear may be asked in writing too.
   if (
-    typeof soundA === 'string' &&
-    typeof soundB === 'string' &&
-    soundA.startsWith(SONG_SOUND_ENTITY_PREFIX) &&
-    soundB.startsWith(SONG_SOUND_ENTITY_PREFIX) &&
-    soundA !== soundB
+    (soundA && soundB) ||
+    (soundA && ASKED_ONLY_BY_EAR.test(soundA)) ||
+    (soundB && ASKED_ONLY_BY_EAR.test(soundB))
   ) {
     return {
       result: 'DISTINCT',
       reasonCode: 'DISTINCT_SONG_SOUND',
       explanation:
-        'Both items are asked by ear about different songs; the sound is the question.',
+        'What is asked by ear is the question, and the other item does not ask it.',
       dimensions: {
         semanticTarget: 'UNKNOWN',
         cognitiveTask:
