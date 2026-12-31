@@ -71,16 +71,17 @@ type ThrowState = {
    Anything but `ok` or `none` still carries a normal bomb. The offer goes back after about a minute.
 2. `POST /bomb/turns` `{ offerId, region }` →
    `{ turnId, count, question: { prompt, options: { id, text }[], imageUrl: string | null } }`.
-   The answer is never here.
+   The answer is never here. Sent twice, it returns the same turn.
 3. `POST /bomb/turns/:turnId/start` when the picture has loaded → `{ seconds: 7 }`. The clock runs from here.
    A turn that never starts goes off after 30 seconds. Sent again, the clock does not begin again.
    Before the start, `POST /bomb/turns/:turnId/swap` `{}` → the same shape as step 2: another question, without a
-   picture, once, for a picture that will not load.
+   picture, once, for a picture that will not load. If that reply is lost, `openTurn` in `GET /bomb/me` holds it.
 4. `POST /bomb/turns/:turnId/answer` `{ optionId: string | null }` (`null` means the time ran out) →
    `{ outcome: 'survived' | 'blew-up', correctOptionId, count, lockedUntil: string | null, regionPlace: { key, place, moved: 'up' | 'down' | 'same' } | null }`.
    Sent twice, it returns the first result again.
 5. After surviving: `POST /bomb/turns/:turnId/throw` `{ to: 'stranger' }` or `{ to: 'friend', name: string }` →
    `{ throwId, link: string | null }`. `link` is a token; the page builds the address `/bomb?from=<token>`.
+   Sent twice, it returns the same throw and link.
    Nobody threw it within a few minutes: it goes to a stranger by itself.
 
 ## Names
