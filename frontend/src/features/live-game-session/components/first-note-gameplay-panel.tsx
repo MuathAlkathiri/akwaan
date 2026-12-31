@@ -24,6 +24,7 @@ import {
   type PersonPhraseKind,
 } from "../match/person-phrases";
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
+import type { CountStep } from "../match/components/stage/challenge-count";
 import {
   challengeCountWindow,
   countStartOnDevice,
@@ -55,13 +56,25 @@ import {
   FirstNotePhoneBid,
   FirstNotePhoneWait,
 } from "./first-note-phone-screen";
-import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
+import { BidiText } from "@/components/akwaan/bidi-text";
+import { usePhonesOnly } from "../hooks/use-phones-only";
+import {
+  QuestionTile,
+  QuestionTiles,
+} from "../match/components/stage/question-frame";
+import {
+  QuestionAfter,
+  QuestionPlain,
+} from "../match/components/stage/question-moments";
+import { FIRST_NOTE_ALONE, useFirstNoteCopy } from "./first-note-copy";
 import { readNavigator } from "./closest-view-model";
 
 const PLAY_CLIP = "play-first-note-clip";
 const ADVANCE = "advance-first-note";
 /** The last seconds of the minute, ticked aloud on the room's screen. */
 const TICK_FROM_SECONDS = 5;
+/** A press that gave no sound by now is told so, and may be pressed again. */
+const SOUND_WAIT_MS = 8000;
 
 /**
  * «من أول نغمة», on every surface.
@@ -74,6 +87,10 @@ const TICK_FROM_SECONDS = 5;
  * and the way on after a reveal by the navigator. The answer and the steal
  * each have a minute from the end of the clip (owner decision 2026-12-26);
  * the server owns that instant, and no clock shows until the clip is played.
+ *
+ * In a game with no TV (`usePhonesOnly`) the clip sounds on the phone that
+ * answers, and only there; the other hears its own, longer, seconds if it
+ * steals. So two phones never have to start together.
  */
 export function FirstNoteGameplayPanel({
   runtime,
@@ -91,6 +108,9 @@ export function FirstNoteGameplayPanel({
     [runtime.modeState],
   );
   const phone = actor === "participant";
+  // No TV: this phone also has what the room would have shown and sounded.
+  const alone = Boolean(usePhonesOnly()) && phone;
+  const copy = useFirstNoteCopy();
   const live = connection === "connected";
   const allTeams = useMemo(() => snapshot?.teams ?? [], [snapshot?.teams]);
   const people = snapshot?.participants ?? [];
@@ -131,7 +151,7 @@ export function FirstNoteGameplayPanel({
   const audioRef = useBoundedAudio({
     src: masterUrl || undefined,
     seconds: playableSeconds,
-    enabled: !phone && answeringPhase,
+    enabled: (!phone || alone) && answeringPhase,
     autoStart: false,
   });
   const [clipPlaying, setClipPlaying] = useState(false);
@@ -200,7 +220,7 @@ export function FirstNoteGameplayPanel({
     owner?: string;
   } | null>(null);
   useEffect(() => {
-    if (phone) return;
+    if (phone && !alone) return;
     const now = {
       phase: view.phase,
       song: view.songIndex,
@@ -239,6 +259,7 @@ export function FirstNoteGameplayPanel({
     }
     return undefined;
   }, [
+    alone,
     audioRef,
     phone,
     play,
@@ -255,13 +276,14 @@ export function FirstNoteGameplayPanel({
   useEffect(() => {
     const before = secondRef.current;
     secondRef.current = secondsLeft;
-    if (phone || before === undefined || secondsLeft === undefined) return;
+    if (phone && !alone) return;
+    if (before === undefined || secondsLeft === undefined) return;
     if (secondsLeft >= before || secondsLeft > TICK_FROM_SECONDS) return;
     // A replay is still the room's to hear.
     if (secondsLeft > 0 && (audioRef.current?.paused ?? true)) {
       play("tick", secondsLeft % 2);
     }
-  }, [audioRef, phone, play, secondsLeft]);
+  }, [alone, audioRef, phone, play, secondsLeft]);
 
   // ── Commands ─────────────────────────────────────────────────────────────
   const [bid, setBid] = useState<number | undefined>();
@@ -292,10 +314,55 @@ export function FirstNoteGameplayPanel({
     const timer = setTimeout(() => setPlayBusy(false), 900);
     return () => clearTimeout(timer);
   }, [playBusy]);
+  const [soundWait, setSoundWait] = useState(false);
+  const [soundFailed, setSoundFailed] = useState(false);
+  const attempt = useRef(0);
+  useEffect(
+    () => () => {
+      attempt.current += 1;
+      setSoundWait(false);
+      setSoundFailed(false);
+    },
+    [view.phase, view.songIndex],
+  );
   const playClip = () => {
-    if (playBusy) return;
-    setPlayBusy(true);
-    send(PLAY_CLIP);
+    if (playBusy || soundWait) return;
+    if (!alone) {
+      setPlayBusy(true);
+      send(PLAY_CLIP);
+      return;
+    }
+    // This phone is what sounds. It starts inside the tap itself, or the
+    // browser refuses it, and the server hears of the press (which starts the
+    // minute) only once there is sound.
+    const element = audioRef.current;
+    if (!element) return;
+    const mine = ++attempt.current;
+    const settle = (sounded: boolean) => {
+      if (attempt.current !== mine) return;
+      attempt.current += 1;
+      clearTimeout(late);
+      setSoundWait(false);
+      setSoundFailed(!sounded);
+      if (sounded) {
+        setPlayBusy(true);
+        send(PLAY_CLIP);
+      } else element.pause();
+    };
+    setSoundWait(true);
+    setSoundFailed(false);
+    const late = setTimeout(() => settle(false), SOUND_WAIT_MS);
+    try {
+      // A file that failed to load is asked for again.
+      if (element.error) element.load();
+      element.currentTime = 0;
+      element.play().then(
+        () => settle(true),
+        () => settle(false),
+      );
+    } catch {
+      settle(false);
+    }
   };
   const [advancing, setAdvancing] = useState(false);
   useEffect(() => {
@@ -407,6 +474,9 @@ export function FirstNoteGameplayPanel({
         title={FIRST_NOTE_NAME}
         startAt={startAt}
         testId="first-note-phone-count"
+        {...(alone
+          ? { onStep: (step: CountStep) => play("count", step) }
+          : {})}
       />
     ) : teams.length === 2 ? (
       <ChallengeTvCount
@@ -704,18 +774,24 @@ export function FirstNoteGameplayPanel({
       : undefined;
   const ownSlot = slotOf(ownTeam);
   const holderPerson = person(view.assignedParticipantId);
-  const holderLine = (kind: PersonPhraseKind) => (
-    <PlayerLine
-      avatarKey={holderPerson?.avatarKey}
-      slot={ownSlot}
-      size={34}
-      className="gap-2"
-    >
-      <bdi>
-        {personPhrase(kind, holderPerson?.displayName ?? "زميلكم")}
-      </bdi>
-    </PlayerLine>
-  );
+  const holderLine = (kind: PersonPhraseKind) =>
+    holds ? undefined : (
+      <div
+        data-testid="first-note-phone-holder"
+        className="flex min-h-12 items-center justify-center text-[18px] font-bold"
+      >
+        <PlayerLine
+          avatarKey={holderPerson?.avatarKey}
+          slot={ownSlot}
+          size={34}
+          className="gap-2"
+        >
+          <bdi>
+            {personPhrase(kind, holderPerson?.displayName ?? "زميلكم")}
+          </bdi>
+        </PlayerLine>
+      </div>
+    );
 
   if (view.phase === "auction") {
     if (view.canBid && can("submit-first-note-bid")) {
@@ -732,18 +808,15 @@ export function FirstNoteGameplayPanel({
           strip={
             opening
               ? {
-                  start: FIRST_NOTE_COPY.youOpen,
+                  start: `${copy.youOpen}،`,
                   end: FIRST_NOTE_COPY.openRange(min, max),
                 }
               : {
                   start: (
-                    <>
+                    <span className="inline-flex items-center gap-1.5">
                       <TeamDot slot={slotOf(view.currentBidTeamId)} size={14} />
-                      <bdi className="min-w-0 truncate">
-                        {teamName(view.currentBidTeamId)}
-                      </bdi>
-                      <span className="flex-none">قالوا</span>
-                    </>
+                      <bdi>{copy.theySaid(teamName(view.currentBidTeamId))}</bdi>
+                    </span>
                   ),
                   end: firstNoteSecondsLabel(view.currentBidSeconds ?? 0),
                 }
@@ -763,8 +836,7 @@ export function FirstNoteGameplayPanel({
                 },
               }
             : {})}
-          readOnly={!holds}
-          readOnlyLine={holderLine("decision")}
+          holder={holderLine("decision")}
         />
       );
     }
@@ -777,8 +849,8 @@ export function FirstNoteGameplayPanel({
         slot={slotOf(view.biddingTeamId)}
         testId="first-note-auction-waiting"
         {...(view.currentBidSeconds ? { seconds: view.currentBidSeconds } : {})}
-        title={FIRST_NOTE_COPY.deciding(teamName(view.biddingTeamId))}
-        {...(mine ? { line: FIRST_NOTE_COPY.youSaid(mine.seconds) } : {})}
+        title={copy.deciding(teamName(view.biddingTeamId))}
+        {...(mine ? { line: copy.youSaid(mine.seconds) } : {})}
       />
     );
   }
@@ -789,11 +861,27 @@ export function FirstNoteGameplayPanel({
       return (
         <FirstNotePhoneAnswer
           clue={clueChip}
-          {...(clock ? { clock } : {})}
+          clock={clock}
           seconds={seconds}
-          prize={FIRST_NOTE_COPY.ifRightYou(seconds)}
+          live={clipPlaying}
+          steal={view.phase === "steal"}
+          why={
+            alone && view.phase === "steal"
+              ? FIRST_NOTE_ALONE.rivalMissed(view.wrongAnswer?.answer)
+              : undefined
+          }
           onPlay={playClip}
-          playBusy={!live || playBusy || !can(PLAY_CLIP)}
+          playBusy={
+            !live ||
+            playBusy ||
+            soundWait ||
+            !can(PLAY_CLIP) ||
+            (alone && !masterUrl)
+          }
+          audio={
+            alone && masterUrl ? { ref: audioRef, src: masterUrl } : undefined
+          }
+          soundFailed={soundFailed}
           answer={answer}
           onAnswer={setAnswer}
           onSend={() =>
@@ -803,36 +891,32 @@ export function FirstNoteGameplayPanel({
           }
           sendDisabled={!live || Boolean(sending) || !answer.trim()}
           sending={sending === "answer"}
-          readOnly={!holds}
-          readOnlyLine={holderLine("turn")}
+          holder={holderLine("turn")}
         />
       );
     }
-    if (view.phase === "answering") {
-      // The other team waits for a slip; its steal would be its own last bid.
-      return (
-        <FirstNotePhoneWait
-          clue={clueChip}
-          {...(clock ? { clock } : {})}
-          slot={slotOf(owner)}
-          testId="first-note-answer-waiting"
-          {...(clipSeconds ? { seconds: clipSeconds } : {})}
-          title={FIRST_NOTE_COPY.listening(teamName(owner))}
-          line={FIRST_NOTE_COPY.stealChance(
-            firstNoteStealSecondsFor(view.bids, ownTeam),
-          )}
-        />
-      );
-    }
+    // The other side waits for a slip; its steal would be its own last bid.
+    const stealing = view.phase === "steal";
     return (
       <FirstNotePhoneWait
         clue={clueChip}
-        {...(clock ? { clock } : {})}
+        clock={clock}
         slot={slotOf(owner)}
         testId="first-note-answer-waiting"
         {...(clipSeconds ? { seconds: clipSeconds } : {})}
-        title={FIRST_NOTE_COPY.stealing(teamName(owner))}
-        line={FIRST_NOTE_COPY.stealNoPoints}
+        title={
+          stealing
+            ? copy.stealing(teamName(owner))
+            : copy.listening(teamName(owner))
+        }
+        line={
+          stealing
+            ? copy.stealNoPoints
+            : copy.stealChance(
+                firstNoteStealSecondsFor(view.bids, ownTeam),
+                view.bids.some((entry) => entry.teamId === ownTeam),
+              )
+        }
       />
     );
   }
@@ -840,19 +924,19 @@ export function FirstNoteGameplayPanel({
   if (view.phase === "resolved" && view.reveal) {
     const reveal = view.reveal;
     const winner = reveal.winnerTeamId;
-    const delta = ownTeam ? (reveal.points[ownTeam] ?? 0) : 0;
+    const said = (id?: string) => (id && reveal.answers?.[id]) || undefined;
+    const mine = said(ownTeam);
+    const theirs = said(other(ownTeam));
     return (
-      <RyoPhoneAfter
+      <QuestionAfter
         slot={ownSlot}
-        delta={delta}
+        delta={ownTeam ? (reveal.points[ownTeam] ?? 0) : 0}
         title={
           winner
-            ? reveal.stolen
-              ? FIRST_NOTE_COPY.stolen
-              : FIRST_NOTE_COPY.known
+            ? copy.known(winner === ownTeam, reveal.stolen)
             : FIRST_NOTE_COPY.nobody
         }
-        line={reveal.title}
+        {...(alone ? {} : { line: reveal.title })}
         nav={
           canAdvance
             ? {
@@ -872,13 +956,41 @@ export function FirstNoteGameplayPanel({
                 }
               : { kind: "none" }
         }
-      />
+      >
+        {alone ? (
+          <>
+            <QuestionTiles single>
+              <QuestionTile
+                label={FIRST_NOTE_ALONE.song}
+                gold
+                testId="first-note-phone-song"
+              >
+                <BidiText>{reveal.title}</BidiText>
+              </QuestionTile>
+            </QuestionTiles>
+            {(mine || theirs) && (
+              <QuestionTiles single={!mine || !theirs}>
+                {mine && (
+                  <QuestionTile label={FIRST_NOTE_ALONE.mine}>
+                    <BidiText>{mine}</BidiText>
+                  </QuestionTile>
+                )}
+                {theirs && (
+                  <QuestionTile label={FIRST_NOTE_ALONE.theirs}>
+                    <BidiText>{theirs}</BidiText>
+                  </QuestionTile>
+                )}
+              </QuestionTiles>
+            )}
+          </>
+        ) : undefined}
+      </QuestionAfter>
     );
   }
 
   return (
-    <RyoPhoneWaiting testId="first-note-phone-status">
-      عيونكم على الشاشة
-    </RyoPhoneWaiting>
+    <QuestionPlain testId="first-note-phone-status">
+      {alone ? "لحظة…" : "عيونكم على الشاشة"}
+    </QuestionPlain>
   );
 }

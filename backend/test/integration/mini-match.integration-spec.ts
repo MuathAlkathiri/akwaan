@@ -426,6 +426,8 @@ describe('mini match', () => {
     ['puzzles', 'world-1786388973542'],
     ['games', 'world-1785784447249'],
     ['animals', 'animals'],
+    ['movies', 'world-1787503885931'],
+    ['music', 'music'],
   ])(
     'opens %s with four Scopes that can play all four challenges',
     async (key, slug) => {

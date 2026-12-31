@@ -25,5 +25,9 @@
   "features/live-game-session/components/laqatha-phone-screen.tsx",
   "features/live-game-session/components/laqatha-stage.module.css",
   "features/live-game-session/components/laqatha-tv-screen.tsx",
-  "features/live-game-session/match/components/laqatha-result-recap.tsx"
+  "features/live-game-session/match/components/laqatha-result-recap.tsx",
+  "features/live-game-session/components/laqatha-copy.ts",
+  "features/live-game-session/components/laqatha-phone.module.css",
+  "features/live-game-session/components/first-note-copy.ts",
+  "features/live-game-session/components/first-note-phone.module.css"
 ]

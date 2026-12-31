@@ -586,8 +586,16 @@ function publicState(
           actor.participantId,
         )
       : { held: true };
+  // «شغّلوا المقطع» belongs to whoever holds the answer.
+  const canPlayClip =
+    (phase === 'answering' || phase === 'steal') &&
+    valid.answerOwnerTeamId === teamId &&
+    holder.held;
   return {
     ...phoneSafe,
+    // With no TV the clip sounds on the phone that plays it, and no other
+    // phone is given the song.
+    ...(actor.phonesOnly && canPlayClip ? { audioJson: shared.audioJson } : {}),
     actorTeamId: teamId,
     isAssignedActor: holder.held,
     ...('holderParticipantId' in holder && holder.holderParticipantId
@@ -605,11 +613,7 @@ function publicState(
     canAnswer:
       (phase === 'answering' || phase === 'steal') &&
       valid.answerOwnerTeamId === teamId,
-    // «شغّلوا المقطع» belongs to whoever holds the answer.
-    canPlayClip:
-      (phase === 'answering' || phase === 'steal') &&
-      valid.answerOwnerTeamId === teamId &&
-      holder.held,
+    canPlayClip,
     otherTeamId: teams.find((t) => t !== teamId) ?? null,
   };
 }

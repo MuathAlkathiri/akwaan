@@ -4,6 +4,7 @@ import { BidiText } from "@/components/akwaan/bidi-text";
 import { teamIdentityOf } from "@/lib/team-identity";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
+import { useOnePlayer } from "../../components/button-lines";
 import { teamName } from "../presentation";
 import {
   firstNoteReward,
@@ -45,6 +46,7 @@ export function FirstNoteResultRecap({
   /** Cheer for a winner; off for a preview. */
   sound?: boolean;
 }) {
+  const alone = useOnePlayer();
   const details = (result.details ?? {}) as FirstNoteDetails;
   const won = result.tie ? null : result.winnerTeamId;
   return (
@@ -86,7 +88,9 @@ export function FirstNoteResultRecap({
                   name={teamName(snapshot, winner)}
                 >
                   {item.stolen
-                    ? "سرقوها"
+                    ? alone
+                      ? "سرقة"
+                      : "سرقوها"
                     : `من ${firstNoteSecondsLabel(item.finalBidSeconds)}`}
                 </PodiumResultTeam>
               ) : (

@@ -1,99 +1,201 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { BidiText } from "@/components/akwaan/bidi-text";
+import { getMediaUrl } from "@/lib/api/media-url";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import { CrossIcon, HandIcon } from "../match/components/stage/drawn-phone";
-import sideways from "../match/components/phone-sideways.module.css";
-import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
-import { RingTimer } from "../match/components/stage/ring-timer";
-import { TeamMascot } from "../match/components/stage/team-mascot";
-import styles from "../match/components/stage/stage.module.css";
+import {
+  QuestionButton,
+  QuestionField,
+  QuestionFrame,
+  QuestionLine,
+  QuestionPicture,
+  QuestionPrompt,
+  QuestionSheet,
+  QuestionStage,
+  QuestionStamp,
+  QuestionTitle,
+  QuestionTray,
+  QuestionWaiting,
+  SeamRing,
+} from "../match/components/stage/question-frame";
+import type { LaqathaClueView } from "../match/laqatha.presentation";
+import { useButtonLines } from "./button-lines";
+import { LAQATHA_ALONE, useLaqathaCopy } from "./laqatha-copy";
+import styles from "./laqatha-phone.module.css";
 import cinema from "./laqatha-stage.module.css";
 import { LaqathaCoin } from "./laqatha-tv-screen";
-import { PHONE_FIELD, PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 
 /**
- * The race on a phone: what a grab is worth now (it falls with every clue)
- * and one big «القطها!» button.
+ * «القطها» on a player's phone, in the shared question frame. The room's screen
+ * holds the clues; in a game with no TV each screen here is given them.
+ */
+
+const QUESTION = "وش اسم الفيلم؟";
+
+export interface LaqathaClock {
+  seconds: number;
+  fraction: number;
+}
+const ring = (clock: LaqathaClock | undefined, urgentFrom: number) =>
+  clock ? { timer: <SeamRing {...clock} urgentFrom={urgentFrom} /> } : {};
+
+/** The clues that passed, small: what each was worth and what it said. */
+function PassedClues({ clues }: { clues: readonly LaqathaClueView[] }) {
+  if (!clues.length) return null;
+  return (
+    <ol aria-label="الأدلة اللي راحت" className={styles.passed}>
+      {clues.map((clue) => (
+        <li key={clue.order} data-testid={`laqatha-phone-clue-${clue.order}`}>
+          <b>{clue.value}</b>
+          {clue.modality === "image" && clue.media?.assets[0] && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={getMediaUrl(clue.media.assets[0].url)}
+              alt={`الدليل ${clue.order}`}
+            />
+          )}
+          {clue.text?.ar && (
+            <span>
+              <BidiText>{clue.text.ar}</BidiText>
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** The stage of a race with no TV: the clues so far, the newest large. */
+function ClueStage({
+  clues,
+  line,
+}: {
+  clues: readonly LaqathaClueView[];
+  /** What just happened to the other side. */
+  line?: string | undefined;
+}) {
+  const newest = clues.at(-1);
+  const picture =
+    newest?.modality === "image" ? newest.media?.assets[0]?.url : undefined;
+  return (
+    <QuestionStage
+      {...(picture
+        ? {
+            picture: (
+              <QuestionPicture
+                key={picture}
+                url={getMediaUrl(picture)}
+                alt={`الدليل ${newest!.order}`}
+                testId="laqatha-phone-picture"
+              />
+            ),
+          }
+        : {})}
+    >
+      <QuestionLine testId="laqatha-phone-question">
+        {line ? <BidiText>{line}</BidiText> : QUESTION}
+      </QuestionLine>
+      <PassedClues clues={clues.slice(0, -1)} />
+      {newest?.text?.ar && (
+        <div key={newest.order} className={cinema.clueIn}>
+          <QuestionPrompt testId="laqatha-phone-clue">
+            {newest.text.ar}
+          </QuestionPrompt>
+        </div>
+      )}
+    </QuestionStage>
+  );
+}
+
+function Price({ reward }: { reward: number }) {
+  return (
+    <div className={styles.price}>
+      <LaqathaCoin
+        key={reward}
+        value={reward}
+        testId="laqatha-phone-reward"
+        className={cn(styles.coin, cinema.flip)}
+      />
+      <span>
+        نقاط الحين
+        <small>تنقص مع كل دليل</small>
+      </span>
+    </div>
+  );
+}
+
+/**
+ * The race: what a grab is worth now (it falls with every clue) and one big
+ * «القطها!».
  */
 export function LaqathaPhoneGrab({
   reward,
   onGrab,
   disabled,
   sending,
+  last,
+  clues,
+  clock,
+  rivalMissed,
 }: {
   reward: number;
   onGrab: () => void;
   disabled: boolean;
   sending: boolean;
+  /** The other side is out of this film already. */
+  last: boolean;
+  /** No TV: the clues shown so far, and when the next one comes. */
+  clues?: readonly LaqathaClueView[] | undefined;
+  clock?: LaqathaClock | undefined;
+  rivalMissed?: string | undefined;
 }) {
+  const copy = useLaqathaCopy();
+  const lines = useButtonLines();
   return (
-    <PhoneFrameBody>
-      <main
-        data-testid="laqatha-claim-cta"
-        className={cn(
-          "box-border flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[min(4.4dvh,34px)] pt-[min(1.5dvh,12px)] text-center",
-          sideways.page,
-        )}
-      >
-        <div className="my-auto flex items-center gap-4">
-          <LaqathaCoin
-            key={reward}
-            value={reward}
-            testId="laqatha-phone-reward"
-            className={cn(
-              "size-[clamp(72px,11.8dvh,92px)] text-[clamp(44px,7.2dvh,56px)]",
-              cinema.flip,
-            )}
-          />
-          <span className="text-start text-[25px] font-normal leading-[32px] [font-family:var(--look-title-font)]">
-            نقاط الحين
-            <br />
-            <span
-              className={cn("font-play text-[17px] font-medium", PHONE_SOFT)}
+    <QuestionFrame testId="laqatha-claim-cta">
+      {clues ? (
+        <ClueStage clues={clues} line={rivalMissed} />
+      ) : (
+        <QuestionStage>
+          <QuestionTitle main>{copy.hint}</QuestionTitle>
+          <Price reward={reward} />
+        </QuestionStage>
+      )}
+      <QuestionSheet
+        {...ring(clock, 3)}
+        tray={
+          <QuestionTray>
+            <QuestionButton
+              data-testid="laqatha-claim"
+              disabled={disabled}
+              onClick={onGrab}
+              note={last ? lines.filmGrabLast : lines.filmGrab}
+              className={styles.grab ?? ""}
             >
-              تنقص مع كل دليل
-            </span>
-          </span>
-        </div>
-        <button
-          type="button"
-          data-testid="laqatha-claim"
-          disabled={disabled}
-          onClick={onGrab}
-          className={cn(
-            "box-border flex size-[clamp(48px,39.7dvh,310px)] flex-none flex-col items-center justify-center gap-1 rounded-full text-[clamp(36px,6dvh,46px)] font-normal leading-[1.3] text-[color:var(--look-ink)] transition-transform [font-family:var(--look-title-font)] justify-self-center active:scale-95 disabled:opacity-70 motion-reduce:active:scale-100",
-            sideways.press,
-            cinema.grab,
-            !disabled && styles.buz,
-          )}
-        >
-          <span className="block size-[clamp(56px,12dvh,96px)] [&>svg]:size-full">
-            <HandIcon size={96} />
-          </span>
-          {sending ? "لحظة…" : "القطها!"}
-        </button>
-        <p
-          className={cn(
-            "m-0 mt-auto pt-[min(3.3dvh,26px)] text-[19px] font-medium leading-[30px]",
-            PHONE_SOFT,
-          )}
-        >
-          عرفتوا الفيلم؟ القطوها قبلهم
-        </p>
-      </main>
-    </PhoneFrameBody>
+              {sending ? "لحظة…" : "القطها!"}
+            </QuestionButton>
+          </QuestionTray>
+        }
+      >
+        {clues ? (
+          <div className="flex justify-center">
+            <Price reward={reward} />
+          </div>
+        ) : undefined}
+      </QuestionSheet>
+    </QuestionFrame>
   );
 }
 
 /**
- * The grabber's own phone: their clock, what a right answer is worth, and
- * the one field for the movie's name. Nobody else on the team gets it.
+ * The grabber's own phone: their clock, what a right answer is worth, and the
+ * one field for the film's name. Nobody else on the team gets it.
  */
 export function LaqathaPhoneType({
-  timer,
+  clock,
   reward,
   answer,
   onAnswer,
@@ -101,7 +203,7 @@ export function LaqathaPhoneType({
   disabled,
   sending,
 }: {
-  timer?: { seconds: number; fraction: number };
+  clock?: LaqathaClock | undefined;
   reward: number;
   answer: string;
   onAnswer: (value: string) => void;
@@ -109,153 +211,166 @@ export function LaqathaPhoneType({
   disabled: boolean;
   sending: boolean;
 }) {
+  const lines = useButtonLines();
   return (
-    <PhoneFrameBody className={sideways.frame}>
-      <div
-        data-testid="laqatha-answer"
-        className="flex flex-none items-center gap-3.5 px-[18px] pt-1"
-      >
-        {timer && (
-          <RingTimer
-            seconds={timer.seconds}
-            fraction={timer.fraction}
-            size="phone-sm"
-            urgentFrom={5}
-          />
-        )}
-        <div className="min-w-0 flex-1 font-play">
-          <strong className="block text-[26px] font-normal leading-[35px] [font-family:var(--look-title-font)]">
-            لقطتها!
-          </strong>
-          <span
-            className={cn("text-[18px] font-medium leading-[27px]", PHONE_SOFT)}
-          >
-            لك <bdi dir="ltr">+{reward}</bdi> لو صح
-          </span>
+    <QuestionFrame testId="laqatha-answer">
+      <QuestionStage>
+        <QuestionStamp>لقطتها!</QuestionStamp>
+        <div className={styles.asked}>
+          <QuestionTitle main>{QUESTION}</QuestionTitle>
         </div>
-      </div>
-      <main className="box-border flex min-h-0 flex-1 flex-col justify-center px-[18px] py-[min(3.3dvh,26px)]">
-        <h1 className="m-0 mb-[min(2.8dvh,22px)] text-center text-[clamp(28px,4.4dvh,36px)] font-normal leading-[1.4] [font-family:var(--look-title-font)]">
-          وش اسم الفيلم؟
-        </h1>
-        <label>
-          <span className="sr-only">اسم الفيلم</span>
-          <input
-            // eslint-disable-next-line jsx-a11y/no-autofocus -- the window is 25 seconds; every tap costs time
-            autoFocus
-            type="text"
-            autoComplete="off"
-            value={answer}
-            onChange={(event) => onAnswer(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") onSubmit();
-            }}
-            placeholder="اكتب اسم الفيلم"
-            data-testid="laqatha-answer-input"
-            className={cn(
-              PHONE_FIELD,
-              "h-[clamp(48px,9.2dvh,72px)] text-[23px]",
-            )}
-          />
-        </label>
-        <div className="mt-[min(2dvh,16px)]">
-          <button
-            type="button"
-            data-testid="laqatha-answer-submit"
-            disabled={disabled || !answer.trim()}
-            onClick={onSubmit}
-            className={cn(
-              PHONE_GOLD,
-              "h-[clamp(48px,9.7dvh,72px)] text-[27px]",
-            )}
-          >
-            {sending ? "نرسل…" : "أرسل الجواب"}
-          </button>
-        </div>
-      </main>
-    </PhoneFrameBody>
-  );
-}
-
-/**
- * A phone that waits: lavender, a figure (the grabbing team's character, a
- * teammate's own, or the red cross of a team that is out), a headline and a
- * line under it.
- */
-export function LaqathaPhoneWait({
-  figure,
-  title,
-  line,
-  testId,
-}: {
-  figure: ReactNode;
-  title: ReactNode;
-  line?: ReactNode;
-  testId: string;
-}) {
-  return (
-    <PhoneFrameBody tone="lavender">
-      <main
-        data-testid={testId}
-        className="box-border flex flex-1 flex-col items-center justify-center gap-[min(1.8dvh,14px)] px-6 pb-[min(5.1dvh,40px)] pt-[min(1.5dvh,12px)] text-center"
+        <QuestionLine>
+          لك <bdi dir="ltr">+{reward}</bdi> لو صح
+        </QuestionLine>
+      </QuestionStage>
+      <form
+        className="contents"
+        onSubmit={(event) => {
+          event.preventDefault();
+          onSubmit();
+        }}
       >
-        {figure}
-        <h1
-          className={cn(
-            PHONE_TITLE,
-            "mt-[min(1dvh,8px)] text-[clamp(26px,4.2dvh,34px)] leading-[1.4]",
-          )}
+        <QuestionSheet
+          {...ring(clock, 5)}
+          tray={
+            <QuestionTray>
+              <QuestionButton
+                type="submit"
+                data-testid="laqatha-answer-submit"
+                disabled={disabled || !answer.trim()}
+                note={lines.filmAnswer}
+              >
+                {sending ? "نرسل…" : "أرسل الجواب"}
+              </QuestionButton>
+            </QuestionTray>
+          }
         >
-          {title}
-        </h1>
-        {line && (
-          <p
-            className={cn(
-              "m-0 text-[20px] font-medium leading-8 [text-wrap:balance]",
-              PHONE_SOFT,
-            )}
-          >
-            {line}
-          </p>
-        )}
-      </main>
-    </PhoneFrameBody>
+          <QuestionField>
+            <label>
+              <span className="sr-only">اسم الفيلم</span>
+              <input
+                // eslint-disable-next-line jsx-a11y/no-autofocus -- the window is 25 seconds; every tap costs time
+                autoFocus
+                type="text"
+                autoComplete="off"
+                enterKeyHint="send"
+                value={answer}
+                onChange={(event) => onAnswer(event.target.value)}
+                placeholder="اكتب اسم الفيلم"
+                data-testid="laqatha-answer-input"
+              />
+            </label>
+          </QuestionField>
+        </QuestionSheet>
+      </form>
+    </QuestionFrame>
   );
 }
 
-/** The grabbing team's character, for the other team's wait. */
-export function LaqathaMascotFigure({ slot }: { slot: TeamSlot }) {
-  return (
-    <span className="block h-[min(18dvh,140px)] w-[130px]">
-      <TeamMascot slot={slot} className="size-full" />
-    </span>
-  );
-}
-
-/** The teammate who grabbed, for the rest of the team's wait. */
-export function LaqathaPlayerFigure({
+/** One of the team types; the rest watch who. */
+export function LaqathaPhoneMate({
   avatarKey,
   slot,
+  title,
+  reward,
 }: {
   avatarKey: string | undefined;
   slot: TeamSlot;
+  title: string;
+  reward: number;
 }) {
   return (
-    <PlayerAvatar
-      avatarKey={avatarKey}
-      slot={slot}
-      size={120}
-      ring={5}
-      className="!size-[min(15.4dvh,120px)] [&_svg]:!size-[82%]"
-    />
+    <QuestionFrame testId="laqatha-answer-locked">
+      <QuestionStage>
+        <PlayerAvatar avatarKey={avatarKey} slot={slot} size={120} ring={5} />
+        <QuestionTitle main>
+          <bdi>{title}</bdi>
+        </QuestionTitle>
+        <QuestionLine>
+          لكم <bdi dir="ltr">+{reward}</bdi> لو صح
+        </QuestionLine>
+      </QuestionStage>
+    </QuestionFrame>
   );
 }
 
-/** The red cross of a team that is out of this movie. */
-export function LaqathaOutFigure() {
+/** The other side grabbed it: no clue is anywhere while it types. */
+export function LaqathaPhoneRival({
+  slot,
+  title,
+  line,
+  reward,
+  clock,
+}: {
+  slot: TeamSlot;
+  title: ReactNode;
+  line: string;
+  /** No TV: what is at stake. */
+  reward?: number | undefined;
+  clock?: LaqathaClock | undefined;
+}) {
   return (
-    <span className="box-border flex size-[min(15.4dvh,120px)] items-center justify-center rounded-full bg-[var(--look-wrong)] [&_svg]:size-[47%] [&_svg]:stroke-white">
-      <CrossIcon size={56} />
-    </span>
+    <QuestionFrame testId="laqatha-phone-wait">
+      <QuestionStage>
+        {reward === undefined ? (
+          <QuestionTitle main>عيونكم على الشاشة</QuestionTitle>
+        ) : (
+          <>
+            <LaqathaCoin value={reward} className={styles.coin ?? ""} />
+            <QuestionTitle main>نقاط لو صح</QuestionTitle>
+          </>
+        )}
+      </QuestionStage>
+      <QuestionSheet tone="theirs" slot={slot} {...ring(clock, 5)}>
+        <QuestionWaiting slot={slot} title={title}>
+          <QuestionLine>{line}</QuestionLine>
+        </QuestionWaiting>
+      </QuestionSheet>
+    </QuestionFrame>
+  );
+}
+
+/** This side missed the film. With no TV it still reads the clues fall. */
+export function LaqathaPhoneOut({
+  slot,
+  line,
+  clues,
+  clock,
+}: {
+  /** The side still in. */
+  slot: TeamSlot;
+  line: string;
+  clues?: readonly LaqathaClueView[] | undefined;
+  clock?: LaqathaClock | undefined;
+}) {
+  const copy = useLaqathaCopy();
+  if (!clues)
+    return (
+      <QuestionFrame testId="laqatha-phone-out">
+        <QuestionStage>
+          <QuestionStamp tone="wrong">غلط!</QuestionStamp>
+          <QuestionTitle main>{copy.out}</QuestionTitle>
+          <QuestionLine>{line}</QuestionLine>
+        </QuestionStage>
+      </QuestionFrame>
+    );
+  return (
+    <QuestionFrame testId="laqatha-phone-out">
+      {clues.length ? (
+        <ClueStage clues={clues} />
+      ) : (
+        <QuestionStage>
+          <QuestionTitle main>{LAQATHA_ALONE.rivalTypes}</QuestionTitle>
+        </QuestionStage>
+      )}
+      <QuestionSheet tone="theirs" slot={slot} {...ring(clock, 3)}>
+        <QuestionWaiting slot={slot} title={copy.out}>
+          <QuestionLine>{line}</QuestionLine>
+          {clues.length > 0 && (
+            <QuestionLine>{LAQATHA_ALONE.rivalPlays}</QuestionLine>
+          )}
+        </QuestionWaiting>
+      </QuestionSheet>
+    </QuestionFrame>
   );
 }

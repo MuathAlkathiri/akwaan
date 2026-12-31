@@ -12,6 +12,7 @@ import {
 import {
   QuestionButton,
   QuestionCharacter,
+  QuestionField,
   QuestionFrame,
   QuestionLine,
   QuestionMedia,
@@ -242,7 +243,7 @@ export function MarhalaPhoneAsk({
             />
           ) : (
             typed && (
-              <div className={styles.field}>
+              <QuestionField>
                 <label>
                   <span className="sr-only">الإجابة</span>
                   <input
@@ -273,7 +274,7 @@ export function MarhalaPhoneAsk({
                         : BOMB_COPY.mic}
                   </button>
                 )}
-              </div>
+              </QuestionField>
             )
           )}
           {voice?.note && (
