@@ -72,7 +72,15 @@ export class BombQuestions {
       }
       this.pool = pool;
       this.staleAt = Date.now() + FRESH_MS;
-      this.logger.log({ event: 'bomb_questions_read', count: pool.length });
+      this.logger.log({
+        event: 'bomb_questions_read',
+        count: pool.length,
+        // How many of each World fit seven seconds.
+        worlds: pool.reduce<Record<string, number>>((all, { worldId }) => {
+          all[worldId] = (all[worldId] ?? 0) + 1;
+          return all;
+        }, {}),
+      });
     } catch (error) {
       this.staleAt = Date.now() + RETRY_MS;
       this.logger.error({

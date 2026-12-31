@@ -810,6 +810,18 @@ describe('قنبلة أكوان over HTTP', () => {
       });
     });
 
+    it('has a player’s own turn in the table they are shown after it', async () => {
+      await board();
+      const id = phone();
+      const turn = await hold(id, 'najran');
+      await answer(id, turn);
+      // The page shows how it ended for this long before it asks.
+      await new Promise((done) => setTimeout(done, 550));
+      expect(
+        (await board()).regions.find(({ key }) => key === 'najran')!.turns,
+      ).toBe(1);
+    });
+
     it('counts no region for one that is unknown, outside or made up', async () => {
       await play(phone(), false);
       await play(phone(), false, 'outside');

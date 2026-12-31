@@ -22,6 +22,8 @@ import { BombClock } from './bomb-clock';
 
 const FLUSH_MS = 5_000;
 const BOARD_FRESH_MS = 3_000;
+/** After a turn ended: soon enough for its player, whose page waits longer. */
+const BOARD_CHANGED_MS = 500;
 
 /** What everybody sees, all of it real. */
 export interface BombBoard {
@@ -44,7 +46,13 @@ export class BombTally implements OnModuleDestroy {
   private readonly logger = new Logger(BombTally.name);
   private readonly pending = new Map<string, Map<BombCount, number>>();
   private timer?: NodeJS.Timeout;
-  private seen?: { day: string; at: number; board: Promise<BombBoard> };
+  private seen?: {
+    day: string;
+    at: number;
+    /** A turn ended since it was read. */
+    changed?: boolean;
+    board: Promise<BombBoard>;
+  };
 
   constructor(
     @InjectModel(BombDay.name) private readonly days: Model<BombDay>,
@@ -103,6 +111,7 @@ export class BombTally implements OnModuleDestroy {
         { upsert: true, new: true, projection: { regions: 1 } },
       )
       .lean();
+    if (this.seen) this.seen.changed = true;
     return region ? movedPlace(after.regions ?? {}, region, survived) : null;
   }
 
@@ -144,7 +153,8 @@ export class BombTally implements OnModuleDestroy {
     if (
       !this.seen ||
       this.seen.day !== day ||
-      Date.now() - this.seen.at > BOARD_FRESH_MS
+      Date.now() - this.seen.at >
+        (this.seen.changed ? BOARD_CHANGED_MS : BOARD_FRESH_MS)
     ) {
       const board = this.readBoard(day);
       const seen = { day, at: Date.now(), board };
