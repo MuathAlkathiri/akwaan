@@ -1,6 +1,9 @@
 import { siteStructuredData, websiteStructuredData } from "@/lib/site";
 import { WorldsHome } from "@/features/worlds";
-import { worldsForFirstHtml } from "@/features/worlds/api/server-catalog";
+import {
+  miniOpenForFirstHtml,
+  worldsForFirstHtml,
+} from "@/features/worlds/api/server-catalog";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata("/");
@@ -17,7 +20,10 @@ export const revalidate = 300;
  * `lib/site.ts`.
  */
 export default async function Home() {
-  const firstWorlds = await worldsForFirstHtml();
+  const [firstWorlds, miniOpen] = await Promise.all([
+    worldsForFirstHtml(),
+    miniOpenForFirstHtml(),
+  ]);
   return (
     <>
       <script
@@ -34,7 +40,7 @@ export default async function Home() {
           __html: JSON.stringify(websiteStructuredData()),
         }}
       />
-      <WorldsHome firstWorlds={firstWorlds} />
+      <WorldsHome firstWorlds={firstWorlds} miniOpen={miniOpen} />
     </>
   );
 }
