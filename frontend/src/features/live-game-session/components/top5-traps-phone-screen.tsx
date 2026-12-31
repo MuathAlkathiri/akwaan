@@ -205,7 +205,7 @@ export function Top5PhonePlant({
   const ready = chosen.length === TOP5_TRAPS_EACH;
   return (
     <QuestionFrame testId="top5-plant" data-holds={holds ? "true" : "false"}>
-      <QuestionStage>
+      <QuestionStage className={styles.ask}>
         <QuestionPrompt size={promptOf(play.title)}>
           {play.title}
         </QuestionPrompt>
@@ -340,7 +340,7 @@ export function Top5PhoneTurn({
       data-own={ownTurn ? "true" : "false"}
       data-holds={holds ? "true" : "false"}
     >
-      <QuestionStage>
+      <QuestionStage className={styles.ask}>
         <QuestionPrompt size={promptOf(play.title)}>
           {play.title}
         </QuestionPrompt>

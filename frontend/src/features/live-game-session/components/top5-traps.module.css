@@ -470,3 +470,26 @@ button.name:active:not(:disabled) {
     animation: none;
   }
 }
+
+/* The smallest phones: the ten names leave little room for the heading, and
+   what to do now must be read before the rest. */
+@media (max-height: 600px) and (orientation: portrait) {
+  .ask h1[data-size="long"] {
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .ask h1[data-size="long"] ~ h2 {
+    margin-top: 0;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .ask h1[data-size="long"] ~ p {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  /* No room for the hint under the longest topic; who chooses stays. */
+  .ask h1[data-size="long"] ~ p:not([data-testid]) {
+    display: none;
+  }
+}
