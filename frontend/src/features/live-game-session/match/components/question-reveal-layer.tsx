@@ -8,6 +8,7 @@ import { useLiveSession } from "../../hooks/live-session-context";
 import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
 import type { GameplayRuntimeSnapshot } from "../../model";
 import { COMBO_MODE_KEY } from "../combo.presentation";
+import { FIRST_NOTE_MODE_KEY } from "../first-note.presentation";
 import { readRevealMoment } from "../reveal/read-reveal-moment";
 import { revealFlashMs } from "../resolution-pacing";
 import { useResolutionReveal } from "../use-resolution-reveal";
@@ -67,8 +68,11 @@ export function QuestionRevealLayer({
   // A cue-only moment is heard on the stage and never shown on any surface.
   const open =
     moment !== undefined &&
-    // «الكومبو»'s phones say it on their own screen.
-    !(mobile && modeKey === COMBO_MODE_KEY) &&
+    // Phones of «الكومبو» and «من أول نغمة» say it on their own screen.
+    !(
+      mobile &&
+      (modeKey === COMBO_MODE_KEY || modeKey === FIRST_NOTE_MODE_KEY)
+    ) &&
     moment.cueOnly !== true &&
     (flash ? flashOpen : beatOpen);
 

@@ -26,6 +26,7 @@ import { LiveSessionContext } from "@/features/live-game-session/hooks/live-sess
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import { ComboResultRecap } from "@/features/live-game-session/match/components/combo-result-recap";
 import { FirstNoteResultRecap } from "@/features/live-game-session/match/components/first-note-result-recap";
+import { QuestionRevealLayer } from "@/features/live-game-session/match/components/question-reveal-layer";
 import { MarhalaResultRecap } from "@/features/live-game-session/match/components/marhala-result-recap";
 import { MovingXoResultRecap } from "@/features/live-game-session/match/components/moving-xo-result-recap";
 import { MatchGameplayRenderer } from "@/features/live-game-session/match/match-stage-router";
@@ -398,6 +399,31 @@ describe("من أول نغمة without a TV", () => {
       fireEvent.click(screen.getByTestId("first-note-play-clip"));
     });
   };
+
+  it("says the song once: the shared answer card stays off its screen", () => {
+    const Both: Panel = ({ runtime }) => {
+      const reveal = JSON.parse(String(runtime.modeState.revealJson));
+      const resolvedAt = new Date(Date.now() - 500).toISOString();
+      const over = {
+        ...runtime,
+        modeState: {
+          ...runtime.modeState,
+          revealJson: JSON.stringify({ ...reveal, resolvedAt }),
+        },
+      } as GameplayRuntimeSnapshot;
+      return (
+        <>
+          <FirstNoteGameplayPanel actor="participant" runtime={over} />
+          <QuestionRevealLayer runtime={over} />
+        </>
+      );
+    };
+    for (const screens of ["phones", "tv"] as const) {
+      draw(Both, firstNote, "reveal-other", screens);
+      expect(screen.queryByTestId("question-reveal")).toBeNull();
+      cleanup();
+    }
+  });
 
   it("sounds inside the press, then tells the server", async () => {
     let start = () => {};
