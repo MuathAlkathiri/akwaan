@@ -162,6 +162,8 @@ interface BombRuntimeQuestion {
     altText?: string;
     acceptedAnswers: string[];
     rivals?: SpokenRivals;
+    /** Shown in black and white while asked; its colours come with the answer. */
+    grey?: boolean;
   }>;
 }
 
@@ -497,6 +499,7 @@ function validateRound(state: GameplayModeState): GameplayModeState {
     mediaUrl,
     imageUrl,
     altText,
+    ...(state.pictureGrey === true ? { pictureGrey: true } : {}),
     answersJson: state.answersJson,
   };
 }
@@ -532,6 +535,7 @@ function initialRound(context: GameplayPluginContext): GameplayModeState {
     mediaUrl,
     imageUrl: item.imageUrl ?? (mediaType === 'image' ? mediaUrl : ''),
     altText,
+    pictureGrey: item.grey === true,
     answersJson: JSON.stringify(item.acceptedAnswers),
   });
 }
@@ -560,6 +564,7 @@ function advance(
         mediaUrl: '',
         imageUrl: '',
         altText: '',
+        pictureGrey: false,
         answersJson: '[]',
       }),
     };
@@ -581,6 +586,7 @@ function advance(
       mediaUrl,
       imageUrl: item.imageUrl ?? (mediaType === 'image' ? mediaUrl : ''),
       altText,
+      pictureGrey: item.grey === true,
       answersJson: JSON.stringify(item.acceptedAnswers),
     }),
   };
@@ -1660,6 +1666,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       mediaUrl: valid.mediaUrl,
       imageUrl: valid.imageUrl,
       altText: valid.altText,
+      ...(valid.pictureGrey ? { pictureGrey: true } : {}),
     };
   },
 };

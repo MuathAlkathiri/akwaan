@@ -114,6 +114,8 @@
 | 35 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
 | 36 | `crowd-count` | كم واحد في الصورة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Photo | 1D Numeric Slider |
 | 37 | `scream-length` | كم طوّلت الصرخة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
+| 38 | `technique-name` | وش اسم الحركة؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 39 | `missing-part` | وش الناقص؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -2891,6 +2893,67 @@
           ]
         }
       ]
+    },
+    {
+      "familyKey": "technique-name",
+      "name": "وش اسم الحركة؟",
+      "description": "صورة أصلية من الأنمي لحركة مشهورة وهي تنسوى، بس من القائمة. بلا كتابة ولا اسم.",
+      "playerSolve": "اعرف الحركة من شكلها.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "technique",
+          "name": "الحركة",
+          "brief": "A real anime frame of the listed technique being done.",
+          "prompt": "وش اسم الحركة؟",
+          "capacity": 10
+        }
+      ],
+      "capacity": 10
+    },
+    {
+      "familyKey": "missing-part",
+      "name": "وش الناقص؟ (موقوفة)",
+      "description": "صورة أصلية انمسح منها شي واحد معروف (خطوط خد ناروتو، نقاط راس كريلين). المحرك ما يرسم الشخصية، بس يمسح من صورتها الحقيقية.",
+      "playerSolve": "اعرف وش انمسح من الصورة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تجربة 2026-12-31 على أربع صور: المسح المجاني يضبط على البشرة السادة، بس كل صورة تحتاج تحديد باليد، والقبعة وأي شي وراه رسم ما ينمسح مجانًا. تنتظر قرار المالك بعد صور قبل وبعد.",
+      "variants": [
+        {
+          "key": "erased",
+          "name": "الشي الناقص",
+          "brief": "The real picture with one known mark erased.",
+          "prompt": "وش الناقص؟",
+          "capacity": 4
+        }
+      ],
+      "capacity": 4
     }
   ]
 }

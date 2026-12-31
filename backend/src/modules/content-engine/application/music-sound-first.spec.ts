@@ -99,7 +99,10 @@ describe.each(SCOPES)('sound first in %s', (scope) => {
   it.each([RYO, 'closest'])(
     '%s gives the automatic round a batch, with no counted phrase in it',
     (mechanic) => {
-      for (const count of [10, 15]) {
+      // «مين أقرب» has two different ideas left here, four questions each, and
+      // one in الشيلات.
+      const closest = scope === 'sheilat' ? [4] : [8];
+      for (const count of mechanic === 'closest' ? closest : [10, 15]) {
         const { slots = [] } = new GenerationPlannerService().plan({
           worldKey: 'music',
           scopeKey: scope,

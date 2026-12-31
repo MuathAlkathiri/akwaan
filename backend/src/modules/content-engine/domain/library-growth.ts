@@ -160,8 +160,9 @@ function subjectNames(
     ...(intent.libraryAliases ?? []),
   ];
   const answersNameIt =
-    isRecognitionMechanic(mechanicKey) ||
-    answers.some((answer) => ownKeys.has(libraryKey(answer)));
+    !intent.answerNotSubject &&
+    (isRecognitionMechanic(mechanicKey) ||
+      answers.some((answer) => ownKeys.has(libraryKey(answer))));
   if (answersNameIt) return [...own, ...bank, ...answers];
   const answerKeys = new Set(answers.map(libraryKey));
   return [...own, ...bank.filter((name) => !answerKeys.has(libraryKey(name)))];

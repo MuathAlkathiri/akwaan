@@ -83,6 +83,8 @@ interface State {
   holds?: Hold[];
   ended?: EndedBatch[];
   decisions?: Record<string, FamilyDecision[]>;
+  /** «مين أقرب» questions each World holds, by family. */
+  closestHeld?: Record<string, Record<string, number>>;
   /** What a cell's price check answers, instead of its price. */
   price?: Record<string, (asked: number) => Price>;
   lastRound?: RoundRecord;
@@ -132,6 +134,8 @@ function world(state: State = {}) {
       holds.set(holdId(hold), hold);
     },
     decisions: async (cell: CellKey) => state.decisions?.[holdId(cell)] ?? [],
+    closestHeld: async (worldKey: string) =>
+      new Map(Object.entries(state.closestHeld?.[worldKey] ?? {})),
   };
   const stock = {
     inventory: async () => ({
@@ -346,6 +350,35 @@ describe('EngineAutopilotService', () => {
     const w = world({ ready: 80 });
     await w.service.runRound(NOW);
     expect(w.asked().map(([, count]) => count)).toEqual([10, 10]);
+  });
+
+  it('asks for as many questions as there are different ideas', async () => {
+    const w = world({
+      price: {
+        [FIRST]: (asked) =>
+          asked > 3
+            ? refusal('BATCH_REPEATS_ONE_IDEA', { maxTargetCount: 3 })
+            : priceOf(asked),
+      },
+    });
+    await w.service.runRound(NOW);
+    expect(w.asked()[0]).toEqual(['animals', 3]);
+  });
+
+  it('leaves out the families of an idea its World holds enough of', async () => {
+    const w = world({
+      families: [
+        { familyKey: 'battery-level', name: 'كم الشحن' },
+        { familyKey: 'clutter-count', name: 'كم واحد' },
+      ],
+      // Another name for what the battery asks.
+      closestHeld: { animals: { 'how-far-along': 6, 'dots-estimate': 5 } },
+    });
+    await w.service.runRound(NOW);
+    const leftOut =
+      w.admin.submit.mock.calls[0][0].automatic!.leaveOutFamilyKeys;
+    expect(leftOut).toContain('battery-level');
+    expect(leftOut).not.toContain('clutter-count');
   });
 
   it('asks for what the families still have', async () => {

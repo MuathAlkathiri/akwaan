@@ -82,6 +82,9 @@ export function preflightBlocker(
   return { code, raw: preflight.blockedReason ?? preflight.diagnostic?.message ?? null };
 }
 
+/** Refusals that say how many questions do fit. */
+const TOO_BIG_CODES: ReadonlySet<string> = new Set(["BATCH_EXCEEDS_FAMILY_ROOM", "BATCH_REPEATS_ONE_IDEA"]);
+
 /**
  * Preflight, then submit with the plan the preflight priced: the same calls
  * and the same gates as the batch form. Nothing is submitted that the
@@ -99,10 +102,10 @@ export async function submitProductionBatch(batch: ProductionBatch): Promise<Sub
     let preflight: EnginePreflight;
     try {
       preflight = await preflightJob(request);
-      // The families have fewer answers left than the cell is short of: ask
-      // for the questions that fit rather than for repeats.
+      // The families have fewer answers, or fewer different ideas, than the
+      // cell is short of: ask for what fits rather than for repeats.
       const fits = preflight.maxTargetCount ?? 0;
-      if (preflight.blockedCode === "BATCH_EXCEEDS_FAMILY_ROOM" && fits >= 1 && fits < request.targetCount) {
+      if (TOO_BIG_CODES.has(preflight.blockedCode ?? "") && fits >= 1 && fits < request.targetCount) {
         request = { ...request, targetCount: fits };
         preflight = await preflightJob(request);
       }

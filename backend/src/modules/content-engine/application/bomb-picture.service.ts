@@ -131,20 +131,27 @@ export class BombPictureService {
             ...written,
             subject: listed.nameEn,
             subjectAr: listed.nameAr,
-            mustNotShow: [
-              ...new Set([
-                ...(Array.isArray(written.mustNotShow)
-                  ? (written.mustNotShow as unknown[]).filter(
-                      (entry): entry is string => typeof entry === 'string',
-                    )
-                  : []),
-                listed.nameEn,
-                listed.nameAr,
-                ...(listed.chainEn ? [listed.chainEn] : []),
-              ]),
-            ],
+            mustNotShow: listed.shows
+              ? [listed.nameEn, listed.nameAr].map(
+                  (name) => `the written word "${name}"`,
+                )
+              : [
+                  ...new Set([
+                    ...(Array.isArray(written.mustNotShow)
+                      ? (written.mustNotShow as unknown[]).filter(
+                          (entry): entry is string => typeof entry === 'string',
+                        )
+                      : []),
+                    listed.nameEn,
+                    listed.nameAr,
+                    ...(listed.chainEn ? [listed.chainEn] : []),
+                  ]),
+                ],
             ...(searchPhrases.length ? { searchPhrases } : {}),
             ...(distinctiveOf ? { distinctiveOf } : {}),
+            ...(listed.shows
+              ? { mustShow: listed.shows, webPhrase: listed.shows }
+              : {}),
           }
         : undefined;
     return {

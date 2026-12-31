@@ -47,3 +47,4 @@
 | 32 | `character-height` | كم طوله؟ | Text only | `closest` |
 | 33 | `whose-eyes` | عيون مين؟ | Photo | `match` |
 | 34 | `opening-views` | كم مشاهدة للأوبننق؟ | Audio | `closest` |
+| 35 | `technique-name` | وش اسم الحركة؟ | Photo | `match` |

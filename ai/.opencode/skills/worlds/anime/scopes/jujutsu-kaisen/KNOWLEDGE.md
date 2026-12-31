@@ -127,6 +127,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
 | 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 33 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 34 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
+| 35 | `technique-name` | وش اسم الحركة؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -2323,6 +2324,36 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           }
         }
       ]
+    },
+    {
+      "familyKey": "technique-name",
+      "name": "وش اسم الحركة؟",
+      "description": "صورة أصلية من الأنمي لحركة مشهورة وهي تنسوى، بس من القائمة. بلا كتابة ولا اسم.",
+      "playerSolve": "اعرف الحركة من شكلها.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "technique",
+          "name": "الحركة",
+          "brief": "A real anime frame of the listed technique being done.",
+          "prompt": "وش اسم الحركة؟",
+          "capacity": 6
+        }
+      ],
+      "capacity": 6
     }
   ]
 }

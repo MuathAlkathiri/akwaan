@@ -370,7 +370,7 @@ export interface EnginePreflight {
   resolvable: boolean;
   submissionReady?: boolean;
   planDigest?: string;
-  /** With BATCH_EXCEEDS_FAMILY_ROOM: the most questions that fit now. */
+  /** With BATCH_EXCEEDS_FAMILY_ROOM or BATCH_REPEATS_ONE_IDEA: the most questions that fit now. */
   maxTargetCount?: number;
   generationPlan?: {
     digest?: string;

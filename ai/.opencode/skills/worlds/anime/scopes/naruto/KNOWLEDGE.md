@@ -115,6 +115,11 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 33 | `fight-length` | كم حلقة طوّل القتال؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 34 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
+| 35 | `hair-colour` | وش لون شعره؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 36 | `technique-name` | وش اسم الحركة؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 37 | `whose-symbol` | شعار مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 38 | `what-is-this` | وش اسم هذا؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 39 | `missing-part` | وش الناقص؟ (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 
 ---
 
@@ -2687,6 +2692,172 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           }
         }
       ]
+    },
+    {
+      "familyKey": "hair-colour",
+      "name": "وش لون شعره؟",
+      "description": "صورة أصلية لشخصية مشهورة، تنعرض أبيض وأسود وقت السؤال ويرجع لونها مع الجواب. الشخصيات بس من القائمة، ولون شعرهم ثابت. ممنوع الشعر الأسود لأنه يبين، وممنوع اللي يتغير لون شعره.",
+      "playerSolve": "تذكّر لون شعر الشخصية.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "subjectPresentation": "black-and-white",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "his",
+          "name": "شخصية ولد",
+          "brief": "A real anime picture of the listed male character with the whole hair in view.",
+          "prompt": "وش لون شعره؟",
+          "capacity": 8
+        },
+        {
+          "key": "hers",
+          "name": "شخصية بنت",
+          "brief": "A real anime picture of the listed female character with the whole hair in view.",
+          "prompt": "وش لون شعرها؟",
+          "capacity": 6
+        }
+      ],
+      "capacity": 14
+    },
+    {
+      "familyKey": "technique-name",
+      "name": "وش اسم الحركة؟",
+      "description": "صورة أصلية من الأنمي لحركة مشهورة وهي تنسوى، بس من القائمة. بلا كتابة ولا اسم.",
+      "playerSolve": "اعرف الحركة من شكلها.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "technique",
+          "name": "الحركة",
+          "brief": "A real anime frame of the listed technique being done.",
+          "prompt": "وش اسم الحركة؟",
+          "capacity": 11
+        }
+      ],
+      "capacity": 11
+    },
+    {
+      "familyKey": "whose-symbol",
+      "name": "شعار مين؟",
+      "description": "الشعار الأصلي لمجموعة مشهورة من القائمة، لحاله أو على علم أو عصابة. المحرك ما يرسم الشعار أبدًا.",
+      "playerSolve": "اعرف المجموعة من شعارها.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "symbol",
+          "name": "الشعار",
+          "brief": "The real emblem of the listed group, clear and large, with no writing.",
+          "prompt": "شعار مين؟",
+          "capacity": 8
+        }
+      ],
+      "capacity": 8
+    },
+    {
+      "familyKey": "what-is-this",
+      "name": "وش اسم هذا؟",
+      "description": "صورة أصلية من الأنمي لغرض أو مكان مشهور من القائمة. بلا كتابة ولا اسم.",
+      "playerSolve": "اعرف الغرض أو المكان من شكله.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "thing",
+          "name": "الغرض",
+          "brief": "A real anime picture of the listed object, clear and large.",
+          "prompt": "وش اسم هذا؟",
+          "capacity": 8
+        },
+        {
+          "key": "place",
+          "name": "المكان",
+          "brief": "A real anime picture of the listed place.",
+          "prompt": "وش اسم هذا المكان؟",
+          "capacity": 2
+        }
+      ],
+      "capacity": 10
+    },
+    {
+      "familyKey": "missing-part",
+      "name": "وش الناقص؟ (موقوفة)",
+      "description": "صورة أصلية انمسح منها شي واحد معروف (خطوط خد ناروتو، نقاط راس كريلين). المحرك ما يرسم الشخصية، بس يمسح من صورتها الحقيقية.",
+      "playerSolve": "اعرف وش انمسح من الصورة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تجربة 2026-12-31 على أربع صور: المسح المجاني يضبط على البشرة السادة، بس كل صورة تحتاج تحديد باليد، والقبعة وأي شي وراه رسم ما ينمسح مجانًا. تنتظر قرار المالك بعد صور قبل وبعد.",
+      "variants": [
+        {
+          "key": "erased",
+          "name": "الشي الناقص",
+          "brief": "The real picture with one known mark erased.",
+          "prompt": "وش الناقص؟",
+          "capacity": 4
+        }
+      ],
+      "capacity": 4
     }
   ]
 }

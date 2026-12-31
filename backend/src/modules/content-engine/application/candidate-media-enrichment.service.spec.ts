@@ -739,6 +739,41 @@ describe('CandidateMediaEnrichmentService', () => {
       });
     });
 
+    it('searches and looks for what a listed subject says it shows', async () => {
+      const { service, discover, check } = build({
+        web: [webShot('cloud')],
+        looks: {},
+      });
+      const authoring = cod('Akatsuki');
+      await service.enrich(
+        input({
+          ...checked(),
+          authoring: {
+            ...authoring,
+            mediaIntent: {
+              ...authoring.mediaIntent,
+              kind: 'club-or-brand-mark',
+              mustShow: 'the red cloud symbol of the Akatsuki',
+              webPhrase: 'the red cloud symbol of the Akatsuki',
+              pictureSubject: { realm: 'in-anime', title: 'Naruto' },
+            },
+          },
+        }),
+      );
+      expect(discover).toHaveBeenCalledWith(
+        expect.objectContaining({
+          subject: 'the red cloud symbol of the Akatsuki Naruto anime',
+        }),
+      );
+      expect(check.mock.calls[0][0]).toMatchObject({
+        inGameSubject: {
+          name: 'Akatsuki',
+          description: 'the red cloud symbol of the Akatsuki',
+          listedKind: 'club-or-brand-mark',
+        },
+      });
+    });
+
     it('attaches an in-game picture a model confirmed', async () => {
       const { service, ingestRemote } = build({
         web: [webShot('m1911')],

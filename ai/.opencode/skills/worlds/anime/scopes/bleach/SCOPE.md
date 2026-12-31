@@ -46,3 +46,6 @@
 | 31 | `character-height` | كم طوله؟ | Text only | `closest` |
 | 32 | `whose-eyes` | عيون مين؟ | Photo | `match` |
 | 33 | `fight-length` | كم حلقة طوّل القتال؟ | Text only | `closest` |
+| 34 | `hair-colour` | وش لون شعره؟ | Photo | `match` |
+| 35 | `technique-name` | وش اسم الحركة؟ | Photo | `match` |
+| 36 | `what-is-this` | وش اسم هذا؟ | Photo | `match` |
