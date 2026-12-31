@@ -74,43 +74,6 @@
     ]
   },
   {
-    "key": "jjk-ep-todo",
-    "variant": "first-time",
-    "difficulty": "medium",
-    "brief": "ظهر Todo لأول مرة في الحلقة 8 من Jujutsu Kaisen.",
-    "subject": [
-      "Todo",
-      "Aoi Todo",
-      "تودو"
-    ],
-    "prompt": "في أي حلقة ظهر Todo لأول مرة؟",
-    "correctValue": 8,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 47,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: Jujutsu Kaisen season 1",
-        "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
-        "quote": "8 8 \"Boredom\""
-      },
-      {
-        "source": "Wikipedia: Jujutsu Kaisen season 1",
-        "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
-        "quote": "Nobara and Megumi meet Kyoto Jujutsu High second-year students"
-      },
-      {
-        "source": "Jujutsu-kaisen Fandom: Episode 8",
-        "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_8",
-        "quote": "is the eighth episode of the Jujutsu Kaisen anime adaptation … Aoi Todo and Mai Zenin arrive to confront Megumi and Nobara"
-      }
-    ]
-  },
-  {
     "key": "jjk-ep-black-flash",
     "variant": "first-time",
     "difficulty": "medium",
@@ -174,43 +137,6 @@
         "source": "Jujutsu-kaisen Fandom: Episode 20",
         "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_20",
         "quote": "is the twentieth episode of the Jujutsu Kaisen anime adaptation … Red together, resulting in Hollow Technique: Purple"
-      }
-    ]
-  },
-  {
-    "key": "jjk-ep-toji-stabs",
-    "variant": "big-moment",
-    "difficulty": "hard",
-    "brief": "طعن Toji خصمه Gojo في الحلقة 27 من Jujutsu Kaisen.",
-    "subject": [
-      "Toji",
-      "Toji Fushiguro",
-      "توجي"
-    ],
-    "prompt": "في أي حلقة طعن Toji خصمه Gojo؟",
-    "correctValue": 27,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 47,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: Jujutsu Kaisen season 2",
-        "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-        "quote": "27 3 \"Hidden Inventory 3\""
-      },
-      {
-        "source": "Wikipedia: Jujutsu Kaisen season 2",
-        "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-        "quote": "Toji bypasses Gojo's powers and apparently kills him"
-      },
-      {
-        "source": "Jujutsu-kaisen Fandom: Episode 27",
-        "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_27",
-        "quote": "is the twenty-seventh episode of the Jujutsu Kaisen anime adaptation … Toji Fushiguro stabs Satoru from behind, surprising everyone there"
       }
     ]
   },
@@ -285,78 +211,6 @@
         "source": "Jujutsu-kaisen Fandom: Episode 33",
         "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_33",
         "quote": "is the thirty-third episode of the Jujutsu Kaisen anime adaptation … reveals that Satoru Gojo has been sealed"
-      }
-    ]
-  },
-  {
-    "key": "jjk-ep-choso-yuji",
-    "variant": "big-moment",
-    "difficulty": "hard",
-    "brief": "تقاتل Choso وYuji في الحلقة 37 من Jujutsu Kaisen.",
-    "subject": [
-      "Choso",
-      "تشوسو"
-    ],
-    "prompt": "في أي حلقة تقاتل Choso وYuji؟",
-    "correctValue": 37,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 47,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: Jujutsu Kaisen season 2",
-        "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-        "quote": "37 13 \"Red Scale\""
-      },
-      {
-        "source": "Wikipedia: Jujutsu Kaisen season 2",
-        "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-        "quote": "Choso halts the fight and wanders away"
-      },
-      {
-        "source": "Jujutsu-kaisen Fandom: Episode 37",
-        "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_37",
-        "quote": "is the thirty-seventh episode of the Jujutsu Kaisen anime adaptation"
-      }
-    ]
-  },
-  {
-    "key": "jjk-ep-jogo-death",
-    "variant": "big-moment",
-    "difficulty": "medium",
-    "brief": "حرق Sukuna الشيطان Jogo في الحلقة 40 من Jujutsu Kaisen.",
-    "subject": [
-      "Jogo",
-      "جوقو"
-    ],
-    "prompt": "في أي حلقة حرق Sukuna الشيطان Jogo؟",
-    "correctValue": 40,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 47,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: Jujutsu Kaisen season 2",
-        "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-        "quote": "40 16 \"Thunderclap\""
-      },
-      {
-        "source": "Wikipedia: Jujutsu Kaisen season 2",
-        "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-        "quote": "which incinerates Jogo almost instantly"
-      },
-      {
-        "source": "Jujutsu-kaisen Fandom: Episode 40",
-        "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_40",
-        "quote": "is the fortieth episode of the Jujutsu Kaisen anime adaptation"
       }
     ]
   },

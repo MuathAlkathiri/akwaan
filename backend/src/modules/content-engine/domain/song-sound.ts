@@ -96,8 +96,8 @@ export const isSongSoundFamily = (
     mechanicKey;
 
 /**
- * A family only a person asks for: the owner approves these by ear. «متى
- * نزلت؟» stays with the automatic batches for its text templates.
+ * A family whose every question is heard: its room is the Scope's songs.
+ * «متى نزلت؟» also has text templates.
  */
 export const isSoundOnlyFamily = (
   mechanicKey: string | null | undefined,
@@ -115,6 +115,34 @@ export const isSongSoundSlot = (
 ): boolean =>
   slot?.evidenceType === 'audio' &&
   isSongSoundFamily(mechanicKey, slot.familyKey);
+
+/**
+ * Families whose questions a person wrote, one song each, and which play that
+ * song (owner, 2026-12-31). The recording is named on the bank entry, so the
+ * Scope's pool is not asked.
+ */
+export const BANK_SONG_FAMILY_KEYS: readonly string[] = [
+  'song-film',
+  'who-made-it',
+];
+const BANK_SONG_SECONDS = 10;
+
+export const isBankSongFamily = (
+  mechanicKey: string | null | undefined,
+  familyKey: string | null | undefined,
+): boolean =>
+  mechanicKey === READ_YOUR_OPPONENT_SLUG &&
+  typeof familyKey === 'string' &&
+  BANK_SONG_FAMILY_KEYS.includes(familyKey);
+
+/** The recording a bank entry plays: its store track. */
+export interface FamilyBankSong {
+  trackId: number;
+  title: string;
+  singer: string;
+  /** Why this recording may say the answer, for the reviewer. In Arabic. */
+  check?: string;
+}
 
 /** What people call it: a song, a cartoon's theme, a sheila. */
 export type SongKind = 'song' | 'theme' | 'sheila';
@@ -520,6 +548,28 @@ export interface SongSoundIntent {
   /** In the order they play; together, for an overlay. */
   parts: SongSoundPart[];
 }
+
+/** A bank entry's song as the clip service and the reviewer read it. */
+export const bankSongSound = ({
+  trackId,
+  title,
+  singer,
+}: FamilyBankSong): SongSoundIntent => ({
+  recipe: 'single',
+  partSeconds: BANK_SONG_SECONDS,
+  parts: [{ id: String(trackId), source: 'pin', trackId, title, singer }],
+});
+
+/**
+ * What the reviewer reads beside the clip. The recordings were matched by
+ * name and nobody has heard them, so each asks for an ear.
+ */
+export const bankSongNote = (answer: string, song: FamilyBankSong): string =>
+  [
+    `الجواب: ${answer}.`,
+    'اسمع المقطع وتأكد إنه ما يقول الجواب.',
+    ...(song.check ? [`مشكوك فيه: ${song.check}`] : []),
+  ].join(' ');
 
 const partOf = (song: PoolSong): SongSoundPart => ({
   id: song.id,

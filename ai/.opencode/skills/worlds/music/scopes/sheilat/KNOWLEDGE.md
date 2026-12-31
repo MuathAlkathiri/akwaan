@@ -68,7 +68,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "song-to-artist",
@@ -682,7 +683,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",
@@ -1125,6 +1127,8 @@ associations are deterministic and safe for flagship material.
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الشيلة",
           "brief": "سنة نزول شيلة مشهورة",
           "closestSliderMode": "numeric-references"
@@ -1159,7 +1163,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",

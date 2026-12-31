@@ -7,9 +7,9 @@ import type { CanonicalFamilyCatalog } from '../domain/canonical-family.types';
 
 /**
  * The Music World's «مين أقرب» lineup (owner, 2026-12-14): the dry numbers
- * are paused, and «كم مدة الأغنية؟» with them (2026-12-26), the release year
- * is asked between two named reference songs, every Scope gets a position line
- * between two songs, and two Scopes get colour recall.
+ * are paused, and «كم مدة الأغنية؟» with them (2026-12-26), a song's year is
+ * asked only while the song plays, nothing is placed between two songs
+ * (2026-12-31), and two Scopes get colour recall.
  */
 
 const SCOPES_DIR = join(
@@ -59,40 +59,25 @@ describe.each(MUSIC_SCOPES)('Music «مين أقرب» lineup in %s', (scope) =>
     expect(length?.status).toBe('paused');
   });
 
-  it('asks the release year between two named reference songs', () => {
+  it('asks the release year only with the song playing', () => {
     const year = family('release-year')!;
-    expect(year.status).toBe('active');
-    expect(year.closestSliderMode).toBe('numeric-references');
-    for (const variant of year.variants ?? []) {
-      expect([variant.key, variant.closestSliderMode]).toEqual([
-        variant.key,
-        // Heard, not read (owner, 2026-12-29): the song plays, on a plain range.
-        variant.key === 'song-year-by-ear'
-          ? 'numeric-range'
-          : 'numeric-references',
-      ]);
+    const open = (year.variants ?? []).filter(
+      (variant) => year.status !== 'paused' && variant.status !== 'paused',
+    );
+    expect(open.map(({ key }) => key)).toEqual(
+      // No theme has a sourced year to be heard with.
+      scope === 'spacetoon' ? [] : ['song-year-by-ear'],
+    );
+    for (const variant of open) {
+      expect(variant.evidenceType).toBe('audio');
+      expect(variant.closestSliderMode).toBe('numeric-range');
     }
   });
 
-  it('places a song on a bare line between two songs, as text', () => {
+  it('places no song between two others', () => {
     const line = family('era-timeline')!;
-    expect(line).toMatchObject({
-      status: 'active',
-      modality: 'text',
-      evidenceType: 'none',
-      closestSliderMode: 'between-anchors',
-      answerModes: ['closest'],
-      mechanicFit: {
-        closest: 'EXCELLENT',
-        bomb: 'DO_NOT_FORCE',
-        'read-your-opponent': 'DO_NOT_FORCE',
-        'first-note': 'DO_NOT_FORCE',
-      },
-    });
-    expect(line.variants?.length).toBeGreaterThan(0);
-    for (const variant of line.variants ?? []) {
-      expect(variant.closestSliderMode).toBe('between-anchors');
-    }
+    expect(line.status).toBe('paused');
+    expect(line.pausedReason).toMatch(/2026-12-31/);
   });
 
   it('recalls a colour only in the two Scopes with vivid pictures, under the shared key (D-134)', () => {
@@ -134,12 +119,7 @@ describe.each(MUSIC_SCOPES)('a «مين أقرب» batch in %s', (scope) => {
     ...Array.from({ length: 24 }, (_, index) => `seed-${index}`),
   ];
 
-  it('never draws the bankless «في مسيرة الفنان» template', () => {
-    const line = catalog.families.find(
-      (family) => family.familyKey === 'era-timeline',
-    )!;
-    const career = line.variants?.find((v) => v.key === 'artist-career');
-    if (career) expect(career.status).toBe('paused');
+  it('draws no paused family or template', () => {
     for (const seed of SEEDS) {
       const slots =
         new GenerationPlannerService().plan({
@@ -151,17 +131,18 @@ describe.each(MUSIC_SCOPES)('a «مين أقرب» batch in %s', (scope) => {
           seed,
         }).slots ?? [];
       expect(
-        slots
-          .filter((slot) => slot.familyKey === 'era-timeline')
-          .map((slot) => slot.variantKey)
-          .filter((key) => key !== 'between-songs'),
+        slots.filter(
+          (slot) =>
+            slot.familyKey === 'era-timeline' ||
+            (slot.familyKey === 'release-year' &&
+              slot.variantKey !== 'song-year-by-ear'),
+        ),
       ).toEqual([]);
     }
   });
 
   // A batch never asks a bank for more entries than it holds
-  // (`familyBankRoom`): even levantine and spacetoon, whose «وين تقع على
-  // الخط؟» banks hold 3, fill every slot.
+  // (`familyBankRoom`): spacetoon's small ones still fill every slot.
   it('fills every banked slot of a 10-slot batch, whatever the seed', () => {
     for (const seed of SEEDS) {
       const slots =

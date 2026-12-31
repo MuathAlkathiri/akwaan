@@ -153,6 +153,8 @@ credits, chart and view counts, anything about an artist's death.
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الأغنية",
           "brief": "سنة الإصدار الأصلي لأغنية واحدة، من مصدر خارج المتجر، على مسطرة 1940–2000",
           "closestSliderMode": "numeric-references"
@@ -186,7 +188,8 @@ credits, chart and view counts, anything about an artist's death.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",
@@ -419,7 +422,8 @@ credits, chart and view counts, anything about an artist's death.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "cross-country",
@@ -1010,7 +1014,8 @@ credits, chart and view counts, anything about an artist's death.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",

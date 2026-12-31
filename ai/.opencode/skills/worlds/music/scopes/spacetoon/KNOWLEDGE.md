@@ -712,7 +712,8 @@ remakes and covers, anything about the show's plot (Anime World).
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: سنة العرض الأصلي نص بس، وأسئلة السنوات انرفضت. الشارات ما لها سنة موثقة عشان تنسأل بالصوت.",
       "variants": [
         {
           "key": "show-original-year",
@@ -742,7 +743,8 @@ remakes and covers, anything about the show's plot (Anime World).
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",
@@ -998,7 +1000,8 @@ remakes and covers, anything about the show's plot (Anime World).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: نص بس. النص الباقي في «أي كوكب؟».",
       "variants": [
         {
           "key": "one-word-completion",
@@ -2869,7 +2872,8 @@ remakes and covers, anything about the show's plot (Anime World).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: نص بس. يرجع إذا انربط كل سؤال بمقطع شارته، لأن الشارات ما لها تسجيل ثابت في المتجر.",
       "variants": [
         {
           "key": "theme-singer",
@@ -3627,7 +3631,8 @@ remakes and covers, anything about the show's plot (Anime World).
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: نص بس. النص الباقي في «أي كوكب؟».",
       "variants": [
         {
           "key": "channel-story",

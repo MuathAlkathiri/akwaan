@@ -116,7 +116,7 @@ record the spoiler endpoint and source date with every unstable claim.
 | 24 | `bounty-estimate` | المكافأة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 25 | `crew-member` | الطاقم (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها طاقم لا شخصية) |
 | 26 | `haki-or-form` | الهاكي والأشكال | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
@@ -1339,7 +1339,9 @@ record the spoiler endpoint and source date with every unstable claim.
           "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أرقام من القصة ما يعرفها أحد، وانرفضت أسئلتها."
     },
     {
       "familyKey": "character-colour-recall",
@@ -1448,7 +1450,7 @@ record the spoiler endpoint and source date with every unstable claim.
           "brief": "The episode something happened in for the first time.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 4
+          "capacity": 3
         },
         {
           "key": "big-moment",
@@ -1456,10 +1458,10 @@ record the spoiler endpoint and source date with every unstable claim.
           "brief": "The episode of a moment everybody remembers.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 10
+          "capacity": 9
         }
       ],
-      "capacity": 14,
+      "capacity": 12,
       "bank": [
         {
           "key": "op-ep-shanks-arm",
@@ -1552,37 +1554,6 @@ record the spoiler endpoint and source date with every unstable claim.
               "source": "Onepiece Fandom: Episode 37",
               "url": "https://onepiece.fandom.com/wiki/Episode_37",
               "quote": "is the 37th episode of the One Piece anime … finally requesting Luffy's help in defeating Arlong"
-            }
-          ]
-        },
-        {
-          "key": "op-ep-crocodile",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "هزم Luffy خصمه Crocodile في الحلقة 126 من One Piece.",
-          "subject": [
-            "Crocodile",
-            "كروكودايل"
-          ],
-          "prompt": "في أي حلقة هزم Luffy خصمه Crocodile؟",
-          "correctValue": 126,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 1155,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: One Piece season 4",
-              "url": "https://en.wikipedia.org/wiki/One_Piece_season_4",
-              "quote": "Luffy finally defeats Crocodile by punching him through solid bedrock"
-            },
-            {
-              "source": "Onepiece Fandom: Episode 126",
-              "url": "https://onepiece.fandom.com/wiki/Episode_126",
-              "quote": "is the 126th episode of the One Piece anime"
             }
           ]
         },
@@ -1832,42 +1803,6 @@ record the spoiler endpoint and source date with every unstable claim.
           ]
         },
         {
-          "key": "op-ep-snakeman",
-          "variant": "first-time",
-          "difficulty": "medium",
-          "brief": "ظهر Snakeman لأول مرة في الحلقة 870 من One Piece.",
-          "subject": [
-            "Snakeman",
-            "Gear 4 Snakeman"
-          ],
-          "prompt": "في أي حلقة ظهر Snakeman لأول مرة؟",
-          "correctValue": 870,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 1155,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: One Piece season 19",
-              "url": "https://en.wikipedia.org/wiki/One_Piece_season_19",
-              "quote": "870 88 \"A Fist of Divine Speed! Another Fourth Gear Application Activated!\""
-            },
-            {
-              "source": "Wikipedia: One Piece season 19",
-              "url": "https://en.wikipedia.org/wiki/One_Piece_season_19",
-              "quote": "Luffy activates Fourth Gear: Snakeman"
-            },
-            {
-              "source": "Onepiece Fandom: Episode 870",
-              "url": "https://onepiece.fandom.com/wiki/Episode_870",
-              "quote": "is the 870th episode of the One Piece anime … activates a form of Gear 4 known as Snakeman"
-            }
-          ]
-        },
-        {
           "key": "op-ep-gear-5",
           "variant": "first-time",
           "difficulty": "easy",
@@ -1955,7 +1890,8 @@ record the spoiler endpoint and source date with every unstable claim.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
       "variants": [
         {
           "key": "height",

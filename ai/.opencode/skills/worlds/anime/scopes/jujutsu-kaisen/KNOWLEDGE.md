@@ -120,7 +120,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
 | 25 | `domain-expansion` | توسيع المجال | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Character Match |
 | 26 | `cursed-tool` | الأداة الملعونة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Character Match |
 | 27 | `cursed-object-frame` | الأداة أو الغرض الملعون | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
-| 28 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 28 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 29 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 30 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
@@ -1410,7 +1410,9 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 160
+      "capacity": 160,
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أرقام من القصة ما يعرفها أحد، وانرفضت أسئلتها."
     },
     {
       "familyKey": "character-colour-recall",
@@ -1519,7 +1521,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           "brief": "The episode something happened in for the first time.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 4
+          "capacity": 3
         },
         {
           "key": "big-moment",
@@ -1527,10 +1529,10 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           "brief": "The episode of a moment everybody remembers.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 9
+          "capacity": 6
         }
       ],
-      "capacity": 13,
+      "capacity": 9,
       "bank": [
         {
           "key": "jjk-ep-yuji-heart",
@@ -1607,43 +1609,6 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           ]
         },
         {
-          "key": "jjk-ep-todo",
-          "variant": "first-time",
-          "difficulty": "medium",
-          "brief": "ظهر Todo لأول مرة في الحلقة 8 من Jujutsu Kaisen.",
-          "subject": [
-            "Todo",
-            "Aoi Todo",
-            "تودو"
-          ],
-          "prompt": "في أي حلقة ظهر Todo لأول مرة؟",
-          "correctValue": 8,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 47,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Jujutsu Kaisen season 1",
-              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
-              "quote": "8 8 \"Boredom\""
-            },
-            {
-              "source": "Wikipedia: Jujutsu Kaisen season 1",
-              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1",
-              "quote": "Nobara and Megumi meet Kyoto Jujutsu High second-year students"
-            },
-            {
-              "source": "Jujutsu-kaisen Fandom: Episode 8",
-              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_8",
-              "quote": "is the eighth episode of the Jujutsu Kaisen anime adaptation … Aoi Todo and Mai Zenin arrive to confront Megumi and Nobara"
-            }
-          ]
-        },
-        {
           "key": "jjk-ep-black-flash",
           "variant": "first-time",
           "difficulty": "medium",
@@ -1707,43 +1672,6 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
               "source": "Jujutsu-kaisen Fandom: Episode 20",
               "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_20",
               "quote": "is the twentieth episode of the Jujutsu Kaisen anime adaptation … Red together, resulting in Hollow Technique: Purple"
-            }
-          ]
-        },
-        {
-          "key": "jjk-ep-toji-stabs",
-          "variant": "big-moment",
-          "difficulty": "hard",
-          "brief": "طعن Toji خصمه Gojo في الحلقة 27 من Jujutsu Kaisen.",
-          "subject": [
-            "Toji",
-            "Toji Fushiguro",
-            "توجي"
-          ],
-          "prompt": "في أي حلقة طعن Toji خصمه Gojo؟",
-          "correctValue": 27,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 47,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Jujutsu Kaisen season 2",
-              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-              "quote": "27 3 \"Hidden Inventory 3\""
-            },
-            {
-              "source": "Wikipedia: Jujutsu Kaisen season 2",
-              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-              "quote": "Toji bypasses Gojo's powers and apparently kills him"
-            },
-            {
-              "source": "Jujutsu-kaisen Fandom: Episode 27",
-              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_27",
-              "quote": "is the twenty-seventh episode of the Jujutsu Kaisen anime adaptation … Toji Fushiguro stabs Satoru from behind, surprising everyone there"
             }
           ]
         },
@@ -1818,78 +1746,6 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
               "source": "Jujutsu-kaisen Fandom: Episode 33",
               "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_33",
               "quote": "is the thirty-third episode of the Jujutsu Kaisen anime adaptation … reveals that Satoru Gojo has been sealed"
-            }
-          ]
-        },
-        {
-          "key": "jjk-ep-choso-yuji",
-          "variant": "big-moment",
-          "difficulty": "hard",
-          "brief": "تقاتل Choso وYuji في الحلقة 37 من Jujutsu Kaisen.",
-          "subject": [
-            "Choso",
-            "تشوسو"
-          ],
-          "prompt": "في أي حلقة تقاتل Choso وYuji؟",
-          "correctValue": 37,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 47,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Jujutsu Kaisen season 2",
-              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-              "quote": "37 13 \"Red Scale\""
-            },
-            {
-              "source": "Wikipedia: Jujutsu Kaisen season 2",
-              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-              "quote": "Choso halts the fight and wanders away"
-            },
-            {
-              "source": "Jujutsu-kaisen Fandom: Episode 37",
-              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_37",
-              "quote": "is the thirty-seventh episode of the Jujutsu Kaisen anime adaptation"
-            }
-          ]
-        },
-        {
-          "key": "jjk-ep-jogo-death",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "حرق Sukuna الشيطان Jogo في الحلقة 40 من Jujutsu Kaisen.",
-          "subject": [
-            "Jogo",
-            "جوقو"
-          ],
-          "prompt": "في أي حلقة حرق Sukuna الشيطان Jogo؟",
-          "correctValue": 40,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 47,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Jujutsu Kaisen season 2",
-              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-              "quote": "40 16 \"Thunderclap\""
-            },
-            {
-              "source": "Wikipedia: Jujutsu Kaisen season 2",
-              "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_2",
-              "quote": "which incinerates Jogo almost instantly"
-            },
-            {
-              "source": "Jujutsu-kaisen Fandom: Episode 40",
-              "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_40",
-              "quote": "is the fortieth episode of the Jujutsu Kaisen anime adaptation"
             }
           ]
         },
@@ -2023,7 +1879,8 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
       "variants": [
         {
           "key": "height",

@@ -40,7 +40,7 @@
 | 25 | `domain-expansion` | توسيع المجال | Text Layout | `multiple_choice, match` |
 | 26 | `cursed-tool` | الأداة الملعونة | Text Layout | `multiple_choice, match` |
 | 27 | `cursed-object-frame` | الأداة أو الغرض الملعون | Image | `match` |
-| 28 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 28 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | Text only | `closest` |
 | 29 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 30 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 | 31 | `episode-number` | في أي حلقة؟ | Text only | `closest` |

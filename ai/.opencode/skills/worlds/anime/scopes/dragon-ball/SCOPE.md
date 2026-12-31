@@ -39,7 +39,7 @@
 | 24 | `power-scale` | مقياس القوة | Text only | `closest` |
 | 25 | `saga-order` | ترتيب الساغا | Text only | `closest` |
 | 26 | `fusion-pair` | الاندماج | Text Layout | `multiple_choice, match` |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | Text only | `closest` |
 | 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 | 30 | `iconic-item-or-place` | الأداة أو المكان | Image | `match` |

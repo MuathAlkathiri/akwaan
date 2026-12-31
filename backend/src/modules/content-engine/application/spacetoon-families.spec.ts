@@ -48,8 +48,13 @@ describe('سبيستون: the families approved on 2026-12-27', () => {
     expect(family('lyric-to-song').status).toBe('paused');
   });
 
+  it('keeps one text family in «اقرأ خصمك» (owner, 2026-12-31)', () => {
+    expect(RYO.filter((key) => family(key).status === 'active')).toEqual([
+      'which-planet',
+    ]);
+  });
+
   it.each(RYO)('%s fixes every question, so no model writes one', (key) => {
-    expect(opens(family(key), 'read-your-opponent')).toBe(true);
     const bank = family(key).bank ?? [];
     expect(bank.length).toBe(family(key).capacity);
     expect(bank.filter((entry) => !isRyoBankDirectEntry(entry))).toEqual([]);
