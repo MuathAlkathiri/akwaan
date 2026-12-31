@@ -136,9 +136,14 @@ export class SongSoundQuestionService {
     private readonly library: SongLibraryFeed,
     private readonly budget: EngineBudgetService,
     private readonly config: ConfigService,
+    // Named: Nest cannot read a class out of `X | null`, and an optional one it
+    // cannot read is silently absent (production, 2026-12-31).
     @Optional()
+    @Inject(ItunesSongPreviewDiscoveryProvider)
     private readonly store?: ItunesSongPreviewDiscoveryProvider | null,
-    @Optional() private readonly youtube?: YoutubeSongSearchProvider | null,
+    @Optional()
+    @Inject(YoutubeSongSearchProvider)
+    private readonly youtube?: YoutubeSongSearchProvider | null,
     @Optional()
     @Inject(ENGINE_AI_PROVIDER)
     private readonly provider?: AiProvider | null,
@@ -300,7 +305,7 @@ export class SongSoundQuestionService {
   }): Promise<Partial<Record<SongSoundFamilyKey, number>>> {
     // No search here: a person waits for the answer.
     const grows = (await this.finder?.covers(input.scopeKey)) ?? false;
-    const pool = await this.withStore(
+    const { songs: pool } = await this.withStore(
       await this.pool(input.worldKey, input.scopeKey),
     );
     return Object.fromEntries(
@@ -332,12 +337,17 @@ export class SongSoundQuestionService {
     scopeKey: string;
     slots: ReadonlyArray<{ ordinal: number; familyKey: SongSoundFamilyKey }>;
     usedEntityIds?: readonly string[];
-  }): Promise<{ plans: Map<number, SongSoundPlan>; unplanned: number[] }> {
+  }): Promise<{
+    plans: Map<number, SongSoundPlan>;
+    unplanned: number[];
+    /** Songs of the Scope left out because the store gave no sound for them. */
+    withoutSound: number;
+  }> {
     const plans = new Map<number, SongSoundPlan>();
-    if (!input.slots.length) return { plans, unplanned: [] };
+    if (!input.slots.length) return { plans, unplanned: [], withoutSound: 0 };
     const uses = await this.songUses(input.worldKey, input.scopeKey);
     await this.findMissing(input, uses);
-    const pool = await this.withStore(
+    const { songs: pool, withoutSound } = await this.withStore(
       (await this.pool(input.worldKey, input.scopeKey))
         .sort(fairOrder(uses))
         .slice(0, MAX_POOL),
@@ -389,7 +399,7 @@ export class SongSoundQuestionService {
       waiting.push({ ordinal, familyKey, subject });
     }
     // Nothing is spent on a batch the Scope cannot fill.
-    if (unplanned.length) return { plans, unplanned };
+    if (unplanned.length) return { plans, unplanned, withoutSound };
 
     const timesUsed = new Map(uses);
     waiting.forEach(({ subject }) =>
@@ -476,7 +486,7 @@ export class SongSoundQuestionService {
         chosenBy: picked ? 'model' : 'engine',
       });
     }
-    return { plans, unplanned };
+    return { plans, unplanned, withoutSound };
   }
 
   /** The candidate: everything in it is the engine's. */
@@ -698,12 +708,18 @@ export class SongSoundQuestionService {
    * have a sound to play at all. When it does not answer, only songs with a
    * clip of our own can be used.
    */
-  private async withStore(pool: readonly PoolSong[]): Promise<PoolSong[]> {
+  private async withStore(
+    pool: readonly PoolSong[],
+  ): Promise<{ songs: PoolSong[]; withoutSound: number }> {
     const ids = pool.flatMap(({ trackId }) => (trackId ? [trackId] : []));
     let tracks = new Map<
       number,
       { artistId: number; artistName: string; previewUrl: string }
     >();
+    if (ids.length && !this.store)
+      this.logger.warn(
+        `song sounds: no song store is bound, so ${ids.length} tracks were not looked up`,
+      );
     if (ids.length && this.store) {
       try {
         tracks = new Map(
@@ -718,7 +734,7 @@ export class SongSoundQuestionService {
         );
       }
     }
-    return pool.flatMap((song) => {
+    const songs = pool.flatMap((song) => {
       const track = song.trackId ? tracks.get(song.trackId) : undefined;
       if (!track) return song.storedClip ? [song] : [];
       return [
@@ -738,6 +754,7 @@ export class SongSoundQuestionService {
         },
       ];
     });
+    return { songs, withoutSound: pool.length - songs.length };
   }
 
   /** Reads the counts of the songs' own videos, until there are enough. */
@@ -746,7 +763,10 @@ export class SongSoundQuestionService {
     wanted: number,
     found: Map<string, SongViews>,
   ): Promise<void> {
-    if (!this.youtube) return;
+    if (!this.youtube) {
+      this.logger.warn('song sounds: YouTube is not bound, so no views');
+      return;
+    }
     const most = Math.min(songs.length, wanted * VIEW_TRIES_PER_QUESTION);
     for (
       let at = 0;

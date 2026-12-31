@@ -1,4 +1,4 @@
-import { Injectable, Logger, Optional } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
@@ -47,7 +47,9 @@ export class SongSoundClipService {
     private readonly files: EngineImageIngestionService,
     private readonly audio: EngineAudioIngestionService,
     private readonly trimmer: AudioTrimmerService,
+    // Named: Nest cannot read a class out of `X | null`.
     @Optional()
+    @Inject(ItunesSongPreviewDiscoveryProvider)
     private readonly store?: ItunesSongPreviewDiscoveryProvider | null,
   ) {}
 

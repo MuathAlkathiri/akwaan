@@ -283,6 +283,17 @@ describe('the songs of a Scope', () => {
     ).toMatchObject({ 'mixed-songs': 0, 'odd-singer-out': 0 });
   });
 
+  it('are not read as run out when the store leaves tracks out', async () => {
+    const { service, lookupTracks } = setUp({ library: [record(1), record(4)] });
+    lookupTracks.mockResolvedValueOnce([]);
+    const { plans, unplanned, withoutSound } = await planOf(service, [
+      'song-in-reverse',
+    ]);
+    expect(plans.size).toBe(0);
+    expect(unplanned).toEqual([0]);
+    expect(withoutSound).toBe(2);
+  });
+
   it('say how many questions are left', async () => {
     const { service } = setUp();
     const room = (mechanicKey: string, used: string[] = []) =>
