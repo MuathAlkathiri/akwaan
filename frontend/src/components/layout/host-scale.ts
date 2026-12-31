@@ -78,6 +78,9 @@ export function hostScaleModeFor(pathname: string): HostScaleMode {
   // The development bench that renders every Match screen for review.
   if (pathname.startsWith("/dev/host-screens")) return "match";
   if (/^\/live-sessions\/[^/]+\/screen\/?$/.test(pathname)) return "match";
+  // A far friend's copy of the TV, and the page that asks which way they play.
+  if (/^\/far\/[^/]+\/screen\/?$/.test(pathname)) return "match";
+  if (pathname.startsWith("/far/")) return "none";
   if (pathname.startsWith("/live-sessions/")) return "none";
   // `/matches/new` is Match setup, an ordinary page with the site header.
   if (
@@ -151,7 +154,7 @@ export function hostScaleBootScript(): string {
     min: HOST_SCALE_MIN,
     max: HOST_SCALE_MAX,
     phone: HOST_SCALE_MIN_VIEWPORT_WIDTH,
-  })};var p=location.pathname,w=innerWidth,h=innerHeight;var none=p==="/admin"||p.indexOf("/admin/")===0||p==="/join"||p.indexOf("/join/")===0||p==="/try"||p.indexOf("/try/")===0||p.indexOf("/dev/explainer/")===0;var match=p.indexOf("/dev/host-screens")===0||/^\\/live-sessions\\/[^/]+\\/screen\\/?$/.test(p)||(p.indexOf("/matches/")===0&&p!=="/matches/new"&&p!=="/matches/new/");if(!match&&p.indexOf("/live-sessions/")===0)none=true;if(none||w<R.phone||!(w>0)||!(h>0))return;var s=Math.min(R.max,Math.max(match?R.min:1,Math.min(w/R.w,h/R.h)));s=Math.round(s*100)/100;if(s===1)return;var b=document.body;b.style.setProperty("zoom",String(s));b.style.setProperty("--host-zoom",String(s));b.dataset.hostScale=s.toFixed(2);}catch(e){}})();`;
+  })};var p=location.pathname,w=innerWidth,h=innerHeight;var none=p==="/admin"||p.indexOf("/admin/")===0||p==="/join"||p.indexOf("/join/")===0||p==="/try"||p.indexOf("/try/")===0||p.indexOf("/dev/explainer/")===0;var match=p.indexOf("/dev/host-screens")===0||/^\\/live-sessions\\/[^/]+\\/screen\\/?$/.test(p)||(p.indexOf("/matches/")===0&&p!=="/matches/new"&&p!=="/matches/new/");if(/^\\/far\\/[^/]+\\/screen\\/?$/.test(p))match=true;if(!match&&(p.indexOf("/live-sessions/")===0||p.indexOf("/far/")===0))none=true;if(none||w<R.phone||!(w>0)||!(h>0))return;var s=Math.min(R.max,Math.max(match?R.min:1,Math.min(w/R.w,h/R.h)));s=Math.round(s*100)/100;if(s===1)return;var b=document.body;b.style.setProperty("zoom",String(s));b.style.setProperty("--host-zoom",String(s));b.dataset.hostScale=s.toFixed(2);}catch(e){}})();`;
 }
 
 /**

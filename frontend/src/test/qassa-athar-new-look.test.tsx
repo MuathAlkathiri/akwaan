@@ -131,7 +131,10 @@ describe("the phone that guesses", () => {
     const camel = screen.getByTestId("qassa-athar-animal-camel");
     fireEvent.click(camel);
     expect(camel).toHaveAttribute("aria-pressed", "true");
-    expect(camel.className).toContain("bg-team-2-fill");
+    // Its own side's colour, from the frame: `aria-pressed` is what paints it.
+    expect(camel.closest("[data-question-frame]")).toHaveStyle({
+      "--q-own": "hsl(var(--team-2-base))",
+    });
     expect(screen.getByTestId("qassa-athar-submit")).toHaveTextContent(
       "خمّنوا الجمل",
     );

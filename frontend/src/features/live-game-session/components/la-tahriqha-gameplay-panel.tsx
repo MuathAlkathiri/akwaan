@@ -41,6 +41,12 @@ import {
 } from "../match/components/stage/challenge-count-screens";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
+import {
+  QuestionAfter,
+  QuestionPlain,
+} from "../match/components/stage/question-moments";
+import { useLaTahriqhaCopy } from "./la-tahriqha-copy";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import type { MatchActor } from "../match/types";
@@ -67,7 +73,6 @@ import {
   type LaTahriqhaView,
 } from "../match/la-tahriqha.presentation";
 import { navigatorName, readNavigator } from "./closest-view-model";
-import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
 import {
   CardBoard,
   DishCover,
@@ -81,12 +86,10 @@ import {
   LatDeciderLine,
   LatPhoneBurn,
   LatPhoneCards,
-  LatPhoneNav,
   LatPhonePick,
   LatPhoneReady,
-  LatPhoneTop,
+  LatPhoneReveal,
   LatPhoneWait,
-  useVisibleViewport,
   type LatChosen,
 } from "./la-tahriqha-phone-screen";
 import { personPhrase } from "../match/person-phrases";
@@ -94,8 +97,6 @@ import { StandingPhone } from "./travel-call-tv-screen";
 
 /** The longest the suggestion list grows; the screen shows what fits. */
 const SUGGESTION_LIMIT = 6;
-/** Below this visible height the pick screen draws its short layout. */
-const SHORT_VIEWPORT = 500;
 
 /**
  * «لا تحرقها»'s sounds on the room's screen: a `cell` for each true
@@ -191,6 +192,9 @@ export function LaTahriqhaGameplayPanel({
   const participantId = useMobileParticipantId();
   const rayColor = useStageRayColor();
   const phone = actor ? actor === "participant" : mobile;
+  // No TV: the phones also open the dish for both.
+  const alone = usePhonesOnly();
+  const copy = useLaTahriqhaCopy();
   const view = useMemo(
     () => readLaTahriqhaView(runtime.modeState),
     [runtime.modeState],
@@ -242,7 +246,6 @@ export function LaTahriqhaGameplayPanel({
     setQuery("");
     setRefusal(undefined);
   }
-  const viewport = useVisibleViewport();
   const { onCountStep, fresh } = useLaTahriqhaTvSounds({
     enabled: !phone,
     view,
@@ -284,7 +287,10 @@ export function LaTahriqhaGameplayPanel({
   ).slice(0, 2);
   const scope = runtimeScopeName(runtime);
   const isLast = view.dishNumber >= view.dishCount;
-  const nextLabel = isLast ? "شوفوا النتيجة" : `الطبق ${view.dishNumber + 1}`;
+  const nextLabel = isLast ? phone
+      ? copy.results
+      : "شوفوا النتيجة"
+    : `الطبق ${view.dishNumber + 1}`;
   const navigator = readNavigator(
     (runtime as { navigator?: unknown }).navigator,
   );
@@ -372,18 +378,29 @@ export function LaTahriqhaGameplayPanel({
                   : {}),
               }
             : undefined;
+      const shown = laTahriqhaRevealSlots(view);
+      const truth = alone && (
+        <LatPhoneReveal
+          slots={shown.slots}
+          outside={shown.outside}
+          slotOf={slotOf}
+          nameOf={teamName}
+        />
+      );
       if (own?.burned) {
         return (
           <LatPhoneBurn
             pick={firstWrong(own)}
             correctCount={own.correctIds.length}
-            {...(nav ? { nav: <LatPhoneNav nav={nav} /> } : {})}
-          />
+            {...(nav ? { nav } : {})}
+          >
+            {truth || undefined}
+          </LatPhoneBurn>
         );
       }
       const delta = own?.points ?? 0;
       return (
-        <RyoPhoneAfter
+        <QuestionAfter
           slot={ownSlot}
           delta={delta}
           title={
@@ -391,10 +408,10 @@ export function LaTahriqhaGameplayPanel({
               ? (dish?.dishName ?? LA_TAHRIQHA_CHALLENGE_NAME)
               : own.understaffed
                 ? own.selected.length
-                  ? `كتبتوا ${own.selected.length} بس`
-                  : "ما كتبتوا شي"
+                  ? copy.few(own.selected.length, typed)
+                  : copy.none(typed)
                 : own.perfect
-                  ? "جبتوا الطبق كامل!"
+                  ? copy.full
                   : `${own.correctIds.length} صح`
           }
           line={
@@ -404,17 +421,23 @@ export function LaTahriqhaGameplayPanel({
                 ? "الطبق يبي 3 مكونات على الأقل"
                 : own.perfect
                   ? "5 من 5، و7 نقاط"
-                  : `${own.correctIds.length} من 5، وكل اللي كتبتوه صح`
+                  : copy.allRight(own.correctIds.length, typed)
           }
           nav={nav ?? { kind: "none" }}
-        />
+        >
+          {truth || undefined}
+        </QuestionAfter>
       );
     }
     if (view.phase !== "selecting" || !dish || !ownTeamId) {
       return (
-        <RyoPhoneWaiting testId="la-tahriqha-phone-waiting">
-          عيونكم على الشاشة
-        </RyoPhoneWaiting>
+        <QuestionPlain testId="la-tahriqha-phone-waiting">
+          {!alone
+            ? "عيونكم على الشاشة"
+            : view.phase === "completed"
+              ? "نحسب النتيجة..."
+              : "نجهّز الطبق..."}
+        </QuestionPlain>
       );
     }
     const chosen: LatChosen[] = view.ownSelected.map((key) => ({
@@ -433,10 +456,11 @@ export function LaTahriqhaGameplayPanel({
             otherLocked ? (
               "ننتظر الكشف"
             ) : (
-              <bdi>{`باقي ${teamName(otherTeamId)} ${typed ? "يكتبون" : "يختارون"}`}</bdi>
+              <bdi>{copy.waitFor(teamName(otherTeamId), typed)}</bdi>
             )
           }
           chosen={chosen}
+          {...(timer ? { timer } : {})}
         />
       );
     }
@@ -454,7 +478,7 @@ export function LaTahriqhaGameplayPanel({
       send(LA_TAHRIQHA_LOCK_COMMAND);
     };
     const line = canChoose ? (
-      `اكتبوا من ${view.minSelection} إلى ${view.maxSelection} مكونات`
+      copy.write(view.minSelection, view.maxSelection)
     ) : (
       <LatDeciderLine
         name={captain?.displayName ?? "قائد الطبق"}
@@ -462,6 +486,12 @@ export function LaTahriqhaGameplayPanel({
         slot={ownSlot}
       />
     );
+
+    const open = {
+      ...(timer ? { timer } : {}),
+      name: dish.dishName,
+      line,
+    };
 
     if (!typed) {
       // Cards: the eight cards, the captain taps, the teammates watch.
@@ -479,17 +509,12 @@ export function LaTahriqhaGameplayPanel({
       };
       return (
         <LatPhoneCards
-          top={
-            <LatPhoneTop
-              {...(timer ? { timer } : {})}
-              dishName={dish.dishName}
-              line={
-                canChoose
-                  ? `اختر من ${view.minSelection} إلى ${view.maxSelection} مكونات`
-                  : line
-              }
-            />
-          }
+          dish={{
+            ...open,
+            line: canChoose
+              ? `اختر من ${view.minSelection} إلى ${view.maxSelection} مكونات`
+              : line,
+          }}
           cards={dish.ingredients}
           chosen={picked}
           {...(canChoose ? { onToggle: toggle, onLock: lock } : {})}
@@ -505,13 +530,7 @@ export function LaTahriqhaGameplayPanel({
     if (!canChoose) {
       return (
         <LatPhoneReady
-          top={
-            <LatPhoneTop
-              {...(timer ? { timer } : {})}
-              dishName={dish.dishName}
-              line={line}
-            />
-          }
+          dish={open}
           chosen={chosen}
           readOnly
         />
@@ -564,13 +583,7 @@ export function LaTahriqhaGameplayPanel({
     if (!editing) {
       return (
         <LatPhoneReady
-          top={
-            <LatPhoneTop
-              {...(timer ? { timer } : {})}
-              dishName={dish.dishName}
-              line={line}
-            />
-          }
+          dish={open}
           chosen={chosen}
           onRemove={remove}
           {...(!full
@@ -596,21 +609,9 @@ export function LaTahriqhaGameplayPanel({
       0,
       SUGGESTION_LIMIT,
     );
-    // The keyboard is up when the visible part of the page is well short of
-    // the page itself; a short screen draws the short layout either way.
-    const keyboardUp =
-      focused && viewport.height < viewport.layoutHeight - 80;
-    const compact = viewport.height < SHORT_VIEWPORT;
-    const screen = (
+    return (
       <LatPhonePick
-        top={
-          <LatPhoneTop
-            {...(timer ? { timer } : {})}
-            dishName={dish.dishName}
-            line={line}
-            compact={compact}
-          />
-        }
+        dish={open}
         chosen={chosen}
         max={view.maxSelection}
         query={query}
@@ -631,21 +632,7 @@ export function LaTahriqhaGameplayPanel({
         onPick={pick}
         {...(refusal ? { refusal } : {})}
         disabled={!connected}
-        compact={compact}
       />
-    );
-    if (!keyboardUp) return screen;
-    // The on-screen keyboard covers the page's foot and the browser scrolls
-    // the page under it: hold the pick screen to exactly what is visible, so
-    // the box, the chosen and the suggestions stay in sight.
-    return (
-      <div
-        data-testid="la-tahriqha-phone-keyboard"
-        className="fixed inset-x-0 z-50 flex flex-col bg-[var(--look-cream)]"
-        style={{ top: viewport.offsetTop, height: viewport.height }}
-      >
-        {screen}
-      </div>
     );
   }
 

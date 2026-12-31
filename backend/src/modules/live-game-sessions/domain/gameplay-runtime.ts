@@ -1,3 +1,7 @@
+import {
+  phonesPresentationSurfaces,
+  surfaceIsReady,
+} from './phones-presentation';
 import { randomUUID } from 'crypto';
 import {
   GameplayModePlugin,
@@ -123,6 +127,11 @@ export interface GameplayRuntimeState {
    * is what the frontend already does with no name.
    */
   scopeNameByItemId?: Record<string, string>;
+  /**
+   * The players' ids when their phones are the only screens («أكوان مصغّر»).
+   * Absent when a TV shows the challenge.
+   */
+  phones?: string[];
   /**
    * Surfaces that have acknowledged they can present the gameplay since launch.
    *
@@ -307,6 +316,7 @@ export class GameplayRuntime {
     expiresAt: Date;
     initialState?: GameplayModeState;
     scopeNameByItemId?: Record<string, string>;
+    phones?: string[];
   }): GameplayRuntime {
     const id = input.id ?? randomUUID();
     const context = {
@@ -337,6 +347,7 @@ export class GameplayRuntime {
         Object.keys(input.scopeNameByItemId).length
           ? { scopeNameByItemId: input.scopeNameByItemId }
           : {}),
+        ...(input.phones?.length ? { phones: [...input.phones] } : {}),
       },
       input.plugin,
     );
@@ -554,6 +565,7 @@ export class GameplayRuntime {
     now: Date,
   ): readonly GameplaySessionEffect[] {
     if (this.state.presentationActivatedAt) {
+      if (this.state.phones?.length) return [];
       this.commit(
         'presentation-activated',
         commandId,
@@ -896,10 +908,25 @@ export class GameplayRuntime {
       >
     | undefined {
     const round = this.state.activeRound;
-    return this.plugin.requiredPresentationSurfaces?.({
-      runtimeState: this.state.runtimeState,
-      roundState: round?.modeState ?? {},
-    });
+    return phonesPresentationSurfaces(
+      this.plugin.requiredPresentationSurfaces?.({
+        runtimeState: this.state.runtimeState,
+        roundState: round?.modeState ?? {},
+      }),
+      this.state.phones,
+    );
+  }
+
+  /** The mechanic keeps a list of ready phones, and this one is not on it. */
+  private isMissingFromReadyList(participantId?: string): boolean {
+    const list = this.state.runtimeState.presentationReadyParticipantIdsJson;
+    if (!participantId || typeof list !== 'string') return false;
+    try {
+      const parsed: unknown = JSON.parse(list);
+      return Array.isArray(parsed) && !parsed.includes(participantId);
+    } catch {
+      return false;
+    }
   }
 
   /** Record that one required surface has acknowledged (idempotent). */
@@ -911,7 +938,25 @@ export class GameplayRuntime {
     now: Date,
     participantId?: string,
   ): void {
+    // With no TV two phones hold the one surface, and a word that arrives after
+    // the challenge has begun is about a wait that is over.
+    if (this.state.phones?.length && this.state.presentationActivatedAt) return;
     const existing = this.state.presentationReady ?? [];
+    // Already given on this connection. Compared entry by entry: rebuilding the
+    // list moved a repeat to its end, so with two phones every repeat looked
+    // new, raised the revision, and made the other phone repeat itself.
+    // Unless a later picture opened without this phone: that picture's own list
+    // is what lets it play, and the phone would wait outside it until the end.
+    if (
+      existing.some(
+        (entry) =>
+          entry.capability === capability &&
+          entry.connectionId === connectionId &&
+          entry.participantId === participantId,
+      ) &&
+      !this.isMissingFromReadyList(participantId)
+    )
+      return;
     const next = [
       ...existing.filter(
         (entry) =>
@@ -924,7 +969,6 @@ export class GameplayRuntime {
         ...(participantId ? { participantId } : {}),
       },
     ];
-    if (JSON.stringify(existing) === JSON.stringify(next)) return;
     this.state.presentationReady = next;
     if (participantId) {
       let acknowledged: string[] = [];
@@ -973,10 +1017,8 @@ export class GameplayRuntime {
   areAllRequiredSurfacesReady(): boolean {
     const required = this.requiredPresentationSurfaces();
     if (!required || required.length === 0) return false;
-    const ready = new Set(
-      this.state.presentationReady?.map((entry) => entry.capability) ?? [],
-    );
-    return required.every((surface) => ready.has(surface.capability));
+    const ready = this.state.presentationReady ?? [];
+    return required.every((surface) => surfaceIsReady(surface, ready));
   }
 
   /**
@@ -1084,10 +1126,9 @@ export class GameplayRuntime {
     if (!required || required.length === 0) {
       return checkpoint.readiness.length > 0;
     }
-    const ready = new Set(
-      checkpoint.readiness.map((entry) => entry.capability),
+    return required.every((surface) =>
+      surfaceIsReady(surface, checkpoint.readiness),
     );
-    return required.every((surface) => ready.has(surface.capability));
   }
 
   applyModeState(input: {

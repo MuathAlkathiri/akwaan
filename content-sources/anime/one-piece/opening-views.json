@@ -1,0 +1,32 @@
+[
+  {
+    "key": "op-op-we-are",
+    "variant": "opening-views",
+    "difficulty": "easy",
+    "brief": "أوبننق «We Are!» (Hiroshi Kitadani)، رفعة ONE PIECE الرسمية للحلقة 1000: 38,873,559 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "We Are!"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«We Are!» بنهاية 2026؟",
+    "correctValue": 39,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=dM7x1PNZDo0",
+        "quote": "TVアニメ「ONE PIECE」1000話記念：ウィーアー！: 38873559 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1770907052,
+      "title": "We Are!",
+      "singer": "Hiroshi Kitadani"
+    }
+  }
+]

@@ -56,6 +56,9 @@ export interface EndCue {
   i?: number;
 }
 
+/** The crowd comes in under the fanfare's last notes, not over its first. */
+export const CROWD_AFTER = 500;
+
 /** A cue this late is not sounded: the screen was refreshed past it. */
 const STALE_CUE_MS = 1500;
 

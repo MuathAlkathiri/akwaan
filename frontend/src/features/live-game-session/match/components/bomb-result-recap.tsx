@@ -5,6 +5,7 @@ import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
 import { teamName } from "../presentation";
 import { ChallengeResultCanvas, ResultQuiet } from "./challenge-result-canvas";
+import { usePhoneResult } from "./phone-result";
 import { BoomMark } from "./stage/bomb-dial";
 import { TickIcon } from "./stage/drawn-phone";
 import { TeamDot } from "./stage/play-field";
@@ -51,6 +52,17 @@ function secondsSaid(seconds: string): { figure?: string; word: string } {
   if (seconds === "2") return { word: "ثانيتين" };
   const few = /^([3-9]|10)$/.test(seconds);
   return { figure: seconds, word: few ? "ثواني" : "ثانية" };
+}
+
+/** A side's time at a phone's size, in one line. */
+function PhoneTimeLeft({ seconds }: { seconds: string }) {
+  const { figure, word } = secondsSaid(seconds);
+  return (
+    <span className="whitespace-nowrap text-[20px]">
+      {figure && `${figure} `}
+      {word}
+    </span>
+  );
 }
 
 /** What a team's podium says: its time, or the bomb that went off on it. */
@@ -138,6 +150,7 @@ export function BombResultRecap({
     ? `انفجرت عند ${teamName(snapshot, boomTeamId)}`
     : null;
   const question = "وين راحت القنبلة؟";
+  const phone = Boolean(usePhoneResult());
   return (
     <ChallengeResultCanvas
       result={result}
@@ -151,7 +164,16 @@ export function BombResultRecap({
             ? boomLine
             : `${question} ${boomLine}`
       }
-      podiumOf={(teamId, won) => (
+      podiumOf={(teamId, won) =>
+        phone ? (
+          teamId === boomTeamId ? (
+            <BoomMark size={34} />
+          ) : (
+            left?.[teamId] !== undefined && (
+              <PhoneTimeLeft seconds={left[teamId]} />
+            )
+          )
+        ) : (
         <TimeLeft
           testId={`bomb-time-${teamIdentityOf(teamId, snapshot.teams).slot}`}
           boom={teamId === boomTeamId}
@@ -159,7 +181,8 @@ export function BombResultRecap({
           seconds={left?.[teamId]}
           won={won}
         />
-      )}
+        )
+      }
       {...(sound === undefined ? {} : { sound })}
       rows={items.map((item, index) => {
         const slot = item.teamId
@@ -177,7 +200,11 @@ export function BombResultRecap({
           end: (
             <span className="flex flex-none items-center gap-2">
               {item.outcome === "correct" ? (
-                <TickIcon size={30} />
+                phone ? (
+                  <ResultQuiet>صح</ResultQuiet>
+                ) : (
+                  <TickIcon size={30} />
+                )
               ) : item.outcome === "skipped" ? (
                 <ResultQuiet>تخطي</ResultQuiet>
               ) : (

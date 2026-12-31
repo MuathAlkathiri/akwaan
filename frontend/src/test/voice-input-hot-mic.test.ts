@@ -6,6 +6,7 @@ import {
   useVoiceInput,
   voiceEngineKind,
 } from "@/features/live-game-session/hooks/use-voice-input";
+import { micIsOpen } from "@/features/live-game-session/match/components/stage/phone-sound";
 
 /**
  * The whole-turn listener as القنبلة needs it (2026-12-10 diagnosis).
@@ -990,5 +991,41 @@ describe("the answer beat: the mic stays on and nothing heard counts", () => {
     );
     expect(FakeRecognition.instances).toHaveLength(1);
     expect(onFinalTranscript.mock.calls).toEqual([["ميسي", []]]);
+  });
+});
+
+describe("the phone's own sounds beside the microphone", () => {
+  it("are held from the engine's start until the browser lets the mic go", () => {
+    expect(micIsOpen()).toBe(false);
+    const { rerender, unmount } = setup();
+    expect(micIsOpen()).toBe(true);
+    // One engine ends and the next is on its way: still this player's turn.
+    act(() => FakeRecognition.latest()!.onend?.());
+    expect(micIsOpen()).toBe(true);
+    act(() => void vi.advanceTimersByTime(1_000));
+    rerender({ enabled: false });
+    act(() => void vi.advanceTimersByTime(ENABLED_GRACE_MS));
+    // Asked to stop, not stopped yet.
+    expect(micIsOpen()).toBe(true);
+    act(() => FakeRecognition.latest()!.onend?.());
+    expect(micIsOpen()).toBe(false);
+    unmount();
+  });
+
+  it("come back even if the browser never says the engine ended", () => {
+    const { rerender } = setup();
+    rerender({ enabled: false });
+    act(
+      () =>
+        void vi.advanceTimersByTime(ENABLED_GRACE_MS + STOP_SAFETY_TIMEOUT_MS),
+    );
+    expect(micIsOpen()).toBe(false);
+  });
+
+  it("come back when the screen with the microphone goes away", () => {
+    const { unmount } = setup();
+    expect(micIsOpen()).toBe(true);
+    unmount();
+    expect(micIsOpen()).toBe(false);
   });
 });

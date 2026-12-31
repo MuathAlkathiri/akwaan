@@ -6,7 +6,12 @@ import { ContentItemRepository } from '../../world-content/persistence/content-i
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { ContentItem } from '../../world-content/schemas/content-item.schema';
 import { ConfiguredWorldOccurrence } from '../domain/configured-world-occurrence';
-import { MATCH_SLOT_ORDER } from '../domain/match.constants';
+import {
+  MATCH_SCOPES_PER_OCCURRENCE,
+  MATCH_SLOT_ORDER,
+  MatchScreens,
+} from '../domain/match.constants';
+import { requirementsOnScreens } from '../domain/phones-content';
 import {
   isCatalogueShortage,
   MatchScopeContentShortError,
@@ -16,7 +21,10 @@ import { ContentExposureRepository } from '../persistence/content-exposure.repos
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import { MatchContentExhaustedError } from './content-exposure.service';
 import { MatchContentPool } from './match-content-pool.service';
-import { MatchContentSelector } from './match-content-selection.service';
+import {
+  MatchContentSelector,
+  shuffle,
+} from './match-content-selection.service';
 import { MatchWorldCatalog } from './match-world.catalog';
 
 /** One World's Scopes as this account can still use them. */
@@ -39,6 +47,9 @@ export interface WorldScopeAvailability {
  */
 const SETUP_CHECK_MATCH_ID = 'setup-check';
 
+/** How many sets that look full enough are put to the real draw. */
+const PLAYABLE_SET_ATTEMPTS = 10;
+
 /**
  * Whether four Scopes can actually play a World's board for this account,
  * before a Match is made from them.
@@ -52,6 +63,8 @@ const SETUP_CHECK_MATCH_ID = 'setup-check';
  * position the catalogue cannot fill for anyone does not: Anime `closest` had
  * no ready question in any Scope, and refusing it would have closed the whole
  * World to everybody. The board shows that position as «غير متاح» instead.
+ * A game on phones alone is four challenges and nothing more, so there both
+ * kinds of shortage refuse the set (2026-12-30).
  *
  * Two questions, both per account:
  *
@@ -157,7 +170,8 @@ export class MatchSetupContentCheck {
   /**
    * The first board position (in board order) this account has seen too much
    * of for these four Scopes to fill, or `undefined` when there is none. A
-   * position the catalogue cannot fill for anyone is skipped.
+   * position the catalogue cannot fill for anyone is skipped, except on
+   * phones, where it is a shortfall like any other.
    */
   async checkOccurrence(input: {
     ownerAccountId: string;
@@ -165,44 +179,20 @@ export class MatchSetupContentCheck {
     selectedScopeIds: string[];
     occurrenceIndex?: number;
     now?: Date;
+    screens?: MatchScreens;
   }): Promise<ScopeContentShortfall | undefined> {
-    const boards = await this.worlds.launchableBoards([input.worldId]);
-    const board = [...(boards.get(input.worldId) ?? [])].sort(
-      (left, right) =>
-        MATCH_SLOT_ORDER.indexOf(left.slotKey) -
-        MATCH_SLOT_ORDER.indexOf(right.slotKey),
-    );
-    if (!board.length) return undefined;
-    const now = input.now ?? new Date();
-
+    const draws = await this.boardDraws(input);
     const results = await Promise.all(
-      board.map(async (slot) => {
-        const launcher = this.launchers.find({
-          challengeTypeSlug: slot.challengeTypeSlug,
-        });
-        if (!launcher) return undefined;
-        const draw = {
-          matchId: SETUP_CHECK_MATCH_ID,
-          occurrenceIndex: input.occurrenceIndex ?? 0,
-          worldId: input.worldId,
-          selectedScopeIds: input.selectedScopeIds,
-          slotKey: slot.slotKey,
-          challengeTypeId: slot.challengeTypeId,
-          requirements: launcher.launchRequirements,
-          usedContentItemIds: [],
-          exposureScope: {
-            ownerAccountId: input.ownerAccountId,
-            challengeTypeKey: slot.challengeTypeSlug,
-            matchId: SETUP_CHECK_MATCH_ID,
-          },
-          now,
-        };
+      draws.map(async ({ slot, draw }) => {
         try {
           await this.selector.select(draw);
           return undefined;
         } catch (error) {
-          if (isCatalogueShortage(error)) return undefined;
-          if (!(error instanceof MatchContentExhaustedError)) throw error;
+          if (isCatalogueShortage(error)) {
+            if (input.screens !== 'phones') return undefined;
+          } else if (!(error instanceof MatchContentExhaustedError)) {
+            throw error;
+          }
           const unseen = await this.selector.unseenByScope(draw);
           return { slot, unseen };
         }
@@ -233,6 +223,113 @@ export class MatchSetupContentCheck {
   }
 
   /**
+   * Four random Scopes of this World that can play every challenge on its
+   * board on phones, or `undefined` when no four can.
+   *
+   * Counting each Scope once rules out most sets without a draw; what is left
+   * is put to the same check that Match creation runs.
+   */
+  async drawPlayableScopes(
+    ownerAccountId: string,
+    worldId: string,
+    now: Date = new Date(),
+  ): Promise<string[] | undefined> {
+    const scopes = await this.contentPool.listSelectableScopes(worldId);
+    const scopeIds = scopes.map((scope) => scope.scopeId);
+    const draws = await this.boardDraws({
+      ownerAccountId,
+      worldId,
+      selectedScopeIds: scopeIds,
+      now,
+      screens: 'phones',
+    });
+    if (draws.length < MATCH_SLOT_ORDER.length) return undefined;
+    const usable = scopes
+      .filter((scope) =>
+        draws.some(({ slot }) =>
+          ScopeCompatibilityPolicy.isChallengeTypeAllowed(
+            { excludedChallengeTypeIds: scope.excludedChallengeTypeIds },
+            slot.challengeTypeId,
+          ),
+        ),
+      )
+      .map((scope) => scope.scopeId);
+    const stock = await Promise.all(
+      draws.map(async ({ draw }) => ({
+        needed: Math.max(
+          draw.requirements.contentItemCount,
+          draw.requirements.minimumUsableContentItems ?? 0,
+        ),
+        unseen: await this.selector.unseenByScope(draw),
+      })),
+    );
+    const full = setsOf(usable, MATCH_SCOPES_PER_OCCURRENCE).filter((set) =>
+      stock.every(
+        ({ needed, unseen }) =>
+          set.reduce((sum, id) => sum + (unseen.get(id) ?? 0), 0) >= needed,
+      ),
+    );
+    for (const set of shuffle(full, Math.random).slice(
+      0,
+      PLAYABLE_SET_ATTEMPTS,
+    )) {
+      const shortfall = await this.checkOccurrence({
+        ownerAccountId,
+        worldId,
+        selectedScopeIds: set,
+        now,
+        screens: 'phones',
+      });
+      if (!shortfall) return set;
+    }
+    return undefined;
+  }
+
+  /** The draw a launch would make for each board position, in board order. */
+  private async boardDraws(input: {
+    ownerAccountId: string;
+    worldId: string;
+    selectedScopeIds: string[];
+    occurrenceIndex?: number;
+    now?: Date;
+    screens?: MatchScreens;
+  }) {
+    const boards = await this.worlds.launchableBoards([input.worldId]);
+    const board = [...(boards.get(input.worldId) ?? [])].sort(
+      (left, right) =>
+        MATCH_SLOT_ORDER.indexOf(left.slotKey) -
+        MATCH_SLOT_ORDER.indexOf(right.slotKey),
+    );
+    const now = input.now ?? new Date();
+    return board.flatMap((slot) => {
+      const launcher = this.launchers.find({
+        challengeTypeSlug: slot.challengeTypeSlug,
+      });
+      if (!launcher) return [];
+      const draw = {
+        matchId: SETUP_CHECK_MATCH_ID,
+        occurrenceIndex: input.occurrenceIndex ?? 0,
+        worldId: input.worldId,
+        selectedScopeIds: input.selectedScopeIds,
+        slotKey: slot.slotKey,
+        challengeTypeId: slot.challengeTypeId,
+        requirements: requirementsOnScreens(
+          launcher.launchRequirements,
+          input.screens ?? 'tv',
+        ),
+        usedContentItemIds: [],
+        exposureScope: {
+          ownerAccountId: input.ownerAccountId,
+          challengeTypeKey: slot.challengeTypeSlug,
+          matchId: SETUP_CHECK_MATCH_ID,
+        },
+        now,
+      };
+      return [{ slot, draw }];
+    });
+  }
+
+  /**
    * Refuses a Match whose Scopes this account has used up. Run at Match creation,
    * which «قيم جديد بنفس اللاعبين» goes through as well, so a client that
    * skipped the setup screen's check still cannot make one.
@@ -241,6 +338,7 @@ export class MatchSetupContentCheck {
     ownerAccountId: string,
     occurrences: readonly ConfiguredWorldOccurrence[],
     now?: Date,
+    screens: MatchScreens = 'tv',
   ): Promise<void> {
     for (const occurrence of occurrences) {
       const shortfall = await this.checkOccurrence({
@@ -249,6 +347,7 @@ export class MatchSetupContentCheck {
         selectedScopeIds: occurrence.selectedScopeIds,
         occurrenceIndex: occurrence.occurrenceIndex,
         ...(now ? { now } : {}),
+        screens,
       });
       if (shortfall) {
         throw new MatchScopeContentShortError(
@@ -258,6 +357,14 @@ export class MatchSetupContentCheck {
       }
     }
   }
+}
+
+/** Every way to choose `size` of these. */
+function setsOf(ids: readonly string[], size: number): string[][] {
+  if (size === 0) return [[]];
+  return ids.flatMap((id, index) =>
+    setsOf(ids.slice(index + 1), size - 1).map((rest) => [id, ...rest]),
+  );
 }
 
 /**

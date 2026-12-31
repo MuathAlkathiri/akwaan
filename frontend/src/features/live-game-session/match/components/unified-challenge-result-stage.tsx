@@ -195,7 +195,7 @@ export function UnifiedChallengeResultStage({
  * a mechanic this build has no result view for says so rather than rendering an
  * empty box.
  */
-function ChallengeResultBody({
+export function ChallengeResultBody({
   result,
   previewOnly,
 }: {

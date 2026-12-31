@@ -6,6 +6,7 @@ import {
   Post,
   UseFilters,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import {
@@ -42,6 +43,7 @@ import {
   StartTop5Dto,
 } from './gameplay-runtime.dto';
 import { LiveSessionHttpExceptionFilter } from './live-session-http-exception.filter';
+import { RefusedCommandInterceptor } from './refused-command.interceptor';
 import { StartRyoGameplay } from '../application/start-ryo-gameplay.use-case';
 import { StartTop5 } from '../application/start-top5.use-case';
 import { StartRakkibha } from '../application/start-rakkibha.use-case';
@@ -50,6 +52,7 @@ import { StartRakkibha } from '../application/start-rakkibha.use-case';
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 @UseFilters(LiveSessionHttpExceptionFilter)
+@UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions/:sessionId/runtime')
 export class GameplayRuntimeController {
   constructor(

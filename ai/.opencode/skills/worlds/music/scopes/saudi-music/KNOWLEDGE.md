@@ -134,7 +134,8 @@ must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "song-to-artist",
@@ -1288,7 +1289,8 @@ must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",
@@ -2166,6 +2168,8 @@ must match established usage.
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الأغنية",
           "brief": "سنة نزول أغنية مشهورة",
           "closestSliderMode": "numeric-references"
@@ -2180,12 +2184,16 @@ must match established usage.
         },
         {
           "key": "album-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الألبوم",
           "brief": "سنة نزول ألبوم مشهور",
           "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "بداية الفنان",
           "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
           "closestSliderMode": "numeric-references"
@@ -2212,7 +2220,8 @@ must match established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",
@@ -3296,10 +3305,10 @@ must match established usage.
     {
       "familyKey": "who-made-it",
       "name": "لحن مين؟",
-      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/saudi-music/who-made-it.json).",
+      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/music/saudi-music/who-made-it.json).",
       "playerSolve": "كل ملحن له طعم، وكل شاعر له كلام.",
-      "modality": "text",
-      "evidenceType": "none",
+      "modality": "audio",
+      "evidenceType": "audio",
       "scalability": "MEDIUM",
       "mechanicFit": {
         "first-note": "DO_NOT_FORCE",
@@ -3316,18 +3325,18 @@ must match established usage.
           "key": "composer",
           "name": "لحن مين؟",
           "brief": "Who composed a song everybody knows.",
-          "evidenceType": "none",
+          "evidenceType": "audio",
           "capacity": 4
         },
         {
           "key": "lyricist",
           "name": "كلمات مين؟",
           "brief": "Who wrote the words of a song everybody knows.",
-          "evidenceType": "none",
-          "capacity": 4
+          "evidenceType": "audio",
+          "capacity": 3
         }
       ],
-      "capacity": 8,
+      "capacity": 7,
       "bank": [
         {
           "key": "saudi-music-lyricist-al-amaken",
@@ -3366,7 +3375,12 @@ must match established usage.
               "url": "https://elbalad.news/5140153",
               "quote": "يجتمع فيها مع الشاعر منصور الشادي، والملحن ناصر الصالح، بعد مرور ١٧ عاما من نجاح الثلاثي في أغنية الأماكن"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1792579076,
+            "title": "الأماكن",
+            "singer": "محمد عبده"
+          }
         },
         {
           "key": "saudi-music-composer-al-amaken",
@@ -3400,7 +3414,12 @@ must match established usage.
               "url": "https://elbalad.news/5140153",
               "quote": "يجتمع فيها مع الشاعر منصور الشادي، والملحن ناصر الصالح، بعد مرور ١٧ عاما من نجاح الثلاثي في أغنية الأماكن"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1792579076,
+            "title": "الأماكن",
+            "singer": "محمد عبده"
+          }
         },
         {
           "key": "saudi-music-composer-maqadeer",
@@ -3434,7 +3453,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/سراج_عمر",
               "quote": "مقادير لمحمد بن عبد الله الفيصل آل سعود"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 841088461,
+            "title": "مقادير",
+            "singer": "طلال مداح"
+          }
         },
         {
           "key": "saudi-music-lyricist-abaad",
@@ -3469,7 +3493,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/يوسف_المهنا",
               "quote": "«أبعاد» للشاعر فائق عبد الجليل"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1792578504,
+            "title": "أبعاد",
+            "singer": "محمد عبده"
+          }
         },
         {
           "key": "saudi-music-composer-abaad",
@@ -3503,7 +3532,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/فائق_عبد_الجليل",
               "quote": "(أبعاد) ألحان: يوسف المهنا عام 1975"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1792578504,
+            "title": "أبعاد",
+            "singer": "محمد عبده"
+          }
         },
         {
           "key": "saudi-music-composer-al-musafer",
@@ -3533,7 +3567,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/عبد_الرب_إدريس",
               "quote": "المسافر لبدر بن عبد المحسن بن عبد العزيز آل سعود"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1792571841,
+            "title": "المسافر",
+            "singer": "راشد الماجد"
+          }
         },
         {
           "key": "saudi-music-lyricist-sotak-yenadini",
@@ -3563,41 +3602,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/بدر_بن_عبد_المحسن_آل_سعود",
               "quote": "صوتك يناديني - محمد عبده"
             }
-          ]
-        },
-        {
-          "key": "saudi-music-lyricist-national-anthem",
-          "variant": "lyricist",
-          "difficulty": "hard",
-          "brief": "إبراهيم خفاجي هو اللي كتب كلمات النشيد الوطني السعودي.",
-          "subject": [
-            "إبراهيم خفاجي",
-            "النشيد الوطني السعودي"
           ],
-          "prompt": "مين كتب النشيد الوطني السعودي؟",
-          "options": [
-            "إبراهيم خفاجي",
-            "غازي القصيبي",
-            "بدر بن عبدالمحسن",
-            "خالد الفيصل"
-          ],
-          "reasons": [
-            "شاعر سعودي مشهور",
-            "كتب «فوق هام السحب»",
-            "أمير شاعر معروف بالأغاني الوطنية"
-          ],
-          "readings": [
-            {
-              "source": "ويكيبيديا",
-              "url": "https://ar.wikipedia.org/wiki/النشيد_الوطني_السعودي",
-              "quote": "كتبه الشاعر السعودي إبراهيم خفاجي"
-            },
-            {
-              "source": "ويكيبيديا",
-              "url": "https://ar.wikipedia.org/wiki/إبراهيم_خفاجي",
-              "quote": "كتب النشيد الوطني في غضون ستة أشهر"
-            }
-          ]
+          "song": {
+            "trackId": 1792579882,
+            "title": "صوتك يناديني",
+            "singer": "محمد عبده"
+          }
         }
       ]
     },

@@ -33,18 +33,20 @@ export class GetLiveGameSession {
     if (!session) throw new LiveSessionNotFoundError(sessionId);
     const state = session.serialize();
     const authorized =
-      actor.kind === 'user'
-        ? session.controllerActorId === actor.actorId ||
-          state.participants.some(
-            (participant) => participant.actorId === actor.actorId,
-          )
-        : actor.sessionId === sessionId &&
-          state.participants.some(
-            (participant) =>
-              participant.id === actor.participantId &&
-              !participant.removedAt &&
-              participant.credentialVersion === actor.credentialVersion,
-          );
+      actor.kind === 'viewer'
+        ? actor.sessionId === sessionId
+        : actor.kind === 'user'
+          ? session.controllerActorId === actor.actorId ||
+            state.participants.some(
+              (participant) => participant.actorId === actor.actorId,
+            )
+          : actor.sessionId === sessionId &&
+            state.participants.some(
+              (participant) =>
+                participant.id === actor.participantId &&
+                !participant.removedAt &&
+                participant.credentialVersion === actor.credentialVersion,
+            );
     if (!authorized) {
       throw new LiveSessionForbiddenError();
     }

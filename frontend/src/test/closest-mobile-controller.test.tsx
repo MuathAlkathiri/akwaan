@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { ClosestGameplayPanel } from "@/features/live-game-session/components/closest-gameplay-panel";
@@ -241,6 +241,22 @@ describe("the phone is a controller", () => {
     });
   });
 
+  it("gives the button back when the answer never landed", () => {
+    vi.useFakeTimers();
+    try {
+      const { gameplayCommand } = renderPhone();
+      fireEvent.click(screen.getByTestId("closest-step-up"));
+      fireEvent.click(screen.getByTestId("closest-submit"));
+      expect(screen.getByTestId("closest-submit")).toBeDisabled();
+      act(() => void vi.advanceTimersByTime(5_000));
+      expect(screen.getByTestId("closest-submit")).toBeEnabled();
+      fireEvent.click(screen.getByTestId("closest-submit"));
+      expect(gameplayCommand).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("cannot be made to send twice", () => {
     const { gameplayCommand } = renderPhone();
     fireEvent.change(screen.getByTestId("closest-estimate-slider"), {
@@ -304,7 +320,7 @@ describe("the phone does not restate the shared screen", () => {
     // Present, but not the shared screen's hero treatment.
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading).toHaveTextContent("كم طول برج المملكة بالمتر؟");
-    expect(heading.className).toContain("text-[24px]");
+    expect(heading.closest("[data-testid=question-stage]")).not.toBeNull();
   });
 
   it("reduces the reveal to the one fact, not the host recap", () => {
@@ -359,7 +375,9 @@ describe("privacy is unchanged: the phone gains nothing", () => {
         }),
       }),
     );
+    // The seconds left are on the screen too; no other number may be.
     const locked = screen.getByTestId("closest-phone-locked");
+    locked.querySelector("[role=timer]")?.remove();
     expect(locked.textContent).not.toMatch(/\d/);
   });
 });

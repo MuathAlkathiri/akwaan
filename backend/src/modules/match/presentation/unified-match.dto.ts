@@ -164,6 +164,13 @@ export class PickUnifiedChallengeDto extends MatchCommandDto {
   slotKey!: WorldChallengeSlotKey;
 }
 
+export class MoveMatchPlayerDto extends MatchCommandDto {
+  @ApiProperty({ description: 'The team the player moves to' })
+  @IsString()
+  @MinLength(1)
+  teamId!: string;
+}
+
 export class ArmBoardDoubleDto extends MatchCommandDto {
   @ApiProperty({ description: 'The current selecting team' })
   @IsString()

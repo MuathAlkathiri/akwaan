@@ -8,6 +8,7 @@ import {
   Post,
   UseFilters,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import {
@@ -35,6 +36,7 @@ import {
   LiveSessionMutationDto as ParticipantMutationDto,
 } from './live-game-session.dto';
 import { LiveSessionHttpExceptionFilter } from './live-session-http-exception.filter';
+import { RefusedCommandInterceptor } from './refused-command.interceptor';
 import {
   CreateSessionJoinAccess,
   GetSessionJoinAccess,
@@ -54,6 +56,7 @@ import { TakeOverPreviousPlayers } from '../application/next-session.use-cases';
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 @UseFilters(LiveSessionHttpExceptionFilter)
+@UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions')
 export class LiveGameSessionsController {
   constructor(

@@ -48,6 +48,8 @@ export const CLOSEST_COPY = {
   lockNumber: "ثبّتوا الرقم",
   lockColour: "ثبّتوا اللون",
   lockPlace: "ثبّتوا المكان",
+  eyesUp: "عيونكم على الشاشة",
+  own: { number: "رقمكم", hue: "لونكم", line: "مكانكم" },
   colourHint: "حرّك المؤشر ولوّنها",
   moving: "يحرّكون المؤشر...",
   choosingColour: "يختارون اللون...",
@@ -78,6 +80,37 @@ export const CLOSEST_COPY = {
   voiceOwnDone: "خلّصتوا دوركم",
   voiceJudging: "نحكم بين الصوتين…",
   voiceUnjudged: "ما قدرنا نحكم هالمرة، ولا نقطة لأحد",
+} as const;
+
+/**
+ * The same lines when there is no TV and a side is one player: said to that
+ * player alone, and about the other by name.
+ */
+export const CLOSEST_ALONE = {
+  lockNumber: "ثبّت الرقم",
+  lockColour: "ثبّت اللون",
+  lockPlace: "ثبّت المكان",
+  showColour: "احفظ اللون!",
+  results: "شوف النتيجة",
+  waitFor: (name: string) => `ننتظر ${name}`,
+  anchorHint: (left: string, right: string) =>
+    `حط المؤشر في مكانه بين ${left} و${right}`,
+  ownNearest: "أنت الأقرب!",
+  nearest: (name: string) => `${name} أقرب`,
+  even: "نفس القرب!",
+  right: "الصح",
+  own: { number: "رقمك", hue: "لونك", line: "مكانك" },
+  other: {
+    number: (name: string) => `رقم ${name}`,
+    hue: (name: string) => `لون ${name}`,
+    line: (name: string) => `مكان ${name}`,
+  },
+  ownNone: {
+    number: "ما اخترت رقم",
+    hue: "ما اخترت لون",
+    line: "ما اخترت مكان",
+  },
+  otherNone: "ما فيه",
 } as const;
 
 /** «معذه أقرب!»: on a phone after the reveal. */
@@ -183,6 +216,15 @@ export interface ClosestMarker {
   winner: boolean;
 }
 
+/** Where a value stands on the question's line, 0–1. */
+export function closestPlaceOf(
+  value: number,
+  range: { min: number; max: number },
+): number {
+  const span = range.max - range.min;
+  return span > 0 ? Math.max(0, Math.min(1, (value - range.min) / span)) : 0.5;
+}
+
 /**
  * Where each team's pointer lands, read only from the revealed result. No
  * result means no markers: before the reveal nothing on any screen knows
@@ -196,15 +238,13 @@ export function closestMarkers(input: {
 }): ClosestMarker[] {
   const result = input.result;
   if (!result) return [];
-  const span = input.max - input.min;
   return input.teamIds.flatMap((teamId) => {
     const value = result.answers[teamId];
     if (typeof value !== "number") return [];
     return [
       {
         teamId,
-        at:
-          span > 0 ? Math.max(0, Math.min(1, (value - input.min) / span)) : 0.5,
+        at: closestPlaceOf(value, input),
         value,
         distance: result.distances[teamId] ?? null,
         winner: !result.tie && result.winnerTeamId === teamId,

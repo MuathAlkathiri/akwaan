@@ -99,7 +99,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb & الكومبو: Match (typed or spoken) |
+| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match · Paused |
 | 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match · Paused |
 | 15 | `card-technique` | بطاقة التقنية | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match · Paused |
@@ -113,14 +113,16 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 23 | `titan-form-owner` | شكل العملاق وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 24 | `corps-member` | الانتماء للفيلق (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · RYO (paused for الكومبو) |
 | 25 | `wall-order` | ترتيب الأسوار | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider · Paused |
-| 26 | `titan-size` | حجم العملاق | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 26 | `titan-size` | حجم العملاق (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `aot-visual-icon` | عمالقة ورموز القصة | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 | 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 33 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 34 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
+| 35 | `crowd-count` | كم واحد في الصورة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Photo | 1D Numeric Slider |
 
 ---
 
@@ -695,7 +697,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة أنمي أصلية نظيفة من أنمي هجوم العمالقة (Wit Studio S1–S3 أو MAPPA S4 والحلقات الخاصة) لشخصية بشرية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال — ممنوع الكوسبلاي والمانجا والفان آرت والمجسمات واللايف أكشن والبوسترات ورسوم المدرسة الثانوية الساخرة.",
+      "description": "لقطة أنمي أصلية نظيفة من أنمي هجوم العمالقة (Wit Studio S1–S3 أو MAPPA S4 والحلقات الخاصة) لشخصية بشرية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال — ممنوع الكوسبلاي والمانجا والفان آرت والمجسمات واللايف أكشن والبوسترات ورسوم المدرسة الثانوية الساخرة. في القنبلة: النجوم اللي يعرفهم كل متابع بس، وهم اللي في answers (Eren، Mikasa، Armin، Levi، Erwin، Hange، Annie، Reiner، Historia، Sasha، Zeke)، وأي غيرهم مرفوض.",
       "playerSolve": "اعرفها من الوجه والزي فورًا؛ ما فيه أي تلميح في النص.",
       "modality": "image",
       "evidenceType": "image",
@@ -735,7 +737,113 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "brief": "لقطة أنمي واضحة لشخصية معروفة بتصميمها الأيقوني في المواسم 1–3 أو في موسم مارلي/باراديس (بدون بوستر أو غلاف يحمل اسم الشخصية)"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "answersFor": [
+        "bomb"
+      ],
+      "answers": [
+        {
+          "answer": "Eren",
+          "accepted": [
+            "إيرين",
+            "Eren Yeager",
+            "إيرين ييغر"
+          ],
+          "search": "Eren"
+        },
+        {
+          "answer": "Mikasa",
+          "accepted": [
+            "ميكاسا",
+            "Mikasa Ackerman",
+            "ميكاسا أكرمان"
+          ],
+          "search": "Mikasa"
+        },
+        {
+          "answer": "Armin",
+          "accepted": [
+            "أرمين",
+            "Armin Arlert",
+            "أرمين أرليرت"
+          ],
+          "search": "Armin"
+        },
+        {
+          "answer": "Levi",
+          "accepted": [
+            "ليفاي",
+            "Levi Ackerman",
+            "ليفاي أكرمان"
+          ],
+          "search": "Levi"
+        },
+        {
+          "answer": "Erwin",
+          "accepted": [
+            "إيروين",
+            "Erwin Smith",
+            "إيروين سميث"
+          ],
+          "search": "Erwin"
+        },
+        {
+          "answer": "Hange",
+          "accepted": [
+            "هانجي",
+            "Hange Zoe",
+            "هانجي زوي"
+          ],
+          "search": "Hange"
+        },
+        {
+          "answer": "Annie",
+          "accepted": [
+            "آني",
+            "Annie Leonhart",
+            "آني ليونهارت"
+          ],
+          "search": "Annie"
+        },
+        {
+          "answer": "Reiner",
+          "accepted": [
+            "راينر",
+            "Reiner Braun",
+            "راينر براون"
+          ],
+          "search": "Reiner"
+        },
+        {
+          "answer": "Historia",
+          "accepted": [
+            "هيستوريا",
+            "Historia Reiss",
+            "هيستوريا ريس",
+            "Krista",
+            "كريستا"
+          ],
+          "search": "Historia"
+        },
+        {
+          "answer": "Sasha",
+          "accepted": [
+            "ساشا",
+            "Sasha Blouse",
+            "ساشا براوس"
+          ],
+          "search": "Sasha"
+        },
+        {
+          "answer": "Zeke",
+          "accepted": [
+            "زيك",
+            "Zeke Yeager",
+            "زيك ييغر"
+          ],
+          "search": "Zeke"
+        }
+      ]
     },
     {
       "familyKey": "scene-recall",
@@ -1335,7 +1443,9 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "pausedReason": "نطاق صغير جدًا (3–5 أمتار) يضيّق المؤشر؛ العمالقة القصيرة تُستخدم كمرساة سفلية في named."
         }
       ],
-      "capacity": 25
+      "capacity": 25,
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «كم طول الشخصية» ممل."
     },
     {
       "familyKey": "anime-estimation",
@@ -1380,7 +1490,9 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 80
+      "capacity": 80,
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أرقام من القصة ما يعرفها أحد، وانرفضت أسئلتها."
     },
     {
       "familyKey": "character-colour-recall",
@@ -1529,23 +1641,15 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
       "status": "active",
       "variants": [
         {
-          "key": "first-time",
-          "name": "أول مرة",
-          "brief": "The episode something happened in for the first time.",
-          "closestSliderMode": "numeric-range",
-          "evidenceType": "none",
-          "capacity": 3
-        },
-        {
           "key": "big-moment",
           "name": "لحظة كبيرة",
           "brief": "The episode of a moment everybody remembers.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 10
+          "capacity": 8
         }
       ],
-      "capacity": 13,
+      "capacity": 8,
       "bank": [
         {
           "key": "aot-ep-eren-eaten",
@@ -1581,152 +1685,6 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
               "source": "Attackontitan Fandom: First Battle: The Struggle for Trost, Part 1",
               "url": "https://attackontitan.fandom.com/wiki/First_Battle:_The_Struggle_for_Trost,_Part_1",
               "quote": "the 5th episode overall of the Attack on Titan anime"
-            }
-          ]
-        },
-        {
-          "key": "aot-ep-eren-emerges",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "طلع Eren من رقبة Attack Titan في الحلقة 8 من Attack on Titan.",
-          "subject": [
-            "Attack Titan",
-            "Eren",
-            "Eren Jaeger"
-          ],
-          "prompt": "في أي حلقة طلع Eren من رقبة العملاق؟",
-          "correctValue": 8,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 94,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Attack on Titan season 1",
-              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
-              "quote": "8 8 \"I Can Hear His Heartbeat: The Struggle for Trost, Part 4\""
-            },
-            {
-              "source": "Wikipedia: Attack on Titan season 1",
-              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
-              "quote": "They watch in shock as Eren emerges from its body, alive"
-            },
-            {
-              "source": "Attackontitan Fandom: I Can Hear His Heartbeat: The Struggle for Trost, Part 4",
-              "url": "https://attackontitan.fandom.com/wiki/I_Can_Hear_His_Heartbeat:_The_Struggle_for_Trost,_Part_4",
-              "quote": "the 8th episode overall of the Attack on Titan anime … Eren Jaeger emerges unconscious from the Titan's nape"
-            }
-          ]
-        },
-        {
-          "key": "aot-ep-female-titan",
-          "variant": "first-time",
-          "difficulty": "medium",
-          "brief": "ظهر Female Titan لأول مرة في الحلقة 17 من Attack on Titan.",
-          "subject": [
-            "Female Titan",
-            "العملاق الأنثى"
-          ],
-          "prompt": "في أي حلقة ظهر Female Titan لأول مرة؟",
-          "correctValue": 17,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 94,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Attack on Titan season 1",
-              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
-              "quote": "17 17 \"Female Titan: The 57th Exterior Scouting Mission, Part 1\""
-            },
-            {
-              "source": "Wikipedia: Attack on Titan season 1",
-              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
-              "quote": "a Female Titan suddenly appears at high speed toward Armin's squad"
-            },
-            {
-              "source": "Attackontitan Fandom: Female Titan: The 57th Exterior Scouting Mission, Part 1",
-              "url": "https://attackontitan.fandom.com/wiki/Female_Titan:_The_57th_Exterior_Scouting_Mission,_Part_1",
-              "quote": "the 17th episode overall of the Attack on Titan anime"
-            }
-          ]
-        },
-        {
-          "key": "aot-ep-levi-female-titan",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "قطّع Levi الـFemale Titan في الحلقة 22 من Attack on Titan.",
-          "subject": [
-            "Levi",
-            "Levi Ackerman",
-            "ليفاي"
-          ],
-          "prompt": "في أي حلقة قطّع Levi الـFemale Titan؟",
-          "correctValue": 22,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 94,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Attack on Titan season 1",
-              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
-              "quote": "22 22 \"The Defeated: The 57th Exterior Scouting Mission, Part 6\""
-            },
-            {
-              "source": "Wikipedia: Attack on Titan season 1",
-              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_1",
-              "quote": "Levi debilitates the Female Titan at incredibly high speed"
-            },
-            {
-              "source": "Attackontitan Fandom: The Defeated: The 57th Exterior Scouting Mission, Part 6",
-              "url": "https://attackontitan.fandom.com/wiki/The_Defeated:_The_57th_Exterior_Scouting_Mission,_Part_6",
-              "quote": "the 22nd episode overall of the Attack on Titan anime"
-            }
-          ]
-        },
-        {
-          "key": "aot-ep-beast-titan",
-          "variant": "first-time",
-          "difficulty": "medium",
-          "brief": "ظهر Beast Titan لأول مرة في الحلقة 26 من Attack on Titan.",
-          "subject": [
-            "Beast Titan",
-            "العملاق الوحش"
-          ],
-          "prompt": "في أي حلقة ظهر Beast Titan لأول مرة؟",
-          "correctValue": 26,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 94,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Attack on Titan season 2",
-              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_2",
-              "quote": "26 1 \"Beast Titan\""
-            },
-            {
-              "source": "Wikipedia: Attack on Titan season 2",
-              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_2",
-              "quote": "Miche is captured by a Beast Titan, which looks apelike and is capable of speaking"
-            },
-            {
-              "source": "Attackontitan Fandom: Beast Titan (Episode)",
-              "url": "https://attackontitan.fandom.com/wiki/Beast_Titan_(Episode)",
-              "quote": "the 26th episode overall of the Attack on Titan anime"
             }
           ]
         },
@@ -1915,42 +1873,6 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           ]
         },
         {
-          "key": "aot-ep-war-hammer",
-          "variant": "first-time",
-          "difficulty": "hard",
-          "brief": "ظهر War Hammer Titan لأول مرة في الحلقة 65 من Attack on Titan.",
-          "subject": [
-            "War Hammer Titan",
-            "عملاق المطرقة"
-          ],
-          "prompt": "في أي حلقة ظهر War Hammer Titan لأول مرة؟",
-          "correctValue": 65,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 94,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Attack on Titan season 4",
-              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
-              "quote": "65 6 \"The War Hammer Titan\""
-            },
-            {
-              "source": "Wikipedia: Attack on Titan season 4",
-              "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_season_4",
-              "quote": "Lara Tybur transforms into the War Hammer Titan and overpowers Eren"
-            },
-            {
-              "source": "Attackontitan Fandom: The War Hammer Titan (Episode)",
-              "url": "https://attackontitan.fandom.com/wiki/The_War_Hammer_Titan_(Episode)",
-              "quote": "the 65th episode overall of the Attack on Titan anime"
-            }
-          ]
-        },
-        {
           "key": "aot-ep-sasha-death",
           "variant": "big-moment",
           "difficulty": "medium",
@@ -2043,7 +1965,8 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
       "variants": [
         {
           "key": "height",
@@ -2442,6 +2365,200 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           ],
           "search": "Colossal Titan",
           "closeUpPart": "small deep-set eyes in a face of bare muscle"
+        }
+      ]
+    },
+    {
+      "familyKey": "opening-views",
+      "name": "كم مشاهدة للأوبننق؟",
+      "description": "كم مليون مشاهدة للرفعة الرسمية لأوبننق أيقوني، بتاريخ القراءة. ما يدخل إلا الأوبننق اللي رفعته الرسمية هي الأعلى مشاهدة. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/anime/attack-on-titan/opening-views.json).",
+      "playerSolve": "اسمعه وقدّر كم واحد عاده مثلك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opening-views",
+          "name": "كم مليون؟",
+          "brief": "The views of an iconic opening's official upload on the day they were read.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 3
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "aot-op-guren",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «Guren no Yumiya» (Linked Horizon): 63,912,764 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Guren no Yumiya"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Guren no Yumiya» بنهاية 2026؟",
+          "correctValue": 64,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 200,
+            "step": 1,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=8OkpRK2_gVs",
+              "quote": "Attack on Titan Opening 1 | Feuerroter Pfeil und Bogen: 63912764 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1229977141,
+            "title": "Guren no Yumiya",
+            "singer": "Linked Horizon"
+          }
+        },
+        {
+          "key": "aot-op-shinzo",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «Shinzo wo Sasageyo!» (Linked Horizon): 216,102,589 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Shinzo wo Sasageyo!"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Shinzo wo Sasageyo!» بنهاية 2026؟",
+          "correctValue": 215,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 1000,
+            "step": 5,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=CID-sYQNCew",
+              "quote": "Attack on Titan Season 2 - Official Opening Song - Shinzou wo Sasageyo by Linked Horizon: 216102589 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1229977150,
+            "title": "Shinzo wo Sasageyo!",
+            "singer": "Linked Horizon"
+          }
+        },
+        {
+          "key": "aot-op-rumbling",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «The Rumbling» (SiM): 106,351,248 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "The Rumbling"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«The Rumbling» بنهاية 2026؟",
+          "correctValue": 106,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 200,
+            "step": 1,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=OBqw818mQ1E",
+              "quote": "SiM – The Rumbling (OFFICIAL VIDEO): 106351248 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1606345338,
+            "title": "The Rumbling",
+            "singer": "SiM"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "crowd-count",
+      "name": "كم واحد في الصورة؟",
+      "description": "صورة رسمية زحمة، 15 شخصية أو أكثر، تطلع كم ثانية وتختفي. العدد من عدّين منفصلين اتفقوا. السؤال وجوابه من bank بالحرف (content-sources/anime/attack-on-titan/crowd-count.json).",
+      "playerSolve": "لقّطهم بعينك قبل ما تختفي الصورة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "crowd-count",
+          "name": "كم واحد؟",
+          "brief": "How many characters are in a crowded official picture shown for a few seconds.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "image",
+          "capacity": 1
+        }
+      ],
+      "capacity": 1,
+      "bank": [
+        {
+          "key": "aot-crowd-under-the-tree",
+          "variant": "crowd-count",
+          "brief": "الصورة الرسمية للأبطال تحت الشجرة فيها 17 شخصية.",
+          "subject": [
+            "Attack on Titan",
+            "هجوم العمالقة"
+          ],
+          "prompt": "كم شخصية في صورة Attack on Titan؟",
+          "correctValue": 17,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 5,
+            "max": 40,
+            "step": 1,
+            "unit": "شخصية",
+            "unitPlural": "شخصيات",
+            "pictureSeconds": 5
+          },
+          "picture": {
+            "url": "https://staticg.sportskeeda.com/editor/2023/11/59a34-17002517313561-1920.jpg",
+            "pageUrl": "https://sportskeeda.com/anime/news-attack-titan-reveals-new-project-schedule-main-cast-key-visual",
+            "licence": "Official promotional artwork, all rights reserved",
+            "author": "MAPPA"
+          },
+          "readings": [
+            {
+              "source": "العدّ الأول",
+              "url": "https://sportskeeda.com/anime/news-attack-titan-reveals-new-project-schedule-main-cast-key-visual",
+              "quote": "17: Pieck, Gabi, Annie, Falco, Zeke, Reiner, Bertholdt, Mikasa, Eren, Armin, Jean, Connie, Sasha, Historia, Levi, Erwin, Hange"
+            },
+            {
+              "source": "العدّ الثاني، من شخص ما عرف نتيجة الأول",
+              "url": "https://sportskeeda.com/anime/news-attack-titan-reveals-new-project-schedule-main-cast-key-visual",
+              "quote": "17"
+            }
+          ]
         }
       ]
     }

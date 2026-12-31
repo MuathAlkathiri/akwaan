@@ -94,37 +94,6 @@
     ]
   },
   {
-    "key": "op-ep-crocodile",
-    "variant": "big-moment",
-    "difficulty": "medium",
-    "brief": "هزم Luffy خصمه Crocodile في الحلقة 126 من One Piece.",
-    "subject": [
-      "Crocodile",
-      "كروكودايل"
-    ],
-    "prompt": "في أي حلقة هزم Luffy خصمه Crocodile؟",
-    "correctValue": 126,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 1155,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: One Piece season 4",
-        "url": "https://en.wikipedia.org/wiki/One_Piece_season_4",
-        "quote": "Luffy finally defeats Crocodile by punching him through solid bedrock"
-      },
-      {
-        "source": "Onepiece Fandom: Episode 126",
-        "url": "https://onepiece.fandom.com/wiki/Episode_126",
-        "quote": "is the 126th episode of the One Piece anime"
-      }
-    ]
-  },
-  {
     "key": "op-ep-gear-2",
     "variant": "first-time",
     "difficulty": "medium",
@@ -366,42 +335,6 @@
         "source": "Onepiece Fandom: Episode 726",
         "url": "https://onepiece.fandom.com/wiki/Episode_726",
         "quote": "is the 726th episode of the One Piece anime"
-      }
-    ]
-  },
-  {
-    "key": "op-ep-snakeman",
-    "variant": "first-time",
-    "difficulty": "medium",
-    "brief": "ظهر Snakeman لأول مرة في الحلقة 870 من One Piece.",
-    "subject": [
-      "Snakeman",
-      "Gear 4 Snakeman"
-    ],
-    "prompt": "في أي حلقة ظهر Snakeman لأول مرة؟",
-    "correctValue": 870,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 1155,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: One Piece season 19",
-        "url": "https://en.wikipedia.org/wiki/One_Piece_season_19",
-        "quote": "870 88 \"A Fist of Divine Speed! Another Fourth Gear Application Activated!\""
-      },
-      {
-        "source": "Wikipedia: One Piece season 19",
-        "url": "https://en.wikipedia.org/wiki/One_Piece_season_19",
-        "quote": "Luffy activates Fourth Gear: Snakeman"
-      },
-      {
-        "source": "Onepiece Fandom: Episode 870",
-        "url": "https://onepiece.fandom.com/wiki/Episode_870",
-        "quote": "is the 870th episode of the One Piece anime … activates a form of Gear 4 known as Snakeman"
       }
     ]
   },

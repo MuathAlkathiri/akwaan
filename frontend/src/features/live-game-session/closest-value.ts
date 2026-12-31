@@ -22,6 +22,8 @@ export interface ClosestSlider {
   displayFormat?: "number" | "calendar-year";
   leftAnchor?: string;
   rightAnchor?: string;
+  /** `numeric-range` only: seconds the picture is shown, then taken away. */
+  pictureSeconds?: number;
   /** `voice-mimic` only: whether the target clip is spoken dialogue or a sound effect. */
   clipKind?: "speech" | "sound-effect";
   /** `voice-mimic` only: maximum recording length per take in seconds (default 4, never more than 4 in play). */

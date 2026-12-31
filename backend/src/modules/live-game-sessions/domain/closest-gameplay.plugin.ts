@@ -33,6 +33,9 @@ import {
 } from './team-navigator';
 import {
   CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS,
+  CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS,
+  CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS,
+  CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
   CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
   closestVoiceMimicListenSeconds,
   ContentItemMedia,
@@ -54,6 +57,9 @@ export const CLOSEST_REVEAL_HOLD_SECONDS = Number(
   process.env.CLOSEST_REVEAL_HOLD_SECONDS ?? 20,
 );
 export const CLOSEST_ADVANCE_COMMAND = 'advance-closest-item';
+/** What a reveal stays up for once its sound has ended. */
+export const CLOSEST_REVEAL_SOUND_TAIL_SECONDS = 6;
+
 /** The runtime phase that holds a resolved item's reveal on screen. */
 export const CLOSEST_REVEAL_PHASE = 'revealed';
 
@@ -70,6 +76,15 @@ export interface ClosestVoiceSubmissionMeta {
   unjudged?: true;
 }
 
+/**
+ * «كم طوّلت الصرخة؟»: the question plays the start of a scream, and its reveal
+ * the whole of it.
+ */
+export interface ClosestRevealSound {
+  url: string;
+  seconds: number;
+}
+
 export interface ClosestRuntimeItem {
   id: string;
   prompt: unknown;
@@ -77,6 +92,8 @@ export interface ClosestRuntimeItem {
   correctValue: number;
   /** `colour-hue` only: the approved layers the phone may paint, by version. */
   colourPart?: string;
+  /** Played at the reveal. Private until then, its length included. */
+  revealSound?: ClosestRevealSound;
   slider?: {
     mode: 'numeric-range' | 'between-anchors' | 'colour-hue' | 'voice-mimic';
     min: number;
@@ -84,6 +101,8 @@ export interface ClosestRuntimeItem {
     step?: number;
     /** `colour-hue` only: seconds the picture stays in colour. */
     revealSeconds?: number;
+    /** `numeric-range` only: seconds the picture is shown, then taken away. */
+    pictureSeconds?: number;
     unit?: string;
     /** What 3 to 10 of the unit are called («7 دول»); only with `unit`. */
     unitPlural?: string;
@@ -133,6 +152,32 @@ export function closestItemTimerSeconds(
 export const CLOSEST_VOICE_JUDGE_WAIT_SECONDS = 45;
 /** The server's own command that hands in one take's verdict. */
 export const CLOSEST_VOICE_VERDICT_COMMAND = 'record-voice-verdict';
+
+/**
+ * «تقليد الصوت»'s reveal is staged (owner, 2026-12-30): the clip, the first
+ * team's take, then its words and score, the second team's take, then its
+ * words and score, and only then the winner.
+ *
+ * How long a team's words and score stand before the next stage, how long a
+ * score with nothing to read does, and how long the winner stays after that.
+ */
+export const CLOSEST_VOICE_REVEAL_COMMENT_SECONDS = 5;
+export const CLOSEST_VOICE_REVEAL_BARE_SECONDS = 2;
+export const CLOSEST_VOICE_REVEAL_WINNER_SECONDS = 12;
+
+export type VoiceRevealStage = 'original' | 'take' | 'score' | 'winner';
+
+/** One stage and when it starts, in ms after the reveal opened. */
+interface VoiceRevealStep {
+  stage: VoiceRevealStage;
+  teamId?: string;
+  startsAfterMs: number;
+}
+
+interface VoiceRevealPlan {
+  steps: VoiceRevealStep[];
+  totalMs: number;
+}
 
 const VOICE_TURN_KEYS = [
   'voiceTurnTeamId',
@@ -202,7 +247,78 @@ function withoutVoiceTurn(runtime: GameplayModeState): GameplayModeState {
 function withoutVoiceState(runtime: GameplayModeState): GameplayModeState {
   const next = withoutVoiceTurn(runtime);
   delete next.voicePendingJson;
+  delete next.voiceTakeSecondsJson;
+  delete next.voiceRevealJson;
   return next;
+}
+
+/** How long each take that is in plays for: team → seconds. */
+function takeSecondsOf(runtime: GameplayModeState): Record<string, number> {
+  return parse<Record<string, number>>(
+    runtime.voiceTakeSecondsJson ?? '{}',
+    'voice take lengths',
+  );
+}
+
+/**
+ * The stages of a resolved voice item, from lengths the server knows. Null when
+ * nobody sent a take: there is nothing to hear, so the result shows at once.
+ */
+function voiceRevealPlan(
+  runtime: GameplayModeState,
+  result: ClosestItemResult,
+): VoiceRevealPlan | null {
+  if (!Object.values(result.voiceClips ?? {}).some(Boolean)) return null;
+  const item = itemsOf(runtime)[Number(runtime.currentItemIndex)];
+  const lengths = takeSecondsOf(runtime);
+  const steps: VoiceRevealStep[] = [];
+  let ms = 0;
+  const add = (stage: VoiceRevealStage, seconds: number, teamId?: string) => {
+    steps.push({ stage, ...(teamId ? { teamId } : {}), startsAfterMs: ms });
+    ms += Math.round(seconds * 1000);
+  };
+  add('original', closestVoiceMimicListenSeconds(item.slider?.clipSeconds));
+  for (const teamId of voiceTurnOrder(runtime)) {
+    if (result.voiceClips?.[teamId]) {
+      add(
+        'take',
+        (lengths[teamId] ?? CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS) +
+          CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS,
+        teamId,
+      );
+    }
+    add(
+      'score',
+      result.voiceComments?.[teamId]
+        ? CLOSEST_VOICE_REVEAL_COMMENT_SECONDS
+        : CLOSEST_VOICE_REVEAL_BARE_SECONDS,
+      teamId,
+    );
+  }
+  add('winner', CLOSEST_VOICE_REVEAL_WINNER_SECONDS);
+  return { steps, totalMs: ms };
+}
+
+/**
+ * When each stage starts, read back from the deadline like `recordOpensAt`: a
+ * pause moves the deadline, and every stage moves with it.
+ */
+function projectVoiceReveal(
+  runtime: GameplayModeState,
+): Array<{ stage: VoiceRevealStage; teamId?: string; at: string }> | null {
+  if (
+    runtime.phase !== CLOSEST_REVEAL_PHASE ||
+    runtime.voiceRevealJson === undefined ||
+    typeof runtime.deadlineAt !== 'string'
+  ) {
+    return null;
+  }
+  const plan = parse<VoiceRevealPlan>(runtime.voiceRevealJson, 'voice reveal');
+  const openedAt = Date.parse(runtime.deadlineAt) - plan.totalMs;
+  return plan.steps.map(({ startsAfterMs, ...step }) => ({
+    ...step,
+    at: new Date(openedAt + startsAfterMs).toISOString(),
+  }));
 }
 
 function activeItemTimerSeconds(state: GameplayModeState): number {
@@ -448,9 +564,16 @@ function isClipId(value: unknown): value is string {
 function takePayload(payload: GameplayCommandPayload): GameplayCommandPayload {
   if (
     Object.keys(payload).some(
-      (key) => key !== 'assignmentSequence' && key !== 'voiceClipId',
+      (key) =>
+        key !== 'assignmentSequence' &&
+        key !== 'voiceClipId' &&
+        key !== 'voiceSeconds',
     ) ||
     !isClipId(payload.voiceClipId) ||
+    (payload.voiceSeconds !== undefined &&
+      (typeof payload.voiceSeconds !== 'number' ||
+        !Number.isFinite(payload.voiceSeconds) ||
+        payload.voiceSeconds < 0)) ||
     (payload.assignmentSequence !== undefined &&
       typeof payload.assignmentSequence !== 'number')
   ) {
@@ -697,6 +820,13 @@ function resolve(
     cleared = clearTeamAction(cleared, closestAnswerAction(teamId));
   }
   const results = [...resultsOf(runtime), result];
+  const staged = isVoiceItem(runtime) ? voiceRevealPlan(runtime, result) : null;
+  const sound = itemsOf(runtime)[Number(runtime.currentItemIndex)].revealSound;
+  // The sound is heard to its end, with a moment left to take it in.
+  const holdSeconds = Math.max(
+    CLOSEST_REVEAL_HOLD_SECONDS,
+    sound ? Math.ceil(sound.seconds) + CLOSEST_REVEAL_SOUND_TAIL_SECONDS : 0,
+  );
   const next = validateRuntime({
     ...withoutVoiceState(runtime),
     phase: 'revealed',
@@ -704,10 +834,11 @@ function resolve(
     answersJson: '{}',
     ...(runtime.voiceMetaJson !== undefined ? { voiceMetaJson: '{}' } : {}),
     teamActionJson: serializeTeamActionAssignments(cleared),
+    ...(staged ? { voiceRevealJson: JSON.stringify(staged) } : {}),
     // The reveal holds, then the scheduler moves the room on by itself.
     deadlineAt: new Date(
       (context.now ?? fail('Server command time is missing')).getTime() +
-        CLOSEST_REVEAL_HOLD_SECONDS * 1000,
+        (staged ? staged.totalMs : holdSeconds * 1000),
     ).toISOString(),
   });
   return {
@@ -1019,6 +1150,17 @@ function handle(
           ...pendingTakesOf(runtime),
           [teamId]: String(command.payload.voiceClipId),
         }),
+        ...(typeof command.payload.voiceSeconds === 'number'
+          ? {
+              voiceTakeSecondsJson: JSON.stringify({
+                ...takeSecondsOf(runtime),
+                [teamId]: Math.min(
+                  CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS,
+                  command.payload.voiceSeconds,
+                ),
+              }),
+            }
+          : {}),
         submittedByJson: JSON.stringify({
           ...submittedByOf(runtime),
           [teamId]: String(context.submitterParticipantId),
@@ -1126,7 +1268,7 @@ function handle(
       : undefined,
   );
   const moved: GameplayModeState = {
-    ...runtime,
+    ...withoutVoiceState(runtime),
     deadlineAt: null,
     ...(lastNavigator ? { navigatorLastId: lastNavigator } : {}),
   };
@@ -1149,7 +1291,7 @@ function handle(
   const nextIndex = current + 1;
   const nextItem = itemsOf(runtime)[nextIndex];
   const next = validateRuntime({
-    ...withoutVoiceState(moved),
+    ...moved,
     currentItemIndex: nextIndex,
     phase: 'collecting',
     answersJson: '{}',
@@ -1227,6 +1369,24 @@ function publicSlider(
   return visible;
 }
 
+/**
+ * When the picture has been up for `seconds`, read off the same server deadline
+ * as the timer, so a screen that reloads mid-question cannot buy a second look.
+ * Null until the deadline is armed, and once the item is revealed.
+ */
+function pictureSeenAt(
+  state: GameplayModeState,
+  revealed: boolean,
+  seconds: number,
+): string | null {
+  return !revealed && typeof state.deadlineAt === 'string'
+    ? new Date(
+        new Date(state.deadlineAt).getTime() -
+          (CLOSEST_TIMER_SECONDS - seconds) * 1000,
+      ).toISOString()
+    : null;
+}
+
 function publicState(
   state: GameplayModeState,
   actor?: InteractionActorProjection,
@@ -1240,6 +1400,7 @@ function publicState(
   const revealed = valid.phase !== 'collecting';
   const ownTeam = actor?.teamId;
   const voiceItem = item.slider?.mode === 'voice-mimic';
+  const voiceReveal = voiceItem ? projectVoiceReveal(valid) : null;
   const waitingForJudge = awaitingJudge(valid);
   const pendingTakes = pendingTakesOf(valid);
   const voiceMeta = voiceItem ? voiceMetaOf(valid) : {};
@@ -1282,23 +1443,32 @@ function publicState(
     ...(typeof valid.pickingTeamId === 'string'
       ? { pickingTeamId: valid.pickingTeamId }
       : {}),
-    // «تذكّر اللون»: the moment the picture loses its colour, derived from the
-    // same server deadline as the timer so a screen that reloads mid-question
-    // cannot buy a second look. Null until the deadline is armed — the screen
-    // shows grey then, never colour.
+    // «تذكّر اللون»: the moment the picture loses its colour. Null shows grey,
+    // never colour.
     ...(item.slider?.mode === 'colour-hue'
       ? {
-          mediaGreyAt:
-            !revealed && typeof valid.deadlineAt === 'string'
-              ? new Date(
-                  new Date(valid.deadlineAt).getTime() -
-                    (CLOSEST_TIMER_SECONDS -
-                      (item.slider.revealSeconds ??
-                        CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS)) *
-                      1000,
-                ).toISOString()
-              : null,
+          mediaGreyAt: pictureSeenAt(
+            valid,
+            revealed,
+            item.slider.revealSeconds ?? CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS,
+          ),
         }
+      : {}),
+    // «كم واحد في الصورة؟»: the moment the picture is taken away. Null hides
+    // it while the question is open; the reveal shows it again.
+    ...(item.slider?.mode === 'numeric-range' &&
+    item.slider.pictureSeconds !== undefined
+      ? {
+          mediaHiddenAt: pictureSeenAt(
+            valid,
+            revealed,
+            item.slider.pictureSeconds,
+          ),
+        }
+      : {}),
+    // The whole sound is the answer: nothing of it leaves before the reveal.
+    ...(valid.phase === CLOSEST_REVEAL_PHASE && item.revealSound
+      ? { revealSoundUrl: item.revealSound.url }
       : {}),
     // «تقليد الصوت»: when recording opens, after the clip has played. Derived
     // from the same server deadline, so every screen locks and unlocks
@@ -1354,6 +1524,10 @@ function publicState(
           ),
         }
       : {}),
+    // The stages every screen follows on the server's clock. The result comes
+    // whole with them: the room's screen must be able to go straight on when a
+    // take will not play, and nothing is left to decide once it is resolved.
+    ...(voiceReveal ? { voiceRevealJson: JSON.stringify(voiceReveal) } : {}),
     ...(revealed && latest
       ? { revealedResultJson: JSON.stringify(latest) }
       : {}),

@@ -1,0 +1,76 @@
+[
+  {
+    "key": "db-crowd-super-poster",
+    "variant": "crowd-count",
+    "brief": "الملصق الرسمي لـ Dragon Ball Super فيها 16 شخصية.",
+    "subject": [
+      "Dragon Ball Super"
+    ],
+    "prompt": "كم شخصية في ملصق Dragon Ball Super؟",
+    "correctValue": 16,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "شخصية",
+      "unitPlural": "شخصيات",
+      "pictureSeconds": 5
+    },
+    "picture": {
+      "url": "https://static.tvmaze.com/uploads/images/original_untouched/569/1424513.jpg",
+      "pageUrl": "https://www.tvmaze.com/shows/2368/dragon-ball-super",
+      "licence": "Official promotional artwork, all rights reserved",
+      "author": "Toei Animation"
+    },
+    "readings": [
+      {
+        "source": "العدّ الأول",
+        "url": "https://www.tvmaze.com/shows/2368/dragon-ball-super",
+        "quote": "16: Beerus, Champa, Whis, Vados, Buu, Gohan, Videl, Mr. Satan, Goten, Trunks, Piccolo, Vegeta, Goku, Krillin, Chi-Chi, Bulma"
+      },
+      {
+        "source": "العدّ الثاني، من شخص ما عرف نتيجة الأول",
+        "url": "https://www.tvmaze.com/shows/2368/dragon-ball-super",
+        "quote": "16"
+      }
+    ]
+  },
+  {
+    "key": "db-crowd-z-family",
+    "variant": "crowd-count",
+    "brief": "الصورة الرسمية لأبطال Dragon Ball Z مع الكلب Bee فيها 18 شخصية.",
+    "subject": [
+      "Dragon Ball Z"
+    ],
+    "prompt": "كم شخصية في صورة Dragon Ball Z مع الكلب؟",
+    "correctValue": 18,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "شخصية",
+      "unitPlural": "شخصيات",
+      "pictureSeconds": 5
+    },
+    "picture": {
+      "url": "https://cdn.myanimelist.net/images/anime/1868/121646l.jpg",
+      "pageUrl": "https://myanimelist.net/anime/813/Dragon_Ball_Z/pics",
+      "licence": "Official promotional artwork, all rights reserved",
+      "author": "Toei Animation"
+    },
+    "readings": [
+      {
+        "source": "العدّ الأول",
+        "url": "https://myanimelist.net/anime/813/Dragon_Ball_Z/pics",
+        "quote": "18: Yamcha, Mr. Satan, Ox King, Buu, Marron, Android 18, Krillin, Bulma, Piccolo, Chi-Chi, Roshi, Gohan, Goku, Vegeta, Videl, Goten, Trunks, Bee"
+      },
+      {
+        "source": "العدّ الثاني، من شخص ما عرف نتيجة الأول",
+        "url": "https://myanimelist.net/anime/813/Dragon_Ball_Z/pics",
+        "quote": "18"
+      }
+    ]
+  }
+]

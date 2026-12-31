@@ -17,6 +17,18 @@ import {
 } from "./stage/play-field";
 import { usePlaySound } from "./stage/play-sound";
 import stageStyles from "./stage/stage.module.css";
+import { QuestionCard } from "./stage/question-cards";
+import {
+  QuestionFrame,
+  QuestionLine,
+  QuestionPrompt,
+  QuestionSheet,
+  QuestionStage,
+  QuestionStamp,
+  QuestionTile,
+  QuestionTiles,
+} from "./stage/question-frame";
+import { PhoneResultAction, usePhoneResult } from "./phone-result";
 import { PodiumResult } from "./podium-result";
 import { teamName } from "../presentation";
 import { NextPickerHighlight } from "./next-picker-highlight";
@@ -31,6 +43,7 @@ import {
   TOP5_COPY,
   top5RevealLine,
   top5RevealSentence,
+  top5RevealSentenceAlone,
 } from "../../components/top5-view-model";
 import styles from "../../components/top5.module.css";
 import type { LiveSessionSnapshot } from "../../model";
@@ -137,6 +150,8 @@ export function Top5ResultReveal({
   const rayColor = useStageRayColor();
   const glow = useStageGlow(rayColor);
   const continueAction = useContext(ChallengeResultActionContext);
+  const phoneResult = usePhoneResult();
+  const phone = Boolean(phoneResult);
   const details = useMemo(
     () => parseTop5Details(result.details),
     [result.details],
@@ -213,13 +228,14 @@ export function Top5ResultReveal({
   const teams = snapshot.teams.filter((team) => team.active !== false).slice(0, 2);
   const winnerId = result.tie ? null : (details.winnerTeamId ?? result.winnerTeamId);
 
-  const sounds = sound && paced && (
+  const turnedSound = turned
+    ? { turned: { id: turned.id, right: turned.rank !== null } }
+    : {};
+  const sounds = sound && paced && !phone && (
     <CountdownSurfaceProvider surface="stage">
       <Top5RevealSounds
         resultId={result.id}
-        {...(turned
-          ? { turned: { id: turned.id, right: turned.rank !== null } }
-          : {})}
+        {...turnedSound}
         win={finished && Boolean(winnerId)}
       />
     </CountdownSurfaceProvider>
@@ -247,6 +263,25 @@ export function Top5ResultReveal({
   const holderSlot = holding
     ? teamIdentityOf(holding.ownerTeamId, snapshot.teams).slot
     : undefined;
+  if (phone) {
+    return (
+      <>
+        {/* With no TV the phone turns the cards; its result page cheers. */}
+        {sound && paced && phoneResult?.fresh && (
+          <Top5RevealSounds resultId={result.id} {...turnedSound} win={false} />
+        )}
+        <PhoneReveal
+          title={title}
+          teams={teams}
+          dealt={dealt}
+          turned={turned}
+          revealedCount={revealedCount}
+          snapshot={snapshot}
+          paced={paced}
+        />
+      </>
+    );
+  }
   const fieldTeams = teams.map((team, index): FieldTeam => {
     const slot = teamIdentityOf(team.id, snapshot.teams).slot;
     const cards = dealt.filter((card) => card.ownerTeamId === team.id);
@@ -369,22 +404,7 @@ export function Top5ResultReveal({
                 )}
                 {turned && (
                   <span className="relative -mt-7">
-                    <strong
-                      key={turned.id}
-                      data-testid="top5-reveal-verdict"
-                      data-in-top5={turned.rank !== null ? "true" : "false"}
-                      className={cn(
-                        "inline-block -rotate-[5deg] whitespace-nowrap rounded-[18px] px-7 pb-1 pt-2 text-[32px] font-normal leading-[46px] text-white [font-family:var(--look-title-font)]",
-                        turned.rank !== null
-                          ? "bg-[var(--look-right)]"
-                          : "bg-[var(--look-wrong)]",
-                        paced && styles.stamp,
-                      )}
-                    >
-                      {turned.rank !== null
-                        ? TOP5_COPY.inTop5(turned.rank)
-                        : TOP5_COPY.outTop5}
-                    </strong>
+                    <Verdict card={turned} paced={paced} />
                   </span>
                 )}
               </div>
@@ -399,6 +419,121 @@ export function Top5ResultReveal({
         />
       )}
     </LookStage>
+  );
+}
+
+/** The verdict stamped on a turned card. */
+function Verdict({
+  card,
+  paced,
+}: {
+  card: DealtCard;
+  paced: boolean;
+}) {
+  return (
+    <strong
+      key={card.id}
+      data-testid="top5-reveal-verdict"
+      data-in-top5={card.rank !== null ? "true" : "false"}
+      className={cn(
+        "inline-block -rotate-[5deg] whitespace-nowrap rounded-[18px] px-7 pb-1 pt-2 text-[32px] font-normal leading-[46px] text-white [font-family:var(--look-title-font)]",
+        card.rank !== null
+          ? "bg-[var(--look-right)]"
+          : "bg-[var(--look-wrong)]",
+        paced && styles.stamp,
+      )}
+    >
+      {card.rank !== null ? TOP5_COPY.inTop5(card.rank) : TOP5_COPY.outTop5}
+    </strong>
+  );
+}
+
+/** The same reveal in one hand: the card, its verdict and the two counts. */
+function PhoneReveal({
+  title,
+  teams,
+  dealt,
+  turned,
+  revealedCount,
+  snapshot,
+  paced,
+}: {
+  title: string;
+  teams: LiveSessionSnapshot["teams"];
+  dealt: DealtCard[];
+  turned: DealtCard | undefined;
+  revealedCount: number;
+  snapshot: LiveSessionSnapshot;
+  paced: boolean;
+}) {
+  const total = dealt.length;
+  return (
+    <QuestionFrame testId="top5-result-reveal" data-phase="reveal">
+      <QuestionStage>
+        <QuestionPrompt size={title.length > 60 ? "long" : "medium"}>
+          {title}
+        </QuestionPrompt>
+        <QuestionLine testId="top5-reveal-step">
+          {top5RevealLine(Math.max(1, Math.min(revealedCount, total)), total)}
+        </QuestionLine>
+        <QuestionCard
+          key={turned?.id ?? "first"}
+          label={turned?.label ?? "؟"}
+          {...(turned?.valueLabel ? { value: turned.valueLabel } : {})}
+          {...(turned ? { testId: "top5-reveal-card" } : {})}
+          {...(turned && paced ? { className: styles.flip ?? "" } : {})}
+        />
+        {/* The stamp keeps its height, so nothing jumps as a card turns. */}
+        <span className="block min-h-[46px] flex-none">
+          {turned && (
+            <QuestionStamp
+              key={turned.id}
+              testId="top5-reveal-verdict"
+              data-in-top5={turned.rank !== null ? "true" : "false"}
+              tone={turned.rank !== null ? "right" : "wrong"}
+              className={paced ? (styles.stamp ?? "") : ""}
+            >
+              {turned.rank !== null
+                ? TOP5_COPY.inTop5(turned.rank)
+                : TOP5_COPY.outTop5}
+            </QuestionStamp>
+          )}
+        </span>
+      </QuestionStage>
+      <QuestionSheet tray={<PhoneResultAction />}>
+        <QuestionLine testId="top5-reveal-sentence">
+          {turned ? (
+            <BidiText>
+              {top5RevealSentenceAlone({
+                acting: teamName(snapshot, turned.actingTeamId),
+                owner: teamName(snapshot, turned.ownerTeamId),
+                given: turned.given,
+                inTop5: turned.rank !== null,
+                autoPlaced: turned.autoPlaced,
+              })}
+            </BidiText>
+          ) : (
+            <>&nbsp;</>
+          )}
+        </QuestionLine>
+        <QuestionTiles>
+          {teams.map((team) => (
+            <QuestionTile key={team.id} label={team.name} number>
+              <span data-testid={`top5-live-count-${team.id}`}>
+                {
+                  dealt.filter(
+                    (card) =>
+                      card.ownerTeamId === team.id &&
+                      card.rank !== null &&
+                      card.cardNumber <= revealedCount,
+                  ).length
+                }
+              </span>
+            </QuestionTile>
+          ))}
+        </QuestionTiles>
+      </QuestionSheet>
+    </QuestionFrame>
   );
 }
 
@@ -547,6 +682,7 @@ function Top5ResultPodium({
   snapshot: LiveSessionSnapshot;
   winnerId: string | null | undefined;
 }) {
+  const phone = Boolean(usePhoneResult());
   const ranked = dealt
     .filter((card) => card.rank !== null)
     .sort((left, right) => (left.rank ?? 0) - (right.rank ?? 0));
@@ -556,7 +692,7 @@ function Top5ResultPodium({
       data-phase="result"
       className="flex min-h-0 flex-1 flex-col"
     >
-      <NextPickerHighlight snapshot={snapshot} />
+      {!phone && <NextPickerHighlight snapshot={snapshot} />}
       {/* The cheer is the reveal's own, once for the whole result. */}
       <PodiumResult
         result={{ ...result, winnerTeamId: winnerId ?? null }}
@@ -579,7 +715,8 @@ function Top5ResultPodium({
               key={card.id}
               data-testid={`top5-result-rank-${card.rank}`}
               className={cn(
-                "box-border flex h-[54px] items-center gap-3 rounded-[16px] bg-[var(--look-cream)] pl-4 pr-2.5 text-[color:var(--look-ink)]",
+                "box-border flex items-center gap-3 rounded-[16px] bg-[var(--look-cream)] pl-4 pr-2.5 text-[color:var(--look-ink)]",
+                phone ? "min-h-[54px] py-1" : "h-[54px]",
                 stageStyles.resultRise,
               )}
               style={{ animationDelay: `${180 + index * 120}ms` }}
@@ -587,7 +724,14 @@ function Top5ResultPodium({
               <span className="flex size-9 flex-none items-center justify-center rounded-[11px] bg-[var(--look-glow)] text-[20px] font-extrabold text-white [font-family:var(--look-number-font)]">
                 {card.rank}
               </span>
-              <strong className="min-w-0 flex-1 truncate text-[23px] font-normal leading-8 [font-family:var(--look-title-font)]">
+              <strong
+                className={cn(
+                  "min-w-0 flex-1 font-normal [font-family:var(--look-title-font)]",
+                  phone
+                    ? "break-words text-[19px] leading-7"
+                    : "truncate text-[23px] leading-8",
+                )}
+              >
                 <bdi>{card.label}</bdi>
               </strong>
               {card.valueLabel && (

@@ -14,6 +14,16 @@ import {
 
 export interface InteractionActorProjection {
   controller: boolean;
+  /**
+   * A screen the room reads rather than a player's phone: the TV, or a copy of
+   * it far away. A copy is this and not `controller`.
+   */
+  screen?: boolean;
+  /**
+   * The players' phones are the only screens («أكوان مصغّر»): each one shows
+   * what a TV would.
+   */
+  phonesOnly?: boolean;
   participantId?: string;
   teamId?: string;
   activeTeamId?: string;

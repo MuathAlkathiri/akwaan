@@ -1044,6 +1044,17 @@ describe('CandidateMediaEnrichmentService', () => {
       expect(outcome.resolved).toEqual(['item-image']);
     });
 
+    it.each([true, false])(
+      'takes the library’s picture in its place only when not exact (%s)',
+      async (exactPicture) => {
+        const { service, find } = build({});
+        const asked = pinnedInput();
+        Object.assign(asked.authoring!.mediaIntent as object, { exactPicture });
+        await service.enrich(asked);
+        expect(find).toHaveBeenCalledTimes(exactPicture ? 0 : 1);
+      },
+    );
+
     it('waits with the reason when the pinned file cannot be fetched, without searching', async () => {
       const { service, discover } = build({
         ingest: () => failed('HTTP_STATUS_404'),

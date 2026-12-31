@@ -16,7 +16,11 @@ import { useHostScale } from "./use-host-scale";
  */
 export function isJourneyPath(pathname: string) {
   return (
-    pathname === "/" || pathname.startsWith("/worlds") || isMatchPath(pathname)
+    pathname === "/" ||
+    // One World, chosen on the home page's own wheel.
+    pathname === "/mini" ||
+    pathname.startsWith("/worlds") ||
+    isMatchPath(pathname)
   );
 }
 
@@ -80,11 +84,17 @@ export function hasCosmicBackground(pathname: string) {
     isTrialPath(pathname) ||
     pathname.startsWith("/admin") ||
     pathname.startsWith("/join/") ||
+    isFarPath(pathname) ||
     pathname.startsWith("/live-sessions/")
   ) {
     return false;
   }
   return true;
+}
+
+/** A far friend's link: what they choose, and their copy of the TV. */
+export function isFarPath(pathname: string) {
+  return pathname.startsWith("/far/");
 }
 
 /**
@@ -100,6 +110,7 @@ export function isMatchPath(pathname: string) {
   return (
     (pathname.startsWith("/matches/") && pathname !== MATCH_SETUP_ROUTE) ||
     pathname.startsWith("/join/") ||
+    isFarPath(pathname) ||
     isHostScreensBenchPath(pathname)
   );
 }
@@ -124,7 +135,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const isJourney = isJourneyPath(pathname);
   const isMatch = isMatchPath(pathname);
   const isHostMatch = isHostMatchPath(pathname);
-  const isPairedMatch = pathname.startsWith("/join/");
+  const isPairedMatch = pathname.startsWith("/join/") || isFarPath(pathname);
   const isAuth = isAuthPath(pathname);
   const isFullscreenTutorialPreview = isFullscreenTutorialPreviewPath(pathname);
   const isAdmin = isAdminPath(pathname);

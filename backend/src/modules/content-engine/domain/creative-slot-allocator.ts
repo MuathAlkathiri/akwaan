@@ -129,10 +129,43 @@ const FAVOURED_FAMILY_WEIGHT = 1.5;
  * A share, not a count, so it holds at any batch size. Add a family here only
  * when it shows the same shape: an answer with no route for someone who does
  * not already hold it.
+ *
+ * The Music World's text families are held to it for another reason: its
+ * questions are heard, and at most one in five is only read (owner,
+ * 2026-12-31). Each Music Scope keeps ONE open text family per challenge, so
+ * the family's share is the text's share.
  */
 export const RECALL_ONLY_FAMILY_SHARE: Record<string, number> = {
   'event-year': 0.2,
+  'artist-nickname': 0.2,
+  'odd-song-out': 0.2,
+  'which-planet': 0.2,
+  'channel-years': 0.2,
 };
+
+/**
+ * Families that together may take only so much of a batch.
+ *
+ * القنبلة in the Anime World: 130 of its 155 live questions asked for a
+ * character's name, and the names of ordinary characters are forgotten or
+ * mixed up (owner, 2026-12-31). The two families that ask for one share two
+ * questions in five.
+ *
+ * It holds as far as the Scope's other families can fill the rest, so a Scope
+ * with no other open family is not left short, and it starts to hold there the
+ * day one opens.
+ */
+export const JOINT_FAMILY_SHARES: readonly {
+  mechanicKey: string;
+  familyKeys: readonly string[];
+  share: number;
+}[] = [
+  {
+    mechanicKey: 'bomb',
+    familyKeys: ['character-frame', 'whose-eyes'],
+    share: 0.4,
+  },
+];
 
 /**
  * Computes the number of exploration slots for a batch.
@@ -680,6 +713,34 @@ export function allocateCreativeSlots(
     };
   });
 
+  // The families that share one cap, and how many slots it leaves them here.
+  const joint = input.scopeConstraints?.exactFamilyDistribution
+    ? undefined
+    : JOINT_FAMILY_SHARES.find(
+        (rule) => rule.mechanicKey === input.mechanicKey,
+      );
+  const sharesTheCap = (wf: WeightedFamily): boolean =>
+    joint?.familyKeys.includes(wf.family.familyKey) ?? false;
+  let jointLimit = input.count;
+  if (joint && weightedFamilies.some(sharesTheCap)) {
+    const others = weightedFamilies.filter((wf) => !sharesTheCap(wf));
+    const mayTake = (wf: WeightedFamily): number =>
+      input.scopeConstraints?.maxSlotsPerFamily?.[wf.family.familyKey] !==
+      undefined
+        ? wf.maxAllowedSlots
+        : Math.min(input.count, wf.room);
+    const elsewhere = others.reduce((sum, wf) => sum + mayTake(wf), 0);
+    jointLimit = Math.max(
+      1,
+      Math.floor(input.count * joint.share),
+      input.count - elsewhere,
+    );
+    // One other family has the rest to fill, past the ordinary diversity cap.
+    const rest = input.count - jointLimit;
+    if (others.reduce((sum, wf) => sum + wf.maxAllowedSlots, 0) < rest)
+      for (const wf of others) wf.maxAllowedSlots = mayTake(wf);
+  }
+
   // If constraints make total capacity < batch size, gracefully expand caps unless strict exact distribution
   if (!input.scopeConstraints?.exactFamilyDistribution) {
     const totalCapacity = weightedFamilies.reduce(
@@ -779,8 +840,13 @@ export function allocateCreativeSlots(
       // Families with room left in this batch, kept away from the previous
       // batch's families first — before anything else narrows the pool, so
       // "unused so far" can never be the reason a recent family comes back.
+      const jointUsed = weightedFamilies
+        .filter(sharesTheCap)
+        .reduce((sum, wf) => sum + familyUsageCount[wf.family.familyKey], 0);
       const open = weightedFamilies.filter(
-        (wf) => familyUsageCount[wf.family.familyKey] < wf.maxAllowedSlots,
+        (wf) =>
+          familyUsageCount[wf.family.familyKey] < wf.maxAllowedSlots &&
+          (jointUsed < jointLimit || !sharesTheCap(wf)),
       );
       const allowed = awayFromRecent(open.length > 0 ? open : weightedFamilies);
       // Exploration favours a family this batch has not used yet.

@@ -86,6 +86,13 @@ const NUMBER_PICTURE_ITEM = {
   media: { type: "image", url: "http://localhost:3477/tutorial-media/bomb/football/anfield.jpg", altText: "صورة" },
   slider: { mode: "numeric-range", min: 20000, max: 80000, step: 500, unit: "مقعد" },
 };
+/** A picture shown for a moment, then taken away until the reveal. */
+const CROWD_ITEM = {
+  ...NUMBER_PICTURE_ITEM,
+  id: "closest-crowd",
+  prompt: "كم واحد في الصورة؟",
+  slider: { mode: "numeric-range", min: 0, max: 60, step: 1, unit: "شخصية", pictureSeconds: 6 },
+};
 /** A number between two named references at the ends of the range. */
 const NUMBER_REFS_ITEM = {
   id: "closest-num-refs",
@@ -230,6 +237,45 @@ const VOICE_UNJUDGED = {
   voiceComments: { "team-a": null, "team-b": null },
 };
 
+/** The staged reveal's plan, in seconds after it opened. */
+const VOICE_STAGES = [
+  { stage: "original", from: 0 },
+  { stage: "take", teamId: "team-a", from: 5 },
+  { stage: "score", teamId: "team-a", from: 9 },
+  { stage: "take", teamId: "team-b", from: 14 },
+  { stage: "score", teamId: "team-b", from: 18 },
+  { stage: "winner", from: 23 },
+];
+/** «تقليد الصوت» as it stands half a second into one of its stages (0–5). */
+const voiceStage = (
+  index: number,
+  result: object = {
+    ...items[2],
+    voiceClips: { "team-a": "clip-a", "team-b": "clip-b" },
+  },
+  actor: Record<string, unknown> = {},
+) => {
+  const runtime = voiceRevealed(result, actor);
+  const now = VOICE_STAGES[index]!.from + 0.6;
+  return {
+    ...runtime,
+    modeState: {
+      ...runtime.modeState,
+      currentItemJson: JSON.stringify({
+        ...VOICE_ITEM,
+        media: { type: "audio", url: "http://localhost:3477/voice/original.wav" },
+      }),
+      voiceRevealJson: JSON.stringify(
+        VOICE_STAGES.map(({ from, ...step }) => ({
+          ...step,
+          at: at((from - now) * 1000),
+        })),
+      ),
+    },
+  } as BenchRuntime;
+};
+const VOICE_STAGE_NAMES = ["original", "take-1", "score-1", "take-2", "score-2", "winner"];
+
 export const closest: MechanicBenchFixture = {
   modeKey: "closest",
   challengeKey: "closest",
@@ -240,6 +286,9 @@ export const closest: MechanicBenchFixture = {
       submissionStatusJson: JSON.stringify({ "team-a": true, "team-b": false }),
     }),
     "number-picture": state(NUMBER_PICTURE_ITEM, {}),
+    "crowd-show": state(CROWD_ITEM, { mediaHiddenAt: at(4_000) }),
+    crowd: state(CROWD_ITEM, { mediaHiddenAt: at(-2_000) }),
+    "crowd-reveal": revealed(CROWD_ITEM, numberReveal(false)),
     "number-refs": state(NUMBER_REFS_ITEM, {}),
     "number-reveal": revealed(NUMBER_ITEM, numberReveal(false)),
     "number-tie": revealed(NUMBER_ITEM, numberReveal(true)),
@@ -258,6 +307,14 @@ export const closest: MechanicBenchFixture = {
     "voice-turn": voiceTurn(false),
     "voice-judging": voiceJudging(),
     "voice-unjudged": voiceRevealed(VOICE_UNJUDGED),
+    // The staged reveal: `voice-stage-original|take-1|score-1|take-2|score-2|winner`.
+    ...Object.fromEntries(
+      VOICE_STAGE_NAMES.map((name, index) => [
+        `voice-stage-${name}`,
+        voiceStage(index),
+      ]),
+    ),
+    "voice-stage-unjudged": voiceStage(4, VOICE_UNJUDGED),
     "count-before": state(NUMBER_ITEM, { visibleFrom: at(3_250) }, { itemIndex: 0 }),
     count: state(NUMBER_ITEM, { visibleFrom: at(1_700) }, { itemIndex: 0 }),
     // Question 2 with a running clock; one team has locked its estimate.
@@ -380,6 +437,24 @@ export const closest: MechanicBenchFixture = {
       participantId: "p-a1",
       runtime: voiceRevealed(VOICE_UNJUDGED, { actorTeamId: "team-a" }),
     },
+    ...Object.fromEntries(
+      VOICE_STAGE_NAMES.flatMap((name, index) => {
+        const runtime = voiceStage(index, undefined, { actorTeamId: "team-a" });
+        return [
+          [`voice-stage-${name}`, { participantId: "p-a2", runtime }],
+          [
+            `voice-stage-${name}-navigator`,
+            {
+              participantId: "p-a1",
+              runtime: {
+                ...runtime,
+                availableActions: ["mode:advance-closest-item"],
+              } as BenchRuntime,
+            },
+          ],
+        ];
+      }),
+    ),
     // The navigator's phone: the way on is his to press.
     "reveal-navigator": {
       participantId: "p-a1",

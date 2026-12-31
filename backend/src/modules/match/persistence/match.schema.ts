@@ -25,6 +25,14 @@ export class MatchDocument {
   @Prop({ index: true })
   setupMode?: string;
 
+  /** How many Worlds: 3 or 1. Absent means 3. */
+  @Prop()
+  size?: number;
+
+  /** `tv` or `phones`. Absent means `tv`. */
+  @Prop()
+  screens?: string;
+
   @Prop({ required: true, index: true })
   status!: string;
 
@@ -41,6 +49,14 @@ export class MatchDocument {
    */
   @Prop({ type: SchemaTypes.Mixed })
   stageHistory?: Array<{ stage: string; enteredAt: Date }>;
+
+  /** Players moved between challenges; absent when the host moved nobody. */
+  @Prop({ type: SchemaTypes.Mixed })
+  playerMoves?: Array<{
+    participantId: string;
+    fromTeamId: string;
+    resultsBefore: number;
+  }>;
 
   @Prop({ required: true })
   revision!: number;
@@ -138,3 +154,9 @@ MatchSchema.index(
 // For the admin overview: Matches started per day, and active ones that stalled.
 MatchSchema.index({ createdAt: 1 });
 MatchSchema.index({ status: 1, stageEnteredAt: 1 });
+
+// The mini game's sweep reads its own few Matches every two seconds.
+MatchSchema.index(
+  { screens: 1, stageEnteredAt: 1 },
+  { partialFilterExpression: { screens: 'phones' } },
+);

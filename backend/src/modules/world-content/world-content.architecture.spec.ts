@@ -125,6 +125,10 @@ describe('World Content architecture', () => {
       // declaring a second copy of it.
       'modules/live-game-sessions/application/marhala-question-source.registry.ts',
       'modules/live-game-sessions/application/marhala-turn.supplier.ts',
+      // رائد's guess is read against the map's own regions, borders and country
+      // codes: a second copy could drift from the map the players see.
+      'modules/live-game-sessions/application/place-guess.service.spec.ts',
+      'modules/live-game-sessions/application/place-guess.service.ts',
       // Names the Scope behind each question a runtime plays, once at launch,
       // so the badge on the question card can change from question to
       // question without the snapshot ever reaching a database.

@@ -69,43 +69,6 @@
     ]
   },
   {
-    "key": "ds-ep-inosuke",
-    "variant": "first-time",
-    "difficulty": "medium",
-    "brief": "ظهر Inosuke لأول مرة في الحلقة 11 من Demon Slayer.",
-    "subject": [
-      "Inosuke",
-      "Inosuke Hashibira",
-      "اينوسكي"
-    ],
-    "prompt": "في أي حلقة ظهر Inosuke لأول مرة؟",
-    "correctValue": 11,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 63,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-        "quote": "11 11 \"Tsuzumi Mansion\""
-      },
-      {
-        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-        "quote": "Zenitsu and Shoichi find another Demon Slayer wearing a boar mask"
-      },
-      {
-        "source": "Kimetsu-no-yaiba Fandom: Episode 11",
-        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_11",
-        "quote": "is the 11th episode of the Kimetsu no Yaiba TV anime series"
-      }
-    ]
-  },
-  {
     "key": "ds-ep-zenitsu-sleep",
     "variant": "big-moment",
     "difficulty": "medium",
@@ -179,80 +142,6 @@
     ]
   },
   {
-    "key": "ds-ep-rui-death",
-    "variant": "big-moment",
-    "difficulty": "medium",
-    "brief": "قتل Giyu الشيطان Rui في الحلقة 20 من Demon Slayer.",
-    "subject": [
-      "Giyu",
-      "Giyu Tomioka",
-      "قيو"
-    ],
-    "prompt": "في أي حلقة قتل Giyu الشيطان Rui؟",
-    "correctValue": 20,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 63,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-        "quote": "20 20 \"Pretend Family\""
-      },
-      {
-        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-        "quote": "intercepted by Giyu, who destroys his Blood Demon Art and beheads him"
-      },
-      {
-        "source": "Kimetsu-no-yaiba Fandom: Episode 20",
-        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_20",
-        "quote": "is the 20th episode of the Kimetsu no Yaiba TV anime series"
-      }
-    ]
-  },
-  {
-    "key": "ds-ep-lower-moons",
-    "variant": "big-moment",
-    "difficulty": "medium",
-    "brief": "قتل Muzan شياطين الرتب السفلى (Lower Ranks) في الحلقة 26 من Demon Slayer.",
-    "subject": [
-      "Lower Ranks",
-      "Muzan",
-      "موزان"
-    ],
-    "prompt": "في أي حلقة قتل Muzan شياطين الرتب السفلى؟",
-    "correctValue": 26,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 63,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-        "quote": "26 26 \"New Mission\""
-      },
-      {
-        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-        "quote": "he kills them all but spares Lower One Enmu"
-      },
-      {
-        "source": "Kimetsu-no-yaiba Fandom: Episode 26",
-        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_26",
-        "quote": "is the 26th episode of the Kimetsu no Yaiba TV anime series"
-      }
-    ]
-  },
-  {
     "key": "ds-ep-rengoku-death",
     "variant": "big-moment",
     "difficulty": "easy",
@@ -318,43 +207,6 @@
         "source": "Kimetsu-no-yaiba Fandom: Episode 43",
         "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_43",
         "quote": "is the 43rd episode of the Kimetsu no Yaiba TV anime series"
-      }
-    ]
-  },
-  {
-    "key": "ds-ep-gyokko",
-    "variant": "big-moment",
-    "difficulty": "hard",
-    "brief": "هزم Muichiro الشيطان Gyokko في الحلقة 53 من Demon Slayer.",
-    "subject": [
-      "Muichiro",
-      "Muichiro Tokito",
-      "مويتشيرو"
-    ],
-    "prompt": "في أي حلقة هزم Muichiro الشيطان Gyokko؟",
-    "correctValue": 53,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 63,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
-        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
-        "quote": "53 9 \"Mist Hashira Muichiro Tokito\""
-      },
-      {
-        "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
-        "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
-        "quote": "Muichiro overwhelms Gyokko and beheads him"
-      },
-      {
-        "source": "Kimetsu-no-yaiba Fandom: Episode 53",
-        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_53",
-        "quote": "is the 53rd episode of the Kimetsu no Yaiba TV anime series"
       }
     ]
   },

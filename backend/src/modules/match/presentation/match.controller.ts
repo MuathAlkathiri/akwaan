@@ -6,6 +6,7 @@ import {
   Post,
   UseFilters,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import {
@@ -15,6 +16,7 @@ import {
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { GetLiveGameSession } from '../../live-game-sessions/application/get-live-game-session.use-case';
 import { LiveSessionHttpExceptionFilter } from '../../live-game-sessions/presentation/live-session-http-exception.filter';
+import { RefusedCommandInterceptor } from '../../live-game-sessions/presentation/refused-command.interceptor';
 import { LiveGameSessionSnapshot } from '../../live-game-sessions/application/live-game-session.snapshot';
 import { MatchUseCases } from '../application/match.use-cases';
 import { LaunchMatchChallengeDto, MatchCommandDto } from './match.dto';
@@ -35,6 +37,7 @@ import { LaunchMatchChallengeDto, MatchCommandDto } from './match.dto';
 // Launching a challenge runs the mechanic's own use case, so its domain errors
 // must reach the client with their codes instead of collapsing into a 500.
 @UseFilters(LiveSessionHttpExceptionFilter)
+@UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions/:sessionId/match')
 export class MatchController {
   constructor(

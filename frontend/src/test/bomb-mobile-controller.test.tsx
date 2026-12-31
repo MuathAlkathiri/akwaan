@@ -243,14 +243,16 @@ describe("the acting phone", () => {
     );
   });
 
-  it("puts typing first and the microphone beside it", () => {
+  it("puts typing first and the voice button, in words, beside it", () => {
     renderPhone();
     const answer = screen.getByTestId("bomb-phone-answer");
     const mic = screen.getByTestId("bomb-phone-voice");
-    expect(answer.className).toContain("h-[clamp(48px,8.2dvh,64px)]");
-    // Secondary: a round button the height of the field, never the centrepiece.
-    expect(mic.className).toContain("size-[clamp(48px,8.2dvh,64px)]");
-    expect(mic.className).not.toContain("size-20");
+    expect(
+      answer.compareDocumentPosition(mic) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    // Words, never a drawn microphone.
+    expect(mic).toHaveTextContent(/\S/);
+    expect(mic.querySelector("svg")).toBeNull();
   });
 
   it("submits with the mechanic's exact command", () => {
@@ -313,7 +315,7 @@ describe("the acting phone", () => {
     renderPhone();
     expect(BOMB_SKIP_PENALTY_SECONDS).toBe(3);
     expect(screen.getByTestId("bomb-phone-skip")).toHaveTextContent(
-      "تخطي السؤال، يروح منك 3 ثواني",
+      "سؤال جديد، ويروح منكم 3 ثواني",
     );
   });
 

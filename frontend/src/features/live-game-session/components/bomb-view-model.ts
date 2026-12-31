@@ -213,14 +213,32 @@ export const BOMB_COPY = {
   holder: "القنبلة عندك!",
   hurry: "بسرعة!",
   throw: "ارمها عليهم!",
+  /** The voice button: what it is for, and what it is doing. */
   mic: "قلها بصوتك",
+  micListening: "أسمعك، تكلّم",
+  micProcessing: "لحظة",
+  micUnsupported: "ما فيه مايك",
   placeholder: "الجواب هنا",
   answerLabel: "الجواب",
-  skip: "تخطي السؤال، يروح منك 3 ثواني",
+  skip: "تخطي",
+  rightAnswer: "الجواب الصح",
   waitLine: "لو جاوبوا صح تجيكم، تجهزوا",
   stoppedAt: "وقتكم واقف على",
   waiting: "ينتظرون",
   timeUp: "خلص وقتهم",
+} as const;
+
+/**
+ * The same phones when there is no TV and a side is one player: said to that
+ * player alone, and about the other by name.
+ */
+export const BOMB_ALONE = {
+  throwAt: (name: string) => `ارمها على ${name}!`,
+  otherLeft: (name: string, seconds: number) => `الباقي عند ${name}: ${seconds}`,
+  waitLine: (name: string) => `لو جواب ${name} صح تجيك، تجهز`,
+  stoppedAt: "وقتك واقف على",
+  timeUp: "خلص الوقت!",
+  won: "التحدي لك!",
 } as const;
 
 /** «القنبلة عند معذه». */

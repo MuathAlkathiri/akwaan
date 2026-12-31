@@ -166,6 +166,14 @@ export class StartTravelCallGameplay {
       );
     }
     const participants = eligibleParticipantsOf(sessionState);
+    // One against one with no TV: the players describe, and رائد pins.
+    const describes =
+      session.onPhonesOnly &&
+      teams.every(
+        (teamId) =>
+          participants.filter((player) => player.teamId === teamId).length ===
+          1,
+      );
 
     const actor = { kind: 'user' as const, actorId: input.actorId };
     await this.createRuntime.execute({
@@ -192,6 +200,7 @@ export class StartTravelCallGameplay {
           ),
         ),
         captainsJson: JSON.stringify(teamCaptainsOf(sessionState)),
+        ...(describes ? { describes } : {}),
         roundIndex: 0,
         // No clock until the room's screen is ready.
         phase: 'preparing',

@@ -35,8 +35,8 @@ const admin = new (
   ...Array(14).fill(undefined),
   { room },
 );
-const spec = (mechanicKey: string, automatic?: object) => ({
-  worldKey: 'music',
+const spec = (mechanicKey: string, automatic?: object, worldKey = 'music') => ({
+  worldKey,
   scopeKey: 'iraqi-music',
   mechanicKey,
   automatic,
@@ -49,8 +49,12 @@ const spec = (mechanicKey: string, automatic?: object) => ({
 });
 
 describe('the room of the Music sound families', () => {
-  const left = (mechanicKey: string, automatic?: object) =>
-    admin.withSongSoundRoom(spec(mechanicKey, automatic), [], {}) as Promise<
+  const left = (mechanicKey: string, automatic?: object, worldKey?: string) =>
+    admin.withSongSoundRoom(
+      spec(mechanicKey, automatic, worldKey),
+      [],
+      {},
+    ) as Promise<
       Record<string, { total: number; byVariant?: Record<string, number> }>
     >;
 
@@ -61,17 +65,21 @@ describe('the room of the Music sound families', () => {
     expect(all['release-year']).toBeUndefined();
   });
 
-  it('caps the heard year and leaves the read one as it was', async () => {
+  it('counts only the heard year: the read one is paused', async () => {
     const { 'release-year': year } = await left('closest');
-    expect(year.total).toBe(Number.MAX_SAFE_INTEGER);
+    expect(year.total).toBe(5);
     expect(year.byVariant).toEqual({ 'song-year-by-ear': 5 });
   });
 
-  it('is no sound at all for an automatic batch, and asks no song source', async () => {
-    room.mockClear();
+  it('is the same for an automatic batch, and nothing for an empty family', async () => {
     const all = await left('closest', { leaveOutFamilyKeys: [] });
-    expect(all['release-year'].byVariant).toEqual({ 'song-year-by-ear': 0 });
-    expect(all['view-count']).toEqual({ total: 0 });
+    expect(all['release-year'].byVariant).toEqual({ 'song-year-by-ear': 5 });
+    expect(all['phrase-count']).toEqual({ total: 0 });
+  });
+
+  it('asks no song source for an automatic batch of another World', async () => {
+    room.mockClear();
+    await left('closest', { leaveOutFamilyKeys: [] }, 'anime');
     expect(room).not.toHaveBeenCalled();
   });
 });

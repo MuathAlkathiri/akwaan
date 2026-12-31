@@ -52,6 +52,31 @@ interface JoinInput {
   avatarKey?: string;
 }
 
+/** Refuses a team that is already full, not counting the player themselves. */
+function assertTeamHasRoom(
+  session: LiveGameSession,
+  access: LiveSessionJoinAccess | null | undefined,
+  input: { teamId: string; participantId: string },
+): void {
+  const teamCapacity =
+    access?.serialize().teamCapacity ?? LIVE_SESSION_MAX_TEAM_PLAYERS;
+  const others = session
+    .serialize()
+    .participants.filter(
+      (participant) =>
+        participant.role === 'team-player' &&
+        !participant.removedAt &&
+        participant.teamId === input.teamId &&
+        participant.id !== input.participantId,
+    );
+  if (others.length >= teamCapacity) {
+    throw new LiveSessionDomainError(
+      'TEAM_FULL',
+      'Selected team capacity has been reached',
+    );
+  }
+}
+
 @Injectable()
 export class JoinLiveSession {
   constructor(
@@ -397,24 +422,10 @@ export class ChooseOwnTeam {
       );
     }
     const access = await this.accesses.findCurrentBySessionId(actor.sessionId);
-    const teamCapacity =
-      access?.serialize().teamCapacity ?? LIVE_SESSION_MAX_TEAM_PLAYERS;
-    if (
-      session
-        .serialize()
-        .participants.filter(
-          (participant) =>
-            participant.role === 'team-player' &&
-            !participant.removedAt &&
-            participant.teamId === input.teamId &&
-            participant.id !== actor.participantId,
-        ).length >= teamCapacity
-    ) {
-      throw new LiveSessionDomainError(
-        'TEAM_FULL',
-        'Selected team capacity has been reached',
-      );
-    }
+    assertTeamHasRoom(session, access, {
+      teamId: input.teamId,
+      participantId: actor.participantId,
+    });
     session.assertRevision(input.expectedRevision);
     const previousRevision = session.revision;
     const now = this.clock.now();
@@ -501,24 +512,7 @@ export class AssignParticipantTeam extends HostParticipantMutation {
     const session = await this.sessions.findById(input.sessionId);
     if (!session) throw new LiveSessionNotFoundError(input.sessionId);
     const access = await this.accesses.findCurrentBySessionId(input.sessionId);
-    const teamCapacity =
-      access?.serialize().teamCapacity ?? LIVE_SESSION_MAX_TEAM_PLAYERS;
-    if (
-      session
-        .serialize()
-        .participants.filter(
-          (participant) =>
-            participant.role === 'team-player' &&
-            !participant.removedAt &&
-            participant.teamId === input.teamId &&
-            participant.id !== input.participantId,
-        ).length >= teamCapacity
-    ) {
-      throw new LiveSessionDomainError(
-        'TEAM_FULL',
-        'Selected team capacity has been reached',
-      );
-    }
+    assertTeamHasRoom(session, access, input);
     return this.mutate({
       ...input,
       event: 'live-session:participant-team-changed',
@@ -526,6 +520,75 @@ export class AssignParticipantTeam extends HostParticipantMutation {
         session.assignParticipantTeam(input.participantId, input.teamId, now),
     });
   }
+}
+
+/**
+ * The session's half of the host moving a player between challenges. Reached
+ * only through the Match (`MoveMatchPlayer`), which knows whether one is in
+ * play; there is deliberately no route to this class of its own.
+ */
+@Injectable()
+export class MoveParticipantDuringMatch {
+  constructor(
+    @Inject(LIVE_GAME_SESSION_REPOSITORY)
+    private readonly sessions: LiveGameSessionRepository,
+    @Inject(LIVE_SESSION_CLOCK) private readonly clock: LiveSessionClock,
+    private readonly snapshots: LiveGameSessionSnapshotMapper,
+    @Inject(LIVE_SESSION_TRANSITION_PUBLISHER)
+    private readonly publisher: LiveSessionTransitionPublisher,
+    @Inject(LIVE_SESSION_JOIN_ACCESS_REPOSITORY)
+    private readonly accesses: LiveSessionJoinAccessRepository,
+  ) {}
+
+  /** Every refusal, without writing; answers the team the player is on now. */
+  async check(input: MoveParticipantInput): Promise<string> {
+    return (await this.moved(input)).fromTeamId;
+  }
+
+  /** Read again on a lost race: someone joining must not undo the move. */
+  async execute(input: MoveParticipantInput): Promise<void> {
+    for (let attempt = 1; ; attempt += 1) {
+      const { session, previousRevision, now } = await this.moved(input);
+      session.completeCommand(input.commandId, now);
+      try {
+        await this.sessions.save(session, previousRevision);
+      } catch (error) {
+        if (error instanceof LiveSessionConcurrencyError && attempt < 3) {
+          continue;
+        }
+        throw error;
+      }
+      this.publisher.publish(
+        'live-session:participant-team-changed',
+        this.snapshots.toSnapshot(session, input.actorId, now),
+        { participantId: input.participantId },
+      );
+      return;
+    }
+  }
+
+  private async moved(input: MoveParticipantInput) {
+    const session = await this.sessions.findById(input.sessionId);
+    if (!session) throw new LiveSessionNotFoundError(input.sessionId);
+    if (session.controllerActorId !== input.actorId) {
+      throw new LiveSessionForbiddenError();
+    }
+    const access = await this.accesses.findCurrentBySessionId(input.sessionId);
+    assertTeamHasRoom(session, access, input);
+    const previousRevision = session.revision;
+    const now = this.clock.now();
+    const fromTeamId = session.participantById(input.participantId).teamId;
+    session.moveParticipantDuringMatch(input.participantId, input.teamId, now);
+    return { session, previousRevision, now, fromTeamId: fromTeamId! };
+  }
+}
+
+export interface MoveParticipantInput {
+  sessionId: string;
+  actorId: string;
+  participantId: string;
+  teamId: string;
+  commandId: string;
 }
 
 /**

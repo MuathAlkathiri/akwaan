@@ -5,6 +5,12 @@ import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
+import {
+  PhoneResult,
+  PhoneResultList,
+  PhoneResultRow,
+  usePhoneResult,
+} from "./phone-result";
 import { PodiumResult, podiumTeams } from "./podium-result";
 import styles from "./stage/stage.module.css";
 import { signedPoint } from "./stage/teams-stage";
@@ -48,6 +54,63 @@ export function TravelCallResultRecap({
 }) {
   const details = (result.details ?? {}) as TravelCallDetails;
   const order = podiumTeams(snapshot).map((team) => team.id);
+  const phone = Boolean(usePhoneResult());
+  const inOrder = (round: NonNullable<TravelCallDetails["rounds"]>[number]) =>
+    (round.teams ?? [])
+      .slice()
+      .sort((a, b) => order.indexOf(a.teamId) - order.indexOf(b.teamId));
+  const chip = (
+    team: { teamId: string; points: number },
+    index: number,
+    className: string,
+  ) => {
+    const { slot } = teamIdentityOf(team.teamId, snapshot.teams);
+    return (
+      <strong
+        key={team.teamId}
+        data-testid={`travel-call-result-chip-${index}-${slot}`}
+        className={cn(
+          "flex-none rounded-full text-center font-extrabold [font-family:var(--look-number-font)]",
+          className,
+          team.points > 0 ? CHIP[slot].paid : CHIP[slot].none,
+        )}
+      >
+        <bdi dir="ltr">{signedPoint(team.points)}</bdi>
+      </strong>
+    );
+  };
+  if (phone) {
+    return (
+      <PhoneResult
+        result={result}
+        snapshot={snapshot}
+        listTitle="الأماكن"
+        valueOf={(teamId) => details.mechanicTotals?.[teamId] ?? 0}
+      >
+        <PhoneResultList>
+          {(details.rounds ?? []).map((round, index) => (
+            <PhoneResultRow
+              key={`${index}:${round.placeName}`}
+              index={index}
+              testId={`travel-call-result-place-${index}`}
+              main={<BidiText>{round.placeName}</BidiText>}
+              end={
+                <span className="flex flex-none gap-1.5">
+                  {inOrder(round).map((team) =>
+                    chip(
+                      team,
+                      index,
+                      "min-w-[46px] px-2 text-[18px] leading-[30px]",
+                    ),
+                  )}
+                </span>
+              }
+            />
+          ))}
+        </PhoneResultList>
+      </PhoneResult>
+    );
+  }
   return (
     <PodiumResult
       result={result}
@@ -66,9 +129,6 @@ export function TravelCallResultRecap({
         data-testid="travel-call-result-places"
       >
         {(details.rounds ?? []).map((round, index) => {
-          const rows = (round.teams ?? [])
-            .slice()
-            .sort((a, b) => order.indexOf(a.teamId) - order.indexOf(b.teamId));
           return (
             <li
               key={`${index}:${round.placeName}`}
@@ -85,21 +145,13 @@ export function TravelCallResultRecap({
               <strong className="line-clamp-2 min-w-0 flex-1 text-[20px] font-bold leading-7">
                 <BidiText>{round.placeName}</BidiText>
               </strong>
-              {rows.map((team) => {
-                const { slot } = teamIdentityOf(team.teamId, snapshot.teams);
-                return (
-                  <strong
-                    key={team.teamId}
-                    data-testid={`travel-call-result-chip-${index}-${slot}`}
-                    className={cn(
-                      "min-w-[58px] flex-none rounded-full px-3 text-center text-[20px] font-extrabold leading-[34px] [font-family:var(--look-number-font)]",
-                      team.points > 0 ? CHIP[slot].paid : CHIP[slot].none,
-                    )}
-                  >
-                    <bdi dir="ltr">{signedPoint(team.points)}</bdi>
-                  </strong>
-                );
-              })}
+              {inOrder(round).map((team) =>
+                chip(
+                  team,
+                  index,
+                  "min-w-[58px] px-3 text-[20px] leading-[34px]",
+                ),
+              )}
             </li>
           );
         })}

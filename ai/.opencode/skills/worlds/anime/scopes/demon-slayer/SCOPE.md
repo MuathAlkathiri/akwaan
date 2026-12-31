@@ -39,9 +39,12 @@
 | 24 | `hashira-rank` | رتبة الهاشيرا | Text Layout | `multiple_choice, match` |
 | 25 | `demon-moon-rank` | أقمار الشياطين | Text Layout | `multiple_choice, match` |
 | 26 | `nichirin-blade` | سيف النيتشيرين | Text Layout | `multiple_choice, match` |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | Text only | `closest` |
 | 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 | 30 | `episode-number` | في أي حلقة؟ | Text only | `closest` |
 | 31 | `character-height` | كم طوله؟ | Text only | `closest` |
 | 32 | `whose-eyes` | عيون مين؟ | Photo | `match` |
+| 33 | `fight-length` | كم حلقة طوّل القتال؟ | Text only | `closest` |
+| 34 | `opening-views` | كم مشاهدة للأوبننق؟ | Audio | `closest` |
+| 35 | `scream-length` | كم طوّلت الصرخة؟ | Audio | `closest` |

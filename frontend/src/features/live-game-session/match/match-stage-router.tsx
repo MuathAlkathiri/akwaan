@@ -50,6 +50,8 @@ import {
   useRecurringQuestionTransition,
   WaitingForNextQuestionProvider,
 } from "../hooks/use-recurring-question-transition";
+import { LookStage } from "@/components/look/look-stage";
+import { usePhonesOnly } from "../hooks/use-phones-only";
 import { MatchConnectionBanner } from "./components/match-connection-banner";
 import { UnifiedBoard } from "./components/unified-board";
 import { useLaptopBoard } from "./components/use-laptop-board";
@@ -61,9 +63,16 @@ import {
   usePhoneNextPick,
   usePhonePickerStart,
 } from "./components/next-pick-stage";
+import {
+  PhonesOnlyEnded,
+  PhonesOnlyResult,
+  usePhonesOnlyAway,
+} from "./components/phones-only-stage";
 import { UnifiedPreflightStage } from "./components/unified-preflight-stage";
 import type { MatchActor } from "./types";
 import { CountdownSurfaceProvider } from "./components/countdown-presentation";
+import { useMobileSurface } from "./components/mobile-gameplay-shell";
+import { QuestionPreparing } from "./components/stage/question-moments";
 import { QuestionRevealLayer } from "./components/question-reveal-layer";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { isMatchStageKey } from "./types";
@@ -94,6 +103,8 @@ export function MatchStageRouter({
   const phoneParticipant = actor === "participant" ? participantId : undefined;
   const phonePick = usePhoneNextPick(phoneParticipant);
   const phoneStart = usePhonePickerStart(phoneParticipant);
+  const phonesOnly = usePhonesOnly(phoneParticipant);
+  const friendAway = usePhonesOnlyAway(phonesOnly);
 
   if (!snapshot) {
     return (
@@ -105,6 +116,8 @@ export function MatchStageRouter({
       </div>
     );
   }
+  // One player ended a game the other had left.
+  if (phonesOnly && snapshot.status === "cancelled") return <PhonesOnlyEnded />;
   if (!snapshot.match) return <MatchAbsent actor={actor} />;
 
   const match = snapshot.match;
@@ -116,7 +129,8 @@ export function MatchStageRouter({
     ? snapshot.participants.find((person) => person.id === participantId)
         ?.teamId
     : undefined;
-  const phoneTeamName = phoneTeamId
+  // With one player a side, the side's name is the player's own.
+  const phoneTeamName = phoneTeamId && !phonesOnly
     ? snapshot.teams.find((team) => team.id === phoneTeamId)?.name
     : undefined;
 
@@ -133,12 +147,25 @@ export function MatchStageRouter({
   // screen it already lands on after joining.
   if (snapshot.status === "waiting" || snapshot.status === "ready") {
     content = isPhone ? (
-      <JoinWait {...(participantId ? { participantId } : {})} />
+      phonesOnly?.isHost ? (
+        // No TV: the first player's phone is the room. The frame never scrolls,
+        // so what is taller than a small phone scrolls in here.
+        <LookStage
+          data-testid="phones-only-room"
+          className="flex min-h-0 flex-1 flex-col overflow-y-auto px-[18px] pb-4"
+        >
+          <WaitingRoom />
+        </LookStage>
+      ) : (
+        <JoinWait {...(participantId ? { participantId } : {})} />
+      )
     ) : (
       <RoomScreen>
         <WaitingRoom />
       </RoomScreen>
     );
+  } else if (friendAway) {
+    content = friendAway;
   } else if (!isMatchStageKey(stage)) {
     content = (
       <UnsupportedStage stage={stage} actor={actor} onResync={resync} />
@@ -180,7 +207,16 @@ export function MatchStageRouter({
   } else if (stage === "challenge_result") {
     // A phone gets one screen that is both the result and the wait for whatever
     // comes next — no second page, no redirect, same socket.
-    content = isPhone ? (
+    content = phonesOnly ? (
+      <PhonesOnlyResult
+        player={phonesOnly}
+        next={
+          phonePick ?? (
+            <ParticipantWaiting {...(participantId ? { participantId } : {})} />
+          )
+        }
+      />
+    ) : isPhone ? (
       phonePick ?? <ParticipantWaiting
         {...(match.challengeResult
           ? { challengeResult: match.challengeResult }
@@ -328,6 +364,20 @@ function MatchAbsent({ actor }: { actor: MatchActor }) {
  * pause rather than the rest of the match.
  */
 const PRESENTATION_RESYNC_GRACE_MS = 2_500;
+/** The challenges whose phone already stands on the question frame. */
+const QUESTION_FRAME_MODES: ReadonlySet<string> = new Set([
+  "bomb",
+  "closest",
+  "read-your-opponent",
+  "top-5",
+  COMBO_MODE_KEY,
+  FIRST_NOTE_MODE_KEY,
+  LA_TAHRIQHA_MODE_KEY,
+  LAQATHA_MODE_KEY,
+  MARHALA_MODE_KEY,
+  MOVING_XO_MODE_KEY,
+  QASSA_ATHAR_MODE_KEY,
+]);
 /** A non-acknowledging «اقرأ خصمك» surface: every 400 ms, at most 12 times. */
 const SPECTATOR_RESYNC_MS = 400;
 const SPECTATOR_RESYNC_ATTEMPTS = 12;
@@ -340,6 +390,7 @@ const SPECTATOR_RESYNC_ATTEMPTS = 12;
  * projection, a screen and the host get the public one.
  */
 export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
+  const phone = useMobileSurface();
   const {
     snapshot,
     presentationReady,
@@ -387,7 +438,10 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
     // connection does not re-acknowledge (no storm), and a reconnect (new epoch,
     // after which the server withdrew the old readiness) does re-acknowledge. The
     // client only echoes what the server projected and never invents a generation.
-    // Initial fair-start has no generation and keeps its existing revision identity.
+    // Initial fair-start over the socket is just as semantic: with two phones
+    // holding it, one phone's word raises the revision, and a revision identity
+    // made the other answer that with a word of its own, without end. The HTTP
+    // acknowledgement is bound to no connection and keeps its revision identity.
     // A surface the server is not waiting on must stay silent. المرحلة (and
     // every other `shared`-only mechanic) can never resolve a capability for a
     // phone, so an acknowledgement from one is refused
@@ -404,7 +458,11 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
         ? `${gameplay.mode.key}:gen${generation}:${capability ?? "single"}:conn${
             connectionEpoch ?? 0
           }`
-        : `${gameplay.mode.key}:${gameplay.revision}:initial`;
+        : multiSurface
+          ? `${gameplay.runtimeId}:initial:${capability ?? "single"}:conn${
+              connectionEpoch ?? 0
+            }`
+          : `${gameplay.mode.key}:${gameplay.revision}:initial`;
     if (ackedRef.current === key) return;
     if (inFlightRef.current === key) {
       // Same identity, newer revisions. Owe a retry instead of dropping this.
@@ -544,6 +602,9 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
     // which is exactly the distinction. Neither reveals the prepared question.
     const recurring = gameplay.presentationSurface?.generation !== undefined;
     if (recurring) {
+      if (phone && QUESTION_FRAME_MODES.has(gameplay.mode.key)) {
+        return <QuestionPreparing />;
+      }
       return (
         <p
           role="status"

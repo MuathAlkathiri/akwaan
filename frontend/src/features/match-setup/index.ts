@@ -42,6 +42,7 @@ export {
   createUnifiedMatch,
   launchUnifiedChallenge,
   markLiveSessionReady,
+  moveMatchPlayer,
   prepareUnifiedChallenge,
   replayFinishedMatch,
   startLiveSession,

@@ -8,7 +8,10 @@ import { MatchChallengeReadinessRequirement } from './match-challenge-readiness'
 import {
   MATCH_SCOPES_PER_OCCURRENCE,
   MATCH_SLOT_ORDER,
-  MATCH_UNIFIED_BOARD_POSITION_COUNT,
+  MATCH_WORLD_OCCURRENCE_COUNT,
+  matchBoardPositionCount,
+  MatchScreens,
+  MatchSize,
   MatchSetupMode,
   MatchSlotLaunchability,
   MatchSlotStatus,
@@ -154,6 +157,23 @@ export interface MatchPausedChallenge extends MatchCurrentChallenge {
   pausedAt: Date;
   /** The session team clock the pause stopped (القنبلة), restarted on resume. */
   sessionClock?: { teamId: string; startsInMs: number };
+  /**
+   * Each team's captain when the pause began. A captain changed on the board
+   * cannot reach a paused runtime, so resuming compares with this and hands
+   * over then. Absent on a pause stored before it existed.
+   */
+  captains?: Record<string, string | null>;
+}
+
+/**
+ * A player the host moved to the other team. The session holds the team they
+ * are on now; this keeps the one they played the earlier results for.
+ */
+export interface MatchPlayerMove {
+  participantId: string;
+  fromTeamId: string;
+  /** How many results were recorded before the move. */
+  resultsBefore: number;
 }
 
 export interface MatchTeamScore {
@@ -280,6 +300,10 @@ export interface MatchState {
   liveSessionId: string;
   /** Which journey this Match obeys. Persisted, never inferred. */
   setupMode: MatchSetupMode;
+  /** How many Worlds it plays. Absent on an older Match, which played three. */
+  size?: MatchSize;
+  /** Where it is played. Absent on an older Match, which had a TV. */
+  screens?: MatchScreens;
   status: MatchStatus;
   stage: MatchStage;
   stageEnteredAt: Date;
@@ -289,6 +313,8 @@ export interface MatchState {
    * never sent to a client. Absent on a Match stored before it existed.
    */
   stageHistory?: MatchStageEntry[];
+  /** Players the host moved between challenges, oldest first. */
+  playerMoves?: MatchPlayerMove[];
   teams: MatchTeam[];
   /** Exactly one server-owned Double token per team for the whole Match. */
   teamDoubles: MatchTeamDouble[];
@@ -340,6 +366,7 @@ export interface MatchState {
 const MAX_PROCESSED_COMMANDS = 200;
 /** Twelve challenges enter about 48 stages; the rest is room for cancelled ones. */
 const MAX_STAGE_HISTORY = 200;
+const MAX_PLAYER_MOVES = 100;
 const NEXT_CHALLENGE_DOUBLE_POSITION = '__next__';
 
 /**
@@ -376,6 +403,8 @@ export class Match {
     coinToss: MatchCoinToss;
     now: Date;
     replay?: MatchReplaySource;
+    size?: MatchSize;
+    screens?: MatchScreens;
   }): Match {
     Match.assertTwoTeams(input.teams);
     if (!input.teams.some((team) => team.id === input.coinToss.winnerTeamId)) {
@@ -384,16 +413,18 @@ export class Match {
         'The coin toss winner is not one of the two match teams',
       );
     }
+    const size = input.size ?? MATCH_WORLD_OCCURRENCE_COUNT;
     // The same policy the setup validator used: nothing is constructed around a
     // configuration that has not passed it.
     const configured = unifiedMatchSetupPolicy.assertConfiguration(
       input.occurrences,
+      size,
     );
     const positions = [...input.boardPositions];
-    if (positions.length !== MATCH_UNIFIED_BOARD_POSITION_COUNT) {
+    if (positions.length !== matchBoardPositionCount(size)) {
       throw new MatchDomainError(
         'UNIFIED_BOARD_POSITION_COUNT_INVALID',
-        `A unified match board has exactly ${MATCH_UNIFIED_BOARD_POSITION_COUNT} positions, received ${positions.length}`,
+        `A unified match board has exactly ${matchBoardPositionCount(size)} positions, received ${positions.length}`,
       );
     }
     for (const occurrence of configured) {
@@ -424,6 +455,8 @@ export class Match {
       id: input.id ?? randomUUID(),
       liveSessionId: input.liveSessionId,
       setupMode: MatchSetupMode.UNIFIED_PRECONFIGURED,
+      size,
+      screens: input.screens ?? 'tv',
       status: MatchStatus.ACTIVE,
       stage: MatchStage.BOARD,
       stageEnteredAt: input.now,
@@ -538,6 +571,12 @@ export class Match {
 
   get pausedChallenge(): MatchPausedChallenge | undefined {
     return this.state.pausedChallenge;
+  }
+  get size(): MatchSize {
+    return this.state.size ?? MATCH_WORLD_OCCURRENCE_COUNT;
+  }
+  get screens(): MatchScreens {
+    return this.state.screens ?? 'tv';
   }
   get teams(): readonly MatchTeam[] {
     return this.state.teams;
@@ -854,6 +893,7 @@ export class Match {
     if (!this.canChangeScopes) throw new MatchScopesLockedError();
     const configured = unifiedMatchSetupPolicy.assertConfiguration(
       this.configurationWith(input.occurrenceIndex, input.selectedScopeIds),
+      this.size,
     );
     const occurrence = this.state.occurrences.find(
       (candidate) => candidate.index === input.occurrenceIndex,
@@ -1341,6 +1381,7 @@ export class Match {
     now: Date;
     runtimeId: string;
     sessionClock?: { teamId: string; startsInMs: number };
+    captains?: Record<string, string | null>;
   }): { paused: boolean } {
     if (this.replay(input.commandId)) return { paused: false };
     const current = this.state.currentChallenge;
@@ -1358,11 +1399,59 @@ export class Match {
       ...(input.sessionClock
         ? { sessionClock: { ...input.sessionClock } }
         : {}),
+      ...(input.captains ? { captains: { ...input.captains } } : {}),
     };
     this.state.currentChallenge = undefined;
     this.enterStage(MatchStage.BOARD, input.now);
     this.commit(input.commandId);
     return { paused: true };
+  }
+
+  /** Whether nobody is in a challenge, preparing one, or owed a paused one. */
+  assertBetweenChallenges(): void {
+    if (this.state.pausedChallenge) {
+      throw new MatchDomainError(
+        'MATCH_MOVE_WHILE_PAUSED',
+        'A paused challenge would resume with the wrong turns',
+      );
+    }
+    if (
+      this.state.status !== MatchStatus.ACTIVE ||
+      (this.state.stage !== MatchStage.BOARD &&
+        this.state.stage !== MatchStage.CHALLENGE_RESULT)
+    ) {
+      throw new MatchDomainError(
+        'MATCH_MOVE_NOT_BETWEEN_CHALLENGES',
+        `A player is moved between challenges, not from ${this.state.stage}`,
+      );
+    }
+  }
+
+  /**
+   * Notes that the host moved a player. The revision it raises is the point:
+   * a challenge being prepared at the same moment read the old teams, and its
+   * own save now fails instead of starting with them.
+   */
+  recordPlayerMove(input: {
+    commandId: string;
+    participantId: string;
+    fromTeamId: string;
+  }): void {
+    if (this.replay(input.commandId)) return;
+    this.assertBetweenChallenges();
+    this.state.playerMoves = [
+      ...(this.state.playerMoves ?? []),
+      {
+        participantId: input.participantId,
+        fromTeamId: input.fromTeamId,
+        resultsBefore: this.state.challengeResults.length,
+      },
+    ].slice(-MAX_PLAYER_MOVES);
+    this.commit(input.commandId);
+  }
+
+  get playerMoves(): readonly MatchPlayerMove[] {
+    return this.state.playerMoves ?? [];
   }
 
   /**
@@ -1524,6 +1613,7 @@ export class Match {
       unifiedMatchBoardPolicy.isComplete(
         this.unifiedBoard(),
         input.unplayablePositionKeys,
+        this.size,
       )
     ) {
       this.state.status = MatchStatus.COMPLETED;
@@ -1562,6 +1652,7 @@ export class Match {
       !unifiedMatchBoardPolicy.isComplete(
         this.unifiedBoard(),
         input.unplayablePositionKeys,
+        this.size,
       )
     ) {
       return { finished: false };
@@ -1729,6 +1820,9 @@ export class Match {
               ...entry,
             })),
           }
+        : {}),
+      ...(this.state.playerMoves
+        ? { playerMoves: this.state.playerMoves.map((move) => ({ ...move })) }
         : {}),
       teams: this.state.teams.map((team) => ({ ...team })),
       teamDoubles: this.state.teamDoubles.map((token) => ({ ...token })),

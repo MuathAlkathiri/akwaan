@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { teamName } from "../presentation";
 import { ChallengeResultActionContext } from "./challenge-result-action";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
+import { PhoneResult, usePhoneResult } from "./phone-result";
 import {
   ryoAnswered,
   ryoDecisionText,
@@ -105,6 +106,7 @@ export function RyoResultRecap({
   sound?: boolean;
 }) {
   const glow = useStageGlow();
+  const phone = Boolean(usePhoneResult());
   const continueAction = useContext(ChallengeResultActionContext);
   const details = result.details as RyoResultDetails | undefined;
   const items = details?.items ?? [];
@@ -129,6 +131,161 @@ export function RyoResultRecap({
     name: team.name,
     slot: teamIdentityOf(team.id, teams).slot,
   }));
+
+  const list = (
+          <ol
+            className="m-0 flex list-none flex-col gap-2.5 p-0"
+            data-testid="ryo-result-items"
+          >
+            {items.map((item, index) => {
+              const points = itemPoints[index] ?? {};
+              const answeringSlot = teamIdentityOf(
+                item.answeringTeamId,
+                teams,
+              ).slot;
+              const opposingSlot = teamIdentityOf(
+                item.opposingTeamId,
+                teams,
+              ).slot;
+              const answered = ryoAnswered(
+                item as unknown as Record<string, unknown>,
+              );
+              const outcome = ryoRoundOutcome(
+                item as unknown as Record<string, unknown>,
+              );
+              const readRight = ryoReadWasRight(outcome);
+              // Nobody was read when nobody answered.
+              const read = outcome.answered && outcome.read !== null;
+              // In the Match's own team order, the first team's chip first.
+              const order = (teamId: string) => {
+                const at = teams.findIndex((team) => team.id === teamId);
+                return at < 0 ? teams.length : at;
+              };
+              const earned = Object.entries(points)
+                .filter(([, delta]) => delta !== 0)
+                .sort(([a], [b]) => order(a) - order(b));
+              return (
+                <li
+                  key={item.itemIndex ?? index}
+                  data-testid={`ryo-result-item-${index}`}
+                  className={cn(
+                    "box-border flex items-center rounded-[20px] bg-[var(--look-cream)] py-2.5 text-[color:var(--look-ink)]",
+                    phone ? "gap-2.5 px-2.5" : "gap-4 px-4",
+                    styles.resultRise,
+                  )}
+                  style={{ animationDelay: `${180 + index * 120}ms` }}
+                >
+                  <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-[var(--look-glow)] text-[22px] font-extrabold text-white [font-family:var(--look-number-font)]">
+                    {index + 1}
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <strong
+                      className={cn(
+                        "text-[20px] font-bold leading-7",
+                        phone ? "break-words" : "truncate",
+                      )}
+                    >
+                      <BidiText>{String(item.correctAnswer ?? "—")}</BidiText>
+                    </strong>
+                    <span className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[16px] font-medium leading-6 text-brand-slate">
+                      <span
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap"
+                        data-testid={`ryo-result-answer-${index}`}
+                      >
+                        <TeamDot slot={answeringSlot} size={14} />
+                        <span className="sr-only">
+                          {teamName(snapshot, item.answeringTeamId)}
+                        </span>
+                        {answered ? (
+                          <>
+                            {phone
+                              ? item.correct
+                                ? "الجواب صح"
+                                : "الجواب غلط"
+                              : item.correct
+                                ? "جاوبوا صح"
+                                : "جاوبوا غلط"}
+                            {!phone && <Mark right={item.correct === true} />}
+                          </>
+                        ) : (
+                          phone ? "بدون جواب" : "ما جاوبوا"
+                        )}
+                      </span>
+                      <span
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap"
+                        data-testid={`ryo-result-read-${index}`}
+                        data-right={read ? readRight : undefined}
+                      >
+                        <TeamDot slot={opposingSlot} size={14} />
+                        <span className="sr-only">
+                          {teamName(snapshot, item.opposingTeamId)}
+                        </span>
+                        {phone
+                          ? item.decisionSubmitted === false
+                            ? "بدون توقّع"
+                            : "التوقّع: "
+                          : read && (readRight ? "قروهم: " : "ما قروهم: ")}
+                        {(!phone || item.decisionSubmitted !== false) &&
+                          ryoDecisionText(
+                            item.decision,
+                            item.decisionSubmitted,
+                          )}
+                        {read && !phone && <Mark right={readRight} />}
+                      </span>
+                    </span>
+                  </div>
+                  <span
+                    // Two points stack, so the decisions beside them never wrap.
+                    className="flex flex-none flex-col items-end gap-1"
+                    data-testid={`ryo-result-points-${index}`}
+                  >
+                    {ryoNoPoints(points) || earned.length === 0 ? (
+                      <span className="rounded-[10px] bg-[var(--look-lavender-soft)] px-3 text-[17px] font-bold leading-[30px] text-brand-slate">
+                        محد
+                      </span>
+                    ) : (
+                      earned.map(([teamId, delta]) => (
+                        <span
+                          key={teamId}
+                          data-delta={delta}
+                          className={cn(
+                            "inline-flex items-center gap-1.5 rounded-[10px] px-2.5 text-[18px] font-extrabold leading-[30px] text-white [font-family:var(--look-number-font)]",
+                            delta > 0
+                              ? "bg-[var(--look-right)]"
+                              : "bg-[var(--look-wrong)]",
+                          )}
+                        >
+                          <TeamDot
+                            slot={teamIdentityOf(teamId, teams).slot}
+                            size={12}
+                          />
+                          <span className="sr-only">
+                            {teamName(snapshot, teamId)}
+                          </span>
+                          <bdi dir="ltr">{signedPoint(delta)}</bdi>
+                        </span>
+                      ))
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+  );
+  if (phone) {
+    return (
+      <PhoneResult
+        result={result}
+        snapshot={snapshot}
+        listTitle="مين أخذها؟"
+        valueOf={(teamId) => (
+          <bdi dir="ltr">{details?.mechanicTotals?.[teamId] ?? 0}</bdi>
+        )}
+      >
+        {list}
+      </PhoneResult>
+    );
+  }
 
   return (
     <LookStage
@@ -180,124 +337,7 @@ export function RyoResultRecap({
           <h2 className="m-0 mb-3 text-[27px] font-normal leading-9 [font-family:var(--look-title-font)]">
             مين أخذها؟
           </h2>
-          <ol
-            className="m-0 flex list-none flex-col gap-2.5 p-0"
-            data-testid="ryo-result-items"
-          >
-            {items.map((item, index) => {
-              const points = itemPoints[index] ?? {};
-              const answeringSlot = teamIdentityOf(
-                item.answeringTeamId,
-                teams,
-              ).slot;
-              const opposingSlot = teamIdentityOf(
-                item.opposingTeamId,
-                teams,
-              ).slot;
-              const answered = ryoAnswered(
-                item as unknown as Record<string, unknown>,
-              );
-              const outcome = ryoRoundOutcome(
-                item as unknown as Record<string, unknown>,
-              );
-              const readRight = ryoReadWasRight(outcome);
-              // Nobody was read when nobody answered.
-              const read = outcome.answered && outcome.read !== null;
-              // In the Match's own team order, the first team's chip first.
-              const order = (teamId: string) => {
-                const at = teams.findIndex((team) => team.id === teamId);
-                return at < 0 ? teams.length : at;
-              };
-              const earned = Object.entries(points)
-                .filter(([, delta]) => delta !== 0)
-                .sort(([a], [b]) => order(a) - order(b));
-              return (
-                <li
-                  key={item.itemIndex ?? index}
-                  data-testid={`ryo-result-item-${index}`}
-                  className={cn(
-                    "box-border flex items-center gap-4 rounded-[20px] bg-[var(--look-cream)] px-4 py-2.5 text-[color:var(--look-ink)]",
-                    styles.resultRise,
-                  )}
-                  style={{ animationDelay: `${180 + index * 120}ms` }}
-                >
-                  <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-[var(--look-glow)] text-[22px] font-extrabold text-white [font-family:var(--look-number-font)]">
-                    {index + 1}
-                  </span>
-                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <strong className="truncate text-[20px] font-bold leading-7">
-                      <BidiText>{String(item.correctAnswer ?? "—")}</BidiText>
-                    </strong>
-                    <span className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[16px] font-medium leading-6 text-brand-slate">
-                      <span
-                        className="inline-flex items-center gap-1.5 whitespace-nowrap"
-                        data-testid={`ryo-result-answer-${index}`}
-                      >
-                        <TeamDot slot={answeringSlot} size={14} />
-                        <span className="sr-only">
-                          {teamName(snapshot, item.answeringTeamId)}
-                        </span>
-                        {answered ? (
-                          <>
-                            {item.correct ? "جاوبوا صح" : "جاوبوا غلط"}
-                            <Mark right={item.correct === true} />
-                          </>
-                        ) : (
-                          "ما جاوبوا"
-                        )}
-                      </span>
-                      <span
-                        className="inline-flex items-center gap-1.5 whitespace-nowrap"
-                        data-testid={`ryo-result-read-${index}`}
-                        data-right={read ? readRight : undefined}
-                      >
-                        <TeamDot slot={opposingSlot} size={14} />
-                        <span className="sr-only">
-                          {teamName(snapshot, item.opposingTeamId)}
-                        </span>
-                        {read && (readRight ? "قروهم: " : "ما قروهم: ")}
-                        {ryoDecisionText(item.decision, item.decisionSubmitted)}
-                        {read && <Mark right={readRight} />}
-                      </span>
-                    </span>
-                  </div>
-                  <span
-                    // Two points stack, so the decisions beside them never wrap.
-                    className="flex flex-none flex-col items-end gap-1"
-                    data-testid={`ryo-result-points-${index}`}
-                  >
-                    {ryoNoPoints(points) || earned.length === 0 ? (
-                      <span className="rounded-[10px] bg-[var(--look-lavender-soft)] px-3 text-[17px] font-bold leading-[30px] text-brand-slate">
-                        محد
-                      </span>
-                    ) : (
-                      earned.map(([teamId, delta]) => (
-                        <span
-                          key={teamId}
-                          data-delta={delta}
-                          className={cn(
-                            "inline-flex items-center gap-1.5 rounded-[10px] px-2.5 text-[18px] font-extrabold leading-[30px] text-white [font-family:var(--look-number-font)]",
-                            delta > 0
-                              ? "bg-[var(--look-right)]"
-                              : "bg-[var(--look-wrong)]",
-                          )}
-                        >
-                          <TeamDot
-                            slot={teamIdentityOf(teamId, teams).slot}
-                            size={12}
-                          />
-                          <span className="sr-only">
-                            {teamName(snapshot, teamId)}
-                          </span>
-                          <bdi dir="ltr">{signedPoint(delta)}</bdi>
-                        </span>
-                      ))
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+          {list}
         </section>
 
         <div className="flex items-end" data-testid="ryo-podium">

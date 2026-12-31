@@ -43,9 +43,10 @@ export function occurrenceLabel(occurrenceIndex: number): string {
   return OCCURRENCE_LABELS[occurrenceIndex] ?? `العالم ${occurrenceIndex + 1}`;
 }
 
-export function createDraft(): MatchSetupDraft {
+/** `count` is 1 for a mini match, which is one World long. */
+export function createDraft(count = OCCURRENCE_COUNT): MatchSetupDraft {
   return {
-    occurrences: Array.from({ length: OCCURRENCE_COUNT }, (_, index) => ({
+    occurrences: Array.from({ length: count }, (_, index) => ({
       occurrenceIndex: index,
       worldId: null,
       selectedScopeIds: [],
@@ -81,9 +82,12 @@ export function isOccurrenceComplete(occurrence: DraftOccurrence): boolean {
   );
 }
 
-export function isDraftComplete(draft: MatchSetupDraft): boolean {
+export function isDraftComplete(
+  draft: MatchSetupDraft,
+  count = OCCURRENCE_COUNT,
+): boolean {
   return (
-    draft.occurrences.length === OCCURRENCE_COUNT &&
+    draft.occurrences.length === count &&
     draft.occurrences.every(isOccurrenceComplete)
   );
 }

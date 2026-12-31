@@ -5,7 +5,8 @@ import {
   notifyCountdownSoundUnlocked,
   primeCountdownSound,
 } from "./countdown-sound";
-import { PlaySound } from "./stage/play-sound";
+import { gameSoundOn, micIsOpen, onMicChange } from "./stage/phone-sound";
+import { PlaySound, soundAfterMic } from "./stage/play-sound";
 
 /**
  * The room's sound has no switch (owner decision 2026-12-18): it plays by
@@ -52,4 +53,46 @@ export function useHostSoundUnlock() {
       window.removeEventListener("keydown", onGesture, true);
     };
   }, []);
+}
+
+/**
+ * The same unlock on a phone that is its game's own screen.
+ *
+ * A finger going *down* does not unlock an iPhone, so it listens for the end of
+ * the touch. Every tap counts, not only the first: an iPhone stops the sound
+ * for a call, for the background and sometimes for its own microphone, and the
+ * next tap brings it back. While the microphone is open nothing sounds, and
+ * whatever still was is cut off.
+ */
+export function usePhoneSoundUnlock(active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    const unlock = () => {
+      if (gameSoundOn() && !micIsOpen()) unlockHostSound();
+    };
+    if (pageWasTouched()) unlock();
+    const back = () => {
+      if (!document.hidden && gameSoundOn() && !micIsOpen()) {
+        void PlaySound.wake();
+      }
+    };
+    const gestures = ["pointerup", "click", "keydown"] as const;
+    for (const gesture of gestures) {
+      window.addEventListener(gesture, unlock, true);
+    }
+    document.addEventListener("visibilitychange", back);
+    window.addEventListener("pageshow", back);
+    const stopMic = onMicChange((open) => {
+      if (open) PlaySound.hush();
+      else void soundAfterMic();
+    });
+    return () => {
+      for (const gesture of gestures) {
+        window.removeEventListener(gesture, unlock, true);
+      }
+      document.removeEventListener("visibilitychange", back);
+      window.removeEventListener("pageshow", back);
+      stopMic();
+    };
+  }, [active]);
 }

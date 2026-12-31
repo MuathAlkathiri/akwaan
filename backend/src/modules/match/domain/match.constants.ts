@@ -80,8 +80,17 @@ export enum WorldSelectionMethod {
   PRECONFIGURED = 'preconfigured',
 }
 
-/** Roadmap 3: every Match plays exactly three World occurrences. */
+/** Roadmap 3: a Match on a TV plays exactly three World occurrences. */
 export const MATCH_WORLD_OCCURRENCE_COUNT = 3;
+
+/**
+ * How many Worlds a Match plays: three, or one for «أكوان مصغّر» (owner,
+ * 2026-12-30). A Match stored before sizes existed is three.
+ */
+export type MatchSize = 1 | typeof MATCH_WORLD_OCCURRENCE_COUNT;
+
+/** Where a Match is played: a shared TV, or the players' phones alone. */
+export type MatchScreens = 'tv' | 'phones';
 
 /**
  * Defensive transport ceiling for an explicitly supplied content selection.
@@ -156,6 +165,11 @@ export const MATCH_SLOT_ORDER: readonly WorldChallengeSlotKey[] = [
  */
 export const MATCH_UNIFIED_BOARD_POSITION_COUNT =
   MATCH_WORLD_OCCURRENCE_COUNT * MATCH_SLOT_ORDER.length;
+
+/** Every board position of a Match of this size: twelve, or four for one World. */
+export function matchBoardPositionCount(size: MatchSize): number {
+  return size * MATCH_SLOT_ORDER.length;
+}
 
 /** Whether the room is still gathering: `begin` is what ends this. */
 export function isRoomWaiting(sessionStatus: string): boolean {

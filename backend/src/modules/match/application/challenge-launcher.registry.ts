@@ -25,6 +25,8 @@ export interface MatchSelectableContentItem {
   prompt?: unknown;
   answerPayload?: unknown;
   media?: unknown;
+  /** «القطها» only: one of the film's clues is a sound or a clip. */
+  soundClue?: boolean;
   /** `mechanicPayload.variant`, when the mechanic authored one. */
   mechanicVariant?: string;
   /**
@@ -195,6 +197,8 @@ export interface MatchChallengeLaunchRequirements {
    * compatible with this mechanic" — the mechanic's own payload contract.
    */
   isPlayableItem?(item: MatchSelectableContentItem): boolean;
+  /** Its sound is played by the player's own phone when there is no TV. */
+  playsSoundOnPhones?: boolean;
 }
 
 /** Two items that share a draw tag never meet (draw-tags.ts). */

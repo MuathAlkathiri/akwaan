@@ -5,6 +5,7 @@ import {
   Post,
   UseFilters,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import {
@@ -15,8 +16,10 @@ import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { GetLiveGameSession } from '../../live-game-sessions/application/get-live-game-session.use-case';
 import { LiveGameSessionSnapshot } from '../../live-game-sessions/application/live-game-session.snapshot';
 import { LiveSessionHttpExceptionFilter } from '../../live-game-sessions/presentation/live-session-http-exception.filter';
+import { RefusedCommandInterceptor } from '../../live-game-sessions/presentation/refused-command.interceptor';
 import { MatchUseCases } from '../application/match.use-cases';
 import { MatchChallengePauseUseCases } from '../application/match-challenge-pause.use-cases';
+import { MoveMatchPlayer } from '../application/move-match-player.use-case';
 import { MatchCommandDto } from './match.dto';
 import {
   AdjustMatchScoreDto,
@@ -24,6 +27,7 @@ import {
   ChangeOccurrenceScopesDto,
   CreateUnifiedMatchDto,
   LaunchUnifiedChallengeDto,
+  MoveMatchPlayerDto,
   PickUnifiedChallengeDto,
   ReplayFinishedMatchDto,
 } from './unified-match.dto';
@@ -40,12 +44,14 @@ import {
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 @UseFilters(LiveSessionHttpExceptionFilter)
+@UseInterceptors(RefusedCommandInterceptor)
 @Controller('live-game-sessions/:sessionId/match')
 export class UnifiedMatchController {
   constructor(
     private readonly matches: MatchUseCases,
     private readonly getSession: GetLiveGameSession,
     private readonly pauses: MatchChallengePauseUseCases,
+    private readonly movePlayer: MoveMatchPlayer,
   ) {}
 
   /**
@@ -80,6 +86,28 @@ export class UnifiedMatchController {
       expectedMatchRevision: body.expectedMatchRevision,
       occurrenceIndex: body.occurrenceIndex,
       slotKey: body.slotKey,
+    });
+    return this.getSession.execute(sessionId, user.id);
+  }
+
+  /** The host moves a player to the other team, between challenges only. */
+  @Post('unified/players/:participantId/team')
+  @ApiOperation({
+    summary: 'Move a player to the other team between challenges',
+  })
+  async moveMatchPlayer(
+    @Param('sessionId') sessionId: string,
+    @Param('participantId') participantId: string,
+    @Body() body: MoveMatchPlayerDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<LiveGameSessionSnapshot> {
+    await this.movePlayer.execute({
+      sessionId,
+      actorId: user.id,
+      participantId,
+      teamId: body.teamId,
+      commandId: body.commandId,
+      expectedMatchRevision: body.expectedMatchRevision,
     });
     return this.getSession.execute(sessionId, user.id);
   }

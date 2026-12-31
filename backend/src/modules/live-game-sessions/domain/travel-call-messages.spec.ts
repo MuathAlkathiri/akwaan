@@ -52,6 +52,13 @@ describe('رسالة من المسافر — what a traveller writes', () => {
       [TEAM_B]: 0,
     });
     expect(JSON.stringify(game.view())).not.toContain('مايل');
+    // A copy of the TV shows the same count, and no more.
+    const copy = game.plugin.projectRuntimeStateForActor!(game.runtime, {
+      controller: false,
+      screen: true,
+    });
+    expect(copy.messageCountsJson).toBe(game.view().messageCountsJson);
+    expect(JSON.stringify(copy)).not.toContain('مايل');
     for (const view of [
       game.view(TEAM_B, game.holder(TEAM_B)),
       game.view(TEAM_B, game.traveller(TEAM_B)!),

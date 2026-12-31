@@ -58,3 +58,24 @@ describe('persisting the stage history of a Match', () => {
     expect(match!.serialize().stageHistory).toBeUndefined();
   });
 });
+
+describe('persisting the size and screens of a Match', () => {
+  it('writes both back as it read them', async () => {
+    const { matches, replaced } = repository(
+      stored({ size: 1, screens: 'phones' }),
+    );
+    const match = await matches.findById('match-1');
+    await matches.save(match!, 1);
+
+    expect(match!.size).toBe(1);
+    expect(match!.screens).toBe('phones');
+    expect(replaced[0]).toMatchObject({ size: 1, screens: 'phones' });
+  });
+
+  it('opens an older Match as three Worlds on a TV', async () => {
+    const { matches } = repository(stored());
+    const match = await matches.findById('match-1');
+    expect(match!.size).toBe(3);
+    expect(match!.screens).toBe('tv');
+  });
+});

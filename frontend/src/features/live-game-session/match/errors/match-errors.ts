@@ -30,11 +30,27 @@ const messages: Record<string, string> = {
   MATCH_CONCURRENT_MODIFICATION: "سبقكم جهاز ثاني. نجيب آخر حالة الحين.",
   MATCH_PICK_FORBIDDEN: "الاختيار لغيرك هالمرة.",
 
+  // The host moving a player to the other team between challenges.
+  MATCH_MOVE_NOT_BETWEEN_CHALLENGES: "النقل بين التحديات بس.",
+  MATCH_MOVE_WHILE_PAUSED: "فيه تحدي موقّف. كمّلوه أول، وبعدها انقل اللاعب.",
+  TEAM_WOULD_BE_EMPTY: "ما ينفع، فريقه بيبقى بدون لاعب متصل.",
+  TEAM_FULL: "الفريق الثاني مليان.",
+
   // Changing a World's Scopes in the waiting room.
   MATCH_SCOPES_LOCKED: "بدأت المباراة، وما عاد تتغيّر النطاقات.",
   MATCH_REPLAY_SCOPES_FIXED:
     "هذي إعادة لنفس الأسئلة، فنطاقاتها ما تتغيّر.",
   MATCH_SCOPE_CONTENT_SHORT: "أحد النطاقات ما فيه أسئلة كافية، اختر نطاق ثاني.",
+
+  // «أكوان مصغّر»: one World on two phones, no account.
+  MINI_MATCH_DAY_USED: "لعبت هالعالم اليوم، تقدر تلعبه مرة ثانية بكرة.",
+  MINI_MATCH_WORLD_UNAVAILABLE: "هالعالم قريب، اختر غيره.",
+  MINI_MATCH_NO_SCOPES:
+    "هالعالم ما فيه أسئلة تكفي لعبة كاملة الحين، جرّبه وقت ثاني.",
+  MINI_MATCH_WAITING_FOR_FRIEND: "ننتظر خويك.",
+  MINI_MATCH_OPPONENT_PRESENT: "خويك رجع، كمّلوا.",
+  MINI_MATCH_NOT_FINISHED: "باقي تحديات ما انلعبت.",
+  MINI_MATCH_FORBIDDEN: "ما قدرنا ندخلك. جرّب مرة ثانية",
 
   // The mechanic itself cannot be launched.
   CHALLENGE_NOT_LAUNCHABLE: "هذا التحدي غير متاح للعب حاليًا.",
@@ -232,6 +248,7 @@ const handledInPlace = new Set<string>([
   "TRAVEL_CALL_NOT_MAP_HOLDER",
   "TRAVEL_CALL_NOT_TRAVELLER",
   "TRAVEL_CALL_NO_MESSAGES_LEFT",
+  "TRAVEL_CALL_NOTHING_WRITTEN",
   // A guess or a choice that landed just after its round moved on.
   "ERASER_STALE_ROUND",
   "ERASER_NOT_DRAWER",

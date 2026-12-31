@@ -1,4 +1,7 @@
 import {
+  bankSongNote,
+  bankSongSound,
+  isBankSongFamily,
   isSongSoundSlot,
   songSoundTags,
   type SongSoundFamilyKey,
@@ -71,12 +74,14 @@ import { CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS } from '../../world-cont
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
 import { withDrawTags } from '../../world-content/domain/draw-tags';
+import { songDrawTag } from '../domain/song-library-bank';
 import {
   familyPictureKind,
   withSubjectPresentation,
 } from '../../world-content/domain/subject-presentation';
 import { TEXT_CARD_MAX_LENGTH } from '../domain/bomb-text-card';
 import {
+  FAMILY_AUDIO_SLOT_KEY,
   FIRST_NOTE_AUDIO_SLOT,
   bombTextCardText,
   isBombTextCard,
@@ -143,6 +148,7 @@ import {
   familyBankBrief,
   familyBankClaims,
   familyBankEntityId,
+  familyBankMediaIntents,
   familyBankLibraryNames,
   familyBankRationale,
   familyBankSubjectCheck,
@@ -2714,6 +2720,17 @@ export class CandidateGeneratorService {
         `no unused bank entry fits slot(s) ${bank.unplanned.join(', ')} — the family's bank holds no entry for the template, or the batch asks for more than it holds`,
       );
     }
+    // A bank question that plays its song: its wording and its recording are
+    // the entry's, so the engine writes it whole, whatever else the batch asks.
+    const bankSongs = new Map(
+      [...bank.plans].flatMap(([ordinal, { familyKey, entry }]) =>
+        isBankSongFamily(input.context.mechanicKey, familyKey) &&
+        entry.song &&
+        (isRyoBankDirectEntry(entry) || isClosestBankDirectEntry(entry))
+          ? [[ordinal, { entry, song: entry.song }] as const]
+          : [],
+      ),
+    );
     // القنبلة's sound questions: each is written from a live «من أول نغمة»
     // question and its approved clip. A batch the Scope cannot fill is
     // refused here, before anything is spent.
@@ -2831,12 +2848,18 @@ export class CandidateGeneratorService {
       count > 0 &&
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
-        if (songSound.plans.has(ordinal)) return true;
-        if (slot?.evidenceType !== 'none') return false;
+        if (songSound.plans.has(ordinal) || bankSongs.has(ordinal)) return true;
+        // A picture or a sound the entry names itself needs no writer.
+        const banked = bank.plans.get(ordinal);
+        if (
+          slot?.evidenceType !== 'none' &&
+          !(slot?.evidenceType === 'image' && banked?.entry.picture) &&
+          !(slot?.evidenceType === 'audio' && banked?.entry.sound)
+        )
+          return false;
         if (isComposedFamily(slot.familyKey)) return false;
         if (isSongLengthSlot(input.context.mechanicKey, slot.familyKey))
           return false;
-        const banked = bank.plans.get(ordinal);
         if (!banked || !isClosestBankDirectEntry(banked.entry)) return false;
         return (
           (slot.closestSliderMode ?? 'numeric-range') ===
@@ -2854,7 +2877,7 @@ export class CandidateGeneratorService {
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
         // Drawn by the engine: it needs no writer either.
-        if (songSound.plans.has(ordinal)) return true;
+        if (songSound.plans.has(ordinal) || bankSongs.has(ordinal)) return true;
         if (isComposedFamily(slot?.familyKey))
           return Boolean(this.composedVisuals);
         if (slot?.evidenceType !== 'none') return false;
@@ -3131,7 +3154,8 @@ export class CandidateGeneratorService {
               if (
                 pinnedVoice.plans.has(ordinal) ||
                 bombClip.plans.has(ordinal) ||
-                songSound.plans.has(ordinal)
+                songSound.plans.has(ordinal) ||
+                bankSongs.has(ordinal)
               )
                 return {
                   ...slot,
@@ -3480,6 +3504,7 @@ export class CandidateGeneratorService {
                     .concat([...songLength.plans.keys()])
                     .concat([...bombClip.plans.keys()])
                     .concat([...songSound.plans.keys()])
+                    .concat([...bankSongs.keys()])
                     .concat([...pinnedVoice.plans.keys()])
                     .concat([...(travelPlans ?? []).keys()]),
                 ),
@@ -3490,6 +3515,7 @@ export class CandidateGeneratorService {
                   ...songLength.plans.keys(),
                   ...bombClip.plans.keys(),
                   ...songSound.plans.keys(),
+                  ...bankSongs.keys(),
                   ...(travelPlans ?? []).keys(),
                 ]),
                 bombTextCardOrdinals: bombTextCards,
@@ -3722,6 +3748,41 @@ export class CandidateGeneratorService {
         factualClaims = built.factualClaims;
         authoring = built.authoring as CandidateAuthoring;
       }
+      const bankSong = bankSongs.get(ordinal);
+      if (bankSong) {
+        const { entry } = bankSong;
+        const built = entry.slider
+          ? this.bankDirectClosestCandidate(entry)
+          : this.bankDirectRyoCandidate(entry, `${seedId}:${ordinal}`);
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = {
+          ...built.authoring,
+          audioIntent: {
+            slotKey: FAMILY_AUDIO_SLOT_KEY,
+            subject: bankSong.song.title,
+            cue: 'single: 1 song(s)',
+            sourceContext: 'the store track named on the bank entry',
+            songSound: bankSongSound(bankSong.song),
+          },
+          // What the reviewer reads beside the clip.
+          songSound: {
+            // Nobody sings a view count: there is nothing to listen for.
+            answer: entry.slider
+              ? entry.brief
+              : bankSongNote(entry.options![0], bankSong.song),
+            songs: [
+              {
+                title: bankSong.song.title,
+                singer: bankSong.song.singer,
+                source: 'pin',
+                trackId: bankSong.song.trackId,
+                url: `https://music.apple.com/sa/song/${bankSong.song.trackId}`,
+              },
+            ],
+          },
+        } as CandidateAuthoring;
+      }
       const pinnedClip = pinnedVoice.plans.get(ordinal);
       if (pinnedClip) {
         const built = this.pinnedVoiceMimicCandidate(pinnedClip);
@@ -3913,7 +3974,8 @@ export class CandidateGeneratorService {
         draft,
         banked?.entry.tags ??
           composed?.drawTags ??
-          (soundPlan ? songSoundTags(soundPlan) : clipPlan?.source.songTags),
+          (soundPlan ? songSoundTags(soundPlan) : clipPlan?.source.songTags) ??
+          (bankSong ? [songDrawTag(bankSong.song.trackId)] : undefined),
       );
       // A picture family's names and difficulty are the catalog's
       // (catalog-answers.ts): the model only chose which animal.
@@ -3927,7 +3989,11 @@ export class CandidateGeneratorService {
         assignedSlot?.difficulty;
       const answerPayload = draft.answerPayload as
         { mode?: unknown; acceptedAnswers?: unknown } | undefined;
-      if (slotFamily?.answers?.length && answerPayload?.mode === 'match') {
+      if (
+        slotFamily?.answers?.length &&
+        (slotFamily.answersFor?.includes(input.context.mechanicKey) ?? true) &&
+        answerPayload?.mode === 'match'
+      ) {
         const match = matchCatalogAnswer(
           Array.isArray(answerPayload.acceptedAnswers)
             ? answerPayload.acceptedAnswers
@@ -4020,6 +4086,10 @@ export class CandidateGeneratorService {
             }
           : {}),
       };
+      // The exact picture or recording the entry is about, whoever wrote the
+      // item: the model's own search would bring another one.
+      if (banked)
+        Object.assign(mergedAuthoring, familyBankMediaIntents(banked.entry));
       // A Scope about a game wants its pictures from inside the game. The
       // prompt already says so; the search and the vision check that run
       // later read it from here, so a found real-world photograph of the

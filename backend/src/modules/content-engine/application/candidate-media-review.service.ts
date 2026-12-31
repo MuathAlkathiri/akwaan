@@ -260,9 +260,17 @@ export class CandidateMediaReviewService {
     ) {
       await this.assertBombClipLength(fetched?.clip ?? file.buffer);
     }
+    const pinned = audioIntentOf(candidate.authoring, slotKey)?.pinnedClip;
+    // The answer is this recording's length: no other sound can stand here.
+    if (pinned?.revealSeconds && !fetched) throw this.soundIsFixed();
+    const wholeSound =
+      pinned?.revealSeconds && fetched
+        ? await this.splitRevealSound(fetched.clip, pinned)
+        : null;
+    const clipBytes = wholeSound?.opening ?? fetched?.clip ?? file.buffer;
     const ingested =
       requirement.mediaType === 'audio'
-        ? await this.audio!.ingestBytes(fetched?.clip ?? file.buffer)
+        ? await this.audio!.ingestBytes(clipBytes)
         : await this.ingestion.ingestBytes({
             bytes: file.buffer,
             acquisition: 'upload',
@@ -298,7 +306,9 @@ export class CandidateMediaReviewService {
                 licenceNote: `${YOUTUBE_LICENCE_NOTE} · ${fetched.title} · from ${fetched.startSeconds}s, ${fetched.seconds}s`,
                 clip: {
                   startSeconds: fetched.startSeconds,
-                  durationSeconds: fetched.seconds,
+                  durationSeconds: pinned?.revealSeconds
+                    ? pinned.durationSeconds
+                    : fetched.seconds,
                 },
               }
             : {}),
@@ -339,7 +349,8 @@ export class CandidateMediaReviewService {
     // The reviewer listened on YouTube and said where the clip starts: that
     // was the decision, so the clip is approved as it lands (owner,
     // 2026-12-11). A start the server or the model found waits for a listen.
-    if (fetched?.reviewerChoseStart) {
+    // The catalog's sound was timed by eye on its waveform, so it waits too.
+    if (fetched?.reviewerChoseStart && !wholeSound) {
       attached = this.transition(() =>
         recordMediaReview(attached, {
           slotKey,
@@ -366,6 +377,16 @@ export class CandidateMediaReviewService {
           type: requirement.mediaType,
           assets: [{ url: ingested.asset.url }],
         },
+        ...(wholeSound
+          ? {
+              'draft.revealMedia': {
+                type: 'audio',
+                assets: [
+                  { url: wholeSound.url, durationMs: wholeSound.durationMs },
+                ],
+              },
+            }
+          : {}),
       },
       event,
     });
@@ -388,6 +409,19 @@ export class CandidateMediaReviewService {
       requirement.mediaType === 'image' &&
       requirement.acquisition.includes('retrieve');
     const isAudioSlot = requirement.mediaType === 'audio';
+    const pinned = audioIntentOf(candidate.authoring, slotKey)?.pinnedClip;
+    if (
+      pinned?.revealSeconds &&
+      (dto.startSeconds !== pinned.startSeconds ||
+        dto.durationSeconds !== pinned.revealSeconds)
+    )
+      throw this.soundIsFixed();
+    const picture = mediaIntentOf(candidate.authoring, slotKey);
+    if (picture?.exactPicture && dto.downloadUrl !== picture.pinned?.url)
+      throw new BadRequestException({
+        code: 'PICTURE_IS_FIXED',
+        message: 'العدد محسوب من صورة وحدة بعينها، فما تتبدل بصورة ثانية.',
+      });
     if (!isImageRetrieve && !isAudioSlot) {
       throw new BadRequestException({
         code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
@@ -541,6 +575,58 @@ export class CandidateMediaReviewService {
       }),
     });
     return this.review.detail(candidateId);
+  }
+
+  private soundIsFixed() {
+    return new BadRequestException({
+      code: 'REVEAL_SOUND_IS_FIXED',
+      message: 'جواب هذا السؤال هو طول مقطعه، فما يتبدل بمقطع ثاني.',
+    });
+  }
+
+  /**
+   * «كم طوّلت الصرخة؟» (`reveal-sound.ts`): one recording becomes two files,
+   * its beginning for the question and all of it for the reveal. The whole
+   * one is stored under its own address, which no player is sent before then.
+   */
+  private async splitRevealSound(
+    whole: Buffer,
+    pinned: { durationSeconds: number; revealSeconds?: number },
+  ): Promise<{ opening: Buffer; url: string; durationMs: number }> {
+    let opening: Buffer;
+    let seconds: number;
+    try {
+      seconds = await this.trimmer!.durationSeconds(whole);
+      opening = await this.trimmer!.cutMp3(whole, {
+        startSeconds: 0,
+        durationSeconds: pinned.durationSeconds,
+      });
+    } catch (error) {
+      throw new UnprocessableEntityException({
+        code: 'AUDIO_CUT_FAILED',
+        message: error instanceof Error ? error.message : String(error),
+      });
+    }
+    // Half a second is what rounding the answer to a whole second forgives.
+    if (Math.abs(seconds - pinned.revealSeconds!) > 0.5) {
+      throw new UnprocessableEntityException({
+        code: 'REVEAL_SOUND_LENGTH_MISMATCH',
+        message: `The sound is ${seconds}s long, not ${pinned.revealSeconds}s`,
+      });
+    }
+    const stored = await this.audio!.ingestBytes(whole);
+    if (stored.status !== 'resolved') {
+      const body = { code: stored.failureReason, message: stored.detail };
+      if (STORAGE_FAILURES.has(stored.failureReason)) {
+        throw new ServiceUnavailableException(body);
+      }
+      throw new UnprocessableEntityException(body);
+    }
+    return {
+      opening,
+      url: stored.asset.url,
+      durationMs: Math.round(seconds * 1000),
+    };
   }
 
   /** A Bomb question's sound is three seconds at most, however it came. */

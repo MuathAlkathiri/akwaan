@@ -1,0 +1,121 @@
+{
+  "measured": "2026-12-31, from the spectrogram, boundaries checked by two signal methods. Nobody has listened: hear each one before approving. The recordings were deleted.",
+  "screams": [
+    {
+      "scene": "Goku SSJ3 first",
+      "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+      "startSeconds": 60.3,
+      "seconds": 10.8,
+      "result": "used"
+    },
+    {
+      "scene": "Goku SSJ3 second",
+      "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+      "startSeconds": 72.8,
+      "seconds": 8.6,
+      "result": "spare: too many from one scene"
+    },
+    {
+      "scene": "Goku SSJ3 third",
+      "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+      "startSeconds": 92.5,
+      "seconds": 20.5,
+      "result": "used"
+    },
+    {
+      "scene": "Goku SSJ3 fourth",
+      "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+      "startSeconds": 149.4,
+      "seconds": 11.6,
+      "result": "rejected: its end runs into other sounds"
+    },
+    {
+      "scene": "Goku SSJ3 fifth",
+      "url": "https://www.youtube.com/watch?v=GEbGa2JvdYw",
+      "startSeconds": 166.3,
+      "seconds": 16.0,
+      "result": "spare: too many from one scene"
+    },
+    {
+      "scene": "Gohan SSJ2 against Cell (Latin dub)",
+      "url": "https://www.youtube.com/watch?v=cqYNAABzJXI",
+      "startSeconds": 1.9,
+      "seconds": 7.1,
+      "result": "rejected: an explosion covers its end"
+    },
+    {
+      "scene": "Broly",
+      "url": "https://www.youtube.com/watch?v=2Hcfr9Dxc0I",
+      "startSeconds": 14.6,
+      "seconds": 6.2,
+      "result": "used"
+    },
+    {
+      "scene": "Broly, second source",
+      "url": "https://www.youtube.com/watch?v=8WIZfPP9z28",
+      "startSeconds": 4.0,
+      "seconds": 6.2,
+      "result": "agrees with the first"
+    },
+    {
+      "scene": "Tanjiro mark",
+      "url": "https://www.youtube.com/watch?v=CN7FRhDJhb4",
+      "startSeconds": 14.8,
+      "seconds": 5.2,
+      "result": "used"
+    },
+    {
+      "scene": "Tanjiro mark, second source",
+      "url": "https://www.youtube.com/watch?v=SqDWxCWCGJo",
+      "startSeconds": 35.4,
+      "seconds": 5.2,
+      "result": "agrees with the first"
+    },
+    {
+      "scene": "Zeke S4E1",
+      "url": "https://www.youtube.com/watch?v=izUn75HmwW8",
+      "startSeconds": 17.0,
+      "seconds": null,
+      "result": "rejected: 3 to 4 seconds, end unclear"
+    },
+    {
+      "scene": "Best Goku scream",
+      "url": "https://www.youtube.com/watch?v=eSByiND5Dvk",
+      "startSeconds": 0.7,
+      "seconds": 39.3,
+      "result": "rejected: about 39 seconds, may be edited"
+    }
+  ],
+  "rejected": {
+    "shorter than 4 seconds": [
+      "Gon KPTFsZMDvmE",
+      "All Might f5MRZhwIeY4",
+      "Obito qNd4OHKcMM4",
+      "Meliodas bwGfKSMg4eI",
+      "Inosuke kFpps3kgaHI",
+      "Light aPulAk0nuT4"
+    ],
+    "cut or faded before its end": [
+      "Goku 0BqKQRCAX0I",
+      "Eren h-ONY-B3I_Q",
+      "Eren uRfvskc1qFg",
+      "Ichigo -bnKDjVViNI",
+      "Ichigo CThJIhwzLtw",
+      "Broly cZ_AEnv0hx8"
+    ],
+    "broken up, or mixed with speech and effects": [
+      "Luffy xWtOT6dZhc4",
+      "Luffy syMpX5U4n8E",
+      "Kaneki RLdHbZJuRLQ",
+      "Kaneki 6J72oSGBYF0",
+      "Vegeta H2d79DzV6Qk",
+      "Vegeta Jdcgx_aEEtQ",
+      "Asta LKt3NwcZZGg",
+      "Frieza 1vADDx3L9_Y",
+      "Gohan bYm9_-GeyEQ"
+    ],
+    "did not download": [
+      "_QyJh2GWBR4"
+    ]
+  }
+}

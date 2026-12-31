@@ -169,6 +169,7 @@ export function ClosestTvQuestion({
   doing,
   timer,
   picture,
+  looking = false,
   anchors,
   transcript,
   voiceTurn,
@@ -186,6 +187,8 @@ export function ClosestTvQuestion({
   /** The question's picture: the colour question's (already grey or in
    * colour), or a number question's own picture. */
   picture?: ReactNode;
+  /** The picture is about to be taken away: it has the middle to itself. */
+  looking?: boolean;
   anchors?: { left: string; right: string };
   transcript?: string;
   /** Voice: who records now, and who after. Absent while both are judged. */
@@ -205,9 +208,15 @@ export function ClosestTvQuestion({
     } satisfies FieldTeam;
   }) as [FieldTeam, FieldTeam];
 
-  const timerInCentre = form === "number" || form === "line";
+  const timerInCentre = !looking && (form === "number" || form === "line");
   let center: ReactNode = null;
-  if (form === "number" && picture) {
+  if (looking && picture) {
+    center = (
+      <div className="flex w-full max-w-[640px] items-center justify-center">
+        {picture}
+      </div>
+    );
+  } else if (form === "number" && picture) {
     // A number question that comes with a picture: the picture is part of
     // the question, so it sits in the centre with the clock beside it.
     center = (
@@ -394,6 +403,7 @@ export function ClosestTvReveal({
   answerAt,
   formatValue,
   tieLine,
+  picture,
   nav,
   rayColor,
 }: {
@@ -412,11 +422,13 @@ export function ClosestTvReveal({
   answerAt: number;
   formatValue: (value: number) => string;
   tieLine?: string;
+  /** The picture the question took away, beside the track to be counted. */
+  picture?: ReactNode;
   nav?: ClosestNav;
   rayColor: string;
 }) {
   const glow = useStageGlow(rayColor);
-  const WIDTH = 1120;
+  const WIDTH = picture ? 520 : 1120;
   const winnerId = markers.find((marker) => marker.winner)?.teamId;
   const winner = teams.find((team) => team.id === winnerId);
   // Two labels that would sit on top of each other are pushed apart; their
@@ -458,8 +470,16 @@ export function ClosestTvReveal({
       />
       <section
         aria-label="الكشف"
-        className="relative isolate min-h-[486px] flex-1 overflow-hidden"
+        className={cn(
+          "relative isolate min-h-[486px] flex-1 overflow-hidden",
+          picture && "mx-auto w-full max-w-[1360px]",
+        )}
       >
+        {picture && (
+          <div className="absolute start-0 top-0 flex h-[470px] w-[calc(100%-760px)] items-center justify-center">
+            {picture}
+          </div>
+        )}
         {tieLine && (
           <p
             data-testid="closest-tie"
@@ -470,8 +490,11 @@ export function ClosestTvReveal({
         )}
         <div
           dir="ltr"
-          className="absolute left-1/2 top-0 h-[486px]"
-          style={{ width: WIDTH, marginLeft: -WIDTH / 2 }}
+          className={cn(
+            "absolute top-0 h-[486px]",
+            picture ? "left-[120px]" : "left-1/2",
+          )}
+          style={{ width: WIDTH, ...(picture ? {} : { marginLeft: -WIDTH / 2 }) }}
         >
           <div
             className="absolute inset-x-0 top-[322px] h-[28px] rounded-full bg-[var(--look-cream)]"
@@ -653,6 +676,8 @@ export interface ClosestVoiceTake {
   /** 0..100, or null when the team sent nothing. */
   score: number | null;
   comment?: string;
+  /** Its words and score are out; false while the room has yet to hear it. */
+  scored: boolean;
   winner: boolean;
   onPlay?: () => void;
   playing?: boolean;
@@ -660,7 +685,9 @@ export interface ClosestVoiceTake {
 
 /**
  * The voice reveal: two podium columns, the closer team's gold and taller
- * with its «+1», each with the judge's comment in a bubble beside it.
+ * with its «+1», each with the judge's comment in a bubble beside it. Staged,
+ * it opens on the clip over two bare stands; each fills in after its take, and
+ * they stay level until the winner.
  */
 export function ClosestTvVoiceReveal({
   scope,
@@ -668,6 +695,7 @@ export function ClosestTvVoiceReveal({
   title,
   question = false,
   takes,
+  original,
   nav,
   rayColor,
   audio,
@@ -678,6 +706,8 @@ export function ClosestTvVoiceReveal({
   /** The title is the question itself, not a line about the moment. */
   question?: boolean;
   takes: readonly [ClosestVoiceTake, ClosestVoiceTake];
+  /** The clip they imitated, while the room hears it again. */
+  original?: { playing: boolean; transcript?: string };
   nav?: ClosestNav;
   rayColor: string;
   /** The hidden player the takes play through. */
@@ -712,6 +742,26 @@ export function ClosestTvVoiceReveal({
         aria-label="الكشف"
         className="relative isolate flex min-h-[470px] flex-1 items-end justify-center gap-2.5 overflow-hidden px-8"
       >
+        {original && (
+          <div
+            data-testid="closest-voice-original"
+            className={cn(
+              look.light,
+              "absolute left-1/2 top-1 z-[1] box-border flex max-w-[760px] -translate-x-1/2 items-center gap-6 rounded-[26px] bg-[var(--look-cream)] px-7 py-3 text-[color:var(--look-ink)]",
+            )}
+          >
+            <SoundBars
+              heights={[22, 38, 56, 30, 48, 26, 40, 20]}
+              tone={original.playing ? "purple" : "dim"}
+              height={60}
+            />
+            {original.transcript && (
+              <p className="m-0 text-center font-question text-[26px] font-bold leading-[38px] [text-wrap:balance]">
+                «<bdi>{original.transcript}</bdi>»
+              </p>
+            )}
+          </div>
+        )}
         {takes.map((take, index) => (
           <div
             key={take.team.id}
@@ -722,7 +772,11 @@ export function ClosestTvVoiceReveal({
               index === 1 && "flex-row-reverse",
             )}
           >
-            {take.comment && (
+            {/* Its room is kept from the start, so nothing jumps when it comes. */}
+            {take.comment && !take.scored && (
+              <span aria-hidden className="block w-[320px]" />
+            )}
+            {take.comment && take.scored && (
               <p className="mb-24 w-[320px] rounded-[22px] bg-[var(--look-cream)] px-6 py-4 text-center text-[20px] font-bold leading-[31px] text-[color:var(--look-ink)] [text-wrap:balance]">
                 <BidiText>{take.comment}</BidiText>
               </p>
@@ -749,9 +803,10 @@ export function ClosestTvVoiceReveal({
                 disabled={!take.onPlay}
                 onClick={take.onPlay}
                 aria-pressed={take.playing}
+                {...(take.scored ? {} : { "aria-label": take.team.name })}
                 data-testid={`closest-voice-play-${take.team.id}`}
                 className={cn(
-                  "box-border flex w-[230px] flex-col items-center justify-start rounded-t-[26px] pt-4 disabled:cursor-default",
+                  "box-border flex w-[230px] flex-col items-center justify-start rounded-t-[26px] pt-4 transition-[height] duration-500 disabled:cursor-default motion-reduce:transition-none",
                   take.winner
                     ? "h-[210px] bg-[var(--look-gold)] text-[color:var(--look-ink)]"
                     : cn(
@@ -762,13 +817,25 @@ export function ClosestTvVoiceReveal({
                       ),
                 )}
               >
-                <strong className="akwaan-numeral text-[56px] font-extrabold leading-none [font-family:var(--look-number-font)]">
-                  {take.score === null ? (
-                    "—"
-                  ) : (
-                    <bdi dir="ltr">{`${Math.round(take.score)}%`}</bdi>
-                  )}
-                </strong>
+                {take.scored ? (
+                  <strong className="akwaan-numeral text-[56px] font-extrabold leading-none [font-family:var(--look-number-font)]">
+                    {take.score === null ? (
+                      "—"
+                    ) : (
+                      <bdi dir="ltr">{`${Math.round(take.score)}%`}</bdi>
+                    )}
+                  </strong>
+                ) : (
+                  take.playing && (
+                    <SoundBars
+                      heights={[28, 48, 66, 38, 56, 26]}
+                      tone="light"
+                      height={76}
+                      width={10}
+                      className="mt-4"
+                    />
+                  )
+                )}
                 {take.onPlay && (
                   <SoundBars
                     heights={[12, 20, 28, 16, 24, 10]}

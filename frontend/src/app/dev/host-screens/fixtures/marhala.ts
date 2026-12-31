@@ -133,6 +133,22 @@ const wrong = () =>
     correctAnswer: "Las Plagas",
   }, { positionsJson: JSON.stringify({ "team-a": 8, "team-b": 5 }) });
 
+const image = () =>
+  question({
+    questionPrompt: JSON.stringify({ ar: "وش اسم هذا الملعب؟" }),
+    questionOptionsJson: JSON.stringify([
+      { id: "opt-a", label: { ar: "أولد ترافورد" } },
+      { id: "opt-b", label: { ar: "سان سيرو" } },
+      { id: "opt-c", label: { ar: "كامب نو" } },
+      { id: "opt-d", label: { ar: "سانتياغو برنابيو" } },
+    ]),
+    questionMediaJson: JSON.stringify({
+      type: "image",
+      url: IMAGE_URL,
+      altText: "صورة ملعب",
+    }),
+  });
+
 const rolling = (over: ModeState = {}) =>
   shared({
     phase: "rolling",
@@ -210,20 +226,7 @@ export const marhala: MechanicBenchFixture = {
     level: state(shared()),
     question: state(question()),
     image: state(
-      question({
-        questionPrompt: JSON.stringify({ ar: "وش اسم هذا الملعب؟" }),
-        questionOptionsJson: JSON.stringify([
-          { id: "opt-a", label: { ar: "أولد ترافورد" } },
-          { id: "opt-b", label: { ar: "سان سيرو" } },
-          { id: "opt-c", label: { ar: "كامب نو" } },
-          { id: "opt-d", label: { ar: "سانتياغو برنابيو" } },
-        ]),
-        questionMediaJson: JSON.stringify({
-          type: "image",
-          url: IMAGE_URL,
-          altText: "صورة ملعب",
-        }),
-      }),
+      image(),
       { scope: { name: "أبطال أوروبا" } } as Partial<BenchRuntime>,
     ),
     // A typed question: no choices on the screen.
@@ -278,6 +281,29 @@ export const marhala: MechanicBenchFixture = {
         { availableActions: HOLDER_ACTIONS },
       ),
     },
+    image: {
+      participantId: "p-a2",
+      runtime: state(actor(image(), "team-a", true), {
+        availableActions: HOLDER_ACTIONS,
+      }),
+    },
+    // The other side of each moment of team-a's turn.
+    ...Object.fromEntries(
+      Object.entries({
+        "wait-level": shared(),
+        "wait-image": image(),
+        "wait-throw": rolling(),
+        "wait-up": ladder(),
+        "wait-down": slide(),
+        "wait-wrong": wrong(),
+      }).map(([name, modeState]) => [
+        name,
+        {
+          participantId: "p-b1",
+          runtime: state(actor(modeState, "team-b", false)),
+        },
+      ]),
+    ),
     up: {
       participantId: "p-a2",
       runtime: state(actor(ladder(), "team-a", false)),

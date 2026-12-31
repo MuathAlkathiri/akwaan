@@ -260,6 +260,16 @@ describe('First Note answer, privacy, and progression', () => {
     expect(shared.audioJson).not.toContain('s2.mp3');
     expect(phone.audioJson).toBeUndefined();
   });
+
+  it('gives a copy of the TV the song only once the seconds are bought', () => {
+    const copyOf = (state: ReturnType<typeof auction>) =>
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(state, {
+        controller: false,
+        screen: true,
+      });
+    expect(copyOf(auction()).audioJson).toBeUndefined();
+    expect(copyOf(answering()).audioJson).toContain('s1.mp3');
+  });
   it('prepares a fresh presentation generation and permits a tied challenge', () => {
     let state = run(answering(), 'submit-first-note-answer', 'p1', {
       answer: 'الأماكن',
@@ -325,6 +335,36 @@ describe('First Note one-minute answer clock', () => {
       expect(
         FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(state),
       ).toMatchObject({ answerDeadlineAt: null, answerSeconds: 60 });
+  });
+
+  // With no TV the clip sounds on the phone of whoever may hear it, and only
+  // once the seconds are bought.
+  it('gives the song only to the phone that answers when there is no TV', () => {
+    const phone = (state: GameplayModeState, teamId: string) =>
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(state, {
+        controller: false,
+        phonesOnly: true,
+        participantId: teamId === 't1' ? 'p1' : 'p2',
+        teamId,
+      } as never);
+    for (const team of ['t1', 't2']) {
+      expect(phone(auction(), team).audioJson).toBeUndefined();
+    }
+    const answer = answering();
+    const owner = String(answer.answerOwnerTeamId);
+    const rival = owner === 't1' ? 't2' : 't1';
+    expect(phone(answer, owner).audioJson).toContain('s1.mp3');
+    expect(phone(answer, rival).audioJson).toBeUndefined();
+    expect(JSON.stringify(phone(answer, owner))).not.toContain('الأماكن');
+    const steal = run(
+      answer,
+      'submit-first-note-answer',
+      owner === 't1' ? 'p1' : 'p2',
+      { answer: 'غلط' },
+    ).runtimeState;
+    expect(steal.phase).toBe('steal');
+    expect(phone(steal, owner).audioJson).toBeUndefined();
+    expect(phone(steal, rival).audioJson).toContain('s1.mp3');
   });
 
   it('gives a minute from the end of the clip, and tells every screen when it ends', () => {

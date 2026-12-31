@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
@@ -138,12 +138,12 @@ describe("the phone is a decision controller", () => {
     renderPhone();
     const card = screen.getByTestId("top5-current-card");
     expect(card).toHaveTextContent("ألان شيرر");
-    expect(card.className).toContain("text-[36px]");
+    expect(card.closest("[data-testid=question-stage]")).not.toBeNull();
   });
 
   it("offers exactly two peer decisions in the thumb area", () => {
     renderPhone();
-    const area = screen.getByTestId("mobile-action-area");
+    const area = screen.getByTestId("top5-decider-controls");
     expect(within(area).getByTestId("top5-keep")).toBeInTheDocument();
     expect(within(area).getByTestId("top5-give")).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toHaveLength(2);
@@ -157,7 +157,7 @@ describe("the phone is a decision controller", () => {
     // Keep wears the gold because it is the move a team makes for itself.
     for (const button of [keep, give]) {
       expect(button.className).not.toMatch(/destructive|coral|sem-error/);
-      expect(button.className).toContain("min-h-[clamp(48px,13.3dvh,104px)]");
+      expect(button).toHaveAttribute("data-size", "tall");
     }
   });
 
@@ -179,6 +179,21 @@ describe("the phone is a decision controller", () => {
       commandType: "decide-card",
       payload: { action: "give", assignmentSequence: 4 },
     });
+  });
+
+  it("gives both decisions back when the one sent never landed", () => {
+    vi.useFakeTimers();
+    try {
+      const { gameplayCommand } = renderPhone();
+      fireEvent.click(screen.getByTestId("top5-keep"));
+      expect(screen.getByTestId("top5-keep")).toBeDisabled();
+      act(() => void vi.advanceTimersByTime(5_000));
+      expect(screen.getByTestId("top5-give")).toBeEnabled();
+      fireEvent.click(screen.getByTestId("top5-keep"));
+      expect(gameplayCommand).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("cannot send both decisions for one card", () => {

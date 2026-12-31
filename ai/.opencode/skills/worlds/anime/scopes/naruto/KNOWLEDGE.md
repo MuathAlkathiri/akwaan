@@ -92,7 +92,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
+| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 | 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (typed or spoken) |
 | 15 | `card-technique` | بطاقة التقنية | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (typed or spoken) |
@@ -107,12 +107,14 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 24 | `village-symbol` | رمز القرية | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 25 | `hokage-order` | ترتيب الهوكاجي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 26 | `clan-member` | العشيرة (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها عشيرة لا شخصية) |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 33 | `fight-length` | كم حلقة طوّل القتال؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 34 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
 
 ---
 
@@ -615,7 +617,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة أنمي أصلية نظيفة من أنمي ناروتو أو شيبودن الكنسي لشخصية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال (والجواب دائمًا اسم الشخصية المعتمد في مكتبة الإكمال التلقائي) — ممنوع الكوزبلاي ومخططات الإحصاءات وشخصيات بوروتو والفيلر.",
+      "description": "لقطة أنمي أصلية نظيفة من أنمي ناروتو أو شيبودن الكنسي لشخصية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال (والجواب دائمًا اسم الشخصية المعتمد في مكتبة الإكمال التلقائي) — ممنوع الكوزبلاي ومخططات الإحصاءات وشخصيات بوروتو والفيلر. في القنبلة: النجوم اللي يعرفهم كل متابع بس، وهم اللي في answers (Naruto، Sasuke، Kakashi، Itachi، Sakura، Gaara، Pain، Jiraiya، Hinata، Rock Lee، Madara، Minato، Orochimaru، Shikamaru)، وأي غيرهم مرفوض.",
       "playerSolve": "اعرفها من الشكل والتفاصيل فورًا؛ ما فيه أي تلميح في النص.",
       "modality": "image",
       "scalability": "HIGH",
@@ -654,7 +656,132 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "brief": "لقطة أنمي واضحة لشخصية من ناروتو بتصميمها الأيقوني في الجزء الأول أو بداية شيبودن (بدون شخصيات بوروتو)"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "evidenceType": "image",
+      "answersFor": [
+        "bomb"
+      ],
+      "answers": [
+        {
+          "answer": "Naruto",
+          "accepted": [
+            "ناروتو",
+            "Naruto Uzumaki",
+            "ناروتو أوزوماكي"
+          ],
+          "search": "Naruto"
+        },
+        {
+          "answer": "Sasuke",
+          "accepted": [
+            "ساسكي",
+            "Sasuke Uchiha",
+            "ساسكي أوتشيها"
+          ],
+          "search": "Sasuke"
+        },
+        {
+          "answer": "Kakashi",
+          "accepted": [
+            "كاكاشي",
+            "Kakashi Hatake",
+            "كاكاشي هاتاكي"
+          ],
+          "search": "Kakashi"
+        },
+        {
+          "answer": "Itachi",
+          "accepted": [
+            "إيتاشي",
+            "Itachi Uchiha",
+            "إيتاشي أوتشيها"
+          ],
+          "search": "Itachi"
+        },
+        {
+          "answer": "Sakura",
+          "accepted": [
+            "ساكورا",
+            "Sakura Haruno",
+            "ساكورا هارونو"
+          ],
+          "search": "Sakura"
+        },
+        {
+          "answer": "Gaara",
+          "accepted": [
+            "غارا",
+            "قارا"
+          ],
+          "search": "Gaara"
+        },
+        {
+          "answer": "Pain",
+          "accepted": [
+            "بين",
+            "Nagato",
+            "ناغاتو"
+          ],
+          "search": "Pain"
+        },
+        {
+          "answer": "Jiraiya",
+          "accepted": [
+            "جيرايا"
+          ],
+          "search": "Jiraiya"
+        },
+        {
+          "answer": "Hinata",
+          "accepted": [
+            "هيناتا",
+            "Hinata Hyuga",
+            "هيناتا هيوغا"
+          ],
+          "search": "Hinata"
+        },
+        {
+          "answer": "Rock Lee",
+          "accepted": [
+            "روك لي"
+          ],
+          "search": "Rock Lee"
+        },
+        {
+          "answer": "Madara",
+          "accepted": [
+            "مادارا",
+            "Madara Uchiha",
+            "مادارا أوتشيها"
+          ],
+          "search": "Madara"
+        },
+        {
+          "answer": "Minato",
+          "accepted": [
+            "ميناتو",
+            "Minato Namikaze",
+            "ميناتو ناميكازي"
+          ],
+          "search": "Minato"
+        },
+        {
+          "answer": "Orochimaru",
+          "accepted": [
+            "أوروتشيمارو"
+          ],
+          "search": "Orochimaru"
+        },
+        {
+          "answer": "Shikamaru",
+          "accepted": [
+            "شيكامارو",
+            "Shikamaru Nara",
+            "شيكامارو نارا"
+          ],
+          "search": "Shikamaru"
+        }
+      ]
     },
     {
       "familyKey": "scene-recall",
@@ -1401,7 +1528,9 @@ material and licensed guides; retain Arabic and romanized accepted forms.
             }
           ]
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أرقام من القصة ما يعرفها أحد، وانرفضت أسئلتها."
     },
     {
       "familyKey": "character-colour-recall",
@@ -1510,10 +1639,10 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "brief": "The episode of a moment everybody remembers.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 12
+          "capacity": 9
         }
       ],
-      "capacity": 12,
+      "capacity": 9,
       "bank": [
         {
           "key": "nar-ep-zabuza-death",
@@ -1589,78 +1718,6 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           ]
         },
         {
-          "key": "nar-ep-chidori-gaara",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "استخدم Sasuke أول Chidori في الحلقة 67 من Naruto.",
-          "subject": [
-            "Chidori",
-            "تشيدوري"
-          ],
-          "prompt": "في أي حلقة من Naruto استخدم Sasuke أول Chidori؟",
-          "correctValue": 67,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 220,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Naruto season 2",
-              "url": "https://en.wikipedia.org/wiki/Naruto_season_2",
-              "quote": "67 32 \"Late for the Show, but Ready to Go! The Ultimate Secret Technique Is Born!\""
-            },
-            {
-              "source": "Wikipedia: Naruto season 2",
-              "url": "https://en.wikipedia.org/wiki/Naruto_season_2",
-              "quote": "Sasuke uses his new and powerful jutsu that Kakashi learned in his training, Chidori"
-            },
-            {
-              "source": "Naruto Fandom: Late for the Show, but Ready to Go! The Ultimate Secret Technique is Born!",
-              "url": "https://naruto.fandom.com/wiki/Late_for_the_Show,_but_Ready_to_Go!_The_Ultimate_Secret_Technique_is_Born!",
-              "quote": "is episode 67 of the original Naruto anime … Sasuke decides to use his new technique: Chidori"
-            }
-          ]
-        },
-        {
-          "key": "nar-ep-rasengan-kabuto",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "انضرب Kabuto بالـRasengan في الحلقة 94 من Naruto.",
-          "subject": [
-            "Rasengan",
-            "راسنقان"
-          ],
-          "prompt": "في أي حلقة من Naruto انضرب Kabuto بالـRasengan؟",
-          "correctValue": 94,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 220,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Naruto season 3",
-              "url": "https://en.wikipedia.org/wiki/Naruto_season_3",
-              "quote": "94 11 \"Attack! Fury of the Rasengan!\""
-            },
-            {
-              "source": "Wikipedia: Naruto season 3",
-              "url": "https://en.wikipedia.org/wiki/Naruto_season_3",
-              "quote": "creating a shadow clone and pulling off a complete Rasengan and manages to defeat Kabuto"
-            },
-            {
-              "source": "Naruto Fandom: Attack! Fury of the Rasengan!",
-              "url": "https://naruto.fandom.com/wiki/Attack!_Fury_of_the_Rasengan!",
-              "quote": "is episode 94 of the original Naruto anime … Naruto creates and delivers a perfect Rasengan to Kabuto's stomach"
-            }
-          ]
-        },
-        {
           "key": "nar-ep-valley-end",
           "variant": "big-moment",
           "difficulty": "medium",
@@ -1693,42 +1750,6 @@ material and licensed guides; retain Arabic and romanized accepted forms.
               "source": "Naruto Fandom: The End of Tears",
               "url": "https://naruto.fandom.com/wiki/The_End_of_Tears",
               "quote": "is episode 134 of the original Naruto anime … revealing that Sasuke has emerged as the victor in their fight"
-            }
-          ]
-        },
-        {
-          "key": "nar-ep-gaara-death",
-          "variant": "big-moment",
-          "difficulty": "hard",
-          "brief": "مات Gaara في الحلقة 17 من Naruto Shippuden.",
-          "subject": [
-            "Gaara",
-            "قارا"
-          ],
-          "prompt": "في أي حلقة من Naruto Shippuden مات Gaara؟",
-          "correctValue": 17,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 500,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Naruto: Shippuden season 1",
-              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_1",
-              "quote": "17 17 \"The Death of Gaara!\""
-            },
-            {
-              "source": "Wikipedia: Naruto: Shippuden season 1",
-              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_1",
-              "quote": "The Akatsuki finishes the sealing of Shukaku into the Gedo Statue which apparently kills Gaara"
-            },
-            {
-              "source": "Naruto Fandom: The Death of Gaara!",
-              "url": "https://naruto.fandom.com/wiki/The_Death_of_Gaara!",
-              "quote": "is episode 17 of the Naruto: Shippūden anime"
             }
           ]
         },
@@ -1972,7 +1993,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
       "variants": [
         {
           "key": "height",
@@ -2403,6 +2425,266 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           ],
           "search": "Sasuke",
           "closeUpPart": "black eyes or a red Sharingan"
+        }
+      ]
+    },
+    {
+      "familyKey": "fight-length",
+      "name": "كم حلقة طوّل القتال؟",
+      "description": "كم حلقة أخذ قتال يعرفه كل متابع. العد من الحلقة اللي بدأ فيها للحلقة اللي انحسم فيها، والاثنتين محسوبتين. السؤال وجوابه من bank بالحرف (content-sources/anime/naruto/fight-length.json).",
+      "playerSolve": "تذكّر كم ليلة استنيت نهايته.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "fight-length",
+          "name": "كم حلقة؟",
+          "brief": "How many episodes a fight every fan knows ran, first and last included.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "nr-fight-pain",
+          "variant": "fight-length",
+          "difficulty": "easy",
+          "brief": "قتال Naruto وPain: من الحلقة 163 إلى الحلقة 169، يعني 7 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Naruto",
+            "Pain",
+            "ناروتو",
+            "بين"
+          ],
+          "prompt": "كم حلقة طوّل قتال Naruto وPain؟",
+          "correctValue": 7,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 8",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_8",
+              "quote": "163: Naruto confronts Pain as his other Five Paths reappear"
+            },
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 8",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_8",
+              "quote": "169: Naruto finally defeats Pain with his final Rasengan"
+            },
+            {
+              "source": "CBR: 10 Longest Fights In Shonen Anime, Ranked By Number Of Episodes",
+              "url": "https://www.cbr.com/shonen-anime-longest-fights-number-of-episodes-naruto-one-piece/",
+              "quote": "Naruto Vs Pain (Naruto: Shippuden) 7 Episodes"
+            }
+          ]
+        },
+        {
+          "key": "nr-fight-itachi",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "قتال Sasuke وItachi الأخير: من الحلقة 135 إلى الحلقة 138، يعني 4 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Sasuke",
+            "Itachi",
+            "ساسكي",
+            "إيتاشي"
+          ],
+          "prompt": "كم حلقة طوّل قتال Sasuke وItachi الأخير؟",
+          "correctValue": 4,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 6",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_6",
+              "quote": "135: the fated battle between the two brothers begins"
+            },
+            {
+              "source": "Wikipedia: Naruto: Shippuden season 6",
+              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_6",
+              "quote": "138: Itachi taps Sasuke on his forehead and collapses onto the ground, dead"
+            }
+          ]
+        },
+        {
+          "key": "nr-fight-lee-gaara",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "قتال Rock Lee وGaara: من الحلقة 48 إلى الحلقة 50، يعني 3 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Rock Lee",
+            "Gaara",
+            "روك لي",
+            "غارا"
+          ],
+          "prompt": "كم حلقة طوّل قتال Rock Lee وGaara؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Fandom: Gaara vs. Rock Lee: The Power of Youth Explodes!",
+              "url": "https://naruto.fandom.com/wiki/Gaara_vs._Rock_Lee:_The_Power_of_Youth_Explodes!",
+              "quote": "48: Rock Lee is set to fight against Gaara"
+            },
+            {
+              "source": "Fandom: The Fifth Gate: A Splendid Ninja is Born",
+              "url": "https://naruto.fandom.com/wiki/The_Fifth_Gate:_A_Splendid_Ninja_is_Born",
+              "quote": "50: Lee opens the Fifth Gate, and uses his most powerful attack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "opening-views",
+      "name": "كم مشاهدة للأوبننق؟",
+      "description": "كم مليون مشاهدة للرفعة الرسمية لأوبننق أيقوني، بتاريخ القراءة. ما يدخل إلا الأوبننق اللي رفعته الرسمية هي الأعلى مشاهدة. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/anime/naruto/opening-views.json).",
+      "playerSolve": "اسمعه وقدّر كم واحد عاده مثلك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opening-views",
+          "name": "كم مليون؟",
+          "brief": "The views of an iconic opening's official upload on the day they were read.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 3
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "nr-op-blue-bird",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «Blue Bird» (Ikimonogakari): 107,615,535 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Blue Bird"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Blue Bird» بنهاية 2026؟",
+          "correctValue": 108,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 200,
+            "step": 1,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=KpsJWFuVTdI",
+              "quote": "いきものがかり 『ブルーバード』Music Video: 107615535 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1536256935,
+            "title": "Blue Bird",
+            "singer": "Ikimonogakari"
+          }
+        },
+        {
+          "key": "nr-op-silhouette",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «Silhouette» (KANA-BOON): 372,653,178 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Silhouette"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Silhouette» بنهاية 2026؟",
+          "correctValue": 375,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 1000,
+            "step": 5,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=dlFA0Zq1k2A",
+              "quote": "KANA-BOON - Silhouette: 372653178 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1538157315,
+            "title": "Silhouette",
+            "singer": "KANA-BOON"
+          }
+        },
+        {
+          "key": "nr-op-haruka-kanata",
+          "variant": "opening-views",
+          "difficulty": "medium",
+          "brief": "أوبننق «Haruka Kanata» (Asian Kung-Fu Generation): 114,549,244 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Haruka Kanata"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Haruka Kanata» بنهاية 2026؟",
+          "correctValue": 115,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 200,
+            "step": 1,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=nJ6A6GC_ki4",
+              "quote": "ASIAN KUNG-FU GENERATION - Haruka Kanata: 114549244 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1536394884,
+            "title": "Haruka Kanata",
+            "singer": "Asian Kung-Fu Generation"
+          }
         }
       ]
     }

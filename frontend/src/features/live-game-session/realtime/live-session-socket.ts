@@ -14,6 +14,14 @@ import {
   type SnapshotRevisions,
 } from "./snapshot-revisions";
 
+/** Why a copy of the TV stopped, or never opened. */
+export type ViewerClosed = "off" | "replaced" | "full" | "over";
+
+function viewerRefusal(code: string): ViewerClosed {
+  if (code === "VIEWER_LIMIT") return "full";
+  return code === "VIEWER_MATCH_OVER" ? "over" : "off";
+}
+
 type SnapshotListener = (snapshot: LiveSessionSnapshot) => void;
 
 /** Long enough for the resynced snapshot to arrive, short enough to feel instant. */
@@ -146,6 +154,8 @@ export class LiveSessionSocket {
     onResyncing?: () => void;
     shouldRecoverMatch?: (event: MatchChangedEvent) => boolean;
     participant?: boolean;
+    /** A copy of the TV: it only watches, and is told why it was closed. */
+    viewer?: { copyId: string; onClosed: (reason: ViewerClosed) => void };
     /** «رسمسح» only: the live drawing's messages, outside every snapshot. */
     onDrawing?: (event: string, args: unknown[]) => void;
   }): void {
@@ -153,7 +163,10 @@ export class LiveSessionSocket {
     this.sessionId = input.sessionId;
     input.onConnection("connecting");
     const socket = io(`${runtimeConfig.apiBaseUrl}/live-game-sessions`, {
-      auth: { token: input.token },
+      auth: {
+        token: input.token,
+        ...(input.viewer ? { copyId: input.viewer.copyId } : {}),
+      },
       transports: ["websocket"],
       reconnection: true,
     });
@@ -219,12 +232,23 @@ export class LiveSessionSocket {
     socket.on("connect", () => {
       recoveryRequested = false;
       input.onConnection("connected");
-      socket.emit(
-        input.participant
-          ? "live-session:participant-subscribe"
-          : "live-session:subscribe",
-        { sessionId: input.sessionId },
-      );
+      if (input.viewer) {
+        const { onClosed } = input.viewer;
+        socket.emit(
+          "live-session:view",
+          { sessionId: input.sessionId },
+          (ack?: { code?: string }) => {
+            if (ack?.code) onClosed(viewerRefusal(ack.code));
+          },
+        );
+      } else {
+        socket.emit(
+          input.participant
+            ? "live-session:participant-subscribe"
+            : "live-session:subscribe",
+          { sessionId: input.sessionId },
+        );
+      }
       if (input.participant && !this.heartbeat) {
         this.heartbeat = window.setInterval(
           () =>
@@ -279,7 +303,14 @@ export class LiveSessionSocket {
         socket.disconnect();
       },
     );
+    socket.on(
+      "live-session:viewer-closed",
+      (payload?: { reason?: ViewerClosed }) =>
+        input.viewer?.onClosed(payload?.reason ?? "off"),
+    );
     socket.on("connect_error", (error) => {
+      // Refused, not unreachable: Socket.IO tries the second again by itself.
+      if (input.viewer && !socket.active) input.viewer.onClosed("off");
       input.onConnection("error");
       input.onError({ code: "CONNECTION_ERROR", message: error.message });
     });
@@ -362,6 +393,14 @@ export class LiveSessionSocket {
       "live-session:interaction-resolved",
       "live-session:interaction-expired",
     ].forEach((event) => socket.on(event, refreshIfNewer));
+    // A question that started is the reply to the «ready» that started it. A
+    // copy of the TV sends none, so it is told by this. With no TV the other
+    // phone is told by it too: the question is a race between the two of them.
+    socket.on("live-session:presentation-activated", (payload: unknown) => {
+      if (input.viewer || this.latest?.screens === "phones") {
+        refreshIfNewer(payload);
+      }
+    });
     [
       "draw:replay",
       "draw:op",
@@ -394,6 +433,9 @@ export class LiveSessionSocket {
    * binds it to the exact surface (and lets a disconnect withdraw it). The RYO
    * multi-surface contract requires this — the plain HTTP acknowledgement cannot
    * carry a connection identity and is deliberately refused for multi-surface.
+   *
+   * Resolves once the server took it, and rejects when it was refused, never
+   * answered, or stopped applying: only the first may be called given.
    */
   presentationReady(
     input: {
@@ -405,28 +447,59 @@ export class LiveSessionSocket {
       presentationOutcome?: "media-unavailable" | "autoplay-blocked" | "retry";
     },
     retryWithFreshRevisions?: () => Record<string, unknown> | undefined,
-  ): void {
+  ): Promise<void> {
     if (!this.socket?.connected) {
-      throw new Error("Live session connection is not available");
+      return Promise.reject(
+        new Error("Live session connection is not available"),
+      );
     }
+    let given!: () => void;
+    let notGiven!: (reason: Error) => void;
+    const outcome = new Promise<void>((resolve, reject) => {
+      given = resolve;
+      notGiven = reject;
+    });
     const emit = (command: Record<string, unknown>, attempt = 0): void => {
-      if (!this.socket?.connected) return;
+      if (!this.socket?.connected) {
+        notGiven(new Error("Live session connection is not available"));
+        return;
+      }
+      const unanswered = window.setTimeout(
+        () => notGiven(new Error("The acknowledgement was not answered")),
+        COMMAND_ACK_TIMEOUT_MS,
+      );
       this.socket.emit(
         "live-session:presentation-ready",
         command,
         (ack: unknown) => {
-          if (!isStaleRevisionAck(ack) || !retryWithFreshRevisions) return;
+          window.clearTimeout(unanswered);
+          const code = (ack as { code?: unknown } | undefined)?.code;
+          if (typeof code !== "string") {
+            given();
+            return;
+          }
+          const refused = () => notGiven(new Error(code));
+          if (!isStaleRevisionAck(ack) || !retryWithFreshRevisions) {
+            refused();
+            return;
+          }
           // Multiple real surfaces commonly decode the same presentation at
           // once. Retry only a stale revision, after refreshing the authoritative
           // snapshot, so the acknowledgement race cannot leave a phone stuck in
           // the Fair-Start gate. A changed generation/phase is deliberately not
           // retried: that is a real lifecycle decision, not a transient race.
-          if (attempt >= MAX_PRESENTATION_RETRIES) return;
+          if (attempt >= MAX_PRESENTATION_RETRIES) {
+            refused();
+            return;
+          }
           this.recoverSnapshot?.();
           window.setTimeout(
             () => {
               const refreshed = retryWithFreshRevisions();
-              if (!refreshed || !this.socket?.connected) return;
+              if (!refreshed) {
+                refused();
+                return;
+              }
               emit(
                 {
                   ...command,
@@ -455,6 +528,7 @@ export class LiveSessionSocket {
         ? { presentationOutcome: input.presentationOutcome }
         : {}),
     });
+    return outcome;
   }
 
   command(

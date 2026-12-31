@@ -30,7 +30,6 @@ import { countdownSeconds } from "../match/components/countdown-urgency";
 import { useCountdownSurface } from "../match/components/countdown-presentation";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import {
-  AnswerListeningPill,
   AnswerNote,
 } from "../match/components/answer-entry";
 import { teamIdentityOf } from "@/lib/team-identity";
@@ -48,7 +47,10 @@ import {
   ChallengeTvCount,
 } from "../match/components/stage/challenge-count-screens";
 import { useStageRayColor } from "../match/components/stage/stage-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
+import { useShowsQuestion } from "../far/far-view";
 import {
+  BOMB_ALONE,
   BOMB_COPY,
   BOMB_LAST_BEAT_PHASE,
   bombAtLine,
@@ -69,6 +71,7 @@ import {
 } from "./bomb-phone-screen";
 import { BombClip } from "./bomb-clip";
 import { BombPicture } from "./bomb-picture";
+import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useBombTvSounds } from "./use-bomb-tv-sounds";
 
 /** How long a picture may be missing before the room is told it is coming. */
@@ -203,6 +206,11 @@ export function BombGameplayPanel({
   // Which surface is rendering this, from the shell that mounted it. The shared
   // screen reads `false` and keeps its existing room presentation untouched.
   const phone = useMobileSurface();
+  // No TV: this phone also shows what the room would have read there.
+  const alone = usePhonesOnly();
+  // A far player's own phone shows it too, in the words of a team.
+  const farShows = useShowsQuestion();
+  const showsQuestion = Boolean(alone) || farShows;
   const [answer, setAnswer] = useState("");
   // One guard for every answer path. Typing, Enter and a final voice transcript
   // all converge on `submitAnswer`, so closing the window there closes it for
@@ -281,7 +289,7 @@ export function BombGameplayPanel({
   // screen hears of it, with the few after it on the room's screen.
   const next = bombItemOf(runtime);
   // A phone that will not hold the bomb never draws that picture.
-  const drawsNext = !phone || canSubmit || canSkip;
+  const drawsNext = !phone || showsQuestion || canSubmit || canSkip;
   const { isReady, pictureOf } = useBombMedia(
     !drawsNext
       ? []
@@ -335,8 +343,9 @@ export function BombGameplayPanel({
           : latest,
       undefined,
     );
+  const phoneSounds = usePhoneSounds();
   const sounds = useBombTvSounds({
-    enabled: roomScreen,
+    enabled: roomScreen || phoneSounds,
     ticking:
       Boolean(activeTeamId) &&
       phase === "presenting" &&
@@ -885,7 +894,7 @@ export function BombGameplayPanel({
       snapshotReceivedAtMs,
     );
     return phone ? (
-      <ChallengePhoneCount title="القنبلة" startAt={startAt} testId="bomb-phone-count" />
+      <ChallengePhoneCount title="القنبلة" startAt={startAt} testId="bomb-phone-count" onStep={sounds.onCountStep} />
     ) : sides.length === 2 ? (
       <ChallengeTvCount
         title="القنبلة"
@@ -920,6 +929,8 @@ export function BombGameplayPanel({
   if (phone) {
     const ownTeamId = personOf(participantId)?.teamId;
     const ownSide = sides.find((side) => side.id === ownTeamId);
+    // A description can name what the question asks.
+    const pictureAlt = farShows ? "صورة السؤال" : item.altText;
     const role = bombPhoneRoleOf({
       isActor,
       ownTeamId,
@@ -931,7 +942,14 @@ export function BombGameplayPanel({
       return (
         <BombPhoneBoom
           title={bombBoomTitle(loser?.name ?? teamName(moment.loserTeamId))}
-          {...(winner ? { line: bombWinnerLine(winner.name) } : {})}
+          {...(winner
+            ? {
+                line:
+                  alone && winner.id === ownTeamId
+                    ? BOMB_ALONE.won
+                    : bombWinnerLine(winner.name),
+              }
+            : {})}
           {...(moment.answer ? { answer: moment.answer } : {})}
         />
       );
@@ -952,8 +970,36 @@ export function BombGameplayPanel({
             : {})}
           {...(role === "waiting"
             ? {
-                line: BOMB_COPY.waitLine,
+                // Said before the answer, not beside it.
+                ...(!alone
+                  ? { line: BOMB_COPY.waitLine }
+                  : beat
+                    ? {}
+                    : { line: BOMB_ALONE.waitLine(teamName(shownTeamId)) }),
                 ...(ownSide ? { stoppedSeconds: ownSide.seconds } : {}),
+              }
+            : {})}
+          {...(showsQuestion
+            ? {
+                ...(alone ? { stoppedLabel: BOMB_ALONE.stoppedAt } : {}),
+                question: {
+                  prompt: item.prompt,
+                  ...(item.type === "image" && mediaUrl
+                    ? {
+                        picture: (
+                          <BombPhonePicture
+                            key={`${item.index}:${mediaUrl}`}
+                            url={mediaUrl}
+                            alt={pictureAlt}
+                            decoded={pictureOf(mediaUrl)}
+                          />
+                        ),
+                      }
+                    : {}),
+                  ...(moment.kind === "beat" && moment.answer
+                    ? { answer: moment.answer }
+                    : {}),
+                },
               }
             : {})}
         />
@@ -976,7 +1022,6 @@ export function BombGameplayPanel({
             ننتظر الصوت على الشاشة…
           </AnswerNote>
         )}
-        {voice.listening && !clipWaiting && <AnswerListeningPill />}
         {notice && (
           <AnswerNote
             tone={rejected ? "rejected" : "info"}
@@ -1006,20 +1051,32 @@ export function BombGameplayPanel({
         )}
       </>
     );
-    const hasNotes = clipWaiting || Boolean(notice) || micNote || voice.listening;
+    const hasNotes = clipWaiting || Boolean(notice) || micNote;
     return (
       <BombPhoneHolder
         seconds={activeSide?.seconds ?? clockSeconds}
         share={share}
         hurry={hurry}
-        {...(other ? { otherLine: bombOtherLeftLine(other.name, other.seconds) } : {})}
+        {...(other
+          ? {
+              otherLine: (alone ? BOMB_ALONE.otherLeft : bombOtherLeftLine)(
+                other.name,
+                other.seconds,
+              ),
+              ...(alone
+                ? {
+                    throwLabel: BOMB_ALONE.throwAt(other.name),
+                  }
+                : {}),
+            }
+          : {})}
         {...(item.type === "image" && mediaUrl
           ? {
               picture: (
                 <BombPhonePicture
                   key={`${item.index}:${mediaUrl}`}
                   url={mediaUrl}
-                  alt={item.altText}
+                  alt={pictureAlt}
                   decoded={pictureOf(mediaUrl)}
                 />
               ),
@@ -1031,9 +1088,9 @@ export function BombGameplayPanel({
               status: (
                 <p
                   role="status"
-                  className="m-0 flex min-h-[clamp(120px,24dvh,190px)] items-center justify-center text-center font-play text-[20px] font-bold text-[color:var(--look-ink)]"
+                  className="m-0 flex min-h-[96px] items-center justify-center text-center font-play text-[20px] font-bold text-[color:var(--look-ink)]"
                 >
-                  انتهى وقتكم. نحسب النتيجة…
+                  {alone ? BOMB_ALONE.timeUp : "انتهى وقتكم. نحسب النتيجة…"}
                 </p>
               ),
             }
@@ -1062,7 +1119,7 @@ export function BombGameplayPanel({
         mic={
           voice.muted
             ? "muted"
-            : voice.listening
+            : voice.listening && !clipWaiting
               ? "listening"
               : voice.state === "processing"
                 ? "processing"

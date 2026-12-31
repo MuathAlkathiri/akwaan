@@ -18,11 +18,19 @@ import type {
   PageQuery,
 } from '../../admin-overview/domain/activity';
 import { MatchStatus } from '../domain/match.constants';
+import {
+  matchStopFacts,
+  type StoredMatchStop,
+  type StoredParticipant,
+  type StoredPresence,
+} from './match-stop-facts';
+import { MatchStopTraceRepository } from './match-stop-trace.repository';
 import { MatchDocument } from './match.schema';
 import { WorldRemainingDocument } from './world-remaining.schema';
 
 /** The collection the live-session module writes; read here for the owner only. */
 const LIVE_SESSIONS = 'live_game_sessions';
+const PRESENCE = 'live_session_presence';
 
 interface Facets {
   startedToday: Array<{ n: number }>;
@@ -50,6 +58,7 @@ export class MatchStatsReader {
     private readonly matches: Model<MatchDocument>,
     @InjectModel(WorldRemainingDocument.name)
     private readonly remaining: Model<WorldRemainingDocument>,
+    private readonly stopTraces: MatchStopTraceRepository,
   ) {}
 
   /**
@@ -351,12 +360,19 @@ export class MatchStatsReader {
     };
     const rows = await this.matches
       .aggregate<
-        Omit<MatchRow, 'teams' | 'worldIds' | 'challengesPlayed'> & {
-          teams: Array<{ id: string; name: string }> | null;
-          occurrences: Array<{ worldId?: string }> | null;
-          scoreEvents: Array<{ teamId?: string; delta?: number }> | null;
-          challengeResults: unknown[] | null;
-        }
+        Omit<
+          MatchRow,
+          'teams' | 'worldIds' | 'challengesPlayed' | 'stopFacts'
+        > &
+          Omit<StoredMatchStop, 'occurrences'> & {
+            teams: Array<{ id: string; name: string }> | null;
+            occurrences: Array<
+              NonNullable<StoredMatchStop['occurrences']>[number] & {
+                worldId?: string;
+              }
+            > | null;
+            scoreEvents: Array<{ teamId?: string; delta?: number }> | null;
+          }
       >([
         {
           $match: {
@@ -406,10 +422,18 @@ export class MatchStatsReader {
             occurrences: 1,
             scoreEvents: 1,
             challengeResults: 1,
+            stageHistory: 1,
+            currentChallenge: 1,
+            pausedChallenge: 1,
+            pendingChallenge: 1,
+            configuredBoardPositions: 1,
           },
         },
       ])
       .exec();
+    const rooms = await this.roomsOf(
+      rows.filter((row) => row.status !== (MatchStatus.COMPLETED as string)),
+    );
     const iso = (value: unknown) =>
       value ? new Date(value as string).toISOString() : null;
     return rows.map((row) => {
@@ -441,7 +465,59 @@ export class MatchStatsReader {
         challengesPlayed: Array.isArray(row.challengeResults)
           ? row.challengeResults.length
           : 0,
+        stopFacts: matchStopFacts(
+          row,
+          rooms.participants.get(row.liveSessionId) ?? null,
+          rooms.presence.get(row.liveSessionId) ?? [],
+          rooms.traces.get(row.matchId),
+        ),
       };
     });
+  }
+
+  /** Who was in the room and what was noted about it, one read each per page. */
+  private async roomsOf(
+    rows: Array<{ matchId: string; liveSessionId: string }>,
+  ) {
+    const participants = new Map<string, StoredParticipant[]>();
+    const presence = new Map<string, StoredPresence[]>();
+    const sessionId = { $in: rows.map((row) => row.liveSessionId) };
+    if (!rows.length) return { participants, presence, traces: new Map() };
+    const [sessions, connections, traces] = await Promise.all([
+      this.matches.db
+        .collection<{
+          sessionId: string;
+          state?: { participants?: StoredParticipant[] };
+        }>(LIVE_SESSIONS)
+        .find(
+          { sessionId },
+          {
+            projection: {
+              _id: 0,
+              sessionId: 1,
+              'state.participants.id': 1,
+              'state.participants.role': 1,
+              'state.participants.removedAt': 1,
+            },
+          },
+        )
+        .toArray(),
+      this.matches.db
+        .collection<StoredPresence & { sessionId: string }>(PRESENCE)
+        .find({ sessionId }, { projection: { _id: 0 } })
+        .toArray(),
+      this.stopTraces.byMatch(rows.map((row) => row.matchId)),
+    ]);
+    for (const session of sessions) {
+      if (Array.isArray(session.state?.participants))
+        participants.set(session.sessionId, session.state.participants);
+    }
+    for (const row of connections) {
+      presence.set(row.sessionId, [
+        ...(presence.get(row.sessionId) ?? []),
+        row,
+      ]);
+    }
+    return { participants, presence, traces };
   }
 }

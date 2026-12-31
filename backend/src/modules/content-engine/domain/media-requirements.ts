@@ -15,7 +15,8 @@ import {
   TRAVEL_CALL_SLUG,
   VISUAL_PUZZLE_SCOPE_SLUGS,
 } from '../../world-content/domain/world-content.constants';
-import { isSongSoundFamily } from './song-sound';
+import { isRevealSoundFamily } from './reveal-sound';
+import { isBankSongFamily, isSongSoundFamily } from './song-sound';
 
 /**
  * Canonical media requirements for Content Engine candidates (roadmap §30.22).
@@ -62,6 +63,8 @@ export function canAuthorFamilyEvidence(
   return (
     evidenceType !== 'audio' ||
     isSongSoundFamily(mechanicKey, familyKey) ||
+    isBankSongFamily(mechanicKey, familyKey) ||
+    isRevealSoundFamily(mechanicKey, familyKey) ||
     mechanicKey === MARHALA_SLUG ||
     mechanicKey === BOMB_SLUG ||
     (mechanicKey === 'closest' && closestSliderMode === 'voice-mimic')

@@ -16,6 +16,7 @@ import { askForMic, useMicPermission } from "../mic-permission";
 import { participantCredentialStorage } from "../storage/participant-credential-storage";
 import { InviteFriendsProvider } from "./invite-friends";
 import { LiveSessionProvider } from "./live-session-provider";
+import { nameProblem } from "../name-problem";
 import { NextSessionFollower } from "./next-session-follower";
 import { PlayerLobby } from "./player-lobby";
 import { PLAYER_CHARACTER_KEYS } from "./player-characters";
@@ -35,27 +36,12 @@ function errorCode(error: unknown): string | undefined {
     : undefined;
 }
 
-/**
- * A human display name, Unicode-aware, matching the server's own rule.
- *
- * `\p{M}` is the fix: Arabic diacritics are *combining marks*, not letters, so a
- * letters-and-numbers pattern rejected "مُعاذ" while accepting "معاذ". It stays a
- * whitelist rather than free text — format characters are still excluded, which
- * is what keeps bidi overrides out of a name every phone in the room renders.
- */
-const DISPLAY_NAME_PATTERN = /^[\p{L}\p{M}\p{N} _-]*$/u;
-
-/** Why the name cannot go on, or nothing when it can. */
-function nameProblem(name: string): string | undefined {
-  const trimmed = name.trim();
-  if (!trimmed) return "اسمك أول، عشان يعرفونك";
-  if (!DISPLAY_NAME_PATTERN.test(trimmed)) return "استخدم الحروف والأرقام فقط";
-  return undefined;
-}
-
 /** What a refused join tells the player, in the room's words. */
-function refusal(code: string | undefined): string {
-  if (code === "SESSION_FULL") return "الغرفة مليانة: 12 لاعب بالكثير";
+function refusal(code: string | undefined, most?: number): string {
+  if (code === "SESSION_FULL") {
+    // A mini match seats two.
+    return most === 2 ? "الغرفة مليانة" : "الغرفة مليانة: 12 لاعب بالكثير";
+  }
   if (code === "TEAM_FULL") return "هالفريق مليان، اختر الثاني";
   return "ما قدرنا ندخلك. جرّب مرة ثانية";
 }
@@ -168,7 +154,7 @@ export function PlayerJoinPage({
         setStep(1);
         return;
       }
-      setNotice(refusal(code));
+      setNotice(refusal(code, metadata.data?.maximumParticipantCount));
       // The link's team was right a moment ago: now the player has to choose.
       if (code === "TEAM_FULL" || code === "TEAM_SELECTION_REQUIRED") {
         setStep(2);
@@ -297,7 +283,9 @@ export function PlayerJoinPage({
       room.teamCapacity !== undefined &&
       (team.playerCount ?? 0) >= room.teamCapacity,
   }));
-  const fullNotice = roomFull ? refusal("SESSION_FULL") : undefined;
+  const fullNotice = roomFull
+    ? refusal("SESSION_FULL", room.maximumParticipantCount)
+    : undefined;
 
   // The team a team's own QR brought them to, or the one they changed it to.
   const linkedId = requiresTeam
@@ -369,6 +357,7 @@ export function PlayerJoinPage({
               : {}),
           }
         : {})}
+      onlyStep={!requiresTeam}
       nextLabel={requiresTeam && !joinsLinked ? "التالي" : "ادخل"}
       busy={join.isPending || roomFull}
       onNext={() => {

@@ -1,0 +1,32 @@
+[
+  {
+    "key": "db-op-limit-break",
+    "variant": "opening-views",
+    "difficulty": "easy",
+    "brief": "أوبننق «Limit Break x Survivor» (Kiyoshi Hikawa): 45,213,145 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "Limit Break x Survivor"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«Limit Break x Survivor» بنهاية 2026؟",
+    "correctValue": 45,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=S7QsHpLU1Sw",
+        "quote": "【ドラゴンボール超】新主題歌「限界突破×サバイバー」（歌：氷川きよし）: 45213145 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1296690341,
+      "title": "Limit Break x Survivor",
+      "singer": "Kiyoshi Hikawa"
+    }
+  }
+]

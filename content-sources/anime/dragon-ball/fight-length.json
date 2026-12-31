@@ -1,0 +1,144 @@
+[
+  {
+    "key": "db-fight-vegeta",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "أول قتال بين Goku وVegeta: من الحلقة 30 إلى الحلقة 35، يعني 6 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Goku",
+      "Vegeta",
+      "غوكو",
+      "فيجيتا"
+    ],
+    "prompt": "كم حلقة طوّل أول قتال بين Goku وVegeta؟",
+    "correctValue": 6,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Dragon Ball Z season 1",
+        "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_1",
+        "quote": "30: Goku and Vegeta begin their fight for the fate of the Earth"
+      },
+      {
+        "source": "Wikipedia: Dragon Ball Z season 1",
+        "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_1",
+        "quote": "35: The Battle for Earth ends in victory for the Z Fighters"
+      }
+    ]
+  },
+  {
+    "key": "db-fight-frieza",
+    "variant": "fight-length",
+    "difficulty": "easy",
+    "brief": "قتال Goku وFrieza في Namek: من الحلقة 87 إلى الحلقة 105، يعني 19 حلقة. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Goku",
+      "Frieza",
+      "غوكو",
+      "فريزا"
+    ],
+    "prompt": "كم حلقة طوّل قتال Goku وFrieza في Namek؟",
+    "correctValue": 19,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Dragon Ball Z season 3",
+        "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_3",
+        "quote": "87: The Curtain Rises over the Ultimate Battle!! I Am Going to Defeat You!"
+      },
+      {
+        "source": "Wikipedia: Dragon Ball Z season 3",
+        "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_3",
+        "quote": "105: Freeza Defeated!! A Single Blast Packed with a Totality of Rage"
+      },
+      {
+        "source": "CBR: 10 Longest Fights In Shonen Anime, Ranked By Number Of Episodes",
+        "url": "https://www.cbr.com/shonen-anime-longest-fights-number-of-episodes-naruto-one-piece/",
+        "quote": "Goku Vs Frieza (Dragon Ball Z) 19 Episodes"
+      }
+    ]
+  },
+  {
+    "key": "db-fight-cell",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "قتال Gohan وCell: من الحلقة 181 إلى الحلقة 191، يعني 11 حلقة. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Gohan",
+      "Cell",
+      "غوهان",
+      "سيل"
+    ],
+    "prompt": "كم حلقة طوّل قتال Gohan وCell؟",
+    "correctValue": 11,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Dragon Ball Z season 6",
+        "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_6",
+        "quote": "181: Gohan then powers up and begins his battle with Cell"
+      },
+      {
+        "source": "Wikipedia: Dragon Ball Z season 6",
+        "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_6",
+        "quote": "191: Gohan to make the final push and defeat Cell"
+      },
+      {
+        "source": "CBR: 10 Longest Fights In Shonen Anime, Ranked By Number Of Episodes",
+        "url": "https://www.cbr.com/shonen-anime-longest-fights-number-of-episodes-naruto-one-piece/",
+        "quote": "Gohan Vs Cell (Dragon Ball Z) 11 Episodes"
+      }
+    ]
+  },
+  {
+    "key": "db-fight-kid-buu",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "القتال الأخير مع Kid Buu: من الحلقة 279 إلى الحلقة 286، يعني 8 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Kid Buu",
+      "Goku",
+      "كيد بو",
+      "غوكو"
+    ],
+    "prompt": "كم حلقة طوّل القتال الأخير مع Kid Buu؟",
+    "correctValue": 8,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Dragon Ball Z season 9",
+        "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_9",
+        "quote": "279: Seize the Future!! A Decisive Battle with the Universe at Stake"
+      },
+      {
+        "source": "Wikipedia: Dragon Ball Z season 9",
+        "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z_season_9",
+        "quote": "286: The Super Spirit Bomb hits with full force, finally destroying Kid Buu"
+      }
+    ]
+  }
+]

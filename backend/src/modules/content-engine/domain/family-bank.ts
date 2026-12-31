@@ -7,10 +7,19 @@ import {
 } from '../../world-content/domain/draw-tags';
 import {
   CLOSEST_ANSWER_LABEL_MAX_LENGTH,
+  CLOSEST_PICTURE_SECONDS,
   CLOSEST_UNIT_PLURAL_MAX_LENGTH,
 } from '../../world-content/domain/world-content.types';
 import { TEXT_CARD_MAX_LENGTH } from './bomb-text-card';
+import {
+  pinnedMediaOf,
+  type CandidateAudioIntent,
+  type CandidateMediaIntent,
+  type PinnedMedia,
+} from './candidate-media-intent';
 import { FAMILY_BANK_ENTITY_PREFIX } from './content-identity.policy';
+import { familyBankSoundOf, type FamilyBankSound } from './reveal-sound';
+import type { FamilyBankSong } from './song-sound';
 import type {
   ClaimVerificationResult,
   FactVerificationResult,
@@ -77,6 +86,11 @@ export interface FamilyBankSlider {
    * bank writes it on the entry, beside `correctValue`.
    */
   answerLabel?: string;
+  /**
+   * A bare number line beside the entry's own `picture`: the picture is taken
+   * away after this many whole seconds, before anyone answers.
+   */
+  pictureSeconds?: number;
 }
 
 /** A slider whose two ends carry labels. */
@@ -146,6 +160,8 @@ export interface FamilyBankEntry {
    * or another (`draw-tags.ts`): one of them would answer the other.
    */
   tags?: string[];
+  /** The song that plays with the question (`BANK_SONG_FAMILY_KEYS`). */
+  song?: FamilyBankSong;
   /**
    * A photo question: what its picture must show, and what must not be in
    * it. Given, the photo check goes by these words, whatever the writer of
@@ -153,6 +169,18 @@ export interface FamilyBankEntry {
    */
   pictureShows?: string;
   pictureHides?: string[];
+  /**
+   * The exact picture the question is about, with the page that shows it: «how
+   * many are in it?» is true of one file only. It is fetched as it is; nothing
+   * is searched for and no other picture takes its place.
+   */
+  picture?: PinnedMedia;
+  /**
+   * «مين أقرب»: the exact recording the question is about. It plays only how
+   * the sound begins; the whole of it is heard at the reveal, and its length
+   * is the answer (`reveal-sound.ts`).
+   */
+  sound?: FamilyBankSound;
   /**
    * A colour question («تذكّر لون باص لندن»): the part of the photo whose
    * colour is the answer. Given, that part is measured, whatever part the
@@ -328,6 +356,29 @@ export function parseFamilyBank(
         };
       tags = words as string[];
     }
+    let song: FamilyBankSong | undefined;
+    if (value.song !== undefined) {
+      const named = (value.song ?? {}) as Record<string, unknown>;
+      const { trackId } = named;
+      const title = text(named.title);
+      const singer = text(named.singer);
+      if (
+        !Number.isInteger(trackId) ||
+        Number(trackId) <= 0 ||
+        !title ||
+        !singer
+      )
+        return {
+          error: `${at} (${key}) needs a song of {trackId, title, singer}`,
+        };
+      const check = text(named.check);
+      song = {
+        trackId: Number(trackId),
+        title,
+        singer,
+        ...(check ? { check } : {}),
+      };
+    }
     const pictureShows = text(value.pictureShows);
     const pictureHides = Array.isArray(value.pictureHides)
       ? value.pictureHides.map(text)
@@ -339,6 +390,23 @@ export function parseFamilyBank(
     )
       return {
         error: `${at} (${key}) needs a sentence on what its picture shows and a list of what it must not`,
+      };
+    const picture = pinnedMediaOf(value.picture);
+    if (value.picture !== undefined && !picture)
+      return {
+        error: `${at} (${key}) needs a picture of {url, pageUrl, licence, author?} with https addresses`,
+      };
+    const sound = familyBankSoundOf(value.sound);
+    if (
+      value.sound !== undefined &&
+      (!sound ||
+        picture ||
+        !finite(value.correctValue) ||
+        // Half a second is what a whole-second slider forgives.
+        Math.abs(sound.fullSeconds - value.correctValue) > 0.5)
+    )
+      return {
+        error: `${at} (${key}) needs a sound of {youtubeVideoId, startSeconds, clipSeconds, fullSeconds} whose full length is within half a second of its correctValue`,
       };
     const colourTargetPart = text(value.colourTargetPart);
     if (value.colourTargetPart !== undefined && !colourTargetPart)
@@ -357,10 +425,13 @@ export function parseFamilyBank(
       ...(text(value.prompt) ? { prompt: text(value.prompt) } : {}),
       ...(cardText ? { cardText } : {}),
       ...(tags ? { tags } : {}),
+      ...(song ? { song } : {}),
       ...(pictureShows ? { pictureShows } : {}),
       ...(pictureHides.length
         ? { pictureHides: pictureHides as string[] }
         : {}),
+      ...(picture ? { picture } : {}),
+      ...(sound ? { sound } : {}),
       ...(colourTargetPart ? { colourTargetPart } : {}),
     };
 
@@ -511,6 +582,18 @@ export function parseFamilyBank(
           error: `${at} (${key}) needs a correctValue and a slider {min, max, step, unit}`,
         };
       }
+      const { pictureSeconds } = slider;
+      if (
+        pictureSeconds !== undefined &&
+        (!picture ||
+          anchored ||
+          !Number.isInteger(pictureSeconds) ||
+          pictureSeconds < CLOSEST_PICTURE_SECONDS.min ||
+          pictureSeconds > CLOSEST_PICTURE_SECONDS.max)
+      )
+        return {
+          error: `${at} (${key}): pictureSeconds is ${CLOSEST_PICTURE_SECONDS.min} to ${CLOSEST_PICTURE_SECONDS.max} whole seconds, on a bare number line beside the entry's own picture`,
+        };
       const leftAnchor = text(slider.leftAnchor);
       const rightAnchor = text(slider.rightAnchor);
       if (anchored) {
@@ -542,6 +625,7 @@ export function parseFamilyBank(
         ...(year ? { displayFormat: 'calendar-year' as const } : {}),
         ...(anchored ? { leftAnchor, rightAnchor } : {}),
         ...(answerLabel ? { answerLabel } : {}),
+        ...(pictureSeconds !== undefined ? { pictureSeconds } : {}),
       };
       if (
         value.correctValue < checked.min ||
@@ -824,6 +908,49 @@ export function familyBankLibraryNames(entry: FamilyBankEntry): {
     .slice(1)
     .filter((alias) => !names.includes(alias));
   return { names, aliases: [...new Set(aliases)] };
+}
+
+/**
+ * The exact picture or recording an entry is about, as the media step reads
+ * it. Neither is searched for, and nothing else is taken in its place.
+ */
+export function familyBankMediaIntents(entry: FamilyBankEntry): {
+  mediaIntent?: CandidateMediaIntent;
+  audioIntent?: CandidateAudioIntent;
+} {
+  const subject = entry.subject?.[0] ?? entry.brief;
+  const { picture, sound } = entry;
+  return {
+    ...(picture
+      ? {
+          mediaIntent: {
+            slotKey: 'item-image',
+            subject,
+            kind: 'other' as const,
+            mustNotShow: [],
+            pinned: picture,
+            exactPicture: true,
+          },
+        }
+      : {}),
+    ...(sound
+      ? {
+          audioIntent: {
+            slotKey: 'item-audio',
+            subject,
+            cue: entry.brief,
+            sourceContext: `https://www.youtube.com/watch?v=${sound.youtubeVideoId}`,
+            pinnedClip: {
+              key: entry.key,
+              youtubeVideoId: sound.youtubeVideoId,
+              startSeconds: sound.startSeconds,
+              durationSeconds: sound.clipSeconds,
+              revealSeconds: sound.fullSeconds,
+            },
+          },
+        }
+      : {}),
+  };
 }
 
 /** What the model is told about its slot. */
@@ -1249,6 +1376,9 @@ export function familyBankClosestSlider(
     ...(slider.displayFormat ? { displayFormat: slider.displayFormat } : {}),
     ...(slider.mode === 'numeric-references'
       ? { leftAnchor: slider.leftAnchor, rightAnchor: slider.rightAnchor }
+      : {}),
+    ...(slider.pictureSeconds !== undefined
+      ? { pictureSeconds: slider.pictureSeconds }
       : {}),
   };
 }

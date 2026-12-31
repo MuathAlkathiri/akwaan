@@ -271,6 +271,11 @@ describe('Match module architecture', () => {
       // contract so an unchanged roster cannot pass one and fail the other.
       'live-game-sessions/domain/team-participant-eligibility',
       'live-game-sessions/presentation/live-session-http-exception.filter',
+      // The Match's own routes report a refused command through the same
+      // one-way observer registry the session's routes and socket do.
+      'live-game-sessions/presentation/refused-command.interceptor',
+      // A captain changed during a pause is handed the turn when it resumes.
+      'live-game-sessions/application/reassign-team-actions.use-case',
       'live-game-sessions/domain/ryo-gameplay.plugin',
       'live-game-sessions/domain/top5-keep-or-give.plugin',
       'live-game-sessions/domain/rakkibha.plugin',
@@ -321,6 +326,14 @@ describe('Match module architecture', () => {
       'live-game-sessions/domain/team-navigator',
       'live-game-sessions/presentation/participant-auth',
       'live-game-sessions/live-game-sessions.module',
+      // «أكوان مصغّر» has no account to host it, so the Match layer opens the
+      // room, seats its first player, begins it and closes it through the same
+      // use cases a host's requests run, under the join routes' own limiter.
+      'live-game-sessions/application/create-live-game-session.use-case',
+      'live-game-sessions/application/live-participant.use-cases',
+      'live-game-sessions/application/live-session-lifecycle.use-cases',
+      'live-game-sessions/infrastructure/public-join-rate-limiter',
+      'live-game-sessions/domain/player-avatars',
     ];
     const imported = new Set<string>();
     for (const path of matchFiles) {

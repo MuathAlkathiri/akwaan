@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AdminMatch, AdminPurchase } from "@/features/activity/api";
+import type { AdminMatch, AdminPurchase, MatchStop } from "@/features/activity/api";
+import { stopLine } from "@/features/activity/match-stop";
 import {
   accountContact,
   accountLabel,
@@ -53,6 +54,18 @@ const match = (patch: Partial<AdminMatch> = {}): AdminMatch => ({
   stuck: true,
   idleMinutes: 190,
   account: account(),
+  ...patch,
+});
+
+const stop = (patch: Partial<MatchStop> = {}): MatchStop => ({
+  place: "between",
+  challenge: { slug: "bomb", name: "Bomb" },
+  challengesPlayed: 7,
+  phonesJoined: 4,
+  pausedAfterSeconds: null,
+  earlierPauses: 0,
+  minutesPlayed: 28,
+  refusal: null,
   ...patch,
 });
 
@@ -110,6 +123,38 @@ describe("activity model", () => {
     expect(stageLabel("nonsense")).toBe("مرحلة غير معروفة");
     expect(scoreLine(match())).toBe("الصقور: 2 · النمور: 1");
     expect(scoreLine(match({ teams: [] }))).toBe("—");
+  });
+
+  it.each<[Partial<MatchStop>, string]>([
+    [{ place: "room", challenge: null, phonesJoined: 0 }, "وقفوا في الغرفة · ما دخل ولا جوال"],
+    [{ place: "room", challenge: null, phonesJoined: 1 }, "وقفوا في الغرفة · دخل جوال واحد"],
+    [{ place: "room", challenge: null, phonesJoined: 2 }, "وقفوا في الغرفة · دخل جوالين"],
+    [{ place: "room", challenge: null, phonesJoined: 4 }, "وقفوا في الغرفة · دخل 4 جوالات"],
+    [{ place: "room", challenge: null, phonesJoined: null }, "وقفوا في الغرفة"],
+    [{ place: "nothing_finished", challenge: null }, "وقفوا قبل ما يخلّصون أي تحدي"],
+    [{ place: "preparing" }, "وقفوا وهم يجهّزون القنبلة"],
+    [
+      { place: "paused", challenge: { slug: "qassa-athar", name: null }, pausedAfterSeconds: 31 },
+      "وقفوا عند خمّن المخفي · وقّفوه بعد 31 ثانية",
+    ],
+    [{ place: "paused", pausedAfterSeconds: 200 }, "وقفوا عند القنبلة · وقّفوه بعد 3 دقايق"],
+    [{ place: "paused" }, "وقفوا عند القنبلة · وقّفوه"],
+    [{ place: "challenge" }, "وقفوا داخل القنبلة"],
+    [{ place: "challenge", earlierPauses: 2 }, "وقفوا داخل القنبلة · سبق ووقّفوه مرتين"],
+    [{ place: "challenge", challenge: null }, "وقفوا داخل تحدي"],
+    [{}, "وقفوا بعد 7 تحديات · آخرها القنبلة · 28 دقيقة"],
+    [{ challengesPlayed: 1, minutesPlayed: 2 }, "وقفوا بعد تحدي واحد · القنبلة · دقيقتين"],
+    [
+      { challengesPlayed: 11, minutesPlayed: null, challenge: { slug: null, name: null } },
+      "وقفوا بعد 11 تحدي",
+    ],
+    [{ challenge: { slug: "new-one", name: "تحدي جديد" } }, "وقفوا بعد 7 تحديات · آخرها تحدي جديد · 28 دقيقة"],
+    [
+      { refusal: { code: "X", at: "2026-12-04T05:00:00Z" } },
+      "وقفوا بعد 7 تحديات · آخرها القنبلة · 28 دقيقة · آخر شي طلع لهم خطأ",
+    ],
+  ])("says where a Match stopped: %o", (patch, line) => {
+    expect(stopLine(stop(patch))).toBe(line);
   });
 
   it("adds up only the paid rows", () => {
@@ -181,6 +226,40 @@ describe("MatchesList", () => {
     expect(within(list).getByText("من 3 ساعات")).toBeTruthy();
     expect(within(list).getByText("! علّقت")).toBeTruthy();
     expect(within(list).getByText("بدون حساب")).toBeTruthy();
+  });
+
+  const LINE = "وقفوا بعد 7 تحديات · آخرها القنبلة · 28 دقيقة";
+
+  it("says where a Match stopped once, by its owner's email", () => {
+    state.matches = [match({ stopped: stop() })];
+    render(<MatchesList />);
+    const owner = screen.getByText("player@example.com").closest("td")!;
+    expect(within(owner).getByText(LINE)).toBeTruthy();
+    expect(screen.getAllByTestId("match-stop")).toHaveLength(1);
+    expect(screen.queryByText("في تحدي")).toBeNull();
+    expect(screen.getByText("من 3 ساعات")).toBeTruthy();
+  });
+
+  it("says it in «وين واقفة» on one account's list, a cancelled Match included", () => {
+    state.matches = [match({ status: "cancelled", stuck: false, idleMinutes: null, stopped: stop() })];
+    render(<MatchesList accountId="u1" />);
+    expect(screen.queryByText("صاحب المباراة")).toBeNull();
+    expect(screen.getByText(LINE)).toBeTruthy();
+  });
+
+  it("keeps the stage for a Match being played, with no stop line", () => {
+    state.matches = [match({ stuck: false, idleMinutes: 3, stopped: null })];
+    render(<MatchesList />);
+    expect(screen.getByText("في تحدي")).toBeTruthy();
+    expect(screen.queryByTestId("match-stop")).toBeNull();
+  });
+
+  it("keeps the refusal's code and time in the technical details", () => {
+    state.matches = [
+      match({ stopped: stop({ refusal: { code: "PHONE_NOT_READY", at: "2026-12-04T05:00:00Z" } }) }),
+    ];
+    render(<MatchesList />);
+    expect(screen.getByText("PHONE_NOT_READY").closest("details")).toBeTruthy();
   });
 });
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { OnePlayerProvider } from "@/features/live-game-session/components/button-lines";
 import {
   createContext,
   useCallback,
@@ -67,7 +68,7 @@ export function TapGuard({
           event.stopPropagation();
         }}
       >
-        {children}
+        <OnePlayerProvider value>{children}</OnePlayerProvider>
       </div>
     </ScreenChange.Provider>
   );

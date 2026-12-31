@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
@@ -205,15 +205,16 @@ describe("the microphone appears only where it is allowed", () => {
 
   it("stays secondary to the submit button", () => {
     renderPhone();
-    expect(screen.getByTestId("marhala-voice").className).toContain(
-      "flex-none",
-    );
     expect(screen.getByTestId("marhala-voice")).toHaveAttribute(
       "type",
       "button",
     );
-    expect(screen.getByTestId("marhala-answer-submit").className).toContain(
-      "flex-1",
+    // The gold button in the tray sends; the voice only fills the field.
+    expect(
+      within(screen.getByTestId("question-tray")).getByRole("button"),
+    ).toBe(screen.getByTestId("marhala-answer-submit"));
+    expect(screen.getByTestId("marhala-voice")).toHaveTextContent(
+      "قلها بصوتك",
     );
   });
 });

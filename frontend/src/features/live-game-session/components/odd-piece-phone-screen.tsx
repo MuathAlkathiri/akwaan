@@ -314,7 +314,7 @@ export function OddFoundButton({
         disabled={disabled}
         onClick={onPress}
         className={cn(
-          "box-border flex size-[max(48px,min(222px,28.5dvh,calc(100cqh-14px)))] flex-none flex-col items-center justify-center gap-0.5 rounded-full border-[5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[36px] font-bold leading-[48px] text-[hsl(var(--brand-navy))] shadow-[0_11px_0_hsl(var(--brand-navy))] transition-transform active:translate-y-[6px] active:shadow-[0_5px_0_hsl(var(--brand-navy))] disabled:opacity-70",
+          "box-border flex size-[max(48px,min(222px,28.5dvh,calc(100cqh-14px)))] flex-none flex-col items-center justify-center gap-0.5 rounded-full border-[5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[min(36px,22cqh)] font-bold leading-[1.33] text-[hsl(var(--brand-navy))] shadow-[0_11px_0_hsl(var(--brand-navy))] transition-transform active:translate-y-[6px] active:shadow-[0_5px_0_hsl(var(--brand-navy))] disabled:opacity-70",
           !disabled && styles.buz,
         )}
       >

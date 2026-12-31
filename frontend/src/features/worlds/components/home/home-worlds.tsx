@@ -16,7 +16,6 @@ import { LookCharacter } from "@/components/look/look-character";
 import { LookTitle } from "@/components/look/look-title";
 import look from "@/components/look/look.module.css";
 import {
-  OCCURRENCE_COUNT,
   isDraftComplete,
   type MatchSetupDraft,
 } from "@/features/match-setup/state/match-setup-draft";
@@ -66,18 +65,24 @@ interface Selection {
   onPick: (world: PlayableWorld) => void;
   onRemove: (occurrenceIndex: number) => void;
   onStart: () => void;
+  /** The way on once every place is filled. */
+  startLabel?: string;
 }
 
 /** The heading every state of the section shares, and where focus lands. */
-export function HomeWorldsHeading() {
+export function HomeWorldsHeading({ one = false }: { one?: boolean }) {
   return (
     <div className={styles.heading}>
       <div id="worlds-title" tabIndex={-1} className="outline-none">
-        <LookTitle as="h2" mark="3 عوالم" className={styles.title}>
+        <LookTitle
+          as="h2"
+          mark={one ? "عالمك" : "3 عوالم"}
+          className={styles.title}
+        >
           اختر{" "}
         </LookTitle>
       </div>
-      <p>وبنلعبها بنفس ترتيبك</p>
+      {!one && <p>وبنلعبها بنفس ترتيبك</p>}
     </div>
   );
 }
@@ -91,6 +96,7 @@ export function HomeWorlds({
   worlds,
   signatures,
   remaining,
+  comingWorldIds,
   onSignature,
   ...selection
 }: Selection & {
@@ -98,6 +104,8 @@ export function HomeWorlds({
   signatures: Readonly<Record<string, WorldSignature>>;
   /** Questions each World still owes this player, when we know it. */
   remaining?: ReadonlyMap<string, number>;
+  /** Worlds that are shown and not yet playable here: «قريب». */
+  comingWorldIds?: ReadonlySet<string>;
   onSignature: (worldId: string, signature: WorldSignature) => void;
 }) {
   const { draft, covered, onPick, onRemove, restored } = selection;
@@ -122,7 +130,7 @@ export function HomeWorlds({
     pressedAt.current = event.timeStamp;
     const picked = placeFor(entry.id);
     if (picked) onRemove(picked.occurrenceIndex);
-    else onPick(entry);
+    else if (!comingWorldIds?.has(entry.id)) onPick(entry);
   };
 
   const turnTo = (index: number, focus = false) => {
@@ -231,6 +239,7 @@ export function HomeWorlds({
           remaining={remaining?.get(world.id)}
           occurrenceIndex={placeFor(world.id)?.occurrenceIndex}
           full={full}
+          coming={comingWorldIds?.has(world.id)}
           onPress={pickOrRemove}
           {...selection}
         />
@@ -318,6 +327,7 @@ function WorldInfo({
   remaining,
   occurrenceIndex,
   full,
+  coming = false,
   submitting,
   onPress,
 }: Selection & {
@@ -327,6 +337,7 @@ function WorldInfo({
   remaining?: number;
   occurrenceIndex?: number;
   full: boolean;
+  coming?: boolean;
 }) {
   const picked = occurrenceIndex !== undefined;
   // «ختمته! (كأس) عالم جديد بانتظارك» (owner, 2026-12-11): every question in
@@ -375,13 +386,19 @@ function WorldInfo({
       </p>
       <LookButton
         data-testid="world-pick"
-        tone={full || picked ? "quiet" : "gold"}
-        disabled={submitting || (full && !picked)}
-        aria-label={picked ? `إزالة ${world.name}` : `اختره: ${title}`}
+        tone={full || picked || coming ? "quiet" : "gold"}
+        disabled={submitting || coming || (full && !picked)}
+        aria-label={
+          coming
+            ? `قريب: ${title}`
+            : picked
+              ? `إزالة ${world.name}`
+              : `اختره: ${title}`
+        }
         onClick={(event) => onPress(event, world)}
         className={cn(styles.pick, picked && styles.unpick)}
       >
-        {picked ? "شيله" : "اختره"}
+        {coming ? "قريب" : picked ? "شيله" : "اختره"}
       </LookButton>
     </div>
   );
@@ -399,6 +416,7 @@ function Counter({
   submitting,
   onRemove,
   onStart,
+  startLabel = "كمّل لغرفة الانتظار",
 }: Selection & {
   worlds: readonly PlayableWorld[];
   landed: ReadonlySet<string>;
@@ -409,8 +427,15 @@ function Counter({
     world: worlds.find((entry) => entry.id === occurrence.worldId),
   }));
   const chosen = picked.filter(({ world }) => world).length;
-  const left = OCCURRENCE_COUNT - chosen;
+  const count = draft.occurrences.length;
+  const left = count - chosen;
   const ready = left === 0;
+  // On a phone this line is under the fold when a World could not be prepared.
+  const issueRef = useRef<HTMLParagraphElement>(null);
+  const { issue } = draft;
+  useEffect(() => {
+    if (issue) issueRef.current?.scrollIntoView?.({ block: "center" });
+  }, [issue]);
   return (
     <aside
       data-testid="world-selection-sidebar"
@@ -421,13 +446,15 @@ function Counter({
       data-ready={ready}
       className={styles.counter}
     >
-      <p className={styles.count}>
-        عوالمك{" "}
-        <span dir="ltr">
-          {chosen}/{OCCURRENCE_COUNT}
-        </span>
-      </p>
-      <ol className={styles.places}>
+      {count > 1 && (
+        <p className={styles.count}>
+          عوالمك{" "}
+          <span dir="ltr">
+            {chosen}/{count}
+          </span>
+        </p>
+      )}
+      <ol className={cn(styles.places, count === 1 && "!justify-center")}>
         {picked.map(({ occurrence, world }, index) => {
           const here = world && landed.has(world.id) ? world : undefined;
           return (
@@ -464,7 +491,7 @@ function Counter({
         data-testid="worlds-home-start"
         tone={ready ? "gold" : "quiet"}
         // Picked is not yet ready: the last World may still be getting its Scopes.
-        disabled={!isDraftComplete(draft) || submitting}
+        disabled={!isDraftComplete(draft, count) || submitting}
         onClick={onStart}
         className={styles.start}
       >
@@ -472,7 +499,7 @@ function Counter({
         {submitting
           ? "نجهّز الغرفة…"
           : ready
-            ? "كمّل لغرفة الانتظار"
+            ? startLabel
             : left === 1
               ? "باقي عالم"
               : left === 2
@@ -481,6 +508,7 @@ function Counter({
       </LookButton>
       {draft.issue && (
         <p
+          ref={issueRef}
           role="alert"
           data-testid="worlds-home-start-error"
           className={styles.issue}

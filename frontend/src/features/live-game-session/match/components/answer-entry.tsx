@@ -18,7 +18,7 @@ export type AnswerMicState =
  * A text field with a round microphone beside it. While the phone is listening
  * the microphone turns gold with a halo; nothing else moves, so a question's
  * picture stays exactly where it was. What was heard, or why an answer came
- * back, is said by `AnswerListeningPill` and `AnswerNote` above the field.
+ * back, is said by `AnswerNote` above the field.
  */
 export function AnswerEntry({
   value,
@@ -92,31 +92,6 @@ export function AnswerEntry({
         </button>
       )}
     </div>
-  );
-}
-
-/** «أسمعك…»: small, and under the question's picture — never in its place. */
-export function AnswerListeningPill({ className }: { className?: string }) {
-  return (
-    <p
-      role="status"
-      data-testid="answer-listening"
-      className={cn(
-        "inline-flex min-h-[30px] items-center gap-2 self-center rounded-full border border-[color:var(--look-line)] bg-[var(--look-lavender-soft)] px-3 text-small font-bold text-[color:var(--look-ink)]",
-        className,
-      )}
-    >
-      <span aria-hidden className="inline-flex h-5 items-center gap-[3px]">
-        {[8, 14, 20, 12, 18, 10].map((height, index) => (
-          <span
-            key={index}
-            style={{ height }}
-            className="w-1 rounded-full bg-[hsl(var(--brand-navy))] motion-safe:animate-pulse"
-          />
-        ))}
-      </span>
-      أسمعك… قلها بصوت واضح
-    </p>
   );
 }
 
