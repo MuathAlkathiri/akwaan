@@ -10,6 +10,7 @@ import {
   CLOSEST_UNIT_PLURAL_MAX_LENGTH,
 } from '../../world-content/domain/world-content.types';
 import { TEXT_CARD_MAX_LENGTH } from './bomb-text-card';
+import { pinnedMediaOf, type PinnedMedia } from './candidate-media-intent';
 import { FAMILY_BANK_ENTITY_PREFIX } from './content-identity.policy';
 import type { FamilyBankSong } from './song-sound';
 import type {
@@ -156,6 +157,11 @@ export interface FamilyBankEntry {
    */
   pictureShows?: string;
   pictureHides?: string[];
+  /**
+   * The entry's own picture, already made and stored. Given, it is the item's
+   * picture as it stands: nothing is searched for, and no model writes for it.
+   */
+  picture?: PinnedMedia;
   /**
    * A colour question («تذكّر لون باص لندن»): the part of the photo whose
    * colour is the answer. Given, that part is measured, whatever part the
@@ -366,6 +372,11 @@ export function parseFamilyBank(
       return {
         error: `${at} (${key}) needs a sentence on what its picture shows and a list of what it must not`,
       };
+    const picture = pinnedMediaOf(value.picture);
+    if (value.picture !== undefined && !picture)
+      return {
+        error: `${at} (${key}) needs a picture of {url, pageUrl, licence} with https addresses`,
+      };
     const colourTargetPart = text(value.colourTargetPart);
     if (value.colourTargetPart !== undefined && !colourTargetPart)
       return {
@@ -388,6 +399,7 @@ export function parseFamilyBank(
       ...(pictureHides.length
         ? { pictureHides: pictureHides as string[] }
         : {}),
+      ...(picture ? { picture } : {}),
       ...(colourTargetPart ? { colourTargetPart } : {}),
     };
 
@@ -1326,4 +1338,38 @@ export function isRyoBankDirectEntry(entry: FamilyBankEntry): boolean {
     !entry.slider &&
     !entry.accepted,
   );
+}
+
+/**
+ * Whether an entry fixes a whole القنبلة question on its own: its question,
+ * its picture, the answers taken and a source. Such a slot needs no model.
+ */
+export function isBombPictureBankDirectEntry(entry: FamilyBankEntry): boolean {
+  return Boolean(
+    text(entry.prompt) &&
+    entry.picture &&
+    entry.accepted?.length &&
+    entry.readings?.length &&
+    entry.subject?.length,
+  );
+}
+
+/**
+ * The picture request of an entry that carries its own picture. The library
+ * is not asked by the entry's names: «رونالدو» there is another photograph.
+ */
+export function bankPictureIntent(
+  familyKey: string,
+  entry: FamilyBankEntry,
+): Record<string, unknown> | undefined {
+  return entry.picture
+    ? {
+        slotKey: 'item-image',
+        // Unique, so no other picture answers to it. Players never see it.
+        subject: familyBankEntityId(familyKey, entry.key),
+        kind: 'other',
+        mustNotShow: [],
+        pinned: entry.picture,
+      }
+    : undefined;
 }

@@ -1,0 +1,142 @@
+/**
+ * Draws the old Ultimate Team cards of `old-cards.json`: each one whole, and
+ * once more without its rating where the question asks for it.
+ *
+ *   npm run build:fifa-old-cards -- --stand-in --only cristiano-ronaldo-fifa-22
+ *   npm run build:fifa-old-cards -- --download-pictures --limit 12
+ *
+ * `--stand-in` draws the layers as plain shapes and touches no network. The
+ * real layers are fetched only with `--download-pictures`, which needs the
+ * owner's yes, and are kept so none is fetched twice.
+ *
+ * Everything goes to `ai/workbench/artifacts/fifa-old-cards/`; nothing is
+ * stored or published. A drawn file is named by its content, so its name says
+ * nothing about the edition; `cards.json` beside them says which is which.
+ */
+import { createHash } from 'crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
+import { join, resolve } from 'path';
+import {
+  oldCardSvg,
+  type OldCardLayer,
+  type OldCardRow,
+} from '../modules/content-engine/domain/fifa-old-card';
+import { SvgRasterizer } from '../modules/content-engine/infrastructure/svg-rasterizer';
+
+const ROOT = resolve(__dirname, '../../..');
+const DATA = join(ROOT, 'content-sources/video-games/fifa/old-cards.json');
+const OUT = join(ROOT, 'ai/workbench/artifacts/fifa-old-cards');
+const LAYER_HOST = 'game-assets.fut.gg';
+const LAYERS: OldCardLayer[] = ['frame', 'face', 'nation', 'club'];
+
+type StoredRow = OldCardRow & { family: string | null };
+
+const sha = (bytes: Buffer | string): string =>
+  createHash('sha256').update(bytes).digest('hex');
+
+const STAND_IN: Record<OldCardLayer, string> = {
+  frame:
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560"><path d="M20 40 200 8 380 40V480L200 552 20 480Z" fill="#dcbf6a"/></svg>',
+  face: '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><circle cx="150" cy="110" r="70" fill="#8a7a5a"/><path d="M30 300q120-190 240 0Z" fill="#8a7a5a"/></svg>',
+  nation:
+    '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="50"><rect width="80" height="50" fill="#5b7f6b"/></svg>',
+  club: '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><circle cx="40" cy="40" r="38" fill="#6b5b7f"/></svg>',
+};
+
+/** The layers as plain shapes, for tests and for a look at the arrangement. */
+export async function standInLayers(
+  rasterizer: SvgRasterizer,
+): Promise<Record<OldCardLayer, Buffer>> {
+  const drawn = await Promise.all(
+    LAYERS.map((layer) => rasterizer.toPng(STAND_IN[layer])),
+  );
+  return Object.fromEntries(
+    LAYERS.map((layer, index) => [layer, drawn[index]]),
+  ) as Record<OldCardLayer, Buffer>;
+}
+
+async function layerBytes(url: string): Promise<Buffer> {
+  if (new URL(url).hostname !== LAYER_HOST)
+    throw new Error(`a layer must come from ${LAYER_HOST}`);
+  const kept = join(OUT, 'layers', sha(url));
+  if (existsSync(kept)) return readFileSync(kept);
+  const reply = await fetch(url);
+  if (!reply.ok) throw new Error(`HTTP ${reply.status} for a layer`);
+  const bytes = Buffer.from(await reply.arrayBuffer());
+  mkdirSync(join(OUT, 'layers'), { recursive: true });
+  writeFileSync(kept, bytes);
+  return bytes;
+}
+
+export function readOptions(args: readonly string[]): {
+  standIn: boolean;
+  only: string[];
+  limit: number;
+} {
+  const has = (flag: string) => args.includes(flag);
+  const valueOf = (flag: string) => {
+    const at = args.indexOf(flag);
+    return at < 0 ? undefined : args[at + 1];
+  };
+  if (has('--stand-in') === has('--download-pictures'))
+    throw new Error('Choose one: --stand-in or --download-pictures');
+  const limit = Number(valueOf('--limit') ?? Infinity);
+  if (!(limit > 0)) throw new Error('--limit needs a number above zero');
+  return {
+    standIn: has('--stand-in'),
+    only: valueOf('--only')?.split(',').filter(Boolean) ?? [],
+    limit,
+  };
+}
+
+async function main(): Promise<void> {
+  // On a Mac the drawing library ignores the bundled fonts unless told.
+  process.env.PANGOCAIRO_BACKEND ??= 'fontconfig';
+  const options = readOptions(process.argv.slice(2));
+  const { rows } = JSON.parse(readFileSync(DATA, 'utf8')) as {
+    rows: StoredRow[];
+  };
+  const chosen = rows
+    .filter((row) =>
+      options.only.length ? options.only.includes(row.key) : row.family,
+    )
+    .slice(0, options.limit);
+  const rasterizer = new SvgRasterizer();
+  const plain = options.standIn ? await standInLayers(rasterizer) : null;
+  mkdirSync(join(OUT, 'cards'), { recursive: true });
+  const index: Record<string, { full: string; ratingErased?: string }> = {};
+  for (const card of chosen) {
+    const layers =
+      plain ??
+      (Object.fromEntries(
+        await Promise.all(
+          LAYERS.map(async (layer) => [
+            layer,
+            await rasterizer.rasterToPng(await layerBytes(card.layers[layer])),
+          ]),
+        ),
+      ) as Record<OldCardLayer, Buffer>);
+    const save = async (eraseRating: boolean): Promise<string> => {
+      const png = await rasterizer.toPng(
+        oldCardSvg({ card, layers, eraseRating }),
+      );
+      const name = `${sha(png)}.png`;
+      writeFileSync(join(OUT, 'cards', name), png);
+      return name;
+    };
+    index[card.key] = {
+      full: await save(false),
+      ...(card.family === 'card-rating'
+        ? { ratingErased: await save(true) }
+        : {}),
+    };
+  }
+  writeFileSync(join(OUT, 'cards.json'), JSON.stringify(index, null, 1));
+  console.log(`drew ${chosen.length} card(s) in ${OUT}`);
+}
+
+if (require.main === module)
+  main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  });

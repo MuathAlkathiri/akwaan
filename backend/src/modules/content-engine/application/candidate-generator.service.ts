@@ -141,7 +141,9 @@ import {
   applyFamilyBankEntry,
   colourTargetNote,
   bankEntryCardText,
+  bankPictureIntent,
   familyBankSliderMode,
+  isBombPictureBankDirectEntry,
   isClosestBankDirectEntry,
   isRyoBankDirectEntry,
   type FamilyBankEntry,
@@ -2825,9 +2827,10 @@ export class CandidateGeneratorService {
         if (isComposedFamily(slot?.familyKey))
           return Boolean(this.composedVisuals);
         if (bombClip.plans.has(ordinal)) return true;
+        const banked = bank.plans.get(ordinal);
+        if (banked && isBombPictureBankDirectEntry(banked.entry)) return true;
         if (slot?.evidenceType !== 'none') return false;
         if (!slot.variantPrompt?.trim()) return false;
-        const banked = bank.plans.get(ordinal);
         if (!banked) return false;
         const { entry } = banked;
         return (
@@ -2848,11 +2851,13 @@ export class CandidateGeneratorService {
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
         if (songSound.plans.has(ordinal)) return true;
-        if (slot?.evidenceType !== 'none') return false;
+        const banked = bank.plans.get(ordinal);
+        // An entry that carries its own picture needs no writer either.
+        if (slot?.evidenceType !== 'none' && !banked?.entry.picture)
+          return false;
         if (isComposedFamily(slot.familyKey)) return false;
         if (isSongLengthSlot(input.context.mechanicKey, slot.familyKey))
           return false;
-        const banked = bank.plans.get(ordinal);
         if (!banked || !isClosestBankDirectEntry(banked.entry)) return false;
         return (
           (slot.closestSliderMode ?? 'numeric-range') ===
@@ -2873,8 +2878,9 @@ export class CandidateGeneratorService {
         if (songSound.plans.has(ordinal) || bankSongs.has(ordinal)) return true;
         if (isComposedFamily(slot?.familyKey))
           return Boolean(this.composedVisuals);
-        if (slot?.evidenceType !== 'none') return false;
         const banked = bank.plans.get(ordinal);
+        if (slot?.evidenceType !== 'none' && !banked?.entry.picture)
+          return false;
         return Boolean(banked && isRyoBankDirectEntry(banked.entry));
       });
     // «تقليد الصوت» from the Scope's pinned clips (voice-mimic-clips.data.ts):
@@ -3452,6 +3458,16 @@ export class CandidateGeneratorService {
                 )
                   return { draft: {}, factualClaims: [] };
                 const entry = bank.plans.get(ordinal)!.entry;
+                if (isBombPictureBankDirectEntry(entry))
+                  return {
+                    draft: applyFamilyBankEntry({}, entry, seedId),
+                    factualClaims: familyBankClaims(entry),
+                    authoring: {
+                      concept: entry.brief,
+                      angle: 'identify',
+                      bankDirect: true,
+                    },
+                  };
                 const cardText = bankEntryCardText(entry)!;
                 const slotPrompt = slot.variantPrompt!.trim();
                 return {
@@ -3913,10 +3929,13 @@ export class CandidateGeneratorService {
         // («commonly cited as about 62 km/h»).
         // The part of a photo whose colour is the answer is the entry's too.
         const { colourTargetPart } = banked.entry;
+        // The entry's own picture, in place of any the model asked for.
+        const ownPicture = bankPictureIntent(banked.familyKey, banked.entry);
         authoring = {
           ...(authoring ?? {}),
           concept: banked.entry.brief,
           ...(colourTargetPart ? { colourTargetPart } : {}),
+          ...(ownPicture ? { mediaIntent: ownPicture } : {}),
         } as typeof authoring;
         factualClaims = familyBankClaims(banked.entry);
         draft = applyFamilyBankEntry(
@@ -4110,7 +4129,12 @@ export class CandidateGeneratorService {
       // «Ganton» map). See `familyBankLibraryNames`.
       const bankIntent = (mergedAuthoring as { mediaIntent?: unknown })
         .mediaIntent;
-      if (banked && bankIntent && typeof bankIntent === 'object') {
+      if (
+        banked &&
+        !banked.entry.picture &&
+        bankIntent &&
+        typeof bankIntent === 'object'
+      ) {
         const { names, aliases } = familyBankLibraryNames(banked.entry);
         // What the picture must show, and must not, is the entry's to say.
         const { pictureShows, pictureHides } = banked.entry;
