@@ -56,8 +56,12 @@ export const SAME_IDEA_LIMITS = {
   groupPerBatch: 1,
   /** A drawn family outside every group: its templates carry two, not three. */
   drawnFamilyPerBatch: 2,
-  /** A family that asks about things (years, episodes) changes with the thing. */
-  subjectFamilyPerBatch: 5,
+  /**
+   * A family that asks about things (songs, years, episodes) changes with the
+   * thing, but its question does not: five years and five view counts in ten
+   * read as two questions (Music, 2026-12-31).
+   */
+  subjectFamilyPerBatch: 4,
   /** The same for a big batch: no family fills more than a third of it. */
   subjectFamilyShare: 1 / 3,
   /** Waiting + published in the World: one for each of five Matches, one spare. */

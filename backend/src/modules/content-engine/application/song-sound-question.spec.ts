@@ -438,7 +438,7 @@ describe('planning a batch', () => {
     expect((await planOf(service, ['odd-singer-out'])).unplanned).toEqual([0]);
   });
 
-  it('buys nothing for a batch the Scope cannot fill', async () => {
+  it('buys nothing where the Scope can make no question', async () => {
     const { service, generateText } = setUp({ library: LIBRARY.slice(0, 3) });
     const { unplanned } = await planOf(service, ['mixed-songs']);
     expect(unplanned).toEqual([0]);
@@ -491,7 +491,12 @@ const slotOf = (familyKey: string, slotIndex: number) => {
 };
 
 describe('from the catalog to the screen', () => {
-  const generate = async (mechanicKey: string, over: World = {}) => {
+  const generate = async (
+    mechanicKey: string,
+    over: World = {},
+    asked?: SongSoundFamilyKey[],
+    replacement?: { firstOrdinal: number; slotIndexes: number[] },
+  ) => {
     const sounds = setUp(over);
     const updateOne = jest.fn<unknown, [unknown, unknown]>(() => ({
       exec: async () => ({ matchedCount: 1 }),
@@ -517,9 +522,9 @@ describe('from the catalog to the screen', () => {
       none,
       sounds.service,
     );
-    const keys = ALL.filter(
-      (key) => SONG_SOUND_FAMILIES[key].mechanicKey === mechanicKey,
-    );
+    const keys =
+      asked ??
+      ALL.filter((key) => SONG_SOUND_FAMILIES[key].mechanicKey === mechanicKey);
     const answerMode =
       mechanicKey === 'closest' ? 'closest' : 'multiple_choice';
     const saved = await generator.generate({
@@ -527,6 +532,7 @@ describe('from the catalog to the screen', () => {
       leaseEpoch: 1,
       attempt: 1,
       count: keys.length,
+      ...(replacement ? { replacement: { round: 1, ...replacement } } : {}),
       answerMode,
       context: {
         worldKey: 'music',
@@ -590,9 +596,46 @@ describe('from the catalog to the screen', () => {
     });
   });
 
+  it('writes the questions there are songs for, each under its own slot', async () => {
+    // One song has a counted phrase, so the second of them has none.
+    const asked: SongSoundFamilyKey[] = [
+      'phrase-count',
+      'phrase-count',
+      'release-year',
+      'view-count',
+    ];
+    const familiesOf = (written: Array<Record<string, unknown>>) =>
+      written.map(
+        ({ assignedSlot }) =>
+          assignedSlot as { familyKey: string; slotIndex: number },
+      );
+    const { saved, written, writer } = await generate('closest', {}, asked);
+    expect(saved.map(({ ordinal }) => ordinal)).toEqual([0, 1, 2]);
+    expect(
+      familiesOf(written).map((slot) => [slot.slotIndex, slot.familyKey]),
+    ).toEqual([
+      [0, 'phrase-count'],
+      [2, 'release-year'],
+      [3, 'view-count'],
+    ]);
+    expect(writer).not.toHaveBeenCalled();
+    // The same in a replacement round, which stands in for other slots.
+    const round = await generate('closest', {}, asked, {
+      firstOrdinal: 6,
+      slotIndexes: [1, 4, 5, 9],
+    });
+    expect(round.saved.map(({ ordinal }) => ordinal)).toEqual([6, 7, 8]);
+    expect(familiesOf(round.written).map(({ slotIndex }) => slotIndex)).toEqual(
+      [1, 5, 9],
+    );
+  });
+
   it('is refused by name when the songs run out', async () => {
     await expect(
-      generate('read-your-opponent', { library: LIBRARY.slice(0, 2) }),
+      generate('read-your-opponent', { library: LIBRARY.slice(0, 2) }, [
+        'mixed-songs',
+        'mixed-songs',
+      ]),
     ).rejects.toThrow(/approve more songs/);
   });
 });

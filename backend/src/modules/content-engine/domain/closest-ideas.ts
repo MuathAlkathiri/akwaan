@@ -12,16 +12,18 @@ const isDrawn = (familyKey: string): boolean =>
 
 /**
  * How many questions of a «مين أقرب» batch of `count` may share this family's
- * idea. Families the owner named are what they asked for, so only a group
- * still holds there.
+ * idea. The one family a person named is what they asked for, so only a group
+ * still holds there; of several they named, none may fill the batch alone. A
+ * drawn family they named keeps no limit of its own.
  */
 export function closestIdeaCap(
   familyKey: string,
   count: number,
-  named = false,
+  named = 0,
 ): number {
   if (sameIdeaGroupOf(familyKey)) return SAME_IDEA_LIMITS.groupPerBatch;
-  if (named) return Number.POSITIVE_INFINITY;
+  if (named === 1 || (named && isDrawn(familyKey)))
+    return Number.POSITIVE_INFINITY;
   if (isDrawn(familyKey)) return SAME_IDEA_LIMITS.drawnFamilyPerBatch;
   return Math.max(
     SAME_IDEA_LIMITS.subjectFamilyPerBatch,

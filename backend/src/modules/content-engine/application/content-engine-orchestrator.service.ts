@@ -738,6 +738,7 @@ export class ContentEngineOrchestratorService {
       let taste = (persisted?.[APPROVED_PLAN_CHECKPOINT_STAGE]?.approvedTaste ??
         leased?.[APPROVED_PLAN_CHECKPOINT_STAGE]?.approvedTaste) as
         BatchTaste | undefined;
+      let cameShort = false;
       const write = async (
         over: Pick<GenerateInput, 'count' | 'generationPlan'> &
           Partial<GenerateInput>,
@@ -763,7 +764,7 @@ export class ContentEngineOrchestratorService {
         // What the owner loved is shown to be learnt from, never copied: last
         // in the list, where its limit cuts nothing off.
         const loved = new Set(taste?.avoid);
-        await this.generator.generate({
+        const written = await this.generator.generate({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
           attempt: job.attempts,
@@ -789,6 +790,8 @@ export class ContentEngineOrchestratorService {
             ...loved,
           ],
         });
+        // Fewer than asked, and no error: the Scope's real songs ran out.
+        cameShort = (written?.length ?? over.count) < over.count;
       };
 
       const rounds: ReplacementRound[] = [
@@ -852,11 +855,7 @@ export class ContentEngineOrchestratorService {
             rounds.length + 1,
           );
           // With no batch at all there is nothing to replace.
-          if (
-            !next ||
-            !rows.length ||
-            rounds.length >= MAX_REPLACEMENT_ROUNDS
-          )
+          if (!next || !rows.length || rounds.length >= MAX_REPLACEMENT_ROUNDS)
             break;
           const spent = await this.spentSearchService(creditBatch);
           if (spent) noteCreditsSpent(spent);
@@ -887,12 +886,11 @@ export class ContentEngineOrchestratorService {
           // unknown, so the round is spent, never bought twice.
           const paid =
             resuming &&
-            (
-              await this.budget.reservationIds(job.jobId, 'generation')
-            ).some((id) =>
-              id.startsWith(
-                replacementReservationPrefix(job.jobId, round.round),
-              ),
+            (await this.budget.reservationIds(job.jobId, 'generation')).some(
+              (id) =>
+                id.startsWith(
+                  replacementReservationPrefix(job.jobId, round.round),
+                ),
             );
           if (paid) {
             stoppedBy = 'generation';
@@ -952,6 +950,7 @@ export class ContentEngineOrchestratorService {
         if (!(await evaluate(round.firstOrdinal))) return;
       }
       rows = await this.rows(job.jobId);
+      if (cameShort) stoppedBy ??= 'used_up';
       const shortfall = shortfallOf(rows, expectedCount, stoppedBy);
       // Every surviving candidate still requires authoritative human approval.
       await this.endInReview({
@@ -1092,10 +1091,9 @@ export class ContentEngineOrchestratorService {
     }
     // The job's own candidates are compared as a batch, never as history.
     if (screenSession) {
-      screenSession.historicalRecords =
-        screenSession.historicalRecords.filter(
-          (record) => record.jobId !== job.jobId,
-        );
+      screenSession.historicalRecords = screenSession.historicalRecords.filter(
+        (record) => record.jobId !== job.jobId,
+      );
     }
     const needsScreening = (row: EngineCandidateDocument) =>
       row.status === 'generated' ||
@@ -1280,9 +1278,7 @@ export class ContentEngineOrchestratorService {
         );
       await this.updateCandidate(job, String(row._id), {
         factVerification: result,
-        ...(result.state === 'CONTRADICTED'
-          ? { status: 'fact_blocked' }
-          : {}),
+        ...(result.state === 'CONTRADICTED' ? { status: 'fact_blocked' } : {}),
       });
     }
   }
@@ -1419,9 +1415,13 @@ export class ContentEngineOrchestratorService {
         error instanceof PricingUnavailableError
         ? 'budget'
         : error instanceof CandidateParseError &&
-            error.code === FIRST_NOTE_SONGS_EXHAUSTED
+            (error.code === FIRST_NOTE_SONGS_EXHAUSTED ||
+              error.code === 'SONG_SOUND_SONGS_EXHAUSTED')
           ? 'used_up'
-          : 'generation';
+          : error instanceof CandidateParseError &&
+              error.code === 'SONG_SOUND_STORE_INCOMPLETE'
+            ? 'service_down'
+            : 'generation';
     }
   }
 
@@ -1480,9 +1480,10 @@ export class ContentEngineOrchestratorService {
       return false;
     }
     const closestMode = (
-      (row.draft as { mechanicPayload?: { closestSlider?: { mode?: unknown } } } | null)
-        ?.mechanicPayload?.closestSlider?.mode
-    );
+      row.draft as {
+        mechanicPayload?: { closestSlider?: { mode?: unknown } };
+      } | null
+    )?.mechanicPayload?.closestSlider?.mode;
     if (closestMode === 'colour-hue' || closestMode === 'voice-mimic') {
       return false;
     }
@@ -1560,7 +1561,9 @@ export class ContentEngineOrchestratorService {
     // Only once the engine could have looked: with enrichment off the
     // misconfiguration is what needs fixing, not every question.
     const enrichmentLive =
-      enrich && flags.enrichment && Boolean(this.mediaEnrichment?.isAvailable());
+      enrich &&
+      flags.enrichment &&
+      Boolean(this.mediaEnrichment?.isAvailable());
     const parksMissingMedia =
       enrichmentLive ||
       (enrich &&
@@ -1652,11 +1655,11 @@ export class ContentEngineOrchestratorService {
         ? { mediaPlan: outcome.mediaPlan }
         : {};
 
-      const oddPieceIntent = (
-        (row.authoring as Record<string, unknown> | undefined)
-          ?.oddPieceMediaIntent ??
-        (row.draft as Record<string, unknown> | undefined)?.oddPieceMediaIntent
-      ) as OddPieceMediaIntent | undefined;
+      const oddPieceIntent = ((
+        row.authoring as Record<string, unknown> | undefined
+      )?.oddPieceMediaIntent ??
+        (row.draft as Record<string, unknown> | undefined)
+          ?.oddPieceMediaIntent) as OddPieceMediaIntent | undefined;
 
       if (
         mayEnrich &&

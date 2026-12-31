@@ -751,7 +751,7 @@ export function allocateCreativeSlots(
       ? closestIdeaCap(
           familyKey,
           count,
-          Boolean(input.scopeConstraints?.allowedFamilyKeys?.length),
+          input.scopeConstraints?.allowedFamilyKeys?.length,
         )
       : Number.POSITIVE_INFINITY;
   /** What the batch can hold when each family gives `slotsOf` it. */

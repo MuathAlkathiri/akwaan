@@ -417,8 +417,8 @@ export class SongSoundQuestionService {
       subject.forEach(({ id }) => taken.add(id));
       waiting.push({ ordinal, familyKey, subject });
     }
-    // Nothing is spent on a batch the Scope cannot fill.
-    if (unplanned.length) return { plans, unplanned, withoutSound };
+    // Nothing is spent where the Scope can make no question.
+    if (!waiting.length) return { plans, unplanned, withoutSound };
 
     const timesUsed = new Map(uses);
     waiting.forEach(({ subject }) =>

@@ -72,10 +72,10 @@ describe('one idea in a «مين أقرب» batch', () => {
     expect(draw([...PERCENT, 'thread-length'], 3)).toHaveLength(3);
   });
 
-  it('holds a family about things to five, and a big batch to a third', () => {
+  it('holds a family about things to four, and a big batch to a third', () => {
     expect(() => draw(['aircraft-number'], 10)).toThrow(
       expect.objectContaining({
-        details: expect.objectContaining({ maxTargetCount: 5 }),
+        details: expect.objectContaining({ maxTargetCount: 4 }),
       }),
     );
     expect(draw(['a-year', 'b-year', 'c-year'], 30)).toHaveLength(30);
@@ -90,6 +90,24 @@ describe('one idea in a «مين أقرب» batch', () => {
       expect.objectContaining({
         details: expect.objectContaining({ maxTargetCount: 1 }),
       }),
+    );
+  });
+
+  it('fills no batch with two of the several families a person named', () => {
+    const named = (allowedFamilyKeys: string[]) => ({
+      scopeConstraints: { allowedFamilyKeys },
+    });
+    const keys = ['release-year', 'view-count', 'phrase-count'];
+    expect(() => draw(keys, 10, named(keys.slice(0, 2)))).toThrow(
+      expect.objectContaining({
+        details: expect.objectContaining({ maxTargetCount: 8 }),
+      }),
+    );
+    const drawn = draw(keys, 10, named(keys));
+    for (const key of keys)
+      expect(drawn.filter((one) => one === key).length).toBeLessThanOrEqual(4);
+    expect(draw(['release-year'], 10, named(['release-year']))).toHaveLength(
+      10,
     );
   });
 

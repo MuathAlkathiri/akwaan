@@ -243,8 +243,22 @@ describeIf('عالم الدول question families', () => {
       count,
       difficultyQuotas: { medium: count },
       catalog: only(scopeKey, familyKeys),
-      // Named: a whole bank is written at once here.
-      scopeConstraints: { allowedFamilyKeys: familyKeys },
+      // A whole bank is written at once here, more than one batch may ask.
+      scopeConstraints:
+        count ===
+        familyKeys.reduce(
+          (sum, key) => sum + familyOf(scopeKey, key).capacity!,
+          0,
+        )
+          ? {
+              exactFamilyDistribution: Object.fromEntries(
+                familyKeys.map((key) => [
+                  key,
+                  familyOf(scopeKey, key).capacity!,
+                ]),
+              ),
+            }
+          : { allowedFamilyKeys: familyKeys },
       seed: `${scopeKey}-${mechanicKey}`,
     }).slots;
 
