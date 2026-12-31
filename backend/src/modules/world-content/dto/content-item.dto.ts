@@ -155,7 +155,13 @@ export class ContentItemRevealMediaDto {
   @ApiProperty({ type: [ContentItemRevealAssetDto] })
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => ContentItemRevealAssetDto)
+  // Only a sound may be the longer one; a video keeps its own limit.
+  @Type((options) =>
+    (options?.object as { type?: unknown } | undefined)?.type ===
+    ContentMediaType.AUDIO
+      ? ContentItemRevealAssetDto
+      : ContentItemMediaAssetDto,
+  )
   assets: ContentItemRevealAssetDto[];
 }
 

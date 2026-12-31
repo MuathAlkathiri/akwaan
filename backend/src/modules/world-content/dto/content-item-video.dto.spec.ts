@@ -45,6 +45,9 @@ describe('a content item clip on the wire', () => {
     await expect(
       check(ContentItemRevealMediaDto, sound(60_001)),
     ).rejects.toThrow();
+    await expect(
+      check(ContentItemRevealMediaDto, clip(15_001)),
+    ).rejects.toThrow();
   });
 
   it('keeps a web link as the clip source and refuses anything else', async () => {
