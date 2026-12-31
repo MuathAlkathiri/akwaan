@@ -3,10 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { TeamSlot } from "@/lib/team-identity";
 import { ERASER_BLOCKS_PER_ROUND } from "../match/eraser.presentation";
+import {
+  QuestionFrame,
+  QuestionSheet,
+} from "../match/components/stage/question-frame";
 import { EraserBoard, type BoardHand } from "./eraser-board";
 import { BLOCKS, SIZE } from "./eraser-canvas";
 import {
-  EraserPhonePage,
+  EraserPageStage,
   RubberLeft,
   type PhoneTimer,
 } from "./eraser-phone-parts";
@@ -131,36 +135,28 @@ export function EraserRivalPhone({
         ? `الممحاة ترتاح ${Math.max(1, Math.ceil(restMs / 1000))}`
         : "امسحوا قبل ما يعرفونها";
   return (
-    <EraserPhonePage
-      testId="eraser-phone-rival"
-      {...(timer ? { timer } : {})}
-      title={word}
-      line={line}
-    >
-      <div className={styles.fit}>
+    <QuestionFrame testId="eraser-phone-rival" className={styles.page}>
+      <EraserPageStage {...(timer ? { timer } : {})} title={word} line={line}>
         <EraserBoard
           drawing={drawing}
           rivalSlot={slot}
           label="رسمة الخصم"
           rubber={finger}
           hand={hand}
-          className={resting || left <= 0 ? "opacity-70" : undefined}
+          className={resting || left <= 0 ? "opacity-85" : undefined}
         />
-      </div>
-      <div
-        data-testid="eraser-budget"
-        className="flex h-[clamp(52px,8dvh,64px)] flex-none items-center gap-3.5 rounded-[18px] bg-white px-4 text-[18px] font-bold"
-      >
-        <span className="flex-none">باقي من الممحاة</span>
-        <RubberLeft
-          left={left}
-          tint={`hsl(var(--team-${slot}-base))`}
-          label="باقي"
-        />
-        <strong className="akwaan-numeral min-w-[1.4em] flex-none text-center text-[26px] font-extrabold [font-family:var(--look-number-font)]">
-          {left}
-        </strong>
-      </div>
-    </EraserPhonePage>
+      </EraserPageStage>
+      <QuestionSheet className={styles.sheet}>
+        <div data-testid="eraser-budget" className={styles.budget}>
+          <span>باقي من الممحاة</span>
+          <RubberLeft
+            left={left}
+            tint={`hsl(var(--team-${slot}-base))`}
+            label="باقي"
+          />
+          <strong className="akwaan-numeral">{left}</strong>
+        </div>
+      </QuestionSheet>
+    </QuestionFrame>
   );
 }

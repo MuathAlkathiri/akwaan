@@ -5,11 +5,15 @@ import { BidiText } from "@/components/akwaan/bidi-text";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { ERASER_GUESS_LENGTH } from "../match/eraser.presentation";
-import { PHONE_FIELD } from "../components/phone-look";
+import {
+  QuestionField,
+  QuestionFrame,
+  QuestionSheet,
+} from "../match/components/stage/question-frame";
 import { EraserBoard } from "./eraser-board";
 import {
-  EraserPhonePage,
-  GuardBar,
+  EraserPageStage,
+  GuardTray,
   type PhoneTimer,
 } from "./eraser-phone-parts";
 import styles from "./eraser.module.css";
@@ -38,7 +42,9 @@ export function WordLetters({
       role="img"
       aria-label={`الكلمة ${letters.filter((letter) => letter !== " ").length} حروف`}
       data-testid="eraser-letters"
+      data-large={large}
       className={cn(
+        styles.letters,
         "flex flex-wrap items-center justify-center",
         large ? "gap-x-8 gap-y-2" : "gap-x-5 gap-y-1.5",
       )}
@@ -69,8 +75,8 @@ export function WordLetters({
 }
 
 /**
- * A guesser's phone: the field first, where a keyboard cannot cover it, then
- * the last wrong guess, the letters, and the drawing as it is made.
+ * A guesser's phone: the drawing as it is made, the letters over it, and the
+ * field under it. The frame stands on the keyboard, so typing hides neither.
  */
 export function EraserGuesserPhone({
   drawing,
@@ -119,65 +125,73 @@ export function EraserGuesserPhone({
     field.current?.focus();
   };
   return (
-    <EraserPhonePage
-      testId="eraser-phone-guesser"
-      {...(timer ? { timer } : {})}
-      title="وش الرسمة؟"
-      line={worth}
-    >
-      <form ref={form} onSubmit={submit} className="flex flex-none gap-2">
-        <input
-          ref={field}
-          data-testid="eraser-guess"
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          maxLength={ERASER_GUESS_LENGTH}
-          autoComplete="off"
-          autoCorrect="off"
-          enterKeyHint="send"
-          placeholder="اكتبوا تخمينكم"
-          aria-label="تخمينكم"
-          className={cn(
-            PHONE_FIELD,
-            "h-[54px] min-w-0 flex-1 px-4 text-[19px]",
-          )}
-        />
-        <button
-          type="submit"
-          data-testid="eraser-guess-send"
-          disabled={!connected || !text.trim()}
-          className="flex h-[54px] flex-none items-center justify-center rounded-[18px] bg-[var(--look-gold)] px-5 text-[21px] font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)] disabled:opacity-60"
-        >
-          خمّنوا
-        </button>
-      </form>
-      <p
-        role="status"
-        className="m-0 -mt-1 h-6 flex-none text-center text-[16px] font-bold leading-6 text-[color:var(--look-on-soft)]"
+    <QuestionFrame testId="eraser-phone-guesser" className={styles.page}>
+      <EraserPageStage
+        {...(timer ? { timer } : {})}
+        title="وش الرسمة؟"
+        line={worth}
+        aside={
+          <p role="status" className={styles.miss}>
+            {lastWrong && (
+              <>
+                «<BidiText>{lastWrong.text}</BidiText>» مو هي
+              </>
+            )}
+          </p>
+        }
+        letters={<WordLetters letters={letters} />}
       >
-        {lastWrong && (
-          <>
-            «<BidiText>{lastWrong.text}</BidiText>» مو هي
-          </>
-        )}
-      </p>
-      <WordLetters letters={letters} />
-      <div className={styles.fit}>
         <EraserBoard
           drawing={drawing}
           rivalSlot={rivalSlot}
           label="الرسمة"
           rubber={drawing.rubber}
         />
-      </div>
-      {holdsGuard && (
-        <GuardBar
-          rival={drawing.rival}
-          elapsedMs={elapsedMs}
-          tint={`hsl(var(--team-${rivalSlot}-base))`}
-          onGuard={() => drawing.client?.guard()}
-        />
-      )}
-    </EraserPhonePage>
+      </EraserPageStage>
+      <QuestionSheet
+        className={styles.sheet}
+        {...(holdsGuard
+          ? {
+              tray: (
+                <GuardTray
+                  rival={drawing.rival}
+                  elapsedMs={elapsedMs}
+                  tint={`hsl(var(--team-${rivalSlot}-base))`}
+                  onGuard={() => drawing.client?.guard()}
+                />
+              ),
+            }
+          : {})}
+      >
+        <form ref={form} onSubmit={submit} className={styles.guess}>
+          <QuestionField>
+            <label>
+              <span className="sr-only">تخمينكم</span>
+              <input
+                ref={field}
+                data-testid="eraser-guess"
+                value={text}
+                onChange={(event) => setText(event.target.value)}
+                maxLength={ERASER_GUESS_LENGTH}
+                autoComplete="off"
+                autoCorrect="off"
+                enterKeyHint="send"
+                placeholder="اكتبوا تخمينكم"
+              />
+            </label>
+            <button
+              type="submit"
+              data-testid="eraser-guess-send"
+              disabled={!connected || !text.trim()}
+              // The field keeps the keyboard: without it the page would grow
+              // back and carry this button away from under the finger.
+              onMouseDown={(event) => event.preventDefault()}
+            >
+              خمّنوا
+            </button>
+          </QuestionField>
+        </form>
+      </QuestionSheet>
+    </QuestionFrame>
   );
 }

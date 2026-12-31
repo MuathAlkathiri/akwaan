@@ -4,14 +4,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import look from "@/components/look/look.module.css";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
-import { cn } from "@/lib/utils";
 import { EraserBoard } from "../eraser/eraser-board";
 import { EraserDrawerPhone } from "../eraser/eraser-drawer-phone";
 import {
   EraserGuesserPhone,
   WordLetters,
 } from "../eraser/eraser-guesser-phone";
-import { EraserPhonePage } from "../eraser/eraser-phone-parts";
 import { EraserRivalPhone } from "../eraser/eraser-rival-phone";
 import {
   DrawingSide,
@@ -46,6 +44,21 @@ import {
 import { DeciderHighlight } from "../match/components/stage/decider-highlight";
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
 import {
+  QuestionButton,
+  QuestionCharacter,
+  QuestionFrame,
+  QuestionLine,
+  QuestionPrompt,
+  QuestionSheet,
+  QuestionStage,
+  QuestionStamp,
+  QuestionTitle,
+  QuestionTray,
+  QuestionWaiting,
+  SeamRing,
+} from "../match/components/stage/question-frame";
+import { QuestionNavTray } from "../match/components/stage/question-moments";
+import {
   NavigatorCta,
   PlayField,
   type FieldTeam,
@@ -72,7 +85,7 @@ import type { GameplayRuntimeSnapshot, LiveSessionSnapshot } from "../model";
 import { navigatorName, readNavigator } from "./closest-view-model";
 import { PLAYER_CHARACTERS } from "./player-characters";
 import { StandingPhone } from "./travel-call-tv-screen";
-import { TravelCallButton, TravelCallStill } from "./travel-call-phone-screen";
+import type { PhoneNav } from "./ryo-phone-screen";
 
 /** Who draws when a team has one player: an Akwaan character. */
 const CHARACTER = PLAYER_CHARACTERS.astronaut!.label;
@@ -309,58 +322,71 @@ export function EraserGameplayPanel({
   if (phone) {
     const ownTeamId =
       view.actorTeamId ?? person(participantId)?.teamId ?? undefined;
+    const ownSlot = slotOf(ownTeamId);
     const clock = timer ? { timer } : {};
+    const seam = timer ? { timer: <SeamRing {...timer} /> } : {};
     if (revealed && reveal) {
       const own = ownTeamId ? (reveal.points[ownTeamId] ?? 0) : 0;
+      const nav: PhoneNav = can(ERASER_ADVANCE_COMMAND)
+        ? {
+            kind: "button",
+            label: nextLabel,
+            onClick: advance,
+            busy: !connected || pending === "advance",
+          }
+        : navName && navigator
+          ? {
+              kind: "line",
+              text: personPhrase("moving", navName),
+              slot: slotOf(navigator.teamId),
+              ...(navigatorPerson?.avatarKey
+                ? { avatarKey: navigatorPerson.avatarKey }
+                : {}),
+            }
+          : { kind: "none" };
       return (
-        <EraserPhonePage
-          testId="eraser-phone-reveal"
-          title={reveal.word ?? "وش الرسمة؟"}
-          line={eraserRoundLine(reveal, {
-            drawTeam: teamName(reveal.drawTeamId),
-            eraseTeam: teamName(reveal.eraseTeamId),
-          })}
-        >
-          <div className={styles.fit}>
-            <EraserBoard
-              drawing={drawing}
-              rivalSlot={slotOf(reveal.eraseTeamId)}
-              label="الرسمة كاملة"
-              reveal
+        <QuestionFrame testId="eraser-phone-reveal">
+          <QuestionStage
+            className={styles.revealed}
+            board={
+              <>
+                <QuestionTitle main>
+                  <BidiText>{reveal.word ?? "وش الرسمة؟"}</BidiText>
+                </QuestionTitle>
+                <QuestionLine>
+                  <BidiText>
+                    {eraserRoundLine(reveal, {
+                      drawTeam: teamName(reveal.drawTeamId),
+                      eraseTeam: teamName(reveal.eraseTeamId),
+                    })}
+                  </BidiText>
+                </QuestionLine>
+                <div className={styles.fit}>
+                  <EraserBoard
+                    drawing={drawing}
+                    rivalSlot={slotOf(reveal.eraseTeamId)}
+                    label="الرسمة كاملة"
+                    reveal
+                  />
+                </div>
+                {own > 0 ? (
+                  <QuestionStamp testId="eraser-phone-points">
+                    لكم {eraserPointsLabel(own)}
+                  </QuestionStamp>
+                ) : (
+                  <QuestionLine testId="eraser-phone-points">
+                    <b>{eraserPointsLabel(0)}</b>
+                  </QuestionLine>
+                )}
+              </>
+            }
+          />
+          {nav.kind !== "none" && (
+            <QuestionSheet
+              tray={<QuestionNavTray nav={nav} testId="eraser-phone-next" />}
             />
-          </div>
-          <strong
-            data-testid="eraser-phone-points"
-            className={cn(
-              "flex-none self-center rounded-full px-7 text-[clamp(24px,7.4vw,32px)] font-normal leading-[1.55] [font-family:var(--look-title-font)]",
-              own > 0
-                ? "bg-[var(--look-right)] text-white"
-                : "bg-white text-[color:var(--look-ink)]",
-            )}
-          >
-            {own > 0 ? `لكم ${eraserPointsLabel(own)}` : eraserPointsLabel(0)}
-          </strong>
-          {can(ERASER_ADVANCE_COMMAND) ? (
-            <TravelCallButton
-              testId="eraser-phone-next"
-              onClick={advance}
-              disabled={!connected || pending === "advance"}
-            >
-              {nextLabel}
-            </TravelCallButton>
-          ) : navName && navigator ? (
-            <TravelCallStill
-              person={{
-                slot: slotOf(navigator.teamId),
-                ...(navigatorPerson?.avatarKey
-                  ? { avatarKey: navigatorPerson.avatarKey }
-                  : {}),
-              }}
-            >
-              {personPhrase("moving", navName)}
-            </TravelCallStill>
-          ) : null}
-        </EraserPhonePage>
+          )}
+        </QuestionFrame>
       );
     }
     if (live && view.role === "drawer" && view.word) {
@@ -414,52 +440,67 @@ export function EraserGameplayPanel({
     const erases = ownTeamId !== undefined && ownTeamId === view.eraseTeamId;
     if (live) {
       return (
-        <EraserPhonePage
-          testId="eraser-phone-watch"
-          title={erases ? rubberLine : drawerLine}
-          line={erases ? "فريقكم يمسح، والكلمة سر" : "تابعوا الرسمة"}
-          {...clock}
-        >
-          <div className={styles.fit}>
-            <EraserBoard
-              drawing={drawing}
-              rivalSlot={rivalSlot}
-              label="الرسمة"
-              rubber={drawing.rubber}
-            />
-          </div>
-        </EraserPhonePage>
+        <QuestionFrame testId="eraser-phone-watch">
+          <QuestionStage
+            className={styles.watched}
+            board={
+              <div className={styles.fit}>
+                <EraserBoard
+                  drawing={drawing}
+                  rivalSlot={rivalSlot}
+                  label="الرسمة"
+                  rubber={drawing.rubber}
+                />
+              </div>
+            }
+          />
+          <QuestionSheet {...seam} className={styles.watcher ?? ""}>
+            <QuestionWaiting
+              main
+              slot={ownSlot}
+              title={<bdi>{erases ? rubberLine : drawerLine}</bdi>}
+            >
+              <QuestionLine>
+                {erases ? "فريقكم يمسح، والكلمة سر" : "تابعوا الرسمة"}
+              </QuestionLine>
+            </QuestionWaiting>
+          </QuestionSheet>
+        </QuestionFrame>
       );
     }
     if (view.phase === "choosing" && view.offer.length) {
       return (
-        <EraserPhonePage
-          testId="eraser-phone-choose"
-          title="وش بترسمون؟"
-          line="بدون حروف ولا أرقام"
-          {...clock}
-        >
-          <div className="flex min-h-0 flex-1 flex-col justify-center gap-4">
-            {view.offer.map((word, index) => (
-              <button
-                key={word}
-                type="button"
-                data-testid={`eraser-word-${index}`}
-                disabled={!connected || pending !== undefined}
-                onClick={() =>
-                  send(
-                    ERASER_PICK_COMMAND,
-                    { roundIndex: view.roundIndex, index },
-                    "pick",
-                  )
-                }
-                className="box-border flex min-h-[clamp(110px,22dvh,170px)] w-full items-center justify-center rounded-[26px] bg-[var(--look-gold)] px-5 text-center text-[clamp(32px,10.5vw,46px)] font-normal leading-[1.4] text-[color:var(--look-ink)] [font-family:var(--look-title-font)] disabled:opacity-60"
-              >
-                <BidiText>{word}</BidiText>
-              </button>
-            ))}
-          </div>
-        </EraserPhonePage>
+        <QuestionFrame testId="eraser-phone-choose">
+          <QuestionStage>
+            <QuestionPrompt>وش بترسمون؟</QuestionPrompt>
+            <QuestionLine>بدون حروف ولا أرقام</QuestionLine>
+          </QuestionStage>
+          <QuestionSheet
+            {...seam}
+            tray={
+              <QuestionTray>
+                {view.offer.map((word, index) => (
+                  <QuestionButton
+                    key={word}
+                    size="tall"
+                    data-testid={`eraser-word-${index}`}
+                    className={styles.word}
+                    disabled={!connected || pending !== undefined}
+                    onClick={() =>
+                      send(
+                        ERASER_PICK_COMMAND,
+                        { roundIndex: view.roundIndex, index },
+                        "pick",
+                      )
+                    }
+                  >
+                    <BidiText>{word}</BidiText>
+                  </QuestionButton>
+                ))}
+              </QuestionTray>
+            }
+          />
+        </QuestionFrame>
       );
     }
     const waiting =
@@ -479,18 +520,20 @@ export function EraserGameplayPanel({
                   : "خمّنوا أول ما يبدأ الرسم",
               };
     return (
-      <EraserPhonePage testId="eraser-phone-waiting" {...clock}>
-        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-3 pb-14 text-center">
-          <h1 className="m-0 text-[clamp(28px,8.6vw,38px)] font-normal leading-[1.4] [font-family:var(--look-title-font)]">
+      <QuestionFrame testId="eraser-phone-waiting">
+        <QuestionStage>
+          <QuestionCharacter slot={ownSlot} size="lg" pose="stand" />
+          <QuestionTitle main>
             <bdi>{waiting.title}</bdi>
-          </h1>
+          </QuestionTitle>
           {waiting.line && (
-            <span className="text-[19px] font-medium leading-8 text-[color:var(--look-on-soft)]">
+            <QuestionLine>
               <bdi>{waiting.line}</bdi>
-            </span>
+            </QuestionLine>
           )}
-        </div>
-      </EraserPhonePage>
+        </QuestionStage>
+        {timer && <QuestionSheet {...seam} />}
+      </QuestionFrame>
     );
   }
 

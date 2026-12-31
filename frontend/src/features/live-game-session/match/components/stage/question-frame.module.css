@@ -101,6 +101,17 @@
 .frame:has([data-seam="bomb"]) .middle {
   padding-bottom: 92px;
 }
+/* A page to draw on ends over the sheet, whose top 26px cover the stage. */
+.board {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 14px 34px;
+}
 .stage[data-picture="true"] .middle {
   flex: none;
   max-height: 60%;

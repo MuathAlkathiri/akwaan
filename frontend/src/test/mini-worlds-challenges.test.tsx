@@ -342,10 +342,13 @@ describe("القطها without a TV", () => {
     expect(picture.outerHTML).not.toContain("صورة الدليل");
   });
 
-  it.each(["type", "wait"])("hides the clues while one types: %s", (variant) => {
-    const { container } = draw(LaqathaPanel, laqatha, variant);
-    expect(container).not.toHaveTextContent("مزارع كان طيار");
-  });
+  it.each(["type", "wait"])(
+    "hides the clues while one types: %s",
+    (variant) => {
+      const { container } = draw(LaqathaPanel, laqatha, variant);
+      expect(container).not.toHaveTextContent("مزارع كان طيار");
+    },
+  );
 
   it("tells the one still in what the other wrote", () => {
     draw(LaqathaPanel, laqatha, "clues-last-chance");
@@ -661,6 +664,7 @@ describe("the gap between two questions", () => {
   it.each([
     "bomb",
     "combo",
+    "eraser",
     "la-tahriqha",
     "marhala",
     "moving-xo",
@@ -673,7 +677,7 @@ describe("the gap between two questions", () => {
   });
 
   it("leaves a challenge that has not moved as it is", () => {
-    gap("eraser");
+    gap("ekshifni");
     expect(screen.getByTestId("challenge-preparing")).not.toHaveAttribute(
       "data-question-frame",
     );

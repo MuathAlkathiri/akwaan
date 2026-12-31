@@ -41,6 +41,7 @@ export const BUTTON_LINES = {
     songPass: "لو غلط، تسرقها أنت",
     songAnswer: "لو غلط، الفرصة للخصم",
     songSteal: "لو غلط، محد ياخذ نقاط",
+    eraserGuard: "يرجّع اللي انمسح، مرة وحدة",
   },
   team: {
     bombThrow: "لو جوابكم صح، تروح لهم",
@@ -75,6 +76,7 @@ export const BUTTON_LINES = {
     songPass: "لو غلطوا، تسرقونها أنتم",
     songAnswer: "لو غلط، الفرصة لهم",
     songSteal: "لو غلط، محد ياخذ نقاط",
+    eraserGuard: "يرجّع اللي انمسح، مرة وحدة",
   },
 } as const satisfies Record<"one" | "team", Record<string, string>>;
 
