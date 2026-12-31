@@ -1,0 +1,256 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  BombDial,
+  BombMark,
+} from "@/features/live-game-session/match/components/stage/bomb-dial";
+import { getMediaUrl } from "@/lib/api/media-url";
+import { cn } from "@/lib/utils";
+import { bombApi, type Turn, type Verdict } from "../bomb.api";
+import { sounds } from "../sound";
+import styles from "../bomb.module.css";
+
+const TOTAL = 7;
+/** A picture slower than this may not come at all. */
+const PICTURE_PATIENCE = 7000;
+
+/** Fully drawn and ready, or false when it would not come. */
+function loadPicture(url: string): Promise<boolean> {
+  return new Promise((done) => {
+    const picture = new Image();
+    const timer = setTimeout(() => done(false), PICTURE_PATIENCE);
+    const settle = (ok: boolean) => {
+      clearTimeout(timer);
+      done(ok);
+    };
+    picture.onload = () =>
+      picture.decode
+        ? picture.decode().then(
+            () => settle(true),
+            () => settle(true),
+          )
+        : settle(true);
+    picture.onerror = () => settle(false);
+    picture.src = url;
+  });
+}
+
+export const isStill = () =>
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+/**
+ * One question and seven seconds. Nothing of the question is shown before its
+ * clock runs, and the clock does not run before its picture is here.
+ */
+export function TurnScreen({
+  turn,
+  secondsLeft,
+  onVerdict,
+  onFailed,
+}: {
+  turn: Turn;
+  /** Back from a reload while the clock was running. */
+  secondsLeft: number | null;
+  onVerdict: (verdict: Verdict) => void;
+  onFailed: (cause: unknown) => void;
+}) {
+  const { turnId, question } = turn;
+  const picture = question.imageUrl ? getMediaUrl(question.imageUrl) : "";
+  const [hasPicture, setHasPicture] = useState(!!picture);
+  const [slow, setSlow] = useState(false);
+  /** When the clock ends, on this phone's own clock. */
+  const [endsAt, setEndsAt] = useState<number | null>(null);
+  const [left, setLeft] = useState(TOTAL);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const answered = useRef(false);
+  const alive = useRef(true);
+  const section = useRef<HTMLElement>(null);
+  const heard = useRef({ onVerdict, onFailed });
+  heard.current = { onVerdict, onFailed };
+
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+
+  const began = useRef(false);
+  useEffect(() => {
+    if (began.current) return;
+    began.current = true;
+    const slowly = setTimeout(() => setSlow(true), 900);
+    void (async () => {
+      if (picture && !(await loadPicture(picture))) {
+        const second = await loadPicture(picture);
+        if (!second) setHasPicture(false);
+      }
+      try {
+        const seconds =
+          secondsLeft ?? (await bombApi.start(turnId)).seconds ?? TOTAL;
+        setEndsAt(performance.now() + seconds * 1000);
+      } catch (cause) {
+        if (alive.current) heard.current.onFailed(cause);
+      } finally {
+        clearTimeout(slowly);
+      }
+    })();
+  }, [picture, secondsLeft, turnId]);
+
+  /** The page itself breaks: every piece drops off the screen. */
+  const breakApart = useCallback(async () => {
+    sounds.boom();
+    const pieces =
+      section.current?.querySelectorAll<HTMLElement>("[data-piece]");
+    if (isStill() || !pieces?.[0]?.animate) return;
+    const between = (from: number, to: number) =>
+      from + Math.random() * (to - from);
+    section.current?.setAttribute("data-boom", "");
+    pieces.forEach((piece) =>
+      piece.animate(
+        [
+          { transform: "none" },
+          {
+            transform: `translate(${between(-60, 60)}px,-40px) rotate(${between(-15, 15)}deg)`,
+            offset: 0.15,
+          },
+          {
+            transform: `translate(${between(-140, 140)}px,110vh) rotate(${between(-160, 160)}deg)`,
+          },
+        ],
+        {
+          duration: between(700, 1000),
+          easing: "cubic-bezier(.5,0,.9,.6)",
+          fill: "forwards",
+        },
+      ),
+    );
+    await new Promise((done) => setTimeout(done, 1050));
+  }, []);
+
+  const answer = useCallback(
+    async (optionId: string | null) => {
+      if (answered.current) return;
+      answered.current = true;
+      setChosen(optionId);
+      try {
+        const result = await bombApi.answer(turnId, optionId);
+        if (!alive.current) return;
+        setVerdict(result);
+        const pause = (ms: number) =>
+          new Promise((done) => setTimeout(done, ms));
+        if (result.outcome === "survived") {
+          sounds.right();
+          await pause(150);
+          sounds.fling();
+          await pause(600);
+        } else {
+          sounds.wrong();
+          await pause(700);
+          if (alive.current) await breakApart();
+        }
+        if (alive.current) heard.current.onVerdict(result);
+      } catch (cause) {
+        if (alive.current) heard.current.onFailed(cause);
+      }
+    },
+    [breakApart, turnId],
+  );
+
+  // A timer, not the drawing, ends it: a hidden page draws nothing.
+  useEffect(() => {
+    if (endsAt === null) return;
+    let shown = -1;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      if (answered.current) return;
+      const rest = Math.max(0, (endsAt - performance.now()) / 1000);
+      setLeft(rest);
+      const whole = Math.ceil(rest);
+      if (whole !== shown && whole > 0) sounds.tick(whole <= 3);
+      shown = whole;
+      if (rest <= 0) void answer(null);
+      else timer = setTimeout(tick, 80);
+    };
+    tick();
+    return () => clearTimeout(timer);
+  }, [endsAt, answer]);
+
+  const running = endsAt !== null;
+  const survived = verdict?.outcome === "survived";
+  const dead = verdict?.outcome === "blew-up";
+  const seconds = dead ? 0 : Math.ceil(left);
+  return (
+    <section
+      ref={section}
+      className={cn(styles.screen, styles.turn)}
+      data-picture={hasPicture ? "" : undefined}
+      data-running={running ? "" : undefined}
+    >
+      <div className={styles.middle} data-piece="">
+        <div className={cn(styles.bomb, survived && styles.fling)}>
+          {running ? (
+            <BombDial
+              size="fill"
+              seconds={seconds}
+              share={dead ? 0 : left / TOTAL}
+              hurry={seconds <= 3}
+              still={survived || (chosen !== null && !dead)}
+            />
+          ) : (
+            <BombMark className={cn("size-full", styles.sway)} />
+          )}
+        </div>
+      </div>
+      {!running && (
+        <p role="status" className={styles.wait}>
+          {slow && (hasPicture ? "لحظة، الصورة تفتح" : "لحظة")}
+        </p>
+      )}
+      {running && (
+        <>
+          {hasPicture && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={picture}
+              alt=""
+              className={styles.picture}
+              data-piece=""
+            />
+          )}
+          <h1 className={styles.question} data-piece="">
+            {question.prompt}
+          </h1>
+          <div
+            className={styles.options}
+            data-four={question.options.length === 4 ? "" : undefined}
+          >
+            {question.options.map(({ id, text }) => (
+              <button
+                key={id}
+                type="button"
+                data-piece=""
+                data-state={
+                  verdict?.correctOptionId === id
+                    ? "right"
+                    : chosen === id
+                      ? dead
+                        ? "wrong"
+                        : "chosen"
+                      : undefined
+                }
+                aria-disabled={chosen !== null || verdict !== null}
+                onClick={() => void answer(id)}
+              >
+                {text}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      <div className={styles.flash} aria-hidden />
+    </section>
+  );
+}

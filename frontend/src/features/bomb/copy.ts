@@ -1,0 +1,169 @@
+import { arabicCount, type ArabicNounForms } from "@/lib/arabic-plural";
+import type {
+  Board,
+  Offer,
+  RegionPlace,
+  RegionRow,
+  ThrowState,
+  Thrower,
+} from "./bomb.api";
+import { REGIONS, type RegionKey } from "./regions";
+
+/** Every sentence of «قنبلة أكوان». A number, name or region here is real. */
+
+const PEOPLE: ArabicNounForms = {
+  one: "شخص",
+  two: "شخصين",
+  few: "أشخاص",
+  many: "شخص",
+  gender: "masculine",
+};
+const TURNS: ArabicNounForms = {
+  one: "لعبة",
+  two: "لعبتين",
+  few: "لعبات",
+  many: "لعبة",
+  gender: "feminine",
+};
+export const people = (count: number) => arabicCount(count, PEOPLE);
+
+const NAMELESS = "واحد ما اعترف";
+
+/** Who threw it, or nothing when nobody can say. */
+export function throwerName({ kind, name, region }: Thrower): string | null {
+  if (kind === "maqmaq") return "مقمق";
+  if (name) return name;
+  return region ? `واحد من ${REGIONS[region]}` : null;
+}
+
+export function lastLine(last: Board["last"]): string | null {
+  if (!last) return null;
+  const by = throwerName(last.thrower);
+  return `آخر مرة انفجرت عند ${last.name ?? NAMELESS}${by ? `، ورماها عليه ${by}` : ""}`;
+}
+
+/** The first screen's title and the line under it. */
+export function arrival(offer: Offer | null): { title: string; line: string } {
+  const wait = "عندك 7 ثواني";
+  if (!offer) return { title: "القنبلة وصلتك", line: wait };
+  if (offer.linkState === "ok")
+    return { title: `${offer.from.name ?? "خويك"} رمى عليك قنبلة`, line: wait };
+  const by = throwerName(offer.from);
+  const line = `رماها عليك ${by ?? "واحد"}. ${wait}`;
+  return { title: "القنبلة وصلتك", line };
+}
+
+/** Why a friend's link did not give the friend's bomb. */
+export const LINK_LINES: Record<
+  Exclude<Offer["linkState"], "none" | "ok">,
+  string
+> = {
+  used: "قنبلة خويك مسكها أحد قبلك. هذي قنبلة ثانية",
+  expired: "قنبلة خويك انتهى وقتها. هذي قنبلة ثانية",
+  unknown: "الرابط هذا ما يشتغل. هذي قنبلة ثانية",
+  own: "اللي في الرابط قنبلتك أنت. هذي قنبلة ثانية",
+};
+
+export const survivedBefore = (count: number) =>
+  count > 0
+    ? `${people(count)} ${count === 1 ? "نجا" : "نجوا"} قبلك، وانقفلت عليك لبكرة`
+    : "انقفلت عليك لبكرة";
+
+/** What a turn did to the player's region; only when it moved. */
+export function movedLine(place: RegionPlace | null): string | null {
+  if (!place || place.moved === "same") return null;
+  const verb = place.moved === "up" ? "رفعت" : "نزّلت";
+  return `${verb} ${REGIONS[place.key]} إلى المركز ${place.place}`;
+}
+
+const ORDINALS = [
+  "الأولى",
+  "الثانية",
+  "الثالثة",
+  "الرابعة",
+  "الخامسة",
+  "السادسة",
+  "السابعة",
+  "الثامنة",
+  "التاسعة",
+  "العاشرة",
+  "الحادية عشرة",
+  "الثانية عشرة",
+];
+
+/** The words of a shared result; the link follows them. */
+export function resultText(
+  outcome: "survived" | "blew-up",
+  count: number,
+  place: { key: RegionKey; place: number | null } | null,
+): string {
+  const result =
+    outcome === "survived"
+      ? `نجيت من قنبلة أكوان، ورقمي ${count}`
+      : count > 0
+        ? `انفجرت عندي بعد ${people(count)}`
+        : "انفجرت عندي قنبلة أكوان";
+  const rank = place?.place ? ORDINALS[place.place - 1] : undefined;
+  return rank
+    ? `${result}\n${REGIONS[place!.key]} ${rank} اليوم، ومنطقتك؟`
+    : result;
+}
+
+export const linkText = (name: string) => `${name} رمى عليك قنبلة`;
+
+const targetName = ({ to, target }: ThrowState) =>
+  target?.name ??
+  (to === "friend"
+    ? "خويك"
+    : target?.region
+      ? `واحد من ${REGIONS[target.region]}`
+      : "واحد");
+
+/** Where the bomb is now, while its thrower looks on. */
+export function whereLine(state: ThrowState): string {
+  if (state.state === "waiting")
+    return state.to === "friend"
+      ? "القنبلة تنتظر خويك"
+      : "القنبلة تنتظر أول واحد يدخل";
+  if (state.state === "expired") return "خويك ما فتح الرابط، وراحت القنبلة";
+  if (state.bomb.blewUp) return `انفجرت عند ${targetName(state)}`;
+  const { region } = state.hops.at(-1) ?? { region: null };
+  const who = region ? `واحد من ${REGIONS[region]}` : "واحد";
+  if (state.hops.length > 1) return `الحين عند ${who}`;
+  return state.state === "survived"
+    ? `نجا ${targetName(state)}`
+    : state.to === "friend"
+      ? "خويك مسكها"
+      : `رميتها على ${who}`;
+}
+
+/** What became of a throw, once it is over for the person right after. */
+export function newsText(state: ThrowState): { title: string; line: string } {
+  if (state.state === "blew-up")
+    return {
+      title: `رميتك فجّرت ${targetName(state)}`,
+      line: `بعد ${people(state.bomb.count)}${state.canName ? ". اكتب اسمك ويشوفه الكل" : ""}`,
+    };
+  if (state.state === "expired")
+    return {
+      title: "راحت القنبلة",
+      line: "خويك ما فتح الرابط",
+    };
+  return state.bomb.blewUp
+    ? {
+        title: "مو أنت اللي فجّرتها",
+        line: `وصلت ${people(state.bomb.count)}، وبعدها انفجرت`,
+      }
+    : {
+        title: `نجا ${targetName(state)}`,
+        line: `القنبلة وصلت ${people(state.bomb.count)}`,
+      };
+}
+
+export const rowLine = ({ blewUp }: RegionRow) =>
+  blewUp === 0
+    ? "ما انفجرت"
+    : `انفجرت ${blewUp === 1 ? "مرة" : blewUp === 2 ? "مرتين" : `${blewUp} ${blewUp <= 10 ? "مرات" : "مرة"}`}`;
+
+export const neededLine = (needed: number) =>
+  `باقي ${arabicCount(needed, TURNS)} وتدخل الترتيب`;

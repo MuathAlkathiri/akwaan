@@ -1,0 +1,285 @@
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { BombPage } from "./bomb-page";
+
+type Reply = unknown | [number, unknown] | "down";
+const QUESTION = {
+  prompt: "وش الحيوان في شعار فيراري؟",
+  options: [
+    { id: "a", text: "حصان" },
+    { id: "b", text: "ثور" },
+  ],
+  imageUrl: null as string | null,
+};
+const me = (x = {}) => ({
+  lockedUntil: null,
+  region: null,
+  regionFixed: false,
+  openTurn: null,
+  news: [],
+  ...x,
+});
+const verdict = (outcome: string) => ({
+  outcome,
+  correctOptionId: "a",
+  count: 14,
+  lockedUntil: null,
+  regionPlace: null,
+});
+const thrown = (x = {}) => ({
+  throwId: "t1",
+  to: "friend",
+  state: "waiting",
+  target: null,
+  hops: [],
+  bomb: { count: 14, blewUp: false },
+  canName: false,
+  ...x,
+});
+
+let replies: Record<string, Reply>;
+let calls: { path: string; body: unknown; phone: string | null }[];
+const asked = (path: string) => calls.filter((call) => call.path === path);
+
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  window.history.replaceState(null, "", "/bomb");
+  calls = [];
+  replies = {
+    "/bomb/board": {
+      enabled: true,
+      blewUpToday: 0,
+      longestToday: 0,
+      last: null,
+      regions: [],
+      yesterdayWinner: null,
+    },
+    "/bomb/me": me(),
+    "/bomb/offers": {
+      offerId: "o1",
+      count: 13,
+      from: { kind: "maqmaq", name: null, region: null },
+      linkState: "none",
+    },
+    "/bomb/turns": { turnId: "u1", count: 13, question: QUESTION },
+    "/bomb/turns/u1/start": { seconds: 7 },
+    "/bomb/turns/u1/answer": verdict("survived"),
+    "/bomb/turns/u1/throw": { throwId: "t1", link: "tok" },
+    "/bomb/throws/t1": thrown(),
+    "/api/bomb-region": { region: "qassim" },
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init?: RequestInit) => {
+      const path = new URL(url, "http://localhost").pathname;
+      calls.push({
+        path,
+        body: init?.body ? JSON.parse(String(init.body)) : undefined,
+        phone: new Headers(init?.headers).get("x-bomb-phone"),
+      });
+      const reply = replies[path];
+      if (reply === "down") throw new TypeError("no network");
+      const [status, body] = Array.isArray(reply) ? reply : [200, reply ?? {}];
+      return new Response(JSON.stringify(body), { status });
+    }),
+  );
+});
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+const press = (name: string) =>
+  fireEvent.click(screen.getByRole("button", { name }));
+const at = (state: string) =>
+  waitFor(
+    () =>
+      expect(document.querySelector(`[data-bomb-at="${state}"]`)).toBeTruthy(),
+    { timeout: 4000 },
+  );
+const catchIt = async () => {
+  render(<BombPage />);
+  await screen.findByText(/رماها عليك مقمق/);
+  press("امسكها");
+  await screen.findByRole("button", { name: "حصان" });
+};
+
+describe("«قنبلة أكوان»", () => {
+  it("shows no line about numbers it does not have", async () => {
+    render(<BombPage />);
+    await screen.findByText(/رماها عليك مقمق/);
+    expect(screen.queryByText(/انفجرت اليوم/)).toBeNull();
+    expect(screen.queryByText(/أطول قنبلة/)).toBeNull();
+    expect(screen.queryByText(/آخر مرة/)).toBeNull();
+  });
+
+  it("sends the guessed region, and keeps one id for the phone", async () => {
+    render(<BombPage />);
+    await screen.findByRole("button", { name: /أنت من القصيم/ });
+    await screen.findByText(/رماها عليك مقمق/);
+    press("امسكها");
+    await screen.findByRole("button", { name: "حصان" });
+    expect(asked("/bomb/turns")[0]!.body).toEqual({
+      offerId: "o1",
+      region: "qassim",
+    });
+    const phones = calls
+      .filter((call) => call.path.startsWith("/bomb"))
+      .map((call) => call.phone);
+    expect(new Set(phones).size).toBe(1);
+  });
+
+  it("does not start the clock before the picture is here", async () => {
+    let loaded: (() => void) | undefined;
+    vi.stubGlobal(
+      "Image",
+      class {
+        onload?: () => void;
+        set src(_: string) {
+          loaded = () => this.onload?.();
+        }
+      },
+    );
+    replies["/bomb/turns"] = {
+      turnId: "u1",
+      count: 13,
+      question: { ...QUESTION, imageUrl: "/uploads/a.jpg" },
+    };
+    render(<BombPage />);
+    await screen.findByText(/رماها عليك مقمق/);
+    press("امسكها");
+    await at("turn");
+    expect(asked("/bomb/turns/u1/start")).toHaveLength(0);
+    expect(screen.queryByText(QUESTION.prompt)).toBeNull();
+    act(() => loaded!());
+    await screen.findByText(QUESTION.prompt);
+    expect(asked("/bomb/turns/u1/start")).toHaveLength(1);
+  });
+
+  it("answers once, then throws on a friend with a private link", async () => {
+    await catchIt();
+    press("حصان");
+    press("ثور");
+    await at("throw");
+    expect(asked("/bomb/turns/u1/answer").map((call) => call.body)).toEqual([
+      { optionId: "a" },
+    ]);
+    press("ارمها على خويك");
+    fireEvent.change(screen.getByLabelText("اسمك"), {
+      target: { value: "<b>فهد" },
+    });
+    press("ارمها");
+    await at("follow");
+    expect(asked("/bomb/turns/u1/throw")[0]!.body).toEqual({
+      to: "friend",
+      name: "bفهد",
+    });
+    const whatsApp = screen.getByRole("link", { name: "أرسلها بالواتساب" });
+    expect(decodeURIComponent(whatsApp.getAttribute("href")!)).toContain(
+      "/bomb?from=tok",
+    );
+  });
+
+  it("goes off when seven seconds pass with no answer", async () => {
+    replies["/bomb/turns/u1/start"] = { seconds: 0.2 };
+    replies["/bomb/turns/u1/answer"] = verdict("blew-up");
+    await catchIt();
+    await at("blew-up");
+    expect(asked("/bomb/turns/u1/answer")[0]!.body).toEqual({ optionId: null });
+    expect(screen.getByRole("link", { name: "العب ضد خويك" })).toHaveAttribute(
+      "href",
+      "/mini",
+    );
+  });
+
+  it("picks a turn up where it was after a reload", async () => {
+    replies["/bomb/me"] = me({
+      openTurn: {
+        turnId: "u1",
+        stage: "answering",
+        count: 13,
+        question: QUESTION,
+        secondsLeft: 4,
+      },
+    });
+    render(<BombPage />);
+    await screen.findByText(QUESTION.prompt);
+    expect(asked("/bomb/turns/u1/start")).toHaveLength(0);
+    expect(asked("/bomb/offers")).toHaveLength(0);
+  });
+
+  it("takes another bomb when the one it was shown has gone", async () => {
+    render(<BombPage />);
+    await screen.findByText(/رماها عليك مقمق/);
+    const turn = replies["/bomb/turns"];
+    replies["/bomb/turns"] = [410, { code: "BOMB_OFFER_GONE" }];
+    const real = fetch;
+    vi.stubGlobal("fetch", (url: string, init?: RequestInit) => {
+      const answer = real(url, init);
+      // The first bomb is gone; the next one is there to take.
+      if (url.endsWith("/bomb/turns")) replies["/bomb/turns"] = turn;
+      return answer;
+    });
+    press("امسكها");
+    await screen.findByText(QUESTION.prompt);
+    expect(asked("/bomb/offers")).toHaveLength(2);
+    expect(asked("/bomb/turns")).toHaveLength(2);
+  });
+
+  it("asks for a friend's bomb by its link, and says why it is another", async () => {
+    window.history.replaceState(null, "", "/bomb?from=tok");
+    replies["/bomb/offers"] = {
+      ...(replies["/bomb/offers"] as object),
+      linkState: "used",
+    };
+    render(<BombPage />);
+    await screen.findByText(/مسكها أحد قبلك/);
+    expect(asked("/bomb/offers")[0]!.body).toEqual({ link: "tok" });
+    expect(asked("/bomb/counts")[0]!.body).toEqual({ event: "link-open" });
+  });
+
+  it.each([
+    ["off", [503, { code: "BOMB_OFF" }]],
+    ["down", "down"],
+    ["down", [500, { message: "x" }]],
+    ["locked", [423, { code: "BOMB_LOCKED" }]],
+  ])("is never blank: %s", async (state, reply) => {
+    replies["/bomb/offers"] = reply;
+    render(<BombPage />);
+    await at(state);
+    expect(screen.getByRole("link", { name: "العب ضد خويك" })).toBeVisible();
+  });
+
+  it("stops asking about a throw while the page is hidden", async () => {
+    sessionStorage.setItem(
+      "akwaan.bomb.throw",
+      JSON.stringify({ throwId: "t1", link: null, name: "", count: 14 }),
+    );
+    const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+    render(<BombPage />);
+    await at("follow");
+    const count = () => asked("/bomb/throws/t1").length;
+    expect(count()).toBe(1);
+    vi.useFakeTimers();
+    hidden.mockReturnValue(true);
+    fireEvent(document, new Event("visibilitychange"));
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(count()).toBe(1);
+    hidden.mockReturnValue(false);
+    fireEvent(document, new Event("visibilitychange"));
+    await vi.advanceTimersByTimeAsync(400);
+    expect(count()).toBe(2);
+    // Slower each time: far fewer than one every few seconds.
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(count()).toBeLessThan(12);
+  });
+});
