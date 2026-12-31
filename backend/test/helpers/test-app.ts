@@ -4,6 +4,7 @@ import { Test, TestingModuleBuilder } from '@nestjs/testing';
 import type { Connection } from 'mongoose';
 import { AllExceptionsFilter } from '../../src/common/filters/http-exception.filter';
 import { configureApiApplication } from '../../src/common/swagger/swagger.config';
+import { LightIoAdapter } from '../../src/common/websockets/light-io.adapter';
 import { requireSafeTestDatabaseUri } from './test-database';
 import { MatchSetupContentCheck } from '../../src/modules/match/application/match-setup-content-check.service';
 
@@ -40,6 +41,7 @@ export async function createIntegrationTestApp(options?: {
   const moduleRef = await (options?.configure?.(builder) ?? builder).compile();
   const app = moduleRef.createNestApplication();
   configureApiApplication(app);
+  app.useWebSocketAdapter(new LightIoAdapter(app));
   app.useGlobalFilters(new AllExceptionsFilter());
   await app.init();
   // Mongoose builds every model's indexes in the background after boot. On a

@@ -14,6 +14,7 @@ import {
   configureApiApplication,
   createOpenApiDocument,
 } from './common/swagger/swagger.config';
+import { LightIoAdapter } from './common/websockets/light-io.adapter';
 import {
   corsOriginDelegate,
   resolveCorsOrigins,
@@ -175,6 +176,7 @@ async function bootstrap() {
   });
 
   configureApiApplication(app);
+  app.useWebSocketAdapter(new LightIoAdapter(app));
 
   // Off by default in production. The document enumerates every admin mutation
   // and its payload shape — useful locally, an operational map of the API for
