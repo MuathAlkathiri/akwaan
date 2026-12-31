@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useShowsQuestion } from "../far/far-view";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
@@ -114,6 +115,8 @@ export function ComboGameplayPanel({
   const phone = useMobileSurface();
   // No TV: the phones also show the question to both, and its answer.
   const alone = usePhonesOnly();
+  // A far player's phone, with no copy of the TV over it, shows the question too.
+  const farShows = useShowsQuestion();
   const copy = useComboCopy();
   const rayColor = useStageRayColor();
   const nowMs = useLiveSessionClock();
@@ -470,8 +473,8 @@ export function ComboGameplayPanel({
       (view.phase === "decision" || view.phase === "break-reveal"
         ? question
         : undefined);
-    // Only the side that was asked, or a phone with no TV, saw the question.
-    const seen = alone || lastAnswer?.teamId === ownTeamId;
+    // Only the side that was asked, or a phone with no TV to look at, saw it.
+    const seen = alone || farShows || lastAnswer?.teamId === ownTeamId;
     return lastAnswer ? (
       <ComboPhoneVerdict
         {...(about && seen ? { question: about } : {})}
@@ -557,7 +560,7 @@ export function ComboGameplayPanel({
         state={trick}
         sending={sending === "force" || !live}
         onArm={() => act("force", "arm-combo-break")}
-        {...(alone ? { question } : {})}
+        {...(alone || farShows ? { question } : {})}
         {...(trickWatch ? { watch: trickWatch } : {})}
       />,
     );

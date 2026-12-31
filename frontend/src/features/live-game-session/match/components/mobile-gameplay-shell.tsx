@@ -31,6 +31,8 @@ import type { MatchStageKey } from "../types";
 import { phoneCanAct } from "../phone-turn";
 import { canStartHere, readPicker } from "../next-pick";
 import { OnePlayerProvider } from "../../components/button-lines";
+import { FarPhoneButton } from "../../far/far-phone";
+import { useFarView } from "../../far/far-view";
 import {
   usePrimeTurnSound,
   useTurnAlertPreference,
@@ -257,10 +259,13 @@ export function MobileGameplayShell({
     snapshot?.status === "waiting" || snapshot?.status === "ready";
   // The end of the Match (batch 7) is drawn on the same frame.
   const endOnStage = stageKey === "match_complete" && Boolean(snapshot?.match?.result);
+  // A far player's phone with the TV's copy in the stage's place: one short row
+  // over the copy, and the frame under it draws no names of its own.
+  const copyUp = useFarView()?.copyUp === true;
+  const ownFrame =
+    alone || ryoOnStage || pickOnStage || lobbyOnStage || endOnStage;
   const framed =
-    (alone || ryoOnStage || pickOnStage || lobbyOnStage || endOnStage) &&
-    team !== undefined &&
-    identity !== undefined;
+    (ownFrame || copyUp) && team !== undefined && identity !== undefined;
   // The bar must not say who won before the room's screen does.
   const crowned = useCrowned();
   const scoreHidden = endOnStage && !crowned;
@@ -286,9 +291,10 @@ export function MobileGameplayShell({
     setQuestionFrames((count) => count + 1);
     return () => setQuestionFrames((count) => count - 1);
   }, []);
+  const screenButton = turnAlert && <FarPhoneButton />;
   const bell = turnAlert && !endOnStage && <TurnAlertSwitch compact />;
   const questionHeader: QuestionHeader | undefined =
-    framed && team && identity && snapshot
+    framed && !copyUp && team && identity && snapshot
       ? {
           own: { name: team.name, slot: identity.slot },
           ...(otherTeam
@@ -300,7 +306,7 @@ export function MobileGameplayShell({
               }
             : {}),
           ...(score ? { score } : {}),
-          start: sounds && <GameSoundSwitch />,
+          start: sounds ? <GameSoundSwitch /> : screenButton,
           end: bell,
           claim: claimHeader,
         }
@@ -316,6 +322,7 @@ export function MobileGameplayShell({
           dir="rtl"
           data-testid="mobile-gameplay-shell"
           data-mobile-phase={phase}
+          data-far-copy={copyUp ? "up" : undefined}
           className={cn(
             "flex flex-col text-foreground",
             shellStyles.shell,
@@ -350,7 +357,7 @@ export function MobileGameplayShell({
                   ? {
                       end: (
                         <>
-                          {sounds && <GameSoundSwitch />}
+                          {sounds ? <GameSoundSwitch /> : screenButton}
                           {bell}
                         </>
                       ),
@@ -390,6 +397,7 @@ export function MobileGameplayShell({
               stays empty in this phase: mechanics keep their own authoritative
               countdowns, and a second one here would be a duplicate. */}
                 <span data-testid="mobile-shell-timer-slot" aria-hidden />
+                {screenButton}
                 <MobileStatus phase={phase} />
               </div>
             </header>
@@ -443,6 +451,7 @@ export function MobileGameplayShell({
               "flex min-h-0 flex-1 flex-col",
               shellStyles.main,
               framed ? "p-0" : "px-3 py-3",
+              framed && !ownFrame && shellStyles.padded,
               // The Match router renders its own `<main>` in here, and it is a block.
               // Stretching it from this side keeps the flex chain intact all the way
               // down to a neutral state — without editing the router, and without a

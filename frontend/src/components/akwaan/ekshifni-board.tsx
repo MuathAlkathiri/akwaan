@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { cn } from "@/lib/utils";
 
@@ -137,6 +137,10 @@ export function EkshifniBoard({
   showNumbers = true,
   resolveMediaUrl = true,
   presentation = "default",
+  fit = false,
+  onPick,
+  disabled = false,
+  whenBroken,
 }: {
   url: string;
   altText: string;
@@ -151,7 +155,15 @@ export function EkshifniBoard({
   resolveMediaUrl?: boolean;
   /** Optional visual treatment for the fullscreen tutorial; gameplay stays default. */
   presentation?: "default" | "tutorial" | "tutorial-compact";
+  /** As large as the size container around it allows, at the same aspect. */
+  fit?: boolean;
+  /** A phone that may open a region presses it where it is. */
+  onPick?: (regionId: string) => void;
+  disabled?: boolean;
+  /** In place of a picture that did not load. */
+  whenBroken?: ReactNode;
 }) {
+  const [ratio, setRatio] = useState(0);
   const src = resolveMediaUrl ? getMediaUrl(url) || url : url;
   const [broken, setBroken] = useState(false);
   /**
@@ -176,11 +188,15 @@ export function EkshifniBoard({
   const tutorialPresentation = presentation !== "default";
   const compactTutorialPresentation = presentation === "tutorial-compact";
 
+  if (withheld && whenBroken) return <>{whenBroken}</>;
+
   return (
     <div className="flex justify-center">
       <div
         className={cn(
-          "relative inline-block min-h-40 max-w-full overflow-hidden bg-muted",
+          "relative inline-block max-w-full overflow-hidden bg-muted",
+          // A least height would part the box from the picture it is.
+          !fit && "min-h-40",
           tutorialPresentation
             ? "rounded-[var(--radius)] border border-border/70 shadow-sm"
             : "rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))]",
@@ -199,10 +215,25 @@ export function EkshifniBoard({
           src={src}
           alt={altText}
           onError={() => setBroken(true)}
+          {...(fit
+            ? {
+                onLoad: (event) => {
+                  const { naturalWidth, naturalHeight } = event.currentTarget;
+                  if (naturalHeight) setRatio(naturalWidth / naturalHeight);
+                },
+                // Six pixels are the frame around it.
+                style: ratio
+                  ? {
+                      width: `min(100cqw - 6px, (100cqh - 6px) * ${ratio})`,
+                      maxWidth: "none",
+                    }
+                  : { maxHeight: "calc(100cqh - 6px)" },
+              }
+            : {})}
           data-testid="ekshifni-board-base"
           className={cn(
             "block w-auto max-w-full",
-            imageClassName,
+            !fit && imageClassName,
             // While masked this only sets the box; the obscured copy below is
             // what the room sees. At terminal resolution it *is* the picture.
             (withheld || (!unmasked && obscured)) && "invisible",
@@ -266,63 +297,82 @@ export function EkshifniBoard({
           showNumbers &&
           drawable
             .filter((region) => !region.revealed)
-            .map((region) => (
-              <div
-                key={region.id}
-                data-testid={`ekshifni-marker-${region.number}`}
-                className={cn(
-                  "absolute grid place-items-center",
-                  !tutorialPresentation &&
-                    "rounded-[14px] border-[3px] border-dashed border-white bg-[hsl(var(--brand-navy)/.25)]",
-                  tutorialPresentation &&
-                    "rounded-md border-2 ring-1 ring-inset ring-primary/40",
-                  tutorialPresentation &&
-                    "border-primary-foreground/80 bg-primary/10 ring-2 ring-inset ring-brand-gold/70",
-                )}
-                style={{
-                  left: percent(region.shape.x),
-                  top: percent(region.shape.y),
-                  width: percent(region.shape.width),
-                  height: percent(region.shape.height),
-                }}
-              >
-                {tutorialPresentation ? (
-                  compactTutorialPresentation ? (
-                    <span
-                      data-ekshifni-label={region.number}
-                      className="akwaan-numeral -translate-y-px text-[0.5rem] font-black leading-none text-primary-foreground drop-shadow lg:translate-y-0 lg:text-[0.65rem]"
-                    >
-                      {region.number}
-                    </span>
-                  ) : region.number <= 2 ? (
-                    <span
-                      data-ekshifni-label={region.number}
-                      className="akwaan-numeral text-h3 font-black text-primary-foreground drop-shadow sm:text-h2"
-                    >
-                      {region.number}
-                    </span>
+            .map((region) => {
+              const Marker = onPick ? "button" : "div";
+              return (
+                <Marker
+                  key={region.id}
+                  {...(onPick
+                    ? {
+                        type: "button" as const,
+                        disabled,
+                        onClick: () => onPick(region.id),
+                        "aria-label": `اكشف المنطقة ${region.number}`,
+                      }
+                    : {})}
+                  data-testid={`ekshifni-marker-${region.number}`}
+                  className={cn(
+                    "absolute grid place-items-center",
+                    // A narrow region is still a whole finger wide to press.
+                    onPick &&
+                      "touch-manipulation after:absolute after:h-full after:min-h-11 after:w-full after:min-w-11 after:content-['']",
+                    !tutorialPresentation &&
+                      "rounded-[14px] border-[3px] border-dashed border-white bg-[hsl(var(--brand-navy)/.25)]",
+                    tutorialPresentation &&
+                      "rounded-md border-2 ring-1 ring-inset ring-primary/40",
+                    tutorialPresentation &&
+                      "border-primary-foreground/80 bg-primary/10 ring-2 ring-inset ring-brand-gold/70",
+                  )}
+                  style={{
+                    left: percent(region.shape.x),
+                    top: percent(region.shape.y),
+                    width: percent(region.shape.width),
+                    height: percent(region.shape.height),
+                  }}
+                >
+                  {tutorialPresentation ? (
+                    compactTutorialPresentation ? (
+                      <span
+                        data-ekshifni-label={region.number}
+                        className="akwaan-numeral -translate-y-px text-[0.5rem] font-black leading-none text-primary-foreground drop-shadow lg:translate-y-0 lg:text-[0.65rem]"
+                      >
+                        {region.number}
+                      </span>
+                    ) : region.number <= 2 ? (
+                      <span
+                        data-ekshifni-label={region.number}
+                        className="akwaan-numeral text-h3 font-black text-primary-foreground drop-shadow sm:text-h2"
+                      >
+                        {region.number}
+                      </span>
+                    ) : (
+                      <span
+                        data-ekshifni-label={region.number}
+                        className="akwaan-numeral absolute grid min-w-7 place-items-center rounded-full border border-white/80 bg-[hsl(var(--brand-navy)/.92)] px-1 py-0.5 text-body font-black leading-none text-primary-foreground shadow-sm sm:min-w-8 sm:text-lead"
+                        style={{
+                          top: "50%",
+                          transform: "translateY(-50%)",
+                          ...(region.number === 3 || region.number === 6
+                            ? { right: "calc(100% + 0.25rem)" }
+                            : { left: "calc(100% + 0.25rem)" }),
+                        }}
+                      >
+                        {region.number}
+                      </span>
+                    )
                   ) : (
                     <span
-                      data-ekshifni-label={region.number}
-                      className="akwaan-numeral absolute grid min-w-7 place-items-center rounded-full border border-white/80 bg-[hsl(var(--brand-navy)/.92)] px-1 py-0.5 text-body font-black leading-none text-primary-foreground shadow-sm sm:min-w-8 sm:text-lead"
-                      style={{
-                        top: "50%",
-                        transform: "translateY(-50%)",
-                        ...(region.number === 3 || region.number === 6
-                          ? { right: "calc(100% + 0.25rem)" }
-                          : { left: "calc(100% + 0.25rem)" }),
-                      }}
+                      className={cn(
+                        "akwaan-numeral text-h3 font-bold text-white drop-shadow",
+                        !fit && "sm:text-display",
+                      )}
                     >
                       {region.number}
                     </span>
-                  )
-                ) : (
-                  <span className="akwaan-numeral text-h3 font-bold text-white drop-shadow sm:text-display">
-                    {region.number}
-                  </span>
-                )}
-              </div>
-            ))}
+                  )}
+                </Marker>
+              );
+            })}
       </div>
     </div>
   );

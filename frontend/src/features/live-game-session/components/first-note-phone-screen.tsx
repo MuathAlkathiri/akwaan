@@ -13,6 +13,7 @@ import look from "@/components/look/look.module.css";
 import sideways from "../match/components/phone-sideways.module.css";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { RingTimer } from "../match/components/stage/ring-timer";
+import { useFarView } from "../far/far-view";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import {
   FIRST_NOTE_COPY,
@@ -452,26 +453,38 @@ export function FirstNotePhoneWait({
   seconds?: number;
   testId?: string;
 }) {
+  // The TV's copy over this page has the characters, and leaves no room here.
+  const copyUp = useFarView()?.copyUp === true;
   return (
     <PhoneFrameBody tone="lavender">
       <main data-testid={testId} className={cn(PAGE, sideways.page)}>
         {clue}
-        <div className={cn(SPREAD, "!justify-center", sideways.press)}>
+        <div
+          className={cn(
+            SPREAD,
+            "!justify-center",
+            sideways.press,
+            copyUp && clock && "!flex-row flex-wrap !gap-3",
+          )}
+        >
           <span className="flex items-center justify-center gap-4">
-            <span className="block size-[clamp(72px,17dvh,132px)]">
-              <TeamMascot slot={slot} className="size-full" />
-            </span>
+            {!copyUp && (
+              <span className="block size-[clamp(72px,17dvh,132px)]">
+                <TeamMascot slot={slot} className="size-full" />
+              </span>
+            )}
             {clock && <RingTimer size="phone-sm" {...clock} />}
           </span>
           <h1
             className={cn(
               PHONE_TITLE,
               "text-[clamp(25px,4.2dvh,34px)] leading-[1.4]",
+              copyUp && clock && "min-w-0 flex-1 !text-[22px]",
             )}
           >
             {title}
           </h1>
-          {line && (
+          {line && !(copyUp && clock) && (
             <p
               className={cn(
                 "m-0 text-[18px] font-medium leading-7 [text-wrap:balance]",

@@ -1,0 +1,132 @@
+/* The TV's copy in the stage's place on a far player's phone. The page inside
+   is laid out for a laptop and drawn small, so it is the room's screen and not
+   a phone's version of it. It never takes a touch: it only watches. */
+.box {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  flex: none;
+  margin-inline: calc(-1 * var(--copy-bleed, 0px));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--look-ground);
+}
+.box[data-shown="small"] {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+}
+/* Out of sight and still playing: a browser stops a page it does not draw. */
+.box[data-shown="away"] {
+  position: absolute;
+  top: 0;
+  z-index: -1;
+  width: 2px;
+  height: 2px;
+  aspect-ratio: auto;
+  opacity: 0.01;
+  pointer-events: none;
+}
+.box[data-shown="large"] {
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  margin: 0;
+  aspect-ratio: auto;
+}
+.frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1440px;
+  height: 810px;
+  max-width: none;
+  border: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(var(--turn, 0deg))
+    scale(var(--scale, 0.25));
+}
+.whole {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+}
+.whole:focus-visible {
+  outline: 3px solid var(--look-gold);
+  outline-offset: -3px;
+}
+.large,
+.back {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(23 23 27 / 0.82);
+  color: #fff;
+  font: 700 13px/1.2 var(--font-play, inherit);
+  padding: 4px 11px;
+}
+/* Over the copy's own top edge, where the room's screen says the least. */
+.large {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  pointer-events: none;
+}
+.sound {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+/* Read with the phone on its side, like the picture beside it. */
+.back {
+  position: absolute;
+  min-height: 48px;
+  padding: 10px 20px;
+  font-size: 17px;
+}
+.back[data-turned="true"] {
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 14px;
+  writing-mode: vertical-rl;
+  min-height: 0;
+  padding: 20px 10px;
+}
+.back[data-turned="false"] {
+  top: 12px;
+  left: calc(12px + env(safe-area-inset-left));
+}
+.back[data-turn="true"] {
+  background: var(--look-gold);
+  color: var(--look-ink);
+}
+.problem {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: var(--look-ground);
+  color: #fff;
+  text-align: center;
+}
+
+/* The same words while the phone has its own full screen up. */
+.wake {
+  position: fixed;
+  z-index: 30;
+  top: calc(env(safe-area-inset-top) + 62px);
+  left: 50%;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--look-ink);
+  color: #fff;
+  font: 700 15px/1.2 var(--font-play, inherit);
+  transform: translateX(-50%);
+}

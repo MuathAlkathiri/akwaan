@@ -46,7 +46,7 @@ PR 1 is the link, the choice and the second screen. PR 2 is the phone.
 `/far/<token>`: the choice, then for the second screen a step with the room's QR
 (their phone joins from it) and one tap that opens the copy and unlocks sound.
 On a phone, «على شاشة ثانية» says how to open it on the other device instead.
-«كل شي على جوالي» stays marked «قريب» until PR 2.
+«كل شي على جوالي» opens with PR 2.
 
 The copy is the TV's own shell and router with `shared-screen`. The provider has
 a viewer mode in which every command is absent or does nothing, and the page's
@@ -125,17 +125,40 @@ silences the page's cues and every audio or video element, in one place.
   differ on the copy. Compared side by side in the local match.
 - **Load.** At most three more snapshot readers a room.
 
-## PR 2, after the shared phone question frame reaches `staging`
+## PR 2: everything on one phone
 
-Waits for the frame the owner approved on 2026-12-30 for every phone question
-screen, in the mini game and in TV matches: a dark stage on top (the question or
-picture), a sheet below (cream for the choice, a navy tray for the send button),
-the timer on the seam. It is built elsewhere, starting from PR #797.
+**No server change.** The far phone is two things that exist already: an ordinary
+player (the normal join, seat and credential, so fairness, turns and the phones in
+the room are untouched) and, inside its page, the watch-only copy from PR 1 in an
+`<iframe>` of the same site. The copy is laid out at 1440x810 and scaled, so it is
+the TV as it is, with its own sound.
 
-The far friend's phone uses that same frame:
+- **Only on this phone.** `akwaan:far-seat` in local storage holds the match, the
+  link and the way chosen. It decides what the phone draws and gives no right.
+  Another match's link, or none, leaves the phone as it always was.
+- **The copy, or the phone's own full screen** (`copyStandsUp` in `far/far-view.ts`).
+  Under the copy stand the challenge's ordinary controls. The phone has the whole
+  screen when its own page already holds everything needed to act:
+  - football's four challenges, while a question is open. They show the question
+    and picture as in the mini game, in the team's wording;
+  - a question of الكومبو or إكس أو المتحرك, for both sides;
+  - the player's own turn in من أول نغمة and لا تحرقها, and answering in المرحلة;
+    drawing in رسمسح; choosing the next challenge;
+  - in رسالة من المسافر, the traveller's photo and messages, and the map that is pressed;
+  - an open picture of اكشفني. The server sends a player's phone no picture and no
+    regions, and still does not. The copy on the same phone hands the page what the
+    room's screen has (the picture's address and the regions' places, never a name
+    or a description), and `EkshifniPhoneScreen` draws it. A region is opened by
+    pressing it. Until the copy has handed it over, the copy itself stays up.
+  A clip to watch, and every reveal and result, bring the copy back. A sound needs
+  no picture: the copy goes on sounding out of sight.
+- **One copy for the whole match.** It moves out of sight and is never unmounted,
+  so a sound is not cut and none of the room's three places is lost.
+- **Changing the way** («الشاشة» in the header) changes only the stored choice.
+  The match under it never remounts, so the seat and the turn stay.
+- **Sound.** A browser lets a page sound only from inside a tap, so the phone's
+  taps call the copy directly. While the microphone is open the copy's short
+  effects wait; a question's own clip goes on.
+- **Framing.** `/far/:token/screen` alone may be framed, and by this site alone.
 
-- a challenge with a full phone screen shows it, as in the mini game;
-- any other challenge puts the live TV copy in the stage's place, and its
-  ordinary controls on the sheet. The copy can be enlarged to the full screen.
-
-The condition becomes the player's, not the match's. Starts from the same link.
+A challenge that later gets a full phone screen needs one line in `copyStandsUp`.

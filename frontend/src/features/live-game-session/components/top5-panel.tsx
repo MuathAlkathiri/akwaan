@@ -26,6 +26,7 @@ import { getMediaUrl } from "@/lib/api/media-url";
 import { useLiveSession } from "../hooks/live-session-context";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import { usePhonesOnly } from "../hooks/use-phones-only";
+import { useShowsQuestion } from "../far/far-view";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { Top5TvScreen, type Top5TvTeam } from "./top5-tv-screen";
@@ -65,6 +66,8 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     useLiveSession();
   const phone = useMobileSurface();
   const phonesOnly = usePhonesOnly();
+  // A far player's own phone shows the card too, in the words of a team.
+  const farShows = useShowsQuestion();
   const participantId = useMobileParticipantId();
   const rayColor = useStageRayColor();
   const glow = useStageGlow(rayColor);
@@ -249,13 +252,9 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
             slot: teamIdentityOf(play.activeTeamId, allTeams).slot,
           }}
           cards={cardsOf(ownTeamId)}
-          {...(alone
-            ? {
-                alone,
-                ...(play.card
-                  ? { deciding: { title: play.title, label: play.card.label } }
-                  : {}),
-              }
+          {...(alone ? { alone } : {})}
+          {...((alone || farShows) && play.card
+            ? { deciding: { title: play.title, label: play.card.label } }
             : {})}
           {...(clock ? { clock } : {})}
           {...(places ? { places } : {})}

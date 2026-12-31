@@ -11,6 +11,7 @@ import { LookStage } from "@/components/look/look-stage";
 import { buildJoinInvite, shareOrCopy } from "@/lib/share";
 import { KeyWordTitle } from "../match/components/key-word-title";
 import { FarProblemScreen } from "./far-problem";
+import { rememberFarSeat, useFarSeat, type FarWay } from "./far-seat";
 import { useWatchedRoom } from "./use-watched-room";
 import { farPageUrl } from "./viewer-link-api";
 
@@ -29,12 +30,16 @@ function useInHand() {
   );
 }
 
-/** A far friend's link: which way they will play. */
-export function FarPage({ token }: { token: string }) {
+/**
+ * A far friend's link: which way they will play. `way` is a way already chosen,
+ * from the phone they play on.
+ */
+export function FarPage({ token, way }: { token: string; way?: FarWay }) {
   const router = useRouter();
   const { room, problem, retry } = useWatchedRoom(token);
   const inHand = useInHand();
-  const [secondScreen, setSecondScreen] = useState(false);
+  const [secondScreen, setSecondScreen] = useState(way === "screen");
+  const known = useFarSeat(room?.sessionId);
 
   if (problem) return <FarProblemScreen problem={problem} onAgain={retry} />;
   if (!room) {
@@ -46,6 +51,18 @@ export function FarPage({ token }: { token: string }) {
   }
   const openHere = () =>
     router.push(`/far/${encodeURIComponent(token)}/screen`);
+
+  // A full room gives no code; whoever has a seat in it goes back by their own.
+  const joinCode = room.joinCode ?? known?.joinCode;
+  const invite = joinCode ? buildJoinInvite(joinCode) : undefined;
+  const joinPath = invite && new URL(invite.url).pathname;
+  const remember = (chosen: FarWay) =>
+    rememberFarSeat({
+      sessionId: room.sessionId,
+      token,
+      way: chosen,
+      ...(joinCode ? { joinCode } : {}),
+    });
 
   if (!secondScreen) {
     return (
@@ -63,15 +80,22 @@ export function FarPage({ token }: { token: string }) {
           />
           <Choice
             title="كل شي على جوالي"
-            line="قريب"
+            line="شاشة المباراة وأزرارك مع بعض، بدون جهاز ثاني."
             testId="far-on-phone"
+            {...(joinPath
+              ? {
+                  onPick: () => {
+                    remember("phone");
+                    router.push(joinPath);
+                  },
+                }
+              : {})}
           />
         </div>
       </Page>
     );
   }
 
-  const invite = room.joinCode ? buildJoinInvite(room.joinCode) : undefined;
   if (inHand) {
     const url = farPageUrl(token);
     const send = async () => {
@@ -104,9 +128,9 @@ export function FarPage({ token }: { token: string }) {
         </div>
         <div className="flex w-full max-w-[340px] flex-col gap-2.5">
           <LookButton onClick={() => void send()}>أرسل الرابط</LookButton>
-          {invite && (
+          {joinPath && (
             <LookButton asChild tone="cream" className="no-underline">
-              <Link href={new URL(invite.url).pathname}>
+              <Link href={joinPath} onClick={() => remember("screen")}>
                 ادخل اللعب بهالجوال
               </Link>
             </LookButton>
@@ -141,7 +165,7 @@ export function FarPage({ token }: { token: string }) {
             dir="ltr"
             className="font-question text-[28px] leading-[36px] tracking-[4px] text-[color:var(--look-gold)]"
           >
-            {room.joinCode}
+            {joinCode}
           </strong>
         </>
       )}
@@ -173,7 +197,7 @@ function Page({ children, testId }: { children: ReactNode; testId?: string }) {
   );
 }
 
-/** One way to play. Without `onPick` it is on its way and cannot be chosen. */
+/** One way to play. Without `onPick` it cannot be chosen: the room is full. */
 function Choice({
   title,
   line,
