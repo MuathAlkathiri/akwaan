@@ -1,19 +1,45 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  type ComponentProps,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
-import { RingTimer } from "../match/components/stage/ring-timer";
-import { PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
+import {
+  QuestionButton,
+  QuestionCharacter,
+  QuestionFrame,
+  QuestionHeaderProvider,
+  QuestionLine,
+  QuestionMedia,
+  QuestionPrompt,
+  QuestionSheet,
+  QuestionStage,
+  QuestionStamp,
+  QuestionTitle,
+  QuestionTray,
+  QuestionWaiting,
+  SeamRing,
+  useOwnSlot,
+  useQuestionHeader,
+} from "../match/components/stage/question-frame";
+import { BUTTON_LINES, useButtonLines } from "./button-lines";
+import { PHONE_GOLD } from "./phone-look";
 import { TravelCallBubble } from "./travel-call-parts";
 import styles from "./travel-call.module.css";
 
 const FOOT = "min-h-[clamp(52px,7.4dvh,62px)] px-3 text-center leading-8";
 
-/** The gold button at the foot of the phone. */
+/**
+ * «رسمسح»'s gold button, and the line in its place: both stay as they are until
+ * its phone moves to the question frame too.
+ */
 export function TravelCallButton({
   children,
   onClick,
@@ -66,12 +92,129 @@ export function TravelCallStill({
   );
 }
 
+export interface TravelCallTimer {
+  seconds: number;
+  fraction: number;
+}
+
 /**
- * A round on a phone: the clock and what to do, the messages so far, the map,
- * and the button. The map keeps its size on a short phone — it is what a finger
- * has to be exact on — and the messages scroll above it, the newest in view.
- * There the line under the button gives way too: the room's screen says the
- * same thing all through the round.
+ * The shared question frame. Beside a TV its names row says no more than this
+ * phone always did there: its own team and the score, not the rival's name.
+ */
+export function TravelCallFrame(props: ComponentProps<typeof QuestionFrame>) {
+  const header = useQuestionHeader();
+  const alone = useButtonLines() === BUTTON_LINES.one;
+  let shown = header;
+  if (header && !alone) {
+    const { other: _rival, ...rest } = header;
+    shown = rest;
+  }
+  return (
+    <QuestionHeaderProvider value={shown}>
+      <QuestionFrame {...props} />
+    </QuestionHeaderProvider>
+  );
+}
+
+/** Messages in order, the newest in view. */
+export function TravelCallMessages({
+  label,
+  messages,
+  empty,
+  keep = false,
+  watch,
+}: {
+  label: string;
+  messages: readonly string[];
+  /** What stands in their place before the first one. */
+  empty?: string;
+  /** Holds one height however many there are. */
+  keep?: boolean;
+  /** Something beside the list that takes room from it. */
+  watch?: unknown;
+}) {
+  const list: RefObject<HTMLUListElement> = useRef<HTMLUListElement>(null);
+  const count = messages.length;
+  useEffect(() => {
+    const element = list.current;
+    if (element) element.scrollTop = element.scrollHeight;
+  }, [count, watch]);
+  return (
+    <ul
+      ref={list}
+      aria-label={label}
+      data-keep={keep}
+      className={styles.messages}
+    >
+      {count === 0 && empty && (
+        <li className="my-auto self-center text-[17px] font-medium text-[color:var(--look-on-soft)]">
+          {empty}
+        </li>
+      )}
+      {messages.map((message, index) => (
+        <TravelCallBubble
+          key={index}
+          className={cn(
+            "px-3 py-[3px] text-[16px] leading-[24px]",
+            keep && index === 0 && "mt-auto",
+            keep && index === count - 1 && "mb-auto",
+          )}
+        >
+          {message}
+        </TravelCallBubble>
+      ))}
+    </ul>
+  );
+}
+
+/** Where the button would stand, when somebody else holds it. */
+export function TravelCallHeld({
+  children,
+  person,
+}: {
+  children: ReactNode;
+  person?: { avatarKey?: string; slot: TeamSlot };
+}) {
+  return (
+    <QuestionTray>
+      <p role="status" className={styles.still}>
+        {person && (
+          <PlayerAvatar
+            avatarKey={person.avatarKey}
+            slot={person.slot}
+            size={36}
+          />
+        )}
+        <bdi>{children}</bdi>
+      </p>
+    </QuestionTray>
+  );
+}
+
+/** A phone with nothing to do yet: this side's character and one line. */
+export function TravelCallPhoneWaiting({
+  title,
+  line,
+}: {
+  title: string;
+  line?: string;
+}) {
+  const own = useOwnSlot();
+  return (
+    <TravelCallFrame testId="travel-call-phone-waiting">
+      <QuestionStage>
+        <QuestionCharacter slot={own} size="lg" pose="stand" />
+        <QuestionTitle main>{title}</QuestionTitle>
+        {line && <QuestionLine>{line}</QuestionLine>}
+      </QuestionStage>
+    </TravelCallFrame>
+  );
+}
+
+/**
+ * A round on a phone: the map on the stage, as big as the phone allows, with
+ * the question under it; in the sheet the messages so far, and the button. Once
+ * this side has locked, the sheet says who is still choosing.
  */
 export function TravelCallPhonePlay({
   timer,
@@ -81,208 +224,165 @@ export function TravelCallPhonePlay({
   messages,
   empty,
   map,
-  foot,
   hint,
-  hintFirst,
+  tray,
+  locked,
 }: {
-  timer?: { seconds: number; fraction: number };
+  timer?: TravelCallTimer;
   title: string;
   line: string;
   sender: string;
   messages: readonly string[];
-  /** What stands in the messages' place before the first one. */
   empty?: string;
   map: ReactNode;
-  foot: ReactNode;
+  /** How to begin, over the map until there is a pin. */
   hint?: string;
-  /** The hint tells how to begin, so a short phone lays it over the map. */
-  hintFirst?: boolean;
+  tray?: ReactNode;
+  /** `rival`: whose turn it still is. Nobody's, once both are in. */
+  locked?: { rival?: TeamSlot; title: string };
 }) {
-  const list = useRef<HTMLUListElement>(null);
-  const count = messages.length;
-  useEffect(() => {
-    const element = list.current;
-    if (element) element.scrollTop = element.scrollHeight;
-  }, [count]);
+  const own = useOwnSlot();
   return (
-    <PhoneFrameBody>
-      <main
-        data-testid="travel-call-phone-play"
-        className={cn(
-          "flex min-h-0 flex-1 flex-col gap-[clamp(5px,1.4dvh,12px)] px-[18px] pb-[clamp(8px,1.8dvh,16px)] [@media(max-height:719px)]:gap-[5px]",
-          styles.play,
-        )}
+    <TravelCallFrame testId="travel-call-phone-play">
+      <QuestionStage
+        {...(styles.mapped ? { className: styles.mapped } : {})}
+        picture={
+          <QuestionMedia>
+            <div className={styles.board}>
+              {map}
+              {hint && (
+                <p aria-hidden className={styles.boardHint}>
+                  {hint}
+                </p>
+              )}
+            </div>
+          </QuestionMedia>
+        }
       >
-        <div className="flex flex-none items-center gap-3.5">
-          {timer && (
-            <span className="flex-none [@media(max-height:719px)]:[zoom:0.72]">
-              <RingTimer
-                seconds={timer.seconds}
-                fraction={timer.fraction}
-                size="phone-sm"
-              />
-            </span>
-          )}
-          <div className="min-w-0">
-            <h1
-              className={cn(
-                PHONE_TITLE,
-                "text-[clamp(23px,6.9vw,28px)] leading-[1.3]",
-              )}
-            >
-              {title}
-            </h1>
-            <p
-              className={cn(
-                PHONE_SOFT,
-                "m-0 text-[clamp(15px,4.3vw,17px)] font-medium leading-[1.4]",
-              )}
-            >
-              {line}
-            </p>
-          </div>
-        </div>
-        <ul
-          ref={list}
-          aria-label={`رسائل ${sender}`}
-          className="m-0 flex min-h-0 flex-1 list-none flex-col gap-[clamp(4px,0.8dvh,7px)] overflow-y-auto p-0"
-        >
-          {messages.length === 0 && empty && (
-            <li className="my-auto self-center text-[17px] font-medium text-[color:var(--look-on-soft)]">
-              {empty}
-            </li>
-          )}
-          {messages.map((message, index) => (
-            <TravelCallBubble
-              key={index}
-              className={cn(
-                "px-3 py-[clamp(1px,0.5dvh,5px)] text-[clamp(15px,4.3vw,17px)] leading-[1.45]",
-                index === 0 && "mt-auto",
-                index === messages.length - 1 && "mb-auto",
-              )}
-            >
-              {message}
-            </TravelCallBubble>
-          ))}
-        </ul>
-        <div
-          className={cn(
-            "relative box-border flex-none",
-            styles.finger,
-            styles.picture,
-          )}
-        >
-          {map}
-          {hint && hintFirst && (
-            <p
-              aria-hidden
-              className="pointer-events-none absolute inset-x-2 bottom-2 m-0 hidden rounded-xl bg-[var(--look-cream)] text-center text-[15px] font-bold leading-[26px] [@media(max-height:719px)]:block"
-            >
-              {hint}
-            </p>
-          )}
-        </div>
-        <div className={cn("flex flex-none flex-col gap-1.5", styles.foot)}>
-          {foot}
-          {hint && (
-            <p className="m-0 text-center text-[15px] font-medium leading-[22px] text-[color:var(--look-on-soft)] [@media(max-height:719px)]:sr-only">
-              {hint}
-            </p>
-          )}
-        </div>
-      </main>
-    </PhoneFrameBody>
+        <QuestionPrompt>{title}</QuestionPrompt>
+      </QuestionStage>
+      <QuestionSheet
+        {...(locked?.rival
+          ? { tone: "theirs" as const, slot: locked.rival }
+          : {})}
+        {...(timer ? { timer: <SeamRing {...timer} /> } : {})}
+        {...(tray ? { tray } : {})}
+      >
+        {locked ? (
+          <QuestionWaiting slot={locked.rival ?? own} title={locked.title}>
+            <QuestionLine>{line}</QuestionLine>
+          </QuestionWaiting>
+        ) : (
+          <>
+            <QuestionLine>{line}</QuestionLine>
+            <TravelCallMessages
+              keep
+              label={`رسائل ${sender}`}
+              messages={messages}
+              {...(empty ? { empty } : {})}
+            />
+          </>
+        )}
+      </QuestionSheet>
+    </TravelCallFrame>
   );
 }
 
-/** The place, the zoomed map with both pins, and what this team took from it. */
-export function TravelCallPhoneReveal({
+/** The way on: the button, for whoever moves the match. */
+export function TravelCallNext({
+  children,
+  onClick,
+  disabled,
+}: {
+  children: ReactNode;
+  onClick: () => void;
+  disabled: boolean;
+}) {
+  return (
+    <QuestionTray>
+      <QuestionButton
+        data-testid="travel-call-phone-next"
+        disabled={disabled}
+        onClick={onClick}
+      >
+        {children}
+      </QuestionButton>
+    </QuestionTray>
+  );
+}
+
+/** The place is out: the zoomed map with both pins, and what the place was. */
+export function TravelCallRevealFrame({
   photo,
   placeName,
   under,
   map,
-  points,
-  scored,
-  line,
-  foot,
+  tray,
+  children,
 }: {
   photo?: { src: string; alt: string };
   placeName: string;
   /** A landmark's country, or what the photo of a country shows. */
   under?: string;
   map: ReactNode;
-  points?: string;
-  scored: boolean;
-  line: string;
-  foot: ReactNode;
+  tray?: ReactNode;
+  children: ReactNode;
 }) {
   return (
-    <PhoneFrameBody>
-      <main
-        data-testid="travel-call-phone-reveal"
-        className={cn(
-          "flex min-h-0 flex-1 flex-col gap-3 px-[18px] pb-[18px]",
-          styles.reveal,
-        )}
+    <TravelCallFrame testId="travel-call-phone-reveal">
+      <QuestionStage
+        {...(styles.untimed ? { className: styles.untimed } : {})}
+        picture={
+          <QuestionMedia>
+            <div className={styles.board}>{map}</div>
+          </QuestionMedia>
+        }
       >
-        <div className="flex flex-none items-center gap-3.5">
+        <div className={styles.place}>
           {photo && (
             // eslint-disable-next-line @next/next/no-img-element -- live media, any host
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              className="box-border h-[clamp(76px,11dvh,92px)] w-[clamp(112px,35vw,136px)] flex-none rounded-2xl object-cover"
-            />
+            <img src={photo.src} alt={photo.alt} />
           )}
           <div className="min-w-0">
-            <h1
-              className={cn(
-                PHONE_TITLE,
-                "line-clamp-2 text-[clamp(23px,7.2vw,30px)] leading-[1.35]",
-              )}
-            >
+            <QuestionTitle main>
               <BidiText>{placeName}</BidiText>
-            </h1>
+            </QuestionTitle>
             {under && (
-              <p
-                className={cn(
-                  PHONE_SOFT,
-                  "m-0 text-[17px] font-medium leading-[25px]",
-                )}
-              >
+              <QuestionLine>
                 <BidiText>{under}</BidiText>
-              </p>
+              </QuestionLine>
             )}
           </div>
         </div>
-        <div
-          className={cn(
-            "box-border max-h-[340px] min-h-[180px] flex-1",
-            styles.picture,
-          )}
+      </QuestionStage>
+      <QuestionSheet {...(tray ? { tray } : {})}>{children}</QuestionSheet>
+    </TravelCallFrame>
+  );
+}
+
+/** What this team took from the place, beside a TV that shows both. */
+export function TravelCallPhoneReveal({
+  points,
+  scored,
+  line,
+  ...reveal
+}: Omit<ComponentProps<typeof TravelCallRevealFrame>, "children"> & {
+  points?: string;
+  scored: boolean;
+  line: string;
+}) {
+  return (
+    <TravelCallRevealFrame {...reveal}>
+      {points && (
+        <QuestionStamp
+          testId="travel-call-phone-points"
+          tone={scored ? "right" : "wrong"}
+          className="self-center"
         >
-          {map}
-        </div>
-        <div className="my-auto flex flex-none flex-col items-center gap-2.5 text-center">
-          {points && (
-            <strong
-              data-testid="travel-call-phone-points"
-              className={cn(
-                "rounded-full px-7 text-[clamp(26px,8.4vw,36px)] font-normal leading-[1.5] [font-family:var(--look-title-font)]",
-                scored
-                  ? "bg-[var(--look-right)] text-white"
-                  : "bg-white text-[color:var(--look-ink)]",
-              )}
-            >
-              {points}
-            </strong>
-          )}
-          <span className="text-[clamp(18px,5.4vw,21px)] font-bold leading-[1.5]">
-            {line}
-          </span>
-        </div>
-        {foot}
-      </main>
-    </PhoneFrameBody>
+          {points}
+        </QuestionStamp>
+      )}
+      <QuestionLine>{line}</QuestionLine>
+    </TravelCallRevealFrame>
   );
 }

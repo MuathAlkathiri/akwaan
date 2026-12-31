@@ -42,55 +42,180 @@
   color: var(--map-said);
 }
 
-/* The finger's map keeps its size on a short phone. */
-.finger {
-  height: min(calc((100vw - 36px) * 1.107), 57dvh);
+/* ── the phone, in the shared question frame ──────────────────────────── */
+/* The map takes all the stage leaves it. */
+.board {
+  position: relative;
+  /* A pin near the top stands over the names, never under them. */
+  z-index: 3;
+  min-height: 0;
+  flex: 1 1 0;
+  align-self: stretch;
 }
-/* The traveller's words, under the photo on an upright phone. */
-.rest {
-  display: contents;
+.boardHint {
+  position: absolute;
+  inset: auto 8px 8px;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: var(--look-cream);
+  color: var(--look-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+  pointer-events: none;
+}
+/* Beside the map it keeps one height, so a new message never moves the map
+   from under the finger. */
+.messages {
+  display: flex;
+  min-height: 0;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  text-align: start;
+}
+.messages[data-keep="true"] {
+  height: clamp(68px, calc(100dvh - 700px), 140px);
+}
+.messages[data-keep="false"] {
+  max-height: clamp(68px, calc(100dvh - 640px), 168px);
+}
+/* The map is what a finger has to be exact on: its question stays small. */
+.mapped[data-picture] h1[data-size] {
+  font-size: 21px;
+  line-height: 1.35;
+}
+/* Clear of the timer on the seam. */
+@media (orientation: portrait) {
+  .mapped > :last-child {
+    padding-top: 6px;
+  }
+  .mapped > :last-child,
+  .written > :last-child {
+    padding-bottom: 66px;
+  }
+}
+.words {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  list-style: none;
+}
+.box {
+  width: 100%;
+  height: 54px;
+  flex: none;
+  box-sizing: border-box;
+  padding: 0 15px;
+  border: 2px solid var(--look-line);
+  border-radius: 18px;
+  outline: none;
+  background: #fff;
+  color: var(--look-ink);
+  font: 700 19px/1.3 var(--font-play, inherit);
+}
+.box::placeholder {
+  color: var(--look-on-soft);
+  font-weight: 500;
+}
+.box:focus {
+  border-color: var(--look-gold-deep);
+}
+.stopped {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.stopped strong {
+  display: block;
+  font-size: 18px;
+  line-height: 26px;
+}
+.still {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+/* A stage with no timer under it needs no room for one. */
+.untimed > :last-child {
+  padding-bottom: 38px;
+}
+.place {
+  display: flex;
+  max-width: 100%;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+}
+.place img {
+  width: clamp(84px, 26vw, 120px);
+  height: clamp(56px, 9dvh, 80px);
+  flex: none;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.sides {
+  display: flex;
+  max-height: 38dvh;
+  min-height: 0;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  text-align: start;
 }
 
-/* Sideways: the map or the photo on the left, the words and buttons beside. */
-@media (orientation: landscape) and (max-height: 500px) {
-  .play,
-  .reveal {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    column-gap: 18px;
-  }
-  .play > *,
-  .reveal > * {
-    grid-column: 1;
-  }
-  .play > .picture,
-  .reveal > .picture {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    height: 100%;
-    min-height: 0;
-    max-height: none;
-  }
-  .play > .foot {
-    grid-row: 3;
-  }
-  .traveller {
-    flex-direction: row-reverse;
-    gap: 18px;
-  }
-  .traveller > .photo {
-    flex: 1 1 0;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-  }
-  .rest {
-    display: flex;
-    min-width: 0;
-    min-height: 0;
-    flex: 1.15 1 0;
-    flex-direction: column;
-    gap: 6px;
-  }
+/* The keyboard is open: the photo, what to stay off, and the box. */
+[data-keyboard] .messages {
+  display: none;
+}
+[data-keyboard] .written h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-keyboard] .words {
+  font-size: 15px;
+  line-height: 20px;
+}
+[data-keyboard] .box {
+  height: 48px;
+}
+[data-keyboard] .stopped {
+  padding: 3px 10px;
+  font-size: 15px;
+  line-height: 20px;
+}
+[data-keyboard] .stopped strong {
+  font-size: 16px;
+  line-height: 22px;
 }
