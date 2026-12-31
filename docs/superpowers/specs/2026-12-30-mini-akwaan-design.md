@@ -95,6 +95,7 @@ Each stage is its own PR to staging, tried by the owner on two real phones befor
 3. **Sending your game**, with the ranking.
 4. **More Worlds**, once the owner is happy with football: الألعاب، الأنمي، الأكل، الحيوانات، الألغاز، الدول, then الأفلام والأغاني, whose challenges need more.
    - الأنمي، الأكل، الألغاز: built 2026-12-31, waiting for the owner's review. A World opens by any slug it may carry (`MINI_MATCH_WORLD_SLUGS`); a missing one stays «قريب».
+   - الألعاب، الحيوانات: built 2026-12-31, waiting for the owner's review. المرحلة shows the board, the rival's question and the roll on both phones; خمّن المخفي shows the full guess table to whoever is waiting, and the clues to whoever is guessing.
    - A challenge that draws a question per turn (إكس أو، المرحلة) must leave sound and clips out in its own draw too, not only at the launch.
 5. **Camera and mic: set aside.** Not started, and no room is prepared for it in the code.
 
