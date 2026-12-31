@@ -266,7 +266,8 @@ describe('a batch of them', () => {
   const run = async (key: Key, withPictures: boolean) => {
     const mechanicKey = HOMES[key];
     const bank: FamilyBankEntry[] = familyOf(key)
-      .bank!.slice(0, 4)
+      // Eight cards of six editions: some answers of القنبلة repeat.
+      .bank!.slice(0, 8)
       .map((entry, index) => ({
         ...entry,
         ...(withPictures ? { picture: PICTURE(`p${index}`) } : {}),

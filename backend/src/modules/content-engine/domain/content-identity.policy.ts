@@ -1585,7 +1585,7 @@ export function compareContentIdentities(
   ) {
     return {
       result: 'DISTINCT',
-      reasonCode: 'DISTINCT_PICTURE',
+      reasonCode: 'DISTINCT_OWNER_PICTURE',
       explanation: 'Each question is asked of its own card.',
       dimensions: {
         semanticTarget: 'UNKNOWN',
