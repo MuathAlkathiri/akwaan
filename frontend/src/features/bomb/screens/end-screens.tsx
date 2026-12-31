@@ -1,12 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { LookCharacter } from "@/components/look/look-character";
 import {
   BombMark,
   BoomBurst,
 } from "@/features/live-game-session/match/components/stage/bomb-dial";
 import { cn } from "@/lib/utils";
-import type { RegionPlace, ThrowState } from "../bomb.api";
+import { bombApi, type RegionPlace, type ThrowState } from "../bomb.api";
 import { movedLine, newsText, survivedBefore } from "../copy";
 import styles from "../bomb.module.css";
 import {
@@ -57,7 +58,14 @@ export function BlewUpScreen({
 }
 
 /** What became of a throw. */
-export function NewsScreen({ bomb, state }: { bomb: Bomb; state: ThrowState }) {
+export function NewsScreen({
+  bomb,
+  state: told,
+}: {
+  bomb: Bomb;
+  state: ThrowState;
+}) {
+  const [state, setState] = useState(told);
   const { title, line } = newsText(state);
   const target = state.target?.name ?? "واحد ما اعترف";
   return (
@@ -73,13 +81,18 @@ export function NewsScreen({ bomb, state }: { bomb: Bomb; state: ThrowState }) {
       <p className={styles.under}>
         <Line>{line}</Line>
       </p>
-      {state.canName && (
+      {told.canName && (
         <SignName
           label="أنا رميتها"
           said={(name) =>
             `الكل يشوف الحين: انفجرت عند ${target}، ورماها عليه ${name}`
           }
-          onSign={(name) => bomb.sign({ throwId: state.throwId }, name)}
+          onSign={async (name) => {
+            const result = await bomb.sign({ throwId: told.throwId }, name);
+            // The one it went off on may have confessed since this was told.
+            await bombApi.thrown(told.throwId).then(setState, () => undefined);
+            return result;
+          }}
         />
       )}
       <MiniLink />

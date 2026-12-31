@@ -2,8 +2,8 @@
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { copyToClipboard, shareOrCopy } from "@/lib/share";
-import { countBomb, type Board } from "../bomb.api";
-import { neededLine, resultText, rowLine } from "../copy";
+import { countBomb, type Board, type Signed } from "../bomb.api";
+import { NAME_LATE, neededLine, resultText, rowLine } from "../copy";
 import { REGIONS, type Place } from "../regions";
 import type { useBomb } from "../use-bomb";
 import styles from "../bomb.module.css";
@@ -160,15 +160,15 @@ export function SignName({
 }: {
   label: string;
   said: (name: string) => string;
-  onSign: (name: string) => Promise<string | null>;
+  onSign: (name: string) => Promise<Signed | string>;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [signed, setSigned] = useState<string | null>(null);
+  const [signed, setSigned] = useState<Signed | null>(null);
   if (signed)
     return (
       <p role="status" className={styles.signed}>
-        {said(signed)}
+        {signed.shown ? said(signed.name) : NAME_LATE}
       </p>
     );
   return (
@@ -178,10 +178,10 @@ export function SignName({
       error={error}
       onName={async (name) => {
         setBusy(true);
-        const problem = await onSign(name);
+        const result = await onSign(name);
         setBusy(false);
-        setError(problem);
-        if (!problem) setSigned(name);
+        if (typeof result === "string") setError(result);
+        else setSigned(result);
       }}
     />
   );

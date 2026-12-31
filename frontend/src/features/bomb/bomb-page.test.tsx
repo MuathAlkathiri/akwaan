@@ -256,6 +256,48 @@ describe("«قنبلة أكوان»", () => {
     );
   });
 
+  it.each([
+    [true, "الكل يشوف الحين: انفجرت عند سعد"],
+    [false, "وصل اسمك، بس انفجرت بعدها عند واحد ثاني"],
+  ])(
+    "tells a name is on the board only when it is: %s",
+    async (shown, line) => {
+      replies["/bomb/turns/u1/answer"] = verdict("blew-up");
+      replies["/bomb/turns/u1/name"] = { name: "سعد", shown };
+      await catchIt();
+      press("ثور");
+      await at("blew-up");
+      fireEvent.change(screen.getByLabelText("اسمك"), {
+        target: { value: "سعد" },
+      });
+      press("اعترف");
+      await screen.findByText(line);
+    },
+  );
+
+  it("names the one who confessed after the thrower was told", async () => {
+    const over = thrown({
+      state: "blew-up",
+      target: { name: null, region: null },
+      bomb: { count: 15, blewUp: true },
+      canName: true,
+    });
+    replies["/bomb/me"] = me({ news: [over], lockedUntil: "2999-01-01" });
+    render(<BombPage />);
+    fireEvent.click(await screen.findByRole("button", { name: /رميتك فجّرت/ }));
+    replies["/bomb/throws/t1"] = {
+      ...over,
+      target: { name: "سعد", region: null },
+      canName: false,
+    };
+    replies["/bomb/throws/t1/name"] = { name: "فهد", shown: true };
+    fireEvent.change(screen.getByLabelText("اسمك"), {
+      target: { value: "فهد" },
+    });
+    press("أنا رميتها");
+    await screen.findByText("الكل يشوف الحين: انفجرت عند سعد، ورماها عليه فهد");
+  });
+
   it("picks a turn up where it was after a reload", async () => {
     replies["/bomb/me"] = me({
       openTurn: {

@@ -167,3 +167,6 @@ export const rowLine = ({ blewUp }: RegionRow) =>
 
 export const neededLine = (needed: number) =>
   `باقي ${arabicCount(needed, TURNS)} وتدخل الترتيب`;
+
+/** The name arrived after the bomb had gone off on somebody else. */
+export const NAME_LATE = "وصل اسمك، بس انفجرت بعدها عند واحد ثاني";

@@ -11,6 +11,7 @@ import {
   type Me,
   type Offer,
   type RegionPlace,
+  type Signed,
   type ThrowState,
   type Turn,
   type Verdict,
@@ -249,16 +250,18 @@ export function useBomb() {
     );
   };
 
-  /** «اعترف» and «أنا رميتها». Resolves to what went wrong, or null. */
+  /** «اعترف» and «أنا رميتها». Resolves to what went wrong, in words. */
   const sign = async (
     which: { turnId: string } | { throwId: string },
     name: string,
-  ): Promise<string | null> => {
+  ): Promise<Signed | string> => {
     try {
-      if ("turnId" in which) await bombApi.confess(which.turnId, name);
-      else await bombApi.sign(which.throwId, name);
+      const signed =
+        "turnId" in which
+          ? await bombApi.confess(which.turnId, name)
+          : await bombApi.sign(which.throwId, name);
       refreshBoard();
-      return null;
+      return signed;
     } catch (cause) {
       return bombCode(cause) === "BOMB_NAME_REFUSED"
         ? "اكتب اسم ثاني"

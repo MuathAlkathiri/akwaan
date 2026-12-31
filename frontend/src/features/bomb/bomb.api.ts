@@ -86,6 +86,12 @@ export interface Verdict {
   regionPlace: RegionPlace | null;
 }
 
+export interface Signed {
+  name: string;
+  /** False when it has gone off on somebody else since: the board shows them. */
+  shown: boolean;
+}
+
 export type BombErrorCode =
   | "BOMB_OFF"
   | "BOMB_LOCKED"
@@ -210,9 +216,9 @@ export const bombApi = {
   thrown: (throwId: string) =>
     call<ThrowState>("GET", `/throws/${id(throwId)}`),
   confess: (turnId: string, name: string) =>
-    call<unknown>("POST", `/turns/${id(turnId)}/name`, { name }),
+    call<Signed>("POST", `/turns/${id(turnId)}/name`, { name }),
   sign: (throwId: string, name: string) =>
-    call<unknown>("POST", `/throws/${id(throwId)}/name`, { name }),
+    call<Signed>("POST", `/throws/${id(throwId)}/name`, { name }),
 };
 
 /** Never waited for: play does not need them. */
