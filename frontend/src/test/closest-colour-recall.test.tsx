@@ -215,10 +215,9 @@ describe("مين أقرب — تذكّر اللون", () => {
       const gone = tv({ mediaHiddenAt: HIDDEN_AT });
       expect(screen.queryByTestId("closest-question-image")).toBeNull();
       gone.unmount();
-      const { container } = tv({
+      tv({
         mediaHiddenAt: null,
         phase: "revealed",
-        revealSoundUrl: "https://cdn/full.mp3",
         revealedResultJson: JSON.stringify({
           correctValue: 22,
           answers: { "team-1": 20, "team-2": 30 },
@@ -228,10 +227,42 @@ describe("مين أقرب — تذكّر اللون", () => {
         }),
       });
       expect(picture()).toBeInTheDocument();
-      // A reveal that has a sound plays it on the room's screen.
-      expect(
-        container.querySelector('[data-testid="closest-reveal-sound"] audio')?.outerHTML,
-      ).toContain("https://cdn/full.mp3");
+    });
+
+    it("shows no clock on any screen while a sound asked for its length may play", () => {
+      const scream = JSON.stringify({
+        id: "scream",
+        prompt: "كم ثانية طوّلت الصرخة؟",
+        media: { type: "audio", url: "https://cdn/scream.mp3" },
+        slider: { mode: "numeric-range", min: 1, max: 30, step: 1 },
+      });
+      const SHOWN_AT = "2026-01-01T00:00:15.000Z";
+      const drawn = (phone: boolean, clockShownAt: string | null = SHOWN_AT) => {
+        mocks.phone = phone;
+        const view = render(
+          <ClosestGameplayPanel
+            runtime={runtime({
+              currentItemJson: scream,
+              mediaGreyAt: undefined,
+              currentItemIndex: 1,
+              clockShownAt,
+            })}
+          />,
+        );
+        const { textContent, innerHTML } = view.container;
+        view.unmount();
+        return { clock: /45|22/.test(textContent ?? ""), html: innerHTML };
+      };
+      for (const phone of [false, true]) {
+        mocks.remaining = { [DEADLINE]: 45_000, [SHOWN_AT]: 15_000 };
+        const hidden = drawn(phone);
+        expect(hidden.clock).toBe(false);
+        // Nothing of the player is drawn either: no bar, no length.
+        expect(hidden.html).not.toMatch(/<audio[^>]* controls|<progress|progressbar/);
+        expect(drawn(phone, null).clock).toBe(false);
+        mocks.remaining = { [DEADLINE]: 22_000, [SHOWN_AT]: 0 };
+        expect(drawn(phone).clock).toBe(true);
+      }
     });
 
     it("leaves an ordinary picture question alone", () => {

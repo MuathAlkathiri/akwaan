@@ -2375,7 +2375,7 @@ for flagship material.
           "key": "not-playing",
           "name": "اللي ما اشتغلت",
           "brief": "ثلاث أغاني مع بعض وأربعة أسماء، والجواب الاسم اللي ما اشتغل",
-          "prompt": "أي أغنية ما اشتغلت؟"
+          "prompt": "ثلاث أغاني مخلوطة، أي وحدة ما اشتغلت؟"
         }
       ],
       "capacity": 60
@@ -2403,7 +2403,7 @@ for flagship material.
           "key": "name-the-reversed",
           "name": "وش المقلوبة",
           "brief": "مقطع مقلوب وأربعة أسماء",
-          "prompt": "وش هالأغنية؟"
+          "prompt": "وش هالأغنية بالمقلوب؟"
         }
       ],
       "capacity": 60
@@ -2453,7 +2453,8 @@ for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «الدخيل» صار بأغاني كوفر بصوت واحد، وما فيه مغنّي كوفر متأكد من أغانيه لهالسكوب. النسخة القديمة بالأصوات الأصلية ما تتولّد.",
       "variants": [
         {
           "key": "not-the-same-singer",

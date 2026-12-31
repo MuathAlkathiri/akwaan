@@ -198,6 +198,27 @@ const OUTCOME_WRONG = {
   pointsByTeamJson: JSON.stringify({ "team-a": 0, "team-b": 1 }),
 };
 
+/** «الدخيل»: what each clip was, sent with the result. */
+const COVERS_ITEM = {
+  ...AUDIO_ITEM,
+  prompt: "أي أغنية أصلها لفنان ثاني؟",
+  options: ["الأول", "الثاني", "الثالث", "الرابع"].map((place, index) => ({
+    id: `o${index + 1}`,
+    label: `المقطع ${place}`,
+  })),
+};
+const OUTCOME_COVERS = {
+  ...OUTCOME_WRONG,
+  selectedAnswer: "المقطع الأول",
+  correctAnswer: "المقطع الثالث",
+  revealNotesJson: JSON.stringify([
+    "المقطع الأول: أبرك الساعات — رابح صقر",
+    "المقطع الثاني: خلاص — رابح صقر",
+    "المقطع الثالث: انتحل شخصيتك — عبدالمجيد عبدالله",
+    "المقطع الرابع: فاقد شعور — رابح صقر",
+  ]),
+};
+
 /** Right and known, while the reader said «لا»: +1 to A, nothing to B. */
 const OUTCOME_RIGHT = {
   correct: true,
@@ -572,6 +593,11 @@ export const readYourOpponent: MechanicBenchFixture = {
     "after-old": held(OUTCOME_OLD, TEXT_ITEM),
     // The held reveal after question 2: the host may move the room on.
     reveal: held(OUTCOME_WRONG, LONG_ITEM),
+    "reveal-covers": held(OUTCOME_COVERS, COVERS_ITEM),
+    "reveal-covers-call": held(
+      { ...OUTCOME_COVERS, resolvedAt: at(-1_500) },
+      COVERS_ITEM,
+    ),
     "after-right": held(OUTCOME_RIGHT, TEXT_ITEM, { ryoNavigator: { teamId: "team-a", participantId: "p-a2", isCaptain: false } }),
     "after-fooled": held(OUTCOME_FOOLED, LONG_ITEM),
     "after-right-read": held(OUTCOME_RIGHT_READ, TEXT_ITEM),

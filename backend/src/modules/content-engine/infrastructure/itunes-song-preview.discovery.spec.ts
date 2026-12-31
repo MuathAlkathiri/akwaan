@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import {
   ItunesSongPreviewDiscoveryProvider,
   isItunesPreviewUrl,
@@ -110,5 +111,26 @@ describe('ItunesSongPreviewDiscoveryProvider.lookupTracks', () => {
       [841088461, 1234],
       [2, 1350],
     ]);
+  });
+
+  it('names the tracks a full-looking answer left out', async () => {
+    const warn = jest
+      .spyOn(Logger.prototype, 'warn')
+      .mockImplementation(() => undefined);
+    const provider = new ItunesSongPreviewDiscoveryProvider({
+      fetchImpl: (async () =>
+        json([
+          row({ trackId: 1, artistId: 9 }),
+          row({ trackId: 2, artistId: 9, previewUrl: undefined }),
+        ])) as never,
+    });
+    expect(await provider.lookupTracks([1, 2, 3])).toHaveLength(1);
+    expect(warn.mock.calls.map(([line]) => String(line))).toEqual([
+      expect.stringMatching(/2 of 3: 2, 3$/),
+    ]);
+    warn.mockClear();
+    await provider.lookupTracks([1]);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });

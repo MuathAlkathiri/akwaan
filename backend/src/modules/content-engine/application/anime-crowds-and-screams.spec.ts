@@ -4,8 +4,15 @@ import type { ConfigService } from '@nestjs/config';
 import { resolveCanonicalFamilies } from '../domain/canonical-families';
 import { audioIntentOf, mediaIntentOf } from '../domain/candidate-media-intent';
 import {
+  compareContentIdentities,
+  extractContentIdentity,
+} from '../domain/content-identity.policy';
+import { applyDuplicateRule } from '../domain/duplicate-rule';
+import {
+  familyBankEntityId,
   isClosestBankDirectEntry,
   parseFamilyBank,
+  planFamilyBank,
   type FamilyBankEntry,
 } from '../domain/family-bank';
 import { CandidateGeneratorService } from './candidate-generator.service';
@@ -16,7 +23,7 @@ import { GenerationPlannerService } from './generation-planner.service';
 const BANKS: Array<[scope: string, crowds: number, screams: number]> = [
   ['attack-on-titan', 1, 0],
   ['demon-slayer', 0, 1],
-  ['dragon-ball', 2, 3],
+  ['dragon-ball', 2, 5],
 ];
 const catalogOf = (scope: string) => {
   const source = join(
@@ -84,10 +91,57 @@ describe('a bank entry about one picture or one sound', () => {
       crowdOf({ slider: { ...crowd.slider, pictureSeconds: 60 } }),
       screamOf({ correctValue: scream.correctValue! + 1 }),
       screamOf({ sound: { ...scream.sound, fullSeconds: 1 } }),
-      screamOf({ sound: { ...scream.sound, clipSeconds: 9 } }),
+      screamOf({ sound: { ...scream.sound, fullSeconds: 61 } }),
     ])
       expect(bad).toHaveProperty('error');
   });
+});
+
+it('draws the longest scream left, whoever screams', () => {
+  const drawn = (used: string[], seed: string) =>
+    [
+      ...planFamilyBank({
+        families: catalogOf('dragon-ball').families,
+        slots: [1, 2, 3].map(() => ({
+          familyKey: 'scream-length',
+          variantKey: 'scream-length',
+          difficulty: 'easy',
+        })),
+        seed,
+        used: new Set(used),
+      }).plans.values(),
+    ].map(({ entry }) => entry.sound!.fullSeconds);
+  for (const seed of ['a', 'b', 'c'])
+    expect(drawn([], seed)).toEqual([20.5, 16, 10.8]);
+  const third = familyBankEntityId(
+    'scream-length',
+    'db-scream-goku-ssj3-third',
+  );
+  expect(drawn([third], 'a')).toEqual([16, 10.8, 8.6]);
+});
+
+it('takes no scream for a repeat of another', () => {
+  const [first, ...others] = bankOf('dragon-ball', 'scream-length').map(
+    (entry) =>
+      extractContentIdentity({
+        scopeKey: 'dragon-ball',
+        worldKey: 'anime',
+        prompt: { ar: entry.prompt },
+        answerPayload: { mode: 'closest', correctValue: entry.correctValue },
+        mechanicPayload: { closestSlider: entry.slider },
+        media: { type: 'audio', assets: [{ url: `/${entry.key}.mp3` }] },
+        metadata: { entityId: familyBankEntityId('scream-length', entry.key) },
+      } as never),
+  );
+  for (const other of others)
+    expect(
+      applyDuplicateRule(
+        'closest',
+        first,
+        other,
+        compareContentIdentities(first, other),
+      ).result,
+    ).toBe('DISTINCT');
 });
 
 interface Row {
@@ -165,7 +219,8 @@ it('both are written by the engine alone, and say nothing of the answer', async 
   });
   expect(crowd.draft.mechanicPayload.closestSlider.pictureSeconds).toBe(5);
   const clip = audioIntentOf(scream.authoring, 'item-audio')?.pinnedClip;
-  expect(clip!.revealSeconds).toBeGreaterThan(clip!.durationSeconds);
+  // All of the longest one the bank holds.
+  expect(clip).toMatchObject({ durationSeconds: 20.5, exactLength: true });
   for (const { draft } of items)
     expect(JSON.stringify(draft)).not.toMatch(/https?:|youtube/);
   const screen = new DeterministicScreenService(config);
