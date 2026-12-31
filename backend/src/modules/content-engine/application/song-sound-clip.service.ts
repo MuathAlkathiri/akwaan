@@ -121,7 +121,17 @@ export class SongSoundClipService {
           record: `approved clip of question ${part.contentItemId}, rights as recorded there`,
         };
     }
-    return part.trackId === null ? null : this.preview(part.trackId);
+    const preview =
+      part.trackId === null ? null : await this.preview(part.trackId);
+    if (!preview || !part.startSeconds) return preview;
+    return {
+      ...preview,
+      bytes: await this.trimmer.cutMp3(preview.bytes, {
+        startSeconds: part.startSeconds,
+        // A little more than is played: silence at its start is dropped.
+        durationSeconds: seconds + 1,
+      }),
+    };
   }
 
   private async preview(trackId: number): Promise<PartRecording | null> {

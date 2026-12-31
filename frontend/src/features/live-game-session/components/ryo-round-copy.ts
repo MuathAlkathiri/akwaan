@@ -85,6 +85,19 @@ export function ryoRoundOutcome(
   };
 }
 
+/** What each clip was, sent with the result alone; none for most questions. */
+export function ryoRevealNotes(json: unknown): string[] {
+  if (typeof json !== "string") return [];
+  try {
+    const notes: unknown = JSON.parse(json);
+    return Array.isArray(notes)
+      ? notes.filter((note): note is string => typeof note === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 /** The read matched the answer. Nobody was read when nobody answered. */
 export const ryoReadWasRight = (outcome: RyoRoundOutcome): boolean =>
   outcome.answered &&

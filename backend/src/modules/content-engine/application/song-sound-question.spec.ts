@@ -1,3 +1,6 @@
+import type { CoverSinger } from '../domain/song-covers';
+import { audioIntentOf } from '../domain/candidate-media-intent';
+import { COVER_SINGERS } from '../domain/song-covers.data';
 import type { ConfigService } from '@nestjs/config';
 import { toSafeQuestionMedia } from '../../live-game-sessions/domain/safe-question-media';
 import { drawTagsOf } from '../../world-content/domain/draw-tags';
@@ -145,8 +148,22 @@ const setUp = (over: World = {}) => {
     over.finder as never,
   );
   service.phrases = [phrase];
+  service.coverSingers = [COVERS];
   service.now = () => new Date('2026-12-29T20:00:00Z');
   return { service, generateText, reserve, settle, lookupTracks, search };
+};
+/** Four songs of «عبده» and one of «طلال», all in one other voice. */
+const COVERS: CoverSinger = {
+  nameAr: 'صوت',
+  artistId: 900,
+  scopeKeys: ['iraqi-music'],
+  checkedOn: '2026-12-31',
+  songs: [901, 902, 903, 904, 905].map((trackId) => ({
+    trackId,
+    titleAr: `كوفر ${trackId}`,
+    original: trackId === 905 ? 'طلال' : 'عبده',
+    source: { name: 'صفحة', url: `https://example.org/${trackId}` },
+  })),
 };
 const planOf = (
   service: SongSoundQuestionService,
@@ -284,7 +301,9 @@ describe('the songs of a Scope', () => {
   });
 
   it('are not read as run out when the store leaves tracks out', async () => {
-    const { service, lookupTracks } = setUp({ library: [record(1), record(4)] });
+    const { service, lookupTracks } = setUp({
+      library: [record(1), record(4)],
+    });
     lookupTracks.mockResolvedValueOnce([]);
     const { plans, unplanned, withoutSound } = await planOf(service, [
       'song-in-reverse',
@@ -393,6 +412,32 @@ describe('planning a batch', () => {
     expect(generateText).not.toHaveBeenCalled();
   });
 
+  it('builds «الدخيل» from the checked covers, and asks nobody', async () => {
+    const { service, generateText, lookupTracks } = setUp();
+    const { plans } = await planOf(service, ['odd-singer-out']);
+    const { subject, others } = plans.get(0)!;
+    expect(new Set(subject.map(({ singer }) => singer))).toEqual(
+      new Set(['عبده']),
+    );
+    expect(others.map(({ id }) => id)).toEqual(['905']);
+    expect(generateText).not.toHaveBeenCalled();
+    // The Scope's own songs are not looked up for it.
+    expect(lookupTracks.mock.calls.flatMap(([ids]) => ids).sort()).toEqual([
+      901, 902, 903, 904, 905,
+    ]);
+    // Four songs make one three: another would repeat a pair.
+    const spent = [plans.get(0)!.entityId];
+    expect(
+      (await planOf(service, ['odd-singer-out'], spent)).unplanned,
+    ).toEqual([0]);
+  });
+
+  it('has no «الدخيل» where no cover singer was checked', async () => {
+    const { service } = setUp();
+    service.coverSingers = [];
+    expect((await planOf(service, ['odd-singer-out'])).unplanned).toEqual([0]);
+  });
+
   it('buys nothing for a batch the Scope cannot fill', async () => {
     const { service, generateText } = setUp({ library: LIBRARY.slice(0, 3) });
     const { unplanned } = await planOf(service, ['mixed-songs']);
@@ -424,7 +469,7 @@ const contexts = new AuthoringContextService({
 const loadCanonicalFamilies = (worldKey: string, scopeKey: string) =>
   contexts.resolveCanonicalFamiliesForScope({ worldKey, scopeKey });
 const ALL = SONG_SOUND_FAMILY_KEYS;
-const catalog = loadCanonicalFamilies('music', 'iraqi-music');
+const catalog = loadCanonicalFamilies('music', 'saudi-music');
 const slotOf = (familyKey: string, slotIndex: number) => {
   const family = catalog.families.find((one) => one.familyKey === familyKey)!;
   const variant =
@@ -702,6 +747,60 @@ describe('the clip', () => {
     return { built, clips, enrich, fetchPreviewBytes, joinMp3, files };
   };
 
+  it('of a cover starts where its singing starts', async () => {
+    const { service } = setUp();
+    service.coverSingers = [
+      {
+        ...COVERS,
+        songs: COVERS.songs.map((song) =>
+          song.original === 'طلال' ? { ...song, startSeconds: 6 } : song,
+        ),
+      },
+    ];
+    const { plans } = await planOf(service, ['odd-singer-out']);
+    const { draft, authoring } = service.build(plans.get(0)!);
+    expect(draft.mechanicPayload).toMatchObject({
+      revealNotes: expect.arrayContaining([
+        expect.stringContaining('كوفر 905 — طلال'),
+      ]),
+    });
+    expect(JSON.stringify([draft.prompt, draft.answerPayload])).not.toContain(
+      'طلال',
+    );
+    const cutMp3 = jest.fn(async () => Buffer.from('from the sixth'));
+    const joinMp3 = jest.fn<Promise<Buffer>, [Buffer[]]>(async () =>
+      Buffer.from('joined'),
+    );
+    const clips = new SongSoundClipService(
+      {
+        findOne: () => found(null as never),
+        updateOne: () => ({ exec: async () => undefined }),
+      } as never,
+      { readStoredBytes: async () => null } as never,
+      { ingestBytes: async () => ({ status: 'failed' }) } as never,
+      {
+        isAvailable: () => true,
+        toMp3: async (bytes: Buffer) => bytes,
+        cutMp3,
+        joinMp3,
+      } as never,
+      {
+        lookupTracks: async ([trackId]: number[]) => [
+          { trackId, previewUrl: `store-${trackId}` },
+        ],
+        fetchPreviewBytes: async (url: string) => Buffer.from(url),
+      } as never,
+    );
+    const { songSound } = audioIntentOf(authoring, 'item-audio')!;
+    const made = await clips.make(songSound!);
+    expect(made.status).toBe('made');
+    expect(cutMp3).toHaveBeenCalledTimes(1);
+    expect(cutMp3).toHaveBeenCalledWith(
+      Buffer.from('store-905'),
+      expect.objectContaining({ startSeconds: 6 }),
+    );
+  });
+
   it('is asked for as one sound, never a picture', () => {
     expect(
       resolveMediaRequirements({
@@ -805,13 +904,23 @@ describe('the Music catalogs', () => {
       .map(({ familyKey }) => familyKey)
       .sort();
 
-  it.each(SCOPES)('%s holds all eight', (scopeKey) => {
-    expect(open(scopeKey)).toEqual([...ALL].sort());
+  // «الدخيل» waits for a checked cover singer in the other Scopes.
+  const here = (scopeKey: string) =>
+    ALL.filter(
+      (key) =>
+        key !== 'odd-singer-out' ||
+        COVER_SINGERS.some(({ scopeKeys }) => scopeKeys.includes(scopeKey)),
+    );
+
+  it.each(SCOPES)('%s holds all it has songs for', (scopeKey) => {
+    expect(open(scopeKey)).toEqual(here(scopeKey).sort());
   });
 
   it('sheilas have no view count, and themes only what needs no singer', () => {
     expect(open('sheilat')).toEqual(
-      ALL.filter((key) => key !== 'view-count').sort(),
+      here('sheilat')
+        .filter((key) => key !== 'view-count')
+        .sort(),
     );
     expect(open('spacetoon')).toEqual([
       'mixed-songs',

@@ -26,9 +26,12 @@ import {
 import { FIRST_NOTE_THEME_PROMPT_AR } from '../domain/first-note-themes';
 import { resolveBankGenerationModel } from '../domain/generation-specification';
 import { FAMILY_AUDIO_SLOT_KEY } from '../domain/media-requirements';
+import { coverPool, type CoverSinger } from '../domain/song-covers';
+import { COVER_SINGERS } from '../domain/song-covers.data';
 import { SONG_PHRASE_COUNTS } from '../domain/song-phrase-counts.data';
 import { songFameScore } from '../domain/song-sources';
 import {
+  HAND_FED_FAMILY_KEYS,
   PICK_SCHEMA,
   SONG_SOUND_FAMILIES,
   SONG_SOUND_FAMILY_KEYS,
@@ -49,6 +52,7 @@ import {
   yearSpan,
   type PickRequest,
   type PoolSong,
+  type SongContext,
   type SongKind,
   type SongPhraseCount,
   type SongSoundFamilyKey,
@@ -124,6 +128,7 @@ export class SongSoundQuestionService {
   private readonly logger = new Logger(SongSoundQuestionService.name);
   /** Tests give their own. */
   phrases: readonly SongPhraseCount[] = SONG_PHRASE_COUNTS;
+  coverSingers: readonly CoverSinger[] = COVER_SINGERS;
   now: () => Date = () => new Date();
 
   constructor(
@@ -308,17 +313,21 @@ export class SongSoundQuestionService {
     const { songs: pool } = await this.withStore(
       await this.pool(input.worldKey, input.scopeKey),
     );
+    const { songs: covers } =
+      SONG_SOUND_FAMILIES['odd-singer-out'].mechanicKey === input.mechanicKey
+        ? await this.withStore(this.coversOf(input.scopeKey))
+        : { songs: [] };
     return Object.fromEntries(
       SONG_SOUND_FAMILY_KEYS.filter(
         (key) => SONG_SOUND_FAMILIES[key].mechanicKey === input.mechanicKey,
       ).map((key) => [
         key,
-        grows && key !== 'phrase-count'
+        grows && !HAND_FED_FAMILY_KEYS.has(key)
           ? Number.MAX_SAFE_INTEGER
           : openSubjects(key, pool, {
               used: input.used,
               seed: 'room',
-              ...this.context(input.scopeKey),
+              ...this.context(input.scopeKey, covers),
             }).length,
       ]),
     );
@@ -347,12 +356,22 @@ export class SongSoundQuestionService {
     if (!input.slots.length) return { plans, unplanned: [], withoutSound: 0 };
     const uses = await this.songUses(input.worldKey, input.scopeKey);
     await this.findMissing(input, uses);
-    const { songs: pool, withoutSound } = await this.withStore(
-      (await this.pool(input.worldKey, input.scopeKey))
-        .sort(fairOrder(uses))
-        .slice(0, MAX_POOL),
-    );
-    const context = this.context(input.scopeKey);
+    const families = new Set(input.slots.map(({ familyKey }) => familyKey));
+    // Nothing is asked of the store that no question of the batch needs.
+    const fromCovers = families.delete('odd-singer-out');
+    const scope = families.size
+      ? await this.withStore(
+          (await this.pool(input.worldKey, input.scopeKey))
+            .sort(fairOrder(uses))
+            .slice(0, MAX_POOL),
+        )
+      : { songs: [], withoutSound: 0 };
+    const covers = fromCovers
+      ? await this.withStore(this.coversOf(input.scopeKey))
+      : { songs: [], withoutSound: 0 };
+    const pool = scope.songs;
+    const withoutSound = scope.withoutSound + covers.withoutSound;
+    const context = this.context(input.scopeKey, covers.songs);
     const used = new Set(input.usedEntityIds ?? []);
     const taken = new Set<string>();
     const queues = new Map<SongSoundFamilyKey, PoolSong[][]>();
@@ -521,6 +540,9 @@ export class SongSoundQuestionService {
           : { mode: 'closest', correctValue },
         mechanicPayload: {
           ...(slider ? { closestSlider: slider } : {}),
+          ...(question.revealNotes
+            ? { revealNotes: question.revealNotes }
+            : {}),
           drawTags,
         },
         metadata: { entityId: plan.entityId, notes: question.answerNote },
@@ -585,8 +607,7 @@ export class SongSoundQuestionService {
     );
     const needed = (families: readonly SongSoundFamilyKey[]) =>
       families
-        // Only a person adds a counted phrase.
-        .filter((key) => key !== 'phrase-count')
+        .filter((key) => !HAND_FED_FAMILY_KEYS.has(key))
         .reduce(
           (sum, key) =>
             sum + (SONG_SOUND_FAMILIES[key].recipe === 'single' ? 1 : 4),
@@ -608,10 +629,26 @@ export class SongSoundQuestionService {
       });
   }
 
-  private context(scopeKey: string) {
+  private coversOf(scopeKey: string): PoolSong[] {
+    return coverPool(scopeKey, this.coverSingers).filter(
+      (song) =>
+        !this.library.isRefused({
+          trackId: song.trackId,
+          artistId: song.artistId,
+          titles: song.titleKeys,
+          singers: [song.singer],
+        }),
+    );
+  }
+
+  private context(
+    scopeKey: string,
+    covers: readonly PoolSong[] = [],
+  ): SongContext & { phrases: readonly SongPhraseCount[] } {
     return {
       thisYear: Number(riyadhDay(this.now()).slice(0, 4)),
       phrases: this.phrases.filter((entry) => entry.scopeKey === scopeKey),
+      covers,
     };
   }
 

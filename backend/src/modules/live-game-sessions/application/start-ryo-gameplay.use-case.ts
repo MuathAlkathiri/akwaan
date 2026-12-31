@@ -40,6 +40,23 @@ import {
 import { eligibleParticipantsOf, teamCaptainsOf } from './start-top5.use-case';
 import { randomInt } from 'crypto';
 
+/** A few short lines at most, for a question whose clips have names to tell. */
+const MAX_REVEAL_NOTES = 4;
+
+export function revealNotesOf(mechanicPayload: unknown): {
+  revealNotes?: string[];
+} {
+  const { revealNotes: raw } = (mechanicPayload ?? {}) as {
+    revealNotes?: unknown;
+  };
+  const revealNotes = (Array.isArray(raw) ? raw : [])
+    .filter((note): note is string => typeof note === 'string')
+    .map((note) => note.trim())
+    .filter(Boolean)
+    .slice(0, MAX_REVEAL_NOTES);
+  return revealNotes.length ? { revealNotes } : {};
+}
+
 /**
  * The authored answer contract as a plain object.
  *
@@ -195,6 +212,8 @@ export class StartRyoGameplay {
       // reached the runtime, so the answering phone was offered an empty choice
       // list and every answer graded as wrong. Take the plain object.
       ...plainAnswerPayload(item!.answerPayload),
+      // What each clip was, for the reveal alone: it names the answer.
+      ...revealNotesOf(item!.mechanicPayload),
     }));
     await this.createRuntime.execute({
       sessionId: input.sessionId,

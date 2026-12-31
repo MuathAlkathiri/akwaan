@@ -1,3 +1,4 @@
+import { revealNotesOf } from '../application/start-ryo-gameplay.use-case';
 import type { GameplaySubmissionState } from './gameplay-interaction';
 import type { GameplayCommandPayload } from './gameplay-mode.plugin';
 import {
@@ -116,6 +117,38 @@ describe('RYO gameplay plugin', () => {
     ) as Record<string, unknown>;
     expect(scoring.selectedAnswer).toBe('option-2');
     expect(scoring.correctAnswer).toBe('option-1');
+  });
+
+  it('names the clips with the result, and never with the question', () => {
+    const revealNotes = ['المقطع الأول: أغنية — صاحبها'];
+    const asked = interaction.preparePrompt(
+      { sessionId: 's', runtimeId: 'r', activeTeamId: 'a' },
+      {
+        opposingTeamId: 'b',
+        answererParticipantId: 'p',
+        deciderParticipantId: 'q',
+        itemJson: JSON.stringify({
+          id: 'i1',
+          prompt: 'سؤال',
+          answerMode: 'multiple_choice',
+          options: [{ id: 'x', label: 'المقطع الأول' }],
+          correctOptionId: 'x',
+          ...revealNotesOf({ revealNotes, drawTags: ['song:1'] }),
+        }),
+      },
+      now,
+    );
+    expect(JSON.stringify(asked.publicPayload)).not.toContain('صاحبها');
+    const { outcome } = interaction.createOutcome([], now, {
+      ...asked,
+      id: 'p',
+      preparedAt: now,
+    });
+    expect(outcome.publicPayload).toMatchObject({
+      revealNotesJson: JSON.stringify(revealNotes),
+    });
+    expect(revealNotesOf({ revealNotes: 'no' })).toEqual({});
+    expect(revealNotesOf(undefined)).toEqual({});
   });
 
   it('persists the authoritative A-B-A three-item rotation', () => {

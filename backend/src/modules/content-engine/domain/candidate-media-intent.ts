@@ -408,6 +408,9 @@ function songSoundOf(raw: unknown): SongSoundIntent | null {
         ...(clipUrl
           ? { clipUrl, contentItemId: text(part.contentItemId) }
           : {}),
+        ...(typeof part.startSeconds === 'number' && part.startSeconds > 0
+          ? { startSeconds: part.startSeconds }
+          : {}),
       },
     ];
   });
