@@ -26,7 +26,12 @@
         "url": "https://ar.wikipedia.org/wiki/نزار_قباني",
         "quote": "كاظم الساهر: إني خيّرتك فاختاري. زيديني عشقًا"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 680576828,
+      "title": "زيديني عشقاً",
+      "singer": "كاظم الساهر"
+    }
   },
   {
     "key": "iraqi-music-lyricist-abart-al-shat",
@@ -60,7 +65,12 @@
         "url": "https://ar.wikipedia.org/wiki/عزيز_الرسام",
         "quote": "«شلون أودعك يالعزيز» و«عبرت الشط علي مودك»"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1560609398,
+      "title": "عبرت الشط",
+      "singer": "كاظم الساهر"
+    }
   },
   {
     "key": "iraqi-music-lyricist-tathakkar",

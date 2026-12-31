@@ -1,4 +1,7 @@
-import { SONG_SOUND_FAMILY_KEYS } from '../domain/song-sound';
+import {
+  BANK_SONG_FAMILY_KEYS,
+  SONG_SOUND_FAMILY_KEYS,
+} from '../domain/song-sound';
 import { scopeQuestionBansOf } from '../domain/scope-question-bans';
 import { playerVisibleTextsOf } from '../../world-content/domain/banned-mentions.policy';
 import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
@@ -3007,7 +3010,9 @@ export class DeterministicScreenService {
       authoring?.assignedSlot as { familyKey?: string } | undefined
     )?.familyKey;
     return familyModalityOf(authoring) === 'audio' &&
-      SONG_SOUND_FAMILY_KEYS.some((key) => key === familyKey) &&
+      [...SONG_SOUND_FAMILY_KEYS, ...BANK_SONG_FAMILY_KEYS].some(
+        (key) => key === familyKey,
+      ) &&
       !audioIntentOf(authoring, FAMILY_AUDIO_SLOT_KEY)?.songSound
       ? [
           blocking(

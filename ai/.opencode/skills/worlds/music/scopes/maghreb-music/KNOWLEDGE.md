@@ -118,7 +118,8 @@ for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "song-to-artist",
@@ -758,7 +759,8 @@ for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",
@@ -1174,6 +1176,8 @@ for flagship material.
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الأغنية",
           "brief": "سنة نزول أغنية مشهورة",
           "closestSliderMode": "numeric-references"
@@ -1188,12 +1192,16 @@ for flagship material.
         },
         {
           "key": "album-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الألبوم",
           "brief": "سنة نزول ألبوم مشهور",
           "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "بداية الفنان",
           "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
           "closestSliderMode": "numeric-references"
@@ -1220,7 +1228,8 @@ for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",

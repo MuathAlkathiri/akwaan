@@ -66,7 +66,12 @@
         "url": "https://ar.wikipedia.org/wiki/مرسي_جميل_عزيز",
         "quote": "غنّت له أم كلثوم الثلاثية الشهيرة التي لحنّها بليغ حمدي وهي: سيرة الحب، فات المعاد، ألف ليلة وليلة"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1809347382,
+      "title": "ألف ليلة وليلة",
+      "singer": "أم كلثوم"
+    }
   },
   {
     "key": "egyptian-music-lyricist-qariat-el-fingan",
@@ -100,7 +105,12 @@
         "url": "https://ar.wikipedia.org/wiki/محمد_الموجي",
         "quote": "قصيدتين من تأليف نزار قباني هما «رسالة من تحت الماء»، و«قارئة الفنجان»"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 842534673,
+      "title": "قارئة الفنجان",
+      "singer": "عبدالحليم حافظ"
+    }
   },
   {
     "key": "egyptian-music-composer-qariat-el-fingan",
@@ -134,7 +144,12 @@
         "url": "https://ar.wikipedia.org/wiki/محمد_الموجي",
         "quote": "لحّن الموجي أيضاً لعبد الحليم قصيدتين من تأليف نزار قباني"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 842534673,
+      "title": "قارئة الفنجان",
+      "singer": "عبدالحليم حافظ"
+    }
   },
   {
     "key": "egyptian-music-lyricist-al-atlal",
@@ -163,7 +178,12 @@
         "url": "https://ar.wikipedia.org/wiki/إبراهيم_ناجي",
         "quote": "ومن أشهر قصائده قصيدة الأطلال التي تغنت بها المغنية أم كلثوم"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1809347661,
+      "title": "الأطلال",
+      "singer": "أم كلثوم"
+    }
   },
   {
     "key": "egyptian-music-composer-al-atlal",
@@ -192,7 +212,12 @@
         "url": "https://ar.wikipedia.org/wiki/رياض_السنباطي",
         "quote": "أغنية الأطلال من كلاسيكيات الموسيقى العربية وهي الأغنية التي اعتبرها النقاد تاج الأغنية العربية وأروع"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1809347661,
+      "title": "الأطلال",
+      "singer": "أم كلثوم"
+    }
   },
   {
     "key": "egyptian-music-lyricist-sawah",
@@ -226,7 +251,12 @@
         "url": "https://ar.wikipedia.org/wiki/محمد_حمزة_(شاعر)",
         "quote": "من أشهرها «مداح القمر» و«موعود»، و«سواح»"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1809348056,
+      "title": "سواح",
+      "singer": "عبدالحليم حافظ"
+    }
   },
   {
     "key": "egyptian-music-lyricist-el-donia-rabee",
@@ -255,6 +285,11 @@
         "url": "https://www.albawabhnews.com/5187306",
         "quote": "غنتها سعاد حسني في فيلم أميرة حبي أنا عام 1974، كلمات صلاح جاهين"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1171776968,
+      "title": "الدنيا ربيع",
+      "singer": "سعاد حسني"
+    }
   }
 ]

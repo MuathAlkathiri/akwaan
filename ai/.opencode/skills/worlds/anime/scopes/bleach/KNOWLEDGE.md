@@ -159,7 +159,7 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
 | 24 | `squad-number` | رقم الفرقة (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 25 | `bankai-owner` | البانكاي | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 26 | `hollow-or-arrancar` | الهولو والأرانكار | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
@@ -1440,7 +1440,9 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أرقام من القصة ما يعرفها أحد، وانرفضت أسئلتها."
     },
     {
       "familyKey": "character-colour-recall",
@@ -1549,7 +1551,7 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           "brief": "The episode something happened in for the first time.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 3
         },
         {
           "key": "big-moment",
@@ -1557,47 +1559,11 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           "brief": "The episode of a moment everybody remembers.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 7
+          "capacity": 2
         }
       ],
-      "capacity": 12,
+      "capacity": 5,
       "bank": [
-        {
-          "key": "bl-ep-zangetsu-name",
-          "variant": "big-moment",
-          "difficulty": "hard",
-          "brief": "عرف Ichigo إن اسم سيفه Zangetsu في الحلقة 20 من Bleach.",
-          "subject": [
-            "Zangetsu",
-            "زانقيتسو"
-          ],
-          "prompt": "في أي حلقة من Bleach عرف Ichigo اسم سيفه؟",
-          "correctValue": 20,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 366,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Bleach season 1",
-              "url": "https://en.wikipedia.org/wiki/Bleach_season_1",
-              "quote": "20 20 \"Ichimaru Gin's Shadow\""
-            },
-            {
-              "source": "Wikipedia: Bleach season 1",
-              "url": "https://en.wikipedia.org/wiki/Bleach_season_1",
-              "quote": "Ichigo learns that Zangetsu is the name of his zanpakutō"
-            },
-            {
-              "source": "Bleach Fandom: Gin Ichimaru's Shadow",
-              "url": "https://bleach.fandom.com/wiki/Gin_Ichimaru's_Shadow",
-              "quote": "is the twentieth episode of the Bleach anime"
-            }
-          ]
-        },
         {
           "key": "bl-ep-ichigo-bankai",
           "variant": "first-time",
@@ -1635,43 +1601,6 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           ]
         },
         {
-          "key": "bl-ep-aizen-hinamori",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "طعن Aizen مساعدته Hinamori في الحلقة 60 من Bleach.",
-          "subject": [
-            "Aizen",
-            "Sōsuke Aizen",
-            "ايزن"
-          ],
-          "prompt": "في أي حلقة من Bleach طعن Aizen مساعدته Hinamori؟",
-          "correctValue": 60,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 366,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Bleach season 3",
-              "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
-              "quote": "60 19 \"Reality of the Despair, the Assassin's Dagger Is Swung\""
-            },
-            {
-              "source": "Wikipedia: Bleach season 3",
-              "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
-              "quote": "Aizen impales Hinamori with his sword"
-            },
-            {
-              "source": "Bleach Fandom: Reality of the Despair, the Assassin's Dagger is Swung",
-              "url": "https://bleach.fandom.com/wiki/Reality_of_the_Despair,_the_Assassin's_Dagger_is_Swung",
-              "quote": "is the sixtieth episode of the Bleach anime"
-            }
-          ]
-        },
-        {
           "key": "bl-ep-grimmjow",
           "variant": "big-moment",
           "difficulty": "medium",
@@ -1699,42 +1628,6 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
               "source": "Wikipedia: Bleach season 8",
               "url": "https://en.wikipedia.org/wiki/Bleach_season_8",
               "quote": "He uses his strongest attack on Ichigo, but Ichigo overcomes it and deals a final blow"
-            }
-          ]
-        },
-        {
-          "key": "bl-ep-nnoitra",
-          "variant": "big-moment",
-          "difficulty": "hard",
-          "brief": "هزم Kenpachi خصمه Nnoitra في الحلقة 202 من Bleach.",
-          "subject": [
-            "Nnoitra",
-            "Kenpachi vs Nnoitra"
-          ],
-          "prompt": "في أي حلقة من Bleach هزم Kenpachi خصمه Nnoitra؟",
-          "correctValue": 202,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 366,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Bleach season 10",
-              "url": "https://en.wikipedia.org/wiki/Bleach_season_10",
-              "quote": "202 13 \"Fierce Fighting Conclusion! Who's the Strongest?\""
-            },
-            {
-              "source": "Wikipedia: Bleach season 10",
-              "url": "https://en.wikipedia.org/wiki/Bleach_season_10",
-              "quote": "He charges Kenpachi, who inflicts the finishing blow"
-            },
-            {
-              "source": "Bleach Fandom: Fierce Fighting Conclusion! Who's the Strongest?",
-              "url": "https://bleach.fandom.com/wiki/Fierce_Fighting_Conclusion!_Who's_the_Strongest%3F",
-              "quote": "is the two hundred second episode of the Bleach anime … Kenpachi and Nnoitra clash, resulting in Nnoitra's defeat"
             }
           ]
         },
@@ -1775,43 +1668,6 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           ]
         },
         {
-          "key": "bl-ep-gin-death",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "مات Gin في الحلقة 308 من Bleach.",
-          "subject": [
-            "Gin",
-            "Gin Ichimaru",
-            "قين"
-          ],
-          "prompt": "في أي حلقة من Bleach مات Gin؟",
-          "correctValue": 308,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 366,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Bleach season 14",
-              "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
-              "quote": "308 43 \"Goodbye...Rangiku\""
-            },
-            {
-              "source": "Wikipedia: Bleach season 14",
-              "url": "https://en.wikipedia.org/wiki/Bleach_season_14",
-              "quote": "Gin, seeing the changed look in Ichigo's eyes, rests in peace"
-            },
-            {
-              "source": "Bleach Fandom: Goodbye...Rangiku",
-              "url": "https://bleach.fandom.com/wiki/Goodbye...Rangiku",
-              "quote": "is the three hundred and eighth episode of the Bleach anime"
-            }
-          ]
-        },
-        {
           "key": "bl-ep-final-getsuga",
           "variant": "first-time",
           "difficulty": "easy",
@@ -1848,43 +1704,6 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           ]
         },
         {
-          "key": "bl-ep-rukia-returns-power",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "رجّعت Rukia قوة Ichigo في الحلقة 361 من Bleach.",
-          "subject": [
-            "Rukia",
-            "Rukia Kuchiki",
-            "روكيا"
-          ],
-          "prompt": "في أي حلقة من Bleach رجّعت Rukia قوة Ichigo؟",
-          "correctValue": 361,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 366,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Bleach season 16",
-              "url": "https://en.wikipedia.org/wiki/Bleach_season_16",
-              "quote": "361 19 \"A New Appearance! The Gotei 13 Arrives!\""
-            },
-            {
-              "source": "Wikipedia: Bleach season 16",
-              "url": "https://en.wikipedia.org/wiki/Bleach_season_16",
-              "quote": "Ichigo is then impaled by a sword held by Rukia which causes him to become a Soul Reaper once again"
-            },
-            {
-              "source": "Bleach Fandom: A New Appearance! Meet the Gotei 13!",
-              "url": "https://bleach.fandom.com/wiki/A_New_Appearance!_Meet_the_Gotei_13!",
-              "quote": "is the three hundred and sixty-first episode of the Bleach anime … is stabbed by Rukia Kuchiki and has his Shinigami powers returned to him"
-            }
-          ]
-        },
-        {
           "key": "bl-ep-yamamoto-bankai",
           "variant": "first-time",
           "difficulty": "medium",
@@ -1915,69 +1734,6 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
               "quote": "Yamamoto activates his Bankai, Zanka no Tachi, which causes water to evaporate"
             }
           ]
-        },
-        {
-          "key": "bl-ep-ichigo-two-swords",
-          "variant": "first-time",
-          "difficulty": "medium",
-          "brief": "صار لـIchigo سيفين في الحلقة 13 من Bleach: Thousand-Year Blood War.",
-          "subject": [
-            "Ichigo",
-            "Zangetsu"
-          ],
-          "prompt": "في أي حلقة من Bleach TYBW صار لـIchigo سيفين؟",
-          "correctValue": 13,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 40,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Bleach: Thousand-Year Blood War",
-              "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
-              "quote": "379 13 \"The Blade Is Me\""
-            },
-            {
-              "source": "Wikipedia: Bleach: Thousand-Year Blood War",
-              "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
-              "quote": "Ichigo embraces both embodiments, manifesting his new dual-bladed Shikai"
-            }
-          ]
-        },
-        {
-          "key": "bl-ep-rukia-bankai",
-          "variant": "first-time",
-          "difficulty": "medium",
-          "brief": "أطلقت Rukia الـBankai، Hakka no Togame، في الحلقة 19 من Bleach: Thousand-Year Blood War.",
-          "subject": [
-            "Hakka no Togame",
-            "Rukia",
-            "روكيا"
-          ],
-          "prompt": "في أي حلقة من Bleach TYBW أطلقت Rukia الـBankai؟",
-          "correctValue": 19,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 40,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Bleach: Thousand-Year Blood War",
-              "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
-              "quote": "385 19 \"The White Haze\""
-            },
-            {
-              "source": "Wikipedia: Bleach: Thousand-Year Blood War",
-              "url": "https://en.wikipedia.org/wiki/Bleach:_Thousand-Year_Blood_War",
-              "quote": "Rukia unleashes her dangerous Bankai, Hakka no Togame"
-            }
-          ]
         }
       ]
     },
@@ -1999,7 +1755,8 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
       "variants": [
         {
           "key": "height",

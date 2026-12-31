@@ -61,9 +61,9 @@ describe('the room of the Music sound families', () => {
     expect(all['release-year']).toBeUndefined();
   });
 
-  it('caps the heard year and leaves the read one as it was', async () => {
+  it('counts only the heard year: the read one is paused', async () => {
     const { 'release-year': year } = await left('closest');
-    expect(year.total).toBe(Number.MAX_SAFE_INTEGER);
+    expect(year.total).toBe(5);
     expect(year.byVariant).toEqual({ 'song-year-by-ear': 5 });
   });
 

@@ -102,7 +102,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
 | 24 | `hashira-rank` | رتبة الهاشيرا | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 25 | `demon-moon-rank` | أقمار الشياطين | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 26 | `nichirin-blade` | سيف النيتشيرين | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
@@ -1346,7 +1346,9 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أرقام من القصة ما يعرفها أحد، وانرفضت أسئلتها."
     },
     {
       "familyKey": "character-colour-recall",
@@ -1455,7 +1457,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           "brief": "The episode something happened in for the first time.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 2
+          "capacity": 1
         },
         {
           "key": "big-moment",
@@ -1463,10 +1465,10 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           "brief": "The episode of a moment everybody remembers.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 9
+          "capacity": 6
         }
       ],
-      "capacity": 11,
+      "capacity": 7,
       "bank": [
         {
           "key": "ds-ep-boulder",
@@ -1534,43 +1536,6 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
               "source": "Kimetsu-no-yaiba Fandom: Episode 7",
               "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_7",
               "quote": "is the 7th episode of the Kimetsu no Yaiba TV anime series … His wife asks if he has met Tanjiro before, but Muzan denies it"
-            }
-          ]
-        },
-        {
-          "key": "ds-ep-inosuke",
-          "variant": "first-time",
-          "difficulty": "medium",
-          "brief": "ظهر Inosuke لأول مرة في الحلقة 11 من Demon Slayer.",
-          "subject": [
-            "Inosuke",
-            "Inosuke Hashibira",
-            "اينوسكي"
-          ],
-          "prompt": "في أي حلقة ظهر Inosuke لأول مرة؟",
-          "correctValue": 11,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 63,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-              "quote": "11 11 \"Tsuzumi Mansion\""
-            },
-            {
-              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-              "quote": "Zenitsu and Shoichi find another Demon Slayer wearing a boar mask"
-            },
-            {
-              "source": "Kimetsu-no-yaiba Fandom: Episode 11",
-              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_11",
-              "quote": "is the 11th episode of the Kimetsu no Yaiba TV anime series"
             }
           ]
         },
@@ -1648,80 +1613,6 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           ]
         },
         {
-          "key": "ds-ep-rui-death",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "قتل Giyu الشيطان Rui في الحلقة 20 من Demon Slayer.",
-          "subject": [
-            "Giyu",
-            "Giyu Tomioka",
-            "قيو"
-          ],
-          "prompt": "في أي حلقة قتل Giyu الشيطان Rui؟",
-          "correctValue": 20,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 63,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-              "quote": "20 20 \"Pretend Family\""
-            },
-            {
-              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-              "quote": "intercepted by Giyu, who destroys his Blood Demon Art and beheads him"
-            },
-            {
-              "source": "Kimetsu-no-yaiba Fandom: Episode 20",
-              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_20",
-              "quote": "is the 20th episode of the Kimetsu no Yaiba TV anime series"
-            }
-          ]
-        },
-        {
-          "key": "ds-ep-lower-moons",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "قتل Muzan شياطين الرتب السفلى (Lower Ranks) في الحلقة 26 من Demon Slayer.",
-          "subject": [
-            "Lower Ranks",
-            "Muzan",
-            "موزان"
-          ],
-          "prompt": "في أي حلقة قتل Muzan شياطين الرتب السفلى؟",
-          "correctValue": 26,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 63,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-              "quote": "26 26 \"New Mission\""
-            },
-            {
-              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 1",
-              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1",
-              "quote": "he kills them all but spares Lower One Enmu"
-            },
-            {
-              "source": "Kimetsu-no-yaiba Fandom: Episode 26",
-              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_26",
-              "quote": "is the 26th episode of the Kimetsu no Yaiba TV anime series"
-            }
-          ]
-        },
-        {
           "key": "ds-ep-rengoku-death",
           "variant": "big-moment",
           "difficulty": "easy",
@@ -1791,43 +1682,6 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           ]
         },
         {
-          "key": "ds-ep-gyokko",
-          "variant": "big-moment",
-          "difficulty": "hard",
-          "brief": "هزم Muichiro الشيطان Gyokko في الحلقة 53 من Demon Slayer.",
-          "subject": [
-            "Muichiro",
-            "Muichiro Tokito",
-            "مويتشيرو"
-          ],
-          "prompt": "في أي حلقة هزم Muichiro الشيطان Gyokko؟",
-          "correctValue": 53,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 63,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
-              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
-              "quote": "53 9 \"Mist Hashira Muichiro Tokito\""
-            },
-            {
-              "source": "Wikipedia: Demon Slayer: Kimetsu no Yaiba season 3",
-              "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_3",
-              "quote": "Muichiro overwhelms Gyokko and beheads him"
-            },
-            {
-              "source": "Kimetsu-no-yaiba Fandom: Episode 53",
-              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_53",
-              "quote": "is the 53rd episode of the Kimetsu no Yaiba TV anime series"
-            }
-          ]
-        },
-        {
           "key": "ds-ep-nezuko-sun",
           "variant": "big-moment",
           "difficulty": "easy",
@@ -1884,7 +1738,8 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
       "variants": [
         {
           "key": "height",

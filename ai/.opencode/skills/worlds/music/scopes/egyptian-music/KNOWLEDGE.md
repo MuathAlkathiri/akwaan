@@ -102,7 +102,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "song-to-artist",
@@ -742,7 +743,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",
@@ -1068,6 +1070,8 @@ associations are deterministic and safe for flagship material.
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الأغنية",
           "brief": "سنة نزول أغنية مشهورة",
           "closestSliderMode": "numeric-references"
@@ -1082,12 +1086,16 @@ associations are deterministic and safe for flagship material.
         },
         {
           "key": "album-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الألبوم",
           "brief": "سنة نزول ألبوم مشهور",
           "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "بداية الفنان",
           "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
           "closestSliderMode": "numeric-references"
@@ -1114,7 +1122,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",
@@ -2172,10 +2181,10 @@ associations are deterministic and safe for flagship material.
     {
       "familyKey": "song-film",
       "name": "أغنية أي فيلم؟",
-      "description": "أغنية مشهورة طلعت في فيلم، واللاعب يختار الفيلم. السؤال وجوابه من bank بالحرف (content-sources/music/egyptian-music/song-film.json).",
+      "description": "أغنية مشهورة طلعت في فيلم، واللاعب يختار الفيلم. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/music/egyptian-music/song-film.json).",
       "playerSolve": "الأغنية ترجّع لك المشهد.",
-      "modality": "text",
-      "evidenceType": "none",
+      "modality": "audio",
+      "evidenceType": "audio",
       "scalability": "MEDIUM",
       "mechanicFit": {
         "first-note": "DO_NOT_FORCE",
@@ -2192,11 +2201,11 @@ associations are deterministic and safe for flagship material.
           "key": "song-film",
           "name": "أغنية أي فيلم؟",
           "brief": "The film a famous song was sung in or made for.",
-          "evidenceType": "none",
-          "capacity": 12
+          "evidenceType": "audio",
+          "capacity": 8
         }
       ],
-      "capacity": 12,
+      "capacity": 8,
       "bank": [
         {
           "key": "egyptian-music-song-film-el-ghazala-rayqa",
@@ -2230,7 +2239,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://www.emaratalyoum.com/life/celebrities/2022-01-04-1.1581972",
               "quote": "حققت أغنية \"الغزالة رايقة\" الأغنية الدعائية لفيلم \"من أجل زيكو\" نجاحا كبيرا"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1601458224,
+            "title": "الغزالة رايقة",
+            "singer": "محمد أسامة"
+          }
         },
         {
           "key": "egyptian-music-song-film-satalana",
@@ -2259,36 +2273,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://almalnews.com/1556754/",
               "quote": "مثل أغنية \" سطلانة\" من فيلم علي ربيع\" بعد الشر\""
             }
-          ]
-        },
-        {
-          "key": "egyptian-music-song-film-ali-sotak",
-          "variant": "song-film",
-          "difficulty": "medium",
-          "brief": "«علّي صوتك بالغنا» لـمحمد منير هي أغنية فيلم «المصير».",
-          "subject": [
-            "علّي صوتك بالغنا",
-            "محمد منير"
           ],
-          "prompt": "«علّي صوتك بالغنا» أغنية أي فيلم؟",
-          "options": [
-            "المصير",
-            "حدوتة مصرية",
-            "اليوم السادس",
-            "المهاجر"
-          ],
-          "reasons": [
-            "فيلم ليوسف شاهين غنى له محمد منير",
-            "فيلم ليوسف شاهين مثّل فيه محمد منير",
-            "فيلم تاريخي ليوسف شاهين"
-          ],
-          "readings": [
-            {
-              "source": "asharq.com",
-              "url": "https://asharq.com/art/206974/%D9%85%D8%AD%D9%85%D8%AF-%D9%85%D9%86%D9%8A%D8%B1-%D9%81%D9%8A-13-%D9%81%D9%8A%D9%84%D9%85%D8%A7-%D9%83%D9%8A%D9%81-%D8%A3%D8%B5%D8%A8%D8%AD-%D8%B5%D9%88%D8%AA-%D9%8A%D9%88%D8%B3%D9%81-%D8%B4%D8%A7%D9%87%D9%8A%D9%86-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7/",
-              "quote": "وقدم منير في \"المصير\" 3 أغنيات، هي \"جمر الهوى\"، و\"يا ربنا\"، و\"علّي صوتك بالغنا\""
-            }
-          ]
+          "song": {
+            "trackId": 1810010035,
+            "title": "سطلانة",
+            "singer": "عبدالباسط حمودة"
+          }
         },
         {
           "key": "egyptian-music-song-film-gana-el-hawa",
@@ -2317,36 +2307,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/أبي_فوق_الشجرة",
               "quote": "في هذا الفيلم غنى عبد الحليم حافظ خمس أغان هي قاضي البلاج والهوا هوايا، ويا خلى القلب، وجانا الهوى جانا"
             }
-          ]
-        },
-        {
-          "key": "egyptian-music-song-film-haga-ghariba",
-          "variant": "song-film",
-          "difficulty": "medium",
-          "brief": "«حاجة غريبة» لـعبدالحليم حافظ وشادية هي أغنية فيلم «معبودة الجماهير».",
-          "subject": [
-            "حاجة غريبة",
-            "عبدالحليم حافظ وشادية"
           ],
-          "prompt": "«حاجة غريبة» أغنية أي فيلم؟",
-          "options": [
-            "معبودة الجماهير",
-            "لحن الوفاء",
-            "دليلة",
-            "شارع الحب"
-          ],
-          "reasons": [
-            "فيلم ثاني جمع عبدالحليم وشادية",
-            "فيلم ثاني جمع عبدالحليم وشادية",
-            "فيلم غنائي لعبدالحليم"
-          ],
-          "readings": [
-            {
-              "source": "ويكيبيديا",
-              "url": "https://ar.wikipedia.org/wiki/معبودة_الجماهير",
-              "quote": "حاجة غريبة غناء عبد الحليم حافظ وشادية تأليف حسين السيد، ألحان منير مراد"
-            }
-          ]
+          "song": {
+            "trackId": 842598470,
+            "title": "جانا الهوى",
+            "singer": "عبدالحليم حافظ"
+          }
         },
         {
           "key": "egyptian-music-song-film-ahwak",
@@ -2375,7 +2341,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/بنات_اليوم_(فيلم)",
               "quote": "أهواك تأليف حسين السيد، ألحان محمد عبد الوهاب"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 844361504,
+            "title": "أهواك",
+            "singer": "عبدالحليم حافظ"
+          }
         },
         {
           "key": "egyptian-music-song-film-betlomony-leih",
@@ -2404,7 +2375,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/حكاية_حب_(فيلم)",
               "quote": "بتلوموني ليه كمال الطويل مرسي جميل عزيز"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 844441062,
+            "title": "بتلوموني ليه",
+            "singer": "عبدالحليم حافظ"
+          }
         },
         {
           "key": "egyptian-music-song-film-ya-wad-ya-teel",
@@ -2433,7 +2409,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://www.aletihad.ae/article/27664/2015/",
               "quote": "وغنت سعاد فيه مجموعة من الأغنيات منها «خلي بالك من زوزو»، و«استنى» من ألحان سيد مكاوي، و«يا واد يا تقيل» من ألحان كمال الطويل"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1171776766,
+            "title": "يا واد يا تقيل",
+            "singer": "سعاد حسني"
+          }
         },
         {
           "key": "egyptian-music-song-film-el-donia-rabee",
@@ -2462,65 +2443,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://www.albawabhnews.com/5187306",
               "quote": "\"الدنيا ربيع والجو بديع\" التي غنتها سعاد حسني في فيلم أميرة حبي أنا عام 1974"
             }
-          ]
-        },
-        {
-          "key": "egyptian-music-song-film-helw-el-makan",
-          "variant": "song-film",
-          "difficulty": "hard",
-          "brief": "«حلو المكان» لـتامر حسني هي أغنية فيلم «الفلوس».",
-          "subject": [
-            "حلو المكان",
-            "تامر حسني"
           ],
-          "prompt": "«حلو المكان» أغنية أي فيلم؟",
-          "options": [
-            "الفلوس",
-            "البدلة",
-            "تصبح على خير",
-            "مش أنا"
-          ],
-          "reasons": [
-            "فيلم ثاني لتامر حسني",
-            "فيلم ثاني لتامر حسني",
-            "فيلم ثاني لتامر حسني"
-          ],
-          "readings": [
-            {
-              "source": "sayidaty.net",
-              "url": "https://www.sayidaty.net/node/1003751",
-              "quote": "تامر حسني يصدم علي ربيع وويزو بحذف مشهدهما من فيلم \"الفلوس\" ... وطرحت مؤخرًا الأغنية الدعائية للفيلم بعنوان \"حلو المكان\""
-            }
-          ]
-        },
-        {
-          "key": "egyptian-music-song-film-kamenna",
-          "variant": "song-film",
-          "difficulty": "medium",
-          "brief": "«كامننا» لـمحمد فؤاد ومحمد هنيدي هي أغنية فيلم «إسماعيلية رايح جاي».",
-          "subject": [
-            "كامننا",
-            "محمد فؤاد ومحمد هنيدي"
-          ],
-          "prompt": "«كامننا» أغنية أي فيلم؟",
-          "options": [
-            "إسماعيلية رايح جاي",
-            "صعيدي في الجامعة الأمريكية",
-            "همام في أمستردام",
-            "رحلة حب"
-          ],
-          "reasons": [
-            "فيلم لهنيدي من نفس الفترة",
-            "فيلم لهنيدي بأغنية مشهورة",
-            "فيلم ثاني لمحمد فؤاد"
-          ],
-          "readings": [
-            {
-              "source": "aawsat.com",
-              "url": "https://aawsat.com/node/4261881",
-              "quote": "وطرحت أغنيات الفيلم ضمن ألبوم غنائي حمل عنوان «كامننا»"
-            }
-          ]
+          "song": {
+            "trackId": 1171776968,
+            "title": "الدنيا ربيع",
+            "singer": "سعاد حسني"
+          }
         },
         {
           "key": "egyptian-music-song-film-abgad-hawaz",
@@ -2549,17 +2477,22 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/غزل_البنات_(فيلم)",
               "quote": "أبجد هوز ليلى مراد حسين السيد محمد عبد الوهاب"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 846984893,
+            "title": "أبجد هوز",
+            "singer": "ليلى مراد"
+          }
         }
       ]
     },
     {
       "familyKey": "who-made-it",
       "name": "لحن مين؟",
-      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/egyptian-music/who-made-it.json).",
+      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/music/egyptian-music/who-made-it.json).",
       "playerSolve": "كل ملحن له طعم، وكل شاعر له كلام.",
-      "modality": "text",
-      "evidenceType": "none",
+      "modality": "audio",
+      "evidenceType": "audio",
       "scalability": "MEDIUM",
       "mechanicFit": {
         "first-note": "DO_NOT_FORCE",
@@ -2576,54 +2509,19 @@ associations are deterministic and safe for flagship material.
           "key": "composer",
           "name": "لحن مين؟",
           "brief": "Who composed a song everybody knows.",
-          "evidenceType": "none",
-          "capacity": 4
+          "evidenceType": "audio",
+          "capacity": 3
         },
         {
           "key": "lyricist",
           "name": "كلمات مين؟",
           "brief": "Who wrote the words of a song everybody knows.",
-          "evidenceType": "none",
+          "evidenceType": "audio",
           "capacity": 4
         }
       ],
-      "capacity": 8,
+      "capacity": 7,
       "bank": [
-        {
-          "key": "egyptian-music-composer-enta-omri",
-          "variant": "composer",
-          "difficulty": "hard",
-          "brief": "محمد عبدالوهاب هو اللي لحّن «أنت عمري» لأم كلثوم.",
-          "subject": [
-            "محمد عبدالوهاب",
-            "محمد عبد الوهاب",
-            "أنت عمري"
-          ],
-          "prompt": "مين لحّن «أنت عمري» لأم كلثوم؟",
-          "options": [
-            "محمد عبدالوهاب",
-            "بليغ حمدي",
-            "رياض السنباطي",
-            "محمد الموجي"
-          ],
-          "reasons": [
-            "لحّن لأم كلثوم أغاني كثيرة",
-            "أكثر ملحن ارتبط بأم كلثوم",
-            "لحّن لأم كلثوم «للصبر حدود»"
-          ],
-          "readings": [
-            {
-              "source": "ويكيبيديا",
-              "url": "https://ar.wikipedia.org/wiki/أنت_عمري",
-              "quote": "من تأليف الشاعر أحمد شفيق كامل، وألحان محمد عبد الوهاب"
-            },
-            {
-              "source": "ويكيبيديا",
-              "url": "https://ar.wikipedia.org/wiki/محمد_عبد_الوهاب",
-              "quote": "لتغنى أم كلثوم عشر أغنيات من ألحان عبد الوهاب خلال تسع سنوات فقط هي: إنت عمري"
-            }
-          ]
-        },
         {
           "key": "egyptian-music-composer-alf-leila",
           "variant": "composer",
@@ -2656,7 +2554,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/مرسي_جميل_عزيز",
               "quote": "غنّت له أم كلثوم الثلاثية الشهيرة التي لحنّها بليغ حمدي وهي: سيرة الحب، فات المعاد، ألف ليلة وليلة"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1809347382,
+            "title": "ألف ليلة وليلة",
+            "singer": "أم كلثوم"
+          }
         },
         {
           "key": "egyptian-music-lyricist-qariat-el-fingan",
@@ -2690,7 +2593,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/محمد_الموجي",
               "quote": "قصيدتين من تأليف نزار قباني هما «رسالة من تحت الماء»، و«قارئة الفنجان»"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 842534673,
+            "title": "قارئة الفنجان",
+            "singer": "عبدالحليم حافظ"
+          }
         },
         {
           "key": "egyptian-music-composer-qariat-el-fingan",
@@ -2724,7 +2632,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/محمد_الموجي",
               "quote": "لحّن الموجي أيضاً لعبد الحليم قصيدتين من تأليف نزار قباني"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 842534673,
+            "title": "قارئة الفنجان",
+            "singer": "عبدالحليم حافظ"
+          }
         },
         {
           "key": "egyptian-music-lyricist-al-atlal",
@@ -2753,7 +2666,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/إبراهيم_ناجي",
               "quote": "ومن أشهر قصائده قصيدة الأطلال التي تغنت بها المغنية أم كلثوم"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1809347661,
+            "title": "الأطلال",
+            "singer": "أم كلثوم"
+          }
         },
         {
           "key": "egyptian-music-composer-al-atlal",
@@ -2782,7 +2700,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/رياض_السنباطي",
               "quote": "أغنية الأطلال من كلاسيكيات الموسيقى العربية وهي الأغنية التي اعتبرها النقاد تاج الأغنية العربية وأروع"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1809347661,
+            "title": "الأطلال",
+            "singer": "أم كلثوم"
+          }
         },
         {
           "key": "egyptian-music-lyricist-sawah",
@@ -2816,7 +2739,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/محمد_حمزة_(شاعر)",
               "quote": "من أشهرها «مداح القمر» و«موعود»، و«سواح»"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1809348056,
+            "title": "سواح",
+            "singer": "عبدالحليم حافظ"
+          }
         },
         {
           "key": "egyptian-music-lyricist-el-donia-rabee",
@@ -2845,7 +2773,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://www.albawabhnews.com/5187306",
               "quote": "غنتها سعاد حسني في فيلم أميرة حبي أنا عام 1974، كلمات صلاح جاهين"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1171776968,
+            "title": "الدنيا ربيع",
+            "singer": "سعاد حسني"
+          }
         }
       ]
     },
