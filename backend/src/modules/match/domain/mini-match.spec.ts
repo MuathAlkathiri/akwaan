@@ -32,6 +32,7 @@ describe('the Worlds a mini match opens', () => {
         'world-1796835723444',
         'puzzles',
         storedSlug('puzzles'),
+        storedSlug('world'),
       ].sort(),
     );
   });

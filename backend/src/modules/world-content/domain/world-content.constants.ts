@@ -487,6 +487,11 @@ export const TRAVEL_CALL_GATHER_SECONDS = 15;
 export const TRAVEL_CALL_GATHER_CHECK_SECONDS = 3;
 /** The longest the clock waits for the two travellers' photos. */
 export const TRAVEL_CALL_BRIEFING_SECONDS = 10;
+/** How long a round waits for رائد to read what the players wrote. */
+export const TRAVEL_CALL_READING_SECONDS = 10;
+/** A round that turns gives its players this long to see that it has. */
+export const TRAVEL_CALL_TURN_SECONDS = 4;
+export const TRAVEL_CALL_DESCRIBE_REVEAL_SECONDS = 14;
 
 /** «كشكول» Signature: «رسمسح». */
 export const ERASER_SLUG = 'eraser';

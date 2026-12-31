@@ -48,11 +48,13 @@ function harness(
     countryPayload(),
   ],
   slug = 'travel-call',
+  { onPhonesOnly = false, onePlayerEach = false } = {},
 ) {
   const created: Record<string, unknown>[] = [];
   const session = {
     controllerActorId: 'host',
     revision: 1,
+    onPhonesOnly,
     serialize: () => ({
       status: 'active',
       teams: [
@@ -63,7 +65,7 @@ function harness(
         { id: 'p1', role: 'team-player', teamId: 'team-a', connected: true },
         { id: 'p2', role: 'team-player', teamId: 'team-b', connected: true },
         { id: 'p3', role: 'team-player', teamId: 'team-a', connected: false },
-      ],
+      ].slice(0, onePlayerEach ? 2 : 3),
     }),
   };
   const ok = { execute: () => Promise.resolve(undefined) };
@@ -120,6 +122,23 @@ function harness(
 }
 
 describe('StartTravelCallGameplay', () => {
+  it.each([
+    ['one against one with no TV', true, true, true],
+    ['one against one with a TV', false, true, undefined],
+    ['two in a team with no TV', true, false, undefined],
+  ])(
+    'has the players describe to رائد only one against one with no TV: %s',
+    async (_name, onPhonesOnly, onePlayerEach, describes) => {
+      const { execute, created } = harness(undefined, undefined, {
+        onPhonesOnly,
+        onePlayerEach,
+      });
+      await execute();
+      expect(created).toHaveLength(1);
+      expect(created[0].describes).toBe(describes);
+    },
+  );
+
   it.each([
     ['two places', ['item-0', 'item-1']],
     ['the same place twice', ['item-0', 'item-1', 'item-1']],
