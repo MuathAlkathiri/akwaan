@@ -119,9 +119,10 @@ export function StarMap({
         ) : (
           (drawn > 0 || isRegion(from)) && (
             <g ref={bomb} transform={`translate(${point.x} ${point.y})`}>
-              <foreignObject x="-24" y="-42" width="48" height="48">
-                <BombMark className="block size-full" />
-              </foreignObject>
+              {/* An svg, not a foreignObject: Safari misplaces a moving one. */}
+              <svg x="-24" y="-42" width="48" height="48">
+                <BombMark />
+              </svg>
             </g>
           )
         )}

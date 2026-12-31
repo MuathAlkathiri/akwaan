@@ -375,9 +375,6 @@
   height: 100%;
   overflow: visible;
 }
-.sky foreignObject {
-  overflow: visible;
-}
 .star circle {
   fill: var(--look-lavender);
 }
