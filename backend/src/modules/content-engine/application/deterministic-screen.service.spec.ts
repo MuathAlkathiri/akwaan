@@ -1242,6 +1242,53 @@ describe('DeterministicScreenService — closest', () => {
       expect(codes('composed:fc:hidden-stat:1:pac')).toContain(repeat);
     });
 
+    describe('one sentence asked of several photos', () => {
+      const asked = (
+        subject: string | null,
+        ar = 'هذا القميص لُبس في أي موسم؟',
+      ) =>
+        [
+          closest({ rest: { prompt: { ar } } }),
+          subject
+            ? {
+                mediaIntent: {
+                  slotKey: 'item-image',
+                  subject,
+                  kind: 'object',
+                },
+              }
+            : null,
+        ] as const;
+      const repeats = (...args: Parameters<typeof asked>) =>
+        service
+          .screen(...asked(...args))
+          .findings.some(({ code }) => code === 'DUPLICATE_PROMPT_IN_BATCH');
+
+      it('two shirts are two questions, one shirt twice is not', () => {
+        expect(repeats('Al Hilal 2019 home shirt')).toBe(false);
+        expect(repeats('Al Nassr 2014 home shirt')).toBe(false);
+        expect(repeats('Al Hilal 2019 home shirt')).toBe(true);
+      });
+
+      it('reads the shirts that already stand in a later round', () => {
+        const [draft, authoring] = asked('Al Hilal 2019 home shirt');
+        service.seedBatch([{ draft, authoring }], {});
+        expect(repeats('Al Nassr 2014 home shirt')).toBe(false);
+        expect(repeats('Al Hilal 2019 home shirt')).toBe(true);
+      });
+
+      it('words that do not point at the photo still decide', () => {
+        const ar = 'كم عدد سكان الرياض بالملايين؟';
+        expect(repeats('Riyadh skyline', ar)).toBe(false);
+        expect(repeats('Kingdom Tower', ar)).toBe(true);
+      });
+
+      it('with no photo named, the words decide', () => {
+        expect(repeats(null)).toBe(false);
+        expect(repeats(null)).toBe(true);
+      });
+    });
+
     it('reads a drawing that already stands when a later round begins', () => {
       const drawn = (variant: string) =>
         [
