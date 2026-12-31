@@ -20,6 +20,7 @@ import { MatchModule } from './modules/match/match.module';
 import { AdminOverviewModule } from './modules/admin-overview/admin-overview.module';
 import { AdminAuditModule } from './modules/admin-audit/admin-audit.module';
 import { TrialCounterModule } from './modules/trial-counter/trial-counter.module';
+import { AkwaanBombModule } from './modules/akwaan-bomb/akwaan-bomb.module';
 
 @Module({
   imports: [
@@ -45,6 +46,7 @@ import { TrialCounterModule } from './modules/trial-counter/trial-counter.module
     AdminOverviewModule,
     AdminAuditModule,
     TrialCounterModule,
+    AkwaanBombModule,
   ],
   controllers: [HealthController, ProxyDiagnosticsController],
 })

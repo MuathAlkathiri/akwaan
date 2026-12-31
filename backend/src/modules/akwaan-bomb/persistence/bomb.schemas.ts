@@ -1,0 +1,222 @@
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import type { BombCity } from '../domain/bomb-city';
+import type { BombResult } from '../domain/bomb-rules';
+
+const DAY_SECONDS = 86_400;
+
+/** The question somebody is answering, as it was dealt to them. */
+export interface HeldQuestion {
+  id: string;
+  prompt: string;
+  options: string[];
+  correct: number;
+  picture?: string;
+}
+
+/** Who threw it. Nobody: مقمق did. */
+export interface BombThrower {
+  turnId: string;
+  phone: string;
+  name?: string;
+  city?: BombCity;
+}
+
+/**
+ * One bomb going round, and who has it now. `phone` is always a hash, never
+ * the phone's own id, and no address is kept anywhere.
+ */
+@Schema({ collection: 'bomb_bombs', versionKey: false })
+export class Bomb {
+  @Prop({ type: String, required: true })
+  _id!: string;
+
+  /** `choosing`: its holder survived and has not said where it goes. */
+  @Prop({ type: String, required: true })
+  state!: 'waiting' | 'held' | 'choosing' | 'done';
+
+  @Prop({ type: String })
+  to?: 'stranger' | 'friend';
+
+  /** How many different phones it passed. */
+  @Prop({ type: Number, required: true })
+  count!: number;
+
+  @Prop({ type: [String], default: [] })
+  passed!: string[];
+
+  @Prop({ type: Number, required: true })
+  hops!: number;
+
+  @Prop({ type: Object })
+  from?: BombThrower;
+
+  @Prop({ type: String })
+  token?: string;
+
+  /** Waiting since. */
+  @Prop({ type: Date, required: true })
+  since!: Date;
+
+  /** Shown to one phone, which nobody else can take it from until `freeAt`. */
+  @Prop({ type: String })
+  shownTo?: string;
+
+  @Prop({ type: Date })
+  freeAt?: Date;
+
+  @Prop({ type: String })
+  turnId?: string;
+
+  @Prop({ type: String })
+  phone?: string;
+
+  @Prop({ type: Object })
+  question?: HeldQuestion;
+
+  @Prop({ type: Boolean })
+  swapped?: boolean;
+
+  /** `held`: later than this is late. `choosing`: then it goes to strangers. */
+  @Prop({ type: Date })
+  deadline?: Date;
+}
+
+export const BombSchema = SchemaFactory.createForClass(Bomb);
+BombSchema.index({ state: 1, to: 1, since: 1 });
+BombSchema.index({ state: 1, deadline: 1 });
+BombSchema.index(
+  { token: 1 },
+  { unique: true, partialFilterExpression: { token: { $exists: true } } },
+);
+BombSchema.index({ since: 1 }, { expireAfterSeconds: 8 * DAY_SECONDS });
+
+/** One catch: what became of it, and of the throw after it. */
+@Schema({ collection: 'bomb_turns', versionKey: false })
+export class BombTurn {
+  @Prop({ type: String, required: true })
+  _id!: string;
+
+  @Prop({ type: String, required: true })
+  bombId!: string;
+
+  @Prop({ type: Number, required: true })
+  hop!: number;
+
+  @Prop({ type: String, required: true })
+  phone!: string;
+
+  @Prop({ type: String })
+  city?: BombCity;
+
+  @Prop({ type: Date, required: true })
+  at!: Date;
+
+  @Prop({ type: String })
+  result?: BombResult;
+
+  @Prop({ type: Number })
+  count?: number;
+
+  /** Given by its owner, once. Empty when Admin took it away. */
+  @Prop({ type: String })
+  name?: string;
+
+  @Prop({ type: String })
+  thrown?: 'stranger' | 'friend';
+
+  @Prop({ type: String })
+  token?: string;
+
+  /** What became of the one it was thrown to. */
+  @Prop({ type: String })
+  outcome?: 'survived' | 'blew';
+
+  @Prop({ type: String })
+  nextTurnId?: string;
+}
+
+export const BombTurnSchema = SchemaFactory.createForClass(BombTurn);
+BombTurnSchema.index({ bombId: 1, hop: 1 });
+BombTurnSchema.index({ phone: 1, at: -1 });
+BombTurnSchema.index(
+  { token: 1 },
+  { unique: true, partialFilterExpression: { token: { $exists: true } } },
+);
+BombTurnSchema.index(
+  { name: 1, at: -1 },
+  { partialFilterExpression: { name: { $gt: '' } } },
+);
+BombTurnSchema.index({ at: 1 }, { expireAfterSeconds: 30 * DAY_SECONDS });
+
+/** One phone: its lock, the bomb in its hands and the questions it saw. */
+@Schema({ collection: 'bomb_phones', versionKey: false })
+export class BombPhone {
+  @Prop({ type: String, required: true })
+  _id!: string;
+
+  /** The Riyadh day it blew up on. */
+  @Prop({ type: String })
+  lockedDay?: string;
+
+  @Prop({ type: String })
+  bombId?: string;
+
+  /** Another catch waits until then. */
+  @Prop({ type: Date })
+  busyUntil?: Date;
+
+  @Prop({ type: [String], default: [] })
+  seen!: string[];
+
+  @Prop({ type: Date, required: true })
+  at!: Date;
+}
+
+export const BombPhoneSchema = SchemaFactory.createForClass(BombPhone);
+BombPhoneSchema.index({ at: 1 }, { expireAfterSeconds: 60 * DAY_SECONDS });
+
+/** One Riyadh day in totals: nobody can be told from them. */
+@Schema({ collection: 'bomb_days', versionKey: false })
+export class BombDay {
+  /** `YYYY-MM-DD`. */
+  @Prop({ type: String, required: true })
+  _id!: string;
+
+  @Prop({ type: Number })
+  exploded?: number;
+
+  @Prop({ type: Number })
+  longest?: number;
+
+  @Prop({ type: Object })
+  counts?: Record<string, number>;
+}
+
+export const BombDaySchema = SchemaFactory.createForClass(BombDay);
+
+/** Two single rows: `switch`, and `last`, the last one it blew up on. */
+@Schema({ collection: 'bomb_state', versionKey: false })
+export class BombState {
+  @Prop({ type: String, required: true })
+  _id!: 'switch' | 'last';
+
+  @Prop({ type: Boolean })
+  enabled?: boolean;
+
+  @Prop({ type: String })
+  turnId?: string;
+
+  @Prop({ type: Date })
+  at?: Date;
+
+  @Prop({ type: String })
+  name?: string;
+
+  @Prop({ type: String })
+  byTurnId?: string;
+
+  @Prop({ type: String })
+  by?: string;
+}
+
+export const BombStateSchema = SchemaFactory.createForClass(BombState);

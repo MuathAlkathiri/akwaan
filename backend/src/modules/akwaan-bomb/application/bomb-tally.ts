@@ -1,0 +1,159 @@
+import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import type { Model } from 'mongoose';
+import { riyadhDay } from '../../trial-counter/trial-counter.domain';
+import { BOMB_COUNTS, BombCount, MAQMAQ } from '../domain/bomb-rules';
+import { Bomb, BombDay, BombState } from '../persistence/bomb.schemas';
+import { BombClock } from './bomb-clock';
+
+const FLUSH_MS = 5_000;
+const BOARD_FRESH_MS = 3_000;
+
+/** What everybody sees. A number that is not there yet is left out. */
+export interface BombBoard {
+  exploded?: number;
+  longest?: number;
+  last?: { name?: string; by?: string };
+}
+
+/**
+ * The day's numbers. What people did is added up in memory and written every
+ * few seconds, as one write however many played; the explosions, which
+ * everybody sees, are written as they happen.
+ */
+@Injectable()
+export class BombTally implements OnModuleDestroy {
+  private readonly logger = new Logger(BombTally.name);
+  private readonly pending = new Map<string, Map<BombCount, number>>();
+  private timer?: NodeJS.Timeout;
+  private seen?: { day: string; at: number; board: Promise<BombBoard> };
+
+  constructor(
+    @InjectModel(BombDay.name) private readonly days: Model<BombDay>,
+    @InjectModel(BombState.name) private readonly state: Model<BombState>,
+    private readonly clock: BombClock,
+  ) {}
+
+  async onModuleDestroy(): Promise<void> {
+    await this.flush();
+  }
+
+  count(event: BombCount): void {
+    const day = riyadhDay(this.clock.now());
+    const counts = this.pending.get(day) ?? new Map<BombCount, number>();
+    counts.set(event, (counts.get(event) ?? 0) + 1);
+    this.pending.set(day, counts);
+    this.timer ??= setTimeout(() => void this.flush(), FLUSH_MS).unref();
+  }
+
+  async flush(): Promise<void> {
+    clearTimeout(this.timer);
+    this.timer = undefined;
+    const batch = [...this.pending];
+    this.pending.clear();
+    for (const [day, counts] of batch) {
+      const $inc = Object.fromEntries(
+        [...counts].map(([event, count]) => [`counts.${event}`, count]),
+      );
+      await this.days
+        .updateOne({ _id: day }, { $inc }, { upsert: true })
+        .catch((error: unknown) =>
+          this.logger.warn(`Bomb counts lost: ${String(error)}`),
+        );
+    }
+  }
+
+  async survived(day: string, count: number): Promise<void> {
+    await this.days.updateOne(
+      { _id: day },
+      { $max: { longest: count } },
+      { upsert: true },
+    );
+  }
+
+  async exploded(day: string, at: Date, bomb: Bomb): Promise<void> {
+    const { from } = bomb;
+    const by = from ? from.name : MAQMAQ;
+    await Promise.all([
+      this.days.updateOne(
+        { _id: day },
+        { $inc: { exploded: 1 } },
+        { upsert: true },
+      ),
+      this.state.replaceOne(
+        { _id: 'last' },
+        {
+          turnId: bomb.turnId,
+          at,
+          ...(from ? { byTurnId: from.turnId } : {}),
+          ...(by ? { by } : {}),
+        },
+        { upsert: true },
+      ),
+    ]);
+  }
+
+  /** A name given, or with nothing taken away, wherever the board shows it. */
+  async rename(turnId: string, name?: string): Promise<void> {
+    const change = (field: 'name' | 'by') =>
+      name ? { $set: { [field]: name } } : { $unset: { [field]: 1 } };
+    await Promise.all([
+      this.state.updateOne({ _id: 'last', turnId }, change('name')),
+      this.state.updateOne({ _id: 'last', byTurnId: turnId }, change('by')),
+    ]);
+    this.forget();
+  }
+
+  board(): Promise<BombBoard> {
+    const day = riyadhDay(this.clock.now());
+    if (
+      !this.seen ||
+      this.seen.day !== day ||
+      Date.now() - this.seen.at > BOARD_FRESH_MS
+    ) {
+      const board = this.readBoard(day);
+      const seen = { day, at: Date.now(), board };
+      this.seen = seen;
+      board.catch(() => {
+        if (this.seen === seen) this.seen = undefined;
+      });
+    }
+    return this.seen.board;
+  }
+
+  forget(): void {
+    this.seen = undefined;
+  }
+
+  async report() {
+    await this.flush();
+    const days = await this.days.find().sort({ _id: -1 }).limit(30).lean();
+    return days.map(({ _id, exploded = 0, longest = 0, counts = {} }) => ({
+      day: _id,
+      exploded,
+      longest,
+      counts: Object.fromEntries(
+        BOMB_COUNTS.map((event) => [event, counts[event] ?? 0]),
+      ) as Record<BombCount, number>,
+    }));
+  }
+
+  private async readBoard(day: string): Promise<BombBoard> {
+    const [today, last] = await Promise.all([
+      this.days.findById(day).lean(),
+      this.state.findById('last').lean(),
+    ]);
+    return {
+      ...(today?.exploded ? { exploded: today.exploded } : {}),
+      ...(today?.longest ? { longest: today.longest } : {}),
+      ...(last
+        ? {
+            last: {
+              ...(last.name ? { name: last.name } : {}),
+              ...(last.by ? { by: last.by } : {}),
+            },
+          }
+        : {}),
+    };
+  }
+}
