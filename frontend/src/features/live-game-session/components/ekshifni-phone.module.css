@@ -1,4 +1,6 @@
 /* اكشفني on the question frame: the picture has every row the rest leaves. */
+/* A doubled name wins over the frame's own rule on the same element, whichever
+   style file the page happens to load last. */
 .board {
   display: grid;
   width: 100%;
@@ -76,7 +78,7 @@
 /* A short phone, and an open keyboard: the button stands beside the field and
    the row it had is the picture's. */
 @media (max-height: 680px) and (max-width: 499px) {
-  .answer {
+  .answer.answer {
     flex-direction: row;
   }
   .answer > :first-child {

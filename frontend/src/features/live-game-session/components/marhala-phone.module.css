@@ -47,6 +47,57 @@
   box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.2);
   color: #4a4668;
 }
+/* Under the TV's copy the words end above the timer, which stands 62px into
+   the stage. */
+:global([data-far-copy="up"]) .choose.choose.choose > :last-child {
+  padding-bottom: 64px;
+}
+/* A short phone makes that room out of the levels, and more of it for a
+   teammate, whose levels are only read and have who decides over them. */
+@media (max-height: 680px) and (max-width: 499px) {
+  :global([data-far-copy="up"]) .choose.choose.choose > :last-child {
+    gap: 1px;
+    padding-top: 2px;
+  }
+  :global([data-far-copy="up"]) .choose.choose.choose ~ * > :last-child {
+    gap: 6px;
+    padding-bottom: 8px;
+  }
+  :global([data-far-copy="up"]) .level {
+    min-height: 50px;
+    padding-block: 3px 6px;
+  }
+  :global([data-far-copy="up"]) .level strong {
+    font-size: 21px;
+    line-height: 1.2;
+  }
+  :global([data-far-copy="up"]) .level small {
+    line-height: 1.25;
+  }
+  :global([data-far-copy="up"])
+    .choose.choose.choose
+    ~ *:has(.holder)
+    > :last-child {
+    gap: 4px;
+    padding-top: 36px;
+  }
+  :global([data-far-copy="up"]) .holder ~ .level {
+    min-height: 40px;
+    padding-block: 1px 3px;
+  }
+  :global([data-far-copy="up"]) .holder ~ .level strong {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  :global([data-far-copy="up"]) .holder ~ .level small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  :global([data-far-copy="up"]) .holder ~ .level .station {
+    height: 32px;
+  }
+}
 .stations {
   display: flex;
   flex: none;

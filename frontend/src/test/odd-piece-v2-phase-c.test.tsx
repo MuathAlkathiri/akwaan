@@ -235,6 +235,44 @@ describe("Odd Piece V2 Phase C player surface", () => {
     });
   });
 
+  it("says it is ready again when refused, and when asked after the others began", async () => {
+    mocks.ready.mockImplementationOnce(() => Promise.reject(new Error("busy")));
+    const surface = {
+      running: true,
+      required: true,
+      capability: "answering",
+      preloadImageUrl: "https://media.test/modified.jpg",
+    };
+    const { rerender } = render(
+      <OddPieceGameplayPanel
+        runtime={runtime(
+          { awaitingPresentation: true },
+          { presentationSurface: { ...surface, generation: 2 } },
+        )}
+        actor="participant"
+      />,
+    );
+    fireEvent.load(screen.getByTestId("odd-piece-v2-preload-image"));
+    await vi.waitFor(() => expect(mocks.ready).toHaveBeenCalledTimes(2));
+
+    rerender(
+      <OddPieceGameplayPanel
+        runtime={runtime(v2State(), {
+          revision: 6,
+          presentationSurface: surface,
+        })}
+        actor="participant"
+      />,
+    );
+    await vi.waitFor(() =>
+      expect(mocks.ready).toHaveBeenLastCalledWith({
+        expectedSessionRevision: 9,
+        expectedRuntimeRevision: 6,
+      }),
+    );
+    expect(mocks.ready).toHaveBeenCalledTimes(3);
+  });
+
   // Real items store the picture as an API-relative path. Loaded as-is it is
   // asked of the website, not the API, and fails — which left every surface
   // on «ما قدرنا نحمّل الصورة» with no phone ever acknowledging (prod, 4/12).

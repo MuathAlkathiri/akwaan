@@ -240,6 +240,50 @@ describe('Odd Piece V2 hotspot gameplay', () => {
     ).toEqual(['pb']);
   });
 
+  it('counts a phone that says it is ready after a later picture opened without it', () => {
+    const now = new Date('2026-01-01T00:00:00Z');
+    const runtime = GameplayRuntime.create({
+      id: 'odd-piece-v2-late-phone',
+      sessionId: 'session-1',
+      plugin: ODD_PIECE_HOTSPOT_GAMEPLAY_PLUGIN,
+      commandId: 'create',
+      actorId: 'controller',
+      now,
+      expiresAt: new Date(now.getTime() + 3_600_000),
+      initialState: initial(),
+    });
+    runtime.start('start', 'controller', now);
+    const round = runtime.createRound(
+      { commandId: 'round', actorId: 'controller' },
+      now,
+    );
+    runtime.startRound(round.id, 'round-start', 'controller', now);
+    const ready = (target: GameplayRuntime, id: string) =>
+      target.recordSurfaceReady('answering', 'phone-a', id, 'pa', now, 'pa');
+    ready(runtime, 'first-picture');
+    // The next picture opened on a teammate's word; this phone is still on the
+    // connection it gave its first word on.
+    const state = runtime.serialize();
+    const later = GameplayRuntime.restore(
+      {
+        ...state,
+        runtimeState: {
+          ...state.runtimeState,
+          presentationReadyParticipantIdsJson: '["pb"]',
+        },
+      },
+      ODD_PIECE_HOTSPOT_GAMEPLAY_PLUGIN,
+    );
+    ready(later, 'later-picture');
+    expect(
+      later.serialize().runtimeState.presentationReadyParticipantIdsJson,
+    ).toBe('["pb","pa"]');
+    // Said twice, it changes nothing.
+    const revision = later.revision;
+    ready(later, 'repeat');
+    expect(later.revision).toBe(revision);
+  });
+
   it('starts the search clock when the first picture opens after the 3-2-1 count', () => {
     const activated = ODD_PIECE_HOTSPOT_GAMEPLAY_PLUGIN.activatePresentation!(
       initial(),

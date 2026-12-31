@@ -917,6 +917,18 @@ export class GameplayRuntime {
     );
   }
 
+  /** The mechanic keeps a list of ready phones, and this one is not on it. */
+  private isMissingFromReadyList(participantId?: string): boolean {
+    const list = this.state.runtimeState.presentationReadyParticipantIdsJson;
+    if (!participantId || typeof list !== 'string') return false;
+    try {
+      const parsed: unknown = JSON.parse(list);
+      return Array.isArray(parsed) && !parsed.includes(participantId);
+    } catch {
+      return false;
+    }
+  }
+
   /** Record that one required surface has acknowledged (idempotent). */
   recordSurfaceReady(
     capability: PresentationSurfaceCapability,
@@ -933,13 +945,16 @@ export class GameplayRuntime {
     // Already given on this connection. Compared entry by entry: rebuilding the
     // list moved a repeat to its end, so with two phones every repeat looked
     // new, raised the revision, and made the other phone repeat itself.
+    // Unless a later picture opened without this phone: that picture's own list
+    // is what lets it play, and the phone would wait outside it until the end.
     if (
       existing.some(
         (entry) =>
           entry.capability === capability &&
           entry.connectionId === connectionId &&
           entry.participantId === participantId,
-      )
+      ) &&
+      !this.isMissingFromReadyList(participantId)
     )
       return;
     const next = [
