@@ -11,7 +11,6 @@ import {
 import { WorldContentIssue } from './world-content.types';
 import { gradeClosestItem } from '../../live-game-sessions/domain/closest-gameplay.plugin';
 import type { ScoreEventDraft } from '../../scoring/domain/score-event';
-import { Top5ResultRule } from '../../scoring/application/top5-result.rule';
 import {
   COMBO_BREAK_SURVIVAL_BONUS,
   COMBO_STAGES,
@@ -19,7 +18,6 @@ import {
 import {
   TOP5_ENTRY_COUNT,
   TOP5_RANKS,
-  TOP5_TEAM_PLACES,
   TOP5_TRAP_COUNT,
   LA_TAHRIQHA_CORRECT_COUNT,
   LA_TAHRIQHA_DISTRACTOR_COUNT,
@@ -208,7 +206,8 @@ export interface Top5TutorialScenarioInput {
   rankingBasis: string;
   sourceLabel: string;
   entries: Top5TutorialEntryInput[];
-  decisions: Top5TutorialDecisionInput[];
+  /** From before the traps: accepted from an older page, never used or kept. */
+  decisions?: Top5TutorialDecisionInput[];
   startingTeam: 'team-a' | 'team-b';
   instruction?: string;
   caption?: string;
@@ -621,22 +620,8 @@ export function deriveBombTutorialOutcome(
   };
 }
 
-export interface Top5TutorialOwnership {
-  turn: number;
-  entryId: string;
-  actingTeam: 'team-a' | 'team-b';
-  ownerTeam: 'team-a' | 'team-b';
-  action: 'keep' | 'give';
-  /** Only on a card that placed itself because the other team was full. */
-  resolutionReason?: 'auto-placed';
-}
-
 export interface Top5TutorialOutcome {
   entries: Top5TutorialEntryInput[];
-  ownership: Top5TutorialOwnership[];
-  top5Counts: Record<'team-a' | 'team-b', number>;
-  trapCounts: Record<'team-a' | 'team-b', number>;
-  revealOrder: string[];
   winnerTeam: 'team-a' | 'team-b';
   matchPointDelta: 1;
   reason: 'top-5.win';
@@ -1417,86 +1402,17 @@ export function deriveClosestTutorialOutcome(
   };
 }
 
+/**
+ * The lesson plays one fixed short round on the authored list (the page builds
+ * it from the entries): the team that starts catches the other in a trap and
+ * takes the topic. An older lesson's keep/give decisions no longer count.
+ */
 export function deriveTop5TutorialOutcome(
-  input: Pick<
-    Top5TutorialScenarioInput,
-    'entries' | 'decisions' | 'startingTeam'
-  >,
+  input: Pick<Top5TutorialScenarioInput, 'entries' | 'startingTeam'>,
 ): Top5TutorialOutcome {
-  const teams: ['team-a', 'team-b'] = ['team-a', 'team-b'];
-  const held = { 'team-a': 0, 'team-b': 0 };
-  const ownership: Top5TutorialOwnership[] = input.decisions.map(
-    (decision, index) => {
-      // As in the live challenge: once a team is full, the rest go to the other
-      // one and what the scenario says about those cards no longer counts.
-      const fullTeam = teams.find((team) => held[team] >= TOP5_TEAM_PLACES);
-      if (fullTeam) {
-        const placedWith = fullTeam === 'team-a' ? 'team-b' : 'team-a';
-        return {
-          turn: index + 1,
-          entryId: input.entries[index]?.id ?? '',
-          actingTeam: placedWith,
-          ownerTeam: placedWith,
-          action: 'keep',
-          resolutionReason: 'auto-placed',
-        };
-      }
-      const actingTeam =
-        input.startingTeam === 'team-a'
-          ? index % 2 === 0
-            ? 'team-a'
-            : 'team-b'
-          : index % 2 === 0
-            ? 'team-b'
-            : 'team-a';
-      const ownerTeam =
-        decision.action === 'keep'
-          ? actingTeam
-          : actingTeam === 'team-a'
-            ? 'team-b'
-            : 'team-a';
-      held[ownerTeam] += 1;
-      return {
-        turn: index + 1,
-        entryId: input.entries[index]?.id ?? '',
-        actingTeam,
-        ownerTeam,
-        action: decision.action,
-      };
-    },
-  );
-  const top5Counts: Record<'team-a' | 'team-b', number> = {
-    'team-a': 0,
-    'team-b': 0,
-  };
-  const trapCounts: Record<'team-a' | 'team-b', number> = {
-    'team-a': 0,
-    'team-b': 0,
-  };
-  const rankById = new Map(
-    input.entries.map((entry) => [entry.id, entry.rank]),
-  );
-  for (const record of ownership) {
-    if (rankById.get(record.entryId) === null)
-      trapCounts[record.ownerTeam] += 1;
-    else top5Counts[record.ownerTeam] += 1;
-  }
-  const [event] = new Top5ResultRule().calculate({
-    teamIds: teams,
-    top5Counts,
-    trapCounts,
-    contentItemId: TUTORIAL_CONTENT_ITEM_ID,
-    startingTeamId: input.startingTeam,
-    ownership,
-  });
-  const winnerTeam = event?.teamId === 'team-b' ? 'team-b' : 'team-a';
   return {
     entries: input.entries,
-    ownership,
-    top5Counts,
-    trapCounts,
-    revealOrder: input.entries.map((entry) => entry.id),
-    winnerTeam,
+    winnerTeam: input.startingTeam,
     matchPointDelta: 1,
     reason: 'top-5.win',
   };
@@ -1866,24 +1782,6 @@ export function validateTop5TutorialScenario(
     add(
       'TUTORIAL_TOP5_TRAPS_INVALID',
       `يجب أن تكون هناك ${TOP5_TRAP_COUNT} بطاقات فخ.`,
-    );
-  }
-  if (
-    !Array.isArray(input.decisions) ||
-    input.decisions.length !== TOP5_ENTRY_COUNT
-  ) {
-    add(
-      'TUTORIAL_TOP5_DECISION_COUNT',
-      `يحتاج الشرح ${TOP5_ENTRY_COUNT} قرارات.`,
-    );
-  }
-  const decisions = Array.isArray(input.decisions) ? input.decisions : [];
-  if (
-    decisions.some((decision) => !['keep', 'give'].includes(decision?.action))
-  ) {
-    add(
-      'TUTORIAL_TOP5_DECISION_INVALID',
-      'كل قرار يجب أن يكون احتفاظًا أو تمريرًا للخصم.',
     );
   }
   return issues;

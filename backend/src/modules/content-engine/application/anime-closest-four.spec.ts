@@ -90,15 +90,11 @@ describe.each(SCOPES)('القنبلة in %s', (scope) => {
   });
 
   it.each([5, 10, 15])('fills a batch of %i, two names in five', (count) => {
-    const others = ['attack-on-titan', 'dragon-ball', 'jujutsu-kaisen'];
     for (let seed = 0; seed < 12; seed += 1) {
       const { slots = [] } = planOf(scope, 'bomb', count, `s-${seed}`, catalog);
       expect(slots).toHaveLength(count);
       const named = slots.filter(({ familyKey }) => NAMES.includes(familyKey));
-      if (others.includes(scope))
-        expect(named.length).toBeLessThanOrEqual(Math.floor(count * 0.4));
-      // A Scope with no other open family is not left short.
-      else expect(named).toHaveLength(count);
+      expect(named.length).toBeLessThanOrEqual(Math.floor(count * 0.4));
     }
   });
 });

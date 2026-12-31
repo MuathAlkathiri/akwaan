@@ -2569,7 +2569,9 @@ export class CandidateGeneratorService {
     // A batch whose every slot is drawn by the engine has nothing for a
     // model to write: what it returned would be discarded slot by slot. So
     // nobody is asked, nothing is reserved, and the batch costs nothing.
-    const plannedSlots = input.generationPlan?.slots ?? [];
+    let plannedSlots = input.generationPlan?.slots ?? [];
+    // The plan slot each candidate stands for, where it is not its own.
+    let slotIndexes = replacement?.slotIndexes;
     // A song-length slot is the engine's too: its question and answer come
     // from the store track (`SongLengthQuestionService`).
     const fullyComposed =
@@ -2588,7 +2590,7 @@ export class CandidateGeneratorService {
     // card and answer BEFORE the model is asked, so the model words a
     // question about a card that exists, and nothing is spent on a batch
     // whose cards cannot be found.
-    const fcSlots = plannedSlots.slice(0, count);
+    let fcSlots = plannedSlots.slice(0, count);
     const hasFcSlots = fcSlots.some((slot) => isFcCardFamily(slot?.familyKey));
     if (hasFcSlots && !this.fcCards) {
       throw new CandidateParseError(
@@ -2770,7 +2772,7 @@ export class CandidateGeneratorService {
     }
     // The Music World's sound questions: the engine puts real songs of the
     // Scope together and at most one cheap call chooses the wrong options. A
-    // batch the Scope cannot fill is refused before that call.
+    // batch the Scope can make nothing for is refused before that call.
     const songSoundSlots = fcSlots.flatMap((slot, ordinal) =>
       isSongSoundSlot(input.context.mechanicKey, slot)
         ? [{ ordinal, familyKey: slot.familyKey as SongSoundFamilyKey }]
@@ -2806,7 +2808,8 @@ export class CandidateGeneratorService {
             ],
           })
         : { plans: new Map(), unplanned: [], withoutSound: 0 };
-    if (songSound.unplanned.length) {
+    const songless = new Set(songSound.unplanned);
+    if (songless.size && songless.size === fcSlots.length) {
       if (songSound.withoutSound)
         throw new CandidateParseError(
           'SONG_SOUND_STORE_INCOMPLETE',
@@ -2815,6 +2818,53 @@ export class CandidateGeneratorService {
       throw new CandidateParseError(
         'SONG_SOUND_SONGS_EXHAUSTED',
         `the songs of Scope "${input.context.scopeKey}", those found just now included, make ${songSoundSlots.length - songSound.unplanned.length} of the ${songSoundSlots.length} sound questions asked for: try again later, approve more songs or ask for fewer`,
+      );
+    }
+    // Fewer songs than slots: the questions there are songs for are made, and
+    // the slots without one are left to the job's shortfall.
+    if (songless.size) {
+      this.logger.warn({
+        event: 'engine_song_sound_short',
+        jobId: input.jobId,
+        scopeKey: input.context.scopeKey,
+        asked: songSoundSlots.length,
+        unplanned: songless.size,
+        withoutSound: songSound.withoutSound,
+      });
+      const kept = fcSlots.flatMap((_, ordinal) =>
+        songless.has(ordinal) ? [] : [ordinal],
+      );
+      const standsFor = slotIndexes;
+      slotIndexes = kept.map(
+        (ordinal) => standsFor?.[ordinal] ?? fcSlots[ordinal].slotIndex,
+      );
+      count = kept.length;
+      input = {
+        ...input,
+        generationPlan: replacementPlan(input.generationPlan!, {
+          count,
+          slotIndexes: kept.map((ordinal) => fcSlots[ordinal].slotIndex),
+        }),
+      };
+      plannedSlots = input.generationPlan!.slots!;
+      fcSlots = plannedSlots;
+      const place = new Map(kept.map((ordinal, at) => [ordinal, at]));
+      for (const plans of [
+        fc.plans,
+        sourced.plans,
+        pictures.plans,
+        bank.plans,
+        bankSongs,
+        bombClip.plans,
+        songSound.plans,
+      ] as Array<Map<number, unknown>>) {
+        const held = [...plans];
+        plans.clear();
+        for (const [ordinal, plan] of held)
+          plans.set(place.get(ordinal)!, plan);
+      }
+      pictures.unplanned = pictures.unplanned.map((ordinal) =>
+        place.get(ordinal)!,
       );
     }
     // Bank-Direct fast path: when every slot in a Bomb text-card batch is
@@ -4053,8 +4103,7 @@ export class CandidateGeneratorService {
         ...(assignedSlot
           ? {
               assignedSlot: {
-                slotIndex:
-                  replacement?.slotIndexes[ordinal] ?? assignedSlot.slotIndex,
+                slotIndex: slotIndexes?.[ordinal] ?? assignedSlot.slotIndex,
                 familyKey: assignedSlot.familyKey,
                 familyNameAr: assignedSlot.familyNameAr,
                 // Read downstream by the media contract: a family whose

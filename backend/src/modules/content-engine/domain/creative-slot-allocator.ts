@@ -1,4 +1,6 @@
 import { createHash } from 'crypto';
+import { ideaKeyOf } from '../../world-content/domain/same-idea';
+import { closestIdeaCap, countThatFits } from './closest-ideas';
 import { isComposedFamily } from './composed-visuals';
 import { canAuthorFamilyEvidence } from './media-requirements';
 import {
@@ -741,18 +743,71 @@ export function allocateCreativeSlots(
       for (const wf of others) wf.maxAllowedSlots = mayTake(wf);
   }
 
+  // «مين أقرب»: how many slots one idea may take, counted over every family
+  // that looks and plays like it (`same-idea.ts`).
+  const ideaCap = (familyKey: string, count = input.count): number =>
+    input.mechanicKey === 'closest' &&
+    !input.scopeConstraints?.exactFamilyDistribution
+      ? closestIdeaCap(
+          familyKey,
+          count,
+          input.scopeConstraints?.allowedFamilyKeys?.length,
+        )
+      : Number.POSITIVE_INFINITY;
+  /** What the batch can hold when each family gives `slotsOf` it. */
+  const heldBy = (slotsOf: (wf: WeightedFamily) => number): number => {
+    const byIdea = new Map<string, number>();
+    for (const wf of weightedFamilies) {
+      const key = ideaKeyOf(wf.family.familyKey);
+      byIdea.set(
+        key,
+        Math.min(
+          ideaCap(wf.family.familyKey),
+          (byIdea.get(key) ?? 0) + slotsOf(wf),
+        ),
+      );
+    }
+    return [...byIdea.values()].reduce((sum, slots) => sum + slots, 0);
+  };
+
   // If constraints make total capacity < batch size, gracefully expand caps unless strict exact distribution
   if (!input.scopeConstraints?.exactFamilyDistribution) {
-    const totalCapacity = weightedFamilies.reduce(
-      (sum, wf) => sum + wf.maxAllowedSlots,
-      0,
+    const fits = countThatFits(
+      input.count,
+      weightedFamilies.map((wf) => ({
+        familyKey: wf.family.familyKey,
+        room: wf.room,
+      })),
+      ideaCap,
     );
+    const roomInAll = weightedFamilies.reduce((sum, wf) => sum + wf.room, 0);
+    if (fits < input.count && roomInAll > fits) {
+      throw new CreativePlannerError(
+        'BATCH_REPEATS_ONE_IDEA',
+        `Only ${fits} question(s) for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" would look different from each other; ${input.count} were asked for`,
+        {
+          maxTargetCount: fits,
+          requestedCount: input.count,
+          families: describeFamilies(
+            eligibleFamilies,
+            eligibleFamilies.map((family) => family.familyKey),
+          ),
+          mechanicKey: input.mechanicKey,
+          scopeKey: input.scopeKey,
+        },
+      );
+    }
+    const totalCapacity = heldBy((wf) => wf.maxAllowedSlots);
     if (totalCapacity < input.count) {
       diagnostics.push(
         `CAPS_EXPANDED: Available family slot caps (${totalCapacity}) were less than batch count (${input.count}); caps expanded gracefully`,
       );
       for (const wf of weightedFamilies) {
-        wf.maxAllowedSlots = Math.min(input.count, wf.room);
+        wf.maxAllowedSlots = Math.min(
+          input.count,
+          wf.room,
+          ideaCap(wf.family.familyKey),
+        );
       }
     }
     // Expanding a diversity cap is fine; expanding past what a family can
@@ -843,10 +898,16 @@ export function allocateCreativeSlots(
       const jointUsed = weightedFamilies
         .filter(sharesTheCap)
         .reduce((sum, wf) => sum + familyUsageCount[wf.family.familyKey], 0);
+      const ideaUsed = new Map<string, number>();
+      for (const [familyKey, used] of Object.entries(familyUsageCount)) {
+        const key = ideaKeyOf(familyKey);
+        ideaUsed.set(key, (ideaUsed.get(key) ?? 0) + used);
+      }
       const open = weightedFamilies.filter(
-        (wf) =>
-          familyUsageCount[wf.family.familyKey] < wf.maxAllowedSlots &&
-          (jointUsed < jointLimit || !sharesTheCap(wf)),
+        ({ family: { familyKey }, maxAllowedSlots }) =>
+          familyUsageCount[familyKey] < maxAllowedSlots &&
+          (ideaUsed.get(ideaKeyOf(familyKey)) ?? 0) < ideaCap(familyKey) &&
+          (jointUsed < jointLimit || !joint?.familyKeys.includes(familyKey)),
       );
       const allowed = awayFromRecent(open.length > 0 ? open : weightedFamilies);
       // Exploration favours a family this batch has not used yet.

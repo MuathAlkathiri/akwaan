@@ -1,0 +1,372 @@
+{
+  "scope": "anime/bleach",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-31",
+  "families": ["hair-colour", "technique-name", "what-is-this"],
+  "searchFamilies": ["hair-colour", "technique-name", "what-is-this"],
+  "answerFirst": "ar",
+  "note": "Subjects «القنبلة» asks by picture (owner, 2026-12-31). The engine deals the subject and searches for its real picture; it never draws or redraws one. `source` is the page the name or the colour was read on. `shows` is what is searched for and what the picture is held to. hair-colour: `pictured` is the character and the answer is the colour; characters whose hair changes, or whose colour differs between manga and anime, are left out, and so is black hair, which a black and white picture gives away.",
+  "subjects": [
+    {
+      "key": "hair-ichigo-kurosaki",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "برتقالي",
+      "nameEn": "Orange",
+      "aliases": ["أورنج", "برتقاني"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "إيتشيغو",
+        "nameEn": "Ichigo Kurosaki"
+      },
+      "shows": "Ichigo Kurosaki from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Ichigo_Kurosaki"
+    },
+    {
+      "key": "hair-renji-abarai",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أحمر",
+      "nameEn": "Red",
+      "aliases": ["عنابي", "بني محمر", "Dark Red"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "رينجي",
+        "nameEn": "Renji Abarai"
+      },
+      "shows": "Renji Abarai from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Renji_Abarai"
+    },
+    {
+      "key": "hair-orihime-inoue",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "برتقالي",
+      "nameEn": "Orange",
+      "aliases": ["أورنج", "برتقاني"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "أوريهيمي",
+        "nameEn": "Orihime Inoue"
+      },
+      "shows": "Orihime Inoue from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Orihime_Inoue"
+    },
+    {
+      "key": "hair-toshiro-hitsugaya",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أبيض",
+      "nameEn": "White",
+      "aliases": ["فضي", "Silver", "رمادي"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "هيتسوغايا",
+        "nameEn": "Tōshirō Hitsugaya"
+      },
+      "shows": "Tōshirō Hitsugaya from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/T%C5%8Dshir%C5%8D_Hitsugaya"
+    },
+    {
+      "key": "hair-grimmjow-jaegerjaquez",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أزرق",
+      "nameEn": "Blue",
+      "aliases": ["سماوي", "أزرق فاتح", "Light Blue"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "غريمجو",
+        "nameEn": "Grimmjow Jaegerjaquez"
+      },
+      "shows": "Grimmjow Jaegerjaquez from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Grimmjow_Jaegerjaquez"
+    },
+    {
+      "key": "hair-gin-ichimaru",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "فضي",
+      "nameEn": "Silver",
+      "aliases": ["رمادي", "أبيض", "رصاصي", "Grey", "White"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "جين",
+        "nameEn": "Gin Ichimaru"
+      },
+      "shows": "Gin Ichimaru from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Gin_Ichimaru"
+    },
+    {
+      "key": "hair-nelliel-tu-odelschwanck",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "أخضر",
+      "nameEn": "Green",
+      "aliases": ["قرين"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "نيليل",
+        "nameEn": "Nelliel Tu Odelschwanck"
+      },
+      "shows": "Nelliel Tu Odelschwanck from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Nelliel_Tu_Odelschwanck"
+    },
+    {
+      "key": "hair-tier-harribel",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "هاريبل",
+        "nameEn": "Tier Harribel"
+      },
+      "shows": "Tier Harribel from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Tier_Harribel"
+    },
+    {
+      "key": "hair-shinji-hirako",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "شينجي",
+        "nameEn": "Shinji Hirako"
+      },
+      "shows": "Shinji Hirako from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Shinji_Hirako"
+    },
+    {
+      "key": "hair-kisuke-urahara",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "أوراهارا",
+        "nameEn": "Kisuke Urahara"
+      },
+      "shows": "Kisuke Urahara from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Kisuke_Urahara"
+    },
+    {
+      "key": "hair-yachiru-kusajishi",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "وردي",
+      "nameEn": "Pink",
+      "aliases": ["زهري", "بينك"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "ياتشيرو",
+        "nameEn": "Yachiru Kusajishi"
+      },
+      "shows": "Yachiru Kusajishi from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Yachiru_Kusajishi"
+    },
+    {
+      "key": "hair-szayelaporro-granz",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "وردي",
+      "nameEn": "Pink",
+      "aliases": ["زهري", "بينك"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "زايل أبورو",
+        "nameEn": "Szayelaporro Granz"
+      },
+      "shows": "Szayelaporro Granz from the front in full colour, the whole hair in view",
+      "source": "https://bleach.fandom.com/wiki/Szayelaporro_Granz"
+    },
+    {
+      "key": "technique-getsuga-tensho",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "غيتسوغا تينشو",
+      "nameEn": "Getsuga Tensho",
+      "aliases": [
+        "جيتسوجا تينشو",
+        "قيتسوقا تنشو",
+        "غيتسوغا",
+        "جيتسوغا",
+        "Getsuga Tenshou",
+        "Getsuga"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Ichigo swinging his sword with the Getsuga Tensho energy wave",
+      "source": "https://bleach.fandom.com/wiki/Getsuga_Tensh%C5%8D"
+    },
+    {
+      "key": "technique-cero",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "سيرو",
+      "nameEn": "Cero",
+      "aliases": ["السيرو", "سيروو"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "a Hollow or Arrancar firing the Cero beam",
+      "source": "https://bleach.fandom.com/wiki/Cero"
+    },
+    {
+      "key": "technique-senbonzakura",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "سينبونزاكورا",
+      "nameEn": "Senbonzakura",
+      "aliases": ["سنبونزاكورا", "سينبون زاكورا", "سنبون زاكورا"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Byakuya with the pink petals of Senbonzakura around him",
+      "source": "https://bleach.fandom.com/wiki/Byakuya_Kuchiki"
+    },
+    {
+      "key": "technique-hyorinmaru",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "هيورينمارو",
+      "nameEn": "Hyorinmaru",
+      "aliases": ["هيورنمارو", "تنين الثلج", "تنين الجليد"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Hitsugaya with the ice dragon of Hyorinmaru",
+      "source": "https://bleach.fandom.com/wiki/T%C5%8Dshir%C5%8D_Hitsugaya"
+    },
+    {
+      "key": "technique-ryujin-jakka",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "ريوجين جاكا",
+      "nameEn": "Ryujin Jakka",
+      "aliases": ["ريوجن جاكا", "ريوجين"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Yamamoto surrounded by the huge flames of Ryujin Jakka",
+      "source": "https://bleach.fandom.com/wiki/Genry%C5%ABsai_Shigekuni_Yamamoto"
+    },
+    {
+      "key": "technique-kurohitsugi",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "التابوت الأسود",
+      "nameEn": "Black Coffin",
+      "aliases": [
+        "كوروهيتسوغي",
+        "كوروهيتسوجي",
+        "النعش الأسود",
+        "Kurohitsugi",
+        "Hado 90"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Aizen casting the black box of Kurohitsugi",
+      "source": "https://bleach.fandom.com/wiki/Kid%C5%8D"
+    },
+    {
+      "key": "thing-zangetsu",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "زانغيتسو",
+      "nameEn": "Zangetsu",
+      "aliases": ["زانقيتسو", "زانجيتسو", "سيف ايتشيغو", "سيف إيتشيقو"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "Ichigo's giant cleaver sword Zangetsu",
+      "source": "https://bleach.fandom.com/wiki/Zangetsu_(Zanpakut%C5%8D_spirit)"
+    },
+    {
+      "key": "thing-hollow-mask",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "قناع الهولو",
+      "nameEn": "Hollow Mask",
+      "aliases": ["القناع", "قناع", "قناع ايتشيغو", "قناع إيتشيقو"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "Ichigo's white Hollow mask with red stripes",
+      "source": "https://bleach.fandom.com/wiki/Hollowfication"
+    },
+    {
+      "key": "thing-hogyoku",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "هوغيوكو",
+      "nameEn": "Hogyoku",
+      "aliases": ["هوقيوكو", "هوجيوكو", "الهوغيوكو"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the small glowing orb Hogyoku",
+      "source": "https://bleach.fandom.com/wiki/H%C5%8Dgyoku"
+    },
+    {
+      "key": "thing-badge",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "شارة الشينيغامي",
+      "nameEn": "Substitute Shinigami Badge",
+      "aliases": [
+        "الشارة",
+        "شارة",
+        "شارة الشينيقامي",
+        "Combat Pass",
+        "Substitute Badge"
+      ],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the wooden Substitute Shinigami badge with a skull",
+      "source": "https://bleach.fandom.com/wiki/Ichigo_Kurosaki"
+    },
+    {
+      "key": "thing-las-noches",
+      "family": "what-is-this",
+      "variant": "place",
+      "nameAr": "لاس نوتشيس",
+      "nameEn": "Las Noches",
+      "aliases": ["لاس نوتشس", "لاس نوشيس", "قصر ايزن"],
+      "prompt": "وش اسم هذا المكان؟",
+      "kind": "place",
+      "shows": "the white palace Las Noches in the desert",
+      "source": "https://bleach.fandom.com/wiki/Las_Noches"
+    },
+    {
+      "key": "thing-seireitei",
+      "family": "what-is-this",
+      "variant": "place",
+      "nameAr": "سيريتي",
+      "nameEn": "Seireitei",
+      "aliases": [
+        "سيرتي",
+        "السيريتي",
+        "سول سوسايتي",
+        "مجتمع الأرواح",
+        "Soul Society"
+      ],
+      "prompt": "وش اسم هذا المكان؟",
+      "kind": "place",
+      "shows": "the walled city Seireitei with white buildings",
+      "source": "https://bleach.fandom.com/wiki/Seireitei"
+    }
+  ]
+}

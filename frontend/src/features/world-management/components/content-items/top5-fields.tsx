@@ -48,8 +48,8 @@ export function Top5Fields({
       <div>
         <h3 className="font-semibold">محتوى أفضل 5</h3>
         <p className="mt-1 text-small text-muted-foreground">
-          عشرة مداخل: خمسة حقيقية بترتيب من 1 إلى 5، وخمسة فخاخ. يقرر كل فريق في
-          دوره أن يحتفظ بالبطاقة أو يدسّها لخصمه.
+          عشرة مداخل: خمسة حقيقية بترتيب من 1 إلى 5، وخمسة ليست منهم. تظهر
+          الأسماء العشرة معًا، ويزرع كل فريق أفخاخه على ما ليس من الخمسة.
         </p>
       </div>
 
@@ -64,7 +64,7 @@ export function Top5Fields({
         <Field label="تعليمات تظهر للاعبين">
           <Input
             value={value.instruction}
-            placeholder="احتفظ بها أو دسّها للخصم"
+            placeholder="مثال: مين من الخمسة؟"
             onChange={(event) => set({ instruction: event.target.value })}
           />
         </Field>

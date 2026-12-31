@@ -5,6 +5,7 @@ import { RYO_GAMEPLAY_PLUGIN } from '../../live-game-sessions/domain/ryo-gamepla
 import { CLOSEST_GAMEPLAY_PLUGIN } from '../../live-game-sessions/domain/closest-gameplay.plugin';
 import { ONE_CLUE_GAMEPLAY_PLUGIN } from '../../live-game-sessions/domain/one-clue-gameplay.plugin';
 import { TOP5_KEEP_OR_GIVE_PLUGIN } from '../../live-game-sessions/domain/top5-keep-or-give.plugin';
+import { TOP5_TRAPS_PLUGIN } from '../../live-game-sessions/domain/top5-traps.plugin';
 import { RAKKIBHA_PLUGIN } from '../../live-game-sessions/domain/rakkibha.plugin';
 
 /**
@@ -235,7 +236,7 @@ describe('presented content, per mechanic', () => {
     });
   });
 
-  describe('أفضل 5', () => {
+  describe('أفضل 5, a challenge begun before the traps', () => {
     it('exposes its single ContentItem once', () => {
       // The ranked list is one authored item; its cards are entries inside it,
       // not separate ContentItems.
@@ -266,6 +267,26 @@ describe('presented content, per mechanic', () => {
           orderedContentItemIds: [],
         }),
       ).toEqual([]);
+    });
+  });
+
+  describe('أفضل 5', () => {
+    const shown = (topicIndex: number) =>
+      TOP5_TRAPS_PLUGIN.presentedContentItemIds!({
+        runtimeState: {
+          topicIndex,
+          topicsJson: JSON.stringify(
+            ['t1', 't2', 't3'].map((contentItemId) => ({ contentItemId })),
+          ),
+        },
+        roundState: {},
+        orderedContentItemIds: ['t1', 't2', 't3'],
+      });
+
+    it('exposes a topic once its names have come up', () => {
+      expect(shown(0)).toEqual(['t1']);
+      expect(shown(1)).toEqual(['t1', 't2']);
+      expect(shown(2)).toEqual(['t1', 't2', 't3']);
     });
   });
 

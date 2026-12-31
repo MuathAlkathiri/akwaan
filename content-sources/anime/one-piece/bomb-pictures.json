@@ -1,0 +1,628 @@
+{
+  "scope": "anime/one-piece",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-31",
+  "families": ["hair-colour", "technique-name", "whose-symbol", "what-is-this"],
+  "searchFamilies": [
+    "hair-colour",
+    "technique-name",
+    "whose-symbol",
+    "what-is-this"
+  ],
+  "answerFirst": "ar",
+  "note": "Subjects «القنبلة» asks by picture (owner, 2026-12-31). The engine deals the subject and searches for its real picture; it never draws or redraws one. `source` is the page the name or the colour was read on. `shows` is what is searched for and what the picture is held to. hair-colour: `pictured` is the character and the answer is the colour; characters whose hair changes, or whose colour differs between manga and anime, are left out, and so is black hair, which a black and white picture gives away.",
+  "subjects": [
+    {
+      "key": "hair-roronoa-zoro",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أخضر",
+      "nameEn": "Green",
+      "aliases": ["قرين"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "زورو",
+        "nameEn": "Roronoa Zoro"
+      },
+      "shows": "Roronoa Zoro from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Roronoa_Zoro"
+    },
+    {
+      "key": "hair-nami",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "برتقالي",
+      "nameEn": "Orange",
+      "aliases": ["أورنج", "برتقاني"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "نامي",
+        "nameEn": "Nami"
+      },
+      "shows": "Nami from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Nami"
+    },
+    {
+      "key": "hair-sanji",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "سانجي",
+        "nameEn": "Sanji"
+      },
+      "shows": "Sanji from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Sanji"
+    },
+    {
+      "key": "hair-shanks",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أحمر",
+      "nameEn": "Red",
+      "aliases": ["عنابي", "بني محمر", "Dark Red"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "شانكس",
+        "nameEn": "Shanks"
+      },
+      "shows": "Shanks from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Shanks"
+    },
+    {
+      "key": "hair-sabo",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "سابو",
+        "nameEn": "Sabo"
+      },
+      "shows": "Sabo from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Sabo"
+    },
+    {
+      "key": "hair-donquixote-doflamingo",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أصفر",
+      "nameEn": "Yellow",
+      "aliases": ["أشقر", "ذهبي", "Blonde", "Blond"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "دوفلامينغو",
+        "nameEn": "Donquixote Doflamingo"
+      },
+      "shows": "Donquixote Doflamingo from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Donquixote_Doflamingo"
+    },
+    {
+      "key": "hair-nefertari-vivi",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "أزرق",
+      "nameEn": "Blue",
+      "aliases": ["سماوي", "أزرق فاتح", "Light Blue"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "فيفي",
+        "nameEn": "Nefertari Vivi"
+      },
+      "shows": "Nefertari Vivi from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Nefertari_Vivi"
+    },
+    {
+      "key": "hair-eustass-kid",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أحمر",
+      "nameEn": "Red",
+      "aliases": ["عنابي", "بني محمر", "Dark Red"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "كيد",
+        "nameEn": "Eustass Kid"
+      },
+      "shows": "Eustass Kid from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Eustass_Kid"
+    },
+    {
+      "key": "hair-charlotte-linlin",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "وردي",
+      "nameEn": "Pink",
+      "aliases": ["زهري", "بينك"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "بيق مام",
+        "nameEn": "Charlotte Linlin"
+      },
+      "shows": "Charlotte Linlin from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Charlotte_Linlin"
+    },
+    {
+      "key": "hair-perona",
+      "family": "hair-colour",
+      "variant": "hers",
+      "nameAr": "وردي",
+      "nameEn": "Pink",
+      "aliases": ["زهري", "بينك"],
+      "prompt": "وش لون شعرها؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "بيرونا",
+        "nameEn": "Perona"
+      },
+      "shows": "Perona from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Perona"
+    },
+    {
+      "key": "hair-franky",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "أزرق",
+      "nameEn": "Blue",
+      "aliases": ["سماوي", "أزرق فاتح", "Light Blue"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "فرانكي",
+        "nameEn": "Franky"
+      },
+      "shows": "Franky from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Franky"
+    },
+    {
+      "key": "hair-koby",
+      "family": "hair-colour",
+      "variant": "his",
+      "nameAr": "وردي",
+      "nameEn": "Pink",
+      "aliases": ["زهري", "بينك"],
+      "prompt": "وش لون شعره؟",
+      "kind": "person",
+      "pictured": {
+        "nameAr": "كوبي",
+        "nameEn": "Koby"
+      },
+      "shows": "Koby from the front in full colour, the whole hair in view",
+      "source": "https://onepiece.fandom.com/wiki/Koby"
+    },
+    {
+      "key": "technique-gear-second",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "قير سكند",
+      "nameEn": "Gear Second",
+      "aliases": [
+        "غير سكند",
+        "جير سكند",
+        "قير 2",
+        "قير تو",
+        "قير الثاني",
+        "Gear 2",
+        "الجير الثاني"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Luffy in Gear Second with pink steaming skin",
+      "source": "https://onepiece.fandom.com/wiki/Gomu_Gomu_no_Mi/Gear_2_Techniques"
+    },
+    {
+      "key": "technique-gear-third",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "قير ثيرد",
+      "nameEn": "Gear Third",
+      "aliases": [
+        "جير ثيرد",
+        "قير 3",
+        "قير ثري",
+        "قير الثالث",
+        "Gear 3",
+        "الجير الثالث"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Luffy in Gear Third with a giant fist",
+      "source": "https://onepiece.fandom.com/wiki/Gomu_Gomu_no_Mi/Gear_3_Techniques"
+    },
+    {
+      "key": "technique-gear-fourth",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "قير فورث",
+      "nameEn": "Gear Fourth",
+      "aliases": [
+        "جير فورث",
+        "قير 4",
+        "قير فور",
+        "قير الرابع",
+        "Gear 4",
+        "الجير الرابع"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Luffy in Gear Fourth Boundman",
+      "source": "https://onepiece.fandom.com/wiki/Gomu_Gomu_no_Mi/Gear_4_Techniques"
+    },
+    {
+      "key": "technique-gear-fifth",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "قير فايف",
+      "nameEn": "Gear Fifth",
+      "aliases": ["جير فايف", "قير 5", "قير الخامس", "Gear 5", "الجير الخامس"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Luffy in white Gear Fifth",
+      "source": "https://onepiece.fandom.com/wiki/Gomu_Gomu_no_Mi/Gear_5_Techniques"
+    },
+    {
+      "key": "technique-gatling",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "قاتلنق",
+      "nameEn": "Gatling",
+      "aliases": [
+        "غاتلينغ",
+        "جاتلينج",
+        "قاتلينق",
+        "غومو غومو نو غاتلينغ",
+        "Gum-Gum Gatling",
+        "Gomu Gomu no Gatling"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Luffy punching with many blurred fists Gomu Gomu no Gatling",
+      "source": "https://onepiece.fandom.com/wiki/Gomu_Gomu_no_Mi/Techniques"
+    },
+    {
+      "key": "technique-fire-fist",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "قبضة النار",
+      "nameEn": "Fire Fist",
+      "aliases": ["القبضة النارية", "هيكين", "Hiken"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Ace launching the giant Fire Fist",
+      "source": "https://onepiece.fandom.com/wiki/Mera_Mera_no_Mi"
+    },
+    {
+      "key": "technique-three-swords",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "أسلوب السيوف الثلاثة",
+      "nameEn": "Three Sword Style",
+      "aliases": [
+        "السيوف الثلاثة",
+        "ثلاث سيوف",
+        "ثلاثة سيوف",
+        "سانتوريو",
+        "Santoryu"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Zoro fighting with three swords one in his mouth",
+      "source": "https://onepiece.fandom.com/wiki/Three_Sword_Style"
+    },
+    {
+      "key": "technique-diable-jambe",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "ديابل جامب",
+      "nameEn": "Diable Jambe",
+      "aliases": [
+        "ديابل جامبي",
+        "الساق السوداء",
+        "رجل الشيطان",
+        "ديابل جام",
+        "Black Leg"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Sanji kicking with a burning red leg",
+      "source": "https://onepiece.fandom.com/wiki/Black_Leg_Style"
+    },
+    {
+      "key": "technique-room",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "روم",
+      "nameEn": "Room",
+      "aliases": ["غرفة", "الروم", "شامبلز", "Shambles"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Law inside his blue dome Room holding his sword",
+      "source": "https://onepiece.fandom.com/wiki/Ope_Ope_no_Mi"
+    },
+    {
+      "key": "whose-straw-hats",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قراصنة قبعة القش",
+      "nameEn": "Straw Hat Pirates",
+      "aliases": [
+        "قبعة القش",
+        "طاقم قبعة القش",
+        "طاقم لوفي",
+        "لوفي",
+        "Straw Hats"
+      ],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the Straw Hat Pirates skull flag with a straw hat",
+      "source": "https://onepiece.fandom.com/wiki/Straw_Hat_Pirates"
+    },
+    {
+      "key": "whose-heart",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قراصنة القلب",
+      "nameEn": "Heart Pirates",
+      "aliases": ["القلب", "قراصنة القلوب", "طاقم لاو", "لاو", "Law"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the Heart Pirates smiling Jolly Roger of Law",
+      "source": "https://onepiece.fandom.com/wiki/Heart_Pirates"
+    },
+    {
+      "key": "whose-red-hair",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قراصنة الشعر الأحمر",
+      "nameEn": "Red Hair Pirates",
+      "aliases": ["الشعر الأحمر", "طاقم شانكس", "شانكس", "Shanks"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the Red Hair Pirates skull flag with a scar and two swords",
+      "source": "https://onepiece.fandom.com/wiki/Red_Hair_Pirates"
+    },
+    {
+      "key": "whose-blackbeard",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قراصنة اللحية السوداء",
+      "nameEn": "Blackbeard Pirates",
+      "aliases": [
+        "اللحية السوداء",
+        "بلاك بيرد",
+        "ذو اللحية السوداء",
+        "تيتش",
+        "Blackbeard"
+      ],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the Blackbeard Pirates flag with three skulls",
+      "source": "https://onepiece.fandom.com/wiki/Blackbeard_Pirates"
+    },
+    {
+      "key": "whose-marines",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "البحرية",
+      "nameEn": "Marines",
+      "aliases": ["المارينز", "مارين", "القوات البحرية", "Navy"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the blue seagull emblem of the Marines",
+      "source": "https://onepiece.fandom.com/wiki/Marines"
+    },
+    {
+      "key": "whose-world-government",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "الحكومة العالمية",
+      "nameEn": "World Government",
+      "aliases": ["حكومة العالم", "الحكومة"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the World Government flag with five circles joined",
+      "source": "https://onepiece.fandom.com/wiki/World_Government"
+    },
+    {
+      "key": "whose-big-mom",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قراصنة بيق مام",
+      "nameEn": "Big Mom Pirates",
+      "aliases": ["بيق مام", "بيج مام", "بيغ مام", "Big Mom"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the Big Mom Pirates skull flag with a pirate hat and lips",
+      "source": "https://onepiece.fandom.com/wiki/Big_Mom_Pirates"
+    },
+    {
+      "key": "whose-beasts",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قراصنة الوحوش",
+      "nameEn": "Beasts Pirates",
+      "aliases": [
+        "الوحوش",
+        "كايدو",
+        "طاقم كايدو",
+        "Kaido",
+        "Animal Kingdom Pirates"
+      ],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the Beasts Pirates horned skull flag of Kaido",
+      "source": "https://onepiece.fandom.com/wiki/Beasts_Pirates"
+    },
+    {
+      "key": "whose-donquixote",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "عائلة دونكيخوتي",
+      "nameEn": "Donquixote Pirates",
+      "aliases": [
+        "دوفلامينغو",
+        "دوفلامنجو",
+        "دونكيشوت",
+        "دونكيخوتي",
+        "Doflamingo"
+      ],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the Donquixote Pirates smiling face crossed out flag of Doflamingo",
+      "source": "https://onepiece.fandom.com/wiki/Donquixote_Pirates"
+    },
+    {
+      "key": "whose-buggy",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قراصنة باقي",
+      "nameEn": "Buggy Pirates",
+      "aliases": ["باقي", "باغي", "بوغي", "باجي", "Buggy"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the Buggy Pirates skull flag with a red clown nose",
+      "source": "https://onepiece.fandom.com/wiki/Buggy_Pirates"
+    },
+    {
+      "key": "whose-arlong",
+      "family": "whose-symbol",
+      "variant": "symbol",
+      "nameAr": "قراصنة ارلونق",
+      "nameEn": "Arlong Pirates",
+      "aliases": ["ارلونق", "أرلونغ", "ارلونج", "Arlong"],
+      "prompt": "شعار مين؟",
+      "kind": "club-or-brand-mark",
+      "shows": "the Arlong Pirates sawfish flag",
+      "source": "https://onepiece.fandom.com/wiki/Arlong_Pirates"
+    },
+    {
+      "key": "thing-straw-hat",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "قبعة القش",
+      "nameEn": "Straw Hat",
+      "aliases": ["قبعة لوفي", "القبعة", "قبعة"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "Luffy's straw hat alone",
+      "source": "https://onepiece.fandom.com/wiki/Straw_Hat"
+    },
+    {
+      "key": "thing-going-merry",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "قوينق ميري",
+      "nameEn": "Going Merry",
+      "aliases": ["غوينغ ميري", "ميري", "جوينج ميري", "Merry"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the ship Going Merry with a sheep figurehead",
+      "source": "https://onepiece.fandom.com/wiki/Going_Merry"
+    },
+    {
+      "key": "thing-thousand-sunny",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "ثاوزند سني",
+      "nameEn": "Thousand Sunny",
+      "aliases": ["ساني", "سني", "ثاوزند ساني", "ساوزند ساني", "Sunny"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the ship Thousand Sunny with a lion figurehead",
+      "source": "https://onepiece.fandom.com/wiki/Thousand_Sunny"
+    },
+    {
+      "key": "thing-devil-fruit",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "فاكهة الشيطان",
+      "nameEn": "Devil Fruit",
+      "aliases": ["فاكهة شيطان", "الفاكهة", "Akuma no Mi"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "a purple devil fruit with swirl patterns",
+      "source": "https://onepiece.fandom.com/wiki/Devil_Fruit"
+    },
+    {
+      "key": "thing-den-den-mushi",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "دين دين موشي",
+      "nameEn": "Den Den Mushi",
+      "aliases": [
+        "دن دن موشي",
+        "الحلزون",
+        "حلزون",
+        "تلفون الحلزون",
+        "Snail Phone",
+        "Transponder Snail"
+      ],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "a Den Den Mushi snail telephone",
+      "source": "https://onepiece.fandom.com/wiki/Den_Den_Mushi"
+    },
+    {
+      "key": "thing-log-pose",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "لوق بوس",
+      "nameEn": "Log Pose",
+      "aliases": ["لوغ بوس", "لوج بوز", "البوصلة", "بوصلة"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "a Log Pose glass ball compass on a wrist",
+      "source": "https://onepiece.fandom.com/wiki/Log_Pose"
+    },
+    {
+      "key": "thing-poneglyph",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "بونيقليف",
+      "nameEn": "Poneglyph",
+      "aliases": ["بونيغليف", "بونجليف", "بونيجليف", "الحجر"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "a Poneglyph stone cube with ancient writing",
+      "source": "https://onepiece.fandom.com/wiki/Poneglyph"
+    },
+    {
+      "key": "thing-yoru",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "يورو",
+      "nameEn": "Yoru",
+      "aliases": ["سيف ميهوك", "يوروو"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the giant black sword Yoru of Mihawk",
+      "source": "https://onepiece.fandom.com/wiki/Yoru"
+    },
+    {
+      "key": "thing-baratie",
+      "family": "what-is-this",
+      "variant": "place",
+      "nameAr": "باراتي",
+      "nameEn": "Baratie",
+      "aliases": ["البراتي", "مطعم باراتي"],
+      "prompt": "وش اسم هذا المكان؟",
+      "kind": "place",
+      "shows": "the fish shaped floating restaurant ship Baratie",
+      "source": "https://onepiece.fandom.com/wiki/Baratie"
+    }
+  ]
+}

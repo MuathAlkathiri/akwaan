@@ -181,6 +181,14 @@ describe('what an approved question adds to the library', () => {
     ).toBe(true);
   });
 
+  it('never files a picture under what is only true of its subject', () => {
+    const picture = pictureOf(
+      question({ intent: { answerNotSubject: true }, answers: ['أصفر'] }),
+    );
+    expect(picture.keys).toContain(libraryKey('Naruto Uzumaki'));
+    expect(picture.keys).not.toContain(libraryKey('أصفر'));
+  });
+
   it('files a picture under the answer only when the answer is its subject', () => {
     const asked = (answers: string[]) =>
       pictureOf(

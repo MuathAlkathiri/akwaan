@@ -742,13 +742,7 @@ export class MechanicTutorialService {
           label: entry.label.trim(),
           rank: entry.rank,
         })),
-        decisions: top5.decisions.map((decision) => ({
-          action: decision.action,
-        })),
         startingTeam: top5.startingTeam,
-        ...(top5.instruction?.trim()
-          ? { instruction: top5.instruction.trim() }
-          : {}),
         ...(top5.caption?.trim() ? { caption: top5.caption.trim() } : {}),
         outcome: deriveTop5TutorialOutcome(top5),
       };

@@ -224,16 +224,19 @@ export function BombPhonePicture({
   url,
   alt,
   decoded,
+  grey = false,
 }: {
   url: string;
   alt: string;
   decoded?: HTMLImageElement | undefined;
+  grey?: boolean;
 }) {
   return (
     <QuestionPicture
       url={url}
       alt={alt}
       decoded={decoded}
+      grey={grey}
       testId="bomb-phone-image"
     />
   );

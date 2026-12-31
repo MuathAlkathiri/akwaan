@@ -32,11 +32,7 @@ import {
 } from '../domain/live-game-session';
 import { ScoringService } from '../../scoring/application/scoring.service';
 import { SCORING_RULE_IDS } from '../../scoring/domain/scoring-rule';
-import {
-  TOP5_MODE_KEY,
-  Top5Ownership,
-  Top5Result,
-} from '../domain/top5-keep-or-give.plugin';
+import { TOP5_MODE_KEY } from '../domain/top5-keep-or-give.plugin';
 import { eligibleParticipantsOf } from './start-top5.use-case';
 import { RAKKIBHA_MODE_KEY, RakkibhaResult } from '../domain/rakkibha.plugin';
 import { GameplayObserverRegistry } from './gameplay-observer.registry';
@@ -375,9 +371,10 @@ export class SubmitGameplayCommand {
         handled.roundState.phase === 'completed' &&
         !handled.runtimeState.scoreEventsJson
       ) {
-        const top5 = JSON.parse(
+        // Either version of the rules names its winner in the result.
+        const { winnerTeamId } = JSON.parse(
           String(handled.runtimeState.resultJson),
-        ) as Top5Result;
+        ) as { winnerTeamId: string | null };
         const events = this.scoring.score(
           SCORING_RULE_IDS.TOP5_RESULT,
           {
@@ -385,11 +382,9 @@ export class SubmitGameplayCommand {
               string,
               string,
             ],
-            top5Counts: top5.top5Counts,
-            trapCounts: top5.trapCounts,
+            winnerTeamId,
             contentItemId: String(handled.runtimeState.contentItemId),
             startingTeamId: String(handled.runtimeState.startingTeamId),
-            ownership: top5.ownership as Top5Ownership[],
           },
           {
             matchId: session.id,

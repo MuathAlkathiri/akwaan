@@ -98,9 +98,12 @@ describe("one batch of the production list", () => {
     expect(submit.mock.calls[1][0].planDigest).toBe("plan-2");
   });
 
-  it("asks for what the families still hold when that is less than the shortfall", async () => {
+  it.each([
+    "BATCH_EXCEEDS_FAMILY_ROOM",
+    "BATCH_REPEATS_ONE_IDEA",
+  ])("asks for what fits when that is less than the shortfall (%s)", async (blockedCode) => {
     vi.spyOn(api, "preflightJob")
-      .mockResolvedValueOnce(preflight({ submissionReady: false, blockedCode: "BATCH_EXCEEDS_FAMILY_ROOM", maxTargetCount: 4 }))
+      .mockResolvedValueOnce(preflight({ submissionReady: false, blockedCode, maxTargetCount: 4 }))
       .mockResolvedValueOnce(preflight());
     const submit = vi.spyOn(api, "submitJob").mockResolvedValue({ jobId: "job-1", created: true, contextHash: "c" });
     await submitProductionBatch(batch);

@@ -48,3 +48,5 @@
 | 33 | `fight-length` | كم حلقة طوّل القتال؟ | Text only | `closest` |
 | 34 | `opening-views` | كم مشاهدة للأوبننق؟ | Audio | `closest` |
 | 35 | `scream-length` | كم طوّلت الصرخة؟ | Audio | `closest` |
+| 36 | `technique-name` | وش اسم الحركة؟ | Photo | `match` |
+| 37 | `what-is-this` | وش اسم هذا؟ | Photo | `match` |

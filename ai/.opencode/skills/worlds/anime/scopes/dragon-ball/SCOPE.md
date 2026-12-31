@@ -50,3 +50,5 @@
 | 35 | `opening-views` | كم مشاهدة للأوبننق؟ | Audio | `closest` |
 | 36 | `crowd-count` | كم واحد في الصورة؟ | Photo | `closest` |
 | 37 | `scream-length` | كم طوّلت الصرخة؟ | Audio | `closest` |
+| 38 | `technique-name` | وش اسم الحركة؟ | Photo | `match` |
+| 39 | `missing-part` | وش الناقص؟ (موقوفة) | Photo | `match` |

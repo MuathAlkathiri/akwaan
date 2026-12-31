@@ -1318,6 +1318,8 @@ describe('a template held to its share of the batch (batchShare)', () => {
       difficultyQuotas: { medium: count },
       catalog: catalog(variants),
       seed,
+      // Named, so the lone family may fill the batch.
+      scopeConstraints: { allowedFamilyKeys: ['estimate'] },
       ...(recent
         ? { recent: { familyKeys: [], variantKeys: { estimate: recent } } }
         : {}),

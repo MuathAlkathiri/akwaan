@@ -156,6 +156,22 @@ describe('one challenge asks different families while it can', () => {
     }
   });
 
+  it('takes families that look and play alike for one (owner, 2026-12-31)', async () => {
+    const alike = ['battery-level', 'how-far-along', 'how-much-left'];
+    const pool = [
+      ...alike.flatMap((key) => family(key, 6)),
+      ...family('a', 1),
+      ...family('b', 1),
+    ];
+    for (const matchId of MATCHES) {
+      const drawn = await draw(pool, { matchId });
+      const alikeDrawn = drawn.filter((id) =>
+        alike.some((key) => id.includes(key)),
+      );
+      expect(alikeDrawn).toHaveLength(1);
+    }
+  });
+
   it('counts a family across the Scopes, not inside each', async () => {
     const pool = ['s0', 's1', 's2'].flatMap((scopeId) => [
       ...family('a', 6, scopeId),

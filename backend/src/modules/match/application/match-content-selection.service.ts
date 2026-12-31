@@ -12,6 +12,7 @@ import {
 } from './content-exposure.service';
 import { MatchDomainError } from '../domain/match.errors';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
+import { ideaKeyOf } from '../../world-content/domain/same-idea';
 import { isTextCardPayload } from '../../world-content/domain/bomb-content.policy';
 import { ContentMediaType } from '../../world-content/domain/world-content.constants';
 import { drawTagsOf, songTagsOf } from '../../world-content/domain/draw-tags';
@@ -544,7 +545,8 @@ export class MatchContentSelector {
       let fewest = Infinity;
       for (let index = 0; index < bucket.length && fewest > 0; index += 1) {
         // An item without a family is a family of its own, so never asked yet.
-        const asked = families?.get(bucket[index].familyKey ?? '') ?? 0;
+        const asked =
+          families?.get(ideaKeyOf(bucket[index].familyKey ?? '')) ?? 0;
         if (asked >= fewest || !usable(bucket[index])) continue;
         best = index;
         fewest = asked;
@@ -640,9 +642,15 @@ export class MatchContentSelector {
   }
 }
 
-/** One more question of this family; an item without one is never counted. */
+/**
+ * One more question of this family's idea: «كم وصل المتسلق» after «كم باقي في
+ * البطارية» is the same question to a player (`same-idea.ts`). An item without
+ * a family is never counted.
+ */
 function countFamily(counts: Map<string, number>, familyKey?: string): void {
-  if (familyKey) counts.set(familyKey, (counts.get(familyKey) ?? 0) + 1);
+  if (!familyKey) return;
+  const idea = ideaKeyOf(familyKey);
+  counts.set(idea, (counts.get(idea) ?? 0) + 1);
 }
 
 /**
