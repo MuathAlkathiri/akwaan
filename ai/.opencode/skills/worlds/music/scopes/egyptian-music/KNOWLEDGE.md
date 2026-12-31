@@ -2243,7 +2243,8 @@ associations are deterministic and safe for flagship material.
           "song": {
             "trackId": 1601458224,
             "title": "الغزالة رايقة",
-            "singer": "محمد أسامة"
+            "singer": "محمد أسامة",
+            "check": "أغنية شعبية من الفيلم نفسه، وممكن فيها كلام من الفيلم أو أسماء شخصياته."
           }
         },
         {
@@ -2277,7 +2278,8 @@ associations are deterministic and safe for flagship material.
           "song": {
             "trackId": 1810010035,
             "title": "سطلانة",
-            "singer": "عبدالباسط حمودة"
+            "singer": "عبدالباسط حمودة",
+            "check": "أغنية شعبية من الفيلم نفسه، وممكن فيها كلام من الفيلم أو أسماء شخصياته."
           }
         },
         {
@@ -2558,7 +2560,8 @@ associations are deterministic and safe for flagship material.
           "song": {
             "trackId": 1809347382,
             "title": "ألف ليلة وليلة",
-            "singer": "أم كلثوم"
+            "singer": "أم كلثوم",
+            "check": "التسجيل ممكن يكون من حفلة، والمقدّم يذكر أحيانًا اسم الشاعر والملحن."
           }
         },
         {
@@ -2597,7 +2600,8 @@ associations are deterministic and safe for flagship material.
           "song": {
             "trackId": 842534673,
             "title": "قارئة الفنجان",
-            "singer": "عبدالحليم حافظ"
+            "singer": "عبدالحليم حافظ",
+            "check": "التسجيل ممكن يكون من حفلة، والمقدّم يذكر أحيانًا اسم الشاعر والملحن."
           }
         },
         {
@@ -2636,7 +2640,8 @@ associations are deterministic and safe for flagship material.
           "song": {
             "trackId": 842534673,
             "title": "قارئة الفنجان",
-            "singer": "عبدالحليم حافظ"
+            "singer": "عبدالحليم حافظ",
+            "check": "التسجيل ممكن يكون من حفلة، والمقدّم يذكر أحيانًا اسم الشاعر والملحن."
           }
         },
         {
@@ -2670,7 +2675,8 @@ associations are deterministic and safe for flagship material.
           "song": {
             "trackId": 1809347661,
             "title": "الأطلال",
-            "singer": "أم كلثوم"
+            "singer": "أم كلثوم",
+            "check": "التسجيل ممكن يكون من حفلة، والمقدّم يذكر أحيانًا اسم الشاعر والملحن."
           }
         },
         {
@@ -2704,7 +2710,8 @@ associations are deterministic and safe for flagship material.
           "song": {
             "trackId": 1809347661,
             "title": "الأطلال",
-            "singer": "أم كلثوم"
+            "singer": "أم كلثوم",
+            "check": "التسجيل ممكن يكون من حفلة، والمقدّم يذكر أحيانًا اسم الشاعر والملحن."
           }
         },
         {

@@ -96,8 +96,8 @@ export const isSongSoundFamily = (
     mechanicKey;
 
 /**
- * A family only a person asks for: the owner approves these by ear. «متى
- * نزلت؟» stays with the automatic batches for its text templates.
+ * A family whose every question is heard: its room is the Scope's songs.
+ * «متى نزلت؟» also has text templates.
  */
 export const isSoundOnlyFamily = (
   mechanicKey: string | null | undefined,
@@ -140,6 +140,8 @@ export interface FamilyBankSong {
   trackId: number;
   title: string;
   singer: string;
+  /** Why this recording may say the answer, for the reviewer. In Arabic. */
+  check?: string;
 }
 
 /** What people call it: a song, a cartoon's theme, a sheila. */
@@ -548,11 +550,26 @@ export interface SongSoundIntent {
 }
 
 /** A bank entry's song as the clip service and the reviewer read it. */
-export const bankSongSound = (song: FamilyBankSong): SongSoundIntent => ({
+export const bankSongSound = ({
+  trackId,
+  title,
+  singer,
+}: FamilyBankSong): SongSoundIntent => ({
   recipe: 'single',
   partSeconds: BANK_SONG_SECONDS,
-  parts: [{ id: String(song.trackId), source: 'pin', ...song }],
+  parts: [{ id: String(trackId), source: 'pin', trackId, title, singer }],
 });
+
+/**
+ * What the reviewer reads beside the clip. The recordings were matched by
+ * name and nobody has heard them, so each asks for an ear.
+ */
+export const bankSongNote = (answer: string, song: FamilyBankSong): string =>
+  [
+    `الجواب: ${answer}.`,
+    'اسمع المقطع وتأكد إنه ما يقول الجواب.',
+    ...(song.check ? [`مشكوك فيه: ${song.check}`] : []),
+  ].join(' ');
 
 const partOf = (song: PoolSong): SongSoundPart => ({
   id: song.id,

@@ -10,7 +10,12 @@ import type { CanonicalFamilyCatalog } from '../domain/canonical-family.types';
 import { audioIntentOf } from '../domain/candidate-media-intent';
 import { isRyoBankDirectEntry, parseFamilyBank } from '../domain/family-bank';
 import { FAMILY_AUDIO_SLOT_KEY } from '../domain/media-requirements';
-import { isBankSongFamily } from '../domain/song-sound';
+import { VOICE_FAMILY_KEYS } from '../domain/autopilot-round';
+import {
+  bankSongNote,
+  bankSongSound,
+  isBankSongFamily,
+} from '../domain/song-sound';
 import { CandidateGeneratorService } from './candidate-generator.service';
 import { GenerationPlannerService } from './generation-planner.service';
 
@@ -88,6 +93,44 @@ describe.each(SCOPES)('sound first in %s', (scope) => {
       expect(
         slots.filter(({ evidenceType }) => evidenceType === 'none').length,
       ).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it.each([RYO, 'closest'])(
+    '%s gives the automatic round a batch, with no counted phrase in it',
+    (mechanic) => {
+      for (const count of [10, 15]) {
+        const { slots = [] } = new GenerationPlannerService().plan({
+          worldKey: 'music',
+          scopeKey: scope,
+          mechanicKey: mechanic,
+          count,
+          catalog,
+          seed: 'auto',
+          scopeDiversityConstraints: {
+            forbiddenFamilyKeys: [...VOICE_FAMILY_KEYS],
+            // What `room` answers while nobody has counted a phrase.
+            roomLeft: { 'phrase-count': { total: 0 } },
+          },
+        });
+        expect(slots).toHaveLength(count);
+        const drawn = slots.map(({ familyKey }) => familyKey);
+        expect(drawn).not.toContain('phrase-count');
+        expect(drawn).not.toContain('voice-mimic');
+      }
+    },
+  );
+
+  it('never asks about a song whose name holds the answer', () => {
+    for (const family of catalog.families) {
+      if (!isBankSongFamily(RYO, family.familyKey)) continue;
+      for (const { key, song, options } of family.bank ?? []) {
+        const heard = `${song!.title} ${song!.singer}`.toLowerCase();
+        expect([key, heard.includes(options![0].toLowerCase())]).toEqual([
+          key,
+          false,
+        ]);
+      }
     }
   });
 
@@ -181,6 +224,12 @@ describe('a written question that plays its song', () => {
       });
       // The player is sent neither the store track nor who made it.
       expect(JSON.stringify(draft)).not.toContain('music.apple.com');
+      // The reviewer is told to listen for the answer.
+      expect(authoring.songSound).toMatchObject({
+        answer: expect.stringContaining('ما يقول الجواب'),
+        songs: [{ trackId: part.trackId, title: part.title }],
+      });
+      expect(JSON.stringify(draft)).not.toContain('ما يقول الجواب');
     }
     expect(generateText).not.toHaveBeenCalled();
     expect(reserve).not.toHaveBeenCalled();
@@ -190,6 +239,13 @@ describe('a written question that plays its song', () => {
 describe('the song of a bank entry', () => {
   const parse = (song: unknown) =>
     parseFamilyBank([{ key: 'k', brief: 'b', song }], { variantKeys: [] });
+
+  it('tells the reviewer why it is doubtful, and keeps that off the clip', () => {
+    const song = { trackId: 5, title: 'ت', singer: 'م', check: 'من حفلة.' };
+    expect(parse(song)).toMatchObject({ entries: [{ song }] });
+    expect(bankSongNote('فيلم', song)).toContain('مشكوك فيه: من حفلة.');
+    expect(JSON.stringify(bankSongSound(song))).not.toContain('حفلة');
+  });
 
   it('is kept whole or refused', () => {
     const song = { trackId: 5, title: 'ت', singer: 'م' };

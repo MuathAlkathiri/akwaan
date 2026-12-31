@@ -490,8 +490,8 @@ export class EngineJobAdminService {
 
   /**
    * `left` with the Music sound families, which no list in the catalog counts:
-   * their room is the Scope's real songs. An automatic batch draws no sound,
-   * so «متى نزلت؟» keeps only its text there.
+   * their room is the Scope's real songs. An automatic batch draws them in the
+   * Music World alone.
    */
   private async withSongSoundRoom(
     { mechanicKey, worldKey, scopeKey, automatic }: GenerationSpecification,
@@ -518,14 +518,19 @@ export class EngineJobAdminService {
           )),
     );
     if (!families.length) return left;
-    const songs = automatic
-      ? {}
-      : await this.songSounds.room({
-          worldKey,
-          scopeKey,
-          mechanicKey,
-          used: new Set(usedEntityIds(mechanicKey, history, {})),
-        });
+    const songs =
+      automatic && worldKey !== 'music'
+        ? {}
+        : await this.songSounds.room({
+            worldKey,
+            scopeKey,
+            mechanicKey,
+            used: new Set(
+              usedEntityIds(mechanicKey, history, {
+                automatic: Boolean(automatic),
+              }),
+            ),
+          });
     const all = { ...left };
     for (const family of families) {
       const sounds = songs[family.familyKey as SongSoundFamilyKey] ?? 0;

@@ -1,4 +1,5 @@
 import {
+  bankSongNote,
   bankSongSound,
   isBankSongFamily,
   isSongSoundSlot,
@@ -3756,6 +3757,19 @@ export class CandidateGeneratorService {
             cue: 'single: 1 song(s)',
             sourceContext: 'the store track named on the bank entry',
             songSound: bankSongSound(bankSong.song),
+          },
+          // What the reviewer reads beside the clip.
+          songSound: {
+            answer: bankSongNote(bankSong.entry.options![0], bankSong.song),
+            songs: [
+              {
+                title: bankSong.song.title,
+                singer: bankSong.song.singer,
+                source: 'pin',
+                trackId: bankSong.song.trackId,
+                url: `https://music.apple.com/sa/song/${bankSong.song.trackId}`,
+              },
+            ],
           },
         } as CandidateAuthoring;
       }

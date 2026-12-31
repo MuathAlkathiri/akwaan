@@ -38,6 +38,9 @@ const OUTSIDE_CODES: ReadonlySet<string> = new Set([
   'PROVIDER_TIMEOUT',
   'PROVIDER_ERROR',
   'FIRST_NOTE_CATALOG_UNAVAILABLE',
+  // The store or YouTube refused, or songs are still being found: tomorrow
+  // may differ, and nothing was spent.
+  'SONG_SOUND_SONGS_EXHAUSTED',
 ]);
 
 /** Fewer than a third of what was asked for is a batch that failed. */

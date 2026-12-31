@@ -1,5 +1,4 @@
 import { isBombClipSlot } from '../domain/bomb-clip';
-import { isSoundOnlyFamily } from '../domain/song-sound';
 import {
   BadRequestException,
   ConflictException,
@@ -505,12 +504,10 @@ export class EngineAutopilotService {
     for (const family of families) {
       const { familyKey } = family;
       if (familyDrawState(family, cell.mechanicKey) !== 'open') continue;
-      // The owner approves Bomb and Music sounds by ear, so only a person
-      // asks for them.
-      if (
-        isBombClipSlot(cell.mechanicKey, familyKey) ||
-        isSoundOnlyFamily(cell.mechanicKey, familyKey)
-      ) {
+      // The owner approves Bomb sounds by ear, so only a person asks for them.
+      // Music's sound families are drawn since 2026-12-31: they are
+      // most of that World now, and the review plays every clip.
+      if (isBombClipSlot(cell.mechanicKey, familyKey)) {
         leftOut.push(familyKey);
         continue;
       }

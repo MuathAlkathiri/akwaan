@@ -346,7 +346,13 @@ export function parseFamilyBank(
         return {
           error: `${at} (${key}) needs a song of {trackId, title, singer}`,
         };
-      song = { trackId: Number(trackId), title, singer };
+      const check = text(named.check);
+      song = {
+        trackId: Number(trackId),
+        title,
+        singer,
+        ...(check ? { check } : {}),
+      };
     }
     const pictureShows = text(value.pictureShows);
     const pictureHides = Array.isArray(value.pictureHides)
