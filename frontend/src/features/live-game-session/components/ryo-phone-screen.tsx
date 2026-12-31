@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
@@ -13,9 +13,15 @@ import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 
 /** count-phone: the same count as the screen, under «اقرأ خصمك». */
-export function RyoPhoneCount({ startAt }: { startAt: number }) {
+export function RyoPhoneCount({
+  startAt,
+  onStep,
+}: {
+  startAt: number;
+  onStep?: ComponentProps<typeof ChallengePhoneCount>["onStep"];
+}) {
   return (
-    <ChallengePhoneCount title="اقرأ خصمك" startAt={startAt} testId="ryo-phone-count" />
+    <ChallengePhoneCount title="اقرأ خصمك" startAt={startAt} testId="ryo-phone-count" {...(onStep ? { onStep } : {})} />
   );
 }
 

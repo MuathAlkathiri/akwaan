@@ -139,7 +139,8 @@ export function Top5ResultReveal({
   const rayColor = useStageRayColor();
   const glow = useStageGlow(rayColor);
   const continueAction = useContext(ChallengeResultActionContext);
-  const phone = Boolean(usePhoneResult());
+  const phoneResult = usePhoneResult();
+  const phone = Boolean(phoneResult);
   const details = useMemo(
     () => parseTop5Details(result.details),
     [result.details],
@@ -216,14 +217,14 @@ export function Top5ResultReveal({
   const teams = snapshot.teams.filter((team) => team.active !== false).slice(0, 2);
   const winnerId = result.tie ? null : (details.winnerTeamId ?? result.winnerTeamId);
 
-  // A phone stays quiet, as it does through the whole Match.
+  const turnedSound = turned
+    ? { turned: { id: turned.id, right: turned.rank !== null } }
+    : {};
   const sounds = sound && paced && !phone && (
     <CountdownSurfaceProvider surface="stage">
       <Top5RevealSounds
         resultId={result.id}
-        {...(turned
-          ? { turned: { id: turned.id, right: turned.rank !== null } }
-          : {})}
+        {...turnedSound}
         win={finished && Boolean(winnerId)}
       />
     </CountdownSurfaceProvider>
@@ -253,16 +254,22 @@ export function Top5ResultReveal({
     : undefined;
   if (phone) {
     return (
-      <PhoneReveal
-        title={title}
-        teams={teams}
-        dealt={dealt}
-        turned={turned}
-        revealedCount={revealedCount}
-        snapshot={snapshot}
-        paced={paced}
-        glow={glow}
-      />
+      <>
+        {/* With no TV the phone turns the cards; its result page cheers. */}
+        {sound && paced && phoneResult?.fresh && (
+          <Top5RevealSounds resultId={result.id} {...turnedSound} win={false} />
+        )}
+        <PhoneReveal
+          title={title}
+          teams={teams}
+          dealt={dealt}
+          turned={turned}
+          revealedCount={revealedCount}
+          snapshot={snapshot}
+          paced={paced}
+          glow={glow}
+        />
+      </>
     );
   }
   const fieldTeams = teams.map((team, index): FieldTeam => {

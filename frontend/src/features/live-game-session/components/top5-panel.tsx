@@ -35,6 +35,7 @@ import {
   Top5PhonePlacing,
   Top5PhoneWait,
 } from "./top5-phone-screen";
+import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useTop5TvSounds } from "./use-top5-tv-sounds";
 import {
   TOP5_COPY,
@@ -122,8 +123,9 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     serverNowMs === undefined ||
     serverNowMs - dealtAtMs < TOP5_SLIP_MS + CARD_FRESH_MS;
 
+  const phoneSounds = usePhoneSounds();
   const sounds = useTop5TvSounds({
-    enabled: countdownSurface === "stage" && !phone,
+    enabled: (countdownSurface === "stage" && !phone) || phoneSounds,
     cardKey:
       !completed && !slip && !countWindow && !fullNotice && play.card
         ? `${runtime.runtimeId}:${round?.id}:${play.cardNumber}`
@@ -131,7 +133,13 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     cardFresh,
     decided: play.ownership.length,
     seconds: clock?.seconds,
-    ticking: !completed && !slip && !countWindow && Boolean(clock),
+    ticking:
+      !completed &&
+      !slip &&
+      !countWindow &&
+      Boolean(clock) &&
+      // Only the phone that decides shows this clock.
+      (!phoneSounds || canDecide),
   });
 
   // A new card — or the server taking the decision away — releases the guard.
@@ -194,6 +202,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         title={TOP5_COPY.name}
         startAt={startAt}
         testId="top5-phone-count"
+        onStep={sounds.onCountStep}
       />
     ) : (
       <ChallengeTvCount

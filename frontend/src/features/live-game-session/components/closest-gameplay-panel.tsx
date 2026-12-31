@@ -97,6 +97,7 @@ import {
 } from "./closest-phone-screen";
 import { PhoneAnswers, PhonePicture } from "./phones-only-parts";
 import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
+import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useRyoTvSounds } from "./use-ryo-tv-sounds";
 import { personPhrase } from "../match/person-phrases";
 import {
@@ -839,17 +840,27 @@ export function ClosestGameplayPanel({
     longestRef.current.ms = remainingMs;
   }
   const timerWindowMs = longestRef.current.ms;
+  // No TV: this phone sounds its own answer and its own clock.
+  const phoneSounds = usePhoneSounds();
+  const lockedHere = Boolean(submitted[ownTeamOfPhone]);
   const sounds = useRyoTvSounds({
-    enabled: !phone,
+    enabled: !phone || phoneSounds,
     interactionId: item?.id,
     questionVisible: Boolean(item) && !countWindow && !revealed,
     visibleFromMs: visibleFrom ? Date.parse(visibleFrom) : undefined,
     serverNowMs: serverNowMs ?? nowMs,
-    answerLocked: Boolean(teams[0] && submitted[teams[0]]),
-    decisionLocked: Boolean(teams[1] && submitted[teams[1]]),
+    answerLocked: phoneSounds
+      ? lockedHere
+      : Boolean(teams[0] && submitted[teams[0]]),
+    decisionLocked:
+      !phoneSounds && Boolean(teams[1] && submitted[teams[1]]),
     seconds:
       remainingMs !== undefined ? Math.max(0, Math.ceil(remainingMs / 1000)) : undefined,
-    collecting: !revealed && !voiceListening && !voiceJudging,
+    collecting:
+      !revealed &&
+      !voiceListening &&
+      !voiceJudging &&
+      !(phoneSounds && lockedHere),
     audioItem: item?.media?.type === "audio",
     outcome:
       result && item && !result.noScoreReason && !voiceStaging
@@ -940,7 +951,7 @@ export function ClosestGameplayPanel({
   if (countWindow) {
     const startAt = countStartOnDevice(countWindow, serverAnchorMs, snapshotReceivedAtMs);
     return phone ? (
-      <ChallengePhoneCount title={CLOSEST_COPY.challenge} startAt={startAt} testId="closest-phone-count" />
+      <ChallengePhoneCount title={CLOSEST_COPY.challenge} startAt={startAt} testId="closest-phone-count" onStep={sounds.onCountStep} />
     ) : stageTeams.length === 2 ? (
       <ChallengeTvCount
         title={CLOSEST_COPY.challenge}

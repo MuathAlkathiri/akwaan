@@ -40,6 +40,7 @@ import { SoundPrompt } from "./question-reveal-layer";
 import { KeyWordTitle, UnderlinedWord } from "./key-word-title";
 import {
   CONFETTI_MS,
+  CROWD_AFTER,
   DRAW_CONFETTI_MS,
   CrownedMascot,
   EndArt,
@@ -303,9 +304,6 @@ function EndLights({ lights }: { lights: Light[] }) {
 
 type EndTeam = MatchTeamStanding & { slot: TeamSlot };
 type EndWorld = WorldTally & { look: { color: string; planet?: string } };
-
-/** The crowd comes in under the fanfare's last notes, not over its first. */
-const CROWD_AFTER = 500;
 
 /** A beat this old is drawn still: the screen came back after it. */
 const FRESH_MS = 1500;

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { LiveSessionConnectionState } from "../model";
+import { setMicHeld } from "../match/components/stage/phone-sound";
 
 /**
  * Browser speech recognition, and nothing else.
@@ -443,6 +444,8 @@ export function useVoiceInput({
       if (shouldStart && canStartNow()) {
         launchRef.current();
       }
+      // The browser has let the microphone go, unless the next engine has it.
+      if (!ctrl.recognition) setMicHeld(ctrl, false);
     },
     [canStartNow, clearStopSafetyTimer],
   );
@@ -536,6 +539,7 @@ export function useVoiceInput({
     recognition.interimResults = true;
     recognition.maxAlternatives = MAX_ALTERNATIVES;
 
+    setMicHeld(ctrl, true);
     ctrl.phase = "starting";
     ctrl.recognition = recognition;
     ctrl.retired = false;
@@ -1068,6 +1072,7 @@ export function useVoiceInput({
           // Ignore unmount abort errors.
         }
       }
+      setMicHeld(ctrl, false);
     };
   }, [clearGraceTimer, clearStopSafetyTimer, clearTimer]);
 
@@ -1135,18 +1140,28 @@ export function useVoiceInput({
     [],
   );
 
+  const listening =
+    autoListen &&
+    enabled &&
+    connection === "connected" &&
+    !muted &&
+    !stalled &&
+    state !== "permission-denied" &&
+    state !== "unsupported";
+  // Held from one engine to the next as well, so a phone that sounds its own
+  // game stays quiet for the whole turn and not only while an engine is open.
+  const turnHold = useRef({});
+  useEffect(() => {
+    const holder = turnHold.current;
+    setMicHeld(holder, listening);
+    return () => setMicHeld(holder, false);
+  }, [listening]);
+
   return {
     state,
     transcript,
     muted,
-    listening:
-      autoListen &&
-      enabled &&
-      connection === "connected" &&
-      !muted &&
-      !stalled &&
-      state !== "permission-denied" &&
-      state !== "unsupported",
+    listening,
     stalled,
     start,
     stop,
