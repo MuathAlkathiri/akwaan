@@ -11,6 +11,7 @@ import { LiveSessionContext } from "@/features/live-game-session/hooks/live-sess
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import { ComboResultRecap } from "@/features/live-game-session/match/components/combo-result-recap";
 import { MovingXoResultRecap } from "@/features/live-game-session/match/components/moving-xo-result-recap";
+import { MatchGameplayRenderer } from "@/features/live-game-session/match/match-stage-router";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 import { miniSnapshot } from "./mini-match-fixture";
 
@@ -273,5 +274,54 @@ describe("the results on two phones", () => {
     expect(table).toHaveTextContent("3 على خط!");
     expect(table).toHaveTextContent("ما اكتمل الخط");
     expect(table.textContent).not.toMatch(SEVERAL);
+  });
+});
+
+describe("the gap between two questions", () => {
+  const gap = (key: string) =>
+    render(
+      <LiveSessionContext.Provider
+        value={
+          {
+            snapshot: {
+              ...miniSnapshot(),
+              gameplay: {
+                runtimeId: "r1",
+                revision: 20,
+                mode: { key, version: 1 },
+                status: "active",
+                presentationSurface: { generation: 2, required: false },
+                modeState: { awaitingPresentation: true },
+                transitions: [],
+                availableActions: [],
+              },
+            },
+            connection: "connected",
+            connectionEpoch: 1,
+            resync: vi.fn(),
+          } as never
+        }
+      >
+        <MobileGameplayShell participantId="p1" turnAlert={false}>
+          <MatchGameplayRenderer actor="participant" />
+        </MobileGameplayShell>
+      </LiveSessionContext.Provider>,
+    );
+
+  it.each(["bomb", "combo", "la-tahriqha", "moving-xo"])(
+    "stands on the questions' own ground: %s",
+    (key) => {
+      gap(key);
+      const wait = screen.getByTestId("challenge-preparing");
+      expect(wait).toHaveTextContent("السؤال التالي بعد لحظة");
+      expect(wait).toHaveAttribute("data-question-frame");
+    },
+  );
+
+  it("leaves a challenge that has not moved as it is", () => {
+    gap("eraser");
+    expect(screen.getByTestId("challenge-preparing")).not.toHaveAttribute(
+      "data-question-frame",
+    );
   });
 });

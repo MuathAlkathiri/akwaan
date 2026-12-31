@@ -156,3 +156,21 @@ export function QuestionPlain({
     </QuestionFrame>
   );
 }
+
+/**
+ * The gap between two questions, on the ground the questions stand on. A plain
+ * page here would flash between two dark ones.
+ */
+export function QuestionPreparing() {
+  const own = useOwnSlot();
+  return (
+    <QuestionFrame testId="challenge-preparing" data-preparing="recurring">
+      <QuestionStage>
+        <QuestionCharacter slot={own} size="lg" pose="stand" />
+        <div role="status" aria-live="polite">
+          <QuestionTitle main>السؤال التالي بعد لحظة…</QuestionTitle>
+        </div>
+      </QuestionStage>
+    </QuestionFrame>
+  );
+}
