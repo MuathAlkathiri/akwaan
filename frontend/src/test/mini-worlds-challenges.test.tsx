@@ -1,15 +1,20 @@
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { combo } from "@/app/dev/host-screens/fixtures/combo";
 import { laTahriqha } from "@/app/dev/host-screens/fixtures/la-tahriqha";
+import { marhala } from "@/app/dev/host-screens/fixtures/marhala";
 import { movingXo } from "@/app/dev/host-screens/fixtures/moving-xo";
+import { qassaAthar } from "@/app/dev/host-screens/fixtures/qassa-athar";
 import type { MechanicBenchFixture } from "@/app/dev/host-screens/fixtures/types";
 import { ComboGameplayPanel } from "@/features/live-game-session/components/combo-gameplay-panel";
 import { LaTahriqhaGameplayPanel } from "@/features/live-game-session/components/la-tahriqha-gameplay-panel";
+import { MarhalaPhonePanel } from "@/features/live-game-session/components/marhala-phone-panel";
+import { QassaAtharGameplayPanel } from "@/features/live-game-session/components/qassa-athar-gameplay-panel";
 import { MovingXoPhonePanel } from "@/features/live-game-session/components/moving-xo-phone-panel";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import { ComboResultRecap } from "@/features/live-game-session/match/components/combo-result-recap";
+import { MarhalaResultRecap } from "@/features/live-game-session/match/components/marhala-result-recap";
 import { MovingXoResultRecap } from "@/features/live-game-session/match/components/moving-xo-result-recap";
 import { MatchGameplayRenderer } from "@/features/live-game-session/match/match-stage-router";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
@@ -91,12 +96,14 @@ function draw(
 
 /** A screen they do not have, a team, or two people spoken to as one. */
 const NOT_FOR_ONE =
-  /الشاشة|عيونكم|شوفوا|فريق|ثبّتوا|كمّلوا|أرسلوا|جاوبوا|عليكم|رصيدكم|طبقكم|جوابكم|علامتكم|ورّطوا/;
+  /الشاشة|عيونكم|شوفوا|فريق(?!يا)|ثبّتوا|كمّلوا|أرسلوا|جاوبوا|عليكم|رصيدكم|طبقكم|جوابكم|علامتكم|ورّطوا|اختاروا|خمّنوا|فكروا|ارموا|جاكم|أنتم|اكتبوا|تتقدمون|تختارون|تتحركون|قريبين|غلطوا|وقتهم/;
 
 describe.each([
   ["الكومبو", ComboGameplayPanel, combo],
   ["لا تحرقها", LaTahriqhaGameplayPanel, laTahriqha],
   ["إكس أو", MovingXoPhonePanel, movingXo],
+  ["المرحلة", MarhalaPhonePanel, marhala],
+  ["خمّن المخفي", QassaAtharGameplayPanel, qassaAthar],
 ] as [string, Panel, MechanicBenchFixture][])(
   "%s on two phones",
   (_name, Panel, fixture) => {
@@ -206,6 +213,90 @@ describe("إكس أو without a TV", () => {
   });
 });
 
+describe("المرحلة without a TV", () => {
+  const PROMPT = /الطفيليات/;
+
+  it("shows the waiting player the question, its choices and no way in", () => {
+    draw(MarhalaPhonePanel, marhala, "wait");
+    const wait = screen.getByTestId("marhala-phone-waiting");
+    expect(wait).toHaveTextContent(PROMPT);
+    expect(wait).toHaveTextContent("Las Plagas");
+    expect(within(wait).queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getByTestId("ring-timer")).toBeInTheDocument();
+  });
+
+  it.each(["level", "throw", "up", "down"])(
+    "has the board in the hand: %s",
+    (variant) => {
+      draw(MarhalaPhonePanel, marhala, variant);
+      expect(screen.getByTestId("marhala-board")).toBeInTheDocument();
+    },
+  );
+
+  it("says what each level gives, and shows the right answer of a miss", () => {
+    draw(MarhalaPhonePanel, marhala, "level");
+    expect(screen.getByTestId("marhala-difficulty-easy")).toHaveTextContent(
+      "لو صح، تتقدم 1 أو 2",
+    );
+    cleanup();
+    draw(MarhalaPhonePanel, marhala, "wrong");
+    const wrong = screen.getByTestId("marhala-phone-wrong");
+    expect(wrong).toHaveTextContent(PROMPT);
+    expect(wrong).toHaveTextContent("Las Plagas");
+    expect(wrong).toHaveTextContent("T-Virus");
+  });
+
+  it.each(["level", "throw", "up", "down", "wrong", "wait"])(
+    "leaves a room with a TV its board and its question: %s",
+    (variant) => {
+      const { container } = draw(MarhalaPhonePanel, marhala, variant, "tv");
+      expect(screen.queryByTestId("marhala-board")).not.toBeInTheDocument();
+      expect(container).not.toHaveTextContent(PROMPT);
+    },
+  );
+});
+
+describe("خمّن المخفي without a TV", () => {
+  const TABLE = "qassa-athar-phone-table";
+
+  it("has the whole table while the other player chooses", () => {
+    draw(QassaAtharGameplayPanel, qassaAthar, "wait");
+    const wait = screen.getByTestId("qassa-athar-phone-wait");
+    expect(wait).toHaveTextContent("التخمين 4 من 8");
+    expect(wait).toHaveTextContent("نقطتين");
+    expect(screen.getByTestId("ring-timer")).toBeInTheDocument();
+    const table = within(wait).getByTestId(TABLE);
+    for (const name of ["الأسد", "النعامة", "الفيل"])
+      expect(table).toHaveTextContent(name);
+    expect(table).toHaveTextContent("أثقل من 199 كجم");
+  });
+
+  it("says in words what was ruled out", () => {
+    draw(QassaAtharGameplayPanel, qassaAthar, "search");
+    expect(screen.getByTestId("qassa-athar-search")).toBeInTheDocument();
+    expect(document.querySelectorAll("main svg.lucide")).toHaveLength(0);
+    expect(screen.getByTestId("qassa-athar-chips")).toHaveTextContent("ثدييات");
+  });
+
+  it.each(["won-navigator", "none"])(
+    "keeps the table after it: %s",
+    (variant) => {
+      draw(QassaAtharGameplayPanel, qassaAthar, variant);
+      expect(
+        within(screen.getByTestId("ryo-phone-after")).getByTestId(TABLE),
+      ).toHaveTextContent("الأسد");
+    },
+  );
+
+  it.each(["search", "wait", "won-other"])(
+    "leaves the table on the room's TV: %s",
+    (variant) => {
+      draw(QassaAtharGameplayPanel, qassaAthar, variant, "tv");
+      expect(screen.queryByTestId(TABLE)).not.toBeInTheDocument();
+    },
+  );
+});
+
 describe("the results on two phones", () => {
   const result = (fixture: MechanicBenchFixture, details: object) =>
     ({
@@ -259,6 +350,26 @@ describe("the results on two phones", () => {
     }
   });
 
+  it("المرحلة", () => {
+    show(
+      <MarhalaResultRecap
+        sound={false}
+        snapshot={miniSnapshot()}
+        result={result(marhala, {
+          endedBy: "finish",
+          positions: { t1: 21, t2: 14 },
+          turnsPlayed: 9,
+        })}
+      />,
+    );
+    const card = screen.getByTestId("marhala-result-recap");
+    expect(card).toHaveTextContent("عند النهاية");
+    expect(card).toHaveTextContent("عند المحطة 14");
+    // To the two of them, not about a team.
+    expect(card).toHaveTextContent("وين وصلتوا؟");
+    expect(card.textContent).not.toMatch(/وصلوا|وقفوا/);
+  });
+
   it("إكس أو", () => {
     show(
       <MovingXoResultRecap
@@ -308,15 +419,19 @@ describe("the gap between two questions", () => {
       </LiveSessionContext.Provider>,
     );
 
-  it.each(["bomb", "combo", "la-tahriqha", "moving-xo"])(
-    "stands on the questions' own ground: %s",
-    (key) => {
-      gap(key);
-      const wait = screen.getByTestId("challenge-preparing");
-      expect(wait).toHaveTextContent("السؤال التالي بعد لحظة");
-      expect(wait).toHaveAttribute("data-question-frame");
-    },
-  );
+  it.each([
+    "bomb",
+    "combo",
+    "la-tahriqha",
+    "marhala",
+    "moving-xo",
+    "qassa-athar",
+  ])("stands on the questions' own ground: %s", (key) => {
+    gap(key);
+    const wait = screen.getByTestId("challenge-preparing");
+    expect(wait).toHaveTextContent("السؤال التالي بعد لحظة");
+    expect(wait).toHaveAttribute("data-question-frame");
+  });
 
   it("leaves a challenge that has not moved as it is", () => {
     gap("eraser");

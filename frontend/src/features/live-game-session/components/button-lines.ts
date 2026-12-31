@@ -28,6 +28,8 @@ export const BUTTON_LINES = {
     comboForce: "لو جاوب الخصم صح، ينجبر على سؤال زيادة",
     dishLock: "وحدة غلط وينحرق الطبق",
     xoAnswer: "لو صح، تحط علامتك",
+    raceAnswer: "لو غلط، تبقى مكانك",
+    animalGuess: "لو غلط، يطلع دليل لكم الاثنين",
   },
   team: {
     bombThrow: "لو جوابكم صح، تروح لهم",
@@ -47,6 +49,8 @@ export const BUTTON_LINES = {
     comboForce: "لو جاوبوا صح، ينجبرون على سؤال زيادة",
     dishLock: "وحدة غلط وينحرق الطبق",
     xoAnswer: "لو صح، تحطون علامتكم",
+    raceAnswer: "لو غلط، تبقون مكانكم",
+    animalGuess: "لو غلط، يطلع دليل للفريقين",
   },
 } as const satisfies Record<"one" | "team", Record<string, string>>;
 
@@ -61,13 +65,15 @@ export const ryoReadLine = (lines: ButtonLines, read: RyoDecision) =>
 
 /** «ثبّتوا»: what is kept, counted, and that the run ends. */
 export const comboKeepLine = (one: boolean, points: string) =>
-  one
-    ? `تاخذ ${points} وتخلص جولتك`
-    : `تاخذون ${points} وتخلص جولتكم`;
+  one ? `تاخذ ${points} وتخلص جولتك` : `تاخذون ${points} وتخلص جولتكم`;
 
 /** «كمّلوا»: what the balance becomes, either way. */
 export const comboGoOnLine = (stake: number) =>
   `صح تصير ${stake + 1}، غلط تروح كلها`;
+
+/** «سهل» / «متوسط» / «صعب»: how far a right answer goes. */
+export const raceLevelLine = (one: boolean, range: string) =>
+  one ? `لو صح، تتقدم ${range}` : `لو صح، تتقدمون ${range}`;
 
 /**
  * True where one player is a whole side: set by the phone's shell for a game

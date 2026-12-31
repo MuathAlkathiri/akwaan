@@ -137,28 +137,6 @@ function CellIcon({
   );
 }
 
-/** A tick, a cross or an arrow, for a chip or a cell outside the table. */
-export function QassaAtharToneIcon({
-  tone,
-  size = 17,
-}: {
-  tone: "match" | "miss" | "hint";
-  size?: number;
-}) {
-  if (tone === "hint") return null;
-  return (
-    <CellIcon
-      cell={{
-        column: "",
-        value: "",
-        labelAr: "",
-        verdict: tone === "match" ? "match" : "mismatch",
-      }}
-      size={size}
-    />
-  );
-}
-
 /**
  * The eight guesses of a round, always all drawn, grouped by what finding
  * the animal on them is worth (3، نقطتين، نقطة). Each cell says what it

@@ -1,0 +1,220 @@
+/* «خمّن المخفي» inside the phone's question frame. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* The guessing phone: the clues take what they need, the list all the rest. */
+.stage {
+  max-height: 54%;
+  flex: 0 1 auto;
+}
+.stage > :last-child {
+  gap: 8px;
+  padding-bottom: 54px;
+}
+.sheet {
+  min-height: 0;
+  flex: 1 1 0;
+}
+.sheet > :nth-child(2) {
+  flex: 1 1 0;
+}
+.search {
+  box-sizing: border-box;
+  width: 100%;
+  height: 50px;
+  flex: none;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 18px;
+  outline: 0;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--look-ink);
+  color: var(--look-ink);
+  font-size: 19px;
+  font-weight: 700;
+  appearance: none;
+}
+.search:focus {
+  box-shadow: inset 0 0 0 3px var(--q-own);
+}
+.search::placeholder {
+  color: #5d5977;
+  opacity: 1;
+}
+.search::-webkit-search-cancel-button {
+  display: none;
+}
+.animals {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 0;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7px;
+  margin: 0;
+  padding: 0 0 6px;
+  list-style: none;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.animals p {
+  grid-column: 1 / -1;
+  margin: 10px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.animal {
+  display: grid;
+  width: 100%;
+  min-height: 52px;
+  box-sizing: border-box;
+  align-content: center;
+  justify-items: center;
+  padding: 5px 8px 3px;
+  border: 0;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.1);
+  color: var(--look-ink);
+  font: 400 19px/1.25 var(--look-title-font);
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+}
+.animal small {
+  font: 600 13px/1.3 var(--font-play, inherit);
+}
+.animal[aria-pressed="true"] {
+  background: var(--q-own);
+  box-shadow: none;
+  color: #fff;
+}
+.animal:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.2);
+  color: #4a4668;
+}
+.decider {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ── the table, on a phone that is the only screen ─────────────────────── */
+.wide > :last-child {
+  gap: 8px;
+  padding-inline: 10px;
+}
+.table {
+  display: grid;
+  width: 100%;
+  max-width: 480px;
+  flex: none;
+  gap: 3px;
+}
+.table > * {
+  display: grid;
+  min-width: 0;
+  min-height: 34px;
+  box-sizing: border-box;
+  align-content: center;
+  padding: 2px 3px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.table > [role="columnheader"] {
+  min-height: 0;
+  padding: 0;
+  color: var(--look-lavender);
+  font-size: 13px;
+}
+.name {
+  display: flex !important;
+  align-items: center;
+  gap: 5px;
+  padding-inline: 6px 3px !important;
+  background: var(--look-cream);
+  color: var(--look-ink);
+  font: 400 14px/1.2 var(--look-title-font) !important;
+  text-align: start !important;
+}
+.name i {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border-radius: 50%;
+}
+.name[data-correct="true"] {
+  background: var(--look-gold);
+}
+/* Not the colour alone: what is ruled out is struck through. */
+.table > [data-tone="miss"] {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--look-wrong);
+}
+.timeout {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+
+/* With the keyboard open the clues step aside for the list. */
+[data-keyboard] > .stage {
+  flex: none;
+}
+[data-keyboard] > .stage > :last-child {
+  height: 42px;
+  flex: none;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+[data-keyboard] > .sheet {
+  flex: 1 1 0;
+}
+
+@media (max-height: 680px) and (max-width: 499px) {
+  .table > * {
+    min-height: 32px;
+  }
+  .table > [role="columnheader"] {
+    min-height: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
+  .stage {
+    max-height: none;
+    flex: 1 1 0;
+  }
+  .stage > :last-child {
+    padding-bottom: 10px;
+  }
+  /* Clear of the clock on the seam. */
+  .wide > :last-child {
+    padding-inline-end: 62px;
+  }
+  .sheet {
+    flex: none;
+  }
+}

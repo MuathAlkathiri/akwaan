@@ -23,6 +23,7 @@ export function QuestionAnswers({
   disabled = false,
   onPick,
   testId,
+  answerTestId,
 }: {
   answers: readonly QuestionAnswer[];
   picked?: string | undefined;
@@ -30,6 +31,8 @@ export function QuestionAnswers({
   /** Absent on a phone that only watches. */
   onPick?: (id: string) => void;
   testId?: string;
+  /** Names each button, `<answerTestId>-<id>`. */
+  answerTestId?: string;
 }) {
   const list = answers.some((answer) => answer.label.length > HALF_WIDTH);
   const face = (answer: QuestionAnswer, index: number) => (
@@ -55,6 +58,9 @@ export function QuestionAnswers({
           <button
             key={answer.id}
             type="button"
+            {...(answerTestId
+              ? { "data-testid": `${answerTestId}-${answer.id}` }
+              : {})}
             aria-pressed={picked === answer.id}
             disabled={disabled}
             onClick={() => onPick(answer.id)}

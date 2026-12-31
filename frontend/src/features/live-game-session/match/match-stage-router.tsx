@@ -372,7 +372,9 @@ const QUESTION_FRAME_MODES: ReadonlySet<string> = new Set([
   "top-5",
   COMBO_MODE_KEY,
   LA_TAHRIQHA_MODE_KEY,
+  MARHALA_MODE_KEY,
   MOVING_XO_MODE_KEY,
+  QASSA_ATHAR_MODE_KEY,
 ]);
 /** A non-acknowledging «اقرأ خصمك» surface: every 400 ms, at most 12 times. */
 const SPECTATOR_RESYNC_MS = 400;

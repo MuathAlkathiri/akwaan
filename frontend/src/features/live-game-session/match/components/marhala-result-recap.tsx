@@ -1,6 +1,7 @@
 "use client";
 
 import type { LiveSessionSnapshot } from "../../model";
+import { useOnePlayer } from "../../components/button-lines";
 import type { MatchChallengeResult } from "../types";
 import {
   MARHALA_FINISH_POSITION,
@@ -37,6 +38,8 @@ export function MarhalaResultRecap({
   snapshot: LiveSessionSnapshot;
   sound?: boolean;
 }) {
+  const one = useOnePlayer();
+  const where = one ? "وين وصلتوا؟" : "وين وصلوا؟";
   const details = (result.details ?? {}) as MarhalaDetails;
   const exhausted = details.endedBy === "content-exhausted";
   const winnerId = result.tie ? null : result.winnerTeamId;
@@ -61,8 +64,8 @@ export function MarhalaResultRecap({
             },
           }
         : {})}
-      listLabel="وين وصلوا؟"
-      listTitle="وين وصلوا؟"
+      listLabel={where}
+      listTitle={where}
       total={positionOf}
       totalTestId={(team) => `marhala-station-${team.slot}`}
     >
@@ -89,8 +92,12 @@ export function MarhalaResultRecap({
                 </strong>
                 <span className="flex-none text-[17px] font-medium leading-[26px] text-brand-slate">
                   {position >= MARHALA_FINISH_POSITION
-                    ? "وصلوا النهاية"
-                    : `وقفوا عند ${position}`}
+                    ? one
+                      ? "عند النهاية"
+                      : "وصلوا النهاية"
+                    : one
+                      ? `عند المحطة ${position}`
+                      : `وقفوا عند ${position}`}
                 </span>
               </span>
               <span
