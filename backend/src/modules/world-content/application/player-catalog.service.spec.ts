@@ -146,3 +146,43 @@ describe('a World asked for by something that is not an id', () => {
     ).rejects.toMatchObject({ status: 404 });
   });
 });
+
+describe('the World catalogue in a crowd', () => {
+  // Every visitor's first request. In a crowd they ask while one is being read.
+  it('reads once for everybody who asks at the same time', async () => {
+    let reads = 0;
+    const service = new PlayerCatalogService(
+      {
+        list: async () => {
+          reads += 1;
+          await new Promise((resolve) => setImmediate(resolve));
+          return [summary()];
+        },
+      } as never,
+      {} as never,
+      {} as never,
+    );
+    const answers = await Promise.all(
+      Array.from({ length: 50 }, () => service.listPlayableWorlds()),
+    );
+    expect(reads).toBe(1);
+    expect(answers.every((worlds) => worlds.length === 1)).toBe(true);
+    // Nothing is kept: the next visitor reads what is true then.
+    await service.listPlayableWorlds();
+    expect(reads).toBe(2);
+  });
+
+  it('asks again after a failed read', async () => {
+    const list = jest
+      .fn()
+      .mockRejectedValueOnce(new Error('database away'))
+      .mockResolvedValue([summary()]);
+    const service = new PlayerCatalogService(
+      { list } as never,
+      {} as never,
+      {} as never,
+    );
+    await expect(service.listPlayableWorlds()).rejects.toThrow();
+    await expect(service.listPlayableWorlds()).resolves.toHaveLength(1);
+  });
+});
