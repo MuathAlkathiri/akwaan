@@ -919,6 +919,13 @@ const bankEntryOf = (identity: ContentIdentity): string | null => {
     : null;
 };
 
+/** The families that show one old Ultimate Team card and ask its edition. */
+const OLD_CARD_ENTRY = new RegExp(
+  `^${FAMILY_BANK_ENTITY_PREFIX}card-edition(?:-quick)?:`,
+);
+const isOldCardEntry = (entityId: string): boolean =>
+  OLD_CARD_ENTRY.test(entityId);
+
 /** One song in one family, as the engine marks it, heard or read. */
 export const isSongEntity = (entityId: string): boolean =>
   entityId.startsWith(SONG_SOUND_ENTITY_PREFIX) ||
@@ -1604,6 +1611,29 @@ export function compareContentIdentities(
       reasonCode: 'DISTINCT_PICTURE',
       explanation:
         'Each question asks what its own picture shows, and the pictures differ.',
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask: 'MATCH',
+        mechanicPayload: 'MISMATCH',
+      },
+      isCrossScope,
+    };
+  }
+
+  // 1b''''. «هذي البطاقة من أي جزء؟» is one sentence over many old FIFA cards,
+  // and its answer is one of eight editions: the card shown is the question.
+  // Each bank entry is one card, so two entries are two questions.
+  if (
+    bankA &&
+    bankB &&
+    bankA !== bankB &&
+    isOldCardEntry(bankA) &&
+    isOldCardEntry(bankB)
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_OWNER_PICTURE',
+      explanation: 'Each question is asked of its own card.',
       dimensions: {
         semanticTarget: 'UNKNOWN',
         cognitiveTask: 'MATCH',

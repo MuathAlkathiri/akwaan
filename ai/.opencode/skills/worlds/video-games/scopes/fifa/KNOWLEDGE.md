@@ -242,6 +242,22 @@ reliable gameplay evidence when needed.
 | مين اللاعب السعودي اللي كان مع ميسي على غلاف FIFA 15 في السعودية؟ | يحيى الشهري | سالم الدوسري، ناصر الشمراني، نواف العابد |
 | مين اللاعب السعودي اللي كان مع ميسي على غلاف FIFA 13 في الشرق الأوسط؟ | عبدالعزيز الدوسري | ياسر القحطاني، محمد الشلهوب، ناصر الشمراني |
 
+## Old Ultimate Team Cards (owner, 2026-12-31)
+
+ثلاث عوائل على بطاقات Ultimate Team القديمة لنجوم معروفين، **موقوفة** لين يوافق المالك على فتحها، وصورها كلها مرفوعة. الأرقام من مصدرين، والأسئلة من `bank` بالحرف، ويكتبها `ai/scripts/build_fifa_old_cards.py` من `content-sources/video-games/fifa/old-cards.json`. بدون أسعار، وبدون حراس.
+
+| العائلة | التحدي | السؤال | العدد |
+|---|---|---|---|
+| `card-rating` «كم كان تقييمه؟» | مين الأقرب | «كم كان تقييم رونالدو في FIFA 19؟»، والتقييم مشال من البطاقة | 114 |
+| `card-edition` «البطاقة من أي جزء؟» | اقرأ خصمك | «هذي البطاقة من أي جزء؟»، والخيارات أجزاء ثانية لنفس اللاعب | 75 |
+| `card-edition-quick` «أي جزء هالبطاقة؟» | القنبلة | «هذي البطاقة من أي جزء؟»، والجواب «فيفا 22» أو «22» | 32 |
+
+- كل بطاقة لسؤال واحد في العوائل الثلاث و`before-the-fame`، لأن البطاقة الكاملة تكشف التقييم.
+- بطاقات FIFA 18 و19 مكتوب عليها «FUT 18» و«FUT 19»، فما نسأل عن جزئها، نسأل عن تقييمها بس.
+- القنبلة للأجزاء 15 و16 و17 و22 بس؛ 20 و21 متشابهين.
+- التقييم ما ينرسم أصلًا، فما تحته شي ينكشف (D-113).
+- التعديل في ملف البيانات والسكربت، مو في `bank`.
+
 ## Machine-Readable Family Catalog
 
 العوائل والزوايا اعتمدها معاذ في البوابة 1 (2026-12-04)؛ التفصيل في `docs/content/scopes/video-games/fifa/ANGLES.md`. كل عائلة لتحدٍّ واحد (D-114): `masked-player-card` للمرحلة، `card-secrets` لاقرأ خصمك، `card-ratings` لمين أقرب. والمشاركة الوحيدة زاوية القنبلة «طلع لك في البكج» في `masked-player-card` بسطر `angle`، مفتوحة بعد إضافة ذهبيات FC27 (D-119).
@@ -5586,6 +5602,8681 @@ reliable gameplay evidence when needed.
           "key": "in-game-value",
           "name": "رقم داخل القيم",
           "brief": "قيمة لعب ثابتة ومعلومة في جزء وإصدار محددين من فيفا / EA FC."
+        }
+      ]
+    },
+    {
+      "familyKey": "card-rating",
+      "name": "كم كان تقييمه؟",
+      "description": "بطاقة لاعب مشهور من جزء قديم والتقييم مشال منها؛ «كم كان تقييم رونالدو في FIFA 22؟». مؤشر واحد لكل الأسئلة (50 إلى 95). السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/old-cards.json). بدون أسعار.",
+      "playerSolve": "تتذكر البطاقة، أو تقدّر من باقي أرقامها ومستواه ذيك السنة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "status": "paused",
+      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام والصور جاهزة ومرفوعة (2027-01-01): تنتظر موافقته على الفتح.",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 114,
+      "bank": [
+        {
+          "key": "cristiano-ronaldo-fifa-19",
+          "difficulty": "easy",
+          "brief": "Cristiano Ronaldo's ordinary launch card in FIFA 19, rated 94 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رونالدو",
+            "Cristiano Ronaldo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+              "quote": "Cristiano Ronaldo in FIFA 19 … 94 | ST | RONALDO … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/20801/c-ronaldo-dos-santos-aveiro/190002",
+              "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Juventus | overall: 94"
+            }
+          ],
+          "tags": [
+            "old-card-cristiano-ronaldo"
+          ],
+          "prompt": "كم كان تقييم رونالدو في FIFA 19؟",
+          "correctValue": 94,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777042-7d9c9794b224.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "cristiano-ronaldo-fifa-20",
+          "difficulty": "easy",
+          "brief": "Cristiano Ronaldo's ordinary launch card in FIFA 20, rated 93 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رونالدو",
+            "Cristiano Ronaldo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+              "quote": "Cristiano Ronaldo in FIFA 20 … 93 | ST | RONALDO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/20801/c-ronaldo-dos-santos-aveiro/200002",
+              "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Juventus | overall: 93"
+            }
+          ],
+          "tags": [
+            "old-card-cristiano-ronaldo"
+          ],
+          "prompt": "كم كان تقييم رونالدو في FIFA 20؟",
+          "correctValue": 93,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754777978-2a67258f9895.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "cristiano-ronaldo-fifa-22",
+          "difficulty": "easy",
+          "brief": "Cristiano Ronaldo's ordinary launch card in FIFA 22, rated 91 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رونالدو",
+            "Cristiano Ronaldo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+              "quote": "Cristiano Ronaldo in FIFA 22 … 91 | ST | Cristiano Ronaldo … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/20801/c-ronaldo-dos-santos-aveiro/220002",
+              "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Manchester United | overall: 91"
+            }
+          ],
+          "tags": [
+            "old-card-cristiano-ronaldo"
+          ],
+          "prompt": "كم كان تقييم رونالدو في FIFA 22؟",
+          "correctValue": 91,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754778884-9cd239d55bdd.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "lionel-messi-fifa-15",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's ordinary launch card in FIFA 15, rated 93 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 15 … 93 | CF | MESSI … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/158023/lionel-messi/150002",
+              "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 93"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi"
+          ],
+          "prompt": "كم كان تقييم ميسي في FIFA 15؟",
+          "correctValue": 93,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754779754-5301ba5a88a5.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "lionel-messi-fifa-16",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's ordinary launch card in FIFA 16, rated 94 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 16 … 94 | RW | MESSI … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/158023/lionel-messi/160002",
+              "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 94"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi"
+          ],
+          "prompt": "كم كان تقييم ميسي في FIFA 16؟",
+          "correctValue": 94,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754780856-538605aa5a3a.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "lionel-messi-fifa-21",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's ordinary launch card in FIFA 21, rated 93 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 21 … 93 | RW | MESSI … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/158023/lionel-messi/210002",
+              "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 93"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi"
+          ],
+          "prompt": "كم كان تقييم ميسي في FIFA 21؟",
+          "correctValue": 93,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754783588-9fd6e7e139d1.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "neymar-fifa-18",
+          "difficulty": "easy",
+          "brief": "Neymar's ordinary launch card in FIFA 18, rated 92 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 18 … 92 | LW | NEYMAR … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/190871/neymar-da-silva-santos-jr/180002",
+              "quote": "long_name: Neymar da Silva Santos Júnior | club_name: Paris Saint-Germain | overall: 92"
+            }
+          ],
+          "tags": [
+            "old-card-neymar"
+          ],
+          "prompt": "كم كان تقييم نيمار في FIFA 18؟",
+          "correctValue": 92,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754787090-63339836c13c.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "neymar-fifa-21",
+          "difficulty": "easy",
+          "brief": "Neymar's ordinary launch card in FIFA 21, rated 91 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 21 … 91 | LW | NEYMAR JR … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/190871/neymar-da-silva-santos-jr/210002",
+              "quote": "long_name: Neymar da Silva Santos Júnior | club_name: Paris Saint-Germain | overall: 91"
+            }
+          ],
+          "tags": [
+            "old-card-neymar"
+          ],
+          "prompt": "كم كان تقييم نيمار في FIFA 21؟",
+          "correctValue": 91,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754788871-918f6a9279db.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "neymar-fifa-22",
+          "difficulty": "easy",
+          "brief": "Neymar's ordinary launch card in FIFA 22, rated 91 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 22 … 91 | LW | Neymar Jr … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/190871/neymar-da-silva-santos-jr/220002",
+              "quote": "long_name: Neymar da Silva Santos Júnior | club_name: Paris Saint-Germain | overall: 91"
+            }
+          ],
+          "tags": [
+            "old-card-neymar"
+          ],
+          "prompt": "كم كان تقييم نيمار في FIFA 22؟",
+          "correctValue": 91,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754789758-98c0b077da47.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kylian-mbappe-fifa-18",
+          "difficulty": "easy",
+          "brief": "Kylian Mbappé's ordinary launch card in FIFA 18, rated 83 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مبابي",
+            "Kylian Mbappé"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+              "quote": "Kylian Mbappé in FIFA 18 … 83 | ST | MBAPPÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/231747/kylian-mbappe/180002",
+              "quote": "long_name: Kylian Mbappé Lottin | club_name: Paris Saint-Germain | overall: 83"
+            }
+          ],
+          "tags": [
+            "old-card-kylian-mbappe"
+          ],
+          "prompt": "كم كان تقييم مبابي في FIFA 18؟",
+          "correctValue": 83,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754790599-00de11b17eb6.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kylian-mbappe-fifa-19",
+          "difficulty": "easy",
+          "brief": "Kylian Mbappé's ordinary launch card in FIFA 19, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مبابي",
+            "Kylian Mbappé"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+              "quote": "Kylian Mbappé in FIFA 19 … 87 | RW | MBAPPÉ … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/231747/kylian-mbappe/190002",
+              "quote": "long_name: Kylian Mbappé Lottin | club_name: Paris Saint-Germain | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-kylian-mbappe"
+          ],
+          "prompt": "كم كان تقييم مبابي في FIFA 19؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754791474-43c76fe268bd.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kylian-mbappe-fifa-20",
+          "difficulty": "easy",
+          "brief": "Kylian Mbappé's ordinary launch card in FIFA 20, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مبابي",
+            "Kylian Mbappé"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+              "quote": "Kylian Mbappé in FIFA 20 … 89 | ST | MBAPPÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/231747/kylian-mbappe/200002",
+              "quote": "long_name: Kylian Mbappé Lottin | club_name: Paris Saint-Germain | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-kylian-mbappe"
+          ],
+          "prompt": "كم كان تقييم مبابي في FIFA 20؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754792304-797ae7a1d0ed.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mohamed-salah-fifa-18",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's ordinary launch card in FIFA 18, rated 83 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 18 … 83 | RW | SALAH … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/209331/mohamed-salah/180002",
+              "quote": "long_name: Mohamed Salah Ghaly | club_name: Liverpool | overall: 83"
+            }
+          ],
+          "tags": [
+            "old-card-mohamed-salah"
+          ],
+          "prompt": "كم كان تقييم محمد صلاح في FIFA 18؟",
+          "correctValue": 83,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754796550-88d29f8e83ca.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mohamed-salah-fifa-19",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's ordinary launch card in FIFA 19, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 19 … 88 | RW | SALAH … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/209331/mohamed-salah/190002",
+              "quote": "long_name: Mohamed Salah Ghaly | club_name: Liverpool | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-mohamed-salah"
+          ],
+          "prompt": "كم كان تقييم محمد صلاح في FIFA 19؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754797395-160d24260fe9.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mohamed-salah-fifa-20",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's ordinary launch card in FIFA 20, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 20 … 90 | RW | SALAH … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/209331/mohamed-salah/200002",
+              "quote": "long_name: Mohamed Salah Ghaly | club_name: Liverpool | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-mohamed-salah"
+          ],
+          "prompt": "كم كان تقييم محمد صلاح في FIFA 20؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754798233-93cdce52efed.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "erling-haaland-fifa-21",
+          "difficulty": "easy",
+          "brief": "Erling Haaland's ordinary launch card in FIFA 21, rated 84 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هالاند",
+            "Erling Haaland"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/239085-erling-haaland/",
+              "quote": "Erling Haaland in FIFA 21 … 84 | ST | HÅLAND … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/239085/erling-haaland/210002",
+              "quote": "long_name: Erling Braut Haaland | club_name: Borussia Dortmund | overall: 84"
+            }
+          ],
+          "tags": [
+            "old-card-erling-haaland"
+          ],
+          "prompt": "كم كان تقييم هالاند في FIFA 21؟",
+          "correctValue": 84,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754799868-d6c66623438d.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "karim-benzema-fifa-16",
+          "difficulty": "easy",
+          "brief": "Karim Benzema's ordinary launch card in FIFA 16, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بنزيما",
+            "Karim Benzema"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/165153-karim-benzema/",
+              "quote": "Karim Benzema in FIFA 16 … 86 | ST | Benzema … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/165153/karim-benzema/160002",
+              "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-karim-benzema"
+          ],
+          "prompt": "كم كان تقييم بنزيما في FIFA 16؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754802490-d9486dbd27fe.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "karim-benzema-fifa-20",
+          "difficulty": "easy",
+          "brief": "Karim Benzema's ordinary launch card in FIFA 20, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بنزيما",
+            "Karim Benzema"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/165153-karim-benzema/",
+              "quote": "Karim Benzema in FIFA 20 … 87 | CF | BENZEMA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/165153/karim-benzema/200002",
+              "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-karim-benzema"
+          ],
+          "prompt": "كم كان تقييم بنزيما في FIFA 20؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754804204-c6af5268e825.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "karim-benzema-fifa-22",
+          "difficulty": "easy",
+          "brief": "Karim Benzema's ordinary launch card in FIFA 22, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بنزيما",
+            "Karim Benzema"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/165153-karim-benzema/",
+              "quote": "Karim Benzema in FIFA 22 … 89 | CF | Benzema … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/165153/karim-benzema/220002",
+              "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-karim-benzema"
+          ],
+          "prompt": "كم كان تقييم بنزيما في FIFA 22؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754805870-a01700b96612.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luka-modric-fifa-15",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's ordinary launch card in FIFA 15, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 15 … 87 | CM | Modrić … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/177003/luka-modric/150002",
+              "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric"
+          ],
+          "prompt": "كم كان تقييم مودريتش في FIFA 15؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754806718-84e803bd0a00.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luka-modric-fifa-17",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's ordinary launch card in FIFA 17, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 17 … 89 | CM | MODRIĆ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/177003/luka-modric/170002",
+              "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric"
+          ],
+          "prompt": "كم كان تقييم مودريتش في FIFA 17؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754808457-fa4e45349f22.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luka-modric-fifa-21",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's ordinary launch card in FIFA 21, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 21 … 87 | CM | MODRIĆ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/177003/luka-modric/210002",
+              "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric"
+          ],
+          "prompt": "كم كان تقييم مودريتش في FIFA 21؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754810167-e50e9c1149b3.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-ramos-fifa-15",
+          "difficulty": "easy",
+          "brief": "Sergio Ramos's ordinary launch card in FIFA 15, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "راموس",
+            "Sergio Ramos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+              "quote": "Sergio Ramos in FIFA 15 … 87 | CB | Sergio Ramos … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/155862/sergio-ramos-garcia/150002",
+              "quote": "long_name: Sergio Ramos García | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-ramos"
+          ],
+          "prompt": "كم كان تقييم راموس في FIFA 15؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754811886-c8ee992ede3a.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-ramos-fifa-17",
+          "difficulty": "easy",
+          "brief": "Sergio Ramos's ordinary launch card in FIFA 17, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "راموس",
+            "Sergio Ramos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+              "quote": "Sergio Ramos in FIFA 17 … 89 | CB | RAMOS … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/155862/sergio-ramos-garcia/170002",
+              "quote": "long_name: Sergio Ramos García | club_name: Real Madrid CF | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-ramos"
+          ],
+          "prompt": "كم كان تقييم راموس في FIFA 17؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754813590-228ce974f8a6.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-ramos-fifa-18",
+          "difficulty": "easy",
+          "brief": "Sergio Ramos's ordinary launch card in FIFA 18, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "راموس",
+            "Sergio Ramos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+              "quote": "Sergio Ramos in FIFA 18 … 90 | CB | RAMOS … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/155862/sergio-ramos-garcia/180002",
+              "quote": "long_name: Sergio Ramos García | club_name: Real Madrid CF | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-ramos"
+          ],
+          "prompt": "كم كان تقييم راموس في FIFA 18؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754814437-3591102f36fb.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kevin-de-bruyne-fifa-18",
+          "difficulty": "easy",
+          "brief": "Kevin De Bruyne's ordinary launch card in FIFA 18, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي بروين",
+            "Kevin De Bruyne"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+              "quote": "Kevin De Bruyne in FIFA 18 … 89 | CAM | DE BRUYNE … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/192985/kevin-de-bruyne/180002",
+              "quote": "long_name: Kevin De Bruyne | club_name: Manchester City | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-kevin-de-bruyne"
+          ],
+          "prompt": "كم كان تقييم دي بروين في FIFA 18؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754818679-1f4e9def7992.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kevin-de-bruyne-fifa-19",
+          "difficulty": "easy",
+          "brief": "Kevin De Bruyne's ordinary launch card in FIFA 19, rated 91 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي بروين",
+            "Kevin De Bruyne"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+              "quote": "Kevin De Bruyne in FIFA 19 … 91 | CAM | DE BRUYNE … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/192985/kevin-de-bruyne/190002",
+              "quote": "long_name: Kevin De Bruyne | club_name: Manchester City | overall: 91"
+            }
+          ],
+          "tags": [
+            "old-card-kevin-de-bruyne"
+          ],
+          "prompt": "كم كان تقييم دي بروين في FIFA 19؟",
+          "correctValue": 91,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754819555-7c826dacef48.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kevin-de-bruyne-fifa-20",
+          "difficulty": "easy",
+          "brief": "Kevin De Bruyne's ordinary launch card in FIFA 20, rated 91 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي بروين",
+            "Kevin De Bruyne"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+              "quote": "Kevin De Bruyne in FIFA 20 … 91 | CAM | DE BRUYNE … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/192985/kevin-de-bruyne/200002",
+              "quote": "long_name: Kevin De Bruyne | club_name: Manchester City | overall: 91"
+            }
+          ],
+          "tags": [
+            "old-card-kevin-de-bruyne"
+          ],
+          "prompt": "كم كان تقييم دي بروين في FIFA 20؟",
+          "correctValue": 91,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754820446-45679e897053.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "robert-lewandowski-fifa-17",
+          "difficulty": "easy",
+          "brief": "Robert Lewandowski's ordinary launch card in FIFA 17, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ليفاندوفسكي",
+            "Robert Lewandowski"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+              "quote": "Robert Lewandowski in FIFA 17 … 90 | ST | LEWANDOWSKI … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/188545/robert-lewandowski/170002",
+              "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-robert-lewandowski"
+          ],
+          "prompt": "كم كان تقييم ليفاندوفسكي في FIFA 17؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754823789-3a7bd825251a.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "robert-lewandowski-fifa-20",
+          "difficulty": "easy",
+          "brief": "Robert Lewandowski's ordinary launch card in FIFA 20, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ليفاندوفسكي",
+            "Robert Lewandowski"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+              "quote": "Robert Lewandowski in FIFA 20 … 89 | ST | LEWANDOWSKI … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/188545/robert-lewandowski/200002",
+              "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-robert-lewandowski"
+          ],
+          "prompt": "كم كان تقييم ليفاندوفسكي في FIFA 20؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754824595-a4a809f4d43f.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "robert-lewandowski-fifa-22",
+          "difficulty": "easy",
+          "brief": "Robert Lewandowski's ordinary launch card in FIFA 22, rated 92 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ليفاندوفسكي",
+            "Robert Lewandowski"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+              "quote": "Robert Lewandowski in FIFA 22 … 92 | ST | Lewandowski … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/188545/robert-lewandowski/220002",
+              "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 92"
+            }
+          ],
+          "tags": [
+            "old-card-robert-lewandowski"
+          ],
+          "prompt": "كم كان تقييم ليفاندوفسكي في FIFA 22؟",
+          "correctValue": 92,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754826361-c5ac7d08315a.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luis-suarez-fifa-15",
+          "difficulty": "easy",
+          "brief": "Luis Suárez's ordinary launch card in FIFA 15, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سواريز",
+            "Luis Suárez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176580-luis-suarez/",
+              "quote": "Luis Suárez in FIFA 15 … 89 | ST | Suárez … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176580/luis-suarez/150002",
+              "quote": "long_name: Luis Alberto Suárez Díaz | club_name: FC Barcelona | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-luis-suarez"
+          ],
+          "prompt": "كم كان تقييم سواريز في FIFA 15؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754827209-a1d825e40311.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luis-suarez-fifa-16",
+          "difficulty": "easy",
+          "brief": "Luis Suárez's ordinary launch card in FIFA 16, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سواريز",
+            "Luis Suárez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176580-luis-suarez/",
+              "quote": "Luis Suárez in FIFA 16 … 90 | ST | Suárez … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176580/luis-suarez/160002",
+              "quote": "long_name: Luis Alberto Suárez Díaz | club_name: FC Barcelona | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-luis-suarez"
+          ],
+          "prompt": "كم كان تقييم سواريز في FIFA 16؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754828064-e3b3c57132a3.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luis-suarez-fifa-19",
+          "difficulty": "easy",
+          "brief": "Luis Suárez's ordinary launch card in FIFA 19, rated 91 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سواريز",
+            "Luis Suárez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176580-luis-suarez/",
+              "quote": "Luis Suárez in FIFA 19 … 91 | ST | SUÁREZ … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176580/luis-suarez/190002",
+              "quote": "long_name: Luis Alberto Suárez Díaz | club_name: FC Barcelona | overall: 91"
+            }
+          ],
+          "tags": [
+            "old-card-luis-suarez"
+          ],
+          "prompt": "كم كان تقييم سواريز في FIFA 19؟",
+          "correctValue": 91,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754829771-da8380aee09c.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "toni-kroos-fifa-15",
+          "difficulty": "medium",
+          "brief": "Toni Kroos's ordinary launch card in FIFA 15, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كروس",
+            "Toni Kroos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/182521-toni-kroos/",
+              "quote": "Toni Kroos in FIFA 15 … 85 | CM | Kroos … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/182521/toni-kroos/150002",
+              "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-toni-kroos"
+          ],
+          "prompt": "كم كان تقييم كروس في FIFA 15؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754832477-a33806eb367c.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "toni-kroos-fifa-16",
+          "difficulty": "medium",
+          "brief": "Toni Kroos's ordinary launch card in FIFA 16, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كروس",
+            "Toni Kroos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/182521-toni-kroos/",
+              "quote": "Toni Kroos in FIFA 16 … 87 | CM | Kroos … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/182521/toni-kroos/160002",
+              "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-toni-kroos"
+          ],
+          "prompt": "كم كان تقييم كروس في FIFA 16؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754833371-d7170f1f23da.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "toni-kroos-fifa-18",
+          "difficulty": "medium",
+          "brief": "Toni Kroos's ordinary launch card in FIFA 18, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كروس",
+            "Toni Kroos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/182521-toni-kroos/",
+              "quote": "Toni Kroos in FIFA 18 … 90 | CM | KROOS … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/182521/toni-kroos/180002",
+              "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-toni-kroos"
+          ],
+          "prompt": "كم كان تقييم كروس في FIFA 18؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754835081-36185a13b0fe.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "eden-hazard-fifa-18",
+          "difficulty": "medium",
+          "brief": "Eden Hazard's ordinary launch card in FIFA 18, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هازارد",
+            "Eden Hazard"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183277-eden-hazard/",
+              "quote": "Eden Hazard in FIFA 18 … 90 | LW | HAZARD … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183277/eden-hazard/180002",
+              "quote": "long_name: Eden Hazard | club_name: Chelsea | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-eden-hazard"
+          ],
+          "prompt": "كم كان تقييم هازارد في FIFA 18؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754840447-caeef6a60ecc.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "eden-hazard-fifa-21",
+          "difficulty": "medium",
+          "brief": "Eden Hazard's ordinary launch card in FIFA 21, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هازارد",
+            "Eden Hazard"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183277-eden-hazard/",
+              "quote": "Eden Hazard in FIFA 21 … 88 | LW | HAZARD … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183277/eden-hazard/210002",
+              "quote": "long_name: Eden Hazard | club_name: Real Madrid CF | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-eden-hazard"
+          ],
+          "prompt": "كم كان تقييم هازارد في FIFA 21؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754841280-51fa582b6c6c.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "eden-hazard-fifa-22",
+          "difficulty": "medium",
+          "brief": "Eden Hazard's ordinary launch card in FIFA 22, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هازارد",
+            "Eden Hazard"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183277-eden-hazard/",
+              "quote": "Eden Hazard in FIFA 22 … 85 | LW | Hazard … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183277/eden-hazard/220002",
+              "quote": "long_name: Eden Hazard | club_name: Real Madrid CF | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-eden-hazard"
+          ],
+          "prompt": "كم كان تقييم هازارد في FIFA 22؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754842299-416c6f3690ea.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paul-pogba-fifa-16",
+          "difficulty": "medium",
+          "brief": "Paul Pogba's ordinary launch card in FIFA 16, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بوغبا",
+            "Paul Pogba"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/195864-paul-pogba/",
+              "quote": "Paul Pogba in FIFA 16 … 86 | CM | Pogba … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/195864/paul-pogba/160002",
+              "quote": "long_name: Paul Pogba | club_name: Juventus | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-paul-pogba"
+          ],
+          "prompt": "كم كان تقييم بوغبا في FIFA 16؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754844028-7e8d54eb1add.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paul-pogba-fifa-20",
+          "difficulty": "medium",
+          "brief": "Paul Pogba's ordinary launch card in FIFA 20, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بوغبا",
+            "Paul Pogba"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/195864-paul-pogba/",
+              "quote": "Paul Pogba in FIFA 20 … 88 | CM | POGBA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/195864/paul-pogba/200002",
+              "quote": "long_name: Paul Pogba | club_name: Manchester United | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-paul-pogba"
+          ],
+          "prompt": "كم كان تقييم بوغبا في FIFA 20؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754845676-132b02f5135f.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paul-pogba-fifa-21",
+          "difficulty": "medium",
+          "brief": "Paul Pogba's ordinary launch card in FIFA 21, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بوغبا",
+            "Paul Pogba"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/195864-paul-pogba/",
+              "quote": "Paul Pogba in FIFA 21 … 86 | CM | POGBA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/195864/paul-pogba/210002",
+              "quote": "long_name: Paul Pogba | club_name: Manchester United | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-paul-pogba"
+          ],
+          "prompt": "كم كان تقييم بوغبا في FIFA 21؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754846612-b3af8918ef21.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "zlatan-ibrahimovic-fifa-15",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović's ordinary launch card in FIFA 15, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إبراهيموفيتش",
+            "Zlatan Ibrahimović"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+              "quote": "Zlatan Ibrahimović in FIFA 15 … 90 | ST | Ibrahimović … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41236/zlatan-ibrahimovic/150002",
+              "quote": "long_name: Zlatan Ibrahimović | club_name: Paris Saint-Germain | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-zlatan-ibrahimovic"
+          ],
+          "prompt": "كم كان تقييم إبراهيموفيتش في FIFA 15؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754848319-da8b353d7982.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "zlatan-ibrahimovic-fifa-17",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović's ordinary launch card in FIFA 17, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إبراهيموفيتش",
+            "Zlatan Ibrahimović"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+              "quote": "Zlatan Ibrahimović in FIFA 17 … 90 | ST | IBRAHIMOVIĆ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41236/zlatan-ibrahimovic/170002",
+              "quote": "long_name: Zlatan Ibrahimović | club_name: Manchester United | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-zlatan-ibrahimovic"
+          ],
+          "prompt": "كم كان تقييم إبراهيموفيتش في FIFA 17؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850012-92c72c535455.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "zlatan-ibrahimovic-fifa-19",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović's ordinary launch card in FIFA 19, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إبراهيموفيتش",
+            "Zlatan Ibrahimović"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+              "quote": "Zlatan Ibrahimović in FIFA 19 … 85 | ST | IBRAHIMOVIĆ … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41236/zlatan-ibrahimovic/190002",
+              "quote": "long_name: Zlatan Ibrahimović | club_name: LA Galaxy | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-zlatan-ibrahimovic"
+          ],
+          "prompt": "كم كان تقييم إبراهيموفيتش في FIFA 19؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754850882-0966e0de60e3.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gareth-bale-fifa-19",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's ordinary launch card in FIFA 19, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 19 … 88 | RW | BALE … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/173731/gareth-bale/190002",
+              "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale"
+          ],
+          "prompt": "كم كان تقييم بيل في FIFA 19؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754856200-fdaa58ae1b30.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gareth-bale-fifa-20",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's ordinary launch card in FIFA 20, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 20 … 85 | RW | BALE … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/173731/gareth-bale/200002",
+              "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale"
+          ],
+          "prompt": "كم كان تقييم بيل في FIFA 20؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857080-ca40349299fb.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gareth-bale-fifa-22",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's ordinary launch card in FIFA 22, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 22 … 82 | RM | Bale … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/173731/gareth-bale/220002",
+              "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale"
+          ],
+          "prompt": "كم كان تقييم بيل في FIFA 22؟",
+          "correctValue": 82,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754857890-849cee7596a0.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "antoine-griezmann-fifa-15",
+          "difficulty": "medium",
+          "brief": "Antoine Griezmann's ordinary launch card in FIFA 15, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "غريزمان",
+            "Antoine Griezmann"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+              "quote": "Antoine Griezmann in FIFA 15 … 82 | LW | Griezmann … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/194765/antoine-griezmann/150002",
+              "quote": "long_name: Antoine Griezmann | club_name: Atlético de Madrid | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-antoine-griezmann"
+          ],
+          "prompt": "كم كان تقييم غريزمان في FIFA 15؟",
+          "correctValue": 82,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754858689-26418bffdd14.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "antoine-griezmann-fifa-16",
+          "difficulty": "medium",
+          "brief": "Antoine Griezmann's ordinary launch card in FIFA 16, rated 83 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "غريزمان",
+            "Antoine Griezmann"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+              "quote": "Antoine Griezmann in FIFA 16 … 83 | ST | Griezmann … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/194765/antoine-griezmann/160002",
+              "quote": "long_name: Antoine Griezmann | club_name: Atlético de Madrid | overall: 83"
+            }
+          ],
+          "tags": [
+            "old-card-antoine-griezmann"
+          ],
+          "prompt": "كم كان تقييم غريزمان في FIFA 16؟",
+          "correctValue": 83,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754859595-9afb24a25978.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "antoine-griezmann-fifa-17",
+          "difficulty": "medium",
+          "brief": "Antoine Griezmann's ordinary launch card in FIFA 17, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "غريزمان",
+            "Antoine Griezmann"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+              "quote": "Antoine Griezmann in FIFA 17 … 88 | ST | GRIEZMANN … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/194765/antoine-griezmann/170002",
+              "quote": "long_name: Antoine Griezmann | club_name: Atlético de Madrid | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-antoine-griezmann"
+          ],
+          "prompt": "كم كان تقييم غريزمان في FIFA 17؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754860448-1b96c857dc4e.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "ngolo-kante-fifa-18",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's ordinary launch card in FIFA 18, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 18 … 87 | CDM | KANTÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/215914/ngolo-kante/180002",
+              "quote": "long_name: N'Golo Kanté | club_name: Chelsea | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-ngolo-kante"
+          ],
+          "prompt": "كم كان تقييم كانتي في FIFA 18؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754865162-bcd0e99d4285.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "ngolo-kante-fifa-20",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's ordinary launch card in FIFA 20, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 20 … 89 | CDM | KANTÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/215914/ngolo-kante/200002",
+              "quote": "long_name: N'Golo Kanté | club_name: Chelsea | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-ngolo-kante"
+          ],
+          "prompt": "كم كان تقييم كانتي في FIFA 20؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866001-6960c889547f.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "ngolo-kante-fifa-21",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's ordinary launch card in FIFA 21, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 21 … 88 | CDM | KANTÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/215914/ngolo-kante/210002",
+              "quote": "long_name: N'Golo Kanté | club_name: Chelsea | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-ngolo-kante"
+          ],
+          "prompt": "كم كان تقييم كانتي في FIFA 21؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754866888-20d338be7f5b.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "virgil-van-dijk-fifa-19",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk's ordinary launch card in FIFA 19, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 19 … 85 | CB | VAN DIJK … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/203376/virgil-van-dijk/190002",
+              "quote": "long_name: Virgil van Dijk | club_name: Liverpool | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-virgil-van-dijk"
+          ],
+          "prompt": "كم كان تقييم فان دايك في FIFA 19؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754869359-5024cc6c68ec.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "virgil-van-dijk-fifa-21",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk's ordinary launch card in FIFA 21, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 21 … 90 | CB | VAN DIJK … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/203376/virgil-van-dijk/210002",
+              "quote": "long_name: Virgil van Dijk | club_name: Liverpool | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-virgil-van-dijk"
+          ],
+          "prompt": "كم كان تقييم فان دايك في FIFA 21؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754871181-2b26e8edc64d.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "virgil-van-dijk-fifa-22",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk's ordinary launch card in FIFA 22, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 22 … 89 | CB | van Dijk … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/203376/virgil-van-dijk/220002",
+              "quote": "long_name: Virgil van Dijk | club_name: Liverpool | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-virgil-van-dijk"
+          ],
+          "prompt": "كم كان تقييم فان دايك في FIFA 22؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872001-52e86d28dcc3.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sadio-mane-fifa-16",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's ordinary launch card in FIFA 16, rated 78 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 16 … 78 | CF | Mané … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/208722/sadio-mane/160002",
+              "quote": "long_name: Sadio Mané | club_name: Southampton | overall: 78"
+            }
+          ],
+          "tags": [
+            "old-card-sadio-mane"
+          ],
+          "prompt": "كم كان تقييم ساديو ماني في FIFA 16؟",
+          "correctValue": 78,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754872879-8b3b90f091a0.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sadio-mane-fifa-19",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's ordinary launch card in FIFA 19, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 19 … 86 | LW | MANÉ … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/208722/sadio-mane/190002",
+              "quote": "long_name: Sadio Mané | club_name: Liverpool | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-sadio-mane"
+          ],
+          "prompt": "كم كان تقييم ساديو ماني في FIFA 19؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754874794-f061e95bbd62.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sadio-mane-fifa-20",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's ordinary launch card in FIFA 20, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 20 … 88 | LW | MANÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/208722/sadio-mane/200002",
+              "quote": "long_name: Sadio Mané | club_name: Liverpool | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-sadio-mane"
+          ],
+          "prompt": "كم كان تقييم ساديو ماني في FIFA 20؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754875784-f607a5b0eea0.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "harry-kane-fifa-18",
+          "difficulty": "medium",
+          "brief": "Harry Kane's ordinary launch card in FIFA 18, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 18 … 86 | ST | KANE … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202126/harry-kane/180002",
+              "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane"
+          ],
+          "prompt": "كم كان تقييم هاري كين في FIFA 18؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754880268-c5d945d714c5.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "harry-kane-fifa-19",
+          "difficulty": "medium",
+          "brief": "Harry Kane's ordinary launch card in FIFA 19, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 19 … 89 | ST | KANE … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202126/harry-kane/190002",
+              "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane"
+          ],
+          "prompt": "كم كان تقييم هاري كين في FIFA 19؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754881214-f29c4fa57688.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "harry-kane-fifa-21",
+          "difficulty": "medium",
+          "brief": "Harry Kane's ordinary launch card in FIFA 21, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 21 … 88 | ST | KANE … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202126/harry-kane/210002",
+              "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane"
+          ],
+          "prompt": "كم كان تقييم هاري كين في FIFA 21؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754882078-4ee9538ab18f.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "raheem-sterling-fifa-17",
+          "difficulty": "medium",
+          "brief": "Raheem Sterling's ordinary launch card in FIFA 17, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ستيرلينغ",
+            "Raheem Sterling"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+              "quote": "Raheem Sterling in FIFA 17 … 82 | LM | STERLING … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202652/raheem-sterling/170002",
+              "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-raheem-sterling"
+          ],
+          "prompt": "كم كان تقييم ستيرلينغ في FIFA 17؟",
+          "correctValue": 82,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754884657-b4e28a6cd486.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "raheem-sterling-fifa-18",
+          "difficulty": "medium",
+          "brief": "Raheem Sterling's ordinary launch card in FIFA 18, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ستيرلينغ",
+            "Raheem Sterling"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+              "quote": "Raheem Sterling in FIFA 18 … 82 | RW | STERLING … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202652/raheem-sterling/180002",
+              "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-raheem-sterling"
+          ],
+          "prompt": "كم كان تقييم ستيرلينغ في FIFA 18؟",
+          "correctValue": 82,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754885585-8487e1f69f71.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "raheem-sterling-fifa-20",
+          "difficulty": "medium",
+          "brief": "Raheem Sterling's ordinary launch card in FIFA 20, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ستيرلينغ",
+            "Raheem Sterling"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+              "quote": "Raheem Sterling in FIFA 20 … 88 | RW | STERLING … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202652/raheem-sterling/200002",
+              "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-raheem-sterling"
+          ],
+          "prompt": "كم كان تقييم ستيرلينغ في FIFA 20؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754886482-1f275325cd50.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "marcelo-fifa-16",
+          "difficulty": "medium",
+          "brief": "Marcelo's ordinary launch card in FIFA 16, rated 83 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مارسيلو",
+            "Marcelo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+              "quote": "Marcelo in FIFA 16 … 83 | LB | Marcelo … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176676/marcelo-vieira-da-silva/160002",
+              "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 83"
+            }
+          ],
+          "tags": [
+            "old-card-marcelo"
+          ],
+          "prompt": "كم كان تقييم مارسيلو في FIFA 16؟",
+          "correctValue": 83,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890086-ba1b06a853a2.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "marcelo-fifa-17",
+          "difficulty": "medium",
+          "brief": "Marcelo's ordinary launch card in FIFA 17, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مارسيلو",
+            "Marcelo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+              "quote": "Marcelo in FIFA 17 … 86 | LB | MARCELO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176676/marcelo-vieira-da-silva/170002",
+              "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-marcelo"
+          ],
+          "prompt": "كم كان تقييم مارسيلو في FIFA 17؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754890919-ac3f3980a1ec.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "marcelo-fifa-18",
+          "difficulty": "medium",
+          "brief": "Marcelo's ordinary launch card in FIFA 18, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مارسيلو",
+            "Marcelo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+              "quote": "Marcelo in FIFA 18 … 87 | LB | MARCELO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176676/marcelo-vieira-da-silva/180002",
+              "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-marcelo"
+          ],
+          "prompt": "كم كان تقييم مارسيلو في FIFA 18؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754891780-fe6999bc6949.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gerard-pique-fifa-15",
+          "difficulty": "medium",
+          "brief": "Gerard Piqué's ordinary launch card in FIFA 15, rated 84 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيكيه",
+            "Gerard Piqué"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+              "quote": "Gerard Piqué in FIFA 15 … 84 | CB | Piqué … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/152729/gerard-pique-bernabeu/150002",
+              "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 84"
+            }
+          ],
+          "tags": [
+            "old-card-gerard-pique"
+          ],
+          "prompt": "كم كان تقييم بيكيه في FIFA 15؟",
+          "correctValue": 84,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754894461-11d8c6f7544a.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gerard-pique-fifa-16",
+          "difficulty": "medium",
+          "brief": "Gerard Piqué's ordinary launch card in FIFA 16, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيكيه",
+            "Gerard Piqué"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+              "quote": "Gerard Piqué in FIFA 16 … 85 | CB | Piqué … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/152729/gerard-pique-bernabeu/160002",
+              "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-gerard-pique"
+          ],
+          "prompt": "كم كان تقييم بيكيه في FIFA 16؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754895378-8ea1f0dcda33.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gerard-pique-fifa-18",
+          "difficulty": "medium",
+          "brief": "Gerard Piqué's ordinary launch card in FIFA 18, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيكيه",
+            "Gerard Piqué"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+              "quote": "Gerard Piqué in FIFA 18 … 87 | CB | PIQUÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/152729/gerard-pique-bernabeu/180002",
+              "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-gerard-pique"
+          ],
+          "prompt": "كم كان تقييم بيكيه في FIFA 18؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754897085-eef43fb9a1a9.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "andres-iniesta-fifa-17",
+          "difficulty": "medium",
+          "brief": "Andrés Iniesta's ordinary launch card in FIFA 17, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إنييستا",
+            "Andrés Iniesta"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+              "quote": "Andrés Iniesta in FIFA 17 … 88 | CM | INIESTA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41/andres-iniesta-lujan/170002",
+              "quote": "long_name: Andrés Iniesta Luján | club_name: FC Barcelona | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-andres-iniesta"
+          ],
+          "prompt": "كم كان تقييم إنييستا في FIFA 17؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754901494-21eca67c9627.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "andres-iniesta-fifa-20",
+          "difficulty": "medium",
+          "brief": "Andrés Iniesta's ordinary launch card in FIFA 20, rated 83 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إنييستا",
+            "Andrés Iniesta"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+              "quote": "Andrés Iniesta in FIFA 20 … 83 | CM | INIESTA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41/andres-iniesta-lujan/200002",
+              "quote": "long_name: Andrés Iniesta Luján | club_name: Vissel Kobe | overall: 83"
+            }
+          ],
+          "tags": [
+            "old-card-andres-iniesta"
+          ],
+          "prompt": "كم كان تقييم إنييستا في FIFA 20؟",
+          "correctValue": 83,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754902400-7d300dc0c412.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "andres-iniesta-fifa-21",
+          "difficulty": "medium",
+          "brief": "Andrés Iniesta's ordinary launch card in FIFA 21, rated 81 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إنييستا",
+            "Andrés Iniesta"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+              "quote": "Andrés Iniesta in FIFA 21 … 81 | CM | INIESTA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41/andres-iniesta-lujan/210002",
+              "quote": "long_name: Andrés Iniesta Luján | club_name: Vissel Kobe | overall: 81"
+            }
+          ],
+          "tags": [
+            "old-card-andres-iniesta"
+          ],
+          "prompt": "كم كان تقييم إنييستا في FIFA 21؟",
+          "correctValue": 81,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754903213-f1d16424f9ab.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-aguero-fifa-15",
+          "difficulty": "medium",
+          "brief": "Sergio Agüero's ordinary launch card in FIFA 15, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أغويرو",
+            "Sergio Agüero"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+              "quote": "Sergio Agüero in FIFA 15 … 86 | ST | AGÜERO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/153079/sergio-aguero/150002",
+              "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: Manchester City | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-aguero"
+          ],
+          "prompt": "كم كان تقييم أغويرو في FIFA 15؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754904443-611e692d5fd8.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-aguero-fifa-21",
+          "difficulty": "medium",
+          "brief": "Sergio Agüero's ordinary launch card in FIFA 21, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أغويرو",
+            "Sergio Agüero"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+              "quote": "Sergio Agüero in FIFA 21 … 89 | ST | AGÜERO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/153079/sergio-aguero/210002",
+              "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: Manchester City | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-aguero"
+          ],
+          "prompt": "كم كان تقييم أغويرو في FIFA 21؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754908485-9c1d62c67e2d.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-aguero-fifa-22",
+          "difficulty": "medium",
+          "brief": "Sergio Agüero's ordinary launch card in FIFA 22, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أغويرو",
+            "Sergio Agüero"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+              "quote": "Sergio Agüero in FIFA 22 … 87 | ST | Agüero … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/153079/sergio-aguero/220002",
+              "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: FC Barcelona | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-aguero"
+          ],
+          "prompt": "كم كان تقييم أغويرو في FIFA 22؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754909306-9566be43edd7.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mesut-ozil-fifa-16",
+          "difficulty": "medium",
+          "brief": "Mesut Özil's ordinary launch card in FIFA 16, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أوزيل",
+            "Mesut Özil"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+              "quote": "Mesut Özil in FIFA 16 … 87 | CAM | Özil … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176635/mesut-ozil/160002",
+              "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-mesut-ozil"
+          ],
+          "prompt": "كم كان تقييم أوزيل في FIFA 16؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754910979-136e41a5d3b3.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mesut-ozil-fifa-18",
+          "difficulty": "medium",
+          "brief": "Mesut Özil's ordinary launch card in FIFA 18, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أوزيل",
+            "Mesut Özil"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+              "quote": "Mesut Özil in FIFA 18 … 88 | CAM | ÖZIL … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176635/mesut-ozil/180002",
+              "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-mesut-ozil"
+          ],
+          "prompt": "كم كان تقييم أوزيل في FIFA 18؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754912688-a68cae6c9e57.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mesut-ozil-fifa-19",
+          "difficulty": "medium",
+          "brief": "Mesut Özil's ordinary launch card in FIFA 19, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أوزيل",
+            "Mesut Özil"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+              "quote": "Mesut Özil in FIFA 19 … 86 | CAM | ÖZIL … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176635/mesut-ozil/190002",
+              "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-mesut-ozil"
+          ],
+          "prompt": "كم كان تقييم أوزيل في FIFA 19؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754913633-6eee7d48fbc3.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "wayne-rooney-fifa-15",
+          "difficulty": "medium",
+          "brief": "Wayne Rooney's ordinary launch card in FIFA 15, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "روني",
+            "Wayne Rooney"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/54050-wayne-rooney/",
+              "quote": "Wayne Rooney in FIFA 15 … 86 | ST | Rooney … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/54050/wayne-rooney/150002",
+              "quote": "long_name: Wayne Mark Rooney | club_name: Manchester United | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-wayne-rooney"
+          ],
+          "prompt": "كم كان تقييم روني في FIFA 15؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754915312-a0297c737447.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "wayne-rooney-fifa-19",
+          "difficulty": "medium",
+          "brief": "Wayne Rooney's ordinary launch card in FIFA 19, rated 80 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "روني",
+            "Wayne Rooney"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/54050-wayne-rooney/",
+              "quote": "Wayne Rooney in FIFA 19 … 80 | ST | ROONEY … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/54050/wayne-rooney/190002",
+              "quote": "long_name: Wayne Mark Rooney | club_name: D.C. United | overall: 80"
+            }
+          ],
+          "tags": [
+            "old-card-wayne-rooney"
+          ],
+          "prompt": "كم كان تقييم روني في FIFA 19؟",
+          "correctValue": 80,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754917026-4c336390acb5.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "arjen-robben-fifa-15",
+          "difficulty": "medium",
+          "brief": "Arjen Robben's ordinary launch card in FIFA 15, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "روبن",
+            "Arjen Robben"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/9014-arjen-robben/",
+              "quote": "Arjen Robben in FIFA 15 … 90 | RM | Robben … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/9014/arjen-robben/150002",
+              "quote": "long_name: Arjen Robben | club_name: FC Bayern München | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-arjen-robben"
+          ],
+          "prompt": "كم كان تقييم روبن في FIFA 15؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754918804-d9cf23c0ad3c.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "arjen-robben-fifa-18",
+          "difficulty": "medium",
+          "brief": "Arjen Robben's ordinary launch card in FIFA 18, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "روبن",
+            "Arjen Robben"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/9014-arjen-robben/",
+              "quote": "Arjen Robben in FIFA 18 … 88 | RM | ROBBEN … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/9014/arjen-robben/180002",
+              "quote": "long_name: Arjen Robben | club_name: FC Bayern München | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-arjen-robben"
+          ],
+          "prompt": "كم كان تقييم روبن في FIFA 18؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754921423-9ccb088b41dc.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "arjen-robben-fifa-19",
+          "difficulty": "medium",
+          "brief": "Arjen Robben's ordinary launch card in FIFA 19, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "روبن",
+            "Arjen Robben"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/9014-arjen-robben/",
+              "quote": "Arjen Robben in FIFA 19 … 85 | RM | ROBBEN … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/9014/arjen-robben/190002",
+              "quote": "long_name: Arjen Robben | club_name: FC Bayern München | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-arjen-robben"
+          ],
+          "prompt": "كم كان تقييم روبن في FIFA 19؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754922248-f1cd9796631d.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "philippe-coutinho-fifa-15",
+          "difficulty": "hard",
+          "brief": "Philippe Coutinho's ordinary launch card in FIFA 15, rated 81 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كوتينيو",
+            "Philippe Coutinho"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+              "quote": "Philippe Coutinho in FIFA 15 … 81 | CAM | Coutinho … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189242/philippe-coutinho-correia/150002",
+              "quote": "long_name: Philippe Coutinho Correia | club_name: Liverpool | overall: 81"
+            }
+          ],
+          "tags": [
+            "old-card-philippe-coutinho"
+          ],
+          "prompt": "كم كان تقييم كوتينيو في FIFA 15؟",
+          "correctValue": 81,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754923900-8b1e3f08e93f.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "philippe-coutinho-fifa-16",
+          "difficulty": "hard",
+          "brief": "Philippe Coutinho's ordinary launch card in FIFA 16, rated 84 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كوتينيو",
+            "Philippe Coutinho"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+              "quote": "Philippe Coutinho in FIFA 16 … 84 | CAM | Coutinho … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189242/philippe-coutinho-correia/160002",
+              "quote": "long_name: Philippe Coutinho Correia | club_name: Liverpool | overall: 84"
+            }
+          ],
+          "tags": [
+            "old-card-philippe-coutinho"
+          ],
+          "prompt": "كم كان تقييم كوتينيو في FIFA 16؟",
+          "correctValue": 84,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754924872-df5db26a244a.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "philippe-coutinho-fifa-21",
+          "difficulty": "hard",
+          "brief": "Philippe Coutinho's ordinary launch card in FIFA 21, rated 83 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كوتينيو",
+            "Philippe Coutinho"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+              "quote": "Philippe Coutinho in FIFA 21 … 83 | CAM | COUTINHO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189242/philippe-coutinho-correia/210002",
+              "quote": "long_name: Philippe Coutinho Correia | club_name: FC Barcelona | overall: 83"
+            }
+          ],
+          "tags": [
+            "old-card-philippe-coutinho"
+          ],
+          "prompt": "كم كان تقييم كوتينيو في FIFA 21؟",
+          "correctValue": 83,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754927486-6ffc0b974235.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paulo-dybala-fifa-17",
+          "difficulty": "hard",
+          "brief": "Paulo Dybala's ordinary launch card in FIFA 17, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 17 … 85 | ST | DYBALA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/211110/paulo-dybala/170002",
+              "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-paulo-dybala"
+          ],
+          "prompt": "كم كان تقييم ديبالا في FIFA 17؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754930280-a07925fd449e.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paulo-dybala-fifa-19",
+          "difficulty": "hard",
+          "brief": "Paulo Dybala's ordinary launch card in FIFA 19, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 19 … 89 | CAM | DYBALA … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/211110/paulo-dybala/190002",
+              "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-paulo-dybala"
+          ],
+          "prompt": "كم كان تقييم ديبالا في FIFA 19؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754931132-3a33ea605c48.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paulo-dybala-fifa-21",
+          "difficulty": "hard",
+          "brief": "Paulo Dybala's ordinary launch card in FIFA 21, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 21 … 88 | CF | DYBALA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/211110/paulo-dybala/210002",
+              "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-paulo-dybala"
+          ],
+          "prompt": "كم كان تقييم ديبالا في FIFA 21؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754932919-aa305522a877.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "riyad-mahrez-fifa-18",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's ordinary launch card in FIFA 18, rated 83 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 18 … 83 | RM | MAHREZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/204485/riyad-mahrez/180002",
+              "quote": "long_name: Riyad Mahrez | club_name: Leicester City | overall: 83"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez"
+          ],
+          "prompt": "كم كان تقييم رياض محرز في FIFA 18؟",
+          "correctValue": 83,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754935578-cf3c66c5ab49.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "riyad-mahrez-fifa-19",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's ordinary launch card in FIFA 19, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 19 … 85 | RW | MAHREZ … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/204485/riyad-mahrez/190002",
+              "quote": "long_name: Riyad Mahrez | club_name: Manchester City | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez"
+          ],
+          "prompt": "كم كان تقييم رياض محرز في FIFA 19؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754936478-40031bd22206.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "riyad-mahrez-fifa-20",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's ordinary launch card in FIFA 20, rated 84 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 20 … 84 | RW | MAHREZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/204485/riyad-mahrez/200002",
+              "quote": "long_name: Riyad Mahrez | club_name: Manchester City | overall: 84"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez"
+          ],
+          "prompt": "كم كان تقييم رياض محرز في FIFA 20؟",
+          "correctValue": 84,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754937308-73f56b5a373f.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "roberto-firmino-fifa-18",
+          "difficulty": "hard",
+          "brief": "Roberto Firmino's ordinary launch card in FIFA 18, rated 83 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "فيرمينو",
+            "Roberto Firmino"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+              "quote": "Roberto Firmino in FIFA 18 … 83 | ST | FIRMINO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/201942/roberto-firmino-barbosa-de-oliveira/180002",
+              "quote": "long_name: Roberto Firmino Barbosa de Oliveira | club_name: Liverpool | overall: 83"
+            }
+          ],
+          "tags": [
+            "old-card-roberto-firmino"
+          ],
+          "prompt": "كم كان تقييم فيرمينو في FIFA 18؟",
+          "correctValue": 83,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754941726-de6462353be7.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "roberto-firmino-fifa-20",
+          "difficulty": "hard",
+          "brief": "Roberto Firmino's ordinary launch card in FIFA 20, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "فيرمينو",
+            "Roberto Firmino"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+              "quote": "Roberto Firmino in FIFA 20 … 86 | CF | FIRMINO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/201942/roberto-firmino-barbosa-de-oliveira/200002",
+              "quote": "long_name: Roberto Firmino Barbosa de Oliveira | club_name: Liverpool | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-roberto-firmino"
+          ],
+          "prompt": "كم كان تقييم فيرمينو في FIFA 20؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754942647-284f262bea7b.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "roberto-firmino-fifa-22",
+          "difficulty": "hard",
+          "brief": "Roberto Firmino's ordinary launch card in FIFA 22, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "فيرمينو",
+            "Roberto Firmino"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+              "quote": "Roberto Firmino in FIFA 22 … 85 | CF | Roberto Firmino … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/201942/roberto-firmino-barbosa-de-oliveira/220002",
+              "quote": "long_name: Roberto Firmino Barbosa de Oliveira | club_name: Liverpool | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-roberto-firmino"
+          ],
+          "prompt": "كم كان تقييم فيرمينو في FIFA 22؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754943487-e30246b3014d.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "son-heung-min-fifa-17",
+          "difficulty": "hard",
+          "brief": "Son Heung-min's ordinary launch card in FIFA 17, rated 78 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سون",
+            "Son Heung-min"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung-min in FIFA 17 … 78 | LM | SON … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/200104/heung-min-son/170002",
+              "quote": "long_name: 손흥민 孙兴慜 | club_name: Tottenham Hotspur | overall: 78"
+            }
+          ],
+          "tags": [
+            "old-card-son-heung-min"
+          ],
+          "prompt": "كم كان تقييم سون في FIFA 17؟",
+          "correctValue": 78,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754944333-ffb89c5e6db4.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "son-heung-min-fifa-18",
+          "difficulty": "hard",
+          "brief": "Son Heung-min's ordinary launch card in FIFA 18, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سون",
+            "Son Heung-min"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung-min in FIFA 18 … 82 | LM | SON … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/200104/heung-min-son/180002",
+              "quote": "long_name: 손흥민 孙兴慜 | club_name: Tottenham Hotspur | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-son-heung-min"
+          ],
+          "prompt": "كم كان تقييم سون في FIFA 18؟",
+          "correctValue": 82,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754945182-2db64cec76f6.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "son-heung-min-fifa-22",
+          "difficulty": "hard",
+          "brief": "Son Heung-min's ordinary launch card in FIFA 22, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سون",
+            "Son Heung-min"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung-min in FIFA 22 … 89 | LM | Son … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/200104/heung-min-son/220002",
+              "quote": "long_name: 손흥민 孙兴慜 | club_name: Tottenham Hotspur | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-son-heung-min"
+          ],
+          "prompt": "كم كان تقييم سون في FIFA 22؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754947820-c26408b1cb13.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "thomas-muller-fifa-17",
+          "difficulty": "hard",
+          "brief": "Thomas Müller's ordinary launch card in FIFA 17, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مولر",
+            "Thomas Müller"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189596-thomas-muller/",
+              "quote": "Thomas Müller in FIFA 17 … 87 | CF | MÜLLER … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189596/thomas-muller/170002",
+              "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-thomas-muller"
+          ],
+          "prompt": "كم كان تقييم مولر في FIFA 17؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754949575-5bf6f653c3f0.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "thomas-muller-fifa-19",
+          "difficulty": "hard",
+          "brief": "Thomas Müller's ordinary launch card in FIFA 19, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مولر",
+            "Thomas Müller"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189596-thomas-muller/",
+              "quote": "Thomas Müller in FIFA 19 … 86 | CF | MÜLLER … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189596/thomas-muller/190002",
+              "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-thomas-muller"
+          ],
+          "prompt": "كم كان تقييم مولر في FIFA 19؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754950686-410b3ebbb238.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "thomas-muller-fifa-21",
+          "difficulty": "hard",
+          "brief": "Thomas Müller's ordinary launch card in FIFA 21, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مولر",
+            "Thomas Müller"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189596-thomas-muller/",
+              "quote": "Thomas Müller in FIFA 21 … 86 | CAM | MÜLLER … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189596/thomas-muller/210002",
+              "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-thomas-muller"
+          ],
+          "prompt": "كم كان تقييم مولر في FIFA 21؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754952469-4fe968495ff3.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "james-rodriguez-fifa-15",
+          "difficulty": "hard",
+          "brief": "James Rodríguez's ordinary launch card in FIFA 15, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "خاميس رودريغيز",
+            "James Rodríguez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/198710-james-rodriguez/",
+              "quote": "James Rodríguez in FIFA 15 … 86 | CAM | Rodríguez … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/198710/james-rodriguez/150002",
+              "quote": "long_name: James David Rodríguez Rubio | club_name: Real Madrid CF | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-james-rodriguez"
+          ],
+          "prompt": "كم كان تقييم خاميس رودريغيز في FIFA 15؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754954219-4ecebe91a5a5.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "james-rodriguez-fifa-19",
+          "difficulty": "hard",
+          "brief": "James Rodríguez's ordinary launch card in FIFA 19, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "خاميس رودريغيز",
+            "James Rodríguez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/198710-james-rodriguez/",
+              "quote": "James Rodríguez in FIFA 19 … 88 | CAM | RODRÍGUEZ … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/198710/james-rodriguez/190002",
+              "quote": "long_name: James David Rodríguez Rubio | club_name: FC Bayern München | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-james-rodriguez"
+          ],
+          "prompt": "كم كان تقييم خاميس رودريغيز في FIFA 19؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754955977-8b19c16034f9.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "james-rodriguez-fifa-20",
+          "difficulty": "hard",
+          "brief": "James Rodríguez's ordinary launch card in FIFA 20, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "خاميس رودريغيز",
+            "James Rodríguez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/198710-james-rodriguez/",
+              "quote": "James Rodríguez in FIFA 20 … 85 | CAM | RODRÍGUEZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/198710/james-rodriguez/200002",
+              "quote": "long_name: James David Rodríguez Rubio | club_name: Real Madrid CF | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-james-rodriguez"
+          ],
+          "prompt": "كم كان تقييم خاميس رودريغيز في FIFA 20؟",
+          "correctValue": 85,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754956871-546042e69f9d.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "angel-di-maria-fifa-19",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's ordinary launch card in FIFA 19, rated 84 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 19 … 84 | RW | DI MARÍA … RARE"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183898/angel-di-maria/190002",
+              "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 84"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria"
+          ],
+          "prompt": "كم كان تقييم دي ماريا في FIFA 19؟",
+          "correctValue": 84,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754961455-1cc1bfd81647.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "angel-di-maria-fifa-21",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's ordinary launch card in FIFA 21, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 21 … 87 | RW | DI MARÍA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183898/angel-di-maria/210002",
+              "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria"
+          ],
+          "prompt": "كم كان تقييم دي ماريا في FIFA 21؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754963281-604120ebca8a.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "angel-di-maria-fifa-22",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's ordinary launch card in FIFA 22, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 22 … 87 | RW | Di María … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183898/angel-di-maria/220002",
+              "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria"
+          ],
+          "prompt": "كم كان تقييم دي ماريا في FIFA 22؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754964184-4ce681f611a7.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "franck-ribery-fifa-16",
+          "difficulty": "hard",
+          "brief": "Franck Ribéry's ordinary launch card in FIFA 16, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ريبيري",
+            "Franck Ribéry"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/156616-franck-ribery/",
+              "quote": "Franck Ribéry in FIFA 16 … 87 | LM | Ribéry … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/156616/franck-ribery/160002",
+              "quote": "long_name: Franck Bilal Ribéry | club_name: FC Bayern München | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-franck-ribery"
+          ],
+          "prompt": "كم كان تقييم ريبيري في FIFA 16؟",
+          "correctValue": 87,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754965964-c49ef0c2204f.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "franck-ribery-fifa-18",
+          "difficulty": "hard",
+          "brief": "Franck Ribéry's ordinary launch card in FIFA 18, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ريبيري",
+            "Franck Ribéry"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/156616-franck-ribery/",
+              "quote": "Franck Ribéry in FIFA 18 … 86 | LM | RIBÉRY … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/156616/franck-ribery/180002",
+              "quote": "long_name: Franck Bilal Ribéry | club_name: FC Bayern München | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-franck-ribery"
+          ],
+          "prompt": "كم كان تقييم ريبيري في FIFA 18؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754967742-8a548deafc34.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "franck-ribery-fifa-21",
+          "difficulty": "hard",
+          "brief": "Franck Ribéry's ordinary launch card in FIFA 21, rated 81 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ريبيري",
+            "Franck Ribéry"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/156616-franck-ribery/",
+              "quote": "Franck Ribéry in FIFA 21 … 81 | CF | RIBÉRY … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/156616/franck-ribery/210002",
+              "quote": "long_name: Franck Bilal Ribéry | club_name: Fiorentina | overall: 81"
+            }
+          ],
+          "tags": [
+            "old-card-franck-ribery"
+          ],
+          "prompt": "كم كان تقييم ريبيري في FIFA 21؟",
+          "correctValue": 81,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          },
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754968613-adc2707224fe.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "card-edition",
+      "name": "البطاقة من أي جزء؟",
+      "description": "البطاقة كاملة والسؤال «هذي البطاقة من أي جزء؟». الخيارات أجزاء ثانية لنفس اللاعب، والأقرب أول. السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/old-cards.json). بدون أسعار.",
+      "playerSolve": "شكل البطاقة والنادي والتقييم مع بعض يحددون الجزء",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام والصور جاهزة ومرفوعة (2027-01-01): تنتظر موافقته على الفتح.",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 75,
+      "bank": [
+        {
+          "key": "cristiano-ronaldo-fifa-15",
+          "difficulty": "easy",
+          "brief": "Cristiano Ronaldo's ordinary launch card in FIFA 15, rated 92 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رونالدو",
+            "Cristiano Ronaldo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+              "quote": "Cristiano Ronaldo in FIFA 15 … 92 | LW | Cristiano Ronaldo … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/20801/c-ronaldo-dos-santos-aveiro/150002",
+              "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Real Madrid CF | overall: 92"
+            }
+          ],
+          "tags": [
+            "old-card-cristiano-ronaldo"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 15",
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 93",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 94",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 93"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754773679-97ff61fe198e.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "cristiano-ronaldo-fifa-16",
+          "difficulty": "easy",
+          "brief": "Cristiano Ronaldo's ordinary launch card in FIFA 16, rated 93 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رونالدو",
+            "Cristiano Ronaldo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+              "quote": "Cristiano Ronaldo in FIFA 16 … 93 | LW | Cristiano Ronaldo … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/20801/c-ronaldo-dos-santos-aveiro/160002",
+              "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Real Madrid CF | overall: 93"
+            }
+          ],
+          "tags": [
+            "old-card-cristiano-ronaldo"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 92",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 94",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 93"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754774867-64f106b71ab2.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "lionel-messi-fifa-17",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's ordinary launch card in FIFA 17, rated 93 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 17 … 93 | RW | MESSI … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/158023/lionel-messi/170002",
+              "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 93"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 94",
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 93",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 94"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754781781-67ba92964122.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "lionel-messi-fifa-20",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's ordinary launch card in FIFA 20, rated 94 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 20 … 94 | RW | MESSI … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/158023/lionel-messi/200002",
+              "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: FC Barcelona | overall: 94"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 17",
+            "FIFA 16"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 93",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 93",
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 94"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754782694-8c18dfbbc855.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "neymar-fifa-16",
+          "difficulty": "easy",
+          "brief": "Neymar's ordinary launch card in FIFA 16, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 16 … 88 | LW | Neymar … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/190871/neymar-da-silva-santos-jr/160002",
+              "quote": "long_name: Neymar da Silva Santos Júnior | club_name: FC Barcelona | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-neymar"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 20",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 92",
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 91"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754786253-f91a144226c9.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "neymar-fifa-20",
+          "difficulty": "easy",
+          "brief": "Neymar's ordinary launch card in FIFA 20, rated 92 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 20 … 92 | LW | NEYMAR JR … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/190871/neymar-da-silva-santos-jr/200002",
+              "quote": "long_name: Neymar da Silva Santos Júnior | club_name: Paris Saint-Germain | overall: 92"
+            }
+          ],
+          "tags": [
+            "old-card-neymar"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 16"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 91",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 91",
+            "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 88"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754787965-3f7e5fbf974a.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kylian-mbappe-fifa-21",
+          "difficulty": "easy",
+          "brief": "Kylian Mbappé's ordinary launch card in FIFA 21, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مبابي",
+            "Kylian Mbappé"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+              "quote": "Kylian Mbappé in FIFA 21 … 90 | ST | MBAPPÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/231747/kylian-mbappe/210002",
+              "quote": "long_name: Kylian Mbappé Lottin | club_name: Paris Saint-Germain | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-kylian-mbappe"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 91",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 71"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754793095-95a7963286f1.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kylian-mbappe-fifa-22",
+          "difficulty": "easy",
+          "brief": "Kylian Mbappé's ordinary launch card in FIFA 22, rated 91 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مبابي",
+            "Kylian Mbappé"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+              "quote": "Kylian Mbappé in FIFA 22 … 91 | ST | Mbappé … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/231747/kylian-mbappe/220002",
+              "quote": "long_name: Kylian Mbappé Lottin | club_name: Paris Saint-Germain | overall: 91"
+            }
+          ],
+          "tags": [
+            "old-card-kylian-mbappe"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 90",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 71"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754793981-7275b2046191.webp",
+            "pageUrl": "https://www.fut.gg/players/231747-kylian-mbappe/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mohamed-salah-fifa-16",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's ordinary launch card in FIFA 16, rated 80 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 16 … 80 | RW | Salah … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/209331/mohamed-salah/160002",
+              "quote": "long_name: Mohamed Salah Ghaly | club_name: Roma | overall: 80"
+            }
+          ],
+          "tags": [
+            "old-card-mohamed-salah"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 81",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 90",
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 90"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754794857-734f406c6fbc.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mohamed-salah-fifa-17",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's ordinary launch card in FIFA 17, rated 81 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 17 … 81 | RW | SALAH … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/209331/mohamed-salah/170002",
+              "quote": "long_name: Mohamed Salah Ghaly | club_name: Roma | overall: 81"
+            }
+          ],
+          "tags": [
+            "old-card-mohamed-salah"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 20",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 80",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 90",
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 90"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754795713-61aec5497d87.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "karim-benzema-fifa-15",
+          "difficulty": "easy",
+          "brief": "Karim Benzema's ordinary launch card in FIFA 15, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بنزيما",
+            "Karim Benzema"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/165153-karim-benzema/",
+              "quote": "Karim Benzema in FIFA 15 … 85 | ST | BENZEMA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/165153/karim-benzema/150002",
+              "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-karim-benzema"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 15",
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754801578-eb6c5626642c.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "karim-benzema-fifa-21",
+          "difficulty": "easy",
+          "brief": "Karim Benzema's ordinary launch card in FIFA 21, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بنزيما",
+            "Karim Benzema"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/165153-karim-benzema/",
+              "quote": "Karim Benzema in FIFA 21 … 89 | CF | BENZEMA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/165153/karim-benzema/210002",
+              "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-karim-benzema"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754805033-7284754bf372.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luka-modric-fifa-20",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's ordinary launch card in FIFA 20, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 20 … 90 | CM | MODRIĆ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/177003/luka-modric/200002",
+              "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754809284-21029b202470.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luka-modric-fifa-22",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's ordinary launch card in FIFA 22, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 22 … 87 | CM | Modrić … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/177003/luka-modric/220002",
+              "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 90",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754811083-7bd0b7293a76.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-ramos-fifa-21",
+          "difficulty": "easy",
+          "brief": "Sergio Ramos's ordinary launch card in FIFA 21, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "راموس",
+            "Sergio Ramos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+              "quote": "Sergio Ramos in FIFA 21 … 89 | CB | RAMOS … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/155862/sergio-ramos-garcia/210002",
+              "quote": "long_name: Sergio Ramos García | club_name: Real Madrid CF | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-ramos"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17",
+            "FIFA 16"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754815271-eb243b7f0937.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-ramos-fifa-22",
+          "difficulty": "easy",
+          "brief": "Sergio Ramos's ordinary launch card in FIFA 22, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "راموس",
+            "Sergio Ramos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+              "quote": "Sergio Ramos in FIFA 22 … 88 | CB | Sergio Ramos … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/155862/sergio-ramos-garcia/220002",
+              "quote": "long_name: Sergio Ramos García | club_name: Paris Saint-Germain | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-ramos"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 89",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 89",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 89"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754816094-26e6183a3913.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kevin-de-bruyne-fifa-15",
+          "difficulty": "easy",
+          "brief": "Kevin De Bruyne's ordinary launch card in FIFA 15, rated 81 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي بروين",
+            "Kevin De Bruyne"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+              "quote": "Kevin De Bruyne in FIFA 15 … 81 | CAM | De Bruyne … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/192985/kevin-de-bruyne/150002",
+              "quote": "long_name: Kevin De Bruyne | club_name: VfL Wolfsburg | overall: 81"
+            }
+          ],
+          "tags": [
+            "old-card-kevin-de-bruyne"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 15",
+            "FIFA 17",
+            "FIFA 20",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 88",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 91",
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 91"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754816936-64a6d49b82c4.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kevin-de-bruyne-fifa-17",
+          "difficulty": "easy",
+          "brief": "Kevin De Bruyne's ordinary launch card in FIFA 17, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي بروين",
+            "Kevin De Bruyne"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+              "quote": "Kevin De Bruyne in FIFA 17 … 88 | CAM | DE BRUYNE … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/192985/kevin-de-bruyne/170002",
+              "quote": "long_name: Kevin De Bruyne | club_name: Manchester City | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-kevin-de-bruyne"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 91",
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 91",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 91"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754817791-d49ed8834efc.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "robert-lewandowski-fifa-16",
+          "difficulty": "easy",
+          "brief": "Robert Lewandowski's ordinary launch card in FIFA 16, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ليفاندوفسكي",
+            "Robert Lewandowski"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+              "quote": "Robert Lewandowski in FIFA 16 … 87 | ST | Lewandowski … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/188545/robert-lewandowski/160002",
+              "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-robert-lewandowski"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 90",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754822934-e02d0ebc0d6b.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "robert-lewandowski-fifa-21",
+          "difficulty": "easy",
+          "brief": "Robert Lewandowski's ordinary launch card in FIFA 21, rated 91 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ليفاندوفسكي",
+            "Robert Lewandowski"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+              "quote": "Robert Lewandowski in FIFA 21 … 91 | ST | LEWANDOWSKI … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/188545/robert-lewandowski/210002",
+              "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 91"
+            }
+          ],
+          "tags": [
+            "old-card-robert-lewandowski"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 92",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 90"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754825486-52f3c82b712e.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luis-suarez-fifa-17",
+          "difficulty": "easy",
+          "brief": "Luis Suárez's ordinary launch card in FIFA 17, rated 92 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سواريز",
+            "Luis Suárez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176580-luis-suarez/",
+              "quote": "Luis Suárez in FIFA 17 … 92 | ST | SUÁREZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176580/luis-suarez/170002",
+              "quote": "long_name: Luis Alberto Suárez Díaz | club_name: FC Barcelona | overall: 92"
+            }
+          ],
+          "tags": [
+            "old-card-luis-suarez"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 90",
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754828907-10eaab7c22ae.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luis-suarez-fifa-20",
+          "difficulty": "easy",
+          "brief": "Luis Suárez's ordinary launch card in FIFA 20, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سواريز",
+            "Luis Suárez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176580-luis-suarez/",
+              "quote": "Luis Suárez in FIFA 20 … 89 | ST | SUÁREZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176580/luis-suarez/200002",
+              "quote": "long_name: Luis Alberto Suárez Díaz | club_name: FC Barcelona | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-luis-suarez"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 15"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 92",
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 90",
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 89"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754830645-2553cf24e1be.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "toni-kroos-fifa-21",
+          "difficulty": "medium",
+          "brief": "Toni Kroos's ordinary launch card in FIFA 21, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كروس",
+            "Toni Kroos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/182521-toni-kroos/",
+              "quote": "Toni Kroos in FIFA 21 … 88 | CM | KROOS … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/182521/toni-kroos/210002",
+              "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-toni-kroos"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754835959-47ae49f30eda.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "toni-kroos-fifa-22",
+          "difficulty": "medium",
+          "brief": "Toni Kroos's ordinary launch card in FIFA 22, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كروس",
+            "Toni Kroos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/182521-toni-kroos/",
+              "quote": "Toni Kroos in FIFA 22 … 88 | CM | Kroos … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/182521/toni-kroos/220002",
+              "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-toni-kroos"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754836866-b8a05b7558c0.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "eden-hazard-fifa-15",
+          "difficulty": "medium",
+          "brief": "Eden Hazard's ordinary launch card in FIFA 15, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هازارد",
+            "Eden Hazard"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183277-eden-hazard/",
+              "quote": "Eden Hazard in FIFA 15 … 88 | LM | Hazard … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183277/eden-hazard/150002",
+              "quote": "long_name: Eden Hazard | club_name: Chelsea | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-eden-hazard"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 15",
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 91"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754837711-9ed7c76cc3de.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "eden-hazard-fifa-16",
+          "difficulty": "medium",
+          "brief": "Eden Hazard's ordinary launch card in FIFA 16, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هازارد",
+            "Eden Hazard"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183277-eden-hazard/",
+              "quote": "Eden Hazard in FIFA 16 … 89 | LM | Hazard … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183277/eden-hazard/160002",
+              "quote": "long_name: Eden Hazard | club_name: Chelsea | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-eden-hazard"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 91"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754838583-1e64b5a4ceb6.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paul-pogba-fifa-17",
+          "difficulty": "medium",
+          "brief": "Paul Pogba's ordinary launch card in FIFA 17, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بوغبا",
+            "Paul Pogba"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/195864-paul-pogba/",
+              "quote": "Paul Pogba in FIFA 17 … 88 | CM | POGBA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/195864/paul-pogba/170002",
+              "quote": "long_name: Paul Pogba | club_name: Manchester United | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-paul-pogba"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754844853-e294546d982f.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paul-pogba-fifa-22",
+          "difficulty": "medium",
+          "brief": "Paul Pogba's ordinary launch card in FIFA 22, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بوغبا",
+            "Paul Pogba"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/195864-paul-pogba/",
+              "quote": "Paul Pogba in FIFA 22 … 87 | CM | Pogba … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/195864/paul-pogba/220002",
+              "quote": "long_name: Paul Pogba | club_name: Manchester United | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-paul-pogba"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754847463-a2896b2087a8.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "zlatan-ibrahimovic-fifa-21",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović's ordinary launch card in FIFA 21, rated 83 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إبراهيموفيتش",
+            "Zlatan Ibrahimović"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+              "quote": "Zlatan Ibrahimović in FIFA 21 … 83 | ST | IBRAHIMOVIĆ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41236/zlatan-ibrahimovic/210002",
+              "quote": "long_name: Zlatan Ibrahimović | club_name: AC Milan | overall: 83"
+            }
+          ],
+          "tags": [
+            "old-card-zlatan-ibrahimovic"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 17",
+            "FIFA 16"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 84",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 90",
+            "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 89"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754851684-6993e6f662f0.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "zlatan-ibrahimovic-fifa-22",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović's ordinary launch card in FIFA 22, rated 84 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إبراهيموفيتش",
+            "Zlatan Ibrahimović"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+              "quote": "Zlatan Ibrahimović in FIFA 22 … 84 | ST | Ibrahimović … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41236/zlatan-ibrahimovic/220002",
+              "quote": "long_name: Zlatan Ibrahimović | club_name: AC Milan | overall: 84"
+            }
+          ],
+          "tags": [
+            "old-card-zlatan-ibrahimovic"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 17",
+            "FIFA 16"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 83",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 90",
+            "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 89"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754852613-321bf95ee6c9.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gareth-bale-fifa-15",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's ordinary launch card in FIFA 15, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 15 … 87 | RM | Bale … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/173731/gareth-bale/150002",
+              "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 15",
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 90",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 85"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754853576-18820199ce36.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gareth-bale-fifa-16",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's ordinary launch card in FIFA 16, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 16 … 87 | RM | Bale … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/173731/gareth-bale/160002",
+              "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 90",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 85"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754854441-37c3d50a7d40.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "antoine-griezmann-fifa-20",
+          "difficulty": "medium",
+          "brief": "Antoine Griezmann's ordinary launch card in FIFA 20, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "غريزمان",
+            "Antoine Griezmann"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+              "quote": "Antoine Griezmann in FIFA 20 … 89 | CF | GRIEZMANN … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/194765/antoine-griezmann/200002",
+              "quote": "long_name: Antoine Griezmann | club_name: FC Barcelona | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-antoine-griezmann"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 22 كانت بنادي ثاني وتقييمها 85",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 88"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754861374-5a54962eb7ab.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "antoine-griezmann-fifa-21",
+          "difficulty": "medium",
+          "brief": "Antoine Griezmann's ordinary launch card in FIFA 21, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "غريزمان",
+            "Antoine Griezmann"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+              "quote": "Antoine Griezmann in FIFA 21 … 87 | ST | GRIEZMANN … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/194765/antoine-griezmann/210002",
+              "quote": "long_name: Antoine Griezmann | club_name: FC Barcelona | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-antoine-griezmann"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 22 كانت بنادي ثاني وتقييمها 85",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 88"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754862547-6692a1ecd03d.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "ngolo-kante-fifa-22",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's ordinary launch card in FIFA 22, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 22 … 90 | CDM | Kanté … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/215914/ngolo-kante/220002",
+              "quote": "long_name: N'Golo Kanté | club_name: Chelsea | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-ngolo-kante"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 81"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754867719-3ce498a7d922.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "virgil-van-dijk-fifa-17",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk's ordinary launch card in FIFA 17, rated 79 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 17 … 79 | CB | VAN DIJK … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/203376/virgil-van-dijk/170002",
+              "quote": "long_name: Virgil van Dijk | club_name: Southampton | overall: 79"
+            }
+          ],
+          "tags": [
+            "old-card-virgil-van-dijk"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 90",
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 90",
+            "بطاقته في FIFA 22 كانت بنادي ثاني وتقييمها 89"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754868518-740c60a3781e.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "virgil-van-dijk-fifa-20",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk's ordinary launch card in FIFA 20, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 20 … 90 | CB | VAN DIJK … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/203376/virgil-van-dijk/200002",
+              "quote": "long_name: Virgil van Dijk | club_name: Liverpool | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-virgil-van-dijk"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 90",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 79"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754870284-b2a4479b5273.webp",
+            "pageUrl": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sadio-mane-fifa-21",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's ordinary launch card in FIFA 21, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 21 … 90 | LW | MANÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/208722/sadio-mane/210002",
+              "quote": "long_name: Sadio Mané | club_name: Liverpool | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-sadio-mane"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 79"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754876779-211ef050c9d9.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sadio-mane-fifa-22",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's ordinary launch card in FIFA 22, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 22 … 89 | LW | Mané … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/208722/sadio-mane/220002",
+              "quote": "long_name: Sadio Mané | club_name: Liverpool | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-sadio-mane"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 90",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 79"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754877627-b536926125f2.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "harry-kane-fifa-16",
+          "difficulty": "medium",
+          "brief": "Harry Kane's ordinary launch card in FIFA 16, rated 78 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 16 … 78 | ST | Kane … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202126/harry-kane/160002",
+              "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 78"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 84",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754878497-952356662e85.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "harry-kane-fifa-17",
+          "difficulty": "medium",
+          "brief": "Harry Kane's ordinary launch card in FIFA 17, rated 84 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 17 … 84 | ST | KANE … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202126/harry-kane/170002",
+              "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 84"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 20",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 78",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754879388-10566d9d43b1.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "raheem-sterling-fifa-21",
+          "difficulty": "medium",
+          "brief": "Raheem Sterling's ordinary launch card in FIFA 21, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ستيرلينغ",
+            "Raheem Sterling"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+              "quote": "Raheem Sterling in FIFA 21 … 88 | LW | STERLING … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202652/raheem-sterling/210002",
+              "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-raheem-sterling"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 82"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754887379-5db30fe7d6b8.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "raheem-sterling-fifa-22",
+          "difficulty": "medium",
+          "brief": "Raheem Sterling's ordinary launch card in FIFA 22, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ستيرلينغ",
+            "Raheem Sterling"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+              "quote": "Raheem Sterling in FIFA 22 … 88 | LW | Sterling … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202652/raheem-sterling/220002",
+              "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-raheem-sterling"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 82"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754888268-7e1b4687f939.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "marcelo-fifa-15",
+          "difficulty": "medium",
+          "brief": "Marcelo's ordinary launch card in FIFA 15, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مارسيلو",
+            "Marcelo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+              "quote": "Marcelo in FIFA 15 … 82 | LB | Marcelo … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176676/marcelo-vieira-da-silva/150002",
+              "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-marcelo"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 15",
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 83",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 85"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754889182-4af1d4cab860.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "marcelo-fifa-20",
+          "difficulty": "medium",
+          "brief": "Marcelo's ordinary launch card in FIFA 20, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مارسيلو",
+            "Marcelo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+              "quote": "Marcelo in FIFA 20 … 85 | LB | MARCELO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176676/marcelo-vieira-da-silva/200002",
+              "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-marcelo"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 83",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 80",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 86"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754892608-eca09cf3c28a.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gerard-pique-fifa-21",
+          "difficulty": "medium",
+          "brief": "Gerard Piqué's ordinary launch card in FIFA 21, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيكيه",
+            "Gerard Piqué"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+              "quote": "Gerard Piqué in FIFA 21 … 86 | CB | PIQUÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/152729/gerard-pique-bernabeu/210002",
+              "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-gerard-pique"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 84",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 86"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754898088-ecb73c9029db.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gerard-pique-fifa-22",
+          "difficulty": "medium",
+          "brief": "Gerard Piqué's ordinary launch card in FIFA 22, rated 84 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيكيه",
+            "Gerard Piqué"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+              "quote": "Gerard Piqué in FIFA 22 … 84 | CB | Piqué … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/152729/gerard-pique-bernabeu/220002",
+              "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 84"
+            }
+          ],
+          "tags": [
+            "old-card-gerard-pique"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 86"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754898922-b8b504a687d9.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "andres-iniesta-fifa-15",
+          "difficulty": "medium",
+          "brief": "Andrés Iniesta's ordinary launch card in FIFA 15, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إنييستا",
+            "Andrés Iniesta"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+              "quote": "Andrés Iniesta in FIFA 15 … 89 | CM | INIESTA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41/andres-iniesta-lujan/150002",
+              "quote": "long_name: Andrés Iniesta Luján | club_name: FC Barcelona | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-andres-iniesta"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 15",
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 83"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754899760-a7651fb4b6d8.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "andres-iniesta-fifa-16",
+          "difficulty": "medium",
+          "brief": "Andrés Iniesta's ordinary launch card in FIFA 16, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إنييستا",
+            "Andrés Iniesta"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+              "quote": "Andrés Iniesta in FIFA 16 … 88 | CM | Iniesta … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41/andres-iniesta-lujan/160002",
+              "quote": "long_name: Andrés Iniesta Luján | club_name: FC Barcelona | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-andres-iniesta"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 15",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 83"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754900594-ab66d162ab3a.webp",
+            "pageUrl": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-aguero-fifa-17",
+          "difficulty": "medium",
+          "brief": "Sergio Agüero's ordinary launch card in FIFA 17, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أغويرو",
+            "Sergio Agüero"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+              "quote": "Sergio Agüero in FIFA 17 … 89 | ST | AGÜERO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/153079/sergio-aguero/170002",
+              "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: Manchester City | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-aguero"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 89"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754906668-eef629dfd1e4.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-aguero-fifa-20",
+          "difficulty": "medium",
+          "brief": "Sergio Agüero's ordinary launch card in FIFA 20, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أغويرو",
+            "Sergio Agüero"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+              "quote": "Sergio Agüero in FIFA 20 … 89 | ST | AGÜERO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/153079/sergio-aguero/200002",
+              "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: Manchester City | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-aguero"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 17",
+            "FIFA 16"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754907685-ac8d181eadcc.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mesut-ozil-fifa-15",
+          "difficulty": "medium",
+          "brief": "Mesut Özil's ordinary launch card in FIFA 15, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أوزيل",
+            "Mesut Özil"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+              "quote": "Mesut Özil in FIFA 15 … 86 | CAM | Özil … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176635/mesut-ozil/150002",
+              "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-mesut-ozil"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 15",
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 84"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754910104-d4f9d48aa181.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mesut-ozil-fifa-20",
+          "difficulty": "medium",
+          "brief": "Mesut Özil's ordinary launch card in FIFA 20, rated 84 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أوزيل",
+            "Mesut Özil"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+              "quote": "Mesut Özil in FIFA 20 … 84 | CAM | ÖZIL … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176635/mesut-ozil/200002",
+              "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 84"
+            }
+          ],
+          "tags": [
+            "old-card-mesut-ozil"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 15"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 86"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754914494-d5845123a255.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "wayne-rooney-fifa-16",
+          "difficulty": "medium",
+          "brief": "Wayne Rooney's ordinary launch card in FIFA 16, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "روني",
+            "Wayne Rooney"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/54050-wayne-rooney/",
+              "quote": "Wayne Rooney in FIFA 16 … 86 | ST | Rooney … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/54050/wayne-rooney/160002",
+              "quote": "long_name: Wayne Mark Rooney | club_name: Manchester United | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-wayne-rooney"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 21",
+            "FIFA 19"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 77",
+            "بطاقته في FIFA 19 كانت بنادي ثاني وتقييمها 80"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754916187-e010e5889c5a.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "wayne-rooney-fifa-21",
+          "difficulty": "medium",
+          "brief": "Wayne Rooney's ordinary launch card in FIFA 21, rated 77 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "روني",
+            "Wayne Rooney"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/54050-wayne-rooney/",
+              "quote": "Wayne Rooney in FIFA 21 … 77 | CAM | ROONEY … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/54050/wayne-rooney/210002",
+              "quote": "long_name: Wayne Mark Rooney | club_name: Derby County | overall: 77"
+            }
+          ],
+          "tags": [
+            "old-card-wayne-rooney"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 19"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 86",
+            "بطاقته في FIFA 15 كانت بنادي ثاني وتقييمها 86",
+            "بطاقته في FIFA 19 كانت بنادي ثاني وتقييمها 80"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754917985-2d7ea434db8a.webp",
+            "pageUrl": "https://www.fut.gg/players/54050-wayne-rooney/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "arjen-robben-fifa-16",
+          "difficulty": "medium",
+          "brief": "Arjen Robben's ordinary launch card in FIFA 16, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "روبن",
+            "Arjen Robben"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/9014-arjen-robben/",
+              "quote": "Arjen Robben in FIFA 16 … 90 | RM | Robben … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/9014/arjen-robben/160002",
+              "quote": "long_name: Arjen Robben | club_name: FC Bayern München | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-arjen-robben"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 17",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 90",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 80"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754919649-32b67f75582a.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "arjen-robben-fifa-21",
+          "difficulty": "medium",
+          "brief": "Arjen Robben's ordinary launch card in FIFA 21, rated 80 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "روبن",
+            "Arjen Robben"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/9014-arjen-robben/",
+              "quote": "Arjen Robben in FIFA 21 … 80 | RM | ROBBEN … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/9014/arjen-robben/210002",
+              "quote": "long_name: Arjen Robben | club_name: FC Groningen | overall: 80"
+            }
+          ],
+          "tags": [
+            "old-card-arjen-robben"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 15"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 87",
+            "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 90",
+            "بطاقته في FIFA 15 كانت بنادي ثاني وتقييمها 90"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754923075-027ed03bc8c0.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "philippe-coutinho-fifa-17",
+          "difficulty": "hard",
+          "brief": "Philippe Coutinho's ordinary launch card in FIFA 17, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كوتينيو",
+            "Philippe Coutinho"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+              "quote": "Philippe Coutinho in FIFA 17 … 85 | CAM | COUTINHO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189242/philippe-coutinho-correia/170002",
+              "quote": "long_name: Philippe Coutinho Correia | club_name: Liverpool | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-philippe-coutinho"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 84",
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 81",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 86"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754925723-a3c2e1c40e05.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "philippe-coutinho-fifa-20",
+          "difficulty": "hard",
+          "brief": "Philippe Coutinho's ordinary launch card in FIFA 20, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كوتينيو",
+            "Philippe Coutinho"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+              "quote": "Philippe Coutinho in FIFA 20 … 86 | LW | COUTINHO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189242/philippe-coutinho-correia/200002",
+              "quote": "long_name: Philippe Coutinho Correia | club_name: FC Bayern München | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-philippe-coutinho"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 83",
+            "بطاقته في FIFA 22 كانت بنادي ثاني وتقييمها 82",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 85"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754926606-bd322f9666aa.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paulo-dybala-fifa-20",
+          "difficulty": "hard",
+          "brief": "Paulo Dybala's ordinary launch card in FIFA 20, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 20 … 88 | CAM | DYBALA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/211110/paulo-dybala/200002",
+              "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-paulo-dybala"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 85"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754931964-11225e3f6386.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paulo-dybala-fifa-22",
+          "difficulty": "hard",
+          "brief": "Paulo Dybala's ordinary launch card in FIFA 22, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 22 … 87 | CF | Dybala … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/211110/paulo-dybala/220002",
+              "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-paulo-dybala"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 85"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754933812-1bafb1712929.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "riyad-mahrez-fifa-21",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's ordinary launch card in FIFA 21, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 21 … 85 | RW | MAHREZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/204485/riyad-mahrez/210002",
+              "quote": "long_name: Riyad Mahrez | club_name: Manchester City | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 84",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 85"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754938245-52bdb462a67e.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "riyad-mahrez-fifa-22",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's ordinary launch card in FIFA 22, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 22 … 86 | RW | Mahrez … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/204485/riyad-mahrez/220002",
+              "quote": "long_name: Riyad Mahrez | club_name: Manchester City | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 85",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 84",
+            "بطاقته في FIFA 17 كانت بنادي ثاني وتقييمها 85"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754939173-8ff95e59cf34.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "roberto-firmino-fifa-16",
+          "difficulty": "hard",
+          "brief": "Roberto Firmino's ordinary launch card in FIFA 16, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "فيرمينو",
+            "Roberto Firmino"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+              "quote": "Roberto Firmino in FIFA 16 … 82 | CAM | Roberto Firmino … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/201942/roberto-firmino-barbosa-de-oliveira/160002",
+              "quote": "long_name: Roberto Firmino Barbosa de Oliveira | club_name: Liverpool | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-roberto-firmino"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 82",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754939999-53c53752b0d5.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "roberto-firmino-fifa-17",
+          "difficulty": "hard",
+          "brief": "Roberto Firmino's ordinary launch card in FIFA 17, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "فيرمينو",
+            "Roberto Firmino"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+              "quote": "Roberto Firmino in FIFA 17 … 82 | CF | FIRMINO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/201942/roberto-firmino-barbosa-de-oliveira/170002",
+              "quote": "long_name: Roberto Firmino Barbosa de Oliveira | club_name: Liverpool | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-roberto-firmino"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 20",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 82",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754940859-3631993f8142.webp",
+            "pageUrl": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "son-heung-min-fifa-20",
+          "difficulty": "hard",
+          "brief": "Son Heung-min's ordinary launch card in FIFA 20, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سون",
+            "Son Heung-min"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung-min in FIFA 20 … 87 | CF | SON … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/200104/heung-min-son/200002",
+              "quote": "long_name: 손흥민 孙兴慜 | club_name: Tottenham Hotspur | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-son-heung-min"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 78"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754946189-cb12e25bcddd.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "son-heung-min-fifa-21",
+          "difficulty": "hard",
+          "brief": "Son Heung-min's ordinary launch card in FIFA 21, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سون",
+            "Son Heung-min"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung-min in FIFA 21 … 87 | LM | SON … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/200104/heung-min-son/210002",
+              "quote": "long_name: 손흥민 孙兴慜 | club_name: Tottenham Hotspur | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-son-heung-min"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 89",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 78"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754946983-2064eeae7ccb.webp",
+            "pageUrl": "https://www.fut.gg/players/200104-heung-min-son/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "thomas-muller-fifa-15",
+          "difficulty": "hard",
+          "brief": "Thomas Müller's ordinary launch card in FIFA 15, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مولر",
+            "Thomas Müller"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189596-thomas-muller/",
+              "quote": "Thomas Müller in FIFA 15 … 86 | RM | Müller … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189596/thomas-muller/150002",
+              "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-thomas-muller"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 15",
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 86"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754948677-28be61d3dddf.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "thomas-muller-fifa-20",
+          "difficulty": "hard",
+          "brief": "Thomas Müller's ordinary launch card in FIFA 20, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مولر",
+            "Thomas Müller"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189596-thomas-muller/",
+              "quote": "Thomas Müller in FIFA 20 … 86 | CAM | MÜLLER … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189596/thomas-muller/200002",
+              "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-thomas-muller"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754951569-10f7baf36ef0.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "james-rodriguez-fifa-21",
+          "difficulty": "hard",
+          "brief": "James Rodríguez's ordinary launch card in FIFA 21, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "خاميس رودريغيز",
+            "James Rodríguez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/198710-james-rodriguez/",
+              "quote": "James Rodríguez in FIFA 21 … 82 | CAM | RODRÍGUEZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/198710/james-rodriguez/210002",
+              "quote": "long_name: James David Rodríguez Rubio | club_name: Everton | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-james-rodriguez"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 20",
+            "FIFA 16"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 81",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 85",
+            "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754957896-cb9e90e4fc48.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "james-rodriguez-fifa-22",
+          "difficulty": "hard",
+          "brief": "James Rodríguez's ordinary launch card in FIFA 22, rated 81 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "خاميس رودريغيز",
+            "James Rodríguez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/198710-james-rodriguez/",
+              "quote": "James Rodríguez in FIFA 22 … 81 | RW | Rodríguez … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/198710/james-rodriguez/220002",
+              "quote": "long_name: James David Rodríguez Rubio | club_name: Everton | overall: 81"
+            }
+          ],
+          "tags": [
+            "old-card-james-rodriguez"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 22",
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 16"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 82",
+            "بطاقته في FIFA 20 كانت بنادي ثاني وتقييمها 85",
+            "بطاقته في FIFA 16 كانت بنادي ثاني وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754958749-6215a87c3055.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "angel-di-maria-fifa-16",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's ordinary launch card in FIFA 16, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 16 … 85 | CAM | Di María … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183898/angel-di-maria/160002",
+              "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 20",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 20 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754959630-18461920539d.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "angel-di-maria-fifa-20",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's ordinary launch card in FIFA 20, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 20 … 86 | RW | DI MARÍA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183898/angel-di-maria/200002",
+              "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 21",
+            "FIFA 22",
+            "FIFA 17"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 21 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 22 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 87"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754962393-e561877c330c.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "franck-ribery-fifa-15",
+          "difficulty": "hard",
+          "brief": "Franck Ribéry's ordinary launch card in FIFA 15, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ريبيري",
+            "Franck Ribéry"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/156616-franck-ribery/",
+              "quote": "Franck Ribéry in FIFA 15 … 88 | LM | Ribéry … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/156616/franck-ribery/150002",
+              "quote": "long_name: Franck Bilal Ribéry | club_name: FC Bayern München | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-franck-ribery"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 15",
+            "FIFA 16",
+            "FIFA 17",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 17 كانت بنفس النادي وتقييمها 86",
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 81"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754965142-8e9d3648806e.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "franck-ribery-fifa-17",
+          "difficulty": "hard",
+          "brief": "Franck Ribéry's ordinary launch card in FIFA 17, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ريبيري",
+            "Franck Ribéry"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/156616-franck-ribery/",
+              "quote": "Franck Ribéry in FIFA 17 … 86 | LM | RIBÉRY … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/156616/franck-ribery/170002",
+              "quote": "long_name: Franck Bilal Ribéry | club_name: FC Bayern München | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-franck-ribery"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "options": [
+            "FIFA 17",
+            "FIFA 16",
+            "FIFA 15",
+            "FIFA 21"
+          ],
+          "reasons": [
+            "بطاقته في FIFA 16 كانت بنفس النادي وتقييمها 87",
+            "بطاقته في FIFA 15 كانت بنفس النادي وتقييمها 88",
+            "بطاقته في FIFA 21 كانت بنادي ثاني وتقييمها 81"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754966883-ff3aa971f2e1.webp",
+            "pageUrl": "https://www.fut.gg/players/156616-franck-ribery/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "card-edition-quick",
+      "name": "أي جزء هالبطاقة؟",
+      "description": "البطاقة كاملة والسؤال «هذي البطاقة من أي جزء؟»، والجواب رقم الجزء. الأجزاء اللي شكلها ما يتلخبط فقط: 15 و16 و17 و22. السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/old-cards.json). بدون أسعار.",
+      "playerSolve": "تعرف تصميم الجزء من نظرة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام والصور جاهزة ومرفوعة (2027-01-01): تنتظر موافقته على الفتح.",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 32,
+      "bank": [
+        {
+          "key": "cristiano-ronaldo-fifa-17",
+          "difficulty": "easy",
+          "brief": "Cristiano Ronaldo's ordinary launch card in FIFA 17, rated 94 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رونالدو",
+            "Cristiano Ronaldo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+              "quote": "Cristiano Ronaldo in FIFA 17 … 94 | LW | RONALDO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/20801/c-ronaldo-dos-santos-aveiro/170002",
+              "quote": "long_name: Cristiano Ronaldo dos Santos Aveiro | club_name: Real Madrid CF | overall: 94"
+            }
+          ],
+          "tags": [
+            "old-card-cristiano-ronaldo",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754775924-660dbdfd285f.webp",
+            "pageUrl": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "lionel-messi-fifa-22",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's ordinary launch card in FIFA 22, rated 93 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 22 … 93 | RW | Messi … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/158023/lionel-messi/220002",
+              "quote": "long_name: Lionel Andrés Messi Cuccittini | club_name: Paris Saint-Germain | overall: 93"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi",
+            "old-card-fifa-22"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 22",
+            "فيفا 22",
+            "22",
+            "فيفا 2022",
+            "فيفا اثنين وعشرين",
+            "اثنين وعشرين",
+            "فيفا ثنين وعشرين",
+            "ثنين وعشرين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754784473-5efc1e72ba7c.webp",
+            "pageUrl": "https://www.fut.gg/players/158023-lionel-messi/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "neymar-fifa-15",
+          "difficulty": "easy",
+          "brief": "Neymar's ordinary launch card in FIFA 15, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 15 … 86 | LW | NEYMAR … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/190871/neymar-da-silva-santos-jr/150002",
+              "quote": "long_name: Neymar da Silva Santos Júnior | club_name: FC Barcelona | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-neymar",
+            "old-card-fifa-15"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 15",
+            "فيفا 15",
+            "15",
+            "فيفا 2015",
+            "فيفا خمسطعش",
+            "خمسطعش",
+            "فيفا خمسة عشر",
+            "خمسة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754785341-b3000fdb74c5.webp",
+            "pageUrl": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mohamed-salah-fifa-22",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's ordinary launch card in FIFA 22, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 22 … 89 | RW | Salah … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/209331/mohamed-salah/220002",
+              "quote": "long_name: Mohamed Salah Ghaly | club_name: Liverpool | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-mohamed-salah",
+            "old-card-fifa-22"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 22",
+            "فيفا 22",
+            "22",
+            "فيفا 2022",
+            "فيفا اثنين وعشرين",
+            "اثنين وعشرين",
+            "فيفا ثنين وعشرين",
+            "ثنين وعشرين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754799063-bb17da3cc7be.webp",
+            "pageUrl": "https://www.fut.gg/players/209331-mohamed-salah/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "erling-haaland-fifa-22",
+          "difficulty": "easy",
+          "brief": "Erling Haaland's ordinary launch card in FIFA 22, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هالاند",
+            "Erling Haaland"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/239085-erling-haaland/",
+              "quote": "Erling Haaland in FIFA 22 … 88 | ST | Haaland … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/239085/erling-haaland/220002",
+              "quote": "long_name: Erling Braut Haaland | club_name: Borussia Dortmund | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-erling-haaland",
+            "old-card-fifa-22"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 22",
+            "فيفا 22",
+            "22",
+            "فيفا 2022",
+            "فيفا اثنين وعشرين",
+            "اثنين وعشرين",
+            "فيفا ثنين وعشرين",
+            "ثنين وعشرين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754800683-242bd9bdeb99.webp",
+            "pageUrl": "https://www.fut.gg/players/239085-erling-haaland/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "karim-benzema-fifa-17",
+          "difficulty": "easy",
+          "brief": "Karim Benzema's ordinary launch card in FIFA 17, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بنزيما",
+            "Karim Benzema"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/165153-karim-benzema/",
+              "quote": "Karim Benzema in FIFA 17 … 87 | ST | BENZEMA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/165153/karim-benzema/170002",
+              "quote": "long_name: Karim Benzema | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-karim-benzema",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754803371-c0621689fca2.webp",
+            "pageUrl": "https://www.fut.gg/players/165153-karim-benzema/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luka-modric-fifa-16",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's ordinary launch card in FIFA 16, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 16 … 87 | CM | Modrić … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/177003/luka-modric/160002",
+              "quote": "long_name: Luka Modrić | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric",
+            "old-card-fifa-16"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 16",
+            "فيفا 16",
+            "16",
+            "فيفا 2016",
+            "فيفا ستطعش",
+            "ستطعش",
+            "فيفا ستة عشر",
+            "ستة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754807607-ec2e47e7fcba.webp",
+            "pageUrl": "https://www.fut.gg/players/177003-luka-modric/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-ramos-fifa-16",
+          "difficulty": "easy",
+          "brief": "Sergio Ramos's ordinary launch card in FIFA 16, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "راموس",
+            "Sergio Ramos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+              "quote": "Sergio Ramos in FIFA 16 … 87 | CB | Sergio Ramos … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/155862/sergio-ramos-garcia/160002",
+              "quote": "long_name: Sergio Ramos García | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-ramos",
+            "old-card-fifa-16"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 16",
+            "فيفا 16",
+            "16",
+            "فيفا 2016",
+            "فيفا ستطعش",
+            "ستطعش",
+            "فيفا ستة عشر",
+            "ستة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754812753-63863599074c.webp",
+            "pageUrl": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "kevin-de-bruyne-fifa-22",
+          "difficulty": "easy",
+          "brief": "Kevin De Bruyne's ordinary launch card in FIFA 22, rated 91 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي بروين",
+            "Kevin De Bruyne"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+              "quote": "Kevin De Bruyne in FIFA 22 … 91 | CM | De Bruyne … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/192985/kevin-de-bruyne/220002",
+              "quote": "long_name: Kevin De Bruyne | club_name: Manchester City | overall: 91"
+            }
+          ],
+          "tags": [
+            "old-card-kevin-de-bruyne",
+            "old-card-fifa-22"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 22",
+            "فيفا 22",
+            "22",
+            "فيفا 2022",
+            "فيفا اثنين وعشرين",
+            "اثنين وعشرين",
+            "فيفا ثنين وعشرين",
+            "ثنين وعشرين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754821311-5b3ca40b117e.webp",
+            "pageUrl": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "robert-lewandowski-fifa-15",
+          "difficulty": "easy",
+          "brief": "Robert Lewandowski's ordinary launch card in FIFA 15, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ليفاندوفسكي",
+            "Robert Lewandowski"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+              "quote": "Robert Lewandowski in FIFA 15 … 87 | ST | Lewandowski … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/188545/robert-lewandowski/150002",
+              "quote": "long_name: Robert Lewandowski | club_name: FC Bayern München | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-robert-lewandowski",
+            "old-card-fifa-15"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 15",
+            "فيفا 15",
+            "15",
+            "فيفا 2015",
+            "فيفا خمسطعش",
+            "خمسطعش",
+            "فيفا خمسة عشر",
+            "خمسة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754822115-7a84febe3777.webp",
+            "pageUrl": "https://www.fut.gg/players/188545-robert-lewandowski/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "luis-suarez-fifa-22",
+          "difficulty": "easy",
+          "brief": "Luis Suárez's ordinary launch card in FIFA 22, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "سواريز",
+            "Luis Suárez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176580-luis-suarez/",
+              "quote": "Luis Suárez in FIFA 22 … 88 | ST | Suárez … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176580/luis-suarez/220002",
+              "quote": "long_name: Luis Alberto Suárez Díaz | club_name: Atlético de Madrid | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-luis-suarez",
+            "old-card-fifa-22"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 22",
+            "فيفا 22",
+            "22",
+            "فيفا 2022",
+            "فيفا اثنين وعشرين",
+            "اثنين وعشرين",
+            "فيفا ثنين وعشرين",
+            "ثنين وعشرين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754831476-d94ab25e92cd.webp",
+            "pageUrl": "https://www.fut.gg/players/176580-luis-suarez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "toni-kroos-fifa-17",
+          "difficulty": "medium",
+          "brief": "Toni Kroos's ordinary launch card in FIFA 17, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كروس",
+            "Toni Kroos"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/182521-toni-kroos/",
+              "quote": "Toni Kroos in FIFA 17 … 88 | CM | KROOS … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/182521/toni-kroos/170002",
+              "quote": "long_name: Toni Kroos | club_name: Real Madrid CF | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-toni-kroos",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754834210-59e3faba9ca3.webp",
+            "pageUrl": "https://www.fut.gg/players/182521-toni-kroos/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "eden-hazard-fifa-17",
+          "difficulty": "medium",
+          "brief": "Eden Hazard's ordinary launch card in FIFA 17, rated 88 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هازارد",
+            "Eden Hazard"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183277-eden-hazard/",
+              "quote": "Eden Hazard in FIFA 17 … 88 | LM | HAZARD … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183277/eden-hazard/170002",
+              "quote": "long_name: Eden Hazard | club_name: Chelsea | overall: 88"
+            }
+          ],
+          "tags": [
+            "old-card-eden-hazard",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754839497-5bba7c825560.webp",
+            "pageUrl": "https://www.fut.gg/players/183277-eden-hazard/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paul-pogba-fifa-15",
+          "difficulty": "medium",
+          "brief": "Paul Pogba's ordinary launch card in FIFA 15, rated 83 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بوغبا",
+            "Paul Pogba"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/195864-paul-pogba/",
+              "quote": "Paul Pogba in FIFA 15 … 83 | CM | Pogba … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/195864/paul-pogba/150002",
+              "quote": "long_name: Paul Pogba | club_name: Juventus | overall: 83"
+            }
+          ],
+          "tags": [
+            "old-card-paul-pogba",
+            "old-card-fifa-15"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 15",
+            "فيفا 15",
+            "15",
+            "فيفا 2015",
+            "فيفا خمسطعش",
+            "خمسطعش",
+            "فيفا خمسة عشر",
+            "خمسة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754843168-207a57c3c835.webp",
+            "pageUrl": "https://www.fut.gg/players/195864-paul-pogba/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "zlatan-ibrahimovic-fifa-16",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović's ordinary launch card in FIFA 16, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "إبراهيموفيتش",
+            "Zlatan Ibrahimović"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+              "quote": "Zlatan Ibrahimović in FIFA 16 … 89 | ST | Ibrahimović … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/41236/zlatan-ibrahimovic/160002",
+              "quote": "long_name: Zlatan Ibrahimović | club_name: Paris Saint-Germain | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-zlatan-ibrahimovic",
+            "old-card-fifa-16"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 16",
+            "فيفا 16",
+            "16",
+            "فيفا 2016",
+            "فيفا ستطعش",
+            "ستطعش",
+            "فيفا ستة عشر",
+            "ستة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754849142-f5c062aebd9d.webp",
+            "pageUrl": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gareth-bale-fifa-17",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's ordinary launch card in FIFA 17, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 17 … 90 | RW | BALE … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/173731/gareth-bale/170002",
+              "quote": "long_name: Gareth Frank Bale | club_name: Real Madrid CF | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754855304-6f942ef736ee.webp",
+            "pageUrl": "https://www.fut.gg/players/173731-gareth-bale/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "antoine-griezmann-fifa-22",
+          "difficulty": "medium",
+          "brief": "Antoine Griezmann's ordinary launch card in FIFA 22, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "غريزمان",
+            "Antoine Griezmann"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+              "quote": "Antoine Griezmann in FIFA 22 … 85 | ST | Griezmann … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/194765/antoine-griezmann/220002",
+              "quote": "long_name: Antoine Griezmann | club_name: Atlético de Madrid | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-antoine-griezmann",
+            "old-card-fifa-22"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 22",
+            "فيفا 22",
+            "22",
+            "فيفا 2022",
+            "فيفا اثنين وعشرين",
+            "اثنين وعشرين",
+            "فيفا ثنين وعشرين",
+            "ثنين وعشرين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754863410-edceb853652c.webp",
+            "pageUrl": "https://www.fut.gg/players/194765-antoine-griezmann/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "ngolo-kante-fifa-17",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's ordinary launch card in FIFA 17, rated 81 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 17 … 81 | CM | KANTÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/215914/ngolo-kante/170002",
+              "quote": "long_name: N'Golo Kanté | club_name: Chelsea | overall: 81"
+            }
+          ],
+          "tags": [
+            "old-card-ngolo-kante",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754864278-6d1c3a3e487f.webp",
+            "pageUrl": "https://www.fut.gg/players/215914-ngolo-kante/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sadio-mane-fifa-17",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's ordinary launch card in FIFA 17, rated 79 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 17 … 79 | RM | MANÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/208722/sadio-mane/170002",
+              "quote": "long_name: Sadio Mané | club_name: Liverpool | overall: 79"
+            }
+          ],
+          "tags": [
+            "old-card-sadio-mane",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754873779-30601ba61854.webp",
+            "pageUrl": "https://www.fut.gg/players/208722-sadio-mane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "harry-kane-fifa-22",
+          "difficulty": "medium",
+          "brief": "Harry Kane's ordinary launch card in FIFA 22, rated 90 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 22 … 90 | ST | Kane … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202126/harry-kane/220002",
+              "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 90"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane",
+            "old-card-fifa-22"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 22",
+            "فيفا 22",
+            "22",
+            "فيفا 2022",
+            "فيفا اثنين وعشرين",
+            "اثنين وعشرين",
+            "فيفا ثنين وعشرين",
+            "ثنين وعشرين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754882961-439606948979.webp",
+            "pageUrl": "https://www.fut.gg/players/202126-harry-kane/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "raheem-sterling-fifa-16",
+          "difficulty": "medium",
+          "brief": "Raheem Sterling's ordinary launch card in FIFA 16, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ستيرلينغ",
+            "Raheem Sterling"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+              "quote": "Raheem Sterling in FIFA 16 … 82 | LM | Sterling … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202652/raheem-sterling/160002",
+              "quote": "long_name: Raheem Sterling | club_name: Manchester City | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-raheem-sterling",
+            "old-card-fifa-16"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 16",
+            "فيفا 16",
+            "16",
+            "فيفا 2016",
+            "فيفا ستطعش",
+            "ستطعش",
+            "فيفا ستة عشر",
+            "ستة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754883787-8d9417464838.webp",
+            "pageUrl": "https://www.fut.gg/players/202652-raheem-sterling/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "marcelo-fifa-22",
+          "difficulty": "medium",
+          "brief": "Marcelo's ordinary launch card in FIFA 22, rated 80 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مارسيلو",
+            "Marcelo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+              "quote": "Marcelo in FIFA 22 … 80 | LB | Marcelo … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176676/marcelo-vieira-da-silva/220002",
+              "quote": "long_name: Marcelo Vieira da Silva Júnior | club_name: Real Madrid CF | overall: 80"
+            }
+          ],
+          "tags": [
+            "old-card-marcelo",
+            "old-card-fifa-22"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 22",
+            "فيفا 22",
+            "22",
+            "فيفا 2022",
+            "فيفا اثنين وعشرين",
+            "اثنين وعشرين",
+            "فيفا ثنين وعشرين",
+            "ثنين وعشرين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754893499-9bebb5c534a0.webp",
+            "pageUrl": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "gerard-pique-fifa-17",
+          "difficulty": "medium",
+          "brief": "Gerard Piqué's ordinary launch card in FIFA 17, rated 86 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "بيكيه",
+            "Gerard Piqué"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+              "quote": "Gerard Piqué in FIFA 17 … 86 | CB | PIQUÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/152729/gerard-pique-bernabeu/170002",
+              "quote": "long_name: Gerard Piqué Bernabéu | club_name: FC Barcelona | overall: 86"
+            }
+          ],
+          "tags": [
+            "old-card-gerard-pique",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754896277-6e3f03b7eff0.webp",
+            "pageUrl": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "sergio-aguero-fifa-16",
+          "difficulty": "medium",
+          "brief": "Sergio Agüero's ordinary launch card in FIFA 16, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أغويرو",
+            "Sergio Agüero"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+              "quote": "Sergio Agüero in FIFA 16 … 87 | ST | Agüero … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/153079/sergio-aguero/160002",
+              "quote": "long_name: Sergio Leonel Agüero del Castillo | club_name: Manchester City | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-aguero",
+            "old-card-fifa-16"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 16",
+            "فيفا 16",
+            "16",
+            "فيفا 2016",
+            "فيفا ستطعش",
+            "ستطعش",
+            "فيفا ستة عشر",
+            "ستة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754905300-245805b3fcc7.webp",
+            "pageUrl": "https://www.fut.gg/players/153079-sergio-aguero/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "mesut-ozil-fifa-17",
+          "difficulty": "medium",
+          "brief": "Mesut Özil's ordinary launch card in FIFA 17, rated 89 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "أوزيل",
+            "Mesut Özil"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+              "quote": "Mesut Özil in FIFA 17 … 89 | CAM | ÖZIL … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/176635/mesut-ozil/170002",
+              "quote": "long_name: Mesut Özil | club_name: Arsenal | overall: 89"
+            }
+          ],
+          "tags": [
+            "old-card-mesut-ozil",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754911827-4606fb0a78f1.webp",
+            "pageUrl": "https://www.fut.gg/players/176635-mesut-ozil/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "arjen-robben-fifa-17",
+          "difficulty": "medium",
+          "brief": "Arjen Robben's ordinary launch card in FIFA 17, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "روبن",
+            "Arjen Robben"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/9014-arjen-robben/",
+              "quote": "Arjen Robben in FIFA 17 … 87 | RM | ROBBEN … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/9014/arjen-robben/170002",
+              "quote": "long_name: Arjen Robben | club_name: FC Bayern München | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-arjen-robben",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754920583-b24c433effd0.webp",
+            "pageUrl": "https://www.fut.gg/players/9014-arjen-robben/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "philippe-coutinho-fifa-22",
+          "difficulty": "hard",
+          "brief": "Philippe Coutinho's ordinary launch card in FIFA 22, rated 82 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "كوتينيو",
+            "Philippe Coutinho"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+              "quote": "Philippe Coutinho in FIFA 22 … 82 | CAM | Coutinho … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189242/philippe-coutinho-correia/220002",
+              "quote": "long_name: Philippe Coutinho Correia | club_name: FC Barcelona | overall: 82"
+            }
+          ],
+          "tags": [
+            "old-card-philippe-coutinho",
+            "old-card-fifa-22"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 22",
+            "فيفا 22",
+            "22",
+            "فيفا 2022",
+            "فيفا اثنين وعشرين",
+            "اثنين وعشرين",
+            "فيفا ثنين وعشرين",
+            "ثنين وعشرين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754928474-7d30556b40ed.webp",
+            "pageUrl": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "paulo-dybala-fifa-16",
+          "difficulty": "hard",
+          "brief": "Paulo Dybala's ordinary launch card in FIFA 16, rated 78 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 16 … 78 | ST | Dybala … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/211110/paulo-dybala/160002",
+              "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Juventus | overall: 78"
+            }
+          ],
+          "tags": [
+            "old-card-paulo-dybala",
+            "old-card-fifa-16"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 16",
+            "فيفا 16",
+            "16",
+            "فيفا 2016",
+            "فيفا ستطعش",
+            "ستطعش",
+            "فيفا ستة عشر",
+            "ستة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754929348-338e3dcfce96.webp",
+            "pageUrl": "https://www.fut.gg/players/211110-paulo-dybala/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "riyad-mahrez-fifa-17",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's ordinary launch card in FIFA 17, rated 85 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 17 … 85 | RM | MAHREZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/204485/riyad-mahrez/170002",
+              "quote": "long_name: Riyad Mahrez | club_name: Leicester City | overall: 85"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754934680-645c5a999c7b.webp",
+            "pageUrl": "https://www.fut.gg/players/204485-riyad-mahrez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "thomas-muller-fifa-22",
+          "difficulty": "hard",
+          "brief": "Thomas Müller's ordinary launch card in FIFA 22, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "مولر",
+            "Thomas Müller"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/189596-thomas-muller/",
+              "quote": "Thomas Müller in FIFA 22 … 87 | CAM | Müller … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/189596/thomas-muller/220002",
+              "quote": "long_name: Thomas Müller | club_name: FC Bayern München | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-thomas-muller",
+            "old-card-fifa-22"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 22",
+            "فيفا 22",
+            "22",
+            "فيفا 2022",
+            "فيفا اثنين وعشرين",
+            "اثنين وعشرين",
+            "فيفا ثنين وعشرين",
+            "ثنين وعشرين"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754953352-1c1f2136d12d.webp",
+            "pageUrl": "https://www.fut.gg/players/189596-thomas-muller/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "james-rodriguez-fifa-16",
+          "difficulty": "hard",
+          "brief": "James Rodríguez's ordinary launch card in FIFA 16, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "خاميس رودريغيز",
+            "James Rodríguez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/198710-james-rodriguez/",
+              "quote": "James Rodríguez in FIFA 16 … 87 | CAM | Rodríguez … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/198710/james-rodriguez/160002",
+              "quote": "long_name: James David Rodríguez Rubio | club_name: Real Madrid CF | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-james-rodriguez",
+            "old-card-fifa-16"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 16",
+            "فيفا 16",
+            "16",
+            "فيفا 2016",
+            "فيفا ستطعش",
+            "ستطعش",
+            "فيفا ستة عشر",
+            "ستة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754955106-9a61647d6060.webp",
+            "pageUrl": "https://www.fut.gg/players/198710-james-rodriguez/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        },
+        {
+          "key": "angel-di-maria-fifa-17",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's ordinary launch card in FIFA 17, rated 87 (two sources, content-sources/video-games/fifa/old-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 17 … 87 | RW | DI MARÍA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/183898/angel-di-maria/170002",
+              "quote": "long_name: Ángel Fabián Di María Hernández | club_name: Paris Saint-Germain | overall: 87"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria",
+            "old-card-fifa-17"
+          ],
+          "prompt": "هذي البطاقة من أي جزء؟",
+          "accepted": [
+            "FIFA 17",
+            "فيفا 17",
+            "17",
+            "فيفا 2017",
+            "فيفا سبعطعش",
+            "سبعطعش",
+            "فيفا سبعة عشر",
+            "سبعة عشر"
+          ],
+          "picture": {
+            "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754960521-83fc8b3e94f1.webp",
+            "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
+            "licence": "unknown (EA game art, via FUT.GG)"
+          }
         }
       ]
     }
