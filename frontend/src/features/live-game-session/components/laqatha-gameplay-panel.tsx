@@ -36,7 +36,17 @@ import {
   type LaqathaView,
 } from "../match/laqatha.presentation";
 import { navigatorName, readNavigator } from "./closest-view-model";
-import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
+import { usePhonesOnly } from "../hooks/use-phones-only";
+import {
+  QuestionTile,
+  QuestionTiles,
+} from "../match/components/stage/question-frame";
+import {
+  QuestionAfter,
+  QuestionPlain,
+} from "../match/components/stage/question-moments";
+import { BidiText } from "@/components/akwaan/bidi-text";
+import { LAQATHA_ALONE, useLaqathaCopy } from "./laqatha-copy";
 import {
   LaqathaCinema,
   LaqathaClueLadder,
@@ -47,12 +57,11 @@ import {
   LaqathaTvScreen,
 } from "./laqatha-tv-screen";
 import {
-  LaqathaMascotFigure,
-  LaqathaOutFigure,
   LaqathaPhoneGrab,
+  LaqathaPhoneMate,
+  LaqathaPhoneOut,
+  LaqathaPhoneRival,
   LaqathaPhoneType,
-  LaqathaPhoneWait,
-  LaqathaPlayerFigure,
 } from "./laqatha-phone-screen";
 import { personPhrase } from "../match/person-phrases";
 
@@ -65,7 +74,7 @@ const CLUE_URGENT_SECONDS = 3;
  * «القطها»'s sounds on the room's screen: a new clue, a grab, a right or a
  * wrong answer, and a tick in the grabber's last five seconds. Only changes
  * this screen saw are heard — a screen that loads mid-movie replays nothing.
- * Phones never sound: `usePlaySound` is silent off the stage.
+ * A phone sounds only where it is its game's own screen.
  */
 function useLaqathaTvSounds(input: {
   enabled: boolean;
@@ -195,6 +204,9 @@ export function LaqathaGameplayPanel({
   >();
 
   const phone = actor === "participant";
+  // No TV: this phone also shows, and sounds, what the room would have.
+  const alone = Boolean(usePhonesOnly()) && phone;
+  const copy = useLaqathaCopy();
   const connected = connection === "connected";
   // «3، 2، 1، يلا!» before the first movie only, on the server's clock.
   const serverAnchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
@@ -208,7 +220,7 @@ export function LaqathaGameplayPanel({
       ? challengeCountWindow({ visibleFrom: view.visibleFrom, serverNowMs })
       : undefined;
   const { onCountStep } = useLaqathaTvSounds({
-    enabled: !phone,
+    enabled: !phone || alone,
     view,
     seconds,
     counting: Boolean(countWindow),
@@ -309,6 +321,7 @@ export function LaqathaGameplayPanel({
         title="القطها"
         startAt={startAt}
         testId="laqatha-phone-count"
+        {...(alone ? { onStep: onCountStep } : {})}
       />
     ) : stageTeamIds.length === 2 ? (
       <ChallengeTvCount
@@ -327,22 +340,32 @@ export function LaqathaGameplayPanel({
     const ownTeamId =
       view.actorTeamId ?? person(participantId)?.teamId ?? undefined;
     const ownSlot = slotOf(ownTeamId);
+    const rivalId = stageTeamIds.find((id) => id !== ownTeamId);
+    const clock =
+      alone && seconds !== undefined
+        ? { seconds, fraction: timerFraction }
+        : undefined;
     if (view.phase === "resolved" && reveal) {
       const won = reveal.winnerTeamId;
       const delta = won && won === ownTeamId ? (reveal.points[won] ?? 0) : 0;
+      const wrote = (id?: string) => (id && reveal.answers?.[id]) || undefined;
+      const mine = wrote(ownTeamId);
+      const theirs = wrote(rivalId);
       return (
-        <RyoPhoneAfter
+        <QuestionAfter
           slot={ownSlot}
           delta={delta}
           title={
-            won ? `عرفوه من الدليل ${reveal.solvedAtClue ?? ""}!` : "محد عرفه!"
+            won
+              ? copy.known(won === ownTeamId, reveal.solvedAtClue ?? "")
+              : "محد عرفه!"
           }
-          line={reveal.title}
+          {...(alone ? {} : { line: reveal.title })}
           nav={
             canAdvance
               ? {
                   kind: "button",
-                  label: nextLabel,
+                  label: isLast ? copy.result : nextLabel,
                   onClick: advance,
                   busy: sending === "advance",
                 }
@@ -357,48 +380,90 @@ export function LaqathaGameplayPanel({
                   }
                 : { kind: "none" }
           }
-        />
+        >
+          {alone ? (
+            <>
+              <QuestionTiles single>
+                <QuestionTile
+                  label={LAQATHA_ALONE.answer}
+                  gold
+                  testId="laqatha-phone-film"
+                >
+                  <BidiText>{reveal.title}</BidiText>
+                </QuestionTile>
+              </QuestionTiles>
+              {(mine || theirs) && (
+                <QuestionTiles single={!mine || !theirs}>
+                  {mine && (
+                    <QuestionTile label={LAQATHA_ALONE.mine}>
+                      <BidiText>{mine}</BidiText>
+                    </QuestionTile>
+                  )}
+                  {theirs && (
+                    <QuestionTile label={LAQATHA_ALONE.theirs}>
+                      <BidiText>{theirs}</BidiText>
+                    </QuestionTile>
+                  )}
+                </QuestionTiles>
+              )}
+            </>
+          ) : undefined}
+        </QuestionAfter>
       );
     }
     if (view.phase === "revealing" || view.phase === "claiming") {
       if (view.attemptUsed) {
         return (
-          <LaqathaPhoneWait
-            testId="laqatha-phone-out"
-            figure={<LaqathaOutFigure />}
-            title="طلعتوا من هالفيلم"
-            line={
-              isLast
-                ? "جوابكم غلط، وهذا آخر فيلم"
-                : `جوابكم غلط، ترجعون في الفيلم ${view.questionIndex + 2}`
-            }
+          <LaqathaPhoneOut
+            slot={slotOf(rivalId)}
+            line={isLast ? copy.outLast : copy.outUntil(view.questionIndex + 2)}
+            {...(alone ? { clues: view.clues, clock } : {})}
           />
         );
       }
       if (view.phase === "revealing") {
         if (view.canClaim && can("claim-laqatha")) {
+          const rivalOut = Boolean(
+            rivalId && view.failedTeamIds.includes(rivalId),
+          );
           return (
             <LaqathaPhoneGrab
               reward={view.currentReward}
               onGrab={claim}
               disabled={!connected || Boolean(sending)}
               sending={sending === "claim"}
+              last={rivalOut}
+              {...(alone
+                ? {
+                    clues: view.clues,
+                    clock,
+                    ...(rivalOut
+                      ? {
+                          rivalMissed: LAQATHA_ALONE.rivalMissed(
+                            view.failedAnswers[rivalId!],
+                          ),
+                        }
+                      : {}),
+                  }
+                : {})}
             />
           );
         }
         return (
-          <RyoPhoneWaiting testId="laqatha-claim-blocked">
-            عيونكم على الشاشة
-          </RyoPhoneWaiting>
+          <QuestionPlain testId="laqatha-claim-blocked">
+            {alone ? "لحظة…" : "عيونكم على الشاشة"}
+          </QuestionPlain>
         );
       }
       // Claiming.
       if (view.canSubmit && can("submit-laqatha")) {
         return (
           <LaqathaPhoneType
-            {...(seconds !== undefined
-              ? { timer: { seconds, fraction: timerFraction } }
-              : {})}
+            clock={
+              seconds !== undefined
+                ? { seconds, fraction: timerFraction }
+                : undefined
+            }
             reward={view.currentReward}
             answer={answer}
             onAnswer={setAnswer}
@@ -411,36 +476,27 @@ export function LaqathaGameplayPanel({
       if (view.claimOwnerTeamId && view.claimOwnerTeamId === ownTeamId) {
         // A teammate: the grabber types, the rest watch who.
         return (
-          <LaqathaPhoneWait
-            testId="laqatha-answer-locked"
-            figure={
-              <LaqathaPlayerFigure
-                avatarKey={claimant?.avatarKey}
-                slot={ownSlot}
-              />
-            }
-            title={<bdi>{personPhrase("writing", claimantName)}</bdi>}
-            line={
-              <>
-                لكم <bdi dir="ltr">+{view.currentReward}</bdi> لو صح
-              </>
-            }
+          <LaqathaPhoneMate
+            avatarKey={claimant?.avatarKey}
+            slot={ownSlot}
+            title={personPhrase("writing", claimantName)}
+            reward={view.currentReward}
           />
         );
       }
       return (
-        <LaqathaPhoneWait
-          testId="laqatha-phone-wait"
-          figure={<LaqathaMascotFigure slot={slotOf(view.claimOwnerTeamId)} />}
-          title={<bdi>{`${teamName(view.claimOwnerTeamId)} لقطوها!`}</bdi>}
-          line="لو غلطوا يرجع الدور لكم"
+        <LaqathaPhoneRival
+          slot={slotOf(view.claimOwnerTeamId)}
+          title={<bdi>{copy.grabbed(teamName(view.claimOwnerTeamId))}</bdi>}
+          line={copy.back}
+          {...(alone ? { reward: view.currentReward, clock } : {})}
         />
       );
     }
     return (
-      <RyoPhoneWaiting testId="laqatha-phone-waiting">
-        عيونكم على الشاشة
-      </RyoPhoneWaiting>
+      <QuestionPlain testId="laqatha-phone-waiting">
+        {alone ? "لحظة…" : "عيونكم على الشاشة"}
+      </QuestionPlain>
     );
   }
 

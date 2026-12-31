@@ -1,12 +1,23 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { combo } from "@/app/dev/host-screens/fixtures/combo";
+import { firstNote } from "@/app/dev/host-screens/fixtures/first-note";
+import { laqatha } from "@/app/dev/host-screens/fixtures/laqatha";
 import { laTahriqha } from "@/app/dev/host-screens/fixtures/la-tahriqha";
 import { marhala } from "@/app/dev/host-screens/fixtures/marhala";
 import { movingXo } from "@/app/dev/host-screens/fixtures/moving-xo";
 import { qassaAthar } from "@/app/dev/host-screens/fixtures/qassa-athar";
 import type { MechanicBenchFixture } from "@/app/dev/host-screens/fixtures/types";
 import { ComboGameplayPanel } from "@/features/live-game-session/components/combo-gameplay-panel";
+import { FirstNoteGameplayPanel } from "@/features/live-game-session/components/first-note-gameplay-panel";
+import { LaqathaGameplayPanel } from "@/features/live-game-session/components/laqatha-gameplay-panel";
 import { LaTahriqhaGameplayPanel } from "@/features/live-game-session/components/la-tahriqha-gameplay-panel";
 import { MarhalaPhonePanel } from "@/features/live-game-session/components/marhala-phone-panel";
 import { QassaAtharGameplayPanel } from "@/features/live-game-session/components/qassa-athar-gameplay-panel";
@@ -14,6 +25,8 @@ import { MovingXoPhonePanel } from "@/features/live-game-session/components/movi
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import { ComboResultRecap } from "@/features/live-game-session/match/components/combo-result-recap";
+import { FirstNoteResultRecap } from "@/features/live-game-session/match/components/first-note-result-recap";
+import { QuestionRevealLayer } from "@/features/live-game-session/match/components/question-reveal-layer";
 import { MarhalaResultRecap } from "@/features/live-game-session/match/components/marhala-result-recap";
 import { MovingXoResultRecap } from "@/features/live-game-session/match/components/moving-xo-result-recap";
 import { MatchGameplayRenderer } from "@/features/live-game-session/match/match-stage-router";
@@ -39,8 +52,12 @@ beforeEach(() => {
   });
 });
 afterEach(() => {
+  command.mockReset();
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
+
+const command = vi.fn();
 
 type Panel = (props: { runtime: GameplayRuntimeSnapshot }) => React.ReactNode;
 
@@ -68,7 +85,7 @@ function draw(
           snapshot: miniSnapshot({ screens }),
           snapshotReceivedAtMs: Date.now(),
           connection: "connected",
-          gameplayCommand: vi.fn(),
+          gameplayCommand: command,
           resync: vi.fn(),
         } as never
       }
@@ -94,9 +111,16 @@ function draw(
   );
 }
 
+const LaqathaPanel: Panel = (props) => (
+  <LaqathaGameplayPanel {...props} actor="participant" />
+);
+const FirstNotePanel: Panel = (props) => (
+  <FirstNoteGameplayPanel {...props} actor="participant" />
+);
+
 /** A screen they do not have, a team, or two people spoken to as one. */
 const NOT_FOR_ONE =
-  /الشاشة|عيونكم|شوفوا|فريق(?!يا)|ثبّتوا|كمّلوا|أرسلوا|جاوبوا|عليكم|رصيدكم|طبقكم|جوابكم|علامتكم|ورّطوا|اختاروا|خمّنوا|فكروا|ارموا|جاكم|أنتم|اكتبوا|تتقدمون|تختارون|تتحركون|قريبين|غلطوا|وقتهم/;
+  /الشاشة|عيونكم|شوفوا|فريق(?!يا)|ثبّتوا|كمّلوا|أرسلوا|جاوبوا|عليكم|رصيدكم|طبقكم|جوابكم|علامتكم|ورّطوا|اختاروا|خمّنوا|فكروا|ارموا|جاكم|أنتم|اكتبوا|تتقدمون|تختارون|تتحركون|قريبين|غلطوا|وقتهم|شغّلوا|عرفتوا|عرفوا|القطوها|سرقوها|تسرقونها|يقررون|يسمعون|يجاوبون|تعرفون|نعرفها|ننسحب|قالوا|لكم/;
 
 describe.each([
   ["الكومبو", ComboGameplayPanel, combo],
@@ -104,6 +128,8 @@ describe.each([
   ["إكس أو", MovingXoPhonePanel, movingXo],
   ["المرحلة", MarhalaPhonePanel, marhala],
   ["خمّن المخفي", QassaAtharGameplayPanel, qassaAthar],
+  ["القطها", LaqathaPanel, laqatha],
+  ["من أول نغمة", FirstNotePanel, firstNote],
 ] as [string, Panel, MechanicBenchFixture][])(
   "%s on two phones",
   (_name, Panel, fixture) => {
@@ -297,6 +323,195 @@ describe("خمّن المخفي without a TV", () => {
   );
 });
 
+describe("القطها without a TV", () => {
+  it("shows every clue so far beside the button, and when the next one comes", () => {
+    draw(LaqathaPanel, laqatha, "clues");
+    const race = screen.getByTestId("laqatha-claim-cta");
+    expect(race).toHaveTextContent("مزارع كان طيار");
+    expect(screen.getByTestId("laqatha-phone-clue")).toHaveTextContent(
+      "ثقب دودي",
+    );
+    expect(screen.getByTestId("laqatha-phone-reward")).toHaveTextContent("3");
+    expect(screen.getByTestId("ring-timer")).toBeInTheDocument();
+    expect(screen.getByTestId("laqatha-claim")).toBeEnabled();
+  });
+
+  it("never describes a picture clue", () => {
+    draw(LaqathaPanel, laqatha, "clues-image");
+    const picture = screen.getByTestId("laqatha-phone-picture");
+    expect(picture.outerHTML).not.toContain("صورة الدليل");
+  });
+
+  it.each(["type", "wait"])("hides the clues while one types: %s", (variant) => {
+    const { container } = draw(LaqathaPanel, laqatha, variant);
+    expect(container).not.toHaveTextContent("مزارع كان طيار");
+  });
+
+  it("tells the one still in what the other wrote", () => {
+    draw(LaqathaPanel, laqatha, "clues-last-chance");
+    expect(screen.getByTestId("laqatha-phone-question")).toHaveTextContent(
+      "جواب الخصم غلط: Inception",
+    );
+    expect(screen.getByTestId("laqatha-claim")).toHaveTextContent(
+      "لو غلطت، يروح الفيلم",
+    );
+  });
+
+  it("lets the one who is out read on, with nothing to press", () => {
+    draw(LaqathaPanel, laqatha, "clues-out");
+    const out = screen.getByTestId("laqatha-phone-out");
+    expect(out).toHaveTextContent("ثقب دودي");
+    expect(within(out).queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("keeps every clue off a phone when there is a TV", () => {
+    // Even if the server ever sent them.
+    for (const variant of ["clues", "clues-out", "clues-last-chance"]) {
+      const { container } = draw(LaqathaPanel, laqatha, variant, "tv");
+      expect(container).not.toHaveTextContent("ثقب دودي");
+      cleanup();
+    }
+  });
+
+  it("names the film only once it is over", () => {
+    for (const variant of ["clues", "type", "wait", "clues-out"]) {
+      const { container } = draw(LaqathaPanel, laqatha, variant);
+      expect(container.innerHTML).not.toContain("Interstellar");
+      cleanup();
+    }
+    draw(LaqathaPanel, laqatha, "reveal-other");
+    expect(screen.getByTestId("laqatha-phone-film")).toHaveTextContent(
+      "Interstellar",
+    );
+  });
+});
+
+describe("من أول نغمة without a TV", () => {
+  const PLAY = expect.objectContaining({ commandType: "play-first-note-clip" });
+  const media = (play: () => Promise<void>) => {
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockReturnValue(undefined);
+    return vi
+      .spyOn(HTMLMediaElement.prototype, "play")
+      .mockImplementation(play);
+  };
+  const press = async () => {
+    await act(async () => {
+      fireEvent.click(screen.getByTestId("first-note-play-clip"));
+    });
+  };
+
+  it("says the song once: the shared answer card stays off its screen", () => {
+    const Both: Panel = ({ runtime }) => {
+      const reveal = JSON.parse(String(runtime.modeState.revealJson));
+      const resolvedAt = new Date(Date.now() - 500).toISOString();
+      const over = {
+        ...runtime,
+        modeState: {
+          ...runtime.modeState,
+          revealJson: JSON.stringify({ ...reveal, resolvedAt }),
+        },
+      } as GameplayRuntimeSnapshot;
+      return (
+        <>
+          <FirstNoteGameplayPanel actor="participant" runtime={over} />
+          <QuestionRevealLayer runtime={over} />
+        </>
+      );
+    };
+    for (const screens of ["phones", "tv"] as const) {
+      draw(Both, firstNote, "reveal-other", screens);
+      expect(screen.queryByTestId("question-reveal")).toBeNull();
+      cleanup();
+    }
+  });
+
+  it("sounds inside the press, then tells the server", async () => {
+    let start = () => {};
+    const play = media(() => new Promise((resolve) => (start = resolve)));
+    draw(FirstNotePanel, firstNote, "answer");
+    expect(play).not.toHaveBeenCalled();
+    expect(screen.getByTestId("first-note-play-clip")).toHaveTextContent(
+      "4 ثواني، من جوالك",
+    );
+    await press();
+    expect(play).toHaveBeenCalledTimes(1);
+    // The minute has not started: there is no sound yet.
+    expect(command).not.toHaveBeenCalled();
+    await act(async () => start());
+    expect(command).toHaveBeenCalledTimes(1);
+    expect(command).toHaveBeenCalledWith("gameplay-command", PLAY);
+  });
+
+  it("says so when the browser blocks the sound, and starts no clock", async () => {
+    const play = media(() => Promise.reject(new Error("NotAllowedError")));
+    draw(FirstNotePanel, firstNote, "answer");
+    await press();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "ما اشتغل الصوت، اضغط مرة ثانية",
+    );
+    expect(command).not.toHaveBeenCalled();
+    play.mockResolvedValue(undefined);
+    await press();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(command).toHaveBeenCalledTimes(1);
+  });
+
+  it("gives up on a sound that never comes", async () => {
+    vi.useRealTimers();
+    vi.useFakeTimers({ now: Date.parse("2026-12-15T18:00:00.000Z") });
+    media(() => new Promise(() => {}));
+    draw(FirstNotePanel, firstNote, "answer");
+    await press();
+    expect(screen.getByTestId("first-note-play-clip")).toBeDisabled();
+    act(() => {
+      vi.advanceTimersByTime(8100);
+    });
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.getByTestId("first-note-play-clip")).toBeEnabled();
+    expect(command).not.toHaveBeenCalled();
+  });
+
+  it.each(["wait", "bid", "bid-wait", "steal-wait"])(
+    "has no song on the phone that does not answer: %s",
+    (variant) => {
+      const { container } = draw(FirstNotePanel, firstNote, variant);
+      expect(container.querySelector("audio")).toBeNull();
+      expect(container.innerHTML).not.toContain("ala-baly");
+    },
+  );
+
+  it("tells the one who steals why, and plays its own seconds", () => {
+    draw(FirstNotePanel, firstNote, "steal");
+    expect(screen.getByTestId("first-note-phone-why")).toHaveTextContent(
+      "جواب الخصم غلط: يا طيب القلب",
+    );
+    expect(screen.getByTestId("first-note-play-clip")).toHaveTextContent(
+      "7 ثواني",
+    );
+  });
+
+  it("never sounds on a phone when there is a TV", async () => {
+    const play = media(() => Promise.resolve());
+    const { container } = draw(FirstNotePanel, firstNote, "answer", "tv");
+    await press();
+    expect(play).not.toHaveBeenCalled();
+    expect(container.querySelector("audio")).toBeNull();
+    expect(command).toHaveBeenCalledWith("gameplay-command", PLAY);
+  });
+
+  it("names the song only once it is over", () => {
+    for (const variant of ["bid", "answer", "wait", "steal"]) {
+      const { container } = draw(FirstNotePanel, firstNote, variant);
+      expect(container.innerHTML).not.toContain("على البال");
+      cleanup();
+    }
+    draw(FirstNotePanel, firstNote, "reveal-other");
+    expect(screen.getByTestId("first-note-phone-song")).toHaveTextContent(
+      "على البال",
+    );
+  });
+});
+
 describe("the results on two phones", () => {
   const result = (fixture: MechanicBenchFixture, details: object) =>
     ({
@@ -368,6 +583,30 @@ describe("the results on two phones", () => {
     // To the two of them, not about a team.
     expect(card).toHaveTextContent("وين وصلتوا؟");
     expect(card.textContent).not.toMatch(/وصلوا|وقفوا/);
+  });
+
+  it("من أول نغمة", () => {
+    show(
+      <FirstNoteResultRecap
+        sound={false}
+        snapshot={miniSnapshot()}
+        result={result(firstNote, {
+          mechanicTotals: { t1: 9, t2: 0 },
+          items: [
+            {
+              title: "على البال",
+              finalBidSeconds: 4,
+              winnerTeamId: "t1",
+              stolen: true,
+              points: { t1: 9, t2: 0 },
+            },
+          ],
+        })}
+      />,
+    );
+    const items = screen.getByTestId("first-note-result-items");
+    expect(items).toHaveTextContent("سرقة");
+    expect(items.textContent).not.toMatch(SEVERAL);
   });
 
   it("إكس أو", () => {

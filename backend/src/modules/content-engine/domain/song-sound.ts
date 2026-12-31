@@ -125,15 +125,21 @@ export const BANK_SONG_FAMILY_KEYS: readonly string[] = [
   'song-film',
   'who-made-it',
 ];
+/** The same in «مين أقرب»: the opening plays, and its views are guessed. */
+export const BANK_SONG_CLOSEST_FAMILY_KEYS: readonly string[] = [
+  'opening-views',
+];
 const BANK_SONG_SECONDS = 10;
 
 export const isBankSongFamily = (
   mechanicKey: string | null | undefined,
   familyKey: string | null | undefined,
 ): boolean =>
-  mechanicKey === READ_YOUR_OPPONENT_SLUG &&
   typeof familyKey === 'string' &&
-  BANK_SONG_FAMILY_KEYS.includes(familyKey);
+  ((mechanicKey === READ_YOUR_OPPONENT_SLUG &&
+    BANK_SONG_FAMILY_KEYS.includes(familyKey)) ||
+    (mechanicKey === CLOSEST_SLUG &&
+      BANK_SONG_CLOSEST_FAMILY_KEYS.includes(familyKey)));
 
 /** The recording a bank entry plays: its store track. */
 export interface FamilyBankSong {

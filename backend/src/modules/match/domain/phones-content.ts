@@ -6,15 +6,21 @@ import { MatchScreens } from './match.constants';
 
 /**
  * Sounds, clips and voice imitation are played by the TV, so a Match on phones
- * alone leaves those questions out (owner, 2026-12-30).
+ * alone leaves those questions out (owner, 2026-12-30). «من أول نغمة» plays its
+ * songs on the phone itself, so it keeps them (`sound`).
  */
 export function playsOnPhones(
-  item: Pick<MatchSelectableContentItem, 'media' | 'closestSliderMode'>,
+  item: Pick<
+    MatchSelectableContentItem,
+    'media' | 'closestSliderMode' | 'soundClue'
+  >,
+  sound = false,
 ): boolean {
   const type = (item.media as { type?: unknown } | null | undefined)?.type;
   return (
-    type !== 'audio' &&
+    (sound || type !== 'audio') &&
     type !== 'video' &&
+    !item.soundClue &&
     item.closestSliderMode !== 'voice-mimic'
   );
 }
@@ -43,6 +49,7 @@ export function requirementsOnScreens<
     ...requirements,
     ...(minimum === undefined ? {} : { minimumUsableContentItems: minimum }),
     isPlayableItem: (item: MatchSelectableContentItem) =>
-      playsOnPhones(item) && (requirements.isPlayableItem?.(item) ?? true),
+      playsOnPhones(item, requirements.playsSoundOnPhones) &&
+      (requirements.isPlayableItem?.(item) ?? true),
   };
 }

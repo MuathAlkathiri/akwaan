@@ -255,6 +255,36 @@ describe("when the copy stands over the controls", () => {
     expect(at({ phase: "revealed" })).toBe(true);
   });
 
+  it("gives the whole phone to search, to guess and to answer the clues", () => {
+    const at = (key: string, state: object) =>
+      copyStandsUp(
+        room({ ...bomb("image", state), mode: { key, version: 1 } }),
+      );
+    const modifiedImageJson = JSON.stringify({ width: 4, height: 3 });
+    expect(at("odd-piece", { phase: "open", modifiedImageJson })).toBe(false);
+    expect(at("odd-piece", { phase: "answering", modifiedImageJson })).toBe(
+      false,
+    );
+    expect(at("odd-piece", { phase: "preparing", modifiedImageJson })).toBe(
+      true,
+    );
+    expect(at("odd-piece", { phase: "revealed", modifiedImageJson })).toBe(
+      true,
+    );
+
+    const guess = { phase: "awaiting_guess", actorTeamId: "t1" };
+    expect(at("qassa-athar", { ...guess, activeTeamId: "t1" })).toBe(false);
+    expect(at("qassa-athar", { ...guess, activeTeamId: "t2" })).toBe(true);
+
+    const clues = { phase: "collecting", actorTeamId: "t1" };
+    expect(at("one-clue", clues)).toBe(false);
+    expect(at("one-clue", { ...clues, ownAnswerLocked: true })).toBe(true);
+    expect(at("one-clue", { ...clues, eliminatedTeamIdsJson: '["t1"]' })).toBe(
+      true,
+    );
+    expect(at("one-clue", { ...clues, phase: "revealed" })).toBe(true);
+  });
+
   it("gives a first-note player the whole phone to bid, then the TV back", () => {
     const at = (state: object) =>
       copyStandsUp(

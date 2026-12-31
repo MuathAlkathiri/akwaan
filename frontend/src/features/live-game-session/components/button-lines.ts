@@ -34,6 +34,13 @@ export const BUTTON_LINES = {
     xoAnswer: "لو صح، تحط علامتك",
     raceAnswer: "لو غلط، تبقى مكانك",
     animalGuess: "لو غلط، يطلع دليل لك وللخصم",
+    filmGrab: "لو غلطت، الفرصة للخصم",
+    filmGrabLast: "لو غلطت، يروح الفيلم",
+    filmAnswer: "محاولة وحدة بس",
+    songBid: "لو انسحب الخصم، تجاوب أنت",
+    songPass: "لو غلط، تسرقها أنت",
+    songAnswer: "لو غلط، الفرصة للخصم",
+    songSteal: "لو غلط، محد ياخذ نقاط",
   },
   team: {
     bombThrow: "لو جوابكم صح، تروح لهم",
@@ -60,6 +67,14 @@ export const BUTTON_LINES = {
     xoAnswer: "لو صح، تحطون علامتكم",
     raceAnswer: "لو غلط، تبقون مكانكم",
     animalGuess: "لو غلط، يطلع دليل للفريقين",
+    filmGrab: "لو غلطتوا، الفرصة لهم",
+    filmGrabLast: "لو غلطتوا، يروح الفيلم",
+    // The one who grabbed types it.
+    filmAnswer: "محاولة وحدة بس",
+    songBid: "لو انسحبوا، تجاوبون أنتم",
+    songPass: "لو غلطوا، تسرقونها أنتم",
+    songAnswer: "لو غلط، الفرصة لهم",
+    songSteal: "لو غلط، محد ياخذ نقاط",
   },
 } as const satisfies Record<"one" | "team", Record<string, string>>;
 

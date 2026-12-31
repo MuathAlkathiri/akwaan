@@ -565,6 +565,29 @@ describe('القطها privacy projection', () => {
     expect(opponent.canClaim).toBe(false);
   });
 
+  // With no TV each phone is the screen: it reads the clues the TV would show.
+  it('gives a phone the clues shown so far when the phones are the only screens', () => {
+    const phone = (state: GameplayModeState, teamId: string) =>
+      LAQATHA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(state, {
+        participantId: teamId === 't1' ? 'p1' : 'p2',
+        teamId,
+        phonesOnly: true,
+      } as never);
+    const open = phone(revealing(2), 't1');
+    expect(
+      JSON.parse(String(open.cluesJson)).map(
+        ({ text }: LaqathaRuntimeClue) => text!.ar,
+      ),
+    ).toEqual(['دليل 1', 'دليل 2']);
+    expect(phone(revealing(2), 't2').cluesJson).toBe(open.cluesJson);
+    expect(JSON.stringify(open)).not.toContain('الأسد الملك');
+    expect(JSON.stringify(open)).not.toContain('دليل 3');
+    // Nobody reads on while the other player types.
+    const claimed = run(revealing(2), 'claim-laqatha', 'p1').runtimeState;
+    expect(phone(claimed, 't1').cluesJson).toBe('[]');
+    expect(phone(claimed, 't2').cluesJson).toBe('[]');
+  });
+
   it('reveals the canonical title only once the question is resolved', () => {
     const claimed = run(revealing(2), 'claim-laqatha', 'p1').runtimeState;
     const resolved = run(claimed, 'submit-laqatha', 'p1', {

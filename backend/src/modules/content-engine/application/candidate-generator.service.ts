@@ -2726,7 +2726,7 @@ export class CandidateGeneratorService {
       [...bank.plans].flatMap(([ordinal, { familyKey, entry }]) =>
         isBankSongFamily(input.context.mechanicKey, familyKey) &&
         entry.song &&
-        isRyoBankDirectEntry(entry)
+        (isRyoBankDirectEntry(entry) || isClosestBankDirectEntry(entry))
           ? [[ordinal, { entry, song: entry.song }] as const]
           : [],
       ),
@@ -2848,7 +2848,7 @@ export class CandidateGeneratorService {
       count > 0 &&
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
-        if (songSound.plans.has(ordinal)) return true;
+        if (songSound.plans.has(ordinal) || bankSongs.has(ordinal)) return true;
         // A picture or a sound the entry names itself needs no writer.
         const banked = bank.plans.get(ordinal);
         if (
@@ -3750,10 +3750,10 @@ export class CandidateGeneratorService {
       }
       const bankSong = bankSongs.get(ordinal);
       if (bankSong) {
-        const built = this.bankDirectRyoCandidate(
-          bankSong.entry,
-          `${seedId}:${ordinal}`,
-        );
+        const { entry } = bankSong;
+        const built = entry.slider
+          ? this.bankDirectClosestCandidate(entry)
+          : this.bankDirectRyoCandidate(entry, `${seedId}:${ordinal}`);
         draft = built.draft;
         factualClaims = built.factualClaims;
         authoring = {
@@ -3767,7 +3767,10 @@ export class CandidateGeneratorService {
           },
           // What the reviewer reads beside the clip.
           songSound: {
-            answer: bankSongNote(bankSong.entry.options![0], bankSong.song),
+            // Nobody sings a view count: there is nothing to listen for.
+            answer: entry.slider
+              ? entry.brief
+              : bankSongNote(entry.options![0], bankSong.song),
             songs: [
               {
                 title: bankSong.song.title,
@@ -3986,7 +3989,11 @@ export class CandidateGeneratorService {
         assignedSlot?.difficulty;
       const answerPayload = draft.answerPayload as
         { mode?: unknown; acceptedAnswers?: unknown } | undefined;
-      if (slotFamily?.answers?.length && answerPayload?.mode === 'match') {
+      if (
+        slotFamily?.answers?.length &&
+        (slotFamily.answersFor?.includes(input.context.mechanicKey) ?? true) &&
+        answerPayload?.mode === 'match'
+      ) {
         const match = matchCatalogAnswer(
           Array.isArray(answerPayload.acceptedAnswers)
             ? answerPayload.acceptedAnswers

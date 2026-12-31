@@ -182,6 +182,19 @@ FAMILIES: tuple[BankedFamily, ...] = (
         (Template("scream-length", "كم ثانية؟", "How many seconds a famous scream lasts, from its beginning alone."),),
         evidence="audio",
     ),
+    BankedFamily(
+        "anime", "fight-length", "fight-length", "كم حلقة طوّل القتال؟", SLIDER,
+        "كم حلقة أخذ قتال يعرفه كل متابع. العد من الحلقة اللي بدأ فيها للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+        "تذكّر كم ليلة استنيت نهايته.",
+        (Template("fight-length", "كم حلقة؟", "How many episodes a fight every fan knows ran, first and last included."),),
+    ),
+    BankedFamily(
+        "anime", "opening-views", "opening-views", "كم مشاهدة للأوبننق؟", SLIDER,
+        "كم مليون مشاهدة للرفعة الرسمية لأوبننق أيقوني، بتاريخ القراءة. ما يدخل إلا الأوبننق اللي رفعته الرسمية هي الأعلى مشاهدة.",
+        "اسمعه وقدّر كم واحد عاده مثلك.",
+        (Template("opening-views", "كم مليون؟", "The views of an iconic opening's official upload on the day they were read."),),
+        plays_song=True,
+    ),
 )
 
 

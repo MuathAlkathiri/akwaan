@@ -98,6 +98,18 @@ describe("realtime revision deduplication", () => {
     expect(h.requests()).toBe(1);
   });
 
+  it("reads a question's start on both phones when there is no TV", async () => {
+    // Only the phone whose «ready» started it gets the question as its reply.
+    // The other one used to meet it on the next timer, two seconds late.
+    const started = { runtimeRevision: 13, sessionRevision: 5 };
+    h.fire("live-session:presentation-activated", started);
+    expect(h.requests()).toBe(0); // beside a TV: as it always was
+
+    h.fire("live-session:snapshot", { ...snapshot(5, 12, 9), screens: "phones" });
+    h.fire("live-session:presentation-activated", started);
+    expect(h.requests()).toBe(1);
+  });
+
   it("fetches again for a revision that arrived while a request was out", async () => {
     // The reply in flight was composed before 14 existed, so adopting it and
     // stopping would leave the client a revision behind indefinitely.

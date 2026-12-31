@@ -1,0 +1,62 @@
+[
+  {
+    "key": "ds-op-zankyosanka",
+    "variant": "opening-views",
+    "difficulty": "easy",
+    "brief": "أوبننق «Zankyosanka» (Aimer): 313,422,840 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "Zankyosanka"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«Zankyosanka» بنهاية 2026؟",
+    "correctValue": 315,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 1000,
+      "step": 5,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=tLQLa6lM3Us",
+        "quote": "Aimer「Zankyosanka」MUSIC VIDEO（Demon Slayer:Kimetsu no Yaiba Entertainment District Arc Theme Song）: 313422840 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1594814706,
+      "title": "Zankyosanka",
+      "singer": "Aimer"
+    }
+  },
+  {
+    "key": "ds-op-kizuna",
+    "variant": "opening-views",
+    "difficulty": "medium",
+    "brief": "أوبننق «Kizuna No Kiseki» (MAN WITH A MISSION & milet): 159,677,110 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "Kizuna No Kiseki"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«Kizuna No Kiseki» بنهاية 2026؟",
+    "correctValue": 160,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=Jb6Zlg30rgk",
+        "quote": "MAN WITH A MISSION×milet「絆ノ奇跡」Music Video: 159677110 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1678949889,
+      "title": "Kizuna No Kiseki",
+      "singer": "MAN WITH A MISSION & milet"
+    }
+  }
+]

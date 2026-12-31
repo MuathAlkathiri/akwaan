@@ -13,6 +13,7 @@ import {
 import { MatchDomainError } from '../domain/match.errors';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { isTextCardPayload } from '../../world-content/domain/bomb-content.policy';
+import { ContentMediaType } from '../../world-content/domain/world-content.constants';
 import { drawTagsOf, songTagsOf } from '../../world-content/domain/draw-tags';
 import { pictureKindOf } from '../../world-content/domain/subject-presentation';
 import {
@@ -680,6 +681,18 @@ export function mixMatchingItems(
   );
 }
 
+/** «القطها»: whether a clue is heard rather than read or seen. */
+function hasSoundClue(payload: Record<string, unknown>): boolean {
+  return (
+    Array.isArray(payload.clues) &&
+    (payload.clues as Array<{ media?: { type?: unknown } } | null>).some(
+      (clue) =>
+        clue?.media?.type === ContentMediaType.AUDIO ||
+        clue?.media?.type === ContentMediaType.VIDEO,
+    )
+  );
+}
+
 /** A stored ContentItem as a launcher's `isPlayableItem` reads it. */
 export function toMatchSelectable(
   document: {
@@ -730,6 +743,7 @@ export function toMatchSelectable(
             : {}),
         }
       : {}),
+    ...(hasSoundClue(payload) ? { soundClue: true } : {}),
     ...(typeof payload.variant === 'string'
       ? { mechanicVariant: payload.variant }
       : {}),
