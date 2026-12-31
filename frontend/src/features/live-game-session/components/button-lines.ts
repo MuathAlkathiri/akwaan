@@ -23,6 +23,10 @@ export const BUTTON_LINES = {
     ryoYes: "لو جوابه صح، النقطة لك",
     ryoNo: "لو جوابه غلط، النقطة لك",
     ryoLock: "اكشفها الحين",
+    travelSend: "ما تقدر تعدّلها بعدها",
+    travelFinish: "رائد يقرأ اللي كتبته بس",
+    travelLock: "ما تقدر تغيّره بعدها",
+    travelLockEarly: "ما تقدر تغيّره، والنقاط تنقص مع كل رسالة",
   },
   team: {
     bombThrow: "لو جوابكم صح، تروح لهم",
@@ -37,6 +41,11 @@ export const BUTTON_LINES = {
     ryoYes: "لو جوابهم صح، النقطة لكم",
     ryoNo: "لو جوابهم غلط، النقطة لكم",
     ryoLock: "اكشفها الحين",
+    // One of the team writes, so this one speaks to one.
+    travelSend: "ما تقدر تعدّلها بعدها",
+    travelFinish: "رائد يقرأ اللي كتبته بس",
+    travelLock: "ما تقدرون تغيّرونه بعدها",
+    travelLockEarly: "ما تقدرون تغيّرونه، والنقاط تنقص مع كل رسالة",
   },
 } as const satisfies Record<"one" | "team", Record<string, string>>;
 

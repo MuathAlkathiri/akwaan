@@ -28,6 +28,10 @@ import {
   type FieldTeam,
 } from "../match/components/stage/play-field";
 import { usePlaySound } from "../match/components/stage/play-sound";
+import {
+  QuestionButton,
+  QuestionTray,
+} from "../match/components/stage/question-frame";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import { useStageRayColor } from "../match/components/stage/stage-context";
 import { personPhrase } from "../match/person-phrases";
@@ -58,17 +62,18 @@ import type { GameplayRuntimeSnapshot, LiveSessionSnapshot } from "../model";
 import { STALE_REVISION_CODES } from "../realtime/live-session-socket";
 import { navigatorName, readNavigator } from "./closest-view-model";
 import { PLAYER_CHARACTERS } from "./player-characters";
-import { RyoPhoneWaiting } from "./ryo-phone-screen";
+import { useButtonLines } from "./button-lines";
 import {
   preloadTravelCallMap,
   TravelCallMap,
   type TravelCallMapAnswer,
 } from "./travel-call-map";
 import {
-  TravelCallButton,
+  TravelCallNext,
   TravelCallPhonePlay,
   TravelCallPhoneReveal,
-  TravelCallStill,
+  TravelCallPhoneWaiting,
+  TravelCallHeld,
 } from "./travel-call-phone-screen";
 import {
   TravelCallReadingPhone,
@@ -101,24 +106,6 @@ interface LockPress {
   /** The moment it was pressed in: past it, nothing more is sent. */
   guard: string;
   resends: number;
-}
-
-/** A phone with nothing to do this round still says what the round asks. */
-function WaitingLines({
-  question,
-  children,
-}: {
-  question: string;
-  children: string;
-}) {
-  return (
-    <span className="flex flex-col gap-1.5">
-      <strong className="text-[29px] font-normal leading-[40px] text-[color:var(--look-on)] [font-family:var(--look-title-font)]">
-        {question}
-      </strong>
-      <span>{children}</span>
-    </span>
-  );
 }
 
 /** The room's screen: a new message, a team's lock, and a place that paid. */
@@ -219,6 +206,7 @@ export function TravelCallGameplayPanel({
         }
       : undefined;
   const messagesLeft = view.clueCount - 1 - view.clueIndex;
+  const buttonLines = useButtonLines();
   const nextMessageSeconds =
     remainingMs !== undefined && messagesLeft > 0
       ? Math.max(
@@ -541,15 +529,14 @@ export function TravelCallGameplayPanel({
     if (reveal && answer) {
       const own = reveal.teams.find((team) => team.teamId === ownTeamId);
       const next = can(TRAVEL_CALL_ADVANCE_COMMAND) ? (
-        <TravelCallButton
-          testId="travel-call-phone-next"
+        <TravelCallNext
           onClick={advance}
           disabled={!connected || pending === "advance"}
         >
           {nextLabel}
-        </TravelCallButton>
+        </TravelCallNext>
       ) : navName && navigator ? (
-        <TravelCallStill
+        <TravelCallHeld
           person={{
             slot: slotOf(navigator.teamId),
             ...(navigatorPerson?.avatarKey
@@ -558,7 +545,7 @@ export function TravelCallGameplayPanel({
           }}
         >
           {personPhrase("moving", navName)}
-        </TravelCallStill>
+        </TravelCallHeld>
       ) : null;
       const map = (
         <TravelCallMap
@@ -596,7 +583,7 @@ export function TravelCallGameplayPanel({
                 name: teamName(round.teamId),
                 round,
               }))}
-            foot={next}
+            tray={next}
           />
         );
       }
@@ -615,7 +602,7 @@ export function TravelCallGameplayPanel({
                 : "ما حطّيتوا الدبوس"
               : ""
           }
-          foot={next}
+          tray={next}
         />
       );
     }
@@ -640,7 +627,6 @@ export function TravelCallGameplayPanel({
           traveller={view.traveller}
           {...(travellerPhoto ? { photo: travellerPhoto } : {})}
           messages={view.messages}
-          slot={ownSlot}
           {...(timer ? { timer } : {})}
           phase={view.phase}
           locked={lockedNow}
@@ -659,36 +645,33 @@ export function TravelCallGameplayPanel({
     }
     if (view.phase === "playing" && view.hasSeenPhoto) {
       return (
-        <RyoPhoneWaiting testId="travel-call-phone-waiting">
-          <WaitingLines question={question}>
-            شفت الصورة، والباقي على فريقك
-          </WaitingLines>
-        </RyoPhoneWaiting>
+        <TravelCallPhoneWaiting
+          title={question}
+          line="شفت الصورة، والباقي على فريقك"
+        />
       );
     }
     if (view.phase !== "playing" || !mapKey || !ownTeamId) {
       return (
-        <RyoPhoneWaiting testId="travel-call-phone-waiting">
-          {view.phase === "briefing" ? (
-            <WaitingLines question={question}>
-              ثواني وتوصلكم أول رسالة
-            </WaitingLines>
-          ) : view.solo ? (
-            "ثواني ونبدأ"
-          ) : (
-            "عيونكم على الشاشة"
-          )}
-        </RyoPhoneWaiting>
+        <TravelCallPhoneWaiting
+          {...(view.phase === "briefing"
+            ? { title: question, line: "ثواني وتوصلكم أول رسالة" }
+            : { title: view.solo ? "ثواني ونبدأ" : "عيونكم على الشاشة" })}
+        />
       );
     }
     const sender = travelling
       ? (travellerName(ownTeamId) ?? "المسافر")
       : SENDER;
     const holder = person(view.roles[ownTeamId]?.holderId);
+    const rival =
+      otherTeamId && !view.teamStatus[otherTeamId]?.locked
+        ? otherTeamId
+        : undefined;
     const line = lockedNow
-      ? otherTeamId && !view.teamStatus[otherTeamId]?.locked
-        ? `باقي ${teamName(otherTeamId)}`
-        : "ننتظر الكشف"
+      ? view.solo
+        ? "تثبّت دبوسك"
+        : "ثبّتوا المكان"
       : travelling
         ? holds
           ? "حرّك الدبوس على الخريطة"
@@ -716,44 +699,55 @@ export function TravelCallGameplayPanel({
             {...(holds && !pending ? { onPin: place } : {})}
           />
         }
-        foot={
-          lockedNow ? (
-            <TravelCallStill>
-              {view.solo ? "تثبّت دبوسك" : "ثبّتوا المكان"}
-            </TravelCallStill>
-          ) : holds ? (
-            <TravelCallButton
-              testId="travel-call-lock"
-              onClick={lock}
-              disabled={!ownPin || !connected || pending === "lock"}
-            >
-              {travelling ? "ثبّت المكان" : travelCallLockLabel(view.clueIndex)}
-            </TravelCallButton>
-          ) : (
-            <TravelCallStill
-              {...(holder
-                ? {
-                    person: {
-                      slot: ownSlot,
-                      ...(holder.avatarKey
-                        ? { avatarKey: holder.avatarKey }
-                        : {}),
-                    },
-                  }
-                : {})}
-            >
-              {personPhrase("pin", holder?.displayName ?? teamName(ownTeamId))}
-            </TravelCallStill>
-          )
-        }
-        {...(holds
+        {...(lockedNow
           ? {
-              hint: ownPin
-                ? "إذا ثبّته ما تقدر تغيّره"
-                : country
-                  ? "اسحب إصبعك، وأي مكان داخل الدولة صح"
-                  : "اسحب إصبعك على الخريطة وحط الدبوس",
-              hintFirst: !ownPin,
+              locked: rival
+                ? { rival: slotOf(rival), title: `باقي ${teamName(rival)}` }
+                : { title: "ننتظر الكشف" },
+            }
+          : {
+              tray: holds ? (
+                <QuestionTray>
+                  <QuestionButton
+                    data-testid="travel-call-lock"
+                    onClick={lock}
+                    disabled={!ownPin || !connected || pending === "lock"}
+                    note={
+                      travelling || messagesLeft === 0
+                        ? buttonLines.travelLock
+                        : buttonLines.travelLockEarly
+                    }
+                  >
+                    {travelling
+                      ? "ثبّت المكان"
+                      : travelCallLockLabel(view.clueIndex)}
+                  </QuestionButton>
+                </QuestionTray>
+              ) : (
+                <TravelCallHeld
+                  {...(holder
+                    ? {
+                        person: {
+                          slot: ownSlot,
+                          ...(holder.avatarKey
+                            ? { avatarKey: holder.avatarKey }
+                            : {}),
+                        },
+                      }
+                    : {})}
+                >
+                  {personPhrase(
+                    "pin",
+                    holder?.displayName ?? teamName(ownTeamId),
+                  )}
+                </TravelCallHeld>
+              ),
+            })}
+        {...(holds && !ownPin
+          ? {
+              hint: country
+                ? "اسحب إصبعك، وأي مكان داخل الدولة صح"
+                : "اسحب إصبعك على الخريطة وحط الدبوس",
             }
           : {})}
       />

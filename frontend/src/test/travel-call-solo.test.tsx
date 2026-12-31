@@ -199,6 +199,8 @@ describe("describing to رائد", () => {
     const reading = screen.getByTestId("travel-call-phone-reading");
     expect(reading).toHaveTextContent("رائد يقرأ الوصف");
     expect(reading).toHaveTextContent("برج حديد");
+    // His own colour: the wait is on the game, not on the other player.
+    expect(screen.getByTestId("question-sheet").className).toContain("host");
   });
 });
 

@@ -1,19 +1,27 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookCharacter } from "@/components/look/look-character";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import { PhoneFrameBody } from "../match/components/stage/phone-frame";
-import { PlayerAvatar } from "../match/components/stage/player-badge";
+import {
+  QuestionLine,
+  QuestionSheet,
+  QuestionStage,
+  QuestionWaiting,
+} from "../match/components/stage/question-frame";
 import {
   travelCallPointsLabel,
   travelCallSoloLine,
   type TravelCallAnswer,
   type TravelCallTeamRound,
 } from "../match/travel-call.presentation";
-import { PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 import { TravelCallBubble } from "./travel-call-parts";
+import {
+  TravelCallFrame,
+  TravelCallRevealFrame,
+} from "./travel-call-phone-screen";
 import styles from "./travel-call.module.css";
 
 /**
@@ -22,56 +30,51 @@ import styles from "./travel-call.module.css";
  * player.
  */
 
-/** Both have written, and رائد is reading: this player's own words beside him. */
+/**
+ * Both have written and رائد is reading: this player's own words on the stage,
+ * and a sheet in his colour, since it is him the phone waits for and no rival.
+ */
 export function TravelCallReadingPhone({
   messages,
 }: {
   messages: readonly string[];
 }) {
   return (
-    <PhoneFrameBody>
-      <main
-        data-testid="travel-call-phone-reading"
-        className="box-border flex min-h-0 flex-1 flex-col items-center justify-center gap-[clamp(8px,2.4dvh,20px)] px-[18px] pb-[18px]"
-      >
-        <span className="flex-none motion-safe:animate-bounce [animation-duration:2.4s]">
-          <PlayerAvatar avatarKey="astronaut" slot="1" size={132} />
-        </span>
-        <div role="status" className="flex-none text-center">
-          <h1
-            className={cn(
-              PHONE_TITLE,
-              "text-[clamp(25px,7.6vw,32px)] leading-[1.35]",
-            )}
-          >
-            رائد يقرأ الوصف
-          </h1>
-          <p
-            className={cn(
-              PHONE_SOFT,
-              "m-0 text-[18px] font-medium leading-[27px]",
-            )}
-          >
-            ثواني ويحط الدبوس
-          </p>
-        </div>
+    <TravelCallFrame testId="travel-call-phone-reading">
+      <QuestionStage {...(styles.untimed ? { className: styles.untimed } : {})}>
         {messages.length > 0 && (
           <ul
             aria-label="وصفك"
-            className="m-0 flex min-h-0 list-none flex-col gap-1.5 self-stretch overflow-y-auto p-0"
+            className="m-0 flex flex-none list-none flex-col gap-2 self-stretch p-0 text-start"
           >
             {messages.map((message, index) => (
               <TravelCallBubble
                 key={index}
-                className="px-3 py-1 text-[17px] leading-[25px]"
+                className="px-3.5 py-1.5 text-[18px] leading-[27px]"
               >
                 {message}
               </TravelCallBubble>
             ))}
           </ul>
         )}
-      </main>
-    </PhoneFrameBody>
+      </QuestionStage>
+      <QuestionSheet tone="theirs" host>
+        <QuestionWaiting
+          main
+          slot="1"
+          title="رائد يقرأ الوصف"
+          character={
+            <LookCharacter
+              characterKey="astronaut"
+              pose="phone"
+              className="size-[132px] flex-none self-center"
+            />
+          }
+        >
+          <QuestionLine>ثواني ويحط الدبوس</QuestionLine>
+        </QuestionWaiting>
+      </QuestionSheet>
+    </TravelCallFrame>
   );
 }
 
@@ -92,106 +95,50 @@ const CHIP: Record<TeamSlot, string> = {
  * map and the way on never do.
  */
 export function TravelCallSoloReveal({
-  photo,
-  placeName,
-  under,
   answer,
   described,
-  map,
   sides,
-  foot,
-}: {
-  photo?: { src: string; alt: string };
-  placeName: string;
-  under?: string;
+  ...reveal
+}: Omit<ComponentProps<typeof TravelCallRevealFrame>, "children"> & {
   answer: TravelCallAnswer;
   /** رائد placed the pins, from what the players wrote. */
   described: boolean;
-  map: ReactNode;
   /** This phone's own player first. */
   sides: readonly TravelCallSoloSide[];
-  foot: ReactNode;
 }) {
   return (
-    <PhoneFrameBody>
-      <main
-        data-testid="travel-call-phone-reveal"
-        className={cn(
-          "flex min-h-0 flex-1 flex-col gap-[clamp(6px,1.4dvh,12px)] px-[18px] pb-[clamp(8px,2dvh,18px)]",
-          styles.reveal,
-        )}
-      >
-        <div className="flex flex-none items-center gap-3">
-          {photo && (
-            // eslint-disable-next-line @next/next/no-img-element -- live media, any host
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              className="box-border h-[clamp(58px,10dvh,88px)] w-[clamp(92px,28vw,128px)] flex-none rounded-2xl object-cover"
-            />
-          )}
-          <div className="min-w-0">
-            <h1
-              className={cn(
-                PHONE_TITLE,
-                "line-clamp-2 text-[clamp(21px,6.6vw,29px)] leading-[1.3]",
-              )}
-            >
-              <BidiText>{placeName}</BidiText>
-            </h1>
-            {under && (
-              <p
+    <TravelCallRevealFrame {...reveal}>
+      <ul className={styles.sides}>
+        {sides.map(({ slot, name, round }) => (
+          <li
+            key={round.teamId}
+            data-testid={`travel-call-side-${slot}`}
+            className="box-border flex-none rounded-[16px] bg-white px-3 py-1.5 text-[color:var(--look-ink)]"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <bdi className="min-w-0 truncate text-[18px] font-bold leading-[27px]">
+                {name}
+              </bdi>
+              <strong
                 className={cn(
-                  PHONE_SOFT,
-                  "m-0 text-[16px] font-medium leading-[23px]",
+                  "flex-none rounded-full px-3 text-[17px] font-bold leading-[29px]",
+                  CHIP[slot],
                 )}
               >
-                <BidiText>{under}</BidiText>
+                {travelCallPointsLabel(round.points)}
+              </strong>
+            </div>
+            <p className="m-0 text-[16px] font-bold leading-[24px]">
+              {travelCallSoloLine(round, answer, described)}
+            </p>
+            {described && (round.messages?.length ?? 0) > 0 && (
+              <p className="m-0 text-[15px] font-medium leading-[22px] text-brand-slate [overflow-wrap:anywhere]">
+                <BidiText>{`«${round.messages!.join("، ")}»`}</BidiText>
               </p>
             )}
-          </div>
-        </div>
-        <div
-          className={cn(
-            "box-border h-[34dvh] max-h-[320px] min-h-[150px] flex-none [@media(max-height:719px)]:h-[27dvh]",
-            styles.picture,
-          )}
-        >
-          {map}
-        </div>
-        <ul className="m-0 flex min-h-0 flex-1 list-none flex-col gap-[clamp(5px,1.1dvh,9px)] overflow-y-auto overscroll-contain p-0">
-          {sides.map(({ slot, name, round }) => (
-            <li
-              key={round.teamId}
-              data-testid={`travel-call-side-${slot}`}
-              className="box-border flex-none rounded-[16px] bg-white px-3 py-2 [@media(max-height:719px)]:py-1 text-[color:var(--look-ink)]"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <bdi className="min-w-0 truncate text-[18px] font-bold leading-[27px]">
-                  {name}
-                </bdi>
-                <strong
-                  className={cn(
-                    "flex-none rounded-full px-3 text-[17px] font-bold leading-[29px]",
-                    CHIP[slot],
-                  )}
-                >
-                  {travelCallPointsLabel(round.points)}
-                </strong>
-              </div>
-              <p className="m-0 text-[16px] font-bold leading-[24px]">
-                {travelCallSoloLine(round, answer, described)}
-              </p>
-              {described && (round.messages?.length ?? 0) > 0 && (
-                <p className="m-0 text-[15px] font-medium leading-[22px] text-brand-slate [overflow-wrap:anywhere]">
-                  <BidiText>{`«${round.messages!.join("، ")}»`}</BidiText>
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-        {foot}
-      </main>
-    </PhoneFrameBody>
+          </li>
+        ))}
+      </ul>
+    </TravelCallRevealFrame>
   );
 }

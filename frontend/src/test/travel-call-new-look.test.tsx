@@ -188,14 +188,27 @@ describe("the map", () => {
 });
 
 describe("the traveller's phone", () => {
-  it("names the forbidden word in red, beside its cross", () => {
+  it("names the forbidden word in red, struck through", () => {
     phone("writer-blocked");
     expect(screen.getByRole("alert").className).toContain("--look-wrong");
     const hit = document.querySelector<HTMLElement>("[data-hit='true']")!;
     expect(hit.className).toContain("--look-wrong");
+    expect(hit).toHaveClass("line-through");
+    // Words say it, on the phone: no icons.
     expect(
-      hit.querySelector("[data-testid='travel-call-cross']"),
-    ).not.toBeNull();
+      document.querySelector(
+        "[data-testid=question-sheet] :is(button, li, [role=alert]) svg",
+      ),
+    ).toBeNull();
+  });
+});
+
+describe("the names over a phone beside a TV", () => {
+  it("are the player's own team alone: the TV has the other", async () => {
+    phone("play");
+    await mapDrawn();
+    expect(screen.getByText("صقور الرياض")).toBeInTheDocument();
+    expect(screen.queryByText("أسود الشمال")).toBeNull();
   });
 });
 

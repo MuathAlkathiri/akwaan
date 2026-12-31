@@ -52,6 +52,7 @@ export interface QuestionHeader {
 
 const HeaderContext = createContext<QuestionHeader | undefined>(undefined);
 export const QuestionHeaderProvider = HeaderContext.Provider;
+export const useQuestionHeader = () => useContext(HeaderContext);
 
 const TEAM_BASE: Record<TeamSlot, string> = {
   "1": "bg-team-1-base",
@@ -325,6 +326,7 @@ export function QuestionMedia({ children }: { children: ReactNode }) {
 export function QuestionSheet({
   tone = "mine",
   slot,
+  host = false,
   timer,
   tray,
   children,
@@ -334,6 +336,8 @@ export function QuestionSheet({
   tone?: "mine" | "theirs";
   /** Whose colour it is; the phone's rival by default. */
   slot?: TeamSlot;
+  /** `theirs` is رائد's, the game's own character, and no team's. */
+  host?: boolean;
   /** `SeamRing` or `SeamBomb`; it sits on the seam. */
   timer?: ReactNode;
   tray?: ReactNode;
@@ -351,7 +355,7 @@ export function QuestionSheet({
       data-solo={children ? "false" : "true"}
       className={cn(
         styles.sheet,
-        theirs ? TEAM_BASE[slot ?? rival] : look.light,
+        theirs ? (host ? styles.host : TEAM_BASE[slot ?? rival]) : look.light,
         className,
       )}
     >
