@@ -60,7 +60,7 @@ describe.each(BANKS)('the banks of %s', (scope, crowds, screams) => {
 
 describe('a bank entry about one picture or one sound', () => {
   const bank = {
-    challengeTypes: ['closest'],
+    answerModes: ['closest'],
     variantKeys: ['crowd-count', 'scream-length'],
     closestSliderMode: 'numeric-range' as const,
   };
