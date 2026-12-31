@@ -24,8 +24,12 @@ import {
 import type { SongLibraryRecord } from '../domain/song-library';
 import { CandidateGeneratorService } from './candidate-generator.service';
 import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
+import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
-import { GenerationPlannerService } from './generation-planner.service';
+import {
+  computeGenerationPlanDigest,
+  GenerationPlannerService,
+} from './generation-planner.service';
 import { SongSoundClipService } from './song-sound-clip.service';
 import { SongSoundQuestionService } from './song-sound-question.service';
 
@@ -438,7 +442,7 @@ describe('planning a batch', () => {
     expect((await planOf(service, ['odd-singer-out'])).unplanned).toEqual([0]);
   });
 
-  it('buys nothing for a batch the Scope cannot fill', async () => {
+  it('buys nothing where the Scope can make no question', async () => {
     const { service, generateText } = setUp({ library: LIBRARY.slice(0, 3) });
     const { unplanned } = await planOf(service, ['mixed-songs']);
     expect(unplanned).toEqual([0]);
@@ -491,7 +495,12 @@ const slotOf = (familyKey: string, slotIndex: number) => {
 };
 
 describe('from the catalog to the screen', () => {
-  const generate = async (mechanicKey: string, over: World = {}) => {
+  const generate = async (
+    mechanicKey: string,
+    over: World = {},
+    asked?: SongSoundFamilyKey[],
+    replacement?: { firstOrdinal: number; slotIndexes: number[] },
+  ) => {
     const sounds = setUp(over);
     const updateOne = jest.fn<unknown, [unknown, unknown]>(() => ({
       exec: async () => ({ matchedCount: 1 }),
@@ -517,9 +526,9 @@ describe('from the catalog to the screen', () => {
       none,
       sounds.service,
     );
-    const keys = ALL.filter(
-      (key) => SONG_SOUND_FAMILIES[key].mechanicKey === mechanicKey,
-    );
+    const keys =
+      asked ??
+      ALL.filter((key) => SONG_SOUND_FAMILIES[key].mechanicKey === mechanicKey);
     const answerMode =
       mechanicKey === 'closest' ? 'closest' : 'multiple_choice';
     const saved = await generator.generate({
@@ -527,6 +536,7 @@ describe('from the catalog to the screen', () => {
       leaseEpoch: 1,
       attempt: 1,
       count: keys.length,
+      ...(replacement ? { replacement: { round: 1, ...replacement } } : {}),
       answerMode,
       context: {
         worldKey: 'music',
@@ -590,9 +600,46 @@ describe('from the catalog to the screen', () => {
     });
   });
 
+  it('writes the questions there are songs for, each under its own slot', async () => {
+    // One song has a counted phrase, so the second of them has none.
+    const asked: SongSoundFamilyKey[] = [
+      'phrase-count',
+      'phrase-count',
+      'release-year',
+      'view-count',
+    ];
+    const familiesOf = (written: Array<Record<string, unknown>>) =>
+      written.map(
+        ({ assignedSlot }) =>
+          assignedSlot as { familyKey: string; slotIndex: number },
+      );
+    const { saved, written, writer } = await generate('closest', {}, asked);
+    expect(saved.map(({ ordinal }) => ordinal)).toEqual([0, 1, 2]);
+    expect(
+      familiesOf(written).map((slot) => [slot.slotIndex, slot.familyKey]),
+    ).toEqual([
+      [0, 'phrase-count'],
+      [2, 'release-year'],
+      [3, 'view-count'],
+    ]);
+    expect(writer).not.toHaveBeenCalled();
+    // The same in a replacement round, which stands in for other slots.
+    const round = await generate('closest', {}, asked, {
+      firstOrdinal: 6,
+      slotIndexes: [1, 4, 5, 9],
+    });
+    expect(round.saved.map(({ ordinal }) => ordinal)).toEqual([6, 7, 8]);
+    expect(familiesOf(round.written).map(({ slotIndex }) => slotIndex)).toEqual(
+      [1, 5, 9],
+    );
+  });
+
   it('is refused by name when the songs run out', async () => {
     await expect(
-      generate('read-your-opponent', { library: LIBRARY.slice(0, 2) }),
+      generate('read-your-opponent', { library: LIBRARY.slice(0, 2) }, [
+        'mixed-songs',
+        'mixed-songs',
+      ]),
     ).rejects.toThrow(/approve more songs/);
   });
 });
@@ -628,6 +675,279 @@ it('the same words over other songs are another question', async () => {
   expect(compare('closest', 7, 8)).toBe('DISTINCT');
   expect(compare('closest', 8, 9)).toBe('DISTINCT');
   expect(compare('closest', 7, 7)).toBe('DUPLICATE');
+});
+
+describe('«مين أقرب» over songs: the song is the question', () => {
+  /** 1–3 are of one year: the same words and the same answer. */
+  const SAME_YEAR = LIBRARY.map((song, at) =>
+    at < 3 ? { ...song, year: 1995 } : song,
+  );
+  const asked = async (familyKey: SongSoundFamilyKey, count = 10) => {
+    const { service } = setUp({ library: SAME_YEAR });
+    const { plans } = await planOf(service, Array(count).fill(familyKey));
+    return [...plans.values()].map((plan) => {
+      const { draft, authoring } = service.build(plan);
+      return {
+        trackId: plan.subject[0].trackId,
+        draft: draft as Record<string, any>,
+        authoring: { ...authoring, assignedSlot: { familyKey } },
+      };
+    });
+  };
+  const screenOf = () => {
+    const screen = new DeterministicScreenService({
+      get: () => undefined,
+    } as unknown as ConfigService);
+    const blockers = (
+      { draft, authoring }: { draft: object; authoring: object },
+      options: object = {},
+    ) =>
+      screen
+        .screen(draft as never, authoring as never, {
+          mechanicKey: 'closest',
+          scopeKey: 'iraqi-music',
+          worldKey: 'music',
+          ...options,
+        })
+        .findings.filter(({ severity }) => severity === 'blocking')
+        .map(({ code }) => code);
+    return { screen, blockers };
+  };
+
+  it.each<SongSoundFamilyKey>(['release-year', 'view-count'])(
+    '%s: other songs pass in one batch, the same song does not',
+    async (familyKey) => {
+      const { blockers } = screenOf();
+      const [first, ...others] = await asked(familyKey);
+      expect(others.length).toBeGreaterThan(4);
+      expect(
+        new Set([first, ...others].map(({ draft }) => draft.prompt.ar)).size,
+      ).toBe(1);
+      expect(blockers(first)).toEqual([]);
+      for (const other of others) expect(blockers(other)).toEqual([]);
+      expect(blockers(first)).toEqual(['DUPLICATE_PROMPT_IN_BATCH']);
+      // Worded another way, it is still that song.
+      expect(
+        blockers({
+          ...first,
+          draft: { ...first.draft, prompt: { ar: 'وش الرقم هنا؟' } },
+        }),
+      ).toEqual(['DUPLICATE_PROMPT_IN_BATCH']);
+    },
+  );
+
+  it.each<SongSoundFamilyKey>(['release-year', 'view-count'])(
+    '%s: a later round reads the songs that already stand',
+    async (familyKey) => {
+      const { screen, blockers } = screenOf();
+      const [first, second] = await asked(familyKey);
+      screen.seedBatch([first], { mechanicKey: 'closest' });
+      expect(blockers(second)).toEqual([]);
+      expect(blockers(first)).toEqual(['DUPLICATE_PROMPT_IN_BATCH']);
+    },
+  );
+
+  it.each<SongSoundFamilyKey>(['release-year', 'view-count'])(
+    '%s: against history only the same song is a repeat, whatever the number',
+    async (familyKey) => {
+      const { blockers } = screenOf();
+      const questions = await asked(familyKey);
+      const same = questions.filter(
+        ({ draft }) =>
+          draft.answerPayload.correctValue ===
+          questions.find(({ trackId }) => trackId === 1)!.draft.answerPayload
+            .correctValue,
+      );
+      expect(same.length).toBeGreaterThan(1);
+      const [published, other] = same;
+      const historicalRecords = [
+        {
+          id: 'old',
+          sourceType: 'CANONICAL_READY',
+          scopeKey: 'iraqi-music',
+          worldKey: 'music',
+          mechanicKeys: ['closest'],
+          draft: {
+            ...published.draft,
+            metadata: { ...published.draft.metadata, familyKey },
+          },
+        },
+      ];
+      expect(blockers(other, { historicalRecords })).toEqual([]);
+      expect(blockers(published, { historicalRecords })).toEqual([
+        'DUPLICATE_HISTORICAL_CONTENT',
+      ]);
+    },
+  );
+
+  it('without the songs the engine set, the words decide', async () => {
+    const { blockers } = screenOf();
+    const [first, second] = await asked('view-count');
+    const written = ({ draft, authoring }: typeof first) => ({
+      draft,
+      authoring: { ...authoring, songSound: undefined },
+    });
+    expect(blockers(written(first))).toEqual([]);
+    expect(blockers(written(second))).toContain('DUPLICATE_PROMPT_IN_BATCH');
+  });
+
+  it('a batch of six keeps six, through the orchestrator', async () => {
+    const families: SongSoundFamilyKey[] = [
+      'release-year',
+      'view-count',
+      'release-year',
+      'view-count',
+      'release-year',
+      'view-count',
+    ];
+    const base = {
+      ...new GenerationPlannerService().plan({
+        worldKey: 'music',
+        scopeKey: 'iraqi-music',
+        mechanicKey: 'closest',
+        count: families.length,
+      }),
+      slots: families.map((familyKey, slotIndex) => ({
+        slotIndex,
+        familyKey,
+        familyNameAr: familyKey,
+        familyModality: 'audio',
+        evidenceType: 'audio',
+        closestSliderMode: 'numeric-range',
+        mode: 'exploitation',
+        difficulty: 'medium',
+      })),
+    };
+    const pinnedPlan = {
+      ...base,
+      digest: computeGenerationPlanDigest(base as never),
+    };
+    const rows: Array<Record<string, any>> = [];
+    const candidates = {
+      find: () => ({
+        sort: () => ({
+          lean: () => ({ exec: async () => structuredClone(rows) }),
+        }),
+      }),
+      updateOne: (
+        filter: { _id?: string; ordinal?: number },
+        update: { $set: Record<string, unknown> },
+      ) => ({
+        exec: async () => {
+          let row = rows.find((one) =>
+            filter._id
+              ? one._id === filter._id
+              : one.ordinal === filter.ordinal,
+          );
+          if (!row) {
+            row = {
+              _id: `c${filter.ordinal}`,
+              candidateId: `c${filter.ordinal}`,
+              ordinal: filter.ordinal,
+              status: 'generated',
+            };
+            rows.push(row);
+          }
+          Object.assign(row, update.$set);
+          return { matchedCount: 1 };
+        },
+      }),
+    };
+    const jobs = {
+      findById: async () => ({
+        stageCheckpoints: { context_resolved: { pinnedPlan } },
+      }),
+      checkpoint: async () => undefined,
+      recordReplacementRounds: async () => undefined,
+      recordSearchUsage: async () => undefined,
+      awaitReview: jest.fn<Promise<void>, [unknown]>(async () => undefined),
+      releaseForRetry: jest.fn(async () => undefined),
+      fail: jest.fn<Promise<void>, [unknown]>(async () => undefined),
+      renew: async () => true,
+      isCancellationRequested: async () => false,
+      holdsLease: async () => true,
+    };
+    const config = {
+      get: (key: string) =>
+        key === 'CONTENT_ENGINE_ENABLED' ? 'true' : undefined,
+    } as unknown as ConfigService;
+    const writer = jest.fn();
+    const budget = {
+      reserve: writer,
+      settle: async () => undefined,
+      hasLedgerEntry: async () => false,
+      reservationIds: async () => [],
+    };
+    const none = undefined;
+    const generator = new CandidateGeneratorService(
+      candidates as never,
+      jobs as never,
+      budget as never,
+      config,
+      { generateText: writer } as never,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      none,
+      setUp({ library: SAME_YEAR }).service,
+    );
+    const { canonicalFamilies, ...context } = new AuthoringContextService(
+      config,
+    ).resolve({
+      worldKey: 'music',
+      scopeKey: 'iraqi-music',
+      mechanicKey: 'closest',
+    });
+    // The real screen, over a library that was read and is empty.
+    const screen = new DeterministicScreenService(config);
+    jest
+      .spyOn(screen, 'loadHistoricalScope')
+      .mockImplementation(async (scope, session) => {
+        const status = { ...scope, status: 'COMPLETE', recordCount: 0 };
+        if (session) session.historicalScopeStatus = status as never;
+        return status as never;
+      });
+    await new ContentEngineOrchestratorService(
+      candidates as never,
+      jobs as never,
+      budget as never,
+      { resolve: () => ({ ...context, canonicalFamilies }) } as never,
+      generator,
+      screen,
+      { verify: async () => ({ state: 'SUPPORTED', claims: [] }) } as never,
+      { evaluate: () => ({ preDraft: { blockers: [] } }) } as never,
+      { judge: async () => ({ recommendation: 'PASS' }) } as never,
+      none,
+      config,
+    ).run({
+      jobId: '6b1ee54083296ae0accb549',
+      leaseEpoch: 1,
+      attempts: 1,
+      mechanicKey: 'closest',
+      worldKey: 'music',
+      scopeKey: 'iraqi-music',
+      targetCount: families.length,
+    } as never);
+    expect(jobs.fail.mock.calls).toEqual([]);
+    expect(jobs.releaseForRetry.mock.calls).toEqual([]);
+    expect(
+      rows.map(({ status, findings }) => [
+        status,
+        (findings ?? [])
+          .filter(({ severity }: any) => severity === 'blocking')
+          .map(({ code }: any) => code),
+      ]),
+    ).toEqual(families.map(() => ['awaiting_review', []]));
+    expect(jobs.awaitReview.mock.calls[0][0]).not.toHaveProperty('shortfall');
+    expect(writer).not.toHaveBeenCalled();
+  });
 });
 
 describe('the clip', () => {

@@ -630,7 +630,12 @@ export class CandidateMediaEnrichmentService {
                   name: intent.subject,
                   ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
                   title: inGame.title,
-                  ...(intent.altText ? { description: intent.altText } : {}),
+                  // A listed subject says itself what its picture shows.
+                  ...(intent.webPhrase && intent.mustShow
+                    ? { description: intent.mustShow, listedKind: intent.kind }
+                    : intent.altText
+                      ? { description: intent.altText }
+                      : {}),
                 },
               }
             : ownerChosen
@@ -739,19 +744,19 @@ export class CandidateMediaEnrichmentService {
       const held = intent.exactPicture
         ? []
         : ((await this.library?.findAll(
-          [
-            ...(intent.libraryNames ?? []),
-            intent.subject,
-            intent.subjectAr,
-            ...(intent.libraryAliases ?? []),
-          ],
-          intent.kind,
-          {
-            scopeKey: input.scopeKey,
-            mechanicKey: input.mechanicKey,
-            context: asked,
-            ...(input.check ? { candidateId: input.check.candidateId } : {}),
-          },
+            [
+              ...(intent.libraryNames ?? []),
+              intent.subject,
+              intent.subjectAr,
+              ...(intent.libraryAliases ?? []),
+            ],
+            intent.kind,
+            {
+              scopeKey: input.scopeKey,
+              mechanicKey: input.mechanicKey,
+              context: asked,
+              ...(input.check ? { candidateId: input.check.candidateId } : {}),
+            },
           )) ?? []);
       let fromLibrary = false;
       for (const owned of held) {
@@ -960,7 +965,9 @@ export class CandidateMediaEnrichmentService {
             }
           }
           if (found.length === 0) {
-            const fromWeb = (await this.webSearch(intent, reach)).filter(usable);
+            const fromWeb = (await this.webSearch(intent, reach)).filter(
+              usable,
+            );
             webAsked = true;
             found = fromWeb;
             // "Nobody could be asked" and "nothing exists" need different
@@ -999,13 +1006,13 @@ export class CandidateMediaEnrichmentService {
         (media) =>
           media.provider === PINNED_MEDIA_PROVIDER ||
           (!inGame &&
-          !colourTargetPart &&
-          (media.subjectVerified === true ||
-            (nameIsEnough &&
-              titleNamesSubject(media.title, [
-                intent.subject,
-                intent.subjectAr,
-              ])))),
+            !colourTargetPart &&
+            (media.subjectVerified === true ||
+              (nameIsEnough &&
+                titleNamesSubject(media.title, [
+                  intent.subject,
+                  intent.subjectAr,
+                ])))),
       );
       // A look cannot tell one lake from another, so a place's photo is
       // attached only when its file names the place.
@@ -1974,7 +1981,9 @@ export class CandidateMediaEnrichmentService {
       }
     }
 
-    clips = clips.filter(({ suggestion }) => !heard.has(suggestion.downloadUrl));
+    clips = clips.filter(
+      ({ suggestion }) => !heard.has(suggestion.downloadUrl),
+    );
     if (clips.length === 0) {
       return {
         suggestions: [],
@@ -2609,7 +2618,10 @@ export class CandidateMediaEnrichmentService {
     if (intent.placePhoto || !this.discovery.hasFallback()) return [];
     try {
       const basePhrase = intent.pictureSubject
-        ? inGamePhrase(intent.subject, intent.pictureSubject.title)
+        ? inGamePhrase(
+            intent.webPhrase ?? intent.subject,
+            intent.pictureSubject.title,
+          )
         : intent.subject;
       const subject =
         intent.pictureSubject?.realm === 'in-anime' &&

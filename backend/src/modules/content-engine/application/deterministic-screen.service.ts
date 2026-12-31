@@ -79,6 +79,8 @@ import {
 import {
   extractContentIdentity,
   compareContentIdentities,
+  FC_CARD_ENTITY_PREFIX,
+  isSongEntity,
 } from '../domain/content-identity.policy';
 import {
   ContentIdentity,
@@ -587,6 +589,40 @@ const deferred = (code: string, message: string): ScreenFinding => ({
   severity: 'deferred',
   message,
 });
+
+/**
+ * What makes a «مين أقرب» question the same one again inside a batch.
+ *
+ * Usually its words. Not where the engine asks one short sentence of many
+ * things: over a drawing («كم كرة؟») the drawing is the question, over an FC
+ * card the card and what is hidden on it, and over a song («بأي سنة نزلت؟»)
+ * the song. Only marks the engine sets are read, never a model's text.
+ */
+function closestBatchIdentities(
+  draft: Record<string, unknown>,
+  authoring?: Record<string, unknown> | null,
+): string[] {
+  const words = normalizeAnswer(
+    ((draft.prompt as { ar?: string })?.ar ?? '').trim(),
+  );
+  if (!words) return [];
+  const entityId = (draft.metadata as { entityId?: unknown } | undefined)
+    ?.entityId;
+  const entity = typeof entityId === 'string' ? entityId : '';
+  const drawn = authoring?.composedVisual as
+    { familyKey?: unknown; variant?: unknown } | undefined;
+  if (drawn && typeof drawn.variant === 'string')
+    return [
+      entity.startsWith(FC_CARD_ENTITY_PREFIX)
+        ? `closest-drawn:${entity}`
+        : `closest-drawn:${String(drawn.familyKey)}:${drawn.variant}`,
+    ];
+  if (!isSongEntity(entity)) return [`closest:${words}`];
+  // A song asked about in writing is named in the words, so they count too.
+  return authoring?.songSound
+    ? [`closest-song:${entity}`]
+    : [`closest-song:${entity}`, `closest:${words}`];
+}
 
 /**
  * The cheap gate, run before a single judging token is spent.
@@ -1492,8 +1528,9 @@ export class DeterministicScreenService {
           )?.label?.ar ?? '',
         rawPrompt: prompt,
       });
-      if (payload?.mode === 'closest' && normalizeAnswer(prompt))
-        session.seenInBatch.set(`closest:${normalizeAnswer(prompt)}`, '');
+      if (payload?.mode === 'closest')
+        for (const identity of closestBatchIdentities(row.draft, row.authoring))
+          session.seenInBatch.set(identity, '');
       const animal = qassaAtharAnimalOfDraft(
         row.draft,
         options.scopeKey ?? session.scopeKey ?? '',
@@ -3517,7 +3554,7 @@ export class DeterministicScreenService {
       }
     }
 
-    findings.push(...this.batchDuplicate(prompt, options, authoring));
+    findings.push(...this.batchDuplicate(draft, options, authoring));
     findings.push(...this.screenHistoricalOnly(draft, authoring, options));
     findings.push(
       ...this.exemplarImitation(
@@ -3952,22 +3989,13 @@ export class DeterministicScreenService {
    * Repeat prompts inside one batch.
    */
   private batchDuplicate(
-    prompt: string,
+    draft: Record<string, unknown>,
     options?: ScreenOptions,
     authoring?: Record<string, unknown> | null,
   ): ScreenFinding[] {
     const session = this.getActiveSession(options);
-    const normalized = normalizeAnswer(prompt);
-    if (!normalized) return [];
-    // A drawn family asks one short question of many drawings («كم كرة؟»):
-    // there the drawing is the question, and its wording says nothing.
-    const drawn = authoring?.composedVisual as
-      { familyKey?: unknown; variant?: unknown } | undefined;
-    const identity =
-      drawn && typeof drawn.variant === 'string'
-        ? `closest-drawn:${String(drawn.familyKey)}:${drawn.variant}`
-        : `closest:${normalized}`;
-    if (session.seenInBatch.has(identity)) {
+    const identities = closestBatchIdentities(draft, authoring);
+    if (identities.some((identity) => session.seenInBatch.has(identity))) {
       return [
         blocking(
           'DUPLICATE_PROMPT_IN_BATCH',
@@ -3975,7 +4003,7 @@ export class DeterministicScreenService {
         ),
       ];
     }
-    session.seenInBatch.set(identity, '');
+    for (const identity of identities) session.seenInBatch.set(identity, '');
     return [];
   }
 

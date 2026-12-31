@@ -24,6 +24,13 @@ import { ChallengeAnswerMode } from './world-content.constants';
  */
 export const SUBJECT_PRESENTATION_FIELD = 'subjectPresentation';
 
+/**
+ * A picture kept in its own colours and shown in black and white while it is
+ * asked («وش لون شعره؟», owner 2026-12-31). The colours come back with the
+ * answer.
+ */
+export const BLACK_AND_WHITE_PRESENTATION = 'black-and-white';
+
 /** The declared presentation of an item's mechanic payload, if it has one. */
 export function subjectPresentationOf(
   mechanicPayload: unknown,

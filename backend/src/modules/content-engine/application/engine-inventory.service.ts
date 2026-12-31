@@ -37,7 +37,11 @@ export const STALL_THRESHOLD_MS = 15 * 60_000;
 const NORMAL_HANDOFF_REASON = 'PHASE_1C_EVALUATION_COMPLETE';
 
 /** Candidate pipeline states a human can decide on (same as the review queue). */
-const DECIDABLE_STATUSES = ['awaiting_review', 'fact_blocked', 'screened_pass'];
+export const DECIDABLE_STATUSES = [
+  'awaiting_review',
+  'fact_blocked',
+  'screened_pass',
+];
 
 export type InventoryJobPhase =
   'running' | 'stalled' | 'done' | 'failed' | 'cancelled';

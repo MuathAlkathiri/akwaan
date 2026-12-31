@@ -1216,6 +1216,50 @@ describe('DeterministicScreenService — closest', () => {
       expect(codes('phone:20')).toContain('DUPLICATE_PROMPT_IN_BATCH');
     });
 
+    it('tells FC card questions apart by the card, not the kind of question', () => {
+      const codes = (entityId: string) =>
+        service
+          .screen(
+            closest({
+              rest: {
+                media: { type: 'image', assets: [{ url: '/card.png' }] },
+                metadata: { entityId },
+              },
+            }),
+            {
+              composedVisual: {
+                familyKey: 'card-ratings',
+                variant: 'hidden-stat',
+                cardId: entityId.split(':')[3],
+              },
+            },
+          )
+          .findings.map((finding) => finding.code);
+      const repeat = 'DUPLICATE_PROMPT_IN_BATCH';
+      expect(codes('composed:fc:hidden-stat:1:pac')).not.toContain(repeat);
+      expect(codes('composed:fc:hidden-stat:2:pac')).not.toContain(repeat);
+      expect(codes('composed:fc:hidden-stat:1:sho')).not.toContain(repeat);
+      expect(codes('composed:fc:hidden-stat:1:pac')).toContain(repeat);
+    });
+
+    it('reads a drawing that already stands when a later round begins', () => {
+      const drawn = (variant: string) =>
+        [
+          closest({
+            rest: {
+              media: { type: 'image', assets: [{ url: '/drawn.png' }] },
+            },
+          }),
+          { composedVisual: { familyKey: 'battery-level', variant } },
+        ] as const;
+      const [draft, authoring] = drawn('phone:20');
+      service.seedBatch([{ draft, authoring }], {});
+      const codes = (variant: string) =>
+        service.screen(...drawn(variant)).findings.map(({ code }) => code);
+      expect(codes('phone:70')).not.toContain('DUPLICATE_PROMPT_IN_BATCH');
+      expect(codes('phone:20')).toContain('DUPLICATE_PROMPT_IN_BATCH');
+    });
+
     it('forgets everything when a new batch begins', () => {
       warnings(closest());
       service.beginBatch();

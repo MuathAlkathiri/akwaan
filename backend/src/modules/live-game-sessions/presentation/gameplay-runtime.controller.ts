@@ -93,7 +93,13 @@ export class GameplayRuntimeController {
     @Body() body: StartTop5Dto,
     @CurrentUser() user: AuthenticatedUser,
   ) {
-    return this.startTop5.execute({ sessionId, actorId: user.id, ...body });
+    const { contentItemId, ...target } = body;
+    return this.startTop5.execute({
+      sessionId,
+      actorId: user.id,
+      contentItemIds: [contentItemId],
+      ...target,
+    });
   }
 
   @Post('development/rakkibha/start')

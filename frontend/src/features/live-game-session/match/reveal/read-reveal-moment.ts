@@ -50,7 +50,8 @@ export const REVEAL_EXCEPTIONS: Record<string, string> = {
     "the drawing's own reveal — the whole picture with what was erased returning in the rival's colour — held by the server between rounds (eraser-gameplay-panel, owner-approved design 2026-12-27)",
   marhala:
     "the room's screen draws the verdict, the dice, the hops and the ladder or slide as their own beats (marhala-screen, redesign batch 5, owner 2026-12-18)",
-  "top-5": "per-card reveal lives in top5-result-reveal (spec 6c)",
+  "top-5":
+    "each name opens on the stage as it is picked (top5-traps-tv-screen, owner 2026-12-31)",
   rakkibha:
     "cancelled by the owner (2026-12-05); isolated, kept for possible reuse",
   "qassa-athar":

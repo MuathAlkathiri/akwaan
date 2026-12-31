@@ -1,0 +1,90 @@
+{
+  "scope": "anime/jujutsu-kaisen",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-31",
+  "families": ["technique-name"],
+  "searchFamilies": ["technique-name"],
+  "answerFirst": "ar",
+  "note": "Subjects «القنبلة» asks by picture (owner, 2026-12-31). The engine deals the subject and searches for its real picture; it never draws or redraws one. `source` is the page the name or the colour was read on. `shows` is what is searched for and what the picture is held to. hair-colour: `pictured` is the character and the answer is the colour; characters whose hair changes, or whose colour differs between manga and anime, are left out, and so is black hair, which a black and white picture gives away.",
+  "subjects": [
+    {
+      "key": "technique-hollow-purple",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "هولو بيربل",
+      "nameEn": "Hollow Purple",
+      "aliases": [
+        "البنفسجي",
+        "الأرجواني",
+        "هولو بربل",
+        "موراساكي",
+        "Murasaki",
+        "Purple"
+      ],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Gojo firing the purple Hollow Purple sphere",
+      "source": "https://jujutsu-kaisen.fandom.com/wiki/Limitless"
+    },
+    {
+      "key": "technique-infinite-void",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "الفراغ اللانهائي",
+      "nameEn": "Infinite Void",
+      "aliases": ["الفراغ اللامحدود", "انفنت فويد", "Unlimited Void"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Gojo inside the Infinite Void domain in space",
+      "source": "https://jujutsu-kaisen.fandom.com/wiki/Limitless"
+    },
+    {
+      "key": "technique-black-flash",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "الوميض الأسود",
+      "nameEn": "Black Flash",
+      "aliases": ["بلاك فلاش", "كوكوسين", "البرق الأسود", "Kokusen"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Yuji punching with black and red lightning of Black Flash",
+      "source": "https://jujutsu-kaisen.fandom.com/wiki/Black_Flash"
+    },
+    {
+      "key": "technique-divine-dogs",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "الكلاب",
+      "nameEn": "Divine Dogs",
+      "aliases": ["كلاب ميغومي", "كلاب الظل", "الكلبين", "كلاب", "Demon Dogs"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Megumi with the white and black shadow dogs",
+      "source": "https://jujutsu-kaisen.fandom.com/wiki/Ten_Shadows_Technique"
+    },
+    {
+      "key": "technique-straw-doll",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "دمية القش",
+      "nameEn": "Straw Doll",
+      "aliases": ["الدمية", "دمية", "Straw Doll Technique", "Resonance"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Nobara hammering a nail into the straw doll",
+      "source": "https://jujutsu-kaisen.fandom.com/wiki/Straw_Doll_Technique"
+    },
+    {
+      "key": "technique-boogie-woogie",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "بوغي ووغي",
+      "nameEn": "Boogie Woogie",
+      "aliases": ["بوقي ووقي", "بوجي ووجي", "التصفيق"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Todo clapping his hands for Boogie Woogie",
+      "source": "https://jujutsu-kaisen.fandom.com/wiki/Boogie_Woogie"
+    }
+  ]
+}

@@ -9,6 +9,10 @@ import {
   type BombAuthoredItem,
 } from '../../world-content/domain/bomb-content.policy';
 import { drawTagsOf } from '../../world-content/domain/draw-tags';
+import {
+  BLACK_AND_WHITE_PRESENTATION,
+  subjectPresentationOf,
+} from '../../world-content/domain/subject-presentation';
 import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
 import {
   GAMEPLAY_RUNTIME_REPOSITORY,
@@ -219,6 +223,9 @@ export class StartBombGameplayFromContent {
         answerPayload: item.answerPayload as BombAuthoredItem['answerPayload'],
         textCard: isTextCardPayload(item.mechanicPayload),
         drawTags: drawTagsOf(item.mechanicPayload),
+        grey:
+          subjectPresentationOf(item.mechanicPayload) ===
+          BLACK_AND_WHITE_PRESENTATION,
       };
     });
 

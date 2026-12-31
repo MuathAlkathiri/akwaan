@@ -11,6 +11,7 @@ import {
 import { sanitizeNormalizedBoxes } from '../domain/odd-piece-edit-frame';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import type { PictureSubjectRealm } from '../domain/canonical-family.types';
+import type { BombImageKind } from '../domain/candidate-media-intent';
 import {
   BudgetExceededError,
   ENGINE_AI_PROVIDER,
@@ -195,8 +196,7 @@ interface PlainSubjectOptIns {
 /** Whether the catalog part is asked of this picture. */
 const asksRequiredPart = (subject: PlainSubjectOptIns): boolean =>
   Boolean(
-    subject.requiredPart?.trim() &&
-      (subject.partFillsFrame || subject.closeUp),
+    subject.requiredPart?.trim() && (subject.partFillsFrame || subject.closeUp),
   );
 
 /** The plain-subject schema with the questions a Scope opted into. */
@@ -495,10 +495,12 @@ const ODD_PIECE_VIEW_DESCRIPTIONS: Record<
  * `undefined` when the colour is invalid or achromatic (grey/black/white),
  * which has no fair place on the `colour-hue` wheel.
  */
-export function hexToChromaticHue(raw: string): {
-  hue: number;
-  hex: string;
-} | undefined {
+export function hexToChromaticHue(raw: string):
+  | {
+      hue: number;
+      hex: string;
+    }
+  | undefined {
   const match = /^#?([0-9a-f]{6})$/i.exec(raw.trim());
   if (!match) return undefined;
   const hex = `#${match[1].toLowerCase()}`;
@@ -546,6 +548,11 @@ export interface MediaVisualCheckInput {
     nameAr?: string;
     /** The game or anime: "Call of Duty", "Naruto". */
     title: string;
+    /**
+     * The subject's kind when it comes from a checked list with its own
+     * description: a technique, a thing or a group's mark, not a character.
+     */
+    listedKind?: BombImageKind;
     /**
      * What the author said the picture shows (its alt text). It tells apart
      * two things a game gives one name: the MW2 perk "Ghost" and the
@@ -724,6 +731,26 @@ const INLINE_VISION_MAX_DIM = 768;
 const FACTORY_TEXT_RULE =
   '- "revealingText": true ONLY for text that is NOT part of the car as it left the factory and that names the vehicle: overlaid captions, watermarks, auto-show placards or spec boards, dealer signs, banners, display stands, or aftermarket stickers. Everything the manufacturer put on the car is false: emblems, badges, brand or model lettering on the grille, hood, tailgate, trunk, doors or wheels (e.g. "CHEVROLET", "SILVERADO", "BRONCO", "AMG"), model script on the dashboard, seats or steering wheel, and digital screens showing the brand. Ordinary license plates are false.';
 
+/**
+ * What a listed anime subject that is not a character is held to: people may
+ * be in the picture, and a group's mark may stand alone. Undefined for a
+ * character and for every subject no list describes.
+ */
+function listedAnimeRules(
+  subject: NonNullable<MediaVisualCheckInput['inGameSubject']>,
+): string[] | undefined {
+  const { listedKind, name, title } = subject;
+  if (!listedKind || listedKind === 'person') return undefined;
+  const mark = listedKind === 'club-or-brand-mark';
+  return [
+    mark
+      ? `Set "depictsSubject" to true only if the picture clearly shows this exact emblem of ${name}, large enough to recognise: alone, or on a flag, a cloth or a headband. Another group's emblem, or a picture of the members where the emblem is small, is false.`
+      : `Set "depictsSubject" to true only if the picture clearly shows ${name} as described above. It is not a character: whoever uses it may be in the picture, but a picture where it cannot be seen is false.`,
+    `Set "inGame" to true only if the picture is authentic ${title} anime imagery: an episode frame, official art${mark ? ', or the official emblem drawn clean on a plain background' : ''}.`,
+    `Set "inGame" to false for real-life cosplay, a real-world photograph, a toy, a replica or other merchandise, a video game screenshot, a black and white manga page, fan art in a different style, or another anime.`,
+  ];
+}
+
 @Injectable()
 export class MediaVisualCheckService {
   constructor(
@@ -773,7 +800,9 @@ export class MediaVisualCheckService {
     }
   }
 
-  private async resolveImageForVision(imageUrl: string): Promise<string | null> {
+  private async resolveImageForVision(
+    imageUrl: string,
+  ): Promise<string | null> {
     if (!this.needsInlineFetch(imageUrl) || !this.downloader) {
       return imageUrl;
     }
@@ -1079,11 +1108,7 @@ export class MediaVisualCheckService {
           }
         }
       }
-      if (
-        !input.inGameSubject &&
-        !input.colourTargetPart &&
-        input.subject
-      ) {
+      if (!input.inGameSubject && !input.colourTargetPart && input.subject) {
         // Asked and not answered is a look that did not finish.
         if (typeof verdict.depictsSubject !== 'boolean') {
           return { status: 'unchecked' };
@@ -1327,7 +1352,10 @@ export class MediaVisualCheckService {
   async checkOddPieceEdit(
     input: OddPieceEditVisualCheckInput,
   ): Promise<OddPieceEditVisualCheck> {
-    const unchecked: OddPieceEditVisualCheck = { status: 'unchecked', issues: [] };
+    const unchecked: OddPieceEditVisualCheck = {
+      status: 'unchecked',
+      issues: [],
+    };
     if (!this.provider || !this.isAvailable()) return unchecked;
     const model =
       this.config.get<string>(ENGINE_MEDIA_VISION_MODEL)?.trim() ||
@@ -1756,10 +1784,7 @@ export class MediaVisualCheckService {
           ? parsed.generation.trim()
           : null;
       const parseYear = (v: unknown): number | null =>
-        typeof v === 'number' &&
-        Number.isInteger(v) &&
-        v >= 1900 &&
-        v <= 2100
+        typeof v === 'number' && Number.isInteger(v) && v >= 1900 && v <= 2100
           ? v
           : null;
       let yearFrom = parseYear(parsed.yearFrom);
@@ -1904,9 +1929,11 @@ export class MediaVisualCheckService {
                     `The question is about this, as its author described the picture: ${input.inGameSubject.description}`,
                   ]
                 : []),
-              `Set "depictsSubject" to true only if the picture clearly shows ${input.inGameSubject.name} as its main subject${input.inGameSubject.description ? ', as described above' : ''}. A different character, place, or organization, a group shot where the target character is not clearly the focus, a kanji/symbol alone, a stat chart, or a picture where you cannot tell is false.`,
-              `Set "inGame" to true only if the picture is authentic ${input.inGameSubject.title} anime imagery: an episode frame/screenshot, official anime character render/portrait, or official anime key art.`,
-              `Set "inGame" to false for anything that is NOT authentic anime imagery: real-life cosplay (a real human wearing a costume at a convention or photoshoot), a stat chart or radar hexagon infographic, an isolated kanji/emblem SVG, a real-world photograph (vehicles, statues, people, buildings), traditional woodblock/historical paintings, physical toys/figures/merchandise, fan art in a noticeably different style, or a frame from another anime.`,
+              ...(listedAnimeRules(input.inGameSubject) ?? [
+                `Set "depictsSubject" to true only if the picture clearly shows ${input.inGameSubject.name} as its main subject${input.inGameSubject.description ? ', as described above' : ''}. A different character, place, or organization, a group shot where the target character is not clearly the focus, a kanji/symbol alone, a stat chart, or a picture where you cannot tell is false.`,
+                `Set "inGame" to true only if the picture is authentic ${input.inGameSubject.title} anime imagery: an episode frame/screenshot, official anime character render/portrait, or official anime key art.`,
+                `Set "inGame" to false for anything that is NOT authentic anime imagery: real-life cosplay (a real human wearing a costume at a convention or photoshoot), a stat chart or radar hexagon infographic, an isolated kanji/emblem SVG, a real-world photograph (vehicles, statues, people, buildings), traditional woodblock/historical paintings, physical toys/figures/merchandise, fan art in a noticeably different style, or a frame from another anime.`,
+              ]),
             ]
           : [
               `This picture must be from INSIDE the video game ${input.inGameSubject.title}: a screenshot, in-game render, icon or official game artwork of ${input.inGameSubject.name}${input.inGameSubject.nameAr ? ` (${input.inGameSubject.nameAr})` : ''}.`,

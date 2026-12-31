@@ -291,3 +291,19 @@ describe('Bomb authored content', () => {
     });
   });
 });
+
+describe('a picture asked in black and white', () => {
+  it('is marked on its own runtime item only', () => {
+    const items = Array.from({ length: 10 }, (_, index) => ({
+      id: `item-${index}`,
+      prompt: { ar: `سؤال ${index}` },
+      media: { type: 'image', assets: [{ url: `/p-${index}.webp` }] },
+      answerPayload: { mode: 'match', acceptedAnswers: [`جواب ${index}`] },
+      status: ContentItemStatus.READY,
+      grey: index === 0,
+    }));
+    const runtime = buildBombRuntimeItems(items as never);
+    expect(runtime[0].grey).toBe(true);
+    expect(runtime.slice(1).some((item) => 'grey' in item)).toBe(false);
+  });
+});

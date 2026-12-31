@@ -975,10 +975,10 @@ export class TutorialScenarioDto {
   @IsNumber()
   finalLanding?: number;
 
-  @ApiPropertyOptional({ type: [Top5TutorialDecisionDto] })
-  @ValidateIf((value: TutorialScenarioDto) => value.kind === 'top-5')
+  /** From before the traps: an older page still sends it; it is not kept. */
+  @ApiPropertyOptional({ type: [Top5TutorialDecisionDto], deprecated: true })
+  @IsOptional()
   @IsArray()
-  @ArrayMinSize(10)
   @ArrayMaxSize(10)
   @ValidateNested({ each: true })
   @Type(() => Top5TutorialDecisionDto)

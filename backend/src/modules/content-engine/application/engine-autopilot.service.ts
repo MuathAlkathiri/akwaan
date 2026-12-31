@@ -52,6 +52,7 @@ import type {
 } from '../domain/autopilot.types';
 import { sarToMicros } from '../domain/content-engine.constants';
 import type { AutomaticBatch } from '../domain/generation-specification';
+import { familiesOfFullIdeas } from '../domain/closest-ideas';
 import { familyDrawState } from '../domain/creative-slot-allocator';
 import {
   type EngineJobExplanation,
@@ -96,6 +97,12 @@ const ACTOR: EngineAdminActor = {
 const ONE_CELL_CODES: ReadonlySet<string> = new Set([
   'AUTHORING_RULE_CONFLICT',
   'BATCH_CAP_EXCEEDED',
+]);
+
+/** Refusals that say how many questions do fit. */
+const TOO_BIG_CODES: ReadonlySet<string> = new Set([
+  'BATCH_EXCEEDS_FAMILY_ROOM',
+  'BATCH_REPEATS_ONE_IDEA',
 ]);
 
 /** What can turn a cell away, in the order the owner is told about it. */
@@ -404,7 +411,7 @@ export class EngineAutopilotService {
       if (!price.submissionReady) {
         const fits = price.maxTargetCount;
         if (
-          price.blockedCode === 'BATCH_EXCEEDS_FAMILY_ROOM' &&
+          TOO_BIG_CODES.has(price.blockedCode ?? '') &&
           fits &&
           once('room')
         ) {
@@ -493,8 +500,8 @@ export class EngineAutopilotService {
 
   /**
    * The families a cell's batch may not draw from: the voice ones, those that
-   * stopped here, and those the owner's last decisions show to be weak. And of
-   * the rest, the ones with a favourite: they come up more often.
+   * stopped here, those the owner's last decisions show to be weak, and those
+   * whose idea the World already holds enough of. And of the rest, the ones with a favourite: they come up more often.
    */
   private async families(cell: CellKey, round: Round): Promise<AutomaticBatch> {
     const favoured: string[] = [];
@@ -534,9 +541,29 @@ export class EngineAutopilotService {
       }
       leftOut.push(familyKey);
     }
+    if (cell.mechanicKey === 'closest') {
+      const { worlds } = await this.admin.options();
+      const world = worlds.find((one) => one.worldKey === cell.worldKey);
+      leftOut.push(
+        ...familiesOfFullIdeas(
+          families
+            .map(({ familyKey }) => familyKey)
+            .filter((familyKey) => !leftOut.includes(familyKey)),
+          await this.store.closestHeld(
+            cell.worldKey,
+            world?.runtimeWorldId ?? null,
+          ),
+          round.batches.filter(
+            (one) =>
+              one.worldKey === cell.worldKey && one.mechanicKey === 'closest',
+          ).length,
+        ),
+      );
+    }
+    const drawn = favoured.filter((familyKey) => !leftOut.includes(familyKey));
     return {
       leaveOutFamilyKeys: leftOut.sort(),
-      ...(favoured.length ? { favouredFamilyKeys: favoured.sort() } : {}),
+      ...(drawn.length ? { favouredFamilyKeys: drawn.sort() } : {}),
     };
   }
 

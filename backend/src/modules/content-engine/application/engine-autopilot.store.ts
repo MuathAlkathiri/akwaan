@@ -1,7 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { riyadhDayStart } from '../../admin-overview/domain/overview';
+import {
+  ChallengeAnswerMode,
+  ContentItemStatus,
+} from '../../world-content/domain/world-content.constants';
+import { ContentItem } from '../../world-content/schemas/content-item.schema';
 import { holdId } from '../domain/autopilot-holds';
 import {
   AUTOPILOT_ACTOR_ID,
@@ -17,6 +22,7 @@ import type {
   RoundRecord,
   RoundResult,
 } from '../domain/autopilot.types';
+import { DECIDABLE_STATUSES } from './engine-inventory.service';
 import { TERMINAL_JOB_STATUSES } from '../domain/content-engine.constants';
 import { EngineAutopilotHoldDocument } from '../schemas/engine-autopilot-hold.schema';
 import { EngineAutopilotRoundDocument } from '../schemas/engine-autopilot-round.schema';
@@ -55,6 +61,8 @@ export class EngineAutopilotStore {
     private readonly candidates: Model<EngineCandidateDocument>,
     @InjectModel(EngineCostEntryDocument.name)
     private readonly ledger: Model<EngineCostEntryDocument>,
+    @InjectModel(ContentItem.name)
+    private readonly contentItems: Model<ContentItem>,
   ) {}
 
   /** What the owner changed, over the starting values. */
@@ -283,5 +291,66 @@ export class EngineAutopilotStore {
         : {}),
       decidedAt: new Date(reviewDecision?.decidedAt ?? 0),
     }));
+  }
+
+  /**
+   * «مين أقرب» questions of a World by family: those players can meet and
+   * those that wait for the owner, whoever asked for their batch.
+   */
+  async closestHeld(
+    worldKey: string,
+    runtimeWorldId: string | null,
+  ): Promise<Map<string, number>> {
+    const jobs = await this.jobs
+      .find(
+        {
+          worldKey: { $in: getCandidateWorldAliases(worldKey) },
+          mechanicKey: 'closest',
+        },
+        { _id: 1 },
+      )
+      .lean()
+      .exec();
+    type Row = { _id: string; count: number };
+    const [waiting, published] = await Promise.all([
+      this.candidates
+        .aggregate<Row>([
+          {
+            $match: {
+              jobId: { $in: jobs.map((job) => String(job._id)) },
+              reviewStatus: 'pending',
+              publishedContentItemId: null,
+              status: { $in: DECIDABLE_STATUSES },
+              'authoring.assignedSlot.familyKey': { $type: 'string' },
+            },
+          },
+          {
+            $group: {
+              _id: '$authoring.assignedSlot.familyKey',
+              count: { $sum: 1 },
+            },
+          },
+        ])
+        .exec(),
+      runtimeWorldId
+        ? this.contentItems
+            .aggregate<Row>([
+              {
+                $match: {
+                  worldId: new Types.ObjectId(runtimeWorldId),
+                  status: ContentItemStatus.READY,
+                  'answerPayload.mode': ChallengeAnswerMode.CLOSEST,
+                  'metadata.familyKey': { $type: 'string' },
+                },
+              },
+              { $group: { _id: '$metadata.familyKey', count: { $sum: 1 } } },
+            ])
+            .exec()
+        : [],
+    ]);
+    const held = new Map<string, number>();
+    for (const { _id, count } of [...waiting, ...published])
+      held.set(_id, (held.get(_id) ?? 0) + count);
+    return held;
   }
 }

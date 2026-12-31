@@ -2089,6 +2089,14 @@ function QassaAtharTutorialEditor({
   );
 }
 
+/** A lesson saved under the earlier rules, without what they asked for. */
+function currentTop5Draft(source: Top5TutorialScenario): TutorialScenarioDraft {
+  const draft: Record<string, unknown> = { ...stripOutcome(source) };
+  delete draft.decisions;
+  delete draft.instruction;
+  return draft as unknown as TutorialScenarioDraft;
+}
+
 function Top5TutorialEditor({
   mechanicKey,
   worldId,
@@ -2103,27 +2111,12 @@ function Top5TutorialEditor({
     title: "",
     rankingBasis: "",
     sourceLabel: "",
-    instruction: "احتفظ بها أو دسّها للخصم",
     startingTeam: "team-a",
     entries: Array.from({ length: 10 }, (_, index) => ({
       id: `entry-${index + 1}`,
       label: "",
       rank: index < 5 ? index + 1 : null,
     })),
-    decisions: (
-      [
-        "keep",
-        "give",
-        "keep",
-        "give",
-        "give",
-        "keep",
-        "give",
-        "give",
-        "keep",
-        "keep",
-      ] as const
-    ).map((action) => ({ action })),
   };
   const [state, setState] = useState<AdminTutorialState | null>(null);
   const [draft, setDraft] = useState<TutorialScenarioDraft>(initial);
@@ -2137,7 +2130,7 @@ function Top5TutorialEditor({
         if (!active) return;
         setState(next);
         const source = next.draft ?? next.published;
-        if (source?.kind === "top-5") setDraft(stripOutcome(source));
+        if (source?.kind === "top-5") setDraft(currentTop5Draft(source));
       })
       .finally(() => active && setBusy(false));
     return () => {
@@ -2180,8 +2173,8 @@ function Top5TutorialEditor({
         <span>
           <h3 className="text-small font-black">شرح أفضل 5</h3>
           <p className="text-caption text-muted-foreground">
-            أدخل قائمة من عشر بطاقات؛ النتيجة والملكية تُشتقان من قرارات
-            الاحتفاظ والدس.
+            أدخل عشرة أسماء، خمسة منها بترتيب؛ والجولة التعليمية تُبنى منها
+            تلقائيًا.
           </p>
         </span>
         <PublishState state={state} />
@@ -2230,17 +2223,6 @@ function Top5TutorialEditor({
             data-testid="tutorial-top5-caption"
             value={top5.caption ?? ""}
             onChange={(event) => update({ caption: event.target.value })}
-          />
-        </div>
-        <div className="space-y-1 sm:col-span-2">
-          <FieldLabel htmlFor="tutorial-top5-instruction">
-            تعليمات القرار
-          </FieldLabel>
-          <Input
-            id="tutorial-top5-instruction"
-            data-testid="tutorial-top5-instruction"
-            value={top5.instruction ?? ""}
-            onChange={(event) => update({ instruction: event.target.value })}
           />
         </div>
         <div className="space-y-1">
@@ -2338,34 +2320,6 @@ function Top5TutorialEditor({
                 }
               />
             </div>
-          </div>
-        ))}
-      </div>
-      <div className="grid gap-2 sm:grid-cols-2">
-        {top5.decisions.map((decision, index) => (
-          <div
-            key={index}
-            className="flex items-center justify-between gap-2 rounded-lg border px-2 py-1.5 text-caption font-bold"
-          >
-            <span>قرار البطاقة {index + 1}</span>
-            <select
-              data-testid={`tutorial-top5-decision-${index}`}
-              value={decision.action}
-              disabled={Boolean(worldId)}
-              onChange={(event) =>
-                update({
-                  decisions: top5.decisions.map((item, itemIndex) =>
-                    itemIndex === index
-                      ? { action: event.target.value as "keep" | "give" }
-                      : item,
-                  ),
-                })
-              }
-              className="h-8 rounded border border-border bg-background px-2 font-bold"
-            >
-              <option value="keep">احتفظ بها</option>
-              <option value="give">دسّها للخصم</option>
-            </select>
           </div>
         ))}
       </div>

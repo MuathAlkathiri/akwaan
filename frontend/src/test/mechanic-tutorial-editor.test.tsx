@@ -115,7 +115,9 @@ const bombScenario = {
 
 const top5Scenario = {
   ...SAMPLE_TOP5_TUTORIAL_SCENARIO,
+  // A lesson saved under the earlier rules still carries these.
   instruction: "احتفظ بها أو دسّها للخصم",
+  decisions: [{ action: "keep" }],
 };
 
 const state = (
@@ -657,7 +659,7 @@ describe("mechanic tutorial editor", () => {
     );
   });
 
-  it("rehydrates and saves the Top 5 caption and decision instruction", async () => {
+  it("opens an older Top 5 lesson and saves it without its keep/give part", async () => {
     const user = userEvent.setup();
     api.fetchAdminTutorial.mockResolvedValue(
       state({
@@ -683,9 +685,7 @@ describe("mechanic tutorial editor", () => {
     });
 
     await mountTop5();
-    expect(screen.getByTestId("tutorial-top5-instruction")).toHaveValue(
-      "احتفظ بها أو دسّها للخصم",
-    );
+    expect(screen.queryByTestId("tutorial-top5-instruction")).toBeNull();
     expect(screen.getByTestId("tutorial-top5-caption")).toHaveValue(
       top5Scenario.caption,
     );
@@ -693,12 +693,14 @@ describe("mechanic tutorial editor", () => {
     expect(api.saveTutorialDraft).toHaveBeenCalledWith(
       "top-5",
       expect.objectContaining({
-        instruction: "احتفظ بها أو دسّها للخصم",
         caption: top5Scenario.caption,
         entries: top5Scenario.entries,
-        decisions: top5Scenario.decisions,
       }),
     );
+
+    for (const key of ["decisions", "instruction"]) {
+      expect(api.saveTutorialDraft.mock.calls[0]![1]).not.toHaveProperty(key);
+    }
 
     await user.click(screen.getByTestId("tutorial-validate"));
     expect(api.validateTutorialDraft).toHaveBeenCalledWith(
@@ -706,7 +708,6 @@ describe("mechanic tutorial editor", () => {
       expect.objectContaining({
         caption: top5Scenario.caption,
         entries: top5Scenario.entries,
-        decisions: top5Scenario.decisions,
       }),
     );
     expect(

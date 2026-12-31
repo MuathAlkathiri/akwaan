@@ -1,0 +1,229 @@
+{
+  "scope": "anime/demon-slayer",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-31",
+  "families": ["technique-name", "what-is-this"],
+  "searchFamilies": ["technique-name", "what-is-this"],
+  "answerFirst": "ar",
+  "note": "Subjects «القنبلة» asks by picture (owner, 2026-12-31). The engine deals the subject and searches for its real picture; it never draws or redraws one. `source` is the page the name or the colour was read on. `shows` is what is searched for and what the picture is held to. hair-colour: `pictured` is the character and the answer is the colour; characters whose hair changes, or whose colour differs between manga and anime, are left out, and so is black hair, which a black and white picture gives away.",
+  "subjects": [
+    {
+      "key": "technique-water-breathing",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تنفس الماء",
+      "nameEn": "Water Breathing",
+      "aliases": ["الماء", "نفس الماء", "Water"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Tanjiro swinging a sword with blue water waves",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Water_Breathing"
+    },
+    {
+      "key": "technique-thunder-breathing",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تنفس الرعد",
+      "nameEn": "Thunder Breathing",
+      "aliases": ["الرعد", "تنفس البرق", "البرق", "Thunder"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Zenitsu dashing with yellow lightning",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Thunder_Breathing"
+    },
+    {
+      "key": "technique-flame-breathing",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تنفس اللهب",
+      "nameEn": "Flame Breathing",
+      "aliases": ["تنفس النار", "النار", "اللهب", "Fire Breathing", "Flame"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Rengoku swinging a sword with flames",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Flame_Breathing"
+    },
+    {
+      "key": "technique-beast-breathing",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تنفس الوحش",
+      "nameEn": "Beast Breathing",
+      "aliases": ["الوحش", "تنفس الوحوش", "Beast"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Inosuke attacking with two jagged swords",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Beast_Breathing"
+    },
+    {
+      "key": "technique-insect-breathing",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تنفس الحشرة",
+      "nameEn": "Insect Breathing",
+      "aliases": ["تنفس الحشرات", "الحشرات", "الحشرة", "Insect"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Shinobu attacking with butterflies around her",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Insect_Breathing"
+    },
+    {
+      "key": "technique-sound-breathing",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تنفس الصوت",
+      "nameEn": "Sound Breathing",
+      "aliases": ["الصوت", "Sound"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Tengen attacking with two cleavers and explosions",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Sound_Breathing"
+    },
+    {
+      "key": "technique-mist-breathing",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تنفس الضباب",
+      "nameEn": "Mist Breathing",
+      "aliases": ["الضباب", "Mist"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Muichiro attacking inside white mist",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Mist_Breathing"
+    },
+    {
+      "key": "technique-love-breathing",
+      "family": "technique-name",
+      "variant": "technique",
+      "nameAr": "تنفس الحب",
+      "nameEn": "Love Breathing",
+      "aliases": ["الحب", "Love"],
+      "prompt": "وش اسم الحركة؟",
+      "kind": "work-or-scene",
+      "shows": "Mitsuri swinging her whip sword with pink hearts",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Love_Breathing"
+    },
+    {
+      "key": "thing-nichirin",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "سيف نيتشيرين",
+      "nameEn": "Nichirin Sword",
+      "aliases": ["نيتشيرين", "النيتشيرين", "سيف تانجيرو", "Nichirin"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "Tanjiro's black Nichirin sword",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Nichirin_Sword"
+    },
+    {
+      "key": "thing-earrings",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "حلق تانجيرو",
+      "nameEn": "Hanafuda Earrings",
+      "aliases": [
+        "الحلق",
+        "حلق",
+        "أقراط تانجيرو",
+        "أقراط",
+        "اقراط هانافودا",
+        "Earrings"
+      ],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "Tanjiro's hanafuda earrings with a red sun",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Tanjiro_Kamado"
+    },
+    {
+      "key": "thing-bamboo",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "خيزران نيزوكو",
+      "nameEn": "Bamboo Muzzle",
+      "aliases": [
+        "الخيزران",
+        "خيزران",
+        "البامبو",
+        "بامبو",
+        "كمامة نيزوكو",
+        "Bamboo"
+      ],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the bamboo muzzle on Nezuko's mouth close-up",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Nezuko_Kamado"
+    },
+    {
+      "key": "thing-box",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "صندوق نيزوكو",
+      "nameEn": "Nezuko's Box",
+      "aliases": ["الصندوق", "صندوق", "صندوق تانجيرو", "Box"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the wooden box Tanjiro carries Nezuko in",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Nezuko_Kamado"
+    },
+    {
+      "key": "thing-infinity-castle",
+      "family": "what-is-this",
+      "variant": "place",
+      "nameAr": "قلعة اللانهاية",
+      "nameEn": "Infinity Castle",
+      "aliases": ["القلعة اللانهائية", "قلعة موزان", "القلعة", "إنفينيتي كاسل"],
+      "prompt": "وش اسم هذا المكان؟",
+      "kind": "place",
+      "shows": "the Infinity Castle rooms turned upside down",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Infinity_Castle"
+    },
+    {
+      "key": "thing-mugen-train",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "قطار موغن",
+      "nameEn": "Mugen Train",
+      "aliases": [
+        "القطار اللانهائي",
+        "قطار اللانهاية",
+        "القطار",
+        "قطار",
+        "قطار موقن"
+      ],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the black Mugen Train locomotive at night",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_%E2%80%93_The_Movie:_Mugen_Train"
+    },
+    {
+      "key": "thing-boar-mask",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "راس الخنزير",
+      "nameEn": "Boar Mask",
+      "aliases": [
+        "قناع الخنزير",
+        "قناع اينوسكي",
+        "قناع إينوسكي",
+        "رأس الخنزير البري",
+        "الخنزير"
+      ],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the boar head mask of Inosuke",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Inosuke_Hashibira"
+    },
+    {
+      "key": "thing-fox-mask",
+      "family": "what-is-this",
+      "variant": "thing",
+      "nameAr": "قناع الثعلب",
+      "nameEn": "Fox Mask",
+      "aliases": ["قناع ثعلب", "القناع", "قناع تانجيرو"],
+      "prompt": "وش اسم هذا؟",
+      "kind": "object",
+      "shows": "the white fox warding mask of Tanjiro",
+      "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Warding_Mask"
+    }
+  ]
+}

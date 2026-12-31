@@ -5,6 +5,7 @@ import {
   PricingUnavailableError,
 } from '../domain/content-engine.constants';
 import { isStalled } from './engine-inventory.service';
+import { AuthoringContextService } from './authoring-context.service';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
 import { EngineJobAdminService } from './engine-job-admin.service';
 
@@ -165,4 +166,27 @@ describe('a batch its budget refuses', () => {
     expect(fail).toHaveBeenCalledWith(JOB, 1, refusal.message);
     expect(releaseForRetry).not.toHaveBeenCalled();
   });
+});
+
+it('offers no family a batch could not draw from', () => {
+  const config = { get: () => undefined } as unknown as ConfigService;
+  const contexts = new AuthoringContextService(config);
+  const service = new EngineJobAdminService(
+    {} as never,
+    {} as never,
+    {} as never,
+    contexts,
+    {} as never,
+    config,
+  );
+  const offered = (scopeKey: string, mechanicKey: string, worldKey: string) =>
+    service
+      .familiesFor({ worldKey, scopeKey, mechanicKey })
+      .families.map(({ familyKey }) => familyKey);
+  const songs = offered('saudi-music', 'closest', 'music');
+  // Paused by the owner on 2026-12-14.
+  expect(songs).not.toContain('artist-age-career');
+  expect(songs).toEqual(
+    expect.arrayContaining(['release-year', 'view-count', 'voice-mimic']),
+  );
 });

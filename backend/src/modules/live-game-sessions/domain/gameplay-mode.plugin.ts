@@ -239,6 +239,12 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'decide-card',
   'skip-card',
   'expire-top5-card',
+  // Top 5, «ازرعوا الفخ»: the traps as they are chosen, planting them, the one
+  // name of a turn, and the server's own wake-up.
+  'set-top5-traps',
+  'plant-top5-traps',
+  'pick-top5-name',
+  'expire-top5-phase',
   // ركّبها.
   'submit-candidate',
   'expire-race',

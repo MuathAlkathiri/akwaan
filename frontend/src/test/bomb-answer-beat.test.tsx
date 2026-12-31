@@ -245,6 +245,36 @@ const shownPicture = () =>
 const pass = async (ms: number) =>
   act(async () => void (await vi.advanceTimersByTimeAsync(ms)));
 
+describe("a picture asked in black and white", () => {
+  const grey = (runtime: GameplayRuntimeSnapshot) => {
+    Object.assign(runtime.activeRound!.modeState, { pictureGrey: true });
+    return runtime;
+  };
+
+  it("is grey on the big screen until the answer is out", async () => {
+    const view = render(tv(grey(before())));
+    await pass(0);
+    expect(shownPicture()).toHaveClass("grayscale");
+    // The next question is grey too; the closed one is not.
+    view.rerender(tv(grey(inBeat("correct"))));
+    await pass(1);
+    expect(shownPicture()).toHaveAttribute("src", OLD_URL);
+    expect(shownPicture()).not.toHaveClass("grayscale");
+  });
+
+  it("is grey on the holder's phone, with the blurred copy behind it", async () => {
+    render(phone(grey(before(ACTIONS)), "p-a"));
+    await pass(0);
+    expect(screen.getByTestId("question-picture")).toHaveClass("grayscale");
+  });
+
+  it("leaves every other picture in its colours", async () => {
+    render(phone(before(ACTIONS), "p-a"));
+    await pass(0);
+    expect(screen.getByTestId("question-picture")).not.toHaveClass("grayscale");
+  });
+});
+
 describe.each<[Outcome]>([["correct"], ["skipped"]])(
   "the big screen after a %s question",
   (outcome) => {

@@ -263,6 +263,7 @@ export function QuestionPicture({
   url,
   alt,
   decoded,
+  grey = false,
   testId,
   onLoad,
   onError,
@@ -270,6 +271,8 @@ export function QuestionPicture({
   url: string;
   alt: string;
   decoded?: HTMLImageElement | undefined;
+  /** In black and white, its blurred copy behind it too. */
+  grey?: boolean;
   testId?: string;
   onLoad?: () => void;
   onError?: () => void;
@@ -291,7 +294,7 @@ export function QuestionPicture({
       ref={holder}
       data-testid="question-picture"
       data-fit={fill ? "fill" : "whole"}
-      className={styles.picture}
+      className={`${styles.picture} ${grey ? "grayscale" : ""}`}
       style={ratio ? ({ "--ratio": ratio } as CSSProperties) : undefined}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}

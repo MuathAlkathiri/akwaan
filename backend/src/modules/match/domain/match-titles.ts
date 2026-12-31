@@ -136,7 +136,7 @@ export const MATCH_TITLE_RULES: Readonly<Record<string, TitleRule>> = {
     titleAr: 'بياع الوهم',
     better: 'higher',
     combine: 'sum',
-    stat: (n) => `${counted(n, 'بطاقة خربانة', 'بطاقات خربانة')} مدسوسة`,
+    stat: (n) => `الخصم في الفخ ${counted(n, 'مرة', 'مرات')}`,
   },
   combo: {
     key: 'combo-nobrakes',

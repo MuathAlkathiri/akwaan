@@ -49,6 +49,10 @@
 | 32 | `whose-eyes` | عيون مين؟ | Photo | `match` |
 | 33 | `fight-length` | كم حلقة طوّل القتال؟ | Text only | `closest` |
 | 34 | `opening-views` | كم مشاهدة للأوبننق؟ | Audio | `closest` |
+| 35 | `hair-colour` | وش لون شعره؟ | Photo | `match` |
+| 36 | `technique-name` | وش اسم الحركة؟ | Photo | `match` |
+| 37 | `whose-symbol` | شعار مين؟ | Photo | `match` |
+| 38 | `what-is-this` | وش اسم هذا؟ | Photo | `match` |
 
 ## Combo Guidance (Character Autocomplete)
 

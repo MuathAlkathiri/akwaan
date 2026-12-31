@@ -99,6 +99,17 @@ export interface CandidateMediaIntent {
    */
   searchPhrases?: string[];
   /**
+   * What the web is asked for a listed subject inside a game or an anime,
+   * instead of its bare name: «Akatsuki» alone finds its members, not its
+   * cloud. With it, `mustShow` is what the look holds the picture to.
+   */
+  webPhrase?: string;
+  /**
+   * The answer is something about the subject, not its name («وش لون شعره؟»):
+   * its picture is never kept under the answer.
+   */
+  answerNotSubject?: boolean;
+  /**
    * The bank entry's own names for this subject, written by the engine from
    * the entry (`familyBankLibraryNames`), never by the model. The media
    * library is asked with these first, then the model's subject.
@@ -186,12 +197,14 @@ export function pictureSubjectOf(
   value: unknown,
 ): MediaIntentPictureSubject | undefined {
   const record = value as
-    {
-      realm?: unknown;
-      title?: unknown;
-      titleAr?: unknown;
-      fandomWiki?: unknown;
-    } | null | undefined;
+    | {
+        realm?: unknown;
+        title?: unknown;
+        titleAr?: unknown;
+        fandomWiki?: unknown;
+      }
+    | null
+    | undefined;
   if (
     !record ||
     typeof record !== 'object' ||
@@ -677,6 +690,10 @@ export function mediaIntentOf(
             .filter(Boolean),
         }
       : {}),
+    ...(typeof intent.webPhrase === 'string' && intent.webPhrase.trim()
+      ? { webPhrase: intent.webPhrase.trim().slice(0, 200) }
+      : {}),
+    ...(intent.answerNotSubject === true ? { answerNotSubject: true } : {}),
     ...(namesOf(intent.libraryNames)
       ? { libraryNames: namesOf(intent.libraryNames) }
       : {}),

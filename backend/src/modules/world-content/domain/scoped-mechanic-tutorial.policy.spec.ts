@@ -71,26 +71,14 @@ describe('scoped mechanic tutorial flow contract', () => {
         label: String(index),
         rank: index < 5 ? ((index + 1) as 1 | 2 | 3 | 4 | 5) : null,
       })),
-      decisions: [
-        { action: 'keep' as const },
-        { action: 'give' as const },
-        { action: 'keep' as const },
-        { action: 'give' as const },
-        { action: 'give' as const },
-        { action: 'keep' as const },
-        { action: 'give' as const },
-        { action: 'give' as const },
-        { action: 'keep' as const },
-        { action: 'keep' as const },
-      ],
     };
     expect(
       validateScopedTutorialFlow(
         'top-5',
-        { ...top5, decisions: top5.decisions.slice().reverse() },
+        { ...top5, startingTeam: 'team-b' as const },
         top5,
       ).map((item) => item.details?.field),
-    ).toEqual(['decisions']);
+    ).toEqual(['startingTeam']);
   });
 
   it('locks First Note auction and allows example answer text', () => {
