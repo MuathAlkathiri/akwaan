@@ -234,6 +234,27 @@ describe("when the copy stands over the controls", () => {
     },
   );
 
+  it("gives رسالة من المسافر the whole phone to describe and to pin", () => {
+    const at = (state: object) =>
+      copyStandsUp(
+        room({
+          ...bomb("image", state),
+          mode: { key: "travel-call", version: 1 },
+        }),
+      );
+    const travellerJson = JSON.stringify({ forbidden: [] });
+    expect(at({ phase: "briefing", isTraveller: true, travellerJson })).toBe(
+      false,
+    );
+    expect(at({ phase: "playing", isTraveller: true, travellerJson })).toBe(
+      false,
+    );
+    expect(at({ phase: "playing" })).toBe(false);
+    expect(at({ phase: "playing", hasSeenPhoto: true })).toBe(true);
+    expect(at({ phase: "briefing" })).toBe(true);
+    expect(at({ phase: "revealed" })).toBe(true);
+  });
+
   it("gives a first-note player the whole phone to bid, then the TV back", () => {
     const at = (state: object) =>
       copyStandsUp(

@@ -3,6 +3,7 @@
 import { createContext, useContext } from "react";
 import { CLOSEST_VOICE_MIMIC_MODE } from "../closest-value";
 import { readComboView } from "../match/combo.presentation";
+import { readTravelCallView } from "../match/travel-call.presentation";
 import { readEkshifniView } from "../match/ekshifni.presentation";
 import { readEraserView } from "../match/eraser.presentation";
 import { readMarhalaView } from "../match/marhala.presentation";
@@ -169,6 +170,17 @@ export function copyStandsUp(
       const view = readEkshifniView(runtime.modeState ?? {});
       return (
         view.phase !== "playing" || !isBoardOf(board, runtime, view.imageIndex)
+      );
+    }
+    // The traveller's photo is on no other screen, and the map is pressed: both
+    // need the phone. A player with neither watches the room's.
+    case "travel-call": {
+      const view = readTravelCallView(runtime.modeState ?? {});
+      return !(
+        (view.isTraveller &&
+          view.traveller &&
+          (view.phase === "briefing" || view.phase === "playing")) ||
+        (view.phase === "playing" && !view.hasSeenPhoto)
       );
     }
     case "first-note":

@@ -144,6 +144,7 @@ the TV as it is, with its own sound.
   - a question of الكومبو or إكس أو المتحرك, for both sides;
   - the player's own turn in من أول نغمة and لا تحرقها, and answering in المرحلة;
     drawing in رسمسح; choosing the next challenge;
+  - in رسالة من المسافر, the traveller's photo and messages, and the map that is pressed;
   - an open picture of اكشفني. The server sends a player's phone no picture and no
     regions, and still does not. The copy on the same phone hands the page what the
     room's screen has (the picture's address and the regions' places, never a name
