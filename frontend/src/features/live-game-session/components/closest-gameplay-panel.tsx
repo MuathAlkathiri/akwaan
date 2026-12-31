@@ -525,10 +525,21 @@ export function ClosestGameplayPanel({
   const result = parsed<ClosestResult | null>(state.revealedResultJson, null);
   const itemIndex = Number(state.currentItemIndex ?? 0);
   const revealed = state.phase === "revealed" || state.phase === "completed";
-  const remainingMs = useInteractionDeadline(
+  const deadlineMs = useInteractionDeadline(
     typeof state.deadlineAt === "string" ? state.deadlineAt : undefined,
     revealed,
   );
+  // «كم طوّلت الصرخة؟»: no clock, no ring and no ticking on any screen until
+  // the server's own moment, the same for every sound. A clock beside the sound
+  // would be a stopwatch. No moment yet means hidden.
+  const asksSoundLength = "clockShownAt" in state;
+  const clockShownInMs = useInteractionDeadline(
+    typeof state.clockShownAt === "string" ? state.clockShownAt : undefined,
+    revealed,
+  );
+  const clockHidden =
+    asksSoundLength && (clockShownInMs === undefined || clockShownInMs > 0);
+  const remainingMs = clockHidden ? undefined : deadlineMs;
   // «تذكّر اللون»: the picture is in colour only until the server's own moment
   // passes, read off the same corrected clock as the countdown. No moment yet
   // means grey — a screen that has not been told may not show the answer.
@@ -870,7 +881,9 @@ export function ClosestGameplayPanel({
   if (remainingMs !== undefined && remainingMs > longestRef.current.ms) {
     longestRef.current.ms = remainingMs;
   }
-  const timerWindowMs = longestRef.current.ms;
+  const timerWindowMs = asksSoundLength
+    ? Date.parse(String(state.deadlineAt)) - Date.parse(String(state.clockShownAt))
+    : longestRef.current.ms;
   // No TV: this phone sounds its own answer and its own clock.
   const phoneSounds = usePhoneSounds();
   const lockedHere = Boolean(submitted[ownTeamOfPhone]);
@@ -1123,11 +1136,6 @@ export function ClosestGameplayPanel({
           );
         return (
           <>
-          {typeof state.revealSoundUrl === "string" && (
-            <div className="sr-only" data-testid="closest-reveal-sound">
-              <MarhalaQuestionAudio url={state.revealSoundUrl} />
-            </div>
-          )}
           <ClosestTvReveal
             {...(scope ? { scope } : {})}
             progress={progress}

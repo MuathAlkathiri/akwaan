@@ -27,7 +27,7 @@ import {
   type SongSoundIntent,
   type SongSoundPart,
 } from './song-sound';
-import { CLOSEST_REVEAL_SOUND_MAX_SECONDS } from '../../world-content/domain/world-content.types';
+import { isSoundLength } from './sound-length';
 import {
   PINNED_CLIP_MAX_SECONDS,
   PINNED_CLIP_MIN_SECONDS,
@@ -430,11 +430,8 @@ export interface CandidatePinnedAudioClip {
   licenceNote?: string;
   startSeconds: number;
   durationSeconds: number;
-  /**
-   * The whole sound, from the same start, for the reveal alone: the question
-   * plays its first `durationSeconds` (`reveal-sound.ts`).
-   */
-  revealSeconds?: number;
+  /** Its length is the answer (`sound-length.ts`): no other sound will do. */
+  exactLength?: true;
 }
 
 function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
@@ -465,7 +462,13 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     typeof clip.licenceNote === 'string' && clip.licenceNote.trim()
       ? clip.licenceNote.trim()
       : undefined;
-  const { startSeconds, durationSeconds, revealSeconds } = clip;
+  const { startSeconds } = clip;
+  // Written before 2026-12-31's change: the whole length stood beside a short
+  // opening. The question plays the whole now.
+  const wholeSeconds = clip.revealSeconds ?? clip.durationSeconds;
+  const exactLength =
+    clip.exactLength === true || clip.revealSeconds !== undefined;
+  const durationSeconds = exactLength ? wholeSeconds : clip.durationSeconds;
   if (
     !key ||
     (!youtubeVideoId && !itunesTrackId && !directAudioUrl) ||
@@ -474,12 +477,10 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     startSeconds < 0 ||
     typeof durationSeconds !== 'number' ||
     !Number.isFinite(durationSeconds) ||
-    durationSeconds < PINNED_CLIP_MIN_SECONDS ||
-    durationSeconds > PINNED_CLIP_MAX_SECONDS ||
-    (revealSeconds !== undefined &&
-      (typeof revealSeconds !== 'number' ||
-        !(revealSeconds > durationSeconds) ||
-        revealSeconds > CLOSEST_REVEAL_SOUND_MAX_SECONDS))
+    (exactLength
+      ? !isSoundLength(durationSeconds)
+      : durationSeconds < PINNED_CLIP_MIN_SECONDS ||
+        durationSeconds > PINNED_CLIP_MAX_SECONDS)
   )
     return null;
   return {
@@ -491,7 +492,7 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     ...(licenceNote ? { licenceNote } : {}),
     startSeconds,
     durationSeconds,
-    ...(revealSeconds !== undefined ? { revealSeconds } : {}),
+    ...(exactLength ? { exactLength } : {}),
   };
 }
 

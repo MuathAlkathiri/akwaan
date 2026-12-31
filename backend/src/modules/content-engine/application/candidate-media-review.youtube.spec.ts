@@ -285,7 +285,7 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
     );
   });
 
-  describe('a sound whose whole is kept for the reveal', () => {
+  describe('a sound whose length is the answer', () => {
     const scream = () => {
       const row = candidate({
         pendingFetch: {
@@ -294,7 +294,7 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
           title: 't',
           startSeconds: 60.3,
           durationSeconds: 10.8,
-          chosenBy: 'pinned-reveal-sound:k',
+          chosenBy: 'pinned-exact-sound:k',
           chosenAt: '2026-12-31T10:00:00.000Z',
         },
       });
@@ -304,8 +304,8 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
           key: 'k',
           youtubeVideoId: 'officialoff',
           startSeconds: 60.3,
-          durationSeconds: 3,
-          revealSeconds: 10.8,
+          durationSeconds: 10.8,
+          exactLength: true,
         },
       });
       return row;
@@ -322,36 +322,40 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
         actor,
       );
 
-    it('plays its beginning, keeps the whole apart, and waits for a listen', async () => {
-      const { service, candidates, audio, trimmer } = build(scream());
-      const whole = Buffer.from('whole');
-      const opening = Buffer.from('opening');
-      trimmer.cutMp3
-        .mockResolvedValueOnce(whole)
-        .mockResolvedValueOnce(opening);
-      trimmer.durationSeconds
-        .mockResolvedValueOnce(120)
-        .mockResolvedValueOnce(10.83);
-      const stored = await audio.ingestBytes();
-      audio.ingestBytes.mockClear();
-      audio.ingestBytes.mockResolvedValueOnce({
-        ...stored,
-        asset: { ...stored.asset, url: '/uploads/whole.mp3' },
-      });
-      await upload(service, WATCH);
-      expect(trimmer.cutMp3.mock.calls).toEqual([
-        [mp3.buffer, { startSeconds: 60.3, durationSeconds: 10.8 }],
-        [whole, { startSeconds: 0, durationSeconds: 3 }],
-      ]);
-      expect(audio.ingestBytes.mock.calls).toEqual([[whole], [opening]]);
-      const [, update] = writeOf(candidates);
-      expect(update.$set['draft.media'].assets).toEqual([{ url: URL_MP3 }]);
-      expect(update.$set['draft.revealMedia']).toEqual({
-        type: 'audio',
-        assets: [{ url: '/uploads/whole.mp3', durationMs: 10830 }],
-      });
-      expect(update.$set.mediaPlan[0].review?.status).not.toBe('approved');
-    });
+    it.each([
+      ['now', {}],
+      // Written when the question played only the opening.
+      [
+        'before',
+        { durationSeconds: 3, exactLength: undefined, revealSeconds: 10.8 },
+      ],
+    ])(
+      'is kept whole for the question, and waits for a listen (%s)',
+      async (_, over) => {
+        const row = scream();
+        Object.assign(
+          (row.authoring.audioIntent as unknown as { pinnedClip: object })
+            .pinnedClip,
+          over,
+        );
+        const { service, candidates, audio, trimmer } = build(row);
+        const whole = Buffer.from('whole');
+        trimmer.cutMp3.mockResolvedValueOnce(whole);
+        trimmer.durationSeconds
+          .mockResolvedValueOnce(120)
+          .mockResolvedValueOnce(10.83);
+        await upload(service, WATCH);
+        expect(trimmer.cutMp3.mock.calls).toEqual([
+          [mp3.buffer, { startSeconds: 60.3, durationSeconds: 10.8 }],
+        ]);
+        expect(audio.ingestBytes.mock.calls).toEqual([[whole]]);
+        const [, update] = writeOf(candidates);
+        // Its length is written nowhere a player could read it.
+        expect(update.$set['draft.media'].assets).toEqual([{ url: URL_MP3 }]);
+        expect(update.$set).not.toHaveProperty(['draft.revealMedia']);
+        expect(update.$set.mediaPlan[0].review?.status).not.toBe('approved');
+      },
+    );
 
     it('refuses a recording of another length, and any other sound', async () => {
       const short = build(scream());
@@ -360,12 +364,12 @@ describe('CandidateMediaReviewService — YouTube clips', () => {
         .mockResolvedValueOnce(6);
       await expect(upload(short.service, WATCH)).rejects.toMatchObject({
         response: expect.objectContaining({
-          code: 'REVEAL_SOUND_LENGTH_MISMATCH',
+          code: 'SOUND_LENGTH_MISMATCH',
         }),
       });
       const { service, candidates } = build(scream());
       const fixed = {
-        response: expect.objectContaining({ code: 'REVEAL_SOUND_IS_FIXED' }),
+        response: expect.objectContaining({ code: 'SOUND_IS_FIXED' }),
       };
       await expect(upload(service)).rejects.toMatchObject(fixed);
       await expect(

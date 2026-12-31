@@ -1,5 +1,6 @@
+import { familyBankEntityId } from '../../content-engine/domain/family-bank';
 import {
-  closestRevealSound,
+  closestSoundLengthMedia,
   normalizeRuntimeSlider,
 } from './start-closest-gameplay.use-case';
 
@@ -38,31 +39,34 @@ describe('«تقليد الصوت» recording length in play', () => {
   });
 });
 
-describe('the sound a reveal plays', () => {
-  const full = (over: Record<string, unknown> = {}, type = 'audio') => ({
-    media: { type: 'audio', assets: [{ url: '/uploads/start.mp3' }] },
-    revealMedia: {
-      type,
-      assets: [{ url: '/uploads/full.mp3', durationMs: 12_400, ...over }],
-    },
-  });
+describe('the sound of a question that asks how long it is', () => {
+  const sound = (url: string) => ({ type: 'audio', assets: [{ url }] });
   const read = (item: unknown) =>
-    closestRevealSound(item as Parameters<typeof closestRevealSound>[0]);
+    closestSoundLengthMedia(
+      item as Parameters<typeof closestSoundLengthMedia>[0],
+    )?.assets?.[0]?.url;
+  const metadata = { entityId: familyBankEntityId('scream-length', 'k') };
 
-  it('is the item’s reveal audio, with its length', () => {
-    expect(read(full())).toEqual({ url: '/uploads/full.mp3', seconds: 12.4 });
+  it('is the whole of it', () => {
+    expect(read({ metadata, media: sound('/whole.mp3') })).toBe('/whole.mp3');
+    // Published while the question played only the opening.
+    expect(
+      read({
+        metadata,
+        media: sound('/opening.mp3'),
+        revealMedia: sound('/whole.mp3'),
+      }),
+    ).toBe('/whole.mp3');
   });
 
-  it.each([
-    ['no length', full({ durationMs: undefined })],
-    ['too long', full({ durationMs: 61_000 })],
-    [
-      'the clip the question already played',
-      full({ url: '/uploads/start.mp3' }),
-    ],
-    ['a picture', full({}, 'image')],
-    ['nothing', { media: null }],
-  ])('is not taken from %s', (_, item) => {
+  it('changes no other question', () => {
+    const item = { media: sound('/a.mp3'), revealMedia: sound('/b.mp3') };
     expect(read(item)).toBeUndefined();
+    expect(
+      read({
+        ...item,
+        metadata: { entityId: familyBankEntityId('song-duration', 'k') },
+      }),
+    ).toBeUndefined();
   });
 });

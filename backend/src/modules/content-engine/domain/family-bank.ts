@@ -18,7 +18,11 @@ import {
   type PinnedMedia,
 } from './candidate-media-intent';
 import { FAMILY_BANK_ENTITY_PREFIX } from './content-identity.policy';
-import { familyBankSoundOf, type FamilyBankSound } from './reveal-sound';
+import {
+  familyBankSoundOf,
+  SOUND_LENGTH_TOLERANCE_SECONDS,
+  type FamilyBankSound,
+} from './sound-length';
 import type { FamilyBankSong } from './song-sound';
 import type {
   ClaimVerificationResult,
@@ -402,11 +406,11 @@ export function parseFamilyBank(
       (!sound ||
         picture ||
         !finite(value.correctValue) ||
-        // Half a second is what a whole-second slider forgives.
-        Math.abs(sound.fullSeconds - value.correctValue) > 0.5)
+        Math.abs(sound.fullSeconds - value.correctValue) >
+          SOUND_LENGTH_TOLERANCE_SECONDS)
     )
       return {
-        error: `${at} (${key}) needs a sound of {youtubeVideoId, startSeconds, clipSeconds, fullSeconds} whose full length is within half a second of its correctValue`,
+        error: `${at} (${key}) needs a sound of {youtubeVideoId, startSeconds, fullSeconds} whose full length is within half a second of its correctValue`,
       };
     const colourTargetPart = text(value.colourTargetPart);
     if (value.colourTargetPart !== undefined && !colourTargetPart)
@@ -867,7 +871,16 @@ export function planFamilyBank(input: {
       unplanned.push(ordinal);
       return;
     }
-    const entry = pick(pool, `${input.seed}:${ordinal}`);
+    // The longest sound first, whoever makes it: a short one is guessed by
+    // everybody (owner, 2026-12-31).
+    const longest = unseen.reduce<FamilyBankEntry | undefined>(
+      (best, one) =>
+        (one.sound?.fullSeconds ?? 0) > (best?.sound?.fullSeconds ?? 0)
+          ? one
+          : best,
+      undefined,
+    );
+    const entry = longest ?? pick(pool, `${input.seed}:${ordinal}`);
     taken.add(entry.key);
     if (entry.subject?.length) subjects.add(entry.subject[0]);
     plans.set(ordinal, {
@@ -944,8 +957,8 @@ export function familyBankMediaIntents(entry: FamilyBankEntry): {
               key: entry.key,
               youtubeVideoId: sound.youtubeVideoId,
               startSeconds: sound.startSeconds,
-              durationSeconds: sound.clipSeconds,
-              revealSeconds: sound.fullSeconds,
+              durationSeconds: sound.fullSeconds,
+              exactLength: true,
             },
           },
         }

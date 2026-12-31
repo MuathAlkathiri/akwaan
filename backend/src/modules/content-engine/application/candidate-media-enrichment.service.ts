@@ -1742,9 +1742,8 @@ export class CandidateMediaEnrichmentService {
           downloadUrl: url,
           title,
           startSeconds: pinned.startSeconds,
-          // The whole sound is brought; its opening is cut from it on arrival.
-          durationSeconds: pinned.revealSeconds ?? pinned.durationSeconds,
-          chosenBy: `${pinned.revealSeconds ? 'pinned-reveal-sound' : 'pinned-voice-mimic'}:${pinned.key}`,
+          durationSeconds: pinned.durationSeconds,
+          chosenBy: `${pinned.exactLength ? 'pinned-exact-sound' : 'pinned-voice-mimic'}:${pinned.key}`,
           chosenAt: new Date().toISOString(),
         },
       };

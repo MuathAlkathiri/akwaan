@@ -93,6 +93,13 @@ const CROWD_ITEM = {
   prompt: "كم واحد في الصورة؟",
   slider: { mode: "numeric-range", min: 0, max: 60, step: 1, unit: "شخصية", pictureSeconds: 6 },
 };
+/** How long a sound lasts: no clock until it can no longer be a stopwatch. */
+const SCREAM_ITEM = {
+  id: "closest-scream",
+  prompt: "كم ثانية طوّلت ثالث صرخة لـ Goku SSJ3؟",
+  media: { type: "audio", url: "http://localhost:3477/tutorial-media/bomb/music/missing.mp3" },
+  slider: { mode: "numeric-range", min: 1, max: 30, step: 1, unit: "ثانية", unitPlural: "ثواني" },
+};
 /** A number between two named references at the ends of the range. */
 const NUMBER_REFS_ITEM = {
   id: "closest-num-refs",
@@ -290,6 +297,8 @@ export const closest: MechanicBenchFixture = {
     crowd: state(CROWD_ITEM, { mediaHiddenAt: at(-2_000) }),
     "crowd-reveal": revealed(CROWD_ITEM, numberReveal(false)),
     "number-refs": state(NUMBER_REFS_ITEM, {}),
+    "scream-heard": state(SCREAM_ITEM, { clockShownAt: at(20_000), deadlineAt: at(50_000) }),
+    "scream-clock": state(SCREAM_ITEM, { clockShownAt: at(-5_000), deadlineAt: at(25_000) }),
     "number-reveal": revealed(NUMBER_ITEM, numberReveal(false)),
     "number-tie": revealed(NUMBER_ITEM, numberReveal(true)),
     // The colour on screen, then grey once its moment passes.
