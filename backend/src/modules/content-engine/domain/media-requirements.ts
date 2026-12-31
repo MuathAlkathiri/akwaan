@@ -15,7 +15,7 @@ import {
   TRAVEL_CALL_SLUG,
   VISUAL_PUZZLE_SCOPE_SLUGS,
 } from '../../world-content/domain/world-content.constants';
-import { isRevealSoundFamily } from './reveal-sound';
+import { isSoundLengthFamily } from './sound-length';
 import { isBankSongFamily, isSongSoundFamily } from './song-sound';
 
 /**
@@ -64,7 +64,7 @@ export function canAuthorFamilyEvidence(
     evidenceType !== 'audio' ||
     isSongSoundFamily(mechanicKey, familyKey) ||
     isBankSongFamily(mechanicKey, familyKey) ||
-    isRevealSoundFamily(mechanicKey, familyKey) ||
+    isSoundLengthFamily(mechanicKey, familyKey) ||
     mechanicKey === MARHALA_SLUG ||
     mechanicKey === BOMB_SLUG ||
     (mechanicKey === 'closest' && closestSliderMode === 'voice-mimic')

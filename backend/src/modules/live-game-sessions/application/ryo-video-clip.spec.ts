@@ -58,6 +58,8 @@ const item = (index: number, media: unknown) => ({
     { id: `wrong-${index}`, label: { ar: 'خيار ١' } },
     { id: `right-${index}`, label: { ar: 'خيار ٢' } },
   ],
+  // As the launcher writes it: what each clip was, for the result alone.
+  revealNotes: ['المقطع الأول: أغنية — صاحبها'],
 });
 
 const people = [
@@ -406,6 +408,39 @@ describe('اقرأ خصمك: a question that opens with a clip', () => {
       const raw = JSON.stringify(snapshotFor(runtime, phone('p-a')));
       expect(raw).not.toMatch(LEAKS);
       expect(raw).toContain('audio');
+    });
+
+    it('names no song and no singer to anyone before the result', () => {
+      const runtime = heldRuntime(SOUND);
+      const everyone = [host, phone('p-a'), phone('p-b')];
+      const seen = () =>
+        everyone.map((actor) => JSON.stringify(snapshotFor(runtime, actor)));
+      const told = expect.stringContaining('صاحبها');
+      for (const raw of seen()) expect(raw).not.toEqual(told);
+      runtime.activatePresentation('go', HOST, T0);
+      for (const raw of seen()) {
+        expect(raw).toContain('سؤال 1');
+        expect(raw).not.toEqual(told);
+        expect(raw).not.toContain('revealNotes');
+      }
+      const { prompt } = runtime.serialize().activeRound!.interaction!;
+      const after = new Date(prompt.deadlineAt!.getTime() + 1);
+      runtime.mutateInteraction(
+        'close',
+        HOST,
+        after,
+        (interaction, at) => interaction.close(at),
+        'interaction-closed',
+      );
+      runtime.resolveInteraction(
+        RYO_GAMEPLAY_PLUGIN.interaction!.createOutcome([], after, prompt)
+          .outcome,
+        'resolve',
+        HOST,
+        after,
+        1,
+      );
+      expect(seen()[0]).toEqual(told);
     });
 
     it.each([1, 2])('holds question %i behind the barrier too', (next) => {

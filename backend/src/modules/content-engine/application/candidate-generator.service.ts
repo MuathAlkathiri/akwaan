@@ -2784,6 +2784,7 @@ export class CandidateGeneratorService {
     const songSound: {
       plans: Map<number, SongSoundPlan>;
       unplanned: number[];
+      withoutSound: number;
     } =
       songSoundSlots.length && this.songSounds
         ? await this.songSounds.planBatch({
@@ -2803,8 +2804,13 @@ export class CandidateGeneratorService {
               ),
             ],
           })
-        : { plans: new Map(), unplanned: [] };
+        : { plans: new Map(), unplanned: [], withoutSound: 0 };
     if (songSound.unplanned.length) {
+      if (songSound.withoutSound)
+        throw new CandidateParseError(
+          'SONG_SOUND_STORE_INCOMPLETE',
+          `the store gave no sound for ${songSound.withoutSound} songs of Scope "${input.context.scopeKey}", and the others make ${songSoundSlots.length - songSound.unplanned.length} of the ${songSoundSlots.length} sound questions asked for: the log names the tracks`,
+        );
       throw new CandidateParseError(
         'SONG_SOUND_SONGS_EXHAUSTED',
         `the songs of Scope "${input.context.scopeKey}", those found just now included, make ${songSoundSlots.length - songSound.unplanned.length} of the ${songSoundSlots.length} sound questions asked for: try again later, approve more songs or ask for fewer`,

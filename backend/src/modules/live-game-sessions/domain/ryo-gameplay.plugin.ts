@@ -1545,6 +1545,10 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             selectedAnswer: selectedAnswerText || null,
             correctAnswer: correctAnswerText,
             correct,
+            // Out with the answer and never before it.
+            ...(Array.isArray(item.revealNotes) && item.revealNotes.length
+              ? { revealNotesJson: JSON.stringify(item.revealNotes) }
+              : {}),
             // `null` when nobody read: it is shown as missing, never as a side.
             decision: read,
             // `null` when the answer was picked but never sent with its secret.

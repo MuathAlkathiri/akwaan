@@ -25,7 +25,7 @@ export const SONG_SOUND_RECIPES = [
 export type SongSoundRecipe = (typeof SONG_SOUND_RECIPES)[number];
 
 /** Where a song was approved. */
-export const SONG_SOURCES = ['library', 'pin', 'live'] as const;
+export const SONG_SOURCES = ['library', 'pin', 'live', 'cover'] as const;
 
 interface SongSoundFamily {
   mechanicKey: string;
@@ -48,8 +48,11 @@ export const SONG_SOUND_FAMILIES = {
   'mixed-songs': ryo('overlay', 8, true),
   'song-in-reverse': ryo('reverse', 7, true),
   'oldest-by-ear': ryo('sequence', 3.2, false),
-  /** Three songs of one singer and one of another. */
-  'odd-singer-out': ryo('sequence', 3.2, true),
+  /**
+   * One voice sings four songs of others: three are one singer's, the fourth
+   * another's (owner, 2026-12-31). The voice gives nothing away.
+   */
+  'odd-singer-out': ryo('sequence', 3.2, false),
   /** The text family of the same key, with the song playing. */
   'release-year': closest(),
   'view-count': closest(),
@@ -157,6 +160,11 @@ const NOUN_AR: Readonly<Record<SongKind, string>> = {
   theme: 'شارة',
   sheila: 'شيلة',
 };
+const NOUNS_AR: typeof NOUN_AR = {
+  song: 'أغاني',
+  theme: 'شارات',
+  sheila: 'شيلات',
+};
 
 /** One real song a question may play. */
 export interface PoolSong {
@@ -190,6 +198,30 @@ export interface PoolSong {
   /** The approved clip of its live «من أول نغمة» question. */
   storedClip?: { url: string; contentItemId: string };
   previewUrl?: string;
+  /** Only in «الدخيل»: `singer` is whose song it is, and this who sings it. */
+  cover?: {
+    voice: string;
+    source: { name: string; url: string };
+    startSeconds?: number;
+    check?: string;
+  };
+}
+
+/**
+ * Families whose songs a person checked one by one. No search adds to them,
+ * so their room is what is there.
+ */
+export const HAND_FED_FAMILY_KEYS: ReadonlySet<SongSoundFamilyKey> = new Set([
+  'phrase-count',
+  'odd-singer-out',
+]);
+
+/** What a family draws from beside the Scope's own songs. */
+export interface SongContext {
+  thisYear: number;
+  phrases?: readonly SongPhraseCount[];
+  /** «الدخيل»'s songs: `song-covers.ts`. */
+  covers?: readonly PoolSong[];
 }
 
 /** A phrase a person counted in the whole song, with the page they read. */
@@ -234,7 +266,7 @@ export interface SongViews {
 
 /**
  * What a family spends when it asks a question: the song that is the answer,
- * and for «الدخيل» the three songs of one singer. «متى نزلت؟» shares the text
+ * and for «الدخيل» the three songs of one singer, together. «متى نزلت؟» shares the text
  * question's identity, so a song's year is asked once, heard or read.
  */
 export function songSoundEntityId(
@@ -247,14 +279,12 @@ export function songSoundEntityId(
   return `${SONG_SOUND_ENTITY_PREFIX}${familyKey}:${spent.join('+')}`;
 }
 
-/** The songs «الدخيل» already used as three of one singer. */
-function spentTrioSongs(used: ReadonlySet<string>): Set<string> {
+/** The threes «الدخيل» already asked. */
+function spentTrios(used: ReadonlySet<string>): string[][] {
   const prefix = `${SONG_SOUND_ENTITY_PREFIX}odd-singer-out:`;
-  return new Set(
-    [...used]
-      .filter((id) => id.startsWith(prefix))
-      .flatMap((id) => id.slice(prefix.length).split('+')),
-  );
+  return [...used]
+    .filter((id) => id.startsWith(prefix))
+    .map((id) => id.slice(prefix.length).split('+'));
 }
 
 // --- what each family can ask --------------------------------------------
@@ -304,11 +334,6 @@ const allDistinct = (songs: readonly PoolSong[]): boolean =>
     songs.slice(at + 1).every((other) => !sameName(song, other)),
   );
 
-const oneSinger = (song: PoolSong): boolean =>
-  song.artistId !== null &&
-  !song.flags.coverOrRemake &&
-  !song.flags.moreThanOneSinger;
-
 /** The year slider covers the Scope's own times and says nothing of the song. */
 export function yearSpan(
   pool: readonly PoolSong[],
@@ -326,7 +351,7 @@ export function yearSpan(
 export function songsFor(
   familyKey: SongSoundFamilyKey,
   pool: readonly PoolSong[],
-  context: { thisYear: number; phrases?: readonly SongPhraseCount[] },
+  context: SongContext,
 ): PoolSong[] {
   switch (familyKey) {
     case 'where-is-the-song':
@@ -335,7 +360,7 @@ export function songsFor(
     case 'song-in-reverse':
       return [...pool];
     case 'odd-singer-out':
-      return pool.filter(oneSinger);
+      return [...(context.covers ?? [])];
     case 'oldest-by-ear':
       // A cover has two years, and the one heard is not the song's own.
       return pool.filter(
@@ -368,15 +393,60 @@ export function songsFor(
   }
 }
 
-/** The songs of each singer, those with the most first. */
-function bySinger(songs: readonly PoolSong[]): PoolSong[][] {
-  const singers = new Map<number, PoolSong[]>();
-  for (const song of songs) {
-    const held = singers.get(song.artistId!) ?? [];
-    if (held.every((other) => !sameName(song, other)))
-      singers.set(song.artistId!, [...held, song]);
+/**
+ * Threes of one original singer in one voice, the least played songs first.
+ * A song comes back in another three, but never beside a song it already
+ * stood beside: two questions of one singer share one song at most.
+ */
+function openTrios(
+  songs: readonly PoolSong[],
+  input: { used: ReadonlySet<string>; seed: string; uses?: SongUses },
+): PoolSong[][] {
+  const pairs = new Set<string>();
+  const pairsOf = (ids: readonly string[]) =>
+    ids.flatMap((a, at) => ids.slice(at + 1).map((b) => [a, b].sort().join()));
+  for (const ids of spentTrios(input.used))
+    pairsOf(ids).forEach((pair) => pairs.add(pair));
+  const times = new Map(
+    songs.map((song) => [song.id, usesOf(input.uses, song)]),
+  );
+  const trios: PoolSong[][] = [];
+  for (;;) {
+    const order = ranked(
+      songs,
+      `${input.seed}|${trios.length}`,
+      ({ id }) => id,
+    ).sort((a, b) => times.get(a.id)! - times.get(b.id)!);
+    const trio = firstTrio(order, songs, (a, b) =>
+      pairs.has([a.id, b.id].sort().join()),
+    );
+    if (!trio) return trios;
+    trios.push(trio);
+    pairsOf(trio.map(({ id }) => id)).forEach((pair) => pairs.add(pair));
+    trio.forEach(({ id }) => times.set(id, times.get(id)! + 1));
   }
-  return [...singers.values()].sort((a, b) => b.length - a.length);
+}
+
+function firstTrio(
+  order: readonly PoolSong[],
+  songs: readonly PoolSong[],
+  met: (a: PoolSong, b: PoolSong) => boolean,
+): PoolSong[] | null {
+  const together = (a: PoolSong, b: PoolSong) =>
+    a.singer === b.singer &&
+    a.cover?.voice === b.cover?.voice &&
+    !sameName(a, b) &&
+    !met(a, b);
+  for (const [at, first] of order.entries()) {
+    if (!songs.some((song) => othersFit('odd-singer-out', [first], [song])))
+      continue;
+    const rest = order.slice(at + 1).filter((song) => together(first, song));
+    for (const [next, second] of rest.entries()) {
+      const third = rest.slice(next + 1).find((song) => together(second, song));
+      if (third) return [first, second, third];
+    }
+  }
+  return null;
 }
 
 /**
@@ -389,31 +459,11 @@ export function openSubjects(
   input: {
     used: ReadonlySet<string>;
     seed: string;
-    thisYear: number;
-    phrases?: readonly SongPhraseCount[];
     uses?: SongUses;
-  },
+  } & SongContext,
 ): PoolSong[][] {
   const songs = songsFor(familyKey, pool, input);
-  if (familyKey === 'odd-singer-out') {
-    const spent = spentTrioSongs(input.used);
-    const trios = bySinger(songs).flatMap((all) => {
-      if (songs.every((song) => song.artistId === all[0].artistId)) return [];
-      const free = ranked(
-        all.filter(({ id }) => !spent.has(id)),
-        input.seed,
-        ({ id }) => id,
-      ).sort(fairOrder(input.uses));
-      return Array.from({ length: Math.floor(free.length / 3) }, (_, at) =>
-        free.slice(at * 3, at * 3 + 3),
-      );
-    });
-    const played = (trio: readonly PoolSong[]) =>
-      Math.max(...trio.map((song) => usesOf(input.uses, song)));
-    return ranked(trios, input.seed, (trio) => trio[0].id).sort(
-      (a, b) => played(a) - played(b),
-    );
-  }
+  if (familyKey === 'odd-singer-out') return openTrios(songs, input);
   const needsOthers =
     SONG_SOUND_FAMILIES[familyKey].mechanicKey === READ_YOUR_OPPONENT_SLUG;
   return ranked(
@@ -455,13 +505,12 @@ export function othersFit(
     !allDistinct([...subject, ...others])
   )
     return false;
-  // One singer can have two pages in the store, so the names count as well.
+  // Another singer's song in the same voice.
   if (familyKey === 'odd-singer-out')
     return subject.every(
       (song) =>
-        others[0].artistId !== song.artistId &&
         others[0].singer !== song.singer &&
-        (!song.storeSinger || others[0].storeSinger !== song.storeSinger),
+        others[0].cover?.voice === song.cover?.voice,
     );
   if (familyKey === 'oldest-by-ear')
     return others.every(({ year }) => year! > subject[0].year!);
@@ -546,6 +595,8 @@ export interface SongSoundPart {
   trackId: number | null;
   clipUrl?: string;
   contentItemId?: string;
+  /** Where in the store's preview the part starts. */
+  startSeconds?: number;
 }
 
 export interface SongSoundIntent {
@@ -580,7 +631,8 @@ export const bankSongNote = (answer: string, song: FamilyBankSong): string =>
 const partOf = (song: PoolSong): SongSoundPart => ({
   id: song.id,
   title: song.title,
-  singer: song.singer,
+  // Whose song it is, and whose recording: the rights are the recording's.
+  singer: song.cover ? `${song.singer}، بصوت ${song.cover.voice}` : song.singer,
   source: song.source,
   trackId: song.trackId,
   ...(song.storedClip
@@ -588,6 +640,9 @@ const partOf = (song: PoolSong): SongSoundPart => ({
         clipUrl: song.storedClip.url,
         contentItemId: song.storedClip.contentItemId,
       }
+    : {}),
+  ...(song.cover?.startSeconds
+    ? { startSeconds: song.cover.startSeconds }
     : {}),
 });
 
@@ -615,6 +670,8 @@ export interface SongSoundQuestion {
     unit?: string;
     displayFormat?: 'calendar-year';
   };
+  /** What the room reads once the answer is out, a line for each clip. */
+  revealNotes?: string[];
   /** For the reviewer: the answer in a sentence. */
   answerNote: string;
   /** `source (address): «what it says»`. */
@@ -713,7 +770,7 @@ export function songSoundQuestion(plan: SongSoundPlan): SongSoundQuestion {
       case 'oldest-by-ear':
         return `«${one.title}» نزلت ${one.year}`;
       default:
-        return `«${one.title}» لنفس الفنان: ${one.singer}`;
+        return `«${one.title}» أصلها لـ${one.singer}`;
     }
   };
   const named = song.kind === 'theme' ? `شارة ${song.title}` : song.title;
@@ -722,10 +779,10 @@ export function songSoundQuestion(plan: SongSoundPlan): SongSoundQuestion {
     'where-is-the-song': everyone.every((one) => one.startsAtTheStart)
       ? `أي مقطع مقدمة ${named}؟`
       : `أي مقطع من ${named}؟`,
-    'mixed-songs': `أي ${noun} ما اشتغلت؟`,
-    'song-in-reverse': `وش هال${noun}؟`,
+    'mixed-songs': `ثلاث ${NOUNS_AR[song.kind]} مخلوطة، أي وحدة ما اشتغلت؟`,
+    'song-in-reverse': `وش هال${noun} بالمقلوب؟`,
     'oldest-by-ear': 'أي وحدة الأقدم؟',
-    'odd-singer-out': 'أي مقطع مو لنفس الفنان؟',
+    'odd-singer-out': 'أي أغنية أصلها لفنان ثاني؟',
   };
   const heard =
     familyKey === 'mixed-songs'
@@ -747,6 +804,30 @@ export function songSoundQuestion(plan: SongSoundPlan): SongSoundQuestion {
       familyKey === 'oldest-by-ear'
         ? order.map(yearClaim)
         : order.map(songClaim),
+    ...(familyKey === 'odd-singer-out' ? coverNotes(order, answer) : {}),
+  };
+}
+
+/** What «الدخيل» says of its songs: to the room, the reviewer, the record. */
+function coverNotes(
+  order: readonly PoolSong[],
+  answer: PoolSong,
+): Pick<SongSoundQuestion, 'revealNotes' | 'answerNote' | 'claims'> {
+  const checks = order.flatMap(({ title, cover }) =>
+    cover?.check ? [`«${title}»: ${cover.check}`] : [],
+  );
+  return {
+    revealNotes: order.map(
+      ({ title, singer }, at) => `${PLACES_AR[at]}: ${title} — ${singer}`,
+    ),
+    answerNote: [
+      `${PLACES_AR[order.indexOf(answer)]}: «${answer.title}» أصلها لـ${answer.singer}، والباقي لـ${order.find((one) => one !== answer)!.singer}. كلها بصوت ${answer.cover!.voice}`,
+      ...checks,
+    ].join('. '),
+    claims: order.map(
+      ({ title, singer, cover }) =>
+        `${cover!.source.name} (${cover!.source.url}): «${title} — ${singer}»`,
+    ),
   };
 }
 
@@ -832,8 +913,6 @@ const PICK_WISH: Partial<Record<SongSoundFamilyKey, string>> = {
     'three songs that sound clear when played together, and beside which it is easy to believe this one was playing too',
   'song-in-reverse':
     'three songs a listener could mistake for it when it is played backwards: near in mood, tempo and time',
-  'odd-singer-out':
-    'one song of another singer whose voice and style are close to this singer',
 };
 
 /** The list a model chooses from, and what it is asked to choose. */

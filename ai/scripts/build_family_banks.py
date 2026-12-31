@@ -177,9 +177,9 @@ FAMILIES: tuple[BankedFamily, ...] = (
     ),
     BankedFamily(
         "anime", "scream-length", "scream-length", "كم طوّلت الصرخة؟", SLIDER,
-        "بداية صرخة مشهورة بس، واللاعب يخمّن كم ثانية طوّلت. الصرخة كاملة تشتغل مع الجواب.",
-        "تذكّر المشهد وعدّ معه في راسك.",
-        (Template("scream-length", "كم ثانية؟", "How many seconds a famous scream lasts, from its beginning alone."),),
+        "صرخة مشهورة تشتغل كاملة من أولها لآخرها، واللاعب يخمّن كم ثانية طوّلت.",
+        "اسمعها وعدّ معها في راسك.",
+        (Template("scream-length", "كم ثانية؟", "How many seconds a famous scream lasts, heard whole."),),
         evidence="audio",
     ),
     BankedFamily(

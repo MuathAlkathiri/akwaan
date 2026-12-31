@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 
 export const ITUNES_SONG_PREVIEW_PROVIDER = 'itunes-preview' as const;
 
@@ -118,6 +118,7 @@ function artistSongOf(row: Record<string, unknown>): ArtistSong | null {
  */
 @Injectable()
 export class ItunesSongPreviewDiscoveryProvider {
+  private readonly logger = new Logger(ItunesSongPreviewDiscoveryProvider.name);
   private readonly userAgent: string;
   private readonly fetchImpl: typeof fetch;
 
@@ -258,7 +259,8 @@ export class ItunesSongPreviewDiscoveryProvider {
   /**
    * Store tracks by id, for songs a person pinned (`first-note-songs.ts`).
    * No version filter: the pin is the choice, made by listening. A track the
-   * store no longer carries, or one without a preview, is simply absent.
+   * store no longer carries, or one without a preview, is absent, and its id
+   * is logged: a 200 that leaves tracks out looks like a full answer.
    */
   async lookupTracks(
     trackIds: readonly number[],
@@ -269,8 +271,9 @@ export class ItunesSongPreviewDiscoveryProvider {
     );
     const songs: ArtistSong[] = [];
     for (let at = 0; at < ids.length; at += LOOKUP_BATCH) {
+      const asked = ids.slice(at, at + LOOKUP_BATCH);
       const url = new URL(LOOKUP_URL);
-      url.searchParams.set('id', ids.slice(at, at + LOOKUP_BATCH).join(','));
+      url.searchParams.set('id', asked.join(','));
       url.searchParams.set('country', options.country ?? 'sa');
       const response = await this.request(url.toString(), SEARCH_TIMEOUT_MS);
       if (!response.ok) {
@@ -283,6 +286,12 @@ export class ItunesSongPreviewDiscoveryProvider {
         const song = artistSongOf(row);
         if (song) songs.push(song);
       }
+      const given = new Set(songs.map(({ trackId }) => trackId));
+      const missing = asked.filter((id) => !given.has(id));
+      if (missing.length)
+        this.logger.warn(
+          `iTunes lookup HTTP ${response.status} (${data.results?.length ?? 0} rows) gave no playable track for ${missing.length} of ${asked.length}: ${missing.join(', ')}`,
+        );
     }
     return songs;
   }

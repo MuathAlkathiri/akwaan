@@ -141,6 +141,28 @@ describe("a reload in the middle lands on the current step", () => {
   });
 });
 
+describe("the clips are named with the answer", () => {
+  it("a line for each, the right one marked", () => {
+    tv("reveal-covers");
+    const lines = within(screen.getByTestId("ryo-tv-notes")).getAllByRole(
+      "listitem",
+    );
+    expect(lines).toHaveLength(4);
+    expect(
+      lines.filter((line) => line.dataset.answer === "true"),
+    ).toEqual([lines[2]]);
+    expect(lines[2]).toHaveTextContent("عبدالمجيد عبدالله");
+  });
+
+  it("not before the answer, and never where there are none", () => {
+    tv("reveal-covers-call");
+    expect(screen.getByTestId("ryo-tv-notes")).toHaveClass("invisible");
+    cleanup();
+    tv("reveal");
+    expect(screen.queryByTestId("ryo-tv-notes")).toBeNull();
+  });
+});
+
 describe("the room sees whose point it is", () => {
   it("the big screen names the reading team beside its point", () => {
     tv("reveal");

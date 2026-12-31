@@ -4404,7 +4404,7 @@ remakes and covers, anything about the show's plot (Anime World).
           "key": "not-playing",
           "name": "اللي ما اشتغلت",
           "brief": "ثلاث أغاني مع بعض وأربعة أسماء، والجواب الاسم اللي ما اشتغل",
-          "prompt": "أي شارة ما اشتغلت؟"
+          "prompt": "ثلاث شارات مخلوطة، أي وحدة ما اشتغلت؟"
         }
       ],
       "capacity": 60
@@ -4432,7 +4432,7 @@ remakes and covers, anything about the show's plot (Anime World).
           "key": "name-the-reversed",
           "name": "وش المقلوبة",
           "brief": "مقطع مقلوب وأربعة أسماء",
-          "prompt": "وش هالشارة؟"
+          "prompt": "وش هالشارة بالمقلوب؟"
         }
       ],
       "capacity": 60
