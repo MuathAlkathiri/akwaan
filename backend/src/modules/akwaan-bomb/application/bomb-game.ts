@@ -4,93 +4,107 @@ import { randomBytes, randomUUID } from 'crypto';
 import type { FilterQuery, Model } from 'mongoose';
 import { miniMatchControllerId } from '../../match/domain/mini-match';
 import { riyadhDay } from '../../trial-counter/trial-counter.domain';
-import type { BombCity } from '../domain/bomb-city';
+import {
+  BombPlace,
+  BombRegion,
+  RegionPlace,
+  regionOf,
+} from '../domain/bomb-region';
 import {
   BombQuestion,
   dealBombQuestion,
   pickBombQuestion,
 } from '../domain/bomb-question';
 import {
+  BOMB_ANSWER_MS,
   BOMB_CHOOSE_MS,
   BOMB_LINK_MS,
+  BOMB_SECONDS,
   BOMB_SEEN_MAX,
   BOMB_SHOWN_MS,
+  BOMB_START_MS,
   BombResult,
+  dayEnd,
   secondsLeft,
-  turnMs,
 } from '../domain/bomb-rules';
 import {
   Bomb,
   BombPhone,
   BombTurn,
   HeldQuestion,
+  Thrower,
+  throwerOf,
 } from '../persistence/bomb.schemas';
 import { BombClock } from './bomb-clock';
 import { BombQuestions } from './bomb-questions';
 import { BombSwitch } from './bomb-switch';
-import { BombBoard, BombTally } from './bomb-tally';
+import { BombTally } from './bomb-tally';
 
-/** Why a friend's link gave a bomb of nobody's instead. */
-export type BombNotice = 'used' | 'expired' | 'unknown' | 'own';
+export type LinkState = 'none' | 'ok' | 'used' | 'expired' | 'unknown' | 'own';
 
-export type BombFrom =
-  | { kind: 'maqmaq' }
-  | { kind: 'stranger'; city?: BombCity }
-  | { kind: 'friend'; name?: string };
-
-export interface ShownBomb {
-  /** Nothing when مقمق throws it: it exists once it is caught. */
-  id?: string;
+export interface BombOffer {
+  offerId: string;
   count: number;
-  from: BombFrom;
+  from: Thrower;
+  /** Anything but `ok` came with a bomb of nobody's instead. */
+  linkState: LinkState;
 }
-
-/** What became of this phone's last throw. */
-export interface BombNews {
-  turnId: string;
-  outcome: 'survived' | 'blew';
-  name?: string;
-  canClaim: boolean;
-  /** The bomb now: how many it passed, and whether it is over. */
-  count: number;
-  over: boolean;
-}
-
-export type OpenedBomb =
-  | { enabled: false }
-  | ({ enabled: true; board: BombBoard; news?: BombNews } & (
-      | { stage: 'locked' }
-      | { stage: 'choose'; turnId: string; count: number }
-      | { stage: 'bomb'; bomb: ShownBomb; notice?: BombNotice }
-    ));
 
 export interface AskedQuestion {
-  turnId: string;
-  count: number;
-  seconds: number;
   prompt: string;
-  options: string[];
-  picture?: string;
+  options: { id: string; text: string }[];
+  imageUrl: string | null;
 }
 
-export type CaughtBomb =
-  | { enabled: false }
-  | { enabled: true; stage: 'locked' }
-  | { enabled: true; stage: 'choose'; turnId: string; count: number }
-  | ({ enabled: true; stage: 'question'; notice?: BombNotice } & AskedQuestion);
-
-export interface FollowedThrow {
-  state: 'waiting' | 'moving' | 'done';
+export interface CaughtTurn {
+  turnId: string;
   count: number;
-  hops: { city?: BombCity }[];
-  end?: { name?: string; direct: boolean; canClaim: boolean };
+  question: AskedQuestion;
+}
+
+export interface OpenTurn {
+  turnId: string;
+  stage: 'caught' | 'answering' | 'throwing';
+  count: number;
+  question: AskedQuestion | null;
+  secondsLeft: number | null;
+}
+
+export interface BombVerdict {
+  outcome: 'survived' | 'blew-up';
+  correctOptionId: string;
+  count: number;
+  lockedUntil: string | null;
+  regionPlace: RegionPlace | null;
+}
+
+export interface ThrowState {
+  throwId: string;
+  to: 'stranger' | 'friend';
+  /** Of the one right after. */
+  state: 'waiting' | 'caught' | 'survived' | 'blew-up' | 'expired';
+  target: { name: string | null; region: BombRegion | null } | null;
+  hops: { region: BombRegion | null }[];
+  bomb: { count: number; blewUp: boolean };
+  canName: boolean;
+}
+
+export interface BombMe {
+  lockedUntil: string | null;
+  region: BombPlace | null;
+  regionFixed: boolean;
+  openTurn: OpenTurn | null;
+  news: ThrowState[];
 }
 
 /** The most hops one look at a throw answers with: the page draws the last. */
 const HOPS_MAX = 60;
 const NEWS_MS = 3 * 24 * 60 * 60_000;
+const NEWS_MAX = 5;
 /** A catch that never finished lets its phone go after this. */
 const CATCHING_MS = 10_000;
+/** An offer from مقمق, whose bomb is written once it is caught. */
+const NEW = 'new-';
 
 /**
  * Bombs going from phone to phone. Every change of hands is one conditional
@@ -108,127 +122,107 @@ export class BombGame {
     private readonly clock: BombClock,
   ) {}
 
-  async open(phoneId: string, token?: string): Promise<OpenedBomb> {
-    if (!(await this.ready())) return { enabled: false };
-    this.tally.count('open');
-    if (token) this.tally.count('friend-open');
+  async board() {
+    const [enabled, board] = await Promise.all([
+      this.ready(),
+      this.tally.board(),
+    ]);
+    return { enabled, ...board };
+  }
+
+  async me(phoneId: string): Promise<BombMe> {
+    await this.mustBeOn();
     const phone = phoneKey(phoneId);
     const now = this.clock.now();
-    const [board, news, known] = await Promise.all([
-      this.tally.board(),
-      this.news(phone, now),
-      this.phones.findById(phone, { seen: 0 }).lean(),
-    ]);
-    const common = {
-      enabled: true as const,
-      board,
-      ...(news ? { news } : {}),
-    };
+    const known = await this.phones.findById(phone, { seen: 0 }).lean();
+    // First: it may end a turn whose time is up.
     const inHand = await this.inHand(known, now);
-    if (inHand === 'locked') return { ...common, stage: 'locked' };
-    if (inHand?.state === 'choosing')
-      return {
-        ...common,
-        stage: 'choose',
-        turnId: inHand.turnId!,
-        count: inHand.count,
-      };
-    // Still answering, in a page that was reloaded: the same bomb.
-    if (inHand) return { ...common, stage: 'bomb', bomb: shown(inHand) };
-
-    let notice: BombNotice | undefined;
-    if (token) {
-      const link = await this.byLink(token, phone, now);
-      if (typeof link !== 'string')
-        return { ...common, stage: 'bomb', bomb: shown(link) };
-      notice = link;
-    }
-    const waiting = await this.show(phone, now);
+    const region = known?.region ?? null;
     return {
-      ...common,
-      stage: 'bomb',
-      bomb: waiting
-        ? shown(waiting)
-        : { count: 0, from: { kind: 'maqmaq' as const } },
-      ...(notice ? { notice } : {}),
+      lockedUntil: inHand && 'until' in inHand ? inHand.until : null,
+      region,
+      regionFixed: !!region && known?.regionDay === riyadhDay(now),
+      openTurn: inHand && 'bomb' in inHand ? openTurn(inHand.bomb, now) : null,
+      news: await this.news(phone, now),
     };
   }
 
-  async catch(input: {
-    phoneId: string;
-    bombId?: string;
-    token?: string;
-    city?: BombCity;
-  }): Promise<CaughtBomb> {
-    if (!(await this.ready())) return { enabled: false };
-    const phone = phoneKey(input.phoneId);
+  async offer(phoneId: string, link?: string): Promise<BombOffer> {
+    await this.mustBeOn();
+    const phone = phoneKey(phoneId);
+    const now = this.clock.now();
+    const inHand = await this.inHand(
+      await this.phones.findById(phone, { seen: 0 }).lean(),
+      now,
+    );
+    if (inHand && 'until' in inHand)
+      throw new BombRefusal('BOMB_LOCKED', inHand.until);
+    // Another page of this phone holds one: the same bomb.
+    if (inHand) return offered(inHand.bomb, 'none');
+
+    let linkState: LinkState = 'none';
+    if (link) {
+      const bomb = await this.byLink(link, phone, now);
+      if (typeof bomb !== 'string') return offered(bomb, 'ok');
+      linkState = bomb;
+    }
+    const waiting = await this.show(phone, now);
+    return waiting
+      ? offered(waiting, linkState)
+      : {
+          offerId: NEW + randomUUID(),
+          count: 0,
+          from: throwerOf({}),
+          linkState,
+        };
+  }
+
+  async catch(
+    phoneId: string,
+    offerId: string,
+    place: BombPlace | null,
+  ): Promise<CaughtTurn> {
+    await this.mustBeOn();
+    const phone = phoneKey(phoneId);
     const now = this.clock.now();
     const known = await this.reserve(phone, now);
     const inHand = await this.inHand(known.phone, now);
-    if (inHand === 'locked') return { enabled: true, stage: 'locked' };
-    if (inHand?.state === 'choosing')
-      return {
-        enabled: true,
-        stage: 'choose',
-        turnId: inHand.turnId!,
-        count: inHand.count,
-      };
-    if (inHand)
-      return {
-        enabled: true,
-        stage: 'question',
-        ...asked(inHand, secondsLeft(inHand.deadline!, now)),
-      };
-    // Pressed twice at once: the other press is still on its way.
-    if (!known.mine) throw new BombRefusal('busy');
+    if (inHand && 'until' in inHand)
+      throw new BombRefusal('BOMB_LOCKED', inHand.until);
+    // The reply was lost and it asks again: the same turn.
+    if (inHand?.bomb.state === 'held') return caught(inHand.bomb);
+    // Pressed twice at once, or it has one to throw first.
+    if (inHand || !known.mine) throw new BombRefusal('BOMB_BUSY');
 
     try {
+      const day = riyadhDay(now);
+      const fixed = known.phone?.regionDay === day && known.phone.region;
+      const kept = fixed || place;
+      const region = regionOf(kept);
       const question = pickBombQuestion(
         await this.questions.all(),
         new Set(known.phone?.seen),
       )!;
-      const held = heldQuestion(question);
-      const deadline = new Date(now.getTime() + turnMs(!!held.picture));
+      const deadline = new Date(now.getTime() + BOMB_START_MS);
       const taken = {
         state: 'held' as const,
         phone,
         turnId: randomUUID(),
-        question: held,
+        question: heldQuestion(question),
         deadline,
       };
-      let notice: BombNotice | undefined;
-      let bomb: Bomb | null = null;
-      if (input.token) {
-        bomb = await this.take(linkFilter(input.token, phone, now), taken);
-        if (!bomb) {
-          const link = await this.byLink(input.token, phone, now);
-          notice = typeof link === 'string' ? link : 'used';
-        }
-      } else if (input.bombId) {
-        bomb =
-          (await this.take(
-            {
-              ...strangerFilter(phone),
-              _id: input.bombId,
-              $or: [{ shownTo: phone }, { freeAt: { $lte: now } }],
-            },
-            taken,
-          )) ??
-          // Its minute passed and somebody else has it: the next one.
-          (await this.take(
-            { ...strangerFilter(phone), freeAt: { $lte: now } },
-            taken,
-          ));
-      }
-      bomb ??= (
-        await this.bombs.create({
-          _id: randomUUID(),
-          count: 0,
-          hops: 1,
-          since: now,
-          ...taken,
-        })
-      ).toObject();
+      const bomb = offerId.startsWith(NEW)
+        ? (
+            await this.bombs.create({
+              _id: randomUUID(),
+              count: 0,
+              hops: 1,
+              since: now,
+              ...taken,
+            })
+          ).toObject()
+        : await this.take(offerId, phone, now, taken);
+      if (!bomb) throw new BombRefusal('BOMB_OFFER_GONE');
       await Promise.all([
         this.turns.create({
           _id: taken.turnId,
@@ -236,23 +230,22 @@ export class BombGame {
           hop: bomb.hops,
           phone,
           at: now,
-          ...(input.city ? { city: input.city } : {}),
+          ...(region ? { region } : {}),
         }),
         this.phones.updateOne(
           { _id: phone },
           {
-            $set: { bombId: bomb._id, busyUntil: deadline },
+            $set: {
+              bombId: bomb._id,
+              busyUntil: deadline,
+              ...(kept ? { region: kept, regionDay: day } : {}),
+            },
             $push: { seen: { $each: [question.id], $slice: -BOMB_SEEN_MAX } },
           },
         ),
       ]);
       this.tally.count('catch');
-      return {
-        enabled: true,
-        stage: 'question',
-        ...asked(bomb, secondsLeft(deadline, now)),
-        ...(notice ? { notice } : {}),
-      };
+      return caught(bomb);
     } catch (error) {
       await this.phones
         .updateOne({ _id: phone, bombId: null }, { $unset: { busyUntil: 1 } })
@@ -261,8 +254,8 @@ export class BombGame {
     }
   }
 
-  /** The picture would not load: one question without, and its own seconds. */
-  async swap(phoneId: string, turnId: string): Promise<AskedQuestion> {
+  /** The picture would not load: one question without, before the clock. */
+  async swap(phoneId: string, turnId: string): Promise<CaughtTurn> {
     const phone = phoneKey(phoneId);
     const now = this.clock.now();
     const mine = {
@@ -270,19 +263,19 @@ export class BombGame {
       phone,
       state: 'held' as const,
       deadline: { $gte: now },
+      started: { $ne: true },
       swapped: { $ne: true },
       'question.picture': { $exists: true },
     };
-    const [bomb, known, pool] = await Promise.all([
-      this.bombs.findOne(mine).lean(),
+    const [known, pool] = await Promise.all([
       this.phones.findById(phone).lean(),
       this.questions.all(),
     ]);
     const question = pickBombQuestion(pool, new Set(known?.seen), {
       withoutPicture: true,
     });
-    if (!bomb || !question) throw new BombRefusal('missing');
-    const deadline = new Date(now.getTime() + turnMs(false));
+    if (!question) throw new BombRefusal('BOMB_TURN_OVER');
+    const deadline = new Date(now.getTime() + BOMB_START_MS);
     const swapped = await this.bombs
       .findOneAndUpdate(
         mine,
@@ -292,7 +285,7 @@ export class BombGame {
         { new: true },
       )
       .lean();
-    if (!swapped) throw new BombRefusal('missing');
+    if (!swapped) throw new BombRefusal('BOMB_TURN_OVER');
     await this.phones.updateOne(
       { _id: phone },
       {
@@ -300,93 +293,106 @@ export class BombGame {
         $push: { seen: { $each: [question.id], $slice: -BOMB_SEEN_MAX } },
       },
     );
-    return asked(swapped, secondsLeft(deadline, now));
+    return caught(swapped);
+  }
+
+  /** Once: asked again, the seconds that already run go on. */
+  async start(phoneId: string, turnId: string): Promise<{ seconds: number }> {
+    const phone = phoneKey(phoneId);
+    const now = this.clock.now();
+    const mine = {
+      turnId,
+      phone,
+      state: 'held' as const,
+      deadline: { $gte: now },
+    };
+    const deadline = new Date(now.getTime() + BOMB_ANSWER_MS);
+    const { matchedCount } = await this.bombs.updateOne(
+      { ...mine, started: { $ne: true } },
+      { $set: { started: true, deadline } },
+    );
+    if (!matchedCount && !(await this.bombs.exists(mine)))
+      throw new BombRefusal('BOMB_TURN_OVER');
+    return { seconds: BOMB_SECONDS };
   }
 
   async answer(
     phoneId: string,
     turnId: string,
-    choice: number | null,
-  ): Promise<{ result: BombResult; count: number }> {
+    optionId: string | null,
+  ): Promise<BombVerdict> {
     const phone = phoneKey(phoneId);
     const now = this.clock.now();
     const bomb = await this.bombs
       .findOne({ turnId, phone, state: 'held' })
       .lean();
     if (bomb) {
-      const result =
-        choice === null || now > bomb.deadline!
+      await this.settle(
+        bomb,
+        optionId === null || now > bomb.deadline!
           ? 'late'
-          : choice === bomb.question!.correct
+          : optionId === String(bomb.question!.correct)
             ? 'right'
-            : 'wrong';
-      const settled = await this.settle(bomb, result, now);
-      if (settled) return settled;
+            : 'wrong',
+        now,
+      );
     }
-    // Answered already: a request sent twice hears the same thing.
+    // Read back, so that a request sent twice hears the same thing.
     const turn = await this.turns.findOne({ _id: turnId, phone }).lean();
-    if (!turn?.result) throw new BombRefusal('missing');
-    return { result: turn.result, count: turn.count ?? 0 };
+    if (!turn?.result) throw new BombRefusal('BOMB_TURN_OVER');
+    return {
+      outcome: turn.result === 'right' ? 'survived' : 'blew-up',
+      correctOptionId: String(turn.correct),
+      count: turn.count ?? 0,
+      lockedUntil: turn.lockedDay ? dayEnd(turn.lockedDay).toISOString() : null,
+      regionPlace: turn.moved ?? null,
+    };
   }
 
   async throwTo(
     phoneId: string,
     turnId: string,
-    to: 'stranger' | 'friend',
-    name?: string,
-  ): Promise<{ to: 'stranger' } | { to: 'friend'; token: string }> {
+    target: { to: 'stranger' } | { to: 'friend'; name: string },
+  ): Promise<{ throwId: string; link: string | null }> {
     const phone = phoneKey(phoneId);
     const now = this.clock.now();
-    const turn = await this.turns.findOne({ _id: turnId, phone }).lean();
-    if (turn?.result !== 'right') throw new BombRefusal('missing');
+    const mine = { _id: turnId, phone, result: 'right' };
+    const turn = await this.turns.findOne(mine).lean();
+    if (!turn) throw new BombRefusal('BOMB_TURN_OVER');
+    const { to } = target;
     if (!turn.thrown) {
-      const token =
+      const link =
         to === 'friend' ? randomBytes(9).toString('base64url') : undefined;
-      const thrown = await this.release(turn, now, to, token, name);
-      if (thrown) {
-        this.tally.count(to === 'friend' ? 'throw-friend' : 'throw-stranger');
-        return token ? { to: 'friend', token } : { to: 'stranger' };
+      const name = to === 'friend' ? target.name : undefined;
+      if (await this.release(turn, now, to, link, name)) {
+        this.tally.count(`throw-${to}`);
+        return { throwId: turnId, link: link ?? null };
       }
     }
     // Pressed twice, or it had already gone to strangers by itself.
-    const done = turn.thrown
-      ? turn
-      : await this.turns.findOne({ _id: turnId }).lean();
-    return done?.token
-      ? { to: 'friend', token: done.token }
-      : { to: 'stranger' };
+    const done = turn.thrown ? turn : await this.turns.findOne(mine).lean();
+    if (done?.thrown !== to) throw new BombRefusal('BOMB_TURN_OVER');
+    return { throwId: turnId, link: done.token ?? null };
   }
 
-  async follow(turnId: string): Promise<FollowedThrow> {
-    const turn = await this.turns.findById(turnId).lean();
-    if (!turn?.thrown) throw new BombRefusal('missing');
-    const [bomb, hops] = await Promise.all([
-      this.bombs.findById(turn.bombId, { count: 1, state: 1 }).lean(),
-      this.turns
-        .find({ bombId: turn.bombId, hop: { $gt: turn.hop } })
-        .sort({ hop: 1 })
-        .limit(HOPS_MAX)
-        .lean(),
-    ]);
-    const last = hops.at(-1);
-    const over = !!last?.result && last.result !== 'right';
-    return {
-      state: over ? 'done' : hops.length ? 'moving' : 'waiting',
-      count: bomb?.count ?? last?.count ?? turn.count ?? 0,
-      // Where a friend is stays with the friend.
-      hops: hops.map(({ city }) =>
-        city && turn.thrown === 'stranger' ? { city } : {},
-      ),
-      ...(over
-        ? {
-            end: {
-              ...(last.name ? { name: last.name } : {}),
-              direct: hops.length === 1,
-              canClaim: hops.length === 1 && turn.name === undefined,
-            },
-          }
-        : {}),
-    };
+  async follow(phoneId: string, throwId: string): Promise<ThrowState> {
+    const turn = await this.turns
+      .findOne({
+        _id: throwId,
+        phone: phoneKey(phoneId),
+        thrown: { $exists: true },
+      })
+      .lean();
+    if (!turn) throw new BombRefusal('BOMB_TURN_OVER');
+    const [state] = await this.throwStates([turn], this.clock.now());
+    return state;
+  }
+
+  async seen(phoneId: string, throwIds: string[]): Promise<void> {
+    await this.turns.updateMany(
+      { _id: { $in: throwIds }, phone: phoneKey(phoneId) },
+      { $set: { seen: true } },
+    );
   }
 
   /**
@@ -396,24 +402,22 @@ export class BombGame {
   async name(
     phoneId: string,
     turnId: string,
+    role: 'lost' | 'threw',
     name: string,
   ): Promise<{ name: string; shown: boolean }> {
     const own = {
       _id: turnId,
       phone: phoneKey(phoneId),
-      $or: [{ result: { $in: ['wrong', 'late'] } }, { outcome: 'blew' }],
+      ...(role === 'lost'
+        ? { result: { $in: ['wrong', 'late'] } }
+        : { outcome: 'blew' }),
     };
-    const named = await this.turns
-      .findOneAndUpdate(
-        { ...own, name: { $exists: false } },
-        { $set: { name } },
-      )
-      .lean();
-    if (!named) {
-      throw new BombRefusal(
-        (await this.turns.exists(own)) ? 'named' : 'missing',
-      );
-    }
+    const { matchedCount } = await this.turns.updateOne(
+      // The same name again is a reply that was lost.
+      { ...own, $or: [{ name: { $exists: false } }, { name }] },
+      { $set: { name } },
+    );
+    if (!matchedCount) throw new BombRefusal('BOMB_TURN_OVER');
     return { name, shown: await this.tally.rename(turnId, name) };
   }
 
@@ -470,17 +474,22 @@ export class BombGame {
     return (await this.power.on()) && (await this.questions.all()).length > 0;
   }
 
+  private async mustBeOn(): Promise<void> {
+    if (!(await this.ready())) throw new BombRefusal('BOMB_OFF');
+  }
+
   /**
    * The bomb this phone holds or has not thrown yet, after ending it if its
-   * time is up; or that the phone is locked for the day.
+   * time is up; or until when the phone is locked.
    */
   private async inHand(
     phone: BombPhone | null,
     now: Date,
-  ): Promise<Bomb | 'locked' | undefined> {
+  ): Promise<{ bomb: Bomb } | { until: string } | undefined> {
     if (!phone) return undefined;
-    const locked = (day?: string) => day === riyadhDay(now);
-    if (locked(phone.lockedDay)) return 'locked';
+    const locked = (day?: string) =>
+      day === riyadhDay(now) ? { until: dayEnd(day).toISOString() } : undefined;
+    if (locked(phone.lockedDay)) return locked(phone.lockedDay);
     if (!phone.bombId) return undefined;
     const bomb = await this.bombs
       .findOne({
@@ -490,14 +499,14 @@ export class BombGame {
       })
       .lean();
     if (!bomb) return undefined;
-    if (bomb.deadline! >= now) return bomb;
+    if (bomb.deadline! >= now) return { bomb };
     if (bomb.state === 'choosing') {
       const turn = await this.turns.findById(bomb.turnId).lean();
       if (turn) await this.release(turn, now, 'stranger');
       return undefined;
     }
     await this.settle(bomb, 'late', now);
-    return locked(riyadhDay(bomb.deadline!)) ? 'locked' : undefined;
+    return locked(riyadhDay(bomb.deadline!));
   }
 
   /** Holds the phone for one catch, unless it is locked or in one already. */
@@ -548,19 +557,44 @@ export class BombGame {
     );
   }
 
+  /** The bomb it was offered, unless its minute passed and another has it. */
   private take(
-    filter: FilterQuery<Bomb>,
+    bombId: string,
+    phone: string,
+    now: Date,
     taken: Pick<Bomb, 'phone' | 'turnId' | 'question' | 'deadline' | 'state'>,
   ): Promise<Bomb | null> {
     return this.bombs
       .findOneAndUpdate(
-        filter,
+        {
+          _id: bombId,
+          state: 'waiting',
+          'from.phone': { $ne: phone },
+          $or: [
+            // Its id is told to those who opened the link, and nobody else.
+            {
+              to: 'friend',
+              since: { $gte: new Date(now.getTime() - BOMB_LINK_MS) },
+            },
+            {
+              to: 'stranger',
+              passed: { $ne: phone },
+              $or: [{ shownTo: phone }, { freeAt: { $lte: now } }],
+            },
+          ],
+        },
         {
           $set: taken,
           $inc: { hops: 1 },
-          $unset: { token: 1, shownTo: 1, freeAt: 1, swapped: 1 },
+          $unset: {
+            token: 1,
+            shownTo: 1,
+            freeAt: 1,
+            started: 1,
+            swapped: 1,
+          },
         },
-        { new: true, sort: { since: 1 } },
+        { new: true },
       )
       .lean();
   }
@@ -569,7 +603,7 @@ export class BombGame {
     token: string,
     phone: string,
     now: Date,
-  ): Promise<Bomb | BombNotice> {
+  ): Promise<Bomb | LinkState> {
     const bomb = await this.bombs.findOne({ token }).lean();
     if (!bomb) {
       return (await this.turns.exists({ token })) ? 'used' : 'unknown';
@@ -580,77 +614,71 @@ export class BombGame {
       : bomb;
   }
 
-  /** Ends a turn. Nothing when another request ended it first. */
+  /** Ends a turn, unless another request ended it first. */
   private async settle(
     bomb: Bomb,
     result: BombResult,
     now: Date,
-  ): Promise<{ result: BombResult; count: number } | undefined> {
+  ): Promise<void> {
     const phone = bomb.phone!;
-    const held = {
-      _id: bomb._id,
-      turnId: bomb.turnId,
-      state: 'held' as const,
-    };
+    const survived = result === 'right';
+    const choose = new Date(now.getTime() + BOMB_CHOOSE_MS);
+    const kept = await this.bombs
+      .findOneAndUpdate(
+        { _id: bomb._id, turnId: bomb.turnId, state: 'held' },
+        survived
+          ? {
+              $set: { state: 'choosing', deadline: choose },
+              $unset: { question: 1 },
+              $addToSet: { passed: phone },
+              $inc: { count: bomb.passed.includes(phone) ? 0 : 1 },
+            }
+          : {
+              $set: { state: 'done' },
+              $unset: { question: 1, deadline: 1 },
+            },
+        { new: true },
+      )
+      .lean();
+    if (!kept) return;
     // A turn nobody answered ended when its time did, not when we looked.
     const at = now > bomb.deadline! ? bomb.deadline! : now;
     const day = riyadhDay(at);
-    if (result === 'right') {
-      const choose = new Date(now.getTime() + BOMB_CHOOSE_MS);
-      const kept = await this.bombs
-        .findOneAndUpdate(
-          held,
-          {
-            $set: { state: 'choosing', deadline: choose },
-            $unset: { question: 1 },
-            $addToSet: { passed: phone },
-            $inc: { count: bomb.passed.includes(phone) ? 0 : 1 },
-          },
-          { new: true },
-        )
-        .lean();
-      if (!kept) return undefined;
-      await Promise.all([
-        this.endTurn(bomb, result, kept.count),
-        this.phones.updateOne({ _id: phone }, { $set: { busyUntil: choose } }),
-        this.tally.survived(day, kept.count),
-      ]);
-      this.tally.count('right');
-      return { result, count: kept.count };
-    }
-    const ended = await this.bombs
-      .findOneAndUpdate(held, {
-        $set: { state: 'done' },
-        $unset: { question: 1, deadline: 1 },
-      })
-      .lean();
-    if (!ended) return undefined;
-    await Promise.all([
-      this.endTurn(bomb, result, bomb.count),
+    const { count } = kept;
+    const own = await this.turns.findById(bomb.turnId, { region: 1 }).lean();
+    const [moved] = await Promise.all([
+      this.tally.ended(day, {
+        survived,
+        count,
+        ...(own?.region ? { region: own.region } : {}),
+      }),
       this.phones.updateOne(
         { _id: phone },
-        { $set: { lockedDay: day }, $unset: { bombId: 1, busyUntil: 1 } },
+        survived
+          ? { $set: { busyUntil: choose } }
+          : { $set: { lockedDay: day }, $unset: { bombId: 1, busyUntil: 1 } },
       ),
-      this.tally.exploded(day, at, bomb),
-    ]);
-    this.tally.count(result);
-    return { result, count: bomb.count };
-  }
-
-  private async endTurn(bomb: Bomb, result: BombResult, count: number) {
-    await Promise.all([
-      this.turns.updateOne({ _id: bomb.turnId }, { $set: { result, count } }),
+      survived ? undefined : this.tally.last(at, bomb),
       bomb.from &&
         this.turns.updateOne(
           { _id: bomb.from.turnId },
-          {
-            $set: {
-              outcome: result === 'right' ? 'survived' : 'blew',
-              nextTurnId: bomb.turnId,
-            },
-          },
+          { $set: { outcome: survived ? 'survived' : 'blew' } },
         ),
     ]);
+    // Last: whoever reads the turn's result finds the rest done.
+    await this.turns.updateOne(
+      { _id: bomb.turnId },
+      {
+        $set: {
+          result,
+          count,
+          correct: bomb.question!.correct,
+          ...(survived ? {} : { lockedDay: day }),
+          ...(moved ? { moved } : {}),
+        },
+      },
+    );
+    this.tally.count(result);
   }
 
   /** From a survivor's hands to whoever is next. */
@@ -673,7 +701,7 @@ export class BombGame {
             from: {
               turnId: turn._id,
               phone: turn.phone,
-              ...(turn.city ? { city: turn.city } : {}),
+              ...(turn.region ? { region: turn.region } : {}),
               ...(name ? { name } : {}),
             },
             ...(token ? { token } : {}),
@@ -689,6 +717,7 @@ export class BombGame {
         {
           $set: {
             thrown: to,
+            thrownAt: now,
             ...(token ? { token } : {}),
             ...(name ? { name } : {}),
           },
@@ -702,35 +731,110 @@ export class BombGame {
     return true;
   }
 
-  private async news(phone: string, now: Date): Promise<BombNews | undefined> {
-    const turn = await this.turns
-      .findOne({
+  /** This phone's last throws that came to something and were not told. */
+  private async news(phone: string, now: Date): Promise<ThrowState[]> {
+    const turns = await this.turns
+      .find({
         phone,
         at: { $gt: new Date(now.getTime() - NEWS_MS) },
-        outcome: { $exists: true },
+        seen: { $ne: true },
+        $or: [
+          { outcome: { $exists: true } },
+          {
+            thrown: 'friend',
+            thrownAt: { $lt: new Date(now.getTime() - BOMB_LINK_MS) },
+          },
+        ],
       })
       .sort({ at: -1 })
+      .limit(NEWS_MAX)
       .lean();
-    if (!turn?.outcome) return undefined;
-    const [bomb, next] = await Promise.all([
-      this.bombs.findById(turn.bombId, { count: 1, state: 1 }).lean(),
-      this.turns.findById(turn.nextTurnId, { name: 1 }).lean(),
+    // A link caught in its last minute is not over yet.
+    return (await this.throwStates(turns, now)).filter(
+      ({ state }) => state !== 'caught',
+    );
+  }
+
+  private async throwStates(
+    turns: BombTurn[],
+    now: Date,
+  ): Promise<ThrowState[]> {
+    if (!turns.length) return [];
+    const [bombs, after] = await Promise.all([
+      this.bombs
+        .find(
+          { _id: { $in: turns.map(({ bombId }) => bombId) } },
+          { count: 1, state: 1 },
+        )
+        .lean(),
+      this.turns
+        .find(
+          {
+            $or: turns.map(({ bombId, hop }) => ({
+              bombId,
+              hop: { $gt: hop, $lte: hop + HOPS_MAX },
+            })),
+          },
+          { bombId: 1, hop: 1, region: 1, result: 1, name: 1, count: 1 },
+        )
+        .sort({ hop: 1 })
+        .lean(),
     ]);
-    return {
-      turnId: turn._id,
-      outcome: turn.outcome,
-      ...(turn.outcome === 'blew' && next?.name ? { name: next.name } : {}),
-      canClaim: turn.outcome === 'blew' && turn.name === undefined,
-      count: bomb?.count ?? turn.count ?? 0,
-      over: !bomb || bomb.state === 'done',
-    };
+    return turns.map((turn) => {
+      const bomb = bombs.find(({ _id }) => _id === turn.bombId);
+      const hops = after.filter(
+        ({ bombId, hop }) => bombId === turn.bombId && hop > turn.hop,
+      );
+      const [next] = hops;
+      const expired =
+        turn.thrown === 'friend' &&
+        turn.thrownAt!.getTime() < now.getTime() - BOMB_LINK_MS;
+      return {
+        throwId: turn._id,
+        to: turn.thrown!,
+        state: !next
+          ? expired
+            ? ('expired' as const)
+            : ('waiting' as const)
+          : !next.result
+            ? ('caught' as const)
+            : next.result === 'right'
+              ? ('survived' as const)
+              : ('blew-up' as const),
+        target: next
+          ? {
+              // Their own only when it blew up on them: a survivor's name was
+              // for the friend they threw it on.
+              name: (next.result !== 'right' && next.name) || null,
+              region: next.region ?? null,
+            }
+          : null,
+        hops: hops.map(({ region }) => ({ region: region ?? null })),
+        bomb: {
+          count: bomb?.count ?? turn.count ?? 0,
+          blewUp: bomb?.state === 'done',
+        },
+        canName: turn.outcome === 'blew' && turn.name === undefined,
+      };
+    });
   }
 }
 
-/** Something asked for that is not this phone's to have. */
+export type BombRefusalCode =
+  | 'BOMB_OFF'
+  | 'BOMB_LOCKED'
+  | 'BOMB_OFFER_GONE'
+  | 'BOMB_TURN_OVER'
+  | 'BOMB_NAME_REFUSED'
+  | 'BOMB_BUSY';
+
+/** Something asked for that this phone cannot have now. */
 export class BombRefusal extends Error {
-  constructor(readonly reason: 'missing' | 'busy' | 'named') {
-    super(reason);
+  constructor(
+    readonly code: BombRefusalCode,
+    readonly lockedUntil?: string,
+  ) {
+    super(code);
   }
 }
 
@@ -749,19 +853,6 @@ function strangerFilter(phone: string): FilterQuery<Bomb> {
   };
 }
 
-function linkFilter(
-  token: string,
-  phone: string,
-  now: Date,
-): FilterQuery<Bomb> {
-  return {
-    token,
-    state: 'waiting',
-    since: { $gte: new Date(now.getTime() - BOMB_LINK_MS) },
-    'from.phone': { $ne: phone },
-  };
-}
-
 function heldQuestion(question: BombQuestion): HeldQuestion {
   return {
     id: question.id,
@@ -772,26 +863,34 @@ function heldQuestion(question: BombQuestion): HeldQuestion {
 }
 
 /** Field by field: the right choice is in the same object. */
-function asked(bomb: Bomb, seconds: number): AskedQuestion {
-  const { prompt, options, picture } = bomb.question!;
+function asked({ prompt, options, picture }: HeldQuestion): AskedQuestion {
   return {
-    turnId: bomb.turnId!,
-    count: bomb.count,
-    seconds,
     prompt,
-    options,
-    ...(picture ? { picture } : {}),
+    options: options.map((text, index) => ({ id: String(index), text })),
+    imageUrl: picture ?? null,
   };
 }
 
-function shown({ _id, count, from, to }: Bomb): ShownBomb {
+const caught = ({ turnId, count, question }: Bomb): CaughtTurn => ({
+  turnId: turnId!,
+  count,
+  question: asked(question!),
+});
+
+function openTurn(bomb: Bomb, now: Date): OpenTurn {
+  const { turnId, count, question, started, deadline } = bomb;
   return {
-    ...(from ? { id: _id } : {}),
+    turnId: turnId!,
+    stage: !question ? 'throwing' : started ? 'answering' : 'caught',
     count,
-    from: !from
-      ? { kind: 'maqmaq' }
-      : to === 'friend'
-        ? { kind: 'friend', ...(from.name ? { name: from.name } : {}) }
-        : { kind: 'stranger', ...(from.city ? { city: from.city } : {}) },
+    question: question ? asked(question) : null,
+    secondsLeft: question && started ? secondsLeft(deadline!, now) : null,
   };
 }
+
+const offered = (bomb: Bomb, linkState: LinkState): BombOffer => ({
+  offerId: bomb._id,
+  count: bomb.count,
+  from: throwerOf(bomb),
+  linkState,
+});

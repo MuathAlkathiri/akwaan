@@ -3,8 +3,8 @@ export type BombResult = 'right' | 'wrong' | 'late';
 export const BOMB_SECONDS = 7;
 /** What a slow network may add before an answer is late. */
 export const BOMB_GRACE_MS = 5_000;
-/** The page waits this long for the picture before the seconds start. */
-export const BOMB_PICTURE_MS = 6_000;
+/** Caught, and its seconds never started: a slow picture has this long. */
+export const BOMB_START_MS = 30_000;
 /** Shown and not caught: then it waits for anybody again. */
 export const BOMB_SHOWN_MS = 60_000;
 /** Survived and chose nothing: then it goes to strangers. */
@@ -19,22 +19,34 @@ export const MAQMAQ = 'مقمق';
 /** What is counted, with nobody's name on it. */
 export const BOMB_COUNTS = [
   'open',
+  'link-open',
   'catch',
   'right',
   'wrong',
   'late',
   'throw-stranger',
   'throw-friend',
-  'friend-open',
-  'mini',
+  'mini-press',
+  'share',
 ] as const;
 export type BombCount = (typeof BOMB_COUNTS)[number];
 
-export const turnMs = (picture: boolean) =>
-  BOMB_SECONDS * 1000 + BOMB_GRACE_MS + (picture ? BOMB_PICTURE_MS : 0);
+/** What only the page can see. The server counts the rest itself. */
+export const BOMB_PAGE_COUNTS = [
+  'open',
+  'link-open',
+  'mini-press',
+  'share',
+] as const;
+
+/** From the start of its seconds to when an answer is late. */
+export const BOMB_ANSWER_MS = BOMB_SECONDS * 1000 + BOMB_GRACE_MS;
+
+/** When a phone locked on this Riyadh day is free: the midnight that ends it. */
+export const dayEnd = (day: string) => new Date(`${day}T21:00:00.000Z`);
 
 /** The whole seconds left for a question given back after a reload. */
 export function secondsLeft(deadline: Date, now: Date): number {
   const left = (deadline.getTime() - BOMB_GRACE_MS - now.getTime()) / 1000;
-  return Math.min(BOMB_SECONDS, Math.max(1, Math.ceil(left)));
+  return Math.min(BOMB_SECONDS, Math.max(0, Math.ceil(left)));
 }

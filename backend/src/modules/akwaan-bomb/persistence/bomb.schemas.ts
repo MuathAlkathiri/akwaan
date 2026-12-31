@@ -1,5 +1,10 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import type { BombCity } from '../domain/bomb-city';
+import type {
+  BombPlace,
+  BombRegion,
+  RegionPlace,
+  RegionTurns,
+} from '../domain/bomb-region';
 import type { BombResult } from '../domain/bomb-rules';
 
 const DAY_SECONDS = 86_400;
@@ -18,7 +23,14 @@ export interface BombThrower {
   turnId: string;
   phone: string;
   name?: string;
-  city?: BombCity;
+  region?: BombRegion;
+}
+
+/** Who threw it, as everybody may read it. */
+export interface Thrower {
+  kind: 'maqmaq' | 'stranger' | 'friend';
+  name: string | null;
+  region: BombRegion | null;
 }
 
 /**
@@ -76,6 +88,10 @@ export class Bomb {
   @Prop({ type: Boolean })
   swapped?: boolean;
 
+  /** Its seconds are running. Until then the page is still loading it. */
+  @Prop({ type: Boolean })
+  started?: boolean;
+
   /** `held`: later than this is late. `choosing`: then it goes to strangers. */
   @Prop({ type: Date })
   deadline?: Date;
@@ -106,7 +122,7 @@ export class BombTurn {
   phone!: string;
 
   @Prop({ type: String })
-  city?: BombCity;
+  region?: BombRegion;
 
   @Prop({ type: Date, required: true })
   at!: Date;
@@ -117,12 +133,25 @@ export class BombTurn {
   @Prop({ type: Number })
   count?: number;
 
+  /** The right option's place, told once it is over. */
+  @Prop({ type: Number })
+  correct?: number;
+
+  @Prop({ type: String })
+  lockedDay?: string;
+
+  @Prop({ type: Object })
+  moved?: RegionPlace;
+
   /** Given by its owner, once. Empty when Admin took it away. */
   @Prop({ type: String })
   name?: string;
 
   @Prop({ type: String })
   thrown?: 'stranger' | 'friend';
+
+  @Prop({ type: Date })
+  thrownAt?: Date;
 
   @Prop({ type: String })
   token?: string;
@@ -131,8 +160,9 @@ export class BombTurn {
   @Prop({ type: String })
   outcome?: 'survived' | 'blew';
 
-  @Prop({ type: String })
-  nextTurnId?: string;
+  /** The thrower was told. */
+  @Prop({ type: Boolean })
+  seen?: boolean;
 }
 
 export const BombTurnSchema = SchemaFactory.createForClass(BombTurn);
@@ -157,6 +187,13 @@ export class BombPhone {
   /** The Riyadh day it blew up on. */
   @Prop({ type: String })
   lockedDay?: string;
+
+  @Prop({ type: String })
+  region?: BombPlace;
+
+  /** The Riyadh day it played for that region, and may not for another. */
+  @Prop({ type: String })
+  regionDay?: string;
 
   @Prop({ type: String })
   bombId?: string;
@@ -189,6 +226,9 @@ export class BombDay {
   longest?: number;
 
   @Prop({ type: Object })
+  regions?: RegionTurns;
+
+  @Prop({ type: Object })
   counts?: Record<string, number>;
 }
 
@@ -215,8 +255,17 @@ export class BombState {
   @Prop({ type: String })
   byTurnId?: string;
 
-  @Prop({ type: String })
-  by?: string;
+  @Prop({ type: Object })
+  thrower?: Thrower;
 }
 
 export const BombStateSchema = SchemaFactory.createForClass(BombState);
+
+/** Field by field: the hash of the phone that threw it is beside them. */
+export function throwerOf({ from, to }: Pick<Bomb, 'from' | 'to'>): Thrower {
+  return {
+    kind: !from ? 'maqmaq' : to === 'friend' ? 'friend' : 'stranger',
+    name: from?.name ?? null,
+    region: from?.region ?? null,
+  };
+}

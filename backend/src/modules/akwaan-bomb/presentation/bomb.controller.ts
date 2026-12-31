@@ -1,14 +1,14 @@
 import {
   BadRequestException,
   Body,
-  ConflictException,
   Controller,
+  createParamDecorator,
+  ExecutionContext,
   Get,
   Header,
   HttpCode,
   HttpException,
   HttpStatus,
-  NotFoundException,
   Param,
   Post,
   Req,
@@ -22,12 +22,13 @@ import { BombLimiter } from '../domain/bomb-limiter';
 import { screenBombName } from '../domain/bomb-name';
 import {
   AnswerBombDto,
-  BombTurnDto,
+  BombThrowParamDto,
   BombTurnParamDto,
   CatchBombDto,
   CountBombDto,
   NameBombDto,
-  OpenBombDto,
+  OfferBombDto,
+  SeenNewsDto,
   ThrowBombDto,
 } from './bomb.dto';
 
@@ -38,7 +39,19 @@ const PER_PHONE = 30;
  * network puts thousands of phones behind a few addresses. The address is
  * looked at here, in memory, and nowhere else.
  */
-const PER_ADDRESS = 6_000;
+const PER_ADDRESS = 12_000;
+
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/** The random id this phone made for itself. */
+const Phone = createParamDecorator((_: unknown, context: ExecutionContext) => {
+  const id = context.switchToHttp().getRequest<Request>().headers[
+    'x-bomb-phone'
+  ];
+  if (typeof id !== 'string' || !UUID.test(id))
+    throw new BadRequestException('The phone has no id.');
+  return id;
+});
 
 @ApiTags('Bomb')
 @Controller('bomb')
@@ -49,108 +62,210 @@ export class BombController {
     private readonly limiter: BombLimiter,
   ) {}
 
-  @Post('open')
-  @HttpCode(200)
-  @ApiOperation({ summary: 'The bomb this phone is given, and the board' })
-  open(@Body() body: OpenBombDto, @Req() request: Request) {
-    this.limit(request, 'open', body.phoneId);
-    return this.game.open(body.phoneId, body.token);
+  @Get('board')
+  @Header('Cache-Control', 'no-store')
+  @ApiOperation({ summary: 'What everybody sees: the day and its regions' })
+  board(@Phone() phone: string, @Req() request: Request) {
+    this.limit(request, 'board', phone);
+    return this.game.board();
   }
 
-  @Post('catch')
+  @Get('me')
+  @Header('Cache-Control', 'no-store')
+  @ApiOperation({ summary: 'Where this phone stands' })
+  me(@Phone() phone: string, @Req() request: Request) {
+    return this.ask(request, 'me', phone, () => this.game.me(phone));
+  }
+
+  @Post('offers')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'The bomb this phone is given' })
+  offer(
+    @Phone() phone: string,
+    @Body() { link }: OfferBombDto,
+    @Req() request: Request,
+  ) {
+    return this.ask(request, 'offer', phone, () =>
+      this.game.offer(phone, link),
+    );
+  }
+
+  @Post('turns')
   @HttpCode(200)
   @ApiOperation({ summary: '«امسكها»: one question, never its answer' })
-  catch(@Body() body: CatchBombDto, @Req() request: Request) {
-    this.limit(request, 'catch', body.phoneId);
-    return this.orRefuse(this.game.catch(body));
+  catch(
+    @Phone() phone: string,
+    @Body() { offerId, region }: CatchBombDto,
+    @Req() request: Request,
+  ) {
+    return this.ask(request, 'catch', phone, () =>
+      this.game.catch(phone, offerId, region),
+    );
   }
 
-  @Post('swap')
+  @Post('turns/:turnId/swap')
   @HttpCode(200)
-  @ApiOperation({ summary: 'A question without a picture, once' })
-  swap(@Body() body: BombTurnDto, @Req() request: Request) {
-    this.limit(request, 'swap', body.phoneId);
-    return this.orRefuse(this.game.swap(body.phoneId, body.turnId));
+  @ApiOperation({ summary: 'A question without a picture: once' })
+  swap(
+    @Phone() phone: string,
+    @Param() { turnId }: BombTurnParamDto,
+    @Req() request: Request,
+  ) {
+    return this.ask(request, 'swap', phone, () =>
+      this.game.swap(phone, turnId),
+    );
   }
 
-  @Post('answer')
+  @Post('turns/:turnId/start')
+  @HttpCode(200)
+  @ApiOperation({ summary: 'It has loaded: the seconds run from here' })
+  start(
+    @Phone() phone: string,
+    @Param() { turnId }: BombTurnParamDto,
+    @Req() request: Request,
+  ) {
+    return this.ask(request, 'start', phone, () =>
+      this.game.start(phone, turnId),
+    );
+  }
+
+  @Post('turns/:turnId/answer')
   @HttpCode(200)
   @ApiOperation({ summary: 'Judged here, by the time it arrived' })
-  answer(@Body() body: AnswerBombDto, @Req() request: Request) {
-    this.limit(request, 'answer', body.phoneId);
-    return this.orRefuse(
-      this.game.answer(body.phoneId, body.turnId, body.choice),
+  answer(
+    @Phone() phone: string,
+    @Param() { turnId }: BombTurnParamDto,
+    @Body() { optionId }: AnswerBombDto,
+    @Req() request: Request,
+  ) {
+    return this.ask(request, 'answer', phone, () =>
+      this.game.answer(phone, turnId, optionId),
     );
   }
 
-  @Post('throw')
+  @Post('turns/:turnId/throw')
   @HttpCode(200)
   @ApiOperation({ summary: 'To the next stranger, or to a friend by a link' })
-  throw(@Body() body: ThrowBombDto, @Req() request: Request) {
-    this.limit(request, 'throw', body.phoneId);
-    const name = body.name?.trim() ? screened(body.name) : undefined;
-    return this.orRefuse(
-      this.game.throwTo(body.phoneId, body.turnId, body.to, name),
+  throw(
+    @Phone() phone: string,
+    @Param() { turnId }: BombTurnParamDto,
+    @Body() { to, name }: ThrowBombDto,
+    @Req() request: Request,
+  ) {
+    return this.ask(request, 'throw', phone, () =>
+      this.game.throwTo(
+        phone,
+        turnId,
+        to === 'friend' ? { to, name: screened(name!) } : { to },
+      ),
     );
   }
 
-  @Post('name')
+  @Post('turns/:turnId/name')
   @HttpCode(200)
-  @ApiOperation({ summary: '«اعترف» or «أنا رميتها», once' })
-  name(@Body() body: NameBombDto, @Req() request: Request) {
-    this.limit(request, 'name', body.phoneId);
-    return this.orRefuse(
-      this.game.name(body.phoneId, body.turnId, screened(body.name)),
+  @ApiOperation({ summary: '«اعترف», once' })
+  confess(
+    @Phone() phone: string,
+    @Param() { turnId }: BombTurnParamDto,
+    @Body() { name }: NameBombDto,
+    @Req() request: Request,
+  ) {
+    return this.ask(request, 'name', phone, () =>
+      this.game.name(phone, turnId, 'lost', screened(name)),
     );
   }
 
-  @Post('count')
-  @HttpCode(204)
-  @ApiOperation({ summary: 'One press on «العب ضد خويك»' })
-  count(@Body() body: CountBombDto, @Req() request: Request): void {
-    this.limit(request, 'count', body.phoneId);
-    this.tally.count(body.event);
+  @Get('throws/:throwId')
+  @Header('Cache-Control', 'no-store')
+  @ApiOperation({ summary: 'Where a throw has been since, for its thrower' })
+  thrown(
+    @Phone() phone: string,
+    @Param() { throwId }: BombThrowParamDto,
+    @Req() request: Request,
+  ) {
+    return this.ask(request, 'follow', phone, () =>
+      this.game.follow(phone, throwId),
+    );
   }
 
-  @Get('follow/:turnId')
-  @Header('Cache-Control', 'no-store')
-  @ApiOperation({ summary: 'Where a throw has been since' })
-  follow(@Param() { turnId }: BombTurnParamDto, @Req() request: Request) {
-    this.limit(request, 'follow', turnId);
-    return this.orRefuse(this.game.follow(turnId));
+  @Post('throws/:throwId/name')
+  @HttpCode(200)
+  @ApiOperation({ summary: '«أنا رميتها», once' })
+  sign(
+    @Phone() phone: string,
+    @Param() { throwId }: BombThrowParamDto,
+    @Body() { name }: NameBombDto,
+    @Req() request: Request,
+  ) {
+    return this.ask(request, 'name', phone, () =>
+      this.game.name(phone, throwId, 'threw', screened(name)),
+    );
+  }
+
+  @Post('news/seen')
+  @HttpCode(204)
+  @ApiOperation({ summary: 'These throws were told to their thrower' })
+  async seen(
+    @Phone() phone: string,
+    @Body() { throwIds }: SeenNewsDto,
+    @Req() request: Request,
+  ): Promise<void> {
+    this.limit(request, 'seen', phone);
+    await this.game.seen(phone, throwIds);
+  }
+
+  @Post('counts')
+  @HttpCode(204)
+  @ApiOperation({ summary: 'What only the page can see' })
+  count(
+    @Phone() phone: string,
+    @Body() { event }: CountBombDto,
+    @Req() request: Request,
+  ): void {
+    this.limit(request, 'count', phone);
+    this.tally.count(event);
   }
 
   private limit(request: Request, step: string, phone: string): void {
     if (
       !this.limiter.take(`ip:${clientIp(request)}`, PER_ADDRESS) ||
       !this.limiter.take(`${step}:${phone}`, PER_PHONE)
-    ) {
-      throw new HttpException(
-        'Too many requests.',
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
-    }
+    )
+      throw refusal(new BombRefusal('BOMB_BUSY'));
   }
 
-  private async orRefuse<T>(asked: Promise<T>): Promise<T> {
+  private async ask<T>(
+    request: Request,
+    step: string,
+    phone: string,
+    work: () => Promise<T>,
+  ): Promise<T> {
+    this.limit(request, step, phone);
     try {
-      return await asked;
+      return await work();
     } catch (error) {
-      if (!(error instanceof BombRefusal)) throw error;
-      if (error.reason === 'missing') throw new NotFoundException();
-      throw new ConflictException({
-        code: error.reason === 'busy' ? 'BOMB_BUSY' : 'BOMB_NAMED',
-        message: error.reason,
-      });
+      throw error instanceof BombRefusal ? refusal(error) : error;
     }
   }
 }
 
+function refusal({ code, lockedUntil }: BombRefusal): HttpException {
+  return new HttpException(
+    {
+      code,
+      message: code,
+      ...(lockedUntil ? { details: { lockedUntil } } : {}),
+    },
+    code === 'BOMB_BUSY'
+      ? HttpStatus.TOO_MANY_REQUESTS
+      : code === 'BOMB_NAME_REFUSED'
+        ? HttpStatus.BAD_REQUEST
+        : HttpStatus.CONFLICT,
+  );
+}
+
 function screened(typed: string): string {
   const name = screenBombName(typed);
-  if (name.ok) return name.name;
-  throw new BadRequestException({
-    code: name.reason === 'shape' ? 'BOMB_NAME_SHAPE' : 'BOMB_NAME_WORD',
-    message: 'This name cannot be shown.',
-  });
+  if (!name.ok) throw new BombRefusal('BOMB_NAME_REFUSED');
+  return name.name;
 }

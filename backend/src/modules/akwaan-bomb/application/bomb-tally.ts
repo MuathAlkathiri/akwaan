@@ -2,24 +2,42 @@ import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import type { Model } from 'mongoose';
 import { riyadhDay } from '../../trial-counter/trial-counter.domain';
-import { BOMB_COUNTS, BombCount, MAQMAQ } from '../domain/bomb-rules';
-import { Bomb, BombDay, BombState } from '../persistence/bomb.schemas';
+import {
+  BombRegion,
+  movedPlace,
+  RegionPlace,
+  RegionRow,
+  regionTable,
+  regionWinner,
+} from '../domain/bomb-region';
+import { BOMB_COUNTS, BombCount } from '../domain/bomb-rules';
+import {
+  Bomb,
+  BombDay,
+  BombState,
+  Thrower,
+  throwerOf,
+} from '../persistence/bomb.schemas';
 import { BombClock } from './bomb-clock';
 
 const FLUSH_MS = 5_000;
 const BOARD_FRESH_MS = 3_000;
 
-/** What everybody sees. A number that is not there yet is left out. */
+/** What everybody sees, all of it real. */
 export interface BombBoard {
-  exploded?: number;
-  longest?: number;
-  last?: { name?: string; by?: string };
+  blewUpToday: number;
+  longestToday: number;
+  last: { name: string | null; thrower: Thrower } | null;
+  regions: RegionRow[];
+  yesterdayWinner: BombRegion | null;
 }
+
+const DAY_MS = 24 * 60 * 60_000;
 
 /**
  * The day's numbers. What people did is added up in memory and written every
- * few seconds, as one write however many played; the explosions, which
- * everybody sees, are written as they happen.
+ * few seconds, as one write however many played; how each turn ended, which
+ * everybody sees, is written as it happens.
  */
 @Injectable()
 export class BombTally implements OnModuleDestroy {
@@ -63,34 +81,43 @@ export class BombTally implements OnModuleDestroy {
     }
   }
 
-  async survived(day: string, count: number): Promise<void> {
-    await this.days.updateOne(
-      { _id: day },
-      { $max: { longest: count } },
-      { upsert: true },
-    );
+  /** One turn's end in the day's numbers, and what it did to its region. */
+  async ended(
+    day: string,
+    turn: { survived: boolean; count: number; region?: BombRegion },
+  ): Promise<RegionPlace | null> {
+    const { survived, count, region } = turn;
+    const $inc = {
+      ...(survived ? {} : { exploded: 1 }),
+      ...(region
+        ? { [`regions.${region}.${survived ? 'right' : 'blew'}`]: 1 }
+        : {}),
+    };
+    const after = await this.days
+      .findOneAndUpdate(
+        { _id: day },
+        {
+          ...(survived ? { $max: { longest: count } } : {}),
+          ...(Object.keys($inc).length ? { $inc } : {}),
+        },
+        { upsert: true, new: true, projection: { regions: 1 } },
+      )
+      .lean();
+    return region ? movedPlace(after.regions ?? {}, region, survived) : null;
   }
 
-  async exploded(day: string, at: Date, bomb: Bomb): Promise<void> {
-    const { from } = bomb;
-    const by = from ? from.name : MAQMAQ;
-    await Promise.all([
-      this.days.updateOne(
-        { _id: day },
-        { $inc: { exploded: 1 } },
-        { upsert: true },
-      ),
-      this.state.replaceOne(
-        { _id: 'last' },
-        {
-          turnId: bomb.turnId,
-          at,
-          ...(from ? { byTurnId: from.turnId } : {}),
-          ...(by ? { by } : {}),
-        },
-        { upsert: true },
-      ),
-    ]);
+  /** The last one it blew up on. */
+  async last(at: Date, bomb: Bomb): Promise<void> {
+    await this.state.replaceOne(
+      { _id: 'last' },
+      {
+        turnId: bomb.turnId,
+        at,
+        ...(bomb.from ? { byTurnId: bomb.from.turnId } : {}),
+        thrower: throwerOf(bomb),
+      },
+      { upsert: true },
+    );
   }
 
   /**
@@ -98,11 +125,15 @@ export class BombTally implements OnModuleDestroy {
    * about that turn: with many bombs, another may have gone off since.
    */
   async rename(turnId: string, name?: string): Promise<boolean> {
-    const change = (field: 'name' | 'by') =>
-      name ? { $set: { [field]: name } } : { $unset: { [field]: 1 } };
     const rows = await Promise.all([
-      this.state.updateOne({ _id: 'last', turnId }, change('name')),
-      this.state.updateOne({ _id: 'last', byTurnId: turnId }, change('by')),
+      this.state.updateOne(
+        { _id: 'last', turnId },
+        name ? { $set: { name } } : { $unset: { name: 1 } },
+      ),
+      this.state.updateOne(
+        { _id: 'last', byTurnId: turnId },
+        { $set: { 'thrower.name': name ?? null } },
+      ),
     ]);
     this.forget();
     return rows.some(({ matchedCount }) => matchedCount > 0);
@@ -143,21 +174,21 @@ export class BombTally implements OnModuleDestroy {
   }
 
   private async readBoard(day: string): Promise<BombBoard> {
-    const [today, last] = await Promise.all([
-      this.days.findById(day).lean(),
+    const before = riyadhDay(new Date(this.clock.now().getTime() - DAY_MS));
+    const [days, last] = await Promise.all([
+      this.days.find({ _id: { $in: [day, before] } }).lean(),
       this.state.findById('last').lean(),
     ]);
+    const today = days.find(({ _id }) => _id === day);
+    const yesterday = days.find(({ _id }) => _id === before);
     return {
-      ...(today?.exploded ? { exploded: today.exploded } : {}),
-      ...(today?.longest ? { longest: today.longest } : {}),
-      ...(last
-        ? {
-            last: {
-              ...(last.name ? { name: last.name } : {}),
-              ...(last.by ? { by: last.by } : {}),
-            },
-          }
-        : {}),
+      blewUpToday: today?.exploded ?? 0,
+      longestToday: today?.longest ?? 0,
+      last: last?.thrower
+        ? { name: last.name ?? null, thrower: last.thrower }
+        : null,
+      regions: regionTable(today?.regions ?? {}),
+      yesterdayWinner: regionWinner(yesterday?.regions ?? {}),
     };
   }
 }

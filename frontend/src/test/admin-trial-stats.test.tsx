@@ -136,7 +136,13 @@ describe("TrialStatsScreen", () => {
   let posts: Array<{ packId: string; postId: string }> = [];
   const answer = (numbers: TrialStats) =>
     api.get.mockImplementation(async (url: string) => ({
-      data: { data: url.endsWith("reply-posts") ? posts : numbers },
+      data: {
+        data: url.endsWith("reply-posts")
+          ? posts
+          : url.endsWith("/bomb")
+            ? { enabled: false, days: [], names: [] }
+            : numbers,
+      },
     }));
   const show = () =>
     render(

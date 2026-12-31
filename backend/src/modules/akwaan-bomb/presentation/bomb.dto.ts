@@ -1,85 +1,85 @@
-import { Transform } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  IsArray,
   IsBoolean,
   IsIn,
-  IsInt,
   IsOptional,
   IsString,
-  IsUUID,
   Matches,
-  Max,
   MaxLength,
-  Min,
   ValidateIf,
 } from 'class-validator';
-import { BombCity, bombCity } from '../domain/bomb-city';
-import { BOMB_OPTIONS_MAX } from '../domain/bomb-question';
+import { BOMB_PLACES, BombPlace } from '../domain/bomb-region';
+import { BOMB_PAGE_COUNTS } from '../domain/bomb-rules';
 
-export class BombPhoneDto {
-  /** The random id this phone keeps for itself, `/mini`'s own. */
-  @IsUUID()
-  phoneId!: string;
-}
+const given = (_: unknown, value: unknown) => value !== null;
 
-export class OpenBombDto extends BombPhoneDto {
-  /** From a friend's link. Any short text: a wrong one gets its own line. */
+export class OfferBombDto {
+  /** A friend's token. Any short text: a wrong one gets its own line. */
   @IsOptional()
   @IsString()
   @MaxLength(64)
-  token?: string;
+  link?: string;
 }
 
-export class CatchBombDto extends OpenBombDto {
-  @IsOptional()
-  @IsUUID()
-  bombId?: string;
+export class CatchBombDto {
+  @IsString()
+  @MaxLength(64)
+  offerId!: string;
 
-  /** Not on the list, or not known: no city, never a refusal. */
-  @IsOptional()
-  @Transform(({ value }) => bombCity(value))
-  city?: BombCity;
+  @ValidateIf(given)
+  @IsIn(BOMB_PLACES)
+  region!: BombPlace | null;
 }
 
-export class BombTurnDto extends BombPhoneDto {
-  @IsUUID()
-  turnId!: string;
+export class AnswerBombDto {
+  /** `null` when the seven seconds ran out. */
+  @ValidateIf(given)
+  @IsString()
+  @MaxLength(8)
+  optionId!: string | null;
 }
 
-export class AnswerBombDto extends BombTurnDto {
-  /** The choice's place, or `null` when the seven seconds ran out. */
-  @ValidateIf((_, value) => value !== null)
-  @IsInt()
-  @Min(0)
-  @Max(BOMB_OPTIONS_MAX - 1)
-  choice!: number | null;
-}
-
-export class ThrowBombDto extends BombTurnDto {
+export class ThrowBombDto {
   @IsIn(['stranger', 'friend'])
   to!: 'stranger' | 'friend';
 
-  @IsOptional()
+  /** With a friend's throw. Screened after this. */
+  @ValidateIf(({ to }: ThrowBombDto) => to === 'friend')
   @IsString()
-  @MaxLength(60)
+  @MaxLength(200)
   name?: string;
 }
 
-export class NameBombDto extends BombTurnDto {
+export class NameBombDto {
   @IsString()
-  @MaxLength(60)
+  @MaxLength(200)
   name!: string;
 }
 
-/** The one step the server cannot see for itself. */
-export class CountBombDto extends BombPhoneDto {
-  @IsIn(['mini'])
-  event!: 'mini';
+export class SeenNewsDto {
+  @IsArray()
+  @ArrayMaxSize(20)
+  @IsString({ each: true })
+  @MaxLength(64, { each: true })
+  throwIds!: string[];
+}
+
+export class CountBombDto {
+  @IsIn(BOMB_PAGE_COUNTS)
+  event!: (typeof BOMB_PAGE_COUNTS)[number];
 }
 
 export class BombTurnParamDto {
   @IsString()
   @Matches(/^[0-9a-f-]{36}$/)
   turnId!: string;
+}
+
+export class BombThrowParamDto {
+  @IsString()
+  @Matches(/^[0-9a-f-]{36}$/)
+  throwId!: string;
 }
 
 export class BombSwitchDto {

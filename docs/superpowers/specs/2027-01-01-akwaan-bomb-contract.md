@@ -1,0 +1,104 @@
+# قنبلة أكوان: contract between the server and the page
+
+Goes with `2027-01-01-akwaan-bomb-design.md`. Two sessions build from this at the same time.
+The server session owns this file. A change is agreed by message before either side builds it.
+
+## Common
+
+- Base path `/bomb`, under the API's usual prefix, envelope and error shape. No account.
+- Header `x-bomb-phone`: a random UUID the page makes once and keeps in local storage.
+- Region keys: `riyadh`, `western`, `eastern`, `qassim`, `hail`, `tabuk`, `jawf`, `northern-borders`, `bahah`,
+  `asir`, `jazan`, `najran`; `outside` for «برا السعودية»; `null` for not known.
+- Times are ISO strings. Names are plain text. Every number is real.
+- Error codes: `BOMB_OFF`, `BOMB_LOCKED` (409, with `details.lockedUntil`), `BOMB_OFFER_GONE`, `BOMB_TURN_OVER`,
+  `BOMB_NAME_REFUSED` (400), `BOMB_BUSY` (429, limits). The others are 409.
+- Answers are plain JSON, with no `data` around them. Admin's have it, as elsewhere.
+
+## Reads
+
+`GET /bomb/board`, the same for everybody, may be a few seconds old:
+
+```ts
+{
+  enabled: boolean;
+  blewUpToday: number;
+  longestToday: number;
+  last: { name: string | null; thrower: Thrower } | null;
+  regions: { key: RegionKey; place: number | null; rate: number; turns: number; blewUp: number; needed: number }[];
+  yesterdayWinner: RegionKey | null;
+}
+type Thrower = { kind: 'maqmaq' | 'stranger' | 'friend'; name: string | null; region: RegionKey | null };
+```
+
+`rate` is a whole percentage. `needed` is how many turns are missing before the region gets a place.
+
+`GET /bomb/me`:
+
+```ts
+{
+  lockedUntil: string | null;
+  region: RegionKey | 'outside' | null;
+  regionFixed: boolean;
+  openTurn: {
+    turnId: string; stage: 'caught' | 'answering' | 'throwing'; count: number;
+    question: Question | null;       // null once it is answered
+    secondsLeft: number | null;      // only while answering
+  } | null;
+  news: ThrowState[];            // ended throws this phone has not been shown
+}
+```
+
+`GET /bomb/throws/:throwId`, only for the phone that threw it:
+
+```ts
+type ThrowState = {
+  throwId: string;
+  to: 'stranger' | 'friend';
+  state: 'waiting' | 'caught' | 'survived' | 'blew-up' | 'expired';   // of the person right after
+  target: { name: string | null; region: RegionKey | null } | null;
+  hops: { region: RegionKey | null }[];                              // where this bomb went after the throw
+  bomb: { count: number; blewUp: boolean };
+  canName: boolean;                                                  // «أنا رميتها» is still possible
+};
+```
+
+`POST /bomb/news/seen` `{ throwIds: string[] }`.
+
+## A turn
+
+1. `POST /bomb/offers` `{ link?: string }` →
+   `{ offerId, count, from: Thrower, linkState: 'none' | 'ok' | 'used' | 'expired' | 'unknown' | 'own' }`.
+   Anything but `ok` or `none` still carries a normal bomb. The offer goes back after about a minute.
+2. `POST /bomb/turns` `{ offerId, region }` →
+   `{ turnId, count, question: { prompt, options: { id, text }[], imageUrl: string | null } }`.
+   The answer is never here.
+3. `POST /bomb/turns/:turnId/start` when the picture has loaded → `{ seconds: 7 }`. The clock runs from here.
+   A turn that never starts goes off after 30 seconds. Sent again, the clock does not begin again.
+   Before the start, `POST /bomb/turns/:turnId/swap` `{}` → the same shape as step 2: another question, without a
+   picture, once, for a picture that will not load.
+4. `POST /bomb/turns/:turnId/answer` `{ optionId: string | null }` (`null` means the time ran out) →
+   `{ outcome: 'survived' | 'blew-up', correctOptionId, count, lockedUntil: string | null, regionPlace: { key, place, moved: 'up' | 'down' | 'same' } | null }`.
+   Sent twice, it returns the first result again.
+5. After surviving: `POST /bomb/turns/:turnId/throw` `{ to: 'stranger' }` or `{ to: 'friend', name: string }` →
+   `{ throwId, link: string | null }`. `link` is a token; the page builds the address `/bomb?from=<token>`.
+   Nobody threw it within a few minutes: it goes to a stranger by itself.
+
+## Names
+
+- `POST /bomb/turns/:turnId/name` `{ name }` after blowing up («اعترف»).
+- `POST /bomb/throws/:throwId/name` `{ name }` («أنا رميتها»).
+- Both → `{ name, shown }`. `shown` is false when somebody else has blown up since, so the board is about them.
+- Each is given once. Another name after it: `BOMB_TURN_OVER`.
+
+## Counts
+
+`POST /bomb/counts` `{ event: 'open' | 'link-open' | 'mini-press' | 'share' }`. The server counts everything else itself.
+
+## Admin (server session, page included)
+
+Read and change the switch, clear a name, see the day's counts. Admin sign-in as elsewhere.
+
+## Page only
+
+`GET /api/bomb-region` in the Next app reads Vercel's location headers and answers `{ region: RegionKey | 'outside' | null }`.
+It stores and logs nothing.
