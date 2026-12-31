@@ -189,6 +189,52 @@ export const laqatha: MechanicBenchFixture = {
         { availableActions: ["mode:claim-laqatha"] },
       ),
     },
+    // No TV: the server gives both phones the clues.
+    "clues-1": {
+      participantId: "p-b1",
+      runtime: state(
+        { ...base(1), actorTeamId: "team-b", canClaim: true },
+        { availableActions: ["mode:claim-laqatha"] },
+      ),
+    },
+    clues: {
+      participantId: "p-b1",
+      runtime: state(
+        { ...base(3), actorTeamId: "team-b", canClaim: true },
+        { availableActions: ["mode:claim-laqatha"] },
+      ),
+    },
+    "clues-image": {
+      participantId: "p-b1",
+      runtime: state(
+        {
+          ...base(3, {
+            cluesJson: JSON.stringify([CLUES[0], CLUES[1], IMAGE_CLUE]),
+          }),
+          actorTeamId: "team-b",
+          canClaim: true,
+        },
+        { availableActions: ["mode:claim-laqatha"] },
+      ),
+    },
+    "clues-five": {
+      participantId: "p-b1",
+      runtime: state(
+        { ...base(5), actorTeamId: "team-b", canClaim: true },
+        { availableActions: ["mode:claim-laqatha"] },
+      ),
+    },
+    "clues-last-chance": {
+      participantId: "p-b1",
+      runtime: state(
+        { ...wrong(), actorTeamId: "team-b", canClaim: true },
+        { availableActions: ["mode:claim-laqatha"] },
+      ),
+    },
+    "clues-out": {
+      participantId: "p-a1",
+      runtime: state({ ...wrong(), actorTeamId: "team-a", attemptUsed: true }),
+    },
     type: {
       participantId: "p-a2",
       runtime: state(
@@ -222,6 +268,13 @@ export const laqatha: MechanicBenchFixture = {
           availableActions: ["mode:advance-laqatha"],
           navigator: NAVIGATOR,
         } as Partial<BenchRuntime>,
+      ),
+    },
+    "reveal-none": {
+      participantId: "p-b1",
+      runtime: state(
+        { ...resolvedFor(false), cluesJson: "[]", actorTeamId: "team-b" },
+        { navigator: NAVIGATOR } as Partial<BenchRuntime>,
       ),
     },
     "reveal-other": {

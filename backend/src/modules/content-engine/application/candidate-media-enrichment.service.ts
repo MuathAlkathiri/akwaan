@@ -735,8 +735,10 @@ export class CandidateMediaEnrichmentService {
       // spellings (GTA prod 2026-12-13: «Ganton locator map GTA San Andreas»
       // missed the Admin's «Ganton» map).
       const asked = pictureContextOf(intent, requirement.purpose);
-      const held =
-        (await this.library?.findAll(
+      // A question about one exact picture takes no other of the same name.
+      const held = intent.exactPicture
+        ? []
+        : ((await this.library?.findAll(
           [
             ...(intent.libraryNames ?? []),
             intent.subject,
@@ -750,7 +752,7 @@ export class CandidateMediaEnrichmentService {
             context: asked,
             ...(input.check ? { candidateId: input.check.candidateId } : {}),
           },
-        )) ?? [];
+          )) ?? []);
       let fromLibrary = false;
       for (const owned of held) {
         const { url } = owned.asset;
@@ -1740,8 +1742,9 @@ export class CandidateMediaEnrichmentService {
           downloadUrl: url,
           title,
           startSeconds: pinned.startSeconds,
-          durationSeconds: pinned.durationSeconds,
-          chosenBy: `pinned-voice-mimic:${pinned.key}`,
+          // The whole sound is brought; its opening is cut from it on arrival.
+          durationSeconds: pinned.revealSeconds ?? pinned.durationSeconds,
+          chosenBy: `${pinned.revealSeconds ? 'pinned-reveal-sound' : 'pinned-voice-mimic'}:${pinned.key}`,
           chosenAt: new Date().toISOString(),
         },
       };

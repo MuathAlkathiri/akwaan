@@ -426,6 +426,18 @@ describe("«تذكّر اللون» authoring", () => {
     });
   });
 
+  it("keeps how long a counted picture is shown, while it has a picture", () => {
+    const crowd = colour();
+    crowd.answer.closestInteraction = "numeric-range";
+    crowd.answer.closestPictureSeconds = 6;
+    crowd.mediaType = "image";
+    const slider = () =>
+      (buildContentItemPayload(crowd).mechanicPayload as { closestSlider: object }).closestSlider;
+    expect(slider()).toMatchObject({ pictureSeconds: 6 });
+    crowd.mediaType = "none";
+    expect(slider()).not.toHaveProperty("pictureSeconds");
+  });
+
   it("round-trips through a stored item", () => {
     const timed = colour();
     timed.answer.closestRevealSeconds = "6";

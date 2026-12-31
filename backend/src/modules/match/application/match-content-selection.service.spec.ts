@@ -1665,6 +1665,32 @@ describe('MatchContentSelector.unseenByScope', () => {
   });
 });
 
+describe('MatchContentSelector — a clue that is sound', () => {
+  const film = (types: string[]): FakeItem =>
+    item('f', 's0', {
+      mechanicPayload: {
+        variant: 'laqatha',
+        clues: types.map((type, index) => ({
+          order: index + 1,
+          value: 5 - index,
+          ...(type === 'text'
+            ? { text: { ar: 'دليل' } }
+            : { media: { type, assets: [{ url: '/uploads/x' }] } }),
+        })),
+      },
+    });
+
+  it('is marked, so a game on phones only can leave the film out', () => {
+    expect(
+      toMatchSelectable(film(['text', 'image', 'audio']) as never).soundClue,
+    ).toBe(true);
+    expect(
+      toMatchSelectable(film(['text', 'image', 'text']) as never).soundClue,
+    ).toBeFalsy();
+    expect(toMatchSelectable(item('x', 's0') as never).soundClue).toBeFalsy();
+  });
+});
+
 describe('MatchContentSelector — لا تحرقها input mode', () => {
   const typedDish = (id: string, scopeId: string): FakeItem =>
     item(id, scopeId, {

@@ -388,8 +388,8 @@ describe('a batch of them', () => {
         )!;
         const intent = mediaIntentOf(row.authoring, 'item-image')!;
         expect(intent.pinned).toEqual(entry.picture);
-        // «رونالدو» in the library is another photograph.
-        expect(intent.libraryNames).toBeUndefined();
+        // «رونالدو» in the library is another photograph: it is not asked.
+        expect(intent.exactPicture).toBe(true);
         // A caption reaches the players' phones.
         expect(intent.altText).toBeUndefined();
         expect(row.draft.prompt.ar).toBe(entry.prompt);

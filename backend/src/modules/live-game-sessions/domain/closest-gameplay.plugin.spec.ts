@@ -488,6 +488,114 @@ describe('Closest gameplay', () => {
     ).toMatchObject({ winnerTeamId: 'b', decidedBy: 'first-answer' });
   });
 
+  describe('a picture taken away, and a sound kept for the reveal', () => {
+    const FULL = 'https://cdn/full-scream.mp3';
+    const crowd = {
+      id: 'crowd-1',
+      prompt: 'كم واحد في الصورة؟',
+      media: { type: 'image', assets: [{ url: 'https://cdn/crowd.webp' }] },
+      correctValue: 22,
+      slider: {
+        mode: 'numeric-range',
+        min: 0,
+        max: 60,
+        step: 1,
+        pictureSeconds: 6,
+      },
+    };
+    const scream = {
+      id: 'scream-1',
+      prompt: 'كم طوّلت الصرخة؟',
+      media: {
+        type: 'audio',
+        assets: [{ url: 'https://cdn/start.mp3', durationMs: 3000 }],
+      },
+      correctValue: 23,
+      revealSound: { url: FULL, seconds: 23.4 },
+      slider: { mode: 'numeric-range', min: 0, max: 40, step: 1 },
+    };
+    const open = (first: Record<string, unknown>) => ({
+      itemsJson: JSON.stringify([
+        first,
+        { ...item, id: 'item-2' },
+        { ...item, id: 'item-3' },
+      ]),
+      teamIdsJson: '["a","b"]',
+      currentItemIndex: 0,
+      phase: 'collecting',
+      answersJson: '{}',
+      resultsJson: '[]',
+      teamActionJson: serializeTeamActionAssignments(
+        createTeamActionAssignmentState([
+          { teamId: 'a', order: ['a1'], cursor: 0 },
+          { teamId: 'b', order: ['b1'], cursor: 0 },
+        ]),
+      ),
+      deadlineAt: '2026-01-01T00:00:45.000Z',
+    });
+    const project = (state: Record<string, unknown>, actor?: unknown) =>
+      actor
+        ? CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+            state as never,
+            actor as never,
+          )
+        : CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(state as never);
+    const expire = (state: Record<string, unknown>) =>
+      CLOSEST_GAMEPLAY_PLUGIN.handleCommand(
+        { now: new Date('2026-01-01T00:00:45.000Z') } as never,
+        {
+          type: 'expire-closest-item',
+          payload: {},
+          runtimeState: state,
+          roundState: { phase: 'collecting', itemIndex: 0 },
+        } as never,
+      ).runtimeState as Record<string, unknown>;
+
+    it('takes the picture away at the server’s own moment, and gives it back', () => {
+      expect(project(open(crowd)).mediaHiddenAt).toBe(
+        '2026-01-01T00:00:06.000Z',
+      );
+      // Not armed yet: hidden.
+      expect(
+        project({ ...open(crowd), deadlineAt: null }).mediaHiddenAt,
+      ).toBeNull();
+      const revealed = project(expire(open(crowd)));
+      expect(revealed.phase).toBe('revealed');
+      expect(String(revealed.currentItemJson)).toContain('crowd.webp');
+    });
+
+    it('says nothing of it for any other question', () => {
+      const { pictureSeconds, ...slider } = crowd.slider;
+      void pictureSeconds;
+      const view = project(open({ ...crowd, slider }));
+      expect(view).not.toHaveProperty('mediaHiddenAt');
+      expect(view).not.toHaveProperty('revealSoundUrl');
+    });
+
+    it('sends nothing of the whole sound to anyone before the reveal', () => {
+      const actor = { teamId: 'a', participantId: 'a1' };
+      for (const view of [
+        project(open(scream)),
+        project(open(scream), actor),
+      ]) {
+        const sent = JSON.stringify(view);
+        expect(sent).not.toContain('full-scream');
+        expect(sent).not.toContain('23');
+        expect(sent).not.toContain('durationMs');
+        expect(sent).not.toContain('revealSound');
+      }
+      expect(project(expire(open(scream))).revealSoundUrl).toBe(FULL);
+    });
+
+    it('holds the reveal until the sound has been heard', () => {
+      const long = { ...scream, revealSound: { url: FULL, seconds: 25.2 } };
+      expect(expire(open(long)).deadlineAt).toBe('2026-01-01T00:01:17.000Z');
+      // A short one keeps the ordinary hold.
+      const short = { ...scream, revealSound: { url: FULL, seconds: 5 } };
+      expect(expire(open(short)).deadlineAt).toBe('2026-01-01T00:01:05.000Z');
+    });
+  });
+
   describe('media projection', () => {
     const runtimeWithItemMedia = (media: unknown) => ({
       itemsJson: JSON.stringify([

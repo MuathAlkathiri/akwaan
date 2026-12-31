@@ -1,0 +1,62 @@
+[
+  {
+    "key": "jjk-op-kaikai-kitan",
+    "variant": "opening-views",
+    "difficulty": "easy",
+    "brief": "أوبننق «Kaikai Kitan» (EVE): 488,857,774 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "Kaikai Kitan"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«Kaikai Kitan» بنهاية 2026؟",
+    "correctValue": 490,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 1000,
+      "step": 5,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=1tk1pqwrOys",
+        "quote": "廻廻奇譚 - Eve MV: 488857774 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1542180247,
+      "title": "Kaikai Kitan",
+      "singer": "EVE"
+    }
+  },
+  {
+    "key": "jjk-op-specialz",
+    "variant": "opening-views",
+    "difficulty": "easy",
+    "brief": "أوبننق «SPECIALZ» (King Gnu): 214,848,283 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "SPECIALZ"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«SPECIALZ» بنهاية 2026؟",
+    "correctValue": 215,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 1000,
+      "step": 5,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=fhzKLBZJC3w",
+        "quote": "King Gnu - SPECIALZ: 214848283 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1702823583,
+      "title": "SPECIALZ",
+      "singer": "King Gnu"
+    }
+  }
+]

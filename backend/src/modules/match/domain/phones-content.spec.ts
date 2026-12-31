@@ -46,6 +46,24 @@ describe('the questions a Match without a TV may draw', () => {
     expect(onPhones.contentItemCount).toBe(10);
   });
 
+  // Its song sounds on the phone of whoever bought the seconds.
+  it('keeps the songs of a challenge that plays its sound on the phone', () => {
+    const songs = requirementsOnScreens(
+      { ...base, playsSoundOnPhones: true },
+      'phones',
+    );
+    expect(songs.isPlayableItem!(item({ media: { type: 'audio' } }))).toBe(
+      true,
+    );
+    expect(songs.isPlayableItem!(item({ media: { type: 'video' } }))).toBe(
+      false,
+    );
+  });
+
+  it('leaves out a film whose clue is a sound', () => {
+    expect(onPhones.isPlayableItem!(item({ soundClue: true }))).toBe(false);
+  });
+
   // المرحلة draws each question in its turn, so a launch counted nothing; on
   // phones four Scopes that cannot fill one race are not offered.
   it('asks a challenge that draws in play for one play’s questions', () => {

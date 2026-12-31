@@ -1,0 +1,63 @@
+[
+  {
+    "key": "ds-fight-gyutaro",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "القتال مع Daki وGyutaro: من الحلقة 37 إلى الحلقة 43، يعني 7 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Daki",
+      "Gyutaro",
+      "داكي",
+      "غيوتارو"
+    ],
+    "prompt": "كم حلقة طوّل القتال مع Daki وGyutaro؟",
+    "correctValue": 7,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Fandom: Demon Slayers vs Daki and Gyutaro",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Demon_Slayers_vs_Daki_and_Gyutaro",
+        "quote": "episodes = 37 - 43"
+      }
+    ]
+  },
+  {
+    "key": "ds-fight-rui",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "القتال مع Rui: من الحلقة 18 إلى الحلقة 20، يعني 3 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Rui",
+      "Tanjiro",
+      "روي",
+      "تانجيرو"
+    ],
+    "prompt": "كم حلقة طوّل القتال مع Rui؟",
+    "correctValue": 3,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Fandom: Tanjiro Kamado, Nezuko Kamado, and Giyu Tomioka vs Rui",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Tanjiro_Kamado,_Nezuko_Kamado,_and_Giyu_Tomioka_vs_Rui",
+        "quote": "episodes = 18-20"
+      },
+      {
+        "source": "Fandom: Episode 18",
+        "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_18",
+        "quote": "So begins the battle between Rui and Tanjiro"
+      }
+    ]
+  }
+]

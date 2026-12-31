@@ -87,7 +87,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb & الكومبو: Match (character autocomplete) |
+| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Paused (scene/abstract) |
 | 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Paused (no composer) |
 | 15 | `card-technique` | بطاقة التقنية | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Paused (no composer) |
@@ -108,6 +108,9 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 33 | `fight-length` | كم حلقة طوّل القتال؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 34 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
+| 35 | `scream-length` | كم طوّلت الصرخة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
 
 ---
 
@@ -673,7 +676,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة أنمي أصلية نظيفة من أنمي قاتل الشياطين (Ufotable المواسم 1–4 فقط) لشخصية مميّزة بصريًا (الأبطال، الهاشيرا، الأقمار الظاهرة في الأنمي، الشخصيات بأقنعتها وهاوريها وسيوف النيتشيرين)، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال — ممنوع الكوسبلاي والفان آرت والمانجا والمجسمات والمسرحية والبوسترات النصية.",
+      "description": "لقطة أنمي أصلية نظيفة من أنمي قاتل الشياطين (Ufotable المواسم 1–4 فقط) لشخصية مميّزة بصريًا (الأبطال، الهاشيرا، الأقمار الظاهرة في الأنمي، الشخصيات بأقنعتها وهاوريها وسيوف النيتشيرين)، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال — ممنوع الكوسبلاي والفان آرت والمانجا والمجسمات والمسرحية والبوسترات النصية. في القنبلة: النجوم اللي يعرفهم كل متابع بس، وهم اللي في answers (Tanjiro، Nezuko، Zenitsu، Inosuke، Giyu، Rengoku، Tengen، Shinobu، Mitsuri، Muichiro، Muzan، Akaza)، وأي غيرهم مرفوض.",
       "playerSolve": "اعرفها فورًا من الوجه أو القناع أو الهاوري أو السيف؛ ما فيه أي تلميح في النص.",
       "modality": "image",
       "scalability": "HIGH",
@@ -712,7 +715,126 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           "brief": "لقطة أنمي واضحة من المواسم الأولى (نيزوكو بجانب صندوقها الخشبي، تاميّو ويوشيرو، كاناو في قصر الفراشة، كاغايا أوبياشيكي، كيوغاي مع طبوله) بلا صفحات مانجا وبلا ترجمة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "evidenceType": "image",
+      "answersFor": [
+        "bomb"
+      ],
+      "answers": [
+        {
+          "answer": "Tanjiro",
+          "accepted": [
+            "تانجيرو",
+            "Tanjiro Kamado",
+            "تانجيرو كامادو"
+          ],
+          "search": "Tanjiro"
+        },
+        {
+          "answer": "Nezuko",
+          "accepted": [
+            "نيزوكو",
+            "Nezuko Kamado",
+            "نيزوكو كامادو"
+          ],
+          "search": "Nezuko"
+        },
+        {
+          "answer": "Zenitsu",
+          "accepted": [
+            "زينيتسو",
+            "Zenitsu Agatsuma",
+            "زينيتسو أغاتسوما"
+          ],
+          "search": "Zenitsu"
+        },
+        {
+          "answer": "Inosuke",
+          "accepted": [
+            "إينوسكي",
+            "Inosuke Hashibira",
+            "إينوسكي هاشيبيرا"
+          ],
+          "search": "Inosuke"
+        },
+        {
+          "answer": "Giyu",
+          "accepted": [
+            "غيو",
+            "قيو",
+            "Giyu Tomioka",
+            "غيو توميوكا",
+            "Tomioka",
+            "توميوكا"
+          ],
+          "search": "Giyu"
+        },
+        {
+          "answer": "Rengoku",
+          "accepted": [
+            "رينغوكو",
+            "رينقوكو",
+            "Kyojuro Rengoku",
+            "كيوجورو رينغوكو"
+          ],
+          "search": "Rengoku"
+        },
+        {
+          "answer": "Tengen",
+          "accepted": [
+            "تينغن",
+            "تينقن",
+            "Tengen Uzui",
+            "تينغن أوزوي",
+            "Uzui",
+            "أوزوي"
+          ],
+          "search": "Tengen"
+        },
+        {
+          "answer": "Shinobu",
+          "accepted": [
+            "شينوبو",
+            "Shinobu Kocho",
+            "شينوبو كوتشو"
+          ],
+          "search": "Shinobu"
+        },
+        {
+          "answer": "Mitsuri",
+          "accepted": [
+            "ميتسوري",
+            "Mitsuri Kanroji",
+            "ميتسوري كانروجي"
+          ],
+          "search": "Mitsuri"
+        },
+        {
+          "answer": "Muichiro",
+          "accepted": [
+            "مويتشيرو",
+            "Muichiro Tokito",
+            "مويتشيرو توكيتو"
+          ],
+          "search": "Muichiro"
+        },
+        {
+          "answer": "Muzan",
+          "accepted": [
+            "موزان",
+            "Muzan Kibutsuji",
+            "موزان كيبوتسوجي"
+          ],
+          "search": "Muzan"
+        },
+        {
+          "answer": "Akaza",
+          "accepted": [
+            "أكازا"
+          ],
+          "search": "Akaza"
+        }
+      ]
     },
     {
       "familyKey": "scene-recall",
@@ -2080,7 +2202,7 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           "pictureFraming": "detail"
         }
       ],
-      "capacity": 8,
+      "capacity": 6,
       "answers": [
         {
           "answer": "Tanjiro",
@@ -2107,22 +2229,6 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           "closeUpPart": "wide gold and red eyes under forked eyebrows"
         },
         {
-          "answer": "Obanai",
-          "accepted": [
-            "أوباناي"
-          ],
-          "search": "Obanai",
-          "closeUpPart": "one yellow eye and one turquoise eye"
-        },
-        {
-          "answer": "Kokushibo",
-          "accepted": [
-            "كوكوشيبو"
-          ],
-          "search": "Kokushibo",
-          "closeUpPart": "six eyes in three rows"
-        },
-        {
           "answer": "Muzan",
           "accepted": [
             "موزان"
@@ -2145,6 +2251,258 @@ The Ufotable TV anime adaptation of *Demon Slayer: Kimetsu no Yaiba* through the
           ],
           "search": "Akaza",
           "closeUpPart": "yellow eyes with blue lines on the face"
+        }
+      ]
+    },
+    {
+      "familyKey": "fight-length",
+      "name": "كم حلقة طوّل القتال؟",
+      "description": "كم حلقة أخذ قتال يعرفه كل متابع. العد من الحلقة اللي بدأ فيها للحلقة اللي انحسم فيها، والاثنتين محسوبتين. السؤال وجوابه من bank بالحرف (content-sources/anime/demon-slayer/fight-length.json).",
+      "playerSolve": "تذكّر كم ليلة استنيت نهايته.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "fight-length",
+          "name": "كم حلقة؟",
+          "brief": "How many episodes a fight every fan knows ran, first and last included.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 2
+        }
+      ],
+      "capacity": 2,
+      "bank": [
+        {
+          "key": "ds-fight-gyutaro",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "القتال مع Daki وGyutaro: من الحلقة 37 إلى الحلقة 43، يعني 7 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Daki",
+            "Gyutaro",
+            "داكي",
+            "غيوتارو"
+          ],
+          "prompt": "كم حلقة طوّل القتال مع Daki وGyutaro؟",
+          "correctValue": 7,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Fandom: Demon Slayers vs Daki and Gyutaro",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Demon_Slayers_vs_Daki_and_Gyutaro",
+              "quote": "episodes = 37 - 43"
+            }
+          ]
+        },
+        {
+          "key": "ds-fight-rui",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "القتال مع Rui: من الحلقة 18 إلى الحلقة 20، يعني 3 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Rui",
+            "Tanjiro",
+            "روي",
+            "تانجيرو"
+          ],
+          "prompt": "كم حلقة طوّل القتال مع Rui؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Fandom: Tanjiro Kamado, Nezuko Kamado, and Giyu Tomioka vs Rui",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Tanjiro_Kamado,_Nezuko_Kamado,_and_Giyu_Tomioka_vs_Rui",
+              "quote": "episodes = 18-20"
+            },
+            {
+              "source": "Fandom: Episode 18",
+              "url": "https://kimetsu-no-yaiba.fandom.com/wiki/Episode_18",
+              "quote": "So begins the battle between Rui and Tanjiro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "opening-views",
+      "name": "كم مشاهدة للأوبننق؟",
+      "description": "كم مليون مشاهدة للرفعة الرسمية لأوبننق أيقوني، بتاريخ القراءة. ما يدخل إلا الأوبننق اللي رفعته الرسمية هي الأعلى مشاهدة. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/anime/demon-slayer/opening-views.json).",
+      "playerSolve": "اسمعه وقدّر كم واحد عاده مثلك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opening-views",
+          "name": "كم مليون؟",
+          "brief": "The views of an iconic opening's official upload on the day they were read.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 2
+        }
+      ],
+      "capacity": 2,
+      "bank": [
+        {
+          "key": "ds-op-zankyosanka",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «Zankyosanka» (Aimer): 313,422,840 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Zankyosanka"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Zankyosanka» بنهاية 2026؟",
+          "correctValue": 315,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 1000,
+            "step": 5,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=tLQLa6lM3Us",
+              "quote": "Aimer「Zankyosanka」MUSIC VIDEO（Demon Slayer:Kimetsu no Yaiba Entertainment District Arc Theme Song）: 313422840 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1594814706,
+            "title": "Zankyosanka",
+            "singer": "Aimer"
+          }
+        },
+        {
+          "key": "ds-op-kizuna",
+          "variant": "opening-views",
+          "difficulty": "medium",
+          "brief": "أوبننق «Kizuna No Kiseki» (MAN WITH A MISSION & milet): 159,677,110 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Kizuna No Kiseki"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Kizuna No Kiseki» بنهاية 2026؟",
+          "correctValue": 160,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 200,
+            "step": 1,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=Jb6Zlg30rgk",
+              "quote": "MAN WITH A MISSION×milet「絆ノ奇跡」Music Video: 159677110 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1678949889,
+            "title": "Kizuna No Kiseki",
+            "singer": "MAN WITH A MISSION & milet"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "scream-length",
+      "name": "كم طوّلت الصرخة؟",
+      "description": "بداية صرخة مشهورة بس، واللاعب يخمّن كم ثانية طوّلت. الصرخة كاملة تشتغل مع الجواب. السؤال وجوابه من bank بالحرف (content-sources/anime/demon-slayer/scream-length.json).",
+      "playerSolve": "تذكّر المشهد وعدّ معه في راسك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "scream-length",
+          "name": "كم ثانية؟",
+          "brief": "How many seconds a famous scream lasts, from its beginning alone.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 1
+        }
+      ],
+      "capacity": 1,
+      "bank": [
+        {
+          "key": "ds-scream-tanjiro-mark",
+          "variant": "scream-length",
+          "brief": "صرخة Tanjiro لما طلعت علامته طوّلت 5 ثانية تقريبًا.",
+          "subject": [
+            "Tanjiro",
+            "تانجيرو"
+          ],
+          "prompt": "كم ثانية طوّلت صرخة Tanjiro؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية",
+            "unitPlural": "ثواني"
+          },
+          "sound": {
+            "youtubeVideoId": "CN7FRhDJhb4",
+            "startSeconds": 14.8,
+            "clipSeconds": 2,
+            "fullSeconds": 5.2
+          },
+          "readings": [
+            {
+              "source": "قياس من موجة الصوت بطريقتين",
+              "url": "https://www.youtube.com/watch?v=CN7FRhDJhb4",
+              "quote": "14.8s → 20.0s = 5.2s"
+            }
+          ]
         }
       ]
     }

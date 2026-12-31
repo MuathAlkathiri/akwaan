@@ -141,7 +141,6 @@ import {
   applyFamilyBankEntry,
   colourTargetNote,
   bankEntryCardText,
-  bankPictureIntent,
   familyBankSliderMode,
   isBombPictureBankDirectEntry,
   isClosestBankDirectEntry,
@@ -150,6 +149,7 @@ import {
   familyBankBrief,
   familyBankClaims,
   familyBankEntityId,
+  familyBankMediaIntents,
   familyBankLibraryNames,
   familyBankRationale,
   familyBankSubjectCheck,
@@ -2727,7 +2727,7 @@ export class CandidateGeneratorService {
       [...bank.plans].flatMap(([ordinal, { familyKey, entry }]) =>
         isBankSongFamily(input.context.mechanicKey, familyKey) &&
         entry.song &&
-        isRyoBankDirectEntry(entry)
+        (isRyoBankDirectEntry(entry) || isClosestBankDirectEntry(entry))
           ? [[ordinal, { entry, song: entry.song }] as const]
           : [],
       ),
@@ -2850,10 +2850,14 @@ export class CandidateGeneratorService {
       count > 0 &&
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
-        if (songSound.plans.has(ordinal)) return true;
+        if (songSound.plans.has(ordinal) || bankSongs.has(ordinal)) return true;
+        // A picture or a sound the entry names itself needs no writer.
         const banked = bank.plans.get(ordinal);
-        // An entry that carries its own picture needs no writer either.
-        if (slot?.evidenceType !== 'none' && !banked?.entry.picture)
+        if (
+          slot?.evidenceType !== 'none' &&
+          !(slot?.evidenceType === 'image' && banked?.entry.picture) &&
+          !(slot?.evidenceType === 'audio' && banked?.entry.sound)
+        )
           return false;
         if (isComposedFamily(slot.familyKey)) return false;
         if (isSongLengthSlot(input.context.mechanicKey, slot.familyKey))
@@ -3759,10 +3763,10 @@ export class CandidateGeneratorService {
       }
       const bankSong = bankSongs.get(ordinal);
       if (bankSong) {
-        const built = this.bankDirectRyoCandidate(
-          bankSong.entry,
-          `${seedId}:${ordinal}`,
-        );
+        const { entry } = bankSong;
+        const built = entry.slider
+          ? this.bankDirectClosestCandidate(entry)
+          : this.bankDirectRyoCandidate(entry, `${seedId}:${ordinal}`);
         draft = built.draft;
         factualClaims = built.factualClaims;
         authoring = {
@@ -3776,7 +3780,10 @@ export class CandidateGeneratorService {
           },
           // What the reviewer reads beside the clip.
           songSound: {
-            answer: bankSongNote(bankSong.entry.options![0], bankSong.song),
+            // Nobody sings a view count: there is nothing to listen for.
+            answer: entry.slider
+              ? entry.brief
+              : bankSongNote(entry.options![0], bankSong.song),
             songs: [
               {
                 title: bankSong.song.title,
@@ -3929,13 +3936,10 @@ export class CandidateGeneratorService {
         // («commonly cited as about 62 km/h»).
         // The part of a photo whose colour is the answer is the entry's too.
         const { colourTargetPart } = banked.entry;
-        // The entry's own picture, in place of any the model asked for.
-        const ownPicture = bankPictureIntent(banked.familyKey, banked.entry);
         authoring = {
           ...(authoring ?? {}),
           concept: banked.entry.brief,
           ...(colourTargetPart ? { colourTargetPart } : {}),
-          ...(ownPicture ? { mediaIntent: ownPicture } : {}),
         } as typeof authoring;
         factualClaims = familyBankClaims(banked.entry);
         draft = applyFamilyBankEntry(
@@ -3998,7 +4002,11 @@ export class CandidateGeneratorService {
         assignedSlot?.difficulty;
       const answerPayload = draft.answerPayload as
         { mode?: unknown; acceptedAnswers?: unknown } | undefined;
-      if (slotFamily?.answers?.length && answerPayload?.mode === 'match') {
+      if (
+        slotFamily?.answers?.length &&
+        (slotFamily.answersFor?.includes(input.context.mechanicKey) ?? true) &&
+        answerPayload?.mode === 'match'
+      ) {
         const match = matchCatalogAnswer(
           Array.isArray(answerPayload.acceptedAnswers)
             ? answerPayload.acceptedAnswers
@@ -4091,6 +4099,10 @@ export class CandidateGeneratorService {
             }
           : {}),
       };
+      // The exact picture or recording the entry is about, whoever wrote the
+      // item: the model's own search would bring another one.
+      if (banked)
+        Object.assign(mergedAuthoring, familyBankMediaIntents(banked.entry));
       // A Scope about a game wants its pictures from inside the game. The
       // prompt already says so; the search and the vision check that run
       // later read it from here, so a found real-world photograph of the
@@ -4129,12 +4141,7 @@ export class CandidateGeneratorService {
       // «Ganton» map). See `familyBankLibraryNames`.
       const bankIntent = (mergedAuthoring as { mediaIntent?: unknown })
         .mediaIntent;
-      if (
-        banked &&
-        !banked.entry.picture &&
-        bankIntent &&
-        typeof bankIntent === 'object'
-      ) {
+      if (banked && bankIntent && typeof bankIntent === 'object') {
         const { names, aliases } = familyBankLibraryNames(banked.entry);
         // What the picture must show, and must not, is the entry's to say.
         const { pictureShows, pictureHides } = banked.entry;

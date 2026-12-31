@@ -26,6 +26,7 @@ import {
   RYO_CLIP_MAX_DURATION_MS,
   VoteConsensusRule,
 } from '../domain/world-content.constants';
+import { CLOSEST_REVEAL_SOUND_MAX_SECONDS } from '../domain/world-content.types';
 import { ContentAssetDto, LocalizedTextDto } from './world-content-shared.dto';
 
 export class ContentAnswerOptionDto {
@@ -132,6 +133,38 @@ export class ContentItemMediaDto {
   assets: ContentItemMediaAssetDto[];
 }
 
+/** What the reveal shows or plays: a sound there may be a longer one. */
+export class ContentItemRevealAssetDto extends ContentAssetDto {
+  @ApiPropertyOptional({
+    description: 'How long the sound of a closest reveal is',
+    minimum: 1,
+    maximum: CLOSEST_REVEAL_SOUND_MAX_SECONDS * 1000,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(CLOSEST_REVEAL_SOUND_MAX_SECONDS * 1000)
+  durationMs?: number;
+}
+
+export class ContentItemRevealMediaDto {
+  @ApiProperty({ enum: ContentMediaType })
+  @IsEnum(ContentMediaType)
+  type: ContentMediaType;
+
+  @ApiProperty({ type: [ContentItemRevealAssetDto] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  // Only a sound may be the longer one; a video keeps its own limit.
+  @Type((options) =>
+    (options?.object as { type?: unknown } | undefined)?.type ===
+    ContentMediaType.AUDIO
+      ? ContentItemRevealAssetDto
+      : ContentItemMediaAssetDto,
+  )
+  assets: ContentItemRevealAssetDto[];
+}
+
 export class ContentItemMetadataDto {
   @IsOptional() @IsString() @MaxLength(200) source?: string;
   @IsOptional() @IsString() @MaxLength(1000) notes?: string;
@@ -167,11 +200,11 @@ export class CreateContentItemDto {
   @Type(() => ContentItemMediaDto)
   media?: ContentItemMediaDto;
 
-  @ApiPropertyOptional({ type: ContentItemMediaDto })
+  @ApiPropertyOptional({ type: ContentItemRevealMediaDto })
   @IsOptional()
   @ValidateNested()
-  @Type(() => ContentItemMediaDto)
-  revealMedia?: ContentItemMediaDto;
+  @Type(() => ContentItemRevealMediaDto)
+  revealMedia?: ContentItemRevealMediaDto;
 
   @ApiProperty({ type: ContentAnswerPayloadDto })
   @ValidateNested()

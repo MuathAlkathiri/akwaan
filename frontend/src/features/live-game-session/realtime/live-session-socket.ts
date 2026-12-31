@@ -392,10 +392,15 @@ export class LiveSessionSocket {
       "live-session:submission-changed",
       "live-session:interaction-resolved",
       "live-session:interaction-expired",
-      // The TV and the phones learn that a question started from the reply to
-      // their own «ready». A copy of the TV sends none, so it is told by this.
-      ...(input.viewer ? ["live-session:presentation-activated"] : []),
     ].forEach((event) => socket.on(event, refreshIfNewer));
+    // A question that started is the reply to the «ready» that started it. A
+    // copy of the TV sends none, so it is told by this. With no TV the other
+    // phone is told by it too: the question is a race between the two of them.
+    socket.on("live-session:presentation-activated", (payload: unknown) => {
+      if (input.viewer || this.latest?.screens === "phones") {
+        refreshIfNewer(payload);
+      }
+    });
     [
       "draw:replay",
       "draw:op",

@@ -329,6 +329,7 @@ export class GameplayRuntimeSnapshotMapper {
     const projectionActor = {
       controller,
       screen: controller || actor.kind === 'viewer',
+      phonesOnly: session.onPhonesOnly,
       participantId: participant?.id,
       teamId: participant?.teamId,
       activeTeamId: state.activeRound?.activeTeamId,

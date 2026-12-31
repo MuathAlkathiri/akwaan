@@ -13,6 +13,7 @@ import {
   AdminSelect,
 } from "@/components/admin";
 import { getMediaUrl } from "@/lib/api/media-url";
+import { RevealSound } from "./candidate-media-viewer";
 import { cn } from "@/lib/utils";
 import * as api from "./api";
 import {
@@ -345,6 +346,7 @@ function InboxQuestion({
         (audio ? (
           <div>
             <audio controls preload="metadata" src={getMediaUrl(picture)} className="w-full" />
+            <RevealSound draft={card.draft} />
             {gameplaySlot(card)?.provenance?.clip && (
               <Link
                 href={`/admin/content-engine?surface=review&${CANDIDATE_URL_PARAM}=${encodeURIComponent(card.candidateId)}`}

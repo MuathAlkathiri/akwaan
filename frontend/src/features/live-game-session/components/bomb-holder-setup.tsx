@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Crown, Loader2 } from "lucide-react";
+import { Crown, Loader2 } from "lucide-react";
 import { LookCharacter } from "@/components/look/look-character";
 import { LookStage } from "@/components/look/look-stage";
 import { teamIdentities, type TeamSlot } from "@/lib/team-identity";
@@ -11,15 +11,21 @@ import { useMobileParticipantId } from "../match/components/mobile-gameplay-shel
 import type { GameplayRuntimeSnapshot } from "../model";
 import { STALE_REVISION_CODES } from "../realtime/live-session-socket";
 import { UnderlinedTitle } from "../match/components/underlined-title";
-import sideways from "../match/components/phone-sideways.module.css";
 import { BombMark } from "../match/components/stage/bomb-dial";
-import { PhoneFrameBody } from "../match/components/stage/phone-frame";
+import {
+  QuestionButton,
+  QuestionFrame,
+  QuestionLine,
+  QuestionSheet,
+  QuestionStage,
+  QuestionTitle,
+  QuestionTray,
+} from "../match/components/stage/question-frame";
 import { useStageGlow } from "../match/components/stage/stage-context";
 import styles from "../match/components/stage/stage.module.css";
 import own from "./bomb-look.module.css";
-import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
 import { BOMB_COPY } from "./bomb-view-model";
-import { PHONE_SOFT, PHONE_TITLE } from "./phone-look";
+import { PHONE_SOFT } from "./phone-look";
 import { PERSON_PHRASES, personPhrase } from "../match/person-phrases";
 import {
   DeciderHighlight,
@@ -180,32 +186,23 @@ export function BombHolderSetup({
     setStarting(true);
     sendStart();
   };
-  // The picker's phone, once the server gives it the Start: the reference's
-  // gold «ابدأ التحدي», off (with why) until both teams have a holder.
+  // The picker's phone, once the server gives it the Start: off (with why)
+  // until both teams have a holder.
   const phoneStart = startHere ? (
-    <div className="flex w-full flex-none flex-col items-center gap-2">
-      <button
-        type="button"
+    <QuestionTray
+      {...(allReady
+        ? {}
+        : { hint: alone ? "لحظة…" : "الوقت واقف لين يجهز الفريقين." })}
+    >
+      <QuestionButton
         data-testid="bomb-holder-phone-start"
         disabled={!allReady || starting || connection !== "connected"}
         aria-busy={starting || undefined}
         onClick={start}
-        className={PHONE_GOLD_BUTTON}
       >
-        {starting && (
-          <Loader2
-            className="size-6 animate-spin motion-reduce:animate-none"
-            aria-hidden
-          />
-        )}
         ابدأ التحدي
-      </button>
-      {!allReady && (
-        <p className={cn("m-0 text-center text-[18px] font-medium leading-7", PHONE_SOFT)}>
-          {alone ? "لحظة…" : "الوقت واقف لين يجهز الفريقين."}
-        </p>
-      )}
-    </div>
+      </QuestionButton>
+    </QuestionTray>
   ) : null;
   const starter = runtime.navigator
     ? // Contract v5: the phone that starts it, by name.
@@ -222,81 +219,55 @@ export function BombHolderSetup({
     const choosing = !mine.autoAssigned && chooserOf(mine) === me;
     if (choosing) {
       return (
-        <PhoneFrameBody>
-          <main
-            data-testid="bomb-holder-picker"
-            className={cn(PHONE_PAGE, "gap-[clamp(10px,2dvh,18px)]", sideways.page)}
-          >
-            <header className="flex flex-none flex-col items-center text-center">
-              <BombMark className="size-[clamp(56px,11dvh,92px)]" />
-              <h1 className={cn(PHONE_TITLE, "mt-2 text-[28px] leading-[38px]")}>
-                القنبلة عند مين؟
-              </h1>
-              <p className={cn("m-0 text-[17px] leading-[26px]", PHONE_SOFT)}>
-                اللي تختارونه عليه الجواب لحاله، وساعتكم تمشي.
-              </p>
-              <p className={cn("m-0 text-[17px] leading-[26px]", PHONE_SOFT)}>
-                وعادي تكون عندك أنت. الوقت واقف لين يجهز الفريقين.
-              </p>
-            </header>
-            <div
-              className={cn(
-                "mt-auto flex min-h-0 w-full flex-col gap-[clamp(8px,1.6dvh,14px)]",
-                sideways.press,
-                own.names,
-              )}
-            >
-              <ul className="m-0 flex min-h-0 list-none flex-col gap-2 overflow-y-auto p-0">
-                {connectedOn(mine.teamId).map((person) => {
-                  const selected = person.id === mine.holderParticipantId;
-                  return (
-                    <li key={person.id}>
-                      <button
-                        type="button"
-                        aria-pressed={selected}
-                        data-testid={`bomb-holder-option-${person.id}`}
-                        disabled={connection !== "connected"}
-                        onClick={() =>
-                          gameplayCommand("gameplay-command", {
-                            roundId: runtime.activeRound?.id,
-                            commandType: CHOOSE_BOMB_HOLDER_COMMAND,
-                            payload: { participantId: person.id },
-                          })
-                        }
-                        className={cn(
-                          "box-border flex h-[clamp(56px,8.4dvh,70px)] w-full items-center gap-3 rounded-[20px] px-3.5 text-start text-[22px] font-normal text-[color:var(--look-ink)] transition-[transform,background-color] [font-family:var(--look-title-font)] active:scale-[0.98] disabled:opacity-60 motion-reduce:transition-none",
-                          selected ? "bg-[var(--look-lavender)]" : "bg-white",
-                        )}
-                      >
-                        <span className="block size-[clamp(46px,7dvh,58px)] flex-none">
-                          <LookCharacter
-                            characterKey={person.avatarKey ?? ""}
-                            pose={selected ? "cheer" : "stand"}
-                            className="size-full"
-                          />
-                        </span>
-                        <bdi className="min-w-0 truncate">
-                          {person.displayName}
-                        </bdi>
-                        {person.id === me && (
-                          <span className="flex-none text-[17px]">أنا</span>
-                        )}
-                        {selected && (
-                          <Check
-                            className="ms-auto size-7 flex-none"
-                            strokeWidth={3.5}
-                            aria-hidden
-                          />
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              {allReady && phoneStart}
+        <QuestionFrame testId="bomb-holder-picker">
+          <QuestionStage>
+            <BombMark className={own.opening} />
+            <QuestionTitle main>القنبلة عند مين؟</QuestionTitle>
+            <QuestionLine>
+              اللي تختارونه عليه الجواب لحاله، وساعتكم تمشي.
+            </QuestionLine>
+            <QuestionLine>
+              وعادي تكون عندك أنت. الوقت واقف لين يجهز الفريقين.
+            </QuestionLine>
+          </QuestionStage>
+          <QuestionSheet {...(allReady && phoneStart ? { tray: phoneStart } : {})}>
+            <div className={own.names}>
+            <ul className={"overflow-y-auto"}>
+              {connectedOn(mine.teamId).map((person) => {
+                const selected = person.id === mine.holderParticipantId;
+                return (
+                  <li key={person.id}>
+                    <button
+                      type="button"
+                      aria-pressed={selected}
+                      data-testid={`bomb-holder-option-${person.id}`}
+                      disabled={connection !== "connected"}
+                      onClick={() =>
+                        gameplayCommand("gameplay-command", {
+                          roundId: runtime.activeRound?.id,
+                          commandType: CHOOSE_BOMB_HOLDER_COMMAND,
+                          payload: { participantId: person.id },
+                        })
+                      }
+                      className={own.nameOption}
+                    >
+                      <span className="block size-12 flex-none">
+                        <LookCharacter
+                          characterKey={person.avatarKey ?? ""}
+                          pose={selected ? "cheer" : "stand"}
+                          className="size-full"
+                        />
+                      </span>
+                      <bdi className="min-w-0">{person.displayName}</bdi>
+                      {person.id === me && <small>أنا</small>}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
             </div>
-          </main>
-        </PhoneFrameBody>
+          </QuestionSheet>
+        </QuestionFrame>
       );
     }
     // With one player a side each phone holds its own bomb, and saying so on
@@ -308,20 +279,15 @@ export function BombHolderSetup({
         : personPhrase("choice", nameOf(chooserOf(mine) ?? null));
     if (phoneStart) {
       return (
-        <PhoneFrameBody>
-          <main
-            data-testid="bomb-holder-phone-ready"
-            className={cn(PHONE_PAGE, "text-center", sideways.page)}
-          >
-            <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[clamp(8px,2dvh,18px)]">
-              <BombMark className="size-[clamp(90px,20dvh,160px)]" />
-              <h1 className={cn(PHONE_TITLE, "text-[28px] leading-[40px]")}>
-                {holder ?? (allReady ? (starter ?? ready) : null)}
-              </h1>
-            </div>
-            <div className={cn("flex-none", sideways.press)}>{phoneStart}</div>
-          </main>
-        </PhoneFrameBody>
+        <QuestionFrame testId="bomb-holder-phone-ready">
+          <QuestionStage>
+            <BombMark className={own.opening} />
+            <QuestionTitle main>
+              {holder ?? (allReady ? (starter ?? ready) : null)}
+            </QuestionTitle>
+          </QuestionStage>
+          <QuestionSheet tray={phoneStart} />
+        </QuestionFrame>
       );
     }
     return (
@@ -540,9 +506,6 @@ export function BombHolderSetup({
 }
 
 /** The setup's phone page: cream, under the phone's own frame. */
-const PHONE_PAGE =
-  "box-border flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[clamp(12px,2.8dvh,22px)] pt-2";
-
 function Waiting({
   title,
   body,
@@ -553,25 +516,20 @@ function Waiting({
   testId?: string;
 }) {
   return (
-    <PhoneFrameBody>
-      <div
-        role="status"
-        data-testid={testId}
-        className={cn(
-          PHONE_PAGE,
-          "items-center justify-center gap-[clamp(6px,1.6dvh,14px)] text-center",
-        )}
-      >
-        <BombMark className="size-[clamp(90px,20dvh,160px)]" />
-        {title && (
-          <h1 className={cn(PHONE_TITLE, "text-[28px] leading-[40px]")}>
-            {title}
-          </h1>
-        )}
-        <p className={cn("m-0 text-[19px] font-medium leading-[30px]", PHONE_SOFT)}>
-          {body}
-        </p>
-      </div>
-    </PhoneFrameBody>
+    <QuestionFrame testId={testId}>
+      <QuestionStage>
+        <BombMark className={own.opening} />
+        <div role="status" className="grid gap-3">
+          {title ? (
+            <>
+              <QuestionTitle main>{title}</QuestionTitle>
+              <QuestionLine>{body}</QuestionLine>
+            </>
+          ) : (
+            <QuestionTitle>{body}</QuestionTitle>
+          )}
+        </div>
+      </QuestionStage>
+    </QuestionFrame>
   );
 }

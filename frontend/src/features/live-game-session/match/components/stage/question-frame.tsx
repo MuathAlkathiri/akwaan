@@ -383,6 +383,11 @@ export function QuestionTray({
   );
 }
 
+/** The typed answer's box: a label with its input, and a small button if any. */
+export function QuestionField({ children }: { children: ReactNode }) {
+  return <div className={styles.field}>{children}</div>;
+}
+
 /** Two buttons beside each other; `narrow` keeps the first one small. */
 export function QuestionPair({
   children,

@@ -1,0 +1,92 @@
+[
+  {
+    "key": "aot-op-guren",
+    "variant": "opening-views",
+    "difficulty": "easy",
+    "brief": "أوبننق «Guren no Yumiya» (Linked Horizon): 63,912,764 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "Guren no Yumiya"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«Guren no Yumiya» بنهاية 2026؟",
+    "correctValue": 64,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=8OkpRK2_gVs",
+        "quote": "Attack on Titan Opening 1 | Feuerroter Pfeil und Bogen: 63912764 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1229977141,
+      "title": "Guren no Yumiya",
+      "singer": "Linked Horizon"
+    }
+  },
+  {
+    "key": "aot-op-shinzo",
+    "variant": "opening-views",
+    "difficulty": "easy",
+    "brief": "أوبننق «Shinzo wo Sasageyo!» (Linked Horizon): 216,102,589 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "Shinzo wo Sasageyo!"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«Shinzo wo Sasageyo!» بنهاية 2026؟",
+    "correctValue": 215,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 1000,
+      "step": 5,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=CID-sYQNCew",
+        "quote": "Attack on Titan Season 2 - Official Opening Song - Shinzou wo Sasageyo by Linked Horizon: 216102589 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1229977150,
+      "title": "Shinzo wo Sasageyo!",
+      "singer": "Linked Horizon"
+    }
+  },
+  {
+    "key": "aot-op-rumbling",
+    "variant": "opening-views",
+    "difficulty": "easy",
+    "brief": "أوبننق «The Rumbling» (SiM): 106,351,248 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+    "subject": [
+      "The Rumbling"
+    ],
+    "prompt": "كم مليون مشاهدة يوتيوب لـ«The Rumbling» بنهاية 2026؟",
+    "correctValue": 106,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "unit": "مليون"
+    },
+    "readings": [
+      {
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=OBqw818mQ1E",
+        "quote": "SiM – The Rumbling (OFFICIAL VIDEO): 106351248 views on 2026-12-31"
+      }
+    ],
+    "song": {
+      "trackId": 1606345338,
+      "title": "The Rumbling",
+      "singer": "SiM"
+    }
+  }
+]

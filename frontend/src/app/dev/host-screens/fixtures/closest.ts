@@ -86,6 +86,13 @@ const NUMBER_PICTURE_ITEM = {
   media: { type: "image", url: "http://localhost:3477/tutorial-media/bomb/football/anfield.jpg", altText: "صورة" },
   slider: { mode: "numeric-range", min: 20000, max: 80000, step: 500, unit: "مقعد" },
 };
+/** A picture shown for a moment, then taken away until the reveal. */
+const CROWD_ITEM = {
+  ...NUMBER_PICTURE_ITEM,
+  id: "closest-crowd",
+  prompt: "كم واحد في الصورة؟",
+  slider: { mode: "numeric-range", min: 0, max: 60, step: 1, unit: "شخصية", pictureSeconds: 6 },
+};
 /** A number between two named references at the ends of the range. */
 const NUMBER_REFS_ITEM = {
   id: "closest-num-refs",
@@ -279,6 +286,9 @@ export const closest: MechanicBenchFixture = {
       submissionStatusJson: JSON.stringify({ "team-a": true, "team-b": false }),
     }),
     "number-picture": state(NUMBER_PICTURE_ITEM, {}),
+    "crowd-show": state(CROWD_ITEM, { mediaHiddenAt: at(4_000) }),
+    crowd: state(CROWD_ITEM, { mediaHiddenAt: at(-2_000) }),
+    "crowd-reveal": revealed(CROWD_ITEM, numberReveal(false)),
     "number-refs": state(NUMBER_REFS_ITEM, {}),
     "number-reveal": revealed(NUMBER_ITEM, numberReveal(false)),
     "number-tie": revealed(NUMBER_ITEM, numberReveal(true)),

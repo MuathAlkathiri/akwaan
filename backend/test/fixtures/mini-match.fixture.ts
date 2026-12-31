@@ -117,6 +117,66 @@ export const MINI_OWN_CHALLENGES: Record<string, OwnChallenge> = {
         }),
       ),
   },
+  movies: {
+    mechanic: 'laqatha',
+    name: 'عالم الأفلام',
+    items: ({ n, image }) =>
+      // The last one has a sound clue: phones must never be asked it.
+      [false, true].map((sound) => {
+        const id = n();
+        return {
+          prompt: { ar: 'خمّن الفيلم' },
+          answerPayload: {
+            mode: ChallengeAnswerMode.MATCH,
+            acceptedAnswers: [`فيلم${id}`],
+          },
+          mechanicPayload: {
+            variant: 'laqatha',
+            clues: [5, 4, 3, 2, 1].map((value, index) => ({
+              order: index + 1,
+              value,
+              ...(index === 3 && !sound
+                ? { media: image() }
+                : index === 3
+                  ? {
+                      media: {
+                        type: ContentMediaType.AUDIO,
+                        assets: [
+                          { url: '/uploads/mini/0.mp3', altText: 'مقطع' },
+                        ],
+                      },
+                    }
+                  : { text: { ar: `مشهد رقم ${index + 1} من القصة ${id}` } }),
+            })),
+          },
+        };
+      }),
+  },
+  music: {
+    mechanic: 'first-note',
+    name: 'عالم الأغاني',
+    items: ({ n }) => {
+      const id = n();
+      return [
+        {
+          prompt: { ar: 'خمّن الأغنية من أول نغمة' },
+          media: {
+            type: ContentMediaType.AUDIO,
+            assets: [{ url: `/uploads/mini/song-${id}.mp3`, altText: 'مقطع' }],
+          },
+          answerPayload: {
+            mode: ChallengeAnswerMode.MATCH,
+            acceptedAnswers: [`أغنية${id}`],
+          },
+          mechanicPayload: {
+            variant: 'first-note',
+            clueLabel: { ar: 'الفنان' },
+            contextualClue: { ar: `فنان من جدة ${id}` },
+          },
+        },
+      ];
+    },
+  },
   anime: {
     mechanic: 'combo',
     name: 'عالم الأنمي',
