@@ -30,7 +30,6 @@ import { countdownSeconds } from "../match/components/countdown-urgency";
 import { useCountdownSurface } from "../match/components/countdown-presentation";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import {
-  AnswerListeningPill,
   AnswerNote,
 } from "../match/components/answer-entry";
 import { teamIdentityOf } from "@/lib/team-identity";
@@ -71,6 +70,7 @@ import {
 } from "./bomb-phone-screen";
 import { BombClip } from "./bomb-clip";
 import { BombPicture } from "./bomb-picture";
+import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useBombTvSounds } from "./use-bomb-tv-sounds";
 
 /** How long a picture may be missing before the room is told it is coming. */
@@ -339,8 +339,9 @@ export function BombGameplayPanel({
           : latest,
       undefined,
     );
+  const phoneSounds = usePhoneSounds();
   const sounds = useBombTvSounds({
-    enabled: roomScreen,
+    enabled: roomScreen || phoneSounds,
     ticking:
       Boolean(activeTeamId) &&
       phase === "presenting" &&
@@ -889,7 +890,7 @@ export function BombGameplayPanel({
       snapshotReceivedAtMs,
     );
     return phone ? (
-      <ChallengePhoneCount title="القنبلة" startAt={startAt} testId="bomb-phone-count" />
+      <ChallengePhoneCount title="القنبلة" startAt={startAt} testId="bomb-phone-count" onStep={sounds.onCountStep} />
     ) : sides.length === 2 ? (
       <ChallengeTvCount
         title="القنبلة"
@@ -1015,7 +1016,6 @@ export function BombGameplayPanel({
             ننتظر الصوت على الشاشة…
           </AnswerNote>
         )}
-        {voice.listening && !clipWaiting && <AnswerListeningPill />}
         {notice && (
           <AnswerNote
             tone={rejected ? "rejected" : "info"}
@@ -1045,7 +1045,7 @@ export function BombGameplayPanel({
         )}
       </>
     );
-    const hasNotes = clipWaiting || Boolean(notice) || micNote || voice.listening;
+    const hasNotes = clipWaiting || Boolean(notice) || micNote;
     return (
       <BombPhoneHolder
         seconds={activeSide?.seconds ?? clockSeconds}
@@ -1057,7 +1057,11 @@ export function BombGameplayPanel({
                 other.name,
                 other.seconds,
               ),
-              ...(alone ? { throwLabel: BOMB_ALONE.throwAt(other.name) } : {}),
+              ...(alone
+                ? {
+                    throwLabel: BOMB_ALONE.throwAt(other.name),
+                  }
+                : {}),
             }
           : {})}
         {...(item.type === "image" && mediaUrl
@@ -1078,7 +1082,7 @@ export function BombGameplayPanel({
               status: (
                 <p
                   role="status"
-                  className="m-0 flex min-h-[clamp(120px,24dvh,190px)] items-center justify-center text-center font-play text-[20px] font-bold text-[color:var(--look-ink)]"
+                  className="m-0 flex min-h-[96px] items-center justify-center text-center font-play text-[20px] font-bold text-[color:var(--look-ink)]"
                 >
                   {alone ? BOMB_ALONE.timeUp : "انتهى وقتكم. نحسب النتيجة…"}
                 </p>
@@ -1109,7 +1113,7 @@ export function BombGameplayPanel({
         mic={
           voice.muted
             ? "muted"
-            : voice.listening
+            : voice.listening && !clipWaiting
               ? "listening"
               : voice.state === "processing"
                 ? "processing"

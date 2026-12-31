@@ -200,7 +200,11 @@ export function BombResultRecap({
           end: (
             <span className="flex flex-none items-center gap-2">
               {item.outcome === "correct" ? (
-                <TickIcon size={30} />
+                phone ? (
+                  <ResultQuiet>صح</ResultQuiet>
+                ) : (
+                  <TickIcon size={30} />
+                )
               ) : item.outcome === "skipped" ? (
                 <ResultQuiet>تخطي</ResultQuiet>
               ) : (

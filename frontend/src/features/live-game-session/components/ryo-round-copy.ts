@@ -19,8 +19,16 @@ export const RYO_SECRETS: ReadonlyArray<{
   /** Under «مثّل على …!», once the answer is sent. */
   act: string;
 }> = [
-  { secret: "know", label: "أعرفها", act: "تعرفها، بس لا تبيّن" },
-  { secret: "guess", label: "بهبد", act: "هبدة، بس لا تبيّن" },
+  {
+    secret: "know",
+    label: "أعرفها",
+    act: "تعرفها، بس لا تبيّن",
+  },
+  {
+    secret: "guess",
+    label: "بهبد",
+    act: "هبدة، بس لا تبيّن",
+  },
 ];
 
 export const isRyoRead = (value: unknown): value is RyoDecision =>
@@ -263,9 +271,6 @@ export function ryoAfterAlone(input: {
     ],
   };
 }
-
-/** Under the question on the reader's phone, said to one player. */
-export const RYO_ALONE_READ_LINE = "قريت صح؟ النقطة لك";
 
 /**
  * The reveal's beats, counted from the instant the server settled the
