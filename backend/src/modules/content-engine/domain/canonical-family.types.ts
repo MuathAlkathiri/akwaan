@@ -64,6 +64,12 @@ export interface CanonicalFamily {
    */
   answers?: FamilyAnswerEntry[];
   /**
+   * The challenges `answers` holds in. Absent, all of them. The anime
+   * `character-frame` asks only for its stars in القنبلة, where a forgotten
+   * name loses the turn, and for anyone in الكومبو, which completes the name.
+   */
+  answersFor?: string[];
+  /**
    * The family's fixed items (`family-bank.ts`). Given, the engine draws one
    * entry per slot and writes the question, options or number it fixes.
    * Absent everywhere else.

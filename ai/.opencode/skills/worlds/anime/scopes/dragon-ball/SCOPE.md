@@ -46,3 +46,5 @@
 | 31 | `episode-number` | في أي حلقة؟ | Text only | `closest` |
 | 32 | `character-height` | كم طوله؟ | Text only | `closest` |
 | 33 | `whose-eyes` | عيون مين؟ | Photo | `match` |
+| 34 | `fight-length` | كم حلقة طوّل القتال؟ | Text only | `closest` |
+| 35 | `opening-views` | كم مشاهدة للأوبننق؟ | Audio | `closest` |

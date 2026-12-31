@@ -176,6 +176,24 @@ describe('a wild picture question takes the catalog’s names and difficulty', (
     expect(rhino.authoring.assignedSlot.difficulty).toBe('medium');
   });
 
+  it('leaves a challenge outside `answersFor` its own names', async () => {
+    const ask = (challenge: string) =>
+      run({
+        mechanicKey: BOMB_SLUG,
+        familyKey: 'animal-full-photo',
+        item: picture({ acceptedAnswers: ['كوالا', 'Koala'] }),
+        catalog: (catalog) => {
+          catalog.families.find(
+            ({ familyKey }) => familyKey === 'animal-full-photo',
+          )!.answersFor = [challenge];
+        },
+      });
+    expect((await ask('combo')).authoring.catalogAnswer).toBeUndefined();
+    expect((await ask(BOMB_SLUG)).authoring.catalogAnswer).toEqual({
+      status: 'unknown',
+    });
+  });
+
   it('stamps an answer the catalog does not list, and keeps the model’s names', async () => {
     const stored = await run({
       mechanicKey: BOMB_SLUG,

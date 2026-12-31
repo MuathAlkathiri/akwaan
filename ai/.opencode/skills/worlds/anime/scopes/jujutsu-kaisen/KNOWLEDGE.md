@@ -104,7 +104,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · (pausedFor combo) |
 | 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb & الكومبو: Character Match |
+| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Paused |
 | 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Paused |
 | 15 | `card-technique` | بطاقة التقنية | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Paused |
@@ -126,6 +126,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
 | 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 33 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 34 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
 
 ---
 
@@ -690,7 +691,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة أنمي أصلية نظيفة من MAPPA (الموسم الأول أو فيلم JJK 0 أو الموسم الثاني فقط) لشخصية أو روح ملعونة أو شيكيغامي مميّز (بما في ذلك ماهيتو، جوغو، هانامي، داغون، ريكا، ماهاراغا)، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال — ممنوع الكوسبلاي والفان آرت وصفحات المانجا والمجسمات والبوسترات وممنوع أي شخصية مانجا غير مقتبسة.",
+      "description": "لقطة أنمي أصلية نظيفة من MAPPA (الموسم الأول أو فيلم JJK 0 أو الموسم الثاني فقط) لشخصية أو روح ملعونة أو شيكيغامي مميّز (بما في ذلك ماهيتو، جوغو، هانامي، داغون، ريكا، ماهاراغا)، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال — ممنوع الكوسبلاي والفان آرت وصفحات المانجا والمجسمات والبوسترات وممنوع أي شخصية مانجا غير مقتبسة. في القنبلة: النجوم اللي يعرفهم كل متابع بس، وهم اللي في answers (Gojo، Yuji، Megumi، Nobara، Sukuna، Nanami، Geto، Toji، Mahito، Maki، Yuta، Panda، Todo)، وأي غيرهم مرفوض.",
       "playerSolve": "اعرف الشخصية أو اللعنة من شكلها وتفاصيلها في الأنمي فورًا؛ ما فيه أي تلميح في النص.",
       "modality": "image",
       "evidenceType": "image",
@@ -733,10 +734,136 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           "key": "cursed-spirit",
           "name": "روح ملعونة أو شيكيغامي",
           "prompt": "مين هذي الشخصية؟",
-          "brief": "لقطة أنمي أصلية واضحة لروح ملعونة أو شيكيغامي أيقوني من S1/JJK0/S2 (ماهيتو، جوغو، هانامي، داغون، ريكا أوريموتو، ماهاراغا، حامل الإصبع، كو-غاي) بلا نص أو مانجا"
+          "brief": "لقطة أنمي أصلية واضحة لروح ملعونة أو شيكيغامي أيقوني من S1/JJK0/S2 (ماهيتو، جوغو، هانامي، داغون، ريكا أوريموتو، ماهاراغا، حامل الإصبع، كو-غاي) بلا نص أو مانجا",
+          "pausedFor": [
+            "bomb"
+          ]
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "answersFor": [
+        "bomb"
+      ],
+      "answers": [
+        {
+          "answer": "Gojo",
+          "accepted": [
+            "غوجو",
+            "قوجو",
+            "Satoru Gojo",
+            "ساتورو غوجو"
+          ],
+          "search": "Gojo"
+        },
+        {
+          "answer": "Yuji",
+          "accepted": [
+            "يوجي",
+            "Yuji Itadori",
+            "يوجي إيتادوري",
+            "Itadori",
+            "إيتادوري"
+          ],
+          "search": "Yuji"
+        },
+        {
+          "answer": "Megumi",
+          "accepted": [
+            "ميغومي",
+            "ميقومي",
+            "Megumi Fushiguro",
+            "ميغومي فوشيغورو"
+          ],
+          "search": "Megumi"
+        },
+        {
+          "answer": "Nobara",
+          "accepted": [
+            "نوبارا",
+            "Nobara Kugisaki",
+            "نوبارا كوغيساكي"
+          ],
+          "search": "Nobara"
+        },
+        {
+          "answer": "Sukuna",
+          "accepted": [
+            "سوكونا",
+            "Ryomen Sukuna",
+            "ريومين سوكونا"
+          ],
+          "search": "Sukuna"
+        },
+        {
+          "answer": "Nanami",
+          "accepted": [
+            "نانامي",
+            "Kento Nanami",
+            "كينتو نانامي"
+          ],
+          "search": "Nanami"
+        },
+        {
+          "answer": "Geto",
+          "accepted": [
+            "غيتو",
+            "قيتو",
+            "Suguru Geto",
+            "سوغورو غيتو"
+          ],
+          "search": "Geto"
+        },
+        {
+          "answer": "Toji",
+          "accepted": [
+            "توجي",
+            "Toji Fushiguro",
+            "توجي فوشيغورو"
+          ],
+          "search": "Toji"
+        },
+        {
+          "answer": "Mahito",
+          "accepted": [
+            "ماهيتو"
+          ],
+          "search": "Mahito"
+        },
+        {
+          "answer": "Maki",
+          "accepted": [
+            "ماكي",
+            "Maki Zenin",
+            "ماكي زينين"
+          ],
+          "search": "Maki"
+        },
+        {
+          "answer": "Yuta",
+          "accepted": [
+            "يوتا",
+            "Yuta Okkotsu",
+            "يوتا أوكوتسو"
+          ],
+          "search": "Yuta"
+        },
+        {
+          "answer": "Panda",
+          "accepted": [
+            "باندا"
+          ],
+          "search": "Panda"
+        },
+        {
+          "answer": "Todo",
+          "accepted": [
+            "تودو",
+            "Aoi Todo",
+            "أوي تودو"
+          ],
+          "search": "Todo"
+        }
+      ]
     },
     {
       "familyKey": "scene-recall",
@@ -2060,7 +2187,7 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           "pictureFraming": "detail"
         }
       ],
-      "capacity": 7,
+      "capacity": 5,
       "answers": [
         {
           "answer": "Gojo",
@@ -2095,28 +2222,105 @@ The supernatural dark fantasy animated by MAPPA strictly covering Season 1, *Juj
           "closeUpPart": "small rimless tinted glasses"
         },
         {
-          "answer": "Choso",
-          "accepted": [
-            "تشوسو"
-          ],
-          "search": "Choso",
-          "closeUpPart": "tired eyes with a dark band across the nose"
-        },
-        {
-          "answer": "Jogo",
-          "accepted": [
-            "جوغو"
-          ],
-          "search": "Jogo",
-          "closeUpPart": "one very large single eye"
-        },
-        {
           "answer": "Megumi",
           "accepted": [
             "ميغومي"
           ],
           "search": "Megumi",
           "closeUpPart": "dark blue narrow eyes under spiky black hair"
+        }
+      ]
+    },
+    {
+      "familyKey": "opening-views",
+      "name": "كم مشاهدة للأوبننق؟",
+      "description": "كم مليون مشاهدة للرفعة الرسمية لأوبننق أيقوني، بتاريخ القراءة. ما يدخل إلا الأوبننق اللي رفعته الرسمية هي الأعلى مشاهدة. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/anime/jujutsu-kaisen/opening-views.json).",
+      "playerSolve": "اسمعه وقدّر كم واحد عاده مثلك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opening-views",
+          "name": "كم مليون؟",
+          "brief": "The views of an iconic opening's official upload on the day they were read.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 2
+        }
+      ],
+      "capacity": 2,
+      "bank": [
+        {
+          "key": "jjk-op-kaikai-kitan",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «Kaikai Kitan» (EVE): 488,857,774 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Kaikai Kitan"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Kaikai Kitan» بنهاية 2026؟",
+          "correctValue": 490,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 1000,
+            "step": 5,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=1tk1pqwrOys",
+              "quote": "廻廻奇譚 - Eve MV: 488857774 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1542180247,
+            "title": "Kaikai Kitan",
+            "singer": "EVE"
+          }
+        },
+        {
+          "key": "jjk-op-specialz",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «SPECIALZ» (King Gnu): 214,848,283 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "SPECIALZ"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«SPECIALZ» بنهاية 2026؟",
+          "correctValue": 215,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 1000,
+            "step": 5,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=fhzKLBZJC3w",
+              "quote": "King Gnu - SPECIALZ: 214848283 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1702823583,
+            "title": "SPECIALZ",
+            "singer": "King Gnu"
+          }
         }
       ]
     }

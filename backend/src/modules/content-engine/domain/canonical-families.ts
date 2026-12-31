@@ -590,6 +590,24 @@ export function parseFamilyBlock(
         }
         answers = parsed.entries;
       }
+      let answersFor: string[] | undefined;
+      if (item.answersFor !== undefined) {
+        const keys: unknown[] = Array.isArray(item.answersFor)
+          ? item.answersFor
+          : [];
+        if (
+          !answers ||
+          !keys.length ||
+          keys.some((key) => typeof key !== 'string' || !key.trim())
+        ) {
+          throw new FamilyResolutionError(
+            'INVALID_FAMILY_ANSWERS',
+            source,
+            `answersFor on family "${familyKey}" must list the mechanic keys its answers hold in`,
+          );
+        }
+        answersFor = keys as string[];
+      }
       // The family's fixed items (family-bank.ts).
       let bank: FamilyBankEntry[] | undefined;
       if (item.bank !== undefined) {
@@ -681,6 +699,7 @@ export function parseFamilyBlock(
         ...(variants?.length ? { variants } : {}),
         ...(capacity !== undefined ? { capacity } : {}),
         ...(answers ? { answers } : {}),
+        ...(answersFor ? { answersFor } : {}),
         ...(bank ? { bank } : {}),
         ...(factRecipe ? { factRecipe } : {}),
         ...(item.photographOnly === true ? { photographOnly: true } : {}),
@@ -733,6 +752,7 @@ export function computeFamilyCatalogDigest(
     // What the engine writes over the model's, and what a picture must be:
     // added only when set, so every other catalog keeps its digest.
     ...(f.answers?.length ? { answers: f.answers } : {}),
+    ...(f.answersFor?.length ? { answersFor: f.answersFor } : {}),
     ...(f.bank?.length ? { bank: f.bank } : {}),
     ...(f.factRecipe ? { factRecipe: f.factRecipe } : {}),
     ...(f.photographOnly ? { photographOnly: true } : {}),
