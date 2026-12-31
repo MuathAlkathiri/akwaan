@@ -23,6 +23,124 @@ export const MINI_SCOPE_NAMES = [
 ];
 
 /**
+ * A World's own challenge and its questions in one Scope. `n()` is a fresh
+ * number, `image()` a servable picture.
+ */
+interface OwnChallenge {
+  mechanic: string;
+  name: string;
+  /** Puzzles are only playable in the World's real Scopes. */
+  scopeSlugs?: readonly string[];
+  items: (tools: {
+    n: () => number;
+    image: () => Record<string, unknown>;
+  }) => Record<string, unknown>[];
+}
+
+const FOUR = ['الهلال', 'النصر', 'الاتحاد', 'الأهلي'].map((label, index) => ({
+  id: `option-${index}`,
+  label: { ar: label },
+}));
+
+export const MINI_OWN_CHALLENGES: Record<string, OwnChallenge> = {
+  anime: {
+    mechanic: 'combo',
+    name: 'عالم الأنمي',
+    items: ({ n, image }) =>
+      [1, 2, 3, 4].flatMap((stage) =>
+        [0, 1].map((copy) => {
+          const id = n();
+          return {
+            prompt: { ar: `وش اسم الشخصية ${id}؟` },
+            ...(copy ? { media: image() } : {}),
+            answerPayload: {
+              mode: ChallengeAnswerMode.MATCH,
+              acceptedAnswers: [`جواب${id}`],
+            },
+            mechanicPayload: { comboStage: stage },
+          };
+        }),
+      ),
+  },
+  food: {
+    mechanic: 'la-tahriqha',
+    name: 'عالم الأكل',
+    items: ({ n }) =>
+      [0, 1].map(() => {
+        const id = n();
+        return {
+          prompt: { ar: `وش مكونات هذا الطبق؟ ${id}` },
+          answerPayload: { mode: ChallengeAnswerMode.LA_TAHRIQHA },
+          mechanicPayload: {
+            variant: 'la-tahriqha',
+            dishName: { ar: `كبسة ${id}` },
+            ingredients: [
+              'أرز',
+              'دجاج',
+              'بصل',
+              'طماطم',
+              'بهار',
+              'معكرونة',
+              'جبن',
+              'زيتون',
+            ].map((label, index) => ({
+              localId: `ingredient-${index + 1}`,
+              label: { ar: label },
+              correct: index < 5,
+            })),
+          },
+        };
+      }),
+  },
+  puzzles: {
+    mechanic: 'moving-xo',
+    name: 'عالم الألغاز',
+    scopeSlugs: [
+      'observation-illusions',
+      'wordplay-letters',
+      'numbers-estimation',
+      'assembly-rotation',
+      'paths-motion',
+    ],
+    items: ({ n, image }) => [
+      ...Array.from({ length: 8 }, (_, copy) => {
+        const id = n();
+        return copy % 2
+          ? {
+              prompt: { ar: `وش الكلمة ${id}؟` },
+              media: image(),
+              answerPayload: {
+                mode: ChallengeAnswerMode.MATCH,
+                // A typed puzzle answer holds no digits.
+                acceptedAnswers: ['مثلث'],
+              },
+            }
+          : {
+              prompt: { ar: `أي واحد المختلف ${id}؟` },
+              media: image(),
+              answerPayload: {
+                mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+                options: FOUR,
+                correctOptionId: `option-${id % 4}`,
+              },
+            };
+      }),
+      {
+        prompt: { ar: `وش هذا الصوت ${n()}؟` },
+        media: {
+          type: ContentMediaType.AUDIO,
+          assets: [{ url: '/uploads/mini/0.mp3', altText: 'مقطع' }],
+        },
+        answerPayload: {
+          mode: ChallengeAnswerMode.MATCH,
+          acceptedAnswers: ['صوت'],
+        },
+      },
+    ],
+  },
+};
+
+/**
  * The football World of «أكوان مصغّر»: القنبلة, مين أقرب, أفضل 5 and اقرأ خصمك
  * with pictures, colours and plain text, and one sound question per Scope that
  * a phones Match must never draw. `picture(n)` names a servable image.
@@ -33,15 +151,19 @@ export async function seedMiniMatchWorld(
   // The real football World's slug, on staging and on production.
   slug = 'test',
   paint?: (url: string) => ClosestColourPaint,
+  /** Another World: its own challenge takes the place of أفضل 5. */
+  own?: OwnChallenge,
+  /** Challenge types already made by another World: a slug is made once. */
+  types: Record<string, string> = {},
 ): Promise<{ worldId: string; scopeIds: string[] }> {
-  const types: Record<string, string> = {};
-  for (const mechanic of [
+  const board = [
     'bomb',
     'closest',
-    'top-5',
+    own?.mechanic ?? 'top-5',
     'read-your-opponent',
-  ] as const) {
-    types[mechanic] = (
+  ];
+  for (const mechanic of board) {
+    types[mechanic] ??= (
       await send('post', '/admin/challenge-types', {
         ...productionMechanicFixture(mechanic),
         status: WorldContentStatus.ACTIVE,
@@ -49,10 +171,10 @@ export async function seedMiniMatchWorld(
     ).id;
   }
   const world = await send('post', '/admin/worlds', {
-    name: 'عالم كرة القدم',
+    name: own?.name ?? 'عالم كرة القدم',
     slug,
   });
-  for (const [index, mechanic] of Object.keys(types).entries()) {
+  for (const [index, mechanic] of board.entries()) {
     await send('post', `/admin/worlds/${world.id}/challenge-configurations`, {
       challengeTypeId: types[mechanic],
       slotKey: Object.values(WorldChallengeSlotKey)[index],
@@ -73,7 +195,7 @@ export async function seedMiniMatchWorld(
   for (const [scopeIndex, name] of MINI_SCOPE_NAMES.entries()) {
     const scope = await send('post', `/admin/worlds/${world.id}/scopes`, {
       name,
-      slug: `${slug}-${scopeIndex}`,
+      slug: own?.scopeSlugs?.[scopeIndex] ?? `${slug}-${scopeIndex}`,
       status: WorldContentStatus.ACTIVE,
     });
     scopeIds.push(scope.id);
@@ -137,7 +259,13 @@ export async function seedMiniMatchWorld(
         },
       },
     });
-    for (let copy = 0; copy < 2; copy += 1) {
+    if (own) {
+      const n = () => (serial += 1);
+      for (const body of own.items({ n, image })) {
+        await item(own.mechanic, body);
+      }
+    }
+    for (let copy = 0; copy < (own ? 0 : 2); copy += 1) {
       await item('top-5', {
         prompt: { ar: `أكثر خمسة هدافين ${serial}` },
         answerPayload: { mode: ChallengeAnswerMode.TOP_5 },
@@ -163,9 +291,7 @@ export async function seedMiniMatchWorld(
         ...(copy ? { media: image() } : {}),
         answerPayload: {
           mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
-          options: ['الهلال', 'النصر', 'الاتحاد', 'الأهلي'].map(
-            (label, index) => ({ id: `option-${index}`, label: { ar: label } }),
-          ),
+          options: FOUR,
           correctOptionId: `option-${serial % 4}`,
         },
       });

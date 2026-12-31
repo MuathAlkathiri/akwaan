@@ -8,10 +8,20 @@ import { MatchScreens, MatchStage, MatchStatus } from './match.constants';
 
 /**
  * Worlds that can be played this way. The rest read «قريب» on the page.
- * `test` is football: the slug its World was created with, and still has on
- * staging and production (`authoring-target-aliases.ts`). `world` is Countries.
+ * A World's slug differs between databases: most were created before they had
+ * a real one (football is `test`, `authoring-target-aliases.ts`). So each is
+ * named by every slug it may carry, and one that is missing stays closed.
  */
-export const MINI_MATCH_WORLD_SLUGS: readonly string[] = ['test', 'world'];
+export const MINI_MATCH_WORLD_SLUGS: readonly string[] = [
+  'test', // كرة القدم
+  'anime',
+  'world-1785615381449', // الأنمي
+  'food', // الأكل on staging
+  'world-1796835723444', // الأكل on production
+  'puzzles',
+  'world-1786388973542', // الألغاز
+  'world', // الدول
+];
 
 /** A player gone this long pauses the challenge. */
 export const MINI_MATCH_AWAY_PAUSE_MS = 10_000;

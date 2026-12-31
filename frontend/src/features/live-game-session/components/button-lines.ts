@@ -27,6 +27,11 @@ export const BUTTON_LINES = {
     travelFinish: "رائد يقرأ اللي كتبته بس",
     travelLock: "ما تقدر تغيّره بعدها",
     travelLockEarly: "ما تقدر تغيّره، والنقاط تنقص مع كل رسالة",
+    comboAnswer: "لو غلط، يروح رصيدك كله",
+    comboFirstAnswer: "لو غلط، تخلص جولتك",
+    comboForce: "لو جاوب الخصم صح، ينجبر على سؤال زيادة",
+    dishLock: "وحدة غلط وينحرق الطبق",
+    xoAnswer: "لو صح، تحط علامتك",
   },
   team: {
     bombThrow: "لو جوابكم صح، تروح لهم",
@@ -46,6 +51,11 @@ export const BUTTON_LINES = {
     travelFinish: "رائد يقرأ اللي كتبته بس",
     travelLock: "ما تقدرون تغيّرونه بعدها",
     travelLockEarly: "ما تقدرون تغيّرونه، والنقاط تنقص مع كل رسالة",
+    comboAnswer: "لو غلط، يروح رصيدكم كله",
+    comboFirstAnswer: "لو غلط، تخلص جولتكم",
+    comboForce: "لو جاوبوا صح، ينجبرون على سؤال زيادة",
+    dishLock: "وحدة غلط وينحرق الطبق",
+    xoAnswer: "لو صح، تحطون علامتكم",
   },
 } as const satisfies Record<"one" | "team", Record<string, string>>;
 
@@ -58,12 +68,25 @@ export const ryoChangeLine = (becomes: string) =>
 export const ryoReadLine = (lines: ButtonLines, read: RyoDecision) =>
   read === "steal" ? lines.ryoYes : lines.ryoNo;
 
+/** «ثبّتوا»: what is kept, counted, and that the run ends. */
+export const comboKeepLine = (one: boolean, points: string) =>
+  one
+    ? `تاخذ ${points} وتخلص جولتك`
+    : `تاخذون ${points} وتخلص جولتكم`;
+
+/** «كمّلوا»: what the balance becomes, either way. */
+export const comboGoOnLine = (stake: number) =>
+  `صح تصير ${stake + 1}، غلط تروح كلها`;
+
 /**
  * True where one player is a whole side: set by the phone's shell for a game
  * with no TV, and by the solo trial.
  */
 const OnePlayerContext = createContext(false);
 export const OnePlayerProvider = OnePlayerContext.Provider;
+
+/** Whether whoever holds this phone is a whole side. */
+export const useOnePlayer = () => useContext(OnePlayerContext);
 
 export function useButtonLines(): ButtonLines {
   return BUTTON_LINES[useContext(OnePlayerContext) ? "one" : "team"];

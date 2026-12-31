@@ -94,6 +94,8 @@ Each stage is its own PR to staging, tried by the owner on two real phones befor
 2. **«لحالك» against مقمق**, كرة القدم only. The old trial stays until this is good, then goes.
 3. **Sending your game**, with the ranking.
 4. **More Worlds**, once the owner is happy with football: الألعاب، الأنمي، الأكل، الحيوانات، الألغاز، الدول, then الأفلام والأغاني, whose challenges need more.
+   - الأنمي، الأكل، الألغاز: built 2026-12-31, waiting for the owner's review. A World opens by any slug it may carry (`MINI_MATCH_WORLD_SLUGS`); a missing one stays «قريب».
+   - A challenge that draws a question per turn (إكس أو، المرحلة) must leave sound and clips out in its own draw too, not only at the launch.
 5. **Camera and mic: set aside.** Not started, and no room is prepared for it in the code.
 
 `/try` changes for the public only when stages 1 and 2 are both good, so nobody who comes alone finds an empty page.
