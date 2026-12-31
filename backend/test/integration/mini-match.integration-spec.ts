@@ -424,6 +424,8 @@ describe('mini match', () => {
     ['anime', 'world-1785615381449'],
     ['food', 'food'],
     ['puzzles', 'world-1786388973542'],
+    ['games', 'world-1785784447249'],
+    ['animals', 'animals'],
   ])(
     'opens %s with four Scopes that can play all four challenges',
     async (key, slug) => {

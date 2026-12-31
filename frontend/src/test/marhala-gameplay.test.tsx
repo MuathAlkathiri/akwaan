@@ -731,14 +731,14 @@ describe("the active team's phone", () => {
     );
     expect(screen.getByTestId("marhala-phone-level")).toBeInTheDocument();
     const easy = screen.getByTestId("marhala-difficulty-easy");
-    expect(easy).toHaveTextContent("النرد 1 أو 2");
+    expect(easy).toHaveTextContent("لو صح، تتقدمون 1 أو 2");
     // From 5: سهل reaches 6 or 7.
     expect(easy).toHaveTextContent("67");
     expect(screen.getByTestId("marhala-difficulty-medium")).toHaveTextContent(
-      "النرد 2 إلى 4",
+      "لو صح، تتقدمون 2 إلى 4",
     );
     const hard = screen.getByTestId("marhala-difficulty-hard");
-    expect(hard).toHaveTextContent("النرد 4 إلى 6");
+    expect(hard).toHaveTextContent("لو صح، تتقدمون 4 إلى 6");
     // Station 10 is a ladder: said by its kind, not only its colour.
     expect(hard.querySelector("[data-kind='up']")).toHaveTextContent("10");
     // The phone is an input surface: no board on it.
@@ -1209,7 +1209,7 @@ describe("multimodal question presentation (image, audio, text)", () => {
         )}
       />,
     );
-    expect(questionImage()).toHaveAttribute(
+    expect(screen.getByTestId("marhala-question-image")).toHaveAttribute(
       "src",
       "https://media.akwaan.com/images/tracer.webp",
     );

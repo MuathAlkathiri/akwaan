@@ -133,12 +133,45 @@ export function marhalaCurrentBeat(
   return marhalaBeatAt(turn, serverNowMs - Date.parse(turn.resolvedAt));
 }
 
+/** A resolved turn as the board draws it: who moves, where, and how. */
+export function marhalaBeatOnBoard(view: MarhalaView, beat: MarhalaBeat) {
+  const mover = beat.turn.teamId;
+  const at = marhalaBeatPosition(beat);
+  const motion: MarhalaTokenMotion | undefined =
+    beat.kind === "hop"
+      ? "hop"
+      : beat.kind === "effect"
+        ? beat.tile === "boost"
+          ? "ladder"
+          : "slide"
+        : undefined;
+  const steps =
+    beat.kind === "hop"
+      ? beat.step
+      : beat.kind === "effect" || beat.kind === "settled"
+        ? Math.max(0, beat.base - beat.from)
+        : undefined;
+  const from = beat.kind === "miss" ? 0 : beat.from;
+  return {
+    positions: at === undefined ? view.positions : { ...view.positions, [mover]: at },
+    movingTeamId: mover,
+    ...(motion ? { motion } : {}),
+    ...(steps !== undefined
+      ? { trail: Array.from({ length: steps + 1 }, (_u, i) => from + i) }
+      : {}),
+    ...(beat.kind === "effect"
+      ? { route: { from: beat.base, to: beat.to } }
+      : {}),
+  };
+}
+
 /**
  * «المرحلة»'s sounds on the room's screen: the count, a new question, the
  * verdict, the dice, a hop per station (`i` = the step), the ladder and the
- * slide. Only changes this screen saw are heard; phones never sound.
+ * slide. Only changes this screen saw are heard. A phone sounds them only in a
+ * game with no TV (`usePlaySound`).
  */
-function useMarhalaTvSounds(input: {
+export function useMarhalaTvSounds(input: {
   enabled: boolean;
   view: MarhalaView;
   beat: MarhalaBeat | undefined;
@@ -271,26 +304,6 @@ function MarhalaScreenBody({
   if (beat) {
     const turn = beat.turn;
     const mover = turn.teamId;
-    const positions = { ...view.positions };
-    const at = marhalaBeatPosition(beat);
-    if (at !== undefined) positions[mover] = at;
-    const motion: MarhalaTokenMotion | undefined =
-      beat.kind === "hop"
-        ? "hop"
-        : beat.kind === "effect"
-          ? beat.tile === "boost"
-            ? "ladder"
-            : "slide"
-          : undefined;
-    const trail =
-      beat.kind === "hop"
-        ? Array.from({ length: beat.step + 1 }, (_u, i) => beat.from + i)
-        : beat.kind === "effect" || beat.kind === "settled"
-          ? Array.from(
-              { length: Math.max(0, beat.base - beat.from) + 1 },
-              (_u, i) => beat.from + i,
-            )
-          : undefined;
     const reveal = view.revealQuestion;
     const answer = turn.correctAnswer;
     const options = reveal?.options;
@@ -423,13 +436,7 @@ function MarhalaScreenBody({
             board={
               <MarhalaBoard
                 teams={boardTeams}
-                positions={positions}
-                movingTeamId={mover}
-                {...(motion ? { motion } : {})}
-                {...(trail ? { trail } : {})}
-                {...(beat.kind === "effect"
-                  ? { route: { from: beat.base, to: beat.to } }
-                  : {})}
+                {...marhalaBeatOnBoard(view, beat)}
                 reducedMotion={reducedMotion}
               />
             }
@@ -630,7 +637,7 @@ function MarhalaScreenBody({
   );
 }
 
-function marhalaPromptTextOf(
+export function marhalaPromptTextOf(
   reveal: MarhalaView["revealQuestion"],
 ): string | undefined {
   const prompt = reveal?.prompt as unknown;

@@ -46,6 +46,27 @@ describe('the questions a Match without a TV may draw', () => {
     expect(onPhones.contentItemCount).toBe(10);
   });
 
+  // المرحلة draws each question in its turn, so a launch counted nothing; on
+  // phones four Scopes that cannot fill one race are not offered.
+  it('asks a challenge that draws in play for one play’s questions', () => {
+    const onDemand = {
+      contentItemCount: 0,
+      typicalContentItemCount: 10,
+      requiresPhones: true,
+    };
+    expect(requirementsOnScreens(onDemand, 'phones')).toMatchObject({
+      contentItemCount: 0,
+      minimumUsableContentItems: 10,
+    });
+    expect(
+      requirementsOnScreens(
+        { ...onDemand, minimumUsableContentItems: 24 },
+        'phones',
+      ).minimumUsableContentItems,
+    ).toBe(24);
+    expect(onPhones.minimumUsableContentItems).toBeUndefined();
+  });
+
   it('changes nothing for a TV', () => {
     expect(requirementsOnScreens(base, 'tv')).toBe(base);
   });
