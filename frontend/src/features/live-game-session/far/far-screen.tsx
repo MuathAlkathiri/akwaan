@@ -10,6 +10,12 @@ import { useHostSoundUnlock } from "../match/components/host-sound";
 import { MatchShell } from "../match/components/match-shell";
 import { MatchStageRouter } from "../match/match-stage-router";
 import type { ViewerClosed } from "../realtime/live-session-socket";
+import {
+  onAPhone,
+  useCopyBoard,
+  useCopyBridge,
+  useCopyProblem,
+} from "./copy-bridge";
 import { FarProblemScreen } from "./far-problem";
 import { installPageSound } from "./page-sound";
 import { useWatchedRoom } from "./use-watched-room";
@@ -46,6 +52,11 @@ export function FarScreen({ token }: { token: string }) {
   }, [token]);
 
   const reason = closed ?? problem;
+  useCopyProblem(reason);
+  // On a phone the page around the copy says it, where it can be pressed.
+  if (reason && onAPhone()) {
+    return <div className="min-h-dvh bg-[var(--look-ground)]" />;
+  }
   if (reason) {
     return (
       <FarProblemScreen
@@ -89,6 +100,10 @@ function Copy({
 export function CopyStage() {
   const { snapshot } = useLiveSession();
   useHostSoundUnlock();
+  useCopyBridge();
+  useCopyBoard(
+    snapshot?.match?.stage.key === "challenge" ? snapshot.gameplay : undefined,
+  );
   // A screen nobody touches would dim in the middle of a question.
   useScreenAwake();
   return (

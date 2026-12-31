@@ -5,7 +5,7 @@ import type { ViewerClosed } from "../realtime/live-session-socket";
 import { FarState } from "./far-state";
 import type { FarProblem } from "./use-watched-room";
 
-const COPY: Record<
+export const FAR_PROBLEMS: Record<
   FarProblem | ViewerClosed,
   { title: string; line: string; again?: string }
 > = {
@@ -47,7 +47,7 @@ export function FarProblemScreen({
   problem: FarProblem | ViewerClosed;
   onAgain: () => void;
 }) {
-  const { title, line, again } = COPY[problem];
+  const { title, line, again } = FAR_PROBLEMS[problem];
   return (
     <FarState title={title} line={line}>
       {again && <LookButton onClick={onAgain}>{again}</LookButton>}

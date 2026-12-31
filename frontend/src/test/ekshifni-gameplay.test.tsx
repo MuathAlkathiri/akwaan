@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { EkshifniGameplayPanel } from "@/features/live-game-session/components/ekshifni-gameplay-panel";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
+import { FarViewProvider } from "@/features/live-game-session/far/far-view";
 import { EKSHIFNI_OBSCURATION } from "@/components/akwaan/ekshifni-board";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
@@ -474,5 +475,133 @@ describe("اكشفني on a player's phone", () => {
     const frame = screen.getByTestId("challenge-frame");
     expect(frame).toHaveTextContent("الصورة 1 من 3");
     expect(frame).not.toHaveTextContent("اكشفني");
+  });
+});
+
+describe("اكشفني on the phone of a player who is not in the room", () => {
+  const SHAPES = Object.fromEntries(
+    [1, 2, 3, 4, 5, 6].map((n) => [`r${n}`, region(n).shape]),
+  );
+  const renderFar = (
+    over: Record<string, unknown> = {},
+    view: { copyUp: boolean; imageIndex?: number } = { copyUp: false },
+  ) => {
+    const cmd = vi.fn();
+    render(
+      <LiveSessionContext.Provider value={context(cmd)}>
+        <FarViewProvider
+          value={{
+            copyUp: view.copyUp,
+            board: {
+              runtimeId: "runtime-1",
+              imageIndex: view.imageIndex ?? 0,
+              url: IMAGE,
+              shapes: SHAPES,
+            },
+          }}
+        >
+          <MobileGameplayShell participantId="p-1">
+            <EkshifniGameplayPanel
+              runtime={runtimeOf(phoneState(over))}
+              actor="participant"
+            />
+          </MobileGameplayShell>
+        </FarViewProvider>
+      </LiveSessionContext.Provider>,
+    );
+    return cmd;
+  };
+
+  it("opens a region by pressing it on the picture", () => {
+    const cmd = renderFar();
+    expect(screen.getByTestId("ekshifni-board")).toHaveAttribute(
+      "data-obscured",
+      "true",
+    );
+    expect(document.body).not.toHaveTextContent("الشاشة الكبيرة");
+    fireEvent.click(screen.getByRole("button", { name: "اكشف المنطقة 3" }));
+    expect(cmd).toHaveBeenCalledWith(
+      "gameplay-command",
+      expect.objectContaining({
+        commandType: "reveal-ekshifni-region",
+        payload: { regionId: "r3" },
+      }),
+    );
+  });
+
+  it("clears only the regions the room has opened", () => {
+    renderFar({
+      regionsJson: JSON.stringify(
+        [1, 2, 3, 4, 5, 6].map((n) => phoneRegion(n, n === 2)),
+      ),
+      revealedRegionIdsJson: JSON.stringify(["r2"]),
+    });
+    expect(screen.getAllByTestId(/^ekshifni-window-/)).toHaveLength(1);
+    expect(screen.getByTestId("ekshifni-window-2")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "اكشف المنطقة 2" })).toBeNull();
+  });
+
+  it("answers while the other team chooses, and presses no region", () => {
+    const cmd = renderFar({ canReveal: false, hasInitiative: false });
+    expect(screen.queryByRole("button", { name: /اكشف المنطقة/ })).toBeNull();
+    fireEvent.change(screen.getByTestId("ekshifni-answer-input"), {
+      target: { value: "فلان" },
+    });
+    fireEvent.click(screen.getByTestId("ekshifni-answer-submit"));
+    expect(cmd).toHaveBeenCalledWith(
+      "gameplay-command",
+      expect.objectContaining({
+        commandType: "submit-ekshifni",
+        payload: { answer: "فلان" },
+      }),
+    );
+  });
+
+  it("keeps the picture while a wrong answer is waited out", () => {
+    renderFar({ canReveal: false, canAnswer: false });
+    expect(screen.getByTestId("ekshifni-board")).toBeInTheDocument();
+    expect(screen.getByTestId("ekshifni-answer-locked")).toHaveTextContent(
+      "جوابكم ما كان صح",
+    );
+    expect(screen.queryByTestId("ekshifni-answer-input")).toBeNull();
+  });
+
+  it("leaves the list of answers to the copy over the result", () => {
+    renderFar(
+      {
+        phase: "resolved",
+        canReveal: false,
+        canAnswer: false,
+        revealJson: JSON.stringify({
+          imageIndex: 0,
+          identity: CELEBRITY,
+          value: 4,
+          winnerTeamId: A,
+          resolvedBy: "answer",
+          attempts: [{ teamId: B, answer: "شخص ثاني", correct: false }],
+          points: {},
+          revealedRegionIds: [],
+        }),
+      },
+      { copyUp: true },
+    );
+    expect(screen.getByTestId("ekshifni-reveal")).toHaveTextContent(CELEBRITY);
+    expect(document.body).not.toHaveTextContent("شخص ثاني");
+  });
+
+  it("gives the numbers when the picture did not load", () => {
+    const cmd = renderFar();
+    fireEvent.error(screen.getByTestId("ekshifni-board-base"));
+    fireEvent.click(screen.getByTestId("ekshifni-pick-4"));
+    expect(cmd).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["under the TV's copy", { copyUp: true }],
+    ["with the picture before this one", { copyUp: false, imageIndex: 2 }],
+  ])("never draws it %s, nor says it is on a screen elsewhere", (_, view) => {
+    renderFar({}, view);
+    expect(screen.queryByTestId("ekshifni-board")).toBeNull();
+    expect(document.body).not.toHaveTextContent("الشاشة الكبيرة");
   });
 });

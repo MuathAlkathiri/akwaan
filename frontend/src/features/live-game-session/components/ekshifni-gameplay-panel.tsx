@@ -31,6 +31,12 @@ import {
   readEkshifniView,
   type EkshifniRegionView,
 } from "../match/ekshifni.presentation";
+import { useFarBoard, useFarView } from "../far/far-view";
+import {
+  QuestionLine,
+  QuestionTitle,
+} from "../match/components/stage/question-frame";
+import { EkshifniPhoneScreen } from "./ekshifni-phone-screen";
 import { WatchOnly } from "./watch-only";
 import { WatchTheTv } from "../match/components/watch-the-tv";
 import { PERSON_PHRASES } from "../match/person-phrases";
@@ -210,21 +216,24 @@ export function EkshifniGameplayPanel({
     )?.displayName ?? "زميلكم";
   const step = `الصورة ${view.imageNumber} من ${view.imageCount}`;
 
+  const farPhone = useFarView() !== undefined;
   const reveal = view.phase === "resolved" && view.reveal && (
     <section className="akwaan-rise space-y-3" data-testid="ekshifni-reveal">
       <ResolutionReveal title={view.reveal.identity} compact={phone}>
-        {view.reveal.attempts.map((attempt, index) => (
-          <ResolutionAnswerRow
-            key={`${index}:${attempt.teamId}`}
-            // Which attempt was which, so the room reads the race off the
-            // card instead of inferring it from who scored.
-            label={`${teamName(attempt.teamId)} · ${
-              attempt.correct ? "جاوبوا صح" : "جاوبوا غلط"
-            }`}
-          >
-            {attempt.answer}
-          </ResolutionAnswerRow>
-        ))}
+        {/* The copy over a far phone already lists them. */}
+        {!farPhone &&
+          view.reveal.attempts.map((attempt, index) => (
+            <ResolutionAnswerRow
+              key={`${index}:${attempt.teamId}`}
+              // Which attempt was which, so the room reads the race off the
+              // card instead of inferring it from who scored.
+              label={`${teamName(attempt.teamId)} · ${
+                attempt.correct ? "جاوبوا صح" : "جاوبوا غلط"
+              }`}
+            >
+              {attempt.answer}
+            </ResolutionAnswerRow>
+          ))}
         <ResolutionOutcome>
           {view.reveal.winnerTeamId
             ? `${teamName(view.reveal.winnerTeamId)} · +${view.reveal.value}`
@@ -295,6 +304,79 @@ export function EkshifniGameplayPanel({
       </div>
     </section>
   );
+
+  const board = useFarBoard(runtime, view.imageIndex);
+  if (phone && playing && board) {
+    const opens = view.canReveal && mayReveal && can("reveal-ekshifni-region");
+    const answers = view.canAnswer && mayAnswer && can("submit-ekshifni");
+    const newest = view.revealedRegionIds.at(-1);
+    const busy = !live || Boolean(sending);
+    return (
+      <EkshifniPhoneScreen
+        url={board.url}
+        regions={view.regions.map((region) => {
+          const shape = board.shapes[region.id];
+          return shape ? { ...region, shape } : region;
+        })}
+        {...(newest ? { newestRegionId: newest } : {})}
+        numbers={
+          <RegionNumbers
+            regions={view.regions}
+            {...(opens ? { onPick: pick } : {})}
+            disabled={busy}
+          />
+        }
+        step={step}
+        value={view.currentValue}
+        choice={
+          opens
+            ? {
+                title: "اكشف منطقة",
+                line: `الدور عليكم${
+                  view.currentValue > 1
+                    ? ` · تنزل القيمة إلى ${view.currentValue - 1}`
+                    : ""
+                }`,
+              }
+            : view.canReveal
+              ? {
+                  title: (
+                    <>
+                      {PERSON_PHRASES.choice} <bdi>{holderName}</bdi>
+                    </>
+                  ),
+                }
+              : {
+                  title: "الخصم يختارون المنطقة الجاية",
+                  ...(answers ? { line: "الإجابة مفتوحة لكم في أي وقت" } : {}),
+                }
+        }
+        {...(opens ? { onPick: pick } : {})}
+        busy={busy}
+        {...(answers
+          ? {
+              answer: {
+                value: answer,
+                onChange: setAnswer,
+                onSubmit: submit,
+                sending: sending === "answer",
+              },
+            }
+          : {})}
+      >
+        {view.canAnswer ? (
+          <QuestionLine testId="ekshifni-answer-teammate">
+            {PERSON_PHRASES.decision} <bdi>{holderName}</bdi>، وأنتم تتابعون
+          </QuestionLine>
+        ) : (
+          <div data-testid="ekshifni-answer-locked">
+            <QuestionTitle>جوابكم ما كان صح</QuestionTitle>
+            <QuestionLine>ترجع لكم الإجابة بعد حركة الخصم.</QuestionLine>
+          </div>
+        )}
+      </EkshifniPhoneScreen>
+    );
+  }
 
   if (phone && playing && !view.canReveal && !view.canAnswer) {
     return (
@@ -385,9 +467,11 @@ export function EkshifniGameplayPanel({
                     <RegionNumbers regions={view.regions} />
                   </>
                 )}
-                <p className="text-center text-small text-brand-slate">
-                  الصورة على الشاشة الكبيرة بس.
-                </p>
+                {!farPhone && (
+                  <p className="text-center text-small text-brand-slate">
+                    الصورة على الشاشة الكبيرة بس.
+                  </p>
+                )}
               </div>
 
               {view.canAnswer && (mayAnswer ? can("submit-ekshifni") : true) ? (

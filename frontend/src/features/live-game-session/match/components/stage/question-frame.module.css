@@ -760,3 +760,43 @@
   box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.22);
   color: var(--look-lavender);
 }
+
+/* ── under the TV's copy (a far player's phone) ────────────────────────── */
+/* The copy has the stage's place: what the stage would say stands in one short
+   band under it, without its picture, and the sheet has the rest. With only a
+   button under it, or nothing, the band is what fills the page. */
+:global([data-far-copy="up"]) .frame:has(.zone) .stage {
+  flex: 0 1 auto;
+}
+:global([data-far-copy="up"]) .stage .picture {
+  display: none;
+}
+:global([data-far-copy="up"]) .middle {
+  gap: 6px;
+  padding: 8px 16px 34px;
+}
+:global([data-far-copy="up"]) .frame:has([data-timer="true"]) .middle {
+  padding-bottom: 46px;
+}
+:global([data-far-copy="up"]) .frame:has([data-seam="bomb"]) .middle {
+  padding-bottom: 82px;
+}
+:global([data-far-copy="up"]) .stage .character {
+  display: none;
+}
+:global([data-far-copy="up"]) .stage .prompt,
+:global([data-far-copy="up"]) .stage .title {
+  font-size: 20px;
+  line-height: 1.4;
+}
+:global([data-far-copy="up"]) .sheet:has(.zone) {
+  min-height: 0;
+  flex: 1 0 auto;
+}
+:global([data-far-copy="up"]) .sheet[data-solo="false"] .zone {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+:global([data-far-copy="up"]) .sheet[data-timer="true"] .zone {
+  padding-top: 42px;
+}

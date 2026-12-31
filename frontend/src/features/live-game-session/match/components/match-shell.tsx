@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { TurnSlotContext } from "./turn-slot";
 import { BoardLateJoin, CopyLateJoin } from "./board-late-join";
+import { onAPhone } from "../../far/copy-bridge";
 import { PageSoundButton } from "../../far/page-sound-button";
 import { DeciderSlotContext } from "./stage/decider-highlight";
 import { ArrowLeftRight } from "lucide-react";
@@ -316,7 +317,7 @@ export function MatchShell({
                       </p>
                     )}
                     {showCaptain && <CaptainControl />}
-                    {watchOnly && <PageSoundButton />}
+                    {watchOnly && !onAPhone() && <PageSoundButton />}
                   </div>
                 ),
               }
