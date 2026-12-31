@@ -30,6 +30,10 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.answer > span:only-child {
+  flex: 1;
+  text-align: center;
+}
 .answer > i {
   display: grid;
   width: 38px;

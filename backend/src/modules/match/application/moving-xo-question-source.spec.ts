@@ -32,6 +32,7 @@ function harness(
     boundToMovingXo?: boolean;
     /** Makes the Match a replay whose position showed these, in order. */
     replay?: string[];
+    screens?: 'tv' | 'phones';
   } = {},
 ): Harness {
   const reserved: string[][] = [];
@@ -55,6 +56,7 @@ function harness(
           occurrences: [{ index: 0, worldId: 'world-1' }],
           selectedScopeIds: () => ['scope-1'],
           isReplay: options.replay !== undefined,
+          screens: options.screens ?? 'tv',
           unifiedBoard: () => [
             {
               occurrenceIndex: 0,
@@ -131,6 +133,33 @@ const request = {
 };
 
 describe('MovingXoQuestionSourceProvider', () => {
+  // The turn's draw is its own, long after the launch counted the pool.
+  it.each([
+    ['tv', true],
+    ['phones', false],
+  ] as const)(
+    'with %s screens, a sound puzzle is drawn: %s',
+    async (screens, drawn) => {
+      const { provider, selected } = harness({ screens });
+      await provider.draw(request);
+      const { isPlayableItem } = selected[0].requirements as {
+        isPlayableItem: (item: unknown) => boolean;
+      };
+      const puzzle = (media: unknown) =>
+        isPlayableItem({
+          ...validItem({}),
+          id: 'item-1',
+          scopeId: 'scope-1',
+          scopeSlug: 'wordplay-letters',
+          media,
+        });
+      expect(puzzle(null)).toBe(true);
+      expect(
+        puzzle({ type: 'audio', assets: [{ url: '/a.mp3', altText: 'مقطع' }] }),
+      ).toBe(drawn);
+    },
+  );
+
   it('draws, reserves and hydrates exactly one item', async () => {
     const { provider, reserved, selected } = harness();
     const outcome = await provider.draw(request);

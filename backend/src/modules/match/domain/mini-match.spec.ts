@@ -20,9 +20,20 @@ const storedSlug = (key: string): string =>
   ) ?? key;
 
 describe('the Worlds a mini match opens', () => {
-  it('is football, by the slug its World really has', () => {
+  it('are these, by every slug their World may really have', () => {
     expect(storedSlug('football')).toBe('test');
-    expect(MINI_MATCH_WORLD_SLUGS).toEqual([storedSlug('football')]);
+    expect([...MINI_MATCH_WORLD_SLUGS].sort()).toEqual(
+      [
+        storedSlug('football'),
+        'anime',
+        storedSlug('anime'),
+        'food',
+        // Production's own; the alias table finds that World by its name.
+        'world-1796835723444',
+        'puzzles',
+        storedSlug('puzzles'),
+      ].sort(),
+    );
   });
 });
 
