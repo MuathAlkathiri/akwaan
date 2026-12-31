@@ -40,10 +40,10 @@ export function UnifiedPreflightStage({
   /** Present on a phone: whose phone this is, so it can say so. */
   participantId?: string;
 }) {
-  const { snapshot, resync, setMatchDouble } = useLiveSession();
+  const { snapshot, resync, setMatchDouble, watchOnly } = useLiveSession();
   // A phone renders this stage too, and it has no user session: fetching the
   // catalog from a participant surface 401s and bounces the player to /login.
-  const worlds = usePlayableWorlds(actor === "controller");
+  const worlds = usePlayableWorlds(actor === "controller" || watchOnly);
   const showsLobby = useChallengeLobby(actor);
   const [launching, setLaunching] = useState(false);
   const [cancelling, setCancelling] = useState(false);
@@ -137,7 +137,7 @@ export function UnifiedPreflightStage({
     );
   }
 
-  if (actor !== "controller") {
+  if (actor !== "controller" && !showsLobby) {
     return <PreflightWaiting preflight={preflight} />;
   }
 

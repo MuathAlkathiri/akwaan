@@ -59,7 +59,7 @@ import type {
 export const BoardBackdropSlotContext = createContext<HTMLElement | null>(null);
 
 export function UnifiedBoard({ actor }: { actor: MatchActor }) {
-  const { snapshot, resync } = useLiveSession();
+  const { snapshot, resync, watchOnly } = useLiveSession();
   const [pending, setPending] = useState<string>();
   const [error, setError] = useState<string>();
   // Fixed per chosen position, so a retry of the same click is a replay to the
@@ -172,9 +172,9 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
   const isController = actor === "controller";
   const board = unified.board;
   // The server's own answer to "may the host start anything right now".
-  const selectionOpen = match.availableActions.includes(
-    "match:launch-challenge",
-  );
+  // A copy of the TV is told of no action, and shows whose turn it is anyway.
+  const selectionOpen =
+    watchOnly || match.availableActions.includes("match:launch-challenge");
   // One challenge waits on the board: it is finished before another opens.
   const somethingPaused = board.positions.some((position) =>
     Boolean(position.pausedAt),
@@ -429,7 +429,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
           backdropSlot,
         )}
 
-      {!isController && board.positions.length > 0 && (
+      {!isController && !watchOnly && board.positions.length > 0 && (
         <p className="m-0 p-2 text-center text-body text-[color:var(--look-on-soft)]">
           بانتظار المتحكّم لاختيار التحدي التالي.
         </p>

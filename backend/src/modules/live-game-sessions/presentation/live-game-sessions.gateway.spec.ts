@@ -85,6 +85,8 @@ describe('LiveGameSessionsGateway', () => {
       noOp as never,
       new PresenceConnectionRegistry(),
       observers as never,
+      {} as never,
+      {} as never,
     );
     const client = {
       data: {

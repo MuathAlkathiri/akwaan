@@ -13,6 +13,20 @@ declare module "axios" {
 
 let redirectingToLogin = false;
 
+let watchToken: string | undefined;
+
+/**
+ * This page only watches a match (`/far/<token>/screen`): whatever it asks of
+ * a match it asks with the link's own token, never with the sign-in of whoever
+ * opened it, and it can only read. Returns the way back.
+ */
+export function watchOnlyClient(token: string): () => void {
+  watchToken = token;
+  return () => {
+    if (watchToken === token) watchToken = undefined;
+  };
+}
+
 const apiClient: AxiosInstance = axios.create({
   baseURL: runtimeConfig.apiBaseUrl,
   headers: {
@@ -27,6 +41,15 @@ apiClient.interceptors.request.use(
       const token = authStorage.getToken();
       if (token && !config.headers.Authorization) {
         config.headers.Authorization = `Bearer ${token}`;
+      }
+      if (watchToken) {
+        if ((config.method ?? "get").toLowerCase() !== "get") {
+          return Promise.reject(new Error("This page can only watch"));
+        }
+        if (config.url?.startsWith("/live-game-sessions/")) {
+          config.headers.Authorization = `Bearer ${watchToken}`;
+          config.skipAuthRedirect = true;
+        }
       }
     }
 

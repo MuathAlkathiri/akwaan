@@ -14,6 +14,14 @@ import {
   type SnapshotRevisions,
 } from "./snapshot-revisions";
 
+/** Why a copy of the TV stopped, or never opened. */
+export type ViewerClosed = "off" | "replaced" | "full" | "over";
+
+function viewerRefusal(code: string): ViewerClosed {
+  if (code === "VIEWER_LIMIT") return "full";
+  return code === "VIEWER_MATCH_OVER" ? "over" : "off";
+}
+
 type SnapshotListener = (snapshot: LiveSessionSnapshot) => void;
 
 /** Long enough for the resynced snapshot to arrive, short enough to feel instant. */
@@ -146,6 +154,8 @@ export class LiveSessionSocket {
     onResyncing?: () => void;
     shouldRecoverMatch?: (event: MatchChangedEvent) => boolean;
     participant?: boolean;
+    /** A copy of the TV: it only watches, and is told why it was closed. */
+    viewer?: { copyId: string; onClosed: (reason: ViewerClosed) => void };
     /** «رسمسح» only: the live drawing's messages, outside every snapshot. */
     onDrawing?: (event: string, args: unknown[]) => void;
   }): void {
@@ -153,7 +163,10 @@ export class LiveSessionSocket {
     this.sessionId = input.sessionId;
     input.onConnection("connecting");
     const socket = io(`${runtimeConfig.apiBaseUrl}/live-game-sessions`, {
-      auth: { token: input.token },
+      auth: {
+        token: input.token,
+        ...(input.viewer ? { copyId: input.viewer.copyId } : {}),
+      },
       transports: ["websocket"],
       reconnection: true,
     });
@@ -219,12 +232,23 @@ export class LiveSessionSocket {
     socket.on("connect", () => {
       recoveryRequested = false;
       input.onConnection("connected");
-      socket.emit(
-        input.participant
-          ? "live-session:participant-subscribe"
-          : "live-session:subscribe",
-        { sessionId: input.sessionId },
-      );
+      if (input.viewer) {
+        const { onClosed } = input.viewer;
+        socket.emit(
+          "live-session:view",
+          { sessionId: input.sessionId },
+          (ack?: { code?: string }) => {
+            if (ack?.code) onClosed(viewerRefusal(ack.code));
+          },
+        );
+      } else {
+        socket.emit(
+          input.participant
+            ? "live-session:participant-subscribe"
+            : "live-session:subscribe",
+          { sessionId: input.sessionId },
+        );
+      }
       if (input.participant && !this.heartbeat) {
         this.heartbeat = window.setInterval(
           () =>
@@ -279,7 +303,14 @@ export class LiveSessionSocket {
         socket.disconnect();
       },
     );
+    socket.on(
+      "live-session:viewer-closed",
+      (payload?: { reason?: ViewerClosed }) =>
+        input.viewer?.onClosed(payload?.reason ?? "off"),
+    );
     socket.on("connect_error", (error) => {
+      // Refused, not unreachable: Socket.IO tries the second again by itself.
+      if (input.viewer && !socket.active) input.viewer.onClosed("off");
       input.onConnection("error");
       input.onError({ code: "CONNECTION_ERROR", message: error.message });
     });
@@ -361,6 +392,9 @@ export class LiveSessionSocket {
       "live-session:submission-changed",
       "live-session:interaction-resolved",
       "live-session:interaction-expired",
+      // The TV and the phones learn that a question started from the reply to
+      // their own «ready». A copy of the TV sends none, so it is told by this.
+      ...(input.viewer ? ["live-session:presentation-activated"] : []),
     ].forEach((event) => socket.on(event, refreshIfNewer));
     [
       "draw:replay",

@@ -154,6 +154,8 @@ function makeFixture(overrides?: {
     verifyAsync: jest.fn(),
   } as unknown as JwtService;
 
+  const viewerLinks = { authenticate: jest.fn() };
+
   const controller = new ClosestVoiceMimicController(
     runtimes,
     sessions,
@@ -163,6 +165,7 @@ function makeFixture(overrides?: {
     submitCommand,
     participantCredentials,
     jwt,
+    viewerLinks as never,
   );
 
   return {
@@ -174,6 +177,7 @@ function makeFixture(overrides?: {
     submitCommand,
     participantCredentials,
     jwt,
+    viewerLinks,
     runtimeExtras,
   };
 }
@@ -476,6 +480,44 @@ describe('ClosestVoiceMimicController', () => {
       } as unknown as Response;
       return { res, headers, getBody: () => sentBody };
     };
+
+    it('plays a take on a copy of the TV, of its own room only', async () => {
+      const f = makeFixture();
+      const buffer = Buffer.from('take');
+      const id = f.clips.save({
+        sessionId: 'session-1',
+        teamId: 'team-a',
+        buffer,
+        mimeType: 'audio/wav',
+      });
+      const token = `Bearer view_${'a'.repeat(32)}`;
+      f.viewerLinks.authenticate.mockResolvedValue({
+        kind: 'viewer',
+        sessionId: 'session-1',
+      });
+      const { res, getBody } = makeRes();
+      await f.controller.getVoiceMimicClip(
+        'session-1',
+        id,
+        { headers: { authorization: token } } as never,
+        res,
+      );
+      expect(getBody()).toEqual(buffer);
+
+      f.viewerLinks.authenticate.mockResolvedValue({
+        kind: 'viewer',
+        sessionId: 'another-session',
+      });
+      await expect(
+        f.controller.getVoiceMimicClip(
+          'session-1',
+          id,
+          { headers: { authorization: token } } as never,
+          makeRes().res,
+        ),
+      ).rejects.toThrow();
+      expect(f.jwt.verifyAsync).not.toHaveBeenCalled();
+    });
 
     it('streams raw audio with Cache-Control: no-store to an authenticated session participant', async () => {
       const { controller, clips, participantCredentials } = makeFixture();

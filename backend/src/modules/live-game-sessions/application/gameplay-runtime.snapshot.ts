@@ -264,7 +264,7 @@ export interface GameplayRuntimeSnapshot {
 /**
  * The view with every picture's `altText` blank, inside its JSON strings too.
  * A description can name what the question asks, and with no TV every phone
- * receives the picture. The screens fall back to their own neutral words.
+ * receives the picture, as a copy of the TV does. The screens fall back to their own neutral words.
  */
 function withoutPictureDescriptions<T>(value: T): T {
   return blankAltText(value) as T;
@@ -305,7 +305,9 @@ export class GameplayRuntimeSnapshotMapper {
     now: Date,
   ): GameplayRuntimeSnapshot {
     const view = this.compose(runtime, session, actor, now);
-    return session.onPhonesOnly ? withoutPictureDescriptions(view) : view;
+    return session.onPhonesOnly || actor.kind === 'viewer'
+      ? withoutPictureDescriptions(view)
+      : view;
   }
 
   private compose(
@@ -322,10 +324,11 @@ export class GameplayRuntimeSnapshotMapper {
         ? candidate.id === actor.participantId
         : candidate.actorId === actor.actorId,
     );
+    const controller =
+      actor.kind === 'user' && sessionState.controllerActorId === actor.actorId;
     const projectionActor = {
-      controller:
-        actor.kind === 'user' &&
-        sessionState.controllerActorId === actor.actorId,
+      controller,
+      screen: controller || actor.kind === 'viewer',
       participantId: participant?.id,
       teamId: participant?.teamId,
       activeTeamId: state.activeRound?.activeTeamId,
@@ -455,7 +458,7 @@ export class GameplayRuntimeSnapshotMapper {
                         };
                       })()
                     : {}),
-                  ...(preloadOddPieceImageUrl(state)
+                  ...(actor.kind !== 'viewer' && preloadOddPieceImageUrl(state)
                     ? { preloadImageUrl: preloadOddPieceImageUrl(state) }
                     : {}),
                 };

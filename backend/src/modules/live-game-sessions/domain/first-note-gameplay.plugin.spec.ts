@@ -260,6 +260,16 @@ describe('First Note answer, privacy, and progression', () => {
     expect(shared.audioJson).not.toContain('s2.mp3');
     expect(phone.audioJson).toBeUndefined();
   });
+
+  it('gives a copy of the TV the song only once the seconds are bought', () => {
+    const copyOf = (state: ReturnType<typeof auction>) =>
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(state, {
+        controller: false,
+        screen: true,
+      });
+    expect(copyOf(auction()).audioJson).toBeUndefined();
+    expect(copyOf(answering()).audioJson).toContain('s1.mp3');
+  });
   it('prepares a fresh presentation generation and permits a tied challenge', () => {
     let state = run(answering(), 'submit-first-note-answer', 'p1', {
       answer: 'الأماكن',

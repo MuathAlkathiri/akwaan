@@ -90,7 +90,8 @@ export function BombHolderSetup({
   runtime: GameplayRuntimeSnapshot;
   actor: "controller" | "shared-screen" | "participant";
 }) {
-  const { snapshot, gameplayCommand, connection } = useLiveSession();
+  const { snapshot, gameplayCommand, connection, watchOnly } =
+    useLiveSession();
   const me = useMobileParticipantId();
   const glow = useStageGlow();
   const setup = readBombHolderSetup(runtime.modeState) ?? [];
@@ -508,12 +509,15 @@ export function BombHolderSetup({
       <div className="flex flex-col items-center gap-3">
         <button
           type="button"
-          disabled={!allReady || starting || connection !== "connected"}
+          disabled={
+            !allReady || starting || connection !== "connected" || watchOnly
+          }
           data-testid="bomb-holder-start"
           data-ready={allReady}
           onClick={start}
           className={cn(
             "box-border flex h-[72px] min-w-[290px] items-center justify-center gap-3 rounded-full px-8 text-[30px] font-normal transition-transform [font-family:var(--look-title-font)] enabled:hover:-translate-y-0.5 motion-reduce:transition-none",
+            watchOnly && allReady && "hidden",
             allReady
               ? "bg-[var(--look-gold)] text-[color:var(--look-ink)] disabled:opacity-60"
               : "bg-[var(--look-surface-3)] text-white",

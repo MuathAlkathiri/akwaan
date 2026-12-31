@@ -27,6 +27,7 @@ import {
 import { usePhonesOnly } from "../hooks/use-phones-only";
 import { localizeMatchError } from "../match/errors/match-errors";
 import { InviteCodeContext } from "./invite-friends";
+import { FarFriendButton } from "../far/far-friend-button";
 import { CaptainPicker } from "../match/components/captain-control";
 import { CaptainCrown } from "../match/components/captain-crown";
 import { KeyWordTitle } from "../match/components/key-word-title";
@@ -80,11 +81,14 @@ const NAME: Record<TeamSlot, string> = {
 };
 
 export function WaitingRoom() {
-  const { snapshot, connection, miniMatch } = useLiveSession();
+  const { snapshot, connection, miniMatch, watchOnly } = useLiveSession();
   // A mini match: the first player's phone is the host's screen, with one
   // player a side and no account, so nothing here may ask for one.
   const phonesOnly = Boolean(usePhonesOnly());
   const inviteCode = useContext(InviteCodeContext);
+  // Neither a phones-only room nor a copy of the TV has the host's account:
+  // the code comes with the page.
+  const codeGiven = phonesOnly || watchOnly === true;
   const command = useLiveSessionCommands();
   const play = usePlaySound();
   const [splitting, setSplitting] = useState(false);
@@ -99,7 +103,7 @@ export function WaitingRoom() {
   const access = useQuery({
     queryKey: ["live-game-session", snapshot?.sessionId, "join-access"],
     queryFn: () => getJoinAccess(snapshot!.sessionId),
-    enabled: Boolean(snapshot?.sessionId) && !phonesOnly,
+    enabled: Boolean(snapshot?.sessionId) && !codeGiven,
     retry: false,
   });
   // A room with no way into it is not a room. Nothing in the unified setup
@@ -119,7 +123,7 @@ export function WaitingRoom() {
       setFailure(getApiErrorMessage(error, "ما قدرنا نفتح باب الغرفة.")),
   });
   useEffect(() => {
-    if (phonesOnly) return;
+    if (codeGiven) return;
     if (!snapshot?.sessionId || !access.isFetched || issuing.current) return;
     if (access.data?.enabled) return;
     issuing.current = true;
@@ -128,10 +132,10 @@ export function WaitingRoom() {
     access.data?.enabled,
     access.isFetched,
     issue,
-    phonesOnly,
+    codeGiven,
     snapshot?.sessionId,
   ]);
-  const joinCode = phonesOnly
+  const joinCode = codeGiven
     ? inviteCode
     : access.data?.enabled
       ? access.data.joinCode
@@ -298,7 +302,8 @@ export function WaitingRoom() {
         snapshot.availableActions.includes(action),
       );
   const emptyTeam = teams.find((team) => sideOf(team.id).length === 0);
-  const canStart = !emptyTeam && Boolean(startAction) && !busy;
+  const canStart =
+    !emptyTeam && Boolean(startAction) && !busy && !watchOnly;
 
   const act = (run: () => void) => {
     setFailure(undefined);
@@ -367,6 +372,10 @@ export function WaitingRoom() {
                       {/* The side is its player, and nobody's until they come. */}
                       {side.length > 0 ? team.name : "خويك"}
                     </bdi>
+                  ) : watchOnly ? (
+                    <bdi className="min-w-0 pe-3.5 [overflow-wrap:anywhere]">
+                      {team.name}
+                    </bdi>
                   ) : (
                     <TeamNameEditor
                       teamId={team.id}
@@ -382,7 +391,7 @@ export function WaitingRoom() {
                     />
                   )}
                 </h2>
-                {!phonesOnly && side.length > 0 && renaming !== team.id && (
+                {!phonesOnly && side.length > 0 && renaming !== team.id && (!watchOnly || captainId) && (
                   <CaptainPicker
                     teamId={team.id}
                     teamName={team.name}
@@ -392,9 +401,14 @@ export function WaitingRoom() {
                     // Under a long name on a phone it keeps to the same edge,
                     // so its list opens over the panel.
                     className="ms-auto"
-                    onChoose={(participantId) =>
-                      act(() => captain.mutate({ teamId: team.id, participantId }))
-                    }
+                    {...(watchOnly
+                      ? {}
+                      : {
+                          onChoose: (participantId: string | null) =>
+                            act(() =>
+                              captain.mutate({ teamId: team.id, participantId }),
+                            ),
+                        })}
                   />
                 )}
               </div>
@@ -462,14 +476,14 @@ export function WaitingRoom() {
                       >
                         <button
                           type="button"
-                          {...(phonesOnly
+                          {...(codeGiven
                             ? { "aria-label": person.displayName }
                             : {
                                 "aria-expanded": open,
                                 "aria-haspopup": "dialog" as const,
                                 "aria-label": `خيارات ${person.displayName}`,
                               })}
-                          disabled={busy || phonesOnly}
+                          disabled={busy || codeGiven}
                           onClick={() =>
                             setOpenPlayerId(open ? undefined : person.id)
                           }
@@ -618,7 +632,7 @@ export function WaitingRoom() {
               className="flex flex-wrap items-center gap-2 rounded-[24px] bg-[var(--look-surface-3)] py-1.5 pe-1.5 ps-4 text-[18px] font-bold"
             >
               {person.displayName}
-              {teams.map((team) => (
+              {!watchOnly && teams.map((team) => (
                 <button
                   key={team.id}
                   type="button"
@@ -651,6 +665,11 @@ export function WaitingRoom() {
         data-testid="waiting-room-bar"
         className="mx-auto box-border w-full max-w-[1360px] items-center gap-x-4 px-1 pb-5 pt-4 sm:px-6 min-[1000px]:grid min-[1000px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
       >
+      {!codeGiven && (
+        <div className="mb-3 flex justify-center min-[1000px]:mb-0 min-[1000px]:justify-start">
+          <FarFriendButton sessionId={snapshot.sessionId} />
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-center gap-x-[18px] gap-y-3 min-[1000px]:col-start-2">
         <LookButton
           data-testid="waiting-room-start"
@@ -681,9 +700,11 @@ export function WaitingRoom() {
               ? "ننتظر أول لاعب"
               : emptyTeam
                 ? `ننتظر لاعب من ${emptyTeam.name}`
-                : "ابدأ المباراة"}
+                : watchOnly
+                  ? "ننتظر البداية"
+                  : "ابدأ المباراة"}
         </LookButton>
-        {!phonesOnly && players.length >= 2 && (
+        {!codeGiven && players.length >= 2 && (
           <LookButton
             tone="quiet"
             data-testid="waiting-room-split"

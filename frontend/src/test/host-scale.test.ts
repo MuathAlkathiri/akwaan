@@ -58,6 +58,7 @@ describe("hostScaleModeFor", () => {
     "/matches/session-1",
     "/matches/session-1/results",
     "/live-sessions/s-1/screen",
+    "/far/view_x/screen",
     "/dev/host-screens",
   ])("fits the Match screen %s both ways", (path) => {
     expect(hostScaleModeFor(path)).toBe("match");

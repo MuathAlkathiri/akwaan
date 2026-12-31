@@ -13,6 +13,7 @@ export default function robots(): MetadataRoute.Robots {
           "/dev",
           "/matches",
           "/join",
+          "/far",
           "/live-sessions",
           "/login",
           "/api",

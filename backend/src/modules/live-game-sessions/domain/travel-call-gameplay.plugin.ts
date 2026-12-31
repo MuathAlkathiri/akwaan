@@ -1496,7 +1496,7 @@ function publicState(
       ? { resultJson: valid.resultJson }
       : {}),
     // How many each traveller has sent is for the room's screen; what, for nobody.
-    ...(actor?.controller
+    ...(actor?.controller || actor?.screen
       ? {
           messageCountsJson: JSON.stringify(
             Object.fromEntries(teams.map((id) => [id, sent(id).length])),
