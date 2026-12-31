@@ -616,7 +616,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "lionel-messi-fifa-15",
@@ -788,7 +788,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "lionel-messi-fifa-19",
@@ -831,7 +831,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": null
   },
   {
    "key": "lionel-messi-fifa-20",
@@ -874,7 +874,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "lionel-messi-fifa-21",
@@ -917,7 +917,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "lionel-messi-fifa-22",
@@ -960,7 +960,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "neymar-fifa-15",
@@ -1003,7 +1003,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "neymar-fifa-16",
@@ -1046,7 +1046,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "neymar-fifa-18",
@@ -1089,7 +1089,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": "card-rating"
   },
   {
    "key": "neymar-fifa-19",
@@ -1132,7 +1132,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "neymar-fifa-20",
@@ -1433,7 +1433,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-rating"
   },
   {
    "key": "kylian-mbappe-fifa-21",
@@ -1691,7 +1691,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "mohamed-salah-fifa-20",
@@ -1777,7 +1777,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "mohamed-salah-fifa-22",
@@ -1820,7 +1820,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "erling-haaland-fifa-18",
@@ -2121,7 +2121,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": null
   },
   {
    "key": "karim-benzema-fifa-19",
@@ -2207,7 +2207,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "karim-benzema-fifa-21",
@@ -2250,7 +2250,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "karim-benzema-fifa-22",
@@ -2379,7 +2379,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "luka-modric-fifa-17",
@@ -2465,7 +2465,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "luka-modric-fifa-19",
@@ -2508,7 +2508,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": null
   },
   {
    "key": "luka-modric-fifa-20",
@@ -2594,7 +2594,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "luka-modric-fifa-22",
@@ -2637,7 +2637,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "sergio-ramos-fifa-15",
@@ -2723,7 +2723,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "sergio-ramos-fifa-17",
@@ -2809,7 +2809,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "sergio-ramos-fifa-19",
@@ -2852,7 +2852,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "sergio-ramos-fifa-20",
@@ -3196,7 +3196,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-rating"
   },
   {
    "key": "kevin-de-bruyne-fifa-21",
@@ -3282,7 +3282,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "robert-lewandowski-fifa-15",
@@ -3325,7 +3325,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "robert-lewandowski-fifa-16",
@@ -3454,7 +3454,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": null
   },
   {
    "key": "robert-lewandowski-fifa-19",
@@ -3583,7 +3583,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-edition"
   },
   {
    "key": "robert-lewandowski-fifa-22",
@@ -3626,7 +3626,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "luis-suarez-fifa-15",
@@ -3755,7 +3755,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "luis-suarez-fifa-18",
@@ -3841,7 +3841,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": "card-rating"
   },
   {
    "key": "luis-suarez-fifa-20",
@@ -3970,7 +3970,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "toni-kroos-fifa-16",
@@ -4400,7 +4400,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "eden-hazard-fifa-18",
@@ -4443,7 +4443,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-rating"
   },
   {
    "key": "eden-hazard-fifa-19",
@@ -4658,7 +4658,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "paul-pogba-fifa-16",
@@ -4701,7 +4701,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "paul-pogba-fifa-17",
@@ -4787,7 +4787,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": null
   },
   {
    "key": "paul-pogba-fifa-19",
@@ -4830,7 +4830,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "paul-pogba-fifa-20",
@@ -4959,7 +4959,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "zlatan-ibrahimovic-fifa-15",
@@ -5045,7 +5045,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "zlatan-ibrahimovic-fifa-17",
@@ -5131,7 +5131,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": "card-rating"
   },
   {
    "key": "zlatan-ibrahimovic-fifa-21",
@@ -5174,7 +5174,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-edition"
   },
   {
    "key": "zlatan-ibrahimovic-fifa-22",
@@ -5346,7 +5346,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "gareth-bale-fifa-18",
@@ -5475,7 +5475,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-rating"
   },
   {
    "key": "gareth-bale-fifa-22",
@@ -5561,7 +5561,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "antoine-griezmann-fifa-16",
@@ -5991,7 +5991,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": "card-rating"
   },
   {
    "key": "ngolo-kante-fifa-19",
@@ -6034,7 +6034,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": null
   },
   {
    "key": "ngolo-kante-fifa-20",
@@ -6163,7 +6163,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "virgil-van-dijk-fifa-17",
@@ -6249,7 +6249,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-rating"
   },
   {
    "key": "virgil-van-dijk-fifa-20",
@@ -6464,7 +6464,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "sadio-mane-fifa-18",
@@ -6507,7 +6507,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "sadio-mane-fifa-19",
@@ -6593,7 +6593,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "sadio-mane-fifa-21",
@@ -6894,7 +6894,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "harry-kane-fifa-21",
@@ -6937,7 +6937,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "harry-kane-fifa-22",
@@ -6980,7 +6980,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "raheem-sterling-fifa-16",
@@ -7023,7 +7023,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "raheem-sterling-fifa-17",
@@ -7109,7 +7109,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": "card-rating"
   },
   {
    "key": "raheem-sterling-fifa-19",
@@ -7152,7 +7152,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": null
   },
   {
    "key": "raheem-sterling-fifa-20",
@@ -7238,7 +7238,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-edition"
   },
   {
    "key": "raheem-sterling-fifa-22",
@@ -7281,7 +7281,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "marcelo-fifa-15",
@@ -7410,7 +7410,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "marcelo-fifa-18",
@@ -7711,7 +7711,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "gerard-pique-fifa-17",
@@ -8141,7 +8141,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "andres-iniesta-fifa-20",
@@ -8227,7 +8227,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "sergio-aguero-fifa-15",
@@ -8313,7 +8313,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "sergio-aguero-fifa-17",
@@ -8399,7 +8399,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "sergio-aguero-fifa-19",
@@ -8442,7 +8442,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": null
   },
   {
    "key": "sergio-aguero-fifa-20",
@@ -8485,7 +8485,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "sergio-aguero-fifa-21",
@@ -8528,7 +8528,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "sergio-aguero-fifa-22",
@@ -8700,7 +8700,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "mesut-ozil-fifa-18",
@@ -8743,7 +8743,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": "card-rating"
   },
   {
    "key": "mesut-ozil-fifa-19",
@@ -8829,7 +8829,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-edition"
   },
   {
    "key": "wayne-rooney-fifa-15",
@@ -8958,7 +8958,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": "card-rating"
   },
   {
    "key": "wayne-rooney-fifa-21",
@@ -9001,7 +9001,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-edition"
   },
   {
    "key": "arjen-robben-fifa-15",
@@ -9087,7 +9087,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "arjen-robben-fifa-17",
@@ -9173,7 +9173,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": "card-rating"
   },
   {
    "key": "arjen-robben-fifa-19",
@@ -9302,7 +9302,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "philippe-coutinho-fifa-16",
@@ -9646,7 +9646,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "paulo-dybala-fifa-17",
@@ -9732,7 +9732,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "paulo-dybala-fifa-19",
@@ -9775,7 +9775,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "paulo-dybala-fifa-20",
@@ -9990,7 +9990,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "riyad-mahrez-fifa-18",
@@ -10076,7 +10076,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-rating"
   },
   {
    "key": "riyad-mahrez-fifa-20",
@@ -10420,7 +10420,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-rating"
   },
   {
    "key": "roberto-firmino-fifa-21",
@@ -10592,7 +10592,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": "card-rating"
   },
   {
    "key": "son-heung-min-fifa-19",
@@ -10635,7 +10635,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": null
   },
   {
    "key": "son-heung-min-fifa-20",
@@ -10678,7 +10678,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "son-heung-min-fifa-21",
@@ -10721,7 +10721,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": "card-edition"
   },
   {
    "key": "son-heung-min-fifa-22",
@@ -10893,7 +10893,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "thomas-muller-fifa-18",
@@ -11194,7 +11194,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition-quick"
   },
   {
    "key": "james-rodriguez-fifa-18",
@@ -11237,7 +11237,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "james-rodriguez-fifa-19",
@@ -11280,7 +11280,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "james-rodriguez-fifa-20",
@@ -11538,7 +11538,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition"
+   "family": null
   },
   {
    "key": "angel-di-maria-fifa-19",
@@ -11624,7 +11624,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-edition"
   },
   {
    "key": "angel-di-maria-fifa-21",
@@ -11667,7 +11667,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   },
   {
    "key": "angel-di-maria-fifa-22",
@@ -11925,7 +11925,7 @@
     }
    ],
    "pictures": null,
-   "family": "card-edition-quick"
+   "family": null
   },
   {
    "key": "franck-ribery-fifa-21",
@@ -11968,7 +11968,7 @@
     }
    ],
    "pictures": null,
-   "family": null
+   "family": "card-rating"
   }
  ],
  "withheld": [

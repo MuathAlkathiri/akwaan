@@ -52,9 +52,11 @@ The banks were judged with the `akwaan-content-critic` skill, by the same sessio
 
 ## old-cards.json
 
-Asked for by the owner on 2026-12-31: show an old card and ask its edition, or take the rating off and ask for it. No prices. The three families are **paused**: no card picture has been downloaded.
+Asked for by the owner on 2026-12-31: show an old card and ask its edition, or take the rating off and ask for it. No prices. The three families are **paused**: the owner allowed 12 sample cards from FUT.GG (2026-12-31), and the rest wait for another yes.
 
-- **271 cards verified, 30 withheld.** 76 in card-rating, 76 in card-edition, 39 in card-edition-quick, 80 spare.
+- **271 cards verified, 30 withheld.** 114 in card-rating, 75 in card-edition, 32 in card-edition-quick, 50 spare.
+- **FIFA 18 and FIFA 19 are only asked for their rating.** Their card art has «FUT 18» and «FUT 19» printed on it, which answers the edition question.
+- **القنبلة uses FIFA 15, 16, 17 and 22 only.** FIFA 20 and FIFA 21 look nearly the same.
 - **Two sources per card**, the same two as `launch-ratings.json`: FUT.GG's «FIFA History» (lowest Rare or Common card) and SoFIFA's launch roster. Read on 2026-12-31. The six small numbers, the position and the colours are FUT.GG's alone; no question asks for them.
 - **Withheld** (each with its reason in the file):
   - 6: the two sources give another rating (5), or FUT.GG has no ordinary card (1).
@@ -68,8 +70,8 @@ Asked for by the owner on 2026-12-31: show an old card and ask its edition, or t
 
 FUT.GG draws each old card from separate layers, whose addresses are in each row: a blank frame, the face, the flag and the badge. The rating is text on top. `npm run build:fifa-old-cards` (in `backend`) draws the card the same way, and draws it without the rating for card-rating: the number is never written, so nothing is covered up.
 
-- **How many:** 418 layer files for the 191 cards in use (9 frames, 191 faces, 119 flags, 99 badges), about 3 MB in all, estimated from the sizes the server states for 12 of them.
-- **Size on screen:** the frame address is 300 or 400 pixels wide and the face 300, so a card may look soft on a TV. Not checked.
+- **How many:** 463 layer files for the 221 cards in use (9 frames, 221 faces, 128 flags, 105 badges), about 3 MB in all. The 12 sample cards took 44 files, 648 KB on disk.
+- **Size on screen:** the frame address is 300 or 400 pixels wide and the face 300, so a card may look soft on a TV.
 - **Rights:** EA's game art, licence unknown.
-- **Arrangement:** checked with plain shapes in place of the layers, never beside a real card. The bundled Archivo font stands in for EA's.
-- `--download-pictures` waits for the owner's yes. A stored picture's address then goes in the row's `pictures` (`full`, `ratingErased`), and the script writes it into the question.
+- **Arrangement:** checked with the real layers of 12 cards, one or two of each edition. Not laid beside FUT.GG's own drawing. The bundled Archivo font stands in for EA's.
+- `--download-pictures` for more than the 12 samples waits for the owner's yes. The files stay in `ai/workbench/artifacts/` and are never committed. A stored picture's address then goes in the row's `pictures` (`full`, `ratingErased`), and the script writes it into the question.

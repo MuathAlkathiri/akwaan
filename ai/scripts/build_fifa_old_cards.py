@@ -50,25 +50,27 @@ ROSTERS = (
 #: Editions whose launch roster the second source has. FIFA 10 to 14 and
 #: FIFA 23 onwards are on FUT.GG alone, so no row is made of them.
 EDITIONS = range(15, 23)
-#: القنبلة is answered in seconds: only the newer looks.
-QUICK_EDITIONS = range(17, 23)
+#: Their card art has «FUT 18» and «FUT 19» printed on it, so the card answers
+#: «من أي جزء؟» by itself. Only the rating is asked of them.
+NAMED_ON_CARD = (18, 19)
+#: القنبلة is answered in seconds: only looks nobody mixes up. FIFA 20 and
+#: FIFA 21 are nearly the same card.
+QUICK_EDITIONS = (15, 16, 17, 22)
 
 RATING, EDITION, QUICK = "card-rating", "card-edition", "card-edition-quick"
 #: How many cards of one player each family takes, in the order they choose.
-SHARE = ((QUICK, 1), (EDITION, 2), (RATING, 2))
+SHARE = ((QUICK, 1), (EDITION, 2), (RATING, 3))
 SLIDER = {"min": 50, "max": 95, "step": 1, "unit": "تقييم"}
 PAUSED = (
-    "طلب المالك 2026-12-31. الأسئلة والأرقام جاهزة، وصور البطاقات ما نزلت: "
-    "تنتظر موافقته على مصدر الصور ثم على عينة منها."
+    "طلب المالك 2026-12-31. الأسئلة والأرقام جاهزة، وصور 12 بطاقة نزلت للتجربة: "
+    "تنتظر موافقته على العينة ثم على باقي الصور."
 )
 
 #: How a number is said, beside how it is written.
 SAID = {
+    15: ("خمسطعش", "خمسة عشر"),
+    16: ("ستطعش", "ستة عشر"),
     17: ("سبعطعش", "سبعة عشر"),
-    18: ("ثمنطعش", "ثمانية عشر"),
-    19: ("تسعطعش", "تسعة عشر"),
-    20: ("عشرين",),
-    21: ("واحد وعشرين",),
     22: ("اثنين وعشرين", "ثنين وعشرين"),
 }
 
@@ -238,6 +240,12 @@ def verify(player: Row, year: int, cards: list[Row], roster: Row | None) -> Row:
     }
 
 
+def may_ask(family: str, year: int) -> bool:
+    if family == QUICK:
+        return year in QUICK_EDITIONS
+    return family != EDITION or year not in NAMED_ON_CARD
+
+
 def share_cards(rows: list[Row], before: dict[str, str | None], spent: set[str]) -> None:
     """Gives each card one family at most, so no card is asked twice.
 
@@ -245,7 +253,8 @@ def share_cards(rows: list[Row], before: dict[str, str | None], spent: set[str])
     go first. `spent` are the cards «قبل لا يصير نجم» already asks about.
     """
     for row in rows:
-        row["family"] = before.get(row["key"])
+        family = before.get(row["key"])
+        row["family"] = family if family and may_ask(family, int(row["edition"][5:])) else None
     used = {family: Counter(r["edition"] for r in rows if r["family"] == family) for family, _ in SHARE}
     for player in dict.fromkeys(row["player"] for row in rows):
         own = [row for row in rows if row["player"] == player]
@@ -256,7 +265,7 @@ def share_cards(rows: list[Row], before: dict[str, str | None], spent: set[str])
                 free = [
                     row for row in own
                     if not row["family"] and row["key"] not in spent
-                    and (family != QUICK or int(row["edition"][5:]) in QUICK_EDITIONS)
+                    and may_ask(family, int(row["edition"][5:]))
                 ]
                 if not free:
                     break
@@ -274,6 +283,8 @@ def wrong_editions(row: Row, own: list[Row]) -> list[Row]:
     return sorted(
         (other for other in own if other is not row),
         key=lambda other: (
+            # Never the answer, and a player who knows its card rules it out.
+            int(other["edition"][5:]) in NAMED_ON_CARD,
             not same_club(other["club"], row["club"]),
             abs(int(other["edition"][5:]) - year),
             abs(other["rating"] - row["rating"]),
@@ -343,7 +354,7 @@ ABOUT = {
     },
     QUICK: {
         "name": "أي جزء هالبطاقة؟", "challenge": "bomb", "mode": "match",
-        "description": "البطاقة كاملة والسؤال «هذي البطاقة من أي جزء؟»، والجواب رقم الجزء. من FIFA 17 إلى FIFA 22 فقط.",
+        "description": "البطاقة كاملة والسؤال «هذي البطاقة من أي جزء؟»، والجواب رقم الجزء. الأجزاء اللي شكلها ما يتلخبط فقط: 15 و16 و17 و22.",
         "playerSolve": "تعرف تصميم الجزء من نظرة",
     },
 }

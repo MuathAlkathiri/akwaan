@@ -9,7 +9,7 @@
  * real layers are fetched only with `--download-pictures`, which needs the
  * owner's yes, and are kept so none is fetched twice.
  *
- * Everything goes to `ai/workbench/artifacts/fifa-old-cards/`; nothing is
+ * Everything goes to `ai/workbench/artifacts/fifa-old-cards/pictures/`; nothing is
  * stored or published. A drawn file is named by its content, so its name says
  * nothing about the edition; `cards.json` beside them says which is which.
  */
@@ -25,8 +25,10 @@ import { SvgRasterizer } from '../modules/content-engine/infrastructure/svg-rast
 
 const ROOT = resolve(__dirname, '../../..');
 const DATA = join(ROOT, 'content-sources/video-games/fifa/old-cards.json');
-const OUT = join(ROOT, 'ai/workbench/artifacts/fifa-old-cards');
+const OUT = join(ROOT, 'ai/workbench/artifacts/fifa-old-cards/pictures');
 const LAYER_HOST = 'game-assets.fut.gg';
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+const LAYER_LIMIT = 1_000_000;
 const LAYERS: OldCardLayer[] = ['frame', 'face', 'nation', 'club'];
 
 type StoredRow = OldCardRow & { family: string | null };
@@ -60,9 +62,11 @@ async function layerBytes(url: string): Promise<Buffer> {
     throw new Error(`a layer must come from ${LAYER_HOST}`);
   const kept = join(OUT, 'layers', sha(url));
   if (existsSync(kept)) return readFileSync(kept);
-  const reply = await fetch(url);
+  const reply = await fetch(url, { redirect: 'error' });
   if (!reply.ok) throw new Error(`HTTP ${reply.status} for a layer`);
   const bytes = Buffer.from(await reply.arrayBuffer());
+  if (!bytes.subarray(0, 4).equals(PNG) || bytes.length > LAYER_LIMIT)
+    throw new Error('a layer must be a PNG under 1 MB');
   mkdirSync(join(OUT, 'layers'), { recursive: true });
   writeFileSync(kept, bytes);
   return bytes;

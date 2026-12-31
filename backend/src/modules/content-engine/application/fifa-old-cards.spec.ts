@@ -142,6 +142,13 @@ describe('the rows and the three families', () => {
       expect(entry.accepted![0]).toBe(rowOf.get(entry.key)!.edition);
   });
 
+  it('never asks the edition of a card that has it printed on it', () => {
+    // «FUT 18» and «FUT 19» are part of those two designs.
+    for (const key of ['card-edition', 'card-edition-quick'] as const)
+      for (const entry of familyOf(key).bank!)
+        expect(rowOf.get(entry.key)!.edition).not.toMatch(/18|19/);
+  });
+
   it('hears an edition said any natural way, and never as another one', () => {
     const accepted = new Map(
       familyOf('card-edition-quick').bank!.map((entry) => [
@@ -149,7 +156,12 @@ describe('the rows and the three families', () => {
         entry.accepted!,
       ]),
     );
-    expect(accepted.size).toBe(6);
+    expect([...accepted.keys()].sort()).toEqual([
+      'FIFA 15',
+      'FIFA 16',
+      'FIFA 17',
+      'FIFA 22',
+    ]);
     const wrong: string[] = [];
     for (const [asked, answers] of accepted) {
       expect(answers.length).toBeLessThanOrEqual(10);
@@ -266,7 +278,7 @@ describe('a batch of them', () => {
   const run = async (key: Key, withPictures: boolean) => {
     const mechanicKey = HOMES[key];
     const bank: FamilyBankEntry[] = familyOf(key)
-      // Eight cards of six editions: some answers of القنبلة repeat.
+      // Eight cards of four editions: some answers of القنبلة repeat.
       .bank!.slice(0, 8)
       .map((entry, index) => ({
         ...entry,
