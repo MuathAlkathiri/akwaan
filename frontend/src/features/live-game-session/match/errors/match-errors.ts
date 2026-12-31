@@ -50,6 +50,7 @@ const messages: Record<string, string> = {
   MINI_MATCH_WAITING_FOR_FRIEND: "ننتظر خويك.",
   MINI_MATCH_OPPONENT_PRESENT: "خويك رجع، كمّلوا.",
   MINI_MATCH_NOT_FINISHED: "باقي تحديات ما انلعبت.",
+  JOIN_RATE_EXCEEDED: "فيه زحمة الحين، جرّب بعد شوي.",
   MINI_MATCH_FORBIDDEN: "ما قدرنا ندخلك. جرّب مرة ثانية",
 
   // The mechanic itself cannot be launched.

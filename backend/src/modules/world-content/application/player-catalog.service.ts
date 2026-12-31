@@ -80,6 +80,9 @@ export interface PlayableScope {
  */
 @Injectable()
 export class PlayerCatalogService {
+  /** The list being read now, for everybody who asks before it is ready. */
+  private listing?: Promise<PlayableWorld[]>;
+
   constructor(
     private readonly worlds: WorldService,
     private readonly scopes: ScopeService,
@@ -97,7 +100,14 @@ export class PlayerCatalogService {
    * without being able to walk into it. Archived Worlds are not announcements
    * and are not listed at all.
    */
-  async listPlayableWorlds(): Promise<PlayableWorld[]> {
+  listPlayableWorlds(): Promise<PlayableWorld[]> {
+    this.listing ??= this.readPlayableWorlds().finally(() => {
+      this.listing = undefined;
+    });
+    return this.listing;
+  }
+
+  private async readPlayableWorlds(): Promise<PlayableWorld[]> {
     const summaries = await this.worlds.list();
     return summaries
       .filter((world) => world.status !== WorldContentStatus.ARCHIVED)

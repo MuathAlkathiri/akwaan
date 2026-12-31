@@ -29,10 +29,26 @@ import {
   DrawMiniMatchScopesDto,
 } from './mini-match.dto';
 
-/** Rooms one address may open in an hour: a school or a café shares one. */
-export const MINI_MATCH_ROOMS_PER_HOUR = 20;
-/** Scope draws, one for each World picked: more than rooms, still bounded. */
-export const MINI_MATCH_DRAWS_PER_HOUR = 120;
+const MINUTE_MS = 60_000;
+const HOUR_MS = 60 * MINUTE_MS;
+
+/**
+ * What one phone may ask in an hour. A game of each World a day is the rule of
+ * the game itself; the rest is links nobody opened and Worlds tried and left.
+ */
+export const MINI_MATCH_PHONE_ROOMS_PER_HOUR = 10;
+export const MINI_MATCH_PHONE_DRAWS_PER_HOUR = 60;
+
+/**
+ * What one address may ask. A mobile network puts thousands of phones behind
+ * one, so this only stops a flood: a phone id is made up by whoever sends it.
+ * Counted by the minute, so that a refused player gets in a minute later. The
+ * numbers together keep one address under about a third of the half CPU this
+ * server has. The hour bounds what a flood can leave in the database.
+ */
+export const MINI_MATCH_ADDRESS_ROOMS_PER_MINUTE = 60;
+export const MINI_MATCH_ADDRESS_ROOMS_PER_HOUR = 1_000;
+export const MINI_MATCH_ADDRESS_DRAWS_PER_MINUTE = 180;
 
 @ApiTags('mini-match')
 @UseFilters(LiveSessionHttpExceptionFilter)
@@ -57,11 +73,18 @@ export class MiniMatchController {
   @ApiOperation({ summary: 'Four Scopes that can play all four challenges' })
   scopes(@Body() body: DrawMiniMatchScopesDto, @Req() request: Request) {
     this.mini.assertEnabled();
-    this.limiter.consume(
-      `mini-match-scopes:${request.ip}`,
-      MINI_MATCH_DRAWS_PER_HOUR,
-      3_600_000,
-    );
+    this.limiter.consumeAll([
+      {
+        key: `mini-match-scopes:phone:${phoneKey(body)}`,
+        maximum: MINI_MATCH_PHONE_DRAWS_PER_HOUR,
+        windowMs: HOUR_MS,
+      },
+      {
+        key: `mini-match-scopes:${request.ip}`,
+        maximum: MINI_MATCH_ADDRESS_DRAWS_PER_MINUTE,
+        windowMs: MINUTE_MS,
+      },
+    ]);
     return this.mini.drawScopes(body);
   }
 
@@ -69,13 +92,30 @@ export class MiniMatchController {
   @ApiOperation({ summary: 'Open a one-World match on two phones, no account' })
   create(@Body() body: CreateMiniMatchDto, @Req() request: Request) {
     this.mini.assertEnabled();
-    this.limiter.consume(
-      `mini-match:${request.ip}`,
-      MINI_MATCH_ROOMS_PER_HOUR,
-      3_600_000,
-    );
+    this.limiter.consumeAll([
+      {
+        key: `mini-match:phone:${phoneKey(body)}`,
+        maximum: MINI_MATCH_PHONE_ROOMS_PER_HOUR,
+        windowMs: HOUR_MS,
+      },
+      {
+        key: `mini-match:minute:${request.ip}`,
+        maximum: MINI_MATCH_ADDRESS_ROOMS_PER_MINUTE,
+        windowMs: MINUTE_MS,
+      },
+      {
+        key: `mini-match:hour:${request.ip}`,
+        maximum: MINI_MATCH_ADDRESS_ROOMS_PER_HOUR,
+        windowMs: HOUR_MS,
+      },
+    ]);
     return this.mini.create(body);
   }
+}
+
+/** A UUID is the same id in capitals. */
+function phoneKey({ phoneId }: DrawMiniMatchScopesDto): string {
+  return phoneId.toLowerCase();
 }
 
 @ApiTags('mini-match')

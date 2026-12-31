@@ -124,6 +124,15 @@ World content, Match and live-session lifecycles for each mechanic, presence, an
 Content Engine. They use the real Nest modules, MongoDB repositories, guards,
 validation and response mappers.
 
+## A crowd, on this machine or staging
+
+`ai/scripts/crowd_load_test.mjs` plays a crowd arriving from a post: `mini` goes from
+`/mini` to a room with two phones, `bomb` plays one turn of «قنبلة أكوان». Its header
+lists the options. It refuses production, and more than 20 people or two minutes on
+staging without `--full-run`. One machine is one address, so on staging it meets the
+address limits of `mini-match.controller.ts`; locally `--many-addresses` avoids them.
+Its own tests: `node --test ai/scripts/test_crowd_load_test.mjs`.
+
 ## Match setup modes
 
 A Match carries an explicit persisted `setupMode`. New Matches are created in one

@@ -36,6 +36,18 @@ function errorCode(error: unknown): string | undefined {
     : undefined;
 }
 
+/**
+ * The server said this seat is not the player's. Anything else (too many at
+ * once, a server starting again, no signal) says nothing about the seat.
+ */
+function seatIsGone(error: unknown): boolean {
+  const status = (error as { response?: { status?: number } })?.response
+    ?.status;
+  return (
+    status !== undefined && status >= 400 && status < 500 && status !== 429
+  );
+}
+
 /** What a refused join tells the player, in the room's words. */
 function refusal(code: string | undefined, most?: number): string {
   if (code === "SESSION_FULL") {
@@ -95,7 +107,12 @@ export function PlayerJoinPage({
       participantCredentialStorage.set(joinCode, next);
       setParticipant(next);
     },
-    onError: () => participantCredentialStorage.remove(joinCode),
+    retry: (failures, error) => failures < 4 && !seatIsGone(error),
+    // Spread out: after a restart every phone asks at the same moment.
+    retryDelay: (failures) => 1_000 * 2 ** failures * (0.5 + Math.random() / 2),
+    onError: (error) => {
+      if (seatIsGone(error)) participantCredentialStorage.remove(joinCode);
+    },
   });
   const joinKey = ["live-game-session-join", joinCode, "join"];
   const joining = useIsMutating({ mutationKey: joinKey }) > 0;

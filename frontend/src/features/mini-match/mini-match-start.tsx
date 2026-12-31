@@ -42,7 +42,7 @@ export function MiniMatchStart() {
   const status = useQuery({
     queryKey: ["mini-match"],
     queryFn: getMiniMatchStatus,
-    retry: 1,
+    retry: 2,
   });
   if (status.isLoading) {
     return (
@@ -51,7 +51,19 @@ export function MiniMatchStart() {
       </LookStage>
     );
   }
-  if (!status.data?.enabled) {
+  if (!status.data) {
+    return (
+      <LookStage className="grid min-h-[70dvh] place-items-center">
+        <JourneyError
+          title="تعذر تحميل العوالم"
+          description="تأكد من اتصالك وجرّب مرة ثانية."
+          onRetry={() => void status.refetch()}
+          retrying={status.isFetching}
+        />
+      </LookStage>
+    );
+  }
+  if (!status.data.enabled) {
     // Switched off: the page is not there.
     return <NotFound />;
   }
