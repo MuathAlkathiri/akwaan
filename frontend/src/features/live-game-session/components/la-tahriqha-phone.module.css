@@ -1,0 +1,248 @@
+/* «لا تحرقها» inside the phone's question frame. */
+.line {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cards:empty {
+  display: none;
+}
+.card {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: clamp(46px, 6.6dvh, 58px);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.13);
+  color: var(--look-ink);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  touch-action: manipulation;
+}
+.card[data-chosen="true"] {
+  background: var(--q-own);
+  box-shadow: none;
+  color: #fff;
+}
+/* No room for a sixth: an outline, still easy to read. */
+.card[data-chosen="false"]:disabled {
+  background: transparent;
+  color: #4a4668;
+}
+.name {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  align-self: stretch;
+  align-items: center;
+}
+.card small,
+.chips small {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.add {
+  min-height: 52px;
+  flex: none;
+  border: 0;
+  border-radius: 18px;
+  background: var(--look-lavender-soft);
+  color: var(--look-ink);
+  font: 400 21px/1.2 var(--look-title-font);
+  touch-action: manipulation;
+}
+.chips {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.chips li {
+  flex: none;
+  font-weight: 700;
+}
+.chips li:last-child {
+  margin-inline-start: auto;
+}
+.chips button {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--q-own);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 20px;
+  outline: 0;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--look-ink);
+  color: var(--look-ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+.field:focus {
+  box-shadow: inset 0 0 0 3px var(--q-own);
+}
+.field::placeholder {
+  color: #5d5977;
+  opacity: 1;
+}
+.refusal {
+  margin: 0;
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--look-gold) 55%, white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.refusal strong {
+  margin-inline-end: 6px;
+}
+.names {
+  display: flex;
+  min-height: 0;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+.names li {
+  flex: none;
+}
+.names button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 4px 18px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--look-lavender-soft);
+  color: var(--look-ink);
+  font-size: 19px;
+  font-weight: 700;
+  text-align: start;
+  touch-action: manipulation;
+}
+/* Writing: the names get the room, and the dish keeps its line. */
+.typing > [data-testid="question-stage"] {
+  max-height: 40%;
+}
+.typing > [data-testid="question-sheet"] {
+  min-height: 0;
+  flex: 1 1 0;
+}
+.typing > [data-testid="question-sheet"] > div:last-child {
+  min-height: 0;
+  flex: 1 1 0;
+}
+.typing[data-keyboard] .line {
+  display: none;
+}
+.own {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.own li {
+  padding: 7px 14px;
+  border-radius: 14px;
+  background: var(--q-own);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.pot {
+  width: auto;
+  height: min(130px, 17dvh);
+  flex: none;
+}
+.truth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.truth li {
+  display: flex;
+  min-width: 0;
+  min-height: 42px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: var(--look-gold);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: start;
+}
+.truth li[data-nobody="true"] {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.13);
+}
+.truth li[data-wrong="true"] {
+  background: var(--look-wrong);
+  color: #fff;
+}
+.truth span {
+  min-width: 0;
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+}
+.truth i {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}

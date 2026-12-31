@@ -34,7 +34,10 @@ export function QuestionAnswers({
   const list = answers.some((answer) => answer.label.length > HALF_WIDTH);
   const face = (answer: QuestionAnswer, index: number) => (
     <>
-      <i aria-hidden>{LETTERS[index] ?? index + 1}</i>
+      {/* «أ» over «أ» would say it twice. */}
+      {answer.label.trim() !== LETTERS[index] && (
+        <i aria-hidden>{LETTERS[index] ?? index + 1}</i>
+      )}
       <span>
         <BidiText>{answer.label}</BidiText>
       </span>

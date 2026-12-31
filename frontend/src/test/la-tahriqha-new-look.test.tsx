@@ -140,7 +140,7 @@ describe("a wrong ingredient burns the dish", () => {
     const burn = screen.getByTestId("la-tahriqha-phone-burn");
     expect(burn).toHaveTextContent("انحرق طبقكم!");
     expect(burn).toHaveTextContent("3 صح، بس الغلطة تحرق الطبق كله");
-    expect(burn.closest("[data-look-stage]")).not.toBeNull();
+    expect(burn.querySelector("[data-look-stage]")).not.toBeNull();
   });
 });
 

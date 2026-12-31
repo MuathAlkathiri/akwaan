@@ -10,7 +10,10 @@ import {
   fixtureCredentials,
   seedIntegrationFixtures,
 } from '../fixtures/integration.fixture';
-import { seedMiniMatchWorld } from '../fixtures/mini-match.fixture';
+import {
+  MINI_OWN_CHALLENGES,
+  seedMiniMatchWorld,
+} from '../fixtures/mini-match.fixture';
 import { loginForToken } from '../helpers/auth-helper';
 import { createIntegrationTestApp } from '../helpers/test-app';
 import {
@@ -34,12 +37,28 @@ describe('mini match', () => {
   let admin: string;
   let worldId: string;
   let scopeIds: string[];
+  const types: Record<string, string> = {};
 
   const http = () => request(app.getHttpServer());
   const data = (response: request.Response) =>
     (response.body?.data ?? response.body) as Record<string, any>;
   const codeOf = (response: request.Response) =>
     String(response.body?.code ?? response.body?.error?.code);
+
+  const send: Parameters<typeof seedMiniMatchWorld>[0] = async (
+    method,
+    path,
+    body,
+  ) => {
+    const response = await http()
+      [method](path)
+      .set('Authorization', `Bearer ${admin}`)
+      .send(body);
+    if (response.status >= 300) {
+      throw new Error(`${path}: ${JSON.stringify(response.body)}`);
+    }
+    return { id: String(data(response).id) };
+  };
 
   beforeAll(async () => {
     database = await connectTestDatabase('mini-match');
@@ -54,16 +73,12 @@ describe('mini match', () => {
     });
     admin = await loginForToken(app, fixtureCredentials.admin);
     ({ worldId, scopeIds } = await seedMiniMatchWorld(
-      async (method, path, body) => {
-        const response = await http()
-          [method](path)
-          .set('Authorization', `Bearer ${admin}`)
-          .send(body);
-        if (response.status >= 300) {
-          throw new Error(`${path}: ${JSON.stringify(response.body)}`);
-        }
-        return { id: String(data(response).id) };
-      },
+      send,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      types,
     ));
   }, 120_000);
 
@@ -404,6 +419,42 @@ describe('mini match', () => {
       expect(codeOf(refused)).toBe('MINI_MATCH_NO_SCOPES');
     });
   });
+
+  it.each([
+    ['anime', 'world-1785615381449'],
+    ['food', 'food'],
+    ['puzzles', 'world-1786388973542'],
+  ])(
+    'opens %s with four Scopes that can play all four challenges',
+    async (key, slug) => {
+      const own = await seedMiniMatchWorld(
+        send,
+        undefined,
+        slug,
+        undefined,
+        MINI_OWN_CHALLENGES[key],
+        types,
+      );
+      const drawn = data(
+        await http()
+          .post('/mini-match/scopes')
+          .send({ phoneId: randomUUID(), worldId: own.worldId })
+          .expect(200),
+      ).selectedScopeIds as string[];
+      expect(new Set(drawn).size).toBe(4);
+      const seat = data(
+        await open({ worldId: own.worldId, selectedScopeIds: drawn }).expect(
+          201,
+        ),
+      ) as Seat;
+      expect(
+        seat.snapshot.match.unified.board.positions.map(
+          (one: { unavailableReason?: string }) => one.unavailableReason,
+        ),
+      ).not.toContain('content_short');
+    },
+    60_000,
+  );
 
   it('refuses a World that is not open yet', async () => {
     const refused = await open({ worldId: 'ffffffffffffffffffffffff' }).expect(

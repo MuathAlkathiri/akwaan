@@ -61,6 +61,14 @@ const resolved = (questionIndex: number, correct: boolean, earned: number) =>
     resolvedAt: "2026-12-15T12:00:00.000Z",
   });
 
+/** Resolved this moment, so its beat is still on. */
+const beat = (correct: boolean) => ({
+  lastQuestionRevealJson: JSON.stringify({
+    ...JSON.parse(resolved(2, correct, correct ? 1 : 0)),
+    resolvedAt: at(0),
+  }),
+});
+
 const NAVIGATOR = { teamId: "team-b", participantId: "p-b1", isCaptain: true };
 
 function state(
@@ -225,6 +233,21 @@ export const combo: MechanicBenchFixture = {
     "bank-played": phone("p-a1", { ...bank, isActiveTeam: false, actorTeamId: "team-a" }, {
       navigator: NAVIGATOR,
     }),
+    // The beat after an answer, held open (the bench's clock stands still).
+    beat: phone("p-a1", { ...decision, ...holder, ...beat(true) }),
+    "beat-wrong": phone("p-a1", { ...decision, ...holder, ...beat(false) }),
+    "beat-other": phone("p-b1", { ...decision, ...other, ...beat(false) }),
+    // The player whose run fell, with the answer it missed.
+    "fall-miss": phone(
+      "p-a1",
+      {
+        ...fall,
+        isActiveTeam: false,
+        actorTeamId: "team-a",
+        lastQuestionRevealJson: resolved(3, false, 0),
+      },
+      { navigator: NAVIGATOR },
+    ),
     count: phone("p-a1", question({ ...holder, questionNumber: 1, unbankedPoints: 0, visibleFrom: at(1_700) })),
   },
   result: {

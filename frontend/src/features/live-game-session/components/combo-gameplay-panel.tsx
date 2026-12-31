@@ -8,13 +8,14 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { BidiText } from "@/components/akwaan/bidi-text";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
-import { cn } from "@/lib/utils";
 import type { AnswerChoice } from "@/features/answer-autocomplete";
 import { authoredText } from "../authored-text";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
+import { usePhonesOnly } from "../hooks/use-phones-only";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import {
@@ -37,8 +38,14 @@ import {
   ChallengePhoneCount,
   ChallengeTvCount,
 } from "../match/components/stage/challenge-count-screens";
-import { NextArrow } from "../match/components/stage/drawn-phone";
-import { PlayerLine } from "../match/components/stage/player-badge";
+import {
+  QuestionTile,
+  QuestionTiles,
+} from "../match/components/stage/question-frame";
+import {
+  QuestionAfter,
+  QuestionPlain,
+} from "../match/components/stage/question-moments";
 import { useStageRayColor } from "../match/components/stage/stage-context";
 import { useResolutionReveal } from "../match/use-resolution-reveal";
 import { navigatorName, readNavigator } from "./closest-view-model";
@@ -49,6 +56,8 @@ import {
   ComboPhoneForced,
   ComboPhoneMoment,
   ComboPhoneTrick,
+  ComboPhoneVerdict,
+  type ComboPhoneQuestion,
   type ComboTurnLine,
 } from "./combo-phone-screen";
 import {
@@ -59,8 +68,8 @@ import {
   type ComboTvMoment,
   type ComboTvTeam,
 } from "./combo-tv-screen";
-import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
-import { PHONE_GOLD, PHONE_SOFT } from "./phone-look";
+import { useComboCopy } from "./combo-copy";
+import type { PhoneNav } from "./ryo-phone-screen";
 import { useComboTvSounds } from "./use-combo-tv-sounds";
 import { personPhrase } from "../match/person-phrases";
 
@@ -103,6 +112,9 @@ export function ComboGameplayPanel({
     useLiveSession();
   const participantId = useMobileParticipantId();
   const phone = useMobileSurface();
+  // No TV: the phones also show the question to both, and its answer.
+  const alone = usePhonesOnly();
+  const copy = useComboCopy();
   const rayColor = useStageRayColor();
   const nowMs = useLiveSessionClock();
   const round = runtime.activeRound;
@@ -114,6 +126,10 @@ export function ComboGameplayPanel({
   const [chosen, setChosen] = useState<AnswerChoice>();
   const [typing, setTyping] = useState(false);
   const [sending, setSending] = useState<Sending>();
+
+  // The question last seen open, for the beat after it: by then the state may
+  // hold the next run's first question.
+  const asked = useRef<ComboPhoneQuestion>();
 
   // The consequence the runtime already entered waits behind the shared
   // answer beat. Only what is on screen waits; the state itself never does.
@@ -441,11 +457,31 @@ export function ComboGameplayPanel({
       />
     );
   }
+  const question: ComboPhoneQuestion = {
+    prompt,
+    ...(pictureUrl ? { picture: { src: pictureUrl, alt: pictureAlt } } : {}),
+  };
+  if (view.phase === "question") asked.current = question;
+  const lastAnswer = view.lastQuestionReveal;
   if (revealing) {
-    return (
-      <RyoPhoneWaiting testId="combo-phone-hold">
-        عيونكم على الشاشة
-      </RyoPhoneWaiting>
+    const about =
+      asked.current ??
+      // Opened mid-beat: a run that goes on still holds the question it asked.
+      (view.phase === "decision" || view.phase === "break-reveal"
+        ? question
+        : undefined);
+    // Only the side that was asked, or a phone with no TV, saw the question.
+    const seen = alone || lastAnswer?.teamId === ownTeamId;
+    return lastAnswer ? (
+      <ComboPhoneVerdict
+        {...(about && seen ? { question: about } : {})}
+        correct={lastAnswer.correct}
+        submitted={lastAnswer.submittedAnswer ?? ""}
+        answer={lastAnswer.correctAnswer}
+        mine={lastAnswer.teamId === ownTeamId}
+      />
+    ) : (
+      <QuestionPlain testId="combo-phone-hold">عيونكم على الشاشة</QuestionPlain>
     );
   }
 
@@ -472,10 +508,7 @@ export function ComboGameplayPanel({
           key={`${view.runIndex}:${view.questionNumber}`}
           {...(timer ? { timer } : {})}
           stake={view.unbankedPoints}
-          prompt={prompt}
-          {...(pictureUrl
-            ? { picture: { src: pictureUrl, alt: pictureAlt } }
-            : {})}
+          {...question}
           forced={view.forcedQuestion}
           {...(view.answerChoices
             ? {
@@ -524,6 +557,7 @@ export function ComboGameplayPanel({
         state={trick}
         sending={sending === "force" || !live}
         onArm={() => act("force", "arm-combo-break")}
+        {...(alone ? { question } : {})}
         {...(trickWatch ? { watch: trickWatch } : {})}
       />,
     );
@@ -554,8 +588,10 @@ export function ComboGameplayPanel({
       <ComboPhoneMoment
         testId="combo-phone-opponent-run"
         slot={ownSlot}
-        title={`${activeName} يقررون`}
-        line="نوقف ولا نكمّل؟"
+        title={copy.deciding(activeName)}
+        {...(alone
+          ? { points: view.unbankedPoints }
+          : { line: copy.stopOrGo })}
         {...(timer ? { timer } : {})}
       />,
     );
@@ -586,95 +622,80 @@ export function ComboGameplayPanel({
       <ComboPhoneMoment
         testId="combo-phone-trick-revealed"
         slot={ownSlot}
-        stamp="ورّطتوهم!"
-        title={`${activeName} ما يقدرون يثبّتون`}
-        line="لازم يلعبون سؤال زيادة"
+        stamp={copy.armed}
+        title={copy.trickOut(activeName)}
+        line={copy.trickOutLine}
       />,
     );
   }
 
   if (view.phase === "run-complete" && lastRun) {
-    const title = kept(lastRun)
-      ? `ثبّتوا ${comboPointsLabel(lastRun.bankedPoints)}!`
-      : "طاح الكومبو!";
+    const keptLine = copy.kept(comboPointsLabel(lastRun.bankedPoints));
     const navLine = navName ? personPhrase("start", navName) : undefined;
+    const nav: PhoneNav = canAdvance
+      ? {
+          kind: "button",
+          label: "الجولة الثانية",
+          onClick: advance,
+          busy: advancing,
+        }
+      : navLine
+        ? {
+            kind: "line",
+            text: navLine,
+            slot: slotOf(navigator?.teamId),
+            ...(navPerson?.avatarKey ? { avatarKey: navPerson.avatarKey } : {}),
+          }
+        : { kind: "none" };
+    // With a TV the answer stands on it, over the fallen tower.
+    const missed = alone && !kept(lastRun) && lastAnswer && (
+      <QuestionTiles single>
+        <QuestionTile label="الجواب" gold testId="combo-phone-right-answer">
+          <BidiText>{lastAnswer.correctAnswer}</BidiText>
+        </QuestionTile>
+      </QuestionTiles>
+    );
     if (ownTeamId === lastRun.teamId) {
       return shell(
-        <RyoPhoneAfter
+        <QuestionAfter
           slot={ownSlot}
           delta={lastRun.bankedPoints}
-          title={title}
+          title={kept(lastRun) ? keptLine : "طاح الكومبو!"}
           line={
             kept(lastRun)
-              ? "محد يقدر ياخذها منكم"
+              ? copy.safe
               : lastRun.brokenByTeamId
-                ? `${teamName(lastRun.brokenByTeamId)} ورّطوكم وراح الرصيد`
+                ? copy.brokenBy(teamName(lastRun.brokenByTeamId))
                 : "راح الرصيد كله"
           }
-          nav={
-            canAdvance
-              ? {
-                  kind: "button",
-                  label: "الجولة الثانية",
-                  onClick: advance,
-                  busy: advancing,
-                }
-              : navLine
-                ? {
-                    kind: "line",
-                    text: navLine,
-                    slot: slotOf(navigator?.teamId),
-                    ...(navPerson?.avatarKey
-                      ? { avatarKey: navPerson.avatarKey }
-                      : {}),
-                  }
-                : { kind: "none" }
-          }
-        />,
+          nav={nav}
+        >
+          {missed}
+        </QuestionAfter>,
       );
     }
     return shell(
       <ComboPhoneMoment
         testId="combo-phone-run-result"
         slot={ownSlot}
-        title="جاكم الدور!"
-        line={`${teamName(lastRun.teamId)}: ${title}`}
-        footer={
-          canAdvance ? (
-            <button
-              type="button"
-              data-testid="combo-advance-run"
-              disabled={advancing}
-              onClick={advance}
-              className={cn(PHONE_GOLD, "h-[clamp(48px,9.7dvh,76px)] text-[28px]")}
-            >
-              الجولة الثانية
-              <NextArrow size={26} />
-            </button>
-          ) : navLine ? (
-            <p
-              data-testid="combo-phone-navigator"
-              className={cn(
-                PHONE_SOFT,
-                "m-0 flex min-h-[clamp(48px,9.2dvh,72px)] items-center justify-center font-play text-[18px] font-medium",
-              )}
-            >
-              <PlayerLine
-                avatarKey={navPerson?.avatarKey}
-                slot={slotOf(navigator?.teamId)}
-              >
-                <bdi>{navLine}</bdi>
-              </PlayerLine>
-            </p>
-          ) : null
-        }
-      />,
+        title={copy.yourTurn}
+        line={`${teamName(lastRun.teamId)}: ${
+          !kept(lastRun)
+            ? "طاح الكومبو!"
+            : alone
+              ? comboPointsLabel(lastRun.bankedPoints)
+              : keptLine
+        }`}
+        nav={nav}
+      >
+        {missed}
+      </ComboPhoneMoment>,
     );
   }
 
   return (
-    <RyoPhoneWaiting testId="combo-phone-complete">
-      عيونكم على الشاشة
-    </RyoPhoneWaiting>
+    <QuestionPlain testId="combo-phone-complete">
+      {alone ? "نحسب النتيجة..." : "عيونكم على الشاشة"}
+    </QuestionPlain>
   );
 }
