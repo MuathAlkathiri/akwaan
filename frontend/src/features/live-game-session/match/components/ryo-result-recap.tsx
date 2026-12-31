@@ -205,7 +205,7 @@ export function RyoResultRecap({
                               : item.correct
                                 ? "جاوبوا صح"
                                 : "جاوبوا غلط"}
-                            <Mark right={item.correct === true} />
+                            {!phone && <Mark right={item.correct === true} />}
                           </>
                         ) : (
                           phone ? "بدون جواب" : "ما جاوبوا"
@@ -230,7 +230,7 @@ export function RyoResultRecap({
                             item.decision,
                             item.decisionSubmitted,
                           )}
-                        {read && <Mark right={readRight} />}
+                        {read && !phone && <Mark right={readRight} />}
                       </span>
                     </span>
                   </div>

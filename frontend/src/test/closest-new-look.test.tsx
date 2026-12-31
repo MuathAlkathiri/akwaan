@@ -8,7 +8,6 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import look from "@/components/look/look.module.css";
-import sideways from "@/features/live-game-session/match/components/phone-sideways.module.css";
 
 /**
  * «مين أقرب» in the new look, through the whole released stack: the bench's
@@ -94,7 +93,7 @@ describe("a reload in the middle lands on the current step", () => {
   ])("the phone, %s", (variant, testId) => {
     phone(variant);
     const step = screen.getByTestId(testId);
-    expect(step.closest(`.${look.light}`)).not.toBeNull();
+    expect(step.closest("[data-question-frame]")).not.toBeNull();
     expect(step.outerHTML).not.toMatch(OLD);
   });
 });
@@ -154,19 +153,14 @@ describe("the four shapes on the big screen", () => {
 });
 
 describe("the phone's pointer", () => {
-  it("puts what to press in its own column when held sideways", () => {
+  it("keeps the question on the stage and what to press in the sheet", () => {
     phone("number");
-    const page = screen.getByTestId("closest-phone-pointer");
-    expect(page).toHaveClass(sideways.page!);
-    const press = screen
-      .getByTestId("closest-submit")
-      .closest(`.${sideways.press}`);
-    expect(press).not.toBeNull();
-    expect(press).toContainElement(
+    const stage = screen.getByTestId("question-stage");
+    expect(stage).toContainElement(screen.getByRole("heading", { level: 1 }));
+    expect(stage).not.toContainElement(
       screen.getByTestId("closest-estimate-slider"),
     );
-    // What is read never shares a column with it.
-    expect(press).not.toContainElement(screen.getByTestId("closest-value"));
+    expect(stage).not.toContainElement(screen.getByTestId("closest-submit"));
   });
 
   it("says nothing until the pointer moves, then the number", () => {
@@ -208,6 +202,9 @@ describe("no screen says more than the released one", () => {
   );
   it("a locked phone shows its own pick and not the other team's", () => {
     const { container } = phone("locked");
+    expect(screen.getByTestId("question-stage")).toHaveTextContent(
+      "عيونكم على الشاشة",
+    );
     expect(screen.getByTestId("closest-phone-locked-pick")).toHaveTextContent(
       "21",
     );

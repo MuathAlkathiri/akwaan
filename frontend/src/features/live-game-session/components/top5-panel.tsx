@@ -219,18 +219,12 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
   // ── The phone ────────────────────────────────────────────────────────────
   if (phone) {
     const own = personOf(participantId);
-    const ownSlot = own?.teamId
-      ? teamIdentityOf(own.teamId, allTeams).slot
-      : undefined;
     // No TV: one player a side, spoken to alone and shown what the room saw.
     const alone = phonesOnly?.opponent
       ? top5Alone(phonesOnly.opponent.displayName)
       : undefined;
     const done = (
-      <Top5PhoneDone
-        {...(ownSlot ? { slot: ownSlot } : {})}
-        {...(alone ? { line: alone.done } : {})}
-      />
+      <Top5PhoneDone {...(alone ? { line: alone.done } : {})} />
     );
     if (completed) return done;
     const decidingTeam = allTeams.find((team) => team.id === play.activeTeamId);
@@ -263,6 +257,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                   : {}),
               }
             : {})}
+          {...(clock ? { clock } : {})}
           {...(places ? { places } : {})}
         />
       );
@@ -284,8 +279,24 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         {...(places
           ? {
               placesLeft: {
+                total: places,
                 own: places - held,
                 other: places - (play.ownership.length - held),
+              },
+              sides: {
+                own: {
+                  name: alone?.own ?? decidingTeam?.name ?? "",
+                  slot: teamIdentityOf(play.activeTeamId, allTeams).slot,
+                },
+                other: (() => {
+                  const team = allTeams.find(
+                    (one) => one.active && one.id !== play.activeTeamId,
+                  );
+                  return {
+                    name: team?.name ?? "",
+                    slot: teamIdentityOf(team?.id ?? "", allTeams).slot,
+                  };
+                })(),
               },
             }
           : {})}

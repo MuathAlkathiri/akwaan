@@ -1,0 +1,207 @@
+/* The card of «أفضل 5» on its deck, the places under it, and a side's hand. */
+.deck {
+  position: relative;
+  width: min(236px, 80%);
+  height: 168px;
+  min-height: 92px;
+  flex: 0 1 168px;
+  margin: 8px 0;
+}
+.deck > i,
+.deck > div {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+}
+.deck > i {
+  background: var(--look-lavender);
+  rotate: -6deg;
+}
+.deck > i + i {
+  background: var(--look-gold);
+  rotate: 5deg;
+}
+.deck > div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border: 4px solid var(--look-ink);
+  background: #fff;
+  color: var(--look-ink);
+  text-align: center;
+}
+.deck strong {
+  max-width: 100%;
+  font: 400 40px/1.15 var(--look-title-font);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.deck [data-long="true"] strong {
+  font-size: 28px;
+}
+.deck > div > span {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.places {
+  display: grid;
+  gap: 8px;
+}
+.places p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.08);
+  color: var(--look-ink);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.places p > span:first-child {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.places i {
+  width: clamp(20px, 7.6vw, 32px);
+  height: 16px;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+.places i[data-filled="false"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #8f89ab;
+}
+
+.hand {
+  width: 100%;
+  flex: none;
+}
+.hand h3 {
+  margin: 0 0 6px;
+  font: 400 20px/1.3 var(--look-title-font);
+}
+.hand ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hand li {
+  display: grid;
+  min-width: 0;
+  min-height: 42px;
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  padding: 3px 8px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+.hand li[data-filled="true"] {
+  background: #fff;
+  color: var(--look-ink);
+}
+.hand li[data-filled="false"] {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.26);
+}
+/* Five places: the last one stands alone, in the middle. */
+.hand li:last-child:nth-child(odd) {
+  width: calc(50% - 4px);
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.hand bdi {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.hand small {
+  color: var(--look-purple);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+@media (max-height: 680px) and (max-width: 499px) {
+  .deck {
+    flex-basis: 128px;
+  }
+  .deck strong {
+    font-size: 34px;
+  }
+  .deck [data-long="true"] strong {
+    font-size: 24px;
+  }
+  .hand li {
+    min-height: 34px;
+    font-size: 15px;
+  }
+  .hand ul {
+    gap: 5px;
+  }
+  /* The card and the hand share one short stage. */
+  .deck:has(+ .hand) {
+    min-height: 64px;
+    flex-basis: 70px;
+    margin: 4px 0;
+  }
+  .deck:has(+ .hand) strong {
+    font-size: 26px;
+  }
+  .deck:has(+ .hand) [data-long="true"] strong {
+    font-size: 21px;
+  }
+  .hand h3 {
+    margin-bottom: 2px;
+    font-size: 17px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
+  .deck {
+    flex-basis: 110px;
+    min-height: 84px;
+  }
+  .deck strong {
+    font-size: 30px;
+  }
+  .deck [data-long="true"] strong {
+    font-size: 22px;
+  }
+  .hand li {
+    min-height: 32px;
+    font-size: 15px;
+  }
+  .hand ul {
+    gap: 5px;
+  }
+  .deck:has(+ .hand) {
+    min-height: 60px;
+    flex-basis: 68px;
+    margin: 3px 0;
+  }
+  .deck:has(+ .hand) strong {
+    font-size: 24px;
+  }
+  .hand h3 {
+    margin-bottom: 2px;
+    font-size: 16px;
+  }
+}

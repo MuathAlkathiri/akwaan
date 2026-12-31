@@ -1,0 +1,759 @@
+/* The phone's question frame: a dark stage over a sheet, the timer on their
+   seam. Every size here is the approved mock's; what changes with the phone is
+   only how much air is left. */
+.frame {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--look-ink);
+  background: var(--look-ground);
+}
+/* With the keyboard open the frame is what the keyboard leaves. */
+.frame[data-keyboard] {
+  position: fixed;
+  z-index: 40;
+  inset-inline: 0;
+}
+
+/* ── the stage ─────────────────────────────────────────────────────────── */
+.stage {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  isolation: isolate;
+}
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 56px;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 0;
+}
+.name {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.name bdi {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.name i {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.nameEnd {
+  flex-direction: row-reverse;
+}
+.score {
+  flex: none;
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: var(--look-device);
+  color: #fff;
+  font: 900 20px/1 var(--look-number-font);
+  white-space: nowrap;
+}
+.middle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 58px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  text-align: center;
+}
+/* Centred while it fits; from its first line when it does not. */
+.middle::before,
+.middle::after {
+  content: "";
+  flex: 0 0 0;
+  margin: auto 0;
+}
+/* The bomb stands taller than the ring. */
+.frame:has([data-seam="bomb"]) .middle {
+  padding-bottom: 92px;
+}
+.stage[data-picture="true"] .middle {
+  flex: none;
+  max-height: 60%;
+  padding-top: 12px;
+}
+.prompt {
+  flex: none;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-question, inherit);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.prompt[data-size="medium"] {
+  font-size: 28px;
+}
+.prompt[data-size="long"] {
+  font-size: 21px;
+  line-height: 1.5;
+}
+.stage[data-picture="true"] .prompt {
+  font-size: 28px;
+}
+.stage[data-picture="true"] .prompt[data-size="medium"] {
+  font-size: 23px;
+}
+.stage[data-picture="true"] .prompt[data-size="long"] {
+  font-size: 19px;
+}
+
+/* ── the picture ───────────────────────────────────────────────────────── */
+.picture {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 0;
+}
+/* A photo starts at the phone's edge, behind the names. */
+.picture[data-fit="fill"] {
+  margin-top: -56px;
+  padding: 0;
+  justify-content: flex-start;
+}
+.picture[data-fit="fill"]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 90px;
+  background: linear-gradient(rgb(23 23 27 / 0.86), transparent);
+  pointer-events: none;
+}
+.picture[data-fit="own"] {
+  padding-inline: 16px;
+}
+.blurred {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.2;
+  filter: blur(22px) brightness(0.36);
+}
+.stage[data-picture="true"] {
+  overflow: hidden;
+}
+.shown {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 0;
+  object-fit: contain;
+}
+/* No more than about a ninth of each side is lost. */
+.picture[data-fit="fill"] .shown {
+  height: auto;
+  max-height: 100%;
+  flex: 0 1 auto;
+  aspect-ratio: calc(var(--ratio) * 0.78);
+  object-fit: cover;
+  /* It sinks into the dark behind the question, and is gone before its own
+     last rows: some photos carry a white border there. */
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+  --fade: linear-gradient(
+    #000 50%,
+    rgb(0 0 0 / 0.78) 66%,
+    rgb(0 0 0 / 0.36) 81%,
+    rgb(0 0 0 / 0.1) 90%,
+    transparent 95%
+  );
+}
+
+/* ── the sheet ─────────────────────────────────────────────────────────── */
+.sheet {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  min-width: 0;
+  flex: none;
+  flex-direction: column;
+  margin-top: -26px;
+  border-radius: 26px 26px 0 0;
+  color: var(--look-ink);
+  text-align: center;
+}
+.sheet[data-tone="mine"] {
+  background: var(--look-cream);
+}
+.sheet[data-tone="theirs"] {
+  --look-on: #fff;
+  --look-on-soft: #fff;
+  color: #fff;
+}
+.seam {
+  position: absolute;
+  z-index: 3;
+  top: -36px;
+  left: 50%;
+  translate: -50% 0;
+}
+.seam:has([data-seam="bomb"]) {
+  top: -66px;
+}
+.bomb {
+  display: block;
+  width: 104px;
+  height: 104px;
+}
+.zone {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 20px 16px 16px;
+}
+.sheet[data-timer="true"] .zone {
+  padding-top: 46px;
+}
+.tray {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 11px;
+  padding: 13px 16px 16px;
+  border-radius: 26px 26px 0 0;
+  background: var(--look-ink);
+  color: #fff;
+}
+.sheet[data-solo="true"] .tray {
+  padding-top: 18px;
+}
+.sheet[data-solo="true"][data-timer="true"] .tray {
+  padding-top: 50px;
+}
+/* A timer with nothing under it yet: just the sheet's edge. */
+.sheet[data-solo="true"][data-timer="true"]:not(:has(.tray)) {
+  min-height: 62px;
+}
+.hint {
+  margin: 0;
+  color: var(--look-lavender);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ── buttons ───────────────────────────────────────────────────────────── */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.pairNarrow {
+  grid-template-columns: 128px minmax(0, 1fr);
+}
+.button {
+  display: grid;
+  min-width: 0;
+  min-height: 64px;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  box-sizing: border-box;
+  padding: 8px 10px 11px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--look-gold);
+  box-shadow: inset 0 -5px 0 rgb(27 23 59 / 0.15);
+  color: var(--look-ink);
+  font: 400 26px/1.15 var(--look-title-font);
+  overflow-wrap: anywhere;
+  text-align: center;
+  touch-action: manipulation;
+  transition: transform 0.12s;
+}
+.label {
+  padding-top: 3px;
+}
+.button small {
+  font: 700 14px/1.35 var(--font-play, inherit);
+}
+.button[data-size="tall"] {
+  min-height: 96px;
+}
+.button[data-size="yesno"] {
+  min-height: 92px;
+  font-size: 36px;
+}
+.button[data-tone="purple"] {
+  background: var(--look-purple);
+  color: #fff;
+}
+.button[data-tone="white"] {
+  background: #fff;
+  box-shadow:
+    inset 0 -4px 0 rgb(27 23 59 / 0.12),
+    inset 0 0 0 2px rgb(27 23 59 / 0.13);
+}
+.button[data-tone="ghost"] {
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.18);
+  color: #fff;
+  font-size: 21px;
+}
+/* What pressing it costs. */
+.button[data-tone="ghost"] small:not(:has([data-free])) {
+  color: #ffb3c0;
+}
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.frame button:focus-visible {
+  outline: 3px solid var(--look-gold-deep);
+  outline-offset: 2px;
+}
+/* What cannot be pressed yet is an outline, and still easy to read. */
+.button:disabled {
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.22);
+  color: var(--look-lavender);
+  cursor: default;
+}
+.zone .button:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.2);
+  color: #4a4668;
+}
+
+/* ── words, characters, tiles ──────────────────────────────────────────── */
+.title {
+  margin: 0;
+  color: inherit;
+  font: 400 27px/1.3 var(--look-title-font);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.line {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.character {
+  display: block;
+  width: 108px;
+  height: 108px;
+  flex: none;
+  align-self: center;
+}
+.character[data-size="sm"] {
+  width: 84px;
+  height: 84px;
+}
+.character[data-size="lg"] {
+  width: 142px;
+  height: 142px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.tilesSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tile {
+  display: grid;
+  min-width: 0;
+  min-height: 68px;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.08);
+  color: var(--look-ink);
+  overflow-wrap: anywhere;
+}
+.tile > span {
+  color: #5d5977;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.tile > strong {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.tile[data-number="true"] > strong {
+  font: 900 30px/1.1 var(--look-number-font);
+}
+.tile[data-gold="true"] {
+  background: var(--look-gold);
+  box-shadow: none;
+}
+.tile[data-gold="true"] > span {
+  color: var(--look-ink);
+}
+.stamp {
+  display: inline-block;
+  flex: none;
+  padding: 10px 18px 7px;
+  border-radius: 15px;
+  background: var(--look-right);
+  color: #fff;
+  font: 400 25px/1.15 var(--look-title-font);
+  rotate: -3deg;
+}
+.stamp[data-tone="wrong"] {
+  background: var(--look-wrong);
+}
+
+/* ── a short phone ─────────────────────────────────────────────────────── */
+@media (max-height: 680px) and (max-width: 499px) {
+  .prompt {
+    font-size: 30px;
+  }
+  .prompt[data-size="medium"] {
+    font-size: 25px;
+  }
+  .prompt[data-size="long"] {
+    font-size: 19px;
+  }
+  .middle {
+    padding-bottom: 52px;
+    gap: 9px;
+  }
+  .zone {
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+  .tray {
+    gap: 8px;
+    padding: 11px 14px 13px;
+  }
+  .button {
+    min-height: 58px;
+    font-size: 24px;
+  }
+  .button[data-size="tall"] {
+    min-height: 88px;
+  }
+  .button[data-size="yesno"] {
+    min-height: 80px;
+  }
+  .character {
+    width: 88px;
+    height: 88px;
+  }
+  .character[data-size="lg"] {
+    width: 116px;
+    height: 116px;
+  }
+  .sheet[data-tone="theirs"] .character {
+    width: 62px;
+    height: 62px;
+  }
+  .tile {
+    min-height: 60px;
+    padding-block: 7px;
+  }
+}
+
+/* ── the keyboard is open: only the question, the field and its buttons ── */
+.frame[data-keyboard] .header {
+  min-height: 46px;
+  padding-top: 4px;
+}
+.frame[data-keyboard] .picture[data-fit="fill"] {
+  margin-top: 0;
+}
+.frame[data-keyboard] .picture[data-fit="fill"] .shown {
+  height: 100%;
+  flex: 1 1 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.frame[data-keyboard] .picture {
+  padding-top: 0;
+}
+.frame[data-keyboard] .middle {
+  gap: 4px;
+  padding: 2px 16px 46px;
+}
+.frame[data-keyboard]:has([data-seam="bomb"]) .middle {
+  padding-bottom: 68px;
+}
+/* Beside the words it is a framed picture, whole. */
+.frame[data-keyboard] .picture[data-fit="fill"] .shown {
+  --fade: none;
+}
+.frame[data-keyboard] .stage[data-picture="true"] .middle {
+  padding-top: 4px;
+}
+/* The picture beside the question: stacked, neither would have room. */
+.frame[data-keyboard] .stage[data-picture="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.frame[data-keyboard] .stage[data-picture="true"] .header {
+  grid-column: 1 / -1;
+}
+.frame[data-keyboard] .stage[data-picture="true"] .picture {
+  padding: 4px 12px 40px 0;
+}
+.frame[data-keyboard] .stage[data-picture="true"] .middle {
+  max-height: none;
+  padding: 0 10px 44px;
+}
+.frame[data-keyboard] .prompt {
+  font-size: 23px;
+  line-height: 1.35;
+}
+.frame[data-keyboard] .prompt[data-size="medium"],
+.frame[data-keyboard] .stage[data-picture="true"] .prompt {
+  font-size: 19px;
+}
+.frame[data-keyboard] .prompt[data-size="long"] {
+  font-size: 16px;
+}
+/* Half the width is the picture's: the words keep clear of the bomb. */
+.frame[data-keyboard] .stage[data-picture="true"] .prompt {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.frame[data-keyboard] .bomb {
+  width: 76px;
+  height: 76px;
+}
+.frame[data-keyboard] .seam:has([data-seam="bomb"]) {
+  top: -50px;
+}
+.frame[data-keyboard] .zone {
+  gap: 6px;
+  padding: 30px 12px 8px;
+}
+.frame[data-keyboard] .zone .title,
+.frame[data-keyboard] .tray .button small {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.frame[data-keyboard] .tray {
+  padding: 8px 12px;
+  border-radius: 18px 18px 0 0;
+}
+.frame[data-keyboard] .button {
+  min-height: 48px;
+  font-size: 21px;
+  padding-block: 4px 7px;
+}
+
+/* ── a phone on its side: read on the right, press on the left ─────────── */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
+  .frame {
+    flex-direction: row;
+  }
+  .header {
+    min-height: 44px;
+    padding-top: 6px;
+    padding-inline-end: 38px;
+  }
+  .middle {
+    gap: 6px;
+    padding: 4px 16px 10px;
+    padding-inline-end: 66px;
+  }
+  .frame:has([data-seam="bomb"]) .middle {
+    padding-bottom: 10px;
+    padding-inline-end: 84px;
+  }
+  .stage[data-picture="true"] .middle {
+    padding-top: 4px;
+  }
+  .prompt {
+    font-size: 26px;
+  }
+  .prompt[data-size="medium"] {
+    font-size: 22px;
+  }
+  .prompt[data-size="long"] {
+    font-size: 17px;
+  }
+  .stage[data-picture="true"] .prompt {
+    font-size: 20px;
+  }
+  .stage[data-picture="true"] .prompt[data-size="long"] {
+    font-size: 16px;
+  }
+  .picture,
+  .picture[data-fit="fill"] {
+    margin-top: 0;
+    padding: 4px 0 0;
+    padding-inline-end: 26px;
+  }
+  .picture[data-fit="fill"] .shown {
+    height: 100%;
+    flex: 1 1 0;
+    aspect-ratio: auto;
+    object-fit: contain;
+    --fade: none;
+  }
+  .sheet {
+    width: 52%;
+    justify-content: center;
+    margin-top: 0;
+    margin-inline-start: -26px;
+    border-radius: 0;
+    border-start-start-radius: 26px;
+    border-end-start-radius: 26px;
+  }
+  .seam,
+  .seam:has([data-seam="bomb"]) {
+    top: 50%;
+    left: auto;
+    inset-inline-start: 0;
+    /* RTL: the sheet's start edge is on its right. */
+    translate: 50% -50%;
+  }
+  .bomb,
+  .frame[data-keyboard] .bomb {
+    width: 88px;
+    height: 88px;
+  }
+  .zone,
+  .sheet[data-timer="true"] .zone,
+  .frame[data-keyboard] .zone {
+    flex: 1 1 0;
+    justify-content: safe center;
+    gap: 7px;
+    padding: 10px 16px;
+    overflow: hidden auto;
+    scrollbar-width: none;
+  }
+  .sheet[data-timer="true"] .zone,
+  .sheet[data-timer="true"] .tray {
+    padding-inline-start: 50px;
+  }
+  .tray,
+  .frame[data-keyboard] .tray {
+    gap: 7px;
+    padding-block: 9px 10px;
+    border-radius: 0;
+    border-start-start-radius: 22px;
+    border-end-start-radius: 26px;
+  }
+  .sheet[data-solo="true"] .tray {
+    flex: 1;
+    justify-content: center;
+    padding-top: 10px;
+    border-start-start-radius: 26px;
+  }
+  .button,
+  .button[data-size="tall"],
+  .button[data-size="yesno"] {
+    min-height: 54px;
+    font-size: 22px;
+  }
+  .button[data-size="tall"] {
+    min-height: 68px;
+  }
+  .button[data-size="yesno"] {
+    font-size: 30px;
+  }
+  .character,
+  .character[data-size="lg"],
+  .character[data-size="sm"] {
+    width: 84px;
+    height: 84px;
+  }
+  .stage .character[data-size="md"] {
+    width: 46px;
+    height: 46px;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .tile {
+    min-height: 54px;
+    padding-block: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ── after a question ──────────────────────────────────────────────────── */
+.navigator {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.points {
+  padding: 8px 18px;
+  font: 900 38px/1 var(--look-number-font);
+}
+/* One of two that can still be changed: the chosen one in this side's colour. */
+.button[aria-pressed="true"] {
+  background: var(--q-own);
+  box-shadow:
+    inset 0 -5px 0 rgb(27 23 59 / 0.3),
+    inset 0 0 0 3px #fff;
+  color: #fff;
+}
+.button[data-rest="true"] {
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.22);
+  color: var(--look-lavender);
+}
