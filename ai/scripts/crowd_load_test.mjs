@@ -195,9 +195,9 @@ class Phone {
     }
   }
 
-  async page(path) {
+  async page(path, name = path) {
     if (!this.options.web) return;
-    await this.timed(`page ${path}`, async (signal) => {
+    await this.timed(`page ${name}`, async (signal) => {
       const response = await fetch(this.options.web + path, {
         redirect: "manual",
         signal,
@@ -364,7 +364,7 @@ async function miniPair(options, results, pair, rooms, until) {
   const room = { first, seat, connections: [] };
   rooms.push(room);
   const code = `/live-game-session-join/${seat.joinCode}`;
-  await first.page(`/join/live-session/${seat.joinCode}`);
+  await first.page(`/join/live-session/${seat.joinCode}`, "/join");
   await Promise.all([
     first.ask("read the room", "GET", code),
     first.ask("take the seat", "POST", "/live-game-participants/reconnect", {
@@ -377,7 +377,7 @@ async function miniPair(options, results, pair, rooms, until) {
   // The link travels, and the friend opens it.
   await think();
   const friend = new Phone(options, results);
-  await friend.page(`/join/live-session/${seat.joinCode}`);
+  await friend.page(`/join/live-session/${seat.joinCode}`, "/join");
   const typing = Date.now() + 4_000 + Math.random() * 6_000;
   for (;;) {
     await friend.ask("read the room", "GET", code);
