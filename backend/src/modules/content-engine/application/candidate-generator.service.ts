@@ -142,6 +142,7 @@ import {
   colourTargetNote,
   bankEntryCardText,
   familyBankSliderMode,
+  isBombPictureBankDirectEntry,
   isClosestBankDirectEntry,
   isRyoBankDirectEntry,
   type FamilyBankEntry,
@@ -2882,9 +2883,10 @@ export class CandidateGeneratorService {
         if (isComposedFamily(slot?.familyKey))
           return Boolean(this.composedVisuals);
         if (bombClip.plans.has(ordinal)) return true;
+        const banked = bank.plans.get(ordinal);
+        if (banked && isBombPictureBankDirectEntry(banked.entry)) return true;
         if (slot?.evidenceType !== 'none') return false;
         if (!slot.variantPrompt?.trim()) return false;
-        const banked = bank.plans.get(ordinal);
         if (!banked) return false;
         const { entry } = banked;
         return (
@@ -2936,8 +2938,9 @@ export class CandidateGeneratorService {
         if (songSound.plans.has(ordinal) || bankSongs.has(ordinal)) return true;
         if (isComposedFamily(slot?.familyKey))
           return Boolean(this.composedVisuals);
-        if (slot?.evidenceType !== 'none') return false;
         const banked = bank.plans.get(ordinal);
+        if (slot?.evidenceType !== 'none' && !banked?.entry.picture)
+          return false;
         return Boolean(banked && isRyoBankDirectEntry(banked.entry));
       });
     // «تقليد الصوت» from the Scope's pinned clips (voice-mimic-clips.data.ts):
@@ -3515,6 +3518,16 @@ export class CandidateGeneratorService {
                 )
                   return { draft: {}, factualClaims: [] };
                 const entry = bank.plans.get(ordinal)!.entry;
+                if (isBombPictureBankDirectEntry(entry))
+                  return {
+                    draft: applyFamilyBankEntry({}, entry, seedId),
+                    factualClaims: familyBankClaims(entry),
+                    authoring: {
+                      concept: entry.brief,
+                      angle: 'identify',
+                      bankDirect: true,
+                    },
+                  };
                 const cardText = bankEntryCardText(entry)!;
                 const slotPrompt = slot.variantPrompt!.trim();
                 return {

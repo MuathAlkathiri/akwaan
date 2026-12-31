@@ -77,6 +77,7 @@ import {
   resolveAnswerLibraryEntry,
 } from '../../world-content/domain/answer-autocomplete.policy';
 import {
+  asksNumberOfPicture,
   extractContentIdentity,
   compareContentIdentities,
   FC_CARD_ENTITY_PREFIX,
@@ -596,7 +597,8 @@ const deferred = (code: string, message: string): ScreenFinding => ({
  * Usually its words. Not where the engine asks one short sentence of many
  * things: over a drawing («كم كرة؟») the drawing is the question, over an FC
  * card the card and what is hidden on it, and over a song («بأي سنة نزلت؟»)
- * the song. Only marks the engine sets are read, never a model's text.
+ * the song. Those are read from marks the engine sets. A found photo has no
+ * such mark, so there it is the subject the photo was asked for by.
  */
 function closestBatchIdentities(
   draft: Record<string, unknown>,
@@ -617,7 +619,21 @@ function closestBatchIdentities(
         ? `closest-drawn:${entity}`
         : `closest-drawn:${String(drawn.familyKey)}:${drawn.variant}`,
     ];
-  if (!isSongEntity(entity)) return [`closest:${words}`];
+  if (!isSongEntity(entity)) {
+    // «هذا القميص لُبس في أي موسم؟»: the photo is the question, as it is
+    // against history (owner, 2027-01-01).
+    const identity = extractContentIdentity({
+      prompt: draft.prompt as any,
+      answerPayload: (draft.answerPayload ?? {}) as any,
+      mechanicPayload: draft.mechanicPayload as any,
+      metadata: draft.metadata as any,
+      pictureSubject: questionPictureSubjectOf(authoring),
+    });
+    const { pictureSubject } = identity.mechanicPayload;
+    return pictureSubject && asksNumberOfPicture(identity)
+      ? [`closest-picture:${pictureSubject}:${words}`]
+      : [`closest:${words}`];
+  }
   // A song asked about in writing is named in the words, so they count too.
   return authoring?.songSound
     ? [`closest-song:${entity}`]

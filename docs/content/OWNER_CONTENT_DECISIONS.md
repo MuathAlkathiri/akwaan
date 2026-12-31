@@ -1222,6 +1222,20 @@ whole file into a prompt.
 
 ---
 
+### D-143 · بطاقات FIFA القديمة: أي جزء، وكم كان التقييم
+
+- date: 2026-12-31
+- provenance: owner, chat [stated] («ماابغى الاسعار لان فعلًا تتغير بس ابغى مثلًا نحط البطاقه ونسأل هذي اي جزء ، او في جزء فيفا ٢٢ كم كان ريت رونالدو ؟ نحط الصورة ونشيل الريت»)
+- applies: world=video-games; scope=fifa; mechanic=closest,read-your-opponent,bomb; family=card-rating,card-edition,card-edition-quick
+- type: exception
+- status: active
+- supersedes: none؛ استثناء من «إصدار واحد» (D-117) لهذي العوائل الثلاث فقط، وعوائل بطاقات FC27 باقية كما هي
+- enforced: `fifa-old-cards.spec.ts`؛ `test_build_fifa_old_cards.py`؛ human (الصور)
+- decision: تُعرض بطاقة قديمة لأي لاعب مشهور ويُسأل عن جزئها، أو يُشال منها التقييم ويُسأل عنه. بدون أسعار.
+- note: وافق المالك في 2026-12-31 على تحميل نحو 12 صورة من FUT.GG للتجربة فقط («إيه، حمّلها»). وفي 2027-01-01 وافق على تنزيل الباقي («نزل كل اللي باقي») وعلى رفع الـ221 صورة. العوائل موقوفة لين يوافق على فتحها. البيانات والمستبعد في `content-sources/video-games/fifa/DATA.md`.
+
+---
+
 ## Open questions for the owner
 
 Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.

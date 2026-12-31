@@ -8,30 +8,19 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import {
-  Circle,
-  Eraser,
-  FlipHorizontal2,
-  Minus,
-  PaintBucket,
-  Pencil,
-  Plus,
-  RotateCw,
-  Shapes,
-  Slash,
-  Square,
-  Trash2,
-  Undo2,
-  X,
-} from "lucide-react";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
+import {
+  QuestionButton,
+  QuestionFrame,
+  QuestionSheet,
+} from "../match/components/stage/question-frame";
 import { EraserBoard, type BoardHand } from "./eraser-board";
 import { SIZE } from "./eraser-canvas";
 import { DRAWING_COLOURS } from "./eraser-paint";
 import {
-  EraserPhonePage,
-  GuardBar,
+  EraserPageStage,
+  GuardTray,
   type PhoneTimer,
 } from "./eraser-phone-parts";
 import type { TracingShape } from "./eraser-shapes";
@@ -89,24 +78,22 @@ function traced(placed: Placed): Point[] {
   return cells.filter((cell) => cell.every((at) => at >= 0 && at < SIZE));
 }
 
-const TOOLS: readonly { tool: Tool; name: string; Icon: typeof Pencil }[] = [
-  { tool: "pen", name: "قلم", Icon: Pencil },
-  { tool: "line", name: "خط", Icon: Slash },
-  { tool: "oval", name: "دايرة", Icon: Circle },
-  { tool: "box", name: "مربع", Icon: Square },
-  { tool: "fill", name: "تعبئة", Icon: PaintBucket },
-  { tool: "rubber", name: "ممحاة", Icon: Eraser },
+const TOOLS: readonly { tool: Tool; name: string }[] = [
+  { tool: "pen", name: "قلم" },
+  { tool: "line", name: "خط" },
+  { tool: "oval", name: "دايرة" },
+  { tool: "box", name: "مربع" },
+  { tool: "fill", name: "تعبئة" },
+  { tool: "rubber", name: "ممحاة" },
 ];
 
 function ToolButton({
   name,
-  Icon,
   pressed,
   onClick,
   testId,
 }: {
   name: string;
-  Icon: typeof Pencil;
   pressed?: boolean;
   onClick: () => void;
   testId: string;
@@ -117,20 +104,16 @@ function ToolButton({
       data-testid={testId}
       {...(pressed === undefined ? {} : { "aria-pressed": pressed })}
       onClick={onClick}
-      className={cn(
-        "box-border flex h-[clamp(44px,7.2dvh,54px)] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] text-[13px] font-bold leading-4 text-[color:var(--look-ink)]",
-        pressed ? "bg-[var(--look-gold)]" : "bg-white",
-      )}
+      className={styles.tool}
     >
-      <Icon aria-hidden className="size-5" strokeWidth={2.2} />
       {name}
     </button>
   );
 }
 
 /**
- * The drawer's phone: the word, the page, «صدّ!», the tools and nine colours,
- * all on one screen with nothing to scroll.
+ * The drawer's phone: the word, the page, the tools and nine colours, and
+ * «صدّ!» under the thumb, all on one screen with nothing to scroll.
  *
  * What the finger does is on the page at once and leaves for the server every
  * 40 ms. A tracing shape stays on this phone: nobody else is ever sent it.
@@ -327,38 +310,32 @@ export function EraserDrawerPhone({
   const placing: {
     key: string;
     name: string;
-    Icon: typeof Pencil;
     run: () => void;
   }[] = [
     {
       key: "big",
       name: "كبّره",
-      Icon: Plus,
       run: () => fit(({ size }) => ({ size: Math.min(1100, size * 1.2) })),
     },
     {
       key: "small",
       name: "صغّره",
-      Icon: Minus,
       run: () => fit(({ size }) => ({ size: Math.max(90, size / 1.2) })),
     },
     {
       key: "turn",
       name: "لِفّه",
-      Icon: RotateCw,
       run: () => fit(({ turn }) => ({ turn: (turn + 30) % 360 })),
     },
     {
       key: "flip",
       name: "اقلبه",
-      Icon: FlipHorizontal2,
       run: () => fit((now) => ({ flip: now.flip === 1 ? -1 : 1 })),
     },
-    { key: "other", name: "غيّره", Icon: Shapes, run: () => setMode("pick") },
+    { key: "other", name: "غيّره", run: () => setMode("pick") },
     {
       key: "off",
       name: "شيله",
-      Icon: Trash2,
       run: () => {
         setPlaced(null);
         setMode("draw");
@@ -374,10 +351,7 @@ export function EraserDrawerPhone({
           role="group"
           aria-label="أشكال تشفّها"
           data-testid="eraser-tray"
-          className={cn(
-            "grid flex-none auto-cols-[56px] grid-flow-col grid-rows-2 gap-2 overflow-x-auto pb-1",
-            styles.tray,
-          )}
+          className={styles.shapes}
         >
           {tray.map((one) => (
             <button
@@ -395,7 +369,6 @@ export function EraserDrawerPhone({
                 });
                 setMode("place");
               }}
-              className="box-border flex size-14 items-center justify-center rounded-[14px] bg-white p-2 text-[color:var(--look-ink)]"
             >
               <svg
                 viewBox={one.size === 24 ? "-2 -2 28 28" : "0 0 1000 1000"}
@@ -415,9 +388,8 @@ export function EraserDrawerPhone({
         <button
           type="button"
           onClick={() => setMode(placed ? "place" : "draw")}
-          className="flex h-11 flex-none items-center justify-center gap-2 rounded-[14px] bg-white text-[17px] font-bold"
+          className={styles.tool}
         >
-          <X aria-hidden className="size-5" />
           رجوع للرسم
         </button>
       </>
@@ -425,43 +397,36 @@ export function EraserDrawerPhone({
   } else if (mode === "place") {
     controls = (
       <>
-        <div className="grid flex-none grid-cols-6 gap-1.5">
-          {placing.map(({ key, name, Icon, run }) => (
+        <div className={styles.tools} data-columns="6">
+          {placing.map(({ key, name, run }) => (
             <ToolButton
               key={key}
               name={name}
-              Icon={Icon}
               testId={`eraser-place-${key}`}
               onClick={run}
             />
           ))}
         </div>
-        <button
-          type="button"
+        <QuestionButton
           data-testid="eraser-trace"
           onClick={() => {
             setTool("pen");
             setMode("draw");
           }}
-          className="flex h-[clamp(48px,7.4dvh,56px)] flex-none items-center justify-center rounded-[18px] bg-[var(--look-gold)] text-[22px] font-normal [font-family:var(--look-title-font)]"
+          className={styles.trace}
         >
           شفّه
-        </button>
+        </QuestionButton>
       </>
     );
   } else {
     controls = (
       <>
-        <div
-          role="group"
-          aria-label="الأدوات"
-          className="grid flex-none grid-cols-5 gap-1.5"
-        >
-          {TOOLS.map(({ tool: one, name, Icon }) => (
+        <div role="group" aria-label="الأدوات" className={styles.tools}>
+          {TOOLS.map(({ tool: one, name }) => (
             <ToolButton
               key={one}
               name={name}
-              Icon={Icon}
               pressed={tool === one}
               testId={`eraser-tool-${one}`}
               onClick={() => setTool(one)}
@@ -469,35 +434,27 @@ export function EraserDrawerPhone({
           ))}
           <ToolButton
             name="مرآة"
-            Icon={FlipHorizontal2}
             pressed={mirror}
             testId="eraser-tool-mirror"
             onClick={() => setMirror((on) => !on)}
           />
           <ToolButton
             name="أشكال"
-            Icon={Shapes}
             testId="eraser-tool-shapes"
             onClick={() => setMode(placed ? "place" : "pick")}
           />
           <ToolButton
             name="تراجع"
-            Icon={Undo2}
             testId="eraser-tool-undo"
             onClick={() => act("undo")}
           />
           <ToolButton
             name="من جديد"
-            Icon={Trash2}
             testId="eraser-tool-clear"
             onClick={() => act("clear")}
           />
         </div>
-        <div
-          role="group"
-          aria-label="الألوان"
-          className="grid flex-none grid-cols-9 justify-items-center gap-1"
-        >
+        <div role="group" aria-label="الألوان" className={styles.colours}>
           {DRAWING_COLOURS.map(({ name, hex }, index) => (
             <button
               key={hex}
@@ -508,11 +465,6 @@ export function EraserDrawerPhone({
                 setColour(index);
                 if (tool === "rubber") setTool("pen");
               }}
-              className={cn(
-                "box-border aspect-square w-full max-w-[38px] rounded-full border-[3px] border-[color:var(--look-cream)]",
-                colour === index &&
-                  "outline outline-[3px] outline-[color:var(--look-ink)]",
-              )}
               style={{ background: hex }}
             />
           ))}
@@ -522,13 +474,12 @@ export function EraserDrawerPhone({
   }
 
   return (
-    <EraserPhonePage
-      testId="eraser-phone-drawer"
-      {...(timer ? { timer } : {})}
-      title={word}
-      line={said?.text ?? "بدون حروف ولا أرقام"}
-    >
-      <div className={styles.fit}>
+    <QuestionFrame testId="eraser-phone-drawer" className={styles.page}>
+      <EraserPageStage
+        {...(timer ? { timer } : {})}
+        title={word}
+        line={said?.text ?? "بدون حروف ولا أرقام"}
+      >
         <EraserBoard
           drawing={drawing}
           rivalSlot={rivalSlot}
@@ -552,14 +503,20 @@ export function EraserDrawerPhone({
             )
           }
         />
-      </div>
-      <GuardBar
-        rival={drawing.rival}
-        elapsedMs={elapsedMs}
-        tint={tint}
-        onGuard={guard}
-      />
-      {controls}
-    </EraserPhonePage>
+      </EraserPageStage>
+      <QuestionSheet
+        className={styles.sheet}
+        tray={
+          <GuardTray
+            rival={drawing.rival}
+            elapsedMs={elapsedMs}
+            tint={tint}
+            onGuard={guard}
+          />
+        }
+      >
+        {controls}
+      </QuestionSheet>
+    </QuestionFrame>
   );
 }

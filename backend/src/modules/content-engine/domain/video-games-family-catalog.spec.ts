@@ -26,7 +26,7 @@ const COUNTS: Record<string, number> = {
   minecraft: 21,
   gta: 27,
   overwatch: 18,
-  fifa: 18,
+  fifa: 21,
   'god-of-war': 20,
   'resident-evil': 17,
 };
@@ -54,6 +54,10 @@ const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
 // Opened for retrieval, then paused after review: the retrieved picture
 // leaks the answer. Acquisition stays `retrieve` for when a composer lands.
 const RETRIEVE_PAUSED = new Set([
+  // Old Ultimate Team cards (owner, 2026-12-31): ready, waiting for his yes.
+  'fifa/card-rating',
+  'fifa/card-edition',
+  'fifa/card-edition-quick',
   // Owner's review of every family (2026-12-26).
   'call-of-duty/warzone-buy-station',
   'minecraft/transformation-lab',
@@ -201,7 +205,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 176 scoped families', () => {
+  it('registers exactly the nine approved scopes and 179 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -337,7 +341,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(176);
+    expect(total).toBe(179);
     expect(sharedUses).toBe(28);
   });
 

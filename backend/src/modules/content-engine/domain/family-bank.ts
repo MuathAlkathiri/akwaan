@@ -1443,3 +1443,17 @@ export function isRyoBankDirectEntry(entry: FamilyBankEntry): boolean {
     !entry.accepted,
   );
 }
+
+/**
+ * Whether an entry fixes a whole القنبلة question on its own: its question,
+ * its picture, the answers taken and a source. Such a slot needs no model.
+ */
+export function isBombPictureBankDirectEntry(entry: FamilyBankEntry): boolean {
+  return Boolean(
+    text(entry.prompt) &&
+    entry.picture &&
+    entry.accepted?.length &&
+    entry.readings?.length &&
+    entry.subject?.length,
+  );
+}
