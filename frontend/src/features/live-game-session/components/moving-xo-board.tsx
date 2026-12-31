@@ -1,5 +1,6 @@
 "use client";
 
+import { useOnePlayer } from "./button-lines";
 import type { CSSProperties } from "react";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
@@ -254,6 +255,7 @@ export function MovingXoBoard({
   label?: string;
   className?: string;
 }) {
+  const one = useOnePlayer();
   const interactive = Boolean(onPlace);
   const cells = board.cells.map((owner, cell) => ({
     owner,
@@ -402,7 +404,7 @@ export function MovingXoBoard({
                   fill="white"
                   className="[font-family:var(--look-title-font)]"
                 >
-                  {gold ? "ثبّتوها" : "بتنتقل"}
+                  {gold ? (one ? "ثبّتها" : "ثبّتوها") : "بتنتقل"}
                 </text>
               </g>
             ) : null,

@@ -27,7 +27,9 @@ import {
   MatchContentSelector,
   TURNS_PER_SCOPE,
 } from './match-content-selection.service';
+import { MatchScreens } from '../domain/match.constants';
 import { MatchDomainError } from '../domain/match.errors';
+import { requirementsOnScreens } from '../domain/phones-content';
 import { replayedTurnSequence } from './match-replay-content';
 import {
   isMovingXoPlayableItem,
@@ -107,11 +109,14 @@ export class MovingXoQuestionSourceProvider
           selectedScopeIds: context.selectedScopeIds,
           slotKey: context.slotKey,
           challengeTypeId: context.challengeTypeId,
-          requirements: {
-            contentItemCount: 1,
-            isPlayableItem: isMovingXoPlayableItem,
-            requiresPhones: true,
-          },
+          requirements: requirementsOnScreens(
+            {
+              contentItemCount: 1,
+              isPlayableItem: isMovingXoPlayableItem,
+              requiresPhones: true,
+            },
+            context.screens,
+          ),
           // Everything already shown or rejected by this bounded recovery pass
           // is off the table. The ledger covers prior Matches and live rivals.
           usedContentItemIds: [...request.presentedContentItemIds, ...rejected],
@@ -335,6 +340,7 @@ export class MovingXoQuestionSourceProvider
       occurrenceIndex: challenge.occurrenceIndex,
       slotKey: challenge.slotKey,
       worldId: occurrence.worldId,
+      screens: match.screens,
       challengeTypeId: String(configuration.challengeTypeId),
       selectedScopeIds: match.selectedScopeIds(challenge.occurrenceIndex),
       ...(match.isReplay ? { replay: replayedTurnSequence(match) ?? [] } : {}),
@@ -348,6 +354,7 @@ interface MovingXoDrawContext {
   occurrenceIndex: number;
   slotKey: MovingXoDrawContextSlot;
   worldId: string;
+  screens: MatchScreens;
   challengeTypeId: string;
   selectedScopeIds: string[];
   /** Set on a replay: the only puzzles this position may serve, in order. */

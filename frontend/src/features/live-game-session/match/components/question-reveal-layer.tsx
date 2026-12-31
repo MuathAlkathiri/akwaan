@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
 import type { GameplayRuntimeSnapshot } from "../../model";
+import { COMBO_MODE_KEY } from "../combo.presentation";
 import { readRevealMoment } from "../reveal/read-reveal-moment";
 import { revealFlashMs } from "../resolution-pacing";
 import { useResolutionReveal } from "../use-resolution-reveal";
@@ -14,7 +15,7 @@ import { useCountdownSurface } from "./countdown-presentation";
 import {
   useAudioLocked,
 } from "./countdown-sound";
-import { useMobileParticipantId } from "./mobile-gameplay-shell";
+import { useMobileParticipantId, useMobileSurface } from "./mobile-gameplay-shell";
 import { QuestionReveal } from "./question-reveal";
 import { DeciderSlotContext } from "./stage/decider-highlight";
 import { useRevealCue } from "./use-reveal-cue";
@@ -38,6 +39,7 @@ export function QuestionRevealLayer({
   const nowMs = useLiveSessionClock();
   const audioLocked = useAudioLocked();
   const participantId = useMobileParticipantId();
+  const mobile = useMobileSurface();
   const stage = surface === "stage";
   const modeKey = runtime.mode.key;
 
@@ -65,6 +67,8 @@ export function QuestionRevealLayer({
   // A cue-only moment is heard on the stage and never shown on any surface.
   const open =
     moment !== undefined &&
+    // «الكومبو»'s phones say it on their own screen.
+    !(mobile && modeKey === COMBO_MODE_KEY) &&
     moment.cueOnly !== true &&
     (flash ? flashOpen : beatOpen);
 

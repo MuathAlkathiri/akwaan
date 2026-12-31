@@ -26,13 +26,19 @@ import { signedPoint } from "./teams-stage";
  */
 
 /** The way on, in the tray: a button, or who holds it. */
-export function QuestionNavTray({ nav }: { nav: PhoneNav }) {
+export function QuestionNavTray({
+  nav,
+  testId = "ryo-phone-next",
+}: {
+  nav: PhoneNav;
+  testId?: string;
+}) {
   if (nav.kind === "none") return null;
   return (
     <QuestionTray>
       {nav.kind === "button" ? (
         <QuestionButton
-          data-testid="ryo-phone-next"
+          data-testid={testId}
           disabled={nav.busy}
           onClick={nav.onClick}
         >
@@ -147,6 +153,24 @@ export function QuestionPlain({
           {...(nav ? { tray: <QuestionNavTray nav={nav} /> } : {})}
         />
       )}
+    </QuestionFrame>
+  );
+}
+
+/**
+ * The gap between two questions, on the ground the questions stand on. A plain
+ * page here would flash between two dark ones.
+ */
+export function QuestionPreparing() {
+  const own = useOwnSlot();
+  return (
+    <QuestionFrame testId="challenge-preparing" data-preparing="recurring">
+      <QuestionStage>
+        <QuestionCharacter slot={own} size="lg" pose="stand" />
+        <div role="status" aria-live="polite">
+          <QuestionTitle main>السؤال التالي بعد لحظة…</QuestionTitle>
+        </div>
+      </QuestionStage>
     </QuestionFrame>
   );
 }

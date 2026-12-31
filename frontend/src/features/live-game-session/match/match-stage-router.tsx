@@ -71,6 +71,8 @@ import {
 import { UnifiedPreflightStage } from "./components/unified-preflight-stage";
 import type { MatchActor } from "./types";
 import { CountdownSurfaceProvider } from "./components/countdown-presentation";
+import { useMobileSurface } from "./components/mobile-gameplay-shell";
+import { QuestionPreparing } from "./components/stage/question-moments";
 import { QuestionRevealLayer } from "./components/question-reveal-layer";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { isMatchStageKey } from "./types";
@@ -362,6 +364,16 @@ function MatchAbsent({ actor }: { actor: MatchActor }) {
  * pause rather than the rest of the match.
  */
 const PRESENTATION_RESYNC_GRACE_MS = 2_500;
+/** The challenges whose phone already stands on the question frame. */
+const QUESTION_FRAME_MODES: ReadonlySet<string> = new Set([
+  "bomb",
+  "closest",
+  "read-your-opponent",
+  "top-5",
+  COMBO_MODE_KEY,
+  LA_TAHRIQHA_MODE_KEY,
+  MOVING_XO_MODE_KEY,
+]);
 /** A non-acknowledging «اقرأ خصمك» surface: every 400 ms, at most 12 times. */
 const SPECTATOR_RESYNC_MS = 400;
 const SPECTATOR_RESYNC_ATTEMPTS = 12;
@@ -374,6 +386,7 @@ const SPECTATOR_RESYNC_ATTEMPTS = 12;
  * projection, a screen and the host get the public one.
  */
 export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
+  const phone = useMobileSurface();
   const {
     snapshot,
     presentationReady,
@@ -585,6 +598,9 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
     // which is exactly the distinction. Neither reveals the prepared question.
     const recurring = gameplay.presentationSurface?.generation !== undefined;
     if (recurring) {
+      if (phone && QUESTION_FRAME_MODES.has(gameplay.mode.key)) {
+        return <QuestionPreparing />;
+      }
       return (
         <p
           role="status"
