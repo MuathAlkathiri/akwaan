@@ -9,6 +9,8 @@ import { LaTahriqhaGameplayPanel } from "@/features/live-game-session/components
 import { MovingXoPhonePanel } from "@/features/live-game-session/components/moving-xo-phone-panel";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
+import { ComboResultRecap } from "@/features/live-game-session/match/components/combo-result-recap";
+import { MovingXoResultRecap } from "@/features/live-game-session/match/components/moving-xo-result-recap";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 import { miniSnapshot } from "./mini-match-fixture";
 
@@ -200,5 +202,76 @@ describe("إكس أو without a TV", () => {
       screen.getByTestId("moving-xo-options"),
     ).getAllByRole("button");
     expect(first?.textContent?.replace(/[\u2066-\u2069]/g, "")).toBe("أ");
+  });
+});
+
+describe("the results on two phones", () => {
+  const result = (fixture: MechanicBenchFixture, details: object) =>
+    ({
+      challengeKey: fixture.challengeKey,
+      challengeName: fixture.challengeName,
+      winnerTeamId: "t1",
+      tie: false,
+      details,
+    }) as never;
+  const show = (card: React.ReactNode) =>
+    render(
+      <LiveSessionContext.Provider
+        value={{ snapshot: miniSnapshot(), connection: "connected" } as never}
+      >
+        <MobileGameplayShell participantId="p1" turnAlert={false}>
+          {card}
+        </MobileGameplayShell>
+      </LiveSessionContext.Provider>,
+    );
+  /** A verb for several people, about one. */
+  const SEVERAL = /وا(?![\u0621-\u064A])|رصيدهم|وقتهم|ورّطوهم/;
+  const rows = (id: string) =>
+    ["t1", "t2"].map((team) => screen.getByTestId(`${id}-${team}`));
+
+  it.each([
+    ["cash-out", null, "ثبتت 3 نقاط"],
+    ["final-question", null, "ثبتت 3 نقاط"],
+    ["timeout", null, "خلص الوقت وطاح الرصيد"],
+    ["combo-break", null, "طاح الرصيد"],
+    ["combo-break", "t2", "توريطة طيّحت الرصيد"],
+  ])("الكومبو, %s by %s", (endedBy, brokenByTeamId, title) => {
+    show(
+      <ComboResultRecap
+        sound={false}
+        snapshot={miniSnapshot()}
+        result={result(combo, {
+          points: { t1: 3, t2: 0 },
+          runs: ["t1", "t2"].map((teamId) => ({
+            teamId,
+            bankedPoints: 3,
+            questionsAnswered: 3,
+            endedBy,
+            brokenByTeamId,
+          })),
+        })}
+      />,
+    );
+    for (const row of rows("combo-result")) {
+      expect(row).toHaveTextContent(title);
+      expect(row.textContent).not.toMatch(SEVERAL);
+    }
+  });
+
+  it("إكس أو", () => {
+    show(
+      <MovingXoResultRecap
+        sound={false}
+        snapshot={miniSnapshot()}
+        result={result(movingXo, {
+          endedBy: "win",
+          correctByTeam: { t1: 5, t2: 4 },
+        })}
+      />,
+    );
+    const table = screen.getByTestId("moving-xo-result-rows");
+    expect(table).toHaveTextContent("3 على خط!");
+    expect(table).toHaveTextContent("ما اكتمل الخط");
+    expect(table.textContent).not.toMatch(SEVERAL);
   });
 });
