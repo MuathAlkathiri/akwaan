@@ -225,12 +225,12 @@ describe("مين أقرب — تذكّر اللون", () => {
       const slider = screen.getByTestId(
         "closest-estimate-slider",
       ) as HTMLInputElement;
-      expect(slider.style.getPropertyValue("--pointer-track")).toBe(HUE_TRACK);
+      expect(slider.style.getPropertyValue("--track")).toBe(HUE_TRACK);
       expect(slider.min).toBe("0");
       expect(slider.max).toBe("360");
 
       fireEvent.change(slider, { target: { value: "210" } });
-      expect(slider.style.getPropertyValue("--pointer-knob")).toBe(
+      expect(slider.style.getPropertyValue("--knob")).toBe(
         hueColour(210),
       );
       const swatch = screen.getByTestId("closest-colour-swatch");

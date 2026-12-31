@@ -3,15 +3,24 @@
 import { useCallback, useEffect } from "react";
 import { useCountdownSurface } from "../countdown-presentation";
 import { useCountdownSoundEnabled } from "../countdown-sound";
+import {
+  arrivalJustSounded,
+  gameSoundOn,
+  micIsOpen,
+  noteArrivalSounded,
+  usePhoneSounds,
+} from "./phone-sound";
 
 /**
  * The play screens' sounds: the approved warm set, synthesised in code with no
  * audio files. A port of the reference's `sound.js`, note for note — the
  * envelopes, the soft limiter and the levels are the reference's own.
  *
- * Only the room's screen sounds them (`useCountdownSurface() === "stage"`); a
- * phone keeps its own turn cue and nothing else. There is no switch: the host
- * screen unlocks these together with the countdown's cues (`host-sound.ts`).
+ * Only the game's screen sounds them. With a TV that is the room's screen
+ * (`useCountdownSurface() === "stage"`), and a phone keeps its own turn cue and
+ * nothing else; the TV has no switch. In a game on phones only each phone is
+ * the screen and sounds what it shows (`phone-sound.ts`), with a switch of its
+ * own. Both are unlocked with the countdown's cues (`host-sound.ts`).
  *
  * `count`: i 0–2 for the numbers and 3 for «يلا!». `tick`: i alternates
  * between the two tick pitches. `pop`: i is the joining player's place in the
@@ -564,6 +573,30 @@ export const PlaySound = {
       return false;
     }
   },
+  /**
+   * Bring back a context the system stopped (an iPhone does, for a call or its
+   * microphone), if a tap has made one. True once it can be heard; an iPhone
+   * may refuse outside a tap, and then the next tap does it.
+   */
+  async wake(): Promise<boolean> {
+    if (!ctx) return false;
+    try {
+      if (ctx.state !== "running") await ctx.resume();
+    } catch {
+      return false;
+    }
+    return ctx?.state === "running";
+  },
+  /** Cut off whatever is still sounding; the next sound plays as usual. */
+  hush() {
+    if (!ctx || !out) return;
+    try {
+      out.disconnect();
+      out = graph(ctx);
+    } catch {
+      // Nothing was sounding.
+    }
+  },
   /** Play one sound now. Silent, never throwing, when it cannot. */
   play(name: PlaySoundName, i?: number): boolean {
     if (!ctx || !out || ctx.state !== "running") return false;
@@ -577,20 +610,57 @@ export const PlaySound = {
   },
 };
 
+/**
+ * How long a sound may wait for the microphone to close. The bomb goes off, and
+ * the challenge is won, in the same instant the holder's mic is let go; letting
+ * go takes the browser a moment. Nothing else waits: late, it would be wrong.
+ */
+const MIC_CLOSING_MS = 2_500;
+const WAITS_FOR_MIC: ReadonlySet<PlaySoundName> = new Set(["boom", "win"]);
+let waiting: { name: PlaySoundName; i?: number; at: number } | undefined;
+
+/** One sound on a phone that is its game's own screen. */
+function playOnPhone(name: PlaySoundName, i?: number) {
+  if (!gameSoundOn()) return;
+  if (micIsOpen()) {
+    if (WAITS_FOR_MIC.has(name)) {
+      waiting = { name, ...(i === undefined ? {} : { i }), at: Date.now() };
+    }
+    return;
+  }
+  if (name === "question" && arrivalJustSounded()) return;
+  if (PlaySound.play(name, i) && name === "question") noteArrivalSounded();
+}
+
+/** The microphone was let go: bring the sound back, with what waited for it. */
+export async function soundAfterMic() {
+  const awake = await PlaySound.wake();
+  if (micIsOpen()) return;
+  const held = waiting;
+  waiting = undefined;
+  if (awake && held && Date.now() - held.at < MIC_CLOSING_MS) {
+    playOnPhone(held.name, held.i);
+  }
+}
+
 /** Test seam: forget the context. */
 export function resetPlaySoundForTests() {
   ctx = undefined;
   out = undefined;
+  waiting = undefined;
 }
 
 /**
- * The room screen's player: a function that sounds a cue when this surface is
- * the stage and the room's audio is unlocked, and does nothing anywhere else.
- * The unlock itself is the host screen's (`host-sound.ts`); there is no switch.
+ * The game screen's player: a function that sounds a cue when this surface is
+ * the stage and the room's audio is unlocked, or when this phone is its game's
+ * own screen, and does nothing anywhere else. The unlock is `host-sound.ts`.
  */
 export function usePlaySound(): (name: PlaySoundName, i?: number) => void {
-  const stage = useCountdownSurface() === "stage";
-  const enabled = useCountdownSoundEnabled();
+  const phone = usePhoneSounds();
+  const stage = useCountdownSurface() === "stage" && !phone;
+  const unlocked = useCountdownSoundEnabled();
+  // Read at each sound on a phone, so an unlock never re-runs a screen's cues.
+  const enabled = unlocked && !phone;
 
   useEffect(() => {
     if (stage && enabled) PlaySound.on();
@@ -598,9 +668,13 @@ export function usePlaySound(): (name: PlaySoundName, i?: number) => void {
 
   return useCallback(
     (name: PlaySoundName, i?: number) => {
+      if (phone) {
+        playOnPhone(name, i);
+        return;
+      }
       if (!stage || !enabled) return;
       PlaySound.play(name, i);
     },
-    [stage, enabled],
+    [phone, stage, enabled],
   );
 }

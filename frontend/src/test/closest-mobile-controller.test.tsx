@@ -320,7 +320,7 @@ describe("the phone does not restate the shared screen", () => {
     // Present, but not the shared screen's hero treatment.
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading).toHaveTextContent("كم طول برج المملكة بالمتر؟");
-    expect(heading.className).toContain("text-[24px]");
+    expect(heading.closest("[data-testid=question-stage]")).not.toBeNull();
   });
 
   it("reduces the reveal to the one fact, not the host recap", () => {
@@ -375,7 +375,9 @@ describe("privacy is unchanged: the phone gains nothing", () => {
         }),
       }),
     );
+    // The seconds left are on the screen too; no other number may be.
     const locked = screen.getByTestId("closest-phone-locked");
+    locked.querySelector("[role=timer]")?.remove();
     expect(locked.textContent).not.toMatch(/\d/);
   });
 });

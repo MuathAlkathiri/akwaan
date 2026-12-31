@@ -138,6 +138,8 @@ interface PreflightOptions {
   moved?: string;
   /** The first team's captain; `null` = neither team has one. */
   captain?: string | null;
+  /** No TV, and one player a side («ضد خويك»). */
+  alone?: boolean;
 }
 
 const SCOPES = [
@@ -558,6 +560,7 @@ function buildSnapshot(
   } as unknown as LiveSessionMatchSnapshot;
 
   const variants = mechanic.challenge;
+  const alone = Boolean(options.alone);
   const chosen =
     options.phoneRuntime ??
     (variant ? variants[variant] : undefined) ??
@@ -609,6 +612,7 @@ function buildSnapshot(
       { id: "team-b", name: teamBName, active: true, colorId: "mint", ...captainOf("p-b1"), clock: teamClock("team-b", clocks.b) },
     ],
     ...(extras?.bombResult ? { bombResult: extras.bombResult } : {}),
+    ...(alone ? { screens: "phones" } : {}),
     participants: PARTICIPANTS.slice(0, options.roomSize ?? 4).map((person) =>
       person.id === options.moved
         ? { ...person, teamId: person.teamId === "team-a" ? "team-b" : "team-a" }
@@ -763,6 +767,8 @@ function MatchBench({ screen }: { screen: string }) {
   const captainParam = params.get("captain");
   const moved = params.get("moved") ?? undefined;
   const offline = params.get("offline") === "1";
+  // `&phones=1`: the same moment with no TV, one player a side.
+  const alone = params.get("phones") === "1";
   // `&refuse=<CODE>`: every gameplay command is refused with that code, so a
   // phone's refusal copy can be looked at without a server.
   const refuse = params.get("refuse");
@@ -820,8 +826,9 @@ function MatchBench({ screen }: { screen: string }) {
         ...(phoneState ? { phoneRuntime: phoneState.runtime } : {}),
         roomSize,
         ...(moved ? { moved } : {}),
+        alone,
       }),
-    [screen, mechanic, variant, lobby, world, longName, twenty, turn, phoneState, picker, asParam, roomSize, captainParam, moved],
+    [screen, mechanic, variant, lobby, world, longName, twenty, turn, phoneState, picker, asParam, roomSize, captainParam, moved, alone],
   );
   // The bench's clock stands still at the snapshot's own instant, so a
   // countdown reads the same in every screenshot.

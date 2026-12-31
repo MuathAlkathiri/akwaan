@@ -35,6 +35,7 @@ import {
   Top5PhonePlacing,
   Top5PhoneWait,
 } from "./top5-phone-screen";
+import { usePhoneSounds } from "../match/components/stage/phone-sound";
 import { useTop5TvSounds } from "./use-top5-tv-sounds";
 import {
   TOP5_COPY,
@@ -122,8 +123,9 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     serverNowMs === undefined ||
     serverNowMs - dealtAtMs < TOP5_SLIP_MS + CARD_FRESH_MS;
 
+  const phoneSounds = usePhoneSounds();
   const sounds = useTop5TvSounds({
-    enabled: countdownSurface === "stage" && !phone,
+    enabled: (countdownSurface === "stage" && !phone) || phoneSounds,
     cardKey:
       !completed && !slip && !countWindow && !fullNotice && play.card
         ? `${runtime.runtimeId}:${round?.id}:${play.cardNumber}`
@@ -131,7 +133,13 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     cardFresh,
     decided: play.ownership.length,
     seconds: clock?.seconds,
-    ticking: !completed && !slip && !countWindow && Boolean(clock),
+    ticking:
+      !completed &&
+      !slip &&
+      !countWindow &&
+      Boolean(clock) &&
+      // Only the phone that decides shows this clock.
+      (!phoneSounds || canDecide),
   });
 
   // A new card — or the server taking the decision away — releases the guard.
@@ -194,6 +202,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         title={TOP5_COPY.name}
         startAt={startAt}
         testId="top5-phone-count"
+        onStep={sounds.onCountStep}
       />
     ) : (
       <ChallengeTvCount
@@ -210,18 +219,12 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
   // ── The phone ────────────────────────────────────────────────────────────
   if (phone) {
     const own = personOf(participantId);
-    const ownSlot = own?.teamId
-      ? teamIdentityOf(own.teamId, allTeams).slot
-      : undefined;
     // No TV: one player a side, spoken to alone and shown what the room saw.
     const alone = phonesOnly?.opponent
       ? top5Alone(phonesOnly.opponent.displayName)
       : undefined;
     const done = (
-      <Top5PhoneDone
-        {...(ownSlot ? { slot: ownSlot } : {})}
-        {...(alone ? { line: alone.done } : {})}
-      />
+      <Top5PhoneDone {...(alone ? { line: alone.done } : {})} />
     );
     if (completed) return done;
     const decidingTeam = allTeams.find((team) => team.id === play.activeTeamId);
@@ -254,6 +257,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                   : {}),
               }
             : {})}
+          {...(clock ? { clock } : {})}
           {...(places ? { places } : {})}
         />
       );
@@ -275,8 +279,24 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         {...(places
           ? {
               placesLeft: {
+                total: places,
                 own: places - held,
                 other: places - (play.ownership.length - held),
+              },
+              sides: {
+                own: {
+                  name: alone?.own ?? decidingTeam?.name ?? "",
+                  slot: teamIdentityOf(play.activeTeamId, allTeams).slot,
+                },
+                other: (() => {
+                  const team = allTeams.find(
+                    (one) => one.active && one.id !== play.activeTeamId,
+                  );
+                  return {
+                    name: team?.name ?? "",
+                    slot: teamIdentityOf(team?.id ?? "", allTeams).slot,
+                  };
+                })(),
               },
             }
           : {})}

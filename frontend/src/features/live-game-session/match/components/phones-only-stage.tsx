@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LookButton } from "@/components/look/look-button";
 import { LookStage } from "@/components/look/look-stage";
 import { teamIdentityOf } from "@/lib/team-identity";
@@ -11,6 +11,7 @@ import type { PhonesOnly } from "../../hooks/use-phones-only";
 import { localizeMatchError } from "../errors/match-errors";
 import { ChallengeResultActionContext } from "./challenge-result-action";
 import { KeyWordTitle } from "./key-word-title";
+import { useStageElapsed } from "./match-end-pieces";
 import { PhoneResultContext } from "./phone-result";
 import { PhoneFrameBody } from "./stage/phone-frame";
 import { PlayerAvatar } from "./stage/player-badge";
@@ -28,6 +29,30 @@ export function PlayAkwaanLink({ className }: { className?: string }) {
       <Link href="/">العب أكوان مع أصحابك</Link>
     </LookButton>
   );
+}
+
+/** Results this page has already shown, so coming back to one is silent. */
+const shownResults = new Set<string>();
+/** A result first seen later than this was not seen arriving. */
+const FRESH_RESULT_MS = 2_500;
+
+/** Whether this page is seeing the result as it arrives. */
+function useFreshResult(id: string | undefined): boolean {
+  const elapsed = useStageElapsed();
+  const seen = useRef<{ id: string; fresh: boolean }>();
+  if (id && seen.current?.id !== id) {
+    seen.current = {
+      id,
+      fresh:
+        !shownResults.has(id) &&
+        elapsed !== undefined &&
+        elapsed < FRESH_RESULT_MS,
+    };
+  }
+  useEffect(() => {
+    if (id) shownResults.add(id);
+  }, [id]);
+  return Boolean(id) && seen.current?.fresh === true;
 }
 
 /**
@@ -48,6 +73,7 @@ export function PhonesOnlyResult({
   const [error, setError] = useState<string>();
   const match = snapshot?.match;
   const result = match?.challengeResult;
+  const fresh = useFreshResult(result?.id);
   if (!result) return next;
   const last = match.status === "completed";
   if (!last && readId === result.id) return next;
@@ -65,7 +91,9 @@ export function PhonesOnlyResult({
   };
   return (
     <PhoneFrameBody>
-      <PhoneResultContext.Provider value={{ teamId: player.me.teamId ?? "" }}>
+      <PhoneResultContext.Provider 
+        value={{ teamId: player.me.teamId ?? "", fresh }}
+      >
         <ChallengeResultActionContext.Provider
           value={{
             label: last ? "النتيجة" : "التحدي اللي بعده",

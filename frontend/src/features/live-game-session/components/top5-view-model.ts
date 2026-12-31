@@ -26,9 +26,7 @@ export const TOP5_COPY = {
   slipStamp: "دسّوها عليهم!",
   slippedTag: "مدسوسة",
   keep: "احتفظ فيها",
-  keepLine: "تحسها من أفضل 5؟ خلها عندكم",
   give: "دسّها عليهم",
-  giveLine: "تحسها فخ؟ ارمها عليهم",
   sending: "نرسل قراركم…",
   mayGive: "ممكن يدسّونها عليكم!",
   yourCards: "بطاقاتكم",
@@ -52,10 +50,9 @@ export const TOP5_COPY = {
  */
 export const top5Alone = (other: string) => ({
   keep: TOP5_COPY.keep,
-  keepLine: "تحسها من أفضل 5؟ خلها عندك",
   give: `دسّها على ${other}`,
-  giveLine: `تحسها فخ؟ ارمها على ${other}`,
   sending: "نرسل قرارك…",
+  own: "أنت",
   ownLeft: (left: number) => `باقي لك ${top5PlacesLeft(left)}`,
   otherLeft: (left: number) => `الباقي عند ${other}: ${top5PlacesLeft(left)}`,
   mayGive: "ممكن تندسّ عليك!",

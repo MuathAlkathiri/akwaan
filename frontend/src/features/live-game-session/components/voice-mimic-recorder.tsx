@@ -2,26 +2,25 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  Loader2,
-  Mic,
-  MicOff,
-  Pause,
-  Play,
-  RotateCcw,
-  Send,
-  Square,
-  Volume2,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
-import {
   CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS,
   CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
 } from "../closest-value";
 import { useBoundedAudio } from "../hooks/use-bounded-audio";
-import { MobileActionArea } from "../match/components/mobile-action-area";
-import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
+import { setMicHeld } from "../match/components/stage/phone-sound";
+import {
+  QuestionButton,
+  QuestionLine,
+  QuestionPair,
+  QuestionPrompt,
+  QuestionSheet,
+  QuestionStage,
+  QuestionTitle,
+  QuestionTray,
+  SeamRing,
+} from "../match/components/stage/question-frame";
 import own from "./closest-look.module.css";
+import { useButtonLines } from "./button-lines";
 import { takeToWav } from "./voice-mimic-wav";
 
 export interface VoiceMimicSubmissionPayload {
@@ -52,6 +51,10 @@ export interface VoiceMimicRecorderProps {
    * pushes the record button below the fold.
    */
   briefShown?: boolean;
+  /** «دوركم، قلّدوه!», over what is mimicked. */
+  title?: string;
+  /** The turn's own clock, on the seam. */
+  timer?: { seconds: number; fraction: number };
 }
 
 interface RecordedTake {
@@ -130,6 +133,7 @@ function stopStreamTracks(stream: MediaStream | null): void {
   } catch {
     // Ignore stream cleanup errors.
   }
+  setMicHeld(stream, false);
 }
 
 export function VoiceMimicRecorder({
@@ -144,6 +148,8 @@ export function VoiceMimicRecorder({
   errorMessage,
   onSubmit,
   briefShown = false,
+  title,
+  timer,
 }: VoiceMimicRecorderProps) {
   const maxSeconds = clampMaxRecordSeconds(maxRecordSeconds);
   const maxMs = maxSeconds * 1000;
@@ -277,6 +283,9 @@ export function VoiceMimicRecorder({
     setLocalError(null);
 
     let stream: MediaStream;
+    // The phone's own game sounds stop before the microphone hears them.
+    const opening = {};
+    setMicHeld(opening, true);
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         audio: {
@@ -285,6 +294,7 @@ export function VoiceMimicRecorder({
           autoGainControl: true,
         },
       });
+      setMicHeld(stream, true);
     } catch (error) {
       const name =
         error && typeof error === "object" && "name" in error
@@ -302,6 +312,8 @@ export function VoiceMimicRecorder({
         setLocalError("تعذّر تشغيل المايكروفون على هالجهاز.");
       }
       return;
+    } finally {
+      setMicHeld(opening, false);
     }
 
     // Gone, or gone to the background, while the microphone was opening.
@@ -601,180 +613,137 @@ export function VoiceMimicRecorder({
   const micUnavailable =
     micStatus === "denied" || micStatus === "unsupported";
 
+  const lines = useButtonLines();
+  const waiting = !busy && !micUnavailable && !isRecording && !take;
+  const skipButton = (
+    <QuestionButton
+      tone="ghost"
+      disabled={disabled}
+      onClick={handleSkipClick}
+      data-testid="voice-mimic-skip"
+      note={lines.voiceSkip}
+    >
+      تخطي
+    </QuestionButton>
+  );
+  const tray = busy ? undefined : micUnavailable ? (
+    <QuestionTray>
+      {micStatus === "denied" ? (
+        <QuestionPair>
+          {skipButton}
+          <QuestionButton
+            disabled={disabled}
+            onClick={() => void startRecording()}
+            data-testid="voice-mimic-retry-mic"
+          >
+            حاول مرة ثانية
+          </QuestionButton>
+        </QuestionPair>
+      ) : (
+        skipButton
+      )}
+    </QuestionTray>
+  ) : isRecording ? (
+    <QuestionTray>
+      <QuestionButton
+        onClick={stopRecording}
+        data-testid="voice-mimic-stop-button"
+      >
+        إيقاف التسجيل
+      </QuestionButton>
+    </QuestionTray>
+  ) : take ? (
+    <QuestionTray>
+      <QuestionButton
+        disabled={disabled}
+        onClick={handleSubmitClick}
+        data-testid="voice-mimic-submit"
+        note={lines.voiceSend}
+      >
+        إرسال التقليد
+      </QuestionButton>
+    </QuestionTray>
+  ) : listening ? (
+    <QuestionTray>{skipButton}</QuestionTray>
+  ) : (
+    <QuestionTray>
+      <QuestionPair narrow>
+        {skipButton}
+        <QuestionButton
+          disabled={disabled}
+          onClick={() => void startRecording()}
+          data-testid="voice-mimic-record-button"
+        >
+          ابدأ التسجيل
+        </QuestionButton>
+      </QuestionPair>
+    </QuestionTray>
+  );
+
   return (
     <div
       dir="rtl"
       data-testid="voice-mimic-recorder"
-      className={cn("flex min-h-0 flex-1 flex-col gap-2", own.recorder)}
+      className="contents"
     >
-      <div className="flex flex-none flex-col items-center gap-2.5 pt-1">
-        {/* One line: what is judged, which take, and the clip again. */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5">
+      <QuestionStage>
+        {title && <QuestionTitle main={!targetTranscript || briefShown}>{title}</QuestionTitle>}
+        {/* The words to say, for a clip that has them. */}
+        {targetTranscript && !briefShown && (
+          <QuestionPrompt testId="voice-mimic-transcript">
+            {`«${targetTranscript}»`}
+          </QuestionPrompt>
+        )}
+        {/* One line: what is judged, and which take this is. */}
+        <p className={own.facts}>
           {!briefShown && (
-          <span
-            data-testid="voice-mimic-clip-kind"
-            className="inline-flex items-center gap-1 rounded-full bg-[var(--look-lavender-soft)] px-3 py-1 text-xs font-extrabold text-[color:var(--look-ink)]"
-          >
-            <Mic className="size-3" aria-hidden />
-            {clipKindHint}
-          </span>
+            <span data-testid="voice-mimic-clip-kind">{clipKindHint}</span>
           )}
-          <span
-            data-testid="voice-mimic-attempt-counter"
-            className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[color:var(--look-ink)]"
-          >
-            <span>محاولة</span>
-            <span className="akwaan-numeral">{displayAttempt}</span>
-            <span>من</span>
+          <span data-testid="voice-mimic-attempt-counter">
+            <span>محاولة</span>{" "}
+            <span className="akwaan-numeral">{displayAttempt}</span>{" "}
+            <span>من</span>{" "}
             <span className="akwaan-numeral">
               {CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS}
             </span>
           </span>
-          {referenceAudioUrl && !briefShown && (
-            <>
-              <audio
-                ref={referenceAudioRef}
-                src={referenceAudioUrl}
-                preload="auto"
-                onPlay={() => setIsPlayingReference(true)}
-                onPause={() => setIsPlayingReference(false)}
-                onEnded={() => setIsPlayingReference(false)}
-              />
-              <button
-                type="button"
-                disabled={isRecording || busy}
-                onClick={toggleReferenceAudio}
-                data-testid="voice-mimic-reference-replay"
-                className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[color:var(--look-ink)] transition-colors active:bg-[var(--look-lavender-soft)] disabled:opacity-50"
-              >
-                {isPlayingReference ? (
-                  <>
-                    <Pause className="size-3" aria-hidden />
-                    إيقاف المقطع
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="size-3" aria-hidden />
-                    اسمع المقطع
-                  </>
-                )}
-              </button>
-            </>
-          )}
-        </div>
-
-        {/* Optional target transcript for speech clips */}
-        {targetTranscript && !briefShown && (
-          <div
-            data-testid="voice-mimic-transcript"
-            className="w-full rounded-[20px] bg-[var(--look-lavender-soft)] px-4 py-3 text-center"
-          >
-            <p className="text-xs font-bold text-[color:var(--look-on-soft)]">
-              الجملة المطلوبة
-            </p>
-            <p className="font-question text-[22px] font-bold leading-[33px] [text-wrap:balance] text-[color:var(--look-ink)]">
-              «<bdi>{targetTranscript}</bdi>»
-            </p>
-          </div>
-        )}
-
-      </div>
-
-      <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3">
-        {/* Submitting status */}
+        </p>
+      </QuestionStage>
+      <QuestionSheet
+        testId="closest-answer-controls"
+        {...(timer
+          ? {
+              timer: (
+                <SeamRing seconds={timer.seconds} fraction={timer.fraction} />
+              ),
+            }
+          : {})}
+        {...(tray ? { tray } : {})}
+      >
         {busy ? (
-          <div
-            role="status"
-            data-testid="voice-mimic-submitting"
-            className="flex flex-col items-center gap-2.5 rounded-[20px] bg-white px-8 py-6 text-center"
-          >
-            <Loader2
-              className="size-8 animate-spin text-[color:var(--look-ink)]"
-              aria-hidden
-            />
-            <p className="text-lead font-extrabold text-[color:var(--look-ink)]">
-              نرسل صوتك…
-            </p>
+          <div role="status" data-testid="voice-mimic-submitting">
+            <QuestionTitle>نرسل صوتك…</QuestionTitle>
           </div>
         ) : micUnavailable ? (
-          <div
-            role="alert"
-            data-testid="voice-mimic-mic-unavailable"
-            className="flex w-full flex-col items-center gap-3 rounded-[20px] bg-white px-5 py-4 text-center"
-          >
-            <span className="grid size-12 place-items-center rounded-full bg-[var(--look-lavender-soft)]">
-              <MicOff
-                className="size-6 text-[color:var(--look-ink)]"
-                aria-hidden
-              />
-            </span>
-            <p className="text-body font-bold text-[color:var(--look-ink)]">
+          <div role="alert" data-testid="voice-mimic-mic-unavailable">
+            <QuestionLine>
               {micStatus === "unsupported"
                 ? "المتصفح ما يدعم تسجيل الصوت على هالجهاز."
                 : "ما سمحت للمايكروفون — فعّل إذن المايك أو تخطّ الجولة."}
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {micStatus === "denied" && (
-                <button
-                  type="button"
-                  disabled={disabled}
-                  onClick={() => void startRecording()}
-                  data-testid="voice-mimic-retry-mic"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--look-lavender-soft)] px-4 text-small font-extrabold text-[color:var(--look-ink)]"
-                >
-                  <RotateCcw className="size-4" aria-hidden />
-                  حاول مرة ثانية
-                </button>
-              )}
-              <button
-                type="button"
-                disabled={disabled}
-                onClick={handleSkipClick}
-                data-testid="voice-mimic-skip"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--look-gold)] px-5 text-small font-extrabold text-[color:var(--look-ink)]"
-              >
-                تخطي (0%)
-              </button>
-            </div>
+            </QuestionLine>
           </div>
         ) : isRecording ? (
-          <div
-            data-testid="voice-mimic-recording-active"
-            className="flex w-full flex-col items-center gap-3 rounded-[22px] bg-white px-5 py-4 text-center"
-          >
-            <button
-              type="button"
-              onClick={stopRecording}
-              data-testid="voice-mimic-stop-button"
-              aria-label="إيقاف التسجيل"
-              className="grid size-20 animate-pulse place-items-center rounded-full bg-[var(--look-wrong)] text-white motion-reduce:animate-none"
-            >
-              <Square className="size-7 fill-current" aria-hidden />
-            </button>
-            <p className="text-body font-extrabold text-[color:var(--look-ink)]">
-              جاري التسجيل… اضغط للإيقاف
-            </p>
-            <div className="w-full space-y-1">
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--look-lavender-soft)]">
-                <div
-                  className="h-full rounded-full bg-[var(--look-wrong)] transition-[width] duration-100"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-              <p
-                dir="ltr"
-                className="akwaan-numeral text-small font-bold text-[color:var(--look-on-soft)]"
-              >
-                {elapsedSeconds}s / {maxSeconds}s
-              </p>
+          <div data-testid="voice-mimic-recording-active" className={own.step}>
+            <QuestionTitle>جاري التسجيل…</QuestionTitle>
+            <div className={own.bar}>
+              <div style={{ width: `${progressPercent}%` }} />
             </div>
+            <span dir="ltr" className="akwaan-numeral">
+              {elapsedSeconds}s / {maxSeconds}s
+            </span>
           </div>
         ) : take ? (
-          <div
-            data-testid="voice-mimic-preview"
-            className="flex w-full flex-col items-center gap-3 rounded-[22px] bg-white px-5 py-4 text-center"
-          >
+          <div data-testid="voice-mimic-preview" className={own.step}>
             <audio
               ref={previewAudioRef}
               src={take.objectUrl}
@@ -783,130 +752,84 @@ export function VoiceMimicRecorder({
               onPause={() => setIsPlayingPreview(false)}
               onEnded={() => setIsPlayingPreview(false)}
             />
-            <p className="text-small font-bold text-[color:var(--look-on-soft)]">
+            <QuestionLine>
               تسجيلك جاهز (
               <span className="akwaan-numeral">
                 {(take.durationMs / 1000).toFixed(1)}
               </span>{" "}
               ث)
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <button
-                type="button"
+            </QuestionLine>
+            <div className={own.choices}>
+              <QuestionButton
+                tone="white"
                 onClick={togglePreviewAudio}
                 data-testid="voice-mimic-preview-play"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--look-lavender-soft)] px-4 text-small font-extrabold text-[color:var(--look-ink)]"
               >
-                {isPlayingPreview ? (
-                  <>
-                    <Pause className="size-4" aria-hidden />
-                    إيقاف المعاينة
-                  </>
-                ) : (
-                  <>
-                    <Play className="size-4" aria-hidden />
-                    اسمع تسجيلك
-                  </>
-                )}
-              </button>
+                {isPlayingPreview ? "إيقاف المعاينة" : "اسمع تسجيلك"}
+              </QuestionButton>
               {canReRecord && (
-                <button
-                  type="button"
+                <QuestionButton
+                  tone="white"
                   onClick={() => void startRecording()}
                   data-testid="voice-mimic-rerecord-button"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--look-lavender-soft)] px-4 text-small font-extrabold text-[color:var(--look-ink)] active:bg-[var(--look-lavender-soft)]"
                 >
-                  <RotateCcw className="size-4" aria-hidden />
                   إعادة التسجيل
-                </button>
+                </QuestionButton>
               )}
             </div>
           </div>
         ) : listening ? (
-          <div
-            role="status"
-            data-testid="voice-mimic-listening"
-            className="flex w-full flex-col items-center gap-2 rounded-[20px] bg-white px-5 py-4 text-center"
-          >
-            <Volume2
-              className="size-8 animate-pulse text-[color:var(--look-ink)]"
-              aria-hidden
-            />
-            <p className="text-body font-extrabold text-[color:var(--look-ink)]">
-              اسمع المقطع زين…
-            </p>
-            <p className="text-small font-bold text-[color:var(--look-on-soft)]">
+          <div role="status" data-testid="voice-mimic-listening">
+            <QuestionTitle>اسمع المقطع زين…</QuestionTitle>
+            <QuestionLine>
               التسجيل يفتح بعد{" "}
               <span className="akwaan-numeral">
                 {Math.max(1, Math.ceil((listeningMs ?? 0) / 1000))}
               </span>{" "}
               ث
-            </p>
-            <button
-              type="button"
-              disabled={disabled}
-              onClick={handleSkipClick}
-              data-testid="voice-mimic-skip"
-              className="min-h-11 rounded-full bg-[var(--look-lavender-soft)] px-5 text-small font-bold text-[color:var(--look-ink)] disabled:opacity-50"
-            >
-              تخطي (0%)
-            </button>
+            </QuestionLine>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-2">
-            <button
-              type="button"
-              disabled={disabled}
-              onClick={() => void startRecording()}
-              data-testid="voice-mimic-record-button"
-              aria-label="ابدأ التسجيل"
-              className="grid size-[clamp(80px,13dvh,112px)] place-items-center rounded-full bg-[var(--look-gold)] text-[color:var(--look-ink)] transition-transform active:scale-95 motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-55"
-            >
-              <Mic className="size-9" aria-hidden />
-            </button>
-            <p className="text-body font-extrabold text-[color:var(--look-ink)]">
-              اضغط وسجّل تقليدك (حتى{" "}
-              <span className="akwaan-numeral">{maxSeconds}</span> ثوانٍ)
-            </p>
-            <button
-              type="button"
-              disabled={disabled}
-              onClick={handleSkipClick}
-              data-testid="voice-mimic-skip"
-              className="min-h-11 rounded-full bg-[var(--look-lavender-soft)] px-5 text-small font-bold text-[color:var(--look-ink)] disabled:opacity-50"
-            >
-              تخطي (0%)
-            </button>
-          </div>
+          <QuestionLine>
+            اضغط وسجّل تقليدك (حتى{" "}
+            <span className="akwaan-numeral">{maxSeconds}</span> ثوانٍ)
+          </QuestionLine>
+        )}
+
+        {referenceAudioUrl && !briefShown && (
+          <>
+            <audio
+              ref={referenceAudioRef}
+              src={referenceAudioUrl}
+              preload="auto"
+              onPlay={() => setIsPlayingReference(true)}
+              onPause={() => setIsPlayingReference(false)}
+              onEnded={() => setIsPlayingReference(false)}
+            />
+            {(waiting || take) && (
+              <QuestionButton
+                tone="white"
+                disabled={isRecording || busy}
+                onClick={toggleReferenceAudio}
+                data-testid="voice-mimic-reference-replay"
+                className={own.small}
+              >
+                {isPlayingReference ? "إيقاف المقطع" : "اسمع المقطع"}
+              </QuestionButton>
+            )}
+          </>
         )}
 
         {combinedError && !micUnavailable && (
           <p
             role="alert"
             data-testid="voice-mimic-error"
-            className="text-center text-small font-bold text-[color:var(--look-wrong)]"
+            className={own.error}
           >
             {combinedError}
           </p>
         )}
-      </div>
-
-      {/* Primary submission button */}
-      {take && !isRecording && !micUnavailable && (
-        <MobileActionArea>
-          <button
-            type="button"
-            disabled={disabled || busy}
-            onClick={handleSubmitClick}
-            data-testid="voice-mimic-submit"
-            className={PHONE_GOLD_BUTTON}
-          >
-            <Send className="size-5" aria-hidden />
-            {busy ? "نرسل صوتك…" : "إرسال التقليد"}
-          </button>
-        </MobileActionArea>
-      )}
-      </div>
+      </QuestionSheet>
     </div>
   );
 }

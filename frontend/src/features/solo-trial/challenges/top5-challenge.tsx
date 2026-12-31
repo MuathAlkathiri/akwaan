@@ -45,12 +45,10 @@ const BEATS = { mine: 1_400, thinking: 1_700, theirs: 2_100, auto: 1_500 };
 type Beat = keyof typeof BEATS;
 
 /** The Match's two buttons, said to one person. */
-const copyFor = (opponentName: string) => ({
+const COPY = {
   keep: "احتفظ فيها",
-  keepLine: "تحسها من أفضل 5؟ خلها عندك",
   give: "دسّها عليه",
-  giveLine: `تحسها فخ؟ ارمها على ${opponentName}`,
-});
+};
 
 /**
  * «أفضل 5» for one person: the Match's phone to decide on, and its room's
@@ -122,7 +120,6 @@ export function Top5Challenge({
             card={cards[at]!}
             cardNumber={at + 1}
             cardCount={cards.length}
-            opponentName={opponentName}
             onDecide={decide}
           />
         </>
@@ -192,14 +189,12 @@ function DecideScreen({
   card,
   cardNumber,
   cardCount,
-  opponentName,
   onDecide,
 }: {
   title: string;
   card: Top5Card;
   cardNumber: number;
   cardCount: number;
-  opponentName: string;
   onDecide: (choice: Top5Action | null) => void;
 }) {
   const clock = useTrialClock({
@@ -218,7 +213,7 @@ function DecideScreen({
       deciding={undefined}
       disabled={false}
       onDecide={onDecide}
-      copy={copyFor(opponentName)}
+      copy={COPY}
     />
   );
 }

@@ -1,0 +1,117 @@
+/* «القنبلة» inside the phone's question frame: the field with its voice button
+   in it, and the few lines the bomb adds. */
+.field {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--look-ink);
+}
+.field:focus-within {
+  box-shadow: inset 0 0 0 3px var(--q-own);
+}
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 12px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--look-ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+.field input::placeholder {
+  color: #5d5977;
+  opacity: 1;
+}
+.field button {
+  height: 52px;
+  flex: none;
+  padding: 4px 14px 0;
+  border: 0;
+  border-radius: 16px;
+  background: #ff7a66;
+  color: var(--look-ink);
+  font: 400 19px/1 var(--look-title-font);
+  touch-action: manipulation;
+}
+/* On and hearing: it is the field that is live, so the button goes calm. */
+.field button[data-mic="listening"] {
+  background: var(--look-lavender-soft);
+}
+.field button[data-mic="listening"]::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+  background: #ff5c47;
+  animation: hearing 1.1s ease-in-out infinite alternate;
+}
+.field button:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgb(27 23 59 / 0.2);
+  color: #4a4668;
+}
+.field[data-answer="right"] {
+  background: var(--look-right);
+  box-shadow: none;
+}
+.field[data-answer="right"] input {
+  color: #fff;
+}
+.field[data-answer="skipped"] {
+  background: var(--look-lavender-soft);
+}
+.field[data-answer] button {
+  visibility: hidden;
+}
+@keyframes hearing {
+  to {
+    transform: scale(0.55);
+  }
+}
+.other {
+  display: block;
+  margin-top: -8px;
+}
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.won {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.right {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--look-gold);
+  color: var(--look-ink);
+  font-weight: 600;
+}
+:global([data-keyboard]) .other {
+  display: none;
+}
+:global([data-keyboard]) .field {
+  padding: 4px;
+}
+:global([data-keyboard]) .field input,
+:global([data-keyboard]) .field button {
+  height: 46px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .field button::before {
+    animation: none !important;
+  }
+}

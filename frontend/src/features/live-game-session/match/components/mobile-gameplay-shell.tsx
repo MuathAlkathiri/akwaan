@@ -1,14 +1,24 @@
 "use client";
 
-import { createContext, useContext } from "react";
-import { Bell, BellOff } from "lucide-react";
+import { createContext, useCallback, useContext, useState } from "react";
+import { Bell, BellOff, Volume2, VolumeX } from "lucide-react";
 
 import look from "@/components/look/look.module.css";
 import shellStyles from "./mobile-gameplay-shell.module.css";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { useCrowned } from "./match-end-pieces";
+import { unlockHostSound, usePhoneSoundUnlock } from "./host-sound";
 import { PhoneFrameHeader } from "./stage/phone-frame";
+import {
+  QuestionHeaderProvider,
+  type QuestionHeader,
+} from "./stage/question-frame";
+import {
+  PhoneSoundProvider,
+  useGameSoundPreference,
+} from "./stage/phone-sound";
+import { PlaySound } from "./stage/play-sound";
 import {
   ChallengeTeamSlotContext,
   ChallengeWorldNameContext,
@@ -20,6 +30,7 @@ import type { LiveSessionSnapshot } from "../../model";
 import type { MatchStageKey } from "../types";
 import { phoneCanAct } from "../phone-turn";
 import { canStartHere, readPicker } from "../next-pick";
+import { OnePlayerProvider } from "../../components/button-lines";
 import {
   usePrimeTurnSound,
   useTurnAlertPreference,
@@ -200,15 +211,17 @@ export function MobileGameplayShell({
       ? serverAnchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
       : undefined,
   );
-  const turns = useTurnCue(turnAlert && snapshot ? phase : undefined);
+  /** Played on phones only: a side is one player, and this is their screen. */
+  const alone = snapshot?.screens === "phones";
+  const sounds = alone && turnAlert;
+  const turns = useTurnCue(turnAlert && snapshot ? phase : undefined, sounds);
   usePrimeTurnSound(turnAlert);
+  usePhoneSoundUnlock(sounds);
   const contentItemId = snapshot?.gameplay?.currentContentItemId;
   const participant = participantId
     ? snapshot?.participants.find((person) => person.id === participantId)
     : undefined;
   const team = snapshot?.teams.find((item) => item.id === participant?.teamId);
-  /** Played on phones only: a side is one player. */
-  const alone = snapshot?.screens === "phones";
   const identity =
     team && snapshot ? teamIdentityOf(team.id, snapshot.teams) : undefined;
   const challengeName = snapshot?.match?.currentChallenge
@@ -265,8 +278,37 @@ export function MobileGameplayShell({
         }
       : undefined;
 
+  // A question's frame draws the names and the score on its own stage, so the
+  // shell's row steps aside while one is up. Counted: the next frame can mount
+  // before the last one has gone.
+  const [questionFrames, setQuestionFrames] = useState(0);
+  const claimHeader = useCallback(() => {
+    setQuestionFrames((count) => count + 1);
+    return () => setQuestionFrames((count) => count - 1);
+  }, []);
+  const bell = turnAlert && !endOnStage && <TurnAlertSwitch compact />;
+  const questionHeader: QuestionHeader | undefined =
+    framed && team && identity && snapshot
+      ? {
+          own: { name: team.name, slot: identity.slot },
+          ...(otherTeam
+            ? {
+                other: {
+                  name: otherTeam.name,
+                  slot: teamIdentityOf(otherTeam.id, snapshot.teams).slot,
+                },
+              }
+            : {}),
+          ...(score ? { score } : {}),
+          start: sounds && <GameSoundSwitch />,
+          end: bell,
+          claim: claimHeader,
+        }
+      : undefined;
+
   return (
     <MobileSurfaceContext.Provider value={true}>
+      <PhoneSoundProvider value={sounds}>
       <MobileParticipantContext.Provider value={participantId}>
         <ChallengeTeamSlotContext.Provider value={identity?.slot}>
         <ChallengeWorldNameContext.Provider value={challengeName?.worldName}>
@@ -293,7 +335,7 @@ export function MobileGameplayShell({
           {/* Header and team strip stay pinned while a tall mechanic scrolls:
           a player must never have to scroll up to find out which side they
           are on. */}
-          {framed && team && identity ? (
+          {framed && questionFrames > 0 ? null : framed && team && identity ? (
             <div
               data-testid="mobile-shell-team"
               data-team-id={team.id}
@@ -304,8 +346,15 @@ export function MobileGameplayShell({
                 slot={identity.slot}
                 alone={alone}
                 {...(score ? { score } : {})}
-                {...(turnAlert && !endOnStage
-                  ? { end: <TurnAlertSwitch compact /> }
+                {...(sounds || (turnAlert && !endOnStage)
+                  ? {
+                      end: (
+                        <>
+                          {sounds && <GameSoundSwitch />}
+                          {bell}
+                        </>
+                      ),
+                    }
                   : {})}
               />
             </div>
@@ -401,7 +450,11 @@ export function MobileGameplayShell({
               "[&>main]:flex [&>main]:min-h-0 [&>main]:flex-1 [&>main]:flex-col",
             )}
           >
-            {children}
+            <OnePlayerProvider value={alone}>
+            <QuestionHeaderProvider value={questionHeader}>
+              {children}
+            </QuestionHeaderProvider>
+            </OnePlayerProvider>
           </div>
 
           {/* One control for every mechanic.
@@ -422,9 +475,36 @@ export function MobileGameplayShell({
       </ChallengeWorldNameContext.Provider>
         </ChallengeTeamSlotContext.Provider>
       </MobileParticipantContext.Provider>
+      </PhoneSoundProvider>
     </MobileSurfaceContext.Provider>
   );
 }
+
+/** «أصوات اللعبة»: a phones-only game's own sounds, on this phone. */
+function GameSoundSwitch() {
+  const [enabled, setEnabled] = useGameSoundPreference();
+  const Icon = enabled ? Volume2 : VolumeX;
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={enabled}
+      aria-label="أصوات اللعبة"
+      data-testid="game-sound-switch"
+      onClick={() => {
+        setEnabled(!enabled);
+        if (enabled) PlaySound.hush();
+        else unlockHostSound();
+      }}
+      className={cn(COMPACT_SWITCH, !enabled && "opacity-60")}
+    >
+      <Icon className="size-4" aria-hidden />
+    </button>
+  );
+}
+
+const COMPACT_SWITCH =
+  "relative inline-flex size-9 shrink-0 after:absolute after:-inset-1 after:content-[''] items-center justify-center rounded-full border border-[color:color-mix(in_srgb,var(--look-on)_22%,transparent)]";
 
 /** «تنبيه دوري»: whether this phone sounds and vibrates when its turn comes. */
 function TurnAlertSwitch({ compact = false }: { compact?: boolean }) {
@@ -439,10 +519,7 @@ function TurnAlertSwitch({ compact = false }: { compact?: boolean }) {
         aria-label="تنبيه دوري"
         data-testid="turn-alert-switch"
         onClick={() => setEnabled(!enabled)}
-        className={cn(
-          "inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[color:color-mix(in_srgb,var(--look-on)_22%,transparent)]",
-          enabled ? "" : "opacity-60",
-        )}
+        className={cn(COMPACT_SWITCH, !enabled && "opacity-60")}
       >
         <Icon className="size-4" aria-hidden />
       </button>
