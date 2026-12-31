@@ -108,23 +108,16 @@ export class ContentAnswerPayloadDto {
   splitPayload?: ContentSplitPayloadDto;
 }
 
-/** The longer of the two; each use is held to its own limit by its policy. */
-const CLIP_LENGTH_MAX_MS = Math.max(
-  RYO_CLIP_MAX_DURATION_MS,
-  CLOSEST_REVEAL_SOUND_MAX_SECONDS * 1000,
-);
-
 export class ContentItemMediaAssetDto extends ContentAssetDto {
   @ApiPropertyOptional({
-    description:
-      'How long a clip is: a video question, or the sound of a closest reveal',
+    description: 'A video clip length, as its upload reported it',
     minimum: 1,
-    maximum: CLIP_LENGTH_MAX_MS,
+    maximum: RYO_CLIP_MAX_DURATION_MS,
   })
   @IsOptional()
   @IsInt()
   @Min(1)
-  @Max(CLIP_LENGTH_MAX_MS)
+  @Max(RYO_CLIP_MAX_DURATION_MS)
   durationMs?: number;
 }
 
@@ -138,6 +131,32 @@ export class ContentItemMediaDto {
   @ValidateNested({ each: true })
   @Type(() => ContentItemMediaAssetDto)
   assets: ContentItemMediaAssetDto[];
+}
+
+/** What the reveal shows or plays: a sound there may be a longer one. */
+export class ContentItemRevealAssetDto extends ContentAssetDto {
+  @ApiPropertyOptional({
+    description: 'How long the sound of a closest reveal is',
+    minimum: 1,
+    maximum: CLOSEST_REVEAL_SOUND_MAX_SECONDS * 1000,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(CLOSEST_REVEAL_SOUND_MAX_SECONDS * 1000)
+  durationMs?: number;
+}
+
+export class ContentItemRevealMediaDto {
+  @ApiProperty({ enum: ContentMediaType })
+  @IsEnum(ContentMediaType)
+  type: ContentMediaType;
+
+  @ApiProperty({ type: [ContentItemRevealAssetDto] })
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ContentItemRevealAssetDto)
+  assets: ContentItemRevealAssetDto[];
 }
 
 export class ContentItemMetadataDto {
@@ -175,11 +194,11 @@ export class CreateContentItemDto {
   @Type(() => ContentItemMediaDto)
   media?: ContentItemMediaDto;
 
-  @ApiPropertyOptional({ type: ContentItemMediaDto })
+  @ApiPropertyOptional({ type: ContentItemRevealMediaDto })
   @IsOptional()
   @ValidateNested()
-  @Type(() => ContentItemMediaDto)
-  revealMedia?: ContentItemMediaDto;
+  @Type(() => ContentItemRevealMediaDto)
+  revealMedia?: ContentItemRevealMediaDto;
 
   @ApiProperty({ type: ContentAnswerPayloadDto })
   @ValidateNested()

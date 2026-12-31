@@ -2,6 +2,7 @@ import { ValidationPipe } from '@nestjs/common';
 import {
   ContentItemMediaDto,
   ContentItemMetadataDto,
+  ContentItemRevealMediaDto,
 } from './content-item.dto';
 
 const pipe = new ValidationPipe({
@@ -32,6 +33,19 @@ describe('a content item clip on the wire', () => {
       ).rejects.toThrow();
     },
   );
+
+  it('lets a reveal sound run to a minute', async () => {
+    const sound = (durationMs: number) => ({
+      type: 'audio',
+      assets: [{ url: '/uploads/whole.mp3', durationMs }],
+    });
+    await expect(
+      check(ContentItemRevealMediaDto, sound(60_000)),
+    ).resolves.toEqual(sound(60_000));
+    await expect(
+      check(ContentItemRevealMediaDto, sound(60_001)),
+    ).rejects.toThrow();
+  });
 
   it('keeps a web link as the clip source and refuses anything else', async () => {
     const mediaSourceUrl = 'https://www.tiktok.com/@someone/video/1';
