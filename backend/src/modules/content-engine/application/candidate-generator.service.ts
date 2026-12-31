@@ -2862,8 +2862,8 @@ export class CandidateGeneratorService {
         for (const [ordinal, plan] of held)
           plans.set(place.get(ordinal)!, plan);
       }
-      pictures.unplanned = pictures.unplanned.map(
-        (ordinal) => place.get(ordinal)!,
+      pictures.unplanned = pictures.unplanned.map((ordinal) =>
+        place.get(ordinal)!,
       );
     }
     // Bank-Direct fast path: when every slot in a Bomb text-card batch is

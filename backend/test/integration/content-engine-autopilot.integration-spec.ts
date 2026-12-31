@@ -323,6 +323,7 @@ describe('Content Engine autopilot store', () => {
   });
 
   it('counts the World’s «مين أقرب» questions by family: waiting and published', async () => {
+    let ordinal = 0;
     const waiting = async (
       jobId: string,
       familyKey: string,
@@ -333,7 +334,7 @@ describe('Content Engine autopilot store', () => {
         _id,
         candidateId: String(_id),
         jobId,
-        ordinal: 0,
+        ordinal: (ordinal += 1),
         status: 'awaiting_review',
         reviewStatus: 'pending',
         publishedContentItemId: null,
