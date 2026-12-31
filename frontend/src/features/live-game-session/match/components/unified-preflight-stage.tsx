@@ -11,6 +11,7 @@ import {
   launchUnifiedChallenge,
 } from "@/features/match-setup";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
+import { useFarView } from "../../far/far-view";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { CaptainBadge } from "./captain-crown";
 import { ChallengePreflight } from "./challenge-preflight";
@@ -255,6 +256,8 @@ function ParticipantPreflight({
   ) => Promise<void>;
 }) {
   const [changingDouble, setChangingDouble] = useState(false);
+  // The TV's copy over this page has the characters already.
+  const copyUp = useFarView()?.copyUp === true;
   return (
     <LookStage
       glow={glow}
@@ -265,7 +268,7 @@ function ParticipantPreflight({
         sideways.lobby,
       )}
     >
-      {identity && (
+      {identity && !copyUp && (
         <TeamMascot
           slot={identity.slot}
           pose={readyToLaunch ? "cheer" : "stand"}

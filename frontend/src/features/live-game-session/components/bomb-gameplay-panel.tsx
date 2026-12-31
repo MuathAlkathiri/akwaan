@@ -48,6 +48,7 @@ import {
 } from "../match/components/stage/challenge-count-screens";
 import { useStageRayColor } from "../match/components/stage/stage-context";
 import { usePhonesOnly } from "../hooks/use-phones-only";
+import { useShowsQuestion } from "../far/far-view";
 import {
   BOMB_ALONE,
   BOMB_COPY,
@@ -207,6 +208,9 @@ export function BombGameplayPanel({
   const phone = useMobileSurface();
   // No TV: this phone also shows what the room would have read there.
   const alone = usePhonesOnly();
+  // A far player's own phone shows it too, in the words of a team.
+  const farShows = useShowsQuestion();
+  const showsQuestion = Boolean(alone) || farShows;
   const [answer, setAnswer] = useState("");
   // One guard for every answer path. Typing, Enter and a final voice transcript
   // all converge on `submitAnswer`, so closing the window there closes it for
@@ -285,7 +289,7 @@ export function BombGameplayPanel({
   // screen hears of it, with the few after it on the room's screen.
   const next = bombItemOf(runtime);
   // A phone that will not hold the bomb never draws that picture.
-  const drawsNext = !phone || Boolean(alone) || canSubmit || canSkip;
+  const drawsNext = !phone || showsQuestion || canSubmit || canSkip;
   const { isReady, pictureOf } = useBombMedia(
     !drawsNext
       ? []
@@ -925,6 +929,8 @@ export function BombGameplayPanel({
   if (phone) {
     const ownTeamId = personOf(participantId)?.teamId;
     const ownSide = sides.find((side) => side.id === ownTeamId);
+    // A description can name what the question asks.
+    const pictureAlt = farShows ? "صورة السؤال" : item.altText;
     const role = bombPhoneRoleOf({
       isActor,
       ownTeamId,
@@ -973,9 +979,9 @@ export function BombGameplayPanel({
                 ...(ownSide ? { stoppedSeconds: ownSide.seconds } : {}),
               }
             : {})}
-          {...(alone
+          {...(showsQuestion
             ? {
-                stoppedLabel: BOMB_ALONE.stoppedAt,
+                ...(alone ? { stoppedLabel: BOMB_ALONE.stoppedAt } : {}),
                 question: {
                   prompt: item.prompt,
                   ...(item.type === "image" && mediaUrl
@@ -984,7 +990,7 @@ export function BombGameplayPanel({
                           <BombPhonePicture
                             key={`${item.index}:${mediaUrl}`}
                             url={mediaUrl}
-                            alt={item.altText}
+                            alt={pictureAlt}
                             decoded={pictureOf(mediaUrl)}
                           />
                         ),
@@ -1070,7 +1076,7 @@ export function BombGameplayPanel({
                 <BombPhonePicture
                   key={`${item.index}:${mediaUrl}`}
                   url={mediaUrl}
-                  alt={item.altText}
+                  alt={pictureAlt}
                   decoded={pictureOf(mediaUrl)}
                 />
               ),

@@ -41,8 +41,8 @@
 | 23 | `titan-form-owner` | شكل العملاق وصاحبه | Text Layout | `multiple_choice, match` |
 | 24 | `corps-member` | الانتماء للفيلق (موقوفة) | Text Layout | `multiple_choice, match` |
 | 25 | `wall-order` | ترتيب الأسوار | Text only | `closest` |
-| 26 | `titan-size` | حجم العملاق | Text only | `closest` |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 26 | `titan-size` | حجم العملاق (موقوفة) | Text only | `closest` |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | Text only | `closest` |
 | 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 | 30 | `aot-visual-icon` | عمالقة ورموز القصة | Image | `match` |

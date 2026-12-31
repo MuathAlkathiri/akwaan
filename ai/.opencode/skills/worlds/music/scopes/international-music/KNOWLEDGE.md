@@ -284,7 +284,8 @@ time-sensitive fact. Arabic transliterations must match common usage
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "song-to-artist",
@@ -1418,7 +1419,8 @@ time-sensitive fact. Arabic transliterations must match common usage
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",
@@ -2106,6 +2108,8 @@ time-sensitive fact. Arabic transliterations must match common usage
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الأغنية",
           "brief": "سنة نزول أغنية مشهورة",
           "closestSliderMode": "numeric-references"
@@ -2120,12 +2124,16 @@ time-sensitive fact. Arabic transliterations must match common usage
         },
         {
           "key": "album-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الألبوم",
           "brief": "سنة نزول ألبوم مشهور",
           "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "بداية الفنان",
           "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
           "closestSliderMode": "numeric-references"
@@ -2152,7 +2160,8 @@ time-sensitive fact. Arabic transliterations must match common usage
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",
@@ -3190,10 +3199,10 @@ time-sensitive fact. Arabic transliterations must match common usage
     {
       "familyKey": "song-film",
       "name": "أغنية أي فيلم؟",
-      "description": "أغنية مشهورة طلعت في فيلم، واللاعب يختار الفيلم. السؤال وجوابه من bank بالحرف (content-sources/music/international-music/song-film.json).",
+      "description": "أغنية مشهورة طلعت في فيلم، واللاعب يختار الفيلم. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/music/international-music/song-film.json).",
       "playerSolve": "الأغنية ترجّع لك المشهد.",
-      "modality": "text",
-      "evidenceType": "none",
+      "modality": "audio",
+      "evidenceType": "audio",
       "scalability": "MEDIUM",
       "mechanicFit": {
         "first-note": "DO_NOT_FORCE",
@@ -3210,7 +3219,7 @@ time-sensitive fact. Arabic transliterations must match common usage
           "key": "song-film",
           "name": "أغنية أي فيلم؟",
           "brief": "The film a famous song was sung in or made for.",
-          "evidenceType": "none",
+          "evidenceType": "audio",
           "capacity": 24
         }
       ],
@@ -3243,7 +3252,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/See_You_Again",
               "quote": "commissioned for the soundtrack of the 2015 film Furious 7 as a tribute to Fast & Furious actor Paul Walker"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 966411602,
+            "title": "See You Again",
+            "singer": "Wiz Khalifa"
+          }
         },
         {
           "key": "international-music-song-film-my-heart-will-go-on",
@@ -3272,7 +3286,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/My_Heart_Will_Go_On",
               "quote": "recorded by the Canadian singer Celine Dion as the theme for the 1997 film Titanic"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 479204873,
+            "title": "My Heart Will Go On",
+            "singer": "Celine Dion"
+          }
         },
         {
           "key": "international-music-song-film-eye-of-the-tiger",
@@ -3301,7 +3320,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Eye_of_the_Tiger",
               "quote": "as the theme song for the 1982 film Rocky III"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 254685026,
+            "title": "Eye of the Tiger",
+            "singer": "Survivor"
+          }
         },
         {
           "key": "international-music-song-film-lose-yourself",
@@ -3330,7 +3354,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Lose_Yourself",
               "quote": "from the soundtrack to the 2002 film 8 Mile"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1440903439,
+            "title": "Lose Yourself",
+            "singer": "Eminem"
+          }
         },
         {
           "key": "international-music-song-film-shallow",
@@ -3359,7 +3388,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Shallow_(Lady_Gaga_and_Bradley_Cooper_song)",
               "quote": "lead single from the soundtrack to the 2018 musical romantic drama film A Star Is Born"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1434371887,
+            "title": "Shallow",
+            "singer": "Lady Gaga"
+          }
         },
         {
           "key": "international-music-song-film-i-will-always-love-you",
@@ -3388,7 +3422,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/I_Will_Always_Love_You",
               "quote": "Whitney Houston recorded a pop-ballad arrangement of the song for the 1992 film The Bodyguard"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 388151901,
+            "title": "I Will Always Love You",
+            "singer": "Whitney Houston"
+          }
         },
         {
           "key": "international-music-song-film-gangstas-paradise",
@@ -3417,7 +3456,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Gangsta%27s_Paradise",
               "quote": "soundtrack to the film of Dangerous Minds starring Michelle Pfeiffer"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1604646670,
+            "title": "Gangsta's Paradise",
+            "singer": "Coolio"
+          }
         },
         {
           "key": "international-music-song-film-sunflower",
@@ -3446,7 +3490,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Sunflower_(Post_Malone_and_Swae_Lee_song)",
               "quote": "as a single from the soundtrack to the 2018 animated film Spider-Man: Into the Spider-Verse"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1445949267,
+            "title": "Sunflower",
+            "singer": "Post Malone"
+          }
         },
         {
           "key": "international-music-song-film-what-was-i-made-for",
@@ -3475,7 +3524,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/What_Was_I_Made_For%3F",
               "quote": "as the fifth single from the soundtrack to the fantasy comedy film Barbie (2023)"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1689239800,
+            "title": "What Was I Made For?",
+            "singer": "Billie Eilish"
+          }
         },
         {
           "key": "international-music-song-film-happy",
@@ -3504,7 +3558,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Happy_(Pharrell_Williams_song)",
               "quote": "the only single from the soundtrack album for the film Despicable Me 2 (2013)"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 863835363,
+            "title": "Happy",
+            "singer": "Pharrell Williams"
+          }
         },
         {
           "key": "international-music-song-film-lose-my-mind",
@@ -3533,7 +3592,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Lose_My_Mind_(Don_Toliver_song)",
               "quote": "as the lead single from the soundtrack album of the film F1"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1810796700,
+            "title": "Lose My Mind",
+            "singer": "Don Toliver"
+          }
         },
         {
           "key": "international-music-song-film-i-dont-want-to-miss-a-thing",
@@ -3562,7 +3626,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/I_Don%27t_Want_to_Miss_a_Thing",
               "quote": "served as the theme song for the 1998 science fiction disaster film Armageddon"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 217271368,
+            "title": "I Don't Want to Miss a Thing",
+            "singer": "Aerosmith"
+          }
         },
         {
           "key": "international-music-song-film-hold-my-hand",
@@ -3591,7 +3660,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Hold_My_Hand_(Lady_Gaga_song)",
               "quote": "lead single for the movie soundtrack of Top Gun: Maverick (2022)"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1621817905,
+            "title": "Hold My Hand",
+            "singer": "Lady Gaga"
+          }
         },
         {
           "key": "international-music-song-film-golden",
@@ -3620,7 +3694,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Golden_(Huntrix_song)",
               "quote": "Huntrix in the 2025 animated musical urban fantasy film KPop Demon Hunters"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1820264150,
+            "title": "Golden",
+            "singer": "HUNTR/X"
+          }
         },
         {
           "key": "international-music-song-film-cant-stop-the-feeling",
@@ -3649,7 +3728,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Can%27t_Stop_the_Feeling!",
               "quote": "as the lead single of the soundtrack to the film Trolls (2016)"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1154239184,
+            "title": "Can't Stop the Feeling",
+            "singer": "Justin Timberlake"
+          }
         },
         {
           "key": "international-music-song-film-try-everything",
@@ -3678,7 +3762,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Try_Everything",
               "quote": "recorded by Colombian singer Shakira for the 2016 Walt Disney Animation Studios film Zootopia"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1440667007,
+            "title": "Try Everything",
+            "singer": "Shakira"
+          }
         },
         {
           "key": "international-music-song-film-how-far-ill-go",
@@ -3707,7 +3796,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/How_Far_I%27ll_Go",
               "quote": "two musical numbers from Disney's 2016 animated musical feature film Moana"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1440635266,
+            "title": "How Far I'll Go",
+            "singer": "Auliʻi Cravalho"
+          }
         },
         {
           "key": "international-music-song-film-remember-me",
@@ -3736,7 +3830,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Remember_Me_(Coco_song)",
               "quote": "is a song from the 2017 animated Disney/Pixar film Coco"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1440671244,
+            "title": "Remember Me",
+            "singer": "Benjamin Bratt"
+          }
         },
         {
           "key": "international-music-song-film-jai-ho",
@@ -3765,7 +3864,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Jai_Ho_(song)",
               "quote": "is a song composed by A.R. Rahman for the 2008 film Slumdog Millionaire"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1159292108,
+            "title": "Jai Ho",
+            "singer": "A. R. Rahman"
+          }
         },
         {
           "key": "international-music-song-film-young-and-beautiful",
@@ -3794,7 +3898,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Young_and_Beautiful_(Lana_Del_Rey_song)",
               "quote": "used for the soundtrack to the drama film The Great Gatsby"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1440857081,
+            "title": "Young and Beautiful",
+            "singer": "Lana Del Rey"
+          }
         },
         {
           "key": "international-music-song-film-city-of-stars",
@@ -3823,7 +3932,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/City_of_Stars",
               "quote": "performed by Ryan Gosling and Emma Stone in the Damien Chazelle directed film La La Land (2016)"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1440864026,
+            "title": "City of Stars",
+            "singer": "Ryan Gosling"
+          }
         },
         {
           "key": "international-music-song-film-rewrite-the-stars",
@@ -3852,7 +3966,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Rewrite_the_Stars",
               "quote": "performed by Zac Efron and Zendaya for the film The Greatest Showman (2017)"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1299856917,
+            "title": "Rewrite the Stars",
+            "singer": "Zac Efron"
+          }
         },
         {
           "key": "international-music-song-film-we-dont-talk-about-bruno",
@@ -3881,7 +4000,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/We_Don%27t_Talk_About_Bruno",
               "quote": "is a song from Disney's 2021 animated musical film Encanto"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1594677760,
+            "title": "We Don't Talk About Bruno",
+            "singer": "Carolina Gaitán"
+          }
         },
         {
           "key": "international-music-song-film-lift-me-up",
@@ -3910,7 +4034,12 @@ time-sensitive fact. Arabic transliterations must match common usage
               "url": "https://en.wikipedia.org/wiki/Lift_Me_Up_(Rihanna_song)",
               "quote": "lead single from the soundtrack album of the 2022 superhero film Black Panther: Wakanda Forever"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1653546259,
+            "title": "Lift Me Up",
+            "singer": "Rihanna"
+          }
         }
       ]
     },

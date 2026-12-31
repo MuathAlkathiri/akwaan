@@ -107,7 +107,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 24 | `village-symbol` | رمز القرية | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 25 | `hokage-order` | ترتيب الهوكاجي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 26 | `clan-member` | العشيرة (موقوفة) | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها عشيرة لا شخصية) |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
@@ -1401,7 +1401,9 @@ material and licensed guides; retain Arabic and romanized accepted forms.
             }
           ]
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أرقام من القصة ما يعرفها أحد، وانرفضت أسئلتها."
     },
     {
       "familyKey": "character-colour-recall",
@@ -1510,10 +1512,10 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "brief": "The episode of a moment everybody remembers.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 12
+          "capacity": 9
         }
       ],
-      "capacity": 12,
+      "capacity": 9,
       "bank": [
         {
           "key": "nar-ep-zabuza-death",
@@ -1589,78 +1591,6 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           ]
         },
         {
-          "key": "nar-ep-chidori-gaara",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "استخدم Sasuke أول Chidori في الحلقة 67 من Naruto.",
-          "subject": [
-            "Chidori",
-            "تشيدوري"
-          ],
-          "prompt": "في أي حلقة من Naruto استخدم Sasuke أول Chidori؟",
-          "correctValue": 67,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 220,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Naruto season 2",
-              "url": "https://en.wikipedia.org/wiki/Naruto_season_2",
-              "quote": "67 32 \"Late for the Show, but Ready to Go! The Ultimate Secret Technique Is Born!\""
-            },
-            {
-              "source": "Wikipedia: Naruto season 2",
-              "url": "https://en.wikipedia.org/wiki/Naruto_season_2",
-              "quote": "Sasuke uses his new and powerful jutsu that Kakashi learned in his training, Chidori"
-            },
-            {
-              "source": "Naruto Fandom: Late for the Show, but Ready to Go! The Ultimate Secret Technique is Born!",
-              "url": "https://naruto.fandom.com/wiki/Late_for_the_Show,_but_Ready_to_Go!_The_Ultimate_Secret_Technique_is_Born!",
-              "quote": "is episode 67 of the original Naruto anime … Sasuke decides to use his new technique: Chidori"
-            }
-          ]
-        },
-        {
-          "key": "nar-ep-rasengan-kabuto",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "انضرب Kabuto بالـRasengan في الحلقة 94 من Naruto.",
-          "subject": [
-            "Rasengan",
-            "راسنقان"
-          ],
-          "prompt": "في أي حلقة من Naruto انضرب Kabuto بالـRasengan؟",
-          "correctValue": 94,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 220,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Naruto season 3",
-              "url": "https://en.wikipedia.org/wiki/Naruto_season_3",
-              "quote": "94 11 \"Attack! Fury of the Rasengan!\""
-            },
-            {
-              "source": "Wikipedia: Naruto season 3",
-              "url": "https://en.wikipedia.org/wiki/Naruto_season_3",
-              "quote": "creating a shadow clone and pulling off a complete Rasengan and manages to defeat Kabuto"
-            },
-            {
-              "source": "Naruto Fandom: Attack! Fury of the Rasengan!",
-              "url": "https://naruto.fandom.com/wiki/Attack!_Fury_of_the_Rasengan!",
-              "quote": "is episode 94 of the original Naruto anime … Naruto creates and delivers a perfect Rasengan to Kabuto's stomach"
-            }
-          ]
-        },
-        {
           "key": "nar-ep-valley-end",
           "variant": "big-moment",
           "difficulty": "medium",
@@ -1693,42 +1623,6 @@ material and licensed guides; retain Arabic and romanized accepted forms.
               "source": "Naruto Fandom: The End of Tears",
               "url": "https://naruto.fandom.com/wiki/The_End_of_Tears",
               "quote": "is episode 134 of the original Naruto anime … revealing that Sasuke has emerged as the victor in their fight"
-            }
-          ]
-        },
-        {
-          "key": "nar-ep-gaara-death",
-          "variant": "big-moment",
-          "difficulty": "hard",
-          "brief": "مات Gaara في الحلقة 17 من Naruto Shippuden.",
-          "subject": [
-            "Gaara",
-            "قارا"
-          ],
-          "prompt": "في أي حلقة من Naruto Shippuden مات Gaara؟",
-          "correctValue": 17,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 500,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: Naruto: Shippuden season 1",
-              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_1",
-              "quote": "17 17 \"The Death of Gaara!\""
-            },
-            {
-              "source": "Wikipedia: Naruto: Shippuden season 1",
-              "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_1",
-              "quote": "The Akatsuki finishes the sealing of Shukaku into the Gedo Statue which apparently kills Gaara"
-            },
-            {
-              "source": "Naruto Fandom: The Death of Gaara!",
-              "url": "https://naruto.fandom.com/wiki/The_Death_of_Gaara!",
-              "quote": "is episode 17 of the Naruto: Shippūden anime"
             }
           ]
         },
@@ -1972,7 +1866,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
       "variants": [
         {
           "key": "height",

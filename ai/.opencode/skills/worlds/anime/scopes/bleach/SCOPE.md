@@ -39,7 +39,7 @@
 | 24 | `squad-number` | رقم الفرقة | Text Layout | `multiple_choice, match` |
 | 25 | `bankai-owner` | البانكاي | Text Layout | `multiple_choice, match` |
 | 26 | `hollow-or-arrancar` | الهولو والأرانكار | Text Layout | `multiple_choice, match` |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | Text only | `closest` |
 | 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 | 30 | `episode-number` | في أي حلقة؟ | Text only | `closest` |

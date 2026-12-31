@@ -31,7 +31,12 @@
         "url": "https://ar.wikipedia.org/wiki/عبد_الرب_إدريس",
         "quote": "غريب لبدر بورسلي"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1136390704,
+      "title": "غريب",
+      "singer": "عبدالكريم عبدالقادر"
+    }
   },
   {
     "key": "gulf-music-composer-ghareeb",
@@ -66,7 +71,12 @@
         "url": "https://ar.wikipedia.org/wiki/عبد_الرب_إدريس",
         "quote": "غريب لبدر بورسلي"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1136390704,
+      "title": "غريب",
+      "singer": "عبدالكريم عبدالقادر"
+    }
   },
   {
     "key": "gulf-music-lyricist-abi-shorak",
@@ -95,7 +105,12 @@
         "url": "https://www.sayidaty.net/node/808971",
         "quote": "بعنوان «أبي شورك» من كلمات منصور الشادي وألحان أحمد الهرمي"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1691570170,
+      "title": "أبي شورك",
+      "singer": "عبدالكريم عبدالقادر"
+    }
   },
   {
     "key": "gulf-music-composer-ahawel",

@@ -11,6 +11,7 @@ import {
 } from '../../world-content/domain/world-content.types';
 import { TEXT_CARD_MAX_LENGTH } from './bomb-text-card';
 import { FAMILY_BANK_ENTITY_PREFIX } from './content-identity.policy';
+import type { FamilyBankSong } from './song-sound';
 import type {
   ClaimVerificationResult,
   FactVerificationResult,
@@ -146,6 +147,8 @@ export interface FamilyBankEntry {
    * or another (`draw-tags.ts`): one of them would answer the other.
    */
   tags?: string[];
+  /** The song that plays with the question (`BANK_SONG_FAMILY_KEYS`). */
+  song?: FamilyBankSong;
   /**
    * A photo question: what its picture must show, and what must not be in
    * it. Given, the photo check goes by these words, whatever the writer of
@@ -328,6 +331,29 @@ export function parseFamilyBank(
         };
       tags = words as string[];
     }
+    let song: FamilyBankSong | undefined;
+    if (value.song !== undefined) {
+      const named = (value.song ?? {}) as Record<string, unknown>;
+      const { trackId } = named;
+      const title = text(named.title);
+      const singer = text(named.singer);
+      if (
+        !Number.isInteger(trackId) ||
+        Number(trackId) <= 0 ||
+        !title ||
+        !singer
+      )
+        return {
+          error: `${at} (${key}) needs a song of {trackId, title, singer}`,
+        };
+      const check = text(named.check);
+      song = {
+        trackId: Number(trackId),
+        title,
+        singer,
+        ...(check ? { check } : {}),
+      };
+    }
     const pictureShows = text(value.pictureShows);
     const pictureHides = Array.isArray(value.pictureHides)
       ? value.pictureHides.map(text)
@@ -357,6 +383,7 @@ export function parseFamilyBank(
       ...(text(value.prompt) ? { prompt: text(value.prompt) } : {}),
       ...(cardText ? { cardText } : {}),
       ...(tags ? { tags } : {}),
+      ...(song ? { song } : {}),
       ...(pictureShows ? { pictureShows } : {}),
       ...(pictureHides.length
         ? { pictureHides: pictureHides as string[] }

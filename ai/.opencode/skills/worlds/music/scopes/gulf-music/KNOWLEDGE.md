@@ -132,7 +132,8 @@ must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "song-to-artist",
@@ -772,7 +773,8 @@ must match established usage.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",
@@ -1146,6 +1148,8 @@ must match established usage.
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الأغنية",
           "brief": "سنة نزول أغنية مشهورة",
           "closestSliderMode": "numeric-references"
@@ -1160,12 +1164,16 @@ must match established usage.
         },
         {
           "key": "album-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الألبوم",
           "brief": "سنة نزول ألبوم مشهور",
           "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "بداية الفنان",
           "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
           "closestSliderMode": "numeric-references"
@@ -1192,7 +1200,8 @@ must match established usage.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",
@@ -2172,10 +2181,10 @@ must match established usage.
     {
       "familyKey": "who-made-it",
       "name": "لحن مين؟",
-      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/gulf-music/who-made-it.json).",
+      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/music/gulf-music/who-made-it.json).",
       "playerSolve": "كل ملحن له طعم، وكل شاعر له كلام.",
-      "modality": "text",
-      "evidenceType": "none",
+      "modality": "audio",
+      "evidenceType": "audio",
       "scalability": "MEDIUM",
       "mechanicFit": {
         "first-note": "DO_NOT_FORCE",
@@ -2192,18 +2201,18 @@ must match established usage.
           "key": "composer",
           "name": "لحن مين؟",
           "brief": "Who composed a song everybody knows.",
-          "evidenceType": "none",
-          "capacity": 2
+          "evidenceType": "audio",
+          "capacity": 1
         },
         {
           "key": "lyricist",
           "name": "كلمات مين؟",
           "brief": "Who wrote the words of a song everybody knows.",
-          "evidenceType": "none",
+          "evidenceType": "audio",
           "capacity": 2
         }
       ],
-      "capacity": 4,
+      "capacity": 3,
       "bank": [
         {
           "key": "gulf-music-lyricist-ghareeb",
@@ -2237,7 +2246,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/عبد_الرب_إدريس",
               "quote": "غريب لبدر بورسلي"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1136390704,
+            "title": "غريب",
+            "singer": "عبدالكريم عبدالقادر"
+          }
         },
         {
           "key": "gulf-music-composer-ghareeb",
@@ -2272,7 +2286,12 @@ must match established usage.
               "url": "https://ar.wikipedia.org/wiki/عبد_الرب_إدريس",
               "quote": "غريب لبدر بورسلي"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 1136390704,
+            "title": "غريب",
+            "singer": "عبدالكريم عبدالقادر"
+          }
         },
         {
           "key": "gulf-music-lyricist-abi-shorak",
@@ -2301,36 +2320,12 @@ must match established usage.
               "url": "https://www.sayidaty.net/node/808971",
               "quote": "بعنوان «أبي شورك» من كلمات منصور الشادي وألحان أحمد الهرمي"
             }
-          ]
-        },
-        {
-          "key": "gulf-music-composer-ahawel",
-          "variant": "composer",
-          "difficulty": "hard",
-          "brief": "أحمد الهرمي هو اللي لحّن «أحاول» لنوال وفضل شاكر.",
-          "subject": [
-            "أحمد الهرمي",
-            "أحاول"
           ],
-          "prompt": "مين لحّن «أحاول» لنوال وفضل شاكر؟",
-          "options": [
-            "أحمد الهرمي",
-            "ناصر الصالح",
-            "سليمان الملا",
-            "عبدالرب إدريس"
-          ],
-          "reasons": [
-            "ملحن خليجي من نفس الفترة",
-            "ملحن كويتي مشهور",
-            "ملحن لأغاني خليجية كثيرة"
-          ],
-          "readings": [
-            {
-              "source": "sayidaty.net",
-              "url": "https://www.sayidaty.net/node/808971",
-              "quote": "وحقق العمل الغنائي، الذي كتبه العاني ولحَّنه أحمد الهرمي نجاحاً منقطع النظير"
-            }
-          ]
+          "song": {
+            "trackId": 1691570170,
+            "title": "أبي شورك",
+            "singer": "عبدالكريم عبدالقادر"
+          }
         }
       ]
     },

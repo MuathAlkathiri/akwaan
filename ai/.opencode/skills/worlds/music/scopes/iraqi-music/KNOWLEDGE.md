@@ -101,7 +101,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وهذي نص بس. الصوت في «وين الأغنية؟» و«الدخيل».",
       "variants": [
         {
           "key": "song-to-artist",
@@ -741,7 +742,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أسئلة الأغاني لازم يكون فيها صوت، وتكملة العنوان نص بس.",
       "variants": [
         {
           "key": "complete-last-word",
@@ -1148,6 +1150,8 @@ associations are deterministic and safe for flagship material.
       "variants": [
         {
           "key": "song-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الأغنية",
           "brief": "سنة نزول أغنية مشهورة",
           "closestSliderMode": "numeric-references"
@@ -1162,12 +1166,16 @@ associations are deterministic and safe for flagship material.
         },
         {
           "key": "album-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "سنة الألبوم",
           "brief": "سنة نزول ألبوم مشهور",
           "closestSliderMode": "numeric-references"
         },
         {
           "key": "debut-year",
+          "status": "paused",
+          "pausedReason": "قرار المالك 2026-12-31: سؤال السنة بدون صوت انرفض. الباقي «متى نزلت؟» والأغنية شغالة.",
           "name": "بداية الفنان",
           "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور",
           "closestSliderMode": "numeric-references"
@@ -1194,7 +1202,8 @@ associations are deterministic and safe for flagship material.
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «وين صدرت الأغنية بين الأغنيتين» غامض وما ينفهم. عوائل الصوت بداله.",
       "variants": [
         {
           "key": "between-songs",
@@ -2228,10 +2237,10 @@ associations are deterministic and safe for flagship material.
     {
       "familyKey": "who-made-it",
       "name": "لحن مين؟",
-      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. السؤال وجوابه من bank بالحرف (content-sources/music/iraqi-music/who-made-it.json).",
+      "description": "مين لحّن الأغنية أو كتبها. الاسم مؤكد من مصدر، وما يُسأل عن مغنيها. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/music/iraqi-music/who-made-it.json).",
       "playerSolve": "كل ملحن له طعم، وكل شاعر له كلام.",
-      "modality": "text",
-      "evidenceType": "none",
+      "modality": "audio",
+      "evidenceType": "audio",
       "scalability": "MEDIUM",
       "mechanicFit": {
         "first-note": "DO_NOT_FORCE",
@@ -2248,11 +2257,11 @@ associations are deterministic and safe for flagship material.
           "key": "lyricist",
           "name": "كلمات مين؟",
           "brief": "Who wrote the words of a song everybody knows.",
-          "evidenceType": "none",
-          "capacity": 3
+          "evidenceType": "audio",
+          "capacity": 2
         }
       ],
-      "capacity": 3,
+      "capacity": 2,
       "bank": [
         {
           "key": "iraqi-music-lyricist-zidini-ishqan",
@@ -2281,7 +2290,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/نزار_قباني",
               "quote": "كاظم الساهر: إني خيّرتك فاختاري. زيديني عشقًا"
             }
-          ]
+          ],
+          "song": {
+            "trackId": 680576828,
+            "title": "زيديني عشقاً",
+            "singer": "كاظم الساهر"
+          }
         },
         {
           "key": "iraqi-music-lyricist-abart-al-shat",
@@ -2315,41 +2329,12 @@ associations are deterministic and safe for flagship material.
               "url": "https://ar.wikipedia.org/wiki/عزيز_الرسام",
               "quote": "«شلون أودعك يالعزيز» و«عبرت الشط علي مودك»"
             }
-          ]
-        },
-        {
-          "key": "iraqi-music-lyricist-tathakkar",
-          "variant": "lyricist",
-          "difficulty": "hard",
-          "brief": "كريم العراقي هو اللي كتب «تذكر» لكاظم الساهر.",
-          "subject": [
-            "كريم العراقي",
-            "تذكر"
           ],
-          "prompt": "مين كتب «تذكر» لكاظم الساهر؟",
-          "options": [
-            "كريم العراقي",
-            "نزار قباني",
-            "عزيز الرسام",
-            "أسعد الغريري"
-          ],
-          "reasons": [
-            "غنى له كاظم الساهر قصائد كثيرة",
-            "كتب له «عبرت الشط»",
-            "كتب لكاظم في بداياته"
-          ],
-          "readings": [
-            {
-              "source": "emaratalyoum.com",
-              "url": "https://www.emaratalyoum.com/life/four-sides/2023-09-01-1.1779368",
-              "quote": "وحصل على جائزة منظمة اليونسيف لأفضل أغنية إنسانية عن قصيدة تذكّر التي لحنها وغناها الفنان كاظم الساهر"
-            },
-            {
-              "source": "ويكيبيديا",
-              "url": "https://ar.wikipedia.org/wiki/كريم_العراقي",
-              "quote": "حصل على جائزة منظمة اليونسيف لأفضل أغنية إنسانية عن قصيدة تذكّر التي لحنها وغناها الفنان كاظم الساهر"
-            }
-          ]
+          "song": {
+            "trackId": 1560609398,
+            "title": "عبرت الشط",
+            "singer": "كاظم الساهر"
+          }
         }
       ]
     },

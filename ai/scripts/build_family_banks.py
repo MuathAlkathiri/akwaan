@@ -52,6 +52,11 @@ class BankedFamily:
     slider_mode: str = "numeric-range"
     #: Of the few hundred one Scope may hold: how far the idea stretches.
     scalability: str = "MEDIUM"
+    #: The row's `song` plays with its question. A row without one waits in
+    #: its file until a recording of it is found.
+    plays_song: bool = False
+    #: Why no more of it is made. Its questions stay in the file.
+    paused: str = ""
 
 
 FAMILIES: tuple[BankedFamily, ...] = (
@@ -75,6 +80,7 @@ FAMILIES: tuple[BankedFamily, ...] = (
         "أغنية مشهورة طلعت في فيلم، واللاعب يختار الفيلم.",
         "الأغنية ترجّع لك المشهد.",
         (Template("song-film", "أغنية أي فيلم؟", "The film a famous song was sung in or made for."),),
+        plays_song=True,
     ),
     BankedFamily(
         "music", "who-made-it", "who-made-it", "لحن مين؟", CHOICE,
@@ -82,6 +88,7 @@ FAMILIES: tuple[BankedFamily, ...] = (
         "كل ملحن له طعم، وكل شاعر له كلام.",
         (Template("composer", "لحن مين؟", "Who composed a song everybody knows."),
          Template("lyricist", "كلمات مين؟", "Who wrote the words of a song everybody knows.")),
+        plays_song=True,
     ),
     BankedFamily(
         "movies", "who-said", "who-said", "مين قالها؟", CHOICE,
@@ -156,6 +163,7 @@ FAMILIES: tuple[BankedFamily, ...] = (
         "طول شخصية مشهورة بالسنتيمتر، من الرقم الرسمي بس.",
         "حطه جنب واحد تعرف طوله.",
         (Template("height", "كم طوله؟", "The official height of a character everybody knows."),),
+        paused="قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
     ),
 )
 
@@ -174,6 +182,9 @@ def catalog_family(
     strays = {row["variant"] for row in rows} - known
     if strays:
         raise ValueError(f"{source}: no such template: {', '.join(sorted(strays))}")
+    if family.plays_song:
+        rows = [row for row in rows if row.get("song")]
+    evidence = "audio" if family.plays_song else "none"
     slider = {"closestSliderMode": family.slider_mode} if family.challenge == SLIDER else {}
     variants = []
     for template in family.templates:
@@ -181,22 +192,22 @@ def catalog_family(
         if count:
             variants.append({
                 "key": template.key, "name": template.name, "brief": template.brief,
-                **slider, "evidenceType": "none", "capacity": count,
+                **slider, "evidenceType": evidence, "capacity": count,
             })
     return {
         "familyKey": family.key,
         "name": family.name,
-        "description": f"{family.description} السؤال وجوابه من bank بالحرف ({source}).",
+        "description": f"{family.description}{' الأغنية تشتغل مع السؤال.' if family.plays_song else ''} السؤال وجوابه من bank بالحرف ({source}).",
         "playerSolve": family.player_solve,
-        "modality": "numeric-estimation" if slider else "text",
-        "evidenceType": "none",
+        "modality": "audio" if family.plays_song else "numeric-estimation" if slider else "text",
+        "evidenceType": evidence,
         **slider,
         "scalability": family.scalability,
         "mechanicFit": {
             key: "EXCELLENT" if key == family.challenge else "DO_NOT_FORCE" for key in challenges
         },
         "answerModes": ["closest" if slider else "multiple_choice"],
-        "status": "active",
+        **({"status": "paused", "pausedReason": family.paused} if family.paused else {"status": "active"}),
         "variants": variants,
         "capacity": len(rows),
         "bank": rows,

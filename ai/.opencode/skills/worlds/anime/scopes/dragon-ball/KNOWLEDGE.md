@@ -103,7 +103,7 @@
 | 24 | `power-scale` | مقياس القوة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
 | 25 | `saga-order` | ترتيب الساغا | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
 | 26 | `fusion-pair` | الاندماج | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
-| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي (موقوفة) | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 | 30 | `iconic-item-or-place` | الأداة أو المكان | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
@@ -1351,7 +1351,9 @@
           "closestSliderMode": "numeric-references"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: أرقام من القصة ما يعرفها أحد، وانرفضت أسئلتها."
     },
     {
       "familyKey": "character-colour-recall",
@@ -1493,7 +1495,7 @@
           "brief": "The episode something happened in for the first time.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 6
+          "capacity": 5
         },
         {
           "key": "big-moment",
@@ -1501,10 +1503,10 @@
           "brief": "The episode of a moment everybody remembers.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 7
+          "capacity": 6
         }
       ],
-      "capacity": 13,
+      "capacity": 11,
       "bank": [
         {
           "key": "db-ep-first-kamehameha",
@@ -1534,37 +1536,6 @@
               "source": "Dragonball Fandom: The Kamehameha Wave",
               "url": "https://dragonball.fandom.com/wiki/The_Kamehameha_Wave",
               "quote": "is the eighth episode of Dragon Ball"
-            }
-          ]
-        },
-        {
-          "key": "db-ep-king-piccolo",
-          "variant": "big-moment",
-          "difficulty": "medium",
-          "brief": "انهزم King Piccolo في الحلقة 122 من Dragon Ball.",
-          "subject": [
-            "King Piccolo",
-            "بيكولو الكبير"
-          ],
-          "prompt": "في أي حلقة من Dragon Ball انهزم King Piccolo؟",
-          "correctValue": 122,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 153,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: List of Dragon Ball episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_episodes",
-              "quote": "to punch a hole through King Piccolo's torso"
-            },
-            {
-              "source": "Dragonball Fandom: Final Showdown",
-              "url": "https://dragonball.fandom.com/wiki/Final_Showdown",
-              "quote": "the one hundred twenty-second episode in the Dragon Ball series … punches a hole clean through King Piccolo's torso"
             }
           ]
         },
@@ -1882,42 +1853,6 @@
           ]
         },
         {
-          "key": "db-ep-rose",
-          "variant": "first-time",
-          "difficulty": "medium",
-          "brief": "ظهر Rosé في الحلقة 56 من Dragon Ball Super.",
-          "subject": [
-            "Rosé",
-            "Super Saiyan Rosé"
-          ],
-          "prompt": "في أي حلقة من DB Super ظهر Rosé؟",
-          "correctValue": 56,
-          "slider": {
-            "mode": "numeric-range",
-            "min": 1,
-            "max": 131,
-            "step": 1,
-            "unit": "حلقة"
-          },
-          "readings": [
-            {
-              "source": "Wikipedia: List of Dragon Ball Super episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_episodes",
-              "quote": "56 10 \"Rematch With Goku Black! Super Saiyan Rosé Appears\""
-            },
-            {
-              "source": "Wikipedia: List of Dragon Ball Super episodes",
-              "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_episodes",
-              "quote": "he transforms into a pink-haired form he dubbed"
-            },
-            {
-              "source": "Dragonball Fandom: Rematch with Goku Black! Enter Super Saiyan Rosé",
-              "url": "https://dragonball.fandom.com/wiki/Rematch_with_Goku_Black!_Enter_Super_Saiyan_Ros%C3%A9",
-              "quote": "is the fifty-sixth episode of Dragon Ball Super"
-            }
-          ]
-        },
-        {
           "key": "db-ep-ultra-instinct",
           "variant": "first-time",
           "difficulty": "easy",
@@ -1973,7 +1908,8 @@
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "قرار المالك 2026-12-31: «كم طول الشخصية» ممل.",
       "variants": [
         {
           "key": "height",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useShowsQuestion } from "../far/far-view";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
@@ -86,6 +87,8 @@ export function MovingXoPhonePanel({
   const participantId = useMobileParticipantId();
   // No TV: whoever waits reads the rival's puzzle here too.
   const alone = usePhonesOnly();
+  // A far player's phone, with no copy of the TV over it, shows the puzzle too.
+  const farShows = useShowsQuestion();
   const copy = useMovingXoCopy();
   const lines = useButtonLines();
   const [picked, setPicked] = useState<string>();
@@ -479,7 +482,12 @@ export function MovingXoPhonePanel({
       {...(ghost !== undefined ? { ghostCell: ghost } : {})}
     />
   );
-  if (alone && !ownActive && phase === "answering" && view.question) {
+  if (
+    (alone || farShows) &&
+    !ownActive &&
+    phase === "answering" &&
+    view.question
+  ) {
     return (
       <QuestionFrame testId="moving-xo-phone-waiting">
         <PuzzleStage question={view.question} />
@@ -488,7 +496,13 @@ export function MovingXoPhonePanel({
             <div className={styles.small}>{board}</div>
             <div>
               <QuestionTitle>
-                {personPhrase("turn", nameOf(view.activeTeamId))}
+                {alone ? (
+                  personPhrase("turn", nameOf(view.activeTeamId))
+                ) : (
+                  <>
+                    الدور على <bdi>{nameOf(view.activeTeamId)}</bdi>
+                  </>
+                )}
               </QuestionTitle>
               <QuestionLine>{copy.think}</QuestionLine>
             </div>

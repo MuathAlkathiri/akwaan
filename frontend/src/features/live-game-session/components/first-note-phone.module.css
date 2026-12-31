@@ -121,3 +121,7 @@
     font-size: 26px;
   }
 }
+/* A far player's phone: the TV's copy over it has the seconds already. */
+:global([data-far-copy="up"]) .counter {
+  display: none;
+}

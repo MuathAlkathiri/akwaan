@@ -31,7 +31,13 @@
         "url": "https://www.emaratalyoum.com/life/celebrities/2022-01-04-1.1581972",
         "quote": "حققت أغنية \"الغزالة رايقة\" الأغنية الدعائية لفيلم \"من أجل زيكو\" نجاحا كبيرا"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1601458224,
+      "title": "الغزالة رايقة",
+      "singer": "محمد أسامة",
+      "check": "أغنية شعبية من الفيلم نفسه، وممكن فيها كلام من الفيلم أو أسماء شخصياته."
+    }
   },
   {
     "key": "egyptian-music-song-film-satalana",
@@ -60,7 +66,13 @@
         "url": "https://almalnews.com/1556754/",
         "quote": "مثل أغنية \" سطلانة\" من فيلم علي ربيع\" بعد الشر\""
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1810010035,
+      "title": "سطلانة",
+      "singer": "عبدالباسط حمودة",
+      "check": "أغنية شعبية من الفيلم نفسه، وممكن فيها كلام من الفيلم أو أسماء شخصياته."
+    }
   },
   {
     "key": "egyptian-music-song-film-ali-sotak",
@@ -118,7 +130,12 @@
         "url": "https://ar.wikipedia.org/wiki/أبي_فوق_الشجرة",
         "quote": "في هذا الفيلم غنى عبد الحليم حافظ خمس أغان هي قاضي البلاج والهوا هوايا، ويا خلى القلب، وجانا الهوى جانا"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 842598470,
+      "title": "جانا الهوى",
+      "singer": "عبدالحليم حافظ"
+    }
   },
   {
     "key": "egyptian-music-song-film-haga-ghariba",
@@ -176,7 +193,12 @@
         "url": "https://ar.wikipedia.org/wiki/بنات_اليوم_(فيلم)",
         "quote": "أهواك تأليف حسين السيد، ألحان محمد عبد الوهاب"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 844361504,
+      "title": "أهواك",
+      "singer": "عبدالحليم حافظ"
+    }
   },
   {
     "key": "egyptian-music-song-film-betlomony-leih",
@@ -205,7 +227,12 @@
         "url": "https://ar.wikipedia.org/wiki/حكاية_حب_(فيلم)",
         "quote": "بتلوموني ليه كمال الطويل مرسي جميل عزيز"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 844441062,
+      "title": "بتلوموني ليه",
+      "singer": "عبدالحليم حافظ"
+    }
   },
   {
     "key": "egyptian-music-song-film-ya-wad-ya-teel",
@@ -234,7 +261,12 @@
         "url": "https://www.aletihad.ae/article/27664/2015/",
         "quote": "وغنت سعاد فيه مجموعة من الأغنيات منها «خلي بالك من زوزو»، و«استنى» من ألحان سيد مكاوي، و«يا واد يا تقيل» من ألحان كمال الطويل"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1171776766,
+      "title": "يا واد يا تقيل",
+      "singer": "سعاد حسني"
+    }
   },
   {
     "key": "egyptian-music-song-film-el-donia-rabee",
@@ -263,7 +295,12 @@
         "url": "https://www.albawabhnews.com/5187306",
         "quote": "\"الدنيا ربيع والجو بديع\" التي غنتها سعاد حسني في فيلم أميرة حبي أنا عام 1974"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 1171776968,
+      "title": "الدنيا ربيع",
+      "singer": "سعاد حسني"
+    }
   },
   {
     "key": "egyptian-music-song-film-helw-el-makan",
@@ -350,6 +387,11 @@
         "url": "https://ar.wikipedia.org/wiki/غزل_البنات_(فيلم)",
         "quote": "أبجد هوز ليلى مراد حسين السيد محمد عبد الوهاب"
       }
-    ]
+    ],
+    "song": {
+      "trackId": 846984893,
+      "title": "أبجد هوز",
+      "singer": "ليلى مراد"
+    }
   }
 ]

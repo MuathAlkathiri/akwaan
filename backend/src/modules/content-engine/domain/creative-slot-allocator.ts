@@ -129,9 +129,18 @@ const FAVOURED_FAMILY_WEIGHT = 1.5;
  * A share, not a count, so it holds at any batch size. Add a family here only
  * when it shows the same shape: an answer with no route for someone who does
  * not already hold it.
+ *
+ * The Music World's text families are held to it for another reason: its
+ * questions are heard, and at most one in five is only read (owner,
+ * 2026-12-31). Each Music Scope keeps ONE open text family per challenge, so
+ * the family's share is the text's share.
  */
 export const RECALL_ONLY_FAMILY_SHARE: Record<string, number> = {
   'event-year': 0.2,
+  'artist-nickname': 0.2,
+  'odd-song-out': 0.2,
+  'which-planet': 0.2,
+  'channel-years': 0.2,
 };
 
 /**

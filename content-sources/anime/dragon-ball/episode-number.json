@@ -31,37 +31,6 @@
     ]
   },
   {
-    "key": "db-ep-king-piccolo",
-    "variant": "big-moment",
-    "difficulty": "medium",
-    "brief": "انهزم King Piccolo في الحلقة 122 من Dragon Ball.",
-    "subject": [
-      "King Piccolo",
-      "بيكولو الكبير"
-    ],
-    "prompt": "في أي حلقة من Dragon Ball انهزم King Piccolo؟",
-    "correctValue": 122,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 153,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: List of Dragon Ball episodes",
-        "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_episodes",
-        "quote": "to punch a hole through King Piccolo's torso"
-      },
-      {
-        "source": "Dragonball Fandom: Final Showdown",
-        "url": "https://dragonball.fandom.com/wiki/Final_Showdown",
-        "quote": "the one hundred twenty-second episode in the Dragon Ball series … punches a hole clean through King Piccolo's torso"
-      }
-    ]
-  },
-  {
     "key": "db-ep-goku-dies",
     "variant": "big-moment",
     "difficulty": "easy",
@@ -371,42 +340,6 @@
         "source": "Dragonball Fandom: Spirit Bomb Triumphant",
         "url": "https://dragonball.fandom.com/wiki/Spirit_Bomb_Triumphant",
         "quote": "the two hundred eighty-sixth overall episode in the original dubbed and the uncut Dragon Ball Z series"
-      }
-    ]
-  },
-  {
-    "key": "db-ep-rose",
-    "variant": "first-time",
-    "difficulty": "medium",
-    "brief": "ظهر Rosé في الحلقة 56 من Dragon Ball Super.",
-    "subject": [
-      "Rosé",
-      "Super Saiyan Rosé"
-    ],
-    "prompt": "في أي حلقة من DB Super ظهر Rosé؟",
-    "correctValue": 56,
-    "slider": {
-      "mode": "numeric-range",
-      "min": 1,
-      "max": 131,
-      "step": 1,
-      "unit": "حلقة"
-    },
-    "readings": [
-      {
-        "source": "Wikipedia: List of Dragon Ball Super episodes",
-        "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_episodes",
-        "quote": "56 10 \"Rematch With Goku Black! Super Saiyan Rosé Appears\""
-      },
-      {
-        "source": "Wikipedia: List of Dragon Ball Super episodes",
-        "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_episodes",
-        "quote": "he transforms into a pink-haired form he dubbed"
-      },
-      {
-        "source": "Dragonball Fandom: Rematch with Goku Black! Enter Super Saiyan Rosé",
-        "url": "https://dragonball.fandom.com/wiki/Rematch_with_Goku_Black!_Enter_Super_Saiyan_Ros%C3%A9",
-        "quote": "is the fifty-sixth episode of Dragon Ball Super"
       }
     ]
   },

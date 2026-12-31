@@ -11,6 +11,7 @@ import { teamIdentityOf } from "@/lib/team-identity";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
 import { Button } from "@/components/ui/button";
 import { usePhonesOnly } from "../hooks/use-phones-only";
+import { useShowsQuestion } from "../far/far-view";
 import {
   QuestionButton,
   QuestionPicture,
@@ -525,6 +526,9 @@ export function RyoGameplayPanel({
   const phone = useMobileSurface();
   // No TV: this phone also shows what the room would have read there.
   const alone = usePhonesOnly();
+  // A far player's own phone shows it too, in the words of a team.
+  const farShows = useShowsQuestion();
+  const showsQuestion = Boolean(alone) || farShows;
   const itemIndex = Number(runtime.modeState.currentItemIndex ?? 0);
   // The clip exists for this item. The URL does not travel to a phone — only
   // the shared screen plays it — so presence, not address, is what gates the
@@ -1032,10 +1036,13 @@ export function RyoGameplayPanel({
     let body: React.ReactNode;
     const mySlotNow = teamIdentityOf(myTeamId ?? answeringTeamId, teams).slot;
     const picture =
-      alone && item?.media?.type === "image" && item.media.url ? (
+      showsQuestion && item?.media?.type === "image" && item.media.url ? (
         <QuestionPicture
           url={getMediaUrl(item.media.url)}
-          alt={authoredText(item.media.altText) || "صورة السؤال"}
+          // A description can name what the question asks.
+          alt={
+            (farShows ? "" : authoredText(item.media.altText)) || "صورة السؤال"
+          }
           testId="ryo-phone-image"
         />
       ) : undefined;
@@ -1221,7 +1228,7 @@ export function RyoGameplayPanel({
             {...(isAssignedActor ? {} : { holderName: reader.name })}
             picked={readPick.value}
             onChoose={readPick.choose}
-            {...(alone
+            {...(showsQuestion
               ? { question: { item, ...(picture ? { picture } : {}) } }
               : {})}
           />
