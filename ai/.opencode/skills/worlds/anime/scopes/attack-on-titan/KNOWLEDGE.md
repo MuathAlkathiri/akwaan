@@ -99,7 +99,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb & الكومبو: Match (typed or spoken) |
+| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match · Paused |
 | 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match · Paused |
 | 15 | `card-technique` | بطاقة التقنية | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match · Paused |
@@ -121,6 +121,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
 | 31 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 33 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 34 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
 
 ---
 
@@ -695,7 +696,7 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة أنمي أصلية نظيفة من أنمي هجوم العمالقة (Wit Studio S1–S3 أو MAPPA S4 والحلقات الخاصة) لشخصية بشرية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال — ممنوع الكوسبلاي والمانجا والفان آرت والمجسمات واللايف أكشن والبوسترات ورسوم المدرسة الثانوية الساخرة.",
+      "description": "لقطة أنمي أصلية نظيفة من أنمي هجوم العمالقة (Wit Studio S1–S3 أو MAPPA S4 والحلقات الخاصة) لشخصية بشرية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال — ممنوع الكوسبلاي والمانجا والفان آرت والمجسمات واللايف أكشن والبوسترات ورسوم المدرسة الثانوية الساخرة. في القنبلة: النجوم اللي يعرفهم كل متابع بس، وهم اللي في answers (Eren، Mikasa، Armin، Levi، Erwin، Hange، Annie، Reiner، Historia، Sasha، Zeke)، وأي غيرهم مرفوض.",
       "playerSolve": "اعرفها من الوجه والزي فورًا؛ ما فيه أي تلميح في النص.",
       "modality": "image",
       "evidenceType": "image",
@@ -735,7 +736,113 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           "brief": "لقطة أنمي واضحة لشخصية معروفة بتصميمها الأيقوني في المواسم 1–3 أو في موسم مارلي/باراديس (بدون بوستر أو غلاف يحمل اسم الشخصية)"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "answersFor": [
+        "bomb"
+      ],
+      "answers": [
+        {
+          "answer": "Eren",
+          "accepted": [
+            "إيرين",
+            "Eren Yeager",
+            "إيرين ييغر"
+          ],
+          "search": "Eren"
+        },
+        {
+          "answer": "Mikasa",
+          "accepted": [
+            "ميكاسا",
+            "Mikasa Ackerman",
+            "ميكاسا أكرمان"
+          ],
+          "search": "Mikasa"
+        },
+        {
+          "answer": "Armin",
+          "accepted": [
+            "أرمين",
+            "Armin Arlert",
+            "أرمين أرليرت"
+          ],
+          "search": "Armin"
+        },
+        {
+          "answer": "Levi",
+          "accepted": [
+            "ليفاي",
+            "Levi Ackerman",
+            "ليفاي أكرمان"
+          ],
+          "search": "Levi"
+        },
+        {
+          "answer": "Erwin",
+          "accepted": [
+            "إيروين",
+            "Erwin Smith",
+            "إيروين سميث"
+          ],
+          "search": "Erwin"
+        },
+        {
+          "answer": "Hange",
+          "accepted": [
+            "هانجي",
+            "Hange Zoe",
+            "هانجي زوي"
+          ],
+          "search": "Hange"
+        },
+        {
+          "answer": "Annie",
+          "accepted": [
+            "آني",
+            "Annie Leonhart",
+            "آني ليونهارت"
+          ],
+          "search": "Annie"
+        },
+        {
+          "answer": "Reiner",
+          "accepted": [
+            "راينر",
+            "Reiner Braun",
+            "راينر براون"
+          ],
+          "search": "Reiner"
+        },
+        {
+          "answer": "Historia",
+          "accepted": [
+            "هيستوريا",
+            "Historia Reiss",
+            "هيستوريا ريس",
+            "Krista",
+            "كريستا"
+          ],
+          "search": "Historia"
+        },
+        {
+          "answer": "Sasha",
+          "accepted": [
+            "ساشا",
+            "Sasha Blouse",
+            "ساشا براوس"
+          ],
+          "search": "Sasha"
+        },
+        {
+          "answer": "Zeke",
+          "accepted": [
+            "زيك",
+            "Zeke Yeager",
+            "زيك ييغر"
+          ],
+          "search": "Zeke"
+        }
+      ]
     },
     {
       "familyKey": "scene-recall",
@@ -2257,6 +2364,129 @@ The Final Chapters Specials 1–2) and verified canonical reference material.
           ],
           "search": "Colossal Titan",
           "closeUpPart": "small deep-set eyes in a face of bare muscle"
+        }
+      ]
+    },
+    {
+      "familyKey": "opening-views",
+      "name": "كم مشاهدة للأوبننق؟",
+      "description": "كم مليون مشاهدة للرفعة الرسمية لأوبننق أيقوني، بتاريخ القراءة. ما يدخل إلا الأوبننق اللي رفعته الرسمية هي الأعلى مشاهدة. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/anime/attack-on-titan/opening-views.json).",
+      "playerSolve": "اسمعه وقدّر كم واحد عاده مثلك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opening-views",
+          "name": "كم مليون؟",
+          "brief": "The views of an iconic opening's official upload on the day they were read.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 3
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "aot-op-guren",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «Guren no Yumiya» (Linked Horizon): 63,912,764 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Guren no Yumiya"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Guren no Yumiya» بنهاية 2026؟",
+          "correctValue": 64,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 200,
+            "step": 1,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=8OkpRK2_gVs",
+              "quote": "Attack on Titan Opening 1 | Feuerroter Pfeil und Bogen: 63912764 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1229977141,
+            "title": "Guren no Yumiya",
+            "singer": "Linked Horizon"
+          }
+        },
+        {
+          "key": "aot-op-shinzo",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «Shinzo wo Sasageyo!» (Linked Horizon): 216,102,589 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "Shinzo wo Sasageyo!"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«Shinzo wo Sasageyo!» بنهاية 2026؟",
+          "correctValue": 215,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 1000,
+            "step": 5,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=CID-sYQNCew",
+              "quote": "Attack on Titan Season 2 - Official Opening Song - Shinzou wo Sasageyo by Linked Horizon: 216102589 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1229977150,
+            "title": "Shinzo wo Sasageyo!",
+            "singer": "Linked Horizon"
+          }
+        },
+        {
+          "key": "aot-op-rumbling",
+          "variant": "opening-views",
+          "difficulty": "easy",
+          "brief": "أوبننق «The Rumbling» (SiM): 106,351,248 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "The Rumbling"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«The Rumbling» بنهاية 2026؟",
+          "correctValue": 106,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 200,
+            "step": 1,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=OBqw818mQ1E",
+              "quote": "SiM – The Rumbling (OFFICIAL VIDEO): 106351248 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1606345338,
+            "title": "The Rumbling",
+            "singer": "SiM"
+          }
         }
       ]
     }

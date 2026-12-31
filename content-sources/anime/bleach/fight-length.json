@@ -1,0 +1,68 @@
+[
+  {
+    "key": "bl-fight-byakuya",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "قتال Ichigo وByakuya في Soul Society: من الحلقة 55 إلى الحلقة 59، يعني 5 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Ichigo",
+      "Byakuya",
+      "إيتشيغو",
+      "بياكويا"
+    ],
+    "prompt": "كم حلقة طوّل قتال Ichigo وByakuya الأخير؟",
+    "correctValue": 5,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 3",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+        "quote": "55: Byakuya begins to fight Ichigo"
+      },
+      {
+        "source": "Wikipedia: Bleach season 3",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+        "quote": "59: Conclusion of the Death Match! White Pride and Black Desire"
+      }
+    ]
+  },
+  {
+    "key": "bl-fight-grimmjow",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "قتال Ichigo وGrimmjow الأخير: من الحلقة 165 إلى الحلقة 167، يعني 3 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Ichigo",
+      "Grimmjow",
+      "إيتشيغو",
+      "غريمجو"
+    ],
+    "prompt": "كم حلقة طوّل قتال Ichigo وGrimmjow الأخير؟",
+    "correctValue": 3,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: Bleach season 8",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_8",
+        "quote": "165: Ichigo begins to fight Grimmjow"
+      },
+      {
+        "source": "Wikipedia: Bleach season 8",
+        "url": "https://en.wikipedia.org/wiki/Bleach_season_8",
+        "quote": "167: The Moment of Conclusion, The End of Grimmjow"
+      }
+    ]
+  }
+]

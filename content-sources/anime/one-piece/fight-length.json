@@ -1,0 +1,106 @@
+[
+  {
+    "key": "op-fight-enel",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "قتال Luffy وEnel: من الحلقة 182 إلى الحلقة 192، يعني 11 حلقة. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Luffy",
+      "Enel",
+      "لوفي",
+      "إينيل"
+    ],
+    "prompt": "كم حلقة طوّل قتال Luffy وEnel؟",
+    "correctValue": 11,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Wikipedia: One Piece season 6",
+        "url": "https://en.wikipedia.org/wiki/One_Piece_season_6",
+        "quote": "182: Luffy and Eneru start fighting"
+      },
+      {
+        "source": "Wikipedia: One Piece season 6",
+        "url": "https://en.wikipedia.org/wiki/One_Piece_season_6",
+        "quote": "192: Luffy finally defeats Eneru by smashing him into the Golden Bell"
+      }
+    ]
+  },
+  {
+    "key": "op-fight-lucci",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "قتال Luffy وLucci في Enies Lobby: من الحلقة 294 إلى الحلقة 309، يعني 16 حلقة. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Luffy",
+      "Rob Lucci",
+      "لوفي",
+      "لوتشي"
+    ],
+    "prompt": "كم حلقة طوّل قتال Luffy وLucci في Enies Lobby؟",
+    "correctValue": 16,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Fandom: Episode 294",
+        "url": "https://onepiece.fandom.com/wiki/Episode_294",
+        "quote": "the rematch between Monkey D. Luffy and Rob Lucci finally begins"
+      },
+      {
+        "source": "Fandom: Episode 309",
+        "url": "https://onepiece.fandom.com/wiki/Episode_309",
+        "quote": "manages to defeat his opponent using his most powerful attack"
+      }
+    ]
+  },
+  {
+    "key": "op-fight-katakuri",
+    "variant": "fight-length",
+    "difficulty": "medium",
+    "brief": "قتال Luffy وKatakuri: من الحلقة 851 إلى الحلقة 871، يعني 21 حلقة. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+    "subject": [
+      "Luffy",
+      "Katakuri",
+      "لوفي",
+      "كاتاكوري"
+    ],
+    "prompt": "كم حلقة طوّل قتال Luffy وKatakuri؟",
+    "correctValue": 21,
+    "slider": {
+      "mode": "numeric-range",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "unit": "حلقة"
+    },
+    "readings": [
+      {
+        "source": "Fandom: Episode 851",
+        "url": "https://onepiece.fandom.com/wiki/Episode_851",
+        "quote": "Luffy begins a fierce clash with Katakuri"
+      },
+      {
+        "source": "Fandom: Episode 871",
+        "url": "https://onepiece.fandom.com/wiki/Episode_871",
+        "quote": "Luffy emerges victorious from his battle with Katakuri"
+      },
+      {
+        "source": "CBR: 10 Longest Fights In Shonen Anime, Ranked By Number Of Episodes",
+        "url": "https://www.cbr.com/shonen-anime-longest-fights-number-of-episodes-naruto-one-piece/",
+        "quote": "Luffy Vs Katakuri (One Piece) 21 Episodes"
+      }
+    ]
+  }
+]

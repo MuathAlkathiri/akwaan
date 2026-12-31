@@ -144,7 +144,7 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
 | 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) · الكومبو: Character autocomplete |
+| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 | 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (typed or spoken) |
 | 15 | `card-technique` | بطاقة التقنية | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (typed or spoken) |
@@ -165,6 +165,7 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 33 | `fight-length` | كم حلقة طوّل القتال؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 
 ---
 
@@ -753,7 +754,7 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة أنمي أصلية نظيفة من أنمي بليتش الكنسي (حتى TYBW الجزء 3 فقط) لشخصية مميّزة بصريًا فورًا — أبطال، قادة الغوتي 13، الإسبادا، الستيرنريتر في TYBW C1–3، فرقة الصفر، الفايزرد بأقنعة الهولو، أو شخصيات بهيئة بانكاي/ريسوريكسيون أيقونية. السؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» ممنوع الكوسبلاي، الفان آرت، صفحات المانجا، المجسمات، فيلم اللايف أكشن 2018، والبوسترات أو النصوص المطبوعة.",
+      "description": "لقطة أنمي أصلية نظيفة من أنمي بليتش الكنسي (حتى TYBW الجزء 3 فقط) لشخصية مميّزة بصريًا فورًا — أبطال، قادة الغوتي 13، الإسبادا، الستيرنريتر في TYBW C1–3، فرقة الصفر، الفايزرد بأقنعة الهولو، أو شخصيات بهيئة بانكاي/ريسوريكسيون أيقونية. السؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» ممنوع الكوسبلاي، الفان آرت، صفحات المانجا، المجسمات، فيلم اللايف أكشن 2018، والبوسترات أو النصوص المطبوعة. في القنبلة: النجوم اللي يعرفهم كل متابع بس، وهم اللي في answers (Ichigo، Rukia، Byakuya، Kenpachi، Hitsugaya، Aizen، Ulquiorra، Grimmjow، Renji، Orihime، Yoruichi، Urahara)، وأي غيرهم مرفوض.",
       "playerSolve": "اعرف الشخصية من شكلها أو قناعها أو بانكايتها فورًا؛ ما فيه أي تلميح في النص.",
       "modality": "image",
       "scalability": "HIGH",
@@ -792,7 +793,125 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           "brief": "لقطة أنمي واضحة لشخصية بتصميمها الأيقوني في مجتمع الأرواح أو لاس نوتشيس أو TYBW C1–3 (مثل عباءة الهاوري وشعار الفرقة أو زي الإسبادا أو زي الفاندنرايخ الأبيض) بدون مانجا أو لايف أكشن"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "evidenceType": "image",
+      "answersFor": [
+        "bomb"
+      ],
+      "answers": [
+        {
+          "answer": "Ichigo",
+          "accepted": [
+            "إيتشيغو",
+            "إيتشيقو",
+            "Ichigo Kurosaki",
+            "إيتشيغو كوروساكي"
+          ],
+          "search": "Ichigo"
+        },
+        {
+          "answer": "Rukia",
+          "accepted": [
+            "روكيا",
+            "Rukia Kuchiki",
+            "روكيا كوتشيكي"
+          ],
+          "search": "Rukia"
+        },
+        {
+          "answer": "Byakuya",
+          "accepted": [
+            "بياكويا",
+            "Byakuya Kuchiki",
+            "بياكويا كوتشيكي"
+          ],
+          "search": "Byakuya"
+        },
+        {
+          "answer": "Kenpachi",
+          "accepted": [
+            "كينباتشي",
+            "Kenpachi Zaraki",
+            "كينباتشي زاراكي",
+            "Zaraki",
+            "زاراكي"
+          ],
+          "search": "Kenpachi"
+        },
+        {
+          "answer": "Hitsugaya",
+          "accepted": [
+            "هيتسوغايا",
+            "Toshiro Hitsugaya",
+            "توشيرو هيتسوغايا",
+            "Toshiro",
+            "توشيرو"
+          ],
+          "search": "Hitsugaya"
+        },
+        {
+          "answer": "Aizen",
+          "accepted": [
+            "آيزن",
+            "Sosuke Aizen",
+            "سوسكي آيزن"
+          ],
+          "search": "Aizen"
+        },
+        {
+          "answer": "Ulquiorra",
+          "accepted": [
+            "أولكيورا",
+            "Ulquiorra Cifer",
+            "أولكيورا سيفر"
+          ],
+          "search": "Ulquiorra"
+        },
+        {
+          "answer": "Grimmjow",
+          "accepted": [
+            "غريمجو",
+            "Grimmjow Jaegerjaquez"
+          ],
+          "search": "Grimmjow"
+        },
+        {
+          "answer": "Renji",
+          "accepted": [
+            "رينجي",
+            "Renji Abarai",
+            "رينجي أباراي"
+          ],
+          "search": "Renji"
+        },
+        {
+          "answer": "Orihime",
+          "accepted": [
+            "أوريهيمي",
+            "Orihime Inoue",
+            "أوريهيمي إينوي"
+          ],
+          "search": "Orihime"
+        },
+        {
+          "answer": "Yoruichi",
+          "accepted": [
+            "يورويتشي",
+            "Yoruichi Shihouin",
+            "يورويتشي شيهوين"
+          ],
+          "search": "Yoruichi"
+        },
+        {
+          "answer": "Urahara",
+          "accepted": [
+            "أوراهارا",
+            "Kisuke Urahara",
+            "كيسكي أوراهارا"
+          ],
+          "search": "Urahara"
+        }
+      ]
     },
     {
       "familyKey": "scene-recall",
@@ -2125,7 +2244,7 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           "pictureFraming": "detail"
         }
       ],
-      "capacity": 7,
+      "capacity": 6,
       "answers": [
         {
           "answer": "Ulquiorra",
@@ -2160,14 +2279,6 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           "closeUpPart": "blue eyes with teal markings"
         },
         {
-          "answer": "Nel",
-          "accepted": [
-            "نيل"
-          ],
-          "search": "Nel",
-          "closeUpPart": "hazel eyes with a red line across the nose"
-        },
-        {
           "answer": "Byakuya",
           "accepted": [
             "بياكويا"
@@ -2182,6 +2293,105 @@ anime episodes through TYBW Cour 3 (Ep 40) and never leak Cour 4 spoilers.
           ],
           "search": "Ichigo",
           "closeUpPart": "brown eyes under orange hair"
+        }
+      ]
+    },
+    {
+      "familyKey": "fight-length",
+      "name": "كم حلقة طوّل القتال؟",
+      "description": "كم حلقة أخذ قتال يعرفه كل متابع. العد من الحلقة اللي بدأ فيها للحلقة اللي انحسم فيها، والاثنتين محسوبتين. السؤال وجوابه من bank بالحرف (content-sources/anime/bleach/fight-length.json).",
+      "playerSolve": "تذكّر كم ليلة استنيت نهايته.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "fight-length",
+          "name": "كم حلقة؟",
+          "brief": "How many episodes a fight every fan knows ran, first and last included.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 2
+        }
+      ],
+      "capacity": 2,
+      "bank": [
+        {
+          "key": "bl-fight-byakuya",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "قتال Ichigo وByakuya في Soul Society: من الحلقة 55 إلى الحلقة 59، يعني 5 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Ichigo",
+            "Byakuya",
+            "إيتشيغو",
+            "بياكويا"
+          ],
+          "prompt": "كم حلقة طوّل قتال Ichigo وByakuya الأخير؟",
+          "correctValue": 5,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 3",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+              "quote": "55: Byakuya begins to fight Ichigo"
+            },
+            {
+              "source": "Wikipedia: Bleach season 3",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_3",
+              "quote": "59: Conclusion of the Death Match! White Pride and Black Desire"
+            }
+          ]
+        },
+        {
+          "key": "bl-fight-grimmjow",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "قتال Ichigo وGrimmjow الأخير: من الحلقة 165 إلى الحلقة 167، يعني 3 حلقات. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Ichigo",
+            "Grimmjow",
+            "إيتشيغو",
+            "غريمجو"
+          ],
+          "prompt": "كم حلقة طوّل قتال Ichigo وGrimmjow الأخير؟",
+          "correctValue": 3,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: Bleach season 8",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_8",
+              "quote": "165: Ichigo begins to fight Grimmjow"
+            },
+            {
+              "source": "Wikipedia: Bleach season 8",
+              "url": "https://en.wikipedia.org/wiki/Bleach_season_8",
+              "quote": "167: The Moment of Conclusion, The End of Grimmjow"
+            }
+          ]
         }
       ]
     }

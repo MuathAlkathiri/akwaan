@@ -101,7 +101,7 @@ record the spoiler endpoint and source date with every unstable claim.
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
+| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
 | 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 | 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (typed or spoken) |
 | 15 | `card-technique` | بطاقة التقنية | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (typed or spoken) |
@@ -122,6 +122,8 @@ record the spoiler endpoint and source date with every unstable claim.
 | 30 | `episode-number` | في أي حلقة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 31 | `character-height` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 32 | `whose-eyes` | عيون مين؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Photo | Match (typed) |
+| 33 | `fight-length` | كم حلقة طوّل القتال؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 34 | `opening-views` | كم مشاهدة للأوبننق؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | 1D Numeric Slider |
 
 ---
 
@@ -651,7 +653,7 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة أنمي أصلية نظيفة من أنمي ون بيس (تُوي أنميشن عبر الحلقات المقتبسة حتى إيغهيد فقط) لشخصية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال (والجواب دائمًا اسم الشخصية المعتمد في مكتبة الإكمال التلقائي) — ممنوع ملصقات المطلوبين (Wanted Posters) وممنوع اللايف أكشن وصفحات المانجا وشخصيات إلباف غير المقتبسة.",
+      "description": "لقطة أنمي أصلية نظيفة من أنمي ون بيس (تُوي أنميشن عبر الحلقات المقتبسة حتى إيغهيد فقط) لشخصية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال (والجواب دائمًا اسم الشخصية المعتمد في مكتبة الإكمال التلقائي) — ممنوع ملصقات المطلوبين (Wanted Posters) وممنوع اللايف أكشن وصفحات المانجا وشخصيات إلباف غير المقتبسة. في القنبلة: النجوم اللي يعرفهم كل متابع بس، وهم اللي في answers (Luffy، Zoro، Nami، Usopp، Sanji، Chopper، Robin، Franky، Brook، Ace، Shanks، Law، Boa Hancock، Kaido، Whitebeard، Doflamingo، Mihawk)، وأي غيرهم مرفوض.",
       "playerSolve": "اعرفها من الشكل والتفاصيل فورًا؛ ما فيه أي تلميح في النص.",
       "modality": "image",
       "scalability": "HIGH",
@@ -690,7 +692,157 @@ record the spoiler endpoint and source date with every unstable claim.
           "brief": "لقطة أنمي واضحة لشخصية من ون بيس بتصميمها الأيقوني في الأزرق الشرقي أو الجراند لاين (بدون ملصق مكافأة وبدون شخصيات مانجا غير مقتبسة)"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "evidenceType": "image",
+      "answersFor": [
+        "bomb"
+      ],
+      "answers": [
+        {
+          "answer": "Luffy",
+          "accepted": [
+            "لوفي",
+            "Monkey D. Luffy",
+            "مونكي دي لوفي"
+          ],
+          "search": "Luffy"
+        },
+        {
+          "answer": "Zoro",
+          "accepted": [
+            "زورو",
+            "Roronoa Zoro",
+            "رورونوا زورو"
+          ],
+          "search": "Zoro"
+        },
+        {
+          "answer": "Nami",
+          "accepted": [
+            "نامي"
+          ],
+          "search": "Nami"
+        },
+        {
+          "answer": "Usopp",
+          "accepted": [
+            "يوسوب",
+            "أوسوب"
+          ],
+          "search": "Usopp"
+        },
+        {
+          "answer": "Sanji",
+          "accepted": [
+            "سانجي",
+            "Vinsmoke Sanji",
+            "فينسموك سانجي"
+          ],
+          "search": "Sanji"
+        },
+        {
+          "answer": "Chopper",
+          "accepted": [
+            "تشوبر",
+            "Tony Tony Chopper",
+            "توني توني تشوبر"
+          ],
+          "search": "Chopper"
+        },
+        {
+          "answer": "Robin",
+          "accepted": [
+            "روبن",
+            "Nico Robin",
+            "نيكو روبن"
+          ],
+          "search": "Robin"
+        },
+        {
+          "answer": "Franky",
+          "accepted": [
+            "فرانكي"
+          ],
+          "search": "Franky"
+        },
+        {
+          "answer": "Brook",
+          "accepted": [
+            "بروك"
+          ],
+          "search": "Brook"
+        },
+        {
+          "answer": "Ace",
+          "accepted": [
+            "إيس",
+            "Portgas D. Ace",
+            "بورتغاس دي إيس"
+          ],
+          "search": "Ace"
+        },
+        {
+          "answer": "Shanks",
+          "accepted": [
+            "شانكس"
+          ],
+          "search": "Shanks"
+        },
+        {
+          "answer": "Law",
+          "accepted": [
+            "لاو",
+            "Trafalgar Law",
+            "ترافالغار لاو"
+          ],
+          "search": "Law"
+        },
+        {
+          "answer": "Boa Hancock",
+          "accepted": [
+            "بوا هانكوك",
+            "هانكوك",
+            "Hancock"
+          ],
+          "search": "Boa Hancock"
+        },
+        {
+          "answer": "Kaido",
+          "accepted": [
+            "كايدو"
+          ],
+          "search": "Kaido"
+        },
+        {
+          "answer": "Whitebeard",
+          "accepted": [
+            "اللحية البيضاء",
+            "وايت بيرد",
+            "Edward Newgate",
+            "إدوارد نيوغيت"
+          ],
+          "search": "Whitebeard"
+        },
+        {
+          "answer": "Doflamingo",
+          "accepted": [
+            "دوفلامينغو",
+            "دوفلامينقو",
+            "Donquixote Doflamingo",
+            "دونكيهوتي دوفلامينغو"
+          ],
+          "search": "Doflamingo"
+        },
+        {
+          "answer": "Mihawk",
+          "accepted": [
+            "ميهوك",
+            "Dracule Mihawk",
+            "دراكولا ميهوك"
+          ],
+          "search": "Mihawk"
+        }
+      ]
     },
     {
       "familyKey": "scene-recall",
@@ -2310,6 +2462,206 @@ record the spoiler endpoint and source date with every unstable claim.
           ],
           "search": "Usopp",
           "closeUpPart": "round eyes above a very long nose"
+        }
+      ]
+    },
+    {
+      "familyKey": "fight-length",
+      "name": "كم حلقة طوّل القتال؟",
+      "description": "كم حلقة أخذ قتال يعرفه كل متابع. العد من الحلقة اللي بدأ فيها للحلقة اللي انحسم فيها، والاثنتين محسوبتين. السؤال وجوابه من bank بالحرف (content-sources/anime/one-piece/fight-length.json).",
+      "playerSolve": "تذكّر كم ليلة استنيت نهايته.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "fight-length",
+          "name": "كم حلقة؟",
+          "brief": "How many episodes a fight every fan knows ran, first and last included.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "capacity": 3,
+      "bank": [
+        {
+          "key": "op-fight-enel",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "قتال Luffy وEnel: من الحلقة 182 إلى الحلقة 192، يعني 11 حلقة. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Luffy",
+            "Enel",
+            "لوفي",
+            "إينيل"
+          ],
+          "prompt": "كم حلقة طوّل قتال Luffy وEnel؟",
+          "correctValue": 11,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 50,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Wikipedia: One Piece season 6",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_6",
+              "quote": "182: Luffy and Eneru start fighting"
+            },
+            {
+              "source": "Wikipedia: One Piece season 6",
+              "url": "https://en.wikipedia.org/wiki/One_Piece_season_6",
+              "quote": "192: Luffy finally defeats Eneru by smashing him into the Golden Bell"
+            }
+          ]
+        },
+        {
+          "key": "op-fight-lucci",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "قتال Luffy وLucci في Enies Lobby: من الحلقة 294 إلى الحلقة 309، يعني 16 حلقة. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Luffy",
+            "Rob Lucci",
+            "لوفي",
+            "لوتشي"
+          ],
+          "prompt": "كم حلقة طوّل قتال Luffy وLucci في Enies Lobby؟",
+          "correctValue": 16,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 50,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Fandom: Episode 294",
+              "url": "https://onepiece.fandom.com/wiki/Episode_294",
+              "quote": "the rematch between Monkey D. Luffy and Rob Lucci finally begins"
+            },
+            {
+              "source": "Fandom: Episode 309",
+              "url": "https://onepiece.fandom.com/wiki/Episode_309",
+              "quote": "manages to defeat his opponent using his most powerful attack"
+            }
+          ]
+        },
+        {
+          "key": "op-fight-katakuri",
+          "variant": "fight-length",
+          "difficulty": "medium",
+          "brief": "قتال Luffy وKatakuri: من الحلقة 851 إلى الحلقة 871، يعني 21 حلقة. العد من الحلقة اللي بدأ فيها القتال للحلقة اللي انحسم فيها، والاثنتين محسوبتين.",
+          "subject": [
+            "Luffy",
+            "Katakuri",
+            "لوفي",
+            "كاتاكوري"
+          ],
+          "prompt": "كم حلقة طوّل قتال Luffy وKatakuri؟",
+          "correctValue": 21,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 1,
+            "max": 50,
+            "step": 1,
+            "unit": "حلقة"
+          },
+          "readings": [
+            {
+              "source": "Fandom: Episode 851",
+              "url": "https://onepiece.fandom.com/wiki/Episode_851",
+              "quote": "Luffy begins a fierce clash with Katakuri"
+            },
+            {
+              "source": "Fandom: Episode 871",
+              "url": "https://onepiece.fandom.com/wiki/Episode_871",
+              "quote": "Luffy emerges victorious from his battle with Katakuri"
+            },
+            {
+              "source": "CBR: 10 Longest Fights In Shonen Anime, Ranked By Number Of Episodes",
+              "url": "https://www.cbr.com/shonen-anime-longest-fights-number-of-episodes-naruto-one-piece/",
+              "quote": "Luffy Vs Katakuri (One Piece) 21 Episodes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "opening-views",
+      "name": "كم مشاهدة للأوبننق؟",
+      "description": "كم مليون مشاهدة للرفعة الرسمية لأوبننق أيقوني، بتاريخ القراءة. ما يدخل إلا الأوبننق اللي رفعته الرسمية هي الأعلى مشاهدة. الأغنية تشتغل مع السؤال. السؤال وجوابه من bank بالحرف (content-sources/anime/one-piece/opening-views.json).",
+      "playerSolve": "اسمعه وقدّر كم واحد عاده مثلك.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "numeric-range",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "opening-views",
+          "name": "كم مليون؟",
+          "brief": "The views of an iconic opening's official upload on the day they were read.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "audio",
+          "capacity": 1
+        }
+      ],
+      "capacity": 1,
+      "bank": [
+        {
+          "key": "op-op-the-peak",
+          "variant": "opening-views",
+          "difficulty": "medium",
+          "brief": "أوبننق «The Peak» (SEKAI NO OWARI): 107,348,546 مشاهدة على يوتيوب يوم 31 ديسمبر 2026.",
+          "subject": [
+            "The Peak"
+          ],
+          "prompt": "كم مليون مشاهدة يوتيوب لـ«The Peak» بنهاية 2026؟",
+          "correctValue": 107,
+          "slider": {
+            "mode": "numeric-range",
+            "min": 0,
+            "max": 200,
+            "step": 1,
+            "unit": "مليون"
+          },
+          "readings": [
+            {
+              "source": "YouTube",
+              "url": "https://www.youtube.com/watch?v=SR89b0qqRAg",
+              "quote": "SEKAI NO OWARI「最高到達点」ONE PIECE リリックMV: 107348546 views on 2026-12-31"
+            }
+          ],
+          "song": {
+            "trackId": 1706781383,
+            "title": "The Peak",
+            "singer": "SEKAI NO OWARI"
+          }
         }
       ]
     }
