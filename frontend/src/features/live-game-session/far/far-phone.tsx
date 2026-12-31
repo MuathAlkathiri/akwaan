@@ -22,7 +22,7 @@ import { useLiveSession } from "../hooks/live-session-context";
 import { phoneCanAct } from "../match/phone-turn";
 import { micIsOpen, onMicChange } from "../match/components/stage/phone-sound";
 import type { ViewerClosed } from "../realtime/live-session-socket";
-import { copyControls, onCopyState } from "./copy-bridge";
+import { copyControls, onCopyState, type CopyBoard } from "./copy-bridge";
 import styles from "./far-phone.module.css";
 import { FAR_PROBLEMS } from "./far-problem";
 import { rememberFarSeat, useFarSeat, type FarSeat } from "./far-seat";
@@ -35,6 +35,7 @@ interface FarPhone {
   setMuted: (muted: boolean) => void;
   large: boolean;
   setLarge: (large: boolean) => void;
+  setBoard: (board: CopyBoard | undefined) => void;
 }
 
 const FarPhoneContext = createContext<FarPhone | undefined>(undefined);
@@ -57,19 +58,21 @@ export function FarPhoneProvider({
   const seat = snapshot?.screens === "phones" ? undefined : known;
   const [muted, setMuted] = useState(false);
   const [large, setLarge] = useState(false);
+  const [board, setBoard] = useState<CopyBoard>();
   const onPhone = seat?.way === "phone";
   const serverNowMs = snapshot
     ? Date.parse(snapshot.serverTimestamp) +
       Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
     : undefined;
   const copyUp =
-    onPhone && copyStandsUp(snapshot, { participantId, serverNowMs });
+    onPhone && copyStandsUp(snapshot, { participantId, serverNowMs, board });
   const view = useMemo(
-    () => (onPhone ? { copyUp } : undefined),
-    [copyUp, onPhone],
+    () => (onPhone ? { copyUp, board } : undefined),
+    [board, copyUp, onPhone],
   );
   const phone = useMemo(
-    () => (seat ? { seat, muted, setMuted, large, setLarge } : undefined),
+    () =>
+      seat ? { seat, muted, setMuted, large, setLarge, setBoard } : undefined,
     [large, muted, seat],
   );
   return (
@@ -117,7 +120,7 @@ function Copy({
   playing: boolean;
   acts: boolean;
 }) {
-  const { seat, muted, large, setLarge } = phone;
+  const { seat, muted, large, setLarge, setBoard } = phone;
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -151,12 +154,16 @@ function Copy({
         (state) => {
           if (state.audioLocked !== undefined)
             setAudioLocked(state.audioLocked);
-          if (state.problem !== undefined)
+          if (state.board !== undefined) setBoard(state.board ?? undefined);
+          if (state.problem !== undefined) {
             setProblem(state.problem ?? undefined);
+            // A closed link takes the picture with it.
+            if (state.problem) setBoard(undefined);
+          }
           settle();
         },
       ),
-    [settle],
+    [setBoard, settle],
   );
   useEffect(
     () => onMicChange((open) => copyControls(frame.current)?.holdCues(open)),

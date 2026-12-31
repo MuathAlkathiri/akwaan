@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import {
+  EKSHIFNI_MODE_KEY,
+  readEkshifniView,
+} from "../match/ekshifni.presentation";
+import type { GameplayRuntimeSnapshot } from "../model";
 import { useAudioLocked } from "../match/components/countdown-sound";
 import { unlockHostSound } from "../match/components/host-sound";
 import type { ViewerClosed } from "../realtime/live-session-socket";
@@ -21,7 +26,22 @@ export interface CopyControls {
 }
 
 /** What the copy tells the page it stands in. */
+/**
+ * اكشفني's open picture and where its numbered regions are, as the room's screen
+ * has them. No name and no description: neither is on that screen yet.
+ */
+export interface CopyBoard {
+  runtimeId: string;
+  imageIndex: number;
+  url: string;
+  shapes: Record<
+    string,
+    { x: number; y: number; width: number; height: number }
+  >;
+}
+
 export interface CopyState {
+  board?: CopyBoard | null;
   audioLocked?: boolean;
   problem?: FarProblem | ViewerClosed | null;
 }
@@ -59,6 +79,30 @@ export function useCopyBridge() {
     };
   }, []);
   useEffect(() => tell({ audioLocked }), [audioLocked]);
+}
+
+/** The copy's side: the picture its stage is showing, while it is a question. */
+export function useCopyBoard(runtime: GameplayRuntimeSnapshot | undefined) {
+  const board = JSON.stringify(boardOf(runtime));
+  useEffect(() => tell({ board: JSON.parse(board) }), [board]);
+}
+
+function boardOf(
+  runtime: GameplayRuntimeSnapshot | undefined,
+): CopyBoard | null {
+  if (runtime?.mode.key !== EKSHIFNI_MODE_KEY || !runtime.modeState)
+    return null;
+  const view = readEkshifniView(runtime.modeState);
+  const url = view.media?.assets[0]?.url;
+  if (view.phase !== "playing" || !url) return null;
+  return {
+    runtimeId: runtime.runtimeId,
+    imageIndex: view.imageIndex,
+    url,
+    shapes: Object.fromEntries(
+      view.regions.flatMap(({ id, shape }) => (shape ? [[id, shape]] : [])),
+    ),
+  };
 }
 
 /** Why there is no copy, said to the page around it. */

@@ -262,6 +262,27 @@ describe("when the copy stands over the controls", () => {
     expect(at({ phase: "run-complete", questionPrompt })).toBe(true);
   });
 
+  it("follows اكشفني's picture only while it is this one and still a question", () => {
+    const at = (state: object, imageIndex = 1) =>
+      copyStandsUp(
+        room({
+          ...bomb("image", state),
+          mode: { key: "ekshifni", version: 1 },
+        }),
+        {
+          board: {
+            runtimeId: "r1",
+            imageIndex,
+            url: "/uploads/a.webp",
+            shapes: {},
+          },
+        },
+      );
+    expect(at({ phase: "playing", currentImageIndex: 1 })).toBe(false);
+    expect(at({ phase: "playing", currentImageIndex: 1 }, 0)).toBe(true);
+    expect(at({ phase: "resolved", currentImageIndex: 1 })).toBe(true);
+  });
+
   it("leaves the waiting room to the phone", () => {
     expect(copyStandsUp(room(bomb("audio"), { status: "waiting" }))).toBe(
       false,

@@ -3,17 +3,21 @@
 import { createContext, useContext } from "react";
 import { CLOSEST_VOICE_MIMIC_MODE } from "../closest-value";
 import { readComboView } from "../match/combo.presentation";
+import { readEkshifniView } from "../match/ekshifni.presentation";
 import { readEraserView } from "../match/eraser.presentation";
 import { readMarhalaView } from "../match/marhala.presentation";
 import { readMovingXoView } from "../match/moving-xo.presentation";
 import { phoneCanAct } from "../match/phone-turn";
 import { readPicker } from "../match/next-pick";
-import type { LiveSessionSnapshot } from "../model";
+import type { GameplayRuntimeSnapshot, LiveSessionSnapshot } from "../model";
+import type { CopyBoard } from "./copy-bridge";
 
 /** What the phone of a player who has everything on it is showing. */
 export interface FarView {
   /** The TV's copy stands over the controls; else the phone's own full screen. */
   copyUp: boolean;
+  /** اكشفني's open picture, from that copy: the server sends a phone none. */
+  board?: CopyBoard | undefined;
 }
 
 const FarViewContext = createContext<FarView | undefined>(undefined);
@@ -21,6 +25,23 @@ export const FarViewProvider = FarViewContext.Provider;
 
 /** `undefined` on every other phone, which then draws what it always did. */
 export const useFarView = () => useContext(FarViewContext);
+
+const isBoardOf = (
+  board: CopyBoard | undefined,
+  runtime: Pick<GameplayRuntimeSnapshot, "runtimeId">,
+  imageIndex: number,
+) => board?.runtimeId === runtime.runtimeId && board.imageIndex === imageIndex;
+
+/** The picture this phone shows for `runtime`, while no copy stands over it. */
+export function useFarBoard(
+  runtime: Pick<GameplayRuntimeSnapshot, "runtimeId">,
+  imageIndex: number,
+): CopyBoard | undefined {
+  const view = useFarView();
+  return view && !view.copyUp && isBoardOf(view.board, runtime, imageIndex)
+    ? view.board
+    : undefined;
+}
 
 /**
  * Whether this phone must also show the question the room reads on the TV:
@@ -59,9 +80,11 @@ export function copyStandsUp(
   {
     participantId,
     serverNowMs,
+    board,
   }: {
     participantId?: string | undefined;
     serverNowMs?: number | undefined;
+    board?: CopyBoard | undefined;
   } = {},
 ) {
   if (!snapshot?.match) return false;
@@ -140,6 +163,13 @@ export function copyStandsUp(
     case "combo": {
       const view = readComboView(state);
       return view.phase !== "question" || !view.prompt;
+    }
+    // Its picture is on the phone once the copy has handed it over.
+    case "ekshifni": {
+      const view = readEkshifniView(runtime.modeState ?? {});
+      return (
+        view.phase !== "playing" || !isBoardOf(board, runtime, view.imageIndex)
+      );
     }
     case "first-note":
     case "la-tahriqha":

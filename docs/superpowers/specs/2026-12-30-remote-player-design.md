@@ -143,7 +143,12 @@ the TV as it is, with its own sound.
     and picture as in the mini game, in the team's wording;
   - a question of الكومبو or إكس أو المتحرك, for both sides;
   - the player's own turn in من أول نغمة and لا تحرقها, and answering in المرحلة;
-    drawing in رسمسح; choosing the next challenge.
+    drawing in رسمسح; choosing the next challenge;
+  - an open picture of اكشفني. The server sends a player's phone no picture and no
+    regions, and still does not. The copy on the same phone hands the page what the
+    room's screen has (the picture's address and the regions' places, never a name
+    or a description), and `EkshifniPhoneScreen` draws it. A region is opened by
+    pressing it. Until the copy has handed it over, the copy itself stays up.
   A clip to watch, and every reveal and result, bring the copy back. A sound needs
   no picture: the copy goes on sounding out of sight.
 - **One copy for the whole match.** It moves out of sight and is never unmounted,
