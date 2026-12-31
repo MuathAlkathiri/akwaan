@@ -289,6 +289,51 @@ describe("who can read the word", () => {
   });
 });
 
+describe("the shared question frame", () => {
+  it.each([
+    ["choose", "drawer", choosing({ offerJson: '["بيت","شجرة"]' })],
+    ["wait", "eraser", choosing()],
+    ["draw", "drawer", drawing()],
+    ["guess", "guesser", drawing()],
+    ["erase", "eraser", drawing()],
+    ["watch", "watcher", drawing()],
+    ["reveal", "watcher", reveal()],
+  ] as const)(
+    "holds «%s», with one heading and no line icon",
+    (_, who, state) => {
+      show(who, state);
+      const frame = document.querySelector("[data-question-frame]")!;
+      expect(frame).not.toBeNull();
+      expect(
+        within(frame as HTMLElement).getAllByRole("heading", { level: 1 }),
+      ).toHaveLength(1);
+      expect(frame.querySelector("svg.lucide")).toBeNull();
+    },
+  );
+  it("keeps the timer off the page a finger works on", () => {
+    show("drawer", drawing());
+    const timer = screen.getByRole("timer");
+    expect(timer.closest('[data-testid="question-sheet"]')).toBeNull();
+  });
+  it("says under «صدّ!» what it does, until it is spent", () => {
+    const { live } = show("drawer", drawing());
+    live.join();
+    const guard = screen.getByRole("button", { name: "صدّ!" });
+    expect(guard).toHaveAccessibleDescription("يرجّع اللي انمسح، مرة وحدة");
+    live.say("draw:state", { ...RIVAL, guardUsed: true });
+    expect(screen.getByTestId("eraser-guard")).toHaveTextContent(/^راحت$/);
+  });
+  it("keeps the keyboard up when «خمّنوا» is pressed", () => {
+    show("guesser", drawing());
+    fireEvent.change(screen.getByTestId("eraser-guess"), {
+      target: { value: "قطة" },
+    });
+    expect(fireEvent.mouseDown(screen.getByTestId("eraser-guess-send"))).toBe(
+      false,
+    );
+  });
+});
+
 describe("the drawer", () => {
   it("chooses one of two words, once", () => {
     const { send } = show(

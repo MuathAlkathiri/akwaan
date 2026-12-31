@@ -130,9 +130,10 @@ export function MatchStageRouter({
         ?.teamId
     : undefined;
   // With one player a side, the side's name is the player's own.
-  const phoneTeamName = phoneTeamId && !phonesOnly
-    ? snapshot.teams.find((team) => team.id === phoneTeamId)?.name
-    : undefined;
+  const phoneTeamName =
+    phoneTeamId && !phonesOnly
+      ? snapshot.teams.find((team) => team.id === phoneTeamId)?.name
+      : undefined;
 
   const laptopBoard =
     laptopScreen &&
@@ -217,13 +218,15 @@ export function MatchStageRouter({
         }
       />
     ) : isPhone ? (
-      phonePick ?? <ParticipantWaiting
-        {...(match.challengeResult
-          ? { challengeResult: match.challengeResult }
-          : {})}
-        {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
-        {...(participantId ? { participantId } : {})}
-      />
+      (phonePick ?? (
+        <ParticipantWaiting
+          {...(match.challengeResult
+            ? { challengeResult: match.challengeResult }
+            : {})}
+          {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
+          {...(participantId ? { participantId } : {})}
+        />
+      ))
     ) : (
       <UnifiedChallengeResultStage actor={actor} />
     );
@@ -371,6 +374,7 @@ const QUESTION_FRAME_MODES: ReadonlySet<string> = new Set([
   "read-your-opponent",
   "top-5",
   COMBO_MODE_KEY,
+  ERASER_MODE_KEY,
   FIRST_NOTE_MODE_KEY,
   LA_TAHRIQHA_MODE_KEY,
   LAQATHA_MODE_KEY,

@@ -201,9 +201,12 @@ function QuestionHeaderRow() {
 /** The upper half: names, then the picture, then what is asked. */
 export function QuestionStage({
   picture,
+  board,
   children,
   className,
 }: {
+  /** What a finger works on, in place of the words: all the room, no scroll. */
+  board?: ReactNode;
   /** The question's picture; the words then stand at its foot. */
   picture?: ReactNode;
   children?: ReactNode;
@@ -219,7 +222,11 @@ export function QuestionStage({
     >
       <QuestionHeaderRow />
       {picture}
-      <div className={styles.middle}>{children}</div>
+      {board ? (
+        <div className={styles.board}>{board}</div>
+      ) : (
+        <div className={styles.middle}>{children}</div>
+      )}
     </LookStage>
   );
 }
