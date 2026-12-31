@@ -919,6 +919,23 @@ const bankEntryOf = (identity: ContentIdentity): string | null => {
     : null;
 };
 
+/** One song in one family, as the engine marks it, heard or read. */
+export const isSongEntity = (entityId: string): boolean =>
+  entityId.startsWith(SONG_SOUND_ENTITY_PREFIX) ||
+  /^family-bank:[^:]+:song-\d+$/.test(entityId);
+
+/**
+ * «بأي سنة نزلت؟» while the song plays: the entry names the song and the
+ * words do not. A question that is read always quotes the song's name.
+ */
+const asksOfSongHeard = (
+  { metadata }: ContentIdentity,
+  bankEntry: string,
+): boolean =>
+  isSongEntity(bankEntry) &&
+  typeof metadata?.rawPrompt === 'string' &&
+  !metadata.rawPrompt.includes('«');
+
 const sourcedEntityOf = (identity: ContentIdentity): string | null => {
   const entityId = identity.metadata?.entityId;
   return typeof entityId === 'string' &&
@@ -1520,7 +1537,8 @@ export function compareContentIdentities(
   // different numbers; the family and the number they share prove nothing
   // (production, 2026-12-22: 11 approved Movies questions refused). The entry
   // decides before the wording does, since one template words many entries;
-  // the same words twice are still the same question.
+  // the same words twice are still the same question, unless a song plays
+  // under them: two songs of 1995 are two questions.
   const bankA = bankEntryOf(a);
   const bankB = bankEntryOf(b);
   if (
@@ -1529,8 +1547,9 @@ export function compareContentIdentities(
     bankA !== bankB &&
     a.mechanicPayload.answerMode === ChallengeAnswerMode.CLOSEST &&
     b.mechanicPayload.answerMode === ChallengeAnswerMode.CLOSEST &&
-    a.cognitiveTask.normalizedStemPrompt !==
-      b.cognitiveTask.normalizedStemPrompt
+    (a.cognitiveTask.normalizedStemPrompt !==
+      b.cognitiveTask.normalizedStemPrompt ||
+      (asksOfSongHeard(a, bankA) && asksOfSongHeard(b, bankB)))
   ) {
     return {
       result: 'DISTINCT',

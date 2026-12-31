@@ -1,6 +1,7 @@
 import {
   isVariantPausedFor,
   type CanonicalFamily,
+  isFamilyPausedFor,
 } from '../domain/canonical-family.types';
 import { resolveBankGenerationModel } from '../domain/generation-specification';
 import {
@@ -1431,6 +1432,8 @@ export class EngineJobAdminService {
       scopeKey: input.scopeKey,
     });
     const families = (catalog.families ?? [])
+      // Nothing is drawn from a paused one, so choosing it only fails.
+      .filter((family) => !isFamilyPausedFor(family, input.mechanicKey))
       .map((family) => ({
         familyKey: family.familyKey,
         name: family.name,
