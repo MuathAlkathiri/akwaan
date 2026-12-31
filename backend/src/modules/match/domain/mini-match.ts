@@ -16,7 +16,8 @@ export const MINI_MATCH_WORLD_SLUGS: readonly string[] = [
   'test', // كرة القدم
   'anime',
   'world-1785615381449', // الأنمي
-  'food',
+  'food', // الأكل on staging
+  'world-1796835723444', // الأكل on production
   'puzzles',
   'world-1786388973542', // الألغاز
 ];

@@ -28,6 +28,8 @@ describe('the Worlds a mini match opens', () => {
         'anime',
         storedSlug('anime'),
         'food',
+        // Production's own; the alias table finds that World by its name.
+        'world-1796835723444',
         'puzzles',
         storedSlug('puzzles'),
       ].sort(),
