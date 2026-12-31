@@ -159,7 +159,12 @@ describe('RYO audio readiness projections', () => {
 
     const projectedMedia = (
       media: unknown,
-      actor: { controller: boolean; participantId?: string; teamId?: string },
+      actor: {
+        controller: boolean;
+        screen?: boolean;
+        participantId?: string;
+        teamId?: string;
+      },
     ) => {
       const result = interaction.projectPrompt!(
         prompt(media),
@@ -177,6 +182,12 @@ describe('RYO audio readiness projections', () => {
       expect(projectedMedia(SAFE_AUDIO, { controller: true })).toEqual(
         SAFE_AUDIO,
       );
+    });
+
+    it('gives it to a copy of the TV, which plays it too', () => {
+      expect(
+        projectedMedia(SAFE_AUDIO, { controller: false, screen: true }),
+      ).toEqual(SAFE_AUDIO);
     });
 
     it('withholds the audio URL from a player on the answering team', () => {

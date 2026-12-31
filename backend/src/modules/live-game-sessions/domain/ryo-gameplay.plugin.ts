@@ -1384,13 +1384,17 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     },
     projectPrompt(prompt, actor, runtimeState) {
       const result = { ...prompt.publicPayload };
-      // Only the shared screen plays the clip, so only the shared screen needs
-      // its URL. Every phone was receiving it inside `itemJson` and rendering
+      // Only a screen plays the clip, so only the TV and its copies need its
+      // URL. Every phone was receiving it inside `itemJson` and rendering
       // nothing with it — a filename like `umm-kulthum-enta-omri.mp3` sitting in
       // the devtools of the very players being asked to name it. The *presence*
       // of audio still travels, because a phone needs it to offer «إعادة
       // المقطع»; the address does not.
-      if (!actor.controller && typeof result.itemJson === 'string') {
+      if (
+        !actor.controller &&
+        !actor.screen &&
+        typeof result.itemJson === 'string'
+      ) {
         try {
           const item = JSON.parse(result.itemJson) as {
             media?: {

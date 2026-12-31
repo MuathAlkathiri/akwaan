@@ -62,6 +62,11 @@ export interface MiniMatchCommands {
 }
 
 export interface LiveSessionContextValue {
+  /**
+   * A copy of the TV for a friend who is far away. Everything that would act on
+   * the Match is absent or does nothing, and the server refuses it anyway.
+   */
+  watchOnly?: boolean;
   snapshot?: LiveSessionSnapshot;
   connection: LiveSessionConnectionState;
   error?: LiveSessionError;
