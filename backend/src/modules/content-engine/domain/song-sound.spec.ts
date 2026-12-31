@@ -121,7 +121,7 @@ describe('what each family asks', () => {
 
   it('«الأغاني المخلوطة» plays the three wrong names and never the answer', () => {
     const question = songSoundQuestion(plan('mixed-songs'));
-    expect(question.promptAr).toBe('أي أغنية ما اشتغلت؟');
+    expect(question.promptAr).toBe('ثلاث أغاني مخلوطة، أي وحدة ما اشتغلت؟');
     expect(question.sound.recipe).toBe('overlay');
     expect(heard(plan('mixed-songs')).sort()).toEqual(['2', '3', '4']);
     expect(question.options![2].label).toBe('أغنية 1');
@@ -130,7 +130,7 @@ describe('what each family asks', () => {
 
   it('«بالمقلوب» plays only the answer, backwards', () => {
     const question = songSoundQuestion(plan('song-in-reverse'));
-    expect(question.promptAr).toBe('وش هالأغنية؟');
+    expect(question.promptAr).toBe('وش هالأغنية بالمقلوب؟');
     expect(question.sound).toMatchObject({ recipe: 'reverse' });
     expect(heard(plan('song-in-reverse'))).toEqual(['1']);
     expect(question.options![2].label).toBe('أغنية 1');
@@ -236,8 +236,12 @@ describe('what each family asks', () => {
         subject: [song(1, { kind })],
         others: [2, 3, 4].map((n) => song(n, { kind })),
       });
-    expect(songSoundQuestion(of('theme')).promptAr).toBe('أي شارة ما اشتغلت؟');
-    expect(songSoundQuestion(of('sheila')).promptAr).toBe('أي شيلة ما اشتغلت؟');
+    expect(songSoundQuestion(of('theme')).promptAr).toBe(
+      'ثلاث شارات مخلوطة، أي وحدة ما اشتغلت؟',
+    );
+    expect(songSoundQuestion(of('sheila')).promptAr).toBe(
+      'ثلاث شيلات مخلوطة، أي وحدة ما اشتغلت؟',
+    );
   });
 
   it('never plays longer than fifteen seconds', () => {

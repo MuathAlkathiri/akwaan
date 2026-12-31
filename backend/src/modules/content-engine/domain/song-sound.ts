@@ -160,6 +160,11 @@ const NOUN_AR: Readonly<Record<SongKind, string>> = {
   theme: 'شارة',
   sheila: 'شيلة',
 };
+const NOUNS_AR: typeof NOUN_AR = {
+  song: 'أغاني',
+  theme: 'شارات',
+  sheila: 'شيلات',
+};
 
 /** One real song a question may play. */
 export interface PoolSong {
@@ -774,8 +779,8 @@ export function songSoundQuestion(plan: SongSoundPlan): SongSoundQuestion {
     'where-is-the-song': everyone.every((one) => one.startsAtTheStart)
       ? `أي مقطع مقدمة ${named}؟`
       : `أي مقطع من ${named}؟`,
-    'mixed-songs': `أي ${noun} ما اشتغلت؟`,
-    'song-in-reverse': `وش هال${noun}؟`,
+    'mixed-songs': `ثلاث ${NOUNS_AR[song.kind]} مخلوطة، أي وحدة ما اشتغلت؟`,
+    'song-in-reverse': `وش هال${noun} بالمقلوب؟`,
     'oldest-by-ear': 'أي وحدة الأقدم؟',
     'odd-singer-out': 'أي أغنية أصلها لفنان ثاني؟',
   };

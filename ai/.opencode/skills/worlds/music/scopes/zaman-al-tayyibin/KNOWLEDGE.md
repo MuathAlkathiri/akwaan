@@ -2138,7 +2138,7 @@ credits, chart and view counts, anything about an artist's death.
           "key": "not-playing",
           "name": "اللي ما اشتغلت",
           "brief": "ثلاث أغاني مع بعض وأربعة أسماء، والجواب الاسم اللي ما اشتغل",
-          "prompt": "أي أغنية ما اشتغلت؟"
+          "prompt": "ثلاث أغاني مخلوطة، أي وحدة ما اشتغلت؟"
         }
       ],
       "capacity": 60
@@ -2166,7 +2166,7 @@ credits, chart and view counts, anything about an artist's death.
           "key": "name-the-reversed",
           "name": "وش المقلوبة",
           "brief": "مقطع مقلوب وأربعة أسماء",
-          "prompt": "وش هالأغنية؟"
+          "prompt": "وش هالأغنية بالمقلوب؟"
         }
       ],
       "capacity": 60
