@@ -32,6 +32,9 @@ describe('the Worlds a mini match opens', () => {
         'world-1796835723444',
         'puzzles',
         storedSlug('puzzles'),
+        'video-games',
+        storedSlug('video-games'),
+        'animals',
       ].sort(),
     );
   });

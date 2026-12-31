@@ -34,6 +34,8 @@ interface OwnChallenge {
   items: (tools: {
     n: () => number;
     image: () => Record<string, unknown>;
+    /** Which of the five Scopes, from 0. */
+    scope: number;
   }) => Record<string, unknown>[];
 }
 
@@ -42,7 +44,79 @@ const FOUR = ['الهلال', 'النصر', 'الاتحاد', 'الأهلي'].ma
   label: { ar: label },
 }));
 
+/** Four animals a Scope: name, id, class, diet, home, weight in kg, legs. */
+const ANIMALS: [string, string, string, string, string, number, number][] = [
+  ['الأسد', 'lion', 'mammal', 'carnivore', 'savanna', 190, 4],
+  ['الحصان', 'horse', 'mammal', 'herbivore', 'mountains', 500, 4],
+  ['النسر', 'eagle', 'bird', 'carnivore', 'mountains', 5, 2],
+  ['الجمل', 'camel', 'mammal', 'herbivore', 'desert', 450, 4],
+  ['الزرافة', 'giraffe', 'mammal', 'herbivore', 'savanna', 800, 4],
+  ['البطريق', 'penguin', 'bird', 'carnivore', 'polar', 23, 2],
+  ['التمساح', 'crocodile', 'reptile', 'carnivore', 'freshwater', 400, 4],
+  ['الدب القطبي', 'polar-bear', 'mammal', 'carnivore', 'polar', 350, 4],
+  ['وحيد القرن', 'rhino', 'mammal', 'herbivore', 'savanna', 2300, 4],
+  ['الدلفين', 'dolphin', 'mammal', 'carnivore', 'sea', 150, 0],
+  ['العقرب', 'scorpion', 'arachnid', 'carnivore', 'desert', 0.03, 8],
+  ['النحلة', 'bee', 'insect', 'herbivore', 'forest', 0.0001, 6],
+  ['الفيل', 'elephant', 'mammal', 'herbivore', 'savanna', 5000, 4],
+  ['الضفدع', 'frog', 'amphibian', 'carnivore', 'freshwater', 0.3, 4],
+  ['الأخطبوط', 'octopus', 'invertebrate', 'carnivore', 'sea', 10, 8],
+  ['الذئب', 'wolf', 'mammal', 'carnivore', 'forest', 40, 4],
+  ['القرش الأبيض', 'white-shark', 'fish', 'carnivore', 'sea', 1000, 0],
+  ['النعامة', 'ostrich', 'bird', 'omnivore', 'savanna', 110, 2],
+  ['السلحفاة', 'tortoise', 'reptile', 'herbivore', 'desert', 60, 4],
+  ['الدب البني', 'brown-bear', 'mammal', 'omnivore', 'forest', 250, 4],
+];
+
 export const MINI_OWN_CHALLENGES: Record<string, OwnChallenge> = {
+  games: {
+    mechanic: 'marhala',
+    name: 'عالم الألعاب',
+    items: ({ n, image }) =>
+      ['easy', 'medium', 'hard'].flatMap((difficulty) =>
+        [0, 1, 2, 3].map((copy) => {
+          const id = n();
+          return {
+            prompt: { ar: `مين بطل اللعبة ${id}؟` },
+            // One sound a level: phones must never be asked it.
+            ...(copy === 1 ? { media: image() } : {}),
+            ...(copy === 3
+              ? {
+                  media: {
+                    type: ContentMediaType.AUDIO,
+                    assets: [{ url: '/uploads/mini/0.mp3', altText: 'مقطع' }],
+                  },
+                }
+              : {}),
+            answerPayload: {
+              mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+              options: FOUR,
+              correctOptionId: `option-${id % 4}`,
+            },
+            mechanicPayload: { marhalaDifficulty: difficulty },
+          };
+        }),
+      ),
+  },
+  animals: {
+    mechanic: 'qassa-athar',
+    name: 'عالم الحيوانات',
+    items: ({ scope }) =>
+      ANIMALS.slice(scope * 4, scope * 4 + 4).map(
+        ([name, animalId, kind, diet, habitat, weightKg, legs]) => ({
+          prompt: { ar: name },
+          answerPayload: {
+            mode: ChallengeAnswerMode.MATCH,
+            acceptedAnswers: [name],
+          },
+          mechanicPayload: {
+            variant: 'qassa-athar-animal',
+            animalId,
+            values: { class: kind, diet, habitat, weightKg, legs },
+          },
+        }),
+      ),
+  },
   anime: {
     mechanic: 'combo',
     name: 'عالم الأنمي',
@@ -261,7 +335,7 @@ export async function seedMiniMatchWorld(
     });
     if (own) {
       const n = () => (serial += 1);
-      for (const body of own.items({ n, image })) {
+      for (const body of own.items({ n, image, scope: scopeIndex })) {
         await item(own.mechanic, body);
       }
     }

@@ -598,3 +598,99 @@ describe('MarhalaQuestionSourceProvider — in a replay', () => {
     expect(selector.select).not.toHaveBeenCalled();
   });
 });
+
+describe('MarhalaQuestionSourceProvider — a Match without a TV', () => {
+  const document = (id: string, difficulty: string, media?: string) => ({
+    _id: id,
+    mechanicPayload: { marhalaDifficulty: difficulty },
+    ...(media ? { media: { type: media } } : {}),
+  });
+
+  const provided = (screens: 'tv' | 'phones') => {
+    const select = jest.fn().mockResolvedValue([]);
+    const args: unknown[] = new Array<unknown>(11).fill({});
+    args[1] = {
+      findActiveBySessionId: () =>
+        Promise.resolve({
+          id: 'match-1',
+          screens,
+          isReplay: false,
+          currentChallenge: {
+            challengeKey: 'marhala',
+            occurrenceIndex: 0,
+            slotKey: 'slot-3',
+          },
+          occurrences: [{ index: 0, worldId: 'games' }],
+          selectedScopeIds: () => ['re'],
+        }),
+    };
+    args[2] = {
+      findById: () => Promise.resolve({ controllerActorId: 'phone:1' }),
+    };
+    args[3] = { select };
+    args[4] = {
+      selectable: (_scope: unknown, ids: string[]) => Promise.resolve(ids),
+    };
+    args[5] = {
+      listPlayableForOccurrence: () =>
+        Promise.resolve([
+          document('picture', 'easy', 'image'),
+          document('sound', 'medium', 'audio'),
+          document('clip', 'hard', 'video'),
+        ]),
+    };
+    args[6] = {
+      findByWorldAndSlot: () => Promise.resolve({ challengeTypeId: 'type' }),
+    };
+    args[7] = { now: () => new Date('2026-12-31T00:00:00.000Z') };
+    const provider = new (
+      MarhalaQuestionSourceProvider as unknown as new (
+        ...a: unknown[]
+      ) => MarhalaQuestionSourceProvider
+    )(...args);
+    return { provider, select };
+  };
+
+  it.each([
+    ['tv', ['easy', 'medium', 'hard']],
+    ['phones', ['easy']],
+  ] as const)(
+    'with %s screens, offers only levels it can ask: %j',
+    async (screens, levels) => {
+      const { provider } = provided(screens);
+      await expect(
+        provider.availability({ sessionId: 's', playedContentItemIds: [] }),
+      ).resolves.toEqual(levels);
+    },
+  );
+
+  it.each([
+    ['tv', true],
+    ['phones', false],
+  ] as const)(
+    'with %s screens, a sound question is drawn: %s',
+    async (screens, drawn) => {
+      const { provider, select } = provided(screens);
+      await provider.draw({
+        sessionId: 's',
+        difficulty: 'easy',
+        turnNumber: 1,
+        playedContentItemIds: [],
+      } as never);
+      const [[{ requirements }]] = select.mock.calls as [
+        [
+          {
+            requirements: { isPlayableItem: (item: unknown) => boolean };
+          },
+        ],
+      ];
+      const easy = (type: string) =>
+        requirements.isPlayableItem({
+          marhalaDifficulty: 'easy',
+          media: { type },
+        });
+      expect(easy('image')).toBe(true);
+      expect(easy('audio')).toBe(drawn);
+    },
+  );
+});
