@@ -1,0 +1,64 @@
+.page {
+  display: flex;
+  height: 100dvh;
+  max-width: 520px;
+  flex-direction: column;
+  margin: auto;
+}
+.phones {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.phones li,
+.lines li {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 16px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.08);
+  font-weight: 700;
+}
+.phones li[data-talking="true"] {
+  background: var(--look-purple);
+}
+.phones li[data-failed="true"],
+.lines strong[data-ok="false"] {
+  color: #ffb3c0;
+}
+.lines {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+.lines li {
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: 15px;
+}
+.lines small {
+  width: 100%;
+  color: var(--look-lavender-soft);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.copy {
+  width: 100%;
+  min-height: 160px;
+  padding: 12px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--look-ink);
+  font-size: 13px;
+}

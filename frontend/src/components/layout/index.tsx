@@ -60,7 +60,7 @@ export function isStoryPath(pathname: string) {
  * backdrop.
  */
 export function isTrialPath(pathname: string) {
-  return ["/try", "/bomb"].some(
+  return ["/try", "/bomb", "/voice-test"].some(
     (path) => pathname === path || pathname.startsWith(`${path}/`),
   );
 }
