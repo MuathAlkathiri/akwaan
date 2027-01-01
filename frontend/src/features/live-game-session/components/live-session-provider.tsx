@@ -1,6 +1,11 @@
 "use client";
 
 import type { ChatChannel, ChatListener } from "../chat/chat-channel";
+import type {
+  VoiceChannel,
+  VoiceNotice,
+  VoiceReply,
+} from "../voice/voice-channel";
 import {
   type ReactNode,
   useCallback,
@@ -83,6 +88,7 @@ export function LiveSessionProvider({
     new Set<(event: string, args: unknown[]) => void>(),
   );
   const chatListeners = useRef(new Set<ChatListener>());
+  const voiceListeners = useRef(new Set<(notice: VoiceNotice) => void>());
   const snapshotRef = useRef(state.snapshot);
   const syncStateRef = useRef(syncState);
   const restoredTimerRef = useRef<number>();
@@ -172,6 +178,8 @@ export function LiveSessionProvider({
         drawingListeners.current.forEach((listener) => listener(event, args)),
       onChat: (event, payload) =>
         chatListeners.current.forEach((listener) => listener(event, payload)),
+      onVoice: (notice) =>
+        voiceListeners.current.forEach((listener) => listener(notice)),
     });
     return () => {
       window.clearTimeout(restoredTimerRef.current);
@@ -386,6 +394,30 @@ export function LiveSessionProvider({
     [participantCredential, sessionId],
   );
 
+  const voice = useMemo<VoiceChannel | undefined>(() => {
+    if (!participantCredential) return undefined;
+    const ask = async <T,>(
+      event: string,
+      payload?: object,
+    ): Promise<VoiceReply<T>> =>
+      (await socketRef.current?.askVoice<T>(event, payload)) ?? {
+        ok: false,
+        code: "NO_ANSWER",
+      };
+    return {
+      join: () => ask("voice:join", { sessionId }),
+      publish: (own) => ask("voice:publish", own),
+      hear: () => ask("voice:hear"),
+      answer: (sdp) => ask("voice:answer", { sdp }),
+      leave: () => socketRef.current?.leaveVoice(),
+      listen: (listener) => {
+        const listeners = voiceListeners.current;
+        listeners.add(listener);
+        return () => listeners.delete(listener);
+      },
+    };
+  }, [participantCredential, sessionId]);
+
   const ryoChoice = useCallback(
     async (input: {
       itemIndex: number;
@@ -547,6 +579,7 @@ export function LiveSessionProvider({
       gameplayCommand,
       drawing,
       chat,
+      voice,
       // A copy says nothing of what it can show: nobody waits for it.
       ...(watchOnly
         ? { watchOnly }
@@ -567,6 +600,7 @@ export function LiveSessionProvider({
       ryoChoice,
       drawing,
       chat,
+      voice,
       presentationReady,
       presentationReadySocket,
       adoptSnapshot,

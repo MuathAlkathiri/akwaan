@@ -11,6 +11,10 @@ import { JoinNameStep } from "@/features/live-game-session/components/join-scree
 import { PLAYER_CHARACTER_KEYS } from "@/features/live-game-session/components/player-characters";
 import { localizeMatchError } from "@/features/live-game-session/match/errors/match-errors";
 import { nameProblem } from "@/features/live-game-session/name-problem";
+import {
+  askMicForCall,
+  dropMic,
+} from "@/features/live-game-session/voice/call-mic";
 import { participantCredentialStorage } from "@/features/live-game-session/storage/participant-credential-storage";
 import {
   createDraft,
@@ -67,10 +71,21 @@ export function MiniMatchStart() {
     // Switched off: the page is not there.
     return <NotFound />;
   }
-  return <ChooseWorld playable={status.data.worldSlugs} />;
+  return (
+    <ChooseWorld
+      playable={status.data.worldSlugs}
+      voice={status.data.voice === true}
+    />
+  );
 }
 
-function ChooseWorld({ playable }: { playable: readonly string[] }) {
+function ChooseWorld({
+  playable,
+  voice,
+}: {
+  playable: readonly string[];
+  voice: boolean;
+}) {
   const query = usePlayableWorlds();
   const all = query.isSuccess ? playableWorlds(query.data) : [];
   // The wheel opens on its second World: the first one open here stands there.
@@ -141,6 +156,7 @@ function ChooseWorld({ playable }: { playable: readonly string[] }) {
         createPortal(
           <div className="fixed inset-0 z-50">
             <NameStep
+              voice={voice}
               worldId={draft.occurrences[0].worldId!}
               selectedScopeIds={draft.occurrences[0].selectedScopeIds}
             />
@@ -152,9 +168,11 @@ function ChooseWorld({ playable }: { playable: readonly string[] }) {
 }
 
 function NameStep({
+  voice,
   worldId,
   selectedScopeIds,
 }: {
+  voice: boolean;
   worldId: string;
   selectedScopeIds: string[];
 }) {
@@ -189,7 +207,10 @@ function NameStep({
       participantCredentialStorage.set(joinCode, credential);
       router.push(`/join/live-session/${joinCode}`);
     },
-    onError: (cause) => setNotice(localizeMatchError(cause).message),
+    onError: (cause) => {
+      dropMic();
+      setNotice(localizeMatchError(cause).message);
+    },
   });
   return (
     <JoinNameStep
@@ -212,7 +233,9 @@ function NameStep({
       onNext={() => {
         const problem = nameProblem(name);
         setError(problem);
-        if (!problem) open.mutate();
+        if (problem) return;
+        if (voice) askMicForCall();
+        open.mutate();
       }}
     />
   );

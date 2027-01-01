@@ -18,6 +18,7 @@ import {
 } from "../api/live-session-api";
 import type { ParticipantCredential } from "../model";
 import { askForMic, useMicPermission } from "../mic-permission";
+import { askMicForCall, dropMic } from "../voice/call-mic";
 import { participantCredentialStorage } from "../storage/participant-credential-storage";
 import { PHONES_MAX_PLAYERS } from "../hooks/one-player-a-side";
 import { InviteFriendsProvider } from "./invite-friends";
@@ -203,6 +204,7 @@ export function PlayerJoinPage({
     },
     onError: (error) => {
       const code = errorCode(error);
+      dropMic();
       void metadata.refetch();
       // Two people scanning in the same second is the normal case in a living
       // room, not an edge case: whoever lands second goes back to the
@@ -340,6 +342,10 @@ export function PlayerJoinPage({
   // pressed. On an iPhone asking opens the speech engine, and iOS 27 hears
   // nothing in the ones after the first.
   const typesAnswers = room.teams.some((team) => team.playerNames);
+  const askMic = () => {
+    if (room.voice) askMicForCall();
+    else if (!typesAnswers) askForMic();
+  };
   const requiresTeam = room.assignmentPolicy === "explicit";
   const teamOnlyJoin = room.mode.key === "bomb" && requiresTeam;
   const roomFull =
@@ -398,7 +404,7 @@ export function PlayerJoinPage({
           setNotice(undefined);
           // Back at the first screen (a taken character), it is still theirs.
           if (linked) setChangedTeamId(teamId);
-          if (!typesAnswers) askForMic();
+          askMic();
           join.mutate(teamId);
         }}
         onBack={() => {
@@ -455,7 +461,7 @@ export function PlayerJoinPage({
         if (requiresTeam && !joinsLinked) {
           setStep(2);
         } else {
-          if (!typesAnswers) askForMic();
+          askMic();
           join.mutate(linked?.id);
         }
       }}

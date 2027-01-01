@@ -14,6 +14,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Request } from 'express';
 import { GetLiveGameSession } from '../../live-game-sessions/application/get-live-game-session.use-case';
 import { LiveSessionActor } from '../../live-game-sessions/application/live-session-actor';
+import { RoomVoiceService } from '../../live-game-sessions/application/room-voice.service';
 import { PublicJoinRateLimiter } from '../../live-game-sessions/infrastructure/public-join-rate-limiter';
 import { LiveSessionHttpExceptionFilter } from '../../live-game-sessions/presentation/live-session-http-exception.filter';
 import { RefusedCommandInterceptor } from '../../live-game-sessions/presentation/refused-command.interceptor';
@@ -57,6 +58,7 @@ export class MiniMatchController {
   constructor(
     private readonly mini: MiniMatchUseCases,
     private readonly limiter: PublicJoinRateLimiter,
+    private readonly voice: RoomVoiceService,
   ) {}
 
   @Get()
@@ -65,6 +67,8 @@ export class MiniMatchController {
     return {
       enabled: this.mini.enabled,
       worldSlugs: this.mini.enabled ? [...MINI_MATCH_WORLD_SLUGS] : [],
+      // The tap that opens a room asks for the microphone only with a call.
+      ...(this.mini.enabled && this.voice.enabled ? { voice: true } : {}),
     };
   }
 

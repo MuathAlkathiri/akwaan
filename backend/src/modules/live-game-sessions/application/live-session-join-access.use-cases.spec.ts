@@ -18,12 +18,13 @@ function access() {
 
 function resolver(
   found: LiveSessionJoinAccess | null,
-  options: { at?: Date; session?: unknown } = {},
+  options: { at?: Date; session?: unknown; voice?: boolean } = {},
 ) {
   return new ResolveJoinCode(
     { findByCode: jest.fn(async () => found) } as never,
     { findById: jest.fn(async () => options.session ?? null) } as never,
     { now: () => options.at ?? now } as never,
+    { enabled: options.voice ?? false } as never,
   );
 }
 
@@ -74,6 +75,7 @@ describe('a refused code read', () => {
       } as never,
       {} as never,
       { now: () => now } as never,
+      { enabled: false } as never,
     );
     await expect(use.execute(CODE)).rejects.toThrow('down');
     expect(warn).not.toHaveBeenCalled();
@@ -113,5 +115,17 @@ describe('who a code read names', () => {
       CODE,
     );
     expect(JSON.stringify(phones)).toContain('"playerNames":["نورة"]');
+  });
+
+  it('says there is a call only in a room of phones, while it is on', async () => {
+    const reads = async (phones: boolean, voice: boolean) =>
+      JSON.stringify(
+        await resolver(access(), { session: session(phones), voice }).execute(
+          CODE,
+        ),
+      ).includes('"voice":true');
+    expect(await reads(true, true)).toBe(true);
+    expect(await reads(true, false)).toBe(false);
+    expect(await reads(false, true)).toBe(false);
   });
 });

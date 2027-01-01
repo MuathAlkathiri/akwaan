@@ -51,6 +51,7 @@ vi.mock("@/features/worlds/api/player-catalog.api", () => ({
     })),
 }));
 
+import { dropMic } from "@/features/live-game-session/voice/call-mic";
 import { MiniMatchStart } from "@/features/mini-match/mini-match-start";
 
 const opened = {
@@ -62,6 +63,7 @@ const opened = {
   joinCode: "ABC1234",
 };
 let enabled = true;
+let voice = false;
 const drawn = ["s2", "s3", "s4", "s5"];
 const refusal = async (code: string, details?: { userMessage: string }) => {
   const { AxiosError } = await import("axios");
@@ -124,10 +126,38 @@ beforeEach(() => {
   vi.clearAllMocks();
   localStorage.clear();
   enabled = true;
+  voice = false;
   mocks.get.mockImplementation(async () => ({
-    data: { enabled, worldSlugs: enabled ? ["test"] : [] },
+    data: {
+      enabled,
+      worldSlugs: enabled ? ["test"] : [],
+      ...(voice ? { voice } : {}),
+    },
   }));
   answerRooms();
+});
+
+describe("the microphone of the call", () => {
+  it.each([
+    ["is asked for by the tap that opens the room", true, 1],
+    ["is not asked for while there is no call", false, 0],
+  ])("%s", async (_, on, asked) => {
+    voice = on;
+    const getUserMedia = vi.fn(() => new Promise(() => {}));
+    vi.stubGlobal("navigator", {
+      userAgent: navigator.userAgent,
+      mediaDevices: { getUserMedia },
+    });
+    mount();
+    await toName();
+    await screen.findByLabelText("اسمك");
+    expect(getUserMedia).not.toHaveBeenCalled();
+    await enter();
+    await waitFor(() => expect(rooms()).toHaveLength(1));
+    expect(getUserMedia).toHaveBeenCalledTimes(asked);
+    dropMic();
+    vi.unstubAllGlobals();
+  });
 });
 
 describe("choosing the World of a mini match", () => {

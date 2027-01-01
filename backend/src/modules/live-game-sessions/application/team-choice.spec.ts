@@ -201,6 +201,7 @@ describe('choosing a team', () => {
         { findByCode: jest.fn(async () => access) } as never,
         { findById: jest.fn(async () => session) } as never,
         { now: () => now } as never,
+        { enabled: false } as never,
       );
 
     it('counts each team, so the smaller side can be suggested', () => {

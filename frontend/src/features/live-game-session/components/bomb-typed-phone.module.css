@@ -116,6 +116,10 @@
   color: var(--look-lavender);
 }
 
+.mute {
+  display: none;
+}
+
 /* ── the keyboard is open ──────────────────────────────────────────────────
    Half the phone is left. The names, the score and the chat wait; the picture
    has one side of the stage to itself, the words and the clock the other. */
@@ -167,6 +171,24 @@
   .frame.frame.frame[data-keyboard] [data-testid="question-tray"] > div {
     grid-template-columns: 96px minmax(0, 1fr);
     gap: 8px;
+  }
+  .frame.frame.frame[data-keyboard]
+    [data-testid="question-tray"]
+    > div:has(.mute) {
+    grid-template-columns: 62px 84px minmax(0, 1fr);
+  }
+  /* The tray and the other side's sheet are both dark. */
+  .frame[data-keyboard] .mute {
+    --look-on: #fff;
+    display: inline-flex;
+    align-self: center;
+  }
+  /* Beside the waiting words, over the other side's colour. */
+  .frame[data-keyboard] .theirs + .mute,
+  .frame[data-keyboard] .words + .mute {
+    position: absolute;
+    inset-block-end: 8px;
+    inset-inline-start: 10px;
   }
   .frame[data-keyboard] .box input {
     height: 50px;
