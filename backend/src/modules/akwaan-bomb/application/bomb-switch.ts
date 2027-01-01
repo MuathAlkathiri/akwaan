@@ -5,30 +5,45 @@ import { BombState } from '../persistence/bomb.schemas';
 
 const FRESH_MS = 5_000;
 
-/** Whether the page is on. Off until an admin turns it on. */
+interface Settings {
+  enabled: boolean;
+  /** The post on X that results are replies to, when there is one. */
+  postId: string | null;
+}
+
+/** What Admin sets: whether the page is on, and the post. Off until then. */
 @Injectable()
 export class BombSwitch {
-  private known?: { enabled: boolean; at: number };
+  private known?: Settings & { at: number };
 
   constructor(
     @InjectModel(BombState.name) private readonly model: Model<BombState>,
   ) {}
 
-  async on(): Promise<boolean> {
+  async read(): Promise<Settings> {
     if (!this.known || Date.now() - this.known.at > FRESH_MS) {
       const row = await this.model.findById('switch').lean();
-      this.known = { enabled: row?.enabled === true, at: Date.now() };
+      this.known = {
+        enabled: row?.enabled === true,
+        postId: row?.postId ?? null,
+        at: Date.now(),
+      };
     }
-    return this.known.enabled;
+    const { enabled, postId } = this.known;
+    return { enabled, postId };
   }
 
-  async set(enabled: boolean): Promise<void> {
+  async on(): Promise<boolean> {
+    return (await this.read()).enabled;
+  }
+
+  async set(change: Partial<Settings>): Promise<void> {
     await this.model.updateOne(
       { _id: 'switch' },
-      { $set: { enabled } },
+      { $set: change },
       { upsert: true },
     );
-    this.known = { enabled, at: Date.now() };
+    this.forget();
   }
 
   forget(): void {

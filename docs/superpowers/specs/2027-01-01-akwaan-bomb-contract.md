@@ -26,6 +26,7 @@ The server session owns this file. A change is agreed by message before either s
   last: { name: string | null; thrower: Thrower } | null;
   regions: { key: RegionKey; place: number | null; rate: number; turns: number; blewUp: number; needed: number }[];
   yesterdayWinner: RegionKey | null;
+  postId: string | null;             // the post on X that results are replies to
 }
 type Thrower = { kind: 'maqmaq' | 'stranger' | 'friend'; name: string | null; region: RegionKey | null };
 ```
@@ -113,7 +114,22 @@ type ThrowState = {
 
 Read and change the switch, clear a name, see the day's counts. Admin sign-in as elsewhere.
 
+`PUT /admin/bomb/post` `{ link }` → `{ data: { postId } }`. The link of a post on X, saved as its number. An empty link
+takes it away; any other link is a 400. `GET /admin/bomb` has `postId` too. Phones see a change within seconds.
+
 ## Page only
 
 `GET /api/bomb-region` in the Next app reads Vercel's location headers and answers `{ region: RegionKey | 'outside' | null }`.
 It stores and logs nothing.
+
+`/bomb/r/<code>` is a result's own address, and `/bomb/r/<code>/card.png` its picture (1200×630, cached for a day):
+
+| Code | Result |
+|---|---|
+| `b-4` | blew up after 4 |
+| `s-5` | survived, as number 5 |
+| `f` | thrown at a friend, and it blew up there |
+| `s-5-western-1` | any of them, and then the player's region with its place today |
+
+Counts go up to 999 and places from 1 to 12. The page is `/bomb` itself. Any other code is `/bomb` with the normal
+picture, and has no picture of its own (404).

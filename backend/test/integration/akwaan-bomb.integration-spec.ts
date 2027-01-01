@@ -97,6 +97,7 @@ interface Me {
   news: ThrowState[];
 }
 interface Board {
+  postId: string | null;
   enabled: boolean;
   blewUpToday: number;
   longestToday: number;
@@ -221,7 +222,7 @@ describe('قنبلة أكوان over HTTP', () => {
     now = new Date('2027-01-05T12:00:00Z');
     await Promise.all(COLLECTIONS.map((name) => rows(name).deleteMany({})));
     app.get(BombTally).forget();
-    await app.get(BombSwitch).set(true);
+    await app.get(BombSwitch).set({ enabled: true });
   });
 
   afterAll(async () => {
@@ -1347,6 +1348,31 @@ describe('قنبلة أكوان over HTTP', () => {
       expect(await refused('offers', phone(), {})).toBe('BOMB_OFF');
       await asAdmin('put', '/switch').send({ enabled: true }).expect(200);
       expect((await board()).enabled).toBe(true);
+    });
+
+    it('keeps the post that results are replies to, and tells the page', async () => {
+      const save = (link: string) => asAdmin('put', '/post').send({ link });
+      expect((await board()).postId).toBeNull();
+      await save('https://x.com/playakwaan/status/2004857312345678901?s=20')
+        .expect(200)
+        .expect({ data: { postId: '2004857312345678901' } });
+      expect((await board()).postId).toBe('2004857312345678901');
+
+      await save('https://example.com/status/1').expect(400);
+      await save('2004857312345678901').expect(400);
+      expect((await board()).postId).toBe('2004857312345678901');
+
+      // The switch and the post are kept apart.
+      await asAdmin('put', '/switch').send({ enabled: false }).expect(200);
+      await asAdmin('put', '/switch').send({ enabled: true }).expect(200);
+      const { body } = await asAdmin('get').expect(200);
+      expect((body as { data: object }).data).toMatchObject({
+        enabled: true,
+        postId: '2004857312345678901',
+      });
+
+      await save(' ').expect(200);
+      expect(await board()).toMatchObject({ enabled: true, postId: null });
     });
 
     it('shows the day’s numbers', async () => {

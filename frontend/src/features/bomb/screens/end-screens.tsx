@@ -15,6 +15,7 @@ import {
   Line,
   MiniLink,
   RegionTable,
+  ShareResult,
   SignName,
   type Bomb,
 } from "./parts";
@@ -100,6 +101,14 @@ export function NewsScreen({
         />
       )}
       <MiniLink />
+      {state.to === "friend" && state.state === "blew-up" && (
+        <ShareResult
+          outcome="friend"
+          count={state.bomb.count}
+          board={bomb.board}
+          place={bomb.place}
+        />
+      )}
       <button type="button" className={styles.quiet} onClick={bomb.another}>
         امسك قنبلة ثانية
       </button>

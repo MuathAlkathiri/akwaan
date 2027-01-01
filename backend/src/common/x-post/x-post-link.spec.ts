@@ -1,4 +1,4 @@
-import { postIdFromLink } from './trial-reply-post.domain';
+import { postIdFromLink } from './x-post-link';
 
 const ID = '2004857312345678901';
 

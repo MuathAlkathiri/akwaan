@@ -8,6 +8,7 @@ import type {
   Thrower,
 } from "./bomb.api";
 import { REGIONS, type RegionKey } from "./regions";
+import type { BombResult } from "./result-link";
 
 /** Every sentence of «قنبلة أكوان». A number, name or region here is real. */
 
@@ -84,8 +85,8 @@ export const LINK_LINES: Record<
 };
 
 /** Nothing when it went off on the first to hold it. */
-export const survivedBefore = (count: number) =>
-  count > 0 ? `${people(count)} ${count === 1 ? "نجا" : "نجوا"} قبلك` : null;
+export const survivedBefore = (count: number, whom = "قبلك") =>
+  count > 0 ? `${people(count)} ${count === 1 ? "نجا" : "نجوا"} ${whom}` : null;
 
 /** What a turn did to the player's region; only when it moved. */
 export function movedLine(place: RegionPlace | null): string | null {
@@ -109,22 +110,46 @@ const ORDINALS = [
   "الثانية عشرة",
 ];
 
+/** «الغربية الأولى اليوم، ومنطقتك؟», for a region that is ranked today. */
+function rankLine(
+  region: { key: RegionKey; place: number | null } | null,
+): string | null {
+  const rank = region?.place ? ORDINALS[region.place - 1] : undefined;
+  return rank ? `${REGIONS[region!.key]} ${rank} اليوم، ومنطقتك؟` : null;
+}
+
+/** The words in a result's picture, all of them the owner's. */
+export function cardText({ outcome, count, region }: BombResult): {
+  title: string;
+  line: string | null;
+  chip: string;
+} {
+  return {
+    ...(outcome === "survived"
+      ? { title: "نجيت منها", line: `أنا رقم ${count} اللي يمسكها` }
+      : outcome === "blew-up"
+        ? { title: "انفجرت عندي", line: survivedBefore(count, "قبلي") }
+        : { title: "فجّرت خويي", line: "رميتها عليه وانفجرت في يده" }),
+    chip: rankLine(region) ?? "دورك، عندك 7 ثواني",
+  };
+}
+
 /** The words of a shared result; the link follows them. */
 export function resultText(
-  outcome: "survived" | "blew-up",
+  outcome: BombResult["outcome"],
   count: number,
   place: { key: RegionKey; place: number | null } | null,
 ): string {
   const result =
     outcome === "survived"
       ? `نجيت من قنبلة أكوان، ورقمي ${count}`
-      : count > 0
-        ? `انفجرت عندي بعد ${people(count)}`
-        : "انفجرت عندي قنبلة أكوان";
-  const rank = place?.place ? ORDINALS[place.place - 1] : undefined;
-  return rank
-    ? `${result}\n${REGIONS[place!.key]} ${rank} اليوم، ومنطقتك؟`
-    : result;
+      : outcome === "friend"
+        ? "فجّرت خويي، رميتها عليه وانفجرت في يده"
+        : count > 0
+          ? `انفجرت عندي بعد ${people(count)}`
+          : "انفجرت عندي قنبلة أكوان";
+  const rank = rankLine(place);
+  return rank ? `${result}\n${rank}` : result;
 }
 
 export const linkText = (name: string) => `${name} رمى عليك قنبلة`;

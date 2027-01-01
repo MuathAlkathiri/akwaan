@@ -2,12 +2,11 @@ import { describe, expect, it } from "vitest";
 import { ALL_TRIAL_PACKS } from "./packs";
 import { games1 } from "./packs/games-1";
 import {
-  isPostId,
   packMax,
   readResultCode,
   resultPath,
-  xReplyUrl,
 } from "./result-link";
+import { isPostId, xReplyUrl } from "@/lib/x-reply";
 import { trialShareText } from "./trial-card-image";
 
 describe("a result's own link", () => {
@@ -65,8 +64,8 @@ describe("the reply on X", () => {
   const result = readResultCode(games1, "2-1-78")!;
   const url = xReplyUrl(
     "2004857312345678901",
-    trialShareText(result, "مقمق"),
     `${resultPath("games-1", result)}?from=friends`,
+    trialShareText(result, "مقمق"),
   );
 
   it("opens X's composer on the post, with the words and the link", () => {
@@ -83,8 +82,14 @@ describe("the reply on X", () => {
     expect(url).toMatch(/^[\x21-\x7e]+$/);
     expect(url).not.toContain("+");
     expect(url).toContain("%3Ffrom%3Dfriends");
-    expect(xReplyUrl("1", "أ & ب = ج #د", "/try")).toContain(
+    expect(xReplyUrl("1", "/try", "أ & ب = ج #د")).toContain(
       `text=${encodeURIComponent("أ & ب = ج #د")}&url=`,
+    );
+  });
+
+  it("sends no words when it is given none", () => {
+    expect(xReplyUrl("12", "/bomb/r/s-5")).toBe(
+      "https://x.com/intent/tweet?in_reply_to=12&url=https%3A%2F%2Fplayakwaan.com%2Fbomb%2Fr%2Fs-5",
     );
   });
 

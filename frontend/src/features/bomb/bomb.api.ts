@@ -20,6 +20,8 @@ export interface RegionRow {
 
 export interface Board {
   enabled: boolean;
+  /** The post on X that results are replies to, as Admin set it. */
+  postId?: string | null;
   blewUpToday: number;
   longestToday: number;
   last: { name: string | null; thrower: Thrower } | null;
