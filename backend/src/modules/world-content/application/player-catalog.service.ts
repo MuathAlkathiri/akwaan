@@ -4,6 +4,7 @@ import { BoardSlot } from '../domain/board-definition.policy';
 import { WorldContentStatus } from '../domain/world-content.constants';
 import { ContentAssetRef } from '../domain/world-content.types';
 import { WorldRepository } from '../persistence/world.repository';
+import { SharedContentReads } from './shared-content-reads';
 import { ScopeService, ScopeSummary } from './scope.service';
 import { WorldService, WorldSummary } from './world.service';
 
@@ -80,8 +81,8 @@ export interface PlayableScope {
  */
 @Injectable()
 export class PlayerCatalogService {
-  /** The list being read now, for everybody who asks before it is ready. */
-  private listing?: Promise<PlayableWorld[]>;
+  /** The list, read once for everybody who asks within a short time. */
+  private readonly listing = new SharedContentReads<PlayableWorld[]>();
 
   constructor(
     private readonly worlds: WorldService,
@@ -101,10 +102,7 @@ export class PlayerCatalogService {
    * and are not listed at all.
    */
   listPlayableWorlds(): Promise<PlayableWorld[]> {
-    this.listing ??= this.readPlayableWorlds().finally(() => {
-      this.listing = undefined;
-    });
-    return this.listing;
+    return this.listing.get('worlds', () => this.readPlayableWorlds());
   }
 
   private async readPlayableWorlds(): Promise<PlayableWorld[]> {

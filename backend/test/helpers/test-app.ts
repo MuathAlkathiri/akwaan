@@ -37,6 +37,7 @@ export async function createIntegrationTestApp(options?: {
     ? created
     : created.overrideProvider(MatchSetupContentCheck).useValue({
         assertOccurrences: () => Promise.resolve(),
+        phonesQuestions: () => Promise.resolve(undefined),
       });
   const moduleRef = await (options?.configure?.(builder) ?? builder).compile();
   const app = moduleRef.createNestApplication();

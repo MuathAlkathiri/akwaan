@@ -1,10 +1,12 @@
 import { INestApplication } from '@nestjs/common';
+import { getModelToken } from '@nestjs/mongoose';
 import { randomUUID } from 'crypto';
-import { Types, type Connection } from 'mongoose';
+import { Types, type Connection, type Model } from 'mongoose';
 import request from 'supertest';
 import { UpdateParticipantPresence } from '../../src/modules/live-game-sessions/application/update-participant-presence.use-case';
 import { miniMatchControllerId } from '../../src/modules/match/domain/mini-match';
 import { PublicJoinRateLimiter } from '../../src/modules/live-game-sessions/infrastructure/public-join-rate-limiter';
+import { ContentItem } from '../../src/modules/world-content/schemas/content-item.schema';
 import { MiniMatchSweeper } from '../../src/modules/match/application/mini-match.sweeper';
 import {
   fixtureCredentials,
@@ -340,7 +342,9 @@ describe('mini match', () => {
   });
 
   describe('when the Scopes are short of «مين أقرب»', () => {
-    const items = () => database.collection('content_items');
+    /** The app's own model: an Admin's change, which is seen at once. */
+    const items = () =>
+      app.get<Model<ContentItem>>(getModelToken(ContentItem.name));
     /** Only these Scopes keep their «مين أقرب» questions. */
     const keepClosestIn = (kept: string[]) =>
       items().updateMany(

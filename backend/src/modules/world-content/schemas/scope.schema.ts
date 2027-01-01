@@ -7,6 +7,7 @@ import {
   SLUG_PATTERN,
 } from './world-content-shared.schema';
 import { World } from './world.schema';
+import { announceChanges } from '../persistence/content-changes';
 
 /**
  * A content-tagging dimension inside a World (roadmap 2, 6). A Scope never
@@ -42,5 +43,6 @@ export class Scope extends Document {
 }
 
 export const ScopeSchema = SchemaFactory.createForClass(Scope);
+announceChanges(ScopeSchema);
 ScopeSchema.index({ worldId: 1, slug: 1 }, { unique: true });
 ScopeSchema.index({ worldId: 1, name: 1 });

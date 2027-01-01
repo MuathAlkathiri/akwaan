@@ -75,27 +75,28 @@ export class MatchContentPool {
       ]),
     );
     for (const scopeId of input.scopeIds) {
-      const scope = await this.findScope(scopeId);
-      if (!scope) {
-        throw new MatchDomainError(
-          'SCOPE_NOT_FOUND',
-          `Scope "${scopeId}" does not exist`,
-        );
-      }
-      if (String(scope.worldId) !== input.worldId) {
-        throw new MatchDomainError(
-          'SCOPE_NOT_IN_OCCURRENCE_WORLD',
-          `Scope "${scopeId}" belongs to another World than the one configured for occurrence ${input.occurrenceIndex}`,
-        );
-      }
-      if (scope.status !== WorldContentStatus.ACTIVE) {
-        throw new MatchDomainError(
-          'SCOPE_NOT_ACTIVE',
-          `Scope "${scopeId}" is ${scope.status}`,
-        );
-      }
       const entry = selectable.get(scopeId);
       if (!entry) {
+        // Listed, it is there, in this World, active and with ready content.
+        const scope = await this.findScope(scopeId);
+        if (!scope) {
+          throw new MatchDomainError(
+            'SCOPE_NOT_FOUND',
+            `Scope "${scopeId}" does not exist`,
+          );
+        }
+        if (String(scope.worldId) !== input.worldId) {
+          throw new MatchDomainError(
+            'SCOPE_NOT_IN_OCCURRENCE_WORLD',
+            `Scope "${scopeId}" belongs to another World than the one configured for occurrence ${input.occurrenceIndex}`,
+          );
+        }
+        if (scope.status !== WorldContentStatus.ACTIVE) {
+          throw new MatchDomainError(
+            'SCOPE_NOT_ACTIVE',
+            `Scope "${scopeId}" is ${scope.status}`,
+          );
+        }
         throw new MatchDomainError(
           'SCOPE_HAS_NO_READY_CONTENT',
           `Scope "${scopeId}" holds no ready ContentItem`,

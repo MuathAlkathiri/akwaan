@@ -55,7 +55,11 @@ import { EVERY_TEAM_NEEDS_A_PLAYER } from '../domain/match-challenge-readiness';
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import { MatchChallengeReadinessService } from './match-challenge-readiness.service';
 import { MatchReconciliationService } from './match-reconciliation.service';
-import { MatchContentPool } from './match-content-pool.service';
+import {
+  MatchContentPool,
+  MatchSelectableScope,
+} from './match-content-pool.service';
+import { SharedContentReads } from '../../world-content/application/shared-content-reads';
 import {
   MatchContentAvailability,
   PositionContentState,
@@ -79,6 +83,9 @@ export class MatchSnapshotComposer
   implements SessionSnapshotEnricher, OnModuleInit
 {
   readonly name = 'match-projection';
+
+  /** Scope names, read once for every screen that shows them. */
+  private readonly scopesOf = new SharedContentReads<MatchSelectableScope[]>();
 
   constructor(
     private readonly observers: GameplayObserverRegistry,
@@ -282,7 +289,9 @@ export class MatchSnapshotComposer
   ): Promise<Array<{ scopeId: string; name: string }>> {
     if (!scopeIds.length) return [];
     try {
-      const selectable = await this.contentPool.listSelectableScopes(worldId);
+      const selectable = await this.scopesOf.get(worldId, () =>
+        this.contentPool.listSelectableScopes(worldId),
+      );
       const byId = new Map(
         selectable.map((scope) => [scope.scopeId, scope.name]),
       );

@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { Types } from 'mongoose';
 import {
   BoardDefinition,
   BoardDefinitionPolicy,
@@ -77,6 +78,33 @@ export class WorldReadinessService {
       context,
       readyContentCountByChallengeType,
     );
+  }
+
+  /**
+   * One World as a Match sees it, reading only that World. Without the ready
+   * counts, which decide no more than a warning.
+   */
+  async evaluateWorldForMatch(worldId: string): Promise<EvaluatedWorld> {
+    // A malformed id is a World that is not there.
+    const document = Types.ObjectId.isValid(worldId)
+      ? await this.worlds.findById(worldId)
+      : null;
+    if (!document) throw new NotFoundException('World not found');
+    const [scopes, configurations, challengeTypes] = await Promise.all([
+      this.scopes.listByWorld(worldId),
+      this.configurations.listByWorld(worldId),
+      this.challengeTypes.list(),
+    ]);
+    const world = toWorldView(document);
+    return {
+      world,
+      report: this.readinessPolicy.evaluate({
+        world,
+        scopes: scopes.map(toScopeView),
+        configurations: configurations.map(toConfigurationView),
+        challengeTypes: toChallengeTypeViewMap(challengeTypes),
+      }),
+    };
   }
 
   /** Readiness for every World, loading shared data exactly once. */
