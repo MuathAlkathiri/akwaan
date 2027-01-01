@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { randomBytes, randomUUID } from 'crypto';
-import type { FilterQuery, Model } from 'mongoose';
+import type { FilterQuery, Model, UpdateQuery } from 'mongoose';
 import { miniMatchControllerId } from '../../match/domain/mini-match';
 import { riyadhDay } from '../../trial-counter/trial-counter.domain';
 import {
@@ -22,6 +22,7 @@ import {
   BOMB_SECONDS,
   BOMB_SEEN_MAX,
   BOMB_SHOWN_MS,
+  BOMB_SKIPS,
   BOMB_START_MS,
   BOMB_TABLE_TURNS,
   BombResult,
@@ -59,6 +60,7 @@ export interface AskedQuestion {
 export interface CaughtTurn {
   turnId: string;
   count: number;
+  skipsLeft: number;
   question: AskedQuestion;
 }
 
@@ -66,6 +68,7 @@ export interface OpenTurn {
   turnId: string;
   stage: 'caught' | 'answering' | 'throwing';
   count: number;
+  skipsLeft: number;
   question: AskedQuestion | null;
   secondsLeft: number | null;
 }
@@ -259,7 +262,11 @@ export class BombGame {
   }
 
   /** The picture would not load: one question without, before the clock. */
-  async swap(phoneId: string, turnId: string): Promise<CaughtTurn> {
+  async swap(
+    phoneId: string,
+    turnId: string,
+    skipsLeft?: number,
+  ): Promise<CaughtTurn> {
     const phone = phoneKey(phoneId);
     const now = this.clock.now();
     const mine = {
@@ -269,39 +276,25 @@ export class BombGame {
       deadline: { $gte: now },
       started: { $ne: true },
       swapped: { $ne: true },
+      ...shown(skipsLeft),
       'question.picture': { $exists: true },
     };
-    const [known, pool] = await Promise.all([
-      this.phones.findById(phone).lean(),
-      this.questions.all(),
-    ]);
-    const question = pickBombQuestion(pool, new Set(known?.seen), {
-      withoutPicture: true,
+    const swapped = await this.deal(phone, now, mine, {
+      $set: { swapped: true },
     });
-    if (!question) throw new BombRefusal('BOMB_TURN_OVER');
-    const deadline = new Date(now.getTime() + BOMB_START_MS);
-    const swapped = await this.bombs
-      .findOneAndUpdate(
-        mine,
-        {
-          $set: { question: heldQuestion(question), deadline, swapped: true },
-        },
-        { new: true },
-      )
-      .lean();
     if (!swapped) throw new BombRefusal('BOMB_TURN_OVER');
-    await this.phones.updateOne(
-      { _id: phone },
-      {
-        $set: { busyUntil: deadline },
-        $push: { seen: { $each: [question.id], $slice: -BOMB_SEEN_MAX } },
-      },
-    );
     return caught(swapped);
   }
 
-  /** Once: asked again, the seconds that already run go on. */
-  async start(phoneId: string, turnId: string): Promise<{ seconds: number }> {
+  /**
+   * «تخطي»: another question, and its clock waits for it as after a catch. The
+   * page says how many it had left, so that a press sent twice spends one.
+   */
+  async skip(
+    phoneId: string,
+    turnId: string,
+    skipsLeft: number,
+  ): Promise<CaughtTurn> {
     const phone = phoneKey(phoneId);
     const now = this.clock.now();
     const mine = {
@@ -309,6 +302,39 @@ export class BombGame {
       phone,
       state: 'held' as const,
       deadline: { $gte: now },
+    };
+    const skipped = await this.deal(
+      phone,
+      now,
+      { ...mine, started: true, ...shown(skipsLeft) },
+      { $inc: { skipped: 1 }, $unset: { started: 1, swapped: 1 } },
+    );
+    if (skipped) {
+      this.tally.count('skip');
+      return caught(skipped);
+    }
+    // This very press was served already: the question it gave.
+    const held = await this.bombs
+      .findOne({ ...mine, skipped: { $gt: BOMB_SKIPS - skipsLeft } })
+      .lean();
+    if (!held) throw new BombRefusal('BOMB_TURN_OVER');
+    return caught(held);
+  }
+
+  /** Once: asked again, the seconds that already run go on. */
+  async start(
+    phoneId: string,
+    turnId: string,
+    skipsLeft?: number,
+  ): Promise<{ seconds: number }> {
+    const phone = phoneKey(phoneId);
+    const now = this.clock.now();
+    const mine = {
+      turnId,
+      phone,
+      state: 'held' as const,
+      deadline: { $gte: now },
+      ...shown(skipsLeft),
     };
     const deadline = new Date(now.getTime() + BOMB_ANSWER_MS);
     const { matchedCount } = await this.bombs.updateOne(
@@ -324,11 +350,12 @@ export class BombGame {
     phoneId: string,
     turnId: string,
     optionId: string | null,
+    skipsLeft?: number,
   ): Promise<BombVerdict> {
     const phone = phoneKey(phoneId);
     const now = this.clock.now();
     const bomb = await this.bombs
-      .findOne({ turnId, phone, state: 'held' })
+      .findOne({ turnId, phone, state: 'held', ...shown(skipsLeft) })
       .lean();
     if (bomb) {
       await this.settle(
@@ -478,6 +505,49 @@ export class BombGame {
     return (await this.power.on()) && (await this.questions.all()).length > 0;
   }
 
+  /** Another question for a turn, if it still is as `mine` says. */
+  private async deal(
+    phone: string,
+    now: Date,
+    mine: FilterQuery<Bomb>,
+    change: UpdateQuery<Bomb>,
+  ): Promise<Bomb | null> {
+    // Asked for because its picture would not load: not another picture.
+    const withoutPicture = 'question.picture' in mine;
+    const [bomb, known, pool] = await Promise.all([
+      this.bombs.findOne(mine, { question: 1 }).lean(),
+      this.phones.findById(phone, { seen: 1 }).lean(),
+      this.questions.all(),
+    ]);
+    if (!bomb) return null;
+    const question = pickBombQuestion(
+      pool.filter(({ id }) => id !== bomb.question?.id),
+      new Set(known?.seen),
+      { withoutPicture },
+    );
+    if (!question) return null;
+    const deadline = new Date(now.getTime() + BOMB_START_MS);
+    const dealt = await this.bombs
+      .findOneAndUpdate(
+        mine,
+        {
+          ...change,
+          $set: { ...change.$set, question: heldQuestion(question), deadline },
+        },
+        { new: true },
+      )
+      .lean();
+    if (!dealt) return null;
+    await this.phones.updateOne(
+      { _id: phone },
+      {
+        $set: { busyUntil: deadline },
+        $push: { seen: { $each: [question.id], $slice: -BOMB_SEEN_MAX } },
+      },
+    );
+    return dealt;
+  }
+
   private async mustBeOn(): Promise<void> {
     if (!(await this.ready())) throw new BombRefusal('BOMB_OFF');
   }
@@ -591,6 +661,7 @@ export class BombGame {
             freeAt: 1,
             started: 1,
             swapped: 1,
+            skipped: 1,
           },
         },
         { new: true },
@@ -624,7 +695,13 @@ export class BombGame {
     const choose = new Date(now.getTime() + BOMB_CHOOSE_MS);
     const kept = await this.bombs
       .findOneAndUpdate(
-        { _id: bomb._id, turnId: bomb.turnId, state: 'held' },
+        {
+          _id: bomb._id,
+          turnId: bomb.turnId,
+          state: 'held',
+          // Skipped since it was read: this result is about another question.
+          skipped: bomb.skipped ?? null,
+        },
         survived
           ? {
               $set: { state: 'choosing', deadline: choose },
@@ -919,10 +996,21 @@ function asked({ prompt, options, picture }: HeldQuestion): AskedQuestion {
   };
 }
 
-const caught = ({ turnId, count, question }: Bomb): CaughtTurn => ({
-  turnId: turnId!,
-  count,
-  question: asked(question!),
+const skipsLeftOf = ({ skipped = 0 }: Bomb) =>
+  Math.max(0, BOMB_SKIPS - skipped);
+
+/**
+ * The question the page speaks of, by how many skips it had left: a request
+ * about one that was skipped since finds nothing. Older pages do not say.
+ */
+const shown = (skipsLeft?: number): FilterQuery<Bomb> =>
+  skipsLeft === undefined ? {} : { skipped: BOMB_SKIPS - skipsLeft || null };
+
+const caught = (bomb: Bomb): CaughtTurn => ({
+  turnId: bomb.turnId!,
+  count: bomb.count,
+  skipsLeft: skipsLeftOf(bomb),
+  question: asked(bomb.question!),
 });
 
 function openTurn(bomb: Bomb, now: Date): OpenTurn {
@@ -931,6 +1019,7 @@ function openTurn(bomb: Bomb, now: Date): OpenTurn {
     turnId: turnId!,
     stage: !question ? 'throwing' : started ? 'answering' : 'caught',
     count,
+    skipsLeft: skipsLeftOf(bomb),
     question: question ? asked(question) : null,
     secondsLeft: question && started ? secondsLeft(deadline!, now) : null,
   };

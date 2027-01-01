@@ -50,6 +50,7 @@ export interface Me {
     turnId: string;
     stage: "caught" | "answering" | "throwing";
     count: number;
+    skipsLeft?: number;
     /** `null` once it is answered. */
     question: Question | null;
     /** Only while answering. */
@@ -68,6 +69,11 @@ export interface Offer {
 export interface Turn {
   turnId: string;
   count: number;
+  /**
+   * «تخطي», for this bomb. It also tells the server which of the turn's
+   * questions the page speaks of. A server without skips does not send it.
+   */
+  skipsLeft?: number;
   question: Question;
 }
 
@@ -182,7 +188,9 @@ export const bombApi = {
    */
   swap: async (turn: Turn): Promise<Turn> => {
     try {
-      return await call<Turn>("POST", `/turns/${id(turn.turnId)}/swap`, {});
+      return await call<Turn>("POST", `/turns/${id(turn.turnId)}/swap`, {
+        skipsLeft: turn.skipsLeft,
+      });
     } catch {
       const { openTurn } = await again(() => call<Me>("GET", "/me"));
       return openTurn?.question
@@ -190,13 +198,21 @@ export const bombApi = {
         : turn;
     }
   },
-  start: (turnId: string) =>
+  /** Another question and another clock. Sent again, it is the same one. */
+  skip: ({ turnId, skipsLeft }: Turn) =>
+    again(() => call<Turn>("POST", `/turns/${id(turnId)}/skip`, { skipsLeft })),
+  start: ({ turnId, skipsLeft }: Turn) =>
     again(() =>
-      call<{ seconds: number }>("POST", `/turns/${id(turnId)}/start`, {}),
+      call<{ seconds: number }>("POST", `/turns/${id(turnId)}/start`, {
+        skipsLeft,
+      }),
     ),
-  answer: (turnId: string, optionId: string | null) =>
+  answer: ({ turnId, skipsLeft }: Turn, optionId: string | null) =>
     again(() =>
-      call<Verdict>("POST", `/turns/${id(turnId)}/answer`, { optionId }),
+      call<Verdict>("POST", `/turns/${id(turnId)}/answer`, {
+        optionId,
+        skipsLeft,
+      }),
     ),
   throwTo: (
     turnId: string,

@@ -1,6 +1,8 @@
 export type BombResult = 'right' | 'wrong' | 'late';
 
 export const BOMB_SECONDS = 7;
+/** «تخطي»: this many other questions for every bomb in hand. */
+export const BOMB_SKIPS = 2;
 /** What a slow network may add before an answer is late. */
 export const BOMB_GRACE_MS = 5_000;
 /** Caught, and its seconds never started: a slow picture has this long. */
@@ -24,6 +26,7 @@ export const BOMB_COUNTS = [
   'right',
   'wrong',
   'late',
+  'skip',
   'throw-stranger',
   'throw-friend',
   'mini-press',

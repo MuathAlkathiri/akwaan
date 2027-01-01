@@ -48,6 +48,7 @@ interface Question {
 interface Turn {
   turnId: string;
   count: number;
+  skipsLeft: number;
   question: Question;
 }
 interface Verdict {
@@ -158,6 +159,8 @@ describe('قنبلة أكوان over HTTP', () => {
         ({ text }) => (text === RIGHT) === right,
       )!.id,
     });
+  const skip = (id: string, { turnId, skipsLeft }: Turn) =>
+    send<Turn>('post', `turns/${turnId}/skip`, id, { skipsLeft });
   const play = async (
     id: string,
     right = true,
@@ -298,6 +301,7 @@ describe('قنبلة أكوان over HTTP', () => {
     expect(turn).toEqual({
       turnId: expect.any(String) as string,
       count: 0,
+      skipsLeft: 2,
       question: {
         prompt: expect.any(String) as string,
         options: expect.any(Array) as unknown[],
@@ -661,11 +665,198 @@ describe('قنبلة أكوان over HTTP', () => {
     });
   });
 
+  describe('«تخطي»', () => {
+    const seen = async () =>
+      ((await rows('bomb_phones').findOne({}))!.seen as string[]).length;
+
+    it('gives two new questions, each with its own seven seconds', async () => {
+      const id = phone();
+      let turn = await hold(id);
+      const prompts = [turn.question.prompt];
+      for (const skipsLeft of [1, 0]) {
+        wait(6_000);
+        const next = await skip(id, turn);
+        expect(next).toMatchObject({
+          turnId: turn.turnId,
+          count: turn.count,
+          skipsLeft,
+        });
+        prompts.push(next.question.prompt);
+        // Nothing runs until the page says that the question is on screen.
+        wait(20_000);
+        expect((await me(id)).openTurn).toMatchObject({
+          stage: 'caught',
+          skipsLeft,
+          secondsLeft: null,
+        });
+        await start(id, turn.turnId);
+        expect((await me(id)).openTurn).toMatchObject({
+          stage: 'answering',
+          skipsLeft,
+          secondsLeft: 7,
+        });
+        turn = next;
+      }
+      expect(new Set(prompts).size).toBe(3);
+      expect(await seen()).toBe(3);
+      // None is left, whatever the page says it has.
+      for (const skipsLeft of [0, -1])
+        await request(app.getHttpServer())
+          .post(`/bomb/turns/${turn.turnId}/skip`)
+          .set('x-bomb-phone', id)
+          .send({ skipsLeft })
+          .expect(400);
+      expect(await skip(id, { ...turn, skipsLeft: 1 })).toEqual(turn);
+      expect((await answer(id, turn)).outcome).toBe('survived');
+    });
+
+    it('is two again with the next bomb, also one passed around', async () => {
+      const id = phone();
+      const turn = await skip(id, await hold(id));
+      await start(id, turn.turnId);
+      await answer(id, turn);
+      await toss(id, turn.turnId);
+      const other = phone();
+      const caught = await hold(other);
+      expect(caught).toMatchObject({ count: 1, skipsLeft: 2 });
+      await answer(other, caught, false);
+      expect((await hold(other)).skipsLeft).toBe(2);
+      expect((await hold(id)).skipsLeft).toBe(2);
+    });
+
+    it('spends one when pressed at once, or again after a lost reply', async () => {
+      const id = phone();
+      const turn = await hold(id);
+      const all = await Promise.all(
+        Array.from({ length: 5 }, () => skip(id, turn)),
+      );
+      const [next] = all;
+      expect(next.skipsLeft).toBe(1);
+      expect(all).toEqual(Array(5).fill(next));
+      await start(id, next.turnId);
+      expect(await skip(id, turn)).toEqual(next);
+      expect(await seen()).toBe(2);
+      // And its clock did not begin again.
+      expect((await me(id)).openTurn).toMatchObject({ stage: 'answering' });
+    });
+
+    it('is not a turn: neither the day nor the region counts it', async () => {
+      const id = phone();
+      const turn = await skip(id, await hold(id, 'najran'));
+      const najran = async () =>
+        (await freshBoard()).regions.find(({ key }) => key === 'najran')!.turns;
+      expect(await najran()).toBe(0);
+      expect((await freshBoard()).blewUpToday).toBe(0);
+      expect(await rows('bomb_turns').countDocuments()).toBe(1);
+      await start(id, turn.turnId);
+      await answer(id, turn, false);
+      expect(await najran()).toBe(1);
+      expect((await freshBoard()).blewUpToday).toBe(1);
+    });
+
+    it('comes too late once the time is over', async () => {
+      const id = phone();
+      const turn = await hold(id);
+      wait(12_500);
+      const { turnId, skipsLeft } = turn;
+      expect(await refused(`turns/${turnId}/skip`, id, { skipsLeft })).toBe(
+        'BOMB_TURN_OVER',
+      );
+      expect(
+        await send<Verdict>('post', `turns/${turnId}/answer`, id, {
+          optionId: null,
+          skipsLeft,
+        }),
+      ).toMatchObject({ outcome: 'blew-up' });
+    });
+
+    it('goes off when the new question never starts', async () => {
+      const id = phone();
+      const { turnId, skipsLeft } = await skip(id, await hold(id));
+      wait(1_000);
+      // Not before the question it gave was on screen.
+      expect(await refused(`turns/${turnId}/skip`, id, { skipsLeft })).toBe(
+        'BOMB_TURN_OVER',
+      );
+      wait(30_000);
+      expect((await me(id)).openTurn).toBeNull();
+      expect((await freshBoard()).blewUpToday).toBe(1);
+    });
+
+    it('is for the phone that holds it alone', async () => {
+      const { turnId, skipsLeft } = await hold(phone());
+      expect(
+        await refused(`turns/${turnId}/skip`, phone(), { skipsLeft }),
+      ).toBe('BOMB_TURN_OVER');
+    });
+
+    it('leaves an answer to the old question unjudged', async () => {
+      const id = phone();
+      const turn = await hold(id);
+      const next = await skip(id, turn);
+      await start(id, next.turnId);
+      for (const optionId of ['0', '1', '2', null])
+        expect(
+          await refused(`turns/${turn.turnId}/answer`, id, {
+            optionId,
+            skipsLeft: turn.skipsLeft,
+          }),
+        ).toBe('BOMB_TURN_OVER');
+      expect((await answer(id, next)).outcome).toBe('survived');
+    });
+
+    it('does not let a late start of the old question run its clock', async () => {
+      const id = phone();
+      const turn = await hold(id);
+      await skip(id, turn);
+      expect(
+        await refused(`turns/${turn.turnId}/start`, id, {
+          skipsLeft: turn.skipsLeft,
+        }),
+      ).toBe('BOMB_TURN_OVER');
+      expect((await me(id)).openTurn).toMatchObject({ stage: 'caught' });
+    });
+
+    it('lets one win when an answer comes at the same moment', async () => {
+      for (let n = 0; n < 12; n += 1) {
+        const id = phone();
+        const turn = await hold(id);
+        const { turnId, skipsLeft } = turn;
+        const right = turn.question.options.find(
+          ({ text }) => text === RIGHT,
+        )!.id;
+        const ask = (step: string, body: object) =>
+          request(app.getHttpServer())
+            .post(`/bomb/turns/${turnId}/${step}`)
+            .set('x-bomb-phone', id)
+            .send({ skipsLeft, ...body });
+        // Each of them first, half of the time.
+        const both = await Promise.all(
+          n % 2
+            ? [ask('skip', {}), ask('answer', { optionId: right })]
+            : [ask('answer', { optionId: right }), ask('skip', {})],
+        );
+        const [skipped, answered] = n % 2 ? both : both.reverse();
+        expect([skipped.status, answered.status].sort()).toEqual([200, 409]);
+        if (answered.status === 200)
+          expect((answered.body as Verdict).outcome).toBe('survived');
+        else expect((await me(id)).openTurn?.stage).toBe('caught');
+      }
+    });
+
+    it('works as before for a page opened before there were any', async () => {
+      const id = phone();
+      const turn = await hold(id);
+      expect((await answer(id, turn)).outcome).toBe('survived');
+    });
+  });
+
   it('lets a survivor who reloads still throw it, for five minutes', async () => {
     const id = phone();
     const { turnId } = await play(id);
     expect((await me(id)).openTurn).toEqual({
       turnId,
+      skipsLeft: 2,
       stage: 'throwing',
       count: 1,
       question: null,
@@ -1105,7 +1296,26 @@ describe('قنبلة أكوان over HTTP', () => {
       );
       wait(20_000);
       await start(id, turn.turnId);
-      expect((await answer(id, swapped)).outcome).toBe('survived');
+      // That cost no skip, and a question from a skip may be changed too.
+      expect(swapped.skipsLeft).toBe(2);
+      let next = await skip(id, swapped);
+      if (!next.question.imageUrl) {
+        await start(id, turn.turnId);
+        next = await skip(id, next);
+      }
+      expect(next.question.imageUrl).not.toBeNull();
+      const other = await send<Turn>(
+        'post',
+        `turns/${turn.turnId}/swap`,
+        id,
+        {},
+      );
+      expect(other).toMatchObject({
+        skipsLeft: next.skipsLeft,
+        question: { imageUrl: null },
+      });
+      await start(id, turn.turnId);
+      expect((await answer(id, other)).outcome).toBe('survived');
     } finally {
       await items.updateMany({ status: 'ready' }, { $unset: { media: 1 } });
       await items.deleteOne({ 'prompt.ar': 'بدون صورة' });
@@ -1166,7 +1376,10 @@ describe('قنبلة أكوان over HTTP', () => {
       const id = phone();
       const { turnId } = await play(id);
       await toss(id, turnId, 'فهد');
-      await play(phone(), false);
+      const other = phone();
+      const skipped = await skip(other, await hold(other));
+      await start(other, skipped.turnId);
+      await answer(other, skipped, false);
       for (const event of ['open', 'link-open', 'mini-press', 'share'])
         await send('post', 'counts', id, { event }, 204);
       const { body } = await asAdmin('get').expect(200);
@@ -1185,6 +1398,7 @@ describe('قنبلة أكوان over HTTP', () => {
           right: 1,
           wrong: 1,
           late: 0,
+          skip: 1,
           'throw-stranger': 0,
           'throw-friend': 1,
           'mini-press': 1,

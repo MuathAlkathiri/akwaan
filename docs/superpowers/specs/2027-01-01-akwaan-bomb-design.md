@@ -22,6 +22,9 @@ The look and the feel come from the prototype: `ai/workbench/artifacts/launch-bo
 1. **Open the page.** The bomb drops into your hands. If a thrown bomb is waiting for anybody, you get it
    (oldest first). If none is waiting, مقمق throws you a new one with a count of 0.
 2. **«امسكها»** starts it: one question, choice buttons, 7 seconds.
+   «تخطي» under the choices gives another question with its own 7 seconds, twice for every bomb in hand
+   (owner, 2027-01-01: the questions are luck). It is no turn, no answer and no explosion, and the skipped question
+   counts as seen. After the time is over it is too late.
 3. **Right answer:** you survive, the bomb's count goes up by one, and you choose:
    - «ارمها على خويك» (first button): write your name, then share a private link.
      It opens with «فهد رمى عليك قنبلة». The bomb waits for that link only.
