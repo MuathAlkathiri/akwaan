@@ -411,6 +411,9 @@
   height: 100dvh;
   min-height: 480px;
   overflow: hidden;
+  /* Quick taps pick an answer, never its text. */
+  user-select: none;
+  -webkit-user-select: none;
 }
 .turn .question {
   margin-bottom: 12px;
@@ -464,6 +467,23 @@
 .options button[data-state="wrong"] {
   background: var(--look-wrong);
   color: #fff;
+}
+/* Small and quiet: the answers come first. */
+.skip {
+  min-width: 112px;
+  min-height: 44px;
+  flex: none;
+  margin-top: 10px;
+  padding: 4px 18px 6px;
+  border-radius: 16px;
+  background: var(--look-surface-3);
+  color: #fff;
+  font-family: var(--look-title-font);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.skip[aria-disabled="true"] {
+  opacity: 0.45;
 }
 .flash {
   position: absolute;

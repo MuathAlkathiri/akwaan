@@ -26,9 +26,11 @@ import {
   BombTurnParamDto,
   CatchBombDto,
   CountBombDto,
+  HeldBombDto,
   NameBombDto,
   OfferBombDto,
   SeenNewsDto,
+  SkipBombDto,
   ThrowBombDto,
 } from './bomb.dto';
 
@@ -109,10 +111,25 @@ export class BombController {
   swap(
     @Phone() phone: string,
     @Param() { turnId }: BombTurnParamDto,
+    @Body() { skipsLeft }: HeldBombDto,
     @Req() request: Request,
   ) {
     return this.ask(request, 'swap', phone, () =>
-      this.game.swap(phone, turnId),
+      this.game.swap(phone, turnId, skipsLeft),
+    );
+  }
+
+  @Post('turns/:turnId/skip')
+  @HttpCode(200)
+  @ApiOperation({ summary: '«تخطي»: another question, twice for each bomb' })
+  skip(
+    @Phone() phone: string,
+    @Param() { turnId }: BombTurnParamDto,
+    @Body() { skipsLeft }: SkipBombDto,
+    @Req() request: Request,
+  ) {
+    return this.ask(request, 'skip', phone, () =>
+      this.game.skip(phone, turnId, skipsLeft),
     );
   }
 
@@ -122,10 +139,11 @@ export class BombController {
   start(
     @Phone() phone: string,
     @Param() { turnId }: BombTurnParamDto,
+    @Body() { skipsLeft }: HeldBombDto,
     @Req() request: Request,
   ) {
     return this.ask(request, 'start', phone, () =>
-      this.game.start(phone, turnId),
+      this.game.start(phone, turnId, skipsLeft),
     );
   }
 
@@ -135,11 +153,11 @@ export class BombController {
   answer(
     @Phone() phone: string,
     @Param() { turnId }: BombTurnParamDto,
-    @Body() { optionId }: AnswerBombDto,
+    @Body() { optionId, skipsLeft }: AnswerBombDto,
     @Req() request: Request,
   ) {
     return this.ask(request, 'answer', phone, () =>
-      this.game.answer(phone, turnId, optionId),
+      this.game.answer(phone, turnId, optionId, skipsLeft),
     );
   }
 

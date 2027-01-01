@@ -100,13 +100,13 @@ export function useBomb() {
   }, []);
 
   const resume = useCallback((open: NonNullable<Me["openTurn"]>) => {
-    const { turnId, count, question, secondsLeft } = open;
+    const { turnId, count, skipsLeft, question, secondsLeft } = open;
     if (open.stage === "throwing" || !question)
       setView({ at: "throw", turnId, count, place: null });
     else
       setView({
         at: "turn",
-        turn: { turnId, count, question },
+        turn: { turnId, count, skipsLeft, question },
         secondsLeft: open.stage === "answering" ? (secondsLeft ?? 0) : null,
       });
   }, []);

@@ -3,10 +3,13 @@ import {
   IsArray,
   IsBoolean,
   IsIn,
+  IsInt,
   IsOptional,
   IsString,
   Matches,
+  Max,
   MaxLength,
+  Min,
   ValidateIf,
 } from 'class-validator';
 import { BOMB_PLACES, BombPlace } from '../domain/bomb-region';
@@ -32,7 +35,24 @@ export class CatchBombDto {
   region!: BombPlace | null;
 }
 
-export class AnswerBombDto {
+/** Which of a turn's questions is meant: how many skips were left with it. */
+export class HeldBombDto {
+  /** Not said by pages opened before there were skips. */
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(20)
+  skipsLeft?: number;
+}
+
+export class SkipBombDto {
+  @IsInt()
+  @Min(1)
+  @Max(20)
+  skipsLeft!: number;
+}
+
+export class AnswerBombDto extends HeldBombDto {
   /** `null` when the seven seconds ran out. */
   @ValidateIf(given)
   @IsString()

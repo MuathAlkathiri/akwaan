@@ -7,13 +7,15 @@ import {
 } from "@/features/live-game-session/match/components/stage/bomb-dial";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { cn } from "@/lib/utils";
-import { bombApi, type Turn, type Verdict } from "../bomb.api";
+import { bombApi, bombCode, type Turn, type Verdict } from "../bomb.api";
 import { sounds } from "../sound";
 import styles from "../bomb.module.css";
 
 const TOTAL = 7;
 /** A picture slower than this may not come at all. */
 const PICTURE_PATIENCE = 7000;
+/** A tap this soon is the second half of the one that brought the question. */
+const FIRST_LOOK = 0.4;
 
 const pictureOf = ({ question }: Pick<Turn, "question">) =>
   question.imageUrl ? getMediaUrl(question.imageUrl) : "";
@@ -59,8 +61,9 @@ export function TurnScreen({
   onVerdict: (turnId: string, verdict: Verdict) => void;
   onFailed: (cause: unknown) => void;
 }) {
-  /** The caught one, or the one it was swapped for. */
-  const [{ turnId, question }, setTurn] = useState(caught);
+  /** The caught one, or the one it was changed for. */
+  const [turn, setTurn] = useState(caught);
+  const { turnId, question, skipsLeft } = turn;
   const picture = pictureOf({ question });
   const [hasPicture, setHasPicture] = useState(!!picture);
   const [slow, setSlow] = useState(false);
@@ -82,34 +85,38 @@ export function TurnScreen({
     };
   }, []);
 
+  /** Shows a question once all of it is here, and its clock runs from there. */
+  const begin = useCallback(async (dealt: Turn, running: number | null) => {
+    setSlow(false);
+    const slowly = setTimeout(() => setSlow(true), 900);
+    try {
+      let now = dealt;
+      let here = await loadPicture(pictureOf(now));
+      if (!here) {
+        // Before the clock another question can take its place; after it, the
+        // same picture gets one more try.
+        if (running === null) now = await bombApi.swap(now);
+        here = await loadPicture(pictureOf(now));
+      }
+      if (!alive.current) return;
+      setTurn(now);
+      setHasPicture(here && !!pictureOf(now));
+      const seconds = running ?? (await bombApi.start(now)).seconds ?? TOTAL;
+      setLeft(seconds);
+      setEndsAt(performance.now() + seconds * 1000);
+    } catch (cause) {
+      if (alive.current) heard.current.onFailed(cause);
+    } finally {
+      clearTimeout(slowly);
+    }
+  }, []);
+
   const began = useRef(false);
   useEffect(() => {
     if (began.current) return;
     began.current = true;
-    const slowly = setTimeout(() => setSlow(true), 900);
-    void (async () => {
-      try {
-        let now = caught;
-        let here = await loadPicture(pictureOf(now));
-        if (!here) {
-          // Before the clock another question can take its place; after it, the
-          // same picture gets one more try.
-          if (secondsLeft === null) now = await bombApi.swap(caught);
-          here = await loadPicture(pictureOf(now));
-          if (!alive.current) return;
-          setTurn(now);
-        }
-        setHasPicture(here && !!pictureOf(now));
-        const seconds =
-          secondsLeft ?? (await bombApi.start(now.turnId)).seconds ?? TOTAL;
-        setEndsAt(performance.now() + seconds * 1000);
-      } catch (cause) {
-        if (alive.current) heard.current.onFailed(cause);
-      } finally {
-        clearTimeout(slowly);
-      }
-    })();
-  }, [caught, secondsLeft]);
+    void begin(caught, secondsLeft);
+  }, [begin, caught, secondsLeft]);
 
   /** The page itself breaks: every piece drops off the screen. */
   const breakApart = useCallback(async () => {
@@ -148,7 +155,7 @@ export function TurnScreen({
       answered.current = true;
       setChosen(optionId);
       try {
-        const result = await bombApi.answer(turnId, optionId);
+        const result = await bombApi.answer(turn, optionId);
         if (!alive.current) return;
         setVerdict(result);
         const pause = (ms: number) =>
@@ -168,8 +175,23 @@ export function TurnScreen({
         if (alive.current) heard.current.onFailed(cause);
       }
     },
-    [breakApart, turnId],
+    [breakApart, turn, turnId],
   );
+
+  const skip = async () => {
+    if (answered.current || left > TOTAL - FIRST_LOOK) return;
+    // The clock stops here: the next question has one of its own.
+    setEndsAt(null);
+    try {
+      const next = await bombApi.skip(turn);
+      if (alive.current) await begin(next, null);
+    } catch (cause) {
+      if (!alive.current) return;
+      // It came after the time was over: hear how the turn ended.
+      if (bombCode(cause) === "BOMB_TURN_OVER") void answer(null);
+      else heard.current.onFailed(cause);
+    }
+  };
 
   // A timer, not the drawing, ends it: a hidden page draws nothing.
   useEffect(() => {
@@ -260,6 +282,17 @@ export function TurnScreen({
               </button>
             ))}
           </div>
+          {!!skipsLeft && (
+            <button
+              type="button"
+              className={styles.skip}
+              data-piece=""
+              aria-disabled={chosen !== null || verdict !== null}
+              onClick={() => void skip()}
+            >
+              تخطي {skipsLeft}
+            </button>
+          )}
         </>
       )}
       <div className={styles.flash} aria-hidden />
