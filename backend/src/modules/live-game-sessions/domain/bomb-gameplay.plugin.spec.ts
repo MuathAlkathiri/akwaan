@@ -492,6 +492,92 @@ describe('Bomb gameplay rules', () => {
       ]);
     });
 
+    describe('a question asked with something taken off its picture', () => {
+      const WHOLE = '/uploads/a-whole.webp';
+      const state = {
+        ...runtimeState,
+        questionsJson: JSON.stringify([
+          {
+            id: 'q1',
+            prompt: items[0].prompt,
+            items: [
+              { ...items[0], revealUrl: WHOLE },
+              { ...items[1], revealUrl: '/uploads/b-whole.webp' },
+            ],
+          },
+        ]),
+      };
+      const act = (
+        type: string,
+        payload: GameplayCommandPayload = {},
+        runtime: GameplayModeState = state,
+      ) =>
+        BOMB_GAMEPLAY_PLUGIN.handleCommand(
+          { sessionId: 's', runtimeId: 'r', activeTeamId: 'team-a', now: NOW },
+          { type, payload, runtimeState: runtime, roundState: round() },
+        );
+      /** All that any screen is sent, a reloaded one included. */
+      const sent = (runtime: GameplayModeState, asked: GameplayModeState) =>
+        JSON.stringify([
+          BOMB_GAMEPLAY_PLUGIN.projectRuntimeState(runtime),
+          BOMB_GAMEPLAY_PLUGIN.projectRoundState(asked),
+          BOMB_GAMEPLAY_PLUGIN.upcomingMedia!(runtime, asked, 5),
+        ]);
+
+      it('keeps the whole one from every screen while it is open', () => {
+        const first = BOMB_GAMEPLAY_PLUGIN.createInitialRoundState!({
+          runtimeState: state,
+        } as never);
+        expect(sent(state, first)).toContain('/uploads/a.webp');
+        expect(sent(state, first)).toContain('/uploads/b.webp');
+        expect(sent(state, first)).not.toContain('whole');
+        const missed = act('submit-answer', { answer: 'خطأ' });
+        expect(sent(missed.runtimeState, missed.roundState)).not.toContain(
+          'whole',
+        );
+        expect(JSON.stringify(missed.eventPayload)).not.toContain('whole');
+      });
+
+      it.each([
+        ['a right answer', 'submit-answer', { answer: 'ميسي' }],
+        ['a skip', 'skip', {}],
+        ['the boom', 'expire-team', {}],
+      ])('tells it with the answer, after %s', (_, type, payload) => {
+        const result = act(type, payload);
+        expect(outcomeOf(result.runtimeState)).toMatchObject({
+          itemIndex: 0,
+          correctAnswer: 'ميسي',
+          revealUrl: WHOLE,
+        });
+        // The question that is next keeps its own.
+        expect(sent(result.runtimeState, result.roundState)).not.toContain(
+          'b-whole',
+        );
+      });
+
+      it('keeps it when the clock ran out before the question was used', () => {
+        const justShown = new Date(NOW.getTime() - 100).toISOString();
+        const result = BOMB_GAMEPLAY_PLUGIN.handleCommand(
+          {
+            sessionId: 's',
+            runtimeId: 'r',
+            activeTeamId: 'team-a',
+            now: NOW,
+            clockRanOutAt: NOW,
+          },
+          {
+            type: 'expire-team',
+            payload: {},
+            runtimeState: { ...state, itemVisibleFrom: justShown },
+            roundState: round(),
+          },
+        );
+        expect(sent(result.runtimeState, result.roundState)).not.toContain(
+          'whole',
+        );
+      });
+    });
+
     it('the outcome survives runtime validation', () => {
       const result = runAt('skip');
       expect(

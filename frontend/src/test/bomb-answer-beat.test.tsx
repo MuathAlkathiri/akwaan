@@ -407,6 +407,98 @@ describe("the big screen in the beat", () => {
   });
 });
 
+describe("a picture asked with something taken off it", () => {
+  const WHOLE_URL = "https://media.test/whole.webp";
+  /** The server tells the whole one with the answer. */
+  const whole = (runtime: GameplayRuntimeSnapshot, over = {}) => {
+    const state = runtime.modeState as Record<string, unknown>;
+    state.lastOutcomeJson = JSON.stringify({
+      ...JSON.parse(String(state.lastOutcomeJson)),
+      revealUrl: WHOLE_URL,
+      ...over,
+    });
+    return runtime;
+  };
+  let width: { mockRestore: () => void };
+  beforeEach(() => {
+    decoded.add(WHOLE_URL);
+    width = vi
+      .spyOn(HTMLImageElement.prototype, "naturalWidth", "get")
+      .mockReturnValue(800);
+  });
+  afterEach(() => width.mockRestore());
+
+  it.each<[Outcome]>([["correct"], ["skipped"]])(
+    "is whole on the big screen after a %s question, then the next one is as asked",
+    async (outcome) => {
+      const view = render(tv(before()));
+      await pass(0);
+      expect(asked).not.toContain(WHOLE_URL);
+      view.rerender(tv(whole(inBeat(outcome))));
+      // Until it is here the asked one stays: never an empty place.
+      expect(shownPicture()).toHaveAttribute("src", OLD_URL);
+      await pass(1);
+      expect(shownPicture()).toHaveAttribute("src", WHOLE_URL);
+      expect(screen.getByTestId("play-title")).toHaveTextContent(OLD);
+      await pass(BEAT_MS);
+      expect(shownPicture()).toHaveAttribute("src", NEW_URL);
+    },
+  );
+
+  it("keeps the asked one when the whole one is late", async () => {
+    decoded.delete(WHOLE_URL);
+    const view = render(tv(before()));
+    await pass(0);
+    view.rerender(tv(whole(inBeat("correct"))));
+    await pass(BEAT_MS - 1);
+    expect(shownPicture()).toHaveAttribute("src", OLD_URL);
+    // And it holds nobody: the next question is on time.
+    await pass(1);
+    expect(shownPicture()).toHaveAttribute("src", NEW_URL);
+  });
+
+  it("is whole under the boom", async () => {
+    const boom = whole(
+      runtimeOn(1, {
+        prompt: OLD,
+        url: OLD_URL,
+        phase: "boom",
+        modeState: { lastOutcomeJson: beatState("correct").lastOutcomeJson },
+      }),
+      { outcome: "timeout", boom: true },
+    );
+    render(tv(boom));
+    await pass(1);
+    expect(shownPicture()).toHaveAttribute("src", WHOLE_URL);
+  });
+
+  it("is whole on the phone that held it, and loaded by no other", async () => {
+    const view = render(phone(before(ACTIONS), "p-a"));
+    await pass(0);
+    view.rerender(phone(whole(inBeat("correct")), "p-a"));
+    await pass(1);
+    expect(screen.getByTestId("bomb-phone-image")).toHaveAttribute(
+      "src",
+      WHOLE_URL,
+    );
+    view.unmount();
+
+    // The same phone, opened again inside the beat.
+    const again = render(phone(whole(inBeat("correct")), "p-a"));
+    await pass(1);
+    expect(screen.getByTestId("bomb-phone-image")).toHaveAttribute(
+      "src",
+      WHOLE_URL,
+    );
+    again.unmount();
+
+    asked = [];
+    render(phone(whole(inBeat("correct")), "p-b"));
+    await pass(1);
+    expect(asked).not.toContain(WHOLE_URL);
+  });
+});
+
 describe("the phones in the beat", () => {
   it("shows the skipping holder the answer, takes nothing, then opens the new question", async () => {
     const gameplayCommand = vi.fn();

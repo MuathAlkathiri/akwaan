@@ -359,6 +359,94 @@ describe("«قنبلة أكوان»", () => {
     });
   });
 
+  describe("a picture with something taken off it", () => {
+    const ASKED = "https://media.test/asked.webp";
+    const WHOLE = "https://media.test/whole.webp";
+    const NEXT = "https://media.test/next.webp";
+    const hidden = { ...QUESTION, imageUrl: ASKED, partial: true };
+    let loaded: string[];
+    let lost: string[];
+    const picture = () =>
+      document.querySelector("img[data-piece]")?.getAttribute("src");
+    const look = () => new Promise((done) => setTimeout(done, 450));
+    beforeEach(() => {
+      loaded = [];
+      lost = [];
+      vi.stubGlobal(
+        "Image",
+        class {
+          onload?: () => void;
+          onerror?: () => void;
+          set src(url: string) {
+            loaded.push(url);
+            queueMicrotask(() =>
+              lost.includes(url) ? this.onerror?.() : this.onload?.(),
+            );
+          }
+        },
+      );
+      replies["/bomb/turns"] = {
+        turnId: "u1",
+        count: 13,
+        skipsLeft: 2,
+        question: hidden,
+      };
+    });
+
+    it.each(["survived", "blew-up"])(
+      "is whole in the same place once it %s, and not before",
+      async (outcome) => {
+        replies["/bomb/turns/u1/answer"] = {
+          ...verdict(outcome),
+          revealUrl: WHOLE,
+        };
+        await catchIt();
+        const box = document.querySelector("img[data-piece]");
+        expect(picture()).toBe(ASKED);
+        expect(loaded).toEqual([ASKED]);
+        press("حصان");
+        await waitFor(() => expect(picture()).toBe(WHOLE));
+        expect(document.querySelector("img[data-piece]")).toBe(box);
+        await at(outcome === "survived" ? "throw" : "blew-up");
+      },
+    );
+
+    it("stays as it was asked when the whole one is lost", async () => {
+      lost = [WHOLE];
+      replies["/bomb/turns/u1/answer"] = {
+        ...verdict("survived"),
+        revealUrl: WHOLE,
+      };
+      await catchIt();
+      press("حصان");
+      await waitFor(() => expect(loaded).toContain(WHOLE));
+      expect(picture()).toBe(ASKED);
+      await at("throw");
+    });
+
+    it("is whole for a moment after a skip, which takes no other press", async () => {
+      replies["/bomb/turns/u1/skip"] = {
+        turnId: "u1",
+        count: 13,
+        skipsLeft: 1,
+        question: { ...QUESTION, prompt: "سؤال ثاني", imageUrl: NEXT },
+        skippedRevealUrl: WHOLE,
+      };
+      await catchIt();
+      await look();
+      const skip = screen.getByRole("button", { name: "تخطي 2" });
+      fireEvent.click(skip);
+      fireEvent.click(skip);
+      press("حصان");
+      await waitFor(() => expect(picture()).toBe(WHOLE));
+      expect(screen.getByText(QUESTION.prompt)).toBeVisible();
+      await screen.findByText("سؤال ثاني");
+      expect(picture()).toBe(NEXT);
+      expect(asked("/bomb/turns/u1/skip")).toHaveLength(1);
+      expect(asked("/bomb/turns/u1/answer")).toHaveLength(0);
+    });
+  });
+
   it("goes off when seven seconds pass with no answer", async () => {
     replies["/bomb/turns/u1/start"] = { seconds: 0.2 };
     replies["/bomb/turns/u1/answer"] = verdict("blew-up");

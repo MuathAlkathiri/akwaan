@@ -55,6 +55,8 @@ export interface BombAuthoredItem {
     type?: string;
     assets?: Array<{ url?: string; altText?: string }>;
   };
+  /** The picture with nothing taken off it, for after the answer. */
+  revealMedia?: BombAuthoredItem['media'];
   answerPayload?: {
     mode?: string;
     acceptedAnswers?: string[];
@@ -100,6 +102,11 @@ export interface BombRuntimeItem {
   imageUrl: string;
   altText: string;
   acceptedAnswers: string[];
+  /**
+   * The whole picture, which takes the asked one's place once the question is
+   * closed. It shows the answer: private until then, like the answers.
+   */
+  revealUrl?: string;
   /** Answered with a country or a currency: no other one may win it. */
   rivals?: SpokenRivals;
   /** Its picture loses its colours until the answer is out. */
@@ -171,6 +178,18 @@ function mediaOf(
     },
     media: { type: 'none' },
   };
+}
+
+/** The whole picture behind one that was asked with something taken off. */
+function revealUrlOf(
+  item: BombAuthoredItem,
+  asked: BombRuntimeMedia,
+): string | undefined {
+  const url =
+    item.revealMedia?.type === ContentMediaType.IMAGE
+      ? item.revealMedia.assets?.[0]?.url?.trim()
+      : undefined;
+  return asked.type === 'image' && url && url !== asked.url ? url : undefined;
 }
 
 /** One coded reason an authored Bomb item cannot be played. */
@@ -263,6 +282,7 @@ export function readBombItem(
   }
 
   const rivals = spokenRivalsOf(acceptedAnswers, item.drawTags);
+  const revealUrl = revealUrlOf(item, media);
   return {
     problems: [],
     value: {
@@ -271,6 +291,7 @@ export function readBombItem(
       imageUrl: media.type === 'image' ? (media.url ?? '') : '',
       altText: media.altText ?? '',
       acceptedAnswers,
+      ...(revealUrl ? { revealUrl } : {}),
       ...(rivals ? { rivals } : {}),
       ...(item.grey && media.type === 'image' ? { grey: true as const } : {}),
     },

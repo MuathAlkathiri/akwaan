@@ -8,6 +8,7 @@ import {
   familyBankBrief,
   familyBankClaims,
   familyBankLibraryNames,
+  familyBankMediaIntents,
   familyBankRationale,
   familyBankSubjectCheck,
   nestedOptionPair,
@@ -1481,6 +1482,48 @@ describe('parseFamilyBank: what the picture of an entry must show (عالم ال
     expect(parseFamilyBank([entry(photo)], MC)).toEqual({
       error: expect.stringContaining('picture') as string,
     });
+  });
+});
+
+describe('the whole picture behind one with something taken off it', () => {
+  const at = (name: string) => ({
+    url: `https://media.playakwaan.com/${name}.webp`,
+    pageUrl: 'https://www.fut.gg/players/1/',
+    licence: 'unknown',
+  });
+  const entry = (over: Record<string, unknown>) => ({
+    key: 'card-1',
+    brief: 'بطاقة في FIFA 19.',
+    ...over,
+  });
+  const error = { error: expect.stringContaining('wholePicture') as string };
+
+  it('is written as what the reveal shows, and never as the question’s own', () => {
+    const pair = { picture: at('asked'), wholePicture: at('whole') };
+    const bank = parseFamilyBank([entry(pair)], MC);
+    expect(bank).toEqual({ entries: [entry(pair)] });
+    const [read] = (bank as { entries: FamilyBankEntry[] }).entries;
+    const draft = applyFamilyBankEntry({}, read, 'seed');
+    expect(draft.revealMedia).toEqual({
+      type: 'image',
+      assets: [{ url: pair.wholePicture.url }],
+    });
+    expect(draft).not.toHaveProperty('media');
+    expect(JSON.stringify(familyBankMediaIntents(read))).not.toContain('whole');
+    expect(familyBankBrief(read)).not.toContain('whole');
+  });
+
+  it('leaves every other entry without one', () => {
+    const draft = applyFamilyBankEntry({}, entry({ picture: at('a') }), 'seed');
+    expect(draft).not.toHaveProperty('revealMedia');
+  });
+
+  it.each([
+    ['one alone', { wholePicture: at('whole') }],
+    ['the asked one again', { picture: at('a'), wholePicture: at('a') }],
+    ['half of one', { picture: at('a'), wholePicture: { url: 'x' } }],
+  ])('refuses %s', (_what, pictures) => {
+    expect(parseFamilyBank([entry(pictures)], MC)).toEqual(error);
   });
 });
 
