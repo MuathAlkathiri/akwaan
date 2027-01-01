@@ -14,6 +14,10 @@ import styles from "../bomb.module.css";
 const TOTAL = 7;
 /** A picture slower than this may not come at all. */
 const PICTURE_PATIENCE = 7000;
+/** How long the end of a question waits for its whole picture. */
+const WHOLE_PATIENCE = 500;
+/** How long a skipped question stays once it is whole. */
+const SKIPPED_LOOK = 700;
 /** A tap this soon is the second half of the one that brought the question. */
 const FIRST_LOOK = 0.4;
 
@@ -21,11 +25,14 @@ const pictureOf = ({ question }: Pick<Turn, "question">) =>
   question.imageUrl ? getMediaUrl(question.imageUrl) : "";
 
 /** Fully drawn and ready, or false when it would not come. */
-function loadPicture(url: string): Promise<boolean> {
+function loadPicture(
+  url: string,
+  patience = PICTURE_PATIENCE,
+): Promise<boolean> {
   if (!url) return Promise.resolve(true);
   return new Promise((done) => {
     const picture = new Image();
-    const timer = setTimeout(() => done(false), PICTURE_PATIENCE);
+    const timer = setTimeout(() => done(false), patience);
     const settle = (ok: boolean) => {
       clearTimeout(timer);
       done(ok);
@@ -41,6 +48,8 @@ function loadPicture(url: string): Promise<boolean> {
     picture.src = url;
   });
 }
+
+const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 export const isStill = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -66,6 +75,11 @@ export function TurnScreen({
   const { turnId, question, skipsLeft } = turn;
   const picture = pictureOf({ question });
   const [hasPicture, setHasPicture] = useState(!!picture);
+  /** The picture with nothing taken off it, once the question is settled. */
+  const [whole, setWhole] = useState<string | null>(null);
+  /** Skipped, and standing still until its picture has been seen whole. */
+  const [leaving, setLeaving] = useState(false);
+  const isLeaving = useRef(false);
   const [slow, setSlow] = useState(false);
   /** When the clock ends, on this phone's own clock. */
   const [endsAt, setEndsAt] = useState<number | null>(null);
@@ -83,6 +97,15 @@ export function TurnScreen({
     return () => {
       alive.current = false;
     };
+  }, []);
+
+  /** Puts the whole picture in the asked one's place, if it comes in time. */
+  const makeWhole = useCallback(async (address?: string | null) => {
+    if (!address) return false;
+    const url = getMediaUrl(address);
+    const here = await loadPicture(url, WHOLE_PATIENCE);
+    if (here && alive.current) setWhole(url);
+    return here;
   }, []);
 
   /** Shows a question once all of it is here, and its clock runs from there. */
@@ -158,15 +181,15 @@ export function TurnScreen({
         const result = await bombApi.answer(turn, optionId);
         if (!alive.current) return;
         setVerdict(result);
-        const pause = (ms: number) =>
-          new Promise((done) => setTimeout(done, ms));
         if (result.outcome === "survived") {
           sounds.right();
+          await makeWhole(result.revealUrl);
           await pause(150);
           sounds.fling();
           await pause(600);
         } else {
           sounds.wrong();
+          await makeWhole(result.revealUrl);
           await pause(700);
           if (alive.current) await breakApart();
         }
@@ -175,16 +198,28 @@ export function TurnScreen({
         if (alive.current) heard.current.onFailed(cause);
       }
     },
-    [breakApart, turn, turnId],
+    [breakApart, makeWhole, turn, turnId],
   );
 
   const skip = async () => {
-    if (answered.current || left > TOTAL - FIRST_LOOK) return;
+    if (answered.current || isLeaving.current || left > TOTAL - FIRST_LOOK)
+      return;
+    isLeaving.current = true;
+    setLeaving(!!question.partial);
     // The clock stops here: the next question has one of its own.
     setEndsAt(null);
     try {
       const next = await bombApi.skip(turn);
-      if (alive.current) await begin(next, null);
+      if (next.skippedRevealUrl) {
+        // On its way while the skipped one is looked at.
+        void loadPicture(pictureOf(next));
+        if (await makeWhole(next.skippedRevealUrl)) await pause(SKIPPED_LOOK);
+      }
+      if (!alive.current) return;
+      isLeaving.current = false;
+      setLeaving(false);
+      setWhole(null);
+      await begin(next, null);
     } catch (cause) {
       if (!alive.current) return;
       // It came after the time was over: hear how the turn ended.
@@ -212,7 +247,8 @@ export function TurnScreen({
     return () => clearTimeout(timer);
   }, [endsAt, answer]);
 
-  const running = endsAt !== null;
+  const running = endsAt !== null || leaving;
+  const closed = chosen !== null || verdict !== null || leaving;
   const survived = verdict?.outcome === "survived";
   const dead = verdict?.outcome === "blew-up";
   const seconds = dead ? 0 : Math.ceil(left);
@@ -231,7 +267,7 @@ export function TurnScreen({
               seconds={seconds}
               share={dead ? 0 : left / TOTAL}
               hurry={seconds <= 3}
-              still={survived || (chosen !== null && !dead)}
+              still={survived || leaving || (chosen !== null && !dead)}
             />
           ) : (
             <BombMark className={cn("size-full", styles.sway)} />
@@ -248,7 +284,7 @@ export function TurnScreen({
           {hasPicture && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={picture}
+              src={whole ?? picture}
               alt=""
               className={styles.picture}
               data-piece=""
@@ -277,8 +313,10 @@ export function TurnScreen({
                         : "chosen"
                       : undefined
                 }
-                aria-disabled={chosen !== null || verdict !== null}
-                onClick={() => void answer(id)}
+                aria-disabled={closed}
+                onClick={() => {
+                  if (!isLeaving.current) void answer(id);
+                }}
               >
                 {text}
               </button>
@@ -289,7 +327,7 @@ export function TurnScreen({
               type="button"
               className={styles.skip}
               data-piece=""
-              aria-disabled={chosen !== null || verdict !== null}
+              aria-disabled={closed}
               onClick={() => void skip()}
             >
               تخطي {skipsLeft}

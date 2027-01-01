@@ -1234,6 +1234,16 @@ whole file into a prompt.
 - decision: تُعرض بطاقة قديمة لأي لاعب مشهور ويُسأل عن جزئها، أو يُشال منها التقييم ويُسأل عنه. بدون أسعار.
 - note: وافق المالك في 2026-12-31 على تحميل نحو 12 صورة من FUT.GG للتجربة فقط («إيه، حمّلها»). وفي 2027-01-01 وافق على تنزيل الباقي («نزل كل اللي باقي») وعلى رفع الـ221 صورة. ثم وافق على فتح العوائل الثلاث («إيه، افتحها»). البيانات والمستبعد في `content-sources/video-games/fifa/DATA.md`.
 
+### D-145 · الصورة الناقصة ترجع كاملة بعد الجواب
+
+- date: 2027-01-01
+- type: rule
+- status: active
+- supersedes: none
+- enforced: `bomb-gameplay.plugin.spec.ts`؛ `closest-gameplay.plugin.spec.ts`؛ `akwaan-bomb.integration-spec.ts` (الكاملة ما تنرسل قبل الجواب)؛ `bomb-answer-beat.test.tsx`؛ `closest-media.test.tsx`؛ `bomb-page.test.tsx`
+- decision: أي بطاقة انشال منها شي (الريت أو اللاعب) تظهر كاملة بمكانها بعد ما ينتهي السؤال: صح، خطأ، تخطي، أو انفجار. في «مين أقرب» والقنبلة و«قنبلة أكوان».
+- note: كلام المالك: «خلينا نعرض الشي الناقص مع الكشف بعد ماتتم الاجابه». الصورة الكاملة تنكتب في `wholePicture` بالبنك (`revealMedia` في السؤال)، وفي `reveal` لأسئلة «قنبلة أكوان».
+
 ---
 
 ## Open questions for the owner

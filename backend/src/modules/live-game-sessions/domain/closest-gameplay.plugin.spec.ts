@@ -639,6 +639,48 @@ describe('Closest gameplay', () => {
         ),
       ) as { media: unknown };
 
+    describe('a picture asked with something taken off it', () => {
+      const asked = {
+        type: ContentMediaType.IMAGE,
+        assets: [{ url: 'https://cdn/no-rating.webp' }],
+      };
+      const shown = (phase: string, media: unknown = asked) => {
+        const state = { ...runtimeWithItemMedia(media), phase };
+        const views = [
+          CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(state),
+          ...(['a', 'b'] as const).map((teamId) =>
+            CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(state, {
+              participantId: `${teamId}1`,
+              teamId,
+            } as never),
+          ),
+        ];
+        return {
+          all: JSON.stringify(views),
+          item: JSON.parse(String(views[0].currentItemJson)) as {
+            media: unknown;
+            revealMedia?: unknown;
+          },
+        };
+      };
+
+      it('sends the whole one to nobody while the question is open', () => {
+        expect(shown('collecting').all).toContain('no-rating.webp');
+        expect(shown('collecting').all).not.toContain('answer.webp');
+      });
+
+      it('sends it beside the asked one at the reveal', () => {
+        expect(shown('revealed').item).toMatchObject({
+          media: { url: 'https://cdn/no-rating.webp' },
+          revealMedia: { type: 'image', url: 'https://cdn/answer.webp' },
+        });
+      });
+
+      it('has none for a question without a picture', () => {
+        expect(shown('revealed', null).item).not.toHaveProperty('revealMedia');
+      });
+    });
+
     it('points the phone at the layers of a colour part, and says nothing of the colour', () => {
       const state = runtimeWithItemMedia(null);
       const items = JSON.parse(state.itemsJson) as Record<string, unknown>[];

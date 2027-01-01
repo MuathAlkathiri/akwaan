@@ -13,6 +13,11 @@ export interface BombLastOutcome {
   outcome: "correct" | "wrong" | "skipped" | "timeout";
   /** Once the question is closed: right, skipped, or the final boom. */
   correctAnswer?: string;
+  /**
+   * The whole picture of a question asked with something taken off it. The
+   * server sends it with the answer and never before.
+   */
+  revealUrl?: string;
   resolvedAt: string;
 }
 
@@ -84,6 +89,9 @@ export function parseBombLastOutcome(
       outcome: value.outcome,
       ...(typeof value.correctAnswer === "string" && value.correctAnswer.trim()
         ? { correctAnswer: value.correctAnswer.trim() }
+        : {}),
+      ...(typeof value.revealUrl === "string" && value.revealUrl
+        ? { revealUrl: value.revealUrl }
         : {}),
       resolvedAt: value.resolvedAt,
     };

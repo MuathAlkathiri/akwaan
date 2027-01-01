@@ -161,6 +161,8 @@ interface BombRuntimeQuestion {
     imageUrl?: string;
     altText?: string;
     acceptedAnswers: string[];
+    /** The whole picture, for after the answer (`BombRuntimeItem`). */
+    revealUrl?: string;
     rivals?: SpokenRivals;
     /** Shown in black and white while asked; its colours come with the answer. */
     grey?: boolean;
@@ -242,6 +244,12 @@ export interface BombLastOutcome {
   teamId: string | null;
   outcome: 'correct' | 'wrong' | 'skipped' | 'timeout';
   correctAnswer?: string;
+  /**
+   * The whole picture of a question asked with something taken off it. It
+   * shows the answer, so it travels exactly when `correctAnswer` does, and no
+   * screen is told to load it earlier.
+   */
+  revealUrl?: string;
   resolvedAt: string;
   /**
    * The clock ran out and ended the challenge. The room holds on this outcome
@@ -251,6 +259,7 @@ export interface BombLastOutcome {
 }
 
 function lastOutcomeJson(
+  runtime: GameplayModeState,
   round: GameplayModeState,
   teamId: string | undefined,
   outcome: BombLastOutcome['outcome'],
@@ -263,13 +272,20 @@ function lastOutcomeJson(
   } = {},
 ): string {
   const accepted = JSON.parse(String(round.answersJson)) as string[];
+  const closed = outcome !== 'wrong' && !unspent;
+  const revealUrl = closed
+    ? questions(runtime).find((entry) => entry.id === round.questionId)?.items[
+        Number(round.itemIndex)
+      ]?.revealUrl
+    : undefined;
   const value: BombLastOutcome = {
     itemIndex: Number(round.itemIndex),
     teamId: teamId ?? null,
     outcome,
-    ...(outcome !== 'wrong' && !unspent && typeof accepted[0] === 'string'
+    ...(closed && typeof accepted[0] === 'string'
       ? { correctAnswer: accepted[0] }
       : {}),
+    ...(revealUrl ? { revealUrl } : {}),
     resolvedAt: (now ?? new Date()).toISOString(),
     ...(final ? { boom: true as const } : {}),
   };
@@ -1317,6 +1333,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
                 ),
           ),
           lastOutcomeJson: lastOutcomeJson(
+            command.runtimeState,
             round,
             _context.activeTeamId,
             'timeout',
@@ -1412,6 +1429,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             'skipped',
           ).outcomeHistoryJson,
           lastOutcomeJson: lastOutcomeJson(
+            command.runtimeState,
             round,
             _context.activeTeamId,
             'skipped',
@@ -1503,6 +1521,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               },
             ).outcomeHistoryJson,
             lastOutcomeJson: lastOutcomeJson(
+              command.runtimeState,
               round,
               _context.activeTeamId,
               'correct',
@@ -1514,6 +1533,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             // private log records only completed items.
             ...command.runtimeState,
             lastOutcomeJson: lastOutcomeJson(
+              command.runtimeState,
               round,
               _context.activeTeamId,
               'wrong',

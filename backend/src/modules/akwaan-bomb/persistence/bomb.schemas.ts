@@ -17,6 +17,8 @@ export interface HeldQuestion {
   options: string[];
   correct: number;
   picture?: string;
+  /** The whole picture: told once this question is settled. */
+  reveal?: string;
 }
 
 /** Who threw it. Nobody: مقمق did. */
@@ -97,6 +99,10 @@ export class Bomb {
   @Prop({ type: Number })
   skipped?: number;
 
+  /** The whole picture of the one skipped last, for a press sent twice. */
+  @Prop({ type: String })
+  skippedReveal?: string;
+
   /** Its seconds are running. Until then the page is still loading it. */
   @Prop({ type: Boolean })
   started?: boolean;
@@ -145,6 +151,10 @@ export class BombTurn {
   /** The right option's place, told once it is over. */
   @Prop({ type: Number })
   correct?: number;
+
+  /** The whole picture of its question, told with `correct`. */
+  @Prop({ type: String })
+  reveal?: string;
 
   @Prop({ type: Object })
   moved?: RegionPlace;

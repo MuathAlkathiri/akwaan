@@ -182,6 +182,12 @@ export interface FamilyBankEntry {
    */
   picture?: PinnedMedia;
   /**
+   * The same picture with nothing taken off it, when `picture` hides what is
+   * asked (a card without its rating). Written as the item's `revealMedia`:
+   * the room sees it once the answer is settled.
+   */
+  wholePicture?: PinnedMedia;
+  /**
    * «مين أقرب»: the exact recording the question is about. It plays only how
    * the sound begins; the whole of it is heard at the reveal, and its length
    * is the answer (`reveal-sound.ts`).
@@ -402,6 +408,14 @@ export function parseFamilyBank(
       return {
         error: `${at} (${key}) needs a picture of {url, pageUrl, licence, author?} with https addresses`,
       };
+    const wholePicture = pinnedMediaOf(value.wholePicture);
+    if (
+      value.wholePicture !== undefined &&
+      (!wholePicture || !picture || wholePicture.url === picture.url)
+    )
+      return {
+        error: `${at} (${key}) needs a wholePicture like its picture, at another address, and only beside one`,
+      };
     const sound = familyBankSoundOf(value.sound);
     if (
       value.sound !== undefined &&
@@ -437,6 +451,7 @@ export function parseFamilyBank(
         ? { pictureHides: pictureHides as string[] }
         : {}),
       ...(picture ? { picture } : {}),
+      ...(wholePicture ? { wholePicture } : {}),
       ...(sound ? { sound } : {}),
       ...(colourTargetPart ? { colourTargetPart } : {}),
     };
@@ -1380,6 +1395,11 @@ export function applyFamilyBankEntry(
       },
     };
   }
+  if (entry.wholePicture)
+    next.revealMedia = {
+      type: 'image',
+      assets: [{ url: entry.wholePicture.url }],
+    };
   if (entry.colourTargetPart)
     next.metadata = {
       ...(next.metadata as Record<string, unknown> | undefined),
