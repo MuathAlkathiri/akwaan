@@ -4,6 +4,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { AiProvider } from '../../ai-agent/domain/ai-provider.interface';
 import { mentionsIsrael } from '../../world-content/domain/banned-mentions.policy';
+import { DRAW_ARTISTS_FIELD } from '../../world-content/domain/draw-people';
 import {
   SONG_DRAW_TAG_PREFIX,
   songTagsOf,
@@ -29,6 +30,7 @@ import { FAMILY_AUDIO_SLOT_KEY } from '../domain/media-requirements';
 import { coverPool, type CoverSinger } from '../domain/song-covers';
 import { COVER_SINGERS } from '../domain/song-covers.data';
 import { SONG_PHRASE_COUNTS } from '../domain/song-phrase-counts.data';
+import { SongSingers } from '../domain/song-singers';
 import { songFameScore } from '../domain/song-sources';
 import {
   HAND_FED_FAMILY_KEYS,
@@ -36,6 +38,7 @@ import {
   SONG_SOUND_FAMILIES,
   SONG_SOUND_FAMILY_KEYS,
   answerPlaces,
+  bySinger,
   fairOrder,
   fillOthers,
   leastPlayed,
@@ -43,6 +46,8 @@ import {
   pickPrompt,
   pickTokens,
   readPicks,
+  singerUsesOf,
+  songSetKey,
   songSoundEntityId,
   songSoundQuestion,
   songSoundTags,
@@ -52,6 +57,7 @@ import {
   yearSpan,
   type PickRequest,
   type PoolSong,
+  type SingerSpread,
   type SongContext,
   type SongKind,
   type SongPhraseCount,
@@ -106,6 +112,41 @@ interface StoredPlan {
   mediaPlan?: Array<{
     provenance?: { provider?: string; clip?: { startSeconds?: number } };
   }>;
+}
+
+const SONG_TAG = new RegExp(`^${SONG_DRAW_TAG_PREFIX}`);
+const songIdsOf = (item: Parameters<typeof songTagsOf>[0]): string[] => [
+  ...new Set(
+    songTagsOf(item).map((tag) => tag.slice(SONG_DRAW_TAG_PREFIX.length)),
+  ),
+];
+
+/** In how many of the lists each one stands. */
+function usesOfEach(
+  lists: readonly (readonly string[])[],
+): Map<string, number> {
+  const uses = new Map<string, number>();
+  for (const list of lists)
+    for (const one of new Set(list)) uses.set(one, (uses.get(one) ?? 0) + 1);
+  return uses;
+}
+const songUsesOf = (questions: readonly (readonly string[])[]): SongUses =>
+  usesOfEach(questions);
+
+/** No singer twice where `own` has none, and nobody much more heard. */
+function spreadsAsWell(
+  spread: SingerSpread,
+  subject: readonly PoolSong[],
+  choice: readonly PoolSong[],
+  own: readonly PoolSong[],
+): boolean {
+  const twice = (others: readonly PoolSong[]) => {
+    const all = [...subject, ...others].flatMap((song) => spread.of(song));
+    return all.length - new Set(all).size;
+  };
+  const most = (others: readonly PoolSong[]) =>
+    Math.max(...others.map((song) => singerUsesOf(spread, song)));
+  return twice(choice) <= twice(own) && most(choice) <= most(own) + 1;
 }
 
 const kindOf = (scopeKey: string): SongKind =>
@@ -252,6 +293,90 @@ export class SongSoundQuestionService {
    * owner, whatever the family: as the answer or beside it.
    */
   async songUses(worldKey: string, scopeKey: string): Promise<SongUses> {
+    return songUsesOf(await this.questions(worldKey, scopeKey));
+  }
+
+  /**
+   * In how many questions of the Scope the singer of each song is heard or
+   * named already, whichever song of theirs it was.
+   */
+  async singerUses(
+    worldKey: string,
+    scopeKey: string,
+  ): Promise<(trackId: number) => number> {
+    const singers = this.singersOf(scopeKey);
+    const uses = usesOfEach(
+      (await this.questions(worldKey, scopeKey)).map((ids) =>
+        ids.flatMap((id) => singers.ofTrack(id)),
+      ),
+    );
+    return (trackId) =>
+      Math.max(0, ...singers.ofTrack(trackId).map((one) => uses.get(one) ?? 0));
+  }
+
+  private singersOf(scopeKey: string): SongSingers {
+    return new SongSingers(this.library.songsOf(scopeKey), {
+      pins: this.library.firstNotePins(),
+      covers: this.coverSingers,
+    });
+  }
+
+  /** Who sings these songs, counted over the questions there are. */
+  private spreadOf(
+    singers: SongSingers,
+    songs: readonly PoolSong[],
+    questions: readonly (readonly string[])[],
+  ): SingerSpread & { uses: Map<string, number> } {
+    const itself = (id: string) => [`song:${id}`];
+    const byId = new Map(
+      songs.map((song) => {
+        const own = song.kind === 'theme' ? [] : singers.ofSong(song);
+        return [song.id, own.length ? own : itself(song.id)];
+      }),
+    );
+    const ofId = (id: string): string[] => {
+      const known = byId.get(id) ?? singers.ofTrack(id);
+      return known.length ? known : itself(id);
+    };
+    return {
+      of: ({ id }) => ofId(id),
+      uses: usesOfEach(questions.map((ids) => ids.flatMap(ofId))),
+    };
+  }
+
+  /** The songs of each question a person refused, as `songSetKey` names them. */
+  private async refusedSets(): Promise<Set<string>> {
+    const rows = (await this.candidates
+      .find(
+        {
+          reviewStatus: 'rejected',
+          'draft.mechanicPayload.drawTags': SONG_TAG,
+        },
+        {
+          reviewStatus: 1,
+          'draft.mechanicPayload.drawTags': 1,
+          'draft.metadata.entityId': 1,
+        },
+      )
+      .lean()
+      .exec()) as unknown as Array<{
+      reviewStatus?: string | null;
+      draft?: StoredItem;
+    }>;
+    return new Set(
+      rows
+        .filter(({ reviewStatus }) => reviewStatus === 'rejected')
+        .map(({ draft }) => songIdsOf(draft ?? {}))
+        .filter((ids) => ids.length > 1)
+        .map(songSetKey),
+    );
+  }
+
+  /** The songs of every question of the Scope, live or waiting. */
+  private async questions(
+    worldKey: string,
+    scopeKey: string,
+  ): Promise<string[][]> {
     const target = await resolveHistoricalTarget(
       this.worlds,
       this.scopes,
@@ -287,18 +412,14 @@ export class SongSoundQuestionService {
         .lean()
         .exec(),
     ]);
-    const uses = new Map<string, number>();
-    for (const item of [
+    return [
       ...(live as unknown as StoredItem[]),
       ...(waiting as unknown as Array<{ draft: StoredItem }>).map(
         ({ draft }) => draft,
       ),
-    ])
-      for (const tag of new Set(songTagsOf(item ?? {}))) {
-        const id = tag.slice(SONG_DRAW_TAG_PREFIX.length);
-        uses.set(id, (uses.get(id) ?? 0) + 1);
-      }
-    return uses;
+    ]
+      .map((item) => songIdsOf(item ?? {}))
+      .filter((ids) => ids.length);
   }
 
   /** Questions each family can still make for `mechanicKey` in this Scope. */
@@ -354,16 +475,23 @@ export class SongSoundQuestionService {
   }> {
     const plans = new Map<number, SongSoundPlan>();
     if (!input.slots.length) return { plans, unplanned: [], withoutSound: 0 };
-    const uses = await this.songUses(input.worldKey, input.scopeKey);
+    const questions = await this.questions(input.worldKey, input.scopeKey);
+    const uses = songUsesOf(questions);
     await this.findMissing(input, uses);
+    const refused = await this.refusedSets();
+    const singers = this.singersOf(input.scopeKey);
     const families = new Set(input.slots.map(({ familyKey }) => familyKey));
     // Nothing is asked of the store that no question of the batch needs.
     const fromCovers = families.delete('odd-singer-out');
-    const scope = families.size
+    const all = families.size
+      ? (await this.pool(input.worldKey, input.scopeKey)).sort(fairOrder(uses))
+      : [];
+    const scope = all.length
       ? await this.withStore(
-          (await this.pool(input.worldKey, input.scopeKey))
-            .sort(fairOrder(uses))
-            .slice(0, MAX_POOL),
+          bySinger(all, this.spreadOf(singers, all, questions)).slice(
+            0,
+            MAX_POOL,
+          ),
         )
       : { songs: [], withoutSound: 0 };
     const covers = fromCovers
@@ -372,6 +500,23 @@ export class SongSoundQuestionService {
     const pool = scope.songs;
     const withoutSound = scope.withoutSound + covers.withoutSound;
     const context = this.context(input.scopeKey, covers.songs);
+    // Again, now that the store said who sings the live songs.
+    const spread = this.spreadOf(
+      singers,
+      [...pool, ...covers.songs],
+      questions,
+    );
+    /** One more question with these songs in it. */
+    const hear = (
+      songs: readonly PoolSong[],
+      counted: readonly PoolSong[] = [],
+    ) => {
+      const before = new Set(counted.flatMap((song) => spread.of(song)));
+      new Set(songs.flatMap((song) => spread.of(song))).forEach((one) => {
+        if (!before.has(one))
+          spread.uses.set(one, (spread.uses.get(one) ?? 0) + 1);
+      });
+    };
     const used = new Set(input.usedEntityIds ?? []);
     const taken = new Set<string>();
     const queues = new Map<SongSoundFamilyKey, PoolSong[][]>();
@@ -381,6 +526,7 @@ export class SongSoundQuestionService {
       let open = openSubjects(familyKey, pool, {
         used,
         uses,
+        singers: spread,
         seed: input.seed,
         ...context,
       });
@@ -405,16 +551,25 @@ export class SongSoundQuestionService {
     }> = [];
     for (const { ordinal, familyKey } of input.slots) {
       const queue = queues.get(familyKey)!;
-      // A song the batch has not asked about yet, while there is one.
-      const fresh = queue.findIndex((subject) =>
-        subject.every(({ id }) => !taken.has(id)),
-      );
-      const [subject] = queue.splice(Math.max(fresh, 0), 1);
+      // A song the batch has not asked about yet, while there is one, and of
+      // those the singer heard least, this batch's questions counted too.
+      let fresh = 0;
+      let fewest = Infinity;
+      for (const [at, songs] of queue.entries()) {
+        if (songs.some(({ id }) => taken.has(id))) continue;
+        const heard =
+          familyKey === 'odd-singer-out' ? 0 : singerUsesOf(spread, songs[0]);
+        if (heard >= fewest) continue;
+        fresh = at;
+        fewest = heard;
+      }
+      const [subject] = queue.splice(fresh, 1);
       if (!subject) {
         unplanned.push(ordinal);
         continue;
       }
       subject.forEach(({ id }) => taken.add(id));
+      hear(subject);
       waiting.push({ ordinal, familyKey, subject });
     }
     // Nothing is spent where the Scope can make no question.
@@ -438,6 +593,7 @@ export class SongSoundQuestionService {
         ),
         timesUsed,
         Math.max(MIN_CHOICE, waiting.length * 4),
+        spread,
       ),
     });
     const tasteful = waiting.filter(
@@ -479,16 +635,30 @@ export class SongSoundQuestionService {
         });
         continue;
       }
-      const picked = picks.get(ordinal);
-      const others =
-        picked ??
-        fillOthers(
-          familyKey,
-          subject,
-          songsFor(familyKey, pool, context),
-          input.seed,
-          timesUsed,
-        );
+      const own = fillOthers(
+        familyKey,
+        subject,
+        songsFor(familyKey, pool, context),
+        input.seed,
+        timesUsed,
+        // Inside «الدخيل» one voice sings everything: nothing to spread there.
+        {
+          refused,
+          ...(familyKey === 'odd-singer-out' ? {} : { spread }),
+        },
+      );
+      // The model's choice stands unless the engine's spreads the singers
+      // better: it may take one a question more used, for a better set.
+      const choice = picks.get(ordinal);
+      const picked =
+        choice &&
+        !refused.has(songSetKey([...subject, ...choice].map(({ id }) => id))) &&
+        (!own ||
+          familyKey === 'odd-singer-out' ||
+          spreadsAsWell(spread, subject, choice, own))
+          ? choice
+          : undefined;
+      const others = picked ?? own;
       if (!others) {
         unplanned.push(ordinal);
         continue;
@@ -496,6 +666,7 @@ export class SongSoundQuestionService {
       others.forEach(({ id }) =>
         timesUsed.set(id, (timesUsed.get(id) ?? 0) + 1),
       );
+      hear(others, subject);
       plans.set(ordinal, {
         familyKey,
         entityId,
@@ -518,6 +689,22 @@ export class SongSoundQuestionService {
     const question = songSoundQuestion(plan);
     const { options, slider, correctValue, sound } = question;
     const drawTags = songSoundTags(plan);
+    // Who is heard, so a match keeps two questions of one singer apart even
+    // for a song no list of ours holds.
+    const heard = new Set(sound.parts.map(({ trackId }) => trackId));
+    const artists = [
+      ...new Set(
+        [...plan.subject, ...plan.others].flatMap(
+          ({ trackId, artistId, kind }) =>
+            kind !== 'theme' &&
+            trackId !== null &&
+            artistId !== null &&
+            heard.has(trackId)
+              ? [artistId]
+              : [],
+        ),
+      ),
+    ];
     const audioIntent: CandidateAudioIntent = {
       slotKey: FAMILY_AUDIO_SLOT_KEY,
       subject: sound.parts.map(({ title }) => title).join(' / '),
@@ -544,6 +731,7 @@ export class SongSoundQuestionService {
             ? { revealNotes: question.revealNotes }
             : {}),
           drawTags,
+          ...(artists.length ? { [DRAW_ARTISTS_FIELD]: artists } : {}),
         },
         metadata: { entityId: plan.entityId, notes: question.answerNote },
       },

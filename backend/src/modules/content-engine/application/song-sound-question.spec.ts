@@ -1261,3 +1261,108 @@ describe('the Music catalogs', () => {
     ).toBe(false);
   });
 });
+
+describe('singers spread over a Scope (owner, 2027-01-01)', () => {
+  /** Six singers; the first has most of the songs, as a library often has. */
+  const singerOf = (n: number) => (n < 100 ? 1 : Math.floor(n / 100));
+  const track = (n: number) =>
+    record(1, {
+      trackId: n,
+      artistId: 5000 + singerOf(n),
+      titleAr: `اغنية ${n}`,
+      titleStore: `Track ${n}`,
+      singerAr: `صوت ${singerOf(n)}`,
+      singerLatin: `Voice ${singerOf(n)}`,
+    });
+  const library = [
+    ...Array.from({ length: 20 }, (_, at) => track(at + 10)),
+    ...[2, 3, 4, 5, 6].flatMap((singer) =>
+      [1, 2, 3, 4].map((at) => track(singer * 100 + at)),
+    ),
+  ];
+  const world = (over: World = {}) => {
+    const made = setUp({ library, ...over });
+    made.lookupTracks.mockImplementation(async (ids: number[]) =>
+      ids.map((trackId) => ({
+        trackId,
+        artistId: 5000 + singerOf(trackId),
+        trackName: `Track ${trackId}`,
+        artistName: `Voice ${singerOf(trackId)}`,
+        previewUrl: `https://audio-ssl.itunes.apple.com/itunes-assets/${trackId}.m4a`,
+      })),
+    );
+    return made;
+  };
+  const question = (ids: number[], over: Record<string, unknown> = {}) => ({
+    reviewStatus: 'pending',
+    draft: { mechanicPayload: { drawTags: ids.map((id) => `song:${id}`) } },
+    ...over,
+  });
+  const songsOf = (plan: { subject: unknown[]; others: unknown[] }) =>
+    [...plan.subject, ...plan.others] as Array<{ id: string; trackId: number }>;
+  const SIX = Array<SongSoundFamilyKey>(6).fill('mixed-songs');
+
+  it('uses every singer as much as the next, four to a question', async () => {
+    const { plans, unplanned } = await planOf(world().service, SIX);
+    expect(unplanned).toEqual([]);
+    const uses = new Map<number, number>();
+    for (const plan of plans.values()) {
+      const singers = songsOf(plan).map(({ trackId }) => singerOf(trackId));
+      expect(new Set(singers).size).toBe(4);
+      singers.forEach((one) => uses.set(one, (uses.get(one) ?? 0) + 1));
+    }
+    // The answers are fixed first, so it can be one off the average of four.
+    expect(uses.size).toBe(6);
+    expect(Math.min(...uses.values())).toBeGreaterThanOrEqual(3);
+    expect(Math.max(...uses.values())).toBeLessThanOrEqual(5);
+  });
+
+  it('starts with the singers the live and waiting questions have least', async () => {
+    const { service } = world({
+      candidates: [question([10, 201, 301]), question([11, 202, 302])],
+    });
+    const { plans } = await planOf(service, ['mixed-songs', 'song-in-reverse']);
+    const [first] = [...plans.values()];
+    const singers = songsOf(first).map(({ trackId }) => singerOf(trackId));
+    expect(singers).toEqual(expect.arrayContaining([4, 5, 6]));
+  });
+
+  it('never brings a rejected set straight back', async () => {
+    const before = await planOf(world().service, ['mixed-songs']);
+    const ids = songsOf(before.plans.get(0)!).map(({ trackId }) => trackId);
+    const { service } = world({
+      candidates: [question(ids, { reviewStatus: 'rejected' })],
+    });
+    const { plans } = await planOf(service, [
+      'mixed-songs',
+      'where-is-the-song',
+    ]);
+    expect(plans.size).toBe(2);
+    for (const plan of plans.values())
+      expect(
+        songsOf(plan)
+          .map(({ trackId }) => trackId)
+          .sort(),
+      ).not.toEqual([...ids].sort());
+  });
+
+  it('writes who is heard on the question, and nobody else', async () => {
+    const { service } = world();
+    const { plans } = await planOf(service, ['song-in-reverse', 'mixed-songs']);
+    const artistsOf = (at: number) =>
+      (
+        service.build(plans.get(at)!).draft.mechanicPayload as {
+          drawArtists: number[];
+        }
+      ).drawArtists;
+    const [subject] = plans.get(0)!.subject;
+    expect(artistsOf(0)).toEqual([subject.artistId]);
+    // Three are mixed, and the answer is the one that did not play.
+    expect(artistsOf(1).sort()).toEqual(
+      plans
+        .get(1)!
+        .others.map(({ artistId }) => artistId)
+        .sort(),
+    );
+  });
+});

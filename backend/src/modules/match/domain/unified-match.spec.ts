@@ -1323,5 +1323,12 @@ describe('what each challenge of a World asked', () => {
         .sort(),
     ).toEqual(['b1,b2', 'c1', 'm1,m2']);
     expect(match.playedContentByChallenge(2)).toEqual([]);
+    expect(match.playedContentItemIds().sort()).toEqual([
+      'b1',
+      'b2',
+      'c1',
+      'm1',
+      'm2',
+    ]);
   });
 });

@@ -1,4 +1,5 @@
 import {
+  bySinger,
   leastPlayed,
   SONG_SOUND_FAMILIES,
   SONG_SOUND_FAMILY_KEYS,
@@ -12,6 +13,7 @@ import {
   pickPrompt,
   readPicks,
   songPhraseIssues,
+  songSetKey,
   songSoundEntityId,
   songSoundQuestion,
   songSoundTags,
@@ -19,6 +21,7 @@ import {
   titleKeysOf,
   viewSlider,
   type PoolSong,
+  type SingerSpread,
   type SongUses,
   type SongPhraseCount,
   type SongSoundFamilyKey,
@@ -569,4 +572,80 @@ it('only a sound slot of its own challenge is ours', () => {
     false,
   );
   expect(isSongSoundSlot('read-your-opponent', slot)).toBe(false);
+});
+
+describe('singers spread evenly (owner, 2027-01-01)', () => {
+  /** Singer by singer, `songsEach` songs; ids 10, 11 … are singer 1's. */
+  const bank = (singers: number, songsEach: number) =>
+    Array.from({ length: singers * songsEach }, (_, at) => {
+      const singer = 1 + Math.floor(at / songsEach);
+      return song(singer * 10 + (at % songsEach), { singer: `فنان ${singer}` });
+    });
+  const spread = (uses: Record<string, number> = {}): SingerSpread => ({
+    of: ({ singer }) => [singer],
+    uses: new Map(Object.entries(uses)),
+  });
+
+  it('takes the least heard singer first, then a second song of each', () => {
+    const order = bySinger(bank(3, 2), spread({ 'فنان 1': 1 }));
+    expect(order.map(({ id }) => id)).toEqual([
+      '20',
+      '30',
+      '10',
+      '21',
+      '31',
+      '11',
+    ]);
+    expect(bySinger(bank(2, 2), undefined)).toEqual(bank(2, 2));
+  });
+
+  it('asks about a new singer before an unplayed song of one heard', () => {
+    const subjects = openSubjects('mixed-songs', bank(5, 3), {
+      used: new Set(),
+      seed: 's',
+      thisYear: 2026,
+      singers: spread({ 'فنان 1': 2, 'فنان 2': 2, 'فنان 3': 1, 'فنان 4': 1 }),
+    });
+    expect(subjects[0][0].singer).toBe('فنان 5');
+  });
+
+  it('puts four different singers in a question while there are four', () => {
+    for (const seed of ['a', 'b', 'c', 'd', 'e']) {
+      const pool = bank(4, 5);
+      const others = fillOthers(
+        'mixed-songs',
+        [pool[0]],
+        pool,
+        seed,
+        new Map(),
+        {
+          spread: spread(),
+        },
+      )!;
+      expect(new Set([pool[0], ...others].map((s) => s.singer)).size).toBe(4);
+    }
+    // With two singers only, one comes again rather than no question at all.
+    const two = bank(2, 4);
+    expect(
+      fillOthers('mixed-songs', [two[0]], two, 's', new Map(), {
+        spread: spread(),
+      }),
+    ).toHaveLength(3);
+  });
+
+  it('never puts a refused set together again', () => {
+    const pool = range(1, 5);
+    const first = fillOthers('mixed-songs', [pool[0]], pool, 's')!;
+    const key = songSetKey([pool[0], ...first].map(({ id }) => id));
+    const again = fillOthers('mixed-songs', [pool[0]], pool, 's', new Map(), {
+      refused: new Set([key]),
+    })!;
+    expect(songSetKey([pool[0], ...again].map(({ id }) => id))).not.toBe(key);
+    const four = range(1, 4);
+    expect(
+      fillOthers('mixed-songs', [four[0]], four, 's', new Map(), {
+        refused: new Set([songSetKey(['4', '3', '2', '1'])]),
+      }),
+    ).toBeNull();
+  });
 });

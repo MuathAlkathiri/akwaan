@@ -1,9 +1,11 @@
 import { createHash } from 'crypto';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { playerTagOf } from '../../world-content/domain/draw-people';
 import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
 import {
   DRAW_TAG_MAX_LENGTH,
   DRAW_TAGS_MAX,
+  drawTagsOf,
 } from '../../world-content/domain/draw-tags';
 import {
   CLOSEST_ANSWER_LABEL_MAX_LENGTH,
@@ -807,6 +809,18 @@ export function isBankTemplateOpen(
   );
 }
 
+/** In how many of these questions each FIFA player is, by their cards' tag. */
+export function playerUsesOf(drafts: readonly unknown[]): Map<string, number> {
+  const uses = new Map<string, number>();
+  for (const draft of drafts) {
+    const payload = (draft as { mechanicPayload?: unknown } | null | undefined)
+      ?.mechanicPayload;
+    const player = playerTagOf(drawTagsOf(payload));
+    if (player) uses.set(player, (uses.get(player) ?? 0) + 1);
+  }
+  return uses;
+}
+
 export function planFamilyBank(input: {
   families: ReadonlyArray<BankFamily>;
   slots: ReadonlyArray<
@@ -820,11 +834,19 @@ export function planFamilyBank(input: {
   mechanicKey?: string;
   /** Never repeat: a slot with no unused entry left stays unplanned. */
   freshOnly?: boolean;
+  /**
+   * Questions of the Scope each FIFA player is in, live or waiting, by the tag
+   * of their cards (`playerTagOf`).
+   */
+  playerUses?: ReadonlyMap<string, number>;
 }): { plans: Map<number, FamilyBankPlan>; unplanned: number[] } {
   const plans = new Map<number, FamilyBankPlan>();
   const unplanned: number[] = [];
   const taken = new Set<string>();
   const subjects = new Set<string>();
+  const players = new Map(input.playerUses);
+  const usesOf = (entry: FamilyBankEntry): number =>
+    players.get(playerTagOf(entry.tags) ?? '') ?? 0;
   input.slots.forEach((slot, ordinal) => {
     const family = input.families.find(
       (candidate) => candidate.familyKey === slot?.familyKey,
@@ -859,7 +881,11 @@ export function planFamilyBank(input: {
     const otherSubject = unseen.filter(
       (entry) => !entry.subject?.length || !subjects.has(entry.subject[0]),
     );
-    const spread = otherSubject.length ? otherSubject : unseen;
+    const apart = otherSubject.length ? otherSubject : unseen;
+    // And the cards of the player asked about least, before the difficulty:
+    // one player on card after card reads as one question (owner, 2027-01-01).
+    const fewest = Math.min(...apart.map(usesOf));
+    const spread = apart.filter((entry) => usesOf(entry) === fewest);
     // An entry rated at the slot's difficulty first, while one is left: a
     // famous face for an easy slot, a side character for a hard one.
     const level = spread.filter(
@@ -883,6 +909,8 @@ export function planFamilyBank(input: {
     const entry = longest ?? pick(pool, `${input.seed}:${ordinal}`);
     taken.add(entry.key);
     if (entry.subject?.length) subjects.add(entry.subject[0]);
+    const player = playerTagOf(entry.tags);
+    if (player) players.set(player, (players.get(player) ?? 0) + 1);
     plans.set(ordinal, {
       familyKey: family.familyKey,
       entry,

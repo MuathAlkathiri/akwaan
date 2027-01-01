@@ -318,12 +318,61 @@ export function leastPlayed(
   songs: readonly PoolSong[],
   uses: SongUses | undefined,
   enough: number,
+  spread?: SingerSpread,
 ): PoolSong[] {
   if (songs.length <= enough) return [...songs];
   const order = [...songs].sort(fairOrder(uses));
+  if (spread) {
+    const rounds = singerRounds(order, spread);
+    const last = rounds[enough - 1].round;
+    return rounds.filter(({ round }) => round <= last).map(({ song }) => song);
+  }
   const most = usesOf(uses, order[enough - 1]);
   return order.filter((song) => usesOf(uses, song) <= most);
 }
+
+/**
+ * Who sings each song, and how many questions of the Scope each singer is in
+ * already, live or waiting (owner, 2027-01-01). A song of nobody, like a
+ * cartoon's theme, stands for itself.
+ */
+export interface SingerSpread {
+  of(song: PoolSong): readonly string[];
+  uses: ReadonlyMap<string, number>;
+}
+
+export const singerUsesOf = (spread: SingerSpread, song: PoolSong): number =>
+  Math.max(0, ...spread.of(song).map((one) => spread.uses.get(one) ?? 0));
+
+/**
+ * The songs in rounds of singers: the least heard singer first, and a second
+ * song of one only where a first of the others would be as often heard. Inside
+ * a round the given order stays.
+ */
+export function singerRounds(
+  songs: readonly PoolSong[],
+  spread: SingerSpread,
+): Array<{ song: PoolSong; round: number }> {
+  const met = new Map(spread.uses);
+  return songs
+    .map((song) => {
+      const singers = spread.of(song);
+      const round = Math.max(0, ...singers.map((one) => met.get(one) ?? 0));
+      singers.forEach((one) => met.set(one, (met.get(one) ?? 0) + 1));
+      return { song, round };
+    })
+    .sort((a, b) => a.round - b.round);
+}
+
+export const bySinger = (
+  songs: readonly PoolSong[],
+  spread: SingerSpread | undefined,
+): PoolSong[] =>
+  spread ? singerRounds(songs, spread).map(({ song }) => song) : [...songs];
+
+/** One name for a set of songs, whatever their order or family. */
+export const songSetKey = (ids: readonly string[]): string =>
+  [...new Set(ids)].sort().join('+');
 
 const sameName = (a: PoolSong, b: PoolSong): boolean =>
   a.id === b.id || a.titleKeys.some((key) => b.titleKeys.includes(key));
@@ -460,13 +509,14 @@ export function openSubjects(
     used: ReadonlySet<string>;
     seed: string;
     uses?: SongUses;
+    singers?: SingerSpread;
   } & SongContext,
 ): PoolSong[][] {
   const songs = songsFor(familyKey, pool, input);
   if (familyKey === 'odd-singer-out') return openTrios(songs, input);
   const needsOthers =
     SONG_SOUND_FAMILIES[familyKey].mechanicKey === READ_YOUR_OPPONENT_SLUG;
-  return ranked(
+  const order = ranked(
     songs.filter(
       (song) =>
         !input.used.has(songSoundEntityId(familyKey, [song])) &&
@@ -475,17 +525,16 @@ export function openSubjects(
     ),
     input.seed,
     ({ id }) => id,
-  )
-    .sort(
-      (a, b) =>
-        usesOf(input.uses, a) - usesOf(input.uses, b) ||
-        // Its opening may sing the title: one a person heard goes first.
-        (familyKey === 'where-is-the-song'
-          ? Number(b.openingHeard) - Number(a.openingHeard)
-          : 0) ||
-        fairOrder()(a, b),
-    )
-    .map((song) => [song]);
+  ).sort(
+    (a, b) =>
+      usesOf(input.uses, a) - usesOf(input.uses, b) ||
+      // Its opening may sing the title: one a person heard goes first.
+      (familyKey === 'where-is-the-song'
+        ? Number(b.openingHeard) - Number(a.openingHeard)
+        : 0) ||
+      fairOrder()(a, b),
+  );
+  return bySinger(order, input.singers).map((song) => [song]);
 }
 
 // --- the songs beside the subject ----------------------------------------
@@ -524,34 +573,47 @@ export function fillOthers(
   songs: readonly PoolSong[],
   seed: string,
   timesUsed: SongUses = new Map(),
+  rules: {
+    spread?: SingerSpread;
+    /** Sets a person refused (`songSetKey`): none is asked again as it was. */
+    refused?: ReadonlySet<string>;
+  } = {},
 ): PoolSong[] | null {
-  const singers = new Set(subject.map(({ singer }) => singer));
-  const order = ranked(songs, `${seed}|${subject[0].id}`, ({ id }) => id).sort(
+  const singersOf = (song: PoolSong): readonly string[] =>
+    rules.spread?.of(song) ?? [song.singer];
+  const singers = new Set(subject.flatMap(singersOf));
+  const fair = ranked(songs, `${seed}|${subject[0].id}`, ({ id }) => id).sort(
     fairOrder(timesUsed),
   );
   if (familyKey === 'oldest-by-ear') {
     // Songs of nearly its time, so the ear has to work, once each is played
     // as little as the others.
-    order.sort(
+    fair.sort(
       (a, b) =>
         usesOf(timesUsed, a) - usesOf(timesUsed, b) || a.year! - b.year!,
     );
   }
+  const order = bySinger(fair, rules.spread);
   const chosen: PoolSong[] = [];
   for (const newSingersOnly of [true, false]) {
     for (const song of order) {
       if (chosen.length === othersNeeded(familyKey)) break;
-      if (newSingersOnly && singers.has(song.singer)) continue;
+      if (newSingersOnly && singersOf(song).some((one) => singers.has(one)))
+        continue;
       if (
         chosen.includes(song) ||
         !allDistinct([...subject, ...chosen, song]) ||
         (familyKey === 'oldest-by-ear' && song.year! <= subject[0].year!) ||
         (familyKey === 'odd-singer-out' &&
-          !othersFit(familyKey, subject, [song]))
+          !othersFit(familyKey, subject, [song])) ||
+        (chosen.length + 1 === othersNeeded(familyKey) &&
+          rules.refused?.has(
+            songSetKey([...subject, ...chosen, song].map(({ id }) => id)),
+          ))
       )
         continue;
       chosen.push(song);
-      singers.add(song.singer);
+      singersOf(song).forEach((one) => singers.add(one));
     }
   }
   return othersFit(familyKey, subject, chosen) ? chosen : null;
