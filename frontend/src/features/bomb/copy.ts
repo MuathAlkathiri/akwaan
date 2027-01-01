@@ -36,21 +36,40 @@ export function throwerName({ kind, name, region }: Thrower): string | null {
   return region ? `واحد من ${REGIONS[region]}` : null;
 }
 
-export function lastLine(last: Board["last"]): string | null {
+/**
+ * The last one it went off on. Every second part is a name. Whoever signed
+ * «أنا رميتها» was told everybody sees it, so their name is here too.
+ */
+export function lastLine(last: Board["last"]): string[] | null {
   if (!last) return null;
-  const by = throwerName(last.thrower);
-  return `آخر مرة انفجرت عند ${last.name ?? NAMELESS}${by ? `، ورماها عليه ${by}` : ""}`;
+  const { kind, name } = last.thrower;
+  return [
+    "آخر مرة انفجرت عند ",
+    last.name ?? NAMELESS,
+    ...(kind !== "maqmaq" && name ? ["، ورماها عليه ", name] : []),
+  ];
 }
 
-/** The first screen's title and the line under it. */
-export function arrival(offer: Offer | null): { title: string; line: string } {
-  const wait = "عندك 7 ثواني";
-  if (!offer) return { title: "القنبلة وصلتك", line: wait };
-  if (offer.linkState === "ok")
-    return { title: `${offer.from.name ?? "خويك"} رمى عليك قنبلة`, line: wait };
-  const by = throwerName(offer.from);
-  const line = `رماها عليك ${by ?? "واحد"}. ${wait}`;
-  return { title: "القنبلة وصلتك", line };
+/**
+ * The first screen's title, a line of it at a time, and the line under it when
+ * its thrower has no name.
+ */
+export function arrival(offer: Offer | null): {
+  title: [string] | [string, string];
+  line: string | null;
+} {
+  if (!offer) return { title: ["القنبلة وصلتك"], line: null };
+  const { kind, name } = offer.from;
+  const thrower =
+    kind === "maqmaq"
+      ? "مقمق"
+      : (name ?? (offer.linkState === "ok" ? "خويك" : null));
+  return thrower
+    ? { title: [`${thrower} رمى`, "عليك قنبلة"], line: null }
+    : {
+        title: ["القنبلة وصلتك"],
+        line: `رماها عليك ${throwerName(offer.from) ?? "واحد"}`,
+      };
 }
 
 /** Why a friend's link did not give the friend's bomb. */
