@@ -54,10 +54,6 @@ const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
 // Opened for retrieval, then paused after review: the retrieved picture
 // leaks the answer. Acquisition stays `retrieve` for when a composer lands.
 const RETRIEVE_PAUSED = new Set([
-  // Old Ultimate Team cards (owner, 2026-12-31): ready, waiting for his yes.
-  'fifa/card-rating',
-  'fifa/card-edition',
-  'fifa/card-edition-quick',
   // Owner's review of every family (2026-12-26).
   'call-of-duty/warzone-buy-station',
   'minecraft/transformation-lab',
@@ -84,6 +80,10 @@ const RETRIEVE_PAUSED = new Set([
 ]);
 
 const RETRIEVE_OPENED = new Set([
+  // Old Ultimate Team cards, each with its stored picture (owner, 2027-01-01).
+  'fifa/card-rating',
+  'fifa/card-edition',
+  'fifa/card-edition-quick',
   'call-of-duty/place-and-map',
   'call-of-duty/visual-recognition',
   'call-of-duty/weapon-from-image',
@@ -1703,6 +1703,7 @@ describe('approved Video Games family catalogs', () => {
       const homeSlots = result.slots.filter(
         (slot) =>
           !CLOSEST_MODES_OPENED.has(`fifa/${slot.familyKey}`) &&
+          !RETRIEVE_OPENED.has(`fifa/${slot.familyKey}`) &&
           !FIFA_TEXT_BANKS.has(slot.familyKey) &&
           !VG_OPEN_FAMILIES.has(slot.familyKey!),
       );
@@ -1724,7 +1725,11 @@ describe('approved Video Games family catalogs', () => {
       seed: 'fc-gate-1-bomb',
     });
     expect(new Set(bomb.slots.map((slot) => slot.familyKey))).toEqual(
-      new Set(['masked-player-card', 'vg-clue-card-open']),
+      new Set([
+        'masked-player-card',
+        'vg-clue-card-open',
+        'card-edition-quick',
+      ]),
     );
     for (const slot of bomb.slots.filter(
       (s) => s.familyKey === 'masked-player-card',

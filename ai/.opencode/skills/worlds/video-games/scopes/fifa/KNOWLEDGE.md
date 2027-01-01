@@ -244,7 +244,7 @@ reliable gameplay evidence when needed.
 
 ## Old Ultimate Team Cards (owner, 2026-12-31)
 
-ثلاث عوائل على بطاقات Ultimate Team القديمة لنجوم معروفين، **موقوفة** لين يوافق المالك على فتحها، وصورها كلها مرفوعة. الأرقام من مصدرين، والأسئلة من `bank` بالحرف، ويكتبها `ai/scripts/build_fifa_old_cards.py` من `content-sources/video-games/fifa/old-cards.json`. بدون أسعار، وبدون حراس.
+ثلاث عوائل على بطاقات Ultimate Team القديمة لنجوم معروفين، **مفتوحة** بموافقة المالك (2027-01-01)، وصورها كلها مرفوعة. الأرقام من مصدرين، والأسئلة من `bank` بالحرف، ويكتبها `ai/scripts/build_fifa_old_cards.py` من `content-sources/video-games/fifa/old-cards.json`. بدون أسعار، وبدون حراس.
 
 | العائلة | التحدي | السؤال | العدد |
 |---|---|---|---|
@@ -5621,8 +5621,7 @@ reliable gameplay evidence when needed.
         "closest"
       ],
       "closestSliderMode": "numeric-range",
-      "status": "paused",
-      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام والصور جاهزة ومرفوعة (2027-01-01): تنتظر موافقته على الفتح.",
+      "status": "active",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "capacity": 114,
@@ -9862,8 +9861,7 @@ reliable gameplay evidence when needed.
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام والصور جاهزة ومرفوعة (2027-01-01): تنتظر موافقته على الفتح.",
+      "status": "active",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "capacity": 75,
@@ -12960,8 +12958,7 @@ reliable gameplay evidence when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "طلب المالك 2026-12-31. الأسئلة والأرقام والصور جاهزة ومرفوعة (2027-01-01): تنتظر موافقته على الفتح.",
+      "status": "active",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "capacity": 32,

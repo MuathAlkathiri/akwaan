@@ -52,7 +52,7 @@ The banks were judged with the `akwaan-content-critic` skill, by the same sessio
 
 ## old-cards.json
 
-Asked for by the owner on 2026-12-31: show an old card and ask its edition, or take the rating off and ask for it. No prices. The three families are **paused** until the owner says to open them. All 221 pictures are drawn and stored (his yes, 2027-01-01).
+Asked for by the owner on 2026-12-31: show an old card and ask its edition, or take the rating off and ask for it. No prices. The three families are **open** (his yes, 2027-01-01). All 221 pictures are drawn and stored (his yes, 2027-01-01).
 
 - **271 cards verified, 30 withheld.** 114 in card-rating, 75 in card-edition, 32 in card-edition-quick, 50 spare.
 - **FIFA 18 and FIFA 19 are only asked for their rating.** Their card art has «FUT 18» and «FUT 19» printed on it, which answers the edition question.
