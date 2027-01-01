@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useIsMutating, useMutation, useQuery } from "@tanstack/react-query";
+import {
+  useIsMutating,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
 import { extractJoinCode, teamInLink } from "@/lib/share";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
@@ -22,6 +27,7 @@ import { PlayerLobby } from "./player-lobby";
 import { PLAYER_CHARACTER_KEYS } from "./player-characters";
 import {
   JoinCodeScreen,
+  JoinConnectionScreen,
   JoinNameStep,
   JoinTeamStep,
   type JoinTeamOption,
@@ -34,6 +40,26 @@ function errorCode(error: unknown): string | undefined {
   return typeof response?.data?.code === "string"
     ? response.data.code
     : undefined;
+}
+
+/** The server read the code and it opens no room. Only these blame the code. */
+const CODE_REFUSALS = new Set([
+  "JOIN_ACCESS_UNAVAILABLE",
+  "JOIN_ACCESS_NOT_FOUND",
+  "JOIN_ACCESS_EXPIRED",
+  "JOIN_ACCESS_REVOKED",
+  "SESSION_NOT_JOINABLE",
+  "SESSION_EXPIRED",
+  "SESSION_NOT_FOUND",
+]);
+
+function codeIsRefused(error: unknown): boolean {
+  return CODE_REFUSALS.has(errorCode(error) ?? "");
+}
+
+/** Spread out: after a restart every phone asks at the same moment. */
+function growingWait(failures: number): number {
+  return 1_000 * 2 ** failures * (0.5 + Math.random() / 2);
 }
 
 /**
@@ -108,18 +134,27 @@ export function PlayerJoinPage({
       setParticipant(next);
     },
     retry: (failures, error) => failures < 4 && !seatIsGone(error),
-    // Spread out: after a restart every phone asks at the same moment.
-    retryDelay: (failures) => 1_000 * 2 ** failures * (0.5 + Math.random() / 2),
+    retryDelay: growingWait,
     onError: (error) => {
       if (seatIsGone(error)) participantCredentialStorage.remove(joinCode);
     },
   });
   const joinKey = ["live-game-session-join", joinCode, "join"];
   const joining = useIsMutating({ mutationKey: joinKey }) > 0;
+  const queryClient = useQueryClient();
+  const roomKey = ["live-game-session-join", joinCode];
   const metadata = useQuery({
-    queryKey: ["live-game-session-join", joinCode],
+    queryKey: roomKey,
     queryFn: () => resolveJoinCode(joinCode),
-    retry: false,
+    // Until the room first opens. After that the next re-read is the retry.
+    retry: (failures, error) =>
+      failures < 3 &&
+      !codeIsRefused(error) &&
+      queryClient.getQueryData(roomKey) === undefined,
+    retryDelay: growingWait,
+    // A phone that knows it is offline must be told, not left waiting.
+    networkMode: "always",
+    refetchOnReconnect: true,
     // Only while the form is up. React Query skips the ticks of a hidden tab.
     refetchInterval: (query) => {
       if (participant || reconnect.isPending || joining) return false;
@@ -251,7 +286,7 @@ export function PlayerJoinPage({
       </LiveSessionProvider>
     );
   }
-  if (metadata.isLoading || reconnect.isPending) {
+  if (metadata.isPending || reconnect.isPending) {
     return (
       <LookStage className="grid h-dvh place-items-center">
         <AkwaanLoader />
@@ -261,6 +296,18 @@ export function PlayerJoinPage({
   // Not `metadata.error`: one failed re-read keeps the last room we saw, and
   // must not take the form away from someone typing their name.
   if (!metadata.data) {
+    if (!codeIsRefused(metadata.error)) {
+      return (
+        <JoinConnectionScreen
+          onAgain={() => {
+            // Whoever already has a seat here goes back to it, as on a reload.
+            const stored = participantCredentialStorage.get(joinCode);
+            if (stored) reconnect.mutate(stored.credential);
+            void metadata.refetch();
+          }}
+        />
+      );
+    }
     return (
       <JoinCodeScreen
         // A fresh page for the new code: nothing of this one carries over.
