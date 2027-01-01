@@ -599,6 +599,21 @@ describe('singers spread evenly (owner, 2027-01-01)', () => {
     expect(bySinger(bank(2, 2), undefined)).toEqual(bank(2, 2));
   });
 
+  it('holds back a singer’s only song once it is three questions ahead', () => {
+    const only = song(99, { singer: 'وحيد' });
+    const pool = [only, ...bank(2, 2)];
+    const first = (played: number) =>
+      bySinger(pool, {
+        ...spread({ 'فنان 1': 5, 'فنان 2': 5 }),
+        songs: new Map([
+          ['99', played],
+          ...bank(2, 2).map(({ id }): [string, number] => [id, 1]),
+        ]),
+      })[0].id;
+    expect(first(3)).toBe('99');
+    expect(first(4)).not.toBe('99');
+  });
+
   it('asks about a new singer before an unplayed song of one heard', () => {
     const subjects = openSubjects('mixed-songs', bank(5, 3), {
       used: new Set(),

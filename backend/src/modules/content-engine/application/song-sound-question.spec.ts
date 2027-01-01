@@ -1366,3 +1366,47 @@ describe('singers spread over a Scope (owner, 2027-01-01)', () => {
     );
   });
 });
+
+it('never lets a singer’s only song run far ahead of the others', async () => {
+  // Six singers with five songs each, and one with a single song.
+  const singerOf = (n: number) => Math.floor(n / 100);
+  const ids = [
+    700,
+    ...[1, 2, 3, 4, 5, 6].flatMap((singer) =>
+      [0, 1, 2, 3, 4].map((at) => singer * 100 + at),
+    ),
+  ];
+  const { service, lookupTracks } = setUp({
+    library: ids.map((n) =>
+      record(1, {
+        trackId: n,
+        artistId: 5000 + singerOf(n),
+        titleAr: `اغنية ${n}`,
+        titleStore: `Track ${n}`,
+        singerAr: `صوت ${singerOf(n)}`,
+        singerLatin: `Voice ${singerOf(n)}`,
+      }),
+    ),
+  });
+  lookupTracks.mockImplementation(async (tracks: number[]) =>
+    tracks.map((trackId) => ({
+      trackId,
+      artistId: 5000 + singerOf(trackId),
+      trackName: `Track ${trackId}`,
+      artistName: `Voice ${singerOf(trackId)}`,
+      previewUrl: `https://audio-ssl.itunes.apple.com/itunes-assets/${trackId}.m4a`,
+    })),
+  );
+  const FAMILIES = ['mixed-songs', 'song-in-reverse', 'where-is-the-song'];
+  const { plans } = await planOf(
+    service,
+    Array.from({ length: 18 }, (_, at) => FAMILIES[at % 3] as never),
+  );
+  const uses = new Map(ids.map((id) => [String(id), 0]));
+  for (const { subject, others } of plans.values())
+    for (const { id } of [...subject, ...others])
+      uses.set(id, uses.get(id)! + 1);
+  // An even share for its singer would be ten of the eighteen questions.
+  expect(uses.get('700')).toBeLessThanOrEqual(5);
+  expect(Math.max(...uses.values())).toBeLessThanOrEqual(5);
+});

@@ -41,7 +41,9 @@ import {
   bySinger,
   fairOrder,
   fillOthers,
+  isAhead,
   leastPlayed,
+  leastUses,
   openSubjects,
   pickPrompt,
   pickTokens,
@@ -501,11 +503,13 @@ export class SongSoundQuestionService {
     const withoutSound = scope.withoutSound + covers.withoutSound;
     const context = this.context(input.scopeKey, covers.songs);
     // Again, now that the store said who sings the live songs.
+    const timesUsed = new Map(uses);
     const spread = this.spreadOf(
       singers,
       [...pool, ...covers.songs],
       questions,
     );
+    spread.songs = timesUsed;
     /** One more question with these songs in it. */
     const hear = (
       songs: readonly PoolSong[],
@@ -555,10 +559,18 @@ export class SongSoundQuestionService {
       // those the singer heard least, this batch's questions counted too.
       let fresh = 0;
       let fewest = Infinity;
+      const open = queue.filter((songs) =>
+        songs.every(({ id }) => !taken.has(id)),
+      );
+      const least = leastUses(spread, open.flat());
       for (const [at, songs] of queue.entries()) {
         if (songs.some(({ id }) => taken.has(id))) continue;
         const heard =
-          familyKey === 'odd-singer-out' ? 0 : singerUsesOf(spread, songs[0]);
+          familyKey === 'odd-singer-out'
+            ? 0
+            : isAhead(spread, songs[0], least)
+              ? Number.MAX_SAFE_INTEGER
+              : singerUsesOf(spread, songs[0]);
         if (heard >= fewest) continue;
         fresh = at;
         fewest = heard;
@@ -570,17 +582,14 @@ export class SongSoundQuestionService {
       }
       subject.forEach(({ id }) => taken.add(id));
       hear(subject);
+      subject.forEach(({ id }) =>
+        timesUsed.set(id, (timesUsed.get(id) ?? 0) + 1),
+      );
       waiting.push({ ordinal, familyKey, subject });
     }
     // Nothing is spent where the Scope can make no question.
     if (!waiting.length) return { plans, unplanned, withoutSound };
 
-    const timesUsed = new Map(uses);
-    waiting.forEach(({ subject }) =>
-      subject.forEach(({ id }) =>
-        timesUsed.set(id, (timesUsed.get(id) ?? 0) + 1),
-      ),
-    );
     const requestOf = ({
       familyKey,
       subject,
@@ -650,12 +659,15 @@ export class SongSoundQuestionService {
       // The model's choice stands unless the engine's spreads the singers
       // better: it may take one a question more used, for a better set.
       const choice = picks.get(ordinal);
+      const leastOf = leastUses(spread, songsFor(familyKey, pool, context));
       const picked =
         choice &&
         !refused.has(songSetKey([...subject, ...choice].map(({ id }) => id))) &&
         (!own ||
           familyKey === 'odd-singer-out' ||
-          spreadsAsWell(spread, subject, choice, own))
+          (spreadsAsWell(spread, subject, choice, own) &&
+            (!choice.some((song) => isAhead(spread, song, leastOf)) ||
+              own.some((song) => isAhead(spread, song, leastOf)))))
           ? choice
           : undefined;
       const others = picked ?? own;

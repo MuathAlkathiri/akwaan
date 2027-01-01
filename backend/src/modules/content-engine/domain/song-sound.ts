@@ -339,7 +339,30 @@ export function leastPlayed(
 export interface SingerSpread {
   of(song: PoolSong): readonly string[];
   uses: ReadonlyMap<string, number>;
+  /** Questions each song is in; without it no song is held back. */
+  songs?: SongUses;
 }
+
+/**
+ * How many questions a song may be ahead of the least played one before it
+ * waits (owner, 2027-01-01): a singer's only song would else be in every
+ * question that singer is owed.
+ */
+export const SONG_MAX_AHEAD = 3;
+/** Later than any round of singers. */
+const HELD_BACK = 1_000_000;
+
+/** Whether a song waits for the others of these, given the least played. */
+export const isAhead = (
+  spread: SingerSpread,
+  song: PoolSong,
+  least: number,
+): boolean => usesOf(spread.songs, song) >= least + SONG_MAX_AHEAD;
+
+export const leastUses = (
+  spread: SingerSpread,
+  songs: readonly PoolSong[],
+): number => Math.min(...songs.map((song) => usesOf(spread.songs, song)));
 
 export const singerUsesOf = (spread: SingerSpread, song: PoolSong): number =>
   Math.max(0, ...spread.of(song).map((one) => spread.uses.get(one) ?? 0));
@@ -347,15 +370,19 @@ export const singerUsesOf = (spread: SingerSpread, song: PoolSong): number =>
 /**
  * The songs in rounds of singers: the least heard singer first, and a second
  * song of one only where a first of the others would be as often heard. Inside
- * a round the given order stays.
+ * a round the given order stays. A song too far ahead of the least played
+ * comes after all of them, whoever sings it.
  */
 export function singerRounds(
   songs: readonly PoolSong[],
   spread: SingerSpread,
 ): Array<{ song: PoolSong; round: number }> {
   const met = new Map(spread.uses);
+  const least = leastUses(spread, songs);
   return songs
     .map((song) => {
+      if (isAhead(spread, song, least))
+        return { song, round: HELD_BACK + usesOf(spread.songs, song) };
       const singers = spread.of(song);
       const round = Math.max(0, ...singers.map((one) => met.get(one) ?? 0));
       singers.forEach((one) => met.set(one, (met.get(one) ?? 0) + 1));
