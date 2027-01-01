@@ -6,6 +6,7 @@ import {
   ContentAssetDefinition,
   SLUG_PATTERN,
 } from './world-content-shared.schema';
+import { announceChanges } from '../persistence/content-changes';
 
 /** Top-level playable theme (roadmap 2, 5). */
 @Schema({ timestamps: true, collection: 'worlds' })
@@ -60,4 +61,5 @@ export class World extends Document {
 }
 
 export const WorldSchema = SchemaFactory.createForClass(World);
+announceChanges(WorldSchema);
 WorldSchema.index({ name: 1 });

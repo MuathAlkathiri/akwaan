@@ -167,9 +167,9 @@ describe('the World catalogue in a crowd', () => {
     );
     expect(reads).toBe(1);
     expect(answers.every((worlds) => worlds.length === 1)).toBe(true);
-    // Nothing is kept: the next visitor reads what is true then.
+    // The next visitor gets the same list, for a short time.
     await service.listPlayableWorlds();
-    expect(reads).toBe(2);
+    expect(reads).toBe(1);
   });
 
   it('asks again after a failed read', async () => {

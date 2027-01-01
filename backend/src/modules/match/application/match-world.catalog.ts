@@ -116,14 +116,8 @@ export class MatchWorldCatalog {
     slotKeys: WorldChallengeSlotKey[];
     slots: BoardSlot[];
   }> {
-    const report = await this.readiness.evaluateWorld(worldId);
-    const evaluated = await this.readiness.evaluateAllWorlds();
-    const world = evaluated.find(
-      (candidate) => candidate.world.id === worldId,
-    )?.world;
-    if (!world) {
-      throw new MatchDomainError('MATCH_WORLD_NOT_FOUND', 'World not found');
-    }
+    const { world, report } =
+      await this.readiness.evaluateWorldForMatch(worldId);
     if (world.status !== WorldContentStatus.ACTIVE) {
       throw new MatchDomainError(
         'MATCH_WORLD_NOT_ACTIVE',
