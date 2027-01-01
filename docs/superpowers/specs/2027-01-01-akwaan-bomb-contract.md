@@ -79,6 +79,8 @@ type ThrowState = {
    picture, once, for a picture that will not load. If that reply is lost, `openTurn` in `GET /bomb/me` holds it.
 4. `POST /bomb/turns/:turnId/answer` `{ optionId: string | null }` (`null` means the time ran out) →
    `{ outcome: 'survived' | 'blew-up', correctOptionId, count, lockedUntil: null, regionPlace: { key, place, moved: 'up' | 'down' | 'same' } | null }`.
+   `regionPlace` is null without a region, before the region has a place, and from this phone's 4th turn of the day:
+   only the first 3 count in `regions`.
    Sent twice, it returns the first result again.
 5. After surviving: `POST /bomb/turns/:turnId/throw` `{ to: 'stranger' }` or `{ to: 'friend', name: string }` →
    `{ throwId, link: string | null }`. `link` is a token; the page builds the address `/bomb?from=<token>`.

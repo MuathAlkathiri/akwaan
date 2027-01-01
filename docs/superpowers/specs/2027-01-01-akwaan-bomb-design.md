@@ -87,6 +87,9 @@ Arabic number words must agree: شخص واحد، شخصين، 3 أشخاص، 11
 - A row: place, region, «نجا 84%», and how many times it blew up there today («انفجرت 31 مرة»).
 - A region enters the table after 20 turns that day (a setting). Fewer: listed below without a place,
   «باقي 6 لعبات وتدخل الترتيب». Equal shares: more turns goes first.
+- Only a phone's first 3 turns of the day count for its region (added 2027-01-01), so one phone cannot decide a
+  place: a region needs at least 7 phones. Later turns play as usual and the page says nothing about the region.
+  A turn with no region uses none of the three. The day's other numbers do not use this rule.
 - Your own region is marked. After a turn, one line says what it did: «رفعت القصيم إلى المركز 3»; only when true.
 - Shown at both endings, below the main button, and from a small link on the first screen. Never before the bomb.
 - Sharing the result carries the region: «القصيم الثالثة اليوم، ومنطقتك؟».

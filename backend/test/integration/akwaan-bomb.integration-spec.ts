@@ -915,6 +915,76 @@ describe('قنبلة أكوان over HTTP', () => {
       ).toBe(1);
     });
 
+    describe('a phone’s first three turns of the day', () => {
+      const najran = async () => {
+        const { turns, blewUp, needed } = (await freshBoard()).regions.find(
+          ({ key }) => key === 'najran',
+        )!;
+        return { turns, blewUp, needed };
+      };
+      const counted = { turns: 3, blewUp: 1, needed: 17 };
+
+      it('are its region’s, and the fourth is only its own', async () => {
+        const id = phone();
+        await play(id, false, 'najran');
+        for (let n = 0; n < 2; n += 1)
+          await toss(id, (await play(id, true, 'najran')).turnId);
+        expect(await najran()).toEqual(counted);
+
+        // Enough for a place, so that only the rule keeps the fourth silent.
+        await rows('bomb_days').updateOne(
+          { _id: '2027-01-05' },
+          { $inc: { 'regions.najran.right': 30 } },
+        );
+        const fourth = await play(id, false, 'najran');
+        expect(fourth).toMatchObject({
+          outcome: 'blew-up',
+          regionPlace: null,
+        });
+        expect(await najran()).toMatchObject({ turns: 33, blewUp: 1 });
+        // The rest of the day is about everybody's every turn.
+        expect((await freshBoard()).last).not.toBeNull();
+        const other = await play(phone(), true, 'najran');
+        expect(other.regionPlace).toMatchObject({ key: 'najran', place: 1 });
+
+        now = new Date('2027-01-05T21:00:00Z'); // 00:00
+        await play(id, true, 'najran');
+        expect((await najran()).turns).toBe(1);
+      });
+
+      it('are not used up by an answer sent again, or at once', async () => {
+        const id = phone();
+        for (let n = 0; n < 3; n += 1) {
+          const turn = await hold(id, 'najran');
+          const right = n > 0;
+          const { id: optionId } = turn.question.options.find(
+            ({ text }) => (text === RIGHT) === right,
+          )!;
+          // At once: one of them ends the turn, the others may be too early.
+          await Promise.all(
+            Array.from({ length: 4 }, () =>
+              request(app.getHttpServer())
+                .post(`/bomb/turns/${turn.turnId}/answer`)
+                .set('x-bomb-phone', id)
+                .send({ optionId }),
+            ),
+          );
+          const first = await answer(id, turn, right);
+          expect(await answer(id, turn, !right)).toEqual(first);
+          if (right) await toss(id, turn.turnId);
+          expect((await najran()).turns).toBe(n + 1);
+        }
+        expect(await najran()).toEqual(counted);
+      });
+
+      it('are not used up by turns with no region', async () => {
+        const unknown = phone();
+        for (let n = 0; n < 4; n += 1) await play(unknown, false);
+        await play(unknown, false, 'najran');
+        expect((await najran()).turns).toBe(1);
+      });
+    });
+
     it('counts no region for one that is unknown, outside or made up', async () => {
       await play(phone(), false);
       await play(phone(), false, 'outside');

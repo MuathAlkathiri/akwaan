@@ -23,6 +23,7 @@ import {
   BOMB_SEEN_MAX,
   BOMB_SHOWN_MS,
   BOMB_START_MS,
+  BOMB_TABLE_TURNS,
   BombResult,
   secondsLeft,
 } from '../domain/bomb-rules';
@@ -646,17 +647,19 @@ export class BombGame {
     const own = await this.turns
       .findById(bomb.turnId, { region: 1, at: 1 })
       .lean();
-    const firstToday = survived || (await this.wentOff(phone, day, own?.at));
+    const { firstToday, counted } = await this.endOn(phone, day, {
+      ...(own?.region ? { region: own.region } : {}),
+      caughtAt: own?.at,
+      choose: survived ? choose : undefined,
+    });
     const [moved] = await Promise.all([
       this.tally.ended(day, {
         survived,
         count,
         firstToday,
-        ...(own?.region ? { region: own.region } : {}),
+        ...(counted && own?.region ? { region: own.region } : {}),
       }),
-      survived
-        ? this.phones.updateOne({ _id: phone }, { $set: { busyUntil: choose } })
-        : this.tally.last(at, bomb),
+      survived ? undefined : this.tally.last(at, bomb),
       bomb.from &&
         this.turns.updateOne(
           { _id: bomb.from.turnId },
@@ -679,15 +682,17 @@ export class BombGame {
   }
 
   /**
-   * The phone it went off on is free, and the next bomb it gets is a new one.
-   * Says whether it was the first to go off there that day, in the same write:
-   * the day counts people. A phone already catching again keeps what it holds.
+   * One turn's end on its phone, in one write. Until `choose` a survivor has it
+   * in hand; without that it went off, and the phone is free for a new one,
+   * unless it is already catching again. What the day may count of this turn
+   * comes from the phone as it was before it.
    */
-  private async wentOff(
+  private async endOn(
     phone: string,
     day: string,
-    caughtAt?: Date,
-  ): Promise<boolean> {
+    turn: { region?: BombRegion; caughtAt?: Date; choose?: Date },
+  ): Promise<{ firstToday: boolean; counted: boolean }> {
+    const { region, caughtAt, choose } = turn;
     const still = { $eq: ['$at', caughtAt] };
     const before = await this.phones
       .findOneAndUpdate(
@@ -695,17 +700,37 @@ export class BombGame {
         [
           {
             $set: {
-              blewDay: day,
-              owed: true,
-              bombId: { $cond: [still, '$$REMOVE', '$bombId'] },
-              busyUntil: { $cond: [still, '$$REMOVE', '$busyUntil'] },
+              ...(region
+                ? {
+                    tableDay: day,
+                    tableTurns: {
+                      $cond: [
+                        { $eq: ['$tableDay', day] },
+                        { $add: ['$tableTurns', 1] },
+                        1,
+                      ],
+                    },
+                  }
+                : {}),
+              ...(choose
+                ? { busyUntil: choose }
+                : {
+                    blewDay: day,
+                    owed: true,
+                    bombId: { $cond: [still, '$$REMOVE', '$bombId'] },
+                    busyUntil: { $cond: [still, '$$REMOVE', '$busyUntil'] },
+                  }),
             },
           },
         ],
-        { new: false, projection: { blewDay: 1, lockedDay: 1 } },
+        { new: false, projection: { seen: 0 } },
       )
       .lean();
-    return before?.blewDay !== day && before?.lockedDay !== day;
+    const turns = before?.tableDay === day ? (before.tableTurns ?? 0) : 0;
+    return {
+      firstToday: before?.blewDay !== day && before?.lockedDay !== day,
+      counted: !!region && turns < BOMB_TABLE_TURNS,
+    };
   }
 
   /** From a survivor's hands to whoever is next. */

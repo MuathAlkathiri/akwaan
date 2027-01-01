@@ -39,6 +39,9 @@ export const BOMB_PAGE_COUNTS = [
   'share',
 ] as const;
 
+/** A phone's first turns of a day are its region's: no phone decides a place. */
+export const BOMB_TABLE_TURNS = 3;
+
 /** From the start of its seconds to when an answer is late. */
 export const BOMB_ANSWER_MS = BOMB_SECONDS * 1000 + BOMB_GRACE_MS;
 

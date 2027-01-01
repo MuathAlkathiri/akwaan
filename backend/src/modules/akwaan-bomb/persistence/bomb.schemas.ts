@@ -189,6 +189,13 @@ export class BombPhone {
   @Prop({ type: String })
   lockedDay?: string;
 
+  /** How many turns it has ended for its region on that Riyadh day. */
+  @Prop({ type: Number })
+  tableTurns?: number;
+
+  @Prop({ type: String })
+  tableDay?: string;
+
   /** One went off here, so the next is a new one and not one passed around. */
   @Prop({ type: Boolean })
   owed?: boolean;
