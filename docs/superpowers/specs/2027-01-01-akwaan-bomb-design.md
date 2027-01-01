@@ -12,7 +12,8 @@ The look and the feel come from the prototype: `ai/workbench/artifacts/launch-bo
 - MANY bombs go round at once, not one. Each has its own count.
 - «مقمق» throws the first one. Nobody ever waits for a bomb.
 - After a right answer the player throws it on a stranger or on a friend («ارمها على خويك»).
-- It blows up on you: only YOU are locked until tomorrow. The next person plays normally.
+- It blows up on you: that bomb is over, and you get a new one («نفتح له قنبلة جديدة», changed 2027-01-01 after
+  the first test; before that the phone was locked until tomorrow). The next person plays normally.
 - The names: the last person it blew up on, and who threw it at them.
 - Questions come from the live production questions, picked very randomly.
 
@@ -25,8 +26,9 @@ The look and the feel come from the prototype: `ai/workbench/artifacts/launch-bo
    - «ارمها على خويك» (first button): write your name, then share a private link.
      It opens with «فهد رمى عليك قنبلة». The bomb waits for that link only.
    - «ارمها على غريب»: it goes to the next person who opens the page.
-4. **Wrong or late:** the whole page falls apart, the bomb is finished, and this phone is locked until
-   00:00 Riyadh. The main button is then «العب ضد خويك», to `/mini`.
+4. **Wrong or late:** the whole page falls apart and the bomb is finished. The main button is then
+   «العب ضد خويك», to `/mini`; the second is «امسك قنبلة ثانية», a new bomb from مقمق with a count of 0.
+   The line under the title says only how many survived before, and nothing when nobody did.
    The player may write a name («اعترف»). Without one the board reads «واحد ما اعترف».
 5. **News for the thrower:** while the page is open, and again on the next visit, it says what became of
    the throw: it blew up on them («رميتك فجّرت …»), or they survived. If it blew up, a thrower
@@ -35,12 +37,12 @@ The look and the feel come from the prototype: `ai/workbench/artifacts/launch-bo
    give a clear line and a normal bomb. A sender cannot catch their own bomb.
 7. A bomb handed to someone who closes the page without answering: once the time is up it blew up on
    them. A bomb that was only shown, never caught, goes back to waiting after about a minute.
-8. A person who survived may play again. Suggested pause between turns: none, but never the same question
+8. Anybody may play again, whether they survived or not. Suggested pause between turns: none, but never the same question
    twice for one phone while others remain.
 
 ## What everybody sees (real numbers only)
 
-- «انفجرت اليوم على N شخص» (the Riyadh day).
+- «انفجرت اليوم على N شخص» (the Riyadh day). People, not explosions: twice on one phone is one person.
 - «أطول قنبلة اليوم: مرّت على N شخص».
 - «آخر مرة انفجرت عند X، ورماها عليه Y».
 - This bomb: «مرّت على N شخص وصارت عندك».
@@ -106,7 +108,7 @@ One small server (0.5 CPU, 512 MB) also runs the real matches, so the page must 
 - Following a throw: slow polling that slows further and stops when the page is hidden.
 - Atomic updates, so two phones can never hold one bomb.
 - Limits per phone are strict; limits per network address are loose, because one mobile network puts very
-  many people behind one address. The day lock uses the phone's id only, never the address.
+  many people behind one address. What a phone did is kept by its id only, never the address.
 - The switch off, or a server that does not answer, shows a kind line and «العب ضد خويك». Never a blank page.
 - Load test on STAGING only, before the post: say how many people a second it holds and what breaks first.
 

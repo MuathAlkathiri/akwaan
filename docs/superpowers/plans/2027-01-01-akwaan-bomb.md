@@ -8,7 +8,7 @@ This plan is the server and Admin. The page, and the limits of `/mini`, are pull
 - `backend/src/modules/akwaan-bomb`
   - `domain/`: question fit and pool pick, name screening, the regions' table, rate limiter. Pure, unit-tested.
   - `persistence/`: `bomb_bombs` (who holds it now), `bomb_turns` (what happened, 30 days),
-    `bomb_phones` (day lock, open turn, questions seen), `bomb_days` (totals, by region too), `bomb_state` (switch, last explosion).
+    `bomb_phones` (the day one last went off there, open turn, questions seen), `bomb_days` (totals, by region too), `bomb_state` (switch, last explosion).
   - `application/`: board, me, offer, catch, swap, start, answer, throw, follow, name, news. A sweeper ends turns nobody answered.
   - `presentation/`: `/bomb/*` for phones, `/admin/bomb` for the switch, the numbers and clearing a name.
 - `frontend/src/features/bomb/admin-panel.tsx`: the switch, the days and the names, in «أرقام التجربة».

@@ -42,8 +42,9 @@ describe("the bomb's words", () => {
       "11 شخص",
       "311 شخص",
     ]);
-    expect(survivedBefore(1)).toBe("شخص واحد نجا قبلك، وانقفلت عليك لبكرة");
-    expect(survivedBefore(0)).toBe("انقفلت عليك لبكرة");
+    expect(survivedBefore(1)).toBe("شخص واحد نجا قبلك");
+    expect(survivedBefore(2)).toBe("شخصين نجوا قبلك");
+    expect(survivedBefore(0)).toBeNull();
     expect(neededLine(6)).toBe("باقي 6 لعبات وتدخل الترتيب");
     expect(
       [0, 1, 2, 3, 31].map((blewUp) => rowLine({ blewUp } as never)),

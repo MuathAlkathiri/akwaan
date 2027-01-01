@@ -64,10 +64,9 @@ export const LINK_LINES: Record<
   own: "اللي في الرابط قنبلتك أنت. هذي قنبلة ثانية",
 };
 
+/** Nothing when it went off on the first to hold it. */
 export const survivedBefore = (count: number) =>
-  count > 0
-    ? `${people(count)} ${count === 1 ? "نجا" : "نجوا"} قبلك، وانقفلت عليك لبكرة`
-    : "انقفلت عليك لبكرة";
+  count > 0 ? `${people(count)} ${count === 1 ? "نجا" : "نجوا"} قبلك` : null;
 
 /** What a turn did to the player's region; only when it moved. */
 export function movedLine(place: RegionPlace | null): string | null {

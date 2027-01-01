@@ -44,7 +44,6 @@ export interface Question {
 }
 
 export interface Me {
-  lockedUntil: string | null;
   region: Place;
   regionFixed: boolean;
   openTurn: {
@@ -82,7 +81,6 @@ export interface Verdict {
   outcome: "survived" | "blew-up";
   correctOptionId: string;
   count: number;
-  lockedUntil: string | null;
   regionPlace: RegionPlace | null;
 }
 
@@ -94,7 +92,6 @@ export interface Signed {
 
 export type BombErrorCode =
   | "BOMB_OFF"
-  | "BOMB_LOCKED"
   | "BOMB_OFFER_GONE"
   | "BOMB_TURN_OVER"
   | "BOMB_NAME_REFUSED"
@@ -104,7 +101,6 @@ export type BombErrorCode =
 
 const CODES: readonly string[] = [
   "BOMB_OFF",
-  "BOMB_LOCKED",
   "BOMB_OFFER_GONE",
   "BOMB_TURN_OVER",
   "BOMB_NAME_REFUSED",

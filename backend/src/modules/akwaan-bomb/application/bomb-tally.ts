@@ -92,11 +92,17 @@ export class BombTally implements OnModuleDestroy {
   /** One turn's end in the day's numbers, and what it did to its region. */
   async ended(
     day: string,
-    turn: { survived: boolean; count: number; region?: BombRegion },
+    turn: {
+      survived: boolean;
+      count: number;
+      /** The day says how many people it went off on, not how often. */
+      firstToday: boolean;
+      region?: BombRegion;
+    },
   ): Promise<RegionPlace | null> {
-    const { survived, count, region } = turn;
+    const { survived, count, firstToday, region } = turn;
     const $inc = {
-      ...(survived ? {} : { exploded: 1 }),
+      ...(!survived && firstToday ? { exploded: 1 } : {}),
       ...(region
         ? { [`regions.${region}.${survived ? 'right' : 'blew'}`]: 1 }
         : {}),

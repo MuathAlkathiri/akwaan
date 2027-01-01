@@ -24,7 +24,6 @@ import {
   BOMB_SHOWN_MS,
   BOMB_START_MS,
   BombResult,
-  dayEnd,
   secondsLeft,
 } from '../domain/bomb-rules';
 import {
@@ -74,7 +73,8 @@ export interface BombVerdict {
   outcome: 'survived' | 'blew-up';
   correctOptionId: string;
   count: number;
-  lockedUntil: string | null;
+  /** Nobody is locked any more. Kept for pages opened before that. */
+  lockedUntil: null;
   regionPlace: RegionPlace | null;
 }
 
@@ -90,7 +90,7 @@ export interface ThrowState {
 }
 
 export interface BombMe {
-  lockedUntil: string | null;
+  lockedUntil: null;
   region: BombPlace | null;
   regionFixed: boolean;
   openTurn: OpenTurn | null;
@@ -139,10 +139,10 @@ export class BombGame {
     const inHand = await this.inHand(known, now);
     const region = known?.region ?? null;
     return {
-      lockedUntil: inHand && 'until' in inHand ? inHand.until : null,
+      lockedUntil: null,
       region,
       regionFixed: !!region && known?.regionDay === riyadhDay(now),
-      openTurn: inHand && 'bomb' in inHand ? openTurn(inHand.bomb, now) : null,
+      openTurn: inHand ? openTurn(inHand, now) : null,
       news: await this.news(phone, now),
     };
   }
@@ -151,14 +151,10 @@ export class BombGame {
     await this.mustBeOn();
     const phone = phoneKey(phoneId);
     const now = this.clock.now();
-    const inHand = await this.inHand(
-      await this.phones.findById(phone, { seen: 0 }).lean(),
-      now,
-    );
-    if (inHand && 'until' in inHand)
-      throw new BombRefusal('BOMB_LOCKED', inHand.until);
+    const known = await this.phones.findById(phone, { seen: 0 }).lean();
+    const inHand = await this.inHand(known, now);
     // Another page of this phone holds one: the same bomb.
-    if (inHand) return offered(inHand.bomb, 'none');
+    if (inHand) return offered(inHand, 'none');
 
     let linkState: LinkState = 'none';
     if (link) {
@@ -166,7 +162,10 @@ export class BombGame {
       if (typeof bomb !== 'string') return offered(bomb, 'ok');
       linkState = bomb;
     }
-    const waiting = await this.show(phone, now);
+    // Asked now: looking at what it held may have ended that turn.
+    const owed =
+      known && (await this.phones.exists({ _id: phone, owed: true }));
+    const waiting = owed ? null : await this.show(phone, now);
     return waiting
       ? offered(waiting, linkState)
       : {
@@ -185,12 +184,12 @@ export class BombGame {
     await this.mustBeOn();
     const phone = phoneKey(phoneId);
     const now = this.clock.now();
-    const known = await this.reserve(phone, now);
+    let known = await this.reserve(phone, now);
     const inHand = await this.inHand(known.phone, now);
-    if (inHand && 'until' in inHand)
-      throw new BombRefusal('BOMB_LOCKED', inHand.until);
+    // What it held has just run out: free now, for one of its requests.
+    if (!inHand && !known.mine) known = await this.reserve(phone, now);
     // The reply was lost and it asks again: the same turn.
-    if (inHand?.bomb.state === 'held') return caught(inHand.bomb);
+    if (inHand?.state === 'held') return caught(inHand);
     // Pressed twice at once, or it has one to throw first.
     if (inHand || !known.mine) throw new BombRefusal('BOMB_BUSY');
 
@@ -240,6 +239,7 @@ export class BombGame {
               busyUntil: deadline,
               ...(kept ? { region: kept, regionDay: day } : {}),
             },
+            $unset: { owed: 1 },
             $push: { seen: { $each: [question.id], $slice: -BOMB_SEEN_MAX } },
           },
         ),
@@ -248,7 +248,10 @@ export class BombGame {
       return caught(bomb);
     } catch (error) {
       await this.phones
-        .updateOne({ _id: phone, bombId: null }, { $unset: { busyUntil: 1 } })
+        .updateOne(
+          { _id: phone, bombId: known.phone?.bombId ?? null },
+          { $unset: { bombId: 1, busyUntil: 1 } },
+        )
         .catch(() => undefined);
       throw error;
     }
@@ -344,7 +347,7 @@ export class BombGame {
       outcome: turn.result === 'right' ? 'survived' : 'blew-up',
       correctOptionId: String(turn.correct),
       count: turn.count ?? 0,
-      lockedUntil: turn.lockedDay ? dayEnd(turn.lockedDay).toISOString() : null,
+      lockedUntil: null,
       regionPlace: turn.moved ?? null,
     };
   }
@@ -480,17 +483,13 @@ export class BombGame {
 
   /**
    * The bomb this phone holds or has not thrown yet, after ending it if its
-   * time is up; or until when the phone is locked.
+   * time is up.
    */
   private async inHand(
     phone: BombPhone | null,
     now: Date,
-  ): Promise<{ bomb: Bomb } | { until: string } | undefined> {
-    if (!phone) return undefined;
-    const locked = (day?: string) =>
-      day === riyadhDay(now) ? { until: dayEnd(day).toISOString() } : undefined;
-    if (locked(phone.lockedDay)) return locked(phone.lockedDay);
-    if (!phone.bombId) return undefined;
+  ): Promise<Bomb | undefined> {
+    if (!phone?.bombId) return undefined;
     const bomb = await this.bombs
       .findOne({
         _id: phone.bombId,
@@ -499,17 +498,17 @@ export class BombGame {
       })
       .lean();
     if (!bomb) return undefined;
-    if (bomb.deadline! >= now) return { bomb };
+    if (bomb.deadline! >= now) return bomb;
     if (bomb.state === 'choosing') {
       const turn = await this.turns.findById(bomb.turnId).lean();
       if (turn) await this.release(turn, now, 'stranger');
-      return undefined;
+    } else {
+      await this.settle(bomb, 'late', now);
     }
-    await this.settle(bomb, 'late', now);
-    return locked(riyadhDay(bomb.deadline!));
+    return undefined;
   }
 
-  /** Holds the phone for one catch, unless it is locked or in one already. */
+  /** Holds the phone for one catch, unless it is in one already. */
   private async reserve(
     phone: string,
     now: Date,
@@ -519,7 +518,6 @@ export class BombGame {
         .findOneAndUpdate(
           {
             _id: phone,
-            lockedDay: { $ne: riyadhDay(now) },
             $or: [{ busyUntil: null }, { busyUntil: { $lt: now } }],
           },
           {
@@ -645,20 +643,20 @@ export class BombGame {
     const at = now > bomb.deadline! ? bomb.deadline! : now;
     const day = riyadhDay(at);
     const { count } = kept;
-    const own = await this.turns.findById(bomb.turnId, { region: 1 }).lean();
+    const own = await this.turns
+      .findById(bomb.turnId, { region: 1, at: 1 })
+      .lean();
+    const firstToday = survived || (await this.wentOff(phone, day, own?.at));
     const [moved] = await Promise.all([
       this.tally.ended(day, {
         survived,
         count,
+        firstToday,
         ...(own?.region ? { region: own.region } : {}),
       }),
-      this.phones.updateOne(
-        { _id: phone },
-        survived
-          ? { $set: { busyUntil: choose } }
-          : { $set: { lockedDay: day }, $unset: { bombId: 1, busyUntil: 1 } },
-      ),
-      survived ? undefined : this.tally.last(at, bomb),
+      survived
+        ? this.phones.updateOne({ _id: phone }, { $set: { busyUntil: choose } })
+        : this.tally.last(at, bomb),
       bomb.from &&
         this.turns.updateOne(
           { _id: bomb.from.turnId },
@@ -673,12 +671,41 @@ export class BombGame {
           result,
           count,
           correct: bomb.question!.correct,
-          ...(survived ? {} : { lockedDay: day }),
           ...(moved ? { moved } : {}),
         },
       },
     );
     this.tally.count(result);
+  }
+
+  /**
+   * The phone it went off on is free, and the next bomb it gets is a new one.
+   * Says whether it was the first to go off there that day, in the same write:
+   * the day counts people. A phone already catching again keeps what it holds.
+   */
+  private async wentOff(
+    phone: string,
+    day: string,
+    caughtAt?: Date,
+  ): Promise<boolean> {
+    const still = { $eq: ['$at', caughtAt] };
+    const before = await this.phones
+      .findOneAndUpdate(
+        { _id: phone },
+        [
+          {
+            $set: {
+              blewDay: day,
+              owed: true,
+              bombId: { $cond: [still, '$$REMOVE', '$bombId'] },
+              busyUntil: { $cond: [still, '$$REMOVE', '$busyUntil'] },
+            },
+          },
+        ],
+        { new: false, projection: { blewDay: 1, lockedDay: 1 } },
+      )
+      .lean();
+    return before?.blewDay !== day && before?.lockedDay !== day;
   }
 
   /** From a survivor's hands to whoever is next. */
@@ -822,7 +849,6 @@ export class BombGame {
 
 export type BombRefusalCode =
   | 'BOMB_OFF'
-  | 'BOMB_LOCKED'
   | 'BOMB_OFFER_GONE'
   | 'BOMB_TURN_OVER'
   | 'BOMB_NAME_REFUSED'
@@ -830,10 +856,7 @@ export type BombRefusalCode =
 
 /** Something asked for that this phone cannot have now. */
 export class BombRefusal extends Error {
-  constructor(
-    readonly code: BombRefusalCode,
-    readonly lockedUntil?: string,
-  ) {
+  constructor(readonly code: BombRefusalCode) {
     super(code);
   }
 }

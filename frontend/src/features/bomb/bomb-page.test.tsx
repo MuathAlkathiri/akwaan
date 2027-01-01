@@ -19,7 +19,6 @@ const QUESTION = {
   imageUrl: null as string | null,
 };
 const me = (x = {}) => ({
-  lockedUntil: null,
   region: null,
   regionFixed: false,
   openTurn: null,
@@ -30,7 +29,6 @@ const verdict = (outcome: string) => ({
   outcome,
   correctOptionId: "a",
   count: 14,
-  lockedUntil: null,
   regionPlace: null,
 });
 const thrown = (x = {}) => ({
@@ -256,6 +254,24 @@ describe("«قنبلة أكوان»", () => {
     );
   });
 
+  it("gives another bomb after it went off, as the second button", async () => {
+    replies["/bomb/turns/u1/answer"] = { ...verdict("blew-up"), count: 0 };
+    await catchIt();
+    press("ثور");
+    await at("blew-up");
+    expect(document.body).not.toHaveTextContent(/انقفلت|بكرة|نجا/);
+    const mini = screen.getByRole("link", { name: "العب ضد خويك" });
+    const again = screen.getByRole("button", { name: "امسك قنبلة ثانية" });
+    expect(
+      mini.compareDocumentPosition(again) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    fireEvent.click(again);
+    await at("arrived");
+    await waitFor(() => expect(asked("/bomb/offers")).toHaveLength(2));
+    press("امسكها");
+    await screen.findByText(QUESTION.prompt);
+  });
+
   it.each([
     [true, "الكل يشوف الحين: انفجرت عند سعد"],
     [false, "وصل اسمك، بس انفجرت بعدها عند واحد ثاني"],
@@ -282,7 +298,7 @@ describe("«قنبلة أكوان»", () => {
       bomb: { count: 15, blewUp: true },
       canName: true,
     });
-    replies["/bomb/me"] = me({ news: [over], lockedUntil: "2999-01-01" });
+    replies["/bomb/me"] = me({ news: [over] });
     render(<BombPage />);
     fireEvent.click(await screen.findByRole("button", { name: /رميتك فجّرت/ }));
     replies["/bomb/throws/t1"] = {
@@ -348,7 +364,6 @@ describe("«قنبلة أكوان»", () => {
     ["off", [503, { code: "BOMB_OFF" }]],
     ["down", "down"],
     ["down", [500, { message: "x" }]],
-    ["locked", [423, { code: "BOMB_LOCKED" }]],
   ])("is never blank: %s", async (state, reply) => {
     replies["/bomb/offers"] = reply;
     render(<BombPage />);

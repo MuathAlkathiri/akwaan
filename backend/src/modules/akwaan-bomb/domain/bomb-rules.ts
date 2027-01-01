@@ -42,9 +42,6 @@ export const BOMB_PAGE_COUNTS = [
 /** From the start of its seconds to when an answer is late. */
 export const BOMB_ANSWER_MS = BOMB_SECONDS * 1000 + BOMB_GRACE_MS;
 
-/** When a phone locked on this Riyadh day is free: the midnight that ends it. */
-export const dayEnd = (day: string) => new Date(`${day}T21:00:00.000Z`);
-
 /** The whole seconds left for a question given back after a reload. */
 export function secondsLeft(deadline: Date, now: Date): number {
   const left = (deadline.getTime() - BOMB_GRACE_MS - now.getTime()) / 1000;
