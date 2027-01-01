@@ -67,9 +67,9 @@ const familyOf = (key: Key) =>
 const rowOf = new Map(data.rows.map((row) => [row.key, row]));
 
 describe('the rows and the three families', () => {
-  it.each(KEYS)('%s waits, paused, with one home', (key) => {
+  it.each(KEYS)('%s is open, with one home', (key) => {
     const family = familyOf(key);
-    expect(family.status).toBe('paused');
+    expect(family.status).toBe('active');
     expect(family.capacity).toBe(family.bank!.length);
     for (const [mechanic, fit] of Object.entries(family.mechanicFit ?? {}))
       expect(fit).toBe(mechanic === HOMES[key] ? 'EXCELLENT' : 'DO_NOT_FORCE');

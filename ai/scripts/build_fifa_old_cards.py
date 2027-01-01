@@ -61,10 +61,6 @@ RATING, EDITION, QUICK = "card-rating", "card-edition", "card-edition-quick"
 #: How many cards of one player each family takes, in the order they choose.
 SHARE = ((QUICK, 1), (EDITION, 2), (RATING, 3))
 SLIDER = {"min": 50, "max": 95, "step": 1, "unit": "تقييم"}
-PAUSED = (
-    "طلب المالك 2026-12-31. الأسئلة والأرقام والصور جاهزة ومرفوعة (2027-01-01): "
-    "تنتظر موافقته على الفتح."
-)
 
 #: How a number is said, beside how it is written.
 SAID = {
@@ -376,7 +372,7 @@ def catalog_family(key: str, data: Row, challenges: list[str]) -> Row:
         "mechanicFit": {c: "EXCELLENT" if c == about["challenge"] else "DO_NOT_FORCE" for c in challenges},
         "answerModes": [about["mode"]],
         **({"closestSliderMode": "numeric-range"} if key == RATING else {}),
-        "status": "paused", "pausedReason": PAUSED,
+        "status": "active",
         "evidenceType": "image", "imageAcquisition": "retrieve",
         "capacity": len(bank),
         "bank": bank,
