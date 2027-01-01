@@ -249,13 +249,9 @@ export class BombController {
   }
 }
 
-function refusal({ code, lockedUntil }: BombRefusal): HttpException {
+function refusal({ code }: BombRefusal): HttpException {
   return new HttpException(
-    {
-      code,
-      message: code,
-      ...(lockedUntil ? { details: { lockedUntil } } : {}),
-    },
+    { code, message: code },
     code === 'BOMB_BUSY'
       ? HttpStatus.TOO_MANY_REQUESTS
       : code === 'BOMB_NAME_REFUSED'

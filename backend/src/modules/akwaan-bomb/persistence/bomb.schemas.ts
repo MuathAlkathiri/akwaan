@@ -137,9 +137,6 @@ export class BombTurn {
   @Prop({ type: Number })
   correct?: number;
 
-  @Prop({ type: String })
-  lockedDay?: string;
-
   @Prop({ type: Object })
   moved?: RegionPlace;
 
@@ -178,15 +175,30 @@ BombTurnSchema.index(
 );
 BombTurnSchema.index({ at: 1 }, { expireAfterSeconds: 30 * DAY_SECONDS });
 
-/** One phone: its lock, the bomb in its hands and the questions it saw. */
+/** One phone: the bomb in its hands and the questions it saw. */
 @Schema({ collection: 'bomb_phones', versionKey: false })
 export class BombPhone {
   @Prop({ type: String, required: true })
   _id!: string;
 
-  /** The Riyadh day it blew up on. */
+  /** The last Riyadh day one went off here. */
+  @Prop({ type: String })
+  blewDay?: string;
+
+  /** The same, as written while that locked the phone. Only read, for its day. */
   @Prop({ type: String })
   lockedDay?: string;
+
+  /** How many turns it has ended for its region on that Riyadh day. */
+  @Prop({ type: Number })
+  tableTurns?: number;
+
+  @Prop({ type: String })
+  tableDay?: string;
+
+  /** One went off here, so the next is a new one and not one passed around. */
+  @Prop({ type: Boolean })
+  owed?: boolean;
 
   @Prop({ type: String })
   region?: BombPlace;

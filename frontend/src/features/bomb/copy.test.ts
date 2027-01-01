@@ -42,8 +42,9 @@ describe("the bomb's words", () => {
       "11 شخص",
       "311 شخص",
     ]);
-    expect(survivedBefore(1)).toBe("شخص واحد نجا قبلك، وانقفلت عليك لبكرة");
-    expect(survivedBefore(0)).toBe("انقفلت عليك لبكرة");
+    expect(survivedBefore(1)).toBe("شخص واحد نجا قبلك");
+    expect(survivedBefore(2)).toBe("شخصين نجوا قبلك");
+    expect(survivedBefore(0)).toBeNull();
     expect(neededLine(6)).toBe("باقي 6 لعبات وتدخل الترتيب");
     expect(
       [0, 1, 2, 3, 31].map((blewUp) => rowLine({ blewUp } as never)),
@@ -61,33 +62,48 @@ describe("the bomb's words", () => {
     expect(
       lastLine({
         name: null,
-        thrower: { kind: "stranger", name: null, region: null },
-      }),
+        thrower: { kind: "stranger", name: null, region: "riyadh" },
+      })?.join(""),
     ).toBe("آخر مرة انفجرت عند واحد ما اعترف");
     expect(
       lastLine({
         name: "سعد",
         thrower: { kind: "stranger", name: "فهد", region: "riyadh" },
-      }),
+      })?.join(""),
     ).toBe("آخر مرة انفجرت عند سعد، ورماها عليه فهد");
-    expect(
-      arrival(offer({ from: { kind: "stranger", name: null, region: null } }))
-        .line,
-    ).toBe("رماها عليك واحد. عندك 7 ثواني");
     expect(
       whereLine(thrown({ state: "caught", hops: [{ region: null }] })),
     ).toBe("رميتها على واحد");
   });
 
-  it("opens a friend's link with the friend's name", () => {
-    expect(
+  it("opens with whoever threw it, by name when there is one", () => {
+    const from = (x: Partial<Offer["from"]>, linkState = "none" as const) =>
+      arrival(
+        offer({
+          linkState,
+          from: { kind: "stranger", name: null, region: null, ...x },
+        }),
+      );
+    expect(arrival(offer())).toEqual({
+      title: ["مقمق رمى", "عليك قنبلة"],
+      line: null,
+    });
+    expect(from({ name: "سعد", region: "riyadh" }).title[0]).toBe("سعد رمى");
+    expect(from({ region: "riyadh" })).toEqual({
+      title: ["القنبلة وصلتك"],
+      line: "رماها عليك واحد من الرياض",
+    });
+    expect(from({}).line).toBe("رماها عليك واحد");
+    const friend = (name: string | null) =>
       arrival(
         offer({
           linkState: "ok",
-          from: { kind: "friend", name: "فهد", region: null },
+          from: { kind: "friend", name, region: null },
         }),
-      ).title,
-    ).toBe("فهد رمى عليك قنبلة");
+      ).title[0];
+    expect(friend("فهد")).toBe("فهد رمى");
+    expect(friend(null)).toBe("خويك رمى");
+    expect(arrival(null)).toEqual({ title: ["القنبلة وصلتك"], line: null });
   });
 
   it("says a region moved only when it did", () => {

@@ -117,7 +117,12 @@ export function FollowScreen({
       <p className={styles.where} aria-live="polite">
         {whereLine(told)}
       </p>
-      <Ending bomb={bomb} outcome="survived" count={followed.count} again />
+      <Ending
+        bomb={bomb}
+        outcome="survived"
+        count={followed.count}
+        again="quiet"
+      />
     </section>
   );
 }
@@ -185,7 +190,7 @@ function SendLink({
         bomb={bomb}
         outcome="survived"
         count={followed.count}
-        again
+        again="quiet"
         beside
       />
     </section>

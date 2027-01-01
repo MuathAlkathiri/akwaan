@@ -10,7 +10,7 @@ The server session owns this file. A change is agreed by message before either s
 - Region keys: `riyadh`, `western`, `eastern`, `qassim`, `hail`, `tabuk`, `jawf`, `northern-borders`, `bahah`,
   `asir`, `jazan`, `najran`; `outside` for «برا السعودية»; `null` for not known.
 - Times are ISO strings. Names are plain text. Every number is real.
-- Error codes: `BOMB_OFF`, `BOMB_LOCKED` (409, with `details.lockedUntil`), `BOMB_OFFER_GONE`, `BOMB_TURN_OVER`,
+- Error codes: `BOMB_OFF`, `BOMB_OFFER_GONE`, `BOMB_TURN_OVER`,
   `BOMB_NAME_REFUSED` (400), `BOMB_BUSY` (429, limits). The others are 409.
 - Answers are plain JSON, with no `data` around them. Admin's have it, as elsewhere.
 
@@ -36,7 +36,7 @@ type Thrower = { kind: 'maqmaq' | 'stranger' | 'friend'; name: string | null; re
 
 ```ts
 {
-  lockedUntil: string | null;
+  lockedUntil: null;                 // nobody is locked; kept for pages opened before that change
   region: RegionKey | 'outside' | null;
   regionFixed: boolean;
   openTurn: {
@@ -68,6 +68,7 @@ type ThrowState = {
 
 1. `POST /bomb/offers` `{ link?: string }` →
    `{ offerId, count, from: Thrower, linkState: 'none' | 'ok' | 'used' | 'expired' | 'unknown' | 'own' }`.
+   After a bomb went off on this phone the next one is always new: `count` 0, from مقمق. A friend's link still works.
    Anything but `ok` or `none` still carries a normal bomb. The offer goes back after about a minute.
 2. `POST /bomb/turns` `{ offerId, region }` →
    `{ turnId, count, question: { prompt, options: { id, text }[], imageUrl: string | null } }`.
@@ -77,7 +78,9 @@ type ThrowState = {
    Before the start, `POST /bomb/turns/:turnId/swap` `{}` → the same shape as step 2: another question, without a
    picture, once, for a picture that will not load. If that reply is lost, `openTurn` in `GET /bomb/me` holds it.
 4. `POST /bomb/turns/:turnId/answer` `{ optionId: string | null }` (`null` means the time ran out) →
-   `{ outcome: 'survived' | 'blew-up', correctOptionId, count, lockedUntil: string | null, regionPlace: { key, place, moved: 'up' | 'down' | 'same' } | null }`.
+   `{ outcome: 'survived' | 'blew-up', correctOptionId, count, lockedUntil: null, regionPlace: { key, place, moved: 'up' | 'down' | 'same' } | null }`.
+   `regionPlace` is null without a region, before the region has a place, and from this phone's 4th turn of the day:
+   only the first 3 count in `regions`.
    Sent twice, it returns the first result again.
 5. After surviving: `POST /bomb/turns/:turnId/throw` `{ to: 'stranger' }` or `{ to: 'friend', name: string }` →
    `{ throwId, link: string | null }`. `link` is a token; the page builds the address `/bomb?from=<token>`.

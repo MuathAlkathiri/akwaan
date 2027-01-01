@@ -19,7 +19,6 @@ const QUESTION = {
   imageUrl: null as string | null,
 };
 const me = (x = {}) => ({
-  lockedUntil: null,
   region: null,
   regionFixed: false,
   openTurn: null,
@@ -30,7 +29,6 @@ const verdict = (outcome: string) => ({
   outcome,
   correctOptionId: "a",
   count: 14,
-  lockedUntil: null,
   regionPlace: null,
 });
 const thrown = (x = {}) => ({
@@ -108,7 +106,7 @@ const at = (state: string) =>
   );
 const catchIt = async () => {
   render(<BombPage />);
-  await screen.findByText(/رماها عليك مقمق/);
+  await screen.findByText(/مقمق رمى/);
   press("امسكها");
   await screen.findByRole("button", { name: "حصان" });
 };
@@ -116,16 +114,54 @@ const catchIt = async () => {
 describe("«قنبلة أكوان»", () => {
   it("shows no line about numbers it does not have", async () => {
     render(<BombPage />);
-    await screen.findByText(/رماها عليك مقمق/);
+    await screen.findByText(/مقمق رمى/);
     expect(screen.queryByText(/انفجرت اليوم/)).toBeNull();
     expect(screen.queryByText(/أطول قنبلة/)).toBeNull();
     expect(screen.queryByText(/آخر مرة/)).toBeNull();
   });
 
+  it("shows one line: who it passed, or else who it last went off on", async () => {
+    const last = {
+      name: "سعد",
+      thrower: { kind: "maqmaq", name: null, region: null },
+    };
+    replies["/bomb/board"] = {
+      ...(replies["/bomb/board"] as object),
+      last,
+    };
+    const { unmount } = render(<BombPage />);
+    await screen.findByText(/مقمق رمى/);
+    expect(document.body.textContent).toContain("مرّت على 13 شخص وصارت عندك");
+    expect(document.body.textContent).not.toContain("آخر مرة انفجرت");
+    unmount();
+    replies["/bomb/offers"] = {
+      ...(replies["/bomb/offers"] as object),
+      count: 0,
+    };
+    render(<BombPage />);
+    await screen.findByText("سعد");
+    expect(document.body.textContent).toContain("آخر مرة انفجرت عند سعد");
+  });
+
+  it("names the strongest region on its button, and hides a fixed region", async () => {
+    replies["/bomb/me"] = me({ region: "western", regionFixed: true });
+    replies["/bomb/board"] = {
+      ...(replies["/bomb/board"] as object),
+      regions: [
+        { key: "eastern", place: 1, rate: 80, turns: 9, blewUp: 2, needed: 0 },
+      ],
+    };
+    render(<BombPage />);
+    await screen.findByRole("button", { name: "أقوى منطقة اليوم الشرقية" });
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: /منطقتك/ })).toBeNull(),
+    );
+  });
+
   it("sends the guessed region, and keeps one id for the phone", async () => {
     render(<BombPage />);
-    await screen.findByRole("button", { name: /أنت من القصيم/ });
-    await screen.findByText(/رماها عليك مقمق/);
+    await screen.findByRole("button", { name: "منطقتك القصيم" });
+    await screen.findByText(/مقمق رمى/);
     press("امسكها");
     await screen.findByRole("button", { name: "حصان" });
     expect(asked("/bomb/turns")[0]!.body).toEqual({
@@ -155,7 +191,7 @@ describe("«قنبلة أكوان»", () => {
       question: { ...QUESTION, imageUrl: "/uploads/a.jpg" },
     };
     render(<BombPage />);
-    await screen.findByText(/رماها عليك مقمق/);
+    await screen.findByText(/مقمق رمى/);
     press("امسكها");
     await at("turn");
     expect(asked("/bomb/turns/u1/start")).toHaveLength(0);
@@ -191,7 +227,7 @@ describe("«قنبلة أكوان»", () => {
         question: other,
       };
       render(<BombPage />);
-      await screen.findByText(/رماها عليك مقمق/);
+      await screen.findByText(/مقمق رمى/);
       press("امسكها");
       await screen.findByText(other.prompt);
       const order = calls.map((call) => call.path);
@@ -204,7 +240,7 @@ describe("«قنبلة أكوان»", () => {
     it("shows the question the server holds when the swap's reply is lost", async () => {
       replies["/bomb/turns/u1/swap"] = "down";
       render(<BombPage />);
-      await screen.findByText(/رماها عليك مقمق/);
+      await screen.findByText(/مقمق رمى/);
       replies["/bomb/me"] = me({
         openTurn: {
           turnId: "u1",
@@ -256,6 +292,24 @@ describe("«قنبلة أكوان»", () => {
     );
   });
 
+  it("gives another bomb after it went off, as the second button", async () => {
+    replies["/bomb/turns/u1/answer"] = { ...verdict("blew-up"), count: 0 };
+    await catchIt();
+    press("ثور");
+    await at("blew-up");
+    expect(document.body).not.toHaveTextContent(/انقفلت|بكرة|نجا/);
+    const mini = screen.getByRole("link", { name: "العب ضد خويك" });
+    const again = screen.getByRole("button", { name: "امسك قنبلة ثانية" });
+    expect(
+      mini.compareDocumentPosition(again) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    fireEvent.click(again);
+    await at("arrived");
+    await waitFor(() => expect(asked("/bomb/offers")).toHaveLength(2));
+    press("امسكها");
+    await screen.findByText(QUESTION.prompt);
+  });
+
   it.each([
     [true, "الكل يشوف الحين: انفجرت عند سعد"],
     [false, "وصل اسمك، بس انفجرت بعدها عند واحد ثاني"],
@@ -282,7 +336,7 @@ describe("«قنبلة أكوان»", () => {
       bomb: { count: 15, blewUp: true },
       canName: true,
     });
-    replies["/bomb/me"] = me({ news: [over], lockedUntil: "2999-01-01" });
+    replies["/bomb/me"] = me({ news: [over] });
     render(<BombPage />);
     fireEvent.click(await screen.findByRole("button", { name: /رميتك فجّرت/ }));
     replies["/bomb/throws/t1"] = {
@@ -316,7 +370,7 @@ describe("«قنبلة أكوان»", () => {
 
   it("takes another bomb when the one it was shown has gone", async () => {
     render(<BombPage />);
-    await screen.findByText(/رماها عليك مقمق/);
+    await screen.findByText(/مقمق رمى/);
     const turn = replies["/bomb/turns"];
     replies["/bomb/turns"] = [410, { code: "BOMB_OFFER_GONE" }];
     const real = fetch;
@@ -348,7 +402,6 @@ describe("«قنبلة أكوان»", () => {
     ["off", [503, { code: "BOMB_OFF" }]],
     ["down", "down"],
     ["down", [500, { message: "x" }]],
-    ["locked", [423, { code: "BOMB_LOCKED" }]],
   ])("is never blank: %s", async (state, reply) => {
     replies["/bomb/offers"] = reply;
     render(<BombPage />);

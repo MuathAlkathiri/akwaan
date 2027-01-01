@@ -66,10 +66,6 @@
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
-.board .lead {
-  color: #fff;
-  font-size: 20px;
-}
 .news {
   width: 100%;
   min-height: 44px;
@@ -102,20 +98,6 @@
 .fire {
   width: min(84vw, 40dvh, 380px);
   aspect-ratio: 1;
-}
-.drop {
-  animation: drop 0.75s cubic-bezier(0.3, 1.5, 0.5, 1) both;
-}
-@keyframes drop {
-  0% {
-    transform: translateY(-90dvh) rotate(-40deg);
-  }
-  60% {
-    transform: none;
-  }
-  75% {
-    transform: scale(1.12, 0.86);
-  }
 }
 .sway {
   transform-origin: 50% 100%;
@@ -212,21 +194,216 @@
 .second[aria-busy="true"] {
   opacity: 0.75;
 }
-.small {
+
+/*
+ * The first screen: the picture takes whatever height is left, so the button
+ * is never pushed off a phone whose browser keeps its bars.
+ */
+.first {
+  padding: max(8px, 1.6dvh) 18px max(10px, 1.6dvh);
+  /* The planet is cut at the top and bottom only: it runs on to both sides. */
+  clip-path: inset(0 -100vw);
+}
+.first::before {
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  background: radial-gradient(
+    440px 330px at calc(50% + 47px) 34%,
+    rgb(245 167 66 / 0.17),
+    transparent 70%
+  );
+  content: "";
+}
+.first > * {
+  position: relative;
+}
+.logo {
+  width: auto;
+  height: clamp(24px, 4.4dvh, 34px);
+  flex: none;
+}
+.first .news {
+  margin: 6px 0 0;
+}
+/* As tall as two lines before the thrower is known: nothing jumps. */
+.title {
   display: flex;
-  flex-wrap: wrap;
+  width: 100%;
+  min-height: calc(2.16 * var(--size) + 20px);
+  flex: none;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  column-gap: 8px;
-  margin-top: 4px;
+  margin-top: max(2px, 1dvh);
+  --size: min(13.8vw, 8.2dvh, 56px);
 }
-.small button {
-  min-height: 44px;
-  padding: 0 8px;
+.first h1 {
+  font-size: calc(var(--size) * var(--fit, 1));
+  line-height: 1.08;
+  white-space: pre;
+}
+.title i {
+  width: 120px;
+  height: 8px;
+  flex: none;
+  margin-top: 10px;
+  border-radius: 9px;
+  background: var(--look-gold-deep);
+  transform: rotate(-1.4deg);
+}
+.title p:not(:global(.sr-only)) {
+  margin-top: 6px;
+}
+.stage {
+  align-self: stretch;
+  min-height: 120px;
+  flex: 1;
+  margin: 0 -18px 6px;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.planet {
+  fill: var(--look-surface-2);
+  stroke: var(--look-purple);
+  stroke-width: 6;
+}
+.planet[data-wide] {
+  display: none;
+}
+@media (max-height: 600px) {
+  .planet {
+    display: none;
+  }
+  .planet[data-wide] {
+    display: inline;
+  }
+}
+.swoosh {
+  fill: none;
+  stroke: var(--look-gold);
+  stroke-linecap: round;
+  stroke-width: 7;
+  opacity: 0.85;
+}
+.seven,
+.seconds {
+  text-anchor: middle;
+}
+.seven {
+  fill: var(--look-gold);
+  font: 800 190px var(--look-number-font);
+}
+.seconds {
+  fill: var(--look-cream);
+  font: 400 40px var(--look-title-font);
+}
+.foot {
+  width: 100%;
+  max-width: 430px;
+  flex: none;
+}
+.live {
+  margin-bottom: 7px;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.live bdi {
+  color: var(--look-gold);
+}
+.foot .go {
+  font-size: 30px;
+}
+.choices {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.choices button {
+  min-height: 56px;
+  padding: 2px 6px 6px;
+  border-radius: 18px;
+  background: #3b3b44;
+  box-shadow: inset 0 -4px 0 #2a2a31;
+  color: #fff;
+  font-family: var(--look-title-font);
+  font-size: 20px;
+  line-height: 1.2;
+}
+.choices small {
+  display: block;
   color: var(--look-lavender);
-  font-size: 15px;
+  font-family: var(--font-estedad), sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
 }
-.small u {
-  text-underline-offset: 4px;
+.thrown {
+  transform-origin: 228px 262px;
+  animation: thrown 0.8s both;
+}
+/* Out of the right hand, over the top, and down in front. */
+@keyframes thrown {
+  0% {
+    transform: translate(-78px, -196px) rotate(-150deg) scale(0.18);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  40% {
+    transform: translate(-14px, -232px) rotate(-80deg) scale(0.45);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  78% {
+    transform: none;
+  }
+  88% {
+    transform: scale(1.07, 0.93);
+  }
+}
+.swoosh {
+  animation: swoosh 0.5s 0.45s backwards;
+}
+@keyframes swoosh {
+  from {
+    opacity: 0;
+  }
+}
+.cheer {
+  animation: cheer 0.42s ease-in-out 0.1s 4;
+}
+@keyframes cheer {
+  50% {
+    transform: translateY(-13px);
+  }
+}
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark 0.7s steps(1) infinite;
+}
+@keyframes spark {
+  25% {
+    transform: rotate(24deg) scale(0.86);
+  }
+  50% {
+    transform: rotate(-12deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(38deg) scale(0.94);
+  }
+}
+.heat {
+  animation: heat 0.7s ease-in-out infinite;
+}
+@keyframes heat {
+  50% {
+    opacity: 0.7;
+  }
 }
 
 /* The question. */
@@ -312,6 +489,10 @@
 .wreck .under {
   margin-top: 10px;
   transform: rotate(1.5deg);
+}
+/* No line between them: the tilted title needs room of its own. */
+.wreck h1 + .name {
+  margin-top: 12px;
 }
 .wreck .go {
   transform: rotate(1.6deg);
@@ -517,7 +698,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drop,
+  .thrown,
+  .swoosh,
+  .cheer,
+  .spark,
+  .heat,
   .sway,
   .fling,
   .turn[data-boom] .flash {
