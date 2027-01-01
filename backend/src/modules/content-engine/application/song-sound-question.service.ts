@@ -35,6 +35,7 @@ import { songFameScore } from '../domain/song-sources';
 import {
   HAND_FED_FAMILY_KEYS,
   PICK_SCHEMA,
+  SONG_MAX_AHEAD,
   SONG_SOUND_FAMILIES,
   SONG_SOUND_FAMILY_KEYS,
   answerPlaces,
@@ -659,15 +660,24 @@ export class SongSoundQuestionService {
       // The model's choice stands unless the engine's spreads the singers
       // better: it may take one a question more used, for a better set.
       const choice = picks.get(ordinal);
-      const leastOf = leastUses(spread, songsFor(familyKey, pool, context));
+      const open = songsFor(familyKey, pool, context);
+      const atStart = { ...spread, songs: uses };
+      const [leastNow, leastAtStart] = [
+        leastUses(spread, open),
+        leastUses(atStart, open),
+      ];
+      // One call chooses for the whole batch, so it cannot know which songs
+      // the batch itself played: for those only the limit holds.
+      const waits = (song: PoolSong) =>
+        isAhead(atStart, song, leastAtStart) ||
+        (timesUsed.get(song.id) ?? 0) >= leastNow + SONG_MAX_AHEAD;
       const picked =
         choice &&
         !refused.has(songSetKey([...subject, ...choice].map(({ id }) => id))) &&
         (!own ||
           familyKey === 'odd-singer-out' ||
           (spreadsAsWell(spread, subject, choice, own) &&
-            (!choice.some((song) => isAhead(spread, song, leastOf)) ||
-              own.some((song) => isAhead(spread, song, leastOf)))))
+            (!choice.some(waits) || own.some(waits))))
           ? choice
           : undefined;
       const others = picked ?? own;

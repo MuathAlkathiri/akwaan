@@ -352,12 +352,16 @@ export const SONG_MAX_AHEAD = 3;
 /** Later than any round of singers. */
 const HELD_BACK = 1_000_000;
 
-/** Whether a song waits for the others of these, given the least played. */
+/**
+ * Whether a song waits for the others of these, given the least played. While
+ * one of them is unplayed, every played one waits (owner, 2026-12-29).
+ */
 export const isAhead = (
   spread: SingerSpread,
   song: PoolSong,
   least: number,
-): boolean => usesOf(spread.songs, song) >= least + SONG_MAX_AHEAD;
+): boolean =>
+  usesOf(spread.songs, song) >= (least ? least + SONG_MAX_AHEAD : 1);
 
 export const leastUses = (
   spread: SingerSpread,

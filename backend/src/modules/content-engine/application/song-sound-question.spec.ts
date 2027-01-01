@@ -402,6 +402,31 @@ describe('planning a batch', () => {
       );
   });
 
+  it('refuses a choice of songs already asked while others are not', async () => {
+    const { service } = setUp({
+      candidates: [
+        { draft: { mechanicPayload: { drawTags: ['song:8', 'song:9'] } } },
+      ],
+      answer: (prompt) => ({
+        questions: [
+          {
+            question: 0,
+            songs: [...prompt.matchAll(/^(\d+)\. لحن (.)/gm)]
+              .filter(([, , name]) => '-ابتثجحخدذر'.indexOf(name) >= 7)
+              .map(([, number]) => Number(number))
+              .filter((n) => n !== Number(/0\. Song (\d+)/.exec(prompt)![1]))
+              .slice(0, 3),
+          },
+        ],
+      }),
+    });
+    const { plans } = await planOf(service, ['mixed-songs']);
+    const { chosenBy, subject, others } = plans.get(0)!;
+    expect(chosenBy).toBe('engine');
+    for (const { id } of [...subject, ...others])
+      expect(['8', '9']).not.toContain(id);
+  });
+
   it.each([
     ['the model is off', { model: 'off' }],
     [
