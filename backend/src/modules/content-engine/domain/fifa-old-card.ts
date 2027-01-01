@@ -1,11 +1,12 @@
 /**
- * An old Ultimate Team card (FIFA 15 to FIFA 22), drawn from its own layers:
+ * An old Ultimate Team card (FIFA 15 to FIFA 23), ordinary or of an event, drawn from its own layers:
  * the edition's blank frame, the player's face, the flag and the badge, with
  * the numbers and the name written over them.
  *
- * A question that asks for the rating gets a card drawn without it. The
- * number is never written, so there is nothing under a patch to uncover
- * (D-113: a hidden slot is left empty).
+ * A question that asks for the rating gets a card drawn without it, and one
+ * that asks who the player is gets it without the face and the name. Neither
+ * is ever drawn, so there is nothing under a patch to uncover (D-113: a
+ * hidden slot is left empty).
  *
  * Positions were read on 2026-12-31 from the page FUT.GG draws each card on.
  * `y`, `h` and `faceY` are percentages of the card's height, the rest of its
@@ -20,6 +21,7 @@ export const OLD_CARD_EDITIONS = [
   'FIFA 20',
   'FIFA 21',
   'FIFA 22',
+  'FIFA 23',
 ] as const;
 export type OldCardEdition = (typeof OLD_CARD_EDITIONS)[number];
 
@@ -69,7 +71,7 @@ interface OldCardLayout {
 const EM = 0.095;
 const NEW_EM = 0.063603;
 
-/** FIFA 19 to FIFA 22 share one arrangement. */
+/** FIFA 19 to FIFA 23 share one arrangement. */
 const NEWER: OldCardLayout = {
   aspect: 0.71527778,
   weight: 500,
@@ -137,6 +139,7 @@ const LAYOUTS: Record<OldCardEdition, OldCardLayout> = {
   'FIFA 20': NEWER,
   'FIFA 21': NEWER,
   'FIFA 22': NEWER,
+  'FIFA 23': NEWER,
 };
 
 const STATS = ['PAC', 'SHO', 'PAS', 'DRI', 'DEF', 'PHY'] as const;
@@ -144,12 +147,16 @@ const STATS = ['PAC', 'SHO', 'PAS', 'DRI', 'DEF', 'PHY'] as const;
 const esc = (value: string): string =>
   value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
-/** The card as an SVG. `eraseRating` draws it with no rating at all. */
+/**
+ * The card as an SVG. `eraseRating` draws it with no rating at all, and
+ * `erasePlayer` with no face and no name.
+ */
 export function oldCardSvg(input: {
   card: OldCardRow;
   /** PNG bytes: the SVG renderer draws a WebP layer as nothing. */
   layers: Record<OldCardLayer, Buffer>;
   eraseRating?: boolean;
+  erasePlayer?: boolean;
   width?: number;
 }): string {
   const { card, layers } = input;
@@ -187,18 +194,19 @@ export function oldCardSvg(input: {
 
   const parts = [
     `<image x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" href="data:image/png;base64,${layers.frame.toString('base64')}"/>`,
-    image('face', at.face, 'xMidYMin meet'),
+    ...(input.erasePlayer ? [] : [image('face', at.face, 'xMidYMin meet')]),
     image('nation', at.nation, 'xMidYMid meet'),
     image('club', at.club, 'xMidYMid meet'),
   ];
   if (!input.eraseRating)
     parts.push(write(String(card.rating), at.rating, card.colours.rating));
-  parts.push(
-    write(card.position, at.position, card.colours.position),
-    write(card.cardName.toUpperCase(), at.name, card.colours.name, {
-      fit: 74,
-    }),
-  );
+  parts.push(write(card.position, at.position, card.colours.position));
+  if (!input.erasePlayer)
+    parts.push(
+      write(card.cardName.toUpperCase(), at.name, card.colours.name, {
+        fit: 74,
+      }),
+    );
   STATS.forEach((label, index) => {
     parts.push(
       write(

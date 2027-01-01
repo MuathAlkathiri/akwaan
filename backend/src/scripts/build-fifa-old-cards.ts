@@ -4,13 +4,17 @@
  *
  *   npm run build:fifa-old-cards -- --stand-in --only cristiano-ronaldo-fifa-22
  *   npm run build:fifa-old-cards -- --download-pictures --limit 12
+ *   npm run build:fifa-old-cards -- --events --stand-in
+ *
+ * `--events` draws the cards of `event-cards.json` instead (TOTY, TOTS …), each
+ * one only as its question shows it.
  *
  * `--stand-in` draws the layers as plain shapes and touches no network. The
  * real layers are fetched only with `--download-pictures`, which needs the
  * owner's yes, and are kept so none is fetched twice.
  *
- * Everything goes to `ai/workbench/artifacts/fifa-old-cards/pictures/`; nothing is
- * stored or published. A drawn file is named by its content, so its name says
+ * Everything goes to `ai/workbench/artifacts/fifa-old-cards/pictures/` (or
+ * `fifa-event-cards/pictures/`); nothing is stored or published. A drawn file is named by its content, so its name says
  * nothing about the edition; `cards.json` beside them says which is which.
  */
 import { createHash } from 'crypto';
@@ -24,8 +28,15 @@ import {
 import { SvgRasterizer } from '../modules/content-engine/infrastructure/svg-rasterizer';
 
 const ROOT = resolve(__dirname, '../../..');
-const DATA = join(ROOT, 'content-sources/video-games/fifa/old-cards.json');
-const OUT = join(ROOT, 'ai/workbench/artifacts/fifa-old-cards/pictures');
+const SOURCES = {
+  ordinary: 'old-cards.json',
+  events: 'event-cards.json',
+} as const;
+const outOf = (events: boolean): string =>
+  join(
+    ROOT,
+    `ai/workbench/artifacts/fifa-${events ? 'event' : 'old'}-cards/pictures`,
+  );
 const LAYER_HOST = 'game-assets.fut.gg';
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 const LAYER_LIMIT = 1_000_000;
@@ -34,6 +45,17 @@ const REST_MS = 250;
 const LAYERS: OldCardLayer[] = ['frame', 'face', 'nation', 'club'];
 
 type StoredRow = OldCardRow & { family: string | null };
+export type OldCardPicture = 'full' | 'ratingErased' | 'playerErased';
+
+/** The pictures a family's question needs. */
+export function picturesOf(family: string | null): OldCardPicture[] {
+  if (family === 'card-rating') return ['full', 'ratingErased'];
+  if (family === 'event-card-rating' || family === 'deck-rating')
+    return ['ratingErased'];
+  if (family === 'event-card-player' || family === 'deck-player')
+    return ['playerErased'];
+  return ['full'];
+}
 
 const sha = (bytes: Buffer | string): string =>
   createHash('sha256').update(bytes).digest('hex');
@@ -59,10 +81,10 @@ export async function standInLayers(
   ) as Record<OldCardLayer, Buffer>;
 }
 
-async function layerBytes(url: string): Promise<Buffer> {
+async function layerBytes(url: string, out: string): Promise<Buffer> {
   if (new URL(url).hostname !== LAYER_HOST)
     throw new Error(`a layer must come from ${LAYER_HOST}`);
-  const kept = join(OUT, 'layers', sha(url));
+  const kept = join(out, 'layers', sha(url));
   if (existsSync(kept)) return readFileSync(kept);
   await new Promise((done) => setTimeout(done, REST_MS));
   const reply = await fetch(url, { redirect: 'error' });
@@ -70,13 +92,14 @@ async function layerBytes(url: string): Promise<Buffer> {
   const bytes = Buffer.from(await reply.arrayBuffer());
   if (!bytes.subarray(0, 4).equals(PNG) || bytes.length > LAYER_LIMIT)
     throw new Error('a layer must be a PNG under 1 MB');
-  mkdirSync(join(OUT, 'layers'), { recursive: true });
+  mkdirSync(join(out, 'layers'), { recursive: true });
   writeFileSync(kept, bytes);
   return bytes;
 }
 
 export function readOptions(args: readonly string[]): {
   standIn: boolean;
+  events: boolean;
   only: string[];
   limit: number;
 } {
@@ -91,6 +114,7 @@ export function readOptions(args: readonly string[]): {
   if (!(limit > 0)) throw new Error('--limit needs a number above zero');
   return {
     standIn: has('--stand-in'),
+    events: has('--events'),
     only: valueOf('--only')?.split(',').filter(Boolean) ?? [],
     limit,
   };
@@ -100,9 +124,14 @@ async function main(): Promise<void> {
   // On a Mac the drawing library ignores the bundled fonts unless told.
   process.env.PANGOCAIRO_BACKEND ??= 'fontconfig';
   const options = readOptions(process.argv.slice(2));
-  const { rows } = JSON.parse(readFileSync(DATA, 'utf8')) as {
-    rows: StoredRow[];
-  };
+  const out = outOf(options.events);
+  const source = options.events ? SOURCES.events : SOURCES.ordinary;
+  const { rows } = JSON.parse(
+    readFileSync(
+      join(ROOT, 'content-sources/video-games/fifa', source),
+      'utf8',
+    ),
+  ) as { rows: StoredRow[] };
   const chosen = rows
     .filter((row) =>
       options.only.length ? options.only.includes(row.key) : row.family,
@@ -110,32 +139,32 @@ async function main(): Promise<void> {
     .slice(0, options.limit);
   const rasterizer = new SvgRasterizer();
   const plain = options.standIn ? await standInLayers(rasterizer) : null;
-  mkdirSync(join(OUT, 'cards'), { recursive: true });
-  const index: Record<string, { full: string; ratingErased?: string }> = {};
+  mkdirSync(join(out, 'cards'), { recursive: true });
+  const index: Record<string, Partial<Record<OldCardPicture, string>>> = {};
   for (const card of chosen) {
     const layers = plain ?? ({} as Record<OldCardLayer, Buffer>);
     if (!plain)
       for (const layer of LAYERS)
         layers[layer] = await rasterizer.rasterToPng(
-          await layerBytes(card.layers[layer]),
+          await layerBytes(card.layers[layer], out),
         );
-    const save = async (eraseRating: boolean): Promise<string> => {
+    index[card.key] = {};
+    for (const kind of picturesOf(card.family)) {
       const png = await rasterizer.toPng(
-        oldCardSvg({ card, layers, eraseRating }),
+        oldCardSvg({
+          card,
+          layers,
+          eraseRating: kind === 'ratingErased',
+          erasePlayer: kind === 'playerErased',
+        }),
       );
       const name = `${sha(png)}.png`;
-      writeFileSync(join(OUT, 'cards', name), png);
-      return name;
-    };
-    index[card.key] = {
-      full: await save(false),
-      ...(card.family === 'card-rating'
-        ? { ratingErased: await save(true) }
-        : {}),
-    };
+      writeFileSync(join(out, 'cards', name), png);
+      index[card.key][kind] = name;
+    }
   }
-  writeFileSync(join(OUT, 'cards.json'), JSON.stringify(index, null, 1));
-  console.log(`drew ${chosen.length} card(s) in ${OUT}`);
+  writeFileSync(join(out, 'cards.json'), JSON.stringify(index, null, 1));
+  console.log(`drew ${chosen.length} card(s) in ${out}`);
 }
 
 if (require.main === module)

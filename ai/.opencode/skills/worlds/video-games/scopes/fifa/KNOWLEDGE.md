@@ -258,6 +258,23 @@ reliable gameplay evidence when needed.
 - التقييم ما ينرسم أصلًا، فما تحته شي ينكشف (D-113).
 - التعديل في ملف البيانات والسكربت، مو في `bank`.
 
+### بطاقات الأحداث (owner, 2027-01-01)
+
+أربع عوائل على بطاقات الأحداث (TOTY وTOTS وFUT Birthday وغيرها) لنفس النجوم، من FIFA 15 إلى FIFA 23. الريت واسم الحدث من FUT.GG لحاله. الأسئلة من `bank` بالحرف، ويكتبها نفس السكربت من `content-sources/video-games/fifa/event-cards.json`.
+
+| العائلة | التحدي | السؤال | العدد |
+|---|---|---|---|
+| `event-card-player` «مين صاحب بطاقة الحدث؟» | القنبلة | «مين اللاعب؟»، بدون صورة اللاعب واسمه ومكانهم فاضي | 24 |
+| `event-card-name-quick` «أي حدث هالبطاقة؟» | القنبلة | «وش اسم الحدث؟»، والبطاقة كاملة | 23 |
+| `event-card-name` «وش اسم الحدث؟» | اقرأ خصمك | «وش اسم الحدث؟»، والخيارات أربعة أحداث من نفس الجزء | 25 |
+| `event-card-rating` «كم ريت بطاقة الحدث؟» | مين الأقرب | «كم ريت هالبطاقة؟»، والمؤشر من 75 إلى 99 | 10 |
+
+- كل بطاقة لسؤال واحد، هنا وفي «قنبلة أكوان» (30 بطاقة ثانية هناك). «كم الريت؟» في «قنبلة أكوان» بس، لأن فيها خيارات.
+- مكان اللاعب يبقى فاضي: لا علامة استفهام ولا ظل.
+- «مين اللاعب؟» للبطاقة اللي علمها وناديها ومركزها يدلون على لاعب واحد معروف بس.
+- في القنبلة نسأل عن أربعة أحداث بس: TOTY وTOTS وTeam of the Week وFUT Birthday. أسماء الأحداث تبقى إنجليزي.
+- ما نسأل عن حدث مكتوب على البطاقة: كأس العالم، وTOTY في FIFA 20 و21 و22 و23 (شعار صغير فوق).
+
 ## Machine-Readable Family Catalog
 
 العوائل والزوايا اعتمدها معاذ في البوابة 1 (2026-12-04)؛ التفصيل في `docs/content/scopes/video-games/fifa/ANGLES.md`. كل عائلة لتحدٍّ واحد (D-114): `masked-player-card` للمرحلة، `card-secrets` لاقرأ خصمك، `card-ratings` لمين أقرب. والمشاركة الوحيدة زاوية القنبلة «طلع لك في البكج» في `masked-player-card` بسطر `angle`، مفتوحة بعد إضافة ذهبيات FC27 (D-119).
@@ -14273,6 +14290,2630 @@ reliable gameplay evidence when needed.
             "url": "https://media.playakwaan.com/world-content/content-items/content-item-1798754960521-83fc8b3e94f1.webp",
             "pageUrl": "https://www.fut.gg/players/183898-angel-di-maria/",
             "licence": "unknown (EA game art, via FUT.GG)"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "event-card-player",
+      "name": "مين صاحب بطاقة الحدث؟",
+      "description": "بطاقة حدث بدون صورة اللاعب واسمه ومكانهم فاضي، والسؤال «مين اللاعب؟». بس البطاقات اللي علمها وناديها ومركزها يدلون على لاعب واحد معروف. السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/event-cards.json).",
+      "playerSolve": "العلم والنادي والمركز والحدث مع بعض يدلون على لاعب واحد",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 24,
+      "bank": [
+        {
+          "key": "gareth-bale-fifa-22-end-of-an-era",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's End Of An Era card in FIFA 22, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale",
+            "End Of An Era"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 22 … 98 | RM | Bale … END OF AN ERA"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Bale",
+            "Gareth Bale",
+            "بيل",
+            "غاريث بيل",
+            "جاريث بيل",
+            "قاريث بيل"
+          ]
+        },
+        {
+          "key": "toni-kroos-fifa-20-ultimate-scream",
+          "difficulty": "medium",
+          "brief": "Toni Kroos's Ultimate Scream card in FIFA 20, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كروس",
+            "Toni Kroos",
+            "Ultimate Scream"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/182521-toni-kroos/",
+              "quote": "Toni Kroos in FIFA 20 … 90 | CM | KROOS … Ultimate Scream"
+            }
+          ],
+          "tags": [
+            "old-card-toni-kroos"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Kroos",
+            "Toni Kroos",
+            "كروس",
+            "توني كروس"
+          ]
+        },
+        {
+          "key": "mohamed-salah-fifa-18-record-breaker",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's Record Breaker card in FIFA 18, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah",
+            "Record Breaker"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 18 … 93 | RM | SALAH … Record Breaker"
+            }
+          ],
+          "tags": [
+            "old-card-mohamed-salah"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Salah",
+            "Mohamed Salah",
+            "صلاح",
+            "محمد صلاح",
+            "مو صلاح"
+          ]
+        },
+        {
+          "key": "neymar-fifa-18-ones-to-watch",
+          "difficulty": "easy",
+          "brief": "Neymar's Ones to Watch card in FIFA 18, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar",
+            "Ones to Watch"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 18 … 95 | LW | NEYMAR … Ones To Watch"
+            }
+          ],
+          "tags": [
+            "old-card-neymar"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Neymar",
+            "Neymar Jr",
+            "نيمار",
+            "نيمار جونيور"
+          ]
+        },
+        {
+          "key": "cristiano-ronaldo-fifa-19-ones-to-watch",
+          "difficulty": "easy",
+          "brief": "Cristiano Ronaldo's Ones to Watch card in FIFA 19, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "رونالدو",
+            "Cristiano Ronaldo",
+            "Ones to Watch"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+              "quote": "Cristiano Ronaldo in FIFA 19 … 98 | ST | RONALDO … Ones to Watch"
+            }
+          ],
+          "tags": [
+            "old-card-cristiano-ronaldo"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Ronaldo",
+            "Cristiano Ronaldo",
+            "CR7",
+            "رونالدو",
+            "كريستيانو رونالدو",
+            "كريستيانو",
+            "الدون"
+          ]
+        },
+        {
+          "key": "harry-kane-fifa-23-world-cup",
+          "difficulty": "medium",
+          "brief": "Harry Kane's World Cup card in FIFA 23, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane",
+            "World Cup"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 23 … 89 | ST | Kane … World Cup Player"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Kane",
+            "Harry Kane",
+            "كين",
+            "هاري كين"
+          ]
+        },
+        {
+          "key": "robert-lewandowski-fifa-23-world-cup",
+          "difficulty": "easy",
+          "brief": "Robert Lewandowski's World Cup card in FIFA 23, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ليفاندوفسكي",
+            "Robert Lewandowski",
+            "World Cup"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+              "quote": "Robert Lewandowski in FIFA 23 … 91 | ST | Lewandowski … World Cup Player"
+            }
+          ],
+          "tags": [
+            "old-card-robert-lewandowski"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Lewandowski",
+            "Robert Lewandowski",
+            "ليفاندوفسكي",
+            "روبرت ليفاندوفسكي",
+            "ليفا",
+            "لفندوفسكي",
+            "ليواندوفسكي"
+          ]
+        },
+        {
+          "key": "kevin-de-bruyne-fifa-20-toty",
+          "difficulty": "easy",
+          "brief": "Kevin De Bruyne's TOTY card in FIFA 20, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دي بروين",
+            "Kevin De Bruyne",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+              "quote": "Kevin De Bruyne in FIFA 20 … 98 | CAM | DE BRUYNE … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-kevin-de-bruyne"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Kevin De Bruyne",
+            "De Bruyne",
+            "KDB",
+            "كيفن دي بروين",
+            "دي بروين",
+            "ديبروين",
+            "دي بروينه"
+          ]
+        },
+        {
+          "key": "arjen-robben-fifa-15-toty",
+          "difficulty": "medium",
+          "brief": "Arjen Robben's TOTY card in FIFA 15, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "روبن",
+            "Arjen Robben",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/9014-arjen-robben/",
+              "quote": "Arjen Robben in FIFA 15 … 96 | RW | ROBBEN … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-arjen-robben"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Robben",
+            "Arjen Robben",
+            "روبن",
+            "آريين روبن",
+            "روبين",
+            "اريان روبن"
+          ]
+        },
+        {
+          "key": "lionel-messi-fifa-21-toty",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's TOTY card in FIFA 21, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 21 … 98 | RW | MESSI … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Messi",
+            "Lionel Messi",
+            "ميسي",
+            "ليونيل ميسي",
+            "ليو ميسي"
+          ]
+        },
+        {
+          "key": "robert-lewandowski-fifa-22-toty",
+          "difficulty": "easy",
+          "brief": "Robert Lewandowski's TOTY card in FIFA 22, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ليفاندوفسكي",
+            "Robert Lewandowski",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+              "quote": "Robert Lewandowski in FIFA 22 … 98 | ST | Lewandowski … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-robert-lewandowski"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Lewandowski",
+            "Robert Lewandowski",
+            "ليفاندوفسكي",
+            "روبرت ليفاندوفسكي",
+            "ليفا",
+            "لفندوفسكي",
+            "ليواندوفسكي"
+          ]
+        },
+        {
+          "key": "karim-benzema-fifa-23-toty",
+          "difficulty": "easy",
+          "brief": "Karim Benzema's TOTY card in FIFA 23, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بنزيما",
+            "Karim Benzema",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/165153-karim-benzema/",
+              "quote": "Karim Benzema in FIFA 23 … 97 | CF | Benzema … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-karim-benzema"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Benzema",
+            "Karim Benzema",
+            "بنزيما",
+            "كريم بنزيما",
+            "بنزيمه"
+          ]
+        },
+        {
+          "key": "angel-di-maria-fifa-15-toty",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's TOTY card in FIFA 15, rated 94 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 15 … 94 | CAM | DI MARÍA … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Di María",
+            "Ángel Di María",
+            "دي ماريا",
+            "أنخيل دي ماريا",
+            "ديماريا"
+          ]
+        },
+        {
+          "key": "kylian-mbappe-fifa-20-toty",
+          "difficulty": "easy",
+          "brief": "Kylian Mbappé's TOTY card in FIFA 20, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مبابي",
+            "Kylian Mbappé",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+              "quote": "Kylian Mbappé in FIFA 20 … 98 | ST | MBAPPÉ … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-kylian-mbappe"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Mbappé",
+            "Kylian Mbappé",
+            "مبابي",
+            "كيليان مبابي",
+            "امبابي",
+            "مبابيه"
+          ]
+        },
+        {
+          "key": "erling-haaland-fifa-23-toty",
+          "difficulty": "easy",
+          "brief": "Erling Haaland's TOTY card in FIFA 23, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هالاند",
+            "Erling Haaland",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/239085-erling-haaland/",
+              "quote": "Erling Haaland in FIFA 23 … 96 | ST | Haaland … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-erling-haaland"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Haaland",
+            "Erling Haaland",
+            "هالاند",
+            "ايرلينغ هالاند",
+            "هالند",
+            "ارلينق هالاند"
+          ]
+        },
+        {
+          "key": "ngolo-kante-fifa-22-toty",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's TOTY card in FIFA 22, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 22 … 96 | CDM | Kanté … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-ngolo-kante"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Kanté",
+            "N'Golo Kanté",
+            "كانتي",
+            "نغولو كانتي",
+            "نقولو كانتي",
+            "انغولو كانتي"
+          ]
+        },
+        {
+          "key": "virgil-van-dijk-fifa-21-toty",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk's TOTY card in FIFA 21, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 21 … 96 | CB | VAN DIJK … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-virgil-van-dijk"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Van Dijk",
+            "Virgil van Dijk",
+            "Virgil",
+            "فان دايك",
+            "فيرجيل فان دايك",
+            "فاندايك",
+            "فيرجيل",
+            "فان ديك"
+          ]
+        },
+        {
+          "key": "sadio-mane-fifa-20-toty",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's TOTY card in FIFA 20, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 20 … 97 | LW | MANÉ … Team of the Year"
+            }
+          ],
+          "tags": [
+            "old-card-sadio-mane"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Mané",
+            "Sadio Mané",
+            "ماني",
+            "ساديو ماني",
+            "مانيه"
+          ]
+        },
+        {
+          "key": "paulo-dybala-fifa-18-tots",
+          "difficulty": "hard",
+          "brief": "Paulo Dybala's TOTS card in FIFA 18, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 18 … 97 | CAM | DYBALA … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-paulo-dybala"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Dybala",
+            "Paulo Dybala",
+            "ديبالا",
+            "باولو ديبالا",
+            "دبالا"
+          ]
+        },
+        {
+          "key": "james-rodriguez-fifa-15-tots",
+          "difficulty": "hard",
+          "brief": "James Rodríguez's TOTS card in FIFA 15, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "خاميس رودريغيز",
+            "James Rodríguez",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/198710-james-rodriguez/",
+              "quote": "James Rodríguez in FIFA 15 … 92 | CM | RODRÍGUEZ … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-james-rodriguez"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "James Rodríguez",
+            "James",
+            "Rodríguez",
+            "خاميس رودريغيز",
+            "خاميس",
+            "رودريغيز",
+            "جيمس رودريغيز",
+            "جيمس"
+          ]
+        },
+        {
+          "key": "roberto-firmino-fifa-18-tots",
+          "difficulty": "hard",
+          "brief": "Roberto Firmino's TOTS card in FIFA 18, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فيرمينو",
+            "Roberto Firmino",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+              "quote": "Roberto Firmino in FIFA 18 … 93 | ST | FIRMINO … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-roberto-firmino"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Firmino",
+            "Roberto Firmino",
+            "فيرمينو",
+            "روبرتو فيرمينو",
+            "فرمينو"
+          ]
+        },
+        {
+          "key": "zlatan-ibrahimovic-fifa-16-tots",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović's TOTS card in FIFA 16, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إبراهيموفيتش",
+            "Zlatan Ibrahimović",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+              "quote": "Zlatan Ibrahimović in FIFA 16 … 98 | ST | Ibrahimović … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-zlatan-ibrahimovic"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Ibrahimović",
+            "Zlatan Ibrahimović",
+            "Zlatan",
+            "إبراهيموفيتش",
+            "زلاتان إبراهيموفيتش",
+            "زلاتان",
+            "إبرا",
+            "ابراهيموفتش"
+          ]
+        },
+        {
+          "key": "sergio-aguero-fifa-15-tots",
+          "difficulty": "medium",
+          "brief": "Sergio Agüero's TOTS card in FIFA 15, rated 94 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "أغويرو",
+            "Sergio Agüero",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+              "quote": "Sergio Agüero in FIFA 15 … 94 | ST | AGÜERO … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-aguero"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Agüero",
+            "Sergio Agüero",
+            "Kun Agüero",
+            "أغويرو",
+            "سيرخيو أغويرو",
+            "كون أغويرو",
+            "اقويرو",
+            "اجويرو"
+          ]
+        },
+        {
+          "key": "franck-ribery-fifa-15-team-of-the-week",
+          "difficulty": "hard",
+          "brief": "Franck Ribéry's Team of the Week card in FIFA 15, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ريبيري",
+            "Franck Ribéry",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/156616-franck-ribery/",
+              "quote": "Franck Ribéry in FIFA 15 … 89 | LM | RIBÉRY … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-franck-ribery"
+          ],
+          "prompt": "مين اللاعب؟",
+          "accepted": [
+            "Ribéry",
+            "Franck Ribéry",
+            "ريبيري",
+            "فرانك ريبيري",
+            "ريبري"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "event-card-name-quick",
+      "name": "أي حدث هالبطاقة؟",
+      "description": "البطاقة كاملة والسؤال «وش اسم الحدث؟». بس أشهر أربعة أحداث: TOTY وTOTS وTeam of the Week وFUT Birthday. السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/event-cards.json).",
+      "playerSolve": "تعرف شكل الحدث من نظرة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 23,
+      "bank": [
+        {
+          "key": "roberto-firmino-fifa-22-fut-birthday",
+          "difficulty": "hard",
+          "brief": "Roberto Firmino's FUT Birthday card in FIFA 22, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فيرمينو",
+            "Roberto Firmino",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+              "quote": "Roberto Firmino in FIFA 22 … 92 | CF | Roberto Firmino … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-roberto-firmino",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ]
+        },
+        {
+          "key": "philippe-coutinho-fifa-19-fut-birthday",
+          "difficulty": "hard",
+          "brief": "Philippe Coutinho's FUT Birthday card in FIFA 19, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كوتينيو",
+            "Philippe Coutinho",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+              "quote": "Philippe Coutinho in FIFA 19 … 91 | CAM | COUTINHO … FUT BIRTHDAY"
+            }
+          ],
+          "tags": [
+            "old-card-philippe-coutinho",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ]
+        },
+        {
+          "key": "antoine-griezmann-fifa-20-fut-birthday",
+          "difficulty": "medium",
+          "brief": "Antoine Griezmann's FUT Birthday card in FIFA 20, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "غريزمان",
+            "Antoine Griezmann",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+              "quote": "Antoine Griezmann in FIFA 20 … 92 | CAM | GRIEZMANN … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-antoine-griezmann",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ]
+        },
+        {
+          "key": "ngolo-kante-fifa-23-fut-birthday",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's FUT Birthday card in FIFA 23, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 23 … 92 | CDM | Kanté … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-ngolo-kante",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ]
+        },
+        {
+          "key": "wayne-rooney-fifa-18-fut-birthday",
+          "difficulty": "medium",
+          "brief": "Wayne Rooney's FUT Birthday card in FIFA 18, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "روني",
+            "Wayne Rooney",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/54050-wayne-rooney/",
+              "quote": "Wayne Rooney in FIFA 18 … 90 | ST | ROONEY … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-wayne-rooney",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ]
+        },
+        {
+          "key": "marcelo-fifa-19-fut-birthday",
+          "difficulty": "medium",
+          "brief": "Marcelo's FUT Birthday card in FIFA 19, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مارسيلو",
+            "Marcelo",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+              "quote": "Marcelo in FIFA 19 … 90 | RM | MARCELO … FUT BIRTHDAY"
+            }
+          ],
+          "tags": [
+            "old-card-marcelo",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "FUT Birthday",
+            "Birthday",
+            "فوت بيرثداي",
+            "فوت بيرث داي",
+            "بيرثداي",
+            "بيرث داي",
+            "عيد ميلاد فوت",
+            "عيد ميلاد"
+          ]
+        },
+        {
+          "key": "neymar-fifa-19-toty",
+          "difficulty": "easy",
+          "brief": "Neymar's TOTY card in FIFA 19, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 19 … 97 | LW | NEYMAR JR … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-neymar",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ]
+        },
+        {
+          "key": "harry-kane-fifa-18-toty",
+          "difficulty": "medium",
+          "brief": "Harry Kane's TOTY card in FIFA 18, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 18 … 96 | ST | KANE … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ]
+        },
+        {
+          "key": "gerard-pique-fifa-17-toty",
+          "difficulty": "medium",
+          "brief": "Gerard Piqué's TOTY card in FIFA 17, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيكيه",
+            "Gerard Piqué",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+              "quote": "Gerard Piqué in FIFA 17 … 95 | CB | PIQUÉ … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-gerard-pique",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ]
+        },
+        {
+          "key": "luka-modric-fifa-19-toty",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's TOTY card in FIFA 19, rated 99 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 19 … 99 | CM | MODRIĆ … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ]
+        },
+        {
+          "key": "luis-suarez-fifa-17-toty",
+          "difficulty": "easy",
+          "brief": "Luis Suárez's TOTY card in FIFA 17, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "سواريز",
+            "Luis Suárez",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/176580-luis-suarez/",
+              "quote": "Luis Suárez in FIFA 17 … 98 | ST | SUÁREZ … TOTY"
+            }
+          ],
+          "tags": [
+            "old-card-luis-suarez",
+            "event-card-toty"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTY",
+            "Team of the Year",
+            "توتي",
+            "تي او تي واي",
+            "تيم اوف ذا يير",
+            "فريق السنة",
+            "فريق العام",
+            "تشكيلة السنة"
+          ]
+        },
+        {
+          "key": "riyad-mahrez-fifa-16-tots",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's TOTS card in FIFA 16, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 16 … 93 | RM | Mahrez … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ]
+        },
+        {
+          "key": "neymar-fifa-19-tots",
+          "difficulty": "easy",
+          "brief": "Neymar's TOTS card in FIFA 19, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "نيمار",
+            "Neymar",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+              "quote": "Neymar in FIFA 19 … 98 | CAM | NEYMAR JR … TEAM OF THE SEASON"
+            }
+          ],
+          "tags": [
+            "old-card-neymar",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ]
+        },
+        {
+          "key": "mohamed-salah-fifa-22-tots",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's TOTS card in FIFA 22, rated 97 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 22 … 97 | RW | Salah … Team of the Season"
+            }
+          ],
+          "tags": [
+            "old-card-mohamed-salah",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ]
+        },
+        {
+          "key": "eden-hazard-fifa-17-tots",
+          "difficulty": "medium",
+          "brief": "Eden Hazard's TOTS card in FIFA 17, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هازارد",
+            "Eden Hazard",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/183277-eden-hazard/",
+              "quote": "Eden Hazard in FIFA 17 … 98 | LW | HAZARD … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-eden-hazard",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ]
+        },
+        {
+          "key": "harry-kane-fifa-22-tots",
+          "difficulty": "medium",
+          "brief": "Harry Kane's TOTS card in FIFA 22, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هاري كين",
+            "Harry Kane",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/202126-harry-kane/",
+              "quote": "Harry Kane in FIFA 22 … 96 | ST | Kane … Team of the Season"
+            }
+          ],
+          "tags": [
+            "old-card-harry-kane",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ]
+        },
+        {
+          "key": "arjen-robben-fifa-17-tots",
+          "difficulty": "medium",
+          "brief": "Arjen Robben's TOTS card in FIFA 17, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "روبن",
+            "Arjen Robben",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/9014-arjen-robben/",
+              "quote": "Arjen Robben in FIFA 17 … 95 | RM | ROBBEN … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-arjen-robben",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "TOTS",
+            "Team of the Season",
+            "توتس",
+            "تي او تي اس",
+            "تيم اوف ذا سيزن",
+            "فريق الموسم",
+            "تشكيلة الموسم"
+          ]
+        },
+        {
+          "key": "gareth-bale-fifa-18-team-of-the-week",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's Team of the Week card in FIFA 18, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 18 … 95 | ST | BALE … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ]
+        },
+        {
+          "key": "raheem-sterling-fifa-19-team-of-the-week",
+          "difficulty": "medium",
+          "brief": "Raheem Sterling's Team of the Week card in FIFA 19, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ستيرلينغ",
+            "Raheem Sterling",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+              "quote": "Raheem Sterling in FIFA 19 … 93 | LW | STERLING … TOTW"
+            }
+          ],
+          "tags": [
+            "old-card-raheem-sterling",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ]
+        },
+        {
+          "key": "andres-iniesta-fifa-16-team-of-the-week",
+          "difficulty": "medium",
+          "brief": "Andrés Iniesta's Team of the Week card in FIFA 16, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إنييستا",
+            "Andrés Iniesta",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+              "quote": "Andrés Iniesta in FIFA 16 … 91 | CM | Iniesta … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-andres-iniesta",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ]
+        },
+        {
+          "key": "son-heung-min-fifa-20-team-of-the-week",
+          "difficulty": "hard",
+          "brief": "Son Heung-min's Team of the Week card in FIFA 20, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "سون",
+            "Son Heung-min",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung-min in FIFA 20 … 92 | LM | SON … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-son-heung-min",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ]
+        },
+        {
+          "key": "thomas-muller-fifa-21-team-of-the-week",
+          "difficulty": "hard",
+          "brief": "Thomas Müller's Team of the Week card in FIFA 21, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مولر",
+            "Thomas Müller",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189596-thomas-muller/",
+              "quote": "Thomas Müller in FIFA 21 … 89 | CAM | MÜLLER … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-thomas-muller",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ]
+        },
+        {
+          "key": "riyad-mahrez-fifa-23-team-of-the-week",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's Team of the Week card in FIFA 23, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 23 … 88 | RM | Mahrez … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "accepted": [
+            "Team of the Week",
+            "TOTW",
+            "تي او تي دبليو",
+            "تيم اوف ذا ويك",
+            "فريق الأسبوع",
+            "تشكيلة الأسبوع",
+            "In Form",
+            "ان فورم",
+            "انفورم"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "event-card-name",
+      "name": "وش اسم الحدث؟",
+      "description": "البطاقة كاملة والسؤال «وش اسم الحدث؟»، والخيارات أربعة أحداث من نفس الجزء. السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/event-cards.json).",
+      "playerSolve": "ألوان البطاقة ورسمتها والجزء يحددون الحدث",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 25,
+      "bank": [
+        {
+          "key": "paul-pogba-fifa-19-headliners",
+          "difficulty": "medium",
+          "brief": "Paul Pogba's Headliners card in FIFA 19, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بوغبا",
+            "Paul Pogba",
+            "Headliners"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/195864-paul-pogba/",
+              "quote": "Paul Pogba in FIFA 19 … 92 | CM | POGBA … Headliners"
+            }
+          ],
+          "tags": [
+            "old-card-paul-pogba",
+            "event-card-headliners"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Headliners",
+            "Man of the Match",
+            "Ones to Watch",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "ألوان Man of the Match قريبة منها ونزل في FIFA 19 بعد",
+            "Ones to Watch نزل في FIFA 19 بعد",
+            "FUT Birthday نزل في FIFA 19 بعد"
+          ]
+        },
+        {
+          "key": "son-heung-min-fifa-21-headliners",
+          "difficulty": "hard",
+          "brief": "Son Heung-min's Headliners card in FIFA 21, rated 89 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "سون",
+            "Son Heung-min",
+            "Headliners"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung-min in FIFA 21 … 89 | LM | SON … Headliners"
+            }
+          ],
+          "tags": [
+            "old-card-son-heung-min",
+            "event-card-headliners"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Headliners",
+            "Man of the Match",
+            "What If",
+            "Record Breaker"
+          ],
+          "reasons": [
+            "ألوان Man of the Match قريبة منها ونزل في FIFA 21 بعد",
+            "What If نزل في FIFA 21 بعد",
+            "Record Breaker نزل في FIFA 21 بعد"
+          ]
+        },
+        {
+          "key": "ngolo-kante-fifa-23-end-of-an-era",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's End Of An Era card in FIFA 23, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté",
+            "End Of An Era"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 23 … 96 | CDM | Kanté … End Of An Era"
+            }
+          ],
+          "tags": [
+            "old-card-ngolo-kante",
+            "event-card-end-of-an-era"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "End Of An Era",
+            "Flashback",
+            "FUT Centurions",
+            "Shapeshifters"
+          ],
+          "reasons": [
+            "ألوان Flashback قريبة منها ونزل في FIFA 23 بعد",
+            "FUT Centurions نزل في FIFA 23 بعد",
+            "Shapeshifters نزل في FIFA 23 بعد"
+          ]
+        },
+        {
+          "key": "angel-di-maria-fifa-22-end-of-an-era",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's End Of An Era card in FIFA 22, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María",
+            "End Of An Era"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 22 … 96 | RW | Di María … END OF AN ERA"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria",
+            "event-card-end-of-an-era"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "End Of An Era",
+            "FUT Birthday",
+            "Flashback",
+            "Shapeshifters"
+          ],
+          "reasons": [
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 22 بعد",
+            "Flashback نزل في FIFA 22 بعد",
+            "Shapeshifters نزل في FIFA 22 بعد"
+          ]
+        },
+        {
+          "key": "gerard-pique-fifa-20-ultimate-scream",
+          "difficulty": "medium",
+          "brief": "Gerard Piqué's Ultimate Scream card in FIFA 20, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيكيه",
+            "Gerard Piqué",
+            "Ultimate Scream"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+              "quote": "Gerard Piqué in FIFA 20 … 90 | CB | PIQUÉ … Ultimate Scream"
+            }
+          ],
+          "tags": [
+            "old-card-gerard-pique",
+            "event-card-ultimate-scream"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Ultimate Scream",
+            "Headliners",
+            "Team of the Week",
+            "Shapeshifters"
+          ],
+          "reasons": [
+            "ألوان Headliners قريبة منها ونزل في FIFA 20 بعد",
+            "ألوان Team of the Week قريبة منها ونزل في FIFA 20 بعد",
+            "Shapeshifters نزل في FIFA 20 بعد"
+          ]
+        },
+        {
+          "key": "cristiano-ronaldo-fifa-17-record-breaker",
+          "difficulty": "easy",
+          "brief": "Cristiano Ronaldo's Record Breaker card in FIFA 17, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "رونالدو",
+            "Cristiano Ronaldo",
+            "Record Breaker"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+              "quote": "Cristiano Ronaldo in FIFA 17 … 98 | LW | RONALDO … Record Breaker"
+            }
+          ],
+          "tags": [
+            "old-card-cristiano-ronaldo",
+            "event-card-record-breaker"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Record Breaker",
+            "TOTY",
+            "TOTS",
+            "TOTGS"
+          ],
+          "reasons": [
+            "ألوان TOTY قريبة منها ونزل في FIFA 17 بعد",
+            "ألوان TOTS قريبة منها ونزل في FIFA 17 بعد",
+            "ألوان TOTGS قريبة منها ونزل في FIFA 17 بعد"
+          ]
+        },
+        {
+          "key": "sergio-aguero-fifa-20-record-breaker",
+          "difficulty": "medium",
+          "brief": "Sergio Agüero's Record Breaker card in FIFA 20, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "أغويرو",
+            "Sergio Agüero",
+            "Record Breaker"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+              "quote": "Sergio Agüero in FIFA 20 … 91 | ST | AGÜERO … Record Breaker"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-aguero",
+            "event-card-record-breaker"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Record Breaker",
+            "FUT Birthday",
+            "Headliners",
+            "Shapeshifters"
+          ],
+          "reasons": [
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 20 بعد",
+            "Headliners نزل في FIFA 20 بعد",
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 20 بعد"
+          ]
+        },
+        {
+          "key": "riyad-mahrez-fifa-19-ones-to-watch",
+          "difficulty": "hard",
+          "brief": "Riyad Mahrez's Ones to Watch card in FIFA 19, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez",
+            "Ones to Watch"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 19 … 88 | RW | MAHREZ … Ones to Watch"
+            }
+          ],
+          "tags": [
+            "old-card-riyad-mahrez",
+            "event-card-ones-to-watch"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Ones to Watch",
+            "TOTS",
+            "Headliners",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "ألوان TOTS قريبة منها ونزل في FIFA 19 بعد",
+            "Headliners نزل في FIFA 19 بعد",
+            "FUT Birthday نزل في FIFA 19 بعد"
+          ]
+        },
+        {
+          "key": "luka-modric-fifa-22-winter-wildcards",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's Winter Wildcards card in FIFA 22, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić",
+            "Winter Wildcards"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 22 … 90 | CM | Modrić … WINTER WILDCARDS"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric",
+            "event-card-winter-wildcards"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Winter Wildcards",
+            "Shapeshifters",
+            "Flashback",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
+            "Flashback نزل في FIFA 22 بعد",
+            "FUT Birthday نزل في FIFA 22 بعد"
+          ]
+        },
+        {
+          "key": "karim-benzema-fifa-23-winter-wildcards",
+          "difficulty": "easy",
+          "brief": "Karim Benzema's Winter Wildcards card in FIFA 23, rated 92 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بنزيما",
+            "Karim Benzema",
+            "Winter Wildcards"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/165153-karim-benzema/",
+              "quote": "Karim Benzema in FIFA 23 … 92 | CM | Benzema … WINTER WILDCARDS"
+            }
+          ],
+          "tags": [
+            "old-card-karim-benzema",
+            "event-card-winter-wildcards"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Winter Wildcards",
+            "Shapeshifters",
+            "Flashback",
+            "FUT Birthday"
+          ],
+          "reasons": [
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 23 بعد",
+            "Flashback نزل في FIFA 23 بعد",
+            "FUT Birthday نزل في FIFA 23 بعد"
+          ]
+        },
+        {
+          "key": "raheem-sterling-fifa-22-winter-wildcards",
+          "difficulty": "medium",
+          "brief": "Raheem Sterling's Winter Wildcards card in FIFA 22, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ستيرلينغ",
+            "Raheem Sterling",
+            "Winter Wildcards"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+              "quote": "Raheem Sterling in FIFA 22 … 90 | RW | Sterling … WINTER WILDCARDS"
+            }
+          ],
+          "tags": [
+            "old-card-raheem-sterling",
+            "event-card-winter-wildcards"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Winter Wildcards",
+            "Shapeshifters",
+            "Team of the Week",
+            "Rulebreakers"
+          ],
+          "reasons": [
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 22 بعد",
+            "Team of the Week نزل في FIFA 22 بعد",
+            "Rulebreakers نزل في FIFA 22 بعد"
+          ]
+        },
+        {
+          "key": "lionel-messi-fifa-17-heroes",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's Heroes card in FIFA 17, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi",
+            "Heroes"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 17 … 96 | CAM | MESSI … Heroes"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi",
+            "event-card-heroes"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Heroes",
+            "TOTGS",
+            "Ones to Watch",
+            "Record Breaker"
+          ],
+          "reasons": [
+            "TOTGS نزل في FIFA 17 بعد",
+            "Ones to Watch نزل في FIFA 17 بعد",
+            "Record Breaker نزل في FIFA 17 بعد"
+          ]
+        },
+        {
+          "key": "eden-hazard-fifa-19-futties",
+          "difficulty": "medium",
+          "brief": "Eden Hazard's FUTTIES card in FIFA 19, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هازارد",
+            "Eden Hazard",
+            "FUTTIES"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/183277-eden-hazard/",
+              "quote": "Eden Hazard in FIFA 19 … 91 | LW | HAZARD … FUTTIES"
+            }
+          ],
+          "tags": [
+            "old-card-eden-hazard",
+            "event-card-futties"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "FUTTIES",
+            "FUT Birthday",
+            "Flashback",
+            "Headliners"
+          ],
+          "reasons": [
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 19 بعد",
+            "Flashback نزل في FIFA 19 بعد",
+            "Headliners نزل في FIFA 19 بعد"
+          ]
+        },
+        {
+          "key": "sergio-ramos-fifa-22-shapeshifters",
+          "difficulty": "easy",
+          "brief": "Sergio Ramos's Shapeshifters card in FIFA 22, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "راموس",
+            "Sergio Ramos",
+            "Shapeshifters"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+              "quote": "Sergio Ramos in FIFA 22 … 96 | ST | Sergio Ramos … SHAPESHIFTERS"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-ramos",
+            "event-card-shapeshifters"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Shapeshifters",
+            "Winter Wildcards",
+            "Flashback",
+            "Rulebreakers"
+          ],
+          "reasons": [
+            "ألوان Winter Wildcards قريبة منها ونزل في FIFA 22 بعد",
+            "Flashback نزل في FIFA 22 بعد",
+            "Rulebreakers نزل في FIFA 22 بعد"
+          ]
+        },
+        {
+          "key": "marcelo-fifa-20-shapeshifters",
+          "difficulty": "medium",
+          "brief": "Marcelo's Shapeshifters card in FIFA 20, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مارسيلو",
+            "Marcelo",
+            "Shapeshifters"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+              "quote": "Marcelo in FIFA 20 … 91 | CAM | MARCELO … Shapeshifters"
+            }
+          ],
+          "tags": [
+            "old-card-marcelo",
+            "event-card-shapeshifters"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Shapeshifters",
+            "Flashback",
+            "FUT Birthday",
+            "Future Stars"
+          ],
+          "reasons": [
+            "ألوان Flashback قريبة منها ونزل في FIFA 20 بعد",
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 20 بعد",
+            "Future Stars نزل في FIFA 20 بعد"
+          ]
+        },
+        {
+          "key": "virgil-van-dijk-fifa-23-shapeshifters",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk's Shapeshifters card in FIFA 23, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk",
+            "Shapeshifters"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 23 … 98 | CDM | van Dijk … SHAPESHIFTERS"
+            }
+          ],
+          "tags": [
+            "old-card-virgil-van-dijk",
+            "event-card-shapeshifters"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Shapeshifters",
+            "Winter Wildcards",
+            "Out of Position",
+            "FUT Centurions"
+          ],
+          "reasons": [
+            "ألوان Winter Wildcards قريبة منها ونزل في FIFA 23 بعد",
+            "Out of Position نزل في FIFA 23 بعد",
+            "FUT Centurions نزل في FIFA 23 بعد"
+          ]
+        },
+        {
+          "key": "andres-iniesta-fifa-19-flashback",
+          "difficulty": "medium",
+          "brief": "Andrés Iniesta's Flashback card in FIFA 19, rated 94 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إنييستا",
+            "Andrés Iniesta",
+            "Flashback"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+              "quote": "Andrés Iniesta in FIFA 19 … 94 | CM | INIESTA … Flashback SBC"
+            }
+          ],
+          "tags": [
+            "old-card-andres-iniesta",
+            "event-card-flashback"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Flashback",
+            "FUTMAS",
+            "Ones to Watch",
+            "Man of the Match"
+          ],
+          "reasons": [
+            "FUTMAS نزل في FIFA 19 بعد",
+            "Ones to Watch نزل في FIFA 19 بعد",
+            "Man of the Match نزل في FIFA 19 بعد"
+          ]
+        },
+        {
+          "key": "luka-modric-fifa-20-flashback",
+          "difficulty": "easy",
+          "brief": "Luka Modrić's Flashback card in FIFA 20, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مودريتش",
+            "Luka Modrić",
+            "Flashback"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/177003-luka-modric/",
+              "quote": "Luka Modrić in FIFA 20 … 96 | CM | MODRIĆ … Flashback SBC"
+            }
+          ],
+          "tags": [
+            "old-card-luka-modric",
+            "event-card-flashback"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Flashback",
+            "Shapeshifters",
+            "FUT Birthday",
+            "Future Stars"
+          ],
+          "reasons": [
+            "ألوان Shapeshifters قريبة منها ونزل في FIFA 20 بعد",
+            "ألوان FUT Birthday قريبة منها ونزل في FIFA 20 بعد",
+            "Future Stars نزل في FIFA 20 بعد"
+          ]
+        },
+        {
+          "key": "sergio-ramos-fifa-23-flashback",
+          "difficulty": "easy",
+          "brief": "Sergio Ramos's Flashback card in FIFA 23, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "راموس",
+            "Sergio Ramos",
+            "Flashback"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+              "quote": "Sergio Ramos in FIFA 23 … 91 | CB | Sergio Ramos … Flashback Player"
+            }
+          ],
+          "tags": [
+            "old-card-sergio-ramos",
+            "event-card-flashback"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Flashback",
+            "End Of An Era",
+            "FUT Birthday",
+            "FUT Centurions"
+          ],
+          "reasons": [
+            "ألوان End Of An Era قريبة منها ونزل في FIFA 23 بعد",
+            "FUT Birthday نزل في FIFA 23 بعد",
+            "FUT Centurions نزل في FIFA 23 بعد"
+          ]
+        },
+        {
+          "key": "sadio-mane-fifa-18-fut-birthday",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's FUT Birthday card in FIFA 18, rated 86 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané",
+            "FUT Birthday"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 18 … 86 | CF | MANÉ … FUT Birthday"
+            }
+          ],
+          "tags": [
+            "old-card-sadio-mane",
+            "event-card-fut-birthday"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "FUT Birthday",
+            "FUTMAS",
+            "Ones to Watch",
+            "Heroes"
+          ],
+          "reasons": [
+            "FUTMAS نزل في FIFA 18 بعد",
+            "Ones to Watch نزل في FIFA 18 بعد",
+            "Heroes نزل في FIFA 18 بعد"
+          ]
+        },
+        {
+          "key": "philippe-coutinho-fifa-19-man-of-the-match",
+          "difficulty": "hard",
+          "brief": "Philippe Coutinho's Man of the Match card in FIFA 19, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كوتينيو",
+            "Philippe Coutinho",
+            "Man of the Match"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+              "quote": "Philippe Coutinho in FIFA 19 … 90 | CM | COUTINHO … MOTM"
+            }
+          ],
+          "tags": [
+            "old-card-philippe-coutinho",
+            "event-card-man-of-the-match"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Man of the Match",
+            "Headliners",
+            "Ones to Watch",
+            "Flashback"
+          ],
+          "reasons": [
+            "ألوان Headliners قريبة منها ونزل في FIFA 19 بعد",
+            "Ones to Watch نزل في FIFA 19 بعد",
+            "Flashback نزل في FIFA 19 بعد"
+          ]
+        },
+        {
+          "key": "thomas-muller-fifa-18-man-of-the-match",
+          "difficulty": "hard",
+          "brief": "Thomas Müller's Man of the Match card in FIFA 18, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "مولر",
+            "Thomas Müller",
+            "Man of the Match"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/189596-thomas-muller/",
+              "quote": "Thomas Müller in FIFA 18 … 90 | CF | MÜLLER … MOTM"
+            }
+          ],
+          "tags": [
+            "old-card-thomas-muller",
+            "event-card-man-of-the-match"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Man of the Match",
+            "Team of the Week",
+            "Heroes",
+            "Ones to Watch"
+          ],
+          "reasons": [
+            "Team of the Week نزل في FIFA 18 بعد",
+            "Heroes نزل في FIFA 18 بعد",
+            "Ones to Watch نزل في FIFA 18 بعد"
+          ]
+        },
+        {
+          "key": "lionel-messi-fifa-23-tots",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's TOTS card in FIFA 23, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 23 … 98 | ST | Messi … Team of the Season"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "TOTS",
+            "TOTY",
+            "Team of the Week",
+            "Flashback"
+          ],
+          "reasons": [
+            "ألوان TOTY قريبة منها ونزل في FIFA 23 بعد",
+            "Team of the Week نزل في FIFA 23 بعد",
+            "ألوان Flashback قريبة منها ونزل في FIFA 23 بعد"
+          ]
+        },
+        {
+          "key": "toni-kroos-fifa-18-tots",
+          "difficulty": "medium",
+          "brief": "Toni Kroos's TOTS card in FIFA 18, rated 96 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "كروس",
+            "Toni Kroos",
+            "TOTS"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/182521-toni-kroos/",
+              "quote": "Toni Kroos in FIFA 18 … 96 | CM | KROOS … TOTS"
+            }
+          ],
+          "tags": [
+            "old-card-toni-kroos",
+            "event-card-tots"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "TOTS",
+            "TOTY",
+            "Record Breaker",
+            "Team of the Week"
+          ],
+          "reasons": [
+            "ألوان TOTY قريبة منها ونزل في FIFA 18 بعد",
+            "ألوان Record Breaker قريبة منها ونزل في FIFA 18 بعد",
+            "Team of the Week نزل في FIFA 18 بعد"
+          ]
+        },
+        {
+          "key": "angel-di-maria-fifa-22-team-of-the-week",
+          "difficulty": "hard",
+          "brief": "Ángel Di María's Team of the Week card in FIFA 22, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "دي ماريا",
+            "Ángel Di María",
+            "Team of the Week"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+              "quote": "Ángel Di María in FIFA 22 … 90 | RM | Di María … Team of the Week"
+            }
+          ],
+          "tags": [
+            "old-card-angel-di-maria",
+            "event-card-team-of-the-week"
+          ],
+          "prompt": "وش اسم الحدث؟",
+          "options": [
+            "Team of the Week",
+            "TOTS",
+            "Rulebreakers",
+            "Flashback"
+          ],
+          "reasons": [
+            "TOTS نزل في FIFA 22 بعد",
+            "Rulebreakers نزل في FIFA 22 بعد",
+            "Flashback نزل في FIFA 22 بعد"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "event-card-rating",
+      "name": "كم ريت بطاقة الحدث؟",
+      "description": "بطاقة حدث والتقييم مشال منها، والسؤال «كم ريت هالبطاقة؟». مؤشر واحد لكل الأسئلة (75 إلى 99). السؤال وجوابه وصورته من bank بالحرف (content-sources/video-games/fifa/event-cards.json).",
+      "playerSolve": "تقدّر من باقي أرقام البطاقة ونوع الحدث",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 10,
+      "bank": [
+        {
+          "key": "wayne-rooney-fifa-22-icon",
+          "difficulty": "medium",
+          "brief": "Wayne Rooney's Icon card in FIFA 22, rated 91 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "روني",
+            "Wayne Rooney",
+            "Icon"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/54050-wayne-rooney/",
+              "quote": "Wayne Rooney in FIFA 22 … 91 | ST | Rooney … Icon"
+            }
+          ],
+          "tags": [
+            "old-card-wayne-rooney"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 91,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "mesut-ozil-fifa-23-end-of-an-era",
+          "difficulty": "medium",
+          "brief": "Mesut Özil's End Of An Era card in FIFA 23, rated 93 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "أوزيل",
+            "Mesut Özil",
+            "End Of An Era"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+              "quote": "Mesut Özil in FIFA 23 … 93 | CAM | Özil … End Of An Era"
+            }
+          ],
+          "tags": [
+            "old-card-mesut-ozil"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 93,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "zlatan-ibrahimovic-fifa-20-ultimate-scream",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović's Ultimate Scream card in FIFA 20, rated 88 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "إبراهيموفيتش",
+            "Zlatan Ibrahimović",
+            "Ultimate Scream"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+              "quote": "Zlatan Ibrahimović in FIFA 20 … 88 | ST | IBRAHIMOVIĆ … Ultimate Scream"
+            }
+          ],
+          "tags": [
+            "old-card-zlatan-ibrahimovic"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "lionel-messi-fifa-15-record-breaker",
+          "difficulty": "easy",
+          "brief": "Lionel Messi's Record Breaker card in FIFA 15, rated 95 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ميسي",
+            "Lionel Messi",
+            "Record Breaker"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/158023-lionel-messi/",
+              "quote": "Lionel Messi in FIFA 15 … 95 | CF | MESSI … Record Breaker"
+            }
+          ],
+          "tags": [
+            "old-card-lionel-messi"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 95,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "virgil-van-dijk-fifa-18-ones-to-watch",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk's Ones to Watch card in FIFA 18, rated 83 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk",
+            "Ones to Watch"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 18 … 83 | CB | VAN DIJK … Ones To Watch"
+            }
+          ],
+          "tags": [
+            "old-card-virgil-van-dijk"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 83,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "erling-haaland-fifa-21-futties",
+          "difficulty": "easy",
+          "brief": "Erling Haaland's FUTTIES card in FIFA 21, rated 84 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "هالاند",
+            "Erling Haaland",
+            "FUTTIES"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/239085-erling-haaland/",
+              "quote": "Erling Haaland in FIFA 21 … 84 | ST | Haaland … Futties"
+            }
+          ],
+          "tags": [
+            "old-card-erling-haaland"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 84,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "gareth-bale-fifa-15-futties",
+          "difficulty": "medium",
+          "brief": "Gareth Bale's FUTTIES card in FIFA 15, rated 90 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "بيل",
+            "Gareth Bale",
+            "FUTTIES"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/173731-gareth-bale/",
+              "quote": "Gareth Bale in FIFA 15 … 90 | RM | BALE … Futties"
+            }
+          ],
+          "tags": [
+            "old-card-gareth-bale"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "franck-ribery-fifa-22-shapeshifters",
+          "difficulty": "hard",
+          "brief": "Franck Ribéry's Shapeshifters card in FIFA 22, rated 98 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ريبيري",
+            "Franck Ribéry",
+            "Shapeshifters"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/156616-franck-ribery/",
+              "quote": "Franck Ribéry in FIFA 22 … 98 | LW | Ribéry … SHAPESHIFTERS"
+            }
+          ],
+          "tags": [
+            "old-card-franck-ribery"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 98,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "paulo-dybala-fifa-23-world-cup",
+          "difficulty": "hard",
+          "brief": "Paulo Dybala's World Cup card in FIFA 23, rated 86 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala",
+            "World Cup"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 23 … 86 | CF | Dybala … World Cup Player"
+            }
+          ],
+          "tags": [
+            "old-card-paulo-dybala"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 86,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "son-heung-min-fifa-15-man-of-the-match",
+          "difficulty": "hard",
+          "brief": "Son Heung-min's Man of the Match card in FIFA 15, rated 78 (one source, content-sources/video-games/fifa/event-cards.json).",
+          "subject": [
+            "سون",
+            "Son Heung-min",
+            "Man of the Match"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung-min in FIFA 15 … 78 | LM | SON … MOTM"
+            }
+          ],
+          "tags": [
+            "old-card-son-heung-min"
+          ],
+          "prompt": "كم ريت هالبطاقة؟",
+          "correctValue": 78,
+          "slider": {
+            "min": 75,
+            "max": 99,
+            "step": 1,
+            "unit": "تقييم"
           }
         }
       ]

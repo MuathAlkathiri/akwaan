@@ -1,0 +1,5013 @@
+{
+ "dataset": "FIFA event cards",
+ "scope": "video-games/fifa",
+ "note": "Ratings, event names and the small numbers are FUT.GG's alone. One card, one question. `deck-*` rows are asked only in «قنبلة أكوان» (bomb-deck.data.json).",
+ "printedEvents": {
+  "TOTY": [
+   "FIFA 20",
+   "FIFA 21",
+   "FIFA 22",
+   "FIFA 23"
+  ],
+  "World Cup": [
+   "FIFA 23"
+  ]
+ },
+ "eventsOfEdition": {
+  "FIFA 15": [
+   "FUTTIES",
+   "Heroes",
+   "Man of the Match",
+   "Record Breaker",
+   "TOTS",
+   "TOTY",
+   "Team of the Week"
+  ],
+  "FIFA 16": [
+   "FUTTIES",
+   "Heroes",
+   "Man of the Match",
+   "TOTS",
+   "TOTY",
+   "Team of the Week"
+  ],
+  "FIFA 17": [
+   "FUTTIES",
+   "Heroes",
+   "Man of the Match",
+   "Ones to Watch",
+   "Record Breaker",
+   "TOTGS",
+   "TOTS",
+   "TOTY",
+   "Team of the Week"
+  ],
+  "FIFA 18": [
+   "FUT Birthday",
+   "FUTMAS",
+   "FUTTIES",
+   "Heroes",
+   "Man of the Match",
+   "Ones to Watch",
+   "Record Breaker",
+   "TOTGS",
+   "TOTS",
+   "TOTY",
+   "Team of the Week"
+  ],
+  "FIFA 19": [
+   "FUT Birthday",
+   "FUTMAS",
+   "FUTTIES",
+   "Flashback",
+   "Headliners",
+   "Heroes",
+   "Man of the Match",
+   "Ones to Watch",
+   "TOTS",
+   "TOTY",
+   "Team of the Week"
+  ],
+  "FIFA 20": [
+   "FUT Birthday",
+   "FUTMAS",
+   "Flashback",
+   "Future Stars",
+   "Headliners",
+   "Heroes",
+   "Man of the Match",
+   "Record Breaker",
+   "Shapeshifters",
+   "TOTS",
+   "TOTY",
+   "Team of the Week",
+   "Ultimate Scream"
+  ],
+  "FIFA 21": [
+   "FUT Birthday",
+   "FUTTIES",
+   "Flashback",
+   "Headliners",
+   "Heroes",
+   "Man of the Match",
+   "Record Breaker",
+   "Rulebreakers",
+   "TOTS",
+   "TOTY",
+   "Team of the Week",
+   "What If"
+  ],
+  "FIFA 22": [
+   "End Of An Era",
+   "FUT Birthday",
+   "FUTTIES",
+   "Flashback",
+   "Headliners",
+   "Man of the Match",
+   "Rulebreakers",
+   "Shapeshifters",
+   "TOTS",
+   "TOTY",
+   "Team of the Week",
+   "Winter Wildcards"
+  ],
+  "FIFA 23": [
+   "End Of An Era",
+   "FUT Birthday",
+   "FUT Centurions",
+   "FUTTIES",
+   "Flashback",
+   "Man of the Match",
+   "Out of Position",
+   "Rulebreakers",
+   "Shapeshifters",
+   "TOTS",
+   "TOTY",
+   "Team of the Week",
+   "Winter Wildcards"
+  ]
+ },
+ "playerNames": {
+  "kevin-de-bruyne": [
+   "Kevin De Bruyne",
+   "De Bruyne",
+   "KDB",
+   "كيفن دي بروين",
+   "دي بروين",
+   "ديبروين",
+   "دي بروينه"
+  ],
+  "kylian-mbappe": [
+   "Mbappé",
+   "Kylian Mbappé",
+   "مبابي",
+   "كيليان مبابي",
+   "امبابي",
+   "مبابيه"
+  ],
+  "sadio-mane": [
+   "Mané",
+   "Sadio Mané",
+   "ماني",
+   "ساديو ماني",
+   "مانيه"
+  ],
+  "lionel-messi": [
+   "Messi",
+   "Lionel Messi",
+   "ميسي",
+   "ليونيل ميسي",
+   "ليو ميسي"
+  ],
+  "virgil-van-dijk": [
+   "Van Dijk",
+   "Virgil van Dijk",
+   "Virgil",
+   "فان دايك",
+   "فيرجيل فان دايك",
+   "فاندايك",
+   "فيرجيل",
+   "فان ديك"
+  ],
+  "robert-lewandowski": [
+   "Lewandowski",
+   "Robert Lewandowski",
+   "ليفاندوفسكي",
+   "روبرت ليفاندوفسكي",
+   "ليفا",
+   "لفندوفسكي",
+   "ليواندوفسكي"
+  ],
+  "ngolo-kante": [
+   "Kanté",
+   "N'Golo Kanté",
+   "كانتي",
+   "نغولو كانتي",
+   "نقولو كانتي",
+   "انغولو كانتي"
+  ],
+  "karim-benzema": [
+   "Benzema",
+   "Karim Benzema",
+   "بنزيما",
+   "كريم بنزيما",
+   "بنزيمه"
+  ],
+  "erling-haaland": [
+   "Haaland",
+   "Erling Haaland",
+   "هالاند",
+   "ايرلينغ هالاند",
+   "هالند",
+   "ارلينق هالاند"
+  ],
+  "toni-kroos": [
+   "Kroos",
+   "Toni Kroos",
+   "كروس",
+   "توني كروس"
+  ],
+  "mohamed-salah": [
+   "Salah",
+   "Mohamed Salah",
+   "صلاح",
+   "محمد صلاح",
+   "مو صلاح"
+  ],
+  "harry-kane": [
+   "Kane",
+   "Harry Kane",
+   "كين",
+   "هاري كين"
+  ],
+  "paulo-dybala": [
+   "Dybala",
+   "Paulo Dybala",
+   "ديبالا",
+   "باولو ديبالا",
+   "دبالا"
+  ],
+  "zlatan-ibrahimovic": [
+   "Ibrahimović",
+   "Zlatan Ibrahimović",
+   "Zlatan",
+   "إبراهيموفيتش",
+   "زلاتان إبراهيموفيتش",
+   "زلاتان",
+   "إبرا",
+   "ابراهيموفتش"
+  ],
+  "arjen-robben": [
+   "Robben",
+   "Arjen Robben",
+   "روبن",
+   "آريين روبن",
+   "روبين",
+   "اريان روبن"
+  ],
+  "angel-di-maria": [
+   "Di María",
+   "Ángel Di María",
+   "دي ماريا",
+   "أنخيل دي ماريا",
+   "ديماريا"
+  ],
+  "james-rodriguez": [
+   "James Rodríguez",
+   "James",
+   "Rodríguez",
+   "خاميس رودريغيز",
+   "خاميس",
+   "رودريغيز",
+   "جيمس رودريغيز",
+   "جيمس"
+  ],
+  "roberto-firmino": [
+   "Firmino",
+   "Roberto Firmino",
+   "فيرمينو",
+   "روبرتو فيرمينو",
+   "فرمينو"
+  ],
+  "franck-ribery": [
+   "Ribéry",
+   "Franck Ribéry",
+   "ريبيري",
+   "فرانك ريبيري",
+   "ريبري"
+  ],
+  "sergio-aguero": [
+   "Agüero",
+   "Sergio Agüero",
+   "Kun Agüero",
+   "أغويرو",
+   "سيرخيو أغويرو",
+   "كون أغويرو",
+   "اقويرو",
+   "اجويرو"
+  ],
+  "cristiano-ronaldo": [
+   "Ronaldo",
+   "Cristiano Ronaldo",
+   "CR7",
+   "رونالدو",
+   "كريستيانو رونالدو",
+   "كريستيانو",
+   "الدون"
+  ],
+  "neymar": [
+   "Neymar",
+   "Neymar Jr",
+   "نيمار",
+   "نيمار جونيور"
+  ],
+  "gareth-bale": [
+   "Bale",
+   "Gareth Bale",
+   "بيل",
+   "غاريث بيل",
+   "جاريث بيل",
+   "قاريث بيل"
+  ]
+ },
+ "rows": [
+  {
+   "key": "gareth-bale-fifa-22-end-of-an-era",
+   "player": "gareth-bale",
+   "edition": "FIFA 22",
+   "event": "End Of An Era",
+   "rating": 98,
+   "position": "RM",
+   "cardName": "Bale",
+   "club": "Real Madrid",
+   "stats": [
+    99,
+    98,
+    97,
+    97,
+    70,
+    96
+   ],
+   "colours": {
+    "rating": "#00fcff",
+    "position": "#00fcff",
+    "stats": "#00fcff",
+    "name": "#00fcff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/25_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/100837027.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/50.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/243.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/173731-gareth-bale/",
+     "quote": "Gareth Bale in FIFA 22 … 98 | RM | Bale … END OF AN ERA"
+    }
+   ]
+  },
+  {
+   "key": "toni-kroos-fifa-20-ultimate-scream",
+   "player": "toni-kroos",
+   "edition": "FIFA 20",
+   "event": "Ultimate Scream",
+   "rating": 90,
+   "position": "CM",
+   "cardName": "KROOS",
+   "club": "Real Madrid",
+   "stats": [
+    75,
+    82,
+    92,
+    83,
+    72,
+    80
+   ],
+   "colours": {
+    "rating": "#f98131",
+    "position": "#f98131",
+    "stats": "#f98131",
+    "name": "#f98131"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/22.d1c55d5410cd8ccdb86dcfd98c401e7ce82e5102163c2a140413f24f781321c9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/17960.0924e6130de2211d888a8123b0e47933ef790201ffd17c14e410ade7cf19cc5d.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/21.0eefe6b38bba2d4765b36dbe79903f4be47da0edfe2676341e7758b4cf7f0135.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/182521-toni-kroos/",
+     "quote": "Toni Kroos in FIFA 20 … 90 | CM | KROOS … Ultimate Scream"
+    }
+   ]
+  },
+  {
+   "key": "mohamed-salah-fifa-18-record-breaker",
+   "player": "mohamed-salah",
+   "edition": "FIFA 18",
+   "event": "Record Breaker",
+   "rating": 93,
+   "position": "RM",
+   "cardName": "SALAH",
+   "club": "Liverpool",
+   "stats": [
+    99,
+    96,
+    89,
+    97,
+    58,
+    82
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#b1bdd9",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-0-large/6.4cd176e544652f94595f83365ba6a77a1a6b7de01ecad2e6329c7d35c2e07214.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/58247.f369c3eecca815553ec11cbda000aeeac7ba6284abc566ad834fdc168b5a1b0f.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/111.6551a7e237f733bf5e3855cdf37065e6c649aedccb98c18c665794e83126766e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/9.2ce80bf0a9c8b984f2fa416414324193974276b4723c0f76753ed747206462af.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+     "quote": "Mohamed Salah in FIFA 18 … 93 | RM | SALAH … Record Breaker"
+    }
+   ]
+  },
+  {
+   "key": "neymar-fifa-18-ones-to-watch",
+   "player": "neymar",
+   "edition": "FIFA 18",
+   "event": "Ones to Watch",
+   "rating": 95,
+   "position": "LW",
+   "cardName": "NEYMAR",
+   "club": "Paris Saint-Germain",
+   "stats": [
+    95,
+    90,
+    85,
+    98,
+    33,
+    68
+   ],
+   "colours": {
+    "rating": "#d5b43a",
+    "position": "#d5b43a",
+    "stats": "#828384",
+    "name": "#d5b43a"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-0-large/21.4d9c49dffa6997f75ccca6360c9efa818563abdecfca2f63dc073e3d66639f61.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/7240.5b2a8fedb146fadf0a11101ace58d3bed80bc08bdc9429cb002aa021ec093e12.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/54.bc8e26c5b3679699c03f1112e35d9a68e039ca6a3683d5bf9b35f879a35374d0.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/73.5d4353684e599d14b884c210894d0f9e9ed7e371a0cf7eb8593333296907ca48.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+     "quote": "Neymar in FIFA 18 … 95 | LW | NEYMAR … Ones To Watch"
+    }
+   ]
+  },
+  {
+   "key": "cristiano-ronaldo-fifa-19-ones-to-watch",
+   "player": "cristiano-ronaldo",
+   "edition": "FIFA 19",
+   "event": "Ones to Watch",
+   "rating": 98,
+   "position": "ST",
+   "cardName": "RONALDO",
+   "club": "Juventus",
+   "stats": [
+    94,
+    98,
+    86,
+    95,
+    40,
+    85
+   ],
+   "colours": {
+    "rating": "#ff4782",
+    "position": "#ff4782",
+    "stats": "#ff4782",
+    "name": "#ff4782"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/21.dc2a9448e538f1b389baab096857df5d0661b6e9ac58325098f2fdf56709af1e.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/2369.4cab9086ac400d1cdde6b78129dbe135452a7422ff4597644dfcdbcc36013152.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/38.e04f3a0feedf27650bc592bd9c8167c95500c3cf52bda2685e08903069d0232f.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/45.fc50740a8898daf056b959cc4fa7cca9da0f776623534cd578d5f372781e0274.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+     "quote": "Cristiano Ronaldo in FIFA 19 … 98 | ST | RONALDO … Ones to Watch"
+    }
+   ]
+  },
+  {
+   "key": "harry-kane-fifa-23-world-cup",
+   "player": "harry-kane",
+   "edition": "FIFA 23",
+   "event": "World Cup",
+   "rating": 89,
+   "position": "ST",
+   "cardName": "Kane",
+   "club": "England",
+   "stats": [
+    68,
+    91,
+    83,
+    82,
+    47,
+    82
+   ],
+   "colours": {
+    "rating": "#eeeee4",
+    "position": "#eeeee4",
+    "stats": "#eeeee4",
+    "name": "#eeeee4"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/128_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/50533774.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/14.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/1318.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/202126-harry-kane/",
+     "quote": "Harry Kane in FIFA 23 … 89 | ST | Kane … World Cup Player"
+    }
+   ]
+  },
+  {
+   "key": "robert-lewandowski-fifa-23-world-cup",
+   "player": "robert-lewandowski",
+   "edition": "FIFA 23",
+   "event": "World Cup",
+   "rating": 91,
+   "position": "ST",
+   "cardName": "Lewandowski",
+   "club": "Poland",
+   "stats": [
+    75,
+    91,
+    79,
+    86,
+    44,
+    83
+   ],
+   "colours": {
+    "rating": "#eeeee4",
+    "position": "#eeeee4",
+    "stats": "#eeeee4",
+    "name": "#eeeee4"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/128_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/67297409.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/37.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/1353.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+     "quote": "Robert Lewandowski in FIFA 23 … 91 | ST | Lewandowski … World Cup Player"
+    }
+   ]
+  },
+  {
+   "key": "kevin-de-bruyne-fifa-20-toty",
+   "player": "kevin-de-bruyne",
+   "edition": "FIFA 20",
+   "event": "TOTY",
+   "rating": 98,
+   "position": "CAM",
+   "cardName": "DE BRUYNE",
+   "club": "Manchester City",
+   "stats": [
+    88,
+    96,
+    99,
+    96,
+    82,
+    93
+   ],
+   "colours": {
+    "rating": "#efd668",
+    "position": "#efd668",
+    "stats": "#efd668",
+    "name": "#efd668"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/5.1651701930fbe13acc508d25ab56230395f687bc02f88c546178e6d05dafd1cc.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/18667.b49fb5a10caa76694ab6fd90a1b3df41f3b23b20305d95b774ffcce6fd7d3d0d.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/7.8452c523e8f6eed647e4c898f8fb8ec32cbad245c45b0c9ebe85f06ad68901d3.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+     "quote": "Kevin De Bruyne in FIFA 20 … 98 | CAM | DE BRUYNE … Team of the Year"
+    }
+   ]
+  },
+  {
+   "key": "arjen-robben-fifa-15-toty",
+   "player": "arjen-robben",
+   "edition": "FIFA 15",
+   "event": "TOTY",
+   "rating": 96,
+   "position": "RW",
+   "cardName": "ROBBEN",
+   "club": "FC Bayern Munich",
+   "stats": [
+    98,
+    95,
+    90,
+    98,
+    40,
+    72
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2015/historical-rarities-level-0-large/5.ff8410810b2c112df807ae17b61ebe6d901b6e553eacd0fda1d19b17ab9e7aa3.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2015/historical-player-face/40849.d94dd7114fc83c3e82291a596f72d0f58383e7285d9a0e92e3cbd3dff0f959dc.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-nations/34.625a5f2ccc567a42161fb1673ca1cde00a8aba7d233637e093ffa84d0e2b8b66.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/21.53674e93ecb7ede60d735f3f7f36681d3ea4c3d18c7f39553dc5270743503457.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/9014-arjen-robben/",
+     "quote": "Arjen Robben in FIFA 15 … 96 | RW | ROBBEN … TOTY"
+    }
+   ]
+  },
+  {
+   "key": "lionel-messi-fifa-21-toty",
+   "player": "lionel-messi",
+   "edition": "FIFA 21",
+   "event": "TOTY",
+   "rating": 98,
+   "position": "RW",
+   "cardName": "MESSI",
+   "club": "FC Barcelona",
+   "stats": [
+    93,
+    98,
+    97,
+    99,
+    43,
+    73
+   ],
+   "colours": {
+    "rating": "#fff19d",
+    "position": "#fff19d",
+    "stats": "#fff19d",
+    "name": "#fff19d"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2021/historical-rarities-level-0-large/5.c12997b69d6e874fc61471961747ae4c4342907114d4687fe3f8c83751f3d187.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2021/historical-player-face/21330.d6ac0bfe491a4f5bc0508fb19af250867b16a5633684b8e56c7170d4f671c6e7.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-nations/52.cd5d3adc912727002c08fe51ab4d1bb42b9e83c5b838e80e63eee5e20fc7badf.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/241.7884c3386636cb32eaaa8cb83d0995083f1c03dc15e25bd1c31f790ea0d70588.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/158023-lionel-messi/",
+     "quote": "Lionel Messi in FIFA 21 … 98 | RW | MESSI … Team of the Year"
+    }
+   ]
+  },
+  {
+   "key": "robert-lewandowski-fifa-22-toty",
+   "player": "robert-lewandowski",
+   "edition": "FIFA 22",
+   "event": "TOTY",
+   "rating": 98,
+   "position": "ST",
+   "cardName": "Lewandowski",
+   "club": "FC Bayern München",
+   "stats": [
+    93,
+    98,
+    87,
+    95,
+    50,
+    95
+   ],
+   "colours": {
+    "rating": "#efd775",
+    "position": "#efd775",
+    "stats": "#efd775",
+    "name": "#efd775"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/5_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/100851841.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/37.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/21.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+     "quote": "Robert Lewandowski in FIFA 22 … 98 | ST | Lewandowski … Team of the Year"
+    }
+   ]
+  },
+  {
+   "key": "karim-benzema-fifa-23-toty",
+   "player": "karim-benzema",
+   "edition": "FIFA 23",
+   "event": "TOTY",
+   "rating": 97,
+   "position": "CF",
+   "cardName": "Benzema",
+   "club": "Real Madrid",
+   "stats": [
+    92,
+    97,
+    90,
+    94,
+    45,
+    90
+   ],
+   "colours": {
+    "rating": "#efd775",
+    "position": "#efd775",
+    "stats": "#efd775",
+    "name": "#efd775"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/5_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/84051233.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/18.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/243.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/165153-karim-benzema/",
+     "quote": "Karim Benzema in FIFA 23 … 97 | CF | Benzema … Team of the Year"
+    }
+   ]
+  },
+  {
+   "key": "angel-di-maria-fifa-15-toty",
+   "player": "angel-di-maria",
+   "edition": "FIFA 15",
+   "event": "TOTY",
+   "rating": 94,
+   "position": "CAM",
+   "cardName": "DI MARÍA",
+   "club": "Manchester United",
+   "stats": [
+    96,
+    88,
+    91,
+    95,
+    64,
+    78
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2015/historical-rarities-level-0-large/5.ff8410810b2c112df807ae17b61ebe6d901b6e553eacd0fda1d19b17ab9e7aa3.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2015/historical-player-face/40806.1ca35858fb191d224d3a6d1a1db42442293ffd2f5a27b88e389c1e0ce074fb52.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-nations/52.d3577c67f896a851ae96630957e7b0b34a2c060cfe8a096abd3c1a52ba2adea2.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/11.22ee227ff9777dcc3b4fcec561b0787898243991ca60dc7348ec0681051056d1.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+     "quote": "Ángel Di María in FIFA 15 … 94 | CAM | DI MARÍA … TOTY"
+    }
+   ]
+  },
+  {
+   "key": "kylian-mbappe-fifa-20-toty",
+   "player": "kylian-mbappe",
+   "edition": "FIFA 20",
+   "event": "TOTY",
+   "rating": 98,
+   "position": "ST",
+   "cardName": "MBAPPÉ",
+   "club": "Paris Saint-Germain",
+   "stats": [
+    99,
+    96,
+    93,
+    98,
+    55,
+    90
+   ],
+   "colours": {
+    "rating": "#efd668",
+    "position": "#efd668",
+    "stats": "#efd668",
+    "name": "#efd668"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/5.1651701930fbe13acc508d25ab56230395f687bc02f88c546178e6d05dafd1cc.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/18663.2465b58170752ad4a4c2adefead81bcd33767c16847ac44991ae8fc7ebfaf0d7.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/18.aee1411787310f2d6a894c1f5e8c671071a2d706b3dd5c279e615141bba43ff4.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/73.5d4353684e599d14b884c210894d0f9e9ed7e371a0cf7eb8593333296907ca48.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+     "quote": "Kylian Mbappé in FIFA 20 … 98 | ST | MBAPPÉ … Team of the Year"
+    }
+   ]
+  },
+  {
+   "key": "erling-haaland-fifa-23-toty",
+   "player": "erling-haaland",
+   "edition": "FIFA 23",
+   "event": "TOTY",
+   "rating": 96,
+   "position": "ST",
+   "cardName": "Haaland",
+   "club": "Manchester City",
+   "stats": [
+    96,
+    96,
+    80,
+    88,
+    60,
+    94
+   ],
+   "colours": {
+    "rating": "#efd775",
+    "position": "#efd775",
+    "stats": "#efd775",
+    "name": "#efd775"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/5_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/100902381.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/36.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/10.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/239085-erling-haaland/",
+     "quote": "Erling Haaland in FIFA 23 … 96 | ST | Haaland … Team of the Year"
+    }
+   ]
+  },
+  {
+   "key": "ngolo-kante-fifa-22-toty",
+   "player": "ngolo-kante",
+   "edition": "FIFA 22",
+   "event": "TOTY",
+   "rating": 96,
+   "position": "CDM",
+   "cardName": "Kanté",
+   "club": "Chelsea",
+   "stats": [
+    90,
+    84,
+    90,
+    91,
+    96,
+    90
+   ],
+   "colours": {
+    "rating": "#efd775",
+    "position": "#efd775",
+    "stats": "#efd775",
+    "name": "#efd775"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/5_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/134433642.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/18.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/5.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+     "quote": "N'Golo Kanté in FIFA 22 … 96 | CDM | Kanté … Team of the Year"
+    }
+   ]
+  },
+  {
+   "key": "virgil-van-dijk-fifa-21-toty",
+   "player": "virgil-van-dijk",
+   "edition": "FIFA 21",
+   "event": "TOTY",
+   "rating": 96,
+   "position": "CB",
+   "cardName": "VAN DIJK",
+   "club": "Liverpool",
+   "stats": [
+    85,
+    70,
+    88,
+    82,
+    97,
+    94
+   ],
+   "colours": {
+    "rating": "#fff19d",
+    "position": "#fff19d",
+    "stats": "#fff19d",
+    "name": "#fff19d"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2021/historical-rarities-level-0-large/5.c12997b69d6e874fc61471961747ae4c4342907114d4687fe3f8c83751f3d187.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2021/historical-player-face/21292.9dda0bba8e8e8be21694d23c0c04782fdca8a1c1a21f2d9167045390051dfdf4.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-nations/34.e53bcfb8560adbf81a24af1fabd5ad747ffdecf0fb494d755a1a1042e97cdd7d.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/9.dce15b3279e96245ea3bfcf799f9e30207029ea2e8674954a5e66a0671c07c2f.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+     "quote": "Virgil van Dijk in FIFA 21 … 96 | CB | VAN DIJK … Team of the Year"
+    }
+   ]
+  },
+  {
+   "key": "sadio-mane-fifa-20-toty",
+   "player": "sadio-mane",
+   "edition": "FIFA 20",
+   "event": "TOTY",
+   "rating": 97,
+   "position": "LW",
+   "cardName": "MANÉ",
+   "club": "Liverpool",
+   "stats": [
+    99,
+    95,
+    92,
+    97,
+    57,
+    88
+   ],
+   "colours": {
+    "rating": "#efd668",
+    "position": "#efd668",
+    "stats": "#efd668",
+    "name": "#efd668"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/5.1651701930fbe13acc508d25ab56230395f687bc02f88c546178e6d05dafd1cc.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/18664.bee80be9d3bfe5a287d9237da6572afa4468c32cfaf1a85f64ba6b1dc8509978.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/136.948410a15840677dbf1daaf23253d6f9483152f8ef143456e025c25005e8ca8d.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/9.99250701d9364352ce055d1655b59fdbefd28b2201db1b809a34084302a43b59.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/208722-sadio-mane/",
+     "quote": "Sadio Mané in FIFA 20 … 97 | LW | MANÉ … Team of the Year"
+    }
+   ]
+  },
+  {
+   "key": "paulo-dybala-fifa-18-tots",
+   "player": "paulo-dybala",
+   "edition": "FIFA 18",
+   "event": "TOTS",
+   "rating": 97,
+   "position": "CAM",
+   "cardName": "DYBALA",
+   "club": "Juventus",
+   "stats": [
+    95,
+    97,
+    96,
+    99,
+    40,
+    84
+   ],
+   "colours": {
+    "rating": "#071336",
+    "position": "#071336",
+    "stats": "#b4a566",
+    "name": "#f4da8c"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-3-large/11.8cca2498c615a2b44eff962666b1088641a9b8bd2fcf55d07559e5232d8bd2e9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/58596.cf6157d76156fc3d4cbc711cbe521365d01af82e62cd1dd1dd0353ffe9e291d3.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/52.c78d5b8863091f0efd0c7d2676d3d5853d8bda8c491a6bb09f4c03cb2264681e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/45.fc50740a8898daf056b959cc4fa7cca9da0f776623534cd578d5f372781e0274.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+     "quote": "Paulo Dybala in FIFA 18 … 97 | CAM | DYBALA … TOTS"
+    }
+   ]
+  },
+  {
+   "key": "james-rodriguez-fifa-15-tots",
+   "player": "james-rodriguez",
+   "edition": "FIFA 15",
+   "event": "TOTS",
+   "rating": 92,
+   "position": "CM",
+   "cardName": "RODRÍGUEZ",
+   "club": "Real Madrid Club de Fútbol",
+   "stats": [
+    86,
+    90,
+    92,
+    91,
+    50,
+    80
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2015/historical-rarities-level-3-large/11.282e6654ef4a32b56e7d9368c6c1fa5f272887dd188f47404d17718c6f7d83f6.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2015/historical-player-face/45904.52b53ded3a5a0bdcb7c44df5ad820a8c4b3ab9f4332228c22b94b66c8a610f04.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-nations/56.4e4541febfc07d64fad10d9a84555b31830bb84094bc606dbff64d1f4a4f3349.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/243.295e8cce02466217d4aaf6deb6191e6a06a3d1ca4d075a2f9a667577b46e5dca.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/198710-james-rodriguez/",
+     "quote": "James Rodríguez in FIFA 15 … 92 | CM | RODRÍGUEZ … TOTS"
+    }
+   ]
+  },
+  {
+   "key": "roberto-firmino-fifa-18-tots",
+   "player": "roberto-firmino",
+   "edition": "FIFA 18",
+   "event": "TOTS",
+   "rating": 93,
+   "position": "ST",
+   "cardName": "FIRMINO",
+   "club": "Liverpool",
+   "stats": [
+    90,
+    92,
+    93,
+    95,
+    58,
+    89
+   ],
+   "colours": {
+    "rating": "#071336",
+    "position": "#071336",
+    "stats": "#b4a566",
+    "name": "#f4da8c"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-3-large/11.8cca2498c615a2b44eff962666b1088641a9b8bd2fcf55d07559e5232d8bd2e9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/57883.84641e06d186c324e799dfdf5e079fed175fd0a98ce1a70d0a7a674bdfd58dcb.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/54.bc8e26c5b3679699c03f1112e35d9a68e039ca6a3683d5bf9b35f879a35374d0.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/9.2ce80bf0a9c8b984f2fa416414324193974276b4723c0f76753ed747206462af.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+     "quote": "Roberto Firmino in FIFA 18 … 93 | ST | FIRMINO … TOTS"
+    }
+   ]
+  },
+  {
+   "key": "zlatan-ibrahimovic-fifa-16-tots",
+   "player": "zlatan-ibrahimovic",
+   "edition": "FIFA 16",
+   "event": "TOTS",
+   "rating": 98,
+   "position": "ST",
+   "cardName": "Ibrahimović",
+   "club": "Paris Saint-Germain",
+   "stats": [
+    84,
+    99,
+    96,
+    96,
+    43,
+    97
+   ],
+   "colours": {
+    "rating": "#ebd56d",
+    "position": "#ebd56d",
+    "stats": "#ebd56d",
+    "name": "#251300"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2016/historical-rarities-level-3-large/11.09057f85d4293d22b9e280c44737a753dc337497bf2b05cba0dd7b36698b75c1.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2016/historical-player-face/151036180.384847fc0cb7458f7ae92aaf3136879a85f81752ba1f3ac3ee2f5b1d88c6a7ad.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-nations/46.fecd5d17f1460f45f357f10e31666dfcf863fec85aa475aa2e25b59c0e14ca88.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/73.f7d86536065562f369478e755974c60d0723e28924dc444dd1bd57958bc7b0c9.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+     "quote": "Zlatan Ibrahimović in FIFA 16 … 98 | ST | Ibrahimović … TOTS"
+    }
+   ]
+  },
+  {
+   "key": "sergio-aguero-fifa-15-tots",
+   "player": "sergio-aguero",
+   "edition": "FIFA 15",
+   "event": "TOTS",
+   "rating": 94,
+   "position": "ST",
+   "cardName": "AGÜERO",
+   "club": "Manchester City",
+   "stats": [
+    95,
+    97,
+    85,
+    97,
+    37,
+    77
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2015/historical-rarities-level-3-large/11.282e6654ef4a32b56e7d9368c6c1fa5f272887dd188f47404d17718c6f7d83f6.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2015/historical-player-face/44575.d91a551ad8fe86d409b53bac2769f2c8bd687a4ea961fed3cf05103e8bf05675.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-nations/52.d3577c67f896a851ae96630957e7b0b34a2c060cfe8a096abd3c1a52ba2adea2.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/10.c2dfb82f93a03958456f643079a879a72973bf259f67f60b55770fbcc0a8a2b1.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+     "quote": "Sergio Agüero in FIFA 15 … 94 | ST | AGÜERO … TOTS"
+    }
+   ]
+  },
+  {
+   "key": "franck-ribery-fifa-15-team-of-the-week",
+   "player": "franck-ribery",
+   "edition": "FIFA 15",
+   "event": "Team of the Week",
+   "rating": 89,
+   "position": "LM",
+   "cardName": "RIBÉRY",
+   "club": "FC Bayern Munich",
+   "stats": [
+    90,
+    81,
+    88,
+    94,
+    34,
+    64
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2015/historical-rarities-level-3-large/3.2cf361f39d3162dd16e579805a1207bbc8bef857aea02fde000a28d77d1bb55f.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2015/historical-player-face/43019.e809023a059d79751a32ea580f50ff42213f9603fe86d84df0a508e62254c8b3.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-nations/18.22b53d03d6149ddba86bf1c886a2d76892c448678131121eef0d35c1078928c0.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/21.53674e93ecb7ede60d735f3f7f36681d3ea4c3d18c7f39553dc5270743503457.png"
+   },
+   "family": "event-card-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/156616-franck-ribery/",
+     "quote": "Franck Ribéry in FIFA 15 … 89 | LM | RIBÉRY … Team of the Week"
+    }
+   ]
+  },
+  {
+   "key": "roberto-firmino-fifa-22-fut-birthday",
+   "player": "roberto-firmino",
+   "edition": "FIFA 22",
+   "event": "FUT Birthday",
+   "rating": 92,
+   "position": "CF",
+   "cardName": "Roberto Firmino",
+   "club": "Liverpool",
+   "stats": [
+    90,
+    88,
+    91,
+    94,
+    76,
+    86
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/30_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/84088022.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/54.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/9.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/201942-roberto-firmino-barbosa-de-oliveira/",
+     "quote": "Roberto Firmino in FIFA 22 … 92 | CF | Roberto Firmino … FUT Birthday"
+    }
+   ]
+  },
+  {
+   "key": "philippe-coutinho-fifa-19-fut-birthday",
+   "player": "philippe-coutinho",
+   "edition": "FIFA 19",
+   "event": "FUT Birthday",
+   "rating": 91,
+   "position": "CAM",
+   "cardName": "COUTINHO",
+   "club": "FC Barcelona",
+   "stats": [
+    84,
+    85,
+    89,
+    94,
+    48,
+    70
+   ],
+   "colours": {
+    "rating": "#12fcc6",
+    "position": "#12fcc6",
+    "stats": "#12fcc6",
+    "name": "#12fcc6"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/30.e8e29cbfdaa518475c724066480d4dc460e4bceac1f8b87030f8cf24a96ac1c3.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/21820.e21c14affbff5af28934ae091adb6853aac01146756054539ae97d5169bc103e.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/54.f661869097c97002940214c5313730ad0856ab72aa43c196507c38d77c9a010e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/241.d84b28ed58bfa3366e63f811869a20b32d5b27bb8bbce9b6c038b95a35083560.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+     "quote": "Philippe Coutinho in FIFA 19 … 91 | CAM | COUTINHO … FUT BIRTHDAY"
+    }
+   ]
+  },
+  {
+   "key": "antoine-griezmann-fifa-20-fut-birthday",
+   "player": "antoine-griezmann",
+   "edition": "FIFA 20",
+   "event": "FUT Birthday",
+   "rating": 92,
+   "position": "CAM",
+   "cardName": "GRIEZMANN",
+   "club": "FC Barcelona",
+   "stats": [
+    86,
+    91,
+    90,
+    92,
+    59,
+    76
+   ],
+   "colours": {
+    "rating": "#4affe0",
+    "position": "#4affe0",
+    "stats": "#4affe0",
+    "name": "#4affe0"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/30.138dc030e486d2622e8bc5c0f6d8bb27064569fd1f341f00570720d6e49afc2f.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/21657.676c66fa9909c21955210b997e2ed1cde2f0b2f6a7e3f97359f8f458f74b4b69.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/18.aee1411787310f2d6a894c1f5e8c671071a2d706b3dd5c279e615141bba43ff4.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/241.d84b28ed58bfa3366e63f811869a20b32d5b27bb8bbce9b6c038b95a35083560.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+     "quote": "Antoine Griezmann in FIFA 20 … 92 | CAM | GRIEZMANN … FUT Birthday"
+    }
+   ]
+  },
+  {
+   "key": "ngolo-kante-fifa-23-fut-birthday",
+   "player": "ngolo-kante",
+   "edition": "FIFA 23",
+   "event": "FUT Birthday",
+   "rating": 92,
+   "position": "CDM",
+   "cardName": "Kanté",
+   "club": "Chelsea",
+   "stats": [
+    81,
+    76,
+    83,
+    86,
+    91,
+    86
+   ],
+   "colours": {
+    "rating": "#f5f5f5",
+    "position": "#f5f5f5",
+    "stats": "#f5f5f5",
+    "name": "#f5f5f5"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/30_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/67324778.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/18.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/5.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+     "quote": "N'Golo Kanté in FIFA 23 … 92 | CDM | Kanté … FUT Birthday"
+    }
+   ]
+  },
+  {
+   "key": "wayne-rooney-fifa-18-fut-birthday",
+   "player": "wayne-rooney",
+   "edition": "FIFA 18",
+   "event": "FUT Birthday",
+   "rating": 90,
+   "position": "ST",
+   "cardName": "ROONEY",
+   "club": "Everton",
+   "stats": [
+    83,
+    90,
+    88,
+    84,
+    62,
+    86
+   ],
+   "colours": {
+    "rating": "#1d3d71",
+    "position": "#1d3d71",
+    "stats": "#5873a0",
+    "name": "#33558d"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-0-large/30.c388b6ed592f47b513e24c2ea4c32ad99b7e666e447f1138433c22030da798f9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/56949.2f6a805b254728aad387684ed0767f1a64531b74883e8c1aafc493858afb3c5f.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/14.db215a56abe3a911c020901ac3bf6990a88699fc0eca747bd5c66cc0fbfd1e47.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/7.929a949bd6ebdaa43f9169715f2141b23b8a9d8149f1b640affcd3a9b2f88f66.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/54050-wayne-rooney/",
+     "quote": "Wayne Rooney in FIFA 18 … 90 | ST | ROONEY … FUT Birthday"
+    }
+   ]
+  },
+  {
+   "key": "marcelo-fifa-19-fut-birthday",
+   "player": "marcelo",
+   "edition": "FIFA 19",
+   "event": "FUT Birthday",
+   "rating": 90,
+   "position": "RM",
+   "cardName": "MARCELO",
+   "club": "Real Madrid",
+   "stats": [
+    92,
+    88,
+    89,
+    93,
+    82,
+    83
+   ],
+   "colours": {
+    "rating": "#12fcc6",
+    "position": "#12fcc6",
+    "stats": "#12fcc6",
+    "name": "#12fcc6"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/30.e8e29cbfdaa518475c724066480d4dc460e4bceac1f8b87030f8cf24a96ac1c3.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/21816.b73ddcb3ed158298c4c69daf6cf2c3b8fed7efbef88585d3e6d7912030e2d90e.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/54.f661869097c97002940214c5313730ad0856ab72aa43c196507c38d77c9a010e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+     "quote": "Marcelo in FIFA 19 … 90 | RM | MARCELO … FUT BIRTHDAY"
+    }
+   ]
+  },
+  {
+   "key": "neymar-fifa-19-toty",
+   "player": "neymar",
+   "edition": "FIFA 19",
+   "event": "TOTY",
+   "rating": 97,
+   "position": "LW",
+   "cardName": "NEYMAR JR",
+   "club": "Paris Saint-Germain",
+   "stats": [
+    97,
+    95,
+    94,
+    99,
+    45,
+    80
+   ],
+   "colours": {
+    "rating": "#ebcd5b",
+    "position": "#ebcd5b",
+    "stats": "#ebcd5b",
+    "name": "#ebcd5b"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/5.466533890f4e09cbc1209ecc2a37af0a1a9afa6cec49a5531aa0c7e53d4823e6.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/19044.f8b1cde21409c3e77fbb13f3e1e552306cf92b504b7699d141fcdf3d5c5742aa.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/54.f661869097c97002940214c5313730ad0856ab72aa43c196507c38d77c9a010e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/73.5d4353684e599d14b884c210894d0f9e9ed7e371a0cf7eb8593333296907ca48.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+     "quote": "Neymar in FIFA 19 … 97 | LW | NEYMAR JR … TOTY"
+    }
+   ]
+  },
+  {
+   "key": "harry-kane-fifa-18-toty",
+   "player": "harry-kane",
+   "edition": "FIFA 18",
+   "event": "TOTY",
+   "rating": 96,
+   "position": "ST",
+   "cardName": "KANE",
+   "club": "Tottenham Hotspur",
+   "stats": [
+    86,
+    99,
+    93,
+    95,
+    58,
+    96
+   ],
+   "colours": {
+    "rating": "#d0b361",
+    "position": "#d0b361",
+    "stats": "#ced2dc",
+    "name": "#d0b361"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-0-large/5.23b2345fb33ade791cf66ab71e2b8de67090fd4bdde90735160501cccd5ffb23.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/52764.a8b375ec0de4160677d192a0d36baaf4a53ba2b22b0974c0a8001448051da780.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/14.db215a56abe3a911c020901ac3bf6990a88699fc0eca747bd5c66cc0fbfd1e47.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/18.4ba55227146bb9f75c56144eb0eeb38ca97a71cb6e930dafc3a2c80876837021.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/202126-harry-kane/",
+     "quote": "Harry Kane in FIFA 18 … 96 | ST | KANE … TOTY"
+    }
+   ]
+  },
+  {
+   "key": "gerard-pique-fifa-17-toty",
+   "player": "gerard-pique",
+   "edition": "FIFA 17",
+   "event": "TOTY",
+   "rating": 95,
+   "position": "CB",
+   "cardName": "PIQUÉ",
+   "club": "FC Barcelona",
+   "stats": [
+    74,
+    75,
+    83,
+    76,
+    95,
+    87
+   ],
+   "colours": {
+    "rating": "#ffee9d",
+    "position": "#ffee9d",
+    "stats": "#d0c075",
+    "name": "#ffee9d"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2017/historical-rarities-level-0-large/5.0fe86f6d94d18704d6e1ddd6572bf8c93ec21c638435f884ec3020eafee834e8.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2017/historical-player-face/52690.389b9f9a665bc4aa0c9fefe5d6835cab3ea828fdfe6c9d9420c3dad5ca8190e9.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-nations/45.a788ad384fba35fc374ef995cfbe0ac9bae8a30e5a1a0b251c2a5762f0910f2f.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/241.fba2edef8be3d398efef9b7dc7040cc7a78c43d47e6837fe6b18f9d660cb7e21.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+     "quote": "Gerard Piqué in FIFA 17 … 95 | CB | PIQUÉ … TOTY"
+    }
+   ]
+  },
+  {
+   "key": "luka-modric-fifa-19-toty",
+   "player": "luka-modric",
+   "edition": "FIFA 19",
+   "event": "TOTY",
+   "rating": 99,
+   "position": "CM",
+   "cardName": "MODRIĆ",
+   "club": "Real Madrid",
+   "stats": [
+    90,
+    94,
+    99,
+    99,
+    94,
+    90
+   ],
+   "colours": {
+    "rating": "#ebcd5b",
+    "position": "#ebcd5b",
+    "stats": "#ebcd5b",
+    "name": "#ebcd5b"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/5.466533890f4e09cbc1209ecc2a37af0a1a9afa6cec49a5531aa0c7e53d4823e6.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/19011.19c932ca762165a3e2c005cd900bdd83caae4e17d949a82c53315f9cd2c9a1bc.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/10.88860afe5c26b46826ad822b772bb053d9d3e38ab15c6a9ef78adee9ef8d9fce.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/177003-luka-modric/",
+     "quote": "Luka Modrić in FIFA 19 … 99 | CM | MODRIĆ … TOTY"
+    }
+   ]
+  },
+  {
+   "key": "luis-suarez-fifa-17-toty",
+   "player": "luis-suarez",
+   "edition": "FIFA 17",
+   "event": "TOTY",
+   "rating": 98,
+   "position": "ST",
+   "cardName": "SUÁREZ",
+   "club": "FC Barcelona",
+   "stats": [
+    93,
+    99,
+    92,
+    97,
+    60,
+    93
+   ],
+   "colours": {
+    "rating": "#ffee9d",
+    "position": "#ffee9d",
+    "stats": "#d0c075",
+    "name": "#ffee9d"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2017/historical-rarities-level-0-large/5.0fe86f6d94d18704d6e1ddd6572bf8c93ec21c638435f884ec3020eafee834e8.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2017/historical-player-face/52672.f1f8647ee06493b882ccbeeeaf7a19d3f3ccec7405b2c079aa62bac796b614a2.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-nations/60.e69292b30170d36c57df07a80734bcb22253c29fec7f78ac550b6f2b19b7bbb6.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/241.fba2edef8be3d398efef9b7dc7040cc7a78c43d47e6837fe6b18f9d660cb7e21.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/176580-luis-suarez/",
+     "quote": "Luis Suárez in FIFA 17 … 98 | ST | SUÁREZ … TOTY"
+    }
+   ]
+  },
+  {
+   "key": "riyad-mahrez-fifa-16-tots",
+   "player": "riyad-mahrez",
+   "edition": "FIFA 16",
+   "event": "TOTS",
+   "rating": 93,
+   "position": "RM",
+   "cardName": "Mahrez",
+   "club": "Leicester City",
+   "stats": [
+    93,
+    92,
+    92,
+    94,
+    45,
+    80
+   ],
+   "colours": {
+    "rating": "#ebd56d",
+    "position": "#ebd56d",
+    "stats": "#ebd56d",
+    "name": "#251300"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2016/historical-rarities-level-3-large/11.09057f85d4293d22b9e280c44737a753dc337497bf2b05cba0dd7b36698b75c1.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2016/historical-player-face/151199429.986b4405f06b50a7f0ed27258cf7424709d886fdb0a430828e373498bd5ebe13.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-nations/97.162bd7d1d4232cd667e051838dc7d14dccdb3026c13fabc9dc00013230766477.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/95.b31ac65898da9760c9cf7d653b293b494d8cc86c2810add71539df094f8f88ed.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+     "quote": "Riyad Mahrez in FIFA 16 … 93 | RM | Mahrez … TOTS"
+    }
+   ]
+  },
+  {
+   "key": "neymar-fifa-19-tots",
+   "player": "neymar",
+   "edition": "FIFA 19",
+   "event": "TOTS",
+   "rating": 98,
+   "position": "CAM",
+   "cardName": "NEYMAR JR",
+   "club": "Paris Saint-Germain",
+   "stats": [
+    98,
+    96,
+    95,
+    99,
+    50,
+    86
+   ],
+   "colours": {
+    "rating": "#eed170",
+    "position": "#eed170",
+    "stats": "#eed170",
+    "name": "#eed170"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/66.21823ac932b4a96e7bd0599ebd62689f5d924084f7f2335195b3402504638b34.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/22989.acf68d673156b78d4ac0e979994c183a3ff022a537a794560f47c3447570b192.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/54.f661869097c97002940214c5313730ad0856ab72aa43c196507c38d77c9a010e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/73.5d4353684e599d14b884c210894d0f9e9ed7e371a0cf7eb8593333296907ca48.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/190871-neymar-da-silva-santos-jr/",
+     "quote": "Neymar in FIFA 19 … 98 | CAM | NEYMAR JR … TEAM OF THE SEASON"
+    }
+   ]
+  },
+  {
+   "key": "mohamed-salah-fifa-22-tots",
+   "player": "mohamed-salah",
+   "edition": "FIFA 22",
+   "event": "TOTS",
+   "rating": 97,
+   "position": "RW",
+   "cardName": "Salah",
+   "club": "Liverpool",
+   "stats": [
+    98,
+    97,
+    94,
+    98,
+    52,
+    86
+   ],
+   "colours": {
+    "rating": "#ffee90",
+    "position": "#ffee90",
+    "stats": "#ffee90",
+    "name": "#ffee90"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/11_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/184758707.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/111.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/9.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+     "quote": "Mohamed Salah in FIFA 22 … 97 | RW | Salah … Team of the Season"
+    }
+   ]
+  },
+  {
+   "key": "eden-hazard-fifa-17-tots",
+   "player": "eden-hazard",
+   "edition": "FIFA 17",
+   "event": "TOTS",
+   "rating": 98,
+   "position": "LW",
+   "cardName": "HAZARD",
+   "club": "Chelsea",
+   "stats": [
+    98,
+    96,
+    96,
+    99,
+    50,
+    84
+   ],
+   "colours": {
+    "rating": "#e7db98",
+    "position": "#e7db98",
+    "stats": "#e7db98",
+    "name": "#4d331f"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2017/historical-rarities-level-3-large/11.0a28a3b1d7455b0f0932724e1d7b5c95f1c6e8e8291c51273e3a94e1468130a2.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2017/historical-player-face/60752.837557d455d223779bf08f10335d286ec85c4fa65946d93cfb21435b5c257ede.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-nations/7.3362bb49a36e3917ae89565b6a18c0c6fe6473dfade19a07b9bc94137d035d6a.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/5.e3ffca6d25d12ef583f04e83f2fab6f8241ee9f449c9f0a8b15af7d3ba56ade4.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/183277-eden-hazard/",
+     "quote": "Eden Hazard in FIFA 17 … 98 | LW | HAZARD … TOTS"
+    }
+   ]
+  },
+  {
+   "key": "harry-kane-fifa-22-tots",
+   "player": "harry-kane",
+   "edition": "FIFA 22",
+   "event": "TOTS",
+   "rating": 96,
+   "position": "ST",
+   "cardName": "Kane",
+   "club": "Tottenham Hotspur",
+   "stats": [
+    92,
+    97,
+    93,
+    92,
+    53,
+    92
+   ],
+   "colours": {
+    "rating": "#ffee90",
+    "position": "#ffee90",
+    "stats": "#ffee90",
+    "name": "#ffee90"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/11_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/151197070.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/14.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/18.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/202126-harry-kane/",
+     "quote": "Harry Kane in FIFA 22 … 96 | ST | Kane … Team of the Season"
+    }
+   ]
+  },
+  {
+   "key": "arjen-robben-fifa-17-tots",
+   "player": "arjen-robben",
+   "edition": "FIFA 17",
+   "event": "TOTS",
+   "rating": 95,
+   "position": "RM",
+   "cardName": "ROBBEN",
+   "club": "FC Bayern München",
+   "stats": [
+    94,
+    96,
+    95,
+    98,
+    51,
+    83
+   ],
+   "colours": {
+    "rating": "#e7db98",
+    "position": "#e7db98",
+    "stats": "#e7db98",
+    "name": "#4d331f"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2017/historical-rarities-level-3-large/11.0a28a3b1d7455b0f0932724e1d7b5c95f1c6e8e8291c51273e3a94e1468130a2.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2017/historical-player-face/61016.85f056fe66b386b93f158a93afe4332b02701d4089cfc5aa5156c2940b555b1f.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-nations/34.88a55a85eb64af6ea1fe81fd878744072ca76f484825979c597f3ee906923594.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/21.5bb65840f8ff51d51d227d8b0d697e430bc1579d7b498cabbf2e53827a413275.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/9014-arjen-robben/",
+     "quote": "Arjen Robben in FIFA 17 … 95 | RM | ROBBEN … TOTS"
+    }
+   ]
+  },
+  {
+   "key": "gareth-bale-fifa-18-team-of-the-week",
+   "player": "gareth-bale",
+   "edition": "FIFA 18",
+   "event": "Team of the Week",
+   "rating": 95,
+   "position": "ST",
+   "cardName": "BALE",
+   "club": "Real Madrid",
+   "stats": [
+    99,
+    98,
+    94,
+    96,
+    62,
+    87
+   ],
+   "colours": {
+    "rating": "#1e1d1a",
+    "position": "#1e1d1a",
+    "stats": "#a69359",
+    "name": "#e1c775"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-3-large/3.927b59a76b3b809dd769f535be5748e3dbcab734ee27f00ded86f27eeca92308.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/62025.bd01f2f100f6c63d330acc303b8dadb019bbf3d216ec9abd4108469759a27226.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/50.16132b9979569eefe9573160f190b2c1f788894d7dfde7c0d8cf4138b6c4ca5c.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/173731-gareth-bale/",
+     "quote": "Gareth Bale in FIFA 18 … 95 | ST | BALE … Team of the Week"
+    }
+   ]
+  },
+  {
+   "key": "raheem-sterling-fifa-19-team-of-the-week",
+   "player": "raheem-sterling",
+   "edition": "FIFA 19",
+   "event": "Team of the Week",
+   "rating": 93,
+   "position": "LW",
+   "cardName": "STERLING",
+   "club": "Manchester City",
+   "stats": [
+    99,
+    89,
+    88,
+    96,
+    54,
+    68
+   ],
+   "colours": {
+    "rating": "#e9cc74",
+    "position": "#e9cc74",
+    "stats": "#e9cc74",
+    "name": "#e9cc74"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-3-large/3.ad4a8e264245b0eea66ac1b27f9b31a2bf1920d3f7bbd3b3832c3d74b48ac043.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/23586.8210ba33dc33b20b5e8491d2bc58a8b501428296a3824bae54f5e1e13beecde7.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/14.98ed2fc4d704ec384c0a1b9510d9ba20ed2fffa783c6f6a43429dca3f3e7b9df.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+     "quote": "Raheem Sterling in FIFA 19 … 93 | LW | STERLING … TOTW"
+    }
+   ]
+  },
+  {
+   "key": "andres-iniesta-fifa-16-team-of-the-week",
+   "player": "andres-iniesta",
+   "edition": "FIFA 16",
+   "event": "Team of the Week",
+   "rating": 91,
+   "position": "CM",
+   "cardName": "Iniesta",
+   "club": "FC Barcelona",
+   "stats": [
+    78,
+    79,
+    92,
+    94,
+    62,
+    67
+   ],
+   "colours": {
+    "rating": "#251300",
+    "position": "#251300",
+    "stats": "#ffeb7e",
+    "name": "#ffeb7e"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2016/historical-rarities-level-3-large/3.f5f0bc840c56a267ea096af1e9643a0fb2fce2886116e032c039b85f6e866117.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2016/historical-player-face/100663337.9d0e29f3aabf3d5e3bda04f9863a4ffb44c6045b9c97691d832c1bd314b1c72e.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-nations/45.9069e60f9ccc4c4afa7cc88d7666c4b02dea42f0dab067c32c094b5b6c71cd06.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/241.b3c2a7aec70656a83dce178344822b92e4d0a355cad09c58cb22b0ae9cd16087.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+     "quote": "Andrés Iniesta in FIFA 16 … 91 | CM | Iniesta … Team of the Week"
+    }
+   ]
+  },
+  {
+   "key": "son-heung-min-fifa-20-team-of-the-week",
+   "player": "son-heung-min",
+   "edition": "FIFA 20",
+   "event": "Team of the Week",
+   "rating": 92,
+   "position": "LM",
+   "cardName": "SON",
+   "club": "Tottenham Hotspur",
+   "stats": [
+    93,
+    94,
+    90,
+    93,
+    48,
+    75
+   ],
+   "colours": {
+    "rating": "#ffe28c",
+    "position": "#ffe28c",
+    "stats": "#ffe28c",
+    "name": "#ffe28c"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-3-large/3.5ff93e50bec1771b792456fed6bea0b6cbe76513ab3fd10692874ce480b93081.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/22755.12e035a7e08ea41d594a609589dace348b0ebad167cf61ec4f60071dff75fd09.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/167.093b182577aaf3accc233c239c13dd02fa5f0fc7b847cb3739fa2ff5e93a8d17.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/18.ac5718cf173bebec20cfeb9cbb9bf2a504b48b38800d43f7af4303c50be75e23.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/200104-heung-min-son/",
+     "quote": "Son Heung-min in FIFA 20 … 92 | LM | SON … Team of the Week"
+    }
+   ]
+  },
+  {
+   "key": "thomas-muller-fifa-21-team-of-the-week",
+   "player": "thomas-muller",
+   "edition": "FIFA 21",
+   "event": "Team of the Week",
+   "rating": 89,
+   "position": "CAM",
+   "cardName": "MÜLLER",
+   "club": "FC Bayern München",
+   "stats": [
+    74,
+    87,
+    88,
+    82,
+    59,
+    74
+   ],
+   "colours": {
+    "rating": "#ffe28c",
+    "position": "#ffe28c",
+    "stats": "#ffe28c",
+    "name": "#ffe28c"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2021/historical-rarities-level-3-large/3.507a683070c3d034306bae92476c3bac927ed9a40a09b4e5d9a95fa359d7d731.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2021/historical-player-face/22089.4cd58e384259073075ca62e079218fc84411760631c22a6de5d5a245e37ebfc0.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-nations/21.0eefe6b38bba2d4765b36dbe79903f4be47da0edfe2676341e7758b4cf7f0135.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/21.7cd71a205cfa0eeceef60466b55316aa31248b14681289d90134f08e2dc63632.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/189596-thomas-muller/",
+     "quote": "Thomas Müller in FIFA 21 … 89 | CAM | MÜLLER … Team of the Week"
+    }
+   ]
+  },
+  {
+   "key": "riyad-mahrez-fifa-23-team-of-the-week",
+   "player": "riyad-mahrez",
+   "edition": "FIFA 23",
+   "event": "Team of the Week",
+   "rating": 88,
+   "position": "RM",
+   "cardName": "Mahrez",
+   "club": "Manchester City",
+   "stats": [
+    84,
+    85,
+    84,
+    92,
+    40,
+    64
+   ],
+   "colours": {
+    "rating": "#ffe28c",
+    "position": "#ffe28c",
+    "stats": "#ffe28c",
+    "name": "#ffe28c"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/3_e_3.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/67313349.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/97.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/10.png"
+   },
+   "family": "event-card-name-quick",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+     "quote": "Riyad Mahrez in FIFA 23 … 88 | RM | Mahrez … Team of the Week"
+    }
+   ]
+  },
+  {
+   "key": "paul-pogba-fifa-19-headliners",
+   "player": "paul-pogba",
+   "edition": "FIFA 19",
+   "event": "Headliners",
+   "rating": 92,
+   "position": "CM",
+   "cardName": "POGBA",
+   "club": "Manchester United",
+   "stats": [
+    81,
+    86,
+    93,
+    90,
+    76,
+    91
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/85.0dd3a3a781398ebc97c2630b433026f072c986a7b9a1cf56a77527bb80628490.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/20121.ec294212e6cbd531371aa8153f9f89009c42eb848e4b6443a1644f9367edff1c.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/18.aee1411787310f2d6a894c1f5e8c671071a2d706b3dd5c279e615141bba43ff4.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/11.c34bd820f347a33d3e0532875871b7bc39fa465ee650dd77c7bea87a0a84784c.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/195864-paul-pogba/",
+     "quote": "Paul Pogba in FIFA 19 … 92 | CM | POGBA … Headliners"
+    }
+   ],
+   "options": [
+    "Headliners",
+    "Man of the Match",
+    "Ones to Watch",
+    "FUT Birthday"
+   ]
+  },
+  {
+   "key": "son-heung-min-fifa-21-headliners",
+   "player": "son-heung-min",
+   "edition": "FIFA 21",
+   "event": "Headliners",
+   "rating": 89,
+   "position": "LM",
+   "cardName": "SON",
+   "club": "Tottenham Hotspur",
+   "stats": [
+    91,
+    89,
+    83,
+    90,
+    46,
+    71
+   ],
+   "colours": {
+    "rating": "#e9e602",
+    "position": "#e9e602",
+    "stats": "#e9e602",
+    "name": "#e9e602"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2021/historical-rarities-level-0-large/95.f817009a0a02c4b0d61853c21d2dae8ba1fb86ff67832f26a96d6da26898ce47.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2021/historical-player-face/20963.360e7207b1ebdb855581f55a31c23f5d0607918e0ce3423ceabb5d4c357d348b.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-nations/167.093b182577aaf3accc233c239c13dd02fa5f0fc7b847cb3739fa2ff5e93a8d17.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/18.90c7a00b48092f995427b7d7993d20e1a0b4b4ea5b163044de009423ce233e4b.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/200104-heung-min-son/",
+     "quote": "Son Heung-min in FIFA 21 … 89 | LM | SON … Headliners"
+    }
+   ],
+   "options": [
+    "Headliners",
+    "Man of the Match",
+    "What If",
+    "Record Breaker"
+   ]
+  },
+  {
+   "key": "ngolo-kante-fifa-23-end-of-an-era",
+   "player": "ngolo-kante",
+   "edition": "FIFA 23",
+   "event": "End Of An Era",
+   "rating": 96,
+   "position": "CDM",
+   "cardName": "Kanté",
+   "club": "Chelsea",
+   "stats": [
+    90,
+    81,
+    91,
+    90,
+    98,
+    90
+   ],
+   "colours": {
+    "rating": "#00fff6",
+    "position": "#00fff6",
+    "stats": "#00fff6",
+    "name": "#00fff6"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/25_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/84101994.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/18.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/5.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+     "quote": "N'Golo Kanté in FIFA 23 … 96 | CDM | Kanté … End Of An Era"
+    }
+   ],
+   "options": [
+    "End Of An Era",
+    "Flashback",
+    "FUT Centurions",
+    "Shapeshifters"
+   ]
+  },
+  {
+   "key": "angel-di-maria-fifa-22-end-of-an-era",
+   "player": "angel-di-maria",
+   "edition": "FIFA 22",
+   "event": "End Of An Era",
+   "rating": 96,
+   "position": "RW",
+   "cardName": "Di María",
+   "club": "Paris Saint-Germain",
+   "stats": [
+    96,
+    91,
+    96,
+    97,
+    57,
+    83
+   ],
+   "colours": {
+    "rating": "#00fcff",
+    "position": "#00fcff",
+    "stats": "#00fcff",
+    "name": "#00fcff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/25_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/167956058.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/52.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/73.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+     "quote": "Ángel Di María in FIFA 22 … 96 | RW | Di María … END OF AN ERA"
+    }
+   ],
+   "options": [
+    "End Of An Era",
+    "FUT Birthday",
+    "Flashback",
+    "Shapeshifters"
+   ]
+  },
+  {
+   "key": "gerard-pique-fifa-20-ultimate-scream",
+   "player": "gerard-pique",
+   "edition": "FIFA 20",
+   "event": "Ultimate Scream",
+   "rating": 90,
+   "position": "CB",
+   "cardName": "PIQUÉ",
+   "club": "FC Barcelona",
+   "stats": [
+    72,
+    63,
+    74,
+    80,
+    90,
+    82
+   ],
+   "colours": {
+    "rating": "#f98131",
+    "position": "#f98131",
+    "stats": "#f98131",
+    "name": "#f98131"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/22.d1c55d5410cd8ccdb86dcfd98c401e7ce82e5102163c2a140413f24f781321c9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/18036.0a195d4c43a2bb14a688d50d613c98bc938c37516e673baacb5b15696b41e9f9.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/45.8809a11bdcc7d53eaeaa0393df3f4ac494f5bca82f3c8cc7dcf72ca736fc827e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/241.d84b28ed58bfa3366e63f811869a20b32d5b27bb8bbce9b6c038b95a35083560.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+     "quote": "Gerard Piqué in FIFA 20 … 90 | CB | PIQUÉ … Ultimate Scream"
+    }
+   ],
+   "options": [
+    "Ultimate Scream",
+    "Headliners",
+    "Team of the Week",
+    "Shapeshifters"
+   ]
+  },
+  {
+   "key": "cristiano-ronaldo-fifa-17-record-breaker",
+   "player": "cristiano-ronaldo",
+   "edition": "FIFA 17",
+   "event": "Record Breaker",
+   "rating": 98,
+   "position": "LW",
+   "cardName": "RONALDO",
+   "club": "Real Madrid CF",
+   "stats": [
+    96,
+    97,
+    90,
+    96,
+    42,
+    88
+   ],
+   "colours": {
+    "rating": "#f5f5f5",
+    "position": "#f5f5f5",
+    "stats": "#d7d7d7",
+    "name": "#f5f5f5"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2017/historical-rarities-level-0-large/6.4706d2b02cb08b5ba0d295abf7db31f91aab675dbd246220cd232c999b58184b.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2017/historical-player-face/59879.c6df85fc4a6391894a17526bb13bcc75b72b309eb7ee17c46a227ab3e821c7a9.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-nations/38.9b9b049e6431e08fc474a03c2dae53083f288876611cf5d01c8c1a57c7020903.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/243.af055441688875d618dbb75fa1f6012fd956f69d33540e2bcd8f2d3abc4bcc7a.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+     "quote": "Cristiano Ronaldo in FIFA 17 … 98 | LW | RONALDO … Record Breaker"
+    }
+   ],
+   "options": [
+    "Record Breaker",
+    "TOTY",
+    "TOTS",
+    "TOTGS"
+   ]
+  },
+  {
+   "key": "sergio-aguero-fifa-20-record-breaker",
+   "player": "sergio-aguero",
+   "edition": "FIFA 20",
+   "event": "Record Breaker",
+   "rating": 91,
+   "position": "ST",
+   "cardName": "AGÜERO",
+   "club": "Manchester City",
+   "stats": [
+    84,
+    92,
+    81,
+    91,
+    35,
+    77
+   ],
+   "colours": {
+    "rating": "#fafa20",
+    "position": "#fafa20",
+    "stats": "#fafa20",
+    "name": "#fafa20"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/6.49340ddbc0022c39ae320da787aadbf052b546f72e3a73af349d086d9817a8ea.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/18726.6068cccd323fdf5282257859b86d3711ce68384f40e075fbd1e9b6cb60ea3530.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/52.cd5d3adc912727002c08fe51ab4d1bb42b9e83c5b838e80e63eee5e20fc7badf.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+     "quote": "Sergio Agüero in FIFA 20 … 91 | ST | AGÜERO … Record Breaker"
+    }
+   ],
+   "options": [
+    "Record Breaker",
+    "FUT Birthday",
+    "Headliners",
+    "Shapeshifters"
+   ]
+  },
+  {
+   "key": "riyad-mahrez-fifa-19-ones-to-watch",
+   "player": "riyad-mahrez",
+   "edition": "FIFA 19",
+   "event": "Ones to Watch",
+   "rating": 88,
+   "position": "RW",
+   "cardName": "MAHREZ",
+   "club": "Manchester City",
+   "stats": [
+    88,
+    87,
+    87,
+    93,
+    41,
+    71
+   ],
+   "colours": {
+    "rating": "#ff4782",
+    "position": "#ff4782",
+    "stats": "#ff4782",
+    "name": "#ff4782"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/21.dc2a9448e538f1b389baab096857df5d0661b6e9ac58325098f2fdf56709af1e.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/17859.4374770c52f6b9cd337d91c4ffffe2f4abae9789c96f940ca7f6c2e14c59f2e0.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/97.4708a0a7a109cb9d2e696940601fa370d22c879a1970d03a6957cad7fee3dfea.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+     "quote": "Riyad Mahrez in FIFA 19 … 88 | RW | MAHREZ … Ones to Watch"
+    }
+   ],
+   "options": [
+    "Ones to Watch",
+    "TOTS",
+    "Headliners",
+    "FUT Birthday"
+   ]
+  },
+  {
+   "key": "luka-modric-fifa-22-winter-wildcards",
+   "player": "luka-modric",
+   "edition": "FIFA 22",
+   "event": "Winter Wildcards",
+   "rating": 90,
+   "position": "CM",
+   "cardName": "Modrić",
+   "club": "Real Madrid",
+   "stats": [
+    85,
+    80,
+    92,
+    91,
+    84,
+    72
+   ],
+   "colours": {
+    "rating": "#f6d882",
+    "position": "#f6d882",
+    "stats": "#f6d882",
+    "name": "#f6d882"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/118_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/50508651.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/10.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/243.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/177003-luka-modric/",
+     "quote": "Luka Modrić in FIFA 22 … 90 | CM | Modrić … WINTER WILDCARDS"
+    }
+   ],
+   "options": [
+    "Winter Wildcards",
+    "Shapeshifters",
+    "Flashback",
+    "FUT Birthday"
+   ]
+  },
+  {
+   "key": "karim-benzema-fifa-23-winter-wildcards",
+   "player": "karim-benzema",
+   "edition": "FIFA 23",
+   "event": "Winter Wildcards",
+   "rating": 92,
+   "position": "CM",
+   "cardName": "Benzema",
+   "club": "Real Madrid",
+   "stats": [
+    83,
+    89,
+    87,
+    92,
+    81,
+    86
+   ],
+   "colours": {
+    "rating": "#f6d882",
+    "position": "#f6d882",
+    "stats": "#f6d882",
+    "name": "#f6d882"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/118_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/67274017.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/18.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/243.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/165153-karim-benzema/",
+     "quote": "Karim Benzema in FIFA 23 … 92 | CM | Benzema … WINTER WILDCARDS"
+    }
+   ],
+   "options": [
+    "Winter Wildcards",
+    "Shapeshifters",
+    "Flashback",
+    "FUT Birthday"
+   ]
+  },
+  {
+   "key": "raheem-sterling-fifa-22-winter-wildcards",
+   "player": "raheem-sterling",
+   "edition": "FIFA 22",
+   "event": "Winter Wildcards",
+   "rating": 90,
+   "position": "RW",
+   "cardName": "Sterling",
+   "club": "Manchester City",
+   "stats": [
+    94,
+    85,
+    82,
+    90,
+    47,
+    70
+   ],
+   "colours": {
+    "rating": "#f6d882",
+    "position": "#f6d882",
+    "stats": "#f6d882",
+    "name": "#f6d882"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/118_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/50534300.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/14.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/10.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+     "quote": "Raheem Sterling in FIFA 22 … 90 | RW | Sterling … WINTER WILDCARDS"
+    }
+   ],
+   "options": [
+    "Winter Wildcards",
+    "Shapeshifters",
+    "Team of the Week",
+    "Rulebreakers"
+   ]
+  },
+  {
+   "key": "lionel-messi-fifa-17-heroes",
+   "player": "lionel-messi",
+   "edition": "FIFA 17",
+   "event": "Heroes",
+   "rating": 96,
+   "position": "CAM",
+   "cardName": "MESSI",
+   "club": "FC Barcelona",
+   "stats": [
+    92,
+    95,
+    91,
+    99,
+    35,
+    71
+   ],
+   "colours": {
+    "rating": "#280131",
+    "position": "#280131",
+    "stats": "#9473d3",
+    "name": "#9473d3"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2017/historical-rarities-level-0-large/4.17f50439c41a0750feab38e42678388cb6d20ad3c20072b032cd74df3142ad91.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2017/historical-player-face/59984.07a3936aa77b7b7a95760f2f714e63e50eca9d44d18f4d461c66b14f338ed5cd.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-nations/52.a1bfe3b95fa2a3d70749fdb6aba9f31522b5533d02a39986d5031d69dc03efb0.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/241.fba2edef8be3d398efef9b7dc7040cc7a78c43d47e6837fe6b18f9d660cb7e21.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/158023-lionel-messi/",
+     "quote": "Lionel Messi in FIFA 17 … 96 | CAM | MESSI … Heroes"
+    }
+   ],
+   "options": [
+    "Heroes",
+    "TOTGS",
+    "Ones to Watch",
+    "Record Breaker"
+   ]
+  },
+  {
+   "key": "eden-hazard-fifa-19-futties",
+   "player": "eden-hazard",
+   "edition": "FIFA 19",
+   "event": "FUTTIES",
+   "rating": 91,
+   "position": "LW",
+   "cardName": "HAZARD",
+   "club": "Real Madrid",
+   "stats": [
+    91,
+    82,
+    86,
+    94,
+    35,
+    67
+   ],
+   "colours": {
+    "rating": "#e6e6e6",
+    "position": "#e6e6e6",
+    "stats": "#e6e6e6",
+    "name": "#e6e6e6"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/9.98ee1245dcdb0282b40bfdafd4f25470d7d00afd7b0e5f23c027e43a169f921b.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/23537.25b8cec13a1f7542e47a19c61a6d8d10850106ddd495782beeab21c17937647a.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/7.8452c523e8f6eed647e4c898f8fb8ec32cbad245c45b0c9ebe85f06ad68901d3.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/183277-eden-hazard/",
+     "quote": "Eden Hazard in FIFA 19 … 91 | LW | HAZARD … FUTTIES"
+    }
+   ],
+   "options": [
+    "FUTTIES",
+    "FUT Birthday",
+    "Flashback",
+    "Headliners"
+   ]
+  },
+  {
+   "key": "sergio-ramos-fifa-22-shapeshifters",
+   "player": "sergio-ramos",
+   "edition": "FIFA 22",
+   "event": "Shapeshifters",
+   "rating": 96,
+   "position": "ST",
+   "cardName": "Sergio Ramos",
+   "club": "Paris Saint-Germain",
+   "stats": [
+    97,
+    95,
+    90,
+    93,
+    90,
+    91
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/97_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/84041942.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/45.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/73.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+     "quote": "Sergio Ramos in FIFA 22 … 96 | ST | Sergio Ramos … SHAPESHIFTERS"
+    }
+   ],
+   "options": [
+    "Shapeshifters",
+    "Winter Wildcards",
+    "Flashback",
+    "Rulebreakers"
+   ]
+  },
+  {
+   "key": "marcelo-fifa-20-shapeshifters",
+   "player": "marcelo",
+   "edition": "FIFA 20",
+   "event": "Shapeshifters",
+   "rating": 91,
+   "position": "CAM",
+   "cardName": "MARCELO",
+   "club": "Real Madrid",
+   "stats": [
+    90,
+    86,
+    92,
+    94,
+    80,
+    86
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/97.fbdacdb038eeadbb6128b28a0efe3bb17b1d5b1f8fe84f470762f2fa6bb71e97.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/21098.f84e59a9cf92251c1c0eb167c2e864c36635aa68482d8de0e345d46de719bb35.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/54.f661869097c97002940214c5313730ad0856ab72aa43c196507c38d77c9a010e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/176676-marcelo-vieira-da-silva/",
+     "quote": "Marcelo in FIFA 20 … 91 | CAM | MARCELO … Shapeshifters"
+    }
+   ],
+   "options": [
+    "Shapeshifters",
+    "Flashback",
+    "FUT Birthday",
+    "Future Stars"
+   ]
+  },
+  {
+   "key": "virgil-van-dijk-fifa-23-shapeshifters",
+   "player": "virgil-van-dijk",
+   "edition": "FIFA 23",
+   "event": "Shapeshifters",
+   "rating": 98,
+   "position": "CDM",
+   "cardName": "van Dijk",
+   "club": "Liverpool",
+   "stats": [
+    92,
+    80,
+    90,
+    91,
+    98,
+    96
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/161_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/134421104.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/34.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/9.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+     "quote": "Virgil van Dijk in FIFA 23 … 98 | CDM | van Dijk … SHAPESHIFTERS"
+    }
+   ],
+   "options": [
+    "Shapeshifters",
+    "Winter Wildcards",
+    "Out of Position",
+    "FUT Centurions"
+   ]
+  },
+  {
+   "key": "andres-iniesta-fifa-19-flashback",
+   "player": "andres-iniesta",
+   "edition": "FIFA 19",
+   "event": "Flashback",
+   "rating": 94,
+   "position": "CM",
+   "cardName": "INIESTA",
+   "club": "Vissel Kobe",
+   "stats": [
+    80,
+    85,
+    95,
+    96,
+    70,
+    74
+   ],
+   "colours": {
+    "rating": "#e4d7bc",
+    "position": "#e4d7bc",
+    "stats": "#e4d7bc",
+    "name": "#e4d7bc"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/51.cd528a0f9f6133a9687db18039b0e493db275980a695c174c7015663d1c4c956.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/23161.f5c2c9f519423dfdfe8d5fd9bdbda342ade5ff3f7148621ef7997096af291106.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/45.8809a11bdcc7d53eaeaa0393df3f4ac494f5bca82f3c8cc7dcf72ca736fc827e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/101146.a95f81c2f1bec76f5c8499341e6065d526f1b992cc36b8b3d19a1c6be5f484c8.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+     "quote": "Andrés Iniesta in FIFA 19 … 94 | CM | INIESTA … Flashback SBC"
+    }
+   ],
+   "options": [
+    "Flashback",
+    "FUTMAS",
+    "Ones to Watch",
+    "Man of the Match"
+   ]
+  },
+  {
+   "key": "luka-modric-fifa-20-flashback",
+   "player": "luka-modric",
+   "edition": "FIFA 20",
+   "event": "Flashback",
+   "rating": 96,
+   "position": "CM",
+   "cardName": "MODRIĆ",
+   "club": "Real Madrid",
+   "stats": [
+    87,
+    87,
+    97,
+    98,
+    88,
+    86
+   ],
+   "colours": {
+    "rating": "#ebffb0",
+    "position": "#ebffb0",
+    "stats": "#ebffb0",
+    "name": "#ebffb0"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/51.9fad392210a406a0fb1479f9ba3cbcae92fd307ac108e255a86e419c19fdb8b2.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/22172.08f6453e607486090e599d7ffda4a300b504e2b9a4cb65712d1bf18c4218fe5d.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/10.88860afe5c26b46826ad822b772bb053d9d3e38ab15c6a9ef78adee9ef8d9fce.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/177003-luka-modric/",
+     "quote": "Luka Modrić in FIFA 20 … 96 | CM | MODRIĆ … Flashback SBC"
+    }
+   ],
+   "options": [
+    "Flashback",
+    "Shapeshifters",
+    "FUT Birthday",
+    "Future Stars"
+   ]
+  },
+  {
+   "key": "sergio-ramos-fifa-23-flashback",
+   "player": "sergio-ramos",
+   "edition": "FIFA 23",
+   "event": "Flashback",
+   "rating": 91,
+   "position": "CB",
+   "cardName": "Sergio Ramos",
+   "club": "Paris SG",
+   "stats": [
+    83,
+    72,
+    78,
+    77,
+    92,
+    88
+   ],
+   "colours": {
+    "rating": "#f2f2f2",
+    "position": "#f2f2f2",
+    "stats": "#f2f2f2",
+    "name": "#f2f2f2"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/51_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/84041942.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/45.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/73.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+     "quote": "Sergio Ramos in FIFA 23 … 91 | CB | Sergio Ramos … Flashback Player"
+    }
+   ],
+   "options": [
+    "Flashback",
+    "End Of An Era",
+    "FUT Birthday",
+    "FUT Centurions"
+   ]
+  },
+  {
+   "key": "sadio-mane-fifa-18-fut-birthday",
+   "player": "sadio-mane",
+   "edition": "FIFA 18",
+   "event": "FUT Birthday",
+   "rating": 86,
+   "position": "CF",
+   "cardName": "MANÉ",
+   "club": "Liverpool",
+   "stats": [
+    94,
+    83,
+    77,
+    87,
+    37,
+    78
+   ],
+   "colours": {
+    "rating": "#1d3d71",
+    "position": "#1d3d71",
+    "stats": "#5873a0",
+    "name": "#33558d"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-0-large/30.c388b6ed592f47b513e24c2ea4c32ad99b7e666e447f1138433c22030da798f9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/56947.a94796407153c75563bb6412e7708574d1f7b5d8cca8db8984a3b4d812b32060.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/136.d39b6920047d9b0af99bdae71e73930a566e2b9f95c6738d9675b1eec429edd0.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/9.2ce80bf0a9c8b984f2fa416414324193974276b4723c0f76753ed747206462af.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/208722-sadio-mane/",
+     "quote": "Sadio Mané in FIFA 18 … 86 | CF | MANÉ … FUT Birthday"
+    }
+   ],
+   "options": [
+    "FUT Birthday",
+    "FUTMAS",
+    "Ones to Watch",
+    "Heroes"
+   ]
+  },
+  {
+   "key": "philippe-coutinho-fifa-19-man-of-the-match",
+   "player": "philippe-coutinho",
+   "edition": "FIFA 19",
+   "event": "Man of the Match",
+   "rating": 90,
+   "position": "CM",
+   "cardName": "COUTINHO",
+   "club": "FC Barcelona",
+   "stats": [
+    83,
+    85,
+    88,
+    95,
+    47,
+    67
+   ],
+   "colours": {
+    "rating": "#e6e6e6",
+    "position": "#e6e6e6",
+    "stats": "#e6e6e6",
+    "name": "#e6e6e6"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/8.7d456c0bf25ccae22d1af68b4f91dacdd992374fb2c25f02b73c4c4bfd8eb129.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/23157.08d22823bf3c54a44ab762a1bf40705ee15914b16a3f7828ffa11576e594438e.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/54.f661869097c97002940214c5313730ad0856ab72aa43c196507c38d77c9a010e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/241.d84b28ed58bfa3366e63f811869a20b32d5b27bb8bbce9b6c038b95a35083560.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/189242-philippe-coutinho-correia/",
+     "quote": "Philippe Coutinho in FIFA 19 … 90 | CM | COUTINHO … MOTM"
+    }
+   ],
+   "options": [
+    "Man of the Match",
+    "Headliners",
+    "Ones to Watch",
+    "Flashback"
+   ]
+  },
+  {
+   "key": "thomas-muller-fifa-18-man-of-the-match",
+   "player": "thomas-muller",
+   "edition": "FIFA 18",
+   "event": "Man of the Match",
+   "rating": 90,
+   "position": "CF",
+   "cardName": "MÜLLER",
+   "club": "FC Bayern München",
+   "stats": [
+    82,
+    91,
+    84,
+    84,
+    50,
+    78
+   ],
+   "colours": {
+    "rating": "#381a01",
+    "position": "#381a01",
+    "stats": "#d5ab8e",
+    "name": "#ffe2ca"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-0-large/8.67486990b69dd71a792e203324ca1a493aa31622fb9c35ed5ebe2928dc59a28f.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/57722.c2d85d11ed862cf06e373466b3ca638a38c9f6cebcda392ea187e6b01dc8cfd0.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/21.9894b3542f8ae42acb24fac9b9cc0238c570c13eebd272683887686e8455809a.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/21.7d7678b4e558b59c8fd4581de65e7e238a1270a24938982eb0df8cc3120564c2.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/189596-thomas-muller/",
+     "quote": "Thomas Müller in FIFA 18 … 90 | CF | MÜLLER … MOTM"
+    }
+   ],
+   "options": [
+    "Man of the Match",
+    "Team of the Week",
+    "Heroes",
+    "Ones to Watch"
+   ]
+  },
+  {
+   "key": "lionel-messi-fifa-23-tots",
+   "player": "lionel-messi",
+   "edition": "FIFA 23",
+   "event": "TOTS",
+   "rating": 98,
+   "position": "ST",
+   "cardName": "Messi",
+   "club": "Paris SG",
+   "stats": [
+    94,
+    97,
+    96,
+    99,
+    40,
+    79
+   ],
+   "colours": {
+    "rating": "#ffee90",
+    "position": "#ffee90",
+    "stats": "#ffee90",
+    "name": "#ffee90"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/11_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/184707399.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/52.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/73.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/158023-lionel-messi/",
+     "quote": "Lionel Messi in FIFA 23 … 98 | ST | Messi … Team of the Season"
+    }
+   ],
+   "options": [
+    "TOTS",
+    "TOTY",
+    "Team of the Week",
+    "Flashback"
+   ]
+  },
+  {
+   "key": "toni-kroos-fifa-18-tots",
+   "player": "toni-kroos",
+   "edition": "FIFA 18",
+   "event": "TOTS",
+   "rating": 96,
+   "position": "CM",
+   "cardName": "KROOS",
+   "club": "Real Madrid",
+   "stats": [
+    67,
+    92,
+    99,
+    95,
+    85,
+    80
+   ],
+   "colours": {
+    "rating": "#071336",
+    "position": "#071336",
+    "stats": "#b4a566",
+    "name": "#f4da8c"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-3-large/11.8cca2498c615a2b44eff962666b1088641a9b8bd2fcf55d07559e5232d8bd2e9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/58026.905e5804deb0df1fdfb34533a52bd879edcd73b24acd70c87ee295c00598b94b.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/21.9894b3542f8ae42acb24fac9b9cc0238c570c13eebd272683887686e8455809a.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/182521-toni-kroos/",
+     "quote": "Toni Kroos in FIFA 18 … 96 | CM | KROOS … TOTS"
+    }
+   ],
+   "options": [
+    "TOTS",
+    "TOTY",
+    "Record Breaker",
+    "Team of the Week"
+   ]
+  },
+  {
+   "key": "angel-di-maria-fifa-22-team-of-the-week",
+   "player": "angel-di-maria",
+   "edition": "FIFA 22",
+   "event": "Team of the Week",
+   "rating": 90,
+   "position": "RM",
+   "cardName": "Di María",
+   "club": "Paris Saint-Germain",
+   "stats": [
+    89,
+    86,
+    90,
+    90,
+    51,
+    72
+   ],
+   "colours": {
+    "rating": "#ffe28c",
+    "position": "#ffe28c",
+    "stats": "#ffe28c",
+    "name": "#ffe28c"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/3_e_3.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/134401626.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/52.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/73.png"
+   },
+   "family": "event-card-name",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/183898-angel-di-maria/",
+     "quote": "Ángel Di María in FIFA 22 … 90 | RM | Di María … Team of the Week"
+    }
+   ],
+   "options": [
+    "Team of the Week",
+    "TOTS",
+    "Rulebreakers",
+    "Flashback"
+   ]
+  },
+  {
+   "key": "wayne-rooney-fifa-22-icon",
+   "player": "wayne-rooney",
+   "edition": "FIFA 22",
+   "event": "Icon",
+   "rating": 91,
+   "position": "ST",
+   "cardName": "Rooney",
+   "club": "Icon",
+   "stats": [
+    89,
+    92,
+    83,
+    88,
+    55,
+    89
+   ],
+   "colours": {
+    "rating": "#50442b",
+    "position": "#50442b",
+    "stats": "#50442b",
+    "name": "#50442b"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/12_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/54050.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/14.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/999.png"
+   },
+   "family": "event-card-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/54050-wayne-rooney/",
+     "quote": "Wayne Rooney in FIFA 22 … 91 | ST | Rooney … Icon"
+    }
+   ]
+  },
+  {
+   "key": "mesut-ozil-fifa-23-end-of-an-era",
+   "player": "mesut-ozil",
+   "edition": "FIFA 23",
+   "event": "End Of An Era",
+   "rating": 93,
+   "position": "CAM",
+   "cardName": "Özil",
+   "club": "Başakşehir",
+   "stats": [
+    85,
+    84,
+    94,
+    93,
+    36,
+    77
+   ],
+   "colours": {
+    "rating": "#00fff6",
+    "position": "#00fff6",
+    "stats": "#00fff6",
+    "name": "#00fff6"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/25_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/100839931.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/21.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/101014.png"
+   },
+   "family": "event-card-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+     "quote": "Mesut Özil in FIFA 23 … 93 | CAM | Özil … End Of An Era"
+    }
+   ]
+  },
+  {
+   "key": "zlatan-ibrahimovic-fifa-20-ultimate-scream",
+   "player": "zlatan-ibrahimovic",
+   "edition": "FIFA 20",
+   "event": "Ultimate Scream",
+   "rating": 88,
+   "position": "ST",
+   "cardName": "IBRAHIMOVIĆ",
+   "club": "LA Galaxy",
+   "stats": [
+    85,
+    90,
+    80,
+    88,
+    36,
+    80
+   ],
+   "colours": {
+    "rating": "#f98131",
+    "position": "#f98131",
+    "stats": "#f98131",
+    "name": "#f98131"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/22.d1c55d5410cd8ccdb86dcfd98c401e7ce82e5102163c2a140413f24f781321c9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/17911.2af66a62fb42ff7b85991f500f97feccb25b55c928e4ed08ee1ef1d3b8d5ca65.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/46.f456399f3907f8f44b39acd2993c4955ffde86b6222f4ebda56a159c17df89e7.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/697.b68e75f68d781ad47f3119f7c0e34cfff80e42ca71e24508206c5ff37f8ae8d2.png"
+   },
+   "family": "event-card-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+     "quote": "Zlatan Ibrahimović in FIFA 20 … 88 | ST | IBRAHIMOVIĆ … Ultimate Scream"
+    }
+   ]
+  },
+  {
+   "key": "lionel-messi-fifa-15-record-breaker",
+   "player": "lionel-messi",
+   "edition": "FIFA 15",
+   "event": "Record Breaker",
+   "rating": 95,
+   "position": "CF",
+   "cardName": "MESSI",
+   "club": "FC Barcelona",
+   "stats": [
+    95,
+    93,
+    89,
+    97,
+    33,
+    66
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2015/historical-rarities-level-0-large/6.340878697ec7518abeec48e830867e38ce72b0a828787d650858d9cdc73b92b9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2015/historical-player-face/40444.5530e876e8f4cedce81fff978dfc440bc5e27af0ad420b35b9ed33bb67fe9887.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-nations/52.d3577c67f896a851ae96630957e7b0b34a2c060cfe8a096abd3c1a52ba2adea2.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/241.b021050d1de41cadb5c2cd803dd3f153b861d99dabb1f20ce5bd0079714e0160.png"
+   },
+   "family": "event-card-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/158023-lionel-messi/",
+     "quote": "Lionel Messi in FIFA 15 … 95 | CF | MESSI … Record Breaker"
+    }
+   ]
+  },
+  {
+   "key": "virgil-van-dijk-fifa-18-ones-to-watch",
+   "player": "virgil-van-dijk",
+   "edition": "FIFA 18",
+   "event": "Ones to Watch",
+   "rating": 83,
+   "position": "CB",
+   "cardName": "VAN DIJK",
+   "club": "Liverpool",
+   "stats": [
+    73,
+    60,
+    67,
+    70,
+    83,
+    85
+   ],
+   "colours": {
+    "rating": "#d5b43a",
+    "position": "#d5b43a",
+    "stats": "#828384",
+    "name": "#d5b43a"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-0-large/21.4d9c49dffa6997f75ccca6360c9efa818563abdecfca2f63dc073e3d66639f61.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/53670.36e19032d269dba5c23b9c35a22d1a969f940504fc662f57b74020220a1963bb.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/34.088b4274f39564f1569f58a739701c72952fb87021dd93a15c610a68b7526c4c.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/9.2ce80bf0a9c8b984f2fa416414324193974276b4723c0f76753ed747206462af.png"
+   },
+   "family": "event-card-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+     "quote": "Virgil van Dijk in FIFA 18 … 83 | CB | VAN DIJK … Ones To Watch"
+    }
+   ]
+  },
+  {
+   "key": "erling-haaland-fifa-21-futties",
+   "player": "erling-haaland",
+   "edition": "FIFA 21",
+   "event": "FUTTIES",
+   "rating": 84,
+   "position": "ST",
+   "cardName": "Haaland",
+   "club": "Borussia Dortmund",
+   "stats": [
+    84,
+    87,
+    63,
+    76,
+    43,
+    85
+   ],
+   "colours": {
+    "rating": "#ffdb95",
+    "position": "#ffdb95",
+    "stats": "#ffdb95",
+    "name": "#ffdb95"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2021/historical-rarities-level-0-large/9.f55869bff2cea172638a948982b797b15a6564e3fec071397be251c8759f19d9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2021/historical-player-face/285451757.e5769fecca3b2c984c5266bf05215c022b7b057e699f10ca52e54b3c48defa97.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-nations/36.ed960cff4c6d631bf086e3f47c2fde460d1bc6c7b477b95edef36de5fcdf6424.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/22.1a1c60ad38f7cea39c02af4b7aa85a7512c31010cff86f74afc455d1c9f4061a.png"
+   },
+   "family": "event-card-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/239085-erling-haaland/",
+     "quote": "Erling Haaland in FIFA 21 … 84 | ST | Haaland … Futties"
+    }
+   ]
+  },
+  {
+   "key": "gareth-bale-fifa-15-futties",
+   "player": "gareth-bale",
+   "edition": "FIFA 15",
+   "event": "FUTTIES",
+   "rating": 90,
+   "position": "RM",
+   "cardName": "BALE",
+   "club": "Real Madrid Club de Fútbol",
+   "stats": [
+    97,
+    90,
+    89,
+    90,
+    67,
+    87
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2015/historical-rarities-level-0-large/9.858306d5eb22f9984b12c0e94271457a840e7d6e9822770c479e682ec5969815.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2015/historical-player-face/46883.afc235bbe9b147ba6d5f86b481a3059c7b428375b3b6de8b87d3facbd8f2ec39.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-nations/50.82a8c3c304516f203107ee7c6b4a8d3b8a99fa822ac48d7e1a7f0567738b5d48.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/243.295e8cce02466217d4aaf6deb6191e6a06a3d1ca4d075a2f9a667577b46e5dca.png"
+   },
+   "family": "event-card-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/173731-gareth-bale/",
+     "quote": "Gareth Bale in FIFA 15 … 90 | RM | BALE … Futties"
+    }
+   ]
+  },
+  {
+   "key": "franck-ribery-fifa-22-shapeshifters",
+   "player": "franck-ribery",
+   "edition": "FIFA 22",
+   "event": "Shapeshifters",
+   "rating": 98,
+   "position": "LW",
+   "cardName": "Ribéry",
+   "club": "Salernitana",
+   "stats": [
+    96,
+    95,
+    97,
+    99,
+    46,
+    81
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/97_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/50488264.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/18.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/110373.png"
+   },
+   "family": "event-card-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/156616-franck-ribery/",
+     "quote": "Franck Ribéry in FIFA 22 … 98 | LW | Ribéry … SHAPESHIFTERS"
+    }
+   ]
+  },
+  {
+   "key": "paulo-dybala-fifa-23-world-cup",
+   "player": "paulo-dybala",
+   "edition": "FIFA 23",
+   "event": "World Cup",
+   "rating": 86,
+   "position": "CF",
+   "cardName": "Dybala",
+   "club": "Argentina",
+   "stats": [
+    80,
+    85,
+    85,
+    90,
+    40,
+    59
+   ],
+   "colours": {
+    "rating": "#eeeee4",
+    "position": "#eeeee4",
+    "stats": "#eeeee4",
+    "name": "#eeeee4"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/128_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/67319974.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/52.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/1369.png"
+   },
+   "family": "event-card-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+     "quote": "Paulo Dybala in FIFA 23 … 86 | CF | Dybala … World Cup Player"
+    }
+   ]
+  },
+  {
+   "key": "son-heung-min-fifa-15-man-of-the-match",
+   "player": "son-heung-min",
+   "edition": "FIFA 15",
+   "event": "Man of the Match",
+   "rating": 78,
+   "position": "LM",
+   "cardName": "SON",
+   "club": "Bayer 04 Leverkusen",
+   "stats": [
+    87,
+    83,
+    70,
+    79,
+    30,
+    60
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2015/historical-rarities-level-0-large/8.cc7df070b5927ae85efe72a9971f52eac2000ad8d923451106585a76ecd1410e.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2015/historical-player-face/41210.9dc723ca0af1a4f0b80277696eaa7d05295768b7695db26d7d2d108d45661029.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-nations/167.0023443a8eeff53f7ae27231ca4ce6a0934f68bfb4c64242f639d75edf574437.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/32.43f1f3f781c01712d8a1d6b9d02b071dd70fdf57d347a195b4a0fd17dd68f3d3.png"
+   },
+   "family": "event-card-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/200104-heung-min-son/",
+     "quote": "Son Heung-min in FIFA 15 … 78 | LM | SON … MOTM"
+    }
+   ]
+  },
+  {
+   "key": "erling-haaland-fifa-20-future-stars",
+   "player": "erling-haaland",
+   "edition": "FIFA 20",
+   "event": "Future Stars",
+   "rating": 92,
+   "position": "ST",
+   "cardName": "HÅLAND",
+   "club": "Borussia Dortmund",
+   "stats": [
+    94,
+    95,
+    85,
+    90,
+    51,
+    94
+   ],
+   "colours": {
+    "rating": "#fafa20",
+    "position": "#fafa20",
+    "stats": "#fafa20",
+    "name": "#fafa20"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/71.7efba7ef056f28d6234eefd001ada37b1383b679dda918d4e2f65125ddfdd6ac.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/20040.d2b0322a1b03f7c15e77cd4c77bda0372c6ce2809a8c32361a1e983b88ebaac9.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/36.ed960cff4c6d631bf086e3f47c2fde460d1bc6c7b477b95edef36de5fcdf6424.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/22.f4886b27b1216c1bcd7086ab36223286b52834059832dac519cb1494d17feaf3.png"
+   },
+   "family": "deck-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/239085-erling-haaland/",
+     "quote": "Erling Haaland in FIFA 20 … 92 | ST | HÅLAND … Future Stars"
+    }
+   ],
+   "options": [
+    "هالاند",
+    "أوديغارد",
+    "ليفاندوفسكي",
+    "سانشو"
+   ]
+  },
+  {
+   "key": "kylian-mbappe-fifa-21-record-breaker",
+   "player": "kylian-mbappe",
+   "edition": "FIFA 21",
+   "event": "Record Breaker",
+   "rating": 91,
+   "position": "ST",
+   "cardName": "MBAPPÉ",
+   "club": "Paris Saint-Germain",
+   "stats": [
+    96,
+    90,
+    79,
+    92,
+    40,
+    77
+   ],
+   "colours": {
+    "rating": "#fafa20",
+    "position": "#fafa20",
+    "stats": "#fafa20",
+    "name": "#fafa20"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2021/historical-rarities-level-0-large/6.3a6727dea55fd5dd30c271d8b37e8b97c16ad9e6cd7c778326c34924fb1dfe4f.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2021/historical-player-face/20576.caf9f49933e3df846cdfe3cbe4de71bcfc9242c289a0ce9f0bc3891254e2d114.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-nations/18.aee1411787310f2d6a894c1f5e8c671071a2d706b3dd5c279e615141bba43ff4.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/73.5eeb6fd2cf86a14e65c3df19493c7e3ca9fa748e5a11eb99e022ddfcf6a67c38.png"
+   },
+   "family": "deck-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+     "quote": "Kylian Mbappé in FIFA 21 … 91 | ST | MBAPPÉ … Record Breaker"
+    }
+   ],
+   "options": [
+    "مبابي",
+    "نيمار",
+    "غريزمان",
+    "كيمبيمبي"
+   ]
+  },
+  {
+   "key": "sadio-mane-fifa-17-ones-to-watch",
+   "player": "sadio-mane",
+   "edition": "FIFA 17",
+   "event": "Ones to Watch",
+   "rating": 87,
+   "position": "RM",
+   "cardName": "MANÉ",
+   "club": "Liverpool",
+   "stats": [
+    99,
+    87,
+    86,
+    91,
+    42,
+    86
+   ],
+   "colours": {
+    "rating": "#9b9ea5",
+    "position": "#9b9ea5",
+    "stats": "#9b9ea5",
+    "name": "#9b9ea5"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2017/historical-rarities-level-0-large/21.568c1234a2b5b404b1a7c3ba500fe82e58caa8b5d619cb6e3e4a6af6d863461c.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2017/historical-player-face/50259.8057c707aa7da75c843e4ce04c470211e9c7ee23e8d3826555a48d0bf58096cb.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-nations/136.1603e2689fae8bcd6b3696bd4268f699d908d8b0088dbb935bc9fa93ffe6c645.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/9.a120ee5af5dee3ac20f74af9ccdda5d2ad4dc9ab5908c77990e4942d81508ee6.png"
+   },
+   "family": "deck-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/208722-sadio-mane/",
+     "quote": "Sadio Mané in FIFA 17 … 87 | RM | MANÉ … Ones To Watch"
+    }
+   ],
+   "options": [
+    "ساديو ماني",
+    "صلاح",
+    "كوليبالي",
+    "كوتينيو"
+   ]
+  },
+  {
+   "key": "toni-kroos-fifa-22-futties",
+   "player": "toni-kroos",
+   "edition": "FIFA 22",
+   "event": "FUTTIES",
+   "rating": 95,
+   "position": "CM",
+   "cardName": "Kroos",
+   "club": "Real Madrid",
+   "stats": [
+    88,
+    90,
+    98,
+    94,
+    88,
+    87
+   ],
+   "colours": {
+    "rating": "#ffdb95",
+    "position": "#ffdb95",
+    "stats": "#ffdb95",
+    "name": "#ffdb95"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/16_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/100845817.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/21.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/243.png"
+   },
+   "family": "deck-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/182521-toni-kroos/",
+     "quote": "Toni Kroos in FIFA 22 … 95 | CM | Kroos … FUTTIES"
+    }
+   ],
+   "options": [
+    "كروس",
+    "مودريتش",
+    "أوزيل",
+    "مولر"
+   ]
+  },
+  {
+   "key": "mesut-ozil-fifa-16-futties",
+   "player": "mesut-ozil",
+   "edition": "FIFA 16",
+   "event": "FUTTIES",
+   "rating": 88,
+   "position": "CAM",
+   "cardName": "Özil",
+   "club": "Arsenal",
+   "stats": [
+    72,
+    75,
+    89,
+    87,
+    24,
+    57
+   ],
+   "colours": {
+    "rating": "#450632",
+    "position": "#450632",
+    "stats": "#450632",
+    "name": "#450632"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2016/historical-rarities-level-0-large/9.eab674ca604b8e4e83cb50441d2f6d38c6c3f7633e5f6313c2acb6b244c9b934.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2016/historical-player-face/117617147.87b1f974ba9eb02d2524d7e62b4969f2e28157f0899d60ffa19c9e598762ac45.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-nations/21.d966e625528990215c55de9bb2ae67ef8a4afbfd65464e90c35a92288aa00710.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/1.181624fb1f4bf60f16f7650e02e5b8bc0d0a6955056413f4abb53ceee7d3fd79.png"
+   },
+   "family": "deck-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+     "quote": "Mesut Özil in FIFA 16 … 88 | CAM | Özil … Futties"
+    }
+   ],
+   "options": [
+    "أوزيل",
+    "جيرو",
+    "سانشيز",
+    "مولر"
+   ]
+  },
+  {
+   "key": "paul-pogba-fifa-16-toty",
+   "player": "paul-pogba",
+   "edition": "FIFA 16",
+   "event": "TOTY",
+   "rating": 93,
+   "position": "CM",
+   "cardName": "Pogba",
+   "club": "Juventus",
+   "stats": [
+    84,
+    87,
+    90,
+    93,
+    80,
+    94
+   ],
+   "colours": {
+    "rating": "#fbffff",
+    "position": "#fbffff",
+    "stats": "#fbffff",
+    "name": "#fbffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2016/historical-rarities-level-0-large/5.25c7c904f9cd62cd01f6c6c66e0224d175817fccc4d695b30c664d8a884c4add.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2016/historical-player-face/50527512.8c15dc8f2ce0e0df7088aefde3b8770046a83f4817408eddaa1cda55d46e37b8.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-nations/18.22b53d03d6149ddba86bf1c886a2d76892c448678131121eef0d35c1078928c0.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/45.2afa805367cbe8ccba788b1c322c3dd2fe96b69c058109560e6496396e2b843b.png"
+   },
+   "family": "deck-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/195864-paul-pogba/",
+     "quote": "Paul Pogba in FIFA 16 … 93 | CM | Pogba … TOTY"
+    }
+   ],
+   "options": [
+    "بوغبا",
+    "ماتويدي",
+    "فيدال",
+    "ماركيزيو"
+   ]
+  },
+  {
+   "key": "james-rodriguez-fifa-16-man-of-the-match",
+   "player": "james-rodriguez",
+   "edition": "FIFA 16",
+   "event": "Man of the Match",
+   "rating": 90,
+   "position": "CAM",
+   "cardName": "Rodríguez",
+   "club": "Real Madrid CF",
+   "stats": [
+    81,
+    91,
+    90,
+    90,
+    45,
+    80
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2016/historical-rarities-level-0-large/15.bcb27d5ec497af592141e50a0f1175b85a9125e07290af1ba5a144e0da245c94.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2016/historical-player-face/117639222.da80a6f65c4ea4d8aa873dbf6a015904ede4c456f1a4678a8fb2a13291d621ef.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-nations/56.4e4541febfc07d64fad10d9a84555b31830bb84094bc606dbff64d1f4a4f3349.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/243.df75d6b9bbfe5326afe6e6dbc418811ac73aa9a197a155214b140b0297c574b5.png"
+   },
+   "family": "deck-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/198710-james-rodriguez/",
+     "quote": "James Rodríguez in FIFA 16 … 90 | CAM | Rodríguez … iMOTM"
+    }
+   ],
+   "options": [
+    "خاميس رودريغيز",
+    "فالكاو",
+    "مودريتش",
+    "كوادرادو"
+   ]
+  },
+  {
+   "key": "kevin-de-bruyne-fifa-23-tots",
+   "player": "kevin-de-bruyne",
+   "edition": "FIFA 23",
+   "event": "TOTS",
+   "rating": 97,
+   "position": "CM",
+   "cardName": "De Bruyne",
+   "club": "Manchester City",
+   "stats": [
+    84,
+    92,
+    99,
+    95,
+    85,
+    87
+   ],
+   "colours": {
+    "rating": "#ffee90",
+    "position": "#ffee90",
+    "stats": "#ffee90",
+    "name": "#ffee90"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/11_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/201519577.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/7.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/10.png"
+   },
+   "family": "deck-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+     "quote": "Kevin De Bruyne in FIFA 23 … 97 | CM | De Bruyne … Team of the Season"
+    }
+   ],
+   "options": [
+    "دي بروين",
+    "هازارد",
+    "كورتوا",
+    "لوكاكو"
+   ]
+  },
+  {
+   "key": "gerard-pique-fifa-19-tots",
+   "player": "gerard-pique",
+   "edition": "FIFA 19",
+   "event": "TOTS",
+   "rating": 96,
+   "position": "CB",
+   "cardName": "PIQUÉ",
+   "club": "FC Barcelona",
+   "stats": [
+    75,
+    75,
+    82,
+    80,
+    97,
+    90
+   ],
+   "colours": {
+    "rating": "#eed170",
+    "position": "#eed170",
+    "stats": "#eed170",
+    "name": "#eed170"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/66.21823ac932b4a96e7bd0599ebd62689f5d924084f7f2335195b3402504638b34.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/22794.0864ba2cd086962c47a8ee2e0649fd6053bcc161660f8ba1a945c0bc0c869dc2.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/45.8809a11bdcc7d53eaeaa0393df3f4ac494f5bca82f3c8cc7dcf72ca736fc827e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/241.d84b28ed58bfa3366e63f811869a20b32d5b27bb8bbce9b6c038b95a35083560.png"
+   },
+   "family": "deck-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/152729-gerard-pique-bernabeu/",
+     "quote": "Gerard Piqué in FIFA 19 … 96 | CB | PIQUÉ … TEAM OF THE SEASON"
+    }
+   ],
+   "options": [
+    "بيكيه",
+    "راموس",
+    "بويول",
+    "أومتيتي"
+   ]
+  },
+  {
+   "key": "wayne-rooney-fifa-15-team-of-the-week",
+   "player": "wayne-rooney",
+   "edition": "FIFA 15",
+   "event": "Team of the Week",
+   "rating": 88,
+   "position": "ST",
+   "cardName": "ROONEY",
+   "club": "Manchester United",
+   "stats": [
+    78,
+    93,
+    85,
+    87,
+    47,
+    90
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2015/historical-rarities-level-3-large/3.2cf361f39d3162dd16e579805a1207bbc8bef857aea02fde000a28d77d1bb55f.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2015/historical-player-face/43007.5138b9fe76329f0d55c3d67272a3023529d007741dce552510025a9eb1b55ce2.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-nations/14.7dc0ce9ddf9748bd644f72b8a8bbdfb3480f933af55672e8b98432a24d08da4e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/11.22ee227ff9777dcc3b4fcec561b0787898243991ca60dc7348ec0681051056d1.png"
+   },
+   "family": "deck-player",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/54050-wayne-rooney/",
+     "quote": "Wayne Rooney in FIFA 15 … 88 | ST | ROONEY … Team of the Week"
+    }
+   ],
+   "options": [
+    "روني",
+    "فان بيرسي",
+    "هاري كين",
+    "ستوريدج"
+   ]
+  },
+  {
+   "key": "robert-lewandowski-fifa-20-headliners",
+   "player": "robert-lewandowski",
+   "edition": "FIFA 20",
+   "event": "Headliners",
+   "rating": 97,
+   "position": "ST",
+   "cardName": "LEWANDOWSKI",
+   "club": "FC Bayern München",
+   "stats": [
+    90,
+    98,
+    89,
+    95,
+    49,
+    91
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/95.179d12a084b2f81059d8e0cdfad89e2d2dadcc4eb0b9caa7dda7c336708f302a.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/18801.a0f4f8a488667b3dbc4baae77980f52e34a6fa968bf10b0fba366e67c58f1cdc.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/37.80434dbd9ba7ecdc8cbaaf47b74466611522792b4c8b5073b9333807075e3a02.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/21.7d7678b4e558b59c8fd4581de65e7e238a1270a24938982eb0df8cc3120564c2.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/188545-robert-lewandowski/",
+     "quote": "Robert Lewandowski in FIFA 20 … 97 | ST | LEWANDOWSKI … Headliners"
+    }
+   ],
+   "options": [
+    "Headliners",
+    "Ultimate Scream",
+    "Record Breaker",
+    "Future Stars"
+   ]
+  },
+  {
+   "key": "sergio-aguero-fifa-20-ultimate-scream",
+   "player": "sergio-aguero",
+   "edition": "FIFA 20",
+   "event": "Ultimate Scream",
+   "rating": 91,
+   "position": "ST",
+   "cardName": "AGÜERO",
+   "club": "Manchester City",
+   "stats": [
+    88,
+    92,
+    79,
+    90,
+    35,
+    82
+   ],
+   "colours": {
+    "rating": "#f98131",
+    "position": "#f98131",
+    "stats": "#f98131",
+    "name": "#f98131"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/22.d1c55d5410cd8ccdb86dcfd98c401e7ce82e5102163c2a140413f24f781321c9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/17912.c97160aed6ba66d6d2a7083f64b15dfb7a0bdf06f4123c833fc59338eea7af18.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/52.cd5d3adc912727002c08fe51ab4d1bb42b9e83c5b838e80e63eee5e20fc7badf.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/10.a1ac3fbd4f7acd4d5ba95499e0c8220c4c4c383fee818d6e4cc38caaf57e787f.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/153079-sergio-aguero/",
+     "quote": "Sergio Agüero in FIFA 20 … 91 | ST | AGÜERO … Ultimate Scream"
+    }
+   ],
+   "options": [
+    "Ultimate Scream",
+    "Headliners",
+    "Team of the Week",
+    "Flashback"
+   ]
+  },
+  {
+   "key": "kevin-de-bruyne-fifa-23-winter-wildcards",
+   "player": "kevin-de-bruyne",
+   "edition": "FIFA 23",
+   "event": "Winter Wildcards",
+   "rating": 93,
+   "position": "CM",
+   "cardName": "De Bruyne",
+   "club": "Manchester City",
+   "stats": [
+    77,
+    90,
+    95,
+    90,
+    67,
+    99
+   ],
+   "colours": {
+    "rating": "#f6d882",
+    "position": "#f6d882",
+    "stats": "#f6d882",
+    "name": "#f6d882"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/118_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/100856281.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/7.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/10.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/",
+     "quote": "Kevin De Bruyne in FIFA 23 … 93 | CM | De Bruyne … WINTER WILDCARDS"
+    }
+   ],
+   "options": [
+    "Winter Wildcards",
+    "Shapeshifters",
+    "FUT Centurions",
+    "Flashback"
+   ]
+  },
+  {
+   "key": "mohamed-salah-fifa-18-heroes",
+   "player": "mohamed-salah",
+   "edition": "FIFA 18",
+   "event": "Heroes",
+   "rating": 86,
+   "position": "RM",
+   "cardName": "SALAH",
+   "club": "Liverpool",
+   "stats": [
+    94,
+    81,
+    79,
+    89,
+    48,
+    73
+   ],
+   "colours": {
+    "rating": "#111124",
+    "position": "#111124",
+    "stats": "#af9ed4",
+    "name": "#d4c0fc"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-0-large/4.a227bf2474a9ff67709c84d2576b24e615e75f9acad5e0fa7aa05e9cff29aa59.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/48607.294d95bee7a053d50cd48030994a3be2182404acf3e7796b8a9286c3ec428538.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/111.6551a7e237f733bf5e3855cdf37065e6c649aedccb98c18c665794e83126766e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/9.2ce80bf0a9c8b984f2fa416414324193974276b4723c0f76753ed747206462af.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+     "quote": "Mohamed Salah in FIFA 18 … 86 | RM | SALAH … Heroes"
+    }
+   ],
+   "options": [
+    "Heroes",
+    "FUTTIES",
+    "Ones to Watch",
+    "FUT Birthday"
+   ]
+  },
+  {
+   "key": "antoine-griezmann-fifa-23-futties",
+   "player": "antoine-griezmann",
+   "edition": "FIFA 23",
+   "event": "FUTTIES",
+   "rating": 96,
+   "position": "ST",
+   "cardName": "Griezmann",
+   "club": "Atlético de Madrid",
+   "stats": [
+    96,
+    94,
+    94,
+    96,
+    78,
+    90
+   ],
+   "colours": {
+    "rating": "#ffdb95",
+    "position": "#ffdb95",
+    "stats": "#ffdb95",
+    "name": "#ffdb95"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/16_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/268630221.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/18.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/240.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+     "quote": "Antoine Griezmann in FIFA 23 … 96 | ST | Griezmann … FUTTIES"
+    }
+   ],
+   "options": [
+    "FUTTIES",
+    "FUT Birthday",
+    "Shapeshifters",
+    "Flashback"
+   ]
+  },
+  {
+   "key": "arjen-robben-fifa-21-flashback",
+   "player": "arjen-robben",
+   "edition": "FIFA 21",
+   "event": "Flashback",
+   "rating": 88,
+   "position": "RM",
+   "cardName": "ROBBEN",
+   "club": "FC Groningen",
+   "stats": [
+    93,
+    87,
+    80,
+    90,
+    47,
+    70
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2021/historical-rarities-level-0-large/51.9e1510e1f4dc95aa7b9eeef426ebeaa5b049664811e74b44a31928fe723d90b9.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2021/historical-player-face/20826.212649a51eefb3d772520c7d2eed8206dad66fd294ad1b7ba41a056f6e4a3a0c.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-nations/34.e53bcfb8560adbf81a24af1fabd5ad747ffdecf0fb494d755a1a1042e97cdd7d.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/1915.3bbb06a663324ad2b49dbcaeafb5c10e0f6dea0027d51efeda46c39815842c91.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/9014-arjen-robben/",
+     "quote": "Arjen Robben in FIFA 21 … 88 | RM | ROBBEN … Flashback SBC"
+    }
+   ],
+   "options": [
+    "Flashback",
+    "Record Breaker",
+    "What If",
+    "Team of the Week"
+   ]
+  },
+  {
+   "key": "raheem-sterling-fifa-21-fut-birthday",
+   "player": "raheem-sterling",
+   "edition": "FIFA 21",
+   "event": "FUT Birthday",
+   "rating": 92,
+   "position": "LW",
+   "cardName": "STERLING",
+   "club": "Manchester City",
+   "stats": [
+    97,
+    88,
+    86,
+    94,
+    49,
+    73
+   ],
+   "colours": {
+    "rating": "#fffeff",
+    "position": "#fffeff",
+    "stats": "#fffeff",
+    "name": "#fffeff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2021/historical-rarities-level-0-large/30.2b8aa01e64d3c133e1d10a38eb1ad9d52a27e19bc1f53fcd570864f7c013a80f.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2021/historical-player-face/22228.2d423f349bf06413e78e8c941af92efd32212814f51df10ec01b7babdfcf7b65.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-nations/14.98ed2fc4d704ec384c0a1b9510d9ba20ed2fffa783c6f6a43429dca3f3e7b9df.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2021/historical-clubs/10.cc6123c8e321e6bfad5d5bbbcd0579269055f59e34cbe660c1b60eb5562377b1.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/202652-raheem-sterling/",
+     "quote": "Raheem Sterling in FIFA 21 … 92 | LW | STERLING … FUT Birthday"
+    }
+   ],
+   "options": [
+    "FUT Birthday",
+    "FUTTIES",
+    "Headliners",
+    "What If"
+   ]
+  },
+  {
+   "key": "luis-suarez-fifa-22-fut-birthday",
+   "player": "luis-suarez",
+   "edition": "FIFA 22",
+   "event": "FUT Birthday",
+   "rating": 93,
+   "position": "ST",
+   "cardName": "Suárez",
+   "club": "Atlético de Madrid",
+   "stats": [
+    90,
+    94,
+    89,
+    91,
+    51,
+    90
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/rarities/30_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2022/players/100839876.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/nations/60.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2022/clubs/240.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/176580-luis-suarez/",
+     "quote": "Luis Suárez in FIFA 22 … 93 | ST | Suárez … FUT Birthday"
+    }
+   ],
+   "options": [
+    "FUT Birthday",
+    "End Of An Era",
+    "Shapeshifters",
+    "FUTTIES"
+   ]
+  },
+  {
+   "key": "sergio-ramos-fifa-18-toty",
+   "player": "sergio-ramos",
+   "edition": "FIFA 18",
+   "event": "TOTY",
+   "rating": 97,
+   "position": "CB",
+   "cardName": "RAMOS",
+   "club": "Real Madrid",
+   "stats": [
+    86,
+    79,
+    88,
+    89,
+    98,
+    96
+   ],
+   "colours": {
+    "rating": "#d0b361",
+    "position": "#d0b361",
+    "stats": "#ced2dc",
+    "name": "#d0b361"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-0-large/5.23b2345fb33ade791cf66ab71e2b8de67090fd4bdde90735160501cccd5ffb23.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/52860.338e5e4f4d9fae6eb9324334d6dba7f87675215f49e2d5b439f4dc75ad5a6a19.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/45.2df849b4aee8990bc6fd212187db8f1594554cb2bc2913016d2e41698556d935.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/243.cae8f69c76d54157ad1973659c1d693f8796842da8a6602bd4bde6e230f646fa.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/155862-sergio-ramos-garcia/",
+     "quote": "Sergio Ramos in FIFA 18 … 97 | CB | RAMOS … TOTY"
+    }
+   ],
+   "options": [
+    "TOTY",
+    "TOTS",
+    "Record Breaker",
+    "Ones to Watch"
+   ]
+  },
+  {
+   "key": "antoine-griezmann-fifa-19-tots",
+   "player": "antoine-griezmann",
+   "edition": "FIFA 19",
+   "event": "TOTS",
+   "rating": 97,
+   "position": "CF",
+   "cardName": "GRIEZMANN",
+   "club": "Atlético Madrid",
+   "stats": [
+    95,
+    96,
+    95,
+    97,
+    65,
+    85
+   ],
+   "colours": {
+    "rating": "#eed170",
+    "position": "#eed170",
+    "stats": "#eed170",
+    "name": "#eed170"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2019/historical-rarities-level-0-large/66.21823ac932b4a96e7bd0599ebd62689f5d924084f7f2335195b3402504638b34.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2019/historical-player-face/22795.6136d4b1100d5336e7124bef5bafede4b8b1b4c040dbf1737a011a0c4604b1a7.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-nations/18.aee1411787310f2d6a894c1f5e8c671071a2d706b3dd5c279e615141bba43ff4.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2019/historical-clubs/240.01d4f765715e923bdb325418d88e9b01349e3a8faf5a1988c9a69c79908a5c4d.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/194765-antoine-griezmann/",
+     "quote": "Antoine Griezmann in FIFA 19 … 97 | CF | GRIEZMANN … TEAM OF THE SEASON"
+    }
+   ],
+   "options": [
+    "TOTS",
+    "TOTY",
+    "Ones to Watch",
+    "Flashback"
+   ]
+  },
+  {
+   "key": "mesut-ozil-fifa-17-team-of-the-week",
+   "player": "mesut-ozil",
+   "edition": "FIFA 17",
+   "event": "Team of the Week",
+   "rating": 91,
+   "position": "CAM",
+   "cardName": "ÖZIL",
+   "club": "Arsenal",
+   "stats": [
+    74,
+    85,
+    91,
+    91,
+    30,
+    70
+   ],
+   "colours": {
+    "rating": "#4d331f",
+    "position": "#4d331f",
+    "stats": "#d0c075",
+    "name": "#d0c075"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2017/historical-rarities-level-3-large/3.b7813a9c7319f3063981ab590110e5cb8d06b95ac3f172b15db4c5e729a0c776.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2017/historical-player-face/59750.6512f11c76598202017351ddc7ec03a6c508070f246fc3d31406c5b0c2321c14.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-nations/21.7f4465dd5a946b3e93d5d7ad29afa9cf96a98ed7e7ff645e985cef0d05e2defe.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/1.fb9847ea37373c182c3cac9a5e82b151263f0eb0feb082e80885bb62ca442c84.png"
+   },
+   "family": "deck-event",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/176635-mesut-ozil/",
+     "quote": "Mesut Özil in FIFA 17 … 91 | CAM | ÖZIL … Team of the Week"
+    }
+   ],
+   "options": [
+    "Team of the Week",
+    "Ones to Watch",
+    "TOTY",
+    "Heroes"
+   ]
+  },
+  {
+   "key": "luis-suarez-fifa-16-heroes",
+   "player": "luis-suarez",
+   "edition": "FIFA 16",
+   "event": "Heroes",
+   "rating": 97,
+   "position": "ST",
+   "cardName": "Suárez",
+   "club": "FC Barcelona",
+   "stats": [
+    89,
+    96,
+    93,
+    96,
+    55,
+    92
+   ],
+   "colours": {
+    "rating": "#26042f",
+    "position": "#26042f",
+    "stats": "#26042f",
+    "name": "#26042f"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2016/historical-rarities-level-0-large/4.f9d1b22e648ad37f66f94245aca2a7f0667541a9da7e5519b45d594ac3db6ad7.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2016/historical-player-face/151171524.de2d1b38ad8d0aed0d9252ae9921f87c0793674927ed1a65257c19085219c73b.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-nations/60.66c6b9506e1e69b37fcfb3018f4414ed7a7b8041b0ef8daf72e3f503a88218f8.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/241.b3c2a7aec70656a83dce178344822b92e4d0a355cad09c58cb22b0ae9cd16087.png"
+   },
+   "family": "deck-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/176580-luis-suarez/",
+     "quote": "Luis Suárez in FIFA 16 … 97 | ST | Suárez … Heroes"
+    }
+   ],
+   "options": [
+    "97",
+    "93",
+    "95",
+    "99"
+   ]
+  },
+  {
+   "key": "eden-hazard-fifa-15-heroes",
+   "player": "eden-hazard",
+   "edition": "FIFA 15",
+   "event": "Heroes",
+   "rating": 90,
+   "position": "LM",
+   "cardName": "HAZARD",
+   "club": "Chelsea",
+   "stats": [
+    91,
+    86,
+    89,
+    94,
+    37,
+    70
+   ],
+   "colours": {
+    "rating": "#ffffff",
+    "position": "#ffffff",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2015/historical-rarities-level-0-large/4.3a0adfe447fc0dfd592f094a2c95ef1b342e73942f04e1e417f819189170da1d.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2015/historical-player-face/43976.b5bc4091c7e27de37df49e1ba1271d74c25a08db9bd0d11de6776676dda9fb75.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-nations/7.100f43e05aeba12a5ea906ff14e73b628f94fb2dbbbea2c65e0837217f7e7a87.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2015/historical-clubs/5.85970d5b269b3dd85c1b7ef63c39ba96dccc98705ffa3fd77e55dd1ac1c881ad.png"
+   },
+   "family": "deck-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/183277-eden-hazard/",
+     "quote": "Eden Hazard in FIFA 15 … 90 | LM | HAZARD … Heroes"
+    }
+   ],
+   "options": [
+    "90",
+    "86",
+    "88",
+    "92"
+   ]
+  },
+  {
+   "key": "kylian-mbappe-fifa-18-futties",
+   "player": "kylian-mbappe",
+   "edition": "FIFA 18",
+   "event": "FUTTIES",
+   "rating": 84,
+   "position": "ST",
+   "cardName": "Mbappé",
+   "club": "Paris Saint-Germain",
+   "stats": [
+    91,
+    81,
+    75,
+    86,
+    47,
+    74
+   ],
+   "colours": {
+    "rating": "#370f1d",
+    "position": "#370f1d",
+    "stats": "#af9155",
+    "name": "#af9155"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2018/historical-rarities-level-0-large/9.e25bd378e5063bd914b05797770478cf8cef2b2440ec85e63867799add1bfbbc.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2018/historical-player-face/84117827.44c82c1fa098934904f9ef7bfaa0f1da02d7119aecfd10121a5c89500f324985.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-nations/18.a3721c4814106ddc95448a46a7172042743ba1c2504ce5865045f9548415007e.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2018/historical-clubs/73.5d4353684e599d14b884c210894d0f9e9ed7e371a0cf7eb8593333296907ca48.png"
+   },
+   "family": "deck-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+     "quote": "Kylian Mbappé in FIFA 18 … 84 | ST | Mbappé … Futties"
+    }
+   ],
+   "options": [
+    "84",
+    "80",
+    "82",
+    "86"
+   ]
+  },
+  {
+   "key": "thomas-muller-fifa-23-world-cup",
+   "player": "thomas-muller",
+   "edition": "FIFA 23",
+   "event": "World Cup",
+   "rating": 87,
+   "position": "CAM",
+   "cardName": "Müller",
+   "club": "Germany",
+   "stats": [
+    69,
+    84,
+    83,
+    80,
+    56,
+    71
+   ],
+   "colours": {
+    "rating": "#eeeee4",
+    "position": "#eeeee4",
+    "stats": "#eeeee4",
+    "name": "#eeeee4"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/128_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/67298460.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/21.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/1337.png"
+   },
+   "family": "deck-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/189596-thomas-muller/",
+     "quote": "Thomas Müller in FIFA 23 … 87 | CAM | Müller … World Cup Player"
+    }
+   ],
+   "options": [
+    "87",
+    "83",
+    "85",
+    "89"
+   ]
+  },
+  {
+   "key": "karim-benzema-fifa-23-world-cup",
+   "player": "karim-benzema",
+   "edition": "FIFA 23",
+   "event": "World Cup",
+   "rating": 91,
+   "position": "CF",
+   "cardName": "Benzema",
+   "club": "France",
+   "stats": [
+    80,
+    88,
+    83,
+    87,
+    39,
+    78
+   ],
+   "colours": {
+    "rating": "#eeeee4",
+    "position": "#eeeee4",
+    "stats": "#eeeee4",
+    "name": "#eeeee4"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/rarities/128_e_0.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2023/players/50496801.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/nations/18.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2023/clubs/1335.png"
+   },
+   "family": "deck-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/165153-karim-benzema/",
+     "quote": "Karim Benzema in FIFA 23 … 91 | CF | Benzema … World Cup Player"
+    }
+   ],
+   "options": [
+    "91",
+    "87",
+    "89",
+    "93"
+   ]
+  },
+  {
+   "key": "paul-pogba-fifa-20-fut-birthday",
+   "player": "paul-pogba",
+   "edition": "FIFA 20",
+   "event": "FUT Birthday",
+   "rating": 92,
+   "position": "CM",
+   "cardName": "POGBA",
+   "club": "Manchester United",
+   "stats": [
+    82,
+    88,
+    91,
+    92,
+    74,
+    90
+   ],
+   "colours": {
+    "rating": "#4affe0",
+    "position": "#4affe0",
+    "stats": "#4affe0",
+    "name": "#4affe0"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2020/historical-rarities-level-0-large/30.138dc030e486d2622e8bc5c0f6d8bb27064569fd1f341f00570720d6e49afc2f.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2020/historical-player-face/21694.7c2f2c478d2e53628aff2bd5a0635fc4f6eb6cd8c4c861345b2d2fb721d24d83.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-nations/18.aee1411787310f2d6a894c1f5e8c671071a2d706b3dd5c279e615141bba43ff4.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2020/historical-clubs/11.c34bd820f347a33d3e0532875871b7bc39fa465ee650dd77c7bea87a0a84784c.png"
+   },
+   "family": "deck-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/195864-paul-pogba/",
+     "quote": "Paul Pogba in FIFA 20 … 92 | CM | POGBA … FUT Birthday"
+    }
+   ],
+   "options": [
+    "92",
+    "88",
+    "90",
+    "94"
+   ]
+  },
+  {
+   "key": "andres-iniesta-fifa-16-toty",
+   "player": "andres-iniesta",
+   "edition": "FIFA 16",
+   "event": "TOTY",
+   "rating": 95,
+   "position": "CM",
+   "cardName": "Iniesta",
+   "club": "FC Barcelona",
+   "stats": [
+    82,
+    81,
+    98,
+    96,
+    67,
+    72
+   ],
+   "colours": {
+    "rating": "#fbffff",
+    "position": "#fbffff",
+    "stats": "#fbffff",
+    "name": "#fbffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2016/historical-rarities-level-0-large/5.25c7c904f9cd62cd01f6c6c66e0224d175817fccc4d695b30c664d8a884c4add.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2016/historical-player-face/67108905.b7a5391fe76aef50a1066680641d0db8b475ee0f539e012fd7add65cfacbff4f.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-nations/45.9069e60f9ccc4c4afa7cc88d7666c4b02dea42f0dab067c32c094b5b6c71cd06.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2016/historical-clubs/241.b3c2a7aec70656a83dce178344822b92e4d0a355cad09c58cb22b0ae9cd16087.png"
+   },
+   "family": "deck-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/41-andres-iniesta-lujan/",
+     "quote": "Andrés Iniesta in FIFA 16 … 95 | CM | Iniesta … TOTY"
+    }
+   ],
+   "options": [
+    "95",
+    "91",
+    "93",
+    "97"
+   ]
+  },
+  {
+   "key": "cristiano-ronaldo-fifa-17-toty",
+   "player": "cristiano-ronaldo",
+   "edition": "FIFA 17",
+   "event": "TOTY",
+   "rating": 99,
+   "position": "LW",
+   "cardName": "RONALDO",
+   "club": "Real Madrid CF",
+   "stats": [
+    98,
+    99,
+    92,
+    98,
+    50,
+    94
+   ],
+   "colours": {
+    "rating": "#ffee9d",
+    "position": "#ffee9d",
+    "stats": "#d0c075",
+    "name": "#ffee9d"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2017/historical-rarities-level-0-large/5.0fe86f6d94d18704d6e1ddd6572bf8c93ec21c638435f884ec3020eafee834e8.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2017/historical-player-face/52669.7f91308f02213da01bb78043dfb0455d4636940492dbc3ae1f2fa6b489a6897a.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-nations/38.9b9b049e6431e08fc474a03c2dae53083f288876611cf5d01c8c1a57c7020903.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/243.af055441688875d618dbb75fa1f6012fd956f69d33540e2bcd8f2d3abc4bcc7a.png"
+   },
+   "family": "deck-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/20801-c-ronaldo-dos-santos-aveiro/",
+     "quote": "Cristiano Ronaldo in FIFA 17 … 99 | LW | RONALDO … TOTY"
+    }
+   ],
+   "options": [
+    "99",
+    "93",
+    "95",
+    "97"
+   ]
+  },
+  {
+   "key": "zlatan-ibrahimovic-fifa-17-man-of-the-match",
+   "player": "zlatan-ibrahimovic",
+   "edition": "FIFA 17",
+   "event": "Man of the Match",
+   "rating": 94,
+   "position": "ST",
+   "cardName": "IBRAHIMOVIĆ",
+   "club": "Manchester United",
+   "stats": [
+    76,
+    95,
+    91,
+    92,
+    45,
+    94
+   ],
+   "colours": {
+    "rating": "#8a2e00",
+    "position": "#8a2e00",
+    "stats": "#ffffff",
+    "name": "#ffffff"
+   },
+   "layers": {
+    "frame": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=400/2017/historical-rarities-level-0-large/8.b202974ca0ff1b24bba5f8c9640fe432a813ba6709178fb5e7f58bfb37abf656.png",
+    "face": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=300/2017/historical-player-face/58472.8926f5d2f29d8ca1cdd1b4f4f1f3f9c90895064c19aed8ecbce00cb75c414955.png",
+    "nation": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-nations/46.929e9116a74d7361fd4d960e225563ef529b8edb7839e8c3ac9dee47ab3e6bc0.png",
+    "club": "https://game-assets.fut.gg/cdn-cgi/image/quality=85,format=auto,width=80/2017/historical-clubs/11.84bb2c57eeb16b6ef83342ad94918efd3c41911ba79344be789bc266e6b8d715.png"
+   },
+   "family": "deck-rating",
+   "pictures": null,
+   "sources": [
+    {
+     "source": "FUT.GG, player page «FIFA History»",
+     "url": "https://www.fut.gg/players/41236-zlatan-ibrahimovic/",
+     "quote": "Zlatan Ibrahimović in FIFA 17 … 94 | ST | IBRAHIMOVIĆ … MOTM"
+    }
+   ],
+   "options": [
+    "94",
+    "90",
+    "92",
+    "96"
+   ]
+  }
+ ]
+}
