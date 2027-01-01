@@ -75,6 +75,11 @@ import {
   WorldRemainingDocument,
   WorldRemainingSchema,
 } from './persistence/world-remaining.schema';
+import { DrawPeopleReader } from './persistence/draw-people.reader';
+import {
+  EngineSongLibraryDocument,
+  EngineSongLibrarySchema,
+} from '../content-engine/schemas/engine-song-library.schema';
 import { WorldRemainingRepository } from './persistence/world-remaining.repository';
 import { WorldRemainingService } from './application/world-remaining.service';
 import { WorldRemainingController } from './presentation/world-remaining.controller';
@@ -143,6 +148,12 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
         name: WorldRemainingDocument.name,
         schema: WorldRemainingSchema,
       },
+      // Read-only: who sings a song, so a match can keep singers apart. Writes
+      // stay with the Content Engine.
+      {
+        name: EngineSongLibraryDocument.name,
+        schema: EngineSongLibrarySchema,
+      },
       { name: MiniMatchDayDocument.name, schema: MiniMatchDaySchema },
       { name: MatchStopTraceDocument.name, schema: MatchStopTraceSchema },
     ]),
@@ -177,6 +188,7 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     RuntimeScoreEventCollector,
     MatchTransitionNotifier,
     MatchContentPool,
+    DrawPeopleReader,
     MatchContentSelector,
     MatchContentAvailability,
     MatchSetupContentCheck,

@@ -507,6 +507,7 @@ describe('MarhalaQuestionSourceProvider — in a replay', () => {
       },
       occurrences: [{ index: 0, worldId: 'world-1' }],
       selectedScopeIds: () => ['scope-1'],
+      playedContentItemIds: () => [],
       unifiedBoard: () => [
         { occurrenceIndex: 0, slotKey: 'slot_1', challengeTypeId: 'type-m' },
       ],
@@ -622,6 +623,7 @@ describe('MarhalaQuestionSourceProvider — a Match without a TV', () => {
           },
           occurrences: [{ index: 0, worldId: 'games' }],
           selectedScopeIds: () => ['re'],
+          playedContentItemIds: () => [],
         }),
     };
     args[2] = {

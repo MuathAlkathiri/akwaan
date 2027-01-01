@@ -204,6 +204,10 @@ export class MarhalaQuestionSourceProvider
         turnNumber: request.turnNumber,
         turnsPerScope: TURNS_PER_SCOPE,
       },
+      matchContentItemIds: [
+        ...context.matchContentItemIds,
+        ...request.playedContentItemIds,
+      ],
     });
     // The pool said there was one and the selector disagreed. That is a
     // disagreement to retry, not a depletion to act on.
@@ -564,6 +568,7 @@ export class MarhalaQuestionSourceProvider
       screens: match.screens,
       challengeTypeId: String(configuration.challengeTypeId),
       selectedScopeIds: match.selectedScopeIds(challenge.occurrenceIndex),
+      matchContentItemIds: match.playedContentItemIds(),
       ...(match.isReplay ? { replay: replayedTurnSequence(match) ?? [] } : {}),
     };
   }
@@ -578,6 +583,8 @@ interface MarhalaDrawContext {
   screens: MatchScreens;
   challengeTypeId: string;
   selectedScopeIds: string[];
+  /** What the Match asked before this challenge. */
+  matchContentItemIds: string[];
   /** Set on a replay: the only questions this position may serve, in order. */
   replay?: string[];
 }

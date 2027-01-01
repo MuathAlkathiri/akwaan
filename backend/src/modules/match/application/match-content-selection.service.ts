@@ -17,11 +17,26 @@ import { ideaKeyOf } from '../../world-content/domain/same-idea';
 import { isTextCardPayload } from '../../world-content/domain/bomb-content.policy';
 import { ContentMediaType } from '../../world-content/domain/world-content.constants';
 import { drawTagsOf, songTagsOf } from '../../world-content/domain/draw-tags';
+import { drawPeopleOf } from '../../world-content/domain/draw-people';
 import { pictureKindOf } from '../../world-content/domain/subject-presentation';
+import { DrawPeopleReader } from '../persistence/draw-people.reader';
 import {
   MatchChallengeLaunchRequirements,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+
+/** Other seeds a draw that repeats somebody is tried with. */
+const PEOPLE_RETRIES = 12;
+
+/** Who the items of one draw show or play, and who was met already. */
+interface DrawPeople {
+  /** Everyone in each item of the pool, by its id; an item without is left out. */
+  of: ReadonlyMap<string, readonly string[]>;
+  /** How often this Match met each of them. */
+  met: ReadonlyMap<string, number>;
+  /** In how many of this pool's items the account met each of them before. */
+  seen: ReadonlyMap<string, number>;
+}
 
 /** What decides one position's candidate pool. */
 type PoolInput = {
@@ -64,6 +79,8 @@ export class MatchContentSelector {
     @Optional()
     @Inject(MATCH_REPOSITORY)
     private readonly matches?: MatchRepository,
+    @Optional()
+    private readonly people?: DrawPeopleReader,
   ) {}
 
   /**
@@ -125,6 +142,13 @@ export class MatchContentSelector {
      * asks whether a position can be filled leaves it out.
      */
     playedChallenges?: readonly (readonly string[])[];
+    /**
+     * Everything this Match asked so far, in every World of it: a player or a
+     * singer met there comes again only when nobody new is left (owner,
+     * 2027-01-01). Order only, so a caller that just asks whether a position
+     * can be filled leaves it out.
+     */
+    matchContentItemIds?: readonly string[];
     candidates?: PoolInput['candidates'];
   }): Promise<string[]> {
     if (!input.candidates) await this.assertNotReplay(input.matchId);
@@ -169,8 +193,14 @@ export class MatchContentSelector {
       input.slotKey,
     ).value;
     const appearances = await this.scopeAppearances(input.playedChallenges);
+    const people = await this.drawPeople(
+      eligible,
+      seen,
+      input.matchContentItemIds,
+    );
     const strata = input.requirements.selectionStrata;
     if (strata) {
+      const met = new Map(people?.met);
       // Shared by the strata: a Scope that gave the easy question waits while
       // another can give the hard one.
       const taken = new Map<string, number>();
@@ -219,6 +249,7 @@ export class MatchContentSelector {
               appearances,
               taken,
               families,
+              ...(people ? { people: { ...people, met } } : {}),
             },
           ),
         );
@@ -284,29 +315,43 @@ export class MatchContentSelector {
       items: MatchSelectableContentItem[],
       scopeAppearances: ReadonlyMap<string, number> | undefined,
       varyFamilies: boolean,
+      spreadPeople: boolean,
+      seedKey = positionKey,
     ): string[] =>
-      this.draw(items, target, positionKey, input.matchId, {
+      this.draw(items, target, seedKey, input.matchId, {
         selectedScopeIds: input.selectedScopeIds,
         scopeTurn: input.scopeTurn,
         maxMatchingItems: cap,
         subjectGuard: input.requirements.subjectGuard,
         appearances: scopeAppearances,
         ...(varyFamilies ? { families: new Map(askedFamilies) } : {}),
+        ...(people && spreadPeople
+          ? { people: { ...people, met: new Map(people.met) } }
+          : {}),
       });
     // Under a subject guard the order can decide how many items fit together.
     // Scope balance and family variety are preferences: where they leave the
     // draw short, it is tried without one, then without both — the orders the
     // board's readiness check used among them — and the longest is played.
-    // Families are given up before the Scopes.
+    // Families are given up before the Scopes, and people after both.
     const draw = (items: MatchSelectableContentItem[]): string[] => {
       let longest: string[] = [];
-      for (const scopeOrder of appearances.size
-        ? [appearances, undefined]
-        : [undefined]) {
-        for (const varyFamilies of [true, false]) {
-          const drawn = drawBy(items, scopeOrder, varyFamilies);
-          if (drawn.length >= target) return drawn;
-          if (drawn.length > longest.length) longest = drawn;
+      for (const spreadPeople of people ? [true, false] : [false]) {
+        for (const scopeOrder of appearances.size
+          ? [appearances, undefined]
+          : [undefined]) {
+          for (const varyFamilies of [true, false]) {
+            const by = (seedKey?: string) =>
+              drawBy(items, scopeOrder, varyFamilies, spreadPeople, seedKey);
+            const drawn = by();
+            if (drawn.length >= target)
+              return people && spreadPeople && !input.scopeTurn
+                ? fewestRepeats(drawn, people, (attempt) =>
+                    by(`${positionKey}~${attempt}`),
+                  )
+                : drawn;
+            if (drawn.length > longest.length) longest = drawn;
+          }
         }
       }
       return longest;
@@ -387,6 +432,36 @@ export class MatchContentSelector {
       return new Set();
     const used = await this.items.findByIds(usedContentItemIds);
     return new Set(used.flatMap((item) => songTagsOf(item)));
+  }
+
+  /**
+   * Who the pool shows or plays, when it has anybody and the caller said what
+   * the Match asked. Nobody: the draw is the one it always was.
+   */
+  private async drawPeople(
+    pool: readonly MatchSelectableContentItem[],
+    seen: ReadonlySet<string>,
+    matchContentItemIds: readonly string[] | undefined,
+  ): Promise<DrawPeople | undefined> {
+    if (!this.people || !matchContentItemIds) return undefined;
+    if (!pool.some((item) => item.people?.length)) return undefined;
+    const ids = [...new Set(matchContentItemIds)];
+    const [name, asked] = await Promise.all([
+      this.people.namer(),
+      ids.length ? this.items.findByIds(ids) : [],
+    ]);
+    const of = new Map<string, readonly string[]>();
+    const before = new Map<string, number>();
+    for (const item of pool) {
+      if (!item.people?.length) continue;
+      const people = name(item.people);
+      if (!people.length) continue;
+      of.set(item.id, people);
+      if (seen.has(item.id)) countEach(before, people);
+    }
+    const met = new Map<string, number>();
+    for (const item of asked) countEach(met, name(drawPeopleOf(item)));
+    return of.size ? { of, met, seen: before } : undefined;
   }
 
   /**
@@ -507,6 +582,10 @@ export class MatchContentSelector {
    * challenge asked the fewest times (owner, 2026-12-29); between equals the
    * shuffle decides. It never changes which Scope or tier gives the question.
    *
+   * Before all of that, inside a tier, comes a player or singer this Match has
+   * not met (owner, 2027-01-01): a Scope with nobody new waits for the others.
+   * Where a turn belongs to one Scope, that Scope stays first.
+   *
    * Under a subject guard it may return fewer than `required`; the caller says why.
    */
   private draw(
@@ -528,6 +607,8 @@ export class MatchContentSelector {
        * Left out, the draw does not look at families.
        */
       families?: Map<string, number>;
+      /** Left out, the draw does not look at people. `met` grows with it. */
+      people?: DrawPeople & { met: Map<string, number> };
     },
   ): string[] {
     const random = seededRandom(`${matchId}:${positionKey}`);
@@ -575,6 +656,15 @@ export class MatchContentSelector {
     };
     const taken = rotation?.taken ?? new Map<string, number>();
     const families = rotation?.families;
+    const people = rotation?.people;
+    const sumOf = (
+      item: MatchSelectableContentItem,
+      counts: ReadonlyMap<string, number> | undefined,
+    ): number =>
+      (people?.of.get(item.id) ?? []).reduce(
+        (sum, person) => sum + (counts?.get(person) ?? 0),
+        0,
+      );
     const take = (item: MatchSelectableContentItem): void => {
       if (cap?.predicate(item)) matchedCount += 1;
       if (guard) {
@@ -584,24 +674,46 @@ export class MatchContentSelector {
       }
       taken.set(item.scopeId, (taken.get(item.scopeId) ?? 0) + 1);
       if (families) countFamily(families, item.familyKey);
+      if (people) countEach(people.met, people.of.get(item.id) ?? []);
       selected.push(item.id);
     };
-    /** Removes and returns the first of the least asked family's `usable` items. */
-    const pickFrom = (
+    /**
+     * The first of a bucket's `usable` items that repeats the fewest people,
+     * then is of the least asked family, then shows whom the account met least.
+     */
+    const bestOf = (
       bucket: MatchSelectableContentItem[],
       usable: (item: MatchSelectableContentItem) => boolean,
-    ): MatchSelectableContentItem | undefined => {
-      let best = -1;
-      let fewest = Infinity;
-      for (let index = 0; index < bucket.length && fewest > 0; index += 1) {
+    ): BucketPick | undefined => {
+      let best: BucketPick | undefined;
+      for (let index = 0; index < bucket.length; index += 1) {
+        const item = bucket[index];
+        const repeats = sumOf(item, people?.met);
         // An item without a family is a family of its own, so never asked yet.
-        const asked =
-          families?.get(ideaKeyOf(bucket[index].familyKey ?? '')) ?? 0;
-        if (asked >= fewest || !usable(bucket[index])) continue;
-        best = index;
-        fewest = asked;
+        const asked = families?.get(ideaKeyOf(item.familyKey ?? '')) ?? 0;
+        const seen = sumOf(item, people?.seen);
+        const better =
+          !best ||
+          (repeats - best.repeats || asked - best.asked || seen - best.seen) <
+            0;
+        if (!better || !usable(item)) continue;
+        best = { bucket, index, repeats, asked, seen };
+        if (!repeats && !asked && !seen) break;
       }
-      return best === -1 ? undefined : bucket.splice(best, 1)[0];
+      return best;
+    };
+    /** The best of these buckets; the earlier one where as few are repeated. */
+    const pickFrom = (
+      buckets: MatchSelectableContentItem[][],
+      usable: (item: MatchSelectableContentItem) => boolean,
+    ): MatchSelectableContentItem | undefined => {
+      let best: BucketPick | undefined;
+      for (const bucket of buckets) {
+        const pick = bestOf(bucket, usable);
+        if (pick && (!best || pick.repeats < best.repeats)) best = pick;
+        if (best?.repeats === 0) break;
+      }
+      return best?.bucket.splice(best.index, 1)[0];
     };
     const isUsable = (candidate: MatchSelectableContentItem): boolean =>
       !(cap?.predicate(candidate) && matchedCount >= maxMatching) &&
@@ -614,11 +726,17 @@ export class MatchContentSelector {
         const fewestFirst = [...scopes].sort(
           (left, right) => (taken.get(left) ?? 0) - (taken.get(right) ?? 0),
         );
+        // A turn asks its own Scope, tier by tier, before the next one.
+        const groups = rotation?.scopeTurn
+          ? fewestFirst.flatMap((scopeId) =>
+              tiers.map((buckets) => [buckets.get(scopeId) ?? []]),
+            )
+          : tiers.map((buckets) =>
+              fewestFirst.map((scopeId) => buckets.get(scopeId) ?? []),
+            );
         let item: MatchSelectableContentItem | undefined;
-        for (const scopeId of fewestFirst) {
-          for (const buckets of tiers) {
-            item ??= pickFrom(buckets.get(scopeId) ?? [], isUsable);
-          }
+        for (const buckets of groups) {
+          item = pickFrom(buckets, isUsable);
           if (item) break;
         }
         // Nothing usable is left here.
@@ -666,15 +784,19 @@ export class MatchContentSelector {
           others.length < required
             ? [...scopes.filter((id) => !givesOthers(id)), ...others]
             : scopes;
-        for (const scopeId of order) {
-          if (matchedCount >= targetPreferred || selected.length >= required) {
-            break;
-          }
+        const waiting = new Set(order);
+        while (
+          waiting.size &&
+          matchedCount < targetPreferred &&
+          selected.length < required
+        ) {
           const item = pickFrom(
-            buckets.get(scopeId) ?? [],
+            [...waiting].map((scopeId) => buckets.get(scopeId) ?? []),
             (candidate) => cap.predicate(candidate) && !clashes(candidate),
           );
-          if (item) take(item);
+          if (!item) break;
+          waiting.delete(item.scopeId);
+          take(item);
         }
       };
       if (targetPreferred > 0) {
@@ -690,6 +812,51 @@ export class MatchContentSelector {
     }
     return selected;
   }
+}
+
+/** One item of a bucket, and what speaks against it. */
+interface BucketPick {
+  bucket: MatchSelectableContentItem[];
+  index: number;
+  repeats: number;
+  asked: number;
+  seen: number;
+}
+
+function countEach(counts: Map<string, number>, keys: readonly string[]): void {
+  for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
+}
+
+/**
+ * `first`, or the draw of another seed that meets fewer people twice. Taking
+ * the best question each time can still corner itself when one question plays
+ * four singers. The seeds are fixed, so a retried launch finds the same one.
+ */
+function fewestRepeats(
+  first: string[],
+  people: DrawPeople,
+  drawAgain: (attempt: number) => string[],
+): string[] {
+  const repeatsOf = (ids: readonly string[]): number => {
+    const met = new Map(people.met);
+    let repeats = 0;
+    for (const id of ids) {
+      const own = people.of.get(id) ?? [];
+      for (const person of own) repeats += met.get(person) ?? 0;
+      countEach(met, own);
+    }
+    return repeats;
+  };
+  let best = first;
+  let fewest = repeatsOf(first);
+  for (let attempt = 1; fewest && attempt <= PEOPLE_RETRIES; attempt += 1) {
+    const drawn = drawAgain(attempt);
+    const repeats = repeatsOf(drawn);
+    if (drawn.length < first.length || repeats >= fewest) continue;
+    best = drawn;
+    fewest = repeats;
+  }
+  return best;
 }
 
 /**
@@ -775,6 +942,7 @@ export function toMatchSelectable(
       ? (payload.closestSlider as { mode?: unknown })
       : undefined;
   const pictureKind = pictureKindOf(payload, document.metadata?.familyKey);
+  const people = drawPeopleOf(document);
   return {
     id: String(document._id),
     worldId: String(document.worldId),
@@ -825,6 +993,7 @@ export function toMatchSelectable(
     ...(pictureKind ? { subjectPresentation: pictureKind } : {}),
     ...(drawTagsOf(payload).length ? { drawTags: drawTagsOf(payload) } : {}),
     ...(songTagsOf(document).length ? { songTags: songTagsOf(document) } : {}),
+    ...(people.length ? { people } : {}),
     ...(isTextCardPayload(payload) ? { textCard: true } : {}),
     ...(payload.variant === 'travel-call' &&
     typeof payload.countryIso3 === 'string'
