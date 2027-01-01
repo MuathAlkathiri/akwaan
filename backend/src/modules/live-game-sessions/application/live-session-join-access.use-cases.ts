@@ -233,6 +233,8 @@ export class RegenerateSessionJoinAccess {
 
 @Injectable()
 export class ResolveJoinCode {
+  private readonly logger = new Logger(ResolveJoinCode.name);
+
   constructor(
     @Inject(LIVE_SESSION_JOIN_ACCESS_REPOSITORY)
     private readonly accesses: LiveSessionJoinAccessRepository,
@@ -243,6 +245,22 @@ export class ResolveJoinCode {
 
   async execute(joinCode: string) {
     const access = await this.accesses.findByCode(normalizeJoinCode(joinCode));
+    try {
+      return await this.read(access);
+    } catch (error) {
+      if (error instanceof LiveSessionDomainError) {
+        // Never the code: it is the key to the room.
+        this.logger.warn({
+          event: 'join_code_refused',
+          reason: error.code,
+          ...(access ? { sessionId: access.sessionId } : {}),
+        });
+      }
+      throw error;
+    }
+  }
+
+  private async read(access: LiveSessionJoinAccess | null) {
     if (!access) {
       throw new LiveSessionDomainError(
         'JOIN_ACCESS_UNAVAILABLE',

@@ -341,7 +341,9 @@ describe("the player's phone", () => {
   });
 
   it("offers the code again when it opens nothing (JoinCode)", async () => {
-    api.resolveJoinCode.mockRejectedValue({ response: { status: 404 } });
+    api.resolveJoinCode.mockRejectedValue({
+      response: { status: 404, data: { code: "JOIN_ACCESS_UNAVAILABLE" } },
+    });
     mount();
     expect(await screen.findByRole("heading", { name: "الكود ما ضبط" })).toBeInTheDocument();
     expect(screen.getByText("يمكن انتهى، أو فيه حرف غلط")).toBeInTheDocument();
