@@ -88,6 +88,10 @@ export class Bomb {
   @Prop({ type: Boolean })
   swapped?: boolean;
 
+  /** How many questions its holder skipped. */
+  @Prop({ type: Number })
+  skipped?: number;
+
   /** Its seconds are running. Until then the page is still loading it. */
   @Prop({ type: Boolean })
   started?: boolean;

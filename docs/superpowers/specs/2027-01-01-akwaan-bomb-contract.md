@@ -41,6 +41,7 @@ type Thrower = { kind: 'maqmaq' | 'stranger' | 'friend'; name: string | null; re
   regionFixed: boolean;
   openTurn: {
     turnId: string; stage: 'caught' | 'answering' | 'throwing'; count: number;
+    skipsLeft: number;
     question: Question | null;       // null once it is answered
     secondsLeft: number | null;      // only while answering
   } | null;
@@ -71,12 +72,20 @@ type ThrowState = {
    After a bomb went off on this phone the next one is always new: `count` 0, from مقمق. A friend's link still works.
    Anything but `ok` or `none` still carries a normal bomb. The offer goes back after about a minute.
 2. `POST /bomb/turns` `{ offerId, region }` →
-   `{ turnId, count, question: { prompt, options: { id, text }[], imageUrl: string | null } }`.
+   `{ turnId, count, skipsLeft, question: { prompt, options: { id, text }[], imageUrl: string | null } }`.
    The answer is never here. Sent twice, it returns the same turn.
 3. `POST /bomb/turns/:turnId/start` when the picture has loaded → `{ seconds: 7 }`. The clock runs from here.
    A turn that never starts goes off after 30 seconds. Sent again, the clock does not begin again.
    Before the start, `POST /bomb/turns/:turnId/swap` `{}` → the same shape as step 2: another question, without a
    picture, once, for a picture that will not load. If that reply is lost, `openTurn` in `GET /bomb/me` holds it.
+   «تخطي», while the clock runs: `POST /bomb/turns/:turnId/skip` `{ skipsLeft }`, the number the page shows → the same
+   shape as step 2, with `skipsLeft` one lower. The page then loads it and sends `start` again: 7 new seconds, and again
+   30 seconds at most until that start. Sent twice with the same number, it spends one and returns the same question.
+   After the time is over, or when the phone holds no such question: `BOMB_TURN_OVER`; the page then asks how the turn
+   ended with an answer of `null`. A swap for a picture is separate: it costs no skip and is there again after one.
+   `start`, `swap` and `answer` also take `skipsLeft`, to say which question they are about. About one skipped since:
+   `BOMB_TURN_OVER`, and nothing is judged or started. Left out (pages opened before skips): the question in hand.
+   A page that is not told `skipsLeft` shows no button.
 4. `POST /bomb/turns/:turnId/answer` `{ optionId: string | null }` (`null` means the time ran out) →
    `{ outcome: 'survived' | 'blew-up', correctOptionId, count, lockedUntil: null, regionPlace: { key, place, moved: 'up' | 'down' | 'same' } | null }`.
    `regionPlace` is null without a region, before the region has a place, and from this phone's 4th turn of the day:

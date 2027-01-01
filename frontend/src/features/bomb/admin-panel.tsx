@@ -13,6 +13,7 @@ type Count =
   | "right"
   | "wrong"
   | "late"
+  | "skip"
   | "throw-stranger"
   | "throw-friend"
   | "link-open"
@@ -124,6 +125,7 @@ export function BombPanel() {
             column("أطول قنبلة", (day) => day.longest),
             column("رموا", counted("throw-stranger", "throw-friend")),
             column("راحوا للعبة", counted("mini-press")),
+            column("تخطوا", counted("skip")),
           ]}
         />
       ) : (

@@ -280,6 +280,85 @@ describe("«قنبلة أكوان»", () => {
     );
   });
 
+  describe("«تخطي»", () => {
+    const turn = (skipsLeft: number, prompt = QUESTION.prompt) => ({
+      turnId: "u1",
+      count: 13,
+      skipsLeft,
+      question: { ...QUESTION, prompt },
+    });
+    const skip = (left: number) =>
+      screen.getByRole("button", { name: `تخطي ${left}` });
+    /** A tap in the question's first moment is the last one's second half. */
+    const look = () => new Promise((done) => setTimeout(done, 450));
+    beforeEach(() => {
+      replies["/bomb/turns"] = turn(2);
+      replies["/bomb/turns/u1/skip"] = turn(1, "سؤال ثاني");
+    });
+
+    it("asks another question, twice, and then has none left", async () => {
+      await catchIt();
+      fireEvent.click(skip(2));
+      expect(asked("/bomb/turns/u1/skip")).toHaveLength(0);
+      await look();
+      fireEvent.click(skip(2));
+      expect(screen.queryByText(QUESTION.prompt)).toBeNull();
+      await screen.findByText("سؤال ثاني");
+      replies["/bomb/turns/u1/skip"] = turn(0, "سؤال ثالث");
+      await look();
+      fireEvent.click(skip(1));
+      await screen.findByText("سؤال ثالث");
+      expect(screen.queryByRole("button", { name: /تخطي/ })).toBeNull();
+      expect(asked("/bomb/turns/u1/skip").map((call) => call.body)).toEqual([
+        { skipsLeft: 2 },
+        { skipsLeft: 1 },
+      ]);
+      press("حصان");
+      await at("throw");
+      expect(asked("/bomb/turns/u1/start").map((call) => call.body)).toEqual([
+        { skipsLeft: 2 },
+        { skipsLeft: 1 },
+        { skipsLeft: 0 },
+      ]);
+      expect(asked("/bomb/turns/u1/answer").map((call) => call.body)).toEqual([
+        { optionId: "a", skipsLeft: 0 },
+      ]);
+    });
+
+    it("is nothing once an answer was chosen", async () => {
+      await catchIt();
+      await look();
+      press("حصان");
+      fireEvent.click(skip(2));
+      await at("throw");
+      expect(asked("/bomb/turns/u1/skip")).toHaveLength(0);
+    });
+
+    it("goes off when the server says the time was over", async () => {
+      replies["/bomb/turns/u1/skip"] = [409, { code: "BOMB_TURN_OVER" }];
+      replies["/bomb/turns/u1/answer"] = verdict("blew-up");
+      await catchIt();
+      await look();
+      fireEvent.click(skip(2));
+      await at("blew-up");
+    });
+
+    it("is not there when the server says nothing of it", async () => {
+      replies["/bomb/turns"] = { turnId: "u1", count: 13, question: QUESTION };
+      await catchIt();
+      expect(screen.queryByRole("button", { name: /تخطي/ })).toBeNull();
+    });
+
+    it("shows the number that is left after a reload", async () => {
+      replies["/bomb/me"] = me({
+        openTurn: { ...turn(1), stage: "answering", secondsLeft: 4 },
+      });
+      render(<BombPage />);
+      await screen.findByText(QUESTION.prompt);
+      expect(skip(1)).toBeVisible();
+    });
+  });
+
   it("goes off when seven seconds pass with no answer", async () => {
     replies["/bomb/turns/u1/start"] = { seconds: 0.2 };
     replies["/bomb/turns/u1/answer"] = verdict("blew-up");
