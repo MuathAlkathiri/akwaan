@@ -59,10 +59,13 @@ export async function revokeJoinAccess(sessionId: string) {
   return response.data;
 }
 
+/** A network that drops us says nothing: this is how long a try may wait. */
+const RESOLVE_TIMEOUT_MS = 6_000;
+
 export async function resolveJoinCode(joinCode: string) {
   const response = await apiClient.get<LiveSessionJoinMetadata>(
     `/live-game-session-join/${encodeURIComponent(joinCode)}`,
-    { skipAuthRedirect: true },
+    { skipAuthRedirect: true, timeout: RESOLVE_TIMEOUT_MS },
   );
   return response.data;
 }
