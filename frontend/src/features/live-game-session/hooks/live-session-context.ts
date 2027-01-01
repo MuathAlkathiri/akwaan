@@ -7,6 +7,7 @@ import type {
   LiveSessionSnapshot,
 } from "../model";
 import type { CommandOutcome } from "../realtime/live-session-socket";
+import type { ChatChannel } from "../chat/chat-channel";
 import type { DrawingChannel } from "../eraser/eraser-client";
 
 export interface LiveSessionCommandOptions {
@@ -112,6 +113,8 @@ export interface LiveSessionContextValue {
   }) => Promise<{ ok: true } | { ok: false; code: string }>;
   /** «رسمسح» only: the live drawing, which no snapshot carries. */
   drawing?: DrawingChannel;
+  /** A player's own phone only: the room's chat, which no snapshot carries. */
+  chat?: ChatChannel;
   /**
    * Fair-start: acknowledge this surface can present the runtime at exactly these
    * revisions. The caller supplies the revisions from the snapshot it is looking

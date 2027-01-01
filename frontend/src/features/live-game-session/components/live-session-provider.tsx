@@ -1,5 +1,6 @@
 "use client";
 
+import type { ChatChannel, ChatListener } from "../chat/chat-channel";
 import {
   type ReactNode,
   useCallback,
@@ -81,6 +82,7 @@ export function LiveSessionProvider({
   const drawingListeners = useRef(
     new Set<(event: string, args: unknown[]) => void>(),
   );
+  const chatListeners = useRef(new Set<ChatListener>());
   const snapshotRef = useRef(state.snapshot);
   const syncStateRef = useRef(syncState);
   const restoredTimerRef = useRef<number>();
@@ -168,6 +170,8 @@ export function LiveSessionProvider({
         : {}),
       onDrawing: (event, args) =>
         drawingListeners.current.forEach((listener) => listener(event, args)),
+      onChat: (event, payload) =>
+        chatListeners.current.forEach((listener) => listener(event, payload)),
     });
     return () => {
       window.clearTimeout(restoredTimerRef.current);
@@ -362,6 +366,26 @@ export function LiveSessionProvider({
     [watchOnly],
   );
 
+  const chat = useMemo<ChatChannel | undefined>(
+    () =>
+      participantCredential
+        ? {
+            join: () => socketRef.current?.joinChat(sessionId),
+            send: async (message) =>
+              (await socketRef.current?.sendChat(message)) ?? {
+                ok: false,
+                code: "NO_ANSWER",
+              },
+            listen: (listener) => {
+              const listeners = chatListeners.current;
+              listeners.add(listener);
+              return () => listeners.delete(listener);
+            },
+          }
+        : undefined,
+    [participantCredential, sessionId],
+  );
+
   const ryoChoice = useCallback(
     async (input: {
       itemIndex: number;
@@ -522,6 +546,7 @@ export function LiveSessionProvider({
       command,
       gameplayCommand,
       drawing,
+      chat,
       // A copy says nothing of what it can show: nobody waits for it.
       ...(watchOnly
         ? { watchOnly }
@@ -541,6 +566,7 @@ export function LiveSessionProvider({
       bombProbe,
       ryoChoice,
       drawing,
+      chat,
       presentationReady,
       presentationReadySocket,
       adoptSnapshot,

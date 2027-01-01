@@ -46,6 +46,8 @@ export interface QuestionHeader {
   /** The shell's small switches, one at each edge of the row. */
   start?: ReactNode;
   end?: ReactNode;
+  /** One row under the names: a game on phones has its chat there. */
+  strip?: ReactNode;
   /** The frame draws the header: the shell's own one steps aside until then. */
   claim: () => () => void;
 }
@@ -76,7 +78,7 @@ const KEYBOARD_SHARE = 0.8;
  * `100dvh` for its keyboard, so the frame takes the visible part itself and the
  * question stays in sight while its answer is typed.
  */
-function useKeyboardView() {
+export function useKeyboardView() {
   const [view, setView] = useState<{ top: number; height: number }>();
   const typing = useRef(false);
   const read = useCallback(() => {
@@ -179,9 +181,14 @@ function HeaderName({
 function QuestionHeaderRow() {
   const header = useContext(HeaderContext);
   if (!header) return null;
-  const { own, other, score, start, end } = header;
+  const { own, other, score, start, end, strip } = header;
   return (
-    <header data-testid="question-header" className={styles.header}>
+    <>
+    <header
+      data-testid="question-header"
+      {...(strip ? { "data-strip": "true" } : {})}
+      className={styles.header}
+    >
       {start}
       <HeaderName {...own} />
       {score && (
@@ -195,6 +202,8 @@ function QuestionHeaderRow() {
       {other ? <HeaderName {...other} end /> : <span className={styles.name} />}
       {end}
     </header>
+    {strip}
+    </>
   );
 }
 

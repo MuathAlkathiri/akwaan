@@ -32,6 +32,8 @@ import type { MatchStageKey } from "../types";
 import { phoneCanAct } from "../phone-turn";
 import { canStartHere, readPicker } from "../next-pick";
 import { OnePlayerProvider } from "../../components/button-lines";
+import { ChatSheet, ChatStrip } from "../../chat/chat-strip";
+import { useRoomChat } from "../../chat/use-room-chat";
 import { FarPhoneButton } from "../../far/far-phone";
 import { useFarView } from "../../far/far-view";
 import {
@@ -296,6 +298,8 @@ export function MobileGameplayShell({
   }, []);
   const screenButton = turnAlert && <FarPhoneButton />;
   const bell = turnAlert && !endOnStage && <TurnAlertSwitch compact />;
+  const chat = useRoomChat(sounds ? participant : undefined);
+  const strip = chat && <ChatStrip chat={chat} />;
   const questionHeader: QuestionHeader | undefined =
     framed && !copyUp && team && identity && snapshot
       ? {
@@ -311,6 +315,7 @@ export function MobileGameplayShell({
           ...(score ? { score } : {}),
           start: sounds ? <GameSoundSwitch /> : screenButton,
           end: bell,
+          ...(strip ? { strip } : {}),
           claim: claimHeader,
         }
       : undefined;
@@ -367,6 +372,7 @@ export function MobileGameplayShell({
                     }
                   : {})}
               />
+              {strip}
             </div>
           ) : (
           <div className="sticky top-[env(safe-area-inset-top)] z-20 shrink-0">
@@ -430,6 +436,8 @@ export function MobileGameplayShell({
             )}
           </div>
           )}
+
+          {chat?.open && <ChatSheet chat={chat} />}
 
           {/* Keyed by the turn, so each one is drawn and fades exactly once. */}
           {turns > 0 && (
