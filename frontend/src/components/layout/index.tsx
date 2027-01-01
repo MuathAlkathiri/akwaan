@@ -55,11 +55,14 @@ export function isStoryPath(pathname: string) {
 }
 
 /**
- * The solo trial at `/try`: a small game on one phone that fills the screen, so
- * it stands without the site's header, footer or backdrop.
+ * The solo trial at `/try` and the bomb at `/bomb`: a small game on one phone
+ * that fills the screen, so it stands without the site's header, footer or
+ * backdrop.
  */
 export function isTrialPath(pathname: string) {
-  return pathname === "/try" || pathname.startsWith("/try/");
+  return ["/try", "/bomb"].some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`),
+  );
 }
 
 /** Development-only fullscreen tutorial preview surface. */

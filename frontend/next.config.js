@@ -52,6 +52,20 @@ const nextConfig = {
   reactStrictMode: true,
   // Fullscreen tutorial previews must not include Next's development indicator.
   devIndicators: false,
+  async rewrites() {
+    return {
+      // A friend's bomb has its own link picture, and both pages stay static.
+      beforeFiles: [
+        {
+          source: "/bomb",
+          has: [{ type: "query", key: "from" }],
+          destination: "/bomb/thrown",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
