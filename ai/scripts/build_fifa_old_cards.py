@@ -299,11 +299,16 @@ def why_tempting(other: Row, row: Row) -> str:
 
 
 def picture_of(row: Row, kind: str) -> Row:
-    """The stored picture, once there is one."""
-    stored = (row.get("pictures") or {}).get(kind)
-    if not stored:
+    """The stored picture, once there is one, and the whole card for after the answer."""
+    stored = row.get("pictures") or {}
+    if not stored.get(kind):
         return {}
-    return {"picture": {"url": stored, "pageUrl": row["sources"][0]["url"], "licence": "unknown (EA game art, via FUT.GG)"}}
+
+    def pinned(url: str) -> Row:
+        return {"url": url, "pageUrl": row["sources"][0]["url"], "licence": "unknown (EA game art, via FUT.GG)"}
+
+    whole = {"wholePicture": pinned(stored["full"])} if kind != "full" and stored.get("full") else {}
+    return {"picture": pinned(stored[kind]), **whole}
 
 
 def bank_entry(row: Row, player: Row, own: list[Row]) -> Row:
@@ -441,7 +446,8 @@ def with_families(knowledge: str, data: Row) -> str:
     challenges = list(families(knowledge)[0]["mechanicFit"])
     for key in (RATING, EDITION, QUICK):
         knowledge = put_family(knowledge, catalog_family(key, data, challenges))
-    events, players = event_cards.load(), {player["key"]: player for player in data["players"]}
+    events = event_cards.load()
+    players = {player["key"]: player for player in [*data["players"], *events["players"]]}
     for key in event_cards.FAMILIES:
         knowledge = put_family(knowledge, event_cards.catalog_family(key, events, players, challenges, picture_of))
     return knowledge

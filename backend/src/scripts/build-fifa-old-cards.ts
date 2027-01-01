@@ -7,7 +7,7 @@
  *   npm run build:fifa-old-cards -- --events --stand-in
  *
  * `--events` draws the cards of `event-cards.json` instead (TOTY, TOTS …), each
- * one only as its question shows it.
+ * one as its question shows it, and whole for after the answer.
  *
  * `--stand-in` draws the layers as plain shapes and touches no network. The
  * real layers are fetched only with `--download-pictures`, which needs the
@@ -47,13 +47,12 @@ const LAYERS: OldCardLayer[] = ['frame', 'face', 'nation', 'club'];
 type StoredRow = OldCardRow & { family: string | null };
 export type OldCardPicture = 'full' | 'ratingErased' | 'playerErased';
 
-/** The pictures a family's question needs. */
+/** The pictures a family's question needs: what it shows, then the whole card for after the answer. */
 export function picturesOf(family: string | null): OldCardPicture[] {
-  if (family === 'card-rating') return ['full', 'ratingErased'];
-  if (family === 'event-card-rating' || family === 'deck-rating')
-    return ['ratingErased'];
+  if (family?.endsWith('card-rating') || family === 'deck-rating')
+    return ['ratingErased', 'full'];
   if (family === 'event-card-player' || family === 'deck-player')
-    return ['playerErased'];
+    return ['playerErased', 'full'];
   return ['full'];
 }
 

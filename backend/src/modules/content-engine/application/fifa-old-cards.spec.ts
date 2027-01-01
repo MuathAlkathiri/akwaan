@@ -107,14 +107,17 @@ describe('the rows and the three families', () => {
     );
   });
 
-  it('shows every card its own stored picture, and a rating card only the one without it', () => {
+  it('shows every card its own stored picture, and a rating card the whole one only after the answer', () => {
     const addresses = KEYS.flatMap((key) =>
       familyOf(key).bank!.map((entry) => {
         const kind = key === 'card-rating' ? 'ratingErased' : 'full';
-        // Nothing else is stored for it: a full card would give the rating.
         expect(rowOf.get(entry.key)!.pictures).toEqual({
           [kind]: entry.picture?.url,
+          ...(kind === 'full' ? {} : { full: entry.wholePicture?.url }),
         });
+        // The full card would give the rating, so it is its own file.
+        expect(Boolean(entry.wholePicture)).toBe(kind !== 'full');
+        expect(entry.wholePicture?.url).not.toBe(entry.picture?.url);
         // The address says nothing of the player or the edition.
         expect(entry.picture?.url).toMatch(
           /^https:\/\/media\.playakwaan\.com\/world-content\/content-items\/content-item-\d+-[0-9a-f]+\.webp$/,
@@ -218,6 +221,19 @@ describe('the rows and the three families', () => {
   });
 });
 
+it('brings the whole gold card back in «قنبلة أكوان» after the answer', () => {
+  const partial = bombDeck.filter(({ kind }) =>
+    ['games/fifa/owner', 'games/fifa/rating'].includes(kind),
+  );
+  expect(partial.length).toBeGreaterThan(0);
+  for (const { source, picture, reveal } of partial) {
+    const row =
+      rowOf.get(source) ?? events.rows.find(({ key }) => key === source)!;
+    expect(reveal).toBe(row.pictures!.full);
+    expect(reveal).not.toBe(picture);
+  }
+});
+
 describe('the event cards', () => {
   const eventRow = new Map(events.rows.map((row) => [row.key, row]));
   const deckRows = events.rows.filter(({ family }) =>
@@ -252,8 +268,8 @@ describe('the event cards', () => {
       ...EVENT_KEYS.flatMap((key) => familyOf(key).bank!.map(({ key }) => key)),
       ...deckRows.map(({ key }) => key),
     ];
-    expect(asked).toHaveLength(112);
-    expect(new Set(asked).size).toBe(112);
+    expect(asked).toHaveLength(events.rows.length);
+    expect(new Set(asked).size).toBe(asked.length);
     expect(data.rows.some(({ key }) => eventRow.has(key))).toBe(false);
     for (const key of asked.slice(0, asked.length - deckRows.length))
       expect(inDeck.has(key)).toBe(false);
@@ -263,18 +279,35 @@ describe('the event cards', () => {
     const shown = new Map(
       EVENT_KEYS.flatMap((key) => familyOf(key).bank!).map((entry) => [
         entry.key,
-        entry.picture?.url,
+        [entry.picture?.url, entry.wholePicture?.url],
       ]),
     );
-    for (const { key } of deckRows) shown.set(key, inDeck.get(key)?.picture);
+    for (const { key } of deckRows)
+      shown.set(key, [inDeck.get(key)?.picture, inDeck.get(key)?.reveal]);
+    const addresses: string[] = [];
     for (const row of events.rows) {
-      const [kind] = picturesOf(row.family);
-      expect(row.pictures).toEqual({ [kind]: shown.get(row.key) });
-      expect(shown.get(row.key)).toMatch(
+      const [kind, whole] = picturesOf(row.family);
+      const [asked, after] = shown.get(row.key)!;
+      expect(after === undefined).toBe(whole === undefined);
+      expect(row.pictures).toEqual({
+        [kind]: asked,
+        ...(whole ? { [whole]: after } : {}),
+      });
+      addresses.push(...Object.values(row.pictures!));
+    }
+    for (const address of addresses)
+      expect(address).toMatch(
         /^https:\/\/media\.playakwaan\.com\/world-content\/content-items\/content-item-\d+-[0-9a-f]+\.webp$/,
       );
-    }
-    expect(new Set(shown.values()).size).toBe(112);
+    expect(new Set(addresses).size).toBe(addresses.length);
+  });
+
+  it('shows no player on more than two cards', () => {
+    const cards = events.rows.map(({ player }) => player);
+    for (const player of new Set(cards))
+      expect(cards.filter((one) => one === player).length).toBeLessThanOrEqual(
+        2,
+      );
   });
 
   it('never asks the event of a card that has its name printed on it', () => {

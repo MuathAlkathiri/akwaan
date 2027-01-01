@@ -24,7 +24,7 @@ PLAYER, NAME_QUICK, NAME, RATING = (
 FAMILIES = (PLAYER, NAME_QUICK, NAME, RATING)
 #: Most of these cards are above 85, so the line is short (owner, 2027-01-01).
 SLIDER = {"min": 75, "max": 99, "step": 1, "unit": "تقييم"}
-#: What is taken off the card each question shows.
+#: What is taken off the card each question shows. The whole card follows the answer.
 PICTURE = {
     PLAYER: "playerErased", NAME_QUICK: "full", NAME: "full", RATING: "ratingErased",
     "deck-player": "playerErased", "deck-event": "full", "deck-rating": "ratingErased",
@@ -50,14 +50,19 @@ COLOURS = {
     "Team of the Week": {"black"}, "Ultimate Scream": {"black", "orange"}, "Man of the Match": {"orange"},
     "Headliners": {"orange"}, "Heroes": {"purple"}, "End Of An Era": {"purple", "blue"},
     "Winter Wildcards": {"green"}, "Shapeshifters": {"green"}, "FUTTIES": {"pink"},
+    "FUTMAS": {"red"}, "FUT Centurions": {"brown"}, "Out of Position": {"pink", "blue"},
 }
 #: The ones whose look changed most from one edition to the next.
 COLOURS_OF = {
     ("FUT Birthday", "FIFA 19"): {"pink", "green"}, ("FUT Birthday", "FIFA 20"): {"green", "red"},
-    ("FUT Birthday", "FIFA 22"): {"purple"}, ("Flashback", "FIFA 20"): {"green"},
+    ("FUT Birthday", "FIFA 21"): {"purple"}, ("FUT Birthday", "FIFA 22"): {"purple"},
+    ("FUT Birthday", "FIFA 23"): {"pink", "blue"}, ("Flashback", "FIFA 20"): {"green"},
+    ("Flashback", "FIFA 21"): {"grey"}, ("Flashback", "FIFA 22"): {"green", "black"},
     ("Flashback", "FIFA 23"): {"purple", "blue"}, ("Ones to Watch", "FIFA 17"): {"black"},
     ("Ones to Watch", "FIFA 18"): {"black"}, ("Ones to Watch", "FIFA 19"): {"blue"},
-    ("Record Breaker", "FIFA 20"): {"red", "green"},
+    ("Record Breaker", "FIFA 20"): {"red", "green"}, ("Future Stars", "FIFA 19"): {"purple", "green"},
+    ("Future Stars", "FIFA 20"): {"purple", "pink"}, ("Future Stars", "FIFA 21"): {"black"},
+    ("Rulebreakers", "FIFA 21"): {"black", "green"}, ("Rulebreakers", "FIFA 22"): {"purple", "green"},
 }
 ABOUT = {
     PLAYER: {
