@@ -8,6 +8,7 @@ import type {
 } from "../model";
 import type { CommandOutcome } from "../realtime/live-session-socket";
 import type { ChatChannel } from "../chat/chat-channel";
+import type { VoiceChannel } from "../voice/voice-channel";
 import type { DrawingChannel } from "../eraser/eraser-client";
 
 export interface LiveSessionCommandOptions {
@@ -115,6 +116,8 @@ export interface LiveSessionContextValue {
   drawing?: DrawingChannel;
   /** A player's own phone only: the room's chat, which no snapshot carries. */
   chat?: ChatChannel;
+  /** The same: the greetings of the room's call. */
+  voice?: VoiceChannel;
   /**
    * Fair-start: acknowledge this surface can present the runtime at exactly these
    * revisions. The caller supplies the revisions from the snapshot it is looking

@@ -26,6 +26,7 @@ import type {
   GameplayRuntimeSnapshot,
   LiveSessionSnapshot,
 } from "@/features/live-game-session/model";
+import { dropMic } from "@/features/live-game-session/voice/call-mic";
 import { miniSnapshot } from "./mini-match-fixture";
 
 /**
@@ -214,12 +215,20 @@ describe("joining by the link", () => {
   });
 
   it.each([
-    ["does not ask for the microphone: answers are typed", true, 0],
-    ["asks for it in a Match with a TV, as before", false, 1],
-  ])("%s", async (_, phones, asked) => {
+    ["does not ask for the microphone: answers are typed", true, 0, 0],
+    ["asks for it in a Match with a TV, as before", false, 1, 0],
+    ["asks for the call's, and never to recognise speech", true, 0, 1],
+  ])("%s", async (_, phones, asked, calls) => {
+    const getUserMedia = vi.fn(() => new Promise(() => {}));
+    vi.stubGlobal("navigator", {
+      userAgent: navigator.userAgent,
+      vendor: "",
+      mediaDevices: { getUserMedia },
+    });
     const full = room(["نورة"], ["فهد"]);
     api.resolveJoinCode.mockResolvedValue({
       ...full,
+      ...(calls ? { voice: true } : {}),
       teams: full.teams.map(({ playerNames, ...team }) =>
         phones ? { ...team, playerNames } : team,
       ),
@@ -236,6 +245,9 @@ describe("joining by the link", () => {
     if (confirm) fireEvent.click(confirm);
     await vi.waitFor(() => expect(api.joinLiveSession).toHaveBeenCalled());
     expect(mic.askForMic).toHaveBeenCalledTimes(asked);
+    expect(getUserMedia).toHaveBeenCalledTimes(calls);
+    dropMic();
+    vi.unstubAllGlobals();
   });
 
   it("says eight is full", async () => {

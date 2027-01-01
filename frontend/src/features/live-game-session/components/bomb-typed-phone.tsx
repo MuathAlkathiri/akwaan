@@ -25,6 +25,7 @@ import {
 import { BOMB_COPY, BOMB_TYPED } from "./bomb-view-model";
 import own from "./bomb-typed-phone.module.css";
 import { useButtonLines } from "./button-lines";
+import { VoiceMute } from "../voice/voice-controls";
 
 export type TypedMic = "off" | "listening" | "blocked" | "none";
 
@@ -38,6 +39,11 @@ const MIC_WORDS: Record<Exclude<TypedMic, "none">, string> = {
 const keepFocus = (event: MouseEvent) => {
   if (!(event.target instanceof HTMLInputElement)) event.preventDefault();
 };
+
+/** The player's own voice, here only while the keyboard is open. */
+const Mute = () => (
+  <VoiceMute {...(own.mute ? { className: own.mute } : {})} />
+);
 
 /**
  * «القنبلة» in a game on phones, on the phone that plays for its side.
@@ -144,6 +150,8 @@ export function BombTypedPhone({
                 tray: (
                   <QuestionTray>
                     <QuestionPair narrow>
+                      {/* The row that holds it is away with the keyboard open. */}
+                      <Mute />
                       {/* Not `disabled`: a phone drops the field's focus when
                           a disabled button is pressed. */}
                       <QuestionButton
@@ -206,6 +214,7 @@ export function BombTypedPhone({
               </QuestionWaiting>
             </div>
           )}
+          {!writing && <Mute />}
           <div
             className={writing ? own.row : own.away}
             {...(closed

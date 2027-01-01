@@ -13,64 +13,90 @@ import { cn } from "@/lib/utils";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { useKeyboardView } from "../match/components/stage/question-frame";
 import { CHAT_MAX_LENGTH, type ChatMessage, type ChatTo } from "./chat-channel";
+import { VoiceMute, VoiceTo } from "../voice/voice-controls";
+import { useRoomVoice } from "../voice/use-voice-call";
+import type { LiveSessionSnapshot } from "../model";
 import type { RoomChat } from "./use-room-chat";
 import styles from "./chat.module.css";
 
 const QUICK = ["😂", "كفو", "حظ", "وش هذا؟", "بسرعة"];
 
+/** Who is in the room, and on which side. */
+type Room = Pick<LiveSessionSnapshot, "teams"> & {
+  players: LiveSessionSnapshot["participants"];
+};
+
 function Face({
-  chat,
+  room,
   id,
   size,
+  talking = false,
 }: {
-  chat: RoomChat;
+  room: Room;
   id: string;
   size: number;
+  talking?: boolean;
 }) {
-  const player = chat.players.find((one) => one.id === id);
+  const player = room.players.find((one) => one.id === id);
   return (
     <PlayerAvatar
       avatarKey={player?.avatarKey}
-      slot={teamIdentityOf(player?.teamId ?? "", chat.teams).slot}
+      slot={teamIdentityOf(player?.teamId ?? "", room.teams).slot}
       size={size}
       ring={2}
-      {...(styles.face ? { className: styles.face } : {})}
+      className={cn(styles.face, talking && styles.talking)}
     />
   );
 }
 
 /**
- * The row under the score: who is here, and the way to the chat. A new message
- * takes the faces' place for a moment, and never any of the question's.
+ * The row under the score: who is here and who is talking, the player's own
+ * voice, and the way to the chat. A new message takes the faces' place for a
+ * moment, and never any of the question's.
  */
-export function ChatStrip({ chat }: { chat: RoomChat }) {
-  const { latest, unread } = chat;
-  const count = unread.all + unread.team;
+export function RoomStrip({ room, chat }: { room: Room; chat?: RoomChat }) {
+  const voice = useRoomVoice();
+  const latest = chat?.latest;
+  const count = chat ? chat.unread.all + chat.unread.team : 0;
   return (
     <div data-testid="chat-strip" className={styles.strip}>
-      <div className={styles.faces} aria-live="polite">
+      <div
+        className={styles.faces}
+        data-many={voice && room.players.length > 4 ? "true" : undefined}
+        aria-live="polite"
+      >
         {latest ? (
           <p key={latest.id} data-testid="chat-latest" className={styles.latest}>
-            <Face chat={chat} id={latest.from} size={32} />
+            <Face room={room} id={latest.from} size={32} />
             <span className="sr-only">{latest.name}: </span>
             <span dir="auto">{latest.text}</span>
           </p>
         ) : (
-          chat.players.map((player) => (
-            <Face key={player.id} chat={chat} id={player.id} size={32} />
+          room.players.map((player) => (
+            <Face
+              key={player.id}
+              room={room}
+              id={player.id}
+              size={32}
+              talking={voice?.talking.has(player.id) ?? false}
+            />
           ))
         )}
       </div>
-      <button
-        type="button"
-        data-testid="chat-open"
-        aria-haspopup="dialog"
-        onClick={() => chat.setOpen(true)}
-        className={styles.openButton}
-      >
-        المحادثة
-        {count > 0 && <Count value={count} />}
-      </button>
+      {!latest && <VoiceTo />}
+      <VoiceMute />
+      {chat && (
+        <button
+          type="button"
+          data-testid="chat-open"
+          aria-haspopup="dialog"
+          onClick={() => chat.setOpen(true)}
+          className={styles.openButton}
+        >
+          المحادثة
+          {count > 0 && <Count value={count} />}
+        </button>
+      )}
     </div>
   );
 }
@@ -161,6 +187,7 @@ export function ChatSheet({ chat }: { chat: RoomChat }) {
       >
         <header className={styles.top}>
           <h2>المحادثة</h2>
+          <VoiceMute {...(styles.mute ? { className: styles.mute } : {})} />
           <button
             type="button"
             data-testid="chat-close"
@@ -259,7 +286,7 @@ function Bubble({ chat, message }: { chat: RoomChat; message: ChatMessage }) {
         { "--chat-team": `hsl(var(--team-${slot}-base))` } as CSSProperties
       }
     >
-      {!mine && <Face chat={chat} id={message.from} size={32} />}
+      {!mine && <Face room={chat} id={message.from} size={32} />}
       <p>
         {!mine && (
           <small>

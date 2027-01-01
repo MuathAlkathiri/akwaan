@@ -1,0 +1,43 @@
+/* The call's two buttons: in the row under the score, in the chat, and beside
+   the bomb's own while its keyboard is open. */
+.button {
+  display: inline-flex;
+  min-width: 62px;
+  min-height: 44px;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--look-on) 12%, transparent);
+  color: var(--look-on);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.button[aria-pressed="true"] {
+  background: #ff7a66;
+  color: var(--look-ink);
+}
+.button[data-waiting] {
+  opacity: 0.6;
+}
+.button[data-to="team"] {
+  background: #6a4fc9;
+  color: #fff;
+}
+.to {
+  font-size: 13px;
+}
+.to small {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.button:focus-visible {
+  outline: 3px solid var(--look-gold-deep);
+  outline-offset: 2px;
+}

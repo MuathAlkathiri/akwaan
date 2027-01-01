@@ -6,6 +6,7 @@ import type {
   LiveSessionSnapshot,
 } from "../model";
 import type { ChatSent } from "../chat/chat-channel";
+import type { VoiceNotice, VoiceReply } from "../voice/voice-channel";
 import type { MatchChangedEvent } from "../match/types";
 import {
   claimedRevisions,
@@ -63,6 +64,8 @@ const RECONNECT_WAIT_MS = 8_000;
  * The team's clock is running, so a slow line reads as "it is not".
  */
 const BOMB_PROBE_TIMEOUT_MS = 800;
+/** Longer than our server waits for the relay. */
+const VOICE_ANSWER_MS = 20_000;
 
 /**
  * How long to wait for authoritative state before a retry is decided.
@@ -161,6 +164,8 @@ export class LiveSessionSocket {
     onDrawing?: (event: string, args: unknown[]) => void;
     /** A game on phones only: the room's chat, which no snapshot carries. */
     onChat?: (event: string, payload: unknown) => void;
+    /** The same: what the server says of the room's call. */
+    onVoice?: (notice: VoiceNotice) => void;
   }): void {
     this.disconnect();
     this.sessionId = input.sessionId;
@@ -418,6 +423,9 @@ export class LiveSessionSocket {
       (event) =>
         socket.on(event, (payload: unknown) => input.onChat?.(event, payload)),
     );
+    socket.on("voice:notice", (notice: VoiceNotice) =>
+      input.onVoice?.(notice),
+    );
     socket.on("live-session:match-changed", (event: MatchChangedEvent) => {
       if (input.shouldRecoverMatch?.(event) === false) return;
       refreshIfNewer(event);
@@ -631,6 +639,25 @@ export class LiveSessionSocket {
           resolve(error || !ack ? { ok: false, code: "NO_ANSWER" } : ack),
         );
     });
+  }
+
+  /** One question of the room's call; the relay is asked behind it. */
+  askVoice<T>(event: string, payload: object = {}): Promise<VoiceReply<T>> {
+    const socket = this.socket;
+    if (!socket?.connected) {
+      return Promise.resolve({ ok: false, code: "NO_ANSWER" });
+    }
+    return new Promise((resolve) => {
+      socket
+        .timeout(VOICE_ANSWER_MS)
+        .emit(event, payload, (error: unknown, ack?: VoiceReply<T>) =>
+          resolve(error || !ack ? { ok: false, code: "NO_ANSWER" } : ack),
+        );
+    });
+  }
+
+  leaveVoice(): void {
+    if (this.socket?.connected) this.socket.emit("voice:leave");
   }
 
   /**

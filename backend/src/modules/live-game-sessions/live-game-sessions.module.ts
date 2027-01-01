@@ -186,6 +186,10 @@ import {
 } from './infrastructure/eraser-drawing.schema';
 import { RoomChatService } from './application/room-chat.service';
 import { RoomChatGateway } from './presentation/room-chat.gateway';
+import { RoomVoiceService } from './application/room-voice.service';
+import { VOICE_CARRIER } from './application/voice-carrier';
+import { CloudflareVoiceCarrier } from './infrastructure/cloudflare-voice.carrier';
+import { RoomVoiceGateway } from './presentation/room-voice.gateway';
 import { EraserDrawingGateway } from './presentation/eraser-drawing.gateway';
 import { PlaceGuessService } from './application/place-guess.service';
 import { TravelCallReadingService } from './application/travel-call-reading.service';
@@ -422,6 +426,9 @@ const applicationProviders = [
     EraserDrawingGateway,
     RoomChatService,
     RoomChatGateway,
+    { provide: VOICE_CARRIER, useClass: CloudflareVoiceCarrier },
+    RoomVoiceService,
+    RoomVoiceGateway,
   ],
   // Exported so the Match layer can register itself without this module
   // ever needing to know that a Match exists.
@@ -469,6 +476,8 @@ const applicationProviders = [
     BeginLiveGameSession,
     CancelLiveGameSession,
     PublicJoinRateLimiter,
+    // Whether a mini game has a call, for the tap that opens one.
+    RoomVoiceService,
     ParticipantCredentialService,
     ParticipantCredentialGuard,
     LIVE_SESSION_JOIN_ACCESS_REPOSITORY,

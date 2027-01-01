@@ -337,6 +337,9 @@ describe('Match module architecture', () => {
       'live-game-sessions/domain/player-avatars',
       // How many that room holds, which the session enforces too.
       'live-game-sessions/domain/phones-session-limits',
+      // Whether that room has a call, so the tap that opens it can ask for the
+      // microphone.
+      'live-game-sessions/application/room-voice.service',
     ];
     const imported = new Set<string>();
     for (const path of matchFiles) {

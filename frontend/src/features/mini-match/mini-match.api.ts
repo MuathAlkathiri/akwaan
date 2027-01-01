@@ -9,6 +9,8 @@ export interface MiniMatchStatus {
   enabled: boolean;
   /** The Worlds that can be played this way; the rest read «قريب». */
   worldSlugs: string[];
+  /** The room has a call: the tap that opens it asks for the microphone. */
+  voice?: true;
 }
 
 export async function getMiniMatchStatus(): Promise<MiniMatchStatus> {
