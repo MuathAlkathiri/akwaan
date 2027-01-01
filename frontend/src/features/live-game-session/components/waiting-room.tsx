@@ -329,6 +329,8 @@ export function WaitingRoom() {
           phonesOnly
             ? "max-w-[560px] grid-cols-2 gap-x-3 px-[18px] sm:px-[18px]"
             : layout.room,
+          // Eight players and the start button, on the shortest phone.
+          phoneTeams && "[@media(max-height:700px)]:gap-y-2 [@media(max-height:700px)]:pt-1",
         )}>
         {phonesOnly ? (
           <FriendInvite
@@ -510,7 +512,9 @@ export function WaitingRoom() {
                           }
                           className={cn(
                             "box-border flex w-full flex-col items-center gap-1 rounded-[20px] px-1 pb-1.5 transition-colors hover:bg-[var(--look-surface-3)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)] disabled:cursor-default",
-                            phoneTeams ? "pt-3.5" : "pt-4",
+                            phoneTeams
+                              ? "px-0 pt-3.5 [@media(max-height:700px)]:pt-2.5"
+                              : "pt-4",
                             open && "bg-[var(--look-surface-3)]",
                             side.length > 4 && "min-[1000px]:pt-2.5",
                             !person.connected && "opacity-60",
@@ -524,7 +528,7 @@ export function WaitingRoom() {
                                 "block w-auto max-w-full",
                                 // Up to four a side, and the start stays in sight.
                                 phoneTeams
-                                  ? "max-md:h-[46px]"
+                                  ? "max-md:h-[46px] [@media(max-height:700px)]:h-[38px]"
                                   : "max-md:h-[84px]",
                                 side.length <= 2
                                   ? "h-[196px]"
@@ -552,6 +556,10 @@ export function WaitingRoom() {
                                 (phoneTeams && person.displayName.length > 6)
                                 ? "text-[17px] leading-[22px]"
                                 : "text-[21px] leading-[28px]",
+                              // Half a phone's half: a long first name keeps to one line.
+                              phoneTeams &&
+                                person.displayName.length > 8 &&
+                                "text-[12px] leading-[20px]",
                             )}
                           >
                             {person.displayName}
@@ -695,7 +703,10 @@ export function WaitingRoom() {
           moves the start button or sits on it. */}
       <div
         data-testid="waiting-room-bar"
-        className="mx-auto box-border w-full max-w-[1360px] items-center gap-x-4 px-1 pb-5 pt-4 sm:px-6 min-[1000px]:grid min-[1000px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+        className={cn(
+          "mx-auto box-border w-full max-w-[1360px] items-center gap-x-4 px-1 pb-5 pt-4 sm:px-6 min-[1000px]:grid min-[1000px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
+          phoneTeams && "[@media(max-height:700px)]:py-2",
+        )}
       >
       {!codeGiven && (
         <div className="mb-3 flex justify-center min-[1000px]:mb-0 min-[1000px]:justify-start">
